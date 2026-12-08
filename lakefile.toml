@@ -1,0 +1,6 @@
+name = "Owl2Verify"
+version = "0.1.0"
+defaultTargets = ["Owl2Verify"]
+
+[[lean_lib]]
+name = "Owl2Verify"

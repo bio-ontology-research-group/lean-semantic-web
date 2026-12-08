@@ -1,0 +1,66 @@
+# Owl2Verify
+
+Standalone, zero-dependency **Lean 4** library (`v4.36.0`) and extended conformance regression suite (`W3C-DL-Ext`) for verifying the **OWL 2 DL** logic layer: specification regularity rules, published calculus repairs, and independent reasoner certification.
+
+Developed in the Bio-Ontology Research Group (KAUST), `Owl2Verify` accompanies our audit of the Semantic Web logic layer and complements the core calculus formalisations in [**Kobayashi-MaRust (KM)**](https://github.com/bio-ontology-research-group/kobayashi-marust) ([arXiv:2612.07506](https://arxiv.org/abs/2612.07506)).
+
+## Modules (`2,090` lines, `46` kernel-checked theorems)
+
+| Module | Lines | Audited Theorems | Scope |
+|---|---:|---:|---|
+| [`Owl2Verify/Section11.lean`](Owl2Verify/Section11.lean) | 940 | 16 | Direct model-theoretic RBox semantics; proved model equivalence of inverse-closed equivalent-role collapsing (`collapse_models_iff`, closing Horrocks, Kutz, and Sattler 2006 Fn. 2); separation theorems between literal W3C Section 11.2 and an amended Section 11.2 (`R_gap`, `{r <= s, s <= r, r o r <= s}`); proved-sound rank-certificate checker and executable validator verified on live `O_EFO` and `O_4`; tolerant-repair soundness and exactness contract. |
+| [`Owl2Verify/CalculusFixes.lean`](Owl2Verify/CalculusFixes.lean) | 507 | 12 | Unsatisfiability of the IJCAI 2018 nominal consequence-based root order (`tc_def3_unsat`, `tc_def3_unsat_binary`), constructive repair (`tc_def3_repaired_exists`), and direct verification of the AIJ 2021 Definition 7 resolution (`aij2021_def7_satisfiable`); IJCAI 2018 `r-Succ` guard deadlock and complete repair on `O_nom`; independent Lean 4 proof of `EL++` completion quotient `~` non-transitivity and `A`-extension repair; self-loop-aware `SHIQ`/`SROIQ` B3c blocking repair. |
+| [`Owl2Verify/Certify.lean`](Owl2Verify/Certify.lean) | 643 | 18 | Reasoner-agnostic OWL 2 DL direct-semantics core and proved-sound finite countermodel checker (`checkFinModel_sound`, `checkNonEntail_sound`); kernel-checked entailment certificates for `O_EFO`, `O_4`, `O_1`--`O_3`, `O_5`, `O_7`, and `O_8`; all six minimality countermodels of `J_EFO`; consistency countermodels for `O_blk` and `O_abx`. |
+
+Every theorem listed in [`AuditAxioms.lean`](AuditAxioms.lean) is checked deterministically by the Lean 4 kernel using only standard Lean core axioms (`propext`, `Classical.choice`, `Quot.sound`), with **zero `sorryAx`** and **zero `Lean.ofReduceBool`**.
+
+## Quick Start
+
+### Build and verify axioms
+
+Requires [`elan`](https://github.com/leanprover/elan) (which automatically installs the pinned toolchain in [`lean-toolchain`](lean-toolchain), `leanprover/lean4:v4.36.0`):
+
+```bash
+lake build
+lake env lean AuditAxioms.lean
+```
+
+On thread-constrained hosts:
+
+```bash
+LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 lake build -- -j 1
+LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 lake env lean -j 1 AuditAxioms.lean
+```
+
+### Use as a Lake dependency
+
+Add to another Lean 4 project's `lakefile.toml`:
+
+```toml
+[[require]]
+name = "Owl2Verify"
+git = "https://github.com/bio-ontology-research-group/owl2verify"
+rev = "main"
+```
+
+## Extended Conformance Suite (`w3c_ext/`)
+
+[`w3c_ext/`](w3c_ext/) contains **`W3C-DL-Ext` (v0.1)**, 16 minimal OWL 2 Functional-Style Syntax tests covering:
+
+- **Specification gaps (`Ext-Spec-01`..`04`):** non-regular `R_gap`, equivalent-role transitivity `{r <= s, s <= r, r o r <= s}`, live EFO 7-axiom non-monotonicity reproducer `O_EFO`, and equivalent-role transitivity automaton loss `O_4`.
+- **Calculus and blocking defects (`Ext-Calc-05`..`08`):** nominal consequence-based `r-Succ` witness `O_nom`, unprioritised blocking witnesses `O_blk` and `O_abx`, and `SRIQ` non-trigger ordering witness `O_ord1`.
+- **Construct interactions (`Ext-Int-09`..`13`):** `O_1`--`O_3`, `O_7`, and `O_8`.
+- **Datatype corner cases (`Ext-DT-14`..`16`):** `xsd:dateTime` `T24:00:00Z` equivalence, `rdf:langString` vs `xsd:string` range (`O_6`), and bounded `xsd:double` `DatatypeDefinition` equivalence (ORE 15682).
+
+Logged evaluation outputs across twelve reasoners live in [`w3c_ext/results/`](w3c_ext/results/), alongside portable harnesses ([`RunW3CExtOwlApi.java`](w3c_ext/RunW3CExtOwlApi.java), [`run_w3c_ext_native.py`](w3c_ext/run_w3c_ext_native.py)) and the suite generator ([`generate_w3c_ext.py`](w3c_ext/generate_w3c_ext.py)).
+
+## Relationship to Kobayashi-MaRust (KM)
+
+`Owl2Verify` is self-contained (zero external Lean packages) and complements the larger Lean 4 formalisations of core description logic calculi and witness archives in [**bio-ontology-research-group/kobayashi-marust**](https://github.com/bio-ontology-research-group/kobayashi-marust):
+
+- **KM** formalises type elimination for HKS-regular `SROIQ(D)`, `EL++` completion, nominal-free `SRIQ` consequence-based reasoning, optimised-blocking `SHIQ` TBoxes, and a new-nominal `SHOIQ` tableau, and archives the ORE 2015, generated, OBO Foundry, and BioPortal benchmark witnesses (described in Hoehndorf, *Building an OWL 2 DL reasoner with coding agents: development method and system description*, [arXiv:2612.07506](https://arxiv.org/abs/2612.07506)).
+- **`Owl2Verify`** formalises the W3C OWL 2 specification layer itself (literal vs. amended Section 11.2, inverse-closed collapsing, tolerant-repair contracts), proves independent counterexamples and repairs for published calculus subtleties (IJCAI 2018 / AIJ 2021 nominal CB, `EL++` completion quotient `~`, `SHIQ`/`SROIQ` B3c), and provides a lightweight standalone countermodel and entailment certification kernel plus `W3C-DL-Ext`.
+
+## License
+
+BSD 3-Clause License — see [`LICENSE`](LICENSE).
