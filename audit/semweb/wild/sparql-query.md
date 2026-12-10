@@ -1,7 +1,7 @@
 # In the wild: sparql-query
 
 Run 2026-12-10. Inputs, scripts and raw outputs: `semweb_ext/wild/sparql-query/` (cases/, out/, ep/).
-Scratch (jars, venv, node): `/mnt/data2/leechuck/semweb-audit-scratch/sparql-query/wild/`.
+Scratch (jars, venv, node): `$DATA/semweb-audit-scratch/sparql-query/wild/`.
 
 ## Tools tested (name, version, how obtained)
 - Apache Jena ARQ 6.3.0 (apache-jena-6.3.0.tar.gz from Maven Central, `bin/arq`, Java 21).

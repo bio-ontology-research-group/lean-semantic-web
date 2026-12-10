@@ -17,7 +17,7 @@
   the findings below). Mailing lists: public-rdf-dawg-comments 2011Jul/0001 (Zimmermann review of the
   entailment draft and WG reply), public-rdf-dawg 2010JanMar/0342-0349 and 2011OctDec/0033 (WG discussion
   of C2 and canonical literals). Literature: Glimm & Krötzsch, "SPARQL beyond subgraph matching", ISWC 2010.
-- Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/sparql-entailment/src/`.
+- Saved copies: `$DATA/semweb-audit-scratch/sparql-entailment/src/`.
 
 Status note: Appendix C ("Proofs") is not marked informative; Sections 3, 4.1, 6.1, 6.3, 7.3, 8.2, 8.3,
 9, 10, 11 are informative. The regime tables (Sections 2, 4, 5.1, 6, 7.2, 8.1) are normative.

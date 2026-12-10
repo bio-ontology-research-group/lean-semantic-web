@@ -1,13 +1,13 @@
 # In the wild: owl-profiles
 
-Inputs, scripts and captured outputs: `semweb_ext/wild/owl-profiles/`. Scratch: `/mnt/data2/leechuck/semweb-audit-scratch/owl-profiles/wild/`.
+Inputs, scripts and captured outputs: `semweb_ext/wild/owl-profiles/`. Scratch: `$DATA/semweb-audit-scratch/owl-profiles/wild/`.
 
 ## Tools tested (name, version, how obtained)
 - owlrl 7.6.2 (rdflib 7.6.0): pip, venv in scratch. OWL 2 RL rule engine in Python.
 - reasonable 0.4.4: pip. Rust OWL 2 RL engine.
 - HermiT 1.4.6 (via ROBOT 1.9.11 jar from GitHub releases, and the local jar with OWL API 5.1.9).
 - ELK (the version bundled in ROBOT 1.9.11).
-- KM 1.9.1 (`/mnt/data1/leechuck/km-work/rel191-assets/km-linux-x86_64/km`).
+- KM 1.9.1 (`$DATA/km-work/rel191-assets/km-linux-x86_64/km`).
 - Konclude v0.7.0-1138 (`~/konclude-build/Release/Konclude`, OWL/XML input made by ROBOT).
 - Profile checkers: ROBOT 1.9.11 `validate-profile` (OWL API 4.x), and OWL API 5.1.9 `OWL2ELProfile`/`OWL2RLProfile` (`java/ProfileCheck.java`).
 - Rule files read (not run): VLog `examples/rules/owl/rules`, SANSA `owl_rl.rules`, CogniPy `cls.owlrl.jena`, Apache Jena `owl-fb.rules`, fluree/db and cortexdb OWL RL code (raw GitHub files).

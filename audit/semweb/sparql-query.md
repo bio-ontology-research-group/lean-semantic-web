@@ -19,7 +19,7 @@
 - Implementation check: rdflib 7.6.0 (installed in the scratch area only). Queries and data in
   `semweb_ext/cases/sparql-query/`.
 
-Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/sparql-query/src/`.
+Saved copies: `$DATA/semweb-audit-scratch/sparql-query/src/`.
 
 ## Findings
 

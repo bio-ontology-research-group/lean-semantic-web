@@ -1,6 +1,6 @@
 # Review: shacl
 
-Reviewer scratch: `/mnt/data2/leechuck/semweb-audit-scratch/shacl/review/` (fresh copies of
+Reviewer scratch: `$DATA/semweb-audit-scratch/shacl/review/` (fresh copies of
 SHACL 2017 and SHACL 1.2 Core WD 4 Dec 2026, text dumps, tracker issues #92, #142, #565, #1199,
 #1298, the W3C path tests, and a second SHACL-1 witness `sibling-variant-shapes.ttl`).
 The re-fetched https://www.w3.org/TR/shacl/ is byte-identical to the auditor's copy.

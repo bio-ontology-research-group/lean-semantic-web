@@ -15,7 +15,7 @@
   5 August 2014; 9 entries, none concerns the Mapping or the RDF-Based Semantics).
 - Searched: public-owl-comments and public-owl-dev archives (web search), OWL WG issue tracker pages surfaced by
   search (ISSUE-81, ISSUE-119, ISSUE-120), OWL API issues (web search).
-- Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/owl-rdf-based/src/`.
+- Saved copies: `$DATA/semweb-audit-scratch/owl-rdf-based/src/`.
 
 ## Findings
 

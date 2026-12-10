@@ -33,7 +33,7 @@ in full; see `rdfc10_two_canonical_forms`).
   issues (titles of 1-237; full text of #217, #232, #233).
 - Turtle and N-Triples (RDF 1.1): only checked against the RDF 1.1 errata list (see "Not covered").
 
-Saved sources: `/mnt/data2/leechuck/semweb-audit-scratch/rdf-model/src/`.
+Saved sources: `$DATA/semweb-audit-scratch/rdf-model/src/`.
 
 ## Findings
 

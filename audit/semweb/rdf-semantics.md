@@ -13,7 +13,7 @@
   (and PR #204 diff), searched for "complete", "closure", "container membership", "rdf:_1",
   "GrdfD1", "E-entails", "monotonic".
 
-Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/rdf-semantics/src/`.
+Saved copies: `$DATA/semweb-audit-scratch/rdf-semantics/src/`.
 
 Repairs and Lean coverage table: `audit/semweb/repairs/rdf-semantics.md`.
 

@@ -1,8 +1,8 @@
 # Review: rif
 
-Sources re-read: saved copies under `/mnt/data2/leechuck/semweb-audit-scratch/rif/src/` (RIF-Core,
+Sources re-read: saved copies under `$DATA/semweb-audit-scratch/rif/src/` (RIF-Core,
 RIF-PRD, RIF-BLD, RIF-DTB second editions; first- and second-edition errata). Axiom check of
-the headline theorems: `/mnt/data2/leechuck/semweb-audit-scratch/rif/review/Check.lean`
+the headline theorems: `$DATA/semweb-audit-scratch/rif/review/Check.lean`
 (only `propext`, `Quot.sound`; no sorry).
 
 ## RIF-1: PRD matches data constants syntactically, BLD by value  -> CONFIRMED-NARROWER

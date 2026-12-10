@@ -1,12 +1,12 @@
 # In the wild: vocabularies
 
-Date of runs: 2026-12-10. Scratch (jars, venv, downloads): `/mnt/data2/leechuck/semweb-audit-scratch/vocabularies/wild/`. Test inputs, drivers and captured output: `semweb_ext/wild/vocabularies/` (`run-all.sh` regenerates `results.txt`).
+Date of runs: 2026-12-10. Scratch (jars, venv, downloads): `$DATA/semweb-audit-scratch/vocabularies/wild/`. Test inputs, drivers and captured output: `semweb_ext/wild/vocabularies/` (`run-all.sh` regenerates `results.txt`).
 
 ## Tools tested (name, version, how obtained)
 
 | Tool | Version | How obtained / used |
 |---|---|---|
-| OWL API (profile checker, parser) | 5.1.9 | jars in `/home/leechuck/minimize/hermit_cp`; driver `java/Tools.java`, `S27.java`, `Punn.java` |
+| OWL API (profile checker, parser) | 5.1.9 | jars in `$HOME/minimize/hermit_cp`; driver `java/Tools.java`, `S27.java`, `Punn.java` |
 | HermiT | 1.4.6 | same directory |
 | Openllet | 2.6.5 | Maven Central `openllet-distribution-2.6.5.jar` (needed `jaxb-api-2.3.1` + `javax.activation-api-1.2.0` on Java 21) |
 | ROBOT (bundles its own OWL API 4.x, ELK, HermiT, JFact, Whelk) | 1.9.11 | GitHub release `robot.jar`; `validate-profile`, `reason --reasoner ELK/HermiT/JFact/Whelk` |

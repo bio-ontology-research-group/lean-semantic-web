@@ -1,8 +1,8 @@
 # Vocabularies: specification audit
 
 Lean module: `Owl2Verify/SemWeb/Vocabularies.lean` (namespace `Owl2Verify.SemWeb.Vocabularies`, compiles with zero errors, no sorry/axiom/native_decide; every headline theorem depends only on `propext`, `Quot.sound`, `Classical.choice` or nothing).
-Scratch (downloads, Java checkers, notes): `/mnt/data2/leechuck/semweb-audit-scratch/vocabularies/`.
-Tools used: OWL API 5.1.9 profile checker and HermiT 1.4.6 from `/home/leechuck/minimize/hermit_cp` (small Java drivers in the scratch directory). No `robot`.
+Scratch (downloads, Java checkers, notes): `$DATA/semweb-audit-scratch/vocabularies/`.
+Tools used: OWL API 5.1.9 profile checker and HermiT 1.4.6 from `$HOME/minimize/hermit_cp` (small Java drivers in the scratch directory). No `robot`.
 
 ## Documents audited
 

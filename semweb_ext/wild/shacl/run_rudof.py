@@ -1,7 +1,7 @@
 import pyrudof, sys, signal
-C='/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/cases/'
+C='$DATA/semweb-audit-scratch/shacl/wild/cases/'
 for mode in ['Native','Sparql']:
-  for l in open('/mnt/data2/leechuck/owl2verify-semweb/semweb_ext/wild/shacl/tests.txt'):
+  for l in open('$DATA/owl2verify-semweb/semweb_ext/wild/shacl/tests.txt'):
     n,s,d=l.split(); print('===',mode,n, flush=True)
     try:
         r=pyrudof.Rudof(pyrudof.RudofConfig())

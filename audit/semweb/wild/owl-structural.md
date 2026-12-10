@@ -1,14 +1,14 @@
 # In the wild: owl-structural
 
-All inputs, harness sources (Probe.java, Scan.java) and captured outputs (probe_output.txt, probe_anon_output.txt, scan_*.tsv) are in `semweb_ext/wild/owl-structural/`. Scratch (jars, downloads) in `/mnt/data2/leechuck/semweb-audit-scratch/owl-structural/wild/`.
+All inputs, harness sources (Probe.java, Scan.java) and captured outputs (probe_output.txt, probe_anon_output.txt, scan_*.tsv) are in `semweb_ext/wild/owl-structural/`. Scratch (jars, downloads) in `$DATA/semweb-audit-scratch/owl-structural/wild/`.
 
 ## Tools tested (name, version, how obtained)
 - OWL API 4.5.29 profile checker `OWL2DLProfile` (inside ROBOT 1.9.11 shaded jar from GitHub releases; also ROBOT `validate-profile --profile DL`), HermiT as bundled there.
-- OWL API 5.1.9 + HermiT 1.4.6 (jars already in `/home/leechuck/minimize/hermit_cp`).
+- OWL API 5.1.9 + HermiT 1.4.6 (jars already in `$HOME/minimize/hermit_cp`).
 - JFact 5.0.3 (Maven Central) on OWL API 5.1.9.
 - Openllet 2.6.5 (Maven Central `openllet-distribution`) on OWL API 5.1.9.
 - Konclude 0.7.0-1138 (local build `~/konclude-build/Release/Konclude`), input OWL/XML made with ROBOT.
-- KM (Kobayashi-MaRust) `km profile`, local build `/mnt/data1/leechuck/km-work/rel192/km-linux-x86_64/km` (dated 3 Dec 2026).
+- KM (Kobayashi-MaRust) `km profile`, local build `$DATA/km-work/rel192/km-linux-x86_64/km` (dated 3 Dec 2026).
 - Java 21. Harness: functional syntax -> profile check -> save RDF/XML -> reload -> profile check -> reasoner consistency.
 
 ## OWLSTRUCT-1: n-ary EquivalentObjectProperties escapes the simple-role definition -> IMPLEMENTATIONS SILENTLY REPAIR (profile checkers) / NO REAL DATA; reasoners that skip the check give wrong answers on any non-simple input, not because of this defect

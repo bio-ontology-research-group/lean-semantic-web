@@ -7,7 +7,7 @@ available as a working binary today (see the last section). RIF-1 was therefore 
 asking for `"1"^^xsd:integer`. That shows what implementers do with value-versus-spelling; it does
 not show that a RIF engine exchanges documents wrongly. Test inputs, scripts and captured output:
 `semweb_ext/wild/rif/` (see `RUN.md.txt` there). Tools live under
-`/mnt/data2/leechuck/semweb-audit-scratch/rif/wild/`.
+`$DATA/semweb-audit-scratch/rif/wild/`.
 
 ## Tools tested (name, version, how obtained)
 
@@ -72,7 +72,7 @@ or rule body (the PRD reading of RIF-1 is "match by spelling", the BLD reading i
     parse. `ReteToken.concatenateTerms` hashes `str(term)` and `__eq__` is `hash(self)==hash(other)`;
     `str()` of a Literal drops the datatype, so tokens differing only in datatype share a hash (read, not run).
   So the RIF-era engines I could read lean to value comparison, i.e. they follow BLD and repair PRD 2.2.1.
-- W3C test suite: all 88 approved test pages were downloaded (`/mnt/data2/leechuck/semweb-audit-scratch/rif/wild/web/tests/`)
+- W3C test suite: all 88 approved test pages were downloaded (`$DATA/semweb-audit-scratch/rif/wild/web/tests/`)
   and scanned. 44 numeric typed literals occur in 11 pages; none has a non-canonical spelling (no leading
   zeros, plus signs, trailing-zero decimals, exponents). Equality in condition, `Builtin literal-not-identical`
   and the RDF-combination constant-equivalence tests concern other issues. So the suite cannot detect RIF-1 and

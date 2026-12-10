@@ -3,7 +3,7 @@
 Referee re-fetched https://www.w3.org/TR/rdf11-semantics/ (byte-identical to the auditor's copy) and
 https://www.w3.org/TR/rdf12-semantics/ (CRD 24 September 2026), plus issues #76, #109, #190, #194,
 #196, #199, #202, #70 and PRs #203, #204 of w3c/rdf-semantics (saved under
-`/mnt/data2/leechuck/semweb-audit-scratch/rdf-semantics/review/`). `#print axioms` on all seven
+`$DATA/semweb-audit-scratch/rdf-semantics/review/`). `#print axioms` on all seven
 headline theorems: only `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Status of the Appendix A completeness theorem (applies to RS-1 to RS-4)

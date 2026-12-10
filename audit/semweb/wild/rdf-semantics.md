@@ -4,7 +4,7 @@ Test inputs, runner programs and captured outputs: `semweb_ext/wild/rdf-semantic
 `data/probes.tsv`, `run_owlrl.py`, `java/JenaProbe.java`, `java/R4jProbe.java`, `owlrl.out`, `jena.out`, `rdf4j.out`).
 Method: load each witness graph S, let the reasoner materialise, then ask a SPARQL ASK for the entailed triple E
 (for "empty graph" witnesses: ASK for an IRI or blank node that occurs nowhere in S).
-Scratch: `/mnt/data2/leechuck/semweb-audit-scratch/rdf-semantics/wild/`.
+Scratch: `$DATA/semweb-audit-scratch/rdf-semantics/wild/`.
 
 ## Tools tested (name, version, how obtained)
 - rdflib 7.6.0 + owlrl 7.6.2 (pip into a venv; `RDFS_Semantics`, four settings of axiomatic_triples / datatype_axioms / rdfs_closure)

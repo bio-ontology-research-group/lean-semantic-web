@@ -29,7 +29,7 @@ Repairs and Lean coverage: see `audit/semweb/repairs/shacl.md`.
 - Implementation used for evidence: pySHACL 0.40.2 (rdflib 7) in a scratch virtualenv.
   Test files: `semweb_ext/cases/shacl/`.
 
-All sources saved under `/mnt/data2/leechuck/semweb-audit-scratch/shacl/` (`src/`, `issues/`,
+All sources saved under `$DATA/semweb-audit-scratch/shacl/` (`src/`, `issues/`,
 `ml/`, `lit/`).
 
 ## Findings

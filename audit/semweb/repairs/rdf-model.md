@@ -23,7 +23,7 @@ Gaps closed in this round:
   `rdfc10_issuers_differ`. The second witness from the issue is covered too
   (`rdfc10_two_forms_iri_graph`).
 - Check of the transcription (evaluation with `#eval`, not a proof; scripts and logs in
-  `/mnt/data2/leechuck/semweb-audit-scratch/rdf-model/lean/`): with the SHA-256 included in the
+  `$DATA/semweb-audit-scratch/rdf-model/lean/`): with the SHA-256 included in the
   module, the transcription reproduces the expected output of all 37 applicable tests of the W3C
   RDFC-1.0 test suite. Applicable means no literals, at most 8 blank nodes, SHA-256, and no
   duplicate quads; test075 (SHA-384) and test077 (duplicate quads) were excluded. It also

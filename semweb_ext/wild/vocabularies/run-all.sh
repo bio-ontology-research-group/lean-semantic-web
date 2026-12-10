@@ -1,8 +1,8 @@
 #!/bin/bash
 # Re-runs the vocabularies "in the wild" tests. Needs the scratch tree S (jars, venv, data, SWI-Prolog); not self-contained.
-S=/mnt/data2/leechuck/semweb-audit-scratch/vocabularies/wild
+S=$DATA/semweb-audit-scratch/vocabularies/wild
 cd $S; export TMPDIR=$S/tmp
-CP="/home/leechuck/minimize/hermit_cp/*:$S/jars/openllet-dist-2.6.5.jar:$S/jars/jaxb-api-2.3.1.jar:$S/jars/javax.activation-api-1.2.0.jar"
+CP="$HOME/minimize/hermit_cp/*:$S/jars/openllet-dist-2.6.5.jar:$S/jars/jaxb-api-2.3.1.jar:$S/jars/javax.activation-api-1.2.0.jar"
 J="java -Xmx2g -Xss4m"
 echo "### VOC-2: OWL API profile + reasoners on PROV-O (prov-o.owl, prov-o.ttl, prov.ttl)"
 for n in prov-o.owl prov-o.ttl prov.ttl; do echo "-- $n"; $J -cp "java/cls:$CP" Tools data/$n 2>&1 | grep -vE "SLF4J"; done

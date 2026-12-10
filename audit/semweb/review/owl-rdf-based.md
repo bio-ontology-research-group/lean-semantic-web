@@ -1,6 +1,6 @@
 # Review: owl-rdf-based
 
-Referee scratch: `/mnt/data2/leechuck/semweb-audit-scratch/owl-rdf-based/review/` (fresh copy of the TR,
+Referee scratch: `$DATA/semweb-audit-scratch/owl-rdf-based/review/` (fresh copy of the TR,
 byte-identical to the auditor's copy; current WG wiki page `Mapping_to_RDF_Graphs`, same text for
 Sections 3.2.2 and 3.2.5).
 

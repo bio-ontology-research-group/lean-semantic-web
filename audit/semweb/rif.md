@@ -10,7 +10,7 @@
 - SWRL, W3C Member Submission 21 May 2004, https://www.w3.org/submissions/SWRL/ — Sections 1, 2.1, 3.
 - Errata: First-edition errata (https://www.w3.org/2005/rules/wiki/Errata_First_Edition, errata 1–18, incl. Jesse Weaver's PRD equality reports 16.x/17), Second-edition errata page (http://www.w3.org/2001/sw/wiki/RIF_Errata, one erratum on OWL 2 RL prp-spo2); public-rif-comments 2012-09 (Weaver); RIF WG test case "Chaining strategy numeric-add 1"; public-rif-wg 2008–2009 threads on safety.
 
-Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/rif/src/`.
+Saved copies: `$DATA/semweb-audit-scratch/rif/src/`.
 
 ## Findings
 

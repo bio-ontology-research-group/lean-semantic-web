@@ -1,6 +1,6 @@
 # In the wild: rdf-model
 
-All runs on 2026-12-10, scratch in `/mnt/data2/leechuck/semweb-audit-scratch/rdf-model/wild/`; inputs, scripts and
+All runs on 2026-12-10, scratch in `$DATA/semweb-audit-scratch/rdf-model/wild/`; inputs, scripts and
 captured outputs (small) in `semweb_ext/wild/rdf-model/{canon,dm,lang}/`.
 
 ## Tools tested (name, version, how obtained)

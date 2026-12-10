@@ -3,7 +3,7 @@
 Referee: independent review, 10 Dec 2026. Spec copies used: the auditor's saved
 SPARQL 1.1 REC (`src/sparql11-query.txt`), SPARQL 1.2 WD (`src/sparql12-query.txt`), 1.1 errata,
 rdf-tests syntax manifest. GitHub issues re-fetched by me into
-`/mnt/data2/leechuck/semweb-audit-scratch/sparql-query/review/issue*.txt`
+`$DATA/semweb-audit-scratch/sparql-query/review/issue*.txt`
 (#215, #295, #305, #395, #441, #442). GitHub search was rate-limited part way through; the
 w3c-cg/sparql-dev tracker could not be searched.
 

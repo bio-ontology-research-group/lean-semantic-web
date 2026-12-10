@@ -1,12 +1,12 @@
 # Review: owl-profiles
 
 Reviewer sources: the auditor's saved copies under
-`/mnt/data2/leechuck/semweb-audit-scratch/owl-profiles/src/` (Profiles, Direct Semantics, Syntax,
+`$DATA/semweb-audit-scratch/owl-profiles/src/` (Profiles, Direct Semantics, Syntax,
 Mapping, Conformance, errata), plus files fetched for this review under
-`/mnt/data2/leechuck/semweb-audit-scratch/owl-profiles/review/dl/` (two public-owl-wg mails of
+`$DATA/semweb-audit-scratch/owl-profiles/review/dl/` (two public-owl-wg mails of
 April 2009, OWL API `ProfileVisitorBase.java` and `OWLObjectPropertyManager.java`, branch version5).
 Lean statements and `#print axioms` checked with
-`/mnt/data2/leechuck/semweb-audit-scratch/owl-profiles/review/check.lean` (compiles; headline
+`$DATA/semweb-audit-scratch/owl-profiles/review/check.lean` (compiles; headline
 theorems use at most propext, Classical.choice, Quot.sound).
 
 ## PROF-1: no RL/RDF rule for `owl:onDataRange`, so Theorem PR1 fails for qualified data max-cardinality  -> CONFIRMED

@@ -1,7 +1,7 @@
 # Review: owl-structural
 
 Official documents re-fetched on 2026-12-10 into
-`/mnt/data2/leechuck/semweb-audit-scratch/owl-structural/review/` (owl2-syntax, owl2-direct-semantics,
+`$DATA/semweb-audit-scratch/owl-structural/review/` (owl2-syntax, owl2-direct-semantics,
 owl2-conformance, owl2-mapping-to-rdf, the 2009 first-edition Syntax, both errata pages, Motik's
 2010 public-owl-comments message). All quotes below are from those copies. Headline theorems
 re-checked with `#print axioms` (scratch `review/Check.lean`): no sorry, at most `propext`, `Quot.sound`.

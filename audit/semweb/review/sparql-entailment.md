@@ -1,6 +1,6 @@
 # Review: sparql-entailment
 
-Referee copies fetched 10 Dec 2026 under `/mnt/data2/leechuck/semweb-audit-scratch/sparql-entailment/review/`:
+Referee copies fetched 10 Dec 2026 under `$DATA/semweb-audit-scratch/sparql-entailment/review/`:
 the Entailment Regimes REC (ent.html), the SPARQL 1.2 Entailment WD (ent12.html), the current editor's
 draft (ent-ed.html, https://w3c.github.io/sparql-entailment/spec/), Update REC (upd.html), Query REC
 (query.html), errata (errata.html). All headline theorems check with only standard axioms

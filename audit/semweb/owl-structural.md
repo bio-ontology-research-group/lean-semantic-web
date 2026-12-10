@@ -7,7 +7,7 @@
 - OWL 2 Conformance (Second Edition), https://www.w3.org/TR/owl2-conformance/ . Section 2 (document and tool conformance).
 - XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Rec 5 Apr 2012, https://www.w3.org/TR/xmlschema11-2/ . Sections 2.2.1-2.2.3, 3.3.4-3.3.5 (float, double), 3.3.7 (dateTime), D.2.1 (seven-property model).
 - Errata: https://www.w3.org/2007/OWL/wiki/Errata (moved to https://www.w3.org/2001/sw/wiki/OWL_Errata, 9 entries); public-owl-comments archive (Patel-Schneider, 11 Apr 2014, n-ary set-valued constructs); public-owl-wg June 2009 thread "question on forest-like anonymous individuals restriction"; OWL API 5 source (`OWLObjectPropertyManager`, profile violation classes).
-- Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/owl-structural/src/`.
+- Saved copies: `$DATA/semweb-audit-scratch/owl-structural/src/`.
 
 Repairs and Lean coverage table: `audit/semweb/repairs/owl-structural.md` (repair theorems: `repair_equiv_member_not_simple`, `repair_roundtrip_agrees`, `repair_keeps_positive`, `AxA_no_chains`, `repair_DS1_witness_excluded`, `repair_DS1_fragment`, `repair_FS_readings_coincide`, `repair_cond3_weaker`, `repair_cond3_trees`, `repair_anon_examples`).
 

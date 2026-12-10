@@ -9,7 +9,7 @@
   (Sections 2.2, 2.3.5 keys, 4), OWL 2 Mapping to RDF Graphs (Table 1, cardinality and key rows),
   OWL 2 Structural Specification (Sections 9.2.2, 11.1, 11.2), OWL 2 RDF-Based Semantics
   (Table 5.14 keys, Section 7 introduction). All second edition, 11 Dec 2012, saved under
-  `/mnt/data2/leechuck/semweb-audit-scratch/owl-profiles/src/`.
+  `$DATA/semweb-audit-scratch/owl-profiles/src/`.
 - Errata: https://www.w3.org/2001/sw/wiki/OWL_Errata (the old wiki URL
   https://www.w3.org/2007/OWL/wiki/Errata only says "Page Moved"). Nine entries, none on Profiles.
 - Literature: Baader, Brandt, Lutz, "Pushing the EL Envelope Further", OWLED 2008 DC

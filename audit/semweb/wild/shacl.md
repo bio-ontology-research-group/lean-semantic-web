@@ -1,7 +1,7 @@
 # In the wild: shacl
 
 Scripts, inputs and captured outputs: `semweb_ext/wild/shacl/` (run scripts `run_*.sh`, `run_rudof.py`, `js/`-scripts, `out/*.txt`).
-Scratch installs: `/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/`.
+Scratch installs: `$DATA/semweb-audit-scratch/shacl/wild/`.
 All SHACL-1/2/3 witnesses are the auditor's files in `semweb_ext/cases/shacl/`. I added `datatype-multi-*.ttl` (11 literal/datatype pairs) and `zero-length-control-shapes.ttl` / `zero-length-present-shapes.ttl` (controls) in `semweb_ext/wild/shacl/`; `tests.txt` lists the runs.
 
 ## Tools tested (name, version, how obtained)

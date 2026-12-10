@@ -1,11 +1,11 @@
 # In the wild: owl-rdf-based
-Scratch: /mnt/data2/leechuck/semweb-audit-scratch/owl-rdf-based/wild/ . Inputs, scripts and outputs: semweb_ext/wild/owl-rdf-based/ .
+Scratch: $DATA/semweb-audit-scratch/owl-rdf-based/wild/ . Inputs, scripts and outputs: semweb_ext/wild/owl-rdf-based/ .
 Test inputs: o1 = OWLRDF-1 witness, o2 / o3 = OWLRDF-2 witnesses (functional syntax, files `cases/o?.ofn`), o4 = OBO-style definition with two
 different xrefs on the same definition text plus a doubly annotated one. The auditor's Turtle graphs c1-c3 were also run.
 
 ## Tools tested (name, version, how obtained)
 - OWL API 4.5.29 (the copy inside ROBOT 1.9.11; `robot.jar` from the ROBOT GitHub release; `robot --version` = 1.9.11; pom.properties inside says owlapi-api 4.5.29). Driver `RT.java` compiled against it.
-- OWL API 5.1.9 (jars in /home/leechuck/minimize/hermit_cp).
+- OWL API 5.1.9 (jars in $HOME/minimize/hermit_cp).
 - ROBOT 1.9.11 (`java -jar robot.jar convert`).
 - py-horned-owl 3.0.0 (pip, venv in scratch; wraps horned-owl, RDF reader and writer).
 - owlready2 0.51, rdflib 7.6.0, funowl 0.2.3, pronto 2.7.4 (pip). funowl only has a forward mapping (FSS -> rdflib graph), no RDF reader; pronto was not used (OBO-model library, no axiom level).
