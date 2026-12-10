@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?r1 ?r2 WHERE { BIND((?u IN ()) AS ?r1) BIND((?u NOT IN ()) AS ?r2) }

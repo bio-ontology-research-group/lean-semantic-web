@@ -1,0 +1,2 @@
+<http://ex.example/n>@<http://ex.example/S>
+   # Node <http://ex.example/n>: number of values (1) for path <http://a.example/p?x=1> fits card {1,1}

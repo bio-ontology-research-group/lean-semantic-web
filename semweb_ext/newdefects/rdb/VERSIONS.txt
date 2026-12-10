@@ -1,0 +1,5 @@
+morph-kgc 2.10.0 (pip, Python 3.12.12; SQLAlchemy 2.1.10, SQLite via python sqlite3), run with number_of_processes=1
+Ontop CLI 5.5.0 (ontop-cli-5.5.0.zip) with H2 2.2.224
+RMLMapper 8.1.0 (rmlmapper-8.1.0-r380-all.jar) with H2 2.2.224, R2RML mapping read directly
+r2rml-kit 0.1-SNAPSHOT (github d2rq/r2rml-kit master, built with Maven 3.9.9, HSQLDB 2.2.9 in memory via -l script.sql); no named-graph support (documented in its README)
+Java OpenJDK 21.0.11

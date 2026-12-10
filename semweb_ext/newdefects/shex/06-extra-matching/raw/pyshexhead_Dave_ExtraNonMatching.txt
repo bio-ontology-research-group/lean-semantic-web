@@ -1,0 +1,13 @@
+Errors:
+  Focus: http://ex.example/#Dave
+  Start: http://ex.example/#ExtraNonMatching
+  Reason:   Testing ex:Dave against shape http://ex.example/#ExtraNonMatching
+    Triples:
+      ex:Dave foaf:familyName "Jones" .
+      ex:Dave foaf:familyName "Smith" .
+   2 triples exceeds max {1,1}
+  Testing ex:Dave against shape http://ex.example/#ExtraNonMatching
+    Triples:
+      ex:Dave foaf:familyName "Jones" .
+      ex:Dave foaf:familyName "Smith" .
+   2 triples exceeds max {1,1}

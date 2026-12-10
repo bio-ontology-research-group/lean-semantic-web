@@ -1,0 +1,17 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-list-sharedtail.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  EquivalentClasses(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C> <http://example.org/D>))
+  EquivalentClasses(<http://example.org/E> ObjectUnionOf(<http://example.org/X>))
+  EquivalentClasses(<http://example.org/F> ObjectUnionOf(<http://example.org/B> <http://example.org/C>))
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-list-sharedtail.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  EquivalentClasses(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C> <http://example.org/D>))
+  EquivalentClasses(<http://example.org/E> ObjectUnionOf(<http://example.org/X>))
+  EquivalentClasses(<http://example.org/F> ObjectUnionOf(<http://example.org/B> <http://example.org/C>))
+py-horned-owl 3.0.0 file nordf-list-sharedtail.ttl
+   EquivalentClasses EquivalentClasses(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C> <http://example.org/D>))
+   EquivalentClasses EquivalentClasses(<http://example.org/F> ObjectUnionOf(<http://example.org/B> <http://example.org/C>))
+owlready2 0.51 file nordf-list-sharedtail.ttl
+   example.org.A EquivalentTo example.org.B | example.org.C | example.org.D
+   example.org.E EquivalentTo example.org.X | example.org.C | example.org.D
+   example.org.F EquivalentTo example.org.B | example.org.C

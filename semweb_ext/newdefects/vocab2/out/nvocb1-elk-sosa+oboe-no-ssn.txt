@@ -1,0 +1,2 @@
+merged axioms=677 logical=210
+elk: consistent=true

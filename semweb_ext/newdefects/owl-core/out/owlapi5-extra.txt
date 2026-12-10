@@ -1,0 +1,13 @@
+#### t6g-rational-space-eq.ofn
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION NumberFormatException: For input string: "1 "
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t6h-rational-space-neq.ofn
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION NumberFormatException: For input string: "1 "
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t5e-malformed-integer-control.ofn
+OWL2DLProfile inProfile=false
+   violation LexicalNotInLexicalSpace: Literal lexical value not in lexical space: "abc"^^xsd:integer [DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "abc"^^xsd:integer) in OntologyID(OntologyIRI(<http://example.org/nd/t5e-malformed-integer-control>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION NumberFormatException: For input string: "abc"
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false

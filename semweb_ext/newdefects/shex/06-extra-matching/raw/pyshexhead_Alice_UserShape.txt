@@ -1,0 +1,16 @@
+Errors:
+  Focus: http://ex.example/#Alice
+  Start: http://ex.example/#UserShape
+  Reason:   Testing ex:Alice against shape http://ex.example/#UserShape
+    Predicate mismatch: http://xmlns.com/foaf/0.1/familyName ≠ http://xmlns.com/foaf/0.1/name
+Predicate mismatch: http://xmlns.com/foaf/0.1/familyName ≠ http://xmlns.com/foaf/0.1/givenName
+      Testing ex:Alice against shape http://ex.example/#UserShape
+        Triples:
+      ex:Alice foaf:familyName "Walker" .
+      ex:Alice foaf:name "Alice Malsenior Walker" .
+   2 triples exceeds max {1,1}
+      Testing ex:Alice against shape http://ex.example/#UserShape
+        Triples:
+      ex:Alice foaf:familyName "Walker" .
+      ex:Alice foaf:name "Alice Malsenior Walker" .
+   2 triples exceeds max {1,1}

@@ -1,0 +1,7 @@
+merged axioms=767 logical=165
+jfact: consistent=true
+ TYPES http://example.org/opRange : [http://www.w3.org/ns/ssn/Property, http://www.w3.org/ns/ssn/systems/OperatingRange]
+ TYPES http://example.org/thermo : [http://www.w3.org/ns/sosa/FeatureOfInterest, http://www.w3.org/ns/sosa/Sensor, http://www.w3.org/ns/ssn/System]
+ TYPES http://www.w3.org/ns/sosa/ : [http://purl.org/vocommons/voaf#Vocabulary]
+ TYPES http://www.w3.org/ns/ssn/ : [http://purl.org/vocommons/voaf#Vocabulary]
+ TYPES http://www.w3.org/ns/ssn/systems/ : [http://purl.org/vocommons/voaf#Vocabulary]

@@ -1,0 +1,3 @@
+merged axioms=1654 logical=113
+hermit: consistent=true
+ SAT http://example.org/RecordWithoutTopic true

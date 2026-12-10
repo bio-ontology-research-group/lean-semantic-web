@@ -1,0 +1,7 @@
+ex:n1 ex:Stem fail pass
+ex:n1 ex:Range fail pass
+ex:n2 ex:Range fail fail
+ex:n3 ex:LitRange fail pass
+ex:n4 ex:LitRange fail fail
+ex:n5 ex:LangRange pass(exclusion-never-applies) fail
+ex:n6 ex:LangRange pass pass

@@ -1,0 +1,10 @@
+@base <http://example.com/map/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+# O9 (H2 only): INTERVAL (undefined in 10.2) and ARRAY (collection type: cast to string undefined)
+<#TMIV> rr:logicalTable [ rr:tableName "EXTRA" ];
+  rr:subjectMap [ rr:template "http://example.com/extra/{ID}" ];
+  rr:predicateObjectMap [ rr:predicate ex:iv; rr:objectMap [ rr:column "IV" ] ] .
+<#TMAR> rr:logicalTable [ rr:tableName "EXTRA" ];
+  rr:subjectMap [ rr:template "http://example.com/extra/{ID}" ];
+  rr:predicateObjectMap [ rr:predicate ex:arr; rr:objectMap [ rr:column "ARR" ] ] .

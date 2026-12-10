@@ -1,0 +1,2 @@
+ex:n@ex:LangStem
+   # ex:n passed  [ @en] {1,1} for path ex:p

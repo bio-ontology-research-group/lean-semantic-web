@@ -1,0 +1,10 @@
+[
+ {
+  "http://x/t": [
+   {
+    "@language": "de",
+    "@value": "plain"
+   }
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+ex:Dave@!ex:ExtraNonMatching
+   # ex:Dave@ex:ExtraNonMatching: # of values for foaf:familyName=2 doesn't match {1,1}
+   #  #of values that failed: 0
+   #  

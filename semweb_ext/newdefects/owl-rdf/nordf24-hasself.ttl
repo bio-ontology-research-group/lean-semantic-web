@@ -1,0 +1,14 @@
+# ObjectHasSelf by lexical form (Mapping Table 13): only "true"^^xsd:boolean is written in the pattern;
+# cardinalities use NN_INT(n) "any literal whose value n is a nonnegative integer".
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/o> a owl:Ontology .
+ex:p a owl:ObjectProperty .
+ex:A1 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:hasSelf "true"^^xsd:boolean ] .
+ex:A2 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:hasSelf "1"^^xsd:boolean ] .
+ex:A3 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:hasSelf "true" ] .
+ex:B1 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "01"^^xsd:nonNegativeInteger ] .
+ex:B2 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1"^^xsd:integer ] .
+ex:B3 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1" ] .

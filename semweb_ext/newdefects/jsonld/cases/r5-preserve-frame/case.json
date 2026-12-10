@@ -1,0 +1,1 @@
+{"op": "frame", "input": "in.jsonld", "frame": "frame.jsonld", "base": "http://example.org/doc"}

@@ -1,0 +1,25 @@
+[
+ {
+  "@id": "http://ex/s",
+  "http://ex/p": [
+   {
+    "@value": "01"
+   },
+   {
+    "@value": "abc",
+    "@type": "http://www.w3.org/2001/XMLSchema#integer"
+   },
+   {
+    "@value": "yes",
+    "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+   },
+   {
+    "@value": true
+   },
+   {
+    "@value": "x",
+    "@type": "http://ex/myType"
+   }
+  ]
+ }
+]

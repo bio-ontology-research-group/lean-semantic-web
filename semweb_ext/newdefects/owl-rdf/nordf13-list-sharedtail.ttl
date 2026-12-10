@@ -1,0 +1,11 @@
+# List condition (Mapping Section 3): ordinary lists of length >= 2 (ex:A) must parse; two lists sharing the
+# tail ( ex:C ex:D ) are "lists that share tails", which the condition exists to reject.
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+<http://example.org/o> a owl:Ontology .
+ex:A a owl:Class . ex:B a owl:Class . ex:C a owl:Class . ex:D a owl:Class . ex:E a owl:Class . ex:X a owl:Class . ex:F a owl:Class .
+ex:F owl:equivalentClass [ a owl:Class ; owl:unionOf ( ex:B ex:C ) ] .
+ex:A owl:equivalentClass [ a owl:Class ; owl:unionOf [ rdf:first ex:B ; rdf:rest _:t ] ] .
+ex:E owl:equivalentClass [ a owl:Class ; owl:unionOf [ rdf:first ex:X ; rdf:rest _:t ] ] .
+_:t rdf:first ex:C ; rdf:rest [ rdf:first ex:D ; rdf:rest rdf:nil ] .

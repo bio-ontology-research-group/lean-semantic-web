@@ -1,0 +1,34 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#short",
+  "shape": "http://ex.example/#Max",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "maxlength": 5
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#short",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "Bob"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "Bob"
+          },
+          "shape": "http://ex.example/#Max",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "maxlength": 5
+          }
+        }
+      }
+    ]
+  }
+}

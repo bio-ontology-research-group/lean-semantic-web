@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# O6: SELECT-based constraint without ?value, on a property shape (several value nodes) and a node shape
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+ex:PS a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:property [ sh:path ex:p ;
+    sh:sparql [ sh:prefixes ex: ; sh:message "PS-noValue" ;
+       sh:select "SELECT $this WHERE { $this $PATH ?v . FILTER(?v > 0) }" ] ] .
+ex:NS a sh:NodeShape ; sh:targetNode ex:b ;
+    sh:sparql [ sh:prefixes ex: ; sh:message "NS-noValue" ;
+       sh:select "SELECT $this WHERE { $this ex:p ?v }" ] .

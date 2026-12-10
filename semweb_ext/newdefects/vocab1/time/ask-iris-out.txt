@@ -1,0 +1,14 @@
+rdflib 7.6.0
+time:unitSecond     typed in served time.ttl: True
+time:unitMinute     typed in served time.ttl: True
+time:unitHour       typed in served time.ttl: True
+time:unitDay        typed in served time.ttl: True
+time:unitWeek       typed in served time.ttl: True
+time:unitMonth      typed in served time.ttl: True
+time:unitYear       typed in served time.ttl: True
+time:unitDecade     typed in served time.ttl: False
+time:unitCentury    typed in served time.ttl: False
+time:unitMillenium  typed in served time.ttl: False
+time:unitMillennium typed in served time.ttl: False
+doc 'greg:' (section 2)  http://www.w3.org/ns/time/gregorian#January typed in gregorian.ttl: False
+file prefix http://www.w3.org/ns/time/gregorian/January typed in gregorian.ttl: True

@@ -1,0 +1,2 @@
+PREFIX ex: <http://example.org/nd#>
+SELECT ?x WHERE { ?x a ex:C }

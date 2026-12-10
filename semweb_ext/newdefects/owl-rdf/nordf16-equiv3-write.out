@@ -1,0 +1,24 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-equiv3.ofn
+@base <http://example.org/o> .
+<http://example.org/o> rdf:type owl:Ontology .
+<http://example.org/p> rdf:type owl:ObjectProperty .
+<http://example.org/A> rdf:type owl:Class ;
+                       owl:equivalentClass <http://example.org/C> .
+<http://example.org/C> owl:equivalentClass [ rdf:type owl:Restriction ;
+                                             owl:onProperty <http://example.org/p> ;
+                                             owl:someValuesFrom <http://example.org/B>
+                                           ] .
+<http://example.org/B> rdf:type owl:Class .
+<http://example.org/C> rdf:type owl:Class .
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-equiv3.ofn
+@base <http://example.org/o#> .
+<http://example.org/o> rdf:type owl:Ontology .
+<http://example.org/p> rdf:type owl:ObjectProperty .
+<http://example.org/A> rdf:type owl:Class ;
+                       owl:equivalentClass <http://example.org/C> .
+<http://example.org/C> owl:equivalentClass [ rdf:type owl:Restriction ;
+                                             owl:onProperty <http://example.org/p> ;
+                                             owl:someValuesFrom <http://example.org/B>
+                                           ] .
+<http://example.org/B> rdf:type owl:Class .
+<http://example.org/C> rdf:type owl:Class .

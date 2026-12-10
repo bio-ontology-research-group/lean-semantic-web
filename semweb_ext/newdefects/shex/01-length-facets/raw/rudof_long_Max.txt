@@ -1,0 +1,8 @@
+╭─────────┬────────┬────────┬──────────────────────────────────────────────────╮
+│ Node    │ Shape  │ Status │ Summary                                          │
+├─────────┼────────┼────────┼──────────────────────────────────────────────────┤
+│ ex:long │ ex:Max │ FAIL   │ property ex:p value <http://a.example/bob>: Max… │
+╰─────────┴────────┴────────┴──────────────────────────────────────────────────╯
+
+ex:long@ex:Max FAIL
+  ex:long does not conform to ex:Max: property ex:p value <http://a.example/bob>: MaxLength error: MaxLength of http://a.example/bob = 20 doesn't match 5 (at @ex:Max~ex:p)

@@ -1,0 +1,876 @@
+merged axioms=3383 logical=486
+OWL 2 DL: inProfile=false violations=863
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isPartOf> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isPartOf> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isPartOf> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isPartOf> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/identifier> [DataPropertyRange(<http://purl.org/dc/terms/identifier> rdfs:Literal) in OntologyID(OntologyIR
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/identifier> [DataPropertyRange(<http://purl.org/dc/terms/identifier> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>)
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-2> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-2> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-2> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-2> "2000-07-11"^^xsd:date) in OntologyID(On
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#specializationOf> [ObjectPropertyAssertion(<http://www.w3.org/ns/prov#specializationOf> <http://www.w3.org/ns/prov-o#> <h
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isFormatOf> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isFormatOf> "2000-07-11"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isFormatOf
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isFormatOf> "2000-07-11"^^xsd:date) in OntologyID(
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [SubObjectPropertyOf(ObjectPropertyChain(<http://www.w3.org/ns/prov#qualifiedRevision> <http://www.w3.org/
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/license> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.org/dc/
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/rights> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.org/dc/t
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Alejandra Gonzalez-Beltran"^
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/valid> in annotation [Annotation(rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#>) in SubAnnotat
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/valid> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/valid> <http://purl.org/dc/elements/1.1/date>) in OntologyID(Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#>) in SubA
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ProvenanceStatem
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ProvenanceStatement> "2008-01-1
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Provenance
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ProvenanceStatement> "2008-01-14"^^xsd:date) in On
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcmitype/Service> [SubClassOf(<http://www.w3.org/ns/dcat#DataService> <http://purl.org/dc/dcmitype/Service>) in OntologyID(Ontol
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Typically a year
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/dcat#nextVersion> [InverseObjectProperties(<http://www.w3.org/ns/dcat#nextVersion> <http://www.w3.org/ns/dc
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isReferencedBy> in annotation [Annotation(rdfs:label "Distribution"@en) in SubAnnotationPropert
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(rdfs:label "Distribution"@en) in SubAnnotationProper
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RightsStatement>
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RightsStatement> "2008-01-14"^^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RightsStat
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RightsStatement> "2008-01-14"^^xsd:date) in Ontolo
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "In an educationa
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Science and Technology Facil
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Point> "2000-07-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Point> "2000-07-11"^^xsd:date) 
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Point> "20
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Point> "2000-07-11"^^xsd:date) in OntologyID(Ontol
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/source> in annotation [Annotation(rdfs:label "in series"@en) in SubAnnotationPropertyOf(<http:/
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/source> in annotation [Annotation(rdfs:label "in series"@en) in SubAnnotationPropertyOf(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/creator> in annotation [Annotation(rdfs:comment "A site or end-point that gives access to the d
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/contributor> in annotation [Annotation(rdfs:comment "A site or end-point that gives access to t
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/medium> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Informació
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/format> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Informació
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/format> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/medium> <http://purl.org/dc/terms/format>) in OntologyID(Ontolo
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/TGN>
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [Declaration(ObjectProperty(<http://www.w3.org/ns/prov#wasRevisionOf>)) in OntologyID(OntologyIRI(<urn:mer
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/language> in annotation [Annotation(rdfs:comment "An unambiguous reference to the resource with
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/language> in annotation [Annotation(rdfs:comment "An unambiguous reference to the resour
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/temporal> in annotation [Annotation(rdfs:label "bytestørrelse"@da) in SubAnnotationPropertyOf(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/coverage> in annotation [Annotation(rdfs:label "bytestørrelse"@da) in SubAnnotationProp
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/replaces> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/replaces> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/replaces> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/replaces> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/alternative> "20
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/alternative> "2000-07-11"^^xsd:
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/alternativ
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/alternative> "2000-07-11"^^xsd:date) in OntologyID
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isFormatOf> in annotation [Annotation(rdfs:label "katalog"@da) in SubAnnotationPropertyOf(<http
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(rdfs:label "katalog"@da) in SubAnnotationPropertyOf(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-03-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-03-09"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2021-03-09"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-03-09"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/subject> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#altLabel> "starttidspun
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/subject> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/subject> <http://purl.org/dc/elements/1.1/subject>) in Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/subject> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#altLabel> "start
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalMedium> 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalMedium> "2008-01-14"^^x
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalMe
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalMedium> "2008-01-14"^^xsd:date) in Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PeriodOfTime> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PeriodOfTime> "2008-01-14"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PeriodOfTi
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PeriodOfTime> "2008-01-14"^^xsd:date) in OntologyI
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483658) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Examples include
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/educationLevel> 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/educationLevel> "2002-07-13"^^x
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2002-07-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/educationL
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/educationLevel> "2002-07-13"^^xsd:date) in Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://www.w3.org/ns/org#memberOf> in annotation [Annotation(<http://www.w3.org/ns/org#memberOf> _:genid2147483735) in A
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/created> "2000-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/created> "2000-07-11"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/created> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/created> "2000-07-11"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://schema.org/rangeIncludes> in annotation [Annotation(<http://schema.org/rangeIncludes> <http://www.w3.org/2002/07/
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#previousVersion> <http://www.w3.org/ns/prov#wasRevisionOf>
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/date> in annotation [Annotation(rdfs:comment "Una colección de datos, publicados o conservados
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/date> <http://purl.org/dc/elements/1.1/date>) in OntologyID(Ontol
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(rdfs:comment "Una colección de datos, publicados o cons
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/LCSH
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Document> [ObjectPropertyRange(<http://www.w3.org/ns/dcat#landingPage> <http://xmlns.com/foaf/0.1/Document>) in OntologyI
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/dcat#next> [InverseObjectProperties(<http://www.w3.org/ns/dcat#next> <http://www.w3.org/ns/dcat#prev>) in O
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/type> "2008-01-1
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/type> "2008-01-14"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/type> "200
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/type> "2008-01-14"^^xsd:date) in OntologyID(Ontolo
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/spatial> in annotation [Annotation(<http://www.w3.org/ns/prov#sharesDefinitionWith> <http://www
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/coverage> in annotation [Annotation(<http://www.w3.org/ns/prov#sharesDefinitionWith> <ht
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/FileFormat> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/FileFormat> "2008-01-14"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/FileFormat
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/FileFormat> "2008-01-14"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Date may be used
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483656) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Simon J D Cox"^^xsd:string) 
+   - UseOfUndeclaredClass: Use of undeclared class: <http://www.w3.org/ns/org#Organization> [ClassAssertion(<http://www.w3.org/ns/org#Organization> _:genid2147483660) in OntologyID(OntologyIRI(<urn:me
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/available> in annotation [Annotation(rdfs:label "Distribution"@fr) in SubAnnotationPropertyOf(<
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/available> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/available> <http://purl.org/dc/elements/1.1/date>) in Ontolo
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(rdfs:label "Distribution"@fr) in SubAnnotationPropertyOf
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rights> "2008-01
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rights> "2008-01-14"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rights> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rights> "2008-01-14"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/issued> "2000-07
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/issued> "2000-07-11"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/issued> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/issued> "2000-07-11"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/DDC>
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/dateSubmitted> [DataPropertyRange(<http://purl.org/dc/terms/dateSubmitted> rdfs:Literal) in OntologyID(Onto
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateSubmitted> [DataPropertyRange(<http://purl.org/dc/terms/dateSubmitted> rdfs:Literal) in OntologyID(OntologyIRI(<urn:me
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/created> [DataPropertyRange(<http://purl.org/dc/terms/created> rdfs:Literal) in OntologyID(OntologyIRI(<urn
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/created> [DataPropertyRange(<http://purl.org/dc/terms/created> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) Versi
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/references> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/references> "2000-07-11"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/references
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/references> "2000-07-11"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/publisher> "2008
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/publisher> "2008-01-14"^^xsd:da
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/publisher>
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/publisher> "2008-01-14"^^xsd:date) in OntologyID(O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isReferencedBy> in annotation [Annotation(rdfs:label "descrizione dell'endpoint del servizio"@i
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:label "descrizione dell'endpoint del servizio"@it) in 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isReferencedBy> <http://purl.org/dc/terms/relation>) in Ontol
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/dateAccepted> in annotation [Annotation(<http://www.w3.org/ns/prov#n> "http://www.w3.org/TR/201
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateAccepted> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/dateAccepted> <http://purl.org/dc/elements/1.1/date>) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(<http://www.w3.org/ns/prov#n> "http://www.w3.org/TR/2013
+   - UseOfReservedVocabularyForClassIRI: Use of reserved vocabulary for class IRI: rdfs:Resource [ObjectPropertyRange(<http://www.w3.org/ns/dcat#endpointURL> rdfs:Resource) in OntologyID(OntologyIRI(<
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/references> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "راب�
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "رابط 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/references> <http://purl.org/dc/terms/relation>) in OntologyI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/IMT> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/IMT> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/IMT> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/IMT> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LocationPeriodOr
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LocationPeriodOrJurisdiction> "
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LocationPe
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LocationPeriodOrJurisdiction> "2008-01-14"^^xsd:da
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/relation> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#distribution> <http://purl.org/dc/terms/relat
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#distribution> <http://purl.org/dc/terms/relation>) in OntologyID
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DDC> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DDC> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DDC> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DDC> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483657) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasFormat> "2000
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasFormat> "2000-07-11"^^xsd:da
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasFormat>
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasFormat> "2000-07-11"^^xsd:date) in OntologyID(O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Makx Dekkers"^^xsd:string) i
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/format> "2008-01
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/format> "2008-01-14"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/format> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/format> "2008-01-14"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "The statement ma
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isRequiredBy> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isRequiredBy> "2000-07-11"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isRequired
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isRequiredBy> "2000-07-11"^^xsd:date) in OntologyI
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isReplacedBy> in annotation [Annotation(<http://www.w3.org/ns/prov#unqualifiedForm> <http://www
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#unqualifiedForm> <http://www.w3.
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isReplacedBy> <http://purl.org/dc/terms/relation>) in Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/dateSubmitted> [SubDataPropertyOf(<http://purl.org/dc/terms/dateSubmitted> <http://purl.org/dc/terms/date>)
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateSubmitted> [SubDataPropertyOf(<http://purl.org/dc/terms/dateSubmitted> <http://purl.org/dc/terms/date>) in OntologyID(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/dateSubmitted> <http://purl.org/dc/terms/date>) in Ontol
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/dateSubmitted> <http://purl.org/dc/terms/date>) in OntologyID(OntologyI
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/issued> in annotation [Annotation(<http://www.w3.org/ns/prov#component> "entities-activities") 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/issued> <http://purl.org/dc/elements/1.1/date>) in OntologyID(O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(<http://www.w3.org/ns/prov#component> "entities-activiti
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/created> [SubDataPropertyOf(<http://purl.org/dc/terms/created> <http://purl.org/dc/terms/date>) in Ontology
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/created> [SubDataPropertyOf(<http://purl.org/dc/terms/created> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/created> <http://purl.org/dc/terms/date>) in OntologyID(
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/created> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<ur
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Written, spoken,
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/modified> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Un record
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/modified> <http://purl.org/dc/elements/1.1/date>) in Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Un rec
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/BibliographicRes
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/BibliographicResource> "2008-01
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Bibliograp
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/BibliographicResource> "2008-01-14"^^xsd:date) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/accrualPeriodicity> in annotation [Annotation(<http://www.w3.org/ns/prov#definition> "A softwar
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "RFC 5646 obsolet
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateSubmitted> "
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateSubmitted> "2002-07-13"^^xs
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2002-07-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateSubmit
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateSubmitted> "2002-07-13"^^xsd:date) in Ontology
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/isPartOf> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#inSeries> <http://purl.org/dc/terms/isPartOf>
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/isPartOf> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#inSeries> <http://purl.org/dc/terms/isPartOf>) in OntologyID(Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isVersionOf> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "通常�
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "通
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isFormatOf> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Este re
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Este recu
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isFormatOf> <http://purl.org/dc/terms/relation>) in OntologyI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/mediator> "2001-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/mediator> "2001-05-21"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2001-05-21"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/mediator> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/mediator> "2001-05-21"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/dcat#seriesMember> [InverseObjectProperties(<http://www.w3.org/ns/dcat#inSeries> <http://www.w3.org/ns/dcat
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/identifier> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/identifier> "2008-01-14"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/identifier
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/identifier> "2008-01-14"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/TGN> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/TGN> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/TGN> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/TGN> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateAccepted> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateAccepted> "2002-07-13"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2002-07-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateAccept
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateAccepted> "2002-07-13"^^xsd:date) in OntologyI
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/temporal> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "If the dis
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/coverage> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "If the dis
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isRequiredBy> in annotation [Annotation(<http://www.w3.org/ns/prov#constraints> "http://www.w3.
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#constraints> "http://www.
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPolicy> "
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPolicy> "2005-06-13"^^xs
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2005-06-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPol
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPolicy> "2005-06-13"^^xsd:date) in Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/spatial> "2000-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/spatial> "2000-07-11"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/spatial> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/spatial> "2000-07-11"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483651) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/dcat#isDistributionOf> [InverseObjectProperties(<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/title> in annotation [Annotation(rdfs:label "wasGeneratedBy") in SubAnnotationPropertyOf(<http:
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/title> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/title> <http://purl.org/dc/elements/1.1/title>) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/title> in annotation [Annotation(rdfs:label "wasGeneratedBy") in SubAnnotationPropertyOf
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/hasVersion> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#hasVersion> <http://purl.org/dc/terms/hasVe
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/hasVersion> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#hasVersion> <http://purl.org/dc/terms/hasVersion>) in Ontology
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/pav/hasVersion> [EquivalentObjectProperties(<http://purl.org/pav/hasVersion> <http://www.w3.org/ns/dcat#hasVersi
+   - UseOfReservedVocabularyForClassIRI: Use of reserved vocabulary for class IRI: rdfs:Resource [ObjectPropertyRange(<http://www.w3.org/ns/dcat#accessURL> rdfs:Resource) in OntologyID(OntologyIRI(<ur
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://www.w3.org/ns/org#memberOf> in annotation [Annotation(<http://www.w3.org/ns/org#memberOf> _:genid2147483732) in A
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/dcat#inCatalog> [InverseObjectProperties(<http://www.w3.org/ns/dcat#inCatalog> <http://www.w3.org/ns/dcat#r
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-04-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-04-08"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2021-04-08"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-04-08"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date> "2008-01-1
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date> "2008-01-14"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date> "200
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date> "2008-01-14"^^xsd:date) in OntologyID(Ontolo
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/format> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#mediaType> <http://purl.org/dc/terms/format>) i
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/format> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#mediaType> <http://purl.org/dc/terms/format>) in OntologyID(Ontolo
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/hasFormat> in annotation [Annotation(rdfs:comment "Velikost distribuce v bajtech."@cs) in SubAn
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(rdfs:comment "Velikost distribuce v bajtech."@cs) in
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReferencedBy> 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReferencedBy> "2000-07-11"^^x
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReferenc
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReferencedBy> "2000-07-11"^^xsd:date) in Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/language> "2008-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/language> "2008-01-14"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/language> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/language> "2008-01-14"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/source> in annotation [Annotation(rdfs:label "λέξη-κλειδί"@el) in SubAnnotationProper
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:label "λέξη-κλειδί"@el) in SubAnnotationProp
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/source> <http://purl.org/dc/terms/relation>) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalResource
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalResource> "2008-01-14"^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalRe
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/PhysicalResource> "2008-01-14"^^xsd:date) in Ontol
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyRange(<http://purl.org/dc/terms/modified> rdfs:Literal) in OntologyID(OntologyIRI(<u
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyRange(<http://purl.org/dc/terms/modified> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/URI> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/URI> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/URI> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/URI> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "World Wide Web Consortium (W
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasPart> "2000-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasPart> "2000-07-11"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasPart> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasPart> "2000-07-11"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredClass: Use of undeclared class: <http://www.w3.org/2006/vcard/ns#Kind> [ObjectPropertyRange(<http://www.w3.org/ns/dcat#contactPoint> <http://www.w3.org/2006/vcard/ns#Kind>) in Onto
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfInstruct
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfInstruction> "2008-01-1
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfIn
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfInstruction> "2008-01-14"^^xsd:date) in On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Riccardo Albertoni"^^xsd:str
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/contributor> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "Η κλ
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/contributor> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/title> [DataPropertyAssertion(<http://purl.org/dc/terms/title> <http://purl.org/dc/terms/> "DCMI Metadata T
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/title> [DataPropertyAssertion(<http://purl.org/dc/terms/title> <http://purl.org/dc/terms/> "DCMI Metadata Terms - other"@e
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/bibliographicCitation> [DataPropertyRange(<http://purl.org/dc/terms/bibliographicCitation> rdfs:Literal) in
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/bibliographicCitation> [DataPropertyRange(<http://purl.org/dc/terms/bibliographicCitation> rdfs:Literal) in OntologyID(Ont
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/pav/hasVersion> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#hasCurrentVersion> <http://purl.org/pav/hasVersi
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/provenance> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/provenance> "2004-09-20"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2004-09-20"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/provenance
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/provenance> "2004-09-20"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/abstract> in annotation [Annotation(<http://www.w3.org/ns/prov#definition> "A primary source fo
+
+Because of the directness of primary sources, they 'speak for themselves' in ways that cannot be captured through the filter of secondary sources. As such, it is important for secondary sources to ref
+
+A primary source relation is a particular case of derivation of secondary materials from their primary sources. It is recognized that the determination of primary sources can be up to interpretation, 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://www.w3.org/ns/prov#definition> "A primary source
+
+Because of the directness of primary sources, they 'speak for themselves' in ways that cannot be captured through the filter of secondary sources. As such, it is important for secondary sources to ref
+
+A primary source relation is a particular case of derivation of secondary materials from their primary sources. It is recognized that the determination of primary sources can be up to interpretation, 
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/DCMI
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/format> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#compressFormat> <http://purl.org/dc/terms/forma
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/format> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#compressFormat> <http://purl.org/dc/terms/format>) in OntologyID(O
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/audience> "2001-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/audience> "2001-05-21"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2001-05-21"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/audience> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/audience> "2001-05-21"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isPartOf> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Un sitio 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/isPartOf> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isPartOf> <http://purl.org/dc/terms/relation>) in OntologyID(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Un sitio 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isPartOf> <http://purl.org/dc/terms/relation>) in OntologyID(
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/hasPart> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#resource> <http://purl.org/dc/terms/hasPart>) 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/hasPart> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#resource> <http://purl.org/dc/terms/hasPart>) in OntologyID(Ontol
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/hasFormat> in annotation [Annotation(<http://www.w3.org/ns/prov#sharesDefinitionWith> <http://w
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#sharesDefinitionWith> <http://ww
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasFormat> <http://purl.org/dc/terms/relation>) in OntologyID
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "DERI, NUI Galway"^^xsd:strin
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/MESH
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyRange(<http://purl.org/dc/terms/issued> rdfs:Literal) in OntologyID(OntologyIRI(<urn:m
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyRange(<http://purl.org/dc/terms/issued> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) Version
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/medium> "2000-07
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/medium> "2000-07-11"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/medium> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/medium> "2000-07-11"^^xsd:date) in OntologyID(Onto
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [Declaration(AnnotationProperty(<http://www.w3.org/ns/prov#wasRevisionOf>)) in OntologyID(OntologyIRI(<urn
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-09-2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-09-27"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2021-09-27"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-09-27"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Changes in versi
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/dateCopyrighted> [SubDataPropertyOf(<http://purl.org/dc/terms/dateCopyrighted> <http://purl.org/dc/terms/da
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateCopyrighted> [SubDataPropertyOf(<http://purl.org/dc/terms/dateCopyrighted> <http://purl.org/dc/terms/date>) in Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/dateCopyrighted> <http://purl.org/dc/terms/date>) in Ont
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/dateCopyrighted> <http://purl.org/dc/terms/date>) in OntologyID(Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/tableOfContents>
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/tableOfContents> "2000-07-11"^^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/tableOfCon
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/tableOfContents> "2000-07-11"^^xsd:date) in Ontolo
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReplacedBy> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReplacedBy> "2000-07-11"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReplaced
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isReplacedBy> "2000-07-11"^^xsd:date) in OntologyI
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#specializationOf> [AnnotationPropertyRange(<http://www.w3.org/ns/prov#specializationOf> <http://www.w3.org/ns/prov#Entity
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483650) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Shuji Kamitsuna"^^xsd:string
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://schema.org/rangeIncludes> in annotation [Annotation(<http://schema.org/rangeIncludes> <http://www.w3.org/2004/02/
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/modified> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/modified> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/modified> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/modified> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/LCC>
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/dateCopyrighted> in annotation [Annotation(rdfs:comment "The material or physical carrier of th
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateCopyrighted> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/dateCopyrighted> <http://purl.org/dc/elements/1.1/date
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(rdfs:comment "The material or physical carrier of the re
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/alternative> [SubDataPropertyOf(<http://purl.org/dc/terms/alternative> <http://purl.org/dc/terms/title>) in
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/alternative> [SubDataPropertyOf(<http://purl.org/dc/terms/alternative> <http://purl.org/dc/terms/title>) in OntologyID(Ont
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/title> [SubDataPropertyOf(<http://purl.org/dc/terms/alternative> <http://purl.org/dc/terms/title>) in Ontol
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/title> [SubDataPropertyOf(<http://purl.org/dc/terms/alternative> <http://purl.org/dc/terms/title>) in OntologyID(OntologyI
+   - UseOfReservedVocabularyForClassIRI: Use of reserved vocabulary for class IRI: rdfs:Resource [ObjectPropertyRange(<http://www.w3.org/ns/dcat#themeTaxonomy> rdfs:Resource) in OntologyID(OntologyIRI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-03-2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-03-22"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2022-03-22"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-03-22"^^xsd:date) in OntologyID(Ontology
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [AnnotationPropertyRange(<http://www.w3.org/ns/prov#wasRevisionOf> <http://www.w3.org/ns/prov#Entity>) in 
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Agent> "2008-01-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Agent> "2008-01-14"^^xsd:date) 
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Agent> "20
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Agent> "2008-01-14"^^xsd:date) in OntologyID(Ontol
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Period> "2000-07
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Period> "2000-07-11"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Period> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Period> "2000-07-11"^^xsd:date) in OntologyID(Onto
+   - UseOfReservedVocabularyForClassIRI: Use of reserved vocabulary for class IRI: rdfs:Resource [ObjectPropertyRange(<http://www.w3.org/ns/dcat#downloadURL> rdfs:Resource) in OntologyID(OntologyIRI(<
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [ObjectPropertyDomain(<http://www.w3.org/ns/prov#wasRevisionOf> <http://www.w3.org/ns/prov#Entity>) in Ont
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/description> "20
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/description> "2008-01-14"^^xsd:
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/descriptio
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/description> "2008-01-14"^^xsd:date) in OntologyID
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#specializationOf> [Declaration(AnnotationProperty(<http://www.w3.org/ns/prov#specializationOf>)) in OntologyID(OntologyIR
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isPartOf> in annotation [Annotation(<http://www.w3.org/ns/prov#dm> "http://www.w3.org/TR/2013/R
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/isPartOf> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isPartOf> <http://purl.org/dc/elements/1.1/relation>) in Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#dm> "http://www.w3.org/TR
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isVersionOf> in annotation [Annotation(rdfs:label "Table Of Contents"@en) in SubAnnotationPrope
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:label "Table Of Contents"@en) in SubAnnotationProperty
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isVersionOf> <http://purl.org/dc/terms/relation>) in Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/dateAccepted> [DataPropertyRange(<http://purl.org/dc/terms/dateAccepted> rdfs:Literal) in OntologyID(Ontolo
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateAccepted> [DataPropertyRange(<http://purl.org/dc/terms/dateAccepted> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merg
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/dcat#isVersionOf> [InverseObjectProperties(<http://www.w3.org/ns/dcat#hasVersion> <http://www.w3.org/ns/dca
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483659) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/bibliographicCitation> [SubDataPropertyOf(<http://purl.org/dc/terms/bibliographicCitation> <http://purl.org
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/bibliographicCitation> [SubDataPropertyOf(<http://purl.org/dc/terms/bibliographicCitation> <http://purl.org/dc/terms/ident
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/identifier> [SubDataPropertyOf(<http://purl.org/dc/terms/bibliographicCitation> <http://purl.org/dc/terms/i
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/identifier> [SubDataPropertyOf(<http://purl.org/dc/terms/bibliographicCitation> <http://purl.org/dc/terms/identifier>) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/title> [DataPropertyRange(<http://purl.org/dc/terms/title> rdfs:Literal) in OntologyID(OntologyIRI(<urn:mer
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/title> [DataPropertyRange(<http://purl.org/dc/terms/title> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) VersionIR
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483653) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/contributor> "20
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/contributor> "2008-01-14"^^xsd:
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/contributo
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/contributor> "2008-01-14"^^xsd:date) in OntologyID
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/subject> "2008-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/subject> "2008-01-14"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/subject> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/subject> "2008-01-14"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/valid> [SubDataPropertyOf(<http://purl.org/dc/terms/valid> <http://purl.org/dc/terms/date>) in OntologyID(O
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/valid> [SubDataPropertyOf(<http://purl.org/dc/terms/valid> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<urn
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/valid> <http://purl.org/dc/terms/date>) in OntologyID(On
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/valid> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<urn:
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "RFC 4646 obsolet
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/valid> "2000-07-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/valid> "2000-07-11"^^xsd:date) 
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/valid> "20
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/valid> "2000-07-11"^^xsd:date) in OntologyID(Ontol
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO3166> "2000-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO3166> "2000-07-11"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO3166> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO3166> "2000-07-11"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/IMT>
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/title> "2008-01-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/title> "2008-01-14"^^xsd:date) 
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/title> "20
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/title> "2008-01-14"^^xsd:date) in OntologyID(Ontol
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [SubObjectPropertyOf(Annotation(rdfs:comment "Revision is a derivation (see http://www.w3.org/TR/prov-dm/#
+http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 2012 'wasRevisionOf is a strict sub-relation of wasDerivedFrom since two entities e2 and e1 may satisfy wasDerivedFrom(e
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/bibliographicCit
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/bibliographicCitation> "2003-02
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2003-02-15"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/bibliograp
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/bibliographicCitation> "2003-02-15"^^xsd:date) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Vassilios Peristeras"^^xsd:s
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualMethod> "
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualMethod> "2005-06-13"^^xs
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2005-06-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualMet
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualMethod> "2005-06-13"^^xsd:date) in Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfAccrual>
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfAccrual> "2008-01-14"^^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfAc
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MethodOfAccrual> "2008-01-14"^^xsd:date) in Ontolo
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/educationLevel> in annotation [Annotation(rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/audience> in annotation [Annotation(rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core>) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/replaces> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnnotat
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnnotat
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/replaces> <http://purl.org/dc/terms/relation>) in OntologyID(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "RFC 3066 has bee
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/extent> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnnotatio
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/format> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnnotatio
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/format> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/extent> <http://purl.org/dc/terms/format>) in OntologyID(Ontolo
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/creator> "2008-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/creator> "2008-01-14"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/creator> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/creator> "2008-01-14"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/available> [SubDataPropertyOf(<http://purl.org/dc/terms/available> <http://purl.org/dc/terms/date>) in Onto
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/available> [SubDataPropertyOf(<http://purl.org/dc/terms/available> <http://purl.org/dc/terms/date>) in OntologyID(Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/available> <http://purl.org/dc/terms/date>) in OntologyI
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/available> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/subject> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#theme> <http://purl.org/dc/terms/subject>) in 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/subject> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#theme> <http://purl.org/dc/terms/subject>) in OntologyID(Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/type> in annotation [Annotation(rdfs:label "first"@en) in SubAnnotationPropertyOf(<http://purl.
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/type> in annotation [Annotation(rdfs:label "first"@en) in SubAnnotationPropertyOf(<http:
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isRequiredBy> in annotation [Annotation(rdfs:label "first"@en) in SubAnnotationPropertyOf(<http
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:label "first"@en) in SubAnnotationPropertyOf(<http://p
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/isRequiredBy> <http://purl.org/dc/terms/relation>) in Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/created> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnnotati
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/created> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/created> <http://purl.org/dc/elements/1.1/date>) in OntologyID
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnno
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483649) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Fadi Maali"^^xsd:string) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/abstract> in annotation [Annotation(rdfs:comment "Représente une forme spécifique d'un jeu de
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/description> in annotation [Annotation(rdfs:comment "Représente une forme spécifique d
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "European Commission, DG DIGI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Policy> "2008-01
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Policy> "2008-01-14"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Policy> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Policy> "2008-01-14"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/AgentClass> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/AgentClass> "2008-01-14"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/AgentClass
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/AgentClass> "2008-01-14"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "The distinction 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://www.w3.org/ns/org#memberOf> in annotation [Annotation(<http://www.w3.org/ns/org#memberOf> _:genid2147483733) in A
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Frequency> "2008
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Frequency> "2008-01-14"^^xsd:da
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Frequency>
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Frequency> "2008-01-14"^^xsd:date) in OntologyID(O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Spatial topic an
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfReservedVocabularyForClassIRI: Use of reserved vocabulary for class IRI: rdf:List [ObjectPropertyRange(<http://www.w3.org/2004/02/skos/core#memberList> rdf:List) in OntologyID(OntologyIRI(<u
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/publisher> in annotation [Annotation(<http://purl.org/dc/terms/publisher> <http://purl.org/dc/a
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaTypeOrExten
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaTypeOrExtent> "2008-01-14"
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaTypeO
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaTypeOrExtent> "2008-01-14"^^xsd:date) in Onto
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rightsHolder> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rightsHolder> "2004-06-14"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2004-06-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rightsHold
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/rightsHolder> "2004-06-14"^^xsd:date) in OntologyI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/dateCopyrighted> [DataPropertyRange(<http://purl.org/dc/terms/dateCopyrighted> rdfs:Literal) in OntologyID(
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateCopyrighted> [DataPropertyRange(<http://purl.org/dc/terms/dateCopyrighted> rdfs:Literal) in OntologyID(OntologyIRI(<ur
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/mediator> in annotation [Annotation(rdfs:seeAlso <http://www.ietf.org/rfc/rfc3986.txt>) in SubA
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/audience> in annotation [Annotation(rdfs:seeAlso <http://www.ietf.org/rfc/rfc3986.txt>) in SubA
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/accessRights> in annotation [Annotation(<http://www.w3.org/ns/prov#component> "entities-activit
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/rights> in annotation [Annotation(<http://www.w3.org/ns/prov#component> "entities-activi
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/available> [DataPropertyRange(<http://purl.org/dc/terms/available> rdfs:Literal) in OntologyID(OntologyIRI(
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/available> [DataPropertyRange(<http://purl.org/dc/terms/available> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) V
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-06-2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-06-23"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2021-06-23"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2021-06-23"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC4646> "2008-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC4646> "2008-01-14"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC4646> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC4646> "2008-01-14"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Jurisdiction> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Jurisdiction> "2008-01-14"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Jurisdicti
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Jurisdiction> "2008-01-14"^^xsd:date) in OntologyI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/abstract> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/abstract> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/abstract> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/abstract> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isVersionOf> "20
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isVersionOf> "2000-07-11"^^xsd:
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isVersionO
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/isVersionOf> "2000-07-11"^^xsd:date) in OntologyID
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/bibliographicCitation> in annotation [Annotation(rdfs:comment "A revision is a derivation that 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/bibliographicCitation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/bibliographicCitation> <http://purl.org/dc/eleme
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/identifier> in annotation [Annotation(rdfs:comment "A revision is a derivation that revi
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/requires> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "The start
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Th
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Andrea Perego"^^xsd:string) 
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/requires> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/requires> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/requires> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/requires> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/UDC>
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/coverage> in annotation [Annotation(rdfs:comment "A statement of any changes in ownership and c
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/coverage> in annotation [Annotation(rdfs:comment "A statement of any changes in ownershi
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/W3CDTF> "2000-07
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/W3CDTF> "2000-07-11"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/W3CDTF> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/W3CDTF> "2000-07-11"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/requires> in annotation [Annotation(rdfs:comment "Une page Web accessible par un navigateur Web
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:comment "Une page Web accessible par un navigateur Web
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/requires> <http://purl.org/dc/terms/relation>) in OntologyID(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/relation> "2008-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/relation> "2008-01-14"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/relation> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/relation> "2008-01-14"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/replaces> in annotation [Annotation(<http://www.w3.org/ns/prov#inverse> "informed") in SubAnnot
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#inverse> "informed") in S
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/references> in annotation [Annotation(<http://www.w3.org/ns/prov#inverse> "informed") in SubAnn
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#inverse> "informed") in S
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LinguisticSystem
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LinguisticSystem> "2008-01-14"^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Linguistic
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LinguisticSystem> "2008-01-14"^^xsd:date) in Ontol
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC3066> "2002-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC3066> "2002-07-13"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2002-07-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC3066> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC3066> "2002-07-13"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/1999/xhtml/vocab#last> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#last> <http://www.w3.org/1999/xhtml/voc
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaType> "2008
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaType> "2008-01-14"^^xsd:da
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaType>
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MediaType> "2008-01-14"^^xsd:date) in OntologyID(O
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483652) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/tableOfContents> in annotation [Annotation(<http://www.w3.org/ns/prov#qualifiedForm> <http://ww
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://www.w3.org/ns/prov#qualifiedForm> <http://www.w3
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Peter Winstanley"^^xsd:strin
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:duration [DataPropertyRange(<http://www.w3.org/ns/dcat#temporalResolution> xsd:duration) in OntologyID(OntologyIRI(<urn:merged>) VersionIR
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is in
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/relation> <http://purl.org/dc/elements/1.1/relation>) in Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://purl.org/dc/terms/description> "This propert
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/alternative> [DataPropertyRange(<http://purl.org/dc/terms/alternative> rdfs:Literal) in OntologyID(Ontology
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/alternative> [DataPropertyRange(<http://purl.org/dc/terms/alternative> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/tableOfContents> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/description> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://p
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/SizeOrDuration> 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/SizeOrDuration> "2008-01-14"^^x
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/SizeOrDura
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/SizeOrDuration> "2008-01-14"^^xsd:date) in Ontolog
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/dc/terms/format> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#packageFormat> <http://purl.org/dc/terms/format
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/format> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#packageFormat> <http://purl.org/dc/terms/format>) in OntologyID(On
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#specializationOf> [ObjectPropertyDomain(<http://www.w3.org/ns/prov#specializationOf> <http://www.w3.org/ns/prov#Entity>) 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/isReplacedBy> in annotation [Annotation(rdfs:label "Language"@en) in SubAnnotationPropertyOf(<h
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(rdfs:label "Language"@en) in SubAnnotationPropertyOf
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/dateSubmitted> in annotation [Annotation(rdfs:label "Language"@en) in SubAnnotationPropertyOf(<
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateSubmitted> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/dateSubmitted> <http://purl.org/dc/elements/1.1/date>) i
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/date> in annotation [Annotation(rdfs:label "Language"@en) in SubAnnotationPropertyOf(<ht
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2023-01-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2023-01-05"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2023-01-05"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2023-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2023-01-05"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/accrualMethod> in annotation [Annotation(rdfs:comment "The time at which an entity was invalida
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Access Rights ma
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/creator> in annotation [Annotation(rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#>) in SubAnnot
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/creator> in annotation [Annotation(rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#>) in S
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/spatial> in annotation [Annotation(rdfs:label "σύνολο δεδομένων"@el) in SubAnnot
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/coverage> in annotation [Annotation(rdfs:label "σύνολο δεδομένων"@el) in SubAnno
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483648) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://www.w3.org/ns/org#memberOf> in annotation [Annotation(<http://www.w3.org/ns/org#memberOf> _:genid2147483734) in A
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://schema.org/rangeIncludes> in annotation [Annotation(<http://schema.org/rangeIncludes> <http://www.w3.org/2004/02/
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/UDC> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/UDC> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/UDC> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/UDC> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/hasVersion> in annotation [Annotation(rdfs:comment "La locazione principale o l'endpoint primar
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/hasVersion> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasVersion> <http://purl.org/dc/terms/relation>) in Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:comment "La locazione principale o l'endpoint primario
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasVersion> <http://purl.org/dc/terms/relation>) in OntologyI
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/publisher> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in SubAnnota
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/publisher> in annotation [Annotation(rdfs:isDefinedBy <http://purl.org/dc/terms/>) in Su
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MESH> "2000-07-1
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MESH> "2000-07-11"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MESH> "200
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/MESH> "2000-07-11"^^xsd:date) in OntologyID(Ontolo
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483655) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/extent> in annotation [Annotation(<http://www.w3.org/ns/prov#unqualifiedForm> <http://www.w3.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/format> in annotation [Annotation(<http://www.w3.org/ns/prov#unqualifiedForm> <http://ww
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#specializationOf> [SubObjectPropertyOf(<http://www.w3.org/ns/prov#specializationOf> <http://www.w3.org/ns/prov#alternateO
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [SubDataPropertyOf(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date>) in OntologyID
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [SubDataPropertyOf(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<u
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date>) in OntologyID(O
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<urn
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LicenseDocument>
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LicenseDocument> "2008-01-14"^^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LicenseDoc
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LicenseDocument> "2008-01-14"^^xsd:date) in Ontolo
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://xmlns.com/foaf/0.1/page> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#landingPage> <http://xmlns.com/foaf/0.1/page>) i
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Instructional Me
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.org/dc/dcam/VocabularyEncodingScheme> [ClassAssertion(<http://purl.org/dc/dcam/VocabularyEncodingScheme> <http://purl.org/dc/terms/NLM>
+   - UseOfReservedVocabularyForClassIRI: Use of reserved vocabulary for class IRI: rdfs:Class [SubClassOf(<http://purl.org/dc/terms/AgentClass> rdfs:Class) in OntologyID(OntologyIRI(<urn:merged>) Vers
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/dateAccepted> [SubDataPropertyOf(<http://purl.org/dc/terms/dateAccepted> <http://purl.org/dc/terms/date>) i
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/dateAccepted> [SubDataPropertyOf(<http://purl.org/dc/terms/dateAccepted> <http://purl.org/dc/terms/date>) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/dateAccepted> <http://purl.org/dc/terms/date>) in Ontolo
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/dateAccepted> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIR
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Standard> "2008-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Standard> "2008-01-14"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Standard> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Standard> "2008-01-14"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-3> "2008-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-3> "2008-01-14"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-3> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/ISO639-3> "2008-01-14"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Changes in versi
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Anna Odgaard Ingram"^^xsd:st
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/conformsTo> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Anna Odgaard Ingram"^^x
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Anna Odgaard Ingram"^^xsd
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/conformsTo> <http://purl.org/dc/terms/relation>) in OntologyI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/extent> "2000-07
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/extent> "2000-07-11"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/extent> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/extent> "2000-07-11"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasVersion> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasVersion> "2000-07-11"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasVersion
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/hasVersion> "2000-07-11"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/1999/xhtml/vocab#prev> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#prev> <http://www.w3.org/1999/xhtml/voc
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/coverage> "2008-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/coverage> "2008-01-14"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/coverage> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/coverage> "2008-01-14"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/available> "2000
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/available> "2000-07-11"^^xsd:da
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/available>
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/available> "2000-07-11"^^xsd:date) in OntologyID(O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/alternative> in annotation [Annotation(rdfs:label "キーワード/タグ"@ja) in SubAnnotation
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/alternative> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/alternative> <http://purl.org/dc/elements/1.1/title>) in O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/title> in annotation [Annotation(rdfs:label "キーワード/タグ"@ja) in SubAnnotatio
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [SubDataPropertyOf(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/date>) in Ontolo
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [SubDataPropertyOf(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIR
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/date>) in OntologyID
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [SubDataPropertyOf(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/date>) in OntologyID(OntologyIRI(<u
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/conformsTo> "200
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/conformsTo> "2001-05-21"^^xsd:d
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2001-05-21"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/conformsTo
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/conformsTo> "2001-05-21"^^xsd:date) in OntologyID(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/temporal> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/temporal> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/temporal> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/temporal> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/license> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#example> "Acronyms, abb
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/rights> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#example> "Acronym
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/ns/prov#generalizationOf> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#hasVersion> <http://www.w3.org/ns/pr
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Examples include
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/source> "2008-01
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/source> "2008-01-14"^^xsd:date)
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/source> "2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/source> "2008-01-14"^^xsd:date) in OntologyID(Onto
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC1766> "2000-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC1766> "2000-07-11"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC1766> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC1766> "2000-07-11"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/accessRights> in annotation [Annotation(<http://www.w3.org/ns/prov#inverse> "generalizationOf")
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/rights> in annotation [Annotation(<http://www.w3.org/ns/prov#inverse> "generalizationOf") in Su
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/domainIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/domainIncludes> <http://purl.
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "David Browning"^^xsd:string)
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/accrualPolicy> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "Il s
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/medium> in annotation [Annotation(rdfs:label "Frequency"@en) in SubAnnotationPropertyOf(<http:/
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/format> in annotation [Annotation(rdfs:label "Frequency"@en) in SubAnnotationPropertyOf(
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://www.w3.org/1999/xhtml/vocab#first> [SubObjectPropertyOf(<http://www.w3.org/ns/dcat#first> <http://www.w3.org/1999/xhtml/v
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2020-11-3
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2020-11-30"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2020-11-30"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2020-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2020-11-30"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCSH> "2000-07-1
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCSH> "2000-07-11"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCSH> "200
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCSH> "2000-07-11"^^xsd:date) in OntologyID(Ontolo
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/instructionalMet
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/instructionalMethod> "2005-06-1
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2005-06-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/instructio
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/instructionalMethod> "2005-06-13"^^xsd:date) in On
+   - UseOfUndeclaredClass: Use of undeclared class: <http://xmlns.com/foaf/0.1/Person> [ClassAssertion(<http://xmlns.com/foaf/0.1/Person> _:genid2147483654) in OntologyID(OntologyIRI(<urn:merged>) Ver
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/hasPart> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "Esta propie
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/hasPart> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasPart> <http://purl.org/dc/elements/1.1/relation>) in Ontolo
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#scopeNote> "Est
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateCopyrighted>
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateCopyrighted> "2002-07-13"^^
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2002-07-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateCopyri
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/dateCopyrighted> "2002-07-13"^^xsd:date) in Ontolo
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Box> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Box> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Box> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Box> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/conformsTo> in annotation [Annotation(<http://www.w3.org/ns/prov#category> "starting-point") in
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(<http://www.w3.org/ns/prov#category> "starting-point
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/format> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "An ordered 
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/format> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/format> <http://purl.org/dc/elements/1.1/format>) in OntologyID
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/format> in annotation [Annotation(<http://www.w3.org/2004/02/skos/core#definition> "An o
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/rights> in annotation [Annotation(rdfs:label "tamaño en bytes"@es) in SubAnnotationPropertyOf(
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/rights> in annotation [Annotation(rdfs:label "tamaño en bytes"@es) in SubAnnotationProp
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/workInfoHomepage> in annotation [Annotation(<http://xmlns.com/foaf/0.1/workInfoHomepage> <http
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/identifier> in annotation [Annotation(<http://xmlns.com/foaf/0.1/workInfoHomepage> <http://peop
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/identifier> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/identifier> <http://purl.org/dc/elements/1.1/identifier>) i
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/identifier> in annotation [Annotation(<http://xmlns.com/foaf/0.1/workInfoHomepage> <http
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Jakub Klímek"^^xsd:string) 
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accessRights> "2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accessRights> "2003-02-15"^^xsd
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2003-02-15"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accessRigh
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accessRights> "2003-02-15"^^xsd:date) in OntologyI
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/license> "2004-0
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/license> "2004-06-14"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2004-06-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/license> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/license> "2004-06-14"^^xsd:date) in OntologyID(Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Description may 
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/date> [DataPropertyRange(<http://purl.org/dc/terms/date> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merge
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/date> [DataPropertyRange(<http://purl.org/dc/terms/date> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DCMIType> "2000-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DCMIType> "2000-07-11"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DCMIType> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/DCMIType> "2000-07-11"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCC> "2000-07-11
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCC> "2000-07-11"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2000-07-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCC> "2000
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/LCC> "2000-07-11"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://xmlns.com/foaf/0.1/name> in annotation [Annotation(<http://xmlns.com/foaf/0.1/name> "Commonwealth Scientific and 
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPeriodici
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPeriodicity> "2005-06-13
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2005-06-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPer
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/accrualPeriodicity> "2005-06-13"^^xsd:date) in Ont
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#specializationOf> [Declaration(ObjectProperty(<http://www.w3.org/ns/prov#specializationOf>)) in OntologyID(OntologyIRI(<u
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/> "2012-06-1
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/> "2012-06-14"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2012-06-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/> "2012-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/> "2012-06-14"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/NLM> "2005-06-13
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/NLM> "2005-06-13"^^xsd:date) in
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2005-06-13"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/NLM> "2005
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/NLM> "2005-06-13"^^xsd:date) in OntologyID(Ontolog
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC5646> "2010-1
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC5646> "2010-10-11"^^xsd:date
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2010-10-11"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC5646> "
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/RFC5646> "2010-10-11"^^xsd:date) in OntologyID(Ont
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/prov#wasRevisionOf> [ObjectPropertyAssertion(<http://www.w3.org/ns/prov#wasRevisionOf> <http://www.w3.org/ns/prov-o#> <http://
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(rdfs:comment "The set of conceptual resources specified 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/description> in annotation [Annotation(rdfs:comment "The set of conceptual resources spe
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Location> "2008-
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/issued> [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Location> "2008-01-14"^^xsd:dat
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2008-01-14"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Location> 
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/Location> "2008-01-14"^^xsd:date) in OntologyID(On
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/created> [DataPropertyAssertion(<http://purl.org/dc/terms/created> <http://www.w3.org/ns/dcat> "2020-12-17"
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/created> [DataPropertyAssertion(<http://purl.org/dc/terms/created> <http://www.w3.org/ns/dcat> "2020-12-17"^^xsd:date) in 
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2020-12-17"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/created> <http://www.w3.org/ns/dcat> "2020-1
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/created> <http://www.w3.org/ns/dcat> "2020-12-17"^^xsd:date) in OntologyID(OntologyI
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Typically, right
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "This property is
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/hasPart> in annotation [Annotation(rdfs:label "byte size"@en) in SubAnnotationPropertyOf(<http:
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/hasPart> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasPart> <http://purl.org/dc/terms/relation>) in OntologyID(On
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/relation> in annotation [Annotation(rdfs:label "byte size"@en) in SubAnnotationPropertyOf(<http
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/relation> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasPart> <http://purl.org/dc/terms/relation>) in OntologyID(O
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/hasVersion> in annotation [Annotation(rdfs:comment "Το μέγεθος μιας διανομή
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/hasVersion> [SubAnnotationPropertyOf(<http://purl.org/dc/terms/hasVersion> <http://purl.org/dc/elements/1.1/relation>) in 
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/elements/1.1/relation> in annotation [Annotation(rdfs:comment "Το μέγεθος μιας διαν�
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/dcam/rangeIncludes> in annotation [Annotation(<http://purl.org/dc/dcam/rangeIncludes> <http://purl.or
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "The guidelines f
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://purl.org/dc/terms/description> in annotation [Annotation(<http://purl.org/dc/terms/description> "Recommended prac
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-05-2
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/modified> [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-05-23"^^xsd:date) i
+   - UseOfDefinedDatatypeInLiteral: Use of defined datatype in datatype restriction "2022-05-23"^^xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:date [DataPropertyAssertion(<http://purl.org/dc/terms/modified> <http://www.w3.org/ns/dcat> "2022-05-23"^^xsd:date) in OntologyID(Ontology
+   - UseOfUndeclaredDataProperty: Use of undeclared data property: <http://purl.org/dc/terms/valid> [DataPropertyRange(<http://purl.org/dc/terms/valid> rdfs:Literal) in OntologyID(OntologyIRI(<urn:mer
+   - IllegalPunning: Cannot pun between properties: <http://purl.org/dc/terms/valid> [DataPropertyRange(<http://purl.org/dc/terms/valid> rdfs:Literal) in OntologyID(OntologyIRI(<urn:merged>) VersionIR
+OWL 2 EL: inProfile=false violations=1071
+OWL 2 RL: inProfile=false violations=994

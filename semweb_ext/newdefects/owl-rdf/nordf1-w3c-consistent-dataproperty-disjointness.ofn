@@ -1,0 +1,49 @@
+# W3C OWL 2 test case 'consistent-dataproperty-disjointness' (status Approved, ConsistencyTest, semantics DIRECT and RDF-BASED)
+# source: https://www.w3.org/2009/11/owl-test/all.rdf (unpacked copy, test.json below)
+# {
+#  "iri": "http://owl.semanticweb.org/id/Consistent-2Ddataproperty-2Ddisjointness",
+#  "types": [
+#   "ProfileIdentificationTest",
+#   "ConsistencyTest"
+#  ],
+#  "status": "Approved",
+#  "semantics": [
+#   "DIRECT",
+#   "RDF-BASED"
+#  ],
+#  "species": [
+#   "FULL",
+#   "DL"
+#  ],
+#  "profile": [],
+#  "files": {
+#   "premise": [
+#    "ofn"
+#   ]
+#  },
+#  "imports": [],
+#  "identifier": "consistent-dataproperty-disjointness",
+#  "creator": "Birte Glimm",
+#  "description": "The datatype properties dp1 and dp2 are disjoint, but the individual a can have 10 as a filler for dp1 and 18 as filler for dp2, which satisfies the disjointness.",
+#  "normativeSyntax": [
+#   "FUNCTIONAL"
+#  ],
+#  "dir": "consistent-dataproperty-disjointness"
+# }
+Prefix(:=<http://example.org/>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(
+  Declaration(NamedIndividual(:a))
+  Declaration(DataProperty(:dp1))
+  Declaration(DataProperty(:dp2))
+  Declaration(Class(:A))
+  DisjointDataProperties(:dp1 :dp2) 
+  DataPropertyAssertion(:dp1 :a "10"^^xsd:integer)
+  SubClassOf(:A DataSomeValuesFrom(:dp2 
+    DatatypeRestriction(xsd:integer 
+      xsd:minInclusive "18"^^xsd:integer 
+      xsd:maxInclusive "18"^^xsd:integer)
+    )
+  )
+  ClassAssertion(:A :a)
+)

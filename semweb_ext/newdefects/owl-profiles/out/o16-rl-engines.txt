@@ -1,0 +1,2 @@
+owlrl 7.6.2 : :a :q :b derived? False
+reasonable 0.4.4: :a :q :b derived? False

@@ -1,0 +1,2 @@
+merged axioms=1403 logical=272
+hermit: EXCEPTION IllegalArgumentException: Non-simple property '<http://www.w3.org/ns/sosa/hasFeatureOfInterest>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://www.w3.org/ns/sosa/hasFeatureOfInterest> owl:Thing)'.

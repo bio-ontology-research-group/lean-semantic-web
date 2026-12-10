@@ -1,0 +1,61 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#big",
+  "shape": "http://ex.example/#TD",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#big",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "12345",
+          "type": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "totaldigits": 3
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": {
+          "value": "12345",
+          "type": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "shape": "http://ex.example/#TD",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "totaldigits": 3
+        },
+        "errors": [
+          {
+            "type": "NodeConstraintDetail",
+            "message": "facet violation: expected totaldigits of 3 but got 12345"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "totaldigits": 3
+          }
+        }
+      ]
+    }
+  ]
+}

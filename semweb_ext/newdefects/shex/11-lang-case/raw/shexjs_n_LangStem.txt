@@ -1,0 +1,46 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#n",
+  "shape": "http://ex.example/#LangStem",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "values": [
+        {
+          "type": "LanguageStem",
+          "stem": "en"
+        }
+      ]
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "x",
+          "language": "en"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "x",
+            "language": "en"
+          },
+          "shape": "http://ex.example/#LangStem",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "LanguageStem",
+                "stem": "en"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+╭──────────┬────────────┬────────┬─────────────────────────────────────────────╮
+│ Node     │ Shape      │ Status │ Summary                                     │
+├──────────┼────────────┼────────┼─────────────────────────────────────────────┤
+│ ex:Alice │ ex:NoExtra │ FAIL   │ property foaf:givenName: expected at least… │
+╰──────────┴────────────┴────────┴─────────────────────────────────────────────╯
+
+ex:Alice@ex:NoExtra FAIL
+  ex:Alice does not conform to ex:NoExtra: property foaf:givenName: expected at least 1 value, found 0 (at @ex:NoExtra~foaf:givenName)

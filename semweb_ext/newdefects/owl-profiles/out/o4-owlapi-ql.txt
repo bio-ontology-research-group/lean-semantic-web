@@ -1,0 +1,39 @@
+== OWL API 3.5.7
+ql-asymmetric.ofn QL inProfile=true
+ql-functional-control.ofn QL inProfile=false
+    FunctionalObjectProperty axioms are not allowed in profile. FunctionalObjectProperty(<http://example.org/n#p>) [in ontology OntologyID(OntologyIRI(<http://example.org/n/ql-functional-con
+ql-irreflexive-inverse.ofn QL inProfile=false
+    IrrefexiveObjectProperty axioms are not allowed in profile. IrreflexiveObjectProperty(InverseOf(<http://example.org/n#p>)) [in ontology OntologyID(OntologyIRI(<http://example.org/n/ql-ir
+ql-irreflexive.ofn QL inProfile=false
+    IrrefexiveObjectProperty axioms are not allowed in profile. IrreflexiveObjectProperty(<http://example.org/n#p>) [in ontology OntologyID(OntologyIRI(<http://example.org/n/ql-irreflexive>)
+ql-reflexive.ofn QL inProfile=true
+== OWL API 4.0.2
+ql-asymmetric.ofn QL inProfile=true
+ql-functional-control.ofn QL inProfile=false
+    Axiom type not allowed in profile [FunctionalObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/ql-functional-control>) VersionIRI(<null>))]
+ql-irreflexive-inverse.ofn QL inProfile=false
+    Axiom type not allowed in profile [IrreflexiveObjectProperty(InverseOf(<http://example.org/n#p>)) in OntologyID(OntologyIRI(<http://example.org/n/ql-irreflexive-inverse>) VersionIRI(<nul
+ql-irreflexive.ofn QL inProfile=false
+    Axiom type not allowed in profile [IrreflexiveObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/ql-irreflexive>) VersionIRI(<null>))]
+ql-reflexive.ofn QL inProfile=true
+== OWL API 4.5.29
+ql-asymmetric.ofn QL inProfile=true
+ql-functional-control.ofn QL inProfile=false
+    Axiom type not allowed in profile [FunctionalObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/ql-functional-control>) VersionIRI(<null>))]
+ql-irreflexive-inverse.ofn QL inProfile=true
+ql-irreflexive.ofn QL inProfile=true
+ql-reflexive.ofn QL inProfile=true
+== OWL API 5.1.20
+ql-asymmetric.ofn QL inProfile=true
+ql-functional-control.ofn QL inProfile=false
+    Axiom type not allowed in profile [FunctionalObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/ql-functional-control>) VersionIRI(<null>))]
+ql-irreflexive-inverse.ofn QL inProfile=true
+ql-irreflexive.ofn QL inProfile=true
+ql-reflexive.ofn QL inProfile=true
+== OWL API 5.5.1
+ql-asymmetric.ofn QL inProfile=true
+ql-functional-control.ofn QL inProfile=false
+    Axiom type not allowed in profile [FunctionalObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/ql-functional-control>) VersionIRI(<null>))]
+ql-irreflexive-inverse.ofn QL inProfile=true
+ql-irreflexive.ofn QL inProfile=true
+ql-reflexive.ofn QL inProfile=true

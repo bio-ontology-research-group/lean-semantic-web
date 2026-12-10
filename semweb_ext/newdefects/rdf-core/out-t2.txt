@@ -1,0 +1,46 @@
+######## t2-ask.rq
+Jena 5.2.0
+== RDFS level full
+ASK true
+== RDFS level default
+ASK true
+== RDFS level simple
+ASK true
+== no reasoner
+ASK true
+== RDF4J SchemaCachingRDFSInferencer = true
+ASK true
+== RDF4J SchemaCachingRDFSInferencer = false
+ASK true
+rdflib 7.6.0 owlrl 7.6.2
+== rdflib, no reasoner
+ASK True
+== owlrl RDFS_Semantics (axiomatic_triples=True)
+ASK True
+== owlrl OWLRL_Semantics (axiomatic_triples=True)
+ASK True
+== pyoxigraph 0.5.14 no reasoner
+ASK True
+######## t2-ask-shared.rq
+Jena 5.2.0
+== RDFS level full
+ASK true
+== RDFS level default
+ASK true
+== RDFS level simple
+ASK true
+== no reasoner
+ASK true
+== RDF4J SchemaCachingRDFSInferencer = true
+ASK true
+== RDF4J SchemaCachingRDFSInferencer = false
+ASK true
+rdflib 7.6.0 owlrl 7.6.2
+== rdflib, no reasoner
+ASK True
+== owlrl RDFS_Semantics (axiomatic_triples=True)
+ASK True
+== owlrl OWLRL_Semantics (axiomatic_triples=True)
+ASK True
+== pyoxigraph 0.5.14 no reasoner
+ASK True

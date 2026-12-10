@@ -1,0 +1,15 @@
+[
+    {
+        "@id": "http://example.org/vc",
+        "@type": [
+            "https://www.w3.org/2018/credentials#VerifiableCredential",
+            "http://evil.example/ZEvil"
+        ],
+        "http://evil.example/sec#nonce": [
+            {
+                "@value": "1",
+                "@type": "http://evil.example/xsd#integer"
+            }
+        ]
+    }
+]

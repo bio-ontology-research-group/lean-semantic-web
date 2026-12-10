@@ -1,0 +1,1 @@
+{"op": "compact", "input": "in.jsonld", "context": "ctx.jsonld", "base": "http://example.org/doc"}

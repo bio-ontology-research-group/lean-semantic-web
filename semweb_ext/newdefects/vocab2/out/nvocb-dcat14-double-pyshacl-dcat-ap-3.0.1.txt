@@ -1,0 +1,16 @@
+Validation Report
+Conforms: False
+Results (2):
+Constraint Violation in DatatypeConstraintComponent (http://www.w3.org/ns/shacl#DatatypeConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DistributionShape/42110293925ce8bdb81f82dee95d1f78b2fca91c>
+	Focus Node: ex:dist
+	Value Node: Literal("10.5", datatype=xsd:double)
+	Result Path: dcat:spatialResolutionInMeters
+	Message: Value is not Literal with datatype xsd:decimal
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DistributionShape/e0065293221c5851ec508ae96cd4ad03ffdedd19>
+	Focus Node: ex:dist
+	Result Path: dcat:accessURL
+	Message: Less than 1 values on ex:dist->dcat:accessURL

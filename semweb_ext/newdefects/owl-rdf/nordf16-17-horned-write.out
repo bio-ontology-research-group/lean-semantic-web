@@ -1,0 +1,17 @@
+### py-horned-owl 3.0.0 writes nordf-equiv3.ofn
+<http://example.org/A> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://example.org/A> <http://www.w3.org/2002/07/owl#equivalentClass> <http://example.org/C> .
+<http://example.org/A> <http://www.w3.org/2002/07/owl#equivalentClass> _:N60d17fba4b5b401f8eeb95b9135a8f9c .
+<http://example.org/B> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://example.org/C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://example.org/o> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://example.org/p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+_:N60d17fba4b5b401f8eeb95b9135a8f9c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+_:N60d17fba4b5b401f8eeb95b9135a8f9c <http://www.w3.org/2002/07/owl#onProperty> <http://example.org/p> .
+_:N60d17fba4b5b401f8eeb95b9135a8f9c <http://www.w3.org/2002/07/owl#someValuesFrom> <http://example.org/B> .
+### py-horned-owl 3.0.0 writes nordf-invprops-forward.ofn
+Traceback (most recent call last):
+  File "$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-rdf/horned_write.py", line 3, in <module>
+    o = pyhornedowl.open_ontology_from_file(sys.argv[1], "ofn")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Failed to open ontology: ParserError(SyntaxError { line: 4, col: 25, caret: 24, expected: ["IRI"], within: Some("InverseObjectProperties"), found: "`ObjectInverseOf(ex:p) ex...`", line_text: "InverseObjectProperties(ObjectInverseOf(ex:p) ex:q)" }, BytePosition(158))

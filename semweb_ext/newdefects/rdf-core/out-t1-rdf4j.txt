@@ -1,0 +1,19 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+== RDF4J SchemaCachingRDFSInferencer = true
+control: rdf:Statement a rdfs:Class | true
+control: rdf:langString a rdfs:Datatype | false
+table:   rdf:XMLLiteral a rdfs:Class | true
+table:   rdf:HTML a rdfs:Class | false
+extra:   rdf:XMLLiteral a rdfs:Datatype | true
+extra:   rdf:HTML a rdfs:Datatype | false
+extra:   rdf:JSON a rdfs:Class | false
+== RDF4J SchemaCachingRDFSInferencer = false
+control: rdf:Statement a rdfs:Class | false
+control: rdf:langString a rdfs:Datatype | false
+table:   rdf:XMLLiteral a rdfs:Class | false
+table:   rdf:HTML a rdfs:Class | false
+extra:   rdf:XMLLiteral a rdfs:Datatype | false
+extra:   rdf:HTML a rdfs:Datatype | false
+extra:   rdf:JSON a rdfs:Class | false

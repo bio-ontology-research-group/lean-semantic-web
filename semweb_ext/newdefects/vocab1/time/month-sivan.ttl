@@ -1,0 +1,10 @@
+@prefix : <http://www.w3.org/2006/time#> .
+@prefix ex: <http://example.org/time/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# 4.1.10: "Membership of the class :MonthOfYear is open, to allow for alternative annual calendars and different month names."
+# A Hebrew month described in its own calendar, as the open-membership note invites.
+<http://dbpedia.org/resource/Hebrew_calendar> owl:differentFrom <http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> .
+ex:Sivan a :MonthOfYear ;
+  :hasTRS <http://dbpedia.org/resource/Hebrew_calendar> ;
+  :unitType :unitMonth .

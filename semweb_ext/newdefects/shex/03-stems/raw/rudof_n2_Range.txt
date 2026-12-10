@@ -1,0 +1,8 @@
+╭───────┬──────────┬────────┬──────────────────────────────────────────────────╮
+│ Node  │ Shape    │ Status │ Summary                                          │
+├───────┼──────────┼────────┼──────────────────────────────────────────────────┤
+│ ex:n2 │ ex:Range │ FAIL   │ property ex:p value <http://a.example/x>: Value… │
+╰───────┴──────────┴────────┴──────────────────────────────────────────────────╯
+
+ex:n2@ex:Range FAIL
+  ex:n2 does not conform to ex:Range: property ex:p value <http://a.example/x>: Value http://a.example/x not in [<http://a.example/>~ - http://a.example/x ] (at @ex:Range~ex:p)

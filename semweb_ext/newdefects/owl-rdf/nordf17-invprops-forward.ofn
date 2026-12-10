@@ -1,0 +1,5 @@
+Prefix(ex:=<http://example.org/>)
+Ontology(<http://example.org/o>
+Declaration(ObjectProperty(ex:p)) Declaration(ObjectProperty(ex:q))
+InverseObjectProperties(ObjectInverseOf(ex:p) ex:q)
+)

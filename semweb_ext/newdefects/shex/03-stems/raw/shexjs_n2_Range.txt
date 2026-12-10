@@ -1,0 +1,89 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#n2",
+  "shape": "http://ex.example/#Range",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n2",
+        "predicate": "http://ex.example/#p",
+        "object": "http://a.example/x"
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "values": [
+            {
+              "type": "IriStemRange",
+              "stem": "http://a.example/",
+              "exclusions": [
+                "http://a.example/x"
+              ]
+            }
+          ]
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": "http://a.example/x",
+        "shape": "http://ex.example/#Range",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "values": [
+            {
+              "type": "IriStemRange",
+              "stem": "http://a.example/",
+              "exclusions": [
+                "http://a.example/x"
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "type": "ValueSetMismatch",
+            "values": [
+              {
+                "type": "IriStemRange",
+                "stem": "http://a.example/",
+                "exclusions": [
+                  "http://a.example/x"
+                ]
+              }
+            ],
+            "actual": "http://a.example/x",
+            "message": "value http://a.example/x not found in set [{\"type\":\"IriStemRange\",\"stem\":\"http://a.example/\",\"exclusions\":[\"http://a.example/x\"]}]"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStemRange",
+                "stem": "http://a.example/",
+                "exclusions": [
+                  "http://a.example/x"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

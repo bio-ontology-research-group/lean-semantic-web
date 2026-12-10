@@ -1,0 +1,6 @@
+Errors:
+  Focus: http://ex.example/#n5
+  Start: http://ex.example/#LangRange
+  Reason:   Testing ex:n5 against shape http://ex.example/#LangRange
+    Node: "colour"@en-us not in value set:
+	 {"values": [{"stem": "en", "exclusions": ["en-us"], "type": ...

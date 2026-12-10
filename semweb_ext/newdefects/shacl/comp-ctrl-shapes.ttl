@@ -1,0 +1,9 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# O5: parameter declared with sh:path <http://example.org/lang>; the validator uses $lang
+ex:C a sh:ConstraintComponent ;
+  sh:parameter [ sh:path <http://example.org/lang> ] ;
+  sh:validator [ a sh:SPARQLAskValidator ; sh:message "bound ?lang = {$lang}" ;
+     sh:ask "ASK { FILTER($value = $lang) }" ] .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ; sh:property [ sh:path ex:p ; <http://example.org/lang> 5 ] .

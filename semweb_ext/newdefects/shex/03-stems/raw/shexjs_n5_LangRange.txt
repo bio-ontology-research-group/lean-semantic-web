@@ -1,0 +1,98 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#n5",
+  "shape": "http://ex.example/#LangRange",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n5",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "colour",
+          "language": "en-us"
+        }
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "values": [
+            {
+              "type": "LanguageStemRange",
+              "stem": "en",
+              "exclusions": [
+                "en-us"
+              ]
+            }
+          ]
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": {
+          "value": "colour",
+          "language": "en-us"
+        },
+        "shape": "http://ex.example/#LangRange",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "values": [
+            {
+              "type": "LanguageStemRange",
+              "stem": "en",
+              "exclusions": [
+                "en-us"
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "type": "ValueSetMismatch",
+            "values": [
+              {
+                "type": "LanguageStemRange",
+                "stem": "en",
+                "exclusions": [
+                  "en-us"
+                ]
+              }
+            ],
+            "actual": {
+              "value": "colour",
+              "language": "en-us"
+            },
+            "message": "value colour not found in set [{\"type\":\"LanguageStemRange\",\"stem\":\"en\",\"exclusions\":[\"en-us\"]}]"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "LanguageStemRange",
+                "stem": "en",
+                "exclusions": [
+                  "en-us"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

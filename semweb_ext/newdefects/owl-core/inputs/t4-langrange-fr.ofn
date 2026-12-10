@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t4-langrange-fr>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a))
+DataPropertyAssertion(ex:p ex:a "abc"@fr)
+ClassAssertion(DataAllValuesFrom(ex:p DatatypeRestriction(rdf:PlainLiteral rdf:langRange "de-DE")) ex:a)
+)

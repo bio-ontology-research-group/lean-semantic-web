@@ -1,0 +1,9 @@
+PREFIX ex: <http://ex.example/#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+ex:n ex:p 1 .
+ex:m ex:p 1 .
+ex:m ex:p 2 .
+ex:m ex:q 3 .
+ex:z ex:q 1 .

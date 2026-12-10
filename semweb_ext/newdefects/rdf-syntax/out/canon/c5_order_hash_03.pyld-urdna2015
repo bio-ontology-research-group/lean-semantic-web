@@ -1,0 +1,4 @@
+_:c14n0 <http://e/ca～> "1" .
+_:c14n0 <http://e/ca😀> "2" .
+_:c14n1 <http://e/qca> "z" .
+_:c14n1 <http://e/rca> _:c14n0 .

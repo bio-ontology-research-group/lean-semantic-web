@@ -1,0 +1,3 @@
+ex:n5@!ex:LangRange
+   # ex:n5@ex:LangRange: # of values for ex:p failed}
+   #  #values that failed: "colour"@en-us: Node doesn't belong to LanguageStemRange(LanguageStemRangeLang(@en),Some(List(LanguageTagExclusion(@en-us))))

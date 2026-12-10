@@ -1,0 +1,23 @@
+== OWL API 3.5.7
+rl-irreflexive.ofn RL inProfile=true
+rl-reflexive-control.ofn RL inProfile=true
+rl-transitive.ofn RL inProfile=true
+== OWL API 4.0.2
+rl-irreflexive.ofn RL inProfile=true
+rl-reflexive-control.ofn RL inProfile=true
+rl-transitive.ofn RL inProfile=true
+== OWL API 4.5.29
+rl-irreflexive.ofn RL inProfile=true
+rl-reflexive-control.ofn RL inProfile=false
+    Axiom type not allowed in profile [ReflexiveObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/rl-reflexive-control>) VersionIRI
+rl-transitive.ofn RL inProfile=true
+== OWL API 5.1.20
+rl-irreflexive.ofn RL inProfile=true
+rl-reflexive-control.ofn RL inProfile=false
+    Axiom type not allowed in profile [ReflexiveObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/rl-reflexive-control>) VersionIRI
+rl-transitive.ofn RL inProfile=true
+== OWL API 5.5.1
+rl-irreflexive.ofn RL inProfile=true
+rl-reflexive-control.ofn RL inProfile=false
+    Axiom type not allowed in profile [ReflexiveObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/rl-reflexive-control>) VersionIRI
+rl-transitive.ofn RL inProfile=true

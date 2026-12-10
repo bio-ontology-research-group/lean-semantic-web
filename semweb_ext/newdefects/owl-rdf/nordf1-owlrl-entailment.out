@@ -1,0 +1,18 @@
+== owlrl 7.6.2 rdflib 7.6.0
+errors: []
+ex:q rdf:type ex:RE: True
+owl:topObjectProperty rdf:type owl:DatatypeProperty: False
+ex:q rdf:type rdfs:Literal: False
+ex:q rdf:type owl:Nothing: False
+== owlrl 6.0.2 rdflib 6.3.2
+errors: []
+ex:q rdf:type ex:RE: True
+owl:topObjectProperty rdf:type owl:DatatypeProperty: False
+ex:q rdf:type rdfs:Literal: False
+ex:q rdf:type owl:Nothing: False
+== owlrl 7.6.2, string facets (nordf1-c)
+errors: ["term 'langRange' not in namespace 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'"]
+ex:q rdf:type ex:RE: False
+== owlrl 6.0.2, string facets (nordf1-c)
+errors: ["term 'langRange' not in namespace 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'"]
+ex:q rdf:type ex:RE: False

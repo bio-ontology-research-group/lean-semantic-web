@@ -1,0 +1,9 @@
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DistributionShape/e0065293221c5851ec508ae96cd4ad03ffdedd19>
+	Focus Node: ex:dist
+	Result Path: dcat:accessURL
+	Message: Less than 1 values on ex:dist->dcat:accessURL

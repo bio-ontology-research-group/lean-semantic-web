@@ -1,0 +1,10 @@
+@base <http://example.com/map/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+# O2: referencing object map without join condition; parent logical table = child logical table
+<#TM1> rr:logicalTable [ rr:tableName "EMP" ];
+  rr:subjectMap [ rr:template "http://example.com/emp/{EMPNO}"; rr:class ex:Employee ];
+  rr:predicateObjectMap [ rr:predicate ex:desc;
+     rr:objectMap [ rr:parentTriplesMap <#TM2> ] ] .
+<#TM2> rr:logicalTable [ rr:tableName "EMP" ];
+  rr:subjectMap [ rr:template "http://example.com/empdesc/{EMPNO}" ] .

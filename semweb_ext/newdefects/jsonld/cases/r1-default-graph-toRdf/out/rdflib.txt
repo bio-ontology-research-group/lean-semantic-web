@@ -1,0 +1,2 @@
+<http://ex/s> <http://ex/p> "v"  .
+<http://ex/s> <http://ex/q> <http://ex/o>  .

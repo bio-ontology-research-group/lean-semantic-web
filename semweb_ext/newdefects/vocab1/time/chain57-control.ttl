@@ -1,0 +1,13 @@
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/t#> .
+# OWL-Time 5.7 (alignment of PROV-O with OWL-Time), verbatim axioms
+prov:Activity           rdfs:subClassOf    time:TemporalEntity .
+prov:InstantaneousEvent rdfs:subClassOf    time:Instant .
+prov:atTime             rdfs:subPropertyOf time:inXSDDateTime .
+# data: an activity whose end instant carries a date-time
+ex:act a prov:Activity ; time:hasEnd ex:i .
+ex:i a time:Instant ; time:inXSDDateTime "2020-01-01T00:00:00Z"^^xsd:dateTime .

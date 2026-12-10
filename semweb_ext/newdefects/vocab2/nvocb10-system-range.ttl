@@ -1,0 +1,10 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix ssn-system: <http://www.w3.org/ns/ssn/systems/> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb10> a owl:Ontology .
+# A thermometer (a Sensor, hence a System) with an operating range, as in SSN Example B.9.
+ex:thermo a sosa:Sensor ;
+    ssn-system:hasOperatingRange ex:opRange .
+ex:opRange a ssn-system:OperatingRange .

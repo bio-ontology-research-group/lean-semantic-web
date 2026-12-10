@@ -1,0 +1,2 @@
+ex:n6@ex:LangRange
+   # ex:n6 passed  [ @en~ -@en-us] {1,1} for path ex:p

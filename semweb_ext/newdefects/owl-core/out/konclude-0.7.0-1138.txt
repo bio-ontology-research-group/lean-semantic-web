@@ -1,0 +1,126 @@
+#### t10-simple-scope-filler.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SIF'.
+info: Ontology 't10-simple-scope-filler.ofn' is consistent.
+exit=0
+#### t11-totaldigits.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALI+'.
+info: Ontology 't11-totaldigits.ofn' is consistent.
+exit=0
+#### t1a-topinv-maxcard.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SOIF'.
+info: Ontology 't1a-topinv-maxcard.ofn' is consistent.
+exit=0
+#### t1b-top-maxcard.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SOIF'.
+exit=139
+#### t1c-topinv-functional.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SHOIF'.
+exit=139
+#### t1d-topinv-disjoint.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALHI+'.
+info: Ontology 't1d-topinv-disjoint.ofn' is consistent.
+exit=0
+#### t1e-topinv-maxcard2-consistent.ofn
+info: Starting consistency checking for 't1e-topinv-maxcard2-consistent.ofn'.
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SOIN'.
+info: Ontology 't1e-topinv-maxcard2-consistent.ofn' is consistent.
+exit=0
+#### t1f-top-functional.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SOIF'.
+exit=139
+#### t2-double-inverse.ofn
+error: XML parsing error at 1:1: 'Start tag expected.'.
+error: Stream-based OWL2/Functional ontology parsing error: Encountered ObjectInverseOf at line 4, column 41 while parsing 'iri'.
+error: Stream-based OWL2/Functional ontology parsing for 't2-double-inverse.ofn' failed.
+error: Stream-based OWL2/XML ontology parsing error: XML parsing error at 1:1: 'Start tag expected.'.
+error: Stream-based OWL2/XML ontology parsing for 't2-double-inverse.ofn' failed.
+error: RDF/XML parsing of 't2-double-inverse.ofn' with Redland Raptor failed due to error 'XML parser error: Document is empty'.
+error: RDF Turtle parsing of 't2-double-inverse.ofn' with Redland Raptor failed due to error 'syntax error at '(''.
+error: All parsers failed for 't2-double-inverse.ofn'.
+info: Ontology 't2-double-inverse.ofn' is consistent.
+exit=0
+#### t3a-anon-assert.ofn
+info: Ontology 't3a-anon-assert.ofn' is consistent.
+exit=0
+#### t3b-exist.ofn
+info: Ontology 't3b-exist.ofn' is consistent.
+exit=0
+#### t4-langrange-de-DE-1996.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+info: Ontology 't4-langrange-de-DE-1996.ofn' is consistent.
+exit=0
+#### t4-langrange-de-DE.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+info: Ontology 't4-langrange-de-DE.ofn' is consistent.
+exit=0
+#### t4-langrange-de-Deva.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+info: Ontology 't4-langrange-de-Deva.ofn' is consistent.
+exit=0
+#### t4-langrange-de-Latn-DE.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+info: Ontology 't4-langrange-de-Latn-DE.ofn' is consistent.
+exit=0
+#### t4-langrange-fr.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+info: Ontology 't4-langrange-fr.ofn' is consistent.
+exit=0
+#### t5a-anyuri-space.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALI+'.
+info: Ontology 't5a-anyuri-space.ofn' is consistent.
+exit=0
+#### t5b-anyuri-angle.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALI+'.
+info: Ontology 't5b-anyuri-angle.ofn' is consistent.
+exit=0
+#### t5c-anyuri-control.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALI+'.
+info: Ontology 't5c-anyuri-control.ofn' is consistent.
+exit=0
+#### t5d-anyuri-range-space.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALI+'.
+info: Ontology 't5d-anyuri-range-space.ofn' is consistent.
+exit=0
+#### t6a-rational-long-eq.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALIF(D)+'.
+info: Ontology 't6a-rational-long-eq.ofn' is consistent.
+exit=0
+#### t6b-rational-long-neq.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALIF(D)+'.
+info: Ontology 't6b-rational-long-neq.ofn' is inconsistent.
+exit=0
+#### t6c-rational-small-eq.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALIF(D)+'.
+info: Ontology 't6c-rational-small-eq.ofn' is consistent.
+exit=0
+#### t6d-rational-space.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALI+'.
+info: Ontology 't6d-rational-space.ofn' is consistent.
+exit=0
+#### t6e-integer-long-neq.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALIF(D)+'.
+info: Ontology 't6e-integer-long-neq.ofn' is inconsistent.
+exit=0
+#### t6f-rational-denominator-long.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALIF(D)+'.
+info: Ontology 't6f-rational-denominator-long.ofn' is inconsistent.
+exit=0
+#### t7-disjoint-duplicate.ofn
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SI'.
+info: Ontology 't7-disjoint-duplicate.ofn' is inconsistent.
+exit=0
+#### t8a-owl-prefix-same.ofn
+info: Ontology 't8a-owl-prefix-same.ofn' is consistent.
+exit=0
+#### t8b-owl-prefix-other.ofn
+info: Ontology 't8b-owl-prefix-other.ofn' is consistent.
+exit=0
+#### t8c-no-prefix-control.ofn
+info: Ontology 't8c-no-prefix-control.ofn' is consistent.
+exit=0
+#### t9a-topdata-declared.ofn
+info: Ontology 't9a-topdata-declared.ofn' is consistent.
+exit=0
+#### t9b-topdata-domain-control.ofn
+info: Ontology 't9b-topdata-domain-control.ofn' is consistent.
+exit=0

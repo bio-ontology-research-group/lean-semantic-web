@@ -1,0 +1,36 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#fewfrac",
+  "shape": "http://ex.example/#FD",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "fractiondigits": 2
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#fewfrac",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "1.5",
+          "type": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "1.5",
+            "type": "http://www.w3.org/2001/XMLSchema#decimal"
+          },
+          "shape": "http://ex.example/#FD",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "fractiondigits": 2
+          }
+        }
+      }
+    ]
+  }
+}

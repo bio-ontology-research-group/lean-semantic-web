@@ -1,0 +1,11 @@
+Commands (DATA=$DATA/semweb-audit-scratch; tools under $DATA/newdefects/rules; all outputs in out/)
+Java 21.0.11 (Debian), Python 3.12.12.
+python venv: clipspy 1.0.6, experta 1.9.4 (frozendict upgraded to >=2 for Python 3.12), owlready2 0.51, lxml 6.2.1, rdflib 7.6.0
+OWL API 4.5.29 + HermiT 1.4.5.456: classpath $DATA/vocabularies/wild/jars/robot.jar (run.sh, java/SProbe4.java)
+OWL API 5.5.1 + Openllet 2.6.5: Maven 3.9.9 `dependency:copy-dependencies` of com.github.galigator.openllet:openllet-owlapi:2.6.5 (run5.sh, java/SProbe5.java)
+SWRLAPI 2.1.4 + Drools/KIE 7.74.1: Maven copy-dependencies of edu.stanford.swrl:swrlapi-drools-engine:2.1.4; mvel2 2.4.15 replaced by 2.5.2.Final
+  (2.4.15 fails on JDK 21: ClassNotFoundException java.lang.Compiler); run with -Dmvel2.disable.jit=true (run_swrlapi.sh, java/SwrlApiProbe.java)
+PRD: prd_or_clips.py prd_or_experta.py java/DroolsOr.java prd_notexists.py java/DroolsNotExists.java  -> out/prd_engines.out.txt
+SWRL: swrl/*.ofn (OWL functional syntax with DLSafeRule) -> out/swrl_tools.out.txt
+BLD lists: bld/validate.py (lxml XMLSchema on BLDRule.xsd/BLDCond.xsd copied from the BLD appendix) -> bld/validate.out.txt
+owlready2 Pellet (swrl/owlready2_swrl.py): fails on Java 21, the bundled jena jar contains class files of version 69 (Java 25). No result.

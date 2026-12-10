@@ -1,0 +1,3 @@
+#### t7-disjoint-duplicate.nt (as Turtle)
+info: Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SI'.
+info: Ontology 't7.ttl' is inconsistent.

@@ -1,0 +1,61 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#k",
+  "shape": "http://ex.example/#DT",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#k",
+        "predicate": "http://ex.example/#q",
+        "object": {
+          "value": "2016-07",
+          "type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#q",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": {
+          "value": "2016-07",
+          "type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "shape": "http://ex.example/#DT",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "errors": [
+          {
+            "type": "NodeConstraintDetail",
+            "message": "illegal dateTime value: 2016-07"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#q",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+          }
+        }
+      ]
+    }
+  ]
+}

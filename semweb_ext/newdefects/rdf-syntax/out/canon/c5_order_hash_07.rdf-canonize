@@ -1,0 +1,4 @@
+_:c14n0 <http://e/ab😀> "2" .
+_:c14n0 <http://e/ab～> "1" .
+_:c14n1 <http://e/qab> "z" .
+_:c14n1 <http://e/rab> _:c14n0 .

@@ -1,0 +1,9 @@
+{
+ "@context": {
+  "@base": null
+ },
+ "@id": "relative",
+ "http://ex/p": {
+  "@id": "other"
+ }
+}

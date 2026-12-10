@@ -1,0 +1,40 @@
+a04_optional_filter_error.rq: rows(1)=['x=<http://example.org/a> w=UNBOUND']
+a10_bnode_zero_or_more.rq: rows(4)=['y=<http://example.org/a>', 'y=<http://example.org/a>', 'y=<http://example.org/b>', 'y=<http://example.org/b>']
+a10_bnode_zero_or_more_ctrl_var.rq: rows(4)=['y=<http://example.org/a>', 'y=<http://example.org/a>', 'y=<http://example.org/b>', 'y=<http://example.org/b>']
+a10_bnode_zero_or_more_term.rq: ASK=true
+a11_exists_in_bind.rq: rows(2)=['s=<http://example.org/a> e="true"^^<http://www.w3.org/2001/XMLSchema#boolean>', 's=<http://example.org/b> e="false"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+a12_bnode_label_across_filter.rq: rows(1)=['x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+a15_unaggregated_projection.rq: ERROR SyntaxError: error at 4:1: expected one of "$", "(", ":", "<", "?", ABS, AVG, DAY, IRI, MAX, MD5, MIN, NOT, NOW, STR, SUM, The SELECT contains a variable that is unbound, URI, ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0
+a16_group_by_as.rq: ERROR SyntaxError: error at 4:1: expected one of "$", "(", ":", "<", "?", LANGMATCHES, The SELECT contains a variable that is unbound, ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='\u{00D6}' | '\u{00D8}'..='\u{00F6}' | '\u
+a16_group_by_as_count.rq: rows(2)=['v="1"^^<http://www.w3.org/2001/XMLSchema#string> n="2"^^<http://www.w3.org/2001/XMLSchema#integer>', 'v="2"^^<http://www.w3.org/2001/XMLSchema#string> n="1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+a17_group_no_aggregate_ask.rq: ERROR SyntaxError: error at 4:1: expected one of "$", "(", ":", "<", "?", ABS, AVG, DAY, IRI, MAX, MD5, MIN, NOT, NOW, SELECT * is not authorized with GROUP BY, STR, SUM, URI, ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='
+a17_group_no_aggregate_construct.rq: ERROR SyntaxError: error at 4:1: expected one of "$", "(", ":", "<", "?", ABS, AVG, DAY, IRI, MAX, MD5, MIN, NOT, NOW, SELECT * is not authorized with GROUP BY, STR, SUM, URI, ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='
+a17_group_no_aggregate_select.rq: rows(3)=['one="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 'one="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 'one="1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+a18_count_star_duplicates.rq: rows(1)=['s=<http://example.org/a> n="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+a20_min_max_error.rq: rows(1)=['min=UNBOUND max=UNBOUND']
+e01a_simple_vs_xsdstring.rq: rows(1)=['r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e01b_lang_eq_different.rq: rows(1)=['r="false"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e01c_lang_neq_different.rq: rows(1)=['r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e01d_int_eq_string.rq: rows(1)=['r="false"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e01e_simple_vs_lang.rq: rows(1)=['r="false"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e02_illtyped_eq.rq: rows(9)=['a=<http://example.org/b1> b=<http://example.org/b1> eq="true"^^<http://www.w3.org/2001/XMLSchema#boolean>', 'a=<http://example.org/b1> b=<http://example.org/i1> eq=UNBOUND', 'a=<http://example.org/b1> b=<http://example.org/i2> eq=UNBOUND', 'a=<http://example.org/i1> b=<http://example.org/b1> eq=UNBOUND', 'a=<http://example.org/i1> b=<http://example.org/i1> eq="true"^^<http://www.w3.org/2001/XMLSchema#boolean>', 'a=<http://example.org/i1> b=<http://example.org/i2> eq=UNBOUND', 'a=<http://example.org/i2> b=<http://example.org/b1> eq=UNBOUND', 'a=<http://example.org/i2> b=<http://example.org/i1> eq=UNBOUND', 'a=<http://example.org/i2> b=<http://example.org/i2> eq="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e03_ask_limit0.rq: ASK=false
+e03_ask_offset1.rq: ASK=false
+e03_ask_order_by.rq: ASK=true
+e04_order_by_incomparable.rq: rows(6)=['o="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 'o="a"^^<http://example.org/dt>', 'o="a"@en', 'o="a"@fr', 'o="b"@en', 'o="c"^^<http://www.w3.org/2001/XMLSchema#string>']
+e05_order_by_error.rq: rows(3)=['o="x"^^<http://www.w3.org/2001/XMLSchema#string>', 'o="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 'o="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+e05_order_by_error_desc.rq: rows(3)=['o="2"^^<http://www.w3.org/2001/XMLSchema#integer>', 'o="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 'o="x"^^<http://www.w3.org/2001/XMLSchema#string>']
+e06_construct_illegal.rq: triples(1)=['_:bnode <http://example.org/q> <http://example.org/a>']
+e07_in_unbound_empty.rq: rows(1)=['r1=UNBOUND r2=UNBOUND']
+e07_not_in_unbound_filter.rq: rows(0)=[]
+e08_replace_kind.rq: rows(1)=['r1="aZc"@en r2="aZc"^^<http://www.w3.org/2001/XMLSchema#string> r3="bc"@en']
+e09_concat_arity.rq: rows(1)=['r0=""^^<http://www.w3.org/2001/XMLSchema#string> r1="a"@en']
+e10_grammar83_path_in_bnode.rq: rows(1)=['o="1"^^<http://www.w3.org/2001/XMLSchema#integer> s=<http://example.org/a> x="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+e13_substr_decimal.rq: rows(1)=['r1=UNBOUND r2=UNBOUND']
+e14_regex_xsdstring_pattern.rq: rows(1)=['r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+e15_delete_nil.ru: UPDATE OK, triples now 1
+e15_delete_where_anon.ru: ERROR SyntaxError: error at 4:1: expected [_]
+e15_delete_where_collection.ru: ERROR SyntaxError: error at 4:1: expected [_]
+e18_escape_backslash_t.rq: rows(1)=['x="\\t"^^<http://www.w3.org/2001/XMLSchema#string> n="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+e18_escape_escaped_backslash.rq: rows(1)=['x="\\u0074"^^<http://www.w3.org/2001/XMLSchema#string> n="6"^^<http://www.w3.org/2001/XMLSchema#integer>']
+e18_escape_quote.rq: rows(1)=['x="""^^<http://www.w3.org/2001/XMLSchema#string>']

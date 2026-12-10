@@ -1,0 +1,4 @@
+ex:u@ex:UserShape
+,
+ex:i1@ex:IssueShape
+   # Node ex:i1 conforms empty shape

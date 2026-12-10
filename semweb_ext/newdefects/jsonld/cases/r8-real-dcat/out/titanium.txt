@@ -1,0 +1,60 @@
+[
+    {
+        "@id": "http://www.w3.org/ns/dcat#Dataset",
+        "http://www.w3.org/2004/02/skos/core#definition": [
+            {
+                "@value": "Raccolta di dati, pubblicati o curati da un'unica fonte, disponibili per l'accesso o il download in uno o più formati.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "Une collection de données, publiée ou élaborée par une seule source, et disponible pour accès ou téléchargement dans un ou plusieurs formats.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "قائمة بيانات منشورة أو مجموعة من قبل مصدر ما و متاح الوصول إليها أو تحميلها",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "Kolekce dat poskytovaná či řízená jedním zdrojem, která je k dispozici pro přístup či stažení v jednom či více formátech.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "En samling a data, udgivet eller udvalgt og arrangeret af en enkelt kilde og som der er adgang til i en eller flere repræsentationer.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "A collection of data, published or curated by a single source, and available for access or download in one or more representations.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "1つのエージェントによって公開またはキュレートされ、1つ以上の形式でアクセスまたはダウンロードできるデータの集合。",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "Una colección de datos, publicados o conservados por una única fuente, y disponibles para ser accedidos o descargados en uno o más formatos.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "Μία συλλογή από δεδομένα, δημοσιευμένη ή επιμελημένη από μία και μόνο πηγή, διαθέσιμη δε προς πρόσβαση ή μεταφόρτωση σε μία ή περισσότερες μορφές.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            }
+        ],
+        "http://www.w3.org/2004/02/skos/core#changeNote": [
+            {
+                "@value": "2018-02 - sottoclasse di dctype:Dataset rimosso perché l'ambito di dcat:Dataset include diversi altri tipi dal vocabolario dctype.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "2018-02 - odstraněno tvrzení o podtřídě dctype:Dataset, jelikož rozsah dcat:Dataset zahrnuje několik dalších typů ze slovníku dctype.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "2018-02 - subclass of dctype:Dataset removed because scope of dcat:Dataset includes several other types from the dctype vocabulary.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "2018-02 - se eliminó el axioma de subclase con dctype:Dataset porque el alcance de dcat:Dataset incluye muchos otros tipos del vocabulario dctype.",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "2018-02 - subklasse af dctype:Dataset fjernet da scope af dcat:Dataset omfatter flere forskellige typer fra dctype-vokabularet.",

@@ -1,0 +1,4 @@
+@prefix : <http://example.org/o10#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:b :p "1"^^xsd:integer .
+:c :p "2020-01-01T00:00:00"^^xsd:dateTime .

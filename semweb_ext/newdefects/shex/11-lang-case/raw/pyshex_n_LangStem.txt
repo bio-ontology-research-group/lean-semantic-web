@@ -1,0 +1,6 @@
+Errors:
+  Focus: http://ex.example/#n
+  Start: http://ex.example/#LangStem
+  Reason:   Testing ex:n against shape http://ex.example/#LangStem
+    Node: "x"@EN not in value set:
+	 {"values": [{"stem": "en", "type": "LanguageStem"}], "type":...

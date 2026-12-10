@@ -1,0 +1,1 @@
+Error: ShEx error: Failed to compile ShEx schema: Schema contains negative cycles in its dependency graph. Found 1 negative cycle(s): [ex:S, ex:T]

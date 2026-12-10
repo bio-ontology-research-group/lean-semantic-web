@@ -1,0 +1,9 @@
+#### t7-disjoint-duplicate.nt
+  axiom: ClassAssertion(<http://example.org/nd#A> <http://example.org/nd#a>)
+  axiom: Declaration(Class(<http://example.org/nd#A>))
+  axiom: Declaration(Class(<http://example.org/nd#B>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: DisjointClasses(<http://example.org/nd#A> <http://example.org/nd#B>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true

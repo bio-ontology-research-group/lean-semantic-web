@@ -1,0 +1,4 @@
+<http://example.com/emp/1> a <http://example.com/ns#Employee> .
+<http://example.com/emp/2> a <http://example.com/ns#Employee> .
+<http://example.com/emp/1> <http://example.com/ns#desc> <http://example.com/empdesc/Smith> .
+<http://example.com/emp/2> <http://example.com/ns#desc> <http://example.com/empdesc/Jones> .

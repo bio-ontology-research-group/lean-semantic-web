@@ -1,0 +1,2 @@
+ex:a@ex:US
+   # ex:b satisfies not(@ex:US)

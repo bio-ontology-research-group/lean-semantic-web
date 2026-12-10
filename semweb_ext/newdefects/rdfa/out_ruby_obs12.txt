@@ -1,0 +1,15 @@
+== obs1_lists.html
+_:g4820 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/a> .
+_:g4820 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/base> <http://example.org/vocab#rel> _:g4820 .
+<http://example.org/base> <http://example.org/vocab#prop> _:g4860 .
+_:g4860 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "hello" .
+_:g4860 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+== obs1_lists.xhtml
+_:g4800 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "hello" .
+_:g4800 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/base> <http://example.org/vocab#prop> _:g4800 .
+== obs2_vocab.html
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+_:g4760 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+_:g4760 <http://schema.org/name> "Bob" .

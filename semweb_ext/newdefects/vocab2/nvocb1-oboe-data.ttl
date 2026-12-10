@@ -1,0 +1,9 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix oboe: <http://ecoinformatics.org/oboe/oboe.1.0/oboe-core.owl#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/data> a owl:Ontology .
+# One OBOE measurement of one OBOE observation of one entity: fully consistent.
+ex:m1 a oboe:Measurement ; oboe:measurementFor ex:o1 .
+ex:o1 oboe:ofEntity ex:f1 .
+ex:f1 a sosa:FeatureOfInterest .

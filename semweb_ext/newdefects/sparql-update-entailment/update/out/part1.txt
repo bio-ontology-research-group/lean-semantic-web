@@ -1,0 +1,129 @@
+##### with_graphvar
+== jena-map
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-txnmem
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-tdb2
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== rdf4j
+  http://e/g1 http://e/a http://e/p "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  http://e/g2 http://e/b http://e/p "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS [http://e/g1, http://e/g2]
+== rdflib
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g1> <http://e/a> <http://e/seenIn> <http://e/g1>
+  <http://e/g1> <http://e/b> <http://e/seenIn> <http://e/g2>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+== oxigraph
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g1> <http://e/a> <http://e/seenIn> <http://e/g1>
+  <http://e/g1> <http://e/b> <http://e/seenIn> <http://e/g2>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+##### using_graphvar
+== jena-map
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-txnmem
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-tdb2
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== rdf4j
+  http://e/g1 http://e/a http://e/p "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  http://e/g2 http://e/b http://e/p "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS [http://e/g1, http://e/g2]
+== rdflib
+ERROR Exception Could not load http://e/g1 as either RDF/XML, N3 or NTriples
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+== oxigraph
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+##### wrap_graphvar
+== jena-map
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-txnmem
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-tdb2
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== rdf4j
+  http://e/g1 http://e/a http://e/p "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  http://e/g1 http://e/a http://e/seenIn http://e/g1
+  http://e/g1 http://e/b http://e/seenIn http://e/g2
+  http://e/g2 http://e/b http://e/p "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS [http://e/g1, http://e/g2]
+== rdflib
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g1> <http://e/a> <http://e/seenIn> <http://e/g1>
+  <http://e/g1> <http://e/b> <http://e/seenIn> <http://e/g2>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+== oxigraph
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g1> <http://e/a> <http://e/seenIn> <http://e/g1>
+  <http://e/g1> <http://e/b> <http://e/seenIn> <http://e/g2>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+##### with_plain
+== jena-map
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/q "1"^^xsd:integer
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-txnmem
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/q "1"^^xsd:integer
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== jena-tdb2
+  http://e/g1 http://e/a http://e/p "1"^^xsd:integer
+  http://e/g1 http://e/a http://e/q "1"^^xsd:integer
+  http://e/g2 http://e/b http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g1, http://e/g2]
+== rdf4j
+  http://e/g1 http://e/a http://e/p "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  http://e/g1 http://e/a http://e/q "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  http://e/g2 http://e/b http://e/p "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS [http://e/g1, http://e/g2]
+== rdflib
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g1> <http://e/a> <http://e/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']
+== oxigraph
+  <http://e/g1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g1> <http://e/a> <http://e/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g2> <http://e/b> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g1>', '<http://e/g2>']

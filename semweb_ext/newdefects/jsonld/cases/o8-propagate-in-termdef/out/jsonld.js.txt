@@ -1,0 +1,1 @@
+ERROR: invalid term definition Invalid JSON-LD syntax; a term definition must not contain @propagate

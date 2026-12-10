@@ -1,0 +1,1 @@
+[{"@id": "http://example.org/people/alice", "http://schema.org/name": [{"@value": "Alice"}]}]

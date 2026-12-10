@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT ?x (STRLEN(?x) AS ?n) WHERE { BIND("\\u0074" AS ?x) }

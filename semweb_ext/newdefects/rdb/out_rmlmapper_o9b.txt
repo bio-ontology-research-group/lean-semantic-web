@@ -1,0 +1,2 @@
+<http://example.com/extra/1> <http://example.com/ns#arr> "[1, 2, 3]" .
+<http://example.com/extra/1> <http://example.com/ns#iv> "INTERVAL '2-3' YEAR TO MONTH" .

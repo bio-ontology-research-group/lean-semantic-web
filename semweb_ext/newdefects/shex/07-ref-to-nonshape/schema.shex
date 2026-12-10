@@ -1,0 +1,9 @@
+PREFIX ex: <http://ex.example/#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+ex:S { ex:p @ex:NC }
+ex:NC LITERAL
+ex:A { ex:q @ex:AndRef }
+ex:AndRef @ex:U AND { }
+ex:U { }

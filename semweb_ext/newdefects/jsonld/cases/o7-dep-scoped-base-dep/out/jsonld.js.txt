@@ -1,0 +1,14 @@
+[
+ {
+  "@id": "http://example.org/s",
+  "http://e.org/": [
+   {
+    "http://scoped.example/q": [
+     {
+      "@value": "v"
+     }
+    ]
+   }
+  ]
+ }
+]

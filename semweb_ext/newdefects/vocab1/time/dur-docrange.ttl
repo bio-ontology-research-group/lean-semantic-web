@@ -1,0 +1,4 @@
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# the range as printed in OWL-Time 4.2.10 (the served file has time:GeneralDurationDescription)
+time:hasDurationDescription rdfs:range time:DurationDescription .

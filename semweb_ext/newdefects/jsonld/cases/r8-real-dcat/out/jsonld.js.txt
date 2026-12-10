@@ -1,0 +1,60 @@
+[
+ {
+  "@id": "_:ne58d46e8adc24cfa8a8e21924fb4eb0ab1",
+  "@type": [
+   "http://xmlns.com/foaf/0.1/Person"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+   {
+    "@id": "https://orcid.org/0000-0001-5648-2713"
+   }
+  ],
+  "http://xmlns.com/foaf/0.1/homepage": [
+   {
+    "@id": "https://w3id.org/people/ralbertoni/"
+   }
+  ],
+  "http://xmlns.com/foaf/0.1/name": [
+   {
+    "@value": "Riccardo Albertoni",
+    "@type": "http://www.w3.org/2001/XMLSchema#string"
+   }
+  ]
+ },
+ {
+  "@id": "_:ne58d46e8adc24cfa8a8e21924fb4eb0ab10",
+  "http://xmlns.com/foaf/0.1/homepage": [
+   {
+    "@id": "https://jakub.klímek.com/"
+   }
+  ],
+  "@type": [
+   "http://xmlns.com/foaf/0.1/Person"
+  ],
+  "http://xmlns.com/foaf/0.1/name": [
+   {
+    "@value": "Jakub Klímek",
+    "@type": "http://www.w3.org/2001/XMLSchema#string"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+   {
+    "@id": "https://jakub.klímek.com/#me"
+   }
+  ]
+ },
+ {
+  "@id": "_:ne58d46e8adc24cfa8a8e21924fb4eb0ab11",
+  "http://xmlns.com/foaf/0.1/name": [
+   {
+    "@value": "Fadi Maali",
+    "@type": "http://www.w3.org/2001/XMLSchema#string"
+   }
+  ],
+  "http://www.w3.org/ns/org#memberOf": [
+   {
+    "@id": "_:ne58d46e8adc24cfa8a8e21924fb4eb0ab12"
+   }
+  ],
+  "@type": [
+   "http://xmlns.com/foaf/0.1/Person"

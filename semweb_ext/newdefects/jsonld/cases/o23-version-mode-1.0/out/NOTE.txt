@@ -1,0 +1,1 @@
+rust and titanium-2.0.0 runners do not pass the processingMode option; not tested

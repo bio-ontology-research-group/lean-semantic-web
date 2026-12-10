@@ -1,0 +1,17 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=annprop.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  AnnotationPropertyDomain(Annotation(rdfs:comment "y"^^xsd:string) <http://example.org/a> <http://example.org/C>)
+  AnnotationPropertyRange(Annotation(rdfs:comment "z"^^xsd:string) <http://example.org/a> <http://example.org/C>)
+  DatatypeDefinition(Annotation(rdfs:comment "w"^^xsd:string) <http://example.org/D> xsd:integer)
+  SubAnnotationPropertyOf(Annotation(rdfs:comment "x"^^xsd:string) <http://example.org/a> <http://example.org/b>)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=annprop.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  AnnotationPropertyDomain(Annotation(rdfs:comment "y"^^xsd:string) <http://example.org/a> <http://example.org/C>)
+  AnnotationPropertyRange(Annotation(rdfs:comment "z"^^xsd:string) <http://example.org/a> <http://example.org/C>)
+  DatatypeDefinition(Annotation(rdfs:comment "w"^^xsd:string) <http://example.org/D> xsd:integer)
+  SubAnnotationPropertyOf(Annotation(rdfs:comment "x"^^xsd:string) <http://example.org/a> <http://example.org/b>)
+py-horned-owl 3.0.0 file annprop.ttl
+   AnnotationPropertyDomain AnnotationPropertyDomain(Annotation(<http://www.w3.org/2000/01/rdf-schema#comment> "y") <http://example.org/a> <http://example.org/C>)
+   AnnotationPropertyRange AnnotationPropertyRange(Annotation(<http://www.w3.org/2000/01/rdf-schema#comment> "z") <http://example.org/a> <http://example.org/C>)
+   DatatypeDefinition DatatypeDefinition(Annotation(<http://www.w3.org/2000/01/rdf-schema#comment> "w") <http://example.org/D> <http://www.w3.org/2001/XMLSchema#integer>)
+   SubAnnotationPropertyOf SubAnnotationPropertyOf(Annotation(<http://www.w3.org/2000/01/rdf-schema#comment> "x") <http://example.org/a> <http://example.org/b>)

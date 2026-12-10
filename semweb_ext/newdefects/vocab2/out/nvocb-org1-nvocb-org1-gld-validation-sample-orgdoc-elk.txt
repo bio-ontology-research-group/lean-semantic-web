@@ -1,0 +1,18 @@
+merged axioms=723 logical=145
+elk: consistent=true
+ TYPES http://example.com/sample1#assistant : [http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/org#Role]
+ TYPES http://example.com/sample1#assistantPost : [http://www.w3.org/ns/org#Post]
+ TYPES http://example.com/sample1#boss1 : [http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Person]
+ TYPES http://example.com/sample1#initiative : [http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalCollaboration, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.com/sample1#manager : [http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/org#Role]
+ TYPES http://example.com/sample1#managerPost : [http://www.w3.org/ns/org#Post]
+ TYPES http://example.com/sample1#merger1 : [http://www.w3.org/ns/org#ChangeEvent, http://www.w3.org/ns/prov#Activity]
+ TYPES http://example.com/sample1#org1 : [http://www.w3.org/ns/org#FormalOrganization, http://www.w3.org/ns/org#Organization, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.com/sample1#p1 : [http://xmlns.com/foaf/0.1/Person]
+ TYPES http://example.com/sample1#p2 : [http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Person]
+ TYPES http://example.com/sample1#site1 : [http://www.w3.org/ns/org#Site]
+ TYPES http://example.com/sample1#unit1 : [http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalUnit, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.com/sample1#unit1a : [http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalUnit, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.com/sample1#unit1b : [http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalUnit, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.com/sample1#unit2 : [http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalUnit, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://www.w3.org/ns/org#Head : [http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/org#Role]

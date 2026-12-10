@@ -1,0 +1,3 @@
+ex:n2@!ex:Range
+   # ex:n2@ex:Range: # of values for ex:p failed}
+   #  #values that failed: <http://a.example/x>: Node doesn't belong to IRIStemRange(IRIStemValueIRI(<http://a.example/>),Some(List(IRIRefExclusion(<http://a.example/x>))))

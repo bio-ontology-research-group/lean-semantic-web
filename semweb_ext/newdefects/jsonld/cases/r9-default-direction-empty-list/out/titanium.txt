@@ -1,0 +1,19 @@
+{
+    "@id": "http://ex/s",
+    "list": [
+    ],
+    "l2": [
+    ],
+    "@context": {
+        "@direction": "ltr",
+        "list": {
+            "@id": "http://ex/list",
+            "@container": "@list"
+        },
+        "l2": {
+            "@id": "http://ex/l2",
+            "@container": "@list",
+            "@language": null
+        }
+    }
+}

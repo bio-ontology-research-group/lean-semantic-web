@@ -1,0 +1,1 @@
+ERROR: PROTECTED_TERM_REDEFINITION An attempt was made to redefine a protected term [code=PROTECTED_TERM_REDEFINITION].

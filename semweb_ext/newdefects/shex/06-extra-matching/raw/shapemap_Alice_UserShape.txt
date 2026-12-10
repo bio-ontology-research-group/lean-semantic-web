@@ -1,0 +1,1 @@
+<http://ex.example/#Alice>@<http://ex.example/#UserShape>

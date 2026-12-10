@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://ex.example/#long
+  Start: http://ex.example/#Max
+  Reason:   Testing ex:long against shape http://ex.example/#Max
+    String length violation - maximum: 5 actual: 20

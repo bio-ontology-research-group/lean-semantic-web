@@ -1,0 +1,4 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix oldssn: <http://purl.oclc.org/NET/ssnx/ssn#> .
+# The chain printed in Section 6.2.3 of the SOSA/SSN Recommendation, absent from the served ssn-ssnx file.
+oldssn:observes owl:propertyChainAxiom ( oldssn:hasMeasurementCapability oldssn:forProperty ) .

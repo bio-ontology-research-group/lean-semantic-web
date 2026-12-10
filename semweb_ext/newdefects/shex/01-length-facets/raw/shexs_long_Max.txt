@@ -1,0 +1,5 @@
+ex:long@!ex:Max
+   # ex:long@ex:Max: # of values for ex:p failed}
+   #  #values that failed: <http://a.example/bob>: <http://a.example/bob> failed to pass facets maxlength(5)
+   # Failed facets: http://a.example/bob does not satisfy maxLength 5
+   # Passed facets: 

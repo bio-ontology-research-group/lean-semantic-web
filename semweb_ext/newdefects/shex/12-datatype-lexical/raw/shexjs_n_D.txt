@@ -1,0 +1,36 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#n",
+  "shape": "http://ex.example/#D",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "datatype": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "2016-07",
+          "type": "http://www.w3.org/2001/XMLSchema#date"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "2016-07",
+            "type": "http://www.w3.org/2001/XMLSchema#date"
+          },
+          "shape": "http://ex.example/#D",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "datatype": "http://www.w3.org/2001/XMLSchema#date"
+          }
+        }
+      }
+    ]
+  }
+}

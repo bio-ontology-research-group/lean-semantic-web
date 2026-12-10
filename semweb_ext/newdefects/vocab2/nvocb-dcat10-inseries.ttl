@@ -1,0 +1,6 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb-dcat10> a owl:Ontology .
+ex:d2019 a dcat:Dataset ; dcat:inSeries ex:budget .     # ex:budget is not typed

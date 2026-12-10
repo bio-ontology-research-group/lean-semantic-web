@@ -1,0 +1,1 @@
+{"op": "toRdf", "input": "in.jsonld", "base": "http://example.org/doc"}

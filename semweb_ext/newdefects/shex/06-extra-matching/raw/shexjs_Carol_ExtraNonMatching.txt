@@ -1,0 +1,34 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#Carol",
+  "shape": "http://ex.example/#ExtraNonMatching",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://xmlns.com/foaf/0.1/familyName",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "nodeKind": "literal"
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#Carol",
+        "predicate": "http://xmlns.com/foaf/0.1/familyName",
+        "object": {
+          "value": "Smith"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "Smith"
+          },
+          "shape": "http://ex.example/#ExtraNonMatching",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "nodeKind": "literal"
+          }
+        }
+      }
+    ]
+  }
+}

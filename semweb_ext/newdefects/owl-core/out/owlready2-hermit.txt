@@ -1,0 +1,17 @@
+owlready2 0.51
+t1a-topinv-maxcard.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t1b-top-maxcard.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t1d-topinv-disjoint.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t3a-anon-assert.owl HermiT(owlready2): consistent
+t3b-exist.owl HermiT(owlready2): consistent
+t4-langrange-de-DE.owl HermiT(owlready2): consistent
+t4-langrange-de-Deva.owl HermiT(owlready2): INCONSISTENT
+t4-langrange-de-Latn-DE.owl HermiT(owlready2): INCONSISTENT
+t4-langrange-fr.owl HermiT(owlready2): INCONSISTENT
+t5a-anyuri-space.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t5c-anyuri-control.owl HermiT(owlready2): consistent
+t5d-anyuri-range-space.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t6b-rational-long-neq.owl HermiT(owlready2): INCONSISTENT
+t6g-rational-space-eq.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t6h-rational-space-neq.owl HermiT(owlready2) EXC OwlReadyJavaError 	at org.semanticweb.HermiT.cli.CommandLine.main(CommandLine.java:830)
+t7-disjoint-duplicate.nt HermiT(owlready2): consistent

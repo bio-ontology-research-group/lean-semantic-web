@@ -1,0 +1,1 @@
+<http://ex.example/#short>@<http://ex.example/#Min>

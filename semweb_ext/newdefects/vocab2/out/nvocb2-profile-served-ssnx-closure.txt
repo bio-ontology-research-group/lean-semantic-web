@@ -1,0 +1,5 @@
+merged axioms=3104 logical=973
+OWL 2 DL: inProfile=false violations=1
+   - UseOfUndeclaredClass: Use of undeclared class: <http://www.w3.org/2004/02/skos/core#Concept> [SubClassOf(<http://www.w3.org/ns/sosa/sampling/RelationshipNature> <http://www.w3.org/2004/02/skos/core#Concept>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=301
+OWL 2 RL: inProfile=false violations=103

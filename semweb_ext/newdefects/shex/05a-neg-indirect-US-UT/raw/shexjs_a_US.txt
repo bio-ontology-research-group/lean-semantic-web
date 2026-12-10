@@ -1,0 +1,7 @@
+Error: Structural error: circular negative dependencies on http://ex.example/#US,http://ex.example/#UT.
+    at SchemaStructureValidator.validate ($DATA/npm/node_modules/@shexjs/util/lib/shex-util.js:257:38)
+    at Function.validateSchema ($DATA/npm/node_modules/@shexjs/util/lib/shex-util.js:1155:34)
+    at Function.isWellDefined ($DATA/npm/node_modules/@shexjs/util/lib/shex-util.js:1163:14)
+    at Object.<anonymous> ($DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:303:26)
+    at Generator.next (<anonymous>)
+    at fulfilled ($DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:15:58)

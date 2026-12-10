@@ -1,0 +1,2 @@
+ex:absent@ex:Empty
+   # Node ex:absent conforms empty shape

@@ -1,0 +1,17 @@
+{
+ "@context": {
+  "t": {
+   "@id": "http://x/t",
+   "@container": [
+    "@set",
+    "@type",
+    "@id"
+   ]
+  }
+ },
+ "t": {
+  "http://x/a": {
+   "@id": "http://x/b"
+  }
+ }
+}

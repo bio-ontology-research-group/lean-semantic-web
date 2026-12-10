@@ -1,0 +1,20 @@
+[
+  {
+    "@type": [
+      "http://ex/T"
+    ],
+    "http://ex/m": [
+      {
+        "@id": "http://ex/a",
+        "http://ex/p": [
+          {
+            "@value": "v"
+          }
+        ],
+        "@type": [
+          "http://ex/U"
+        ]
+      }
+    ]
+  }
+]

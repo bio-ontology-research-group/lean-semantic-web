@@ -1,0 +1,23 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#u",
+  "shape": "http://ex.example/#UserShape",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://purl.org/dc/elements/1.1/author",
+    "valueExpr": "http://ex.example/#IssueShape",
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#i1",
+        "predicate": "http://purl.org/dc/elements/1.1/author",
+        "object": "http://ex.example/#u",
+        "referenced": {
+          "type": "ShapeTest",
+          "node": "http://ex.example/#i1",
+          "shape": "http://ex.example/#IssueShape"
+        }
+      }
+    ]
+  }
+}

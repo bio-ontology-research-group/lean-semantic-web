@@ -1,0 +1,2 @@
+ex:n1@ex:Range
+   # ex:n1 passed  [ <http://a.example/>~ -<http://a.example/x>] {1,1} for path ex:p

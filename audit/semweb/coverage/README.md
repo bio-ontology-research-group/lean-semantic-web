@@ -87,9 +87,10 @@ sections.
 ## Observations made while translating
 
 Each coverage file ends with an "Observations" section: places where the text is ambiguous,
-contradicts itself, or cannot be transcribed as written. These are candidate defects only. They
-have NOT gone through the adversarial review and prior-knowledge check that the findings in
-`../README.md` went through. The ones the translators rated highest:
+contradicts itself, or cannot be transcribed as written. These were candidates only when written. All 524 have since been audited independently
+(review against the text, prior knowledge, tests on real implementations): see
+[`../newdefects/README.md`](../newdefects/README.md), which confirms 41 as normative defects,
+refutes 83 and corrects several of the ratings below. The ones the translators rated highest:
 
 - OWL 2 RDF-Based Semantics, Table 5.7: read literally, every datatype restriction with a facet
   is unsatisfiable.

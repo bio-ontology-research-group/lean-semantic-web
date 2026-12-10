@@ -1,0 +1,5 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t3b-exist>
+Declaration(Class(ex:D)) Declaration(ObjectProperty(ex:p)) Declaration(NamedIndividual(ex:a))
+ClassAssertion(ObjectSomeValuesFrom(ex:p ex:D) ex:a)
+)

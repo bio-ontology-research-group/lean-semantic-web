@@ -1,0 +1,6 @@
+GLD-closure sample1#unit1 ['org:FormalOrganization', 'org:Organization', 'org:OrganizationalUnit']
+GLD-closure sample1#unit2 ['org:Organization', 'org:OrganizationalUnit']
+GLD-closure sample1#org1 ['org:FormalOrganization', 'org:Organization']
+owlrl sample1#unit1 ['org:FormalOrganization', 'org:Organization', 'org:OrganizationalUnit']
+owlrl sample1#unit2 ['org:Organization', 'org:OrganizationalUnit']
+owlrl sample1#org1 ['org:FormalOrganization', 'org:Organization']

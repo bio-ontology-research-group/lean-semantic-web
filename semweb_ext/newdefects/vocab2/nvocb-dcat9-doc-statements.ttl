@@ -1,0 +1,6 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+# the two statements of DCAT 3 (6.4.15 and 6.13) that the served dcat.ttl lacks
+dcat:qualifiedRelation rdfs:subPropertyOf prov:qualifiedInfluence .
+dcat:Relationship rdfs:subClassOf prov:EntityInfluence .

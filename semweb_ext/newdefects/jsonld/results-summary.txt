@@ -1,0 +1,368 @@
+== o10-container-null (expand)
+   jsonld.js: [ { "http://x/t": [ { "@value": "v" } ] } ] 
+   pyld: ERROR: invalid container mapping ('Invalid JSON-LD syntax; @context @container value must be one of the following: @list, @set, @index, @language, @graph, @id, @type.',) 
+   ruby-json-ld: [ { "http://x/t": [ { "@value": "v" } ] } ] 
+   rust-json-ld: [{"http://x/t":[{"@value":"v"}]}] 
+   titanium-2.0.0: ERROR: JsonLdException An @container entry was encountered whose value was not one of the following strings: @list, @set, @language, @index, @id, @graph, or @type 
+   titanium: ERROR: INVALID_CONTAINER_MAPPING An @container entry was encountered whose value was not one of the following strings: @list, @set, @language, @index, @id, @graph, or @type [code=INVALID_CONTAINER_MAPPING]. 
+== o14-base-null (expand)
+   jsonld.js: [ { "@id": "relative", "http://ex/p": [ { "@id": "other" } ] } ] 
+   pyld: [ { "@id": "relative", "http://ex/p": [ { "@id": "other" } ] } ] 
+   ruby-json-ld: [ { "@id": "relative", "http://ex/p": [ { "@id": "other" } ] } ] 
+   rust-json-ld: [{"@id":"relative","http://ex/p":[{"@id":"other"}]}] 
+   titanium-2.0.0: [{"@id": "relative", "http://ex/p": [{"@id": "other"}]}] 
+   titanium: [ { "@id": "relative", "http://ex/p": [ { "@id": "other" } ] } ] 
+== o15-type-empty-map (expand)
+   jsonld.js: ERROR: keyword redefinition Invalid JSON-LD syntax; keywords cannot be overridden. 
+   pyld: ERROR: keyword redefinition ('Invalid JSON-LD syntax; keywords cannot be overridden.',) 
+   ruby-json-ld: [ { "@id": "http://ex/s", "@type": [ "http://ex/T" ] } ] 
+   rust-json-ld: ERROR: Invalid context: data did not match any variant of untagged enum JsonLdContext 
+   titanium-2.0.0: ERROR: JsonLdException A keyword redefinition has been detected 
+   titanium: ERROR: KEYWORD_REDEFINITION A keyword redefinition has been detected [code=KEYWORD_REDEFINITION]. 
+== o16-graph-free-floating-node (expand)
+   jsonld.js: [] 
+   pyld: [] 
+   ruby-json-ld: [ { "@id": "http://ex/g", "@graph": [ null ] } ] 
+   rust-json-ld: [{"@id":"http://ex/g","@graph":[]}] 
+   titanium-2.0.0: ERROR: NullPointerException null 
+   titanium: [ { "@id": "http://ex/g", "@graph": [ null ] } ] 
+== o16-graph-null-flatten (flatten)
+   jsonld.js: [ { "@id": "http://ex/g", "http://ex/p": [ { "@value": "v" } ] } ] 
+   pyld: [ { "@id": "http://ex/g", "http://ex/p": [ { "@value": "v" } ] } ] 
+   ruby-json-ld: ERROR: RuntimeError Expected hash or array to create_node_map, got nil 
+   titanium: Exception in thread "main" java.lang.IllegalStateException 
+== o16-graph-null-toRdf (toRdf)
+   jsonld.js: <http://ex/g> <http://ex/p> "v" . 
+   pyld: <http://ex/g> <http://ex/p> "v" . 
+   rdflib: <http://ex/g> <http://ex/p> "v" . 
+   ruby-json-ld: ERROR: RuntimeError Expected hash or array to create_node_map, got nil 
+   titanium: Exception in thread "main" java.lang.IllegalStateException 
+== o16-graph-value-in-array (expand)
+   jsonld.js: [ { "@graph": [ { "@id": "http://ex/n", "http://ex/p": [ { "@value": "v" } ] } ], "@id": "http://ex/g" } ] 
+   pyld: [ { "@graph": [ { "@id": "http://ex/n", "http://ex/p": [ { "@value": "v" } ] } ], "@id": "http://ex/g" } ] 
+   ruby-json-ld: [ { "@id": "http://ex/g", "@graph": [ { "@id": "http://ex/n", "http://ex/p": [ { "@value": "v" } ] } ] } ] 
+   rust-json-ld: [{"@id":"http://ex/g","@graph":[{"@id":"http://ex/n","http://ex/p":[{"@value":"v"}]}]}] 
+   titanium-2.0.0: [{"@id": "http://ex/g", "@graph": [{"@id": "http://ex/n", "http://ex/p": [{"@value": "v"}]}]}] 
+   titanium: [ { "@id": "http://ex/g", "@graph": [ { "@id": "http://ex/n", "http://ex/p": [ { "@value": "v" } ] } ] } ] 
+== o16-graph-value-object (expand)
+   jsonld.js: [] 
+   pyld: [] 
+   ruby-json-ld: [ { "@id": "http://ex/g", "@graph": [ null ] } ] 
+   rust-json-ld: [{"@id":"http://ex/g","@graph":[]}] 
+   titanium-2.0.0: ERROR: NullPointerException null 
+   titanium: [ { "@id": "http://ex/g", "@graph": [ null ] } ] 
+== o16-included-null (expand)
+   jsonld.js: ERROR: invalid @included value Invalid JSON-LD syntax; values of @included must expand to node objects. 
+   pyld: ERROR: invalid @included value ('Invalid JSON-LD syntax; "values of @included must expand to node objects.',) 
+   ruby-json-ld: ERROR: invalid @included value invalid @included value: values of @included must expand to node objects 
+   rust-json-ld: [{"@id":"http://ex/s","@included":[],"http://ex/p":[{"@value":"v"}]}] 
+   titanium-2.0.0: ERROR: JsonLdException An included block contains an invalid value 
+   titanium: ERROR: INVALID_KEYWORD_INCLUDED_VALUE An included block contains an invalid value [code=INVALID_KEYWORD_INCLUDED_VALUE]. 
+== o17-type-keyword-form (expand)
+   jsonld.js: [ { "@id": "http://ex/s", "@type": [ null, "http://ex/T" ] } ] 
+   pyld: [ { "@id": "http://ex/s", "@type": [ null, "http://ex/T" ] } ] 
+   ruby-json-ld: [ { "@id": "http://ex/s", "@type": [ null, "http://ex/T" ] } ] 
+   rust-json-ld: ERROR: Invalid `@type` value 
+   titanium-2.0.0: [{"@id": "http://ex/s", "@type": ["http://ex/T"]}] 
+   titanium: [ { "@id": "http://ex/s", "@type": [ "http://ex/T" ] } ] 
+== o17-type-keyword-form-single (expand)
+   jsonld.js: [ { "@id": "http://ex/s", "@type": [ null ], "http://ex/p": [ { "@value": "v" } ] } ] 
+   pyld: ERROR: invalid type value ('Invalid JSON-LD syntax; "@type" value must be a string, an array of strings, or an empty object.',) 
+   ruby-json-ld: [ { "@id": "http://ex/s", "@type": [ null ], "http://ex/p": [ { "@value": "v" } ] } ] 
+   rust-json-ld: ERROR: Invalid `@type` value 
+   titanium-2.0.0: ERROR: JsonLdException A value object with disallowed entries has been detected 
+   titanium: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": "v" } ] } ] 
+== o17-type-keyword-form-toRdf (toRdf)
+   jsonld.js: ERROR: Cannot read properties of null (reading 'indexOf') 
+   pyld: ERROR: None 'NoneType' object has no attribute 'startswith' 
+   rdflib: <http://ex/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://ex/T> . <http://ex/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/@ignoreMe> . 
+   ruby-json-ld: <http://ex/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://ex/T> . <http://ex/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b0 . 
+   titanium: <http://ex/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://ex/T> . 
+== o18-container-set-index-language (expand)
+   jsonld.js: ERROR: invalid container mapping Invalid JSON-LD syntax; @context @container value must be one of the following: @list, @set, @index, @language, @graph, @id, @type 
+   pyld: ERROR: invalid container mapping ('Invalid JSON-LD syntax; @context @container value must be one of the following: @list, @set, @index, @language, @graph, @id, @type.',) 
+   ruby-json-ld: ERROR: invalid container mapping invalid container mapping: '@container' on term "t" using @language cannot have any values other than @set, found ["@set", "@index", "@language"] 
+   rust-json-ld: ERROR: Invalid container mapping 
+   titanium-2.0.0: ERROR: JsonLdException An @container entry was encountered whose value was not one of the following strings: @list, @set, @language, @index, @id, @graph, or @type 
+   titanium: ERROR: INVALID_CONTAINER_MAPPING An @container entry was encountered whose value was not one of the following strings: @list, @set, @language, @index, @id, @graph, or @type [code=INVALID_CONTAINER_MAPPING]. 
+== o18-container-set-type-id (expand)
+   jsonld.js: ERROR: invalid container mapping Invalid JSON-LD syntax; @context @container value must be one of the following: @list, @set, @index, @language, @graph, @id, @type 
+   pyld: ERROR: invalid container mapping ('Invalid JSON-LD syntax; @context @container value must be one of the following: @list, @set, @index, @language, @graph, @id, @type.',) 
+   ruby-json-ld: ERROR: invalid container mapping invalid container mapping: '@container' on term "t" using @id cannot have any values other than @set and/or @graph, found ["@set", "@type", "@id"] 
+   rust-json-ld: ERROR: Invalid container mapping 
+   titanium-2.0.0: ERROR: JsonLdException An @container entry was encountered whose value was not one of the following strings: @list, @set, @language, @index, @id, @graph, or @type 
+   titanium: ERROR: INVALID_CONTAINER_MAPPING An @container entry was encountered whose value was not one of the following strings: @list, @set, @language, @index, @id, @graph, or @type [code=INVALID_CONTAINER_MAPPING]. 
+== o1-id-keyword-form (expand)
+   jsonld.js: [ { "@id": null, "http://ex/p": [ { "@value": "v" } ] } ] 
+   pyld: [ { "@id": null, "http://ex/p": [ { "@value": "v" } ] } ] 
+   ruby-json-ld: [ { "@id": null, "http://ex/p": [ { "@value": "v" } ] } ] 
+   rust-json-ld: [{"http://ex/p":[{"@value":"v"}]}] 
+   titanium-2.0.0: [{"@id": null, "http://ex/p": [{"@value": "v"}]}] 
+   titanium: [ { "@id": null, "http://ex/p": [ { "@value": "v" } ] } ] 
+== o21-list-of-arrays-toRdf (toRdf)
+   jsonld.js: <http://ex/s> <http://ex/p> _:b0 . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b1 . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b2 . _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "a" 
+   pyld: <http://ex/s> <http://ex/p> _:b0 . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b1 . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b2 . _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "a" 
+   rdflib: <http://ex/s> <http://ex/p> _:Nf57ce5c82713417bab5e94b2dbb04f69 . _:N594f6186ca83452985d5c1d869429dcf <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "['b']" . _:N594f6186ca83452985d5c1d869429dcf <http://www.w3.org/19
+   ruby-json-ld: <http://ex/s> <http://ex/p> _:b0 . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "a" . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 . _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "b" .
+   titanium: <http://ex/s> <http://ex/p> _:b0 . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "a" . _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 . _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "b" .
+== o21-list-of-lists (expand)
+   jsonld.js: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@list": [ { "@value": "a" } ] }, { "@list": [ { "@value": "b" } ] } ] } ] } ] 
+   pyld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@list": [ { "@value": "a" } ] }, { "@list": [ { "@value": "b" } ] } ] } ] } ] 
+   ruby-json-ld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" }, { "@value": "b" } ] } ] } ] 
+   rust-json-ld: [{"@id":"http://ex/s","http://ex/p":[{"@list":[{"@value":"a"},{"@value":"b"}]}]}] 
+   titanium-2.0.0: [{"@id": "http://ex/s", "http://ex/p": [{"@list": [{"@value": "a"}, {"@value": "b"}]}]}] 
+   titanium: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" }, { "@value": "b" } ] } ] } ] 
+== o22-language-container-string (expand)
+   jsonld.js: [ { "http://x/t": [ { "@language": "de", "@value": "plain" } ] } ] 
+   pyld: [ { "http://x/t": [ { "@language": "de", "@value": "plain" } ] } ] 
+   ruby-json-ld: [ { "http://x/t": [ { "@language": "de", "@value": "plain" } ] } ] 
+   rust-json-ld: [{"http://x/t":[{"@value":"plain","@language":"de"}]}] 
+   titanium-2.0.0: [{"http://x/t": [{"@language": "de", "@value": "plain"}]}] 
+   titanium: [ { "http://x/t": [ { "@value": "plain", "@language": "de" } ] } ] 
+== o23-version-mode-1.0 (expand)
+   jsonld.js: ERROR: processing mode conflict @version: 1.1 not compatible with json-ld-1.0 
+   NOTE: rust and titanium-2.0.0 runners do not pass the processingMode option; not tested 
+   pyld: ERROR: processing mode conflict ('@version: 1.1 not compatible with json-ld-1.0',) 
+   ruby-json-ld: ERROR: processing mode conflict processing mode conflict: json-ld-1.1 not compatible with json-ld-1.0 
+   titanium: ERROR: PROCESSING_MODE_CONFLICT An attempt was made to change the processing mode which is incompatible with the previous specified version [code=PROCESSING_MODE_CONFLICT]. 
+== o24-null-same-array (expand)
+   jsonld.js: ERROR: invalid context nullification Tried to nullify a context with protected terms outside of a term definition. 
+   pyld: ERROR: invalid context nullification ('Tried to nullify a context with protected terms outside of a term definition.',) 
+   ruby-json-ld: ERROR: invalid context nullification invalid context nullification: Attempt to clear a context with protected terms 
+   rust-json-ld: ERROR: Invalid context nullification 
+   titanium-2.0.0: ERROR: JsonLdException An attempt was made to nullify a context containing protected term definitions 
+   titanium: ERROR: INVALID_CONTEXT_NULLIFICATION An attempt was made to nullify a context containing protected term definitions [code=INVALID_CONTEXT_NULLIFICATION]. 
+== o25-base-in-remote-map (expand)
+   jsonld.js: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   pyld: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   ruby-json-ld: [ { "@id": "http://example.org/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   rust-json-ld: [{"@id":"http://example.org/people/alice","http://schema.org/name":[{"@value":"Alice"}]}] 
+   titanium-2.0.0: [{"@id": "http://example.org/people/alice", "http://schema.org/name": [{"@value": "Alice"}]}] 
+   titanium: [ { "@id": "http://example.org/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+== o25-remote-in-nested (expand)
+   jsonld.js: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   pyld: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   ruby-json-ld: [ { "@id": "http://example.org/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   rust-json-ld: [{"@id":"http://example.org/people/alice","http://schema.org/name":[{"@value":"Alice"}]}] 
+   titanium-2.0.0: [{"@id": "http://example.com/people/alice", "http://schema.org/name": [{"@value": "Alice"}]}] 
+   titanium: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+== o25-remote-then-base (expand)
+   jsonld.js: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   pyld: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   ruby-json-ld: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+   rust-json-ld: [{"@id":"http://example.org/people/alice","http://schema.org/name":[{"@value":"Alice"}]}] 
+   titanium-2.0.0: [{"@id": "http://example.com/people/alice", "http://schema.org/name": [{"@value": "Alice"}]}] 
+   titanium: [ { "@id": "http://example.com/people/alice", "http://schema.org/name": [ { "@value": "Alice" } ] } ] 
+== o2-idmap-type-scoped (expand)
+   jsonld.js: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "http://scoped/p": [ { "@value": "v" } ], "@id": "http://ex/a" } ] } ] 
+   pyld: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "http://scoped/p": [ { "@value": "v" } ], "@id": "http://ex/a" } ] } ] 
+   ruby-json-ld: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "http://scoped/p": [ { "@value": "v" } ], "@id": "http://ex/a" } ] } ] 
+   rust-json-ld: [{"@type":["http://ex/T"],"http://ex/m":[{"@id":"http://ex/a","http://ex/p":[{"@value":"v"}]}]}] 
+   titanium-2.0.0: [{"@type": ["http://ex/T"], "http://ex/m": [{"http://ex/p": [{"@value": "v"}], "@id": "http://ex/a"}]}] 
+   titanium: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "http://ex/p": [ { "@value": "v" } ], "@id": "http://ex/a" } ] } ] 
+== o2-typemap-type-scoped (expand)
+   jsonld.js: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "@id": "http://ex/a", "http://ex/p": [ { "@value": "v" } ], "@type": [ "http://ex/U" ] } ] } ] 
+   pyld: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "@id": "http://ex/a", "http://ex/p": [ { "@value": "v" } ], "@type": [ "http://ex/U" ] } ] } ] 
+   ruby-json-ld: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "@id": "http://ex/a", "http://ex/p": [ { "@value": "v" } ], "@type": [ "http://ex/U" ] } ] } ] 
+   rust-json-ld: [{"@type":["http://ex/T"],"http://ex/m":[{"@id":"http://ex/a","@type":["http://ex/U"],"http://ex/p":[{"@value":"v"}]}]}] 
+   titanium-2.0.0: [{"@type": ["http://ex/T"], "http://ex/m": [{"@id": "http://ex/a", "http://ex/p": [{"@value": "v"}], "@type": ["http://ex/U"]}]}] 
+   titanium: [ { "@type": [ "http://ex/T" ], "http://ex/m": [ { "@id": "http://ex/a", "http://ex/p": [ { "@value": "v" } ], "@type": [ "http://ex/U" ] } ] } ] 
+== o3-toplevel-list-index (expand)
+   jsonld.js: [] 
+   pyld: [] 
+   ruby-json-ld: [ { "@index": "i" } ] 
+   rust-json-ld: [{"@index":"i"}] 
+   titanium-2.0.0: [{"@index": "i"}] 
+   titanium: [ { "@index": "i" } ] 
+== o3-toplevel-value-lang (expand)
+   jsonld.js: [] 
+   pyld: [] 
+   ruby-json-ld: [ ] 
+   rust-json-ld: [] 
+   titanium-2.0.0: [] 
+   titanium: [ ] 
+== o3-toplevel-value-typed (expand)
+   jsonld.js: [] 
+   pyld: [] 
+   ruby-json-ld: [ ] 
+   rust-json-ld: [] 
+   titanium-2.0.0: [] 
+   titanium: [ ] 
+== o6-protected-not-boolean (expand)
+   jsonld.js: [ { "http://x/t": [ { "@value": "v" } ] } ] 
+   pyld: [ { "http://x/t": [ { "@value": "v" } ] } ] 
+   ruby-json-ld: [ { "http://x/t": [ { "@value": "v" } ] } ] 
+   rust-json-ld: ERROR: Invalid context: data did not match any variant of untagged enum JsonLdContext 
+   titanium-2.0.0: [{"http://x/t": [{"@value": "v"}]}] 
+   titanium: [ { "http://x/t": [ { "@value": "v" } ] } ] 
+== o6-protected-string-then-redefine (expand)
+   jsonld.js: [ { "http://evil/t": [ { "@value": "v" } ] } ] 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: ERROR: protected term redefinition protected term redefinition: Attempt to redefine protected term t 
+   rust-json-ld: ERROR: Invalid context: data did not match any variant of untagged enum JsonLdContext 
+   titanium-2.0.0: [{"http://evil/t": [{"@value": "v"}]}] 
+   titanium: [ { "http://evil/t": [ { "@value": "v" } ] } ] 
+== o7-control-order (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: ERROR: protected term redefinition protected term redefinition: Attempt to redefine protected term b 
+   rust-json-ld: ERROR: Protected term redefinition 
+   titanium-2.0.0: ERROR: JsonLdException An attempt was made to redefine a protected term 
+   titanium: ERROR: PROTECTED_TERM_REDEFINITION An attempt was made to redefine a protected term [code=PROTECTED_TERM_REDEFINITION]. 
+== o7-dep-scoped-base-ctrl (expand)
+   jsonld.js: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+   pyld: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+   ruby-json-ld: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+   rust-json-ld: [{"@id":"http://example.org/s","http://e.org/":[{"http://scoped.example/q":[{"@value":"v"}]}]}] 
+   titanium-2.0.0: [{"@id": "http://example.org/s", "http://e.org/": [{"http://scoped.example/q": [{"@value": "v"}]}]}] 
+   titanium: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+== o7-dep-scoped-base-dep (expand)
+   jsonld.js: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+   pyld: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+   ruby-json-ld: [ { "@id": "http://example.org/s", "http://e.org/": [ { "http://scoped.example/q": [ { "@value": "v" } ] } ] } ] 
+   rust-json-ld: ERROR: Remote document loading failed 
+   titanium-2.0.0: ERROR: JsonLdException There was a problem encountered loading a remote context 
+   titanium: ERROR: LOADING_REMOTE_CONTEXT_FAILED There was a problem encountered loading a remote context [code=LOADING_REMOTE_CONTEXT_FAILED]. 
+== o7-dep-termprotected (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: ERROR: protected term redefinition protected term redefinition: Attempt to redefine protected term b 
+   rust-json-ld: ERROR: Protected term redefinition 
+   titanium-2.0.0: ERROR: JsonLdException An attempt was made to redefine a protected term 
+   titanium: ERROR: PROTECTED_TERM_REDEFINITION An attempt was made to redefine a protected term [code=PROTECTED_TERM_REDEFINITION]. 
+== o7-dep-via-id (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: [ { "@id": "http://example.org/s", "http://evil.org/": [ { "@value": "v" } ] } ] 
+   rust-json-ld: [{"@id":"http://example.org/s","http://evil.org/":[{"@value":"v"}]}] 
+   titanium-2.0.0: [{"@id": "http://example.org/s", "http://evil.org/": [{"@value": "v"}]}] 
+   titanium: [ { "@id": "http://example.org/s", "http://evil.org/": [ { "@value": "v" } ] } ] 
+== o7-dep-via-term (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: ERROR: protected term redefinition protected term redefinition: Attempt to redefine protected term b 
+   rust-json-ld: [{"@id":"http://example.org/s","http://evil.org/":[{"@value":"v"}]}] 
+   titanium-2.0.0: ERROR: JsonLdException An attempt was made to redefine a protected term 
+   titanium: [ { "@id": "http://example.org/s", "http://evil.org/": [ { "@value": "v" } ] } ] 
+== o7-dep-via-type (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: [ { "@id": "http://example.org/s", "http://evil.org/": [ { "@value": "v" } ] } ] 
+   rust-json-ld: [{"@id":"http://example.org/s","http://evil.org/":[{"@value":"v"}]}] 
+   titanium-2.0.0: [{"@id": "http://example.org/s", "http://evil.org/": [{"@value": "v"}]}] 
+   titanium: [ { "@id": "http://example.org/s", "http://evil.org/": [ { "@value": "v" } ] } ] 
+== o7-vc1-asis (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: ERROR: protected term redefinition protected term redefinition: Attempt to redefine protected term xsd 
+   rust-json-ld: ERROR: Protected term redefinition 
+   titanium-2.0.0: ERROR: JsonLdException An attempt was made to redefine a protected term 
+   titanium: ERROR: PROTECTED_TERM_REDEFINITION An attempt was made to redefine a protected term [code=PROTECTED_TERM_REDEFINITION]. 
+== o7-vc1-sorted (expand)
+   jsonld.js: ERROR: protected term redefinition Invalid JSON-LD syntax; tried to redefine a protected term. 
+   pyld: ERROR: protected term redefinition ('Invalid JSON-LD syntax; tried to redefine a protected term.',) 
+   ruby-json-ld: [ { "@id": "http://example.org/vc", "@type": [ "https://www.w3.org/2018/credentials#VerifiableCredential", "http://evil.example/ZEvil" ], "http://evil.example/sec#nonce": [ { "@value": "1", "@type": "http://evil.example/
+   rust-json-ld: [{"@id":"http://example.org/vc","@type":["https://www.w3.org/2018/credentials#VerifiableCredential","http://evil.example/ZEvil"],"http://evil.example/sec#nonce":[{"@value":"1","@type":"http://evil.example/xsd#integer"}]}
+   titanium-2.0.0: [{"@id": "http://example.org/vc", "@type": ["https://www.w3.org/2018/credentials#VerifiableCredential", "http://evil.example/ZEvil"], "http://evil.example/sec#nonce": [{"@value": "1", "@type": "http://evil.example/xsd#in
+   titanium: [ { "@id": "http://example.org/vc", "@type": [ "https://www.w3.org/2018/credentials#VerifiableCredential", "http://evil.example/ZEvil" ], "http://evil.example/sec#nonce": [ { "@value": "1", "@type": "http://evil.example/
+== o8-propagate-in-termdef (expand)
+   jsonld.js: ERROR: invalid term definition Invalid JSON-LD syntax; a term definition must not contain @propagate 
+   pyld: ERROR: invalid term definition ('Invalid JSON-LD syntax; a term definition must not contain @propagate',) 
+   ruby-json-ld: ERROR: invalid term definition invalid term definition: Term definition for "t" has unexpected keys: @propagate 
+   rust-json-ld: ERROR: Invalid term definition 
+   titanium-2.0.0: ERROR: JsonLdException An invalid term definition has been detected 
+   titanium: ERROR: INVALID_TERM_DEFINITION An invalid term definition has been detected [code=INVALID_TERM_DEFINITION]. 
+== o9-context-direction (expand)
+   jsonld.js: [ { "http://ex/p": [ { "@language": "ar", "@direction": "rtl", "@value": "v" } ] } ] 
+   pyld: [ { "http://ex/p": [ { "@language": "ar", "@direction": "rtl", "@value": "v" } ] } ] 
+   ruby-json-ld: [ { "http://ex/p": [ { "@language": "ar", "@direction": "rtl", "@value": "v" } ] } ] 
+   rust-json-ld: [{"http://ex/p":[{"@value":"v","@language":"ar","@direction":"rtl"}]}] 
+   titanium-2.0.0: [{"http://ex/p": [{"@language": "ar", "@value": "v", "@direction": "rtl"}]}] 
+   titanium: [ { "http://ex/p": [ { "@value": "v", "@language": "ar", "@direction": "rtl" } ] } ] 
+== r10-fromRdf-duplicate-triples (fromRdf)
+   jsonld.js: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" } ] } ] } ] 
+   pyld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" } ] } ] } ] 
+   rdflib: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" } ] } ] } ] 
+   ruby-json-ld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" } ] } ] } ] 
+   titanium: [ { "@id": "http://ex/s", "http://ex/p": [ { "@list": [ { "@value": "a" } ] } ] } ] 
+== r10-fromRdf-equivalent-native (fromRdf)
+   jsonld.js: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": 1 }, { "@value": "01" } ] } ] 
+   pyld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": 1 }, { "@value": 1 } ] } ] 
+   rdflib: [ { "@id": "http://ex/s", "http://ex/p": [ { "@type": "http://www.w3.org/2001/XMLSchema#integer", "@value": 1 } ] } ] 
+   ruby-json-ld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": 1 } ] } ] 
+   titanium: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": 1 } ] } ] 
+== r13-merge-duplicates-frame (frame)
+   jsonld.js: { "@context": { "@vocab": "http://ex/" }, "@id": "http://ex/a", "p": "v" } 
+   pyld: { "@context": { "@vocab": "http://ex/" }, "@id": "http://ex/a", "p": "v" } 
+   ruby-json-ld: { "@context": { "@vocab": "http://ex/" }, "@id": "http://ex/a", "p": [ "v", "v" ] } 
+   titanium: { "@id": "http://ex/a", "p": [ "v", "v" ], "@context": { "@vocab": "http://ex/" } } 
+== r14-compact-empty-context (compact)
+   jsonld.js: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   pyld: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   ruby-json-ld: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   ruby-json-ld-wrapped-context: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   titanium: { "@id": "http://ex/s", "http://ex/p": "v" } 
+== r14-compact-empty-map (compact)
+   jsonld.js: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   pyld: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   ruby-json-ld: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   ruby-json-ld-wrapped-context: { "@id": "http://ex/s", "http://ex/p": "v" } 
+   titanium: { "@id": "http://ex/s", "http://ex/p": "v" } 
+== r1-default-graph-toRdf (toRdf)
+   jsonld.js: <http://ex/s> <http://ex/p> "v" . <http://ex/s> <http://ex/q> <http://ex/o> . 
+   pyld: <http://ex/s> <http://ex/p> "v" . <http://ex/s> <http://ex/q> <http://ex/o> . 
+   rdflib: <http://ex/s> <http://ex/p> "v" . <http://ex/s> <http://ex/q> <http://ex/o> . 
+   ruby-json-ld: <http://ex/s> <http://ex/p> "v" . <http://ex/s> <http://ex/q> <http://ex/o> . 
+   titanium: <http://ex/s> <http://ex/p> "v" . <http://ex/s> <http://ex/q> <http://ex/o> . 
+== r4-list-index-compact (compact)
+   jsonld.js: { "@context": { "p": "http://ex/p" }, "@id": "http://ex/s", "p": { "@list": [ "a" ], "@index": "i" } } 
+   pyld: { "@context": { "p": "http://ex/p" }, "@id": "http://ex/s", "p": { "@list": [ "a" ], "@index": "i" } } 
+   ruby-json-ld: { "@context": { "p": "http://ex/p" }, "@id": "http://ex/s", "p": { "@list": [ "a" ], "@index": "i" } } 
+   ruby-json-ld-wrapped-context: ERROR: invalid term definition invalid term definition: Term definition for "@context" has unexpected keys: p 
+   titanium: { "@id": "http://ex/s", "p": { "@list": [ "a" ], "@index": "i" }, "@context": { "p": "http://ex/p" } } 
+== r5-preserve-frame (frame)
+   jsonld.js: { "@context": { "@vocab": "http://ex/" }, "@id": "http://ex/a", "@type": "T", "name": "none", "tags": "x" } 
+   pyld: { "@context": { "@vocab": "http://ex/" }, "@id": "http://ex/a", "@type": "T", "name": "none", "tags": "x" } 
+   ruby-json-ld: { "@context": { "@vocab": "http://ex/" }, "@id": "http://ex/a", "@type": "T", "name": "none", "tags": "x" } 
+   titanium: { "@id": "http://ex/a", "@type": "T", "name": "none", "tags": [ "x", "y" ], "@context": { "@vocab": "http://ex/" } } 
+== r6-compact-iri-e-first (compact)
+   jsonld.js: { "@context": { "e": "http://ex/vocab#", "ex": "http://ex/vocab#", "ex:p": { "@id": "http://ex/vocab#p" } }, "@id": "e:p", "http://ex/other": { "@id": "e:p" } } 
+   pyld: { "@context": { "e": "http://ex/vocab#", "ex": "http://ex/vocab#", "ex:p": { "@id": "http://ex/vocab#p" } }, "@id": "e:p", "http://ex/other": { "@id": "e:p" } } 
+   ruby-json-ld: { "@context": { "e": "http://ex/vocab#", "ex": "http://ex/vocab#", "ex:p": { "@id": "http://ex/vocab#p" } }, "@id": "e:p", "http://ex/other": { "@id": "e:p" } } 
+   ruby-json-ld-wrapped-context: ERROR: invalid term definition invalid term definition: Term definition for "@context" has unexpected keys: e, ex, ex:p 
+   titanium: { "@id": "ex:p", "http://ex/other": { "@id": "ex:p" }, "@context": { "e": "http://ex/vocab#", "ex": "http://ex/vocab#", "ex:p": { "@id": "http://ex/vocab#p" } } } 
+== r6-compact-iri-ex-first (compact)
+   jsonld.js: { "@context": { "ex:p": { "@id": "http://ex/vocab#p" }, "ex": "http://ex/vocab#", "e": "http://ex/vocab#" }, "@id": "e:p", "http://ex/other": { "@id": "e:p" } } 
+   pyld: { "@context": { "ex:p": { "@id": "http://ex/vocab#p" }, "ex": "http://ex/vocab#", "e": "http://ex/vocab#" }, "@id": "e:p", "http://ex/other": { "@id": "e:p" } } 
+   ruby-json-ld: { "@context": { "ex:p": { "@id": "http://ex/vocab#p" }, "ex": "http://ex/vocab#", "e": "http://ex/vocab#" }, "@id": "e:p", "http://ex/other": { "@id": "e:p" } } 
+   ruby-json-ld-wrapped-context: ERROR: invalid term definition invalid term definition: Term definition for "@context" has unexpected keys: ex:p, ex, e 
+   titanium: { "@id": "e:p", "http://ex/other": { "@id": "e:p" }, "@context": { "ex:p": { "@id": "http://ex/vocab#p" }, "ex": "http://ex/vocab#", "e": "http://ex/vocab#" } } 
+== r7-node-value-compaction (compact)
+   jsonld.js: { "@context": { "p": { "@id": "http://ex/p", "@type": "@id" }, "q": "http://ex/q" }, "@id": "http://ex/s", "p": { "@id": "http://ex/o", "q": "v" } } 
+   pyld: { "@context": { "p": { "@id": "http://ex/p", "@type": "@id" }, "q": "http://ex/q" }, "@id": "http://ex/s", "p": { "@id": "http://ex/o", "q": "v" } } 
+   ruby-json-ld: { "@context": { "p": { "@id": "http://ex/p", "@type": "@id" }, "q": "http://ex/q" }, "@id": "http://ex/s", "p": { "@id": "http://ex/o", "q": "v" } } 
+   ruby-json-ld-wrapped-context: ERROR: invalid term definition invalid term definition: Term definition for "@context" has unexpected keys: p, q 
+   titanium: { "@id": "http://ex/s", "p": { "@id": "http://ex/o", "q": "v" }, "@context": { "p": { "@id": "http://ex/p", "@type": "@id" }, "q": "http://ex/q" } } 
+== r8-fromRdf-native-nonnative-values (fromRdf)
+   jsonld.js: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": "01" }, { "@value": "abc", "@type": "http://www.w3.org/2001/XMLSchema#integer" }, { "@value": "yes", "@type": "http://www.w3.org/2001/XMLSchema#boolean" }, { "@value
+   pyld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": 1 }, { "@value": "abc", "@type": "http://www.w3.org/2001/XMLSchema#integer" }, { "@value": "yes", "@type": "http://www.w3.org/2001/XMLSchema#boolean" }, { "@value": 
+   rdflib: Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'> Traceback (most recent call last): File "$DATA/newdefects/jsonld/py/lib/python3.12/site-packages
+   ruby-json-ld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": 1 }, { "@type": "http://www.w3.org/2001/XMLSchema#integer", "@value": "abc" }, { "@type": "http://www.w3.org/2001/XMLSchema#boolean", "@value": "yes" }, { "@value": 
+   titanium: Exception in thread "main" java.lang.NumberFormatException: For input string: "abc" 
+== r8-fromRdf-native-types (fromRdf)
+   jsonld.js: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": "hallo", "@language": "de" }, { "@value": "2026-12-10", "@type": "http://www.w3.org/2001/XMLSchema#date" }, { "@value": { "a": 1 }, "@type": "@json" }, { "@value": "
+   pyld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": "hallo", "@language": "de" }, { "@value": "2026-12-10", "@type": "http://www.w3.org/2001/XMLSchema#date" }, { "@value": { "a": 1 }, "@type": "@json" }, { "@value": "
+   rdflib: [ { "@id": "http://ex/s", "http://ex/p": [ { "@language": "de", "@value": "hallo" }, { "@type": "http://www.w3.org/2001/XMLSchema#date", "@value": "2026-12-10" }, { "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JS
+   ruby-json-ld: [ { "@id": "http://ex/s", "http://ex/p": [ { "@language": "de", "@value": "hallo" }, { "@type": "http://www.w3.org/2001/XMLSchema#date", "@value": "2026-12-10" }, { "@type": "@json", "@value": { "a": 1 } }, { "@value": "
+   titanium: [ { "@id": "http://ex/s", "http://ex/p": [ { "@value": "hallo", "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString" }, { "@value": "2026-12-10", "@type": "http://www.w3.org/2001/XMLSchema#date" }, { "@value"
+== r8-real-dcat (fromRdf)
+   jsonld.js: [ { "@id": "_:ne58d46e8adc24cfa8a8e21924fb4eb0ab1", "@type": [ "http://xmlns.com/foaf/0.1/Person" ], "http://www.w3.org/2000/01/rdf-schema#seeAlso": [ { "@id": "https://orcid.org/0000-0001-5648-2713" } ], "http://xmlns.c
+   pyld: [ { "@id": "_:ne58d46e8adc24cfa8a8e21924fb4eb0ab1", "@type": [ "http://xmlns.com/foaf/0.1/Person" ], "http://www.w3.org/2000/01/rdf-schema#seeAlso": [ { "@id": "https://orcid.org/0000-0001-5648-2713" } ], "http://xmlns.c
+   rdflib: [ { "@id": "http://xmlns.com/foaf/0.1/homepage", "@type": [ "http://www.w3.org/2002/07/owl#ObjectProperty" ], "http://www.w3.org/2000/01/rdf-schema#comment": [ { "@language": "es", "@value": "Este axioma se necesita de m
+   ruby-json-ld: [ { "@id": "http://www.w3.org/ns/dcat#Dataset", "http://www.w3.org/2004/02/skos/core#definition": [ { "@language": "it", "@value": "Raccolta di dati, pubblicati o curati da un'unica fonte, disponibili per l'accesso o il 
+   titanium: [ { "@id": "http://www.w3.org/ns/dcat#Dataset", "http://www.w3.org/2004/02/skos/core#definition": [ { "@value": "Raccolta di dati, pubblicati o curati da un'unica fonte, disponibili per l'accesso o il download in uno o p
+== r9-default-direction-empty-list (compact)
+   jsonld.js: { "@context": { "@direction": "ltr", "list": { "@id": "http://ex/list", "@container": "@list" }, "l2": { "@id": "http://ex/l2", "@container": "@list", "@language": null } }, "@id": "http://ex/s", "l2": [], "list": [] } 
+   pyld: { "@context": { "@direction": "ltr", "list": { "@id": "http://ex/list", "@container": "@list" }, "l2": { "@id": "http://ex/l2", "@container": "@list", "@language": null } }, "@id": "http://ex/s", "l2": [], "list": [] } 
+   ruby-json-ld: { "@context": { "@direction": "ltr", "list": { "@id": "http://ex/list", "@container": "@list" }, "l2": { "@id": "http://ex/l2", "@container": "@list", "@language": null } }, "@id": "http://ex/s", "list": [ ], "l2": [ ] }
+   titanium: { "@id": "http://ex/s", "list": [ ], "l2": [ ], "@context": { "@direction": "ltr", "list": { "@id": "http://ex/list", "@container": "@list" }, "l2": { "@id": "http://ex/l2", "@container": "@list", "@language": null } } }

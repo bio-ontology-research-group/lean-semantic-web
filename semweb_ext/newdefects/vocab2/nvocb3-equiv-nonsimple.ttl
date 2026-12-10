@@ -1,0 +1,9 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb3> a owl:Ontology .
+# Q is non-simple (end of a chain); P is equivalent to Q; a cardinality restriction on P.
+# OWL 2 Structural Spec 11.2: equivalence with a non-simple property makes P non-simple.
+ex:A a owl:ObjectProperty . ex:B a owl:ObjectProperty .
+ex:Q a owl:ObjectProperty ; owl:propertyChainAxiom ( ex:A ex:B ) .
+ex:P a owl:ObjectProperty ; owl:equivalentProperty ex:Q .
+ex:C a owl:Class ; owl:equivalentClass [ a owl:Restriction ; owl:onProperty ex:P ; owl:maxCardinality 1 ] .

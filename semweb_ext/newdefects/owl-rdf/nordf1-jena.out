@@ -1,0 +1,15 @@
+reasoner=micro valid=true clean=true
+   ex:q rdf:type ex:RE: false
+   owl:topObjectProperty rdf:type owl:DatatypeProperty: false
+   ex:q rdf:type rdfs:Literal: false
+   ex:q rdf:type owl:Nothing: false
+reasoner=mini valid=true clean=true
+   ex:q rdf:type ex:RE: false
+   owl:topObjectProperty rdf:type owl:DatatypeProperty: false
+   ex:q rdf:type rdfs:Literal: false
+   ex:q rdf:type owl:Nothing: false
+reasoner=full valid=true clean=true
+   ex:q rdf:type ex:RE: false
+   owl:topObjectProperty rdf:type owl:DatatypeProperty: false
+   ex:q rdf:type rdfs:Literal: false
+   ex:q rdf:type owl:Nothing: false

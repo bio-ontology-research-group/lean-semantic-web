@@ -1,0 +1,10 @@
+{
+    "@id": "http://ex/a",
+    "p": [
+        "v",
+        "v"
+    ],
+    "@context": {
+        "@vocab": "http://ex/"
+    }
+}

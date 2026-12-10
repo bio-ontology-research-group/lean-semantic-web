@@ -1,0 +1,4 @@
+ex:Alice ex:UserShape fail pass(example-claim)
+ex:Alice ex:NoExtra fail fail
+ex:Carol ex:ExtraNonMatching pass pass
+ex:Dave ex:ExtraNonMatching fail fail

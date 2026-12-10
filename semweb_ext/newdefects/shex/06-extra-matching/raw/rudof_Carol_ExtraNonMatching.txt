@@ -1,0 +1,8 @@
+╭──────────┬─────────────────────┬────────┬────────────────────────────────────╮
+│ Node     │ Shape               │ Status │ Summary                            │
+├──────────┼─────────────────────┼────────┼────────────────────────────────────┤
+│ ex:Carol │ ex:ExtraNonMatching │ OK     │ Shape passed ex:Carol@ex:ExtraNon… │
+╰──────────┴─────────────────────┴────────┴────────────────────────────────────╯
+
+ex:Carol@ex:ExtraNonMatching OK
+  Shape passed ex:Carol@ex:ExtraNonMatching

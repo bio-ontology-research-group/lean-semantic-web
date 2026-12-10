@@ -1,0 +1,30 @@
+[
+  {
+    "@id": "http://ex/s",
+    "http://ex/p": [
+      {
+        "@language": "de",
+        "@value": "hallo"
+      },
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-10"
+      },
+      {
+        "@type": "@json",
+        "@value": {
+          "a": 1
+        }
+      },
+      {
+        "@value": "plain"
+      },
+      {
+        "@value": 5
+      },
+      {
+        "@value": true
+      }
+    ]
+  }
+]

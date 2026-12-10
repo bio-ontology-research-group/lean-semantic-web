@@ -1,0 +1,21 @@
+{
+ "@context": {
+  "@vocab": "http://ex/",
+  "T": {
+   "@context": {
+    "p": "http://scoped/p"
+   }
+  },
+  "m": {
+   "@id": "http://ex/m",
+   "@container": "@type"
+  }
+ },
+ "@type": "T",
+ "m": {
+  "http://ex/U": {
+   "@id": "http://ex/a",
+   "p": "v"
+  }
+ }
+}

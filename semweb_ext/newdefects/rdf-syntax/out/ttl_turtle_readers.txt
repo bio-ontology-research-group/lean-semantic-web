@@ -1,0 +1,186 @@
+## rdflib 7.2.1 (format=turtle)
+ttl1_collection.ttl OK 15
+    <http://e/s> <http://e/p> _:b
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    <http://e/s> <http://e/r> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+ttl3_lang_base_prefix.ttl OK 3
+    <http://e/s> <http://e/p> "A"@base
+    <http://e/s> <http://e/p> "B"@prefix
+    <http://e/s> <http://e/p> "C"@version
+ttl4_doubles.ttl OK 1
+    <http://e/s> <http://e/p> "100000.0"^^<http://www.w3.org/2001/XMLSchema#double>
+ttl4_doubles2.ttl OK 3
+    <http://e/s> <http://e/p> "0.7"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "150.0"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "500.0"^^<http://www.w3.org/2001/XMLSchema#double>
+## pyoxigraph 0.5.14
+ttl1_collection.ttl OK 15
+    <http://e/s> <http://e/p> _:bf52f7e4c60b81a7754cbc1f2c65b91e
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    <http://e/s> <http://e/r> _:c13389940d457c8476bd6bdddf9d2d58
+    _:b8a09006d15f64829e81698c0e08e5c7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a>
+    _:b8a09006d15f64829e81698c0e08e5c7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:bf52f7e4c60b81a7754cbc1f2c65b91e <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:bf52f7e4c60b81a7754cbc1f2c65b91e <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c5e1ab088a899a75e0e89ac8cac2e7f7
+    _:c13389940d457c8476bd6bdddf9d2d58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b8a09006d15f64829e81698c0e08e5c7
+    _:c13389940d457c8476bd6bdddf9d2d58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:dd84749b2df695f70eb1ec83482bf95e
+    _:c5e1ab088a899a75e0e89ac8cac2e7f7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:c5e1ab088a899a75e0e89ac8cac2e7f7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:eed47fc4cf3091835e1928c2a3b4333f
+    _:dd84749b2df695f70eb1ec83482bf95e <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b>
+    _:dd84749b2df695f70eb1ec83482bf95e <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:eed47fc4cf3091835e1928c2a3b4333f <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:eed47fc4cf3091835e1928c2a3b4333f <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+ttl3_lang_base_prefix.ttl OK 3
+    <http://e/s> <http://e/p> "A"@base
+    <http://e/s> <http://e/p> "B"@prefix
+    <http://e/s> <http://e/p> "C"@version
+ttl4_doubles.ttl OK 1
+    <http://e/s> <http://e/p> "1.e5"^^<http://www.w3.org/2001/XMLSchema#double>
+ttl4_doubles2.ttl OK 3
+    <http://e/s> <http://e/p> ".5e3"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "1.5E+2"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "7E-1"^^<http://www.w3.org/2001/XMLSchema#double>
+## N3.js 2.13.12 (Turtle)
+ttl1_collection.ttl OK 15
+    <http://e/s> <http://e/p> _:b
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    <http://e/s> <http://e/r> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+ttl3_lang_base_prefix.ttl ERROR Expected punctuation to follow ""C"" on line 1.
+ttl4_doubles.ttl OK 1
+    <http://e/s> <http://e/p> "1.e5"^^<http://www.w3.org/2001/XMLSchema#double>
+ttl4_doubles2.ttl OK 3
+    <http://e/s> <http://e/p> ".5e3"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "1.5E+2"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "7E-1"^^<http://www.w3.org/2001/XMLSchema#double>
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+ttl1_collection.ttl OK 15
+    <http://e/s> <http://e/p> _:b
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    <http://e/s> <http://e/r> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b
+ttl3_lang_base_prefix.ttl OK 3
+    <http://e/s> <http://e/p> "A"@base
+    <http://e/s> <http://e/p> "B"@prefix
+    <http://e/s> <http://e/p> "C"@version
+ttl4_doubles.ttl OK 1
+    <http://e/s> <http://e/p> "1.e5"^^<http://www.w3.org/2001/XMLSchema#double>
+ttl4_doubles2.ttl OK 3
+    <http://e/s> <http://e/p> ".5e3"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "1.5E+2"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://e/s> <http://e/p> "7E-1"^^<http://www.w3.org/2001/XMLSchema#double>
+## Jena riot 6.3.0
+ttl1_collection.ttl
+    _:B8829b751f6fc62ba97c1a64d579028ee <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B8829b751f6fc62ba97c1a64d579028ee <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bb45527f1322bd648c23d7bfe82c5e600 .
+    _:Bb45527f1322bd648c23d7bfe82c5e600 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:Bb45527f1322bd648c23d7bfe82c5e600 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Be25e401286d7c605bdb950392a06357a .
+    _:Be25e401286d7c605bdb950392a06357a <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:Be25e401286d7c605bdb950392a06357a <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    <http://e/s> <http://e/p> _:B8829b751f6fc62ba97c1a64d579028ee .
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B15fa748e2da006e88481a6767cd3744f <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a> .
+    _:B15fa748e2da006e88481a6767cd3744f <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B70d57897aad5359c5fbd5e34236e458b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B15fa748e2da006e88481a6767cd3744f .
+    _:B70d57897aad5359c5fbd5e34236e458b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B45047e2e526f932718a726f704cadb2a .
+    _:B45047e2e526f932718a726f704cadb2a <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b> .
+    _:B45047e2e526f932718a726f704cadb2a <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    <http://e/s> <http://e/r> _:B70d57897aad5359c5fbd5e34236e458b .
+ttl3_lang_base_prefix.ttl
+    <http://e/s> <http://e/p> "A"@base .
+    <http://e/s> <http://e/p> "B"@prefix .
+    <http://e/s> <http://e/p> "C"@version .
+ttl4_doubles.ttl
+    <http://e/s> <http://e/p> "1.e5"^^<http://www.w3.org/2001/XMLSchema#double> .
+ttl4_doubles2.ttl
+    <http://e/s> <http://e/p> ".5e3"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://e/s> <http://e/p> "1.5E+2"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://e/s> <http://e/p> "7E-1"^^<http://www.w3.org/2001/XMLSchema#double> .
+## Jena riot 5.2.0
+ttl1_collection.ttl
+    _:B38b2fcc8ca09e057ff8e8fab6a4431ea <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B38b2fcc8ca09e057ff8e8fab6a4431ea <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bed2f65dc0cd19393c86c57f42dbb8555 .
+    _:Bed2f65dc0cd19393c86c57f42dbb8555 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:Bed2f65dc0cd19393c86c57f42dbb8555 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B8dc8fa6129cc68adf44f7f26ed81de10 .
+    _:B8dc8fa6129cc68adf44f7f26ed81de10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B8dc8fa6129cc68adf44f7f26ed81de10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    <http://e/s> <http://e/p> _:B38b2fcc8ca09e057ff8e8fab6a4431ea .
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B606a1b378c64ad2ec4fa65b44df4afa9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a> .
+    _:B606a1b378c64ad2ec4fa65b44df4afa9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B09d2f58fb3ef55ae269c17983a5c7f3e <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B606a1b378c64ad2ec4fa65b44df4afa9 .
+    _:B09d2f58fb3ef55ae269c17983a5c7f3e <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B0b7a2cec4b2712eb59011931305b44d8 .
+    _:B0b7a2cec4b2712eb59011931305b44d8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b> .
+    _:B0b7a2cec4b2712eb59011931305b44d8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    <http://e/s> <http://e/r> _:B09d2f58fb3ef55ae269c17983a5c7f3e .
+ttl3_lang_base_prefix.ttl
+    <http://e/s> <http://e/p> "A"@base .
+    <http://e/s> <http://e/p> "B"@prefix .
+    <http://e/s> <http://e/p> "C"@version .
+ttl4_doubles.ttl
+    <http://e/s> <http://e/p> "1.e5"^^<http://www.w3.org/2001/XMLSchema#double> .
+ttl4_doubles2.ttl
+    <http://e/s> <http://e/p> ".5e3"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://e/s> <http://e/p> "1.5E+2"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://e/s> <http://e/p> "7E-1"^^<http://www.w3.org/2001/XMLSchema#double> .
+## rapper 2.0.16 (turtle)
+ttl1_collection.ttl
+    _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid1 .
+    _:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid2 .
+    <http://e/s> <http://e/p> _:genid3 .
+    <http://e/s> <http://e/q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/a> .
+    _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://e/b> .
+    _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid4 .
+    _:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid5 .
+    <http://e/s> <http://e/r> _:genid6 .
+ttl3_lang_base_prefix.ttl
+    rapper: Error - URI ttl3_lang_base_prefix.ttl:0 - syntax error, unexpected @base, expecting .
+    rapper: Failed to parse file $REPO/semweb_ext/newdefects/rdf-syntax/inputs/ttl3_lang_base_prefix.ttl turtle content
+ttl4_doubles.ttl
+    <http://e/s> <http://e/p> "1.e5"^^<http://www.w3.org/2001/XMLSchema#double> .
+ttl4_doubles2.ttl
+    <http://e/s> <http://e/p> ".5e3"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://e/s> <http://e/p> "1.5E+2"^^<http://www.w3.org/2001/XMLSchema#double> .
+    <http://e/s> <http://e/p> "7E-1"^^<http://www.w3.org/2001/XMLSchema#double> .

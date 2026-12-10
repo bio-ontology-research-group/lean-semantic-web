@@ -1,0 +1,5 @@
+ex:manyfrac@!ex:FD
+   # ex:manyfrac@ex:FD: # of values for ex:p failed}
+   #  #values that failed: 1.12345: 1.12345 failed to pass facets fractiondigits(2)
+   # Failed facets: 1.12345 does not match FractionDigits(2) with 1.12345 and fraction digits = 5
+   # Passed facets: 

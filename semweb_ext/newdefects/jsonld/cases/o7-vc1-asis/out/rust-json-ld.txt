@@ -1,0 +1,1 @@
+ERROR: Protected term redefinition

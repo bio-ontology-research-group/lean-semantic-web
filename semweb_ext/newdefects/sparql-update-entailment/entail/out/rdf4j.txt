@@ -1,0 +1,42 @@
+==== RDF4J SchemaCachingRDFSInferencer, empty graph
+[O4 ?x a rdf:Property] rows=16
+   x=rdf:first
+   x=rdf:object
+   x=rdf:predicate
+   x=rdf:rest
+   x=rdf:subject
+   x=rdf:type
+   x=rdf:value
+   x=rdfs:comment
+   x=rdfs:domain
+   x=rdfs:isDefinedBy
+   x=rdfs:label
+   x=rdfs:member
+   x=rdfs:range
+   x=rdfs:seeAlso
+   x=rdfs:subClassOf
+   x=rdfs:subPropertyOf
+[O5 rdf:type rdf:type ?o] rows=2
+   o=rdf:Property
+   o=rdfs:Resource
+[O5 ?x rdfs:domain ?y] rows=16
+   x=rdf:first y=rdf:List
+   x=rdf:object y=rdf:Statement
+   x=rdf:predicate y=rdf:Statement
+   x=rdf:rest y=rdf:List
+   x=rdf:subject y=rdf:Statement
+   x=rdf:type y=rdfs:Resource
+   x=rdf:value y=rdfs:Resource
+   x=rdfs:comment y=rdfs:Resource
+   x=rdfs:domain y=rdf:Property
+   x=rdfs:isDefinedBy y=rdfs:Resource
+   x=rdfs:label y=rdfs:Resource
+   x=rdfs:member y=rdfs:Resource
+   x=rdfs:range y=rdf:Property
+   x=rdfs:seeAlso y=rdfs:Resource
+   x=rdfs:subClassOf y=rdfs:Class
+   x=rdfs:subPropertyOf y=rdf:Property
+==== RDF4J PlainMemoryStore, empty graph
+[O4 ?x a rdf:Property] rows=0
+[O5 rdf:type rdf:type ?o] rows=0
+[O5 ?x rdfs:domain ?y] rows=0

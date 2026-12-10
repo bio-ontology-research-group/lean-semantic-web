@@ -1,0 +1,5 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t5e-malformed-integer-control>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a))
+DataPropertyAssertion(ex:p ex:a "abc"^^xsd:integer)
+)

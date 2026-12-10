@@ -1,0 +1,9 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ex: <http://example.org/p#> .
+# Qualification pattern, PROV-O Table 2/3 (one starting-point row, one expanded row, the generic Influence row), plus a collection.
+ex:a1 a prov:Activity ; prov:qualifiedUsage ex:u1 .
+ex:u1 a prov:Usage ; prov:entity ex:e1 .
+ex:a2 a prov:Activity ; prov:qualifiedInfluence ex:i2 .
+ex:i2 a prov:Influence ; prov:entity ex:e2 .
+ex:c a prov:Collection ; prov:hadMember ex:m .
+ex:e1 a prov:Entity . ex:e2 a prov:Entity . ex:m a prov:Entity .

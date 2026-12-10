@@ -1,0 +1,6 @@
+# Counts over the full outputs (outputs truncated to 60 lines to save space)
+jsonld.js.txt      entries with @language:  1350; values typed rdf:langString:     0
+pyld.txt           entries with @language:  1350; values typed rdf:langString:     0
+rdflib.txt         entries with @language:  1350; values typed rdf:langString:     0
+ruby-json-ld.txt   entries with @language:  1350; values typed rdf:langString:     0
+titanium.txt       entries with @language:     0; values typed rdf:langString:  1336

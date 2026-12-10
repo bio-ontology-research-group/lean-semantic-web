@@ -1,0 +1,6 @@
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ex: <http://example.org/t#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# time:Year (deprecated) has  owl:cardinality 0  (xsd:integer, not xsd:nonNegativeInteger) on :days, :hours, ... in the served file.
+ex:y a time:Year ;
+   time:days 1 .

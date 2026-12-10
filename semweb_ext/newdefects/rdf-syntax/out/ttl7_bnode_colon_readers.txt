@@ -1,0 +1,41 @@
+## rdflib 7.2.1 (format=nt)
+w3c_nt-syntax-bad-bnode-01.nt OK 1
+    _:b <http://example/p> <http://example/o>
+w3c_nt-syntax-bad-bnode-02.nt OK 1
+    _:b <http://example/p> <http://example/o>
+nt_bnode_colon.nt OK 1
+    _:b <http://e/p> <http://e/o>
+## pyoxigraph 0.5.14
+w3c_nt-syntax-bad-bnode-01.nt ERROR SyntaxError Parser error at line 1 between columns 1 and 3: A blank node ID cannot be empty (line 1)
+w3c_nt-syntax-bad-bnode-02.nt ERROR SyntaxError Parser error at line 1 between columns 6 and 10: The predicate of a triple must be an IRI (line 1)
+nt_bnode_colon.nt ERROR SyntaxError Parser error at line 1 between columns 4 and 6: The predicate of a triple must be an IRI (line 1)
+## N3.js 2.13.12 (N-Triples)
+w3c_nt-syntax-bad-bnode-01.nt ERROR Unexpected "_::a" on line 1.
+w3c_nt-syntax-bad-bnode-02.nt ERROR Unexpected ":def" on line 1.
+nt_bnode_colon.nt ERROR Unexpected ":b" on line 1.
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+w3c_nt-syntax-bad-bnode-01.nt ERROR RDFParseException Expected a letter or number or underscore, found: : [line 1]
+w3c_nt-syntax-bad-bnode-02.nt ERROR RDFParseException Expected '<', found: : [line 1, column 58]
+nt_bnode_colon.nt ERROR RDFParseException Expected '<', found: : [line 1, column 58]
+## Jena riot 6.3.0
+w3c_nt-syntax-bad-bnode-01.nt
+    12:11:18 ERROR riot            :: [line: 1, col: 3 ] Blank node label does not start with alphabetic or _ : ':'
+w3c_nt-syntax-bad-bnode-02.nt
+    12:11:18 ERROR riot            :: [line: 1, col: 6 ] Expected IRI: Got: [PREFIXED_NAME::def]
+nt_bnode_colon.nt
+    12:11:19 ERROR riot            :: [line: 1, col: 4 ] Expected IRI: Got: [PREFIXED_NAME::b]
+## Jena riot 5.2.0
+w3c_nt-syntax-bad-bnode-01.nt
+    12:11:20 ERROR riot            :: [line: 1, col: 3 ] Blank node label does not start with alphabetic or _ : ':'
+w3c_nt-syntax-bad-bnode-02.nt
+    12:11:21 ERROR riot            :: [line: 1, col: 6 ] Expected IRI: Got: [PREFIXED_NAME::def]
+nt_bnode_colon.nt
+    12:11:22 ERROR riot            :: [line: 1, col: 4 ] Expected IRI: Got: [PREFIXED_NAME::b]
+## rapper 2.0.16 (ntriples)
+w3c_nt-syntax-bad-bnode-01.nt
+    _::a <http://example/p> <http://example/o> .
+w3c_nt-syntax-bad-bnode-02.nt
+    _:abc:def <http://example/p> <http://example/o> .
+nt_bnode_colon.nt
+    _:a:b <http://e/p> <http://e/o> .

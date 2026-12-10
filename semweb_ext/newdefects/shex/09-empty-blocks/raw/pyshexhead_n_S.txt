@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://ex.example/#n
+  Start: http://ex.example/#S
+  Reason:   Testing ex:n against shape http://ex.example/#S
+    Feasibility: no assignment of the neighbourhood can satisfy the expression

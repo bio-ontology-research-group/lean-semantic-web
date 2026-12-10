@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t1a-topinv-maxcard>
+Declaration(NamedIndividual(ex:a)) Declaration(NamedIndividual(ex:b))
+ClassAssertion(ObjectMaxCardinality(1 ObjectInverseOf(owl:topObjectProperty)) ex:a)
+DifferentIndividuals(ex:a ex:b)
+)

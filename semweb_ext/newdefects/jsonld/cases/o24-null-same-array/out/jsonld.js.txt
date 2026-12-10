@@ -1,0 +1,1 @@
+ERROR: invalid context nullification Tried to nullify a context with protected terms outside of a term definition.

@@ -1,0 +1,8 @@
+╭──────────┬────────┬────────┬─────────────────────────────────────────────────╮
+│ Node     │ Shape  │ Status │ Summary                                         │
+├──────────┼────────┼────────┼─────────────────────────────────────────────────┤
+│ ex:short │ ex:Min │ FAIL   │ property ex:p value "Bob": MinLength error: Mi… │
+╰──────────┴────────┴────────┴─────────────────────────────────────────────────╯
+
+ex:short@ex:Min FAIL
+  ex:short does not conform to ex:Min: property ex:p value "Bob": MinLength error: MinLength of "Bob" = 3 doesn't match 10 (at @ex:Min~ex:p)

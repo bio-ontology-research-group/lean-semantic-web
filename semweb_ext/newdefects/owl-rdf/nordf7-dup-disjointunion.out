@@ -1,0 +1,21 @@
+## owlrl
+OWLRL_Semantics: triples=137 errors=0
+OWLRL_Extension: triples=199 errors=0
+RDFS_OWLRL_Semantics: triples=401 errors=0
+reasoner=micro valid=true clean=true
+reasoner=mini valid=true clean=true
+reasoner=full valid=true clean=true
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-dup-disjointunion.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  ClassAssertion(<http://example.org/A> <http://example.org/x>)
+  DisjointUnion(<http://example.org/A> <http://example.org/C>)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-dup-disjointunion.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  ClassAssertion(<http://example.org/A> <http://example.org/x>)
+  DisjointUnion(<http://example.org/A> <http://example.org/C>)
+## robot 1.9.11 reason --reasoner hermit
+exit=0
+## robot 1.9.11 reason --reasoner openllet
+INVALID REASONER ERROR unknown reasoner: openllet
+For details see: http://robot.obolibrary.org/errors#invalid-reasoner-error
+exit=0

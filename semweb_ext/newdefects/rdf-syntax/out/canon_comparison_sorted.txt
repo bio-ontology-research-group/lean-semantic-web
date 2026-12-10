@@ -1,0 +1,116 @@
+c1_iri_nonascii_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> <http://e/\\u00E9\\U0001F600> . | _:c14n0 <http://e/q> "x" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> <http://e/\xe9\U0001f600> . | _:c14n0 <http://e/q> "x" . | 
+c1_iri_nonascii_native: SAME
+c2_iri_c1_native: DIFF
+    pyld-urdna2015 -> ERR JsonLdError ('Could not convert input to RDF dataset before normalization.',) | Type: jsonld.NormalizeError | 
+    pyoxigraph -> ' (line 1) | ERR SyntaxError Parser error at line 1 between columns 19 and 33: Invalid IRI code point '\x85
+    rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> <http://e/a\x85b> . | 
+    rdf-normalize -> ERR RDF::WriterError Errors found during processing | 
+c2_iri_del_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> <http://e/a\\u007Fb> . | 
+    pyoxigraph -> ERR SyntaxError Parser error at line 1 between columns 19 and 38: Invalid IRI code point '\x7f' (line 1) | 
+    rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> <http://e/a\x7fb> . | 
+    rdf-normalize -> ERR RDF::WriterError Errors found during processing | 
+c2_iri_del_native: DIFF
+    pyld-urdna2015,rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> <http://e/a\x7fb> . | 
+    pyoxigraph -> ERR SyntaxError Parser error at line 1 between columns 19 and 33: Invalid IRI code point '\x7f' (line 1) | 
+    rdf-normalize -> ERR RDF::WriterError Errors found during processing | 
+c2_iri_ls_native: DIFF
+    pyld-urdna2015 -> ERR JsonLdError ('Could not convert input to RDF dataset before normalization.',) | Type: jsonld.NormalizeError | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> <http://e/a\u2028b> . | 
+c2_iri_nonchar_native: DIFF
+    pyld-urdna2015,rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> <http://e/a\ufffeb> . | 
+    pyoxigraph -> ERR SyntaxError Parser error at line 1 between columns 19 and 33: Invalid IRI code point '\ufffe' (line 1) | 
+    rdf-normalize -> ERR RDF::WriterError Errors found during processing | 
+c3_lit_astral_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\U0001F600b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\U0001f600b" . | 
+c3_lit_astral_native: SAME
+c3_lit_bs_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u0008b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\bb" . | 
+c3_lit_bs_native: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\x08b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\bb" . | 
+c3_lit_c1_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u0085b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\x85b" . | 
+c3_lit_c1_native: DIFF
+    pyld-urdna2015 -> ERR JsonLdError ('Could not convert input to RDF dataset before normalization.',) | Type: jsonld.NormalizeError | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\x85b" . | 
+c3_lit_del_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u007Fb" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u007Fb" . | 
+c3_lit_del_native: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\x7fb" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u007Fb" . | 
+c3_lit_ff_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u000Cb" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\fb" . | 
+c3_lit_ff_native: DIFF
+    pyld-urdna2015 -> ERR JsonLdError ('Could not convert input to RDF dataset before normalization.',) | Type: jsonld.NormalizeError | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\fb" . | 
+c3_lit_fffe_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\uFFFEb" . | 
+    pyoxigraph,rdf-normalize -> _:c14n0 <http://e/p> "a\\uFFFEb" . | 
+    rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> "a\ufffeb" . | 
+c3_lit_fffe_native: DIFF
+    pyld-urdna2015,rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> "a\ufffeb" . | 
+    pyoxigraph,rdf-normalize -> _:c14n0 <http://e/p> "a\\uFFFEb" . | 
+c3_lit_ffff_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\uFFFFb" . | 
+    pyoxigraph,rdf-normalize -> _:c14n0 <http://e/p> "a\\uFFFFb" . | 
+    rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> "a\uffffb" . | 
+c3_lit_ffff_native: DIFF
+    pyld-urdna2015,rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> "a\uffffb" . | 
+    pyoxigraph,rdf-normalize -> _:c14n0 <http://e/p> "a\\uFFFFb" . | 
+c3_lit_ls_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u2028b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\u2028b" . | 
+c3_lit_ls_native: DIFF
+    pyld-urdna2015 -> ERR JsonLdError ('Could not convert input to RDF dataset before normalization.',) | Type: jsonld.NormalizeError | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\u2028b" . | 
+c3_lit_nul_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u0001b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u0001b" . | 
+c3_lit_nul_native: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\x01b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u0001b" . | 
+c3_lit_quote_bslash_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u0022\\\\u005Cb" . | 
+    pyoxigraph,rdf-canonize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\"\\\\b" . | 
+    rdf-normalize -> _:c14n0 <http://e/p> "a\\"\\b" . | 
+c3_lit_tab_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u0009b" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\tb" . | 
+c3_lit_tab_native: SAME
+c3_lit_us_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u001Fb" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u001Fb" . | 
+c3_lit_us_native: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\x1fb" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u001Fb" . | 
+c3_lit_vt_escaped: DIFF
+    pyld-urdna2015 -> _:c14n0 <http://e/p> "a\\\\u000Bb" . | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u000Bb" . | 
+c3_lit_vt_native: DIFF
+    pyld-urdna2015 -> ERR JsonLdError ('Could not convert input to RDF dataset before normalization.',) | Type: jsonld.NormalizeError | 
+    pyoxigraph,rdf-canonize,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/p> "a\\u000Bb" . | 
+c4_order_ground: SAME
+c5_order_hash_00: SAME
+c5_order_hash_01: SAME
+c5_order_hash_02: SAME
+c5_order_hash_03: DIFF
+    pyld-urdna2015,pyoxigraph,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/ca\uff5e> "1" . | _:c14n0 <http://e/ca\U0001f600> "2" . | _:c14n1 <http://e/qca> "z" . | _:c14n1 <http://e/rca> _:c14n0 . | 
+    rdf-canonize -> _:c14n0 <http://e/qca> "z" . | _:c14n0 <http://e/rca> _:c14n1 . | _:c14n1 <http://e/ca\uff5e> "1" . | _:c14n1 <http://e/ca\U0001f600> "2" . | 
+c5_order_hash_04: SAME
+c5_order_hash_05: SAME
+c5_order_hash_06: SAME
+c5_order_hash_07: DIFF
+    pyld-urdna2015,pyoxigraph,rdf-normalize,titanium-rdfc -> _:c14n0 <http://e/qab> "z" . | _:c14n0 <http://e/rab> _:c14n1 . | _:c14n1 <http://e/ab\uff5e> "1" . | _:c14n1 <http://e/ab\U0001f600> "2" . | 
+    rdf-canonize -> _:c14n0 <http://e/ab\uff5e> "1" . | _:c14n0 <http://e/ab\U0001f600> "2" . | _:c14n1 <http://e/qab> "z" . | _:c14n1 <http://e/rab> _:c14n0 . | 
+c5_order_hash_08: SAME
+c5_order_hash_09: SAME
+c5_order_hash_10: SAME
+c5_order_hash_11: SAME

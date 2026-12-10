@@ -1,0 +1,11 @@
+Prefix(:=<http://example.org/t#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+Ontology(<http://example.org/t>
+Declaration(DataProperty(:a)) Declaration(DataProperty(:b)) Declaration(DataProperty(:res))
+Declaration(NamedIndividual(:i))
+DataPropertyAssertion(:a :i "1"^^xsd:integer)
+DataPropertyAssertion(:b :i "1.0"^^xsd:decimal)
+DLSafeRule(Body(DataPropertyAtom(:a Variable(<urn:v:x>) Variable(<urn:v:p>)) DataPropertyAtom(:b Variable(<urn:v:x>) Variable(<urn:v:q>))
+                BuiltInAtom(swrlb:notEqual Variable(<urn:v:p>) Variable(<urn:v:q>)))
+ Head(DataPropertyAtom(:res Variable(<urn:v:x>) "yes"^^xsd:string))))

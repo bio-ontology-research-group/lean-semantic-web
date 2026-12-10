@@ -1,0 +1,76 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#m",
+  "shape": "http://ex.example/#T",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+            "predicate": "http://ex.example/#p",
+            "solutions": [
+              {
+                "type": "TestedTriple",
+                "subject": "http://ex.example/#m",
+                "predicate": "http://ex.example/#p",
+                "object": {
+                  "value": "1",
+                  "type": "http://www.w3.org/2001/XMLSchema#integer"
+                }
+              }
+            ]
+          },
+          {
+            "type": "TripleConstraintSolutions",
+            "predicate": "http://ex.example/#q",
+            "min": 0,
+            "max": 1,
+            "solutions": []
+          }
+        ]
+      },
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+            "predicate": "http://ex.example/#p",
+            "solutions": [
+              {
+                "type": "TestedTriple",
+                "subject": "http://ex.example/#m",
+                "predicate": "http://ex.example/#p",
+                "object": {
+                  "value": "2",
+                  "type": "http://www.w3.org/2001/XMLSchema#integer"
+                }
+              }
+            ]
+          },
+          {
+            "type": "TripleConstraintSolutions",
+            "predicate": "http://ex.example/#q",
+            "min": 0,
+            "max": 1,
+            "solutions": [
+              {
+                "type": "TestedTriple",
+                "subject": "http://ex.example/#m",
+                "predicate": "http://ex.example/#q",
+                "object": {
+                  "value": "3",
+                  "type": "http://www.w3.org/2001/XMLSchema#integer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "min": 2,
+    "max": 2
+  }
+}

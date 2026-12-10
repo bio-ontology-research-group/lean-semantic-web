@@ -1,0 +1,23 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#n",
+  "shape": "http://ex.example/#S",
+  "errors": [
+    {
+      "type": "MissingProperty",
+      "property": "http://ex.example/#p"
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "@context": {
+  "p": "http://ex/p"
+ },
+ "@id": "http://ex/s",
+ "p": {
+  "@list": [
+   "a"
+  ],
+  "@index": "i"
+ }
+}

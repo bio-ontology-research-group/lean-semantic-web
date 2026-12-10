@@ -1,0 +1,7 @@
+#### t6g-rational-space-eq.ofn
+info: Ontology 't6g-rational-space-eq.ofn' is consistent.
+#### t6h-rational-space-neq.ofn
+info: Ontology 't6h-rational-space-neq.ofn' is inconsistent.
+#### t5e-malformed-integer-control.ofn
+warning: Failed to parse literal 'abc' for datatype 'http://www.w3.org/2001/XMLSchema#integer'.
+info: Ontology 't5e-malformed-integer-control.ofn' is consistent.

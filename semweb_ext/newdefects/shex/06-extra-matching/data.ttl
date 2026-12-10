@@ -1,0 +1,13 @@
+PREFIX ex: <http://ex.example/#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+ex:Alice foaf:familyName "Walker" .
+ex:Alice foaf:mbox <mailto:alice@example.com> .
+ex:Bob foaf:knows ex:Alice .
+ex:Bob foaf:mbox <mailto:bob@example.com> .
+ex:Alice foaf:name "Alice Malsenior Walker" .
+ex:Carol foaf:familyName "Smith" .
+ex:Carol foaf:familyName <http://a.example/notALiteral> .
+ex:Dave foaf:familyName "Smith" .
+ex:Dave foaf:familyName "Jones" .

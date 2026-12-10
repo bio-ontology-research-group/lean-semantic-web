@@ -1,0 +1,1 @@
+[{"http://ex/p": [{"@language": "ar", "@value": "v", "@direction": "rtl"}]}]

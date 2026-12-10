@@ -1,0 +1,28 @@
+[
+    {
+        "@id": "http://ex/s",
+        "http://ex/p": [
+            {
+                "@value": "hallo",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            {
+                "@value": "2026-12-10",
+                "@type": "http://www.w3.org/2001/XMLSchema#date"
+            },
+            {
+                "@value": "{\"a\":1}",
+                "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON"
+            },
+            {
+                "@value": "plain"
+            },
+            {
+                "@value": 5
+            },
+            {
+                "@value": true
+            }
+        ]
+    }
+]

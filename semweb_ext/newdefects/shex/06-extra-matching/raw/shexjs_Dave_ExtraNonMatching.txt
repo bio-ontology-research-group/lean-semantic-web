@@ -1,0 +1,51 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#Dave",
+  "shape": "http://ex.example/#ExtraNonMatching",
+  "errors": [
+    {
+      "type": "ExcessTripleViolation",
+      "triple": {
+        "termType": "Quad",
+        "subject": {
+          "termType": "NamedNode",
+          "value": "http://ex.example/#Dave"
+        },
+        "predicate": {
+          "termType": "NamedNode",
+          "value": "http://xmlns.com/foaf/0.1/familyName"
+        },
+        "object": {
+          "termType": "Literal",
+          "value": "Smith",
+          "language": "",
+          "direction": "",
+          "datatype": {
+            "termType": "NamedNode",
+            "value": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        },
+        "graph": {
+          "termType": "DefaultGraph",
+          "value": ""
+        }
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://xmlns.com/foaf/0.1/familyName",
+          "delta": -1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "nodeKind": "literal"
+          }
+        }
+      ]
+    }
+  ]
+}

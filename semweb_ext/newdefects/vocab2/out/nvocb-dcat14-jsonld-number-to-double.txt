@@ -1,0 +1,2 @@
+(rdflib.term.URIRef('http://example.org/dist'), rdflib.term.URIRef('http://www.w3.org/ns/dcat#spatialResolutionInMeters'), rdflib.term.Literal('10.5', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#double')))
+(rdflib.term.URIRef('http://example.org/dist'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/ns/dcat#Distribution'))

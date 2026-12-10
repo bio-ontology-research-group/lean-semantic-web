@@ -1,0 +1,6 @@
+Errors:
+  Focus: http://ex.example/#n4
+  Start: http://ex.example/#LitRange
+  Reason:   Testing ex:n4 against shape http://ex.example/#LitRange
+    Node: "abc" not in value set:
+	 {"values": [{"stem": "ab", "exclusions": ["abc"], "type": "L...

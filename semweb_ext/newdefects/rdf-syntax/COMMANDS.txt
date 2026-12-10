@@ -1,0 +1,10 @@
+# Commands (DATA=$DATA/semweb-audit-scratch; tools reused from $DATA/rdf-model/wild: venv, js/node_modules, rdf4j/lib, jena/ex, gems, java jars; scratch in $DATA/newdefects/rdf-syntax)
+# Parser matrix (NT-1, TTL-1,3,4,5,7):
+#   scripts/run_all_parsers.sh nt|nq|ttl <absolute input files...>        -> out/*_readers.txt
+#   (rdflib 7.2.1, pyoxigraph 0.5.14, N3.js 2.13.12, RDF4J Rio 5.1.4 [scripts/Rio4.java], Jena riot 6.3.0 and 5.2.0, rapper 2.0.16)
+# Canonicalisation (Appendix A, string order, hash encoding):
+#   scripts/canon_pyoxi.py OUTDIR files...; node scripts/canon_js.mjs OUTDIR files...; scripts/canon_pyld.py OUTDIR files...;
+#   ruby scripts/canon_rb.rb OUTDIR files...; java CanonTit OUTDIR files... (scripts/CanonTit.java, Titanium RDFC 4.1.1)
+#   python3 -I scripts/compare_canon.py out/canon [sort]                 -> out/canon_comparison_*.txt
+# pyoxigraph's own output order is not a library sort (Python sorts its lines in canon_pyoxi.py); other tools' lines are as the library emitted them.
+# out/obs6_hash_encoding_check.txt: independent SHA-256 first-degree hash ordering in UTF-8 vs UTF-16 vs observed labels.

@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?r1 ?r2 WHERE { BIND(SUBSTR("12345", 1.5, 2.6) AS ?r1) BIND(SUBSTR("12345", 2.0) AS ?r2) }

@@ -1,0 +1,18 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-lit-plain.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  AnnotationAssertion(rdfs:comment <http://example.org/A> "def"^^xsd:string)
+  AnnotationAssertion(rdfs:label <http://example.org/A> "abc"@en)
+  AnnotationAssertion(rdfs:label <http://example.org/A> "abc"^^xsd:string)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-lit-plain.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  AnnotationAssertion(rdfs:comment <http://example.org/A> "def"^^xsd:string)
+  AnnotationAssertion(rdfs:label <http://example.org/A> "abc"@en)
+  AnnotationAssertion(rdfs:label <http://example.org/A> "abc"^^xsd:string)
+py-horned-owl 3.0.0 file nordf-lit-plain.ttl
+   AnnotationAssertion AnnotationAssertion(<http://www.w3.org/2000/01/rdf-schema#comment> <http://example.org/A> "def")
+   AnnotationAssertion AnnotationAssertion(<http://www.w3.org/2000/01/rdf-schema#label> <http://example.org/A> "abc")
+   AnnotationAssertion AnnotationAssertion(<http://www.w3.org/2000/01/rdf-schema#label> <http://example.org/A> "abc"@en)
+   DeclareClass Declaration(Class(<http://example.org/A>))
+SimpleLiteral SimpleLiteral(literal='def') 
+LanguageLiteral LanguageLiteral(literal='abc', language='en') None
+SimpleLiteral SimpleLiteral(literal='abc') 

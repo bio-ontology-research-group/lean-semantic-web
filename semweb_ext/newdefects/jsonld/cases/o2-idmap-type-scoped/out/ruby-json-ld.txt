@@ -1,0 +1,17 @@
+[
+  {
+    "@type": [
+      "http://ex/T"
+    ],
+    "http://ex/m": [
+      {
+        "http://scoped/p": [
+          {
+            "@value": "v"
+          }
+        ],
+        "@id": "http://ex/a"
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+# NORDF-12, anonymous ontology (Mapping to RDF 3.2.3 + 3.2.5). Literal reading: the header annotation becomes an ontology annotation
+# AND AnnotationAssertion(rdfs:comment _:o "c") on a blank node, since the header node is not in RIND.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+_:o a owl:Ontology ; rdfs:comment "c" .
+<http://example.org/A> a owl:Class .

@@ -1,0 +1,2 @@
+PREFIX ex: <http://example.org/nd#>
+ASK { ex:a ex:p ?y . ?y a ex:D }

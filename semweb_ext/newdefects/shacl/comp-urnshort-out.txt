@@ -1,0 +1,72 @@
+##### pySHACL
+Validator encountered a Runtime Error:
+Cannot get a local name for urn:lang
+If you believe this is a bug in pyshacl, open an Issue on the pyshacl github page.
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+12:02:09 WARN  riot            :: [line: 6, col: 26] Bad IRI: <urn:lang> Namespace not terminated by ':'
+12:02:09 WARN  riot            :: [line: 9, col: 73] Bad IRI: <urn:lang> Namespace not terminated by ':'
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "bound ?ang = {$ang}";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  ex:C;
+                 sh:sourceShape                _:b0;
+                 sh:value                      6
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "bound ?ang = {$ang}";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  ex:C;
+                 sh:sourceShape                _:b0;
+                 sh:value                      5
+               ]
+] .
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "bound ?ang = ";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  ex:C;
+                 sh:sourceShape                _:b0;
+                 sh:value                      5
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "bound ?ang = ";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  ex:C;
+                 sh:sourceShape                _:b0;
+                 sh:value                      6
+               ]
+] .
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b3 a sh:ValidationReport ;
+  sh:conforms true .

@@ -1,0 +1,9 @@
+[
+  {
+    "@id": "http://ex/s",
+    "@type": [
+      null,
+      "http://ex/T"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+ex:n@ex:Lang
+   # ex:n passed  [ @en] {1,1} for path ex:p

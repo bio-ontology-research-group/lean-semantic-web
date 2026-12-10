@@ -1,0 +1,10 @@
+[
+    {
+        "@id": "http://example.org/s",
+        "http://evil.org/": [
+            {
+                "@value": "v"
+            }
+        ]
+    }
+]

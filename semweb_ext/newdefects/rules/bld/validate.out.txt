@@ -1,0 +1,3 @@
+doc_scalar_arg.rif VALID
+doc_list_arg.rif VALID
+doc_list_equality.rif VALID

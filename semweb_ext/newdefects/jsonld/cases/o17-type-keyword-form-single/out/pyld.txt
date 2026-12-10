@@ -1,0 +1,1 @@
+ERROR: invalid type value ('Invalid JSON-LD syntax; "@type" value must be a string, an array of strings, or an empty object.',)

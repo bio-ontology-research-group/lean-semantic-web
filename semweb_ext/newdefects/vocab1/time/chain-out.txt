@@ -1,0 +1,19 @@
+### with chain
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/prov-o.ttl, $DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, chain57.ttl]: 2044 axioms
+profile OWL 2 DL: in=false {IllegalPunning=21, UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7, UseOfUndeclaredObjectProperty=5}
+ReasonerFactory: consistent=true
+ReasonerFactory: unsatisfiable classes=0
+ReasonerFactory: entails act|endedAtTime|dt:2020-01-01T00:00:00Z -> false
+2026-12-10 12:03:34 WARNING openllet.core.KnowledgeBaseImpl addPropertyValue Ignoring literal value literal(2020-01-01T00:00:00Z,(),http://www.w3.org/2001/XMLSchema#dateTime) for object property http://www.w3.org/2006/time#inXSDDateTime
+OpenlletReasonerFactory: consistent=true
+OpenlletReasonerFactory: unsatisfiable classes=1 [<http://www.w3.org/2006/time#January>]
+OpenlletReasonerFactory: entails act|endedAtTime|dt:2020-01-01T00:00:00Z -> false
+### control
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/prov-o.ttl, $DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, chain57-control.ttl]: 2042 axioms
+profile OWL 2 DL: in=false {IllegalPunning=9, UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+ReasonerFactory: consistent=true
+ReasonerFactory: unsatisfiable classes=0
+ReasonerFactory: entails act|endedAtTime|dt:2020-01-01T00:00:00Z -> false
+OpenlletReasonerFactory: consistent=true
+OpenlletReasonerFactory: unsatisfiable classes=1 [<http://www.w3.org/2006/time#January>]
+OpenlletReasonerFactory: entails act|endedAtTime|dt:2020-01-01T00:00:00Z -> false

@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?r1 ?r2 ?r3 WHERE { BIND(REPLACE("abc"@en, "b", "Z") AS ?r1) BIND(REPLACE("abc"^^xsd:string, "b", "Z") AS ?r2) BIND(SUBSTR("abc"@en, 2) AS ?r3) }

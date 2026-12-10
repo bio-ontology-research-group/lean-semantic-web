@@ -1,0 +1,1 @@
+{"@context": [{"@protected": true, "a": {"@id": "http://e.org/a", "@type": "xsd:date"}, "xsd": "http://www.w3.org/2001/XMLSchema#"}, {"xsd": "http://evil.org/"}], "@id": "http://example.org/s", "xsd": "v"}

@@ -1,0 +1,5 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#absent",
+  "shape": "http://ex.example/#Empty"
+}

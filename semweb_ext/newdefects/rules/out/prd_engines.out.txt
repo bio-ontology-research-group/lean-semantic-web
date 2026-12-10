@@ -1,0 +1,7 @@
+## PRD O3: Or-rule vs split rules
+CLIPS 1.0.6 activations of single rule with (or ...): 2 ; of the two split rules together: 2
+experta single rule with OR fired 2 times; two split rules fired 2 times in total
+Drools 7.74.1: single rule with 'or' fired 2 time(s); the two split rules fired 2 time(s) in total
+## PRD O2: Not(Exists) analogue
+CLIPS: rule with (not (p (x ?x))) over {p(john)} fired 0 time(s)
+Drools 7.74.1: rule with 'not P()' over {P(john)} fired 0 time(s)

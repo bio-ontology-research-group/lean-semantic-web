@@ -1,0 +1,5 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t6d-rational-space>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a))
+DataPropertyAssertion(ex:p ex:a "1 / 2"^^owl:rational)
+)

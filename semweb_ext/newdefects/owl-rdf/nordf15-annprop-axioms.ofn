@@ -1,0 +1,9 @@
+Prefix(ex:=<http://example.org/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(<http://example.org/o>
+Declaration(AnnotationProperty(ex:a)) Declaration(AnnotationProperty(ex:b)) Declaration(Class(ex:C)) Declaration(Datatype(ex:D))
+SubAnnotationPropertyOf(Annotation(rdfs:comment "x") ex:a ex:b)
+AnnotationPropertyDomain(Annotation(rdfs:comment "y") ex:a ex:C)
+AnnotationPropertyRange(Annotation(rdfs:comment "z") ex:a ex:C)
+DatatypeDefinition(Annotation(rdfs:comment "w") ex:D <http://www.w3.org/2001/XMLSchema#integer>)
+)

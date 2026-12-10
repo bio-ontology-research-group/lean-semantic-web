@@ -1,0 +1,50 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#n3",
+  "shape": "http://ex.example/#LitRange",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "values": [
+        {
+          "type": "LiteralStemRange",
+          "stem": "ab",
+          "exclusions": [
+            "abc"
+          ]
+        }
+      ]
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n3",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "abd"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "abd"
+          },
+          "shape": "http://ex.example/#LitRange",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "LiteralStemRange",
+                "stem": "ab",
+                "exclusions": [
+                  "abc"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

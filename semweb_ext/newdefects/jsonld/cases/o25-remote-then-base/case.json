@@ -1,0 +1,1 @@
+{"op":"expand","input":"in.jsonld","base":"http://example.org/doc","docs":{"http://example.org/ctx.jsonld":"ctx.jsonld"}}

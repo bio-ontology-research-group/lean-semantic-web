@@ -1,0 +1,31 @@
+ShEx 2.1 audit (NSHEX): commands not covered by run.sh.
+$DATA = semweb-audit-scratch/newdefects/shex (installed tools), $T = $DATA/repos/shexTest/validation
+(shexTest commit fb80b65, 2026-11-18). Outcomes observed on 2026-12-10.
+
+Tools
+  shex.js   $DATA/npm/node_modules/.bin/shex-validate   (@shexjs/cli 1.0.0-alpha.33, node v20.19.2)
+  PyShEx    $DATA/venv/bin/shexeval                      (PyShEx 0.9.0 from PyPI, rdflib 7.6.0)
+  PyShEx-h  $DATA/venv-head/bin/shexeval                 (PyShEx git 1a28604, 0.9.0.post65, unreleased)
+  rudof     $DATA/bin/rudof                              (rudof 0.3.45 Linux binary release)
+  shex-s    java -Xmx1g -cp "$(cat $DATA/bin/shexs.cp)" es.weso.shexs.Main   (es.weso:shexs_3:0.2.33 via coursier; OpenJDK 21.0.11)
+
+Main matrix: DATA=$DATA ./run.sh   -> results.tsv, NN-*/raw/
+
+14-iriref-query (ShExJ predicate IRI containing '?' and '='):
+  shex-validate -j schema.json -d data.ttl -n http://ex.example/n -s http://ex.example/S      -> pass
+  shexeval data.ttl schema.json -fn http://ex.example/n -s http://ex.example/S  (0.9.0, head) -> pass, pass
+  rudof shex-validate -f shexj -s schema22.json -n '<http://ex.example/n>' -l '<http://ex.example/S>' data.ttl -> OK
+     (rudof reads only ShEx 2.2 ShExJ with ShapeDecl, hence schema22.json; schema.json -> parse error "missing field shapeExpr")
+  shex-s validate --schema schema.json --schemaFormat ShExJ --data data.ttl --shapeMap raw/shapemap.txt -> pass
+
+shexTest entries re-run by hand (cd $T):
+  1dotExtra1_fail-iri2 (ValidationFailure): <S1> EXTRA <p1> { <p1> . } on two p1 values
+     shexeval 'Is1_Ip1_Io1,Io2.ttl' ../schemas/1dotExtra1.shex -fn http://a.example/s1 -s http://a.example/S1
+     PyShEx 0.9.0: pass (wrong); shex.js: fail; rudof: FAIL
+  1val1languageStemMinuslanguage3_failLAtfr-be (ValidationFailure): [@fr~ - @fr-be ...] on 'septante'@fr-be
+     shexeval Is1_Ip1_LAtfr-be.ttl ../schemas/1val1languageStemMinuslanguage3.shex -fn http://a.example/s1 -s http://a.example/S1
+     PyShEx 0.9.0: pass (wrong: exclusion compared as plain string, never applies)
+  0_empty and 1cardOpt_pass0 (ValidationTest, empty graph, focus absent):
+     PyShEx 0.9.0: pass, pass (special case for a completely empty graph in p5_2_validation_definition.py)
+  1dotShapeCode1fail_abort (ValidationFailure, Shape-level %Test:{ fail(s) %}):
+     all five CLIs: pass -- the Test extension is not enabled in any CLI, so inconclusive.

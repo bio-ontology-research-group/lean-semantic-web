@@ -1,0 +1,18 @@
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/prov-o.ttl, qual.ttl]: 984 axioms
+profile OWL 2 DL: in=false {IllegalPunning=9}
+ReasonerFactory: consistent=true
+ReasonerFactory: unsatisfiable classes=0
+ReasonerFactory: entails a1|used|e1 -> true
+ReasonerFactory: entails a1|wasInfluencedBy|e1 -> true
+ReasonerFactory: entails a2|wasInfluencedBy|e2 -> false
+ReasonerFactory: entails c|wasInfluencedBy|m -> true
+ReasonerFactory: entails e1|influenced|a1 -> true
+ReasonerFactory: entails m|wasMemberOf|c -> false
+OpenlletReasonerFactory: consistent=true
+OpenlletReasonerFactory: unsatisfiable classes=0
+OpenlletReasonerFactory: entails a1|used|e1 -> true
+OpenlletReasonerFactory: entails a1|wasInfluencedBy|e1 -> true
+OpenlletReasonerFactory: entails a2|wasInfluencedBy|e2 -> false
+OpenlletReasonerFactory: entails c|wasInfluencedBy|m -> true
+OpenlletReasonerFactory: entails e1|influenced|a1 -> true
+OpenlletReasonerFactory: entails m|wasMemberOf|c -> false

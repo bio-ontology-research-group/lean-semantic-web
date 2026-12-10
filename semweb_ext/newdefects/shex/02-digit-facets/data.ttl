@@ -1,0 +1,8 @@
+PREFIX ex: <http://ex.example/#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+ex:big ex:p 12345 .
+ex:small ex:p 12 .
+ex:manyfrac ex:p 1.12345 .
+ex:fewfrac ex:p 1.5 .

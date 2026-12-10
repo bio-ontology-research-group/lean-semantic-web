@@ -1,0 +1,27 @@
+input inputs/o10-illtyped.ttl owlrl 7.6.2
+  new: ('N23a8f4d93d4f4b568004068c5595d690', 'http://www.daml.org/2002/03/agents/agent-ont#error', "Lexical value of the literal 'notadate' does not match its datatype (http://www.w3.org/2001/XMLSchema#dateTime)")
+  new: ('N23a8f4d93d4f4b568004068c5595d690', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.daml.org/2002/03/agents/agent-ont#ErrorMessage')
+  new: ('Nf615bf74735e493fba3410cab9a40e62', 'http://www.daml.org/2002/03/agents/agent-ont#error', "Lexical value of the literal 'abc' does not match its datatype (http://www.w3.org/2001/XMLSchema#integer)")
+  new: ('Nf615bf74735e493fba3410cab9a40e62', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.daml.org/2002/03/agents/agent-ont#ErrorMessage')
+  new: ('1', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#decimal')
+  new: ('1', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#integer')
+  new: ('1', 'http://www.w3.org/2002/07/owl#sameAs', '1')
+  new: ('abc', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#decimal')
+  new: ('abc', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#integer')
+  new: ('abc', 'http://www.w3.org/2002/07/owl#sameAs', 'abc')
+  new: ('notadate', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#dateTime')
+  new: ('notadate', 'http://www.w3.org/2002/07/owl#sameAs', 'notadate')
+  new: ('http://www.w3.org/2001/XMLSchema#dateTime', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#Datatype')
+  new: ('http://www.w3.org/2001/XMLSchema#dateTimeStamp', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#Datatype')
+  new: ('http://www.w3.org/2001/XMLSchema#integer', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#Datatype')
+  error attrs: []
+input inputs/o10-welltyped.ttl owlrl 7.6.2
+  new: ('1', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#decimal')
+  new: ('1', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#integer')
+  new: ('1', 'http://www.w3.org/2002/07/owl#sameAs', '1')
+  new: ('2020-01-01T00:00:00', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2001/XMLSchema#dateTime')
+  new: ('2020-01-01T00:00:00', 'http://www.w3.org/2002/07/owl#sameAs', '2020-01-01T00:00:00')
+  new: ('http://www.w3.org/2001/XMLSchema#dateTime', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#Datatype')
+  new: ('http://www.w3.org/2001/XMLSchema#dateTimeStamp', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#Datatype')
+  new: ('http://www.w3.org/2001/XMLSchema#integer', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#Datatype')
+  error attrs: []

@@ -1,0 +1,24 @@
+==== owlrl 7.6.2 RDFS_Semantics axiomatic_triples=True empty graph; triples after closure: 141
+[O4 ?x a rdf:Property] rows=16
+    rdf:first
+    rdf:object
+    rdf:predicate
+    rdf:rest
+    rdf:subject
+    rdf:type
+    rdf:value
+    rdfs:comment
+    rdfs:domain
+    rdfs:isDefinedBy
+    rdfs:label
+    rdfs:member
+    rdfs:range
+    rdfs:seeAlso
+    rdfs:subClassOf
+    rdfs:subPropertyOf
+[O5 rdf:type rdf:type ?o] rows=2
+    rdf:Property
+    rdfs:Resource
+==== owlrl 7.6.2 RDFS_Semantics axiomatic_triples=False empty graph; triples after closure: 0
+[O4 ?x a rdf:Property] rows=0
+[O5 rdf:type rdf:type ?o] rows=0

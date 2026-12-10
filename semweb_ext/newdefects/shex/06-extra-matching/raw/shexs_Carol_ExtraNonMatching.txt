@@ -1,0 +1,2 @@
+ex:Carol@ex:ExtraNonMatching
+   # Number of values for ex:Carol with foaf:familyName that satisfy NodeConstraint:literal = 1 matches cardinality {1,1}

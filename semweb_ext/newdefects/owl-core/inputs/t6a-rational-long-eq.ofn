@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t6a-rational-long-eq>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a)) FunctionalDataProperty(ex:p)
+DataPropertyAssertion(ex:p ex:a "9223372036854775807/1"^^owl:rational)
+DataPropertyAssertion(ex:p ex:a "9223372036854775807"^^xsd:integer)
+)

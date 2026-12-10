@@ -1,0 +1,18 @@
+merged axioms=1627 logical=114
+whelk: consistent=true
+ TYPES http://stfc.ac.uk : []
+ TYPES http://ec.europa.eu/dgs/informatics/ : []
+ TYPES http://example.org/budget : []
+ TYPES http://example.org/d2019 : [http://www.w3.org/ns/dcat#Dataset, http://www.w3.org/ns/dcat#Resource]
+ TYPES http://makxdekkers.com/ : []
+ TYPES http://www.asahi-net.or.jp/~ax2s-kmtn/ : []
+ TYPES http://www.deri.ie/ : []
+ TYPES http://www.w3.org/ns/dcat : []
+ TYPES http://www.w3.org/ns/dcat2 : []
+ TYPES http://www.w3.org/ns/dcat2014 : []
+ TYPES http://www.w3.org/ns/dcat3 : []
+ TYPES https://agbeltran.github.io : []
+ TYPES https://www.csiro.au : []
+ TYPES https://jakub.klímek.com/ : []
+ TYPES https://w3id.org/people/ralbertoni/ : []
+ TYPES https://www.w3.org/ : []

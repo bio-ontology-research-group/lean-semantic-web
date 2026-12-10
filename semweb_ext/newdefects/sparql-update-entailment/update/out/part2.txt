@@ -1,0 +1,235 @@
+##### insdata_emptyblock
+== jena-map
+GRAPHS []
+== jena-txnmem
+GRAPHS []
+== jena-tdb2
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS []
+== oxigraph
+GRAPHS []
+##### ins_emptyblock
+== jena-map
+GRAPHS []
+== jena-txnmem
+GRAPHS []
+== jena-tdb2
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS []
+== oxigraph
+GRAPHS []
+##### ins_emptytemplate_nomatch
+== jena-map
+  http://e/s1 http://e/a http://e/p "1"^^xsd:integer
+GRAPHS [http://e/s1]
+== jena-txnmem
+  http://e/s1 http://e/a http://e/p "1"^^xsd:integer
+GRAPHS [http://e/s1]
+== jena-tdb2
+  http://e/s1 http://e/a http://e/p "1"^^xsd:integer
+GRAPHS [http://e/s1]
+== rdf4j
+  http://e/s1 http://e/a http://e/p "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS [http://e/s1]
+== rdflib
+  <http://e/s1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/s1>']
+== oxigraph
+  <http://e/s1> <http://e/a> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/s1>']
+##### copy_emptysrc
+== jena-map
+ERROR UpdateException: No such graph: http://e/src
+GRAPHS []
+== jena-txnmem
+ERROR UpdateException: No such graph: http://e/src
+GRAPHS []
+== jena-tdb2
+ERROR UpdateException: No such graph: http://e/src
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+ERROR Exception Create not implemented!
+GRAPHS []
+== oxigraph
+GRAPHS ['<http://e/src>']
+##### copy_missingsrc_silent
+== jena-map
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== jena-txnmem
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== jena-tdb2
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS ['<http://e/dst>']
+== oxigraph
+GRAPHS []
+##### move_missingsrc_silent
+== jena-map
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== jena-txnmem
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== jena-tdb2
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS ['<http://e/dst>']
+== oxigraph
+GRAPHS []
+##### move_missingsrc
+== jena-map
+ERROR UpdateException: No such graph: http://e/nosrc
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== jena-txnmem
+ERROR UpdateException: No such graph: http://e/nosrc
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== jena-tdb2
+ERROR UpdateException: No such graph: http://e/nosrc
+  http://e/dst http://e/x http://e/p "1"^^xsd:integer
+GRAPHS [http://e/dst]
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS ['<http://e/dst>']
+== oxigraph
+ERROR RuntimeError The graph <http://e/nosrc> does not exist
+  <http://e/dst> <http://e/x> <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/dst>']
+##### move_emptysrc
+== jena-map
+ERROR UpdateException: No such graph: http://e/src
+GRAPHS []
+== jena-txnmem
+ERROR UpdateException: No such graph: http://e/src
+GRAPHS []
+== jena-tdb2
+ERROR UpdateException: No such graph: http://e/src
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+ERROR Exception Create not implemented!
+GRAPHS []
+== oxigraph
+GRAPHS []
+##### ex6_gt
+== jena-map
+  DEFAULT http://example/book2 http://example.org/ns#price "42"^^xsd:integer
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/creator "Edmund Wells"
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/date "1948-01-01T00:00:00-02:00"^^xsd:dateTime
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/title "David Copperfield"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== jena-txnmem
+  DEFAULT http://example/book2 http://example.org/ns#price "42"^^xsd:integer
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/creator "Edmund Wells"
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/date "1948-01-01T00:00:00-02:00"^^xsd:dateTime
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/title "David Copperfield"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== jena-tdb2
+  DEFAULT http://example/book2 http://example.org/ns#price "42"^^xsd:integer
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/creator "Edmund Wells"
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/date "1948-01-01T00:00:00-02:00"^^xsd:dateTime
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/title "David Copperfield"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== rdf4j
+  DEFAULT http://example/book2 http://example.org/ns#price "42"^^<http://www.w3.org/2001/XMLSchema#integer>
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/creator "Edmund Wells"
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/date "1948-01-01T00:00:00-02:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+  DEFAULT http://example/book2 http://purl.org/dc/elements/1.1/title "David Copperfield"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== rdflib
+  DEFAULT <http://example/book2> <http://example.org/ns#price> "42"^^<http://www.w3.org/2001/XMLSchema#integer>
+  DEFAULT <http://example/book2> <http://purl.org/dc/elements/1.1/creator> "Edmund Wells"
+  DEFAULT <http://example/book2> <http://purl.org/dc/elements/1.1/date> "1948-01-01T00:00:00-02:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+  DEFAULT <http://example/book2> <http://purl.org/dc/elements/1.1/title> "David Copperfield"
+  DEFAULT <http://example/book3> <http://purl.org/dc/elements/1.1/title> "SPARQL 1.1 Tutorial"
+GRAPHS []
+== oxigraph
+  DEFAULT <http://example/book2> <http://example.org/ns#price> "42"^^<http://www.w3.org/2001/XMLSchema#integer>
+  DEFAULT <http://example/book2> <http://purl.org/dc/elements/1.1/creator> "Edmund Wells"
+  DEFAULT <http://example/book2> <http://purl.org/dc/elements/1.1/date> "1948-01-01T00:00:00-02:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+  DEFAULT <http://example/book2> <http://purl.org/dc/elements/1.1/title> "David Copperfield"
+  DEFAULT <http://example/book3> <http://purl.org/dc/elements/1.1/title> "SPARQL 1.1 Tutorial"
+GRAPHS []
+##### ex6_lt
+== jena-map
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/date "1977-01-01T00:00:00-02:00"^^xsd:dateTime
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/title "Principles of Compiler Design"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== jena-txnmem
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/date "1977-01-01T00:00:00-02:00"^^xsd:dateTime
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/title "Principles of Compiler Design"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== jena-tdb2
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/date "1977-01-01T00:00:00-02:00"^^xsd:dateTime
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/title "Principles of Compiler Design"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== rdf4j
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/date "1977-01-01T00:00:00-02:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+  DEFAULT http://example/book1 http://purl.org/dc/elements/1.1/title "Principles of Compiler Design"
+  DEFAULT http://example/book3 http://purl.org/dc/elements/1.1/title "SPARQL 1.1 Tutorial"
+GRAPHS []
+== rdflib
+  DEFAULT <http://example/book1> <http://purl.org/dc/elements/1.1/date> "1977-01-01T00:00:00-02:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+  DEFAULT <http://example/book1> <http://purl.org/dc/elements/1.1/title> "Principles of Compiler Design"
+  DEFAULT <http://example/book3> <http://purl.org/dc/elements/1.1/title> "SPARQL 1.1 Tutorial"
+GRAPHS []
+== oxigraph
+  DEFAULT <http://example/book1> <http://purl.org/dc/elements/1.1/date> "1977-01-01T00:00:00-02:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+  DEFAULT <http://example/book1> <http://purl.org/dc/elements/1.1/title> "Principles of Compiler Design"
+  DEFAULT <http://example/book3> <http://purl.org/dc/elements/1.1/title> "SPARQL 1.1 Tutorial"
+GRAPHS []
+##### using_bnode
+== jena-map
+GRAPHS []
+== jena-txnmem
+GRAPHS []
+== jena-tdb2
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+ERROR Exception Could not load http://e/g as either RDF/XML, N3 or NTriples
+  <http://e/g> <http://e/a> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g> _:ncdee04cbfa0644079234ddc5293cbf41b1 <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g>']
+== oxigraph
+GRAPHS ['<http://e/g>']
+##### nousing_bnode
+== jena-map
+GRAPHS []
+== jena-txnmem
+GRAPHS []
+== jena-tdb2
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS ['<http://e/g>']
+== oxigraph
+GRAPHS ['<http://e/g>']

@@ -1,0 +1,12 @@
+{
+ "@context": [
+  {
+   "@protected": "yes",
+   "t": "http://x/t"
+  },
+  {
+   "t": "http://evil/t"
+  }
+ ],
+ "t": "v"
+}

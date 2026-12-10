@@ -1,0 +1,12 @@
+# NORDF-1. Intended (and owlrl documentation): :q rdf:type :RE.
+# Literal Table 5.7 additionally forces owl:topObjectProperty rdf:type owl:DatatypeProperty,
+# :q rdf:type rdfs:Literal, ... and with the OWL 2 datatype map the graph is inconsistent.
+@prefix : <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:p a owl:DatatypeProperty .
+:RE a owl:Restriction ; owl:onProperty :p ;
+   owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:string ;
+       owl:withRestrictions ( [ xsd:minLength "3"^^xsd:integer ] [ xsd:maxLength "6"^^xsd:integer ] ) ] .
+:q :p "abcd"^^xsd:string .

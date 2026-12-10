@@ -1,0 +1,1 @@
+{"op":"fromRdf","input":"in.nq","options":{"useNativeTypes":true},"rdflib_options":{"use_native_types":true},"source":"https://www.w3.org/ns/dcat.ttl converted to N-Triples with rdflib 7.6.0"}

@@ -1,0 +1,8 @@
+╭─────────────┬───────┬────────┬──────────────────────────────────────────────╮
+│ Node        │ Shape │ Status │ Summary                                      │
+├─────────────┼───────┼────────┼──────────────────────────────────────────────┤
+│ ex:manyfrac │ ex:FD │ FAIL   │ property ex:p value "1.12345"^^xsd:decimal:… │
+╰─────────────┴───────┴────────┴──────────────────────────────────────────────╯
+
+ex:manyfrac@ex:FD FAIL
+  ex:manyfrac does not conform to ex:FD: property ex:p value "1.12345"^^xsd:decimal: FractionDigits error: FractionDigits of "1.12345"^^xsd:decimal = 1.12345 doesn't match 2 (at @ex:FD~ex:p)

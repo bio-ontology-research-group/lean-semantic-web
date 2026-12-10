@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://ex.example/#short
+  Start: http://ex.example/#Min
+  Reason:   Testing ex:short against shape http://ex.example/#Min
+    String length violation - minimum: 10 actual: 3

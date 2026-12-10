@@ -1,0 +1,12 @@
+00 observed c14n0= b predicted: {'utf-8': 'b', 'utf-16-le': 'b', 'utf-16-be': 'a', 'latin-1-ignore': 'b'}
+01 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'b', 'latin-1-ignore': 'a'}
+02 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'a', 'latin-1-ignore': 'a'}
+03 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'b', 'latin-1-ignore': 'b'}
+04 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'b', 'latin-1-ignore': 'a'}
+05 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'b', 'latin-1-ignore': 'b'}
+06 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'a', 'latin-1-ignore': 'a'}
+07 observed c14n0= b predicted: {'utf-8': 'b', 'utf-16-le': 'a', 'utf-16-be': 'a', 'latin-1-ignore': 'b'}
+08 observed c14n0= b predicted: {'utf-8': 'b', 'utf-16-le': 'b', 'utf-16-be': 'a', 'latin-1-ignore': 'b'}
+09 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'a', 'latin-1-ignore': 'a'}
+10 observed c14n0= b predicted: {'utf-8': 'b', 'utf-16-le': 'b', 'utf-16-be': 'b', 'latin-1-ignore': 'a'}
+11 observed c14n0= a predicted: {'utf-8': 'a', 'utf-16-le': 'b', 'utf-16-be': 'b', 'latin-1-ignore': 'b'}

@@ -1,0 +1,5 @@
+owlready2 0.51
+t3a-anon-assert.owl | SELECT ?c WHERE { _:b a ?c . FILTER(?c = <http://example.org/nd#C>) } -> [[nd.C]]
+t3a-anon-assert.owl | SELECT ?x WHERE { ?x a <http://example.org/nd#C> } -> [[_:1]]
+t3b-exist.owl | SELECT ?c WHERE { <http://example.org/nd#a> <http://example.org/nd#p> _:b . _:b a ?c . FILTER(?c = <http://example.org/nd#D>) } -> []
+t3b-exist.owl | SELECT ?y WHERE { <http://example.org/nd#a> <http://example.org/nd#p> ?y . ?y a <http://example.org/nd#D> } -> []

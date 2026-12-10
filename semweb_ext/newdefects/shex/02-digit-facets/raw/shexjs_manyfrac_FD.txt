@@ -1,0 +1,61 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#manyfrac",
+  "shape": "http://ex.example/#FD",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#manyfrac",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "1.12345",
+          "type": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "fractiondigits": 2
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": {
+          "value": "1.12345",
+          "type": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "shape": "http://ex.example/#FD",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "fractiondigits": 2
+        },
+        "errors": [
+          {
+            "type": "NodeConstraintDetail",
+            "message": "facet violation: expected fractiondigits of 2 but got 1.12345"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "fractiondigits": 2
+          }
+        }
+      ]
+    }
+  ]
+}

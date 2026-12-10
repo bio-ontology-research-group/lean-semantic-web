@@ -1,0 +1,7 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ns: <http://example.org/ns#> .
+@prefix : <http://example/> .
+:book1 dc:title "Principles of Compiler Design" ; dc:date "1977-01-01T00:00:00-02:00"^^xsd:dateTime .
+:book2 ns:price 42 ; dc:title "David Copperfield" ; dc:creator "Edmund Wells" ; dc:date "1948-01-01T00:00:00-02:00"^^xsd:dateTime .
+:book3 dc:title "SPARQL 1.1 Tutorial" .

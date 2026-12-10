@@ -1,0 +1,2 @@
+ex:n ex:S schema-error pass
+ex:m ex:A schema-error pass

@@ -1,0 +1,3 @@
+merged axioms=3104 logical=973
+whelk: consistent=true
+ unsat classes: []

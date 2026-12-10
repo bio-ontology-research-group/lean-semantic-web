@@ -1,0 +1,8 @@
+╭──────┬───────┬────────┬──────────────────────────────────────────────────────╮
+│ Node │ Shape │ Status │ Summary                                              │
+├──────┼───────┼────────┼──────────────────────────────────────────────────────┤
+│ ex:n │ ex:S  │ FAIL   │ property ex:p: expected between 3 and 1 values, fou… │
+╰──────┴───────┴────────┴──────────────────────────────────────────────────────╯
+
+ex:n@ex:S FAIL
+  ex:n does not conform to ex:S: property ex:p: expected between 3 and 1 values, found 2 (at @ex:S~ex:p)

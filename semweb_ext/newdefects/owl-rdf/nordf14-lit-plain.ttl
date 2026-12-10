@@ -1,0 +1,9 @@
+# Plain-literal reverse direction (Mapping Table 1, Section 3). Inverse of Table 1: "abc" -> "abc@"^^rdf:PlainLiteral,
+# "abc"@en -> "abc@en"^^rdf:PlainLiteral. Under RDF 1.1 the RDF literal "abc" IS "abc"^^xsd:string, so a parser may
+# also return "abc"^^xsd:string (Table 1, last row).
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/o> a owl:Ontology .
+ex:A a owl:Class ; rdfs:label "abc" , "abc"@en ; rdfs:comment "def"^^xsd:string .

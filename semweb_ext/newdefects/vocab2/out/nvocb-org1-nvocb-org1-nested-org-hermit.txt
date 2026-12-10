@@ -1,0 +1,7 @@
+merged axioms=669 logical=113
+hermit: consistent=true
+ TYPES http://example.org/cabinetOffice : [http://www.w3.org/ns/org#FormalOrganization, http://www.w3.org/ns/org#Organization, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.org/comms : [http://www.w3.org/ns/org#FormalOrganization, http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalUnit, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.org/mediaTeam : [http://www.w3.org/ns/org#Organization, http://www.w3.org/ns/org#OrganizationalUnit, http://xmlns.com/foaf/0.1/Agent, http://xmlns.com/foaf/0.1/Organization]
+ TYPES http://example.org/site1 : [http://www.w3.org/ns/org#Site]
+ TYPES http://www.w3.org/ns/org#Head : [http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/org#Role]

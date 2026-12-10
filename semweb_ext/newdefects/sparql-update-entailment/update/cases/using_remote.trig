@@ -1,0 +1,2 @@
+@prefix : <http://e/> .
+:g { _:b :p 1 . :a :p 2 . }

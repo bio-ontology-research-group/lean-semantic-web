@@ -1,0 +1,8 @@
+╭─────────┬─────────────────────┬────────┬─────────────────────────────────────╮
+│ Node    │ Shape               │ Status │ Summary                             │
+├─────────┼─────────────────────┼────────┼─────────────────────────────────────┤
+│ ex:Dave │ ex:ExtraNonMatching │ FAIL   │ property foaf:familyName: expected… │
+╰─────────┴─────────────────────┴────────┴─────────────────────────────────────╯
+
+ex:Dave@ex:ExtraNonMatching FAIL
+  ex:Dave does not conform to ex:ExtraNonMatching: property foaf:familyName: expected exactly 1 value, found 2 (at @ex:ExtraNonMatching~foaf:familyName)

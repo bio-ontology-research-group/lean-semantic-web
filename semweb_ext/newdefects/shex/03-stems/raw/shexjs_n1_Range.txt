@@ -1,0 +1,46 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#n1",
+  "shape": "http://ex.example/#Range",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "values": [
+        {
+          "type": "IriStemRange",
+          "stem": "http://a.example/",
+          "exclusions": [
+            "http://a.example/x"
+          ]
+        }
+      ]
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n1",
+        "predicate": "http://ex.example/#p",
+        "object": "http://a.example/y",
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": "http://a.example/y",
+          "shape": "http://ex.example/#Range",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStemRange",
+                "stem": "http://a.example/",
+                "exclusions": [
+                  "http://a.example/x"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

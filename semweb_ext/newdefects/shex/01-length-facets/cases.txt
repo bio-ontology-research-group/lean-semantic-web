@@ -1,0 +1,4 @@
+ex:long ex:Min fail pass
+ex:short ex:Min pass fail
+ex:long ex:Max pass fail
+ex:short ex:Max fail pass

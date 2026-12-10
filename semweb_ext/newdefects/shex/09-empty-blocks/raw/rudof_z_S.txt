@@ -1,0 +1,8 @@
+╭──────┬───────┬────────┬──────────────────────────────────────────────────────╮
+│ Node │ Shape │ Status │ Summary                                              │
+├──────┼───────┼────────┼──────────────────────────────────────────────────────┤
+│ ex:z │ ex:S  │ FAIL   │ property ex:p: expected exactly 2 values, found 0 (… │
+╰──────┴───────┴────────┴──────────────────────────────────────────────────────╯
+
+ex:z@ex:S FAIL
+  ex:z does not conform to ex:S: property ex:p: expected exactly 2 values, found 0 (at @ex:S~ex:p)

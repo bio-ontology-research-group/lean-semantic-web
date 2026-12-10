@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t6f-rational-denominator-long>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a)) FunctionalDataProperty(ex:p)
+DataPropertyAssertion(ex:p ex:a "1/9223372036854775807"^^owl:rational)
+DataPropertyAssertion(ex:p ex:a "1/9223372036854775806"^^owl:rational)
+)

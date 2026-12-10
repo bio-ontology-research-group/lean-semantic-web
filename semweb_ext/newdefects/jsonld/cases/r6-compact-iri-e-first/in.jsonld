@@ -1,0 +1,10 @@
+[
+ {
+  "@id": "http://ex/vocab#p",
+  "http://ex/other": [
+   {
+    "@id": "http://ex/vocab#p"
+   }
+  ]
+ }
+]

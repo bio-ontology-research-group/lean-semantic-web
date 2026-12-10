@@ -1,0 +1,4 @@
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, card0.ttl]: 1066 axioms
+profile OWL 2 DL: in=false {UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+ReasonerFactory: consistent=false
+OpenlletReasonerFactory: consistent=false

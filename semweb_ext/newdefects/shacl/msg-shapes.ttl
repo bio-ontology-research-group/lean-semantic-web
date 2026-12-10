@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# O7: shape-level sh:message versus SPARQL-based messages (2.1.5 versus 5.3.2)
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+# S1: shape message + message on the SPARQL constraint
+ex:S1 a sh:NodeShape ; sh:targetNode ex:n1 ; sh:message "SHAPE-MSG-1" ;
+  sh:sparql [ sh:prefixes ex: ; sh:message "SPARQL-MSG-1" ;
+    sh:select "SELECT $this WHERE { $this ex:p ?o }" ] .
+# S2: shape message + ?message bound by the query
+ex:S2 a sh:NodeShape ; sh:targetNode ex:n2 ; sh:message "SHAPE-MSG-2" ;
+  sh:sparql [ sh:prefixes ex: ;
+    sh:select "SELECT $this ?message WHERE { $this ex:p ?o . BIND('BOUND-MSG-2' AS ?message) }" ] .
+# S3: shape message + core component (control: 2.1.5 applies unambiguously)
+ex:S3 a sh:NodeShape ; sh:targetNode ex:n3 ; sh:message "SHAPE-MSG-3" ; sh:class ex:Missing .
+# S4: only SPARQL message (control)
+ex:S4 a sh:NodeShape ; sh:targetNode ex:n4 ;
+  sh:sparql [ sh:prefixes ex: ; sh:message "SPARQL-MSG-4" ;
+    sh:select "SELECT $this WHERE { $this ex:p ?o }" ] .
+# S5: shape message, SPARQL constraint without any message
+ex:S5 a sh:NodeShape ; sh:targetNode ex:n5 ; sh:message "SHAPE-MSG-5" ;
+  sh:sparql [ sh:prefixes ex: ; sh:select "SELECT $this WHERE { $this ex:p ?o }" ] .

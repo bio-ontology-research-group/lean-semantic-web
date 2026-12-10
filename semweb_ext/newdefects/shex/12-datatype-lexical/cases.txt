@@ -1,0 +1,3 @@
+ex:n ex:D fail(example) fail
+ex:m ex:D pass pass
+ex:k ex:DT fail fail

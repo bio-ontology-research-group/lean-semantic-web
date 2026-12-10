@@ -1,0 +1,8 @@
+-- written by 4, read by 4
+-- written by 4, read by 5
+-- written by 5, read by 4
+  InverseObjectProperties(<http://example.org/p> ObjectInverseOf(<http://example.org/q>))
+  InverseObjectProperties(<http://example.org/q> ObjectInverseOf(<http://example.org/q>))
+-- written by 5, read by 5
+  InverseObjectProperties(ObjectInverseOf(<http://example.org/p>) <http://example.org/p>)
+  InverseObjectProperties(ObjectInverseOf(<http://example.org/p>) <http://example.org/q>)

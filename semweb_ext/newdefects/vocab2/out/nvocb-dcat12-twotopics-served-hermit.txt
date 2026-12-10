@@ -1,0 +1,2 @@
+merged axioms=1631 logical=118
+hermit: consistent=false

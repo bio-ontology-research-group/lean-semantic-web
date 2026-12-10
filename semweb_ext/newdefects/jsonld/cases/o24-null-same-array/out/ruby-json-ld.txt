@@ -1,0 +1,1 @@
+ERROR: invalid context nullification invalid context nullification: Attempt to clear a context with protected terms

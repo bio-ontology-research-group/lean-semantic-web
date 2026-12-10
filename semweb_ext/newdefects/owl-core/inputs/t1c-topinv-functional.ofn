@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t1c-topinv-functional>
+Declaration(NamedIndividual(ex:a)) Declaration(NamedIndividual(ex:b))
+FunctionalObjectProperty(ObjectInverseOf(owl:topObjectProperty))
+DifferentIndividuals(ex:a ex:b)
+)

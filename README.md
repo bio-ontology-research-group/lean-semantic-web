@@ -68,6 +68,12 @@ are translated in full; the rest are simplified, taken as explicit parameters, o
 recorded item by item in [`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every
 theorem is axiom-audited by `lake env lean AuditAxiomsSemWebFull.lean`.
 
+Translating produced 524 observations about the texts. An independent audit of each
+([`audit/semweb/newdefects/`](audit/semweb/newdefects/README.md)) confirmed 41 defects in
+normative text, found 55 already known and refuted 83; for 11 there is evidence of wrong or
+divergent behaviour with real data, real code or user reports, and for about 20 more the tested
+implementations disagree on constructed inputs.
+
 ## Relationship to Kobayashi-MaRust (KM)
 
 `Owl2Verify` is self-contained (zero external Lean packages) and complements the larger Lean 4 formalisations of core description logic calculi and witness archives in [**bio-ontology-research-group/kobayashi-marust**](https://github.com/bio-ontology-research-group/kobayashi-marust):

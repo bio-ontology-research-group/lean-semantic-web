@@ -1,0 +1,7 @@
+{
+ "@context": {
+  "@direction": "rtl",
+  "@language": "ar"
+ },
+ "http://ex/p": "v"
+}

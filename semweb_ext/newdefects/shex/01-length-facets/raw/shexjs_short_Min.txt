@@ -1,0 +1,59 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#short",
+  "shape": "http://ex.example/#Min",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#short",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "Bob"
+        }
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "minlength": 10
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": {
+          "value": "Bob"
+        },
+        "shape": "http://ex.example/#Min",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "minlength": 10
+        },
+        "errors": [
+          {
+            "type": "NodeConstraintDetail",
+            "message": "facet violation: expected minlength of 10 but got Bob"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "minlength": 10
+          }
+        }
+      ]
+    }
+  ]
+}

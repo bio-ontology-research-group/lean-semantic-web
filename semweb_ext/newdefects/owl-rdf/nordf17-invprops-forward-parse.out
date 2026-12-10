@@ -1,0 +1,6 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-invprops-forward.ofn
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  InverseObjectProperties(<http://example.org/q> ObjectInverseOf(<http://example.org/p>))
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-invprops-forward.ofn
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  InverseObjectProperties(ObjectInverseOf(<http://example.org/p>) <http://example.org/q>)

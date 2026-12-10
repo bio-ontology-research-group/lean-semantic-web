@@ -1,0 +1,55 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#long",
+  "shape": "http://ex.example/#Max",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#long",
+        "predicate": "http://ex.example/#p",
+        "object": "http://a.example/bob"
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "maxlength": 5
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": "http://a.example/bob",
+        "shape": "http://ex.example/#Max",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "maxlength": 5
+        },
+        "errors": [
+          {
+            "type": "NodeConstraintDetail",
+            "message": "facet violation: expected maxlength of 5 but got http://a.example/bob"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "maxlength": 5
+          }
+        }
+      ]
+    }
+  ]
+}

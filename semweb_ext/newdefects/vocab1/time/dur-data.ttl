@@ -1,0 +1,12 @@
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ex: <http://example.org/t#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# A Hebrew-calendar duration attached with time:hasDurationDescription (TIME 4.2.10 / App. A.2 disagree on its range).
+ex:meeting a time:ProperInterval ;
+    time:hasDurationDescription ex:d .
+ex:d a time:GeneralDurationDescription ;
+    time:hasTRS ex:HebrewCalendar ;
+    time:months 13 .
+ex:HebrewCalendar a time:TRS ;
+    owl:differentFrom <http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> .
+<http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> a time:TRS .

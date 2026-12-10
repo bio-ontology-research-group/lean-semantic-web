@@ -1,0 +1,6 @@
+<http://example.org/s1> <http://example.org/v#p6> "plain with datatype empty"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/s2> <http://example.org/v#p6b> "c"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/s4> <http://example.org/v#p10> "val"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/s5> <http://example.org/v#p5> "v"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://example.org/relvocab/> .
+<http://example.org/s9> <http://example.org/v#p9> "v"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .

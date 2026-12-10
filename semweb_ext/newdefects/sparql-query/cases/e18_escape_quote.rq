@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT ?x WHERE { BIND("\u0022" AS ?x) }

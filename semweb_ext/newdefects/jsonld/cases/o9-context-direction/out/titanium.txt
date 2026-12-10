@@ -1,0 +1,11 @@
+[
+    {
+        "http://ex/p": [
+            {
+                "@value": "v",
+                "@language": "ar",
+                "@direction": "rtl"
+            }
+        ]
+    }
+]

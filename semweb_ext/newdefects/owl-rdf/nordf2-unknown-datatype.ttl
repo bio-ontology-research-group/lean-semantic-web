@@ -1,0 +1,6 @@
+# NORDF-2 (RDF-Based Semantics 4.2). RDF Semantics 2004: "s"^^ex:dt denotes "some unknown thing"; nothing follows about ex:dt.
+# RDF-Based 4.2 as written: IL("s"^^ex:dt) is not in LV unless ex:dt denotes a datatype of D; rdfs:label has range LV
+# (Table 5.3), so ex:dt must denote an OWL 2 datatype: entails "ex:dt rdf:type rdfs:Datatype".
+@prefix ex: <http://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:a rdfs:label "s"^^ex:dt .

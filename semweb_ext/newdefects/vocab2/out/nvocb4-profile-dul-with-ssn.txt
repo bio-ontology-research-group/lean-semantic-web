@@ -1,0 +1,7 @@
+merged axioms=2165 logical=742
+OWL 2 DL: inProfile=false violations=3
+   - UseOfUndeclaredClass: Use of undeclared class: <http://www.w3.org/2004/02/skos/core#Concept> [SubClassOf(<http://www.w3.org/ns/sosa/sampling/RelationshipNature> <http://www.w3.org/2004/02/skos/core#Concept>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+   - UseOfUndeclaredClass: Use of undeclared class: <http://purl.oclc.org/NET/ssnx/ssn#Observation> [SubClassOf(ObjectIntersectionOf(ObjectComplementOf(<http://purl.oclc.org/NET/ssnx/ssn#Observation>) ObjectSomeValuesFrom(<http://purl.oclc.org/NET/ssnx/ssn#observationResult> owl:Thing)) <http://www.w3.org/ns/sosa/Observation>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.oclc.org/NET/ssnx/ssn#observationResult> [SubClassOf(ObjectIntersectionOf(ObjectComplementOf(<http://purl.oclc.org/NET/ssnx/ssn#Observation>) ObjectSomeValuesFrom(<http://purl.oclc.org/NET/ssnx/ssn#observationResult> owl:Thing)) <http://www.w3.org/ns/sosa/Observation>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=226
+OWL 2 RL: inProfile=false violations=88

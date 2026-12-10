@@ -1,0 +1,49 @@
+Jena 5.2.0
+== RDFS level full
+-------------------------------------------------------
+| row                                       | present |
+=======================================================
+| "control: rdf:Statement a rdfs:Class"     | true    |
+| "control: rdf:langString a rdfs:Datatype" | false   |
+| "table:   rdf:XMLLiteral a rdfs:Class"    | true    |
+| "table:   rdf:HTML a rdfs:Class"          | false   |
+| "extra:   rdf:XMLLiteral a rdfs:Datatype" | true    |
+| "extra:   rdf:HTML a rdfs:Datatype"       | false   |
+| "extra:   rdf:JSON a rdfs:Class"          | false   |
+-------------------------------------------------------
+== RDFS level default
+-------------------------------------------------------
+| row                                       | present |
+=======================================================
+| "control: rdf:Statement a rdfs:Class"     | true    |
+| "control: rdf:langString a rdfs:Datatype" | false   |
+| "table:   rdf:XMLLiteral a rdfs:Class"    | true    |
+| "table:   rdf:HTML a rdfs:Class"          | false   |
+| "extra:   rdf:XMLLiteral a rdfs:Datatype" | true    |
+| "extra:   rdf:HTML a rdfs:Datatype"       | false   |
+| "extra:   rdf:JSON a rdfs:Class"          | false   |
+-------------------------------------------------------
+== RDFS level simple
+-------------------------------------------------------
+| row                                       | present |
+=======================================================
+| "control: rdf:Statement a rdfs:Class"     | false   |
+| "control: rdf:langString a rdfs:Datatype" | false   |
+| "table:   rdf:XMLLiteral a rdfs:Class"    | false   |
+| "table:   rdf:HTML a rdfs:Class"          | false   |
+| "extra:   rdf:XMLLiteral a rdfs:Datatype" | false   |
+| "extra:   rdf:HTML a rdfs:Datatype"       | false   |
+| "extra:   rdf:JSON a rdfs:Class"          | false   |
+-------------------------------------------------------
+== no reasoner
+-------------------------------------------------------
+| row                                       | present |
+=======================================================
+| "control: rdf:Statement a rdfs:Class"     | false   |
+| "control: rdf:langString a rdfs:Datatype" | false   |
+| "table:   rdf:XMLLiteral a rdfs:Class"    | false   |
+| "table:   rdf:HTML a rdfs:Class"          | false   |
+| "extra:   rdf:XMLLiteral a rdfs:Datatype" | false   |
+| "extra:   rdf:HTML a rdfs:Datatype"       | false   |
+| "extra:   rdf:JSON a rdfs:Class"          | false   |
+-------------------------------------------------------

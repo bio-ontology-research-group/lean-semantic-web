@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://ex.example/#manyfrac
+  Start: http://ex.example/#FD
+  Reason:   Testing ex:manyfrac against shape http://ex.example/#FD
+    Numeric value volation - max fractional digits: 2 value: 1.12345

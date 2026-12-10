@@ -1,0 +1,26 @@
+ex:Alice@!ex:NoExtra
+   # Error matching expression.
+   #  Error: es.weso.rbe.Unexpected: Unexpected property: foaf:name 
+   # doesn't match regular expression: foaf:givenName+
+   # Open?: false
+   # 
+   #  Attempt: Attempt: [<http://ex.example/#Alice>,<http://ex.example/#NoExtra>]
+   # path:  
+   #  Candidate line:
+   #  Candidate line:
+   # <http://xmlns.com/foaf/0.1/name> "Alice Malsenior Walker" as foaf:name/literal
+   # <http://xmlns.com/foaf/0.1/familyName> "Walker" as foaf:familyName/literal 
+   #   which corresponds to bag:
+   #   {| foaf:name -> 1, foaf:familyName -> 1 |} 
+   #  does not match expression: 
+   #   foaf:name|foaf:givenName+,foaf:familyName
+   #  Table:Constraints:
+   # foaf:familyName->literal
+   # foaf:givenName->literal
+   # foaf:name->literal
+   # Paths:
+   # <http://xmlns.com/foaf/0.1/name>->foaf:name
+   # <http://xmlns.com/foaf/0.1/givenName>->foaf:givenName
+   # <http://xmlns.com/foaf/0.1/familyName>->foaf:familyName
+   # ---endTable
+   #  

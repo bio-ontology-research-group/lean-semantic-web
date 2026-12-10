@@ -1,0 +1,4 @@
+ex:m@ex:T
+   # Node 3 conforms empty shape
+   # Node 1 conforms empty shape
+   # Node 2 conforms empty shape

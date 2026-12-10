@@ -1,0 +1,26 @@
+#### t3a-anon-assert + q3a-ask-bnode (option: default)
+TREAT_ALL_VARS_DISTINGUISHED=true
+ASK -> true
+#### t3a-anon-assert + q3a-select-var (option: default)
+TREAT_ALL_VARS_DISTINGUISHED=true
+  row: ( ?x = _:b0 ) -> [Root]
+SELECT rows=1
+#### t3b-exist + q3b-ask-bnode (option: default)
+TREAT_ALL_VARS_DISTINGUISHED=true
+ASK -> false
+#### t3b-exist + q3b-ask-var (option: default)
+TREAT_ALL_VARS_DISTINGUISHED=true
+ASK -> false
+#### t3a-anon-assert + q3a-ask-bnode (option: false)
+TREAT_ALL_VARS_DISTINGUISHED=false
+ASK -> true
+#### t3a-anon-assert + q3a-select-var (option: false)
+TREAT_ALL_VARS_DISTINGUISHED=false
+  row: ( ?x = _:b0 ) -> [Root]
+SELECT rows=1
+#### t3b-exist + q3b-ask-bnode (option: false)
+TREAT_ALL_VARS_DISTINGUISHED=false
+ASK -> true
+#### t3b-exist + q3b-ask-var (option: false)
+TREAT_ALL_VARS_DISTINGUISHED=false
+ASK -> false

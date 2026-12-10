@@ -1,0 +1,7 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb-dcat12b> a owl:Ontology .
+ex:r2 a dcat:CatalogRecord ; foaf:primaryTopic ex:d1 , ex:d2 .
+ex:d1 a dcat:Dataset . ex:d2 a dcat:Dataset . ex:d1 owl:differentFrom ex:d2 .

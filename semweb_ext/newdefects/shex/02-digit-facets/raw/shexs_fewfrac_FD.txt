@@ -1,0 +1,2 @@
+ex:fewfrac@ex:FD
+   # ex:fewfrac passed  fractiondigits 2{1,1} for path ex:p

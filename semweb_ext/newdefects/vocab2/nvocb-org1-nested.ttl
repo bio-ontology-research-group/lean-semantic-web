@@ -1,0 +1,10 @@
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb-org1> a owl:Ontology .
+# ORG 1.1 section 5.2.3: "Units can be large and complex containing other Units."
+ex:cabinetOffice a org:Organization .            # as in ORG 1.1 Example 1.1 (typed org:Organization only)
+ex:comms a org:OrganizationalUnit ; org:unitOf ex:cabinetOffice .
+ex:mediaTeam a org:OrganizationalUnit ; org:unitOf ex:comms .   # a unit inside a unit
+ex:comms org:hasRegisteredSite ex:site1 .         # as in the GLD validation suite sample (unit1)
+ex:site1 a org:Site .

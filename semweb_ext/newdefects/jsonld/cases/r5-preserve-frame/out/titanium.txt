@@ -1,0 +1,12 @@
+{
+    "@id": "http://ex/a",
+    "@type": "T",
+    "name": "none",
+    "tags": [
+        "x",
+        "y"
+    ],
+    "@context": {
+        "@vocab": "http://ex/"
+    }
+}

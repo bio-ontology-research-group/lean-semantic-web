@@ -1,0 +1,12 @@
+== jena-map
+GRAPHS []
+== jena-txnmem
+GRAPHS []
+== jena-tdb2
+GRAPHS []
+== rdf4j
+GRAPHS []
+== rdflib
+GRAPHS []
+== oxigraph
+GRAPHS []

@@ -1,0 +1,7 @@
+{
+ "@id": "http://ex/s",
+ "@type": [
+  "@ignoreMe",
+  "http://ex/T"
+ ]
+}

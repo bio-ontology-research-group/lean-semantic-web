@@ -1,0 +1,8 @@
+╭──────┬───────┬────────┬──────────────────────────────────────────────────────╮
+│ Node │ Shape │ Status │ Summary                                              │
+├──────┼───────┼────────┼──────────────────────────────────────────────────────┤
+│ ex:k │ ex:DT │ FAIL   │ property ex:q: Datatype error: Invalid XSD DateTime… │
+╰──────┴───────┴────────┴──────────────────────────────────────────────────────╯
+
+ex:k@ex:DT FAIL
+  ex:k does not conform to ex:DT: property ex:q: Datatype error: Invalid XSD DateTime: The month and day must be separated by '-': expected xsd:dateTime, declared datatype xsd:dateTime, lexical form "2016-07"^^xsd:dateTime (at @ex:DT~ex:q)

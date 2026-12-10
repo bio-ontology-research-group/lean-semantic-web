@@ -1,0 +1,95 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#n4",
+  "shape": "http://ex.example/#LitRange",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n4",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "abc"
+        }
+      },
+      "constraint": {
+        "type": "TripleConstraint",
+        "predicate": "http://ex.example/#p",
+        "valueExpr": {
+          "type": "NodeConstraint",
+          "values": [
+            {
+              "type": "LiteralStemRange",
+              "stem": "ab",
+              "exclusions": [
+                "abc"
+              ]
+            }
+          ]
+        }
+      },
+      "errors": {
+        "type": "NodeConstraintViolation",
+        "node": {
+          "value": "abc"
+        },
+        "shape": "http://ex.example/#LitRange",
+        "shapeExpr": {
+          "type": "NodeConstraint",
+          "values": [
+            {
+              "type": "LiteralStemRange",
+              "stem": "ab",
+              "exclusions": [
+                "abc"
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "type": "ValueSetMismatch",
+            "values": [
+              {
+                "type": "LiteralStemRange",
+                "stem": "ab",
+                "exclusions": [
+                  "abc"
+                ]
+              }
+            ],
+            "actual": {
+              "value": "abc"
+            },
+            "message": "value abc not found in set [{\"type\":\"LiteralStemRange\",\"stem\":\"ab\",\"exclusions\":[\"abc\"]}]"
+          }
+        ]
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "LiteralStemRange",
+                "stem": "ab",
+                "exclusions": [
+                  "abc"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

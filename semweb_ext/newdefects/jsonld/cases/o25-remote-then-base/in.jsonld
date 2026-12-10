@@ -1,0 +1,1 @@
+{"@context": ["http://example.org/ctx.jsonld", {"@base": "http://example.com/"}], "@id": "people/alice", "name": "Alice"}

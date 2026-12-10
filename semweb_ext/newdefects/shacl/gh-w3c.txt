@@ -1,0 +1,63 @@
+=== sh:message
+953 open Use of boolean operators within PropertyShapes
+848 open add `sh:uniqueLang` to SHACL-SHACL
+845 open [UI] Handling `sh:severity` and `sh:conformanceDisallows` in Form Rendering
+881 open Pattern for preferred properties with tolerated alternatives
+158 open use case: local parameterised messages
+179 open shaclc grammar: nodeOr vs propertyOr
+204 open allow interpolating vars in `message` for all constraints
+468 open JSON-LD examples should use context
+1397 closed [Core] Syntax rule message-reifier-maxCount contradicts the example below it
+518 open Ability to validate the number of targets of NodeShapes (using sh:minCount on NodeShape ?)
+341 open Use case: A boolean property being true disallowing another property
+1405 closed Nested conditionals
+=== local name parameter
+1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+=== sh:value property shape
+1480 open [UI] Scoring graph tweaks
+1448 open [SHUI] Adjust scoring of sh:LabelViewer to take into account the presence of `shui:LabelRole`
+806 open sh:rootNode and sh:rootNodeVia
+181 open Inverse Property Value Rules
+644 open Provide a var expression for (shnex:var) "value" in the context of property shapes
+1348 open "qualified cardinality" should be mandatory
+1411 open Consider a shui:OrderingKeyRole / Ability to define which property shape should be used as the order
+154 open Expressing statistics using VOID based on SHACL shapes
+1456 closed Add shui:readOnly property for values to be rendered but not edited
+1166 open [UI] Decision: a mechanism for varying UI choices from shapes a deployment does not own
+1199 open An Approach for Introducing Recursion in SHACL
+1177 open [UI] Decisions: Add SHACL Render Manager? By that name?
+=== pre-binding
+1229 open Add SPARQL-RL as a rule type in the SHACL Inf Rules framework.
+1202 open Establish Link(s) between the two Rules documents
+999 closed Update pre-binding to align with SPARQL 1.2
+990 open Allow prefixes to be described in text
+515 open Inferencing use case: Refining OWL-Time `Interval`s to `ProperInterval`s based on trinary relationsh
+1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+1228 closed Define the requirements for connecting shape instances to rules.
+1222 closed Parameterized "write contracts" for SHACL Shapes with Rules
+1320 closed SHACL SPARQL AI Review
+1072 closed Add `sh:srlRuleSet` to the SHACL Rules Framework
+530 closed Feature: implicit targets of SPARQL-based constraints
+846 closed [Core & UI] Referencing external dynamic IRIs in sh:in for federated SHACL validation and UI option 
+=== sh:parameter
+806 open sh:rootNode and sh:rootNodeVia
+1222 closed Parameterized "write contracts" for SHACL Shapes with Rules
+999 closed Update pre-binding to align with SPARQL 1.2
+1434 closed Design Review: SHACL12 Node Expressions (2026-11-01)
+1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+374 closed SHACL SPARQL cannot use `SERVICE`?
+498 closed Support User-Defined Node Expression Functions; Parametrization, "Partial Evaluation"
+391 closed feat: better support for collections
+139 closed Request: Enable SHACL Shapes to be defined as part of data
+322 closed Node Expressions : base definition and evaluation
+222 closed Node Expressions
+130 closed Unclear applicability of prefix declarations
+=== ill-formed parameter
+1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+1434 closed Design Review: SHACL12 Node Expressions (2026-11-01)
+=== PropertyShapeComponent
+103 closed Typo in SHACL spec document
+=== path recursive
+1177 open [UI] Decisions: Add SHACL Render Manager? By that name?
+999 closed Update pre-binding to align with SPARQL 1.2
+1298 closed SHACL Core AI review

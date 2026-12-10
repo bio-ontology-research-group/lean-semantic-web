@@ -1,0 +1,3 @@
+@prefix : <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:a :p "b"@en . :b :p "a"@fr . :c :p "a"@en . :d :p "c" . :e :p 1 . :f :p "a"^^:dt .

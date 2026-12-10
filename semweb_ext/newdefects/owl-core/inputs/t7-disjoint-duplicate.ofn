@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t7-disjoint-duplicate>
+Declaration(Class(ex:A)) Declaration(Class(ex:B)) Declaration(NamedIndividual(ex:a))
+DisjointClasses(ex:A ex:A ex:B)
+ClassAssertion(ex:A ex:a)
+)

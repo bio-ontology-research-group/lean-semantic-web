@@ -1,0 +1,12 @@
+Prefix(:=<http://example.org/t#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+Ontology(<http://example.org/t>
+Declaration(DataProperty(:lengthInFeet))
+Declaration(DataProperty(:lengthInInches))
+Declaration(NamedIndividual(:a))
+DataPropertyAssertion(:lengthInFeet :a "3"^^xsd:int)
+DLSafeRule(Body(DataPropertyAtom(:lengthInFeet Variable(<urn:v:instance>) Variable(<urn:v:feet>)))
+ Head(BuiltInAtom(swrlb:multiply Variable(<urn:v:inches>) Variable(<urn:v:feet>) "12"^^xsd:int)
+      DataPropertyAtom(:lengthInInches Variable(<urn:v:instance>) Variable(<urn:v:inches>))))
+)

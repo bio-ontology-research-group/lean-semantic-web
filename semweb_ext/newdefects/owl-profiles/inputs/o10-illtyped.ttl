@@ -1,0 +1,6 @@
+@prefix : <http://example.org/o10#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:a :p "abc"^^xsd:integer .
+:b :p "1"^^xsd:integer .
+:c :p "notadate"^^xsd:dateTime .

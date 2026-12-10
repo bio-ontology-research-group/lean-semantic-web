@@ -1,0 +1,3 @@
+merged axioms=1627 logical=114
+2026-12-10 12:26:52,675 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#duration cannot be found; literal will be replaced with rdfs:Literal
+jfact: EXCEPTION UnreachableSituationException: Unreachable situation!

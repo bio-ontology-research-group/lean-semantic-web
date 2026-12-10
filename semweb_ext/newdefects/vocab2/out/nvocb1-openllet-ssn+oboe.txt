@@ -1,0 +1,2 @@
+merged axioms=899 logical=308
+openllet: EXCEPTION NullPointerException: Cannot invoke "openllet.core.boxes.rbox.Role.isBottom()" because the return value of "openllet.core.boxes.rbox.Role.getInverse()" is null

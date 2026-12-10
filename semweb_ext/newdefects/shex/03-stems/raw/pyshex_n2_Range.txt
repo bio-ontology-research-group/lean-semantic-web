@@ -1,0 +1,6 @@
+Errors:
+  Focus: http://ex.example/#n2
+  Start: http://ex.example/#Range
+  Reason:   Testing ex:n2 against shape http://ex.example/#Range
+    Node: <http://a.example/x> not in value set:
+	 {"values": [{"stem": "http://a.example/", "exclusions": ["ht...

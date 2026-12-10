@@ -1,0 +1,32 @@
+#### t3a-anon-assert + q3a-ask-bnode
+warning: Redland Rasqal query parsing and preparation warnings: 'Variable b was bound but is unused in the query'.
+<?xml version="1.0" encoding="UTF-8"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#" xml:base="http://www.w3.org/2005/sparql-results#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+<head/>
+<boolean>true</boolean>
+</sparql>
+#### t3a-anon-assert + q3a-select-var
+<?xml version="1.0" encoding="UTF-8"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#" xml:base="http://www.w3.org/2005/sparql-results#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+<head>
+  <variable name="x"/>
+</head>
+<results>
+ <result>
+  <binding name="x"><bnode>_:http://konclude.com/test/kb:x</bnode></binding>
+ </result>
+ <!-- end of part 1 -->
+</results>
+</sparql>
+#### t3b-exist + q3b-ask-bnode
+<?xml version="1.0" encoding="UTF-8"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#" xml:base="http://www.w3.org/2005/sparql-results#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+<head/>
+<boolean>true</boolean>
+</sparql>
+#### t3b-exist + q3b-ask-var
+<?xml version="1.0" encoding="UTF-8"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#" xml:base="http://www.w3.org/2005/sparql-results#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+<head/>
+<boolean>false</boolean>
+</sparql>

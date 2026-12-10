@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://ex.example/#z
+  Start: http://ex.example/#S
+  Reason:   Testing ex:z against shape http://ex.example/#S
+       No matching triples found for predicate ex:p

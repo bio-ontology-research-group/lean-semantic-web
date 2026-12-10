@@ -1,0 +1,8 @@
+╭──────────┬───────┬────────┬─────────────────────────────────────────────────╮
+│ Node     │ Shape │ Status │ Summary                                         │
+├──────────┼───────┼────────┼─────────────────────────────────────────────────┤
+│ ex:other │ ex:S  │ FAIL   │ property ex:p: expected exactly 1 value, found… │
+╰──────────┴───────┴────────┴─────────────────────────────────────────────────╯
+
+ex:other@ex:S FAIL
+  ex:other does not conform to ex:S: property ex:p: expected exactly 1 value, found 0 (at @ex:S~ex:p)

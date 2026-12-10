@@ -1,0 +1,5 @@
+py-horned-owl 3.0.0 file nordf5-anon-ontology-annotation.ttl
+   DeclareClass Declaration(Class(<http://example.org/A>))
+py-horned-owl 3.0.0 file nordf5-ontology-annotation.ttl
+   DeclareClass Declaration(Class(<http://example.org/A>))
+   OntologyAnnotation Annotation(<http://www.w3.org/2000/01/rdf-schema#comment> "c")

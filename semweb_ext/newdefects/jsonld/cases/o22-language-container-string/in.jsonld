@@ -1,0 +1,10 @@
+{
+ "@context": {
+  "@language": "de",
+  "t": {
+   "@id": "http://x/t",
+   "@container": "@language"
+  }
+ },
+ "t": "plain"
+}

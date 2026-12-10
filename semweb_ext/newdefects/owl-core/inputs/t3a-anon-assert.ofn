@@ -1,0 +1,5 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t3a-anon-assert>
+Declaration(Class(ex:C))
+ClassAssertion(ex:C _:x)
+)

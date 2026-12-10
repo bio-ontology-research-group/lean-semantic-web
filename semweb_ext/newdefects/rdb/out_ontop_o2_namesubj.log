@@ -1,0 +1,7 @@
+12:09:06.686 |-WARN  in i.u.i.o.s.m.p.i.R2RMLToSQLPPTriplesMapConverter - WARNING a triples map without target query will not be introduced : TriplesMapImpl [logTable=SQLBaseTableOrViewImpl [table=EMP, node=_:dbc131efe862445b8a09f1722c2d19505 [urn:uuid:770a80dd-6ce4-413d-a9f0-c7b10822e7cf#dbc131efe862445b8a09f1722c2d19505]], subMap=SubjectMapImpl [classList=[], graphList=[], termMapType=TEMPLATE_VALUED, termTypeIRI=http://www.w3.org/ns/r2rml#IRI, template=http://example.com/empdesc/{ENAME}, constVal=null, columnName=null, inverseExp=null, node=_:dbc131efe862445b8a09f1722c2d19506 [urn:uuid:770a80dd-6ce4-413d-a9f0-c7b10822e7cf#dbc131efe862445b8a09f1722c2d19506]], pomList=[]]
+12:09:06.695 |-INFO  in i.u.i.o.s.m.p.i.R2RMLToSQLPPTriplesMapConverter - Join "triples map" introduced: id: tm-join--1480706048
+target atoms: triple(s, p, o) with s/RDF(http://example.com/emp/{}(TmpToTEXT(TMP_EMPNO)),IRI), p/<http://example.com/ns#desc>, o/RDF(http://example.com/empdesc/{}(TmpToTEXT(TMP_ENAME)),IRI)
+source query: SELECT TMP.EMPNO AS TMP_EMPNO, TMP.ENAME AS TMP_ENAME FROM (SELECT * FROM EMP) TMP
+12:09:09.498 |-INFO  in i.u.i.o.a.impl.OntopQueryEngineImpl - Ontop has completed the setup and it is ready for query answering!
+NR of TRIPLES: 4
+Elapsed time to materialize: 246 {ms}

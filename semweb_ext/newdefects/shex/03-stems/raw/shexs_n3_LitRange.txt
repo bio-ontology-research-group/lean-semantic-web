@@ -1,0 +1,2 @@
+ex:n3@ex:LitRange
+   # ex:n3 passed  [ "ab"~ -"abc"] {1,1} for path ex:p

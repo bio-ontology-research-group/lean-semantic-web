@@ -1,0 +1,181 @@
+##### pySHACL
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:n2 ;
+            sh:resultMessage "SHAPE-MSG-2" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:prefixes ex: ;
+                    sh:select "SELECT $this ?message WHERE { $this ex:p ?o . BIND('BOUND-MSG-2' AS ?message) }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S2 ;
+            sh:value ex:n2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:n4 ;
+            sh:resultMessage "SPARQL-MSG-4" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "SPARQL-MSG-4" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { $this ex:p ?o }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S4 ;
+            sh:value ex:n4 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:n3 ;
+            sh:resultMessage "SHAPE-MSG-3" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape ex:S3 ;
+            sh:value ex:n3 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:n1 ;
+            sh:resultMessage "SHAPE-MSG-1",
+                "SPARQL-MSG-1" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "SPARQL-MSG-1" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { $this ex:p ?o }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S1 ;
+            sh:value ex:n1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:n5 ;
+            sh:resultMessage "SHAPE-MSG-5" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { $this ex:p ?o }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S5 ;
+            sh:value ex:n5 ] .
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n4;
+                 sh:resultMessage              "SPARQL-MSG-4";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S4;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S4;
+                 sh:value                      ex:n4
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n5;
+                 sh:resultMessage              "SHAPE-MSG-5";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S5;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S5;
+                 sh:value                      ex:n5
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n2;
+                 sh:resultMessage              "SHAPE-MSG-2";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S2;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S2;
+                 sh:value                      ex:n2
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n3;
+                 sh:resultMessage              "SHAPE-MSG-3";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                ex:S3;
+                 sh:value                      ex:n3
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n1;
+                 sh:resultMessage              "SHAPE-MSG-1";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S1;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S1;
+                 sh:value                      ex:n1
+               ]
+] .
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n2;
+                 sh:resultMessage              "BOUND-MSG-2";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S2;
+                 sh:value                      ex:n2
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n3;
+                 sh:resultMessage              "SHAPE-MSG-3";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                ex:S3;
+                 sh:value                      ex:n3
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n1;
+                 sh:resultMessage              "SHAPE-MSG-1";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S1;
+                 sh:value                      ex:n1
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n4;
+                 sh:resultMessage              "SPARQL-MSG-4";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S4;
+                 sh:value                      ex:n4
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n5;
+                 sh:resultMessage              "SHAPE-MSG-5";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S5;
+                 sh:value                      ex:n5
+               ]
+] .
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+<urn:uuid:eaeff78b-e3ed-457e-9680-e574eb0a6635> a sh:ValidationResult ;
+  sh:focusNode ns1:n3 ;
+  sh:resultMessage "SHAPE-MSG-3" ;
+  sh:resultPath rdf:type ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+  sh:sourceShape ns1:S3 ;
+  sh:value ns1:n3 .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:eaeff78b-e3ed-457e-9680-e574eb0a6635> .

@@ -1,0 +1,14 @@
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?row ?present WHERE {
+  VALUES (?row ?s ?o) {
+    ("control: rdf:Statement a rdfs:Class"       rdf:Statement  rdfs:Class)
+    ("control: rdf:langString a rdfs:Datatype"   rdf:langString rdfs:Datatype)
+    ("table:   rdf:XMLLiteral a rdfs:Class"      rdf:XMLLiteral rdfs:Class)
+    ("table:   rdf:HTML a rdfs:Class"            rdf:HTML       rdfs:Class)
+    ("extra:   rdf:XMLLiteral a rdfs:Datatype"   rdf:XMLLiteral rdfs:Datatype)
+    ("extra:   rdf:HTML a rdfs:Datatype"         rdf:HTML       rdfs:Datatype)
+    ("extra:   rdf:JSON a rdfs:Class"            rdf:JSON       rdfs:Class)
+  }
+  BIND(EXISTS { ?s rdf:type ?o } AS ?present)
+} 

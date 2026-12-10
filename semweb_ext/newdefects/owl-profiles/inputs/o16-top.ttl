@@ -1,0 +1,6 @@
+@prefix : <http://example.org/o16#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Direct Semantics: owl:topObjectProperty relates every pair of individuals, so (a,b) in :q is entailed.
+owl:topObjectProperty rdfs:subPropertyOf :q .
+:a a owl:NamedIndividual . :b a owl:NamedIndividual .

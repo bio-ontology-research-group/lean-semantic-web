@@ -1,0 +1,13 @@
+== owlrl 7.6.2 (OWLRL_Extension)
+errors: []
+ex:dt rdf:type rdfs:Datatype: False
+ex:dt rdf:type rdfs:Class: False
+reasoner=rdfs valid=true clean=true
+   ex:dt rdf:type rdfs:Datatype: false
+   ex:dt rdf:type rdfs:Class: false
+reasoner=mini valid=true clean=true
+   ex:dt rdf:type rdfs:Datatype: false
+   ex:dt rdf:type rdfs:Class: false
+reasoner=full valid=true clean=true
+   ex:dt rdf:type rdfs:Datatype: false
+   ex:dt rdf:type rdfs:Class: false

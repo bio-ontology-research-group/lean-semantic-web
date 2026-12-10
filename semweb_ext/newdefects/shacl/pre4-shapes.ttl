@@ -1,0 +1,7 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+# O9: pre-binding with FILTER NOT EXISTS / UNION / empty outer group
+ex:Q4 a sh:NodeShape ; sh:targetNode ex:a ; sh:sparql [ sh:prefixes ex: ; sh:message "Q4-subselect-not-projecting-this (must be a failure, Appendix A)" ;
+  sh:select "SELECT $this WHERE { { SELECT ?o WHERE { $this ex:p ?o } } }" ] .

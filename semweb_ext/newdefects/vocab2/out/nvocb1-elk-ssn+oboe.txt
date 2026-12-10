@@ -1,0 +1,7 @@
+merged axioms=899 logical=308
+elk: consistent=true
+ TYPES http://example.org/f1 : [http://ecoinformatics.org/oboe/oboe.1.0/oboe-core.owl#Entity, http://www.w3.org/ns/sosa/FeatureOfInterest]
+ TYPES http://example.org/m1 : [http://ecoinformatics.org/oboe/oboe.1.0/oboe-core.owl#Measurement, http://www.w3.org/ns/sosa/Observation]
+ TYPES http://example.org/o1 : [http://ecoinformatics.org/oboe/oboe.1.0/oboe-core.owl#Observation]
+ TYPES http://www.w3.org/ns/sosa/ : [http://purl.org/vocommons/voaf#Vocabulary]
+ TYPES http://www.w3.org/ns/ssn/ : [http://purl.org/vocommons/voaf#Vocabulary]

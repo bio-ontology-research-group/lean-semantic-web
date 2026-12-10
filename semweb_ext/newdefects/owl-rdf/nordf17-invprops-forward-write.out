@@ -1,0 +1,13 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-invprops-forward.ofn
+@base <http://example.org/o> .
+<http://example.org/o> rdf:type owl:Ontology .
+<http://example.org/p> rdf:type owl:ObjectProperty .
+<http://example.org/q> rdf:type owl:ObjectProperty .
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-invprops-forward.ofn
+@base <http://example.org/o#> .
+<http://example.org/o> rdf:type owl:Ontology .
+<http://example.org/p> rdf:type owl:ObjectProperty .
+[ owl:inverseOf <http://example.org/p> ,
+                 <http://example.org/q>
+ ] .
+<http://example.org/q> rdf:type owl:ObjectProperty .

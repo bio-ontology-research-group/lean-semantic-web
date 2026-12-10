@@ -1,0 +1,7 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb-dcat14> a owl:Ontology .
+# DCAT 3 6.8.13: range "xsd:decimal or xsd:double"; change log: extended to include xsd:double
+ex:dist a dcat:Distribution ; dcat:spatialResolutionInMeters "10.5"^^xsd:double .

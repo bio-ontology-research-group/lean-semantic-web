@@ -1,0 +1,5 @@
+<http://ex/s> <http://ex/p> _:Nf57ce5c82713417bab5e94b2dbb04f69  .
+_:N594f6186ca83452985d5c1d869429dcf <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "['b']"  .
+_:N594f6186ca83452985d5c1d869429dcf <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>  .
+_:Nf57ce5c82713417bab5e94b2dbb04f69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "['a']"  .
+_:Nf57ce5c82713417bab5e94b2dbb04f69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N594f6186ca83452985d5c1d869429dcf  .

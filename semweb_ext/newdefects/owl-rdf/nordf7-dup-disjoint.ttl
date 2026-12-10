@@ -1,0 +1,9 @@
+# Repeated members in n-ary disjointness (RDF-Based Tables 5.9/5.10 are position-based: C1 = C2 = ex:C forces
+# ex:C to be empty, so ex:x a ex:C is inconsistent). Direct Semantics via the structural set reading
+# (DisjointClasses({C, D})) : consistent.  Related to OWL 2 erratum 6 (Patel-Schneider, 2014).
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+<http://example.org/o> a owl:Ontology .
+ex:C a owl:Class . ex:D a owl:Class .
+[] a owl:AllDisjointClasses ; owl:members ( ex:C ex:C ex:D ) .
+ex:x a owl:NamedIndividual , ex:C .

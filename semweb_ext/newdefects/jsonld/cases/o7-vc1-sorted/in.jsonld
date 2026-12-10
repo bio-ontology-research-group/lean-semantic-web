@@ -1,0 +1,4 @@
+{"@context": ["https://www.w3.org/2018/credentials/v1",
+  {"ZEvil": {"@id": "http://evil.example/ZEvil", "@context": {"xsd": "http://evil.example/xsd#", "sec": "http://evil.example/sec#"}}}],
+ "id": "http://example.org/vc", "type": ["VerifiableCredential", "ZEvil"],
+ "sec:nonce": {"@value": "1", "@type": "xsd:integer"}}

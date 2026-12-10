@@ -1,0 +1,30 @@
+== OWL API 3.5.7
+rl16-bottom-subprop.ofn RL inProfile=true
+rl16-control-plain.ofn RL inProfile=true
+rl16-inverse-top.ofn RL inProfile=true
+rl16-topdata.ofn RL inProfile=true
+rl16-top-superprop.ofn RL inProfile=true
+== OWL API 4.0.2
+rl16-bottom-subprop.ofn RL inProfile=true
+rl16-control-plain.ofn RL inProfile=true
+rl16-inverse-top.ofn RL inProfile=true
+rl16-topdata.ofn RL inProfile=true
+rl16-top-superprop.ofn RL inProfile=true
+== OWL API 4.5.29
+rl16-bottom-subprop.ofn RL inProfile=true
+rl16-control-plain.ofn RL inProfile=true
+rl16-inverse-top.ofn RL inProfile=true
+rl16-topdata.ofn RL inProfile=true
+rl16-top-superprop.ofn RL inProfile=true
+== OWL API 5.1.20
+rl16-bottom-subprop.ofn RL inProfile=true
+rl16-control-plain.ofn RL inProfile=true
+rl16-inverse-top.ofn RL inProfile=true
+rl16-topdata.ofn RL inProfile=true
+rl16-top-superprop.ofn RL inProfile=true
+== OWL API 5.5.1
+rl16-bottom-subprop.ofn RL inProfile=true
+rl16-control-plain.ofn RL inProfile=true
+rl16-inverse-top.ofn RL inProfile=true
+rl16-topdata.ofn RL inProfile=true
+rl16-top-superprop.ofn RL inProfile=true

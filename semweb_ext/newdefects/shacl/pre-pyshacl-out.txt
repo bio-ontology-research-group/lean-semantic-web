@@ -1,0 +1,40 @@
+##### pySHACL pre
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "Q1-exists-with-outer-bgp" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "Q1-exists-with-outer-bgp" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { ?x ex:p ?y . FILTER NOT EXISTS { $this ex:q ?z } }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:Q1 ;
+            sh:value ex:a ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "Q3-this-only-inside-EXISTS" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "Q3-this-only-inside-EXISTS" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this ex:q ?z } }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:Q3 ;
+            sh:value ex:a ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "Q2-union-second-branch-without-this" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "Q2-union-second-branch-without-this" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { { $this ex:p ?o } UNION { ?x ex:q ?y } }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:Q2 ;
+            sh:value ex:a ] .
+##### pySHACL pre4
+Validator generated a Validation Failure result:
+All potentially pre-bound variables must be selected from a nested SELECT query.
+Don't forget to include variable `$this` in your SELECT arguments.

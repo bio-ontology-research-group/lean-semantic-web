@@ -1,0 +1,7 @@
+@prefix : <http://example.org/o11#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+# generalized-triple style cyclic chain list: _:h first :p ; rest _:h and rest nil
+:q owl:propertyChainAxiom _:h .
+_:h rdf:first :p ; rdf:rest _:h , rdf:nil .
+:a :p :b . :b :p :c . :c :p :d .

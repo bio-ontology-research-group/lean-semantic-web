@@ -1,0 +1,21 @@
+### A: Example 5.2 as printed
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, month-ex52.ttl]: 1071 axioms
+ReasonerFactory: consistent=true
+ReasonerFactory: unsatisfiable classes=0
+ReasonerFactory: entails Sivan|type|DateTimeDescription -> true
+ReasonerFactory: entails Sivan|hasTRS|Gregorian -> true
+OpenlletReasonerFactory: consistent=true
+OpenlletReasonerFactory: unsatisfiable classes=1 [<http://www.w3.org/2006/time#January>]
+OpenlletReasonerFactory: entails Sivan|type|DateTimeDescription -> true
+OpenlletReasonerFactory: entails Sivan|hasTRS|Gregorian -> true
+
+### B: MonthOfYear individual in the Hebrew TRS
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, month-sivan.ttl]: 1068 axioms
+ReasonerFactory: consistent=false
+OpenlletReasonerFactory: consistent=false
+
+### C: MonthOfYear individual with a time:generalMonth value
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, month-sivan-month.ttl]: 1066 axioms
+ReasonerFactory: consistent=true
+ReasonerFactory: unsatisfiable classes=0
+OpenlletReasonerFactory: consistent=false

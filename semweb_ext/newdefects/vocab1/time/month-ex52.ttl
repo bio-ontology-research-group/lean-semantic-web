@@ -1,0 +1,14 @@
+@prefix : <http://www.w3.org/2006/time#> .
+@prefix ex: <http://example.org/time/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# OWL-Time Example 5.2 as printed (Hebrew-calendar description), plus nothing else.
+ex:AbbyBirthdayHebrew
+  a         	:GeneralDateTimeDescription ;
+  :day      	"---01"^^:generalDay ;
+  :hasTRS   	<http://dbpedia.org/resource/Hebrew_calendar> ;
+  :month    	"--03"^^:generalMonth ;
+  :monthOfYear 	ex:Sivan ;
+  :year     	"5761"^^:generalYear ;
+  :unitType 	:unitDay ;
+.

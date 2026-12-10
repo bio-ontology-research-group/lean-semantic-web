@@ -1,0 +1,8 @@
+Errors:
+  Focus: http://ex.example/#Alice
+  Start: http://ex.example/#NoExtra
+  Reason:   Testing ex:Alice against shape http://ex.example/#NoExtra
+    Triples:
+      ex:Alice foaf:familyName "Walker" .
+      ex:Alice foaf:name "Alice Malsenior Walker" .
+   2 triples exceeds max {1,1}

@@ -1,0 +1,3 @@
+12:10:16.491 |-INFO  in i.u.i.o.a.impl.OntopQueryEngineImpl - Ontop has completed the setup and it is ready for query answering!
+NR of TRIPLES: 1
+Elapsed time to materialize: 232 {ms}

@@ -1,0 +1,6 @@
+# NRDF-1 input: any small graph. RDF 1.1 Semantics Sec. 9 claims the triples
+#   rdf:XMLLiteral rdf:type rdfs:Class .   rdf:HTML rdf:type rdfs:Class .
+# are true in ALL RDFS interpretations (so RDFS-entailed by every graph, even the empty one).
+# With the default D = {rdf:langString, xsd:string} they are not entailed.
+@prefix ex: <http://example.org/> .
+ex:a ex:p ex:b .

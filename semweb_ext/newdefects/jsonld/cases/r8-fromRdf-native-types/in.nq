@@ -1,0 +1,6 @@
+<http://ex/s> <http://ex/p> "hallo"@de .
+<http://ex/s> <http://ex/p> "2026-12-10"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://ex/s> <http://ex/p> "{\"a\":1}"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON> .
+<http://ex/s> <http://ex/p> "plain" .
+<http://ex/s> <http://ex/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://ex/s> <http://ex/p> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .

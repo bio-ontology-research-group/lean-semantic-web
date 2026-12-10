@@ -1,0 +1,31 @@
+## ROBOT 1.9.11 (OWL API 4.5.29) functional-syntax output for t8c-no-prefix-control.ofn
+Prefix(:=<http://example.org/nd/t8c-no-prefix-control#>)
+Prefix(ex:=<http://example.org/nd#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(<http://example.org/nd/t8c-no-prefix-control>
+
+Declaration(Class(ex:A))
+############################
+#   Classes
+############################
+
+# Class: ex:A (ex:A)
+
+SubClassOf(ex:A owl:Thing)
+
+
+)
+## py-horned-owl 3.0.0 functional-syntax output for t8a-owl-prefix-same.ofn
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t8a>
+    Declaration(Class(ex:A))
+    SubClassOf(ex:A owl:Thing)
+)
+

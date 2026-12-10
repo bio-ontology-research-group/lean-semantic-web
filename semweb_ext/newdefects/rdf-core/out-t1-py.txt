@@ -1,0 +1,33 @@
+rdflib 7.6.0 owlrl 7.6.2
+== rdflib, no reasoner
+control: rdf:Statement a rdfs:Class | false
+control: rdf:langString a rdfs:Datatype | false
+table:   rdf:XMLLiteral a rdfs:Class | false
+table:   rdf:HTML a rdfs:Class | false
+extra:   rdf:XMLLiteral a rdfs:Datatype | false
+extra:   rdf:HTML a rdfs:Datatype | false
+extra:   rdf:JSON a rdfs:Class | false
+== owlrl RDFS_Semantics (axiomatic_triples=True)
+control: rdf:Statement a rdfs:Class | true
+control: rdf:langString a rdfs:Datatype | false
+table:   rdf:XMLLiteral a rdfs:Class | true
+table:   rdf:HTML a rdfs:Class | false
+extra:   rdf:XMLLiteral a rdfs:Datatype | true
+extra:   rdf:HTML a rdfs:Datatype | false
+extra:   rdf:JSON a rdfs:Class | false
+== owlrl OWLRL_Semantics (axiomatic_triples=True)
+control: rdf:Statement a rdfs:Class | false
+control: rdf:langString a rdfs:Datatype | true
+table:   rdf:XMLLiteral a rdfs:Class | true
+table:   rdf:HTML a rdfs:Class | false
+extra:   rdf:XMLLiteral a rdfs:Datatype | true
+extra:   rdf:HTML a rdfs:Datatype | true
+extra:   rdf:JSON a rdfs:Class | false
+== pyoxigraph 0.5.14 no reasoner
+"control: rdf:Statement a rdfs:Class" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"control: rdf:langString a rdfs:Datatype" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"table:   rdf:XMLLiteral a rdfs:Class" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"table:   rdf:HTML a rdfs:Class" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"extra:   rdf:XMLLiteral a rdfs:Datatype" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"extra:   rdf:HTML a rdfs:Datatype" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"extra:   rdf:JSON a rdfs:Class" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>

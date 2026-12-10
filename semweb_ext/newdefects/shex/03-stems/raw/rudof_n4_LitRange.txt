@@ -1,0 +1,8 @@
+╭───────┬─────────────┬────────┬───────────────────────────────────────────────╮
+│ Node  │ Shape       │ Status │ Summary                                       │
+├───────┼─────────────┼────────┼───────────────────────────────────────────────┤
+│ ex:n4 │ ex:LitRange │ FAIL   │ property ex:p value "abc": Value "abc" not i… │
+╰───────┴─────────────┴────────┴───────────────────────────────────────────────╯
+
+ex:n4@ex:LitRange FAIL
+  ex:n4 does not conform to ex:LitRange: property ex:p value "abc": Value "abc" not in [ab~ - abc ] (at @ex:LitRange~ex:p)

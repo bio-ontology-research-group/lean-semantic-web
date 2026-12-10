@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex: <http://example.org/> .
+<http://example.org/data-control> a owl:Ontology .
+# control: the same two features, asserted directly (no OBOE chain)
+ex:m1 a sosa:Observation ; sosa:hasFeatureOfInterest ex:f1 , ex:f2 .
+ex:f1 a sosa:FeatureOfInterest . ex:f2 a sosa:FeatureOfInterest .
+ex:f1 owl:differentFrom ex:f2 .

@@ -1,0 +1,4 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+# control for O16: a path that SHACL-SHACL must reject (alternativePath with a single member)
+ex:L a sh:NodeShape ; sh:targetNode ex:a ; sh:property [ sh:path [ sh:alternativePath ( ex:p ) ] ; sh:minCount 1 ] .

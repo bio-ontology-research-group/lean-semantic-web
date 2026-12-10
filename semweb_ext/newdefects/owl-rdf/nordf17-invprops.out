@@ -1,0 +1,14 @@
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-invprops.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  InverseObjectProperties(<http://example.org/p> ObjectInverseOf(<http://example.org/q>))
+  InverseObjectProperties(<http://example.org/q> ObjectInverseOf(<http://example.org/q>))
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-invprops.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  InverseObjectProperties(ObjectInverseOf(<http://example.org/p>) <http://example.org/p>)
+  InverseObjectProperties(ObjectInverseOf(<http://example.org/p>) <http://example.org/q>)
+py-horned-owl 3.0.0 file nordf-invprops.ttl
+   DeclareObjectProperty Declaration(ObjectProperty(<http://example.org/p>))
+   DeclareObjectProperty Declaration(ObjectProperty(<http://example.org/q>))
+owlready2 0.51 file nordf-invprops.ttl
+   example.org.p inverse: None
+   example.org.q inverse: None

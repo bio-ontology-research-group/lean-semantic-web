@@ -1,0 +1,60 @@
+[
+  {
+    "@id": "http://xmlns.com/foaf/0.1/homepage",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "es",
+        "@value": "Este axioma se necesita de manera que Protege cargue DCAT3 sin problemas."
+      },
+      {
+        "@language": "en",
+        "@value": "This axiom needed so that Protege loads DCAT 3 without errors."
+      }
+    ]
+  },
+  {
+    "@id": "http://www.w3.org/ns/dcat#contactPoint",
+    "@type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "el",
+        "@value": "Συνδέει ένα σύνολο δεδομένων με ένα σχετικό σημείο επικοινωνίας, μέσω VCard."
+      },
+      {
+        "@language": "fr",
+        "@value": "Relie un jeu de données à une information de contact utile en utilisant VCard."
+      },
+      {
+        "@language": "ja",
+        "@value": "データセットを、VCardを用いて提供されている適切な連絡先情報にリンクします。"
+      },
+      {
+        "@language": "ar",
+        "@value": "تربط قائمة البيانات بعنوان اتصال موصف  باستخدام VCard"
+      },
+      {
+        "@language": "it",
+        "@value": "Informazioni di contatto rilevanti per la risorsa catalogata. Si raccomanda l'uso di vCard."
+      },
+      {
+        "@language": "da",
+        "@value": "Relevante kontaktoplysninger for den katalogiserede ressource. Anvendelse af vCard anbefales."
+      },
+      {
+        "@language": "cs",
+        "@value": "Relevantní kontaktní informace pro katalogizovaný zdroj. Doporučuje se použít slovník VCard."
+      },
+      {
+        "@language": "en",
+        "@value": "Relevant contact information for the catalogued resource. Use of vCard is recommended."
+      },
+      {
+        "@language": "es",
+        "@value": "Información relevante de contacto para el recurso catalogado. Se recomienda el uso de vCard."
+      }

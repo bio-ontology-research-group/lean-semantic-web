@@ -1,0 +1,8 @@
+# disjointUnionOf with a repeated class (RDF-Based Table 5.9, position-based): ex:C empty, hence ex:A empty;
+# ex:x a ex:A is inconsistent. Direct Semantics (DisjointUnion(ex:A {ex:C})): consistent.
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+<http://example.org/o> a owl:Ontology .
+ex:A a owl:Class . ex:C a owl:Class .
+ex:A owl:disjointUnionOf ( ex:C ex:C ) .
+ex:x a owl:NamedIndividual , ex:A .

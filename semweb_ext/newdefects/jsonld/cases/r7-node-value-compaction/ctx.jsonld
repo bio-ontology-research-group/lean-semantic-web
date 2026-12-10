@@ -1,0 +1,9 @@
+{
+ "@context": {
+  "p": {
+   "@id": "http://ex/p",
+   "@type": "@id"
+  },
+  "q": "http://ex/q"
+ }
+}

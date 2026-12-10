@@ -1,0 +1,17 @@
+### served range
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, time/dur-data.ttl]: 1072 axioms
+profile OWL 2 DL: in=false {UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+profile OWL 2 EL: in=false {UseOfIllegalAxiom=9, UseOfIllegalClassExpression=53, UseOfIllegalDataRange=7, UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+profile OWL 2 RL: in=false {UseOfIllegalDataRange=7, UseOfNonEquivalentClassExpression=1, UseOfNonSuperClassExpression=24, UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+ReasonerFactory: consistent=true
+ReasonerFactory: unsatisfiable classes=0
+OpenlletReasonerFactory: consistent=true
+OpenlletReasonerFactory: unsatisfiable classes=1 [<http://www.w3.org/2006/time#January>]
+
+### doc range
+loaded [$DATA/semweb-audit-scratch/newdefects/vocab1/data/time-served.ttl, time/dur-data.ttl, time/dur-docrange.ttl]: 1073 axioms
+profile OWL 2 DL: in=false {UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+profile OWL 2 EL: in=false {UseOfIllegalAxiom=9, UseOfIllegalClassExpression=53, UseOfIllegalDataRange=7, UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+profile OWL 2 RL: in=false {UseOfIllegalDataRange=7, UseOfNonEquivalentClassExpression=1, UseOfNonSuperClassExpression=24, UseOfReservedVocabularyForAnnotationPropertyIRI=3, UseOfUndeclaredAnnotationProperty=392, UseOfUndeclaredDatatype=7}
+ReasonerFactory: consistent=false
+OpenlletReasonerFactory: consistent=false

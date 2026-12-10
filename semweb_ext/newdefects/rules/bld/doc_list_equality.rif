@@ -1,0 +1,8 @@
+<Document xmlns="http://www.w3.org/2007/rif#">
+ <payload><Group><sentence>
+  <Equal>
+   <left><List><items ordered="yes"><Const type="http://www.w3.org/2001/XMLSchema#integer">1</Const></items></List></left>
+   <right><List><items ordered="yes"><Const type="http://www.w3.org/2001/XMLSchema#integer">1</Const></items></List></right>
+  </Equal>
+ </sentence></Group></payload>
+</Document>

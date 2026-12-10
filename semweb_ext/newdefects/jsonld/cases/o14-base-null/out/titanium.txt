@@ -1,0 +1,10 @@
+[
+    {
+        "@id": "relative",
+        "http://ex/p": [
+            {
+                "@id": "other"
+            }
+        ]
+    }
+]

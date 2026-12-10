@@ -1,0 +1,12 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#absent",
+  "shape": "http://ex.example/#Opt",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "min": 0,
+    "max": 1,
+    "solutions": []
+  }
+}

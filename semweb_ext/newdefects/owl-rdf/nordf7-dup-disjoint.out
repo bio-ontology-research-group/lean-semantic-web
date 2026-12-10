@@ -1,0 +1,24 @@
+## owlrl
+OWLRL_Semantics: triples=145 errors=1
+    Disjoint classes http://example.org/C and http://example.org/C have a common individual http://example.org/x
+OWLRL_Extension: triples=207 errors=1
+    Disjoint classes http://example.org/C and http://example.org/C have a common individual http://example.org/x
+RDFS_OWLRL_Semantics: triples=415 errors=1
+    Disjoint classes http://example.org/C and http://example.org/C have a common individual http://example.org/x
+reasoner=micro valid=true clean=true
+reasoner=mini valid=true clean=true
+reasoner=full valid=true clean=true
+OWL API 4.5.29 (in ROBOT 1.9.11)  file=nordf-dup-disjoint.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  ClassAssertion(<http://example.org/C> <http://example.org/x>)
+  DisjointClasses(<http://example.org/C> <http://example.org/D>)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=nordf-dup-disjoint.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  ClassAssertion(<http://example.org/C> <http://example.org/x>)
+  DisjointClasses(<http://example.org/C> <http://example.org/D>)
+## robot 1.9.11 reason --reasoner hermit
+exit=0
+## robot 1.9.11 reason --reasoner openllet
+INVALID REASONER ERROR unknown reasoner: openllet
+For details see: http://robot.obolibrary.org/errors#invalid-reasoner-error
+exit=0

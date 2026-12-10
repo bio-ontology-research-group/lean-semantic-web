@@ -1,0 +1,30 @@
+=== RDFLib/pySHACL | local name
+=== RDFLib/pySHACL | sh:message
+187 open Innoculation doesn't bring instances into the datagraph
+320 open Raise an error for terms not in a vocabulary?
+145 open Errors when asking for table output in CLI
+302 open SHACL-JS Functions Not Executing Correctly in pyshacl
+289 open SPARQL FILTER() works as inverse to other validators
+167 open Fails on xsd:dateTimeStamp rdfs:subClassOf xsd:dateTime. Howto enforce inheritance?
+313 open Shacl-AF `sh:condition` ignored
+170 open Trimming SHACL from the ontology graph
+=== RDFLib/pySHACL | sparql constraint component parameter
+199 closed Message template substitutions for parameters of SPARQL-based Constraint Components fail when the value is not
+=== apache/jena | SHACL sh:message sparql
+4468 open SHACL: a SPARQL-based constraint on a property shape is not evaluated for focus nodes that have no value for t
+3817 closed Multiple sh:message for sh:SPARQLConstraint 
+=== apache/jena | SHACL sh:value
+4514 open sh:closed on property shapes validates the focus node instead of value nodes
+3386 closed sh:sourceConstraint missing on SHACL validation results
+=== apache/jena | shacl parameter local name
+=== TopQuadrant/shacl | sh:message
+199 open Results for SPARQLConstraint constraints ignore their defined severity level and result always in violations
+143 closed shaclc grammar: nodeOr vs propertyOr
+88 closed SHACL focus node & source Shape
+175 closed Utilizing external JavaScript functions for constraint validation using SHACL-JS - SHACL API 1.3.2
+119 closed ability to add additional sh:message statements in addition to generated messages
+106 closed Custom ConstraintComponents not triggered when used in sh:or ?
+96 closed SPARQL-based constraints not evaluated inside sh:and 
+14 closed Custom message for sh:xone
+=== TopQuadrant/shacl | local name
+=== RDFLib/pySHACL | sh:value property shape SPARQL

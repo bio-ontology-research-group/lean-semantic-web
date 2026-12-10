@@ -1,0 +1,2 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?r WHERE { BIND(("a"@en != "b"@en) AS ?r) }

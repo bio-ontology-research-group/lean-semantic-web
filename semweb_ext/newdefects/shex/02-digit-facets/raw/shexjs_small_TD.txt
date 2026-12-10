@@ -1,0 +1,36 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#small",
+  "shape": "http://ex.example/#TD",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://ex.example/#p",
+    "valueExpr": {
+      "type": "NodeConstraint",
+      "totaldigits": 3
+    },
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#small",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "12",
+          "type": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "referenced": {
+          "type": "NodeConstraintTest",
+          "node": {
+            "value": "12",
+            "type": "http://www.w3.org/2001/XMLSchema#integer"
+          },
+          "shape": "http://ex.example/#TD",
+          "shapeExpr": {
+            "type": "NodeConstraint",
+            "totaldigits": 3
+          }
+        }
+      }
+    ]
+  }
+}

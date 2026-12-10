@@ -1,0 +1,13 @@
+py-horned-owl 3.0.0 funowl 0.2.3
+t8a-owl-prefix-same.ofn horned-owl OK: ['Declaration(Class(<http://example.org/nd#A>))', 'SubClassOf(<http://example.org/nd#A> <http://www.w3.org/2002/07/owl#Thing>)']
+t8a-owl-prefix-same.ofn funowl OK: ['ex:A', "SubClassOf(subClassExpression=Class(v='ex:A'), superClassExpression=Class(v='owl:Thing'), annotations=[])"]
+t8b-owl-prefix-other.ofn horned-owl OK: ['Declaration(Class(<http://example.org/nd#A>))', 'Declaration(Class(<http://example.org/other#B>))', 'SubClassOf(<http://example.org/nd#A> <http://example.org/other#B>)']
+t8b-owl-prefix-other.ofn funowl OK: ['ex:A', 'owl:B', "SubClassOf(subClassExpression=Class(v='ex:A'), superClassExpression=Class(v='owl:B'), annotations=[])"]
+t8c-no-prefix-control.ofn horned-owl ERROR: ValueError Failed to open ontology: ValidityError("undefined prefix (line 4, column 17)", ByteSpan(133..142))
+t8c-no-prefix-control.ofn funowl OK: ['ex:A', "SubClassOf(subClassExpression=Class(v='ex:A'), superClassExpression=Class(v='owl:Thing'), annotations=[])"]
+t2-double-inverse.ofn horned-owl ERROR: ValueError Failed to open ontology: ParserError(SyntaxError { line: 4, col: 41, caret: 40, expected: ["IRI"], within: Some("ObjectInverseOf"), found: "`ObjectInverseOf(ex:p)))`", line_text: "SymmetricObjectPrope
+t2-double-inverse.ofn funowl OK: ['ex:p', "SymmetricObjectProperty(objectPropertyExpression=ObjectPropertyExpression(v=ObjectInverseOf(v=ObjectProperty(v='ex:p'))), annotations=[])"]
+t7-disjoint-duplicate.ofn horned-owl OK: ['ClassAssertion(<http://example.org/nd#A> <http://example.org/nd#a>)', 'Declaration(Class(<http://example.org/nd#A>))', 'Declaration(Class(<http://example.org/nd#B>))', 'Declaration(NamedIndividual(<http://example.org/nd#a>))', 'DisjointClasses(<http://example.org/nd#A> <http://example.org/nd#A> <http://example.org/nd#B>)']
+t7-disjoint-duplicate.ofn funowl OK: ['ex:A', 'ex:B', 'ex:a', "DisjointClasses(classExpressions=[Class(v='ex:A'), Class(v='ex:A'), Class(v='ex:B')], annotations=[])", "ClassAssertion(expr=Class(v='ex:A'), individual=Individual(v=NamedIndividual(v='ex:a')), annotations=[])"]
+t1a-topinv-maxcard.ofn horned-owl ERROR: ValueError Failed to open ontology: ValidityError("undefined prefix (line 4, column 55)", ByteSpan(213..234))
+t1a-topinv-maxcard.ofn funowl OK: ['ex:a', 'ex:b', "ClassAssertion(expr=ObjectMaxCardinality(max_=1, objectPropertyExpression=ObjectPropertyExpression(v=ObjectInverseOf(v=ObjectProperty(v='owl:topObjectProperty'))), classExpression=None), individual=Individual(v=NamedIndividual(v='ex:a')), annotations=[])", "DifferentIndividuals(individuals=[NamedIndividual(v='ex:a'), NamedIndividual(v='ex:b')], annotations=[])"]

@@ -1,0 +1,14 @@
+Dec 10, 2026 12:07:36 PM com.apicatalog.jsonld.expansion.UriExpansion expand
+WARNING: Value [@ignoreMe] of keyword form [@1*ALPHA] is not allowed.
+Dec 10, 2026 12:07:36 PM com.apicatalog.jsonld.expansion.UriExpansion expand
+WARNING: Value [@ignoreMe] of keyword form [@1*ALPHA] is not allowed.
+[
+    {
+        "@id": "http://ex/s",
+        "http://ex/p": [
+            {
+                "@value": "v"
+            }
+        ]
+    }
+]

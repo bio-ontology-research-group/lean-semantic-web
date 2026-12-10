@@ -1,0 +1,3 @@
+# The conclusion the document says is "not entailed".
+@prefix ex: <http://example.org/> .
+_:yyy ex:property ex:foo .

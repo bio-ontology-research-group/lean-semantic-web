@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+# O11: parameter declaration with its own constraints (sh:datatype xsd:string, sh:minLength 2); a use with a value that violates them
+ex:C a sh:ConstraintComponent ;
+  sh:parameter [ sh:path ex:lang ; sh:datatype xsd:string ; sh:minLength 2 ] ;
+  sh:validator [ a sh:SPARQLAskValidator ; sh:message "validator ran, lang={$lang}" ;
+     sh:ask "ASK { FILTER(isLiteral($value) && langMatches(lang($value), $lang)) }" ] .
+ex:Good a sh:NodeShape ; sh:targetNode ex:a ; sh:property [ sh:path ex:p ; ex:lang "de" ] .
+ex:ShortLang a sh:NodeShape ; sh:targetNode ex:a ; sh:property [ sh:path ex:p ; ex:lang "d" ] .
+ex:WrongType a sh:NodeShape ; sh:targetNode ex:a ; sh:property [ sh:path ex:p ; ex:lang 5 ] .

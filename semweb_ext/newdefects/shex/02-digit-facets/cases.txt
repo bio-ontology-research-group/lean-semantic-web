@@ -1,0 +1,4 @@
+ex:big ex:TD pass fail
+ex:small ex:TD fail pass
+ex:manyfrac ex:FD pass fail
+ex:fewfrac ex:FD fail pass

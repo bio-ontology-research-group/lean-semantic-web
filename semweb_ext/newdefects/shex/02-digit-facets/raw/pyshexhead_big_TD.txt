@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://ex.example/#big
+  Start: http://ex.example/#TD
+  Reason:   Testing ex:big against shape http://ex.example/#TD
+    Numeric value volation - max total digits: 3 value: 12345

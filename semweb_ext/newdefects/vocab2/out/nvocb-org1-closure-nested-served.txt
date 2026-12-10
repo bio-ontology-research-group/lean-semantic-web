@@ -1,0 +1,6 @@
+GLD-closure comms ['org:FormalOrganization', 'org:Organization', 'org:OrganizationalUnit']
+GLD-closure mediaTeam ['org:Organization', 'org:OrganizationalUnit']
+GLD-closure cabinetOffice ['org:FormalOrganization', 'org:Organization']
+owlrl comms ['org:FormalOrganization', 'org:Organization', 'org:OrganizationalUnit']
+owlrl mediaTeam ['org:Organization', 'org:OrganizationalUnit']
+owlrl cabinetOffice ['org:FormalOrganization', 'org:Organization']

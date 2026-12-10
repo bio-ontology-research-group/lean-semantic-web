@@ -1,0 +1,315 @@
+{
+ "@context": {
+  "@protected": true,
+  "@version": 1.1,
+  "EcdsaSecp256k1Signature2019": {
+   "@context": {
+    "@protected": true,
+    "@version": 1.1,
+    "challenge": "sec:challenge",
+    "created": {
+     "@id": "http://purl.org/dc/terms/created",
+     "@type": "xsd:dateTime"
+    },
+    "domain": "sec:domain",
+    "expires": {
+     "@id": "sec:expiration",
+     "@type": "xsd:dateTime"
+    },
+    "id": "@id",
+    "jws": "sec:jws",
+    "nonce": "sec:nonce",
+    "proofPurpose": {
+     "@context": {
+      "@protected": true,
+      "@version": 1.1,
+      "assertionMethod": {
+       "@container": "@set",
+       "@id": "sec:assertionMethod",
+       "@type": "@id"
+      },
+      "authentication": {
+       "@container": "@set",
+       "@id": "sec:authenticationMethod",
+       "@type": "@id"
+      },
+      "id": "@id",
+      "sec": "https://w3id.org/security#",
+      "type": "@type"
+     },
+     "@id": "sec:proofPurpose",
+     "@type": "@vocab"
+    },
+    "proofValue": "sec:proofValue",
+    "sec": "https://w3id.org/security#",
+    "type": "@type",
+    "verificationMethod": {
+     "@id": "sec:verificationMethod",
+     "@type": "@id"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+   },
+   "@id": "https://w3id.org/security#EcdsaSecp256k1Signature2019"
+  },
+  "EcdsaSecp256r1Signature2019": {
+   "@context": {
+    "@protected": true,
+    "@version": 1.1,
+    "challenge": "sec:challenge",
+    "created": {
+     "@id": "http://purl.org/dc/terms/created",
+     "@type": "xsd:dateTime"
+    },
+    "domain": "sec:domain",
+    "expires": {
+     "@id": "sec:expiration",
+     "@type": "xsd:dateTime"
+    },
+    "id": "@id",
+    "jws": "sec:jws",
+    "nonce": "sec:nonce",
+    "proofPurpose": {
+     "@context": {
+      "@protected": true,
+      "@version": 1.1,
+      "assertionMethod": {
+       "@container": "@set",
+       "@id": "sec:assertionMethod",
+       "@type": "@id"
+      },
+      "authentication": {
+       "@container": "@set",
+       "@id": "sec:authenticationMethod",
+       "@type": "@id"
+      },
+      "id": "@id",
+      "sec": "https://w3id.org/security#",
+      "type": "@type"
+     },
+     "@id": "sec:proofPurpose",
+     "@type": "@vocab"
+    },
+    "proofValue": "sec:proofValue",
+    "sec": "https://w3id.org/security#",
+    "type": "@type",
+    "verificationMethod": {
+     "@id": "sec:verificationMethod",
+     "@type": "@id"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+   },
+   "@id": "https://w3id.org/security#EcdsaSecp256r1Signature2019"
+  },
+  "Ed25519Signature2018": {
+   "@context": {
+    "@protected": true,
+    "@version": 1.1,
+    "challenge": "sec:challenge",
+    "created": {
+     "@id": "http://purl.org/dc/terms/created",
+     "@type": "xsd:dateTime"
+    },
+    "domain": "sec:domain",
+    "expires": {
+     "@id": "sec:expiration",
+     "@type": "xsd:dateTime"
+    },
+    "id": "@id",
+    "jws": "sec:jws",
+    "nonce": "sec:nonce",
+    "proofPurpose": {
+     "@context": {
+      "@protected": true,
+      "@version": 1.1,
+      "assertionMethod": {
+       "@container": "@set",
+       "@id": "sec:assertionMethod",
+       "@type": "@id"
+      },
+      "authentication": {
+       "@container": "@set",
+       "@id": "sec:authenticationMethod",
+       "@type": "@id"
+      },
+      "id": "@id",
+      "sec": "https://w3id.org/security#",
+      "type": "@type"
+     },
+     "@id": "sec:proofPurpose",
+     "@type": "@vocab"
+    },
+    "proofValue": "sec:proofValue",
+    "sec": "https://w3id.org/security#",
+    "type": "@type",
+    "verificationMethod": {
+     "@id": "sec:verificationMethod",
+     "@type": "@id"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+   },
+   "@id": "https://w3id.org/security#Ed25519Signature2018"
+  },
+  "RsaSignature2018": {
+   "@context": {
+    "@protected": true,
+    "@version": 1.1,
+    "challenge": "sec:challenge",
+    "created": {
+     "@id": "http://purl.org/dc/terms/created",
+     "@type": "xsd:dateTime"
+    },
+    "domain": "sec:domain",
+    "expires": {
+     "@id": "sec:expiration",
+     "@type": "xsd:dateTime"
+    },
+    "jws": "sec:jws",
+    "nonce": "sec:nonce",
+    "proofPurpose": {
+     "@context": {
+      "@protected": true,
+      "@version": 1.1,
+      "assertionMethod": {
+       "@container": "@set",
+       "@id": "sec:assertionMethod",
+       "@type": "@id"
+      },
+      "authentication": {
+       "@container": "@set",
+       "@id": "sec:authenticationMethod",
+       "@type": "@id"
+      },
+      "id": "@id",
+      "sec": "https://w3id.org/security#",
+      "type": "@type"
+     },
+     "@id": "sec:proofPurpose",
+     "@type": "@vocab"
+    },
+    "proofValue": "sec:proofValue",
+    "verificationMethod": {
+     "@id": "sec:verificationMethod",
+     "@type": "@id"
+    }
+   },
+   "@id": "https://w3id.org/security#RsaSignature2018"
+  },
+  "VerifiableCredential": {
+   "@context": {
+    "@protected": true,
+    "@version": 1.1,
+    "cred": "https://www.w3.org/2018/credentials#",
+    "credentialSchema": {
+     "@context": {
+      "@protected": true,
+      "@version": 1.1,
+      "JsonSchemaValidator2018": "cred:JsonSchemaValidator2018",
+      "cred": "https://www.w3.org/2018/credentials#",
+      "id": "@id",
+      "type": "@type"
+     },
+     "@id": "cred:credentialSchema",
+     "@type": "@id"
+    },
+    "credentialStatus": {
+     "@id": "cred:credentialStatus",
+     "@type": "@id"
+    },
+    "credentialSubject": {
+     "@id": "cred:credentialSubject",
+     "@type": "@id"
+    },
+    "evidence": {
+     "@id": "cred:evidence",
+     "@type": "@id"
+    },
+    "expirationDate": {
+     "@id": "cred:expirationDate",
+     "@type": "xsd:dateTime"
+    },
+    "holder": {
+     "@id": "cred:holder",
+     "@type": "@id"
+    },
+    "id": "@id",
+    "issuanceDate": {
+     "@id": "cred:issuanceDate",
+     "@type": "xsd:dateTime"
+    },
+    "issued": {
+     "@id": "cred:issued",
+     "@type": "xsd:dateTime"
+    },
+    "issuer": {
+     "@id": "cred:issuer",
+     "@type": "@id"
+    },
+    "proof": {
+     "@container": "@graph",
+     "@id": "sec:proof",
+     "@type": "@id"
+    },
+    "refreshService": {
+     "@context": {
+      "@protected": true,
+      "@version": 1.1,
+      "ManualRefreshService2018": "cred:ManualRefreshService2018",
+      "cred": "https://www.w3.org/2018/credentials#",
+      "id": "@id",
+      "type": "@type"
+     },
+     "@id": "cred:refreshService",
+     "@type": "@id"
+    },
+    "sec": "https://w3id.org/security#",
+    "termsOfUse": {
+     "@id": "cred:termsOfUse",
+     "@type": "@id"
+    },
+    "type": "@type",
+    "validFrom": {
+     "@id": "cred:validFrom",
+     "@type": "xsd:dateTime"
+    },
+    "validUntil": {
+     "@id": "cred:validUntil",
+     "@type": "xsd:dateTime"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+   },
+   "@id": "https://www.w3.org/2018/credentials#VerifiableCredential"
+  },
+  "VerifiablePresentation": {
+   "@context": {
+    "@protected": true,
+    "@version": 1.1,
+    "cred": "https://www.w3.org/2018/credentials#",
+    "holder": {
+     "@id": "cred:holder",
+     "@type": "@id"
+    },
+    "id": "@id",
+    "proof": {
+     "@container": "@graph",
+     "@id": "sec:proof",
+     "@type": "@id"
+    },
+    "sec": "https://w3id.org/security#",
+    "type": "@type",
+    "verifiableCredential": {
+     "@container": "@graph",
+     "@id": "cred:verifiableCredential",
+     "@type": "@id"
+    }
+   },
+   "@id": "https://www.w3.org/2018/credentials#VerifiablePresentation"
+  },
+  "id": "@id",
+  "proof": {
+   "@container": "@graph",
+   "@id": "https://w3id.org/security#proof",
+   "@type": "@id"
+  },
+  "type": "@type"
+ }
+}

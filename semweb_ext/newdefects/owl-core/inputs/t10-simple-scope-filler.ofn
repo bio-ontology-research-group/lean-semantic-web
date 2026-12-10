@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t10-simple-scope-filler>
+Declaration(ObjectProperty(ex:r)) Declaration(ObjectProperty(ex:t)) Declaration(Class(ex:C)) Declaration(NamedIndividual(ex:a))
+TransitiveObjectProperty(ex:t)
+ClassAssertion(ObjectMaxCardinality(1 ex:r ObjectSomeValuesFrom(ex:t ex:C)) ex:a)
+)

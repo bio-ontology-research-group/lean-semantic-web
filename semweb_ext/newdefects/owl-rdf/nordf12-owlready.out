@@ -1,0 +1,6 @@
+$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/rdflib/plugins/serializers/nt.py:39: UserWarning: NTSerializer always uses UTF-8 encoding. Given encoding was: None
+  warnings.warn(
+owlready2 0.51 file nordf5-ontology-annotation.ttl
+  ontology metadata comment: ['c']
+  individuals: []
+  search ex:o: [example.org.o]

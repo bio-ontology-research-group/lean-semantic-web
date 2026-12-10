@@ -1,0 +1,8 @@
+╭────────┬───────┬────────┬────────────────────────────────────────────────────╮
+│ Node   │ Shape │ Status │ Summary                                            │
+├────────┼───────┼────────┼────────────────────────────────────────────────────┤
+│ ex:big │ ex:TD │ FAIL   │ property ex:p value "12345"^^xsd:integer: TotalDi… │
+╰────────┴───────┴────────┴────────────────────────────────────────────────────╯
+
+ex:big@ex:TD FAIL
+  ex:big does not conform to ex:TD: property ex:p value "12345"^^xsd:integer: TotalDigits error: TotalDigits of "12345"^^xsd:integer = 12345 doesn't match 3 (at @ex:TD~ex:p)

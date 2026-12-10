@@ -1,0 +1,7 @@
+Errors:
+  Focus: http://ex.example/#n
+  Start: http://ex.example/#S
+  Reason:   Testing ex:n against shape http://ex.example/#S
+    Triples:
+      ex:n ex:p "1"^^xsd:integer .
+   1 triples less than {2,2}

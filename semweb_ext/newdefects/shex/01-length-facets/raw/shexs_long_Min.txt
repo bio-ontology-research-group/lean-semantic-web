@@ -1,0 +1,2 @@
+ex:long@ex:Min
+   # ex:long passed  minlength 10{1,1} for path ex:p

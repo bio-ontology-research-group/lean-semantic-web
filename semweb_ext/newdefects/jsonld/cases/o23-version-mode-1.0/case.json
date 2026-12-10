@@ -1,0 +1,1 @@
+{"op": "expand", "input": "in.jsonld", "base": "http://example.org/doc", "options": {"processingMode": "json-ld-1.0"}}

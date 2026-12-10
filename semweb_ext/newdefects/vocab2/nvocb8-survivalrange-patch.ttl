@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix oldssn: <http://purl.oclc.org/NET/ssnx/ssn#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+# Section 6.2.3 of the Recommendation prints this row; the served ssn-ssnx file does not contain it.
+oldssn:hasSurvivalRange rdfs:subPropertyOf sosa:hasResult .

@@ -1,0 +1,1 @@
+[{"@type":["http://ex/T"],"http://ex/m":[{"@id":"http://ex/a","@type":["http://ex/U"],"http://ex/p":[{"@value":"v"}]}]}]

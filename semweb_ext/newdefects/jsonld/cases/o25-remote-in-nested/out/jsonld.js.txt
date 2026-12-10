@@ -1,0 +1,10 @@
+[
+ {
+  "@id": "http://example.com/people/alice",
+  "http://schema.org/name": [
+   {
+    "@value": "Alice"
+   }
+  ]
+ }
+]

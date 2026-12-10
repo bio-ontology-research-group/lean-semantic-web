@@ -1,0 +1,66 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#Alice",
+  "shape": "http://ex.example/#UserShape",
+  "errors": [
+    {
+      "type": "FeasibilityViolation",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#Alice",
+        "predicate": "http://xmlns.com/foaf/0.1/familyName",
+        "object": {
+          "value": "Walker"
+        }
+      },
+      "constraints": [
+        {
+          "type": "TripleConstraint",
+          "predicate": "http://xmlns.com/foaf/0.1/familyName",
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "nodeKind": "literal"
+          }
+        }
+      ],
+      "repairs": [
+        {
+          "type": "AddArcs",
+          "arcs": [
+            {
+              "property": "http://xmlns.com/foaf/0.1/givenName",
+              "valueExpr": {
+                "type": "NodeConstraint",
+                "nodeKind": "literal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 2,
+      "arcs": [
+        {
+          "property": "http://xmlns.com/foaf/0.1/name",
+          "delta": -1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "nodeKind": "literal"
+          }
+        },
+        {
+          "property": "http://xmlns.com/foaf/0.1/givenName",
+          "delta": 1,
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "nodeKind": "literal"
+          }
+        }
+      ]
+    }
+  ]
+}

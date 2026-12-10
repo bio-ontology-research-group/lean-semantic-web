@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t1d-topinv-disjoint>
+Declaration(NamedIndividual(ex:a)) Declaration(NamedIndividual(ex:b)) Declaration(ObjectProperty(ex:r))
+DisjointObjectProperties(ObjectInverseOf(owl:topObjectProperty) ex:r)
+ObjectPropertyAssertion(ex:r ex:a ex:b)
+)

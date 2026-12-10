@@ -1,0 +1,5 @@
+ex:short@!ex:Min
+   # ex:short@ex:Min: # of values for ex:p failed}
+   #  #values that failed: "Bob": "Bob" failed to pass facets minlength(10)
+   # Failed facets: Bob does not satisfy minLengh 10
+   # Passed facets: 

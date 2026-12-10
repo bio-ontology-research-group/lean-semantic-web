@@ -1,0 +1,8 @@
+Exception in thread "main" java.lang.IllegalStateException
+	at com.apicatalog.jsonld.flattening.NodeMapBuilder.build(NodeMapBuilder.java:114)
+	at com.apicatalog.jsonld.flattening.NodeMapBuilder.build(NodeMapBuilder.java:371)
+	at com.apicatalog.jsonld.flattening.NodeMapBuilder.build(NodeMapBuilder.java:124)
+	at com.apicatalog.jsonld.flattening.Flattening.flatten(Flattening.java:62)
+	at com.apicatalog.jsonld.processor.FlatteningProcessor.flatten(FlatteningProcessor.java:102)
+	at com.apicatalog.jsonld.api.FlatteningApi.get(FlatteningApi.java:154)
+	at RunTitanium.main(RunTitanium.java:64)

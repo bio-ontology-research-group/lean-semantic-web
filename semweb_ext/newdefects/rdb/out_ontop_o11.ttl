@@ -1,0 +1,2 @@
+<http://example.com/emp/1> a <http://example.com/ns#Employee>;
+<http://example.com/ns#name> "Smith" .

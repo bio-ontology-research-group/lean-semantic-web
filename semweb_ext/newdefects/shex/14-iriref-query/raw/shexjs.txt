@@ -1,0 +1,20 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/n",
+  "shape": "http://ex.example/S",
+  "solution": {
+    "type": "TripleConstraintSolutions",
+    "predicate": "http://a.example/p?x=1",
+    "solutions": [
+      {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/n",
+        "predicate": "http://a.example/p?x=1",
+        "object": {
+          "value": "1",
+          "type": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+== OWL API 5.1.9
+9.2.8  InverseFunctionalObjectProperty(ObjectInverseOf(<http://example.org/nd#p>))  asOWLSubClassOfAxiom -> SubClassOf(owl:Thing ObjectMaxCardinality(1 <http://example.org/nd#p> owl:Thing))
+9.2.4  InverseObjectProperties(<http://example.org/nd#q> ObjectInverseOf(<http://example.org/nd#p>))  asSubObjectPropertyOfAxioms -> [SubObjectPropertyOf(<http://example.org/nd#q> <http://example.org/nd#p>), SubObjectPropertyOf(ObjectInverseOf(<http://example.org/nd#p>) ObjectInverseOf(<http://example.org/nd#q>))]
+9.2.11 SymmetricObjectProperty(ObjectInverseOf(<http://example.org/nd#p>))  asSubPropertyAxioms -> [SubObjectPropertyOf(ObjectInverseOf(<http://example.org/nd#p>) <http://example.org/nd#p>), SubObjectPropertyOf(<http://example.org/nd#p> ObjectInverseOf(<http://example.org/nd#p>))]
+getInverseProperty(ObjectInverseOf(p)) -> <http://example.org/nd#p>
+factory signature: public org.semanticweb.owlapi.model.OWLObjectInverseOf uk.ac.manchester.cs.owl.owlapi.OWLDataFactoryImpl.getOWLObjectInverseOf(org.semanticweb.owlapi.model.OWLObjectProperty)
+double inverse rejected: IllegalArgumentException: argument type mismatch
+== OWL API 4.5.29 (ROBOT 1.9.11)
+9.2.8  InverseFunctionalObjectProperty(ObjectInverseOf(<http://example.org/nd#p>))  asOWLSubClassOfAxiom -> SubClassOf(owl:Thing ObjectMaxCardinality(1 <http://example.org/nd#p> owl:Thing))
+9.2.4  InverseObjectProperties(<http://example.org/nd#q> ObjectInverseOf(<http://example.org/nd#p>))  asSubObjectPropertyOfAxioms -> [SubObjectPropertyOf(<http://example.org/nd#q> <http://example.org/nd#p>), SubObjectPropertyOf(ObjectInverseOf(<http://example.org/nd#p>) ObjectInverseOf(<http://example.org/nd#q>))]
+9.2.11 SymmetricObjectProperty(ObjectInverseOf(<http://example.org/nd#p>))  asSubPropertyAxioms -> [SubObjectPropertyOf(ObjectInverseOf(<http://example.org/nd#p>) <http://example.org/nd#p>), SubObjectPropertyOf(<http://example.org/nd#p> ObjectInverseOf(<http://example.org/nd#p>))]
+getInverseProperty(ObjectInverseOf(p)) -> <http://example.org/nd#p>
+factory signature: public org.semanticweb.owlapi.model.OWLObjectInverseOf uk.ac.manchester.cs.owl.owlapi.OWLDataFactoryImpl.getOWLObjectInverseOf(org.semanticweb.owlapi.model.OWLObjectPropertyExpression)
+double inverse rejected: IllegalArgumentException: ObjectInverseOf can only be applied to Object Properties

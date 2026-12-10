@@ -1,0 +1,112 @@
+##### pySHACL
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'x'
+ConstraintLoadError: MaxCountConstraintComponent sh:maxCount must be a literal with datatype xsd:integer.
+For reference, see https://www.w3.org/TR/shacl/#MaxCountConstraintComponent
+Validator encountered a Constraint Load Error:
+MaxCountConstraintComponent sh:maxCount must be a literal with datatype xsd:integer.
+For reference, see https://www.w3.org/TR/shacl/#MaxCountConstraintComponent
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+12:02:21 WARN  riot            :: [line: 6, col: 86] Lexical form 'abc' not valid for datatype XSD integer
+12:02:21 WARN  riot            :: [line: 8, col: 87] Lexical form 'x' not valid for datatype XSD integer
+org.apache.jena.datatypes.DatatypeFormatException: Lexical form 'x' is not a legal instance of Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger].
+	at org.apache.jena.graph.impl.LiteralLabel.getValue(LiteralLabel.java:244)
+	at org.apache.jena.graph.Node_Literal.getLiteralValue(Node_Literal.java:75)
+	at org.apache.jena.shacl.parser.Constraints.intValue(Constraints.java:288)
+	at org.apache.jena.shacl.parser.Constraints.lambda$static$10(Constraints.java:96)
+	at org.apache.jena.shacl.parser.Constraints.parseConstraint(Constraints.java:181)
+	at org.apache.jena.shacl.parser.Constraints.lambda$parseConstraints$25(Constraints.java:166)
+	at org.apache.jena.mem.store.fast.FastArrayBunch$1.forEachRemaining(FastArrayBunch.java:194)
+	at org.apache.jena.shacl.parser.Constraints.parseConstraints(Constraints.java:157)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShape$(ShapesParser.java:329)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShapeStep(ShapesParser.java:315)
+	at org.apache.jena.shacl.parser.ShapesParser.findPropertyShapes(ShapesParser.java:419)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShape$(ShapesParser.java:337)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShapeStep(ShapesParser.java:315)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShape(ShapesParser.java:246)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShapeAcc(ShapesParser.java:231)
+	at org.apache.jena.shacl.parser.ShapesParser.parseShapes(ShapesParser.java:167)
+	at org.apache.jena.shacl.parser.ShapesParser.parseProcess(ShapesParser.java:102)
+	at org.apache.jena.shacl.Shapes.parseProcess(Shapes.java:107)
+	at org.apache.jena.shacl.Shapes.parseAll(Shapes.java:102)
+	at org.apache.jena.shacl.Shapes.parse(Shapes.java:90)
+	at org.apache.jena.shacl.validation.ShaclPlainValidator.parse(ShaclPlainValidator.java:41)
+	at org.apache.jena.shacl.validation.ShaclPlainValidator.validate(ShaclPlainValidator.java:93)
+	at shacl.shacl_validate.exec(shacl_validate.java:136)
+	at org.apache.jena.cmd.CmdMain.mainMethod(CmdMain.java:110)
+	at org.apache.jena.cmd.CmdMain.mainRun(CmdMain.java:73)
+	at org.apache.jena.cmd.CmdMain.mainRun(CmdMain.java:61)
+	at shacl.shacl_validate.main(shacl_validate.java:71)
+	at shacl.shacl.main(shacl.java:78)
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      dash:FailureResult;
+                 sh:focusNode                  _:b0;
+                 sh:resultMessage              "Failed to create validator: Lexical form 'abc' is not a legal instance of Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger].";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                _:b0
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "Property needs to have at least 2 values, but found 1";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      dash:FailureResult;
+                 sh:focusNode                  _:b1;
+                 sh:resultMessage              "Failed to create validator: Lexical form 'x' is not a legal instance of Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger].";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MaxLengthConstraintComponent;
+                 sh:sourceShape                _:b1
+               ]
+] .
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:66a1f176-52cc-4ce0-8790-dacf1d41a994> a sh:ValidationResult ;
+  sh:focusNode ns1:a ;
+  sh:resultMessage "Fail at: [sh:maxLength \"x\"^^xsd:integer ;\n  sh:path <http://example.org/p>]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MaxLengthConstraintComponent ;
+  sh:sourceShape _:b3 ;
+  sh:value "hello" .
+<urn:uuid:f975f8ab-27d3-4466-ad1a-8930c55b2488> a sh:ValidationResult ;
+  sh:focusNode ns1:a ;
+  sh:resultMessage "Fail at: [sh:minCount 2 ;\n  sh:path <http://example.org/p>]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+  sh:sourceShape _:b4 ;
+  sh:value 1 .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:66a1f176-52cc-4ce0-8790-dacf1d41a994> ;
+  sh:result <urn:uuid:f975f8ab-27d3-4466-ad1a-8930c55b2488> .

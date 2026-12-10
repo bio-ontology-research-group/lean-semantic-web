@@ -1,0 +1,13 @@
+## ql-irreflexive
+OWL 2 QL Profile Report: [Ontology and imports closure in profile]
+
+## ql-reflexive
+OWL 2 QL Profile Report: [Ontology and imports closure in profile]
+
+## ql-functional-control
+OWL 2 QL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+Axiom type not allowed in profile [FunctionalObjectProperty(<http://example.org/n#p>) in OntologyID(OntologyIRI(<http://example.org/n/ql-functional-control>) VersionIRI(<null>))]
+
+PROFILE VIOLATION ERROR http://example.org/n/ql-functional-control violates profile QL
+For details see: http://robot.obolibrary.org/validate-profile#profile-violation-error
+Use the -vvv option to show the stack trace.

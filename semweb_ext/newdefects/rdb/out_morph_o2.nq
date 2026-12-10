@@ -1,0 +1,4 @@
+<http://example.com/emp/2> <http://example.com/ns#desc> <http://example.com/empdesc/2>  .
+<http://example.com/emp/1> <http://example.com/ns#desc> <http://example.com/empdesc/1>  .
+<http://example.com/emp/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Employee>  .
+<http://example.com/emp/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Employee>  .

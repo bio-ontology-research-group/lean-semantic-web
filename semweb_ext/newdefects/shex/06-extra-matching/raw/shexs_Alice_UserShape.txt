@@ -1,0 +1,11 @@
+ex:Alice@!ex:UserShape
+   # None of the candidates matched.
+   #  Attempt: Attempt: [<http://ex.example/#Alice>,<http://ex.example/#UserShape>]
+   # path: 
+   #  Candidate lines:
+   # Candidate line:
+   # <http://xmlns.com/foaf/0.1/name> "Alice Malsenior Walker" as foaf:name/literal
+   # <http://xmlns.com/foaf/0.1/familyName> "Walker" as foaf:familyName/literal
+   # Candidate line:
+   # <http://xmlns.com/foaf/0.1/name> "Alice Malsenior Walker" as foaf:name/literal
+   # <http://xmlns.com/foaf/0.1/familyName> "Walker" as foaf:familyName/( NOT ( literal))

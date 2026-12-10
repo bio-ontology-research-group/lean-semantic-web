@@ -1,0 +1,6 @@
+merged axioms=3105 logical=974
+OWL 2 DL: inProfile=false violations=2
+   - UseOfPropertyInChainCausesCycle: Use of property in chain causes cycle: <http://purl.oclc.org/NET/ssnx/ssn#forProperty> [SubObjectPropertyOf(ObjectPropertyChain(<http://purl.oclc.org/NET/ssnx/ssn#hasMeasurementCapability> <http://purl.oclc.org/NET/ssnx/ssn#forProperty>) <http://purl.oclc.org/NET/ssnx/ssn#observes>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+   - UseOfUndeclaredClass: Use of undeclared class: <http://www.w3.org/2004/02/skos/core#Concept> [SubClassOf(<http://www.w3.org/ns/sosa/sampling/RelationshipNature> <http://www.w3.org/2004/02/skos/core#Concept>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=302
+OWL 2 RL: inProfile=false violations=104

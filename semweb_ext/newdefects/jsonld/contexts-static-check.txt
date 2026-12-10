@@ -1,0 +1,82 @@
+# Static check of published contexts (fetched 10 Dec 2026) for terms first created as dependencies
+# URLs: see contexts-urls.txt
+## JSON text order
+activitystreams.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+age.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+bls2020.jsonld: 6 "@protected": true; unprotected dependency terms: 0
+citizen2.jsonld: 13 "@protected": true; unprotected dependency terms: 0
+citizen.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+clr2.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+cred-v1.jsonld: 13 "@protected": true; unprotected dependency terms: 0
+cred-v2.jsonld: 10 "@protected": true; unprotected dependency terms: 0
+did-v1.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+di-v1.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+di-v2.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+ed2018.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+ed2020.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+examples-v1.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+examples-v2.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+jwk.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+jws2020.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+multikey.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+obv3.jsonld: 16 "@protected": true; unprotected dependency terms: 0
+odrl.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+revlist2020.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+schemaorg.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+secp2019.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+sec-v1.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+sec-v2.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+statuslist2021.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+trace.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+undefined-terms.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+vdl.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+
+## keys in code-point order (same JSON objects, members reordered)
+activitystreams.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+age.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+bls2020.jsonld: 6 "@protected": true; unprotected dependency terms: 0
+citizen2.jsonld: 13 "@protected": true; unprotected dependency terms: 0
+citizen.jsonld: 3 "@protected": true; unprotected dependency terms: 3
+   in PermanentResident/@context: term "ctzn" (first needed by "birthCountry")
+   in PermanentResident/@context: term "xsd" (first needed by "birthDate")
+   in PermanentResident/@context: term "schema" (first needed by "birthDate")
+clr2.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+cred-v1.jsonld: 13 "@protected": true; unprotected dependency terms: 15
+   in EcdsaSecp256k1Signature2019/@context/proofPurpose/@context: term "sec" (first needed by "assertionMethod")
+   in EcdsaSecp256k1Signature2019/@context: term "sec" (first needed by "challenge")
+   in EcdsaSecp256k1Signature2019/@context: term "xsd" (first needed by "created")
+   in EcdsaSecp256r1Signature2019/@context/proofPurpose/@context: term "sec" (first needed by "assertionMethod")
+   in EcdsaSecp256r1Signature2019/@context: term "sec" (first needed by "challenge")
+   in EcdsaSecp256r1Signature2019/@context: term "xsd" (first needed by "created")
+   in Ed25519Signature2018/@context/proofPurpose/@context: term "sec" (first needed by "assertionMethod")
+   in Ed25519Signature2018/@context: term "sec" (first needed by "challenge")
+   in Ed25519Signature2018/@context: term "xsd" (first needed by "created")
+   in RsaSignature2018/@context/proofPurpose/@context: term "sec" (first needed by "assertionMethod")
+   in VerifiableCredential/@context/credentialSchema/@context: term "cred" (first needed by "JsonSchemaValidator2018")
+   in VerifiableCredential/@context/refreshService/@context: term "cred" (first needed by "ManualRefreshService2018")
+   in VerifiableCredential/@context: term "xsd" (first needed by "expirationDate")
+   in VerifiableCredential/@context: term "sec" (first needed by "proof")
+   in VerifiablePresentation/@context: term "sec" (first needed by "proof")
+cred-v2.jsonld: 10 "@protected": true; unprotected dependency terms: 0
+did-v1.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+di-v1.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+di-v2.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+ed2018.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+ed2020.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+examples-v1.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+examples-v2.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+jwk.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+jws2020.jsonld: 3 "@protected": true; unprotected dependency terms: 0
+multikey.jsonld: 2 "@protected": true; unprotected dependency terms: 0
+obv3.jsonld: 16 "@protected": true; unprotected dependency terms: 1
+   in (top): term "OpenBadgeCredential" (first needed by "AchievementCredential")
+odrl.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+revlist2020.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+schemaorg.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+secp2019.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+sec-v1.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+sec-v2.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+statuslist2021.jsonld: 4 "@protected": true; unprotected dependency terms: 0
+trace.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+undefined-terms.jsonld: 0 "@protected": true; unprotected dependency terms: 0
+vdl.jsonld: 3 "@protected": true; unprotected dependency terms: 0

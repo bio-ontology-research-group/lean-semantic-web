@@ -1,0 +1,6 @@
+merged axioms=8 logical=3
+OWL 2 DL: inProfile=false violations=1
+   - UseOfNonSimplePropertyInCardinalityRestriction: Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/P> owl:Thing) [EquivalentClasses(<http://example.org/C> ObjectMaxCardinality(1 <http://example.org/P> owl:Thing)) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=2
+OWL 2 RL: inProfile=false violations=2
+jfact: EXCEPTION ReasonerInternalException: Non simple role used as simple: http://example.org/P

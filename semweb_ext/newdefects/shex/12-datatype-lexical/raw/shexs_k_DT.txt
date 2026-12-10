@@ -1,0 +1,3 @@
+ex:k@!ex:DT
+   # ex:k@ex:DT: # of values for ex:q failed}
+   #  #values that failed: "2016-07"^^<http://www.w3.org/2001/XMLSchema#dateTime>: Error trying to check if "2016-07"^^<http://www.w3.org/2001/XMLSchema#dateTime> has datatype <http://www.w3.org/2001/XMLSchema#dateTime>: Lexical form '2016-07' is not a legal instance of Datatype[http://www.w3.org/2001/XMLSchema#dateTime -> class org.apache.jena.datatypes.xsd.XSDDateTime].

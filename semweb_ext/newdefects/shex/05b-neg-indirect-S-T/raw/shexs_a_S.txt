@@ -1,0 +1,2 @@
+ex:a@ex:S
+   # ex:b satisfies not(@ex:T)

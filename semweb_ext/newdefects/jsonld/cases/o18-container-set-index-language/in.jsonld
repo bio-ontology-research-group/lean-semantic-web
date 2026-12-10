@@ -1,0 +1,15 @@
+{
+ "@context": {
+  "t": {
+   "@id": "http://x/t",
+   "@container": [
+    "@set",
+    "@index",
+    "@language"
+   ]
+  }
+ },
+ "t": {
+  "en": "v"
+ }
+}

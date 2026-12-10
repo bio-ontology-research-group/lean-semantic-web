@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t11-totaldigits>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a))
+DataPropertyRange(ex:p DatatypeRestriction(xsd:decimal xsd:totalDigits "2"^^xsd:positiveInteger))
+DataPropertyAssertion(ex:p ex:a "123"^^xsd:decimal)
+)

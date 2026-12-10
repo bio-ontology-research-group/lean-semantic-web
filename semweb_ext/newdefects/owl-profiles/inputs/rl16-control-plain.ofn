@@ -1,0 +1,7 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://example.org/n/rl16-control-plain>
+Declaration(ObjectProperty(:p))
+Declaration(ObjectProperty(:q))
+SubObjectPropertyOf(:p :q)
+)

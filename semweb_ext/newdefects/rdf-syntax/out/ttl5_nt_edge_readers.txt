@@ -1,0 +1,87 @@
+## rdflib 7.2.1 (format=nt)
+ttl5_uchar_above_10ffff.nt ERROR ValueError chr() arg not in range(0x110000)
+ttl5_uchar_gt_in_iri.nt ERROR ParserError Invalid line: b> <http://e/p> <http://e/o> .
+ttl5_uchar_space_in_iri.nt ERROR ParserError Invalid line: <http://e/a b> <http://e/p> <http://e/o> .
+ttl5_uchar_surrogate_iri.nt OK 1
+    ttl5_uchar_surrogate_iri.nt ERROR UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 11: surrogates not allowed
+ttl5_uchar_surrogate_literal.nt OK 1
+    ttl5_uchar_surrogate_literal.nt ERROR UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 28: surrogates not allowed
+nt_relative_iri.nt ERROR ParserError Invalid line: <s> <p> <o> .
+nt_bnode_colon.nt OK 1
+    _:b <http://e/p> <http://e/o>
+## pyoxigraph 0.5.14
+ttl5_uchar_above_10ffff.nt ERROR SyntaxError Parser error at line 1 between columns 29 and 39: The escape sequence '\U00110000' is encoding 110000 that is not a valid unicode character (line 1)
+ttl5_uchar_gt_in_iri.nt ERROR SyntaxError Parser error at line 1 column 13: The predicate of a triple must be an IRI (line 1)
+ttl5_uchar_space_in_iri.nt ERROR SyntaxError Parser error at line 1 between columns 1 and 15: Invalid IRI code point ' ' (line 1)
+ttl5_uchar_surrogate_iri.nt ERROR SyntaxError Parser error at line 1 between columns 12 and 18: The escape sequence '\uD800' is encoding D800 that is not a valid unicode character (line 1)
+ttl5_uchar_surrogate_literal.nt ERROR SyntaxError Parser error at line 1 between columns 29 and 35: The escape sequence '\uD800' is encoding D800 that is not a valid unicode character (line 1)
+nt_relative_iri.nt ERROR SyntaxError Parser error at line 1 between columns 1 and 4: No scheme found in an absolute IRI (line 1)
+nt_bnode_colon.nt ERROR SyntaxError Parser error at line 1 between columns 4 and 6: The predicate of a triple must be an IRI (line 1)
+## N3.js 2.13.12 (N-Triples)
+ttl5_uchar_above_10ffff.nt ERROR Unexpected ""a\U00110000b"" on line 1.
+ttl5_uchar_gt_in_iri.nt ERROR Unexpected "b>" on line 1.
+ttl5_uchar_space_in_iri.nt ERROR Unexpected "<http://e/a" on line 1.
+ttl5_uchar_surrogate_iri.nt ERROR Unexpected "<http://e/a\uD800b>" on line 1.
+ttl5_uchar_surrogate_literal.nt ERROR Unexpected ""a\uD800b"" on line 1.
+nt_relative_iri.nt ERROR Invalid IRI on line 1.
+nt_bnode_colon.nt ERROR Unexpected ":b" on line 1.
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+ttl5_uchar_above_10ffff.nt ERROR RDFParseException Illegal unicode escape sequence [line 1]
+ttl5_uchar_gt_in_iri.nt ERROR RDFParseException Expected '<', found: b [line 1, column 98]
+ttl5_uchar_space_in_iri.nt ERROR RDFParseException IRI included an unencoded space:   [line 1]
+ttl5_uchar_surrogate_iri.nt ERROR RDFParseException Unexpected character U+D800 at index 10: http://e/a?b [line 1]
+ttl5_uchar_surrogate_literal.nt OK 1
+    <http://e/s> <http://e/p> "a?b"^^<http://www.w3.org/2001/XMLSchema#string>
+nt_relative_iri.nt ERROR RDFParseException Not a valid (absolute) IRI: s [line 1]
+nt_bnode_colon.nt ERROR RDFParseException Expected '<', found: : [line 1, column 58]
+## Jena riot 6.3.0
+ttl5_uchar_above_10ffff.nt
+    12:04:15 ERROR riot            :: [line: 1, col: 39] Illegal code point from \U sequence value: 0x00110000
+ttl5_uchar_gt_in_iri.nt
+    12:04:16 ERROR riot            :: [line: 1, col: 13] Expected IRI: Got: [KEYWORD:b]
+ttl5_uchar_space_in_iri.nt
+    12:04:16 ERROR riot            :: [line: 1, col: 13] Bad character in IRI (space): <http://e/a[space]...>
+ttl5_uchar_surrogate_iri.nt
+    12:04:17 ERROR riot            :: [line: 1, col: 18] Surrogate codepoint from Unicode \u escape sequence: 0xD800
+ttl5_uchar_surrogate_literal.nt
+    12:04:18 ERROR riot            :: [line: 1, col: 35] Surrogate codepoint from Unicode \u escape sequence: 0xD800
+nt_relative_iri.nt
+    12:04:19 ERROR riot            :: [line: 1, col: 1 ] Relative IRI: s
+nt_bnode_colon.nt
+    12:04:20 ERROR riot            :: [line: 1, col: 4 ] Expected IRI: Got: [PREFIXED_NAME::b]
+## Jena riot 5.2.0
+ttl5_uchar_above_10ffff.nt
+    12:04:21 ERROR riot            :: [line: 1, col: 39] Illegal code point in \U sequence value: 0x00110000
+ttl5_uchar_gt_in_iri.nt
+    12:04:22 ERROR riot            :: [line: 1, col: 13] Expected IRI: Got: [KEYWORD:b]
+ttl5_uchar_space_in_iri.nt
+    12:04:23 ERROR riot            :: [line: 1, col: 13] Bad character in IRI (space): <http://e/a[space]...>
+ttl5_uchar_surrogate_iri.nt
+    12:04:24 WARN  riot            :: [line: 1, col: 18] Illegal character in IRI (Not a ucschar: 0xD800): <http://e/a[U+D800]...>
+    <http://e/a?b> <http://e/p> <http://e/o> .
+ttl5_uchar_surrogate_literal.nt
+    <http://e/s> <http://e/p> "a?b" .
+nt_relative_iri.nt
+    12:04:26 ERROR riot            :: [line: 1, col: 1 ] Relative IRI: s
+nt_bnode_colon.nt
+    12:04:27 ERROR riot            :: [line: 1, col: 4 ] Expected IRI: Got: [PREFIXED_NAME::b]
+## rapper 2.0.16 (ntriples)
+ttl5_uchar_above_10ffff.nt
+    rapper: Error - URI ttl5_uchar_above_10ffff.nt:1 column 38 - Illegal Unicode character with code point #x110000 (max #x10FFFF).
+    <http://e/s> <http://e/p> "ab" .
+ttl5_uchar_gt_in_iri.nt
+    rapper: Error - URI ttl5_uchar_gt_in_iri.nt:1 column 12 - Saw 'b', expected predict term <URIref>
+ttl5_uchar_space_in_iri.nt
+    rapper: Error - URI ttl5_uchar_space_in_iri.nt:1 column 12 - URI error - illegal character 32 (0x20) found.
+    rapper: Error - URI ttl5_uchar_space_in_iri.nt:1 column 12 - Saw 't', expected predict term <URIref>
+ttl5_uchar_surrogate_iri.nt
+    <http://e/a\uD800b> <http://e/p> <http://e/o> .
+ttl5_uchar_surrogate_literal.nt
+    <http://e/s> <http://e/p> "a\uD800b" .
+nt_relative_iri.nt
+    rapper: Error - URI nt_relative_iri.nt:1 column 3 - URI 's' is not absolute.
+    rapper: Error - URI nt_relative_iri.nt:1 column 7 - URI 'p' is not absolute.
+    rapper: Error - URI nt_relative_iri.nt:1 column 11 - URI 'o' is not absolute.
+nt_bnode_colon.nt
+    _:a:b <http://e/p> <http://e/o> .

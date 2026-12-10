@@ -1,0 +1,10 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+<http://example.org/nvocb-dcat12> a owl:Ontology .
+# Test class: a catalogue record that has no primary topic at all.
+# DCAT 3 6.5.5: "each catalog record can have at most one primary topic" (zero is allowed).
+ex:RecordWithoutTopic owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( dcat:CatalogRecord [ a owl:Class ; owl:complementOf [ a owl:Restriction ; owl:onProperty foaf:primaryTopic ; owl:someValuesFrom owl:Thing ] ] ) ] .
+# A record whose topic is not stated (open world): consistent under the document, entailed to have one under the file.
+ex:r1 a dcat:CatalogRecord .

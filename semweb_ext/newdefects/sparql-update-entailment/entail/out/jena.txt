@@ -1,0 +1,33 @@
+==== Jena reasoner RDFS-full, empty graph
+[O4 ?x a rdf:Property] rows=14
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#first
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#object
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#rest
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#subject
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+   x=http://www.w3.org/2000/01/rdf-schema#comment
+   x=http://www.w3.org/2000/01/rdf-schema#domain
+   x=http://www.w3.org/2000/01/rdf-schema#isDefinedBy
+   x=http://www.w3.org/2000/01/rdf-schema#label
+   x=http://www.w3.org/2000/01/rdf-schema#range
+   x=http://www.w3.org/2000/01/rdf-schema#seeAlso
+   x=http://www.w3.org/2000/01/rdf-schema#subClassOf
+   x=http://www.w3.org/2000/01/rdf-schema#subPropertyOf
+[O5 rdf:type rdf:type ?o (ask-like)] rows=2
+   o=http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
+   o=http://www.w3.org/2000/01/rdf-schema#Resource
+[O5 ?x rdfs:domain ?y] rows=9
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#first y=http://www.w3.org/1999/02/22-rdf-syntax-ns#List
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#object y=http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate y=http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#rest y=http://www.w3.org/1999/02/22-rdf-syntax-ns#List
+   x=http://www.w3.org/1999/02/22-rdf-syntax-ns#subject y=http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement
+   x=http://www.w3.org/2000/01/rdf-schema#domain y=http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
+   x=http://www.w3.org/2000/01/rdf-schema#range y=http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
+   x=http://www.w3.org/2000/01/rdf-schema#subClassOf y=http://www.w3.org/2000/01/rdf-schema#Class
+   x=http://www.w3.org/2000/01/rdf-schema#subPropertyOf y=http://www.w3.org/1999/02/22-rdf-syntax-ns#Property
+==== Jena reasoner RDFS-default, empty graph
+[O4 ?x a rdf:Property] rows=0
+[O5 rdf:type rdf:type ?o (ask-like)] rows=0
+[O5 ?x rdfs:domain ?y] rows=0

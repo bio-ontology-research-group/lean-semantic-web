@@ -1,0 +1,35 @@
+java.lang.RuntimeException: it.unibz.inf.ontop.exception.UnknownDatatypeException: Could infer the type INTEGER ARRAY for ARR1, but this type is not mapped to an RDF datatype and the option "ontop.inferDefaultDatatype" is disabled.
+Mapping assertion:
+id: mapping-732215705
+target atom: triple(s, p, o) with s/RDF(http://example.com/extra/{}(TmpToTEXT(ID)),IRI), p/<http://example.com/ns#arr>, o/RDF(TmpToTEXT(ARR),rdfs:Literal)
+source query: SELECT * FROM EXTRA
+	at it.unibz.inf.ontop.cli.OntopMaterialize.createMaterializer(OntopMaterialize.java:116)
+	at it.unibz.inf.ontop.cli.OntopMaterialize.run(OntopMaterialize.java:97)
+	at it.unibz.inf.ontop.cli.Ontop.main(Ontop.java:19)
+Caused by: it.unibz.inf.ontop.exception.UnknownDatatypeException: Could infer the type INTEGER ARRAY for ARR1, but this type is not mapped to an RDF datatype and the option "ontop.inferDefaultDatatype" is disabled.
+Mapping assertion:
+id: mapping-732215705
+target atom: triple(s, p, o) with s/RDF(http://example.com/extra/{}(TmpToTEXT(ID)),IRI), p/<http://example.com/ns#arr>, o/RDF(TmpToTEXT(ARR),rdfs:Literal)
+source query: SELECT * FROM EXTRA
+	at it.unibz.inf.ontop.spec.mapping.transformer.impl.MappingDatatypeFillerImpl.transform(MappingDatatypeFillerImpl.java:49)
+	at it.unibz.inf.ontop.spec.mapping.impl.SQLMappingExtractor.convertPPMapping(SQLMappingExtractor.java:168)
+	at it.unibz.inf.ontop.spec.mapping.impl.SQLMappingExtractor.extract(SQLMappingExtractor.java:108)
+	at it.unibz.inf.ontop.spec.impl.DefaultOBDASpecificationExtractor.extract(DefaultOBDASpecificationExtractor.java:51)
+	at it.unibz.inf.ontop.injection.impl.OntopMappingConfigurationImpl.loadSpecification(OntopMappingConfigurationImpl.java:130)
+	at it.unibz.inf.ontop.injection.impl.OntopMappingSQLConfigurationImpl.loadSpecification(OntopMappingSQLConfigurationImpl.java:93)
+	at it.unibz.inf.ontop.injection.impl.OntopMappingSQLAllConfigurationImpl.loadSpecification(OntopMappingSQLAllConfigurationImpl.java:55)
+	at it.unibz.inf.ontop.injection.impl.OntopSQLOWLAPIConfigurationImpl.loadOBDASpecification(OntopSQLOWLAPIConfigurationImpl.java:42)
+	at it.unibz.inf.ontop.injection.impl.OntopOBDAConfigurationImpl.loadSpecification(OntopOBDAConfigurationImpl.java:44)
+	at it.unibz.inf.ontop.materialization.impl.DefaultOntopRDFMaterializer.<init>(DefaultOntopRDFMaterializer.java:48)
+	at it.unibz.inf.ontop.rdf4j.materialization.impl.DefaultRDF4JMaterializer.<init>(DefaultRDF4JMaterializer.java:39)
+	at it.unibz.inf.ontop.rdf4j.materialization.RDF4JMaterializer.defaultMaterializer(RDF4JMaterializer.java:33)
+	at it.unibz.inf.ontop.cli.OntopMaterialize.createMaterializer(OntopMaterialize.java:110)
+	... 2 more
+Caused by: it.unibz.inf.ontop.exception.UnknownDatatypeException: Could infer the type INTEGER ARRAY for ARR1, but this type is not mapped to an RDF datatype and the option "ontop.inferDefaultDatatype" is disabled.
+	at it.unibz.inf.ontop.spec.mapping.transformer.impl.MappingDatatypeFillerImpl.extractObjectType(MappingDatatypeFillerImpl.java:154)
+	at it.unibz.inf.ontop.spec.mapping.transformer.impl.MappingDatatypeFillerImpl.fillMissingDatatype(MappingDatatypeFillerImpl.java:102)
+	at it.unibz.inf.ontop.spec.mapping.transformer.impl.MappingDatatypeFillerImpl.transformMappingAssertion(MappingDatatypeFillerImpl.java:79)
+	at it.unibz.inf.ontop.spec.mapping.transformer.impl.MappingDatatypeFillerImpl.transform(MappingDatatypeFillerImpl.java:46)
+	... 14 more
+Exception in thread "main" java.lang.AssertionError
+	at it.unibz.inf.ontop.cli.Ontop.main(Ontop.java:31)

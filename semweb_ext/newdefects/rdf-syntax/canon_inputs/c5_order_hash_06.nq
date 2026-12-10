@@ -1,0 +1,4 @@
+_:a <http://e/aa～> "1" .
+_:a <http://e/aa😀> "2" .
+_:b <http://e/qaa> "z" .
+_:b <http://e/raa> _:a .

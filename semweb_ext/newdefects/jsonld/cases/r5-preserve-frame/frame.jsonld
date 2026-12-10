@@ -1,0 +1,15 @@
+{
+ "@context": {
+  "@vocab": "http://ex/"
+ },
+ "@type": "T",
+ "name": {
+  "@default": "none"
+ },
+ "tags": {
+  "@default": [
+   "x",
+   "y"
+  ]
+ }
+}

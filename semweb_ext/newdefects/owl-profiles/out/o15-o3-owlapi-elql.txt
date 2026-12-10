@@ -1,0 +1,80 @@
+== OWL API 3.5.7
+elql-annot-anon-subject.ofn EL inProfile=true
+elql-annot-anon-value.ofn EL inProfile=true
+elql-annot-forbidden-datatype.ofn EL inProfile=true
+elql-classassert-anon.ofn EL inProfile=false
+    Use of anonymous individual: _:genid3 [ClassAssertion(<http://example.org/n#C> _:genid3) in OntologyID(OntologyIRI(<http://example.org/n/elql-classassert-anon>))]
+elql-dataassert-forbidden-datatype.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 4.0.2
+elql-annot-anon-subject.ofn EL inProfile=true
+elql-annot-anon-value.ofn EL inProfile=true
+elql-annot-forbidden-datatype.ofn EL inProfile=true
+elql-classassert-anon.ofn EL inProfile=false
+    Use of anonymous individual: _:x [ClassAssertion(<http://example.org/n#C> _:x) in OntologyID(OntologyIRI(<http://example.org/n/elql-classassert-anon>) VersionIRI(<nul
+elql-dataassert-forbidden-datatype.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 4.5.29
+elql-annot-anon-subject.ofn EL inProfile=true
+elql-annot-anon-value.ofn EL inProfile=true
+elql-annot-forbidden-datatype.ofn EL inProfile=true
+elql-classassert-anon.ofn EL inProfile=false
+    Use of anonymous individual: _:genid2147483650 [ClassAssertion(<http://example.org/n#C> _:genid2147483650) in OntologyID(OntologyIRI(<http://example.org/n/elql-classa
+elql-dataassert-forbidden-datatype.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 5.1.20
+elql-annot-anon-subject.ofn EL inProfile=true
+elql-annot-anon-value.ofn EL inProfile=true
+elql-annot-forbidden-datatype.ofn EL inProfile=true
+elql-classassert-anon.ofn EL inProfile=false
+    Use of anonymous individual: _:genid2147483650 [ClassAssertion(<http://example.org/n#C> _:genid2147483650) in OntologyID(OntologyIRI(<http://example.org/n/elql-classa
+elql-dataassert-forbidden-datatype.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 5.5.1
+elql-annot-anon-subject.ofn EL inProfile=true
+elql-annot-anon-value.ofn EL inProfile=true
+elql-annot-forbidden-datatype.ofn EL inProfile=true
+elql-classassert-anon.ofn EL inProfile=false
+    Use of anonymous individual: _:genid2147483650 [ClassAssertion(<http://example.org/n#C> _:genid2147483650) in OntologyID(OntologyIRI(<http://example.org/n/elql-classa
+elql-dataassert-forbidden-datatype.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 3.5.7
+elql-annot-anon-subject.ofn QL inProfile=true
+elql-annot-anon-value.ofn QL inProfile=true
+elql-annot-forbidden-datatype.ofn QL inProfile=true
+elql-classassert-anon.ofn QL inProfile=false
+    Use of anonymous individual: _:genid3 [ClassAssertion(<http://example.org/n#C> _:genid3) in OntologyID(OntologyIRI(<http://example.org/n/elql-classassert-anon>))]
+elql-dataassert-forbidden-datatype.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 4.0.2
+elql-annot-anon-subject.ofn QL inProfile=true
+elql-annot-anon-value.ofn QL inProfile=true
+elql-annot-forbidden-datatype.ofn QL inProfile=true
+elql-classassert-anon.ofn QL inProfile=false
+    Use of anonymous individual: _:x [ClassAssertion(<http://example.org/n#C> _:x) in OntologyID(OntologyIRI(<http://example.org/n/elql-classassert-anon>) VersionIRI(<nul
+elql-dataassert-forbidden-datatype.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 4.5.29
+elql-annot-anon-subject.ofn QL inProfile=true
+elql-annot-anon-value.ofn QL inProfile=true
+elql-annot-forbidden-datatype.ofn QL inProfile=true
+elql-classassert-anon.ofn QL inProfile=false
+    Use of anonymous individual: _:genid2147483650 [ClassAssertion(<http://example.org/n#C> _:genid2147483650) in OntologyID(OntologyIRI(<http://example.org/n/elql-classa
+elql-dataassert-forbidden-datatype.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 5.1.20
+elql-annot-anon-subject.ofn QL inProfile=true
+elql-annot-anon-value.ofn QL inProfile=true
+elql-annot-forbidden-datatype.ofn QL inProfile=true
+elql-classassert-anon.ofn QL inProfile=false
+    Use of anonymous individual: _:genid2147483650 [ClassAssertion(<http://example.org/n#C> _:genid2147483650) in OntologyID(OntologyIRI(<http://example.org/n/elql-classa
+elql-dataassert-forbidden-datatype.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 
+== OWL API 5.5.1
+elql-annot-anon-subject.ofn QL inProfile=true
+elql-annot-anon-value.ofn QL inProfile=true
+elql-annot-forbidden-datatype.ofn QL inProfile=true
+elql-classassert-anon.ofn QL inProfile=false
+    Use of anonymous individual: _:genid2147483650 [ClassAssertion(<http://example.org/n#C> _:genid2147483650) in OntologyID(OntologyIRI(<http://example.org/n/elql-classa
+elql-dataassert-forbidden-datatype.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#double [DataPropertyAssertion(<http://example.org/n#d> <http://example.org/n#a> "1.5"^^xsd:double) 

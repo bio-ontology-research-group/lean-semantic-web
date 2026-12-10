@@ -1,0 +1,1 @@
+ERROR: RuntimeError Expected hash or array to create_node_map, got nil

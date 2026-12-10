@@ -1,0 +1,3 @@
+ex:n@!ex:D
+   # ex:n@ex:D: # of values for ex:p failed}
+   #  #values that failed: "2016-07"^^<http://www.w3.org/2001/XMLSchema#date>: Error trying to check if "2016-07"^^<http://www.w3.org/2001/XMLSchema#date> has datatype <http://www.w3.org/2001/XMLSchema#date>: Lexical form '2016-07' is not a legal instance of Datatype[http://www.w3.org/2001/XMLSchema#date].

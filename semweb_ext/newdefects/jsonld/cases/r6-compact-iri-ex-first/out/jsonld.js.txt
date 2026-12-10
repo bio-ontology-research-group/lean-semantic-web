@@ -1,0 +1,13 @@
+{
+ "@context": {
+  "ex:p": {
+   "@id": "http://ex/vocab#p"
+  },
+  "ex": "http://ex/vocab#",
+  "e": "http://ex/vocab#"
+ },
+ "@id": "e:p",
+ "http://ex/other": {
+  "@id": "e:p"
+ }
+}

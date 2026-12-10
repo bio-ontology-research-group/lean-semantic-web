@@ -1,0 +1,24 @@
+funowl 0.2.3
+funowl parsed: Declaration(v=ObjectProperty(v='ex:p'), annotations=[])
+funowl parsed: Declaration(v=ObjectProperty(v='ex:q'), annotations=[])
+funowl parsed: SubObjectPropertyOf(subObjectPropertyExpression=SubObjectPropertyExpression(v=ObjectPropertyExpression(v=ObjectInverseOf(v=ObjectProperty(v='ex:p')))), superObjectPropertyExpression=ObjectPropertyExpression(v=ObjectProperty(v='ex:q')), annotations=[])
+funowl re-serialised:
+Prefix( owl: = <http://www.w3.org/2002/07/owl#> )
+Prefix( rdf: = <http://www.w3.org/1999/02/22-rdf-syntax-ns#> )
+Prefix( rdfs: = <http://www.w3.org/2000/01/rdf-schema#> )
+Prefix( xsd: = <http://www.w3.org/2001/XMLSchema#> )
+Prefix( xml: = <http://www.w3.org/XML/1998/namespace> )
+Prefix( ex: = <http://example.org/nd#> )
+
+Ontology( <http://example.org/nd/t2b>
+    Declaration( ObjectProperty( ex:p ) )
+    Declaration( ObjectProperty( ex:q ) )
+    SubObjectPropertyOf(     ObjectInverseOf( <ex:p> ) ex:q )
+)
+funowl to RDF:
+<http://example.org/nd#p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://example.org/nd#q> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://example.org/nd/t2b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+_:N13df95d8a2404c15a498939b99e3d870 <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://example.org/nd#q> .
+_:N13df95d8a2404c15a498939b99e3d870 <http://www.w3.org/2002/07/owl#inverseOf> <http://example.org/nd#p> .
+

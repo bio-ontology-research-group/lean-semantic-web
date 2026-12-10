@@ -1,0 +1,8 @@
+# T( InverseObjectProperties( ObjectInverseOf( ex:p ) ex:q ) ) per Mapping Table 1:
+# both triples match Table 11 ("_:x owl:inverseOf *:y"), so OPE(_:b) is ObjectInverseOf(ex:p) or ObjectInverseOf(ex:q).
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+<http://example.org/o> a owl:Ontology .
+ex:p a owl:ObjectProperty . ex:q a owl:ObjectProperty .
+_:b owl:inverseOf ex:p .
+_:b owl:inverseOf ex:q .

@@ -1,0 +1,23 @@
+== jena-map
+  http://e/g _:b1c71ead885ee7a75c13cccafb45e297e http://e/p "1"^^xsd:integer
+  http://e/g http://e/a http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g]
+== jena-txnmem
+  http://e/g _:beec317a4493f706670746ed20ead0d4e http://e/p "1"^^xsd:integer
+  http://e/g http://e/a http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g]
+== jena-tdb2
+  http://e/g _:b88b59dab27187fb1b8c7828f53e97674 http://e/p "1"^^xsd:integer
+  http://e/g http://e/a http://e/p "2"^^xsd:integer
+GRAPHS [http://e/g]
+== rdf4j
+  http://e/g _:genid-1bbbdf571fbf449683dfe5676f7497eb2-b http://e/p "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+  http://e/g http://e/a http://e/p "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS [http://e/g]
+== rdflib
+  <http://e/g> _:n0b0ec945645a4ea29d345ed3dfbde342b1 <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g>']
+== oxigraph
+  <http://e/g> <http://e/a> <http://e/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+  <http://e/g> _:d4c644b9c3b2d85976558362313cd141 <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+GRAPHS ['<http://e/g>']

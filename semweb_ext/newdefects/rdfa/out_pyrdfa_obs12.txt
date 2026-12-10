@@ -1,0 +1,15 @@
+== obs1_lists.html
+<http://example.org/base> <http://example.org/vocab#rel> _:N1a909cc8e7364f23b7132b79f1f716cb .
+_:N1a909cc8e7364f23b7132b79f1f716cb <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/a> .
+_:Nbc92bc3474544f25a27e0b2f69163feb <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:N1a909cc8e7364f23b7132b79f1f716cb <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:Nbc92bc3474544f25a27e0b2f69163feb <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "hello" .
+<http://example.org/base> <http://example.org/vocab#prop> _:Nbc92bc3474544f25a27e0b2f69163feb .
+== obs1_lists.xhtml
+_:Naf78194ae0164f7bb5a8c355a14eb031 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/base> <http://example.org/vocab#prop> _:Naf78194ae0164f7bb5a8c355a14eb031 .
+_:Naf78194ae0164f7bb5a8c355a14eb031 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "hello" .
+== obs2_vocab.html
+_:Nf08519e446c14853978fc1e45dbcc277 <http://schema.org/name> "Bob" .
+_:Nf08519e446c14853978fc1e45dbcc277 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .

@@ -1,0 +1,12 @@
+# NRDF-2 input: the premise graph of RDF 1.1 Semantics Appendix D.1 (verbatim, ex: prefix added).
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <http://example.org/> .
+_:xxx rdf:type rdf:Statement .
+_:xxx rdf:subject ex:subject .
+_:xxx rdf:predicate ex:predicate .
+_:xxx rdf:object ex:object .
+_:yyy rdf:type rdf:Statement .
+_:yyy rdf:subject ex:subject .
+_:yyy rdf:predicate ex:predicate .
+_:yyy rdf:object ex:object .
+_:xxx ex:property ex:foo .

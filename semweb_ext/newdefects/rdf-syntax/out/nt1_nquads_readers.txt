@@ -1,0 +1,91 @@
+## rdflib 7.2.1 (format=nquads)
+nt1_example1.nt OK 3
+    <http://one.example/subject1> <http://one.example/predicate1> <http://one.example/object1>
+    _:b <http://an.example/predicate1> "object1"
+    _:b <http://an.example/predicate2> "object2"
+nt1_wsonly_line.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_two_on_one_line.nt ERROR ParserError Invalid line (Trailing garbage): '<http://e/s1> <http://e/p> <http://e/o1> . <http://e/s2> <http://e/p> <http://e/o2> .'
+nt1_crlf_comment.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_header_and_trailing_comment.nt OK 1
+    <http://e/s1> <http://e/p> <http://e/o1>
+## pyoxigraph 0.5.14
+nt1_example1.nt OK 3
+    <http://one.example/subject1> <http://one.example/predicate1> <http://one.example/object1>
+    _:subject1 <http://an.example/predicate1> "object1"
+    _:subject2 <http://an.example/predicate2> "object2"
+nt1_wsonly_line.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_two_on_one_line.nt ERROR SyntaxError Parser error at line 1 between columns 44 and 57: Only a single triple or quad can be written in a line, found IriRef("http://e/s2") (line 1)
+nt1_crlf_comment.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_header_and_trailing_comment.nt OK 1
+    <http://e/s1> <http://e/p> <http://e/o1>
+## N3.js 2.13.12 (N-Quads)
+nt1_example1.nt OK 3
+    <http://one.example/subject1> <http://one.example/predicate1> <http://one.example/object1>
+    _:b <http://an.example/predicate1> "object1"^^<http://www.w3.org/2001/XMLSchema#string>
+    _:b <http://an.example/predicate2> "object2"^^<http://www.w3.org/2001/XMLSchema#string>
+nt1_wsonly_line.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_two_on_one_line.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_crlf_comment.nt OK 2
+    <http://e/s1> <http://e/p> <http://e/o1>
+    <http://e/s2> <http://e/p> <http://e/o2>
+nt1_header_and_trailing_comment.nt OK 1
+    <http://e/s1> <http://e/p> <http://e/o1>
+## Jena riot 6.3.0
+nt1_example1.nt
+    <http://one.example/subject1> <http://one.example/predicate1> <http://one.example/object1> .
+    _:Bda5e4a0d821ec071b54a2c27050d4aff <http://an.example/predicate1> "object1" .
+    _:Ba1df7aa282091c32158d209d3235be7d <http://an.example/predicate2> "object2" .
+nt1_wsonly_line.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_two_on_one_line.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_crlf_comment.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_header_and_trailing_comment.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+## Jena riot 5.2.0
+nt1_example1.nt
+    <http://one.example/subject1> <http://one.example/predicate1> <http://one.example/object1> .
+    _:Bc6c13f939f29b7568e9857ae8abc50e9 <http://an.example/predicate1> "object1" .
+    _:Baf39a3bbbef450b9e2a03f3acfdc45f8 <http://an.example/predicate2> "object2" .
+nt1_wsonly_line.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_two_on_one_line.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_crlf_comment.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_header_and_trailing_comment.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+## rapper 2.0.16 (nquads)
+nt1_example1.nt
+    <http://one.example/subject1> <http://one.example/predicate1> <http://one.example/object1> .
+    _:subject1 <http://an.example/predicate1> "object1" .
+    _:subject2 <http://an.example/predicate2> "object2" .
+nt1_wsonly_line.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_two_on_one_line.nt
+    rapper: Error - URI nt1_two_on_one_line.nt:1 column 43 - Junk after terminating "."
+nt1_crlf_comment.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .
+    <http://e/s2> <http://e/p> <http://e/o2> .
+nt1_header_and_trailing_comment.nt
+    <http://e/s1> <http://e/p> <http://e/o1> .

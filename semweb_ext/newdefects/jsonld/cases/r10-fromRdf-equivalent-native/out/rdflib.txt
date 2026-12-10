@@ -1,0 +1,11 @@
+[
+  {
+    "@id": "http://ex/s",
+    "http://ex/p": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ]
+  }
+]

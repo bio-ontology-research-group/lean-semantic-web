@@ -1,0 +1,4 @@
+Errors:
+  Focus: http://ex.example/#absent
+  Start: http://ex.example/#Empty
+  Reason: Focus: http://ex.example/#absent not in graph

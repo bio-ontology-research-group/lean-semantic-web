@@ -1,0 +1,9 @@
+{
+ "@context": {
+  "t": {
+   "@id": "http://x/t",
+   "@propagate": true
+  }
+ },
+ "t": "v"
+}

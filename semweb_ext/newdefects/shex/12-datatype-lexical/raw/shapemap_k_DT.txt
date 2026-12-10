@@ -1,0 +1,1 @@
+<http://ex.example/#k>@<http://ex.example/#DT>

@@ -1,0 +1,10 @@
+@base <http://example.com/map/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+# O8: blank nodes from two different tables with equal column value
+<#TMA> rr:logicalTable [ rr:tableName "A" ];
+  rr:subjectMap [ rr:column "ID"; rr:termType rr:BlankNode ];
+  rr:predicateObjectMap [ rr:predicate ex:v; rr:objectMap [ rr:column "V" ] ] .
+<#TMB> rr:logicalTable [ rr:tableName "B" ];
+  rr:subjectMap [ rr:column "ID"; rr:termType rr:BlankNode ];
+  rr:predicateObjectMap [ rr:predicate ex:v; rr:objectMap [ rr:column "V" ] ] .

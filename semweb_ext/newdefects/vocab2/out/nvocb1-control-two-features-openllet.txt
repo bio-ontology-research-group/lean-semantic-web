@@ -1,0 +1,2 @@
+merged axioms=546 logical=112
+openllet: consistent=false

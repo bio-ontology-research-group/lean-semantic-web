@@ -1,0 +1,3 @@
+http://example.org/ctx-true => default vocabulary = "true"
+http://example.org/ctx-str => default vocabulary = "not an IRI at all"
+http://example.org/ctx-iri => default vocabulary = "http://example.org/v#"

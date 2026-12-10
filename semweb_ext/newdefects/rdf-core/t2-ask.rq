@@ -1,0 +1,4 @@
+# Simple entailment of a blank-node graph = BGP match with blank nodes read as existentials
+# (SPARQL 1.1 Sec. 18.3 / simple entailment regime). Expected by RDF semantics: true.
+PREFIX ex: <http://example.org/>
+ASK { _:yyy ex:property ex:foo . }

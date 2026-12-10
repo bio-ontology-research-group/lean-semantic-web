@@ -1,0 +1,7 @@
+@base <http://example.com/map/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+# O9: value with a SQL type whose cast to string / natural datatype is undefined (binary)
+<#TMBIN> rr:logicalTable [ rr:tableName "BIN" ];
+  rr:subjectMap [ rr:template "http://example.com/bin/{ID}" ];
+  rr:predicateObjectMap [ rr:predicate ex:b; rr:objectMap [ rr:column "BLOBCOL" ] ] .

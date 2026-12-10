@@ -1,0 +1,7 @@
+12:08:46.398 |-WARN  in i.u.i.o.s.m.p.i.R2RMLToSQLPPTriplesMapConverter - WARNING a triples map without target query will not be introduced : TriplesMapImpl [logTable=SQLBaseTableOrViewImpl [table=EMP, node=_:8bfd80940cf94b0c8c4b611c95cfada86 [urn:uuid:e78ca948-48c3-441c-b810-e2179104346f#8bfd80940cf94b0c8c4b611c95cfada86]], subMap=SubjectMapImpl [classList=[], graphList=[], termMapType=TEMPLATE_VALUED, termTypeIRI=http://www.w3.org/ns/r2rml#IRI, template=http://example.com/empdesc/{EMPNO}, constVal=null, columnName=null, inverseExp=null, node=_:8bfd80940cf94b0c8c4b611c95cfada87 [urn:uuid:e78ca948-48c3-441c-b810-e2179104346f#8bfd80940cf94b0c8c4b611c95cfada87]], pomList=[]]
+12:08:46.407 |-INFO  in i.u.i.o.s.m.p.i.R2RMLToSQLPPTriplesMapConverter - Join "triples map" introduced: id: tm-join--750131233
+target atoms: triple(s, p, o) with s/RDF(http://example.com/emp/{}(TmpToTEXT(CHILD_EMPNO)),IRI), p/<http://example.com/ns#desc>, o/RDF(http://example.com/empdesc/{}(TmpToTEXT(PARENT_EMPNO)),IRI)
+source query: SELECT CHILD.EMPNO AS CHILD_EMPNO, PARENT.EMPNO AS PARENT_EMPNO FROM (SELECT * FROM EMP) CHILD, (SELECT * FROM EMP) PARENT WHERE CHILD.EMPNO = PARENT.EMPNO
+12:08:49.530 |-INFO  in i.u.i.o.a.impl.OntopQueryEngineImpl - Ontop has completed the setup and it is ready for query answering!
+NR of TRIPLES: 4
+Elapsed time to materialize: 246 {ms}

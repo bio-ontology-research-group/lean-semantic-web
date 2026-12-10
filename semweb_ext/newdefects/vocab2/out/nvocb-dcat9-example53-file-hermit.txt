@@ -1,0 +1,51 @@
+merged axioms=2612 logical=302
+hermit: consistent=true
+ TYPES http://stfc.ac.uk : []
+ TYPES http://ec.europa.eu/dgs/informatics/ : []
+ TYPES http://example.org/DS987 : [http://www.w3.org/ns/dcat#Dataset, http://www.w3.org/ns/dcat#Resource, http://www.w3.org/ns/prov#Entity]
+ TYPES http://makxdekkers.com/ : []
+ TYPES http://www.asahi-net.or.jp/~ax2s-kmtn/ : []
+ TYPES http://www.deri.ie/ : []
+ TYPES http://www.w3.org/ns/dcat : [http://www.w3.org/ns/prov#Entity]
+ TYPES http://www.w3.org/ns/dcat2 : [http://www.w3.org/ns/prov#Entity]
+ TYPES http://www.w3.org/ns/dcat2014 : []
+ TYPES http://www.w3.org/ns/dcat3 : []
+ TYPES http://www.w3.org/ns/prov-o : [http://www.w3.org/ns/prov#Entity]
+ TYPES http://www.w3.org/ns/prov-o-20130312 : [http://www.w3.org/ns/prov#Entity]
+ TYPES http://www.w3.org/ns/prov#EmptyCollection : []
+ TYPES http://www.w3.org/ns/prov-o# : [http://www.w3.org/ns/prov#Entity]
+ TYPES https://agbeltran.github.io : []
+ TYPES https://www.csiro.au : []
+ TYPES https://jakub.klímek.com/ : []
+ TYPES https://w3id.org/people/ralbertoni/ : []
+ TYPES https://www.ala.org.au/ : [http://www.w3.org/ns/prov#Agent]
+ TYPES https://www.education.gov.au/ : [http://www.w3.org/ns/prov#Agent]
+ TYPES https://www.w3.org/ : []
+ TYPES urn:example:isotc211/CI_RoleCode/distributor : [http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/dcat#Role]
+ TYPES urn:example:isotc211/CI_RoleCode/funder : [http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/dcat#Role]
+ INFERRED http://example.org/DS987 http://www.w3.org/ns/prov#wasAttributedTo https://www.ala.org.au/
+ INFERRED http://example.org/DS987 http://www.w3.org/ns/prov#wasAttributedTo https://www.education.gov.au/
+ INFERRED http://example.org/DS987 http://www.w3.org/ns/prov#wasInfluencedBy https://www.ala.org.au/
+ INFERRED http://example.org/DS987 http://www.w3.org/ns/prov#wasInfluencedBy https://www.education.gov.au/
+ INFERRED http://www.w3.org/ns/dcat http://purl.org/dc/terms/hasVersion http://www.w3.org/ns/dcat3
+ INFERRED http://www.w3.org/ns/dcat http://purl.org/dc/terms/hasVersion http://www.w3.org/ns/dcat2014
+ INFERRED http://www.w3.org/ns/dcat http://purl.org/dc/terms/hasVersion http://www.w3.org/ns/dcat2
+ INFERRED http://www.w3.org/ns/dcat http://purl.org/pav/hasVersion http://www.w3.org/ns/dcat3
+ INFERRED http://www.w3.org/ns/dcat http://purl.org/pav/hasVersion http://www.w3.org/ns/dcat2014
+ INFERRED http://www.w3.org/ns/dcat http://purl.org/pav/hasVersion http://www.w3.org/ns/dcat2
+ INFERRED http://www.w3.org/ns/dcat http://www.w3.org/ns/prov#generalizationOf http://www.w3.org/ns/dcat3
+ INFERRED http://www.w3.org/ns/dcat http://www.w3.org/ns/prov#generalizationOf http://www.w3.org/ns/dcat2014
+ INFERRED http://www.w3.org/ns/dcat http://www.w3.org/ns/prov#generalizationOf http://www.w3.org/ns/dcat2
+ INFERRED http://www.w3.org/ns/dcat http://www.w3.org/ns/prov#wasDerivedFrom http://www.w3.org/ns/dcat2
+ INFERRED http://www.w3.org/ns/dcat http://www.w3.org/ns/prov#wasInfluencedBy http://www.w3.org/ns/dcat2
+ INFERRED http://www.w3.org/ns/dcat http://www.w3.org/ns/prov#wasRevisionOf http://www.w3.org/ns/dcat2
+ INFERRED http://www.w3.org/ns/dcat2 http://www.w3.org/ns/dcat#isVersionOf http://www.w3.org/ns/dcat
+ INFERRED http://www.w3.org/ns/dcat2 http://www.w3.org/ns/dcat#nextVersion http://www.w3.org/ns/dcat
+ INFERRED http://www.w3.org/ns/dcat2 http://www.w3.org/ns/prov#influenced http://www.w3.org/ns/dcat
+ INFERRED http://www.w3.org/ns/dcat2014 http://www.w3.org/ns/dcat#isVersionOf http://www.w3.org/ns/dcat
+ INFERRED http://www.w3.org/ns/dcat3 http://www.w3.org/ns/dcat#isVersionOf http://www.w3.org/ns/dcat
+ INFERRED http://www.w3.org/ns/prov-o-20130312 http://www.w3.org/ns/prov#influenced http://www.w3.org/ns/prov-o#
+ INFERRED http://www.w3.org/ns/prov-o# http://www.w3.org/ns/prov#alternateOf http://www.w3.org/ns/prov-o
+ INFERRED http://www.w3.org/ns/prov-o# http://www.w3.org/ns/prov#wasDerivedFrom http://www.w3.org/ns/prov-o-20130312
+ INFERRED http://www.w3.org/ns/prov-o# http://www.w3.org/ns/prov#wasInfluencedBy http://www.w3.org/ns/prov-o-20130312
+ SUPERS http://www.w3.org/ns/dcat#Relationship : [http://www.w3.org/2002/07/owl#Thing]

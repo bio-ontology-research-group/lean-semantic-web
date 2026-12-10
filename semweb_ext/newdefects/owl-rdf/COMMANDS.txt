@@ -1,0 +1,21 @@
+NORDF (OWL 2 Mapping to RDF / RDF-Based Semantics) audit: inputs, commands and raw outputs.
+$DATA = $DATA. Installs under $DATA/semweb-audit-scratch/newdefects/owl-rdf/ (not saved here).
+
+Tools
+- owlrl 7.6.2 + rdflib 7.6.0 (venv), owlrl 6.0.2 + rdflib 6.3.2 (venv-owlrl6), owlready2 0.51 (venv)
+- py-horned-owl 3.0.0 (+ rdflib 7.6.0) from the earlier audit venv $DATA/semweb-audit-scratch/owl-rdf-based/wild/venv
+- OWL API 4.5.29 (inside ROBOT 1.9.11), OWL API 5.5.1 (distribution jar + rdf4j 5.1.3 + commons-rdf-api 0.5.0)
+- ROBOT 1.9.11 with HermiT / ELK / Whelk; Apache Jena 5.2.0 (OWL micro/mini/full rule reasoners); OpenJDK 21.0.11
+- W3C OWL 2 test cases: https://www.w3.org/2009/11/owl-test/all.rdf (unpacked copy)
+
+Commands (run in this directory; TMPDIR set to the scratch tmp directory)
+  python -I run_owlrl.py F.ttl                         # owlrl closures, prints owlrl error messages (inconsistency)
+  python -I query_owlrl.py F.ttl "s p o" ...            # owlrl OWLRL_Extension, then triple membership
+  ./run_jena.sh F.ttl micro|mini|full|rdfs "s p o" ...  # Jena InfModel.validate() + triple membership (JenaProbe.java)
+  ./run_owlapi.sh 4|5 parse F                           # OWL API structural parse (OwlProbe.java)
+  ./run_owlapi.sh 4|5 write F.ofn                       # OWL API Turtle serialisation
+  python -I horned_probe.py F.ttl ; python -I horned_write.py F.ofn   # py-horned-owl read / write
+  python -I owlready_probe.py F.ttl ; python -I owlready_classes.py F.ttl   # owlready2
+  java -jar robot.jar reason --reasoner hermit|elk|whelk --axiom-generators ClassAssertion --include-indirect true --input F --output out.ofn
+
+Files per id: nordfN-* (inputs .ttl/.ofn, outputs .out). nordf1-w3c-*.ofn are two approved W3C tests (copied, with metadata).

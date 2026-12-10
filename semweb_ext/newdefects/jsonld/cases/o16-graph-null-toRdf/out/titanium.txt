@@ -1,0 +1,8 @@
+Exception in thread "main" java.lang.IllegalStateException
+	at com.apicatalog.jsonld.flattening.NodeMapBuilder.build(NodeMapBuilder.java:114)
+	at com.apicatalog.jsonld.flattening.NodeMapBuilder.build(NodeMapBuilder.java:371)
+	at com.apicatalog.jsonld.flattening.NodeMapBuilder.build(NodeMapBuilder.java:124)
+	at com.apicatalog.jsonld.processor.ToRdfProcessor.toRdf(ToRdfProcessor.java:97)
+	at com.apicatalog.jsonld.processor.ToRdfProcessor.toRdf(ToRdfProcessor.java:92)
+	at com.apicatalog.jsonld.api.ToRdfApi.provide(ToRdfApi.java:198)
+	at RunTitanium.main(RunTitanium.java:69)

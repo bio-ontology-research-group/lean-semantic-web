@@ -1,0 +1,2 @@
+ex:other@!ex:S
+   # ex:other@ex:S: # of values for ex:p=0 doesn't match {1,1}

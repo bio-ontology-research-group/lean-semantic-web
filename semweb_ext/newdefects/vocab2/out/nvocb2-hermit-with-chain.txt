@@ -1,0 +1,3 @@
+merged axioms=3105 logical=974
+hermit: consistent=true
+ unsat classes: []

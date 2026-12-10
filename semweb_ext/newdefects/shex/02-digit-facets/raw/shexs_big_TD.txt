@@ -1,0 +1,5 @@
+ex:big@!ex:TD
+   # ex:big@ex:TD: # of values for ex:p failed}
+   #  #values that failed: 12345: 12345 failed to pass facets totaldigits(3)
+   # Failed facets: 12345 does not match TotalDigits(3) with 12345 and totalDigits = 5
+   # Passed facets: 

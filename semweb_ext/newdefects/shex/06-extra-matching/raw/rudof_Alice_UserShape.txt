@@ -1,0 +1,8 @@
+╭──────────┬──────────────┬────────┬───────────────────────────────────────────╮
+│ Node     │ Shape        │ Status │ Summary                                   │
+├──────────┼──────────────┼────────┼───────────────────────────────────────────┤
+│ ex:Alice │ ex:UserShape │ FAIL   │ property foaf:givenName: expected at lea… │
+╰──────────┴──────────────┴────────┴───────────────────────────────────────────╯
+
+ex:Alice@ex:UserShape FAIL
+  ex:Alice does not conform to ex:UserShape: property foaf:givenName: expected at least 1 value, found 0 (at @ex:UserShape~foaf:givenName)

@@ -1,0 +1,7 @@
+== robot hermit
+ClassAssertion(<http://example.org/RE> <http://example.org/q>)
+ClassAssertion(owl:Thing <http://example.org/q>)
+== robot elk
+ClassAssertion(owl:Thing <http://example.org/q>)
+== robot whelk
+ClassAssertion(owl:Thing <http://example.org/q>)

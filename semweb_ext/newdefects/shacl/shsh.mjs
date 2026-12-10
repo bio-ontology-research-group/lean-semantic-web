@@ -1,0 +1,3 @@
+import rdf from 'rdf-ext'; import fs from 'fs'; import N3 from 'n3'; import SHACLValidator from 'rdf-validate-shacl';
+const load=f=>{const q=new N3.Parser({baseIRI:'http://example.org/base/'}).parse(fs.readFileSync(f,'utf8')); const d=rdf.dataset(); for(const t of q) d.add(rdf.quad(t.subject,t.predicate,t.object,rdf.defaultGraph())); return d};
+try{ const v=new SHACLValidator(load(process.argv[2])); const r=await v.validate(load(process.argv[3])); console.log('conforms='+r.conforms); for(const x of r.results) console.log(' ',x.focusNode?.value, x.sourceConstraintComponent?.value);}catch(e){console.log('ERROR',e.constructor.name,String(e.message).slice(0,200));}

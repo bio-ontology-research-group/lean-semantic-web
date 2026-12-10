@@ -1,0 +1,2 @@
+ex:n ex:S pass fail
+ex:other ex:S pass fail

@@ -1,0 +1,3 @@
+rdflib 7.6.0 owlrl 7.6.2
+owlrl error triples: 1
+   Disjoint classes http://example.org/nd#A and http://example.org/nd#A have a common individual http://example.org/nd#a

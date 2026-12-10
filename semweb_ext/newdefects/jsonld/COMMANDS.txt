@@ -1,0 +1,45 @@
+JSON-LD new-defects audit (group jsonld, ids NJLD-n): how the outputs were produced
+=================================================================================
+
+$DATA = the audit scratch directory (semweb-audit-scratch); installs under $DATA/newdefects/jsonld/
+Date of runs: 10 Dec 2026.
+
+Implementations (exact versions)
+- jsonld.js 9.0.0 (npm, Node 20.19.2)                $DATA/newdefects/jsonld/node/node_modules/jsonld
+- PyLD 3.3.0 (pip, Python 3.12.12)                    $DATA/newdefects/jsonld/py
+- rdflib 7.6.0 JSON-LD parser/serializer (pip)        same venv (toRdf / fromRdf cases only)
+- Ruby json-ld gem 3.3.2 (rdf 3.3.4, Ruby 3.3.8)      $DATA/newdefects/jsonld/gems
+- Titanium JSON-LD 1.7.0 (jars from Maven Central, with titanium-jcs 1.1.1, titanium-rdf-api 1.0.0,
+  titanium-rdf-n-quads 1.0.2, jakarta.json-api 2.1.3, parsson 1.1.7; OpenJDK 21.0.11)
+                                                      $DATA/newdefects/jsonld/java
+- Titanium JSON-LD 2.0.0 (released 1 Dec 2026; expansion only; tree-io-api/-jackson2 1.0.0-M2)
+                                                      $DATA/newdefects/jsonld/java/v2
+- Rust json-ld crate 0.23.0 (rustc 1.96, expansion only)
+                                                      $DATA/newdefects/jsonld/rust-runner
+
+Runners (in runners/)
+- run_jsonldjs.js, run_py.py (pyld | rdflib), run_ruby.rb, RunTitanium.java (1.7.0),
+  RunTitanium2.java (2.0.0, expand only), rust_main.rs (json-ld 0.23.0, expand only).
+- Every case directory cases/<name>/ has case.json: op (expand | compact | flatten | frame | toRdf |
+  fromRdf), input file, base IRI, options, and "docs" (URL -> local file served by the runner's
+  document loader; nothing is fetched from the network).
+- runall.sh <case-dir>...  runs jsonld.js, pyld, Ruby, Titanium 1.7.0 (and rdflib for toRdf/fromRdf)
+  and writes cases/<name>/out/<tool>.txt.  toRdf output is sorted N-Quads.
+- Titanium 2.0.0 and Rust were run afterwards on the expand cases:
+    java -Xmx512m -cp "$(ls $DATA/newdefects/jsonld/java/v2/*.jar | tr '\n' ':')$DATA/newdefects/jsonld/java/v2" RunTitanium2 <case-dir>
+    $DATA/newdefects/jsonld/rust-target/release/rust-runner <case-dir>
+- Ruby compaction: JSON::LD::API.compact does not unwrap a context map that has an @context entry
+  (API compact() step 6); run_ruby.rb unwraps it.  The first run without unwrapping is kept as
+  out/ruby-json-ld-wrapped-context.txt.
+
+Environment for the runs
+  export TMPDIR=$DATA/newdefects/jsonld/tmp GEM_HOME=$DATA/newdefects/jsonld/gems GEM_PATH=$GEM_HOME
+  export JSONLD_JS=$DATA/newdefects/jsonld/node/node_modules/jsonld
+  DATA=$DATA bash runners/runall.sh cases/<name>
+
+Static check of published contexts (NJLD-1)
+  python3 -I runners/find_unprotected_deps.py [--sorted] <context files>
+  Results: contexts-static-check.txt; URLs: contexts-urls.txt.
+
+Summary of every output, one line per tool: results-summary.txt
+Official implementation report used: https://w3c.github.io/json-ld-api/reports/ (fetched 10 Dec 2026)

@@ -1,0 +1,45 @@
+=============== data=loop-shapes.ttl
+##### pySHACL
+Validation Report
+Conforms: True
+##### Jena
+  sh:conforms  true
+##### TopBraid
+  sh:conforms  true
+##### rdf-validate-shacl 0.7.0
+conforms=true
+=============== data=control-bad-path.ttl
+##### pySHACL
+Validation Report
+Conforms: False
+Results (2):
+Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:node shsh:PathShape ; sh:path sh:path ]
+	Focus Node: [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path [ sh:alternativePath ( ex:p ) ] ]
+	Value Node: [ sh:alternativePath ( ex:p ) ]
+##### Jena
+  sh:conforms  false;
+                 sh:focusNode                  _:b0;
+                 sh:resultMessage              "Node[<http://www.w3.org/ns/shacl-shacl#PathShape>] at focusNode _:B81340274006faf11eff22be70489c5a3";
+                 sh:focusNode                  _:b0;
+                 sh:resultMessage              "Xone has 0 conforming shapes at focusNode _:B113afa972429886b78b6112836100207";
+##### TopBraid
+  sh:conforms  false;
+                 sh:focusNode                  _:b0;
+                 sh:focusNode                  _:b0;
+                 sh:resultMessage              "Value must have exactly one of the following 2 shapes but conforms to 0: shsh:NodeShapeShape, shsh:PropertyShapeShape";
+##### rdf-validate-shacl 0.7.0
+conforms=false
+  n3-129 http://www.w3.org/ns/shacl#XoneConstraintComponent
+  n3-129 http://www.w3.org/ns/shacl#NodeConstraintComponent
+=============== data=msg-shapes.ttl
+##### pySHACL
+Validation Report
+Conforms: True
+##### Jena
+  sh:conforms  true
+##### TopBraid
+  sh:conforms  true
+##### rdf-validate-shacl 0.7.0
+conforms=true

@@ -1,0 +1,6 @@
+Prefix(ex:=<http://example.org/nd#>)
+Ontology(<http://example.org/nd/t5d-anyuri-range-space>
+Declaration(DataProperty(ex:p)) Declaration(NamedIndividual(ex:a))
+DataPropertyRange(ex:p xsd:anyURI)
+DataPropertyAssertion(ex:p ex:a "a b"^^xsd:anyURI)
+)

@@ -1,0 +1,8 @@
+╭───────┬──────────────┬────────┬──────────────────────────────────────────────╮
+│ Node  │ Shape        │ Status │ Summary                                      │
+├───────┼──────────────┼────────┼──────────────────────────────────────────────┤
+│ ex:n5 │ ex:LangRange │ FAIL   │ property ex:p value "colour"@en-US: Value "… │
+╰───────┴──────────────┴────────┴──────────────────────────────────────────────╯
+
+ex:n5@ex:LangRange FAIL
+  ex:n5 does not conform to ex:LangRange: property ex:p value "colour"@en-US: Value "colour"@en-US not in [en~ - @en-US ] (at @ex:LangRange~ex:p)

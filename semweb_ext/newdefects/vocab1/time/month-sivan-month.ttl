@@ -1,0 +1,5 @@
+@prefix : <http://www.w3.org/2006/time#> .
+@prefix ex: <http://example.org/time/> .
+# Same, without any TRS statement: a month value in the generalMonth datatype that 4.1.10/4.3.2 provide for other calendars
+ex:Sivan2 a :MonthOfYear ;
+  :month "--03"^^:generalMonth .
