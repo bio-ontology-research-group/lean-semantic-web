@@ -1,0 +1,18 @@
+Prefix(:=<http://example.org/w3c-dl-ext#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://example.org/w3c-dl-ext#Ext-Spec-01-Rgap-Reject>
+Declaration(ObjectProperty(:A))
+Declaration(ObjectProperty(:B))
+Declaration(ObjectProperty(:C))
+Declaration(ObjectProperty(:D))
+Declaration(ObjectProperty(:P))
+Declaration(ObjectProperty(:Q))
+SubObjectPropertyOf(:P :A)
+SubObjectPropertyOf(:Q :B)
+SubObjectPropertyOf(ObjectPropertyChain(:C :B :C) :P)
+SubObjectPropertyOf(ObjectPropertyChain(:A :D) :Q)
+)

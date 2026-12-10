@@ -1,0 +1,57 @@
+import Owl2Verify
+
+#print axioms Owl2Verify.Section11.collapse_models_iff
+#print axioms Owl2Verify.Section11.w3c_literal_accepts_Rgap
+#print axioms Owl2Verify.Section11.amended_rejects_Rgap
+#print axioms Owl2Verify.Section11.w3c_literal_rejects_equiv_trans
+#print axioms Owl2Verify.Section11.amended_accepts_equiv_trans
+#print axioms Owl2Verify.Section11.checkRankCertificate_sound
+#print axioms Owl2Verify.Section11.validator_accepts_EFO
+#print axioms Owl2Verify.Section11.validator_accepts_O4
+#print axioms Owl2Verify.Section11.auto_validator_rejects_Rgap
+#print axioms Owl2Verify.Section11.auto_validator_accepts_equiv_trans
+#print axioms Owl2Verify.Section11.auto_validator_accepts_EFO
+#print axioms Owl2Verify.Section11.auto_validator_accepts_O4
+#print axioms Owl2Verify.Section11.auto_rep_EFO_collapses_inverse
+#print axioms Owl2Verify.Section11.auto_rep_O4_collapses_equiv
+#print axioms Owl2Verify.Section11.tolerant_repair_sound
+#print axioms Owl2Verify.Section11.tolerant_repair_exact_if_no_drop
+#print axioms Owl2Verify.Section11.general_collapse_models_iff
+#print axioms Owl2Verify.Section11.self_inv_naive_collapse_loses_sym
+#print axioms Owl2Verify.Section11.self_inv_with_sym_preserves_sym
+#print axioms Owl2Verify.Section11.amended_implies_hks_regular
+#print axioms Owl2Verify.Section11.checkRankCertificate_complete
+#print axioms Owl2Verify.Section11.checkRankCertificate_sound_full
+#print axioms Owl2Verify.Section11.amended_iff_rankCertificate
+
+#print axioms Owl2Verify.CalculusFixes.tc_def3_unsat
+#print axioms Owl2Verify.CalculusFixes.tc_def3_unsat_binary
+#print axioms Owl2Verify.CalculusFixes.tc_def3_repaired_exists
+#print axioms Owl2Verify.CalculusFixes.aij2021_def7_satisfiable
+#print axioms Owl2Verify.CalculusFixes.tc_onom_entails
+#print axioms Owl2Verify.CalculusFixes.tc_onom_original_deadlocks
+#print axioms Owl2Verify.CalculusFixes.tc_onom_repaired_derives
+#print axioms Owl2Verify.CalculusFixes.b3c_without_self_unsound
+#print axioms Owl2Verify.CalculusFixes.b3c_with_self_sound
+#print axioms Owl2Verify.CalculusFixes.elpp_empty_model_separates_nominals
+#print axioms Owl2Verify.CalculusFixes.elpp_sim_not_transitive
+#print axioms Owl2Verify.CalculusFixes.elpp_a_ext_restores_sim_equiv
+
+#print axioms Owl2Verify.Certify.checkFinModel_sound
+#print axioms Owl2Verify.Certify.checkNonEntail_sound
+#print axioms Owl2Verify.Certify.cert_EFO_entails
+#print axioms Owl2Verify.Certify.cert_EFO_min1
+#print axioms Owl2Verify.Certify.cert_EFO_min2
+#print axioms Owl2Verify.Certify.cert_EFO_min3
+#print axioms Owl2Verify.Certify.cert_EFO_min4
+#print axioms Owl2Verify.Certify.cert_EFO_min5
+#print axioms Owl2Verify.Certify.cert_EFO_min6
+#print axioms Owl2Verify.Certify.cert_O4_entails
+#print axioms Owl2Verify.Certify.cert_O1_entails
+#print axioms Owl2Verify.Certify.cert_O2_entails
+#print axioms Owl2Verify.Certify.cert_O3_entails
+#print axioms Owl2Verify.Certify.cert_O5_entails
+#print axioms Owl2Verify.Certify.cert_O7_entails
+#print axioms Owl2Verify.Certify.cert_O8_entails
+#print axioms Owl2Verify.Certify.cert_Oblk_consistent
+#print axioms Owl2Verify.Certify.cert_Oabx_consistent

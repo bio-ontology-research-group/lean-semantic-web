@@ -1,0 +1,17 @@
+test	kind	outcome	verdict	seconds	detail
+Ext-Spec-01-Rgap-Reject	SyntaxRejectionTest	pass	rejected	1.09	IllegalArgumentException: The given property hierarchy is not regular. There is a cyclic dependency involving property <http://example.org/w3c-dl-ext#B>
+Ext-Spec-02-EquivTrans	InconsistencyTest	pass	inconsistent	0.13	
+Ext-Spec-03-EFO-NonMono	InconsistencyTest	fail	consistent	0.05	
+Ext-Spec-04-EquivChainTrans	InconsistencyTest	fail	consistent	0.07	
+Ext-Calc-05-TC-NomDeadlock	InconsistencyTest	pass	inconsistent	0.04	
+Ext-Calc-06-Blk-Unprio	ConsistencyTest	pass	consistent	0.04	
+Ext-Calc-07-Blk-ABoxQueue	ConsistencyTest	pass	consistent	0.04	
+Ext-Calc-08-Ord1-NonTrigger	InconsistencyTest	pass	inconsistent	0.02	
+Ext-Int-09-SelfInvFunc	InconsistencyTest	pass	inconsistent	0.04	
+Ext-Int-10-SelfFuncChain	InconsistencyTest	pass	inconsistent	0.03	
+Ext-Int-11-EquivFunc	InconsistencyTest	pass	inconsistent	0.03	
+Ext-Int-12-SymFunc	InconsistencyTest	pass	inconsistent	0.05	
+Ext-Int-13-CachedSelfEdge	InconsistencyTest	pass	inconsistent	0.04	
+Ext-DT-14-DateTime2400	InconsistencyTest	fail	consistent	0.17	
+Ext-DT-15-LangStringVsString	InconsistencyTest	pass	inconsistent	0.02	
+Ext-DT-16-DoubleFacetEquiv	InconsistencyTest	pass	inconsistent	0.03	

@@ -1,0 +1,33 @@
+name: Lean 4 Build and Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Owl2Verify
+        run: lake build
+
+      - name: Audit axioms (zero sorryAx, zero Lean.ofReduceBool)
+        run: |
+          lake env lean AuditAxioms.lean > audit.out
+          cat audit.out
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit.out; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
+          COUNT=$(grep -c -E "depends on axioms:|does not depend on any axioms" audit.out)
+          echo "Verified $COUNT audited theorems cleanly."
+          test "$COUNT" -eq 53

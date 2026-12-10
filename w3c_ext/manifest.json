@@ -1,0 +1,114 @@
+[
+  {
+    "id": "Ext-Spec-01-Rgap-Reject",
+    "kind": "SyntaxRejectionTest",
+    "category": "Spec/\u00a711.2",
+    "description": "Non-regular R_gap (Example 1) admitted by literal W3C \u00a711.2; must be rejected under Amended \u00a711.2 / HKS Def. 2.",
+    "file": "cases/Ext-Spec-01-Rgap-Reject.ofn"
+  },
+  {
+    "id": "Ext-Spec-02-EquivTrans",
+    "kind": "InconsistencyTest",
+    "category": "Spec/\u00a711.2",
+    "description": "Equivalent-role transitivity {r \u2291 s, s \u2291 r, r\u2218r \u2291 s} rejected by literal \u00a711.2 but regular under Amended \u00a711.2 / HKS Def. 2.",
+    "file": "cases/Ext-Spec-02-EquivTrans.ofn"
+  },
+  {
+    "id": "Ext-Spec-03-EFO-NonMono",
+    "kind": "InconsistencyTest",
+    "category": "Spec/Fn.2",
+    "description": "Live EFO 7-axiom non-monotonic inverse-role chain (Proposition 4, verbatim EFO IRIs).",
+    "file": "cases/Ext-Spec-03-EFO-NonMono.ofn"
+  },
+  {
+    "id": "Ext-Spec-04-EquivChainTrans",
+    "kind": "InconsistencyTest",
+    "category": "Spec/Fn.2",
+    "description": "Equivalent-role transitivity + chain O_4 (Section 4.3).",
+    "file": "cases/Ext-Spec-04-EquivChainTrans.ofn"
+  },
+  {
+    "id": "Ext-Calc-05-TC-NomDeadlock",
+    "kind": "InconsistencyTest",
+    "category": "Calculus/CB",
+    "description": "Horn-ALCHOI 9-axiom completeness counterexample O_nom to Tena Cucala et al. IJCAI 2018 Thm. 2 (Proposition 2).",
+    "file": "cases/Ext-Calc-05-TC-NomDeadlock.ofn"
+  },
+  {
+    "id": "Ext-Calc-06-Blk-Unprio",
+    "kind": "ConsistencyTest",
+    "category": "Calculus/Blocking",
+    "description": "SHIQ TBox O_blk looping under unprioritised optimised subset blocking (Proposition 3(1)).",
+    "file": "cases/Ext-Calc-06-Blk-Unprio.ofn"
+  },
+  {
+    "id": "Ext-Calc-07-Blk-ABoxQueue",
+    "kind": "ConsistencyTest",
+    "category": "Calculus/Blocking",
+    "description": "SHIQ ABox ontology O_abx looping under cross-depth priority preemption (Proposition 3(2)).",
+    "file": "cases/Ext-Calc-07-Blk-ABoxQueue.ofn"
+  },
+  {
+    "id": "Ext-Calc-08-Ord1-NonTrigger",
+    "kind": "InconsistencyTest",
+    "category": "Calculus/CB",
+    "description": "Non-trigger predecessor-atom ordering probe O_ord1 verifying Bate et al. JAIR 2018 (Section 4.1).",
+    "file": "cases/Ext-Calc-08-Ord1-NonTrigger.ofn"
+  },
+  {
+    "id": "Ext-Int-09-SelfInvFunc",
+    "kind": "InconsistencyTest",
+    "category": "Interaction/F2",
+    "description": "Self + inverse-functional role interaction O_1 (Section 6).",
+    "file": "cases/Ext-Int-09-SelfInvFunc.ofn"
+  },
+  {
+    "id": "Ext-Int-10-SelfFuncChain",
+    "kind": "InconsistencyTest",
+    "category": "Interaction/F2",
+    "description": "Self + functional propagation O_2 (Section 6).",
+    "file": "cases/Ext-Int-10-SelfFuncChain.ofn"
+  },
+  {
+    "id": "Ext-Int-11-EquivFunc",
+    "kind": "InconsistencyTest",
+    "category": "Interaction/F2",
+    "description": "Equivalent-role functionality O_3 (Section 6).",
+    "file": "cases/Ext-Int-11-EquivFunc.ofn"
+  },
+  {
+    "id": "Ext-Int-12-SymFunc",
+    "kind": "InconsistencyTest",
+    "category": "Interaction/F2",
+    "description": "Symmetric + functional role interaction O_7 (Section 6).",
+    "file": "cases/Ext-Int-12-SymFunc.ofn"
+  },
+  {
+    "id": "Ext-Int-13-CachedSelfEdge",
+    "kind": "InconsistencyTest",
+    "category": "Interaction/F2",
+    "description": "Bidirectional functional + nominal + ABox self-edge O_8 (Section 4.4).",
+    "file": "cases/Ext-Int-13-CachedSelfEdge.ofn"
+  },
+  {
+    "id": "Ext-DT-14-DateTime2400",
+    "kind": "InconsistencyTest",
+    "category": "Datatype/F1",
+    "description": "xsd:dateTime 24:00:00Z equality with next-day 00:00:00Z (HermiT handler bug).",
+    "file": "cases/Ext-DT-14-DateTime2400.ofn"
+  },
+  {
+    "id": "Ext-DT-15-LangStringVsString",
+    "kind": "InconsistencyTest",
+    "category": "Datatype/F1",
+    "description": "Disjointness of rdf:langString and xsd:string value spaces O_6 (FaCT++ bug).",
+    "file": "cases/Ext-DT-15-LangStringVsString.ofn"
+  },
+  {
+    "id": "Ext-DT-16-DoubleFacetEquiv",
+    "kind": "InconsistencyTest",
+    "category": "Datatype/F1",
+    "description": "Equivalence of identical bounded xsd:double DatatypeDefinitions (ORE 15682; Konclude bug).",
+    "file": "cases/Ext-DT-16-DoubleFacetEquiv.ofn"
+  }
+]
