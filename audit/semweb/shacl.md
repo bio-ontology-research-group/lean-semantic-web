@@ -1,5 +1,7 @@
 # Shacl: specification audit
 
+Repairs and Lean coverage: see `audit/semweb/repairs/shacl.md`.
+
 ## Documents audited
 
 - Shapes Constraint Language (SHACL), W3C Recommendation 20 July 2017,
@@ -107,8 +109,9 @@ All sources saved under `/mnt/data2/leechuck/semweb-audit-scratch/shacl/` (`src/
     `var_liar_not_consistent`, `var_truth_closedOn`, `var_truth_two_readings`.
   - Positive counterpart `unique_reading`, `exists_reading`, `conforms_determined`: if a rank
     decreases along the *full* dependency relation (refers plus siblings), there is exactly one
-    consistent reading and `sh:conforms` is determined. This is the repair: add "or s2 is a
-    sibling shape of s1" to the definition of "refers".
+    consistent reading and `sh:conforms` is determined. Repair theorems for the amended
+    definition (`repair_unique`, `repair_exists`, `repair_conforms_determined`,
+    `acc_of_nonrec`, `repair_*_recursive`) are listed in `audit/semweb/repairs/shacl.md`.
 - Modelling gaps: conformance level only (validation results, sh:detail, messages, failures
   not modelled); one qualified constraint per shape; paths without sh:oneOrMorePath and
   sh:zeroOrOnePath; nodes and shape IDs are natural numbers; the truth-teller readings are

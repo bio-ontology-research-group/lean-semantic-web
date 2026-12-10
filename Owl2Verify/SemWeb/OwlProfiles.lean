@@ -569,6 +569,152 @@ theorem rdfbased_key_forces_equality :
 
 end PR1
 
+/-! ## Repairs for PROF-1 and PROF-2 -/
+
+section RepairRL
+variable {Val DT : Type}
+
+local notation "ι" => Term.iri
+
+/-- Repair rule cls-maxdqc1 (new row for Table 6):
+    T(?x, owl:maxQualifiedCardinality, "0"^^xsd:nonNegativeInteger), T(?x, owl:onProperty, ?p),
+    T(?x, owl:onDataRange, ?d), T(?u, rdf:type, ?x), T(?u, ?p, ?y), T(?y, rdf:type, ?d)  →  false -/
+def MaxDQC1 (zero : Val) (T : Term Val DT → Term Val DT → Term Val DT → Prop) : Prop :=
+  ∀ x p d u y, T x (ι .maxQualifiedCardinality) (.lit zero) → T x (ι .onProperty) p →
+    T x (ι .onDataRange) d → T u (ι .rdf_type) x → T u p y → T y (ι .rdf_type) d → False
+
+/-- "#S ≤ k" over an arbitrary domain: every duplicate-free list of S-elements has
+    length ≤ k. -/
+def AtMost {R : Type} (k : Nat) (S : R → Prop) : Prop :=
+  ∀ l : List R, l.Pairwise (· ≠ ·) → (∀ y ∈ l, S y) → l.length ≤ k
+
+/-- The part of an OWL 2 RDF-Based interpretation that the two repair rules depend on,
+    transcribed from the RDF-Based Semantics (Second Edition):
+    * Table 5.6 (cardinality restrictions), row for owl:maxQualifiedCardinality with
+      owl:onDataRange: "( z , n ) ∈ IEXT(I(owl:maxQualifiedCardinality)) ,
+      ( z , p ) ∈ IEXT(I(owl:onProperty)) , ( z , d ) ∈ IEXT(I(owl:onDataRange))  |
+      p ∈ IODP , ICEXT(z) = { x | #{ y ∈ LV | ( x , y ) ∈ IEXT(p) and y ∈ ICEXT(d) } ≤ n }";
+    * ICEXT(c) = { x | ( x , c ) ∈ IEXT(I(rdf:type)) } (RDF semantics);
+    * owl:sameAs is equality (Table 5.10: "( a1 , a2 ) ∈ IEXT(I(owl:sameAs)) iff a1 = a2").
+    `num n k` says that the data value n is the natural number k (n ∈ INNI).
+    MODELLING: only these conditions are assumed; the rest of the semantics is
+    irrelevant to the two rules. -/
+structure RDFBasedFrag (R : Type) where
+  I : Term Val DT → R
+  IEXT : R → R → R → Prop
+  LV : R → Prop
+  IODP : R → Prop
+  num : R → Nat → Prop
+  sameAs_iff : ∀ x y, IEXT (I (ι .sameAs)) x y ↔ x = y
+  maxqdr : ∀ z n p d, IEXT (I (ι .maxQualifiedCardinality)) z n →
+    IEXT (I (ι .onProperty)) z p → IEXT (I (ι .onDataRange)) z d →
+    IODP p ∧ ∀ k, num n k → ∀ x, (IEXT (I (ι .rdf_type)) x z ↔
+      AtMost k (fun y => LV y ∧ IEXT p x y ∧ IEXT (I (ι .rdf_type)) y d))
+  /-- RDF-Based Semantics Table 4.2: IEXT(p) ⊆ IR × LV for p ∈ IODP. -/
+  iodp_lv : ∀ p x y, IODP p → IEXT p x y → LV y
+
+/-- Triples true in an RDF-Based interpretation. -/
+def RDFBasedFrag.T {R : Type} (M : RDFBasedFrag (Val := Val) (DT := DT) R)
+    (s p o : Term Val DT) : Prop := M.IEXT (M.I p) (M.I s) (M.I o)
+
+/-- PROF-1 repair, GENERAL SOUNDNESS: rule cls-maxdqc2 holds in every RDF-Based
+    interpretation (fragment above) in which "1" denotes the number 1. -/
+theorem repair_maxdqc2_sound {R : Type} (M : RDFBasedFrag (Val := Val) (DT := DT) R)
+    (one : Val) (h1 : M.num (M.I (.lit one)) 1) : MaxDQC2 one M.T := by
+  intro x p d u y1 y2 hm hp hd hu hy1 ht1 hy2 ht2
+  unfold RDFBasedFrag.T at *
+  obtain ⟨hodp, hcard⟩ := M.maxqdr _ _ _ _ hm hp hd
+  have hat := (hcard 1 h1 (M.I u)).1 hu
+  refine (M.sameAs_iff _ _).2 ?_
+  apply Classical.byContradiction
+  intro hne
+  have := hat [M.I y1, M.I y2] (by simp [hne]) (by
+    intro y hy
+    simp at hy
+    rcases hy with rfl | rfl
+    · exact ⟨M.iodp_lv _ _ _ hodp hy1, hy1, ht1⟩
+    · exact ⟨M.iodp_lv _ _ _ hodp hy2, hy2, ht2⟩)
+  simp at this
+
+/-- PROF-1 repair, GENERAL SOUNDNESS: rule cls-maxdqc1 holds in every RDF-Based
+    interpretation (fragment above) in which "0" denotes the number 0. -/
+theorem repair_maxdqc1_sound {R : Type} (M : RDFBasedFrag (Val := Val) (DT := DT) R)
+    (zero : Val) (h0 : M.num (M.I (.lit zero)) 0) : MaxDQC1 zero M.T := by
+  intro x p d u y hm hp hd hu hy ht
+  unfold RDFBasedFrag.T at *
+  obtain ⟨hodp, hcard⟩ := M.maxqdr _ _ _ _ hm hp hd
+  have hat := (hcard 0 h0 (M.I u)).1 hu
+  have := hat [M.I y] (by simp) (by
+    intro y' hy'
+    simp at hy'
+    subst hy'
+    exact ⟨M.iodp_lv _ _ _ hodp hy, hy, ht⟩)
+  simp at this
+
+/-- PROF-1 repair on the witness, "0" variant: O1' = O1 with DataMaxCardinality(0 …)
+    and a single value is detected by cls-maxdqc1. -/
+theorem repair_maxdqc1_detects (mem : DT → Val → Prop) (zero one v5 v6 : Val) (dInt : DT)
+    (h5 : mem dInt v5) (T : Term Val DT → Term Val DT → Term Val DT → Prop)
+    (hR : RLModel mem zero one T) (hFix : MaxDQC1 zero T)
+    (hG : ∀ t ∈ graphDMC zero v5 v6 dInt, T t.1 t.2.1 t.2.2) : False := by
+  have g : ∀ s p o, (s, p, o) ∈ graphDMC zero v5 v6 dInt → T s p o := fun s p o h => hG _ h
+  have hAr : T ua (ι .rdf_type) rB :=
+    hR.cax_sco uA rB ua (g _ _ _ (by simp [graphDMC])) (g _ _ _ (by simp [graphDMC]))
+  exact hFix rB udp (.dt dInt) ua (.lit v5) (g _ _ _ (by simp [graphDMC]))
+    (g _ _ _ (by simp [graphDMC])) (g _ _ _ (by simp [graphDMC])) hAr
+    (g _ _ _ (by simp [graphDMC])) (hR.dt_type2 _ _ h5)
+
+/-- The repaired rules do not break consistent inputs: when the two asserted values are
+    equal (O1 with "5" twice, which is consistent), the countermodel `SDMC` of PROF-1
+    still satisfies the repaired rule set (R plus cls-maxdqc1/2), as long as "0" is
+    not the asserted value. -/
+theorem repair_keeps_consistent_variant (mem : DT → Val → Prop) (zero one v5 : Val)
+    (dInt : DT) (hz : zero ≠ one) :
+    RLModel mem zero one (SDMC mem one v5 v5 dInt) ∧
+    MaxDQC2 one (SDMC mem one v5 v5 dInt) ∧ MaxDQC1 zero (SDMC mem one v5 v5 dInt) := by
+  refine ⟨SDMC_model mem zero one v5 v5 dInt, ?_, ?_⟩
+  · intro x p d u y1 y2 _ hp _ _ hy1 _ hy2 _
+    have hpe : p = udp := by
+      simp [SDMC, baseDMC, graphDMC] at hp; exact hp.2
+    subst hpe
+    have e1 : y1 = .lit v5 := by
+      simp [SDMC, baseDMC, graphDMC] at hy1; exact hy1.2
+    have e2 : y2 = .lit v5 := by
+      simp [SDMC, baseDMC, graphDMC] at hy2; exact hy2.2
+    subst e1 e2
+    exact Or.inl ⟨rfl, rfl⟩
+  · intro x p d u y hm
+    simp [SDMC, baseDMC, graphDMC, hz] at hm
+
+/-- PROF-2 repair (restrict PR1 to O1 without anonymous individuals when O1 has keys),
+    GENERAL SOUNDNESS of prp-key under the Direct Semantics when every individual term
+    denotes an element of NAMED.  `keyOK` is the Direct-Semantics HasKey condition
+    (Table 9 of the Direct Semantics) for object-property keys `ps`. -/
+theorem repair_prpkey_sound_if_named {Δ : Type} (NAMED : Δ → Prop) (CE : Δ → Prop)
+    (rel : Nat → Δ → Δ → Prop) (ps : List Nat)
+    (keyOK : ∀ x y (zs : List Δ), zs.length = ps.length → CE x → NAMED x → CE y → NAMED y →
+      (∀ pz ∈ ps.zip zs, rel pz.1 x pz.2 ∧ rel pz.1 y pz.2 ∧ NAMED pz.2) → x = y)
+    (x y : Δ) (zs : List Δ) (hlen : zs.length = ps.length)
+    (hx : CE x) (hy : CE y)
+    (hv : ∀ pz ∈ ps.zip zs, rel pz.1 x pz.2 ∧ rel pz.1 y pz.2)
+    -- repaired precondition: all individuals (hence x, y and the z_i) are named
+    (allNamed : ∀ d, NAMED d) : x = y :=
+  keyOK x y zs hlen hx (allNamed x) hy (allNamed y)
+    (fun pz h => ⟨(hv pz h).1, (hv pz h).2, allNamed _⟩)
+
+/-- PROF-2 repair on the witness: if _:b is replaced by a named individual :b, every
+    Direct-Semantics model has a = b, so ClassAssertion(:D :a) IS entailed and the rules'
+    answer becomes correct. -/
+theorem repair_key_witness_named {Δ : Type} (NAMED C D : Δ → Prop) (p : Δ → Δ → Prop)
+    (a b c : Δ)
+    (key : ∀ x y z, C x → NAMED x → C y → NAMED y → p x z → p y z → NAMED z → x = y)
+    (ha : NAMED a) (hb : NAMED b) (hc : NAMED c)
+    (hCa : C a) (hpa : p a c) (hCb : C b) (hpb : p b c) (hDb : D b) : D a := by
+  have := key b a c hCb hb hCa ha hpb hpa hc
+  subst this; exact hDb
+
+end RepairRL
+
 /-! ## Part B: OWL 2 EL range restrictions and property chains (Section 2.2.6)
 
 Profiles, Section 2.2.6: "The set of axioms Ax imposes a range restriction to a class
@@ -844,6 +990,136 @@ theorem tau_O_bad_entails :
   have hrg := hJ (.range 5 (.atom 0)) (by simp)
   exact ⟨y, hxy, z, hyz, hrg x z ((heq x z).1 hch)⟩
 
+/-! ## Repair for PROF-3: count property-hierarchy steps via →* (Section 11.1)
+
+Repaired definition (= `ImposesBBL`): a step from OP to OP' is SubObjectPropertyOf( OP OP' )
+or EquivalentObjectProperties containing both. -/
+
+theorem ELC.renInj : ∀ {c d : ELC}, c.ren = d.ren → c = d
+  | .top, .top, _ => rfl
+  | .atom n, .atom m, h => by simp [ELC.ren] at h; rw [h]
+  | .and c1 d1, .and c2 d2, h => by
+    simp [ELC.ren] at h
+    rw [ELC.renInj h.1, ELC.renInj h.2]
+  | .ex r c, .ex s d, h => by
+    simp [ELC.ren] at h
+    have hrs : r = s := by omega
+    rw [hrs, ELC.renInj h.2]
+  | .top, .atom _, h | .top, .and _ _, h | .top, .ex _ _, h
+  | .atom _, .top, h | .atom _, .and _ _, h | .atom _, .ex _ _, h
+  | .and _ _, .top, h | .and _ _, .atom _, h | .and _ _, .ex _ _, h
+  | .ex _ _, .top, h | .ex _ _, .atom _, h | .ex _ _, .and _ _, h => by
+    simp [ELC.ren] at h
+
+theorem two_div' (r : Nat) : 2 * r / 2 = r := by omega
+theorem two1_div' (r : Nat) : (2 * r + 1) / 2 = r := by omega
+
+theorem bbl_tau_fwd {O : List ELAx} {r : Nat} {c : ELC} (h : ImposesBBL O r c) :
+    ImposesBBL (tau O) (2 * r) c.ren := by
+  have mem : ∀ {ax b}, ax ∈ O → b ∈ tauAx ax → b ∈ tau O :=
+    fun hax hb => List.mem_flatMap.2 ⟨_, hax, hb⟩
+  induction h with
+  | @direct r0 c0 hm =>
+    exact ImposesBBL.eqL (s := 2 * r0 + 1) (mem hm (by simp [tauAx]))
+      (.direct (mem hm (by simp [tauAx])))
+  | up hm _ ih => exact .up (mem hm (by simp [tauAx])) ih
+  | eqL hm _ ih => exact .eqL (mem hm (by simp [tauAx])) ih
+  | eqR hm _ ih => exact .eqR (mem hm (by simp [tauAx])) ih
+
+theorem bbl_tau_bwd {O : List ELAx} {m : Nat} {c' : ELC} (h : ImposesBBL (tau O) m c') :
+    ∃ c, c' = c.ren ∧ ImposesBBL O (m / 2) c := by
+  induction h with
+  | direct hm =>
+    simp only [tau, List.mem_flatMap] at hm
+    obtain ⟨ax, hax, hb⟩ := hm
+    cases ax <;> simp [tauAx] at hb
+    obtain ⟨rfl, rfl⟩ := hb
+    exact ⟨_, rfl, by rw [two1_div']; exact .direct hax⟩
+  | up hm _ ih =>
+    obtain ⟨c, rfl, hc⟩ := ih
+    refine ⟨c, rfl, ?_⟩
+    simp only [tau, List.mem_flatMap] at hm
+    obtain ⟨ax, hax, hb⟩ := hm
+    cases ax <;> simp [tauAx] at hb
+    obtain ⟨rfl, rfl⟩ := hb
+    rw [two_div'] at hc ⊢
+    exact .up hax hc
+  | eqL hm _ ih =>
+    obtain ⟨c, rfl, hc⟩ := ih
+    refine ⟨c, rfl, ?_⟩
+    simp only [tau, List.mem_flatMap] at hm
+    obtain ⟨ax, hax, hb⟩ := hm
+    cases ax <;> simp [tauAx] at hb
+    · obtain ⟨rfl, rfl⟩ := hb
+      rw [two_div'] at hc ⊢
+      exact .eqL hax hc
+    · obtain ⟨rfl, rfl⟩ := hb
+      rw [two1_div'] at hc
+      rw [two_div']
+      exact hc
+  | eqR hm _ ih =>
+    obtain ⟨c, rfl, hc⟩ := ih
+    refine ⟨c, rfl, ?_⟩
+    simp only [tau, List.mem_flatMap] at hm
+    obtain ⟨ax, hax, hb⟩ := hm
+    cases ax <;> simp [tauAx] at hb
+    · obtain ⟨rfl, rfl⟩ := hb
+      rw [two_div'] at hc ⊢
+      exact .eqR hax hc
+    · obtain ⟨rfl, rfl⟩ := hb
+      rw [two_div'] at hc
+      rw [two1_div']
+      exact hc
+
+/-- PROF-3 repair, GENERAL: under the repaired definition the bypass no longer works:
+    τ(O) passes the repaired restriction only if O itself does.  Hence the whole class of
+    rewriting witnesses (every O violating the restriction) stays excluded. -/
+theorem repair_tau_reflects (O : List ELAx) (h : BBLRange (tau O)) : BBLRange O := by
+  intro rs s c hc himp rn hlast
+  have hc' : ELAx.chain (rs.map (2 * ·)) (2 * s) ∈ tau O :=
+    List.mem_flatMap.2 ⟨_, hc, by simp [tauAx]⟩
+  have hlast' : (rs.map (2 * ·)).getLast? = some (2 * rn) := by
+    rw [List.getLast?_map, hlast]; rfl
+  obtain ⟨c', hcc, hi⟩ := bbl_tau_bwd (h _ _ _ hc' (bbl_tau_fwd himp) _ hlast')
+  rw [ELC.renInj hcc.symm, show 2 * rn / 2 = rn by omega] at hi
+  exact hi
+
+/-- PROF-3 repair does not change ontologies without property equivalences: there the
+    literal and repaired readings coincide. -/
+theorem repair_readings_coincide_without_equiv (O : List ELAx)
+    (hno : ∀ r s, ELAx.equiv r s ∉ O) (r : Nat) (c : ELC) :
+    Imposes O r c ↔ ImposesBBL O r c := by
+  constructor
+  · intro h
+    induction h with
+    | direct hm => exact .direct hm
+    | up hm _ ih => exact .up hm ih
+  · intro h
+    induction h with
+    | direct hm => exact .direct hm
+    | up hm _ ih => exact .up hm ih
+    | eqL hm _ _ => exact absurd hm (hno _ _)
+    | eqR hm _ _ => exact absurd hm (hno _ _)
+
+/-- Positive example still accepted: chain r∘t ⊑ s with range(s, A) and range(t, A). -/
+def O_good : List ELAx := [.chain [0, 1] 2, .range 2 (.atom 0), .range 1 (.atom 0)]
+
+theorem repair_accepts_O_good : BBLRange O_good := by
+  intro rs s c hc _ rn hlast
+  simp [O_good] at hc
+  obtain ⟨rfl, rfl⟩ := hc
+  cases hlast
+  -- every imposed range on s = 2 is `atom 0`
+  rename_i himp
+  have : c = .atom 0 := by
+    cases himp with
+    | direct hm => simp [O_good] at hm; exact hm
+    | up hm _ => simp [O_good] at hm
+    | eqL hm _ => simp [O_good] at hm
+    | eqR hm _ => simp [O_good] at hm
+  subst this
+  exact .direct (by simp [O_good])
+
 /-! ## Headline theorems (all checked with `#print axioms`: at most propext,
     Classical.choice, Quot.sound)
 
@@ -862,6 +1138,15 @@ theorem tau_O_bad_entails :
     * `tau_passes_literal`              : every rewritten ontology passes Section 2.2.6
     * `tau_subsumption_iff`             : the rewriting preserves all subsumptions
     * `O_bad_violates_literal`, `tau_O_bad_violates_BBL`, `tau_O_bad_entails`
+  REPAIRS (see audit/semweb/repairs/owl-profiles.md):
+    PROF-1: `repair_maxdqc2_sound`, `repair_maxdqc1_sound` (general soundness w.r.t. the
+            RDF-Based Semantics Table 5.6 condition), `repaired_rules_detect_O1`,
+            `repair_maxdqc1_detects` (witnesses), `repair_keeps_consistent_variant`
+    PROF-2: `repair_prpkey_sound_if_named`, `repair_key_witness_named`
+    PROF-3: `repair_tau_reflects` (bypass closed for every O), `tau_O_bad_violates_BBL`,
+            `repair_readings_coincide_without_equiv`, `repair_accepts_O_good`
+  NOT formalised: completeness of the repaired rule set (PR1 in general); the PSPACE
+  lower bound of Baader-Brandt-Lutz 2008 and the Section 11.2 compliance of its family.
 -/
 
 end Owl2Verify.SemWeb.OwlProfiles

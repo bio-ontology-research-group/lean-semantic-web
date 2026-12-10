@@ -1,0 +1,7 @@
+== o3.ofn loaded
+  [input] axioms=2 ontAnnots=1
+    ONTANN Annotation(Annotation(<http://example.org/q> "1") <http://example.org/p> "v")
+  [reload-rdfxml] axioms=2 ontAnnots=1
+    ONTANN Annotation(Annotation(<http://example.org/q> "1") <http://example.org/p> "v")
+  [reload-turtle] axioms=2 ontAnnots=1
+    ONTANN Annotation(Annotation(<http://example.org/q> "1"^^xsd:string) <http://example.org/p> "v"^^xsd:string)

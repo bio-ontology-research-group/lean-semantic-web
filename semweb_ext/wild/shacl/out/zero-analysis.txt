@@ -1,0 +1,14 @@
+file | star/opt paths | in shape with targetNode | with minCount>=1 or hasValue
+007__diffplug__spotless__testlib__src__main__resources__rdf__ttl__input__shacl-shacl.ttl | 2 | 0 | 1
+008__apache__jena__jena-shacl__src__main__resources__std__shacl-shacl.ttl | 2 | 0 | 1
+013__w3c__data-shapes__shacl__shacl-shacl.ttl | 2 | 0 | 1
+018__diffplug__spotless__testlib__src__main__resources__rdf__ttl__expected__v2.0.0-default__shacl-shacl.ttl | 2 | 0 | 1
+019__diffplug__spotless__testlib__src__main__resources__rdf__ttl__expected__v2.0.0-style01__shacl-shacl.ttl | 2 | 0 | 1
+023__RDFLib__pySHACL__pyshacl__assets__shacl-shacl.ttl | 2 | 0 | 1
+037__BlueBrain__nexus__delta__rdf__src__main__resources__shacl-shacl.ttl | 2 | 0 | 1
+038__qudt__qudt-public-repo__src__build__validation__SHACL-SHACL.ttl | 2 | 0 | 1
+041__w3c__data-shapes__shacl12-vocabularies__shacl-shacl.ttl | 2 | 0 | 1
+045__BlueBrain__nexus__docs__src__main__paradox__schemas__shacl-20170720.ttl | 2 | 0 | 1
+071__TopQuadrant__shacl__src__main__resources__rdf__dash.ttl | 1 | 0 | 0
+076__RDFLib__pySHACL__pyshacl__assets__dash.ttl | 1 | 0 | 0
+085__kg-construct__rml-core__shapes__shacl.ttl | 2 | 0 | 1

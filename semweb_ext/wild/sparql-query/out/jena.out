@@ -1,0 +1,70 @@
+=== W1_bind_in_exists
+s,x
+=== W1b_not_exists_bind
+s,x
+http://e/a,2
+=== W1c_bind_same_value
+s,x
+http://e/a,2
+=== W1d_bind_fresh_control
+s,x
+http://e/a,2
+=== W2b_values_same_value
+x
+2
+=== W2c_values_other_var_control
+x
+1
+=== W2_values_vs_as
+x
+=== W3b_bind_fresh_control
+o,o1,o2
+1,5,2
+=== W3_bindscope7
+BIND: Variable used when already in-scope: ?o1 in BIND(( 1 + ?o ) AS ?o1)
+=== W4b_nps_var
+x,y
+http://e/a,http://e/b
+=== W4c_nps_mixed
+x,y
+http://e/c,http://e/a
+http://e/a,http://e/b
+http://e/b,http://e/a
+=== W4_nps
+
+
+=== W5b_not_exists_bnode
+x
+_:b0
+=== W5c_bnode_nodata
+x
+=== W5d_bnode_data_any
+x
+_:b0
+=== W5_exists_bnode
+x
+=== W6b_not_exists_minus_realistic
+x
+http://e/a
+=== W6_exists_minus
+x
+=== W8b_count_emptypattern
+c
+1
+=== W8c_groupby_empty
+s,c
+=== W8_count_empty
+c
+0
+=== W8d_count_having
+c
+0
+=== W8e_sum_empty
+c,m
+0,
+=== W8f_ask_having
+c
+0
+=== W9_nested_filter
+s,v,w
+http://e/a,1,

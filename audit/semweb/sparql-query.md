@@ -184,6 +184,14 @@ of the Recommendation and of the 1.2 WD) unless marked informative.
 - Inside EXISTS in 1.2, sub-selects see the context (correlated even for non-projected variables):
   a design choice discussed in #76/#251, not a contradiction.
 
+## Repairs
+
+Proposed spec repairs, Lean repair theorems and a Lean coverage table:
+`audit/semweb/repairs/sparql-query.md`. Repair theorems are in Section 6 of the Lean module
+(`repair_bind_exists_*`, `repair_values_as_*`, `repair_nps_*`, `repair_bnode_v12`,
+`repair_minus_flip_v12`, `repair_ctx_minus_*`, `disjointOn_all`, `repair_minusOn_all`,
+`repair_count_*`, `repair_nested_filter_v12`, `repair_leftjoin_fixed`, `repair_bind_example_v12`).
+
 ## Lean status
 
 `Owl2Verify/SemWeb/SparqlQuery.lean` compiles with zero errors and zero warnings. All 36 headline

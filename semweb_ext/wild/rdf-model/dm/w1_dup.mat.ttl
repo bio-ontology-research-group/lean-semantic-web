@@ -1,0 +1,2 @@
+_:be22107ecedf889e32f76c3103e3bc430361fe32688fc5282793bcaaed106c1a <http://ex.org/T#a> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:bcb5f5678b5bcb6b1cdd2a4c6c46599b3ae98091b8b4a4ba9a8e79f4f4415eda a <http://ex.org/T> .

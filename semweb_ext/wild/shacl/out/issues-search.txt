@@ -1,0 +1,257 @@
+## w3c/data-shapes / qualifiedValueShapesDisjoint
+https://github.com/w3c/data-shapes/issues/1332 open New list constraint component: `sh:someMemberShape`
+https://github.com/w3c/data-shapes/issues/1199 open An Approach for Introducing Recursion in SHACL
+https://github.com/w3c/data-shapes/issues/341 open Use case: A boolean property being true disallowing another property
+https://github.com/w3c/data-shapes/issues/875 closed [PROF] SHACL Profile proposal: disallowing recursive constraints
+https://github.com/w3c/data-shapes/issues/565 open Define/clarify handling of recursive shapes
+https://github.com/w3c/data-shapes/issues/92 closed Disjointness of Qualified Value Shapes
+https://github.com/w3c/data-shapes/issues/47 closed clarification on the semantics of sh:qualifiedValueShapesDisjoint
+## w3c/data-shapes / ill-typed
+https://github.com/w3c/data-shapes/issues/142 open Improve validation involving XSD integer datatypes
+https://github.com/w3c/data-shapes/issues/1298 closed SHACL Core AI review
+https://github.com/w3c/data-shapes/issues/1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+https://github.com/w3c/data-shapes/issues/176 closed Make `sh:prefixes` optional in SHACL-SPARQL queries
+## w3c/data-shapes / ill-formed
+https://github.com/w3c/data-shapes/issues/1410 open Design review: SPARQL-RL (2026-12-04)
+https://github.com/w3c/data-shapes/issues/1177 open [UI] Decisions: Add SHACL Render Manager? By that name?
+https://github.com/w3c/data-shapes/issues/1199 open An Approach for Introducing Recursion in SHACL
+https://github.com/w3c/data-shapes/issues/1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+https://github.com/w3c/data-shapes/issues/1298 closed SHACL Core AI review
+https://github.com/w3c/data-shapes/issues/1434 closed Design Review: SHACL12 Node Expressions (2026-11-01)
+https://github.com/w3c/data-shapes/issues/1320 closed SHACL SPARQL AI Review
+https://github.com/w3c/data-shapes/issues/176 closed Make `sh:prefixes` optional in SHACL-SPARQL queries
+https://github.com/w3c/data-shapes/issues/830 closed Support for owl:versionIRI?
+https://github.com/w3c/data-shapes/issues/124 closed Issue with "strange path" tests
+https://github.com/w3c/data-shapes/issues/115 closed Ill-formed example for SPARQL-based Targets
+https://github.com/w3c/data-shapes/issues/239 closed syntax-rule-prefixes-duplicates should be more lenient
+https://github.com/w3c/data-shapes/issues/96 closed nodeValidator-ask-001 and propertyValidator-ask-001 tests need revision
+https://github.com/w3c/data-shapes/issues/65 closed behaviour of SHACL Core implementation on shapes graphs with ill-formed SHACL-SPARQL const
+https://github.com/w3c/data-shapes/issues/91 closed Can sh:hasValue point to multiple values?
+https://github.com/w3c/data-shapes/issues/75 closed path syntax too liberal
+https://github.com/w3c/data-shapes/issues/63 closed behaviour of SHACL Core implementations on shapes graphs with SHACL-SPARQL constructs
+https://github.com/w3c/data-shapes/issues/73 closed denial of service security problems with SERVICE
+https://github.com/w3c/data-shapes/issues/61 closed problematic cases for pre-binding
+https://github.com/w3c/data-shapes/issues/55 closed inconsistent requirements for sh:focusNode
+## w3c/data-shapes / zeroOrMorePath
+https://github.com/w3c/data-shapes/issues/1480 open [UI] Scoring graph tweaks
+https://github.com/w3c/data-shapes/issues/1332 open New list constraint component: `sh:someMemberShape`
+https://github.com/w3c/data-shapes/issues/195 open Support for the {n,m} form for property paths
+https://github.com/w3c/data-shapes/issues/165 open protect from cyclical sh:path
+https://github.com/w3c/data-shapes/issues/242 closed define sh:ReferenceShape, sh:SimpleShape to be able to limit validation effort
+https://github.com/w3c/data-shapes/issues/586 closed [UI] Support for complex SHACL property paths in edit mode
+https://github.com/w3c/data-shapes/issues/429 closed `sh:xone` and list length
+https://github.com/w3c/data-shapes/issues/391 closed feat: better support for collections
+https://github.com/w3c/data-shapes/issues/301 closed Alternative property for computed values
+## w3c/data-shapes / sibling
+https://github.com/w3c/data-shapes/issues/1332 open New list constraint component: `sh:someMemberShape`
+https://github.com/w3c/data-shapes/issues/1432 closed The definition of cousin in example 5, section 3.6 is limited
+https://github.com/w3c/data-shapes/issues/1426 closed Design review: SHACL 1.2 Inference Rules (2026-10-30)
+https://github.com/w3c/data-shapes/issues/1424 closed Complete Null Profile of SKOS
+https://github.com/w3c/data-shapes/issues/228 open IRI introspection
+https://github.com/w3c/data-shapes/issues/1221 closed Validation report reporting on matched target nodes
+https://github.com/w3c/data-shapes/issues/1298 closed SHACL Core AI review
+https://github.com/w3c/data-shapes/issues/901 closed Rules vocabulary file location
+https://github.com/w3c/data-shapes/issues/1266 closed Two unrunnable fixtures in shacl12-test-suite/tests/core/node/: in-003.ttl (undeclared shs
+https://github.com/w3c/data-shapes/issues/1199 open An Approach for Introducing Recursion in SHACL
+https://github.com/w3c/data-shapes/issues/1410 open Design review: SPARQL-RL (2026-12-04)
+https://github.com/w3c/data-shapes/issues/930 closed Create a running example for the rules description section
+https://github.com/w3c/data-shapes/issues/1434 closed Design Review: SHACL12 Node Expressions (2026-11-01)
+https://github.com/w3c/data-shapes/issues/479 closed `sh:order` should be a number
+https://github.com/w3c/data-shapes/issues/266 closed Clarify that values of sh:order can be xsd:integer
+https://github.com/w3c/data-shapes/issues/282 closed SHACL Rules - discussion of scope and direction
+https://github.com/w3c/data-shapes/issues/92 closed Disjointness of Qualified Value Shapes
+## w3c/data-shapes / xsd:date
+https://github.com/w3c/data-shapes/issues/820 open Validating un-asserted claims
+https://github.com/w3c/data-shapes/issues/1489 open [UI] Widget scores: a `sh:nodeKind` list should match if the widget fits any member
+https://github.com/w3c/data-shapes/issues/1480 open [UI] Scoring graph tweaks
+https://github.com/w3c/data-shapes/issues/881 open Pattern for preferred properties with tolerated alternatives
+https://github.com/w3c/data-shapes/issues/643 open Packaging rules, shapes, and data, with a defined execution order
+https://github.com/w3c/data-shapes/issues/1295 closed Should we introduce an annotation property for the _type_ a shape maps to in code, next to
+https://github.com/w3c/data-shapes/issues/1225 open What are the requirements for the scoring system algorithm?
+https://github.com/w3c/data-shapes/issues/934 closed Should the vocabularies (really) use schema.org?
+https://github.com/w3c/data-shapes/issues/230 closed sh:pattern does not allow testing IRIs
+https://github.com/w3c/data-shapes/issues/731 closed SHACL UI - xsd:date has score 10 for both `shui:DatePickerEditor` and `shui:TextFieldEdito
+https://github.com/w3c/data-shapes/issues/444 closed Core should have a Getting Started section
+https://github.com/w3c/data-shapes/issues/709 closed Support for units and currencies
+https://github.com/w3c/data-shapes/issues/379 closed Support for RDF 1.2 triple terms (without asserted triple)
+https://github.com/w3c/data-shapes/issues/160 closed Multivalued or union sh:dataType
+https://github.com/w3c/data-shapes/issues/300 closed Support for RDF 1.2 triple terms
+https://github.com/w3c/data-shapes/issues/222 closed Node Expressions
+https://github.com/w3c/data-shapes/issues/35 closed Inclusion of sh:phase and sh:Phase
+## RDFLib/pySHACL / qualifiedValueShapesDisjoint
+https://github.com/RDFLib/pySHACL/issues/213 closed Trouble with qualified value shape
+https://github.com/RDFLib/pySHACL/issues/164 closed QualifiedValueShape validates correctly but shows wrong messages
+## RDFLib/pySHACL / ill-typed
+https://github.com/RDFLib/pySHACL/issues/345 open sh:maxInclusive / sh:maxExclusive pass for an ill-typed literal when the bound has a diffe
+https://github.com/RDFLib/pySHACL/issues/287 open Issue with PySHACL Validation of xsd:decimal in JSON-LD when literal is not quoted
+https://github.com/RDFLib/pySHACL/issues/151 open Validating xsd:date and xsd:dateTime
+https://github.com/RDFLib/pySHACL/issues/72 closed how to validate a property whose value is an URL?
+## RDFLib/pySHACL / ill-formed
+https://github.com/RDFLib/pySHACL/issues/60 open [Discussion] PySHACL Alternate Modes
+## RDFLib/pySHACL / zeroOrMorePath
+https://github.com/RDFLib/pySHACL/issues/342 open Path evaluation: inverse of a sequence evaluated in the wrong order; `$PATH` invalid for `
+https://github.com/RDFLib/pySHACL/issues/227 closed Difference between PySHACL and TopBraid SHACL API
+https://github.com/RDFLib/pySHACL/issues/129 closed Validator feature is not implemented: `sh:zeroOrMorePaths` and `sh:oneOrMorePaths`
+https://github.com/RDFLib/pySHACL/issues/130 closed Shape with `sh:oneOrMorePath` raises a runtime error
+## RDFLib/pySHACL / xsd:date
+https://github.com/RDFLib/pySHACL/issues/151 open Validating xsd:date and xsd:dateTime
+https://github.com/RDFLib/pySHACL/issues/167 open Fails on xsd:dateTimeStamp rdfs:subClassOf xsd:dateTime. Howto enforce inheritance?
+https://github.com/RDFLib/pySHACL/issues/181 closed sh:datatype in sh:PropertyShape
+https://github.com/RDFLib/pySHACL/issues/123 closed Can't handle stand-alone PropertyShapes
+https://github.com/RDFLib/pySHACL/issues/75 closed Command line option --abort has no effect
+https://github.com/RDFLib/pySHACL/issues/62 closed Parsing of json-ld datagraph fails with cli
+## apache/jena / qualifiedValueShapesDisjoint
+https://github.com/apache/jena/issues/4511 open SHACL qualified disjoint validation can throw NPE for shared property shapes
+## apache/jena / ill-formed
+https://github.com/apache/jena/issues/3931 closed No Unicode surrogates in escape sequences
+https://github.com/apache/jena/issues/2020 closed Jena5 Node Changes
+https://github.com/apache/jena/issues/2021 closed Jena5 Model API changes
+## apache/jena / sibling
+https://github.com/apache/jena/issues/4511 open SHACL qualified disjoint validation can throw NPE for shared property shapes
+https://github.com/apache/jena/issues/4298 open xsd:integer(' 1 ') with leading/trailing whitespace errors, contradicting isNumeric, arith
+https://github.com/apache/jena/issues/2853 open SHACLC: add `name, description, group, order, defaultValue`
+https://github.com/apache/jena/issues/4407 open TDB2: SPARQL Update COPY/MOVE (and ADD after an earlier write) can silently lose triples (
+https://github.com/apache/jena/issues/4174 closed Triple term from BIND inside a sub-SELECT is silently dropped when the sub-SELECT is joine
+## apache/jena / xsd:date
+https://github.com/apache/jena/issues/4299 open xsd:date equality normalizes to the UTC calendar day, contradicting date subtraction: a = 
+https://github.com/apache/jena/issues/4298 open xsd:integer(' 1 ') with leading/trailing whitespace errors, contradicting isNumeric, arith
+https://github.com/apache/jena/issues/3628 closed riot returns a non-zero exit code when only printing warnings
+https://github.com/apache/jena/issues/3597 closed Schemagen VersionInfo is URI
+https://github.com/apache/jena/issues/1720 closed "Safe" flag for riot RDFS inference
+https://github.com/apache/jena/issues/1706 closed Add SPARQL function ADJUST which adjusts the timezone of time and date related datatypes.
+## TopQuadrant/shacl / qualifiedValueShapesDisjoint
+https://github.com/TopQuadrant/shacl/issues/91 closed shaclc->shacl outputs `;` instead of `.`
+## TopQuadrant/shacl / zeroOrMorePath
+https://github.com/TopQuadrant/shacl/issues/196 open Validation of rdf:List or containers (rdf:Seq)
+https://github.com/TopQuadrant/shacl/issues/78 closed Extend model with SHPath
+https://github.com/TopQuadrant/shacl/issues/112 closed Blank prefixes in SHACL property paths error out
+## TopQuadrant/shacl / sibling
+https://github.com/TopQuadrant/shacl/issues/110 closed Unexpected ClosedConstraintComponent Violation on valid property when using sh:or/sh:xor?
+## TopQuadrant/shacl / xsd:date
+https://github.com/TopQuadrant/shacl/issues/92 closed shacl conversion: malformed lists
+https://github.com/TopQuadrant/shacl/issues/102 closed Validation via CLI not working
+https://github.com/TopQuadrant/shacl/issues/10 closed Datatype constraint not accepting 0000 as valid xsd:gYear value
+## eclipse-rdf4j/rdf4j / qualifiedValueShapesDisjoint
+https://github.com/eclipse-rdf4j/rdf4j/issues/2858 open SHACL - complete qualified value shapes implementation
+## eclipse-rdf4j/rdf4j / ill-typed
+https://github.com/eclipse-rdf4j/rdf4j/issues/6053 open `isNUMERIC` returns `true` for an out-of-range `"1200"^^xsd:byte` literal
+https://github.com/eclipse-rdf4j/rdf4j/issues/6048 open Equality `FILTER` on an ill-typed `xsd:dateTime` literal evaluates to `true` instead of a 
+https://github.com/eclipse-rdf4j/rdf4j/issues/6047 open Equality `FILTER` on an ill-typed `xsd:integer` literal evaluates to `true` instead of a t
+https://github.com/eclipse-rdf4j/rdf4j/issues/4149 closed SHACL validation should check ill-typed literals (as specified by SPARQL 1.1)
+## eclipse-rdf4j/rdf4j / zeroOrMorePath
+https://github.com/eclipse-rdf4j/rdf4j/issues/5130 open SHACL - Support sh:oneOrMorePath, sh:zeroOrMorePath and sh:zeroOrOnePath
+https://github.com/eclipse-rdf4j/rdf4j/issues/5322 closed Slow evaluation of query with ZeroOrMorePath-expression
+## eclipse-rdf4j/rdf4j / sibling
+https://github.com/eclipse-rdf4j/rdf4j/issues/5843 open NativeStore BTree corruption (IllegalArgumentException: Trying to remove largest value fro
+https://github.com/eclipse-rdf4j/rdf4j/issues/6192 closed Preserve correlated inputs and captured scopes across query evaluation
+https://github.com/eclipse-rdf4j/rdf4j/issues/6015 closed SHACL SPARQL validation: avoid folding constraint branches into a single UNION query
+https://github.com/eclipse-rdf4j/rdf4j/issues/6100 closed Adaptive filter placement from observed query execution work
+https://github.com/eclipse-rdf4j/rdf4j/issues/5970 closed LmdbStore: native heap corruption aborting the JVM; committed and readable data lost witho
+https://github.com/eclipse-rdf4j/rdf4j/issues/1504 closed SHACL - Use sub-directory instead of sibling directory for shapes
+https://github.com/eclipse-rdf4j/rdf4j/issues/1023 closed LocalRepositoryManager in rdf4j-runtime-osgi (version 2.3.1) does not support HTTPReposito
+## eclipse-rdf4j/rdf4j / xsd:date
+https://github.com/eclipse-rdf4j/rdf4j/issues/6391 open Comparing a zoned with a zoneless `xsd:time` is true in both directions; `xsd:date` is ord
+https://github.com/eclipse-rdf4j/rdf4j/issues/5123 closed Attempting to add RDF* Data to a Native Repository Breaks the Repository
+https://github.com/eclipse-rdf4j/rdf4j/issues/4158 closed Support for xsd:date cast function
+https://github.com/eclipse-rdf4j/rdf4j/issues/2090 closed QueryEvaluationException: Unknown function 'http://www.w3.org/2001/XMLSchema#date'
+https://github.com/eclipse-rdf4j/rdf4j/issues/280 closed spif:Test-dateFormat-1 test in module rdf4j-spin-sail fails when using the Italian locale
+## zazuko/rdf-validate-shacl / xsd:date
+https://github.com/zazuko/rdf-validate-shacl/issues/167 open Constraint not applied to subclass
+https://github.com/zazuko/rdf-validate-shacl/issues/46 closed How to validate literals based on their datatype IRI?
+https://github.com/zazuko/rdf-validate-shacl/issues/45 closed Use of '<' character in report messages is confusing.
+https://github.com/zazuko/rdf-validate-shacl/issues/37 closed Validationreport sourceShape is a blank node
+https://github.com/zazuko/rdf-validate-shacl/issues/25 closed Closed shapes lead to a TypeError
+## rudof-project/rudof / qualifiedValueShapesDisjoint
+https://github.com/rudof-project/rudof/issues/936 open SHACL: sh:qualifiedValueShapesDisjoint lists every sibling in each qualified shape (quadra
+https://github.com/rudof-project/rudof/issues/21 open SHACL RDF parser
+https://github.com/rudof-project/rudof/issues/930 closed SHACL: the dependency graph misses or mislabels the edges of sh:not, sh:xone, sh:qualified
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leechuck/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+## TopQuadrant/shacl-js / sibling
+https://github.com/TopQuadrant/shacl-js/issues/1 closed Re-align dash.ttl and dash.js between shacl and shacl-js repos
+https://github.com/TopQuadrant/shacl-js/issues/5 closed Create distribution that does not require rdflib
+## TopQuadrant/shacl-js / xsd:date
+https://github.com/TopQuadrant/shacl-js/issues/26 closed Validation failure when using a JSON-LD shape file
+https://github.com/TopQuadrant/shacl-js/issues/22 closed rdfs:subClassOf property inheritance

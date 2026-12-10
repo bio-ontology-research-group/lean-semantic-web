@@ -1,0 +1,7 @@
+A anon []  WHERE 2 distinct sols              rdflib=2 oxigraph=2
+B labelled _:x, 2 distinct sols               rdflib=2 oxigraph=2
+C anon [], duplicate sols VALUES(1 1)         rdflib=1 oxigraph=2
+D anon [], subselect project ?v (dup)         rdflib=1 oxigraph=2
+E anon [], UNION of 2 identical               rdflib=1 oxigraph=2
+F labelled _:x, subselect (dup)               rdflib=1 oxigraph=2
+G anon, dup via SELECT w/o var                rdflib=2 oxigraph=2

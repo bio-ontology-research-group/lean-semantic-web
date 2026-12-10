@@ -1,0 +1,14 @@
+=== siblingLiar
+=== siblingTruth
+=== variantLiar
+=== variantTruth
+=== zeroLength
+  sh:conforms  true
+=== datatypeDate
+  sh:conforms  false;
+=== datatypeMulti
+  sh:conforms  false;
+=== zeroLengthControl
+  sh:conforms  false;
+=== zeroLengthPresentNoEdge
+  sh:conforms  true

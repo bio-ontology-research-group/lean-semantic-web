@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT (COUNT(*) AS ?c) WHERE { ?s ?p ?o } HAVING (COUNT(*) = 0)

@@ -1,0 +1,8 @@
+@import triple :- turtle{resource="data.ttl"} .
+q(?x) :- triple(?x, <http://example.org/p>, "1"^^<http://www.w3.org/2001/XMLSchema#integer>) .
+q2(?x) :- triple(?x, <http://example.org/p>, 1) .
+q3(?x) :- triple(?x, <http://example.org/p>, "01"^^<http://www.w3.org/2001/XMLSchema#integer>) .
+@export q :- csv{} .
+@export q2 :- csv{} .
+@export q3 :- csv{} .
+@export triple :- csv{} .

@@ -19,6 +19,8 @@
 
 ## Findings
 
+Repairs and Lean coverage: `audit/semweb/repairs/owl-rdf-based.md`.
+
 ### OWLRDF-1: an annotated AnnotationAssertion cannot be parsed back from its own RDF translation
 
 - Kind: 3 false claim (also 4: OWL API deviates from the text and does the sensible thing).
@@ -59,6 +61,9 @@
   - `c1_axiom_node_stuck`: the triple `_:x rdf:type owl:Axiom` is in G in every reachable state.
   - `c1_round_never_empties`: the same under the round reading (all matches of a phase applied together).
   - `c1_repaired_parses`: with the repair below, every rule order ends with empty G and returns exactly O1.
+  - `c4_parse_never_empties`: combined witness (two annotated annotation assertions sharing one main triple).
+  - Repair theorems (both readings): `repair_c1_one`, `repair_c1_round`, `repair_c4_one`, `repair_c4_round`,
+    `repair_c1plain_one`, `repair_c1plain_round` (see the repairs file).
   - `c1plain_spec_parses`: the same ontology without the axiom annotation round-trips under the literal rules
     (so the failure is due to the annotation case, not to the model).
 - Repair: block Table 10 row 1 also when an `owl:Axiom` node reifies the triple, and add a row that turns main
@@ -127,6 +132,10 @@
   - `c2_repaired_parses`, `c3_repaired_parses`: a one-match repair (remove the main triple only with its last
     remaining reification) parses back exactly on every order.
   - `c2single_spec_parses`, `c3single_spec_parses`: with one reification only, the one-match rules round-trip.
+  - Repair theorems (both readings agree): `repair_c2_one`, `repair_c2_round`, `repair_c3_one`, `repair_c3_round`,
+    `repair_readings_agree`, `repair_c2single_*`, `repair_c3single_*`, general lemma `repair_cleanup_exact`.
+    Note: the repair's removal rule changed in the repair round (main triple removed once no reification is
+    left, after each match or round); `c*_repaired_parses` now refer to that rule.
 - Modelling gaps: as for OWLRDF-1; the round mode is built from the one-match successors (same guards evaluated
   on the round's starting G), which is one natural formalisation of "rounds", not the only one.
 - Prior knowledge: NOT FOUND (same searches as OWLRDF-1; the 2008 WG threads cover only one plain plus one

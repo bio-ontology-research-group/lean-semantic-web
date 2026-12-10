@@ -1,0 +1,2 @@
+@prefix : <http://e/> .
+:s :p 1 . :s :q 5 .

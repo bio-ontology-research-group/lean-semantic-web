@@ -1,0 +1,6 @@
+A anon [] 2 distinct sols                triples inserted = 2 distinct bnodes = 2
+C anon [] duplicate VALUES(1 1)          triples inserted = 2 distinct bnodes = 2
+D anon [] subselect project ?v (dup)     triples inserted = 2 distinct bnodes = 2
+E anon [] UNION of 2 identical           triples inserted = 2 distinct bnodes = 2
+F _:x subselect (dup)                    triples inserted = 2 distinct bnodes = 2
+Comunica COUNT [] a rdf:Property on empty: 0

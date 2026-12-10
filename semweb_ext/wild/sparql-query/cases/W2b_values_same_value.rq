@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT (2 AS ?x) WHERE { } VALUES ?x { 2 }

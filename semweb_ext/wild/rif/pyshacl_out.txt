@@ -1,0 +1,15 @@
+pyshacl 0.40.2
+data literal: ['"01"^^<http://www.w3.org/2001/XMLSchema#integer>']
+conforms: False
+Validation Report
+Conforms: False
+Results (2):
+Constraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:hasValue Literal("1", datatype=xsd:integer) ; sh:path ex:p ]
+	Focus Node: ex:s
+	Result Path: ex:p
+	Message: Node ex:s->ex:p does not contain a value in the set: ['Literal("1", datatype=xsd:integer)']
+Constraint Violation in InConstraintComponent (http://www.w3.org/ns/shacl#InConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:in ( Literal("1", datatype=xsd:integer) ) ; sh:path ex:p 

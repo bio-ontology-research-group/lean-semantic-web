@@ -40,6 +40,8 @@
   * SHACL-4 (`seqPath_*`, editorial): read literally, the path mapping of a sequence path
     descends to a one-member list, which is no SHACL property path, so it is undefined for
     every sequence path (shown for two and three members).
+  * Repairs (`repair_*`): amended definitions for SHACL-1..4 with proofs that they remove
+    the defects (SHACL-1 and SHACL-2 in general, SHACL-3/4 on witnesses plus general lemmas).
   * Recursion (`rec_*`): the minimal recursive shapes graphs `S sh:not S` (no consistent
     reading) and `S sh:node S` (two consistent readings).
 
@@ -947,6 +949,469 @@ theorem rec_node_two_readings (G : Graph) :
     simp [step, lookup, recNodeSG, h']
     exact h
 
+/-! ## Repairs -/
+
+/-! ### SHACL-1 repair: count sibling shapes as references (Sec. 3.4.3)
+
+  Repaired definition: "A shape s1 in an RDF graph G refers to shape s2 in G if it has s2 as
+  value for some non-list-taking, shape-expecting parameter ..., or s2 as a member of the value
+  for some list-taking, shape-expecting parameter ..., or if s1 has true as value for
+  sh:qualifiedValueShapesDisjoint and s2 is a sibling shape for s1."
+  This is exactly `deps`. -/
+
+def refersRep (SG : ShapesGraph) (s : ShapeId) : List ShapeId := deps SG s
+
+inductive DepsPlus (SG : ShapesGraph) : ShapeId → ShapeId → Prop where
+  | base {s d : ShapeId} : d ∈ refersRep SG s → DepsPlus SG s d
+  | trans {s m d : ShapeId} : m ∈ refersRep SG s → DepsPlus SG m d → DepsPlus SG s d
+
+/-- "Recursive shape" under the repaired definition. -/
+def RecursiveRep (SG : ShapesGraph) (s : ShapeId) : Prop := DepsPlus SG s s
+
+/-- The repair only adds edges: every old reference is a repaired reference. -/
+theorem refers_sub_refersRep {SG : ShapesGraph} {s d : ShapeId} (h : d ∈ refers SG s) :
+    d ∈ refersRep SG s := by
+  unfold refersRep deps
+  unfold refers at h
+  cases hl : lookup SG s with
+  | none => rw [hl] at h; cases h
+  | some sh =>
+      rw [hl] at h
+      simp only
+      obtain ⟨c, hc, hd⟩ := List.mem_flatMap.mp h
+      refine List.mem_flatMap.mpr ⟨c, hc, ?_⟩
+      cases c with
+      | qualified q mn mx disj =>
+          simp [constraintRefers] at hd
+          subst hd
+          exact List.Mem.head _
+      | _ => exact hd
+
+/-- Compatibility: every shape recursive under SHACL 2017 stays recursive under the repair. -/
+theorem repair_recursive_monotone {SG : ShapesGraph} {s d : ShapeId} (h : RefersPlus SG s d) :
+    DepsPlus SG s d := by
+  induction h with
+  | base hd => exact DepsPlus.base (refers_sub_refersRep hd)
+  | trans hm _ ih => exact DepsPlus.trans (refers_sub_refersRep hm) ih
+
+/-- Under the repair both SHACL-1 witnesses are recursive (so their validation is, as for
+    every recursive graph, explicitly left to implementations). -/
+theorem repair_liar_recursive : RecursiveRep liarSG sP := DepsPlus.base (by decide)
+theorem repair_truth_recursive : RecursiveRep truthSG sP := DepsPlus.base (by decide)
+theorem repair_var_recursive : RecursiveRep varLiarSG sP :=
+  DepsPlus.trans (m := sN) (by decide) (DepsPlus.base (by decide))
+theorem repair_var_truth_recursive : RecursiveRep varTruthSG sP :=
+  DepsPlus.trans (m := sN) (by decide) (DepsPlus.base (by decide))
+
+/-- The dependency relation as a relation `d ≺ s`. -/
+def DepRel (SG : ShapesGraph) (d s : ShapeId) : Prop := d ∈ deps SG s
+
+theorem not_acc_step {SG : ShapesGraph} {s : ShapeId} (h : ¬ Acc (DepRel SG) s) :
+    ∃ d, DepRel SG d s ∧ ¬ Acc (DepRel SG) d := by
+  apply Classical.byContradiction
+  intro hne
+  apply h
+  constructor
+  intro d hd
+  apply Classical.byContradiction
+  intro hnd
+  exact hne ⟨d, hd, hnd⟩
+
+/-- An infinite descending chain through non-accessible shapes. -/
+noncomputable def chain (SG : ShapesGraph) (s0 : ShapeId) (h0 : ¬ Acc (DepRel SG) s0) :
+    Nat → {s : ShapeId // ¬ Acc (DepRel SG) s}
+  | 0 => ⟨s0, h0⟩
+  | k + 1 =>
+      let p := chain SG s0 h0 k
+      ⟨Classical.choose (not_acc_step p.2), (Classical.choose_spec (not_acc_step p.2)).2⟩
+
+theorem chain_step (SG : ShapesGraph) (s0 : ShapeId) (h0 : ¬ Acc (DepRel SG) s0) (k : Nat) :
+    DepRel SG (chain SG s0 h0 (k + 1)).1 (chain SG s0 h0 k).1 :=
+  (Classical.choose_spec (not_acc_step (chain SG s0 h0 k).2)).1
+
+/-- A non-accessible shape has dependencies, hence is declared in the shapes graph. -/
+theorem declared_of_not_acc {SG : ShapesGraph} {s : ShapeId} (h : ¬ Acc (DepRel SG) s) :
+    s ∈ SG.map (·.id) := by
+  cases hl : lookup SG s with
+  | none =>
+      exfalso; apply h; constructor; intro d hd
+      unfold DepRel deps at hd; rw [hl] at hd; cases hd
+  | some sh =>
+      have ⟨hm, hid⟩ := lookup_some hl
+      exact List.mem_map.mpr ⟨sh, hm, hid⟩
+
+/-- Pigeonhole: n+1 values in a list of length n contain a repetition. -/
+theorem pigeon : ∀ (n : Nat) (L : List Nat) (f : Nat → Nat), L.length = n →
+    (∀ i, i ≤ n → f i ∈ L) → ∃ i j, i < j ∧ f i = f j := by
+  intro n
+  induction n with
+  | zero =>
+      intro L f hL hf
+      have : L = [] := List.eq_nil_of_length_eq_zero hL
+      have h0 := hf 0 (Nat.le_refl _)
+      rw [this] at h0; cases h0
+  | succ n ih =>
+      intro L f hL hf
+      by_cases hex : ∃ j, 0 < j ∧ j ≤ n + 1 ∧ f j = f 0
+      · obtain ⟨j, hj, _, hfj⟩ := hex
+        exact ⟨0, j, hj, hfj.symm⟩
+      · have hf0 : f 0 ∈ L := hf 0 (Nat.zero_le _)
+        have hlen : (L.erase (f 0)).length = n := by
+          rw [List.length_erase_of_mem hf0, hL]; rfl
+        have hg : ∀ i, i ≤ n → f (i + 1) ∈ L.erase (f 0) := by
+          intro i hi
+          have hne : f (i + 1) ≠ f 0 := fun he =>
+            hex ⟨i + 1, Nat.succ_pos _, Nat.succ_le_succ hi, he⟩
+          exact (List.mem_erase_of_ne hne).mpr (hf (i + 1) (Nat.succ_le_succ hi))
+        obtain ⟨i, j, hij, he⟩ := ih (L.erase (f 0)) (fun i => f (i + 1)) hlen hg
+        exact ⟨i + 1, j + 1, Nat.succ_lt_succ hij, he⟩
+
+theorem chain_path (SG : ShapesGraph) (s0 : ShapeId) (h0 : ¬ Acc (DepRel SG) s0) :
+    ∀ k i, DepsPlus SG (chain SG s0 h0 i).1 (chain SG s0 h0 (i + k + 1)).1 := by
+  intro k
+  induction k with
+  | zero => intro i; exact DepsPlus.base (chain_step SG s0 h0 i)
+  | succ k ih =>
+      intro i
+      have e : i + (k + 1) + 1 = (i + 1) + k + 1 := by omega
+      rw [e]
+      exact DepsPlus.trans (chain_step SG s0 h0 i) (ih (i + 1))
+
+/-- General lemma: in a (finite) shapes graph with no recursive shape under the repaired
+    definition, the dependency relation is well-founded. -/
+theorem acc_of_nonrec {SG : ShapesGraph} (hn : ∀ s, ¬ RecursiveRep SG s) :
+    ∀ s, Acc (DepRel SG) s := by
+  intro s0
+  apply Classical.byContradiction
+  intro h0
+  let ids := SG.map (·.id)
+  have hmem : ∀ i, i ≤ ids.length → (chain SG s0 h0 (i + 1)).1 ∈ ids :=
+    fun i _ => declared_of_not_acc (chain SG s0 h0 (i + 1)).2
+  obtain ⟨i, j, hij, he⟩ :=
+    pigeon ids.length ids (fun i => (chain SG s0 h0 (i + 1)).1) rfl hmem
+  have hp := chain_path SG s0 h0 (j - i - 1) (i + 1)
+  have e : i + 1 + (j - i - 1) + 1 = j + 1 := by omega
+  rw [e] at hp
+  have he' : (chain SG s0 h0 (i + 1)).1 = (chain SG s0 h0 (j + 1)).1 := he
+  rw [← he'] at hp
+  exact hn _ hp
+
+/-- SHACL-1 repair, uniqueness: if no shape is recursive under the repaired definition, any
+    two consistent readings coincide. -/
+theorem repair_unique {G : Graph} {mode : PathMode} {SG : ShapesGraph}
+    (hn : ∀ s, ¬ RecursiveRep SG s) {σ₁ σ₂ : Assignment}
+    (h₁ : Consistent G mode SG σ₁) (h₂ : Consistent G mode SG σ₂) :
+    ∀ s n, σ₁ s n = σ₂ s n := by
+  intro s
+  have ha := acc_of_nonrec hn s
+  induction ha with
+  | intro s _ ih =>
+      intro n
+      rw [h₁ s n, h₂ s n]
+      exact step_congr s n (fun d hd v _ => ih d hd v)
+
+/-- The evaluation defined by well-founded recursion along the repaired dependencies. -/
+noncomputable def fixEval (G : Graph) (mode : PathMode) (SG : ShapesGraph)
+    (hwf : WellFounded (DepRel SG)) : Assignment :=
+  hwf.fix (C := fun _ => Node → Bool) (fun s rec n =>
+    step G mode SG (fun d v => if h : d ∈ deps SG s then rec d h v else true) s n)
+
+/-- SHACL-1 repair, existence: if no shape is recursive under the repaired definition, a
+    consistent reading exists. -/
+theorem repair_exists {G : Graph} {mode : PathMode} {SG : ShapesGraph}
+    (hn : ∀ s, ¬ RecursiveRep SG s) :
+    Consistent G mode SG (fixEval G mode SG ⟨acc_of_nonrec hn⟩) := by
+  intro s n
+  have hwf : WellFounded (DepRel SG) := ⟨acc_of_nonrec hn⟩
+  show hwf.fix (C := fun _ => Node → Bool) _ s n = _
+  rw [WellFounded.fix_eq]
+  apply step_congr
+  intro d hd v _
+  simp only [hd]
+  rfl
+
+/-- SHACL-1 repair, headline: under the repaired definition every non-recursive shapes graph
+    has exactly one consistent reading, so `sh:conforms` is determined. -/
+theorem repair_conforms_determined {G : Graph} {mode : PathMode} {SG : ShapesGraph}
+    (hn : ∀ s, ¬ RecursiveRep SG s) {σ₁ σ₂ : Assignment}
+    (h₁ : Consistent G mode SG σ₁) (h₂ : Consistent G mode SG σ₂) :
+    conformsUnder SG σ₁ = conformsUnder SG σ₂ := by
+  have he : σ₁ = σ₂ := funext (fun s => funext (fun n => repair_unique hn h₁ h₂ s n))
+  rw [he]
+
+/-- Decidable rank check for the repaired relation. -/
+def rankOKRep (SG : ShapesGraph) (rank : ShapeId → Nat) : Bool :=
+  allL (fun sh => allL (fun d => decide (rank d < rank sh.id)) (deps SG sh.id)) SG
+
+theorem rankOKRep_sound {SG : ShapesGraph} {rank : ShapeId → Nat}
+    (h : rankOKRep SG rank = true) : ∀ s, ¬ RecursiveRep SG s := by
+  have hr : ∀ s d, d ∈ refersRep SG s → rank d < rank s := by
+    intro s d hd
+    cases hl : lookup SG s with
+    | none => unfold refersRep deps at hd; rw [hl] at hd; cases hd
+    | some sh =>
+        have ⟨hm, hid⟩ := lookup_some hl
+        have h1 := (allL_iff.mp h) sh hm
+        rw [hid] at h1
+        have h2 := (allL_iff.mp h1) d hd
+        simpa using h2
+  have hp : ∀ {s d}, DepsPlus SG s d → rank d < rank s := by
+    intro s d hsd
+    induction hsd with
+    | base hd => exact hr _ _ hd
+    | trans hm _ ih => exact Nat.lt_trans ih (hr _ _ hm)
+  intro s hs
+  exact Nat.lt_irrefl _ (hp hs)
+
+/-- Positive example kept: the spec's own sh:qualifiedValueShapesDisjoint example (4.7.3,
+    a hand with one thumb and four fingers; sh:class replaced by sh:in on stand-in nodes,
+    since sh:class is not modelled).  Shapes: Hand = 0, thumb property = 1, finger
+    property = 2, Thumb = 3, Finger = 4; ex:digit = 30. -/
+def handSG : ShapesGraph :=
+  [ { id := 0, path := none, constraints := [.property 1, .property 2], targetNodes := [40] },
+    { id := 1, path := some (.pred 30), constraints := [.qualified 3 (some 1) (some 1) true] },
+    { id := 2, path := some (.pred 30), constraints := [.qualified 4 (some 4) (some 4) true] },
+    { id := 3, path := none, constraints := [.inList [41]] },
+    { id := 4, path := none, constraints := [.inList [42, 43, 44, 45]] } ]
+
+/-- The hand example is not recursive under the repaired definition (siblings 3 and 4 have
+    no constraints referring back). -/
+theorem repair_hand_not_recursive : ∀ s, ¬ RecursiveRep handSG s :=
+  rankOKRep_sound (rank := fun s => if s = 0 then 2 else if s = 1 ∨ s = 2 then 1 else 0)
+    (by decide)
+
+/-- ... so it keeps a unique, existing reading on every data graph. -/
+theorem repair_hand_determined (G : Graph) {σ₁ σ₂ : Assignment}
+    (h₁ : Consistent G .spec handSG σ₁) (h₂ : Consistent G .spec handSG σ₂) : σ₁ = σ₂ :=
+  funext (fun s => funext (fun n => repair_unique repair_hand_not_recursive h₁ h₂ s n))
+
+/-! ### SHACL-3 repair: fix the set of checked datatypes to the RDF-compatible XSD types
+
+  Repaired 4.1.2: "A literal matches a datatype if the literal's datatype has the same IRI
+  and, if that datatype is one of the RDF-compatible XSD types listed in RDF 1.1 Concepts
+  Section 5.1, the literal is not an ill-typed literal." -/
+
+def rdfXsdTypes : List String :=
+  ["xsd:string", "xsd:boolean", "xsd:decimal", "xsd:integer", "xsd:double", "xsd:float",
+   "xsd:date", "xsd:time", "xsd:dateTime", "xsd:dateTimeStamp", "xsd:gYear", "xsd:gMonth",
+   "xsd:gDay", "xsd:gYearMonth", "xsd:gMonthDay", "xsd:duration", "xsd:yearMonthDuration",
+   "xsd:dayTimeDuration", "xsd:byte", "xsd:short", "xsd:int", "xsd:long", "xsd:unsignedByte",
+   "xsd:unsignedShort", "xsd:unsignedInt", "xsd:unsignedLong", "xsd:positiveInteger",
+   "xsd:nonNegativeInteger", "xsd:negativeInteger", "xsd:nonPositiveInteger", "xsd:hexBinary",
+   "xsd:base64Binary", "xsd:anyURI", "xsd:language", "xsd:normalizedString", "xsd:token",
+   "xsd:NMTOKEN", "xsd:Name", "xsd:NCName"]
+
+def matchesDatatypeRep (wt : Literal → Bool) (l : Literal) (dt : String) : Bool :=
+  matchesDatatype rdfXsdTypes wt l dt
+
+/-- The repaired list contains every type of the strict SPARQL 1.1 reading, so every literal
+    rejected under that reading is rejected under the repair. -/
+theorem repair_datatype_extends : ∀ t, t ∈ sparql11Types → t ∈ rdfXsdTypes := by decide
+
+/-- The witness: the ill-typed xsd:date literal is rejected. -/
+theorem repair_datatype_date_rejected (wt : Literal → Bool)
+    (h : wt ⟨"2017-02-30", "xsd:date"⟩ = false) :
+    matchesDatatypeRep wt ⟨"2017-02-30", "xsd:date"⟩ "xsd:date" = false := by
+  simp [matchesDatatypeRep, matchesDatatype, rdfXsdTypes, h]
+
+/-- The W3C test datatype-ill-formed (xsd:byte) keeps its result. -/
+theorem repair_datatype_byte_rejected (wt : Literal → Bool)
+    (h : wt ⟨"300", "xsd:byte"⟩ = false) :
+    matchesDatatypeRep wt ⟨"300", "xsd:byte"⟩ "xsd:byte" = false :=
+  datatype_byte_rejected rdfXsdTypes (by decide) wt h
+
+/-- Well-typed literals still match, and unknown (non-XSD) datatypes still match by IRI. -/
+theorem repair_datatype_welltyped (wt : Literal → Bool) (l : Literal) (h : wt l = true) :
+    matchesDatatypeRep wt l l.dt = true := by
+  simp [matchesDatatypeRep, matchesDatatype, h]
+
+theorem repair_datatype_unknown (wt : Literal → Bool) :
+    matchesDatatypeRep wt ⟨"x", "ex:myType"⟩ "ex:myType" = true := by
+  simp [matchesDatatypeRep, matchesDatatype, rdfXsdTypes]
+
+/-! ### SHACL-4 repair: map sequence paths through their members
+
+  Repaired 2.3.1.2: "If p is a sequence path in G with list members v[1], v[2], ..., v[n] then
+  path(p,G) is a SPARQL SequencePath of path(v[1],G) as elt1, and, if n = 2, path(v[2],G) as
+  elt2, otherwise a SPARQL SequencePath constructed in the same way from v[2], ..., v[n] as
+  elt2." -/
+
+def seqOfMembers (m : Term → Option SPath) : List Term → Option SPath
+  | [] => none
+  | [v] => m v
+  | v :: vs =>
+      match m v, seqOfMembers m vs with
+      | some e1, some e2 => some (.seq e1 e2)
+      | _, _ => none
+
+def pathMapRep (G : List STriple) : Nat → Term → Option SPath
+  | 0, _ => none
+  | _ + 1, .iri i => some (.pred i)
+  | k + 1, .bnode b =>
+      match listMembers G 100 (.bnode b) with
+      | some ms@(_ :: _ :: _) => seqOfMembers (pathMapRep G k) ms
+      | _ => none
+
+theorem repair_seqPath : pathMapRep seqG 10 (.bnode 1) = some (.seq (.pred 7) (.pred 8)) := by
+  decide
+
+theorem repair_seqPath3 :
+    pathMapRep seqG3 10 (.bnode 1) = some (.seq (.pred 7) (.seq (.pred 8) (.pred 9))) := by
+  decide
+
+/-- General: for a sequence path whose members are IRIs, the repaired mapping is the
+    right-nested SequencePath of the predicates (defined for every n ≥ 2). -/
+def seqOfIris : List Nat → Option SPath
+  | [] => none
+  | [i] => some (.pred i)
+  | i :: is => (seqOfIris is).map (fun e => .seq (.pred i) e)
+
+theorem repair_seqOfMembers_iris (G : List STriple) (k : Nat) :
+    ∀ (is : List Nat), seqOfMembers (pathMapRep G (k + 1)) (is.map Term.iri) = seqOfIris is
+  | [] => rfl
+  | [i] => rfl
+  | i :: j :: is => by
+      have ih := repair_seqOfMembers_iris G k (j :: is)
+      simp only [List.map] at ih ⊢
+      simp only [seqOfMembers, pathMapRep]
+      rw [ih]
+      cases h : seqOfIris (j :: is) <;> simp [seqOfIris, h]
+
+theorem repair_seqOfIris_defined : ∀ (is : List Nat), is ≠ [] → (seqOfIris is).isSome
+  | [], h => absurd rfl h
+  | [_], _ => rfl
+  | _ :: j :: is, _ => by
+      have ih := repair_seqOfIris_defined (j :: is) (by simp)
+      simp only [seqOfIris] at ih ⊢
+      cases h : seqOfIris (j :: is) with
+      | none => rw [h] at ih; cases ih
+      | some e => rfl
+
+/-! ### SHACL-2 repair: value nodes evaluated from the focus node as a constant
+
+  Repaired 3.7: "For property shapes with a value for sh:path p the value nodes are the set of
+  RDF terms v such that the focus node has value v for the path mapping of p, evaluated with
+  the focus node as start term", with 1.1 amended to evaluate `SELECT ?o WHERE { $this p' ?o }`
+  with $this pre-bound to n, and 3.4 "Given a focus node in the data graph" replaced by "Given
+  a focus node".  In the model this is `PathMode.substitute`. -/
+
+theorem repair_zeroLength_witness :
+    evalC zG .substitute [zShape] (fun _ _ => true) zShape zx (.minCount 1) = true := by decide
+
+theorem memB_iff {n : Node} : ∀ {l : List Node}, memB n l = true ↔ n ∈ l
+  | [] => by simp [memB]
+  | m :: ms => by
+      simp only [memB, Bool.or_eq_true, beq_iff_eq, List.mem_cons]
+      rw [memB_iff]
+
+theorem mem_dedupL {x : Node} : ∀ {l : List Node}, x ∈ dedupL l → x ∈ l
+  | [], h => h
+  | a :: as, h => by
+      simp only [dedupL] at h
+      split at h
+      · exact List.Mem.tail _ (mem_dedupL h)
+      · cases h with
+        | head => exact List.Mem.head _
+        | tail _ h' => exact List.Mem.tail _ (mem_dedupL h')
+
+theorem flatMap_congr' {f g : Node → List Node} :
+    ∀ {l : List Node}, (∀ x, x ∈ l → f x = g x) → l.flatMap f = l.flatMap g
+  | [], _ => rfl
+  | a :: as, h => by
+      simp only [List.flatMap_cons]
+      rw [h a (List.Mem.head _), flatMap_congr' (fun x hx => h x (List.Mem.tail _ hx))]
+
+theorem closure_congr {N : List Node} {f₁ f₂ : Node → List Node}
+    (hf : ∀ x, x ∈ N → f₁ x = f₂ x) (hout : ∀ x, x ∈ N → ∀ y, y ∈ f₁ x → y ∈ N) :
+    ∀ k acc, (∀ x, x ∈ acc → x ∈ N) →
+      closure f₁ k acc = closure f₂ k acc ∧ ∀ y, y ∈ closure f₁ k acc → y ∈ N := by
+  intro k
+  induction k with
+  | zero => intro acc hacc; exact ⟨rfl, hacc⟩
+  | succ k ih =>
+      intro acc hacc
+      have hfm : acc.flatMap f₁ = acc.flatMap f₂ := flatMap_congr' (fun x hx => hf x (hacc x hx))
+      have hsub : ∀ y, y ∈ dedupL (acc ++ acc.flatMap f₁) → y ∈ N := by
+        intro y hy
+        have hy' := mem_dedupL hy
+        rcases List.mem_append.mp hy' with h | h
+        · exact hacc y h
+        · obtain ⟨x, hx, hyx⟩ := List.mem_flatMap.mp h
+          exact hout x (hacc x hx) y hyx
+      have ⟨e, hs⟩ := ih _ hsub
+      refine ⟨?_, hs⟩
+      show closure f₁ k (dedupL (acc ++ acc.flatMap f₁)) = closure f₂ k (dedupL (acc ++ acc.flatMap f₂))
+      rw [← hfm]; exact e
+
+/-- Under the literal (spec) reading every value lies in the data graph. -/
+theorem evalPath_spec_in_graph (G : Graph) :
+    ∀ (p : Path) (n v : Node), v ∈ evalPath G .spec p n → v ∈ nodesOf G := by
+  intro p
+  induction p with
+  | pred q =>
+      intro n v hv
+      simp only [evalPath] at hv
+      obtain ⟨t, ht, hto⟩ := List.mem_filterMap.mp hv
+      split at hto
+      · cases hto
+        exact List.mem_flatMap.mpr ⟨t, ht, by simp⟩
+      · cases hto
+  | inv q _ =>
+      intro n v hv
+      simp only [evalPath] at hv
+      exact (List.mem_filter.mp hv).1
+  | seq a b _ ihb =>
+      intro n v hv
+      simp only [evalPath] at hv
+      obtain ⟨m, _, hvm⟩ := List.mem_flatMap.mp hv
+      exact ihb m v hvm
+  | alt a b iha ihb =>
+      intro n v hv
+      simp only [evalPath] at hv
+      rcases List.mem_append.mp hv with h | h
+      · exact iha n v h
+      · exact ihb n v h
+  | zeroOrMore a _ =>
+      intro n v hv
+      simp only [evalPath] at hv
+      exact memB_iff.mp (List.mem_filter.mp hv).2
+
+/-- SHACL-2 repair, compatibility: for every focus node that occurs in the data graph, the
+    repaired value nodes (focus node as constant) equal the SHACL 2017 value nodes, for every
+    path.  The repair only changes results for focus nodes absent from the data graph. -/
+theorem repair_zeroLength_compatible (G : Graph) :
+    ∀ (p : Path) (n : Node), n ∈ nodesOf G → evalPath G .spec p n = evalPath G .substitute p n := by
+  intro p
+  induction p with
+  | pred q => intro n _; rfl
+  | inv q ih =>
+      intro n _
+      simp only [evalPath]
+      apply List.filter_congr
+      intro m hm
+      rw [ih m hm]
+  | seq a b iha ihb =>
+      intro n hn
+      simp only [evalPath]
+      rw [← iha n hn]
+      exact flatMap_congr' (fun m hm => ihb m (evalPath_spec_in_graph G a n m hm))
+  | alt a b iha ihb =>
+      intro n hn
+      simp only [evalPath]
+      rw [iha n hn, ihb n hn]
+  | zeroOrMore a iha =>
+      intro n hn
+      have hc := closure_congr (N := nodesOf G) (f₁ := evalPath G .spec a)
+        (f₂ := evalPath G .substitute a) (fun x hx => iha x hx)
+        (fun x _ y hy => evalPath_spec_in_graph G a x y hy) ((nodesOf G).length + 1) [n]
+        (fun x hx => by simp at hx; subst hx; exact hn)
+      simp only [evalPath]
+      rw [← hc.1]
+      apply List.filter_eq_self.mpr
+      intro y hy
+      exact memB_iff.mpr (hc.2 y hy)
+
+
 /-!
 ## Headline theorems
 
@@ -967,6 +1432,19 @@ theorem rec_node_two_readings (G : Graph) :
   `seqPath3_is_sequence`, `seqPath3_literal_undefined`.
 * `rec_not_no_reading`, `rec_node_two_readings` — the recursive region left undefined
   (not a finding).
+* Repairs (see audit/semweb/repairs/shacl.md):
+  SHACL-1: `repair_unique`, `repair_exists`, `repair_conforms_determined` (general: no
+  recursive shape under the repaired "refers" ⇒ exactly one consistent reading, via
+  `acc_of_nonrec`), `repair_recursive_monotone` (old recursive ⇒ repaired recursive),
+  `repair_liar_recursive`, `repair_truth_recursive`, `repair_var_recursive`,
+  `repair_var_truth_recursive` (witnesses become recursive), `repair_hand_not_recursive`,
+  `repair_hand_determined` (spec example unaffected).
+  SHACL-2: `repair_zeroLength_witness`, `repair_zeroLength_compatible` (general: unchanged
+  for focus nodes in the data graph, every path).
+  SHACL-3: `repair_datatype_date_rejected`, `repair_datatype_byte_rejected`,
+  `repair_datatype_extends`, `repair_datatype_welltyped`, `repair_datatype_unknown`.
+  SHACL-4: `repair_seqPath`, `repair_seqPath3`, `repair_seqOfMembers_iris`,
+  `repair_seqOfIris_defined`.
 -/
 
 end Owl2Verify.SemWeb.Shacl

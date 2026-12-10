@@ -638,6 +638,188 @@ theorem float_zeros :
 theorem float_nan :
     fEq .nan .nan = false ∧ distinctCount [.nan, .nan] = 1 := by decide
 
+/-! ## Repairs (see `audit/semweb/repairs/owl-structural.md`) -/
+
+/-! ### OWLSTRUCT-1 repair: "if Ax contains an axiom EquivalentObjectProperties( OPE1 ...
+OPEn ), then OPEi → OPEj holds for each 1 ≤ i ≤ n and each 1 ≤ j ≤ n" = `baseEdgesPair`. -/
+
+theorem mem_pairs {a b : OPE} : ∀ {l : List OPE}, a ∈ l → b ∈ l → a ≠ b → (a, b) ∈ pairs l
+  | [], ha, _, _ => by cases ha
+  | x :: xs, ha, hb, hne => by
+    simp only [pairs, List.mem_append, List.mem_flatMap, List.mem_cons,
+      Prod.mk.injEq]
+    rcases List.mem_cons.1 ha with rfl | ha'
+    · rcases List.mem_cons.1 hb with rfl | hb'
+      · exact absurd rfl hne
+      · exact Or.inl ⟨b, hb', Or.inl ⟨rfl, rfl⟩⟩
+    · rcases List.mem_cons.1 hb with rfl | hb'
+      · exact Or.inl ⟨a, ha', Or.inr (Or.inl ⟨rfl, rfl⟩)⟩
+      · exact Or.inr (mem_pairs ha' hb' hne)
+
+/-- General: under the repaired rule, any member of an equivalence axiom that also
+    contains a composite member is NOT simple. This excludes the whole class of
+    witnesses (moving a cardinality restriction onto a synonym of a transitive role,
+    whatever the arity of the equivalence). -/
+theorem repair_equiv_member_not_simple (Ax : List RAx) (l : List OPE) (hl : RAx.equiv l ∈ Ax)
+    (a c : OPE) (ha : a ∈ l) (hc : c ∈ l) (hne : c ≠ a) (hcomp : compositeIn Ax c) :
+    ¬ simpleIn baseEdgesPair Ax a := by
+  intro h
+  have he : (c, a) ∈ edgesOf baseEdgesPair Ax := by
+    simp only [edgesOf, List.mem_append]
+    exact Or.inl (List.mem_flatMap.2 ⟨_, hl, mem_pairs hc ha hne⟩)
+  exact h c (Star.tail (Star.refl c) he) hcomp
+
+/-- Witness: the repaired check rejects both the n-ary form and its RDF split, so the
+    round trip no longer changes OWL 2 DL membership on the witness. -/
+theorem repair_roundtrip_agrees :
+    ¬ simpleRoleRestriction baseEdgesPair AxA ∧ ¬ simpleRoleRestriction baseEdgesPair AxA_rdf := by
+  refine ⟨AxA_fails_pairwise, ?_⟩
+  intro h
+  have hr := (h (.functional r) (by simp [AxA_rdf])).1 r rfl
+  have e1 : (t, s) ∈ edgesOf baseEdgesPair AxA_rdf := by decide
+  have e2 : (s, r) ∈ edgesOf baseEdgesPair AxA_rdf := by decide
+  exact hr t (Star.tail (Star.tail (Star.refl t) e1) e2)
+    ⟨.trans t, by simp [AxA_rdf], Or.inl rfl⟩
+
+/-- Positive example kept: a ternary equivalence without transitivity or chains still
+    passes the repaired check. -/
+def AxA_ok : List RAx := [.equiv [r, s, t], .functional r]
+
+theorem repair_keeps_positive : simpleRoleRestriction baseEdgesPair AxA_ok := by
+  have nc : ∀ o, ¬ compositeIn AxA_ok o := by
+    intro o ⟨ax, hax, h⟩
+    simp [AxA_ok] at hax
+    rcases hax with rfl | rfl <;> rcases h with h | h | ⟨l, _, h | h⟩ <;> cases h
+  intro ax hax
+  exact ⟨fun a _ o' _ => nc o', fun n a _ o' _ => nc o'⟩
+
+/-- Gap closed: the witness contains no property chains, so the third condition of the
+    11.2 property-hierarchy restriction is vacuous, and with `→` empty the empty order
+    satisfies the other two conditions. -/
+theorem AxA_no_chains : ∀ ax ∈ AxA, ∀ l o, ax ≠ RAx.chain l o := by
+  intro ax hax l o
+  simp [AxA] at hax
+  rcases hax with rfl | rfl | rfl <;> simp
+
+/-! ### OWLSTRUCT-2 repair: add to DS1's hypotheses "and no datatype defined in O1 or O2
+belongs to NDT'". -/
+
+/-- The counterexample violates the repaired hypothesis. -/
+theorem repair_DS1_witness_excluded : EXDT ∈ Dmap'.names ∧ definedIn O1 EXDT = 1 := by decide
+
+/-- Data ranges without complement and rdfs:Literal (monotone fragment), mentioning only
+    datatypes from a given list. -/
+def monoDR (ok : Nat → Prop) : DRange → Prop
+  | .dt n => ok n
+  | .literal => False
+  | .compl _ => False
+  | .inter a b => monoDR ok a ∧ monoDR ok b
+
+theorem evalDR_congr (I J : DInterp) (ok : Nat → Prop) (h : ∀ n, ok n → ∀ v, I.dtI n v ↔ J.dtI n v) :
+    ∀ d, monoDR ok d → ∀ v, evalDR I d v ↔ evalDR J d v
+  | .dt n, hd, v => h n hd v
+  | .literal, hd, _ => absurd hd id
+  | .compl _, hd, _ => absurd hd id
+  | .inter a b, ⟨ha, hb⟩, v => by
+    simp only [evalDR]
+    rw [evalDR_congr I J ok h a ha v, evalDR_congr I J ok h b hb v]
+
+/-- Repaired DS1, consistency direction, on the fragment of ontologies made of datatype
+    definitions with monotone right-hand sides: if every defined datatype is outside NDT',
+    every right-hand side mentions only datatypes of NDT or defined ones, D' extends D,
+    and every new datatype of D' has a value space, then a D-model extends to a D'-model.
+    (General DS1 with complements and the object part is not formalised.) -/
+theorem repair_DS1_fragment (M M' : DTMap) (voc : List Nat) (O : List DAx)
+    (hext : ∀ n ∈ M.names, n ∈ M'.names)
+    (hagree : ∀ n ∈ M.names, ∀ v, M.vs n v ↔ M'.vs n v)
+    (hdefs : ∀ a ∈ O, ∃ n d, a = .dtDef n d ∧ n ∉ M'.names ∧
+        monoDR (fun m => m ∈ M.names ∨ m ∉ M'.names) d)
+    (I : DInterp) (hI : IsInterp M voc I) (hO : ∀ a ∈ O, satDAx I a) :
+    ∃ J, IsInterp M' voc J ∧ ∀ a ∈ O, satDAx J a := by
+  classical
+  let J : DInterp :=
+    ⟨fun v => I.dom v ∨ ∃ n ∈ M'.names, M'.vs n v,
+     fun n v => if n ∈ M'.names then M'.vs n v else I.dtI n v⟩
+  have keep : ∀ n, (n ∈ M.names ∨ n ∉ M'.names) → ∀ v, J.dtI n v ↔ I.dtI n v := by
+    intro n hn v
+    rcases hn with hn | hn
+    · have := hI.2.2 n hn v
+      simp only [J, hext n hn, ite_true]
+      rw [this, hagree n hn v]
+    · simp only [J, hn, ite_false]
+  refine ⟨J, ⟨?_, ?_, ?_⟩, ?_⟩
+  · obtain ⟨v, hv⟩ := hI.1; exact ⟨v, Or.inl hv⟩
+  · intro n hn v hv
+    by_cases hm : n ∈ M'.names
+    · exact Or.inr ⟨n, hm, by simpa [J, hm] using hv⟩
+    · exact Or.inl (hI.2.1 n hn v (by simpa [J, hm] using hv))
+  · intro n hn v; simp [J, hn]
+  · intro a ha
+    obtain ⟨n, d, rfl, hn, hd⟩ := hdefs a ha
+    intro v
+    rw [keep n (Or.inr hn) v, evalDR_congr J I _ keep d hd v]
+    exact hO _ ha v
+
+/-! ### OWLSTRUCT-3 repair: "( F , v )FS_DT ⊆ (DT)DT". With Table 3's intersection with
+(DT)DT, the indexed reading and the "widest set" reading give the same data range. -/
+
+theorem repair_FS_readings_coincide (v x : HVal) :
+    (intVS x ∧ intMinIncl v x ↔ intVS x ∧ realMinIncl v x) ∧
+    (realVS x ∧ realMinIncl v x ↔ realVS x ∧ realMinIncl v x) := by
+  simp [intMinIncl, realMinIncl, realVS]
+
+/-! ### OWLSTRUCT-4 repair: condition 3 reworded per named individual (`okPerNamed`). -/
+
+theorem len_filter_mono {α : Type} (p q : α → Bool) (h : ∀ x, p x = true → q x = true) :
+    ∀ l : List α, (l.filter p).length ≤ (l.filter q).length
+  | [] => by simp
+  | x :: xs => by
+    have ih := len_filter_mono p q h xs
+    by_cases hp : p x = true
+    · simp [hp, h x hp]; omega
+    · by_cases hq : q x = true
+      · simp [hp, hq]; omega
+      · simp [hp, hq]; omega
+
+theorem namedOf_isNamed (ax : List OPA) :
+    ∀ a ∈ ax.filterMap (fun a => if a.s.isNamed then some a.s else if a.o.isNamed then some a.o else none),
+      a.isNamed = true := by
+  intro a ha
+  rcases List.mem_filterMap.1 ha with ⟨b, _, hb⟩
+  by_cases h1 : b.s.isNamed = true
+  · simp [h1] at hb; subst hb; exact h1
+  · by_cases h2 : b.o.isNamed = true
+    · simp [h1, h2] at hb; subst hb; exact h2
+    · simp [h1, h2] at hb
+
+/-- General: the repaired condition is implied by the old literal one, so no ontology that
+    was OWL 2 DL becomes non-DL under the repair. -/
+theorem repair_cond3_weaker (ax : List OPA) (x : Nat) : okLit ax x = true → okPerNamed ax x = true := by
+  intro h
+  simp only [okLit, decide_eq_true_eq] at h
+  simp only [okPerNamed, List.all_eq_true, decide_eq_true_eq]
+  intro a ha
+  have hn := namedOf_isNamed ax a ha
+  refine Nat.le_trans (len_filter_mono _ _ ?_ ax) h
+  intro b hb
+  simp only [between, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hb
+  rcases hb with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · simp [h1, h2, hn]
+  · simp [h1, h2, hn]
+
+theorem repair_cond3_trees (trees : List (List Nat)) (ax : List OPA) :
+    cond3 okLit ax trees = true → cond3 okPerNamed ax trees = true := by
+  simp only [cond3, List.all_eq_true, List.any_eq_true]
+  intro h tr htr
+  obtain ⟨x, hx, hl⟩ := h tr htr
+  exact ⟨x, hx, repair_cond3_weaker ax x hl⟩
+
+/-- Witness: the spec's Francis example passes all three repaired conditions; the two
+    negative examples are still rejected. -/
+theorem repair_anon_examples :
+    (cond1 exFrancis && cond2 exFrancis && cond3 okPerNamed exFrancis [[1]]) = true ∧
+    cond1 exCycle = false ∧ (cond1 exDiamond && cond2 exDiamond) = false := by decide
+
 /-!
 ## Headline theorems
 * `AxA_roundtrip_divergence`, `AxA_passes_literal`, `AxA_rdf_fails_literal`,
@@ -650,6 +832,10 @@ theorem float_nan :
 * `owlLt_iff_xsdLt`, `owlLt_irrefl`, `owlLt_trans`, `owlLt_not_eq`,
   `dateTime_spec_example`, `dateTime_equal_not_identical`    (Part E, positive)
 * `float_zeros`, `float_nan`                                  (Part F, positive)
+* Repairs: `repair_equiv_member_not_simple`, `repair_roundtrip_agrees`,
+  `repair_keeps_positive`, `AxA_no_chains`, `repair_DS1_witness_excluded`,
+  `repair_DS1_fragment`, `repair_FS_readings_coincide`, `FS_indexed_satisfiable`,
+  `repair_cond3_weaker`, `repair_cond3_trees`, `repair_anon_examples`
 -/
 
 end Owl2Verify.SemWeb.OwlStructural

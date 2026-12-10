@@ -1,0 +1,6 @@
+28a29,33
+> % inference 9 moved first
+> infer(I,J) :- member(wasStartedBy(_ID,_A,E1,A1,_T,_Attrs),I),
+>               \+(member(wasGeneratedBy(_,E1,A1,_,_),I)),
+>               J = [wasGeneratedBy(_,E1,A1,_,[])|I].
+> 

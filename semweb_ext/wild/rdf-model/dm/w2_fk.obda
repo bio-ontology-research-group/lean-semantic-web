@@ -1,0 +1,29 @@
+[PrefixDeclaration]
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+owl:		http://www.w3.org/2002/07/owl#
+xsd:		http://www.w3.org/2001/XMLSchema#
+obda:		https://w3id.org/obda/vocabulary#
+
+[MappingDeclaration] @collection [[
+mappingId	MAPPING-ID1
+target		<http://ex.org/Addresses/ID={ID}> a <http://ex.org/Addresses> ; <http://ex.org/Addresses#ID> {ID}^^xsd:integer ; <http://ex.org/Addresses#city> {city}^^xsd:string ; <http://ex.org/Addresses#state> {state}^^xsd:string . 
+source		SELECT * FROM "Addresses"
+
+mappingId	MAPPING-ID2
+target		<http://ex.org/Student/ID={ID}> a <http://ex.org/Student> ; <http://ex.org/Student#ID> {ID}^^xsd:integer ; <http://ex.org/Student#x> {x}^^xsd:string . 
+source		SELECT * FROM "Student"
+
+mappingId	MAPPING-ID3
+target		<http://ex.org/Student/ID={Student_ID}> <http://ex.org/Student#ref-ID> <http://ex.org/People/ID={People_ID}> . 
+source		SELECT "Student"."ID" AS "Student_ID", "People"."ID" AS "People_ID" FROM "Student", "People" WHERE "Student"."ID" = "People"."ID"
+
+mappingId	MAPPING-ID4
+target		<http://ex.org/People/ID={ID}> a <http://ex.org/People> ; <http://ex.org/People#ID> {ID}^^xsd:integer ; <http://ex.org/People#fname> {fname}^^xsd:string ; <http://ex.org/People#addr> {addr}^^xsd:integer . 
+source		SELECT * FROM "People"
+
+mappingId	MAPPING-ID5
+target		<http://ex.org/People/ID={People_ID}> <http://ex.org/People#ref-addr> <http://ex.org/Addresses/ID={Addresses_ID}> . 
+source		SELECT "People"."ID" AS "People_ID", "Addresses"."ID" AS "Addresses_ID" FROM "People", "Addresses" WHERE "People"."addr" = "Addresses"."ID"
+]]
+

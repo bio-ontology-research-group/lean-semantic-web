@@ -1,0 +1,4 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> . @prefix xl: <http://www.w3.org/2008/05/skos-xl#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix x: <http://example.org/t#> .
+[] a owl:AllDisjointProperties ; owl:members ( xl:prefLabel xl:altLabel xl:hiddenLabel ) .
+x:c a skos:Concept ; xl:prefLabel x:L ; xl:altLabel x:L .
+x:L a xl:Label ; xl:literalForm "foo"@en .

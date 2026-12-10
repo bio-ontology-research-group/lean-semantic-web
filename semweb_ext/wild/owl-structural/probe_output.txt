@@ -1,0 +1,74 @@
+######## nary-equiv-simple-role OWLAPI 4.5.29 (ROBOT 1.9.11 classpath)
+functional DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInFunctionalPropertyAxiom : Use of non-simple property in functional axiom <http://example.org/nary#r> [FunctionalObjectProperty(<http://example.org/nary#r>) in OntologyID(OntologyIRI(<http://example.org/nary>) VersionIRI(<null>))]
+rdfxml-roundtrip DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInFunctionalPropertyAxiom : Use of non-simple property in functional axiom <http://example.org/nary#r> [FunctionalObjectProperty(<http://example.org/nary#r>) in OntologyID(OntologyIRI(<http://example.org/nary>) VersionIRI(<null>))]
+axioms fn=6 rdf=7
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#s>)
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#s> <http://example.org/nary#t>)
+functional HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+rdfxml-roundtrip HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+######## nary-equiv-simple-role OWLAPI 5.1.9 + HermiT 1.4.6
+functional DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInFunctionalPropertyAxiom : Use of non-simple property in functional axiom <http://example.org/nary#r> [FunctionalObjectProperty(<http://example.org/nary#r>) in OntologyID(OntologyIRI(<http://example.org/nary>) VersionIRI(<null>))]
+rdfxml-roundtrip DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInFunctionalPropertyAxiom : Use of non-simple property in functional axiom <http://example.org/nary#r> [FunctionalObjectProperty(<http://example.org/nary#r>) in OntologyID(OntologyIRI(<http://example.org/nary>) VersionIRI(<null>))]
+axioms fn=6 rdf=8
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#s> )
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#t> )
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#s> <http://example.org/nary#t> )
+functional HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+rdfxml-roundtrip HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+######## nary-card OWLAPI 4.5.29 (ROBOT 1.9.11 classpath)
+functional DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+rdfxml-roundtrip DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+axioms fn=9 rdf=13
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#s>)
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#s> <http://example.org/nary#t>)
+functional HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+rdfxml-roundtrip HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+######## nary-card OWLAPI 5.1.9 + HermiT 1.4.6
+functional DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+rdfxml-roundtrip DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+axioms fn=9 rdf=14
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#s> )
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#t> )
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#s> <http://example.org/nary#t> )
+functional HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+rdfxml-roundtrip HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+######## binary-card OWLAPI 4.5.29 (ROBOT 1.9.11 classpath)
+functional DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+rdfxml-roundtrip DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+axioms fn=10 rdf=13
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#s>)
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#s> <http://example.org/nary#t>)
+functional HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+rdfxml-roundtrip HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+######## binary-card OWLAPI 5.1.9 + HermiT 1.4.6
+functional DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+rdfxml-roundtrip DL profile: NOT IN
+   violation: UseOfNonSimplePropertyInCardinalityRestriction : Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing) <http://example.org/nary#a>) in OntologyID(OntologyI
+axioms fn=10 rdf=13
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#r> <http://example.org/nary#s> )
+  rdf equiv axiom: EquivalentObjectProperties(<http://example.org/nary#s> <http://example.org/nary#t> )
+functional HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+rdfxml-roundtrip HermiT EXC IllegalArgumentException: Non-simple property '<http://example.org/nary#r>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <http://example.org/nary#r> owl:Thing)'.
+######## anon-third-condition OWLAPI 4.5.29 (ROBOT 1.9.11 classpath)
+functional DL profile: IN
+rdfxml-roundtrip DL profile: IN
+axioms fn=5 rdf=9
+functional HermiT consistent=true
+rdfxml-roundtrip HermiT consistent=true
+######## anon-third-condition OWLAPI 5.1.9 + HermiT 1.4.6
+functional DL profile: IN
+rdfxml-roundtrip DL profile: IN
+axioms fn=5 rdf=9
+functional HermiT consistent=true
+rdfxml-roundtrip HermiT consistent=true

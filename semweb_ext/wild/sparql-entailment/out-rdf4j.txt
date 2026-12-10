@@ -1,0 +1,57 @@
+RDF4J 5.1.3
+==== RDFS inferencer = false
+[bnode-prop-empty] rows=0
+
+[count-bnode-prop-empty] rows=1
+   [c="0"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+[count-bnode-res-empty] rows=1
+   [c="0"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+[lits] rows=4
+   [x="0100"^^<http://www.w3.org/2001/XMLSchema#integer>]
+   [x="100"^^<http://www.w3.org/2001/XMLSchema#decimal>]
+   [x="1.0"^^<http://www.w3.org/2001/XMLSchema#double>]
+   [x="+1"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+[lit-by-value] rows=0
+
+[count-bnode-obj] rows=1
+   [c="4"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+==== RDFS inferencer = true
+[bnode-prop-empty] rows=16
+   []
+   []
+   []
+   []
+   []
+   []
+   []
+   []
+
+[count-bnode-prop-empty] rows=1
+   [c="16"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+[count-bnode-res-empty] rows=1
+   [c="30"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+[lits] rows=4
+   [x="0100"^^<http://www.w3.org/2001/XMLSchema#integer>]
+   [x="100"^^<http://www.w3.org/2001/XMLSchema#decimal>]
+   [x="1.0"^^<http://www.w3.org/2001/XMLSchema#double>]
+   [x="+1"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+[lit-by-value] rows=0
+
+[count-bnode-obj] rows=1
+   [c="4"^^<http://www.w3.org/2001/XMLSchema#integer>]
+
+SE4 (http://example.org/a, http://example.org/p, "1"^^<http://www.w3.org/2001/XMLSchema#integer>) [null]
+SE4 (http://example.org/b, http://example.org/p, "1"^^<http://www.w3.org/2001/XMLSchema#integer>) [null]
+SE4 (_:7493b4434a3204a9, http://example.org/q, "1"^^<http://www.w3.org/2001/XMLSchema#integer>) [null]
+SE4 (_:7493b4434a3204aa, http://example.org/q, "1"^^<http://www.w3.org/2001/XMLSchema#integer>) [null]
+SE4 (http://example.org/k, http://example.org/r, _:7493b4434a3204ab) [null]
+SE4 (http://example.org/k, http://example.org/r, _:7493b4434a3204ac) [null]
+SE4 (http://example.org/k, http://example.org/t, _:7493b4434a3204ad) [null]
+SE4 (http://example.org/k, http://example.org/t, _:7493b4434a3204ae) [null]

@@ -1,0 +1,9 @@
+@prefix : <http://example.org/prof1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/prof1> a owl:Ontology .
+:A a owl:Class . :B a owl:Class . :dp a owl:DatatypeProperty . :a a owl:NamedIndividual .
+:A rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :dp ; owl:maxCardinality "1"^^xsd:nonNegativeInteger  ] .
+:a a :A ; :dp "5"^^xsd:integer , "6"^^xsd:integer .

@@ -92,3 +92,5 @@ Not reached: SOSA/SSN, ORG, DCAT; PROV-CONSTRAINTS Constraints 30-56 were only s
 
 ## Not covered
 SOSA/SSN, ORG, DCAT; PROV-CONSTRAINTS Constraints 30-56 (ordering/typing/impossibility) beyond the disjointness constraints, so claims about their consistency are unchecked; the full PROV-O property chain axioms (profile checker reported no regularity problem); OWL-Time's Allen-relation definitions are only prose (no axioms connect `intervalBefore` etc. to `hasBeginning`/`hasEnd`), so nothing in Lean; GitHub issue trackers (w3c/prov-wg, w3c/sdw) were not queried; no real-implementation validators (ProvToolbox, skosify) were run.
+
+Repairs and Lean coverage: see `audit/semweb/repairs/vocabularies.md`. Additional theorems: `prov_parallel_reading_diverges`, `repair_homEq_trans`, `repair_witness_seq`, `repair_witness_par`, `repair_clash_sound`, `repair_flags_ex27`, `repair_ex25_not_flagged`, `repair_time_January_satisfiable`.

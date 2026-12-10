@@ -675,6 +675,170 @@ theorem time_January_unsatisfiable {α β : Type} (T : TimeI α β) (h : TimeCon
     ¬ T.january x := fun hj =>
   h.hdis T.lit ⟨h.litString, h.allGMonth x T.lit (h.janSub x hj) (h.janVal x hj)⟩
 
+
+/-! ===================================================================== -/
+/-! ## 5. Repairs                                                          -/
+/-! ===================================================================== -/
+
+/-! ### VOC-1 repair: equivalence of normal forms = homomorphic equivalence -/
+
+/-- Substitution applied to a statement (variables may map to constants or variables). -/
+def applySt (τ : Tm → Tm) : St → St
+  | .informed a b => .informed (τ a) (τ b)
+  | .gen e a => .gen (τ e) (τ a)
+  | .use a e => .use (τ a) (τ e)
+  | .started a e b => .started (τ a) (τ e) (τ b)
+
+/-- Homomorphism: a substitution fixing constants that maps R into S. -/
+def Hom (R S : Inst) : Prop :=
+  ∃ τ : Tm → Tm, (∀ n, τ (.c n) = .c n) ∧ ∀ s ∈ R, applySt τ s ∈ S
+
+/-- Repaired equivalence of normal forms: homomorphic equivalence. -/
+def HomEq (R S : Inst) : Prop := Hom R S ∧ Hom S R
+
+theorem repair_homEq_refl (R : Inst) : HomEq R R :=
+  have h : Hom R R := ⟨id, fun _ => rfl, fun s hs => by cases s <;> simpa [applySt] using hs⟩
+  ⟨h, h⟩
+
+theorem repair_homEq_symm {R S : Inst} (h : HomEq R S) : HomEq S R := ⟨h.2, h.1⟩
+
+theorem hom_trans {R S T : Inst} (h1 : Hom R S) (h2 : Hom S T) : Hom R T := by
+  obtain ⟨τ1, c1, m1⟩ := h1
+  obtain ⟨τ2, c2, m2⟩ := h2
+  refine ⟨fun t => τ2 (τ1 t), fun n => by show τ2 (τ1 _) = _; rw [c1, c2], fun s hs => ?_⟩
+  have := m2 _ (m1 s hs)
+  cases s <;> simpa [applySt] using this
+
+theorem repair_homEq_trans {R S T : Inst} (h1 : HomEq R S) (h2 : HomEq S T) : HomEq R T :=
+  ⟨hom_trans h1.1 h2.1, hom_trans h2.2 h1.2⟩
+
+/-- The repaired equivalence is coarser than the old one: isomorphic normal forms stay
+    equivalent (positive examples are preserved). -/
+theorem repair_iso_implies_homEq {σ : Nat → Nat} {R S : Inst} (h : IsoVia σ R S)
+    (h' : ∃ σ', IsoVia σ' S R) : HomEq R S := by
+  obtain ⟨σ', h2⟩ := h'
+  exact ⟨⟨renTm σ, fun _ => rfl, fun s hs => by simpa [applySt, renSt] using (by
+      cases s <;> simpa [renSt, applySt] using h.1 _ hs)⟩,
+    ⟨renTm σ', fun _ => rfl, fun s hs => by
+      cases s <;> simpa [renSt, applySt] using h2.1 _ hs⟩⟩
+
+/-- On the witness, sequential reading: the two normal forms are equivalent. -/
+theorem repair_witness_seq : HomEq NFA NFB := by
+  refine ⟨⟨fun t => match t with | .v 0 => .c 0 | t => t, fun _ => rfl, ?_⟩,
+          ⟨id, fun _ => rfl, ?_⟩⟩
+  · decide
+  · intro s hs
+    cases s <;> simp [applySt, NFA, NFB, I0] at hs ⊢ <;> simp_all
+
+/-- On the witness, parallel reading: `I0` and its one-step extension `J1` get equivalent
+    normal forms, so "applying an inference preserves equivalence" holds. -/
+theorem repair_witness_par : HomEq (parNF 5 I0) (parNF 5 J1) := by
+  refine ⟨⟨fun t => match t with | .v 3 => .c 0 | t => t, fun _ => rfl, ?_⟩,
+          ⟨id, fun _ => rfl, ?_⟩⟩
+  · decide
+  · intro s hs
+    have : ∀ s ∈ parNF 5 J1, applySt id s ∈ parNF 5 I0 := by decide
+    exact this s hs
+
+/-! ### VOC-2 repair: no punning in the repaired declaration set -/
+
+/-- Repaired declarations: the ontology-header uses are replaced by other annotation properties
+    (e.g. `owl:priorVersion`, `dct:isVersionOf`), so only the object-property declarations remain. -/
+def provODeclsFixed : List (String × PropKind) :=
+  [ ("prov:wasRevisionOf", .object), ("prov:specializationOf", .object) ]
+
+theorem repair_provO_no_punning : noPropPunning provODeclsFixed := by
+  unfold noPropPunning provODeclsFixed
+  decide
+
+/-! ### VOC-3 repair: a sound closure check for S27 -/
+
+/-- Transitive closure. -/
+inductive TC {α : Type} (r : α → α → Prop) : α → α → Prop where
+  | base {a b} : r a b → TC r a b
+  | trans {a b c} : TC r a b → TC r b c → TC r a c
+
+/-- Graph data of Section 8: asserted broader, narrower, related. -/
+structure SGraph (α : Type) where
+  broader : α → α → Prop
+  narrower : α → α → Prop
+  related : α → α → Prop
+
+/-- One hierarchical step upward. -/
+def hStep {α : Type} (G : SGraph α) (a b : α) : Prop := G.broader a b ∨ G.narrower b a
+
+/-- The check of the repaired text: a related link inside the transitive closure of the
+    hierarchical links (in either direction). -/
+def Clash {α : Type} (G : SGraph α) : Prop :=
+  ∃ a b, TC (hStep G) a b ∧ (G.related a b ∨ G.related b a)
+
+/-- The repaired check is sound: every graph it flags has no SKOS model (S27 violated). -/
+theorem repair_clash_sound {α : Type} (G : SGraph α) (I : SkosI α) (h : SkosCond I)
+    (hb : ∀ x y, G.broader x y → I.broader x y) (hn : ∀ x y, G.narrower x y → I.narrower x y)
+    (hr : ∀ x y, G.related x y → I.related x y) : ¬ Clash G := by
+  rintro ⟨a, b, htc, hrel⟩
+  have key : ∀ x y, TC (hStep G) x y → I.bT x y := by
+    intro x y t
+    induction t with
+    | base hs =>
+      rcases hs with hs | hs
+      · exact h.s22a _ _ (hb _ _ hs)
+      · exact h.s22a _ _ ((h.s25 _ _).1 (hn _ _ hs))
+    | trans _ _ ih1 ih2 => exact h.s24a _ _ _ ih1 ih2
+  have hbt := key a b htc
+  rcases hrel with hrel | hrel
+  · exact h.s27 a b (hr _ _ hrel) hbt
+  · exact h.s27 a b (h.s23 _ _ (hr _ _ hrel)) hbt
+
+def g27 : SGraph (Fin 3) where
+  broader x y := (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 2)
+  narrower _ _ := False
+  related x y := x = 0 ∧ y = 2
+
+def g25 : SGraph (Fin 3) where
+  broader x y := x = 0 ∧ y = 1
+  narrower _ _ := False
+  related x y := x = 0 ∧ y = 2
+
+/-- The repaired check flags Example 27 (which the DL weakening missed). -/
+theorem repair_flags_ex27 : Clash g27 :=
+  ⟨0, 2, .trans (b := 1) (.base (Or.inl (by simp [g27]))) (.base (Or.inl (by simp [g27]))),
+    Or.inl (by simp [g27])⟩
+
+/-- ... and does not flag Example 25 (consistent). -/
+theorem repair_ex25_not_flagged : ¬ Clash g25 := by
+  rintro ⟨a, b, htc, hrel⟩
+  have key : ∀ x y, TC (hStep g25) x y → (x = 0 ∧ y = 1) := by
+    intro x y t
+    induction t with
+    | base hs => simpa [hStep, g25] using hs
+    | trans _ _ ih1 ih2 => omega
+  have := key a b htc
+  rcases hrel with hrel | hrel <;> simp [g25] at hrel <;> omega
+
+/-! ### VOC-4 repair: header lists after correction -/
+
+def xlRepairedHeader : List Nat := [51, 55, 56, 57, 58]
+
+/-- ILLUSTRATION: after the repair the header equals the actual list. -/
+theorem repair_xl_header : xlRepairedHeader = xlActuallyInexpressible := by decide
+
+/-! ### VOC-5 repair: typed literal makes January satisfiable -/
+
+structure TimeCondFixed {α β : Type} (T : TimeI α β) : Prop where
+  allGMonth : ∀ x v, T.dtd x → T.month x v → T.isGMonth v
+  janSub    : ∀ x, T.january x → T.dtd x
+  janVal    : ∀ x, T.january x → T.month x T.lit
+  litGMonth : T.isGMonth T.lit
+  hdis      : ∀ v, ¬ (T.isString v ∧ T.isGMonth v)
+
+theorem repair_time_January_satisfiable :
+    ∃ T : TimeI Unit Unit, TimeCondFixed T ∧ T.january () :=
+  ⟨{ dtd := fun _ => True, january := fun _ => True, month := fun _ _ => True,
+     isGMonth := fun _ => True, isString := fun _ => False, lit := () },
+   ⟨fun _ _ _ _ => trivial, fun _ _ => trivial, fun _ _ => trivial, trivial,
+    fun _ h => h.1⟩, trivial⟩
+
 /-! ## Headline theorems
 
 * `Owl2Verify.SemWeb.Vocabularies.prov_normal_forms_not_isomorphic`
@@ -689,6 +853,7 @@ theorem time_January_unsatisfiable {α β : Type} (T : TimeI α β) (h : TimeCon
 * `Owl2Verify.SemWeb.Vocabularies.printed_S14_allows_two_untagged`
 * `Owl2Verify.SemWeb.Vocabularies.prov_parallel_reading_diverges`
 * `Owl2Verify.SemWeb.Vocabularies.time_January_unsatisfiable`
+* repairs: `repair_homEq_trans`, `repair_witness_seq`, `repair_witness_par`, `repair_clash_sound`, `repair_flags_ex27`, `repair_ex25_not_flagged`, `repair_time_January_satisfiable`, `repair_provO_no_punning` (illustration), `repair_xl_header` (illustration)
 -/
 
 end Owl2Verify.SemWeb.Vocabularies

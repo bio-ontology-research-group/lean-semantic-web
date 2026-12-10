@@ -1,0 +1,10 @@
+== o2.ofn loaded
+  [input] axioms=5 ontAnnots=0
+    SubClassOf(Annotation(<http://example.org/q> "1"^^xsd:string) <http://example.org/A> <http://example.org/B>)
+    SubClassOf(Annotation(<http://example.org/q> "2"^^xsd:string) <http://example.org/A> <http://example.org/B>)
+  [reload-rdfxml] axioms=5 ontAnnots=0
+    SubClassOf(Annotation(<http://example.org/q> "1"^^xsd:string) <http://example.org/A> <http://example.org/B>)
+    SubClassOf(Annotation(<http://example.org/q> "2"^^xsd:string) <http://example.org/A> <http://example.org/B>)
+  [reload-turtle] axioms=5 ontAnnots=0
+    SubClassOf(Annotation(<http://example.org/q> "1"^^xsd:string) <http://example.org/A> <http://example.org/B>)
+    SubClassOf(Annotation(<http://example.org/q> "2"^^xsd:string) <http://example.org/A> <http://example.org/B>)

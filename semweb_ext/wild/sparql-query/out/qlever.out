@@ -1,0 +1,15 @@
+W1_bind_in_exists: rows=[]
+W1b_not_exists_bind: rows=[{"s": "1", "x": "2"}]
+W1c_bind_same_value: rows=[{"s": "1", "x": "2"}]
+W1d_bind_fresh_control: rows=[{"s": "1", "x": "2"}]
+W2_values_vs_as: ERROR HTTP Error 400: Bad Request {     "exception": "Invalid SPARQL query: The target ?x of an AS clause was already used in the query body.",     "query": "PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidat
+W2c_control: rows=[{"x": "1"}]
+W3_bindscope7: ERROR HTTP Error 400: Bad Request {     "exception": "Invalid SPARQL query: The target variable ?o1 of an AS clause was already used before in the query body.",     "metadata": {         "line": 2,         "positionInLine": 47,       
+W4_nps: rows=[{}]
+W4b_nps_var: rows=[{"a": "http://www.wikidata.org/entity/Q42", "b": "2026-11-27T09:03:47Z"}, {"a": "http://www.wikidata.org/entity/Q42", "b": "(1952\u20132001) angol \u00edr\u00f3 \u00e9s humorista"}, {"a": "http://www.wikidata.org/entity/Q42", "b": "a englischer Science-Fiction-Schriftsteller"}]
+W5c_bnode: rows=[]
+W6_exists_minus: rows=[]
+W8_count_empty: rows=[{"c": "0"}]
+W8b_count_emptypattern: rows=[{"c": "1"}]
+W8c_groupby_empty: rows=[]
+W9_nested_filter: rows=[{"v": "1"}]

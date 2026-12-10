@@ -20,6 +20,7 @@
 Lean: `Owl2Verify/SemWeb/OwlProfiles.lean` (859 lines, self-contained, compiles with zero errors;
 all headline theorems use at most `propext`, `Classical.choice`, `Quot.sound`).
 Test cases: `semweb_ext/cases/owl-profiles/` (functional-syntax files, not run on reasoners).
+Repairs and Lean coverage table: `audit/semweb/repairs/owl-profiles.md`. Repair theorems: `repair_maxdqc1_sound`, `repair_maxdqc2_sound`, `repaired_rules_detect_O1`, `repair_maxdqc1_detects`, `repair_keeps_consistent_variant`, `repair_prpkey_sound_if_named`, `repair_key_witness_named`, `repair_tau_reflects`, `repair_readings_coincide_without_equiv`, `repair_accepts_O_good`.
 
 ## Findings
 

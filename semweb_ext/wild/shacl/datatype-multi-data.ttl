@@ -1,0 +1,14 @@
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:i ex:date "2017-02-30"^^xsd:date ;
+     ex:dateHello "hello"^^xsd:date ;
+     ex:time "25:00:00"^^xsd:time ;
+     ex:gYearMonth "2017-13"^^xsd:gYearMonth ;
+     ex:duration "P1X"^^xsd:duration ;
+     ex:anyURI "http://a b"^^xsd:anyURI ;
+     ex:dateTime "2017-02-30T00:00:00"^^xsd:dateTime ;
+     ex:integer "abc"^^xsd:integer ;
+     ex:byte "300"^^xsd:byte ;
+     ex:boolean "yes"^^xsd:boolean ;
+     ex:decimal "1,5"^^xsd:decimal ;
+     ex:okDate "2017-02-28"^^xsd:date .

@@ -249,20 +249,26 @@ inductive Mode where
   | repair
   deriving DecidableEq
 
-/-- Is there, besides `w`, another reification node (owl:Axiom or owl:Annotation)
-of the triple `t` in G? Used only by the repair. -/
-def otherReif (g : List Triple) (w : Node) (t : Triple) : Bool :=
-  (typedBlanks g owlAxiom ++ typedBlanks g owlAnnotation).any fun w' =>
-    !decide (w' = w) &&
-    (allIn g (reif w' owlAxiom t.s t.p t.o) || allIn g (reif w' owlAnnotation t.s t.p t.o))
+/-- Does G contain a complete reification (owl:Axiom or owl:Annotation node) of `t`? -/
+def reifiedIn (g : List Triple) (t : Triple) : Bool :=
+  (typedBlanks g owlAxiom ++ typedBlanks g owlAnnotation).any fun w =>
+    allIn g (reif w owlAxiom t.s t.p t.o) || allIn g (reif w owlAnnotation t.s t.p t.o)
 
-/-- Triples removed together with a reification: the spec always removes the main
-triple; the repair keeps it while another reification of it remains. -/
-def withMain (m : Mode) (g : List Triple) (w : Node) (t : Triple) (r : List Triple) :
+/-- Triples removed together with a reification. The spec removes the main triple
+with every matched reification. The repair (R2) removes only the reification
+triples; the main triple is removed by `cleanup` once no reification of it is left. -/
+def withMain (m : Mode) (_g : List Triple) (_w : Node) (t : Triple) (r : List Triple) :
     List Triple :=
   match m with
   | .spec => t :: r
-  | .repair => if otherReif g w t then r else t :: r
+  | .repair => r
+
+/-- Repair R2: "a triple that is reified in the input graph is removed from G as soon
+as G contains no reification of it any more". Identity for the literal rules. -/
+def cleanup (m : Mode) (g0 : List Triple) (s : State) : State :=
+  match m with
+  | .spec => s
+  | .repair => { s with g := s.g.filter (fun t => !(reifiedIn g0 t && !reifiedIn s.g t)) }
 
 /-- Table 10 (Section 3.2.2), all rule instances.
 Row 1: `x *:y xlt {AP(y) ≠ ε and no _:w owl:Annotation reifies it}`.
@@ -324,13 +330,17 @@ def plainSuccs (g0 : List Triple) (s : State) : List State :=
 /-- One step of the reverse mapping. Phases as in the spec: annotations (3.2.2)
 until exhaustion; then annotated axioms (Table 17) first; only when none can be
 matched, unannotated axioms (Table 16). -/
-def succs (m : Mode) (g0 : List Triple) (s : State) : List State :=
+def rawSuccs (m : Mode) (g0 : List Triple) (s : State) : List State :=
   match annSuccs m g0 s with
   | [] =>
     match annotatedSuccs m g0 s with
     | [] => plainSuccs g0 s
     | l => l
   | l => l
+
+/-- One step (one-match-at-a-time reading), followed by the repair's cleanup. -/
+def succs (m : Mode) (g0 : List Triple) (s : State) : List State :=
+  (rawSuccs m g0 s).map (cleanup m g0)
 
 /-- Initial state: Table 4 removes the ontology header triple. -/
 def initState (hdr : Node) (g0 : List Triple) : State :=
@@ -593,13 +603,13 @@ theorem c3_nonconfluent :
 /-! ## Repair
 
 (R1) Table 10 row 1 is also blocked by an `owl:Axiom` reification, and a new row
-turns `x *:y xlt` + `_:w rdf:type owl:Axiom` reification (with `AP(y) ≠ ε`) into
-`AnnotationAssertion( ANN(_:w) *:y x xlt )`.
-(R2) Table 10 row 2 and Table 17 remove the main triple only together with its last
-reification.
-With the repair, all three graphs parse on every rule order, and every successful
-parse returns exactly the axioms and annotations of the original ontology
-(compared as sets: each original axiom occurs and nothing else). -/
+turns `x *:y xlt` + `_:w rdf:type owl:Axiom` reification (with `AP(y) ≠ ε`, `_:w`
+mentioned nowhere else) into `AnnotationAssertion( ANN(_:w) *:y x xlt )`.
+(R2) Table 10 row 2, row R1 and Table 17 remove only the reification triples; a
+main triple is removed (`cleanup`) as soon as G contains no reification of it.
+With the repair, the witnesses parse on every rule order and under both readings
+(one match at a time, and rounds), and every successful parse returns exactly the
+axioms and annotations of the original ontology (compared as sets). -/
 
 def sameSet {α} [DecidableEq α] (l1 l2 : List α) : Bool :=
   l1.all (fun x => decide (x ∈ l2)) && l2.all (fun x => decide (x ∈ l1))
@@ -683,9 +693,9 @@ single successor from the one-match successors of `succs` (same phases, same
 guards): G keeps the triples that no instance removes, ANN and the axiom list get
 the contributions of all instances. -/
 def roundSucc (m : Mode) (g0 : List Triple) (s : State) : List State :=
-  match succs m g0 s with
+  match rawSuccs m g0 s with
   | [] => []
-  | l => [⟨s.g.filter (fun t => l.all (fun s' => decide (t ∈ s'.g))),
+  | l => [cleanup m g0 ⟨s.g.filter (fun t => l.all (fun s' => decide (t ∈ s'.g))),
            s.ann ++ l.flatMap (fun s' => s'.ann.drop s.ann.length),
            s.axs ++ l.flatMap (fun s' => s'.axs.drop s.axs.length)⟩]
 
@@ -737,6 +747,148 @@ theorem c3_readings_diverge :
     (P := roundTrips O3 G3 (roundSucc .spec G3)) (p := [0, 0, 0]) (by decide +kernel)
   exact ⟨t, r, ht, hp⟩
 
+/-- Greedy path: always take the first successor until a terminal state. -/
+def greedy (next : State → List State) : Nat → State → List Nat
+  | 0, _ => []
+  | n + 1, s =>
+    match next s with
+    | [] => []
+    | s' :: _ => 0 :: greedy next n s'
+
+/-- Parsing `T(O)` succeeds and is exact: every reachable terminal state returns O,
+and some terminal state is reachable. -/
+def ParsesExactly (O : Ontology) (g0 : List Triple) (next : State → List State) : Prop :=
+  (∀ s, Reach next (initState O.iri g0) s → roundTrips O g0 next s = true) ∧
+  ∃ s, Reach next (initState O.iri g0) s ∧ terminal next s = true ∧
+    roundTrips O g0 next s = true
+
+theorem parsesExactly_of {O : Ontology} {g0 : List Triple} {next : State → List State}
+    {S : List State} (h0 : initState O.iri g0 ∈ S) (hc : closedB next S = true)
+    (hall : S.all (roundTrips O g0 next) = true) (p : List Nat)
+    (hp : pathOK next (initState O.iri g0) p (roundTrips O g0 next) = true) :
+    ParsesExactly O g0 next :=
+  ⟨reach_all h0 hc _ hall, pathOK_sound hp⟩
+
+/-- Witness 4 (both defects at once): two annotation assertions that differ only in
+their annotations, so one main triple carries two `owl:Axiom` reifications. -/
+def O4 : Ontology :=
+  ⟨exO, [],
+    [.declAP [] exP, .declAP [] exQ, .declClass [] exA,
+     .annotationAssertion [⟨[], exQ, lit1⟩] exP exA litA,
+     .annotationAssertion [⟨[], exQ, lit2⟩] exP exA litA]⟩
+def G4 : List Triple := fwd O4
+
+def S4spec : List State := explore (succs .spec G4) 16 [initState exO G4]
+theorem c4_closed : closedB (succs .spec G4) S4spec = true := by decide +kernel
+theorem c4_parse_never_empties :
+    ∀ s, Reach (succs .spec G4) (initState exO G4) s → s.g ≠ [] := by
+  intro s hr
+  have := reach_all (P := fun s => !decide (s.g = [])) (by decide +kernel) c4_closed
+    (by decide +kernel) s hr
+  simpa using this
+
+theorem repair_c1_one : ParsesExactly O1 G1 (succs .repair G1) :=
+  parsesExactly_of (S := explore (succs .repair G1) 16 [initState exO G1])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair G1) 30 (initState exO G1)) (by decide +kernel)
+
+theorem repair_c1_round : ParsesExactly O1 G1 (roundSucc .repair G1) :=
+  parsesExactly_of (S := explore (roundSucc .repair G1) 10 [initState exO G1])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair G1) 30 (initState exO G1)) (by decide +kernel)
+
+theorem repair_c2_one : ParsesExactly O2 G2 (succs .repair G2) :=
+  parsesExactly_of (S := explore (succs .repair G2) 16 [initState exO G2])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair G2) 30 (initState exO G2)) (by decide +kernel)
+
+theorem repair_c2_round : ParsesExactly O2 G2 (roundSucc .repair G2) :=
+  parsesExactly_of (S := explore (roundSucc .repair G2) 10 [initState exO G2])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair G2) 30 (initState exO G2)) (by decide +kernel)
+
+theorem repair_c3_one : ParsesExactly O3 G3 (succs .repair G3) :=
+  parsesExactly_of (S := explore (succs .repair G3) 16 [initState exO G3])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair G3) 30 (initState exO G3)) (by decide +kernel)
+
+theorem repair_c3_round : ParsesExactly O3 G3 (roundSucc .repair G3) :=
+  parsesExactly_of (S := explore (roundSucc .repair G3) 10 [initState exO G3])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair G3) 30 (initState exO G3)) (by decide +kernel)
+
+theorem repair_c1plain_one : ParsesExactly O1plain (fwd O1plain) (succs .repair (fwd O1plain)) :=
+  parsesExactly_of (S := explore (succs .repair (fwd O1plain)) 16 [initState exO (fwd O1plain)])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair (fwd O1plain)) 30 (initState exO (fwd O1plain))) (by decide +kernel)
+
+theorem repair_c1plain_round : ParsesExactly O1plain (fwd O1plain) (roundSucc .repair (fwd O1plain)) :=
+  parsesExactly_of (S := explore (roundSucc .repair (fwd O1plain)) 10 [initState exO (fwd O1plain)])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair (fwd O1plain)) 30 (initState exO (fwd O1plain))) (by decide +kernel)
+
+theorem repair_c2single_one : ParsesExactly O2single (fwd O2single) (succs .repair (fwd O2single)) :=
+  parsesExactly_of (S := explore (succs .repair (fwd O2single)) 16 [initState exO (fwd O2single)])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair (fwd O2single)) 30 (initState exO (fwd O2single))) (by decide +kernel)
+
+theorem repair_c2single_round : ParsesExactly O2single (fwd O2single) (roundSucc .repair (fwd O2single)) :=
+  parsesExactly_of (S := explore (roundSucc .repair (fwd O2single)) 10 [initState exO (fwd O2single)])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair (fwd O2single)) 30 (initState exO (fwd O2single))) (by decide +kernel)
+
+theorem repair_c3single_one : ParsesExactly O3single (fwd O3single) (succs .repair (fwd O3single)) :=
+  parsesExactly_of (S := explore (succs .repair (fwd O3single)) 16 [initState exO (fwd O3single)])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair (fwd O3single)) 30 (initState exO (fwd O3single))) (by decide +kernel)
+
+theorem repair_c3single_round : ParsesExactly O3single (fwd O3single) (roundSucc .repair (fwd O3single)) :=
+  parsesExactly_of (S := explore (roundSucc .repair (fwd O3single)) 10 [initState exO (fwd O3single)])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair (fwd O3single)) 30 (initState exO (fwd O3single))) (by decide +kernel)
+
+theorem repair_c4_one : ParsesExactly O4 G4 (succs .repair G4) :=
+  parsesExactly_of (S := explore (succs .repair G4) 16 [initState exO G4])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (succs .repair G4) 30 (initState exO G4)) (by decide +kernel)
+
+theorem repair_c4_round : ParsesExactly O4 G4 (roundSucc .repair G4) :=
+  parsesExactly_of (S := explore (roundSucc .repair G4) 10 [initState exO G4])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (greedy (roundSucc .repair G4) 30 (initState exO G4)) (by decide +kernel)
+
+/-- Under the repair the two readings agree on the OWLRDF-2 witnesses (both parse
+exactly), whereas under the literal text they diverge (`c2_readings_diverge`). -/
+theorem repair_readings_agree :
+    ParsesExactly O2 G2 (succs .repair G2) ∧ ParsesExactly O2 G2 (roundSucc .repair G2) ∧
+    ParsesExactly O3 G3 (succs .repair G3) ∧ ParsesExactly O3 G3 (roundSucc .repair G3) ∧
+    ParsesExactly O4 G4 (succs .repair G4) ∧ ParsesExactly O4 G4 (roundSucc .repair G4) :=
+  ⟨repair_c2_one, repair_c2_round, repair_c3_one, repair_c3_round, repair_c4_one,
+   repair_c4_round⟩
+
+/-- General property of R2 (any graphs, any state): after `cleanup`, a triple that was
+reified in the input and is still in G still has a reification in the pre-cleanup
+graph, i.e. the repaired process never keeps a main triple whose reifications are
+gone, and never removes a main triple while a reification of it is left. -/
+theorem repair_cleanup_exact (g0 : List Triple) (s : State) (t : Triple)
+    (ht : t ∈ s.g) (hr : reifiedIn g0 t = true) :
+    t ∈ (cleanup .repair g0 s).g ↔ reifiedIn s.g t = true := by
+  simp only [cleanup, List.mem_filter]
+  constructor
+  · intro ⟨_, h⟩
+    simp [hr] at h
+    exact h
+  · intro h
+    exact ⟨ht, by simp [hr, h]⟩
+
+/-- Repair of the informative proof-sketch slip in RDF-Based Semantics 7.3: take the
+data domain as a disjoint copy of LV (here: the right summand of `IR ⊕ LV`); then the
+object and data domains are disjoint as the Direct Semantics requires. -/
+theorem repair_proofsketch_disjoint {IR LV : Type} (x : IR) (v : LV) :
+    (Sum.inl x : IR ⊕ LV) ≠ Sum.inr v := by
+  intro h
+  cases h
+
 /-! ## Correspondence-theorem proof sketch: Delta_I and Delta_D overlap
 
 RDF-Based Semantics Section 5.1: "IR ≠ ∅", "LV ⊆ IR"; Section 7.3 proof sketch:
@@ -759,6 +911,12 @@ theorem rdfbased_lv_not_disjoint {U : Type} (IR LV : U → Prop)
 * `c2_readings_diverge`, `c3_readings_diverge`
 * `c1_repaired_parses`, `c2_repaired_parses`, `c3_repaired_parses`
 * `c1plain_spec_parses`, `c2single_spec_parses`, `c3single_spec_parses`
+* `c4_parse_never_empties`
+* `repair_c1_one`, `repair_c1_round`, `repair_c2_one`, `repair_c2_round`, `repair_c3_one`,
+  `repair_c3_round`, `repair_c4_one`, `repair_c4_round`, `repair_c1plain_one`,
+  `repair_c1plain_round`, `repair_c2single_one`, `repair_c2single_round`,
+  `repair_c3single_one`, `repair_c3single_round`, `repair_readings_agree`
+* `repair_cleanup_exact`, `repair_proofsketch_disjoint`
 * `reach_subset`, `rdfbased_lv_not_disjoint`
 -/
 

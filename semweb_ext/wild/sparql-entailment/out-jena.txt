@@ -1,0 +1,171 @@
+Jena 5.2.0
+==== reasoner RDFS
+[bnode-prop] rows=14
+   ( ??0 = rdf:rest ) -> [Root]
+   ( ??0 = rdf:first ) -> [Root]
+   ( ??0 = rdf:subject ) -> [Root]
+   ( ??0 = rdf:predicate ) -> [Root]
+   ( ??0 = rdf:object ) -> [Root]
+   ( ??0 = rdfs:isDefinedBy ) -> [Root]
+   ( ??0 = rdfs:seeAlso ) -> [Root]
+   ( ??0 = rdfs:subClassOf ) -> [Root]
+   ( ??0 = rdfs:label ) -> [Root]
+   ( ??0 = rdf:type ) -> [Root]
+   ( ??0 = rdfs:subPropertyOf ) -> [Root]
+   ( ??0 = rdfs:range ) -> [Root]
+   ( ??0 = rdfs:comment ) -> [Root]
+   ( ??0 = rdfs:domain ) -> [Root]
+
+[count-bnode-prop] rows=1
+   ( ?c = 14 )
+
+[count-bnode-res] rows=1
+   ( ?c = 28 )
+
+[lits] rows=4
+   ( ?x = +1 )
+   ( ?x = "1.0"^^xsd:double )
+   ( ?x = "100"^^xsd:decimal )
+   ( ?x = 0100 )
+
+[lit-by-value-0100] rows=2
+   ()
+   ()
+
+[count-bnode-obj] rows=1
+   ( ?c = 4 )
+
+==== reasoner RDFS-FULL
+[bnode-prop] rows=16
+   ( ??0 = rdf:object ) -> [Root]
+   ( ??0 = rdf:value ) -> [Root]
+   ( ??0 = rdfs:member ) -> [Root]
+   ( ??0 = rdf:rest ) -> [Root]
+   ( ??0 = rdfs:domain ) -> [Root]
+   ( ??0 = rdfs:subPropertyOf ) -> [Root]
+   ( ??0 = rdf:first ) -> [Root]
+   ( ??0 = rdfs:range ) -> [Root]
+   ( ??0 = rdf:type ) -> [Root]
+   ( ??0 = rdfs:subClassOf ) -> [Root]
+   ( ??0 = rdf:predicate ) -> [Root]
+   ( ??0 = rdf:subject ) -> [Root]
+   ( ??0 = rdfs:isDefinedBy ) -> [Root]
+   ( ??0 = rdfs:seeAlso ) -> [Root]
+   ( ??0 = rdfs:comment ) -> [Root]
+   ( ??0 = rdfs:label ) -> [Root]
+
+[count-bnode-prop] rows=1
+   ( ?c = 16 )
+
+[count-bnode-res] rows=1
+   ( ?c = 60 )
+
+[lits] rows=4
+   ( ?x = +1 )
+   ( ?x = "1.0"^^xsd:double )
+   ( ?x = "100"^^xsd:decimal )
+   ( ?x = 0100 )
+
+[lit-by-value-0100] rows=2
+   ()
+   ()
+
+[count-bnode-obj] rows=1
+   ( ?c = 4 )
+
+==== reasoner OWL-MICRO
+[bnode-prop] rows=26
+   ( ??0 = rdf:object ) -> [Root]
+   ( ??0 = owl:equivalentClass ) -> [Root]
+   ( ??0 = rdf:rest ) -> [Root]
+   ( ??0 = rdfs:domain ) -> [Root]
+   ( ??0 = rdfs:subPropertyOf ) -> [Root]
+   ( ??0 = rdf:first ) -> [Root]
+   ( ??0 = rdfs:range ) -> [Root]
+   ( ??0 = rdf:type ) -> [Root]
+   ( ??0 = owl:equivalentProperty ) -> [Root]
+   ( ??0 = rdfs:subClassOf ) -> [Root]
+   ( ??0 = rdf:predicate ) -> [Root]
+   ( ??0 = rdf:subject ) -> [Root]
+   ( ??0 = rdfs:isDefinedBy ) -> [Root]
+   ( ??0 = rdfs:seeAlso ) -> [Root]
+   ( ??0 = owl:disjointWith ) -> [Root]
+   ( ??0 = owl:differentFrom ) -> [Root]
+   ( ??0 = owl:sameAs ) -> [Root]
+   ( ??0 = owl:imports ) -> [Root]
+   ( ??0 = owl:incompatibleWith ) -> [Root]
+   ( ??0 = owl:priorVersion ) -> [Root]
+   ( ??0 = owl:backwardCompatibleWith ) -> [Root]
+   ( ??0 = owl:onProperty ) -> [Root]
+   ( ??0 = owl:oneOf ) -> [Root]
+   ( ??0 = owl:intersectionOf ) -> [Root]
+   ( ??0 = rdfs:comment ) -> [Root]
+   ( ??0 = rdfs:label ) -> [Root]
+
+[count-bnode-prop] rows=1
+   ( ?c = 26 )
+
+[count-bnode-res] rows=1
+   ( ?c = 84 )
+
+[lits] rows=4
+   ( ?x = +1 )
+   ( ?x = "1.0"^^xsd:double )
+   ( ?x = "100"^^xsd:decimal )
+   ( ?x = 0100 )
+
+[lit-by-value-0100] rows=2
+   ()
+   ()
+
+[count-bnode-obj] rows=1
+   ( ?c = 4 )
+
+==== reasoner OWL-FULL
+[bnode-prop] rows=23
+   ( ??0 = rdf:object ) -> [Root]
+   ( ??0 = owl:equivalentClass ) -> [Root]
+   ( ??0 = rdf:rest ) -> [Root]
+   ( ??0 = rdfs:domain ) -> [Root]
+   ( ??0 = rdfs:subPropertyOf ) -> [Root]
+   ( ??0 = rdf:first ) -> [Root]
+   ( ??0 = rdfs:range ) -> [Root]
+   ( ??0 = rdf:type ) -> [Root]
+   ( ??0 = rdfs:subClassOf ) -> [Root]
+   ( ??0 = rdf:predicate ) -> [Root]
+   ( ??0 = rdf:subject ) -> [Root]
+   ( ??0 = owl:incompatibleWith ) -> [Root]
+   ( ??0 = owl:priorVersion ) -> [Root]
+   ( ??0 = owl:imports ) -> [Root]
+   ( ??0 = owl:backwardCompatibleWith ) -> [Root]
+   ( ??0 = owl:onProperty ) -> [Root]
+   ( ??0 = owl:oneOf ) -> [Root]
+   ( ??0 = owl:intersectionOf ) -> [Root]
+   ( ??0 = owl:disjointWith ) -> [Root]
+   ( ??0 = rdfs:isDefinedBy ) -> [Root]
+   ( ??0 = rdfs:seeAlso ) -> [Root]
+   ( ??0 = owl:differentFrom ) -> [Root]
+   ( ??0 = owl:sameAs ) -> [Root]
+
+[count-bnode-prop] rows=1
+   ( ?c = 23 )
+
+[count-bnode-res] rows=1
+   ( ?c = 81 )
+
+[lits] rows=4
+   ( ?x = +1 )
+   ( ?x = "1.0"^^xsd:double )
+   ( ?x = "100"^^xsd:decimal )
+   ( ?x = 0100 )
+
+[lit-by-value-0100] rows=2
+   ()
+   ()
+
+[count-bnode-obj] rows=1
+   ( ?c = 4 )
+
+SE4 subselect: q-triples=[[_:08939ffe-8b41-4b57-97c1-143584e38d4e, http://example.org/q, "1"^^xsd:integer], [_:5d347f1c-e996-4bc1-b50f-ddaea9c43727, http://example.org/q, "1"^^xsd:integer]]
+SE4 plain 2 solutions: [[http://example.org/k, http://example.org/r, _:c89710c7-471e-410d-ab8f-bc5cb0ce4c98], [http://example.org/k, http://example.org/r, _:7b17ba32-31a1-4ef0-aa3e-423798ede60a]]
+SE4 dup union: [[http://example.org/k, http://example.org/r, _:7b32e5c7-4f06-484e-87aa-f4974b0f158a], [http://example.org/k, http://example.org/r, _:11ee61d5-10a9-48af-b543-848814a5f795]]

@@ -1,0 +1,11 @@
+Prefix(:=<http://example.org/>)
+Prefix(oboInOwl:=<http://www.geneontology.org/formats/oboInOwl#>)
+Prefix(IAO:=<http://purl.obolibrary.org/obo/IAO_>)
+Ontology(<http://example.org/o4>
+Declaration(AnnotationProperty(oboInOwl:hasDbXref))
+Declaration(AnnotationProperty(IAO:0000115))
+Declaration(Class(:A))
+AnnotationAssertion(Annotation(oboInOwl:hasDbXref "PMID:1") IAO:0000115 :A "a definition")
+AnnotationAssertion(Annotation(oboInOwl:hasDbXref "PMID:2") IAO:0000115 :A "a definition")
+AnnotationAssertion(Annotation(oboInOwl:hasDbXref "PMID:3") Annotation(oboInOwl:hasDbXref "PMID:4") IAO:0000115 :A "other def")
+)

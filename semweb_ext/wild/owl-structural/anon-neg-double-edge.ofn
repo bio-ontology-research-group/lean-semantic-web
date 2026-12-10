@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/anon#>)
+Ontology(<http://example.org/anon-neg-double-edge>
+  Declaration(ObjectProperty(:hasChild)) Declaration(ObjectProperty(:hasSibling)) Declaration(ObjectProperty(:hasDaughter)) Declaration(ObjectProperty(:hasParent))
+  ObjectPropertyAssertion(:hasChild _:b1 _:b2)
+  ObjectPropertyAssertion(:hasDaughter _:b1 _:b2)
+)

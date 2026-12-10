@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/>)
+Ontology(<http://example.org/o2>
+Declaration(AnnotationProperty(:q))
+Declaration(Class(:A))
+Declaration(Class(:B))
+SubClassOf(Annotation(:q "1") :A :B)
+SubClassOf(Annotation(:q "2") :A :B)
+)

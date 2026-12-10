@@ -6,6 +6,8 @@ compiles with zero errors and zero warnings; every headline theorem depends only
 independent review (audit/semweb/review/rdf-model.md): no finding refuted; RDFMODEL-1/-2
 narrowed to informative Appendix A, RDFMODEL-3 relabelled as a vocabulary ambiguity,
 RDFMODEL-4 marked as a Lean gap.
+Repairs and Lean coverage: `audit/semweb/repairs/rdf-model.md` (RDFC-1.0 now transcribed
+in full; see `rdfc10_two_canonical_forms`).
 
 ## Documents audited
 
@@ -58,6 +60,7 @@ therefore defects of informative text only; normative §3 is not affected.
   reading gives the §3 graph. (b) Tables `T1("a" INT)` and `T2("a" INT)`, each with row
   `(1)`: `table(r)` is undefined; under the value reading A gives one blank node typed with
   both tables.
+- Lean (repair): `repair_dm_appendixA_eq_S3`.
 - Lean: `dm_dup_value_reading_not_iso`, `dm_twin_value_reading_not_iso` (value reading of A
   vs §3: not isomorphic); `dm_dup_occ_reading_agrees` (occurrence reading of A equals the §3
   graph on both witnesses, so the two readings of A diverge); helpers `dup_S3_two_rows`,
@@ -114,6 +117,7 @@ therefore defects of informative text only; normative §3 is not affected.
   violation of a stated property. No information is lost: the objects are a literal and an
   IRI.
 - Witness: `CREATE TABLE "U" ("ID" INT PRIMARY KEY); CREATE TABLE "T" ("ID" INT PRIMARY KEY, "addr" INT REFERENCES "U"("ID"), "ref-addr" INT)`, rows U(5), T(1, 5, 9): the direct graph contains `<T/ID=1> <T#ref-addr> 9` and `<T/ID=1> <T#ref-addr> <U/ID=5>`.
+- Lean (repair): `repair_dm_property_iri`.
 - Lean: `dm_property_iri_clash` (the two IRIs are equal strings, and both triples are in the §3 graph).
 - Modelling gaps: percent-encoding implemented for ASCII only (the witness is ASCII).
 - Prior knowledge: NOT FOUND (RDB2RDF tracker and errata, comments-list subjects, web search; ISSUE-71 is a different, R2RML join-column collision).
@@ -133,18 +137,21 @@ therefore defects of informative text only; normative §3 is not affected.
   position (and, per a follow-up in the issue, not the quad's graph name), so two blank nodes
   that are not automorphic can tie, and step 5.4 has nothing to order the tie by.
 - Witness (Champin's minimal form in #233): `_:n0 <x:p> _:n1 _:n2 . _:n1 <x:p> _:n0 _:n3 . _:n2 <x:p> _:n3 .`
+- Lean (added in the repair round): full transcription of RDFC-1.0 with an idealised hash
+  and a stable tie order; `rdfc10_step4`, `rdfc10_ndegree_tie`, `rdfc10_issuers_differ`,
+  `rdfc10_two_canonical_forms` (one dataset, two quad orders, two canonical forms),
+  `rdfc10_two_forms_iri_graph`; repairs `repair_rdfc_witness`, `repair_rdfc_iri_graph`.
 - Lean (witness structure only; see the gap): `canon_first_degree` (n0, n1 have equal
   first-degree hash inputs; n2, n3 have distinct ones, so they get canonical ids in step 4),
   `canon_sigma_hash_invariant` (the swap σ = (n0 n1) is compatible with the §4.7.3 related
   records of n0 and n1), `canon_sigma_not_global`, `canon_not_automorphic` (only the identity
   maps the dataset onto itself), `canon_tie_two_outputs` (the two labellings of the tie are
   different datasets).
-- Modelling gaps (LEAN GAP): Hash N-Degree Quads (§4.8.3) and steps 5.3/5.4 of §4.4.3 are not
-  transcribed. Related records keep related nodes as node numbers, not the canonical id,
-  temporary id or first-degree hash string that §4.7.3 actually appends. That the algorithm
-  ties n0 and n1 and breaks the tie by input order is argued in prose and supported by #233,
-  not proved. The Lean file certifies the non-automorphic tie of first-degree hashes and the
-  existence of two different labellings, not the behaviour of Hash N-Degree Quads.
+- Modelling gaps (updated in the repair round): §4.8.3 and steps 5.3/5.4 of §4.4.3 are now
+  transcribed (Part 4). Remaining: kernel theorems use an idealised collision-free hash
+  (`id`); SHA-256 runs were evaluated, not proved (the transcription reproduces all 37
+  applicable W3C tests, and gives the same two forms on the witness); ties are broken by a
+  stable sort, one conformant choice for an order the spec leaves open.
 - Prior knowledge: KNOWN. w3c/rdf-canon#233 (Hafeok, 9 Oct 2026; still open, label
   ErratumRaised, not yet an accepted erratum; P.-A. Champin, W3C staff contact and not an
   editor of the REC, wrote "I concur that this is a bug in our spec."). Related: #217.
@@ -164,7 +171,7 @@ therefore defects of informative text only; normative §3 is not affected.
   "converted to lower case" arguably applies to the lexical representation, not the term;
   the RDF 1.2 WG nevertheless treated it as an ambiguity.
 - Witness: the two-line document above.
-- Lean: `lang_term_equality_split`, `lang_lowercasing_not_iso`, `lang_rdf12_repair`.
+- Lean: `lang_term_equality_split`, `lang_lowercasing_not_iso`, `lang_rdf12_repair`, `repair_lang_lowercasing`.
 - Modelling gaps: ASCII lower-casing only (BCP 47 tags are ASCII).
 - Prior knowledge: KNOWN. RDF 1.2 Concepts change log: "Implementations were previously allowed to normalize language tags to lower case, which made it ambiguous whether two literals with language tags that differed only by case represented the same literal, or distinct literals."
 - Confidence: high.

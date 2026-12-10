@@ -1,0 +1,5 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix x: <http://example.org/t#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+x:x prov:specializationOf x:y .
+x:z prov:wasRevisionOf x:q .

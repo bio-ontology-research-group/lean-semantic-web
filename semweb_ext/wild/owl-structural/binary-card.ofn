@@ -1,0 +1,14 @@
+Prefix(:=<http://example.org/nary#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+# Ternary equivalence: r = s = t, t transitive; cardinality restriction on r.
+# Literal 11.1: r simple => OWL 2 DL. Semantically r transitive: a r b, b r c => a r c,
+# so a has two distinct r-successors (b, c) and violates max 1 => inconsistent.
+Ontology(<http://example.org/nary-card>
+  Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(ObjectProperty(:t))
+  EquivalentObjectProperties(:r :s) EquivalentObjectProperties(:s :t)
+  TransitiveObjectProperty(:t)
+  ClassAssertion(ObjectMaxCardinality(1 :r) :a)
+  ObjectPropertyAssertion(:r :a :b)
+  ObjectPropertyAssertion(:r :b :c)
+  DifferentIndividuals(:b :c)
+)

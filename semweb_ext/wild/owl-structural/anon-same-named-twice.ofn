@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/anon#>)
+Ontology(<http://example.org/anon-same-named-twice>
+  Declaration(ObjectProperty(:hasChild)) Declaration(ObjectProperty(:hasSibling)) Declaration(ObjectProperty(:hasDaughter)) Declaration(ObjectProperty(:hasParent))
+  ObjectPropertyAssertion(:hasChild :Francis _:a1)
+  ObjectPropertyAssertion(:hasParent _:a1 :Francis)
+)

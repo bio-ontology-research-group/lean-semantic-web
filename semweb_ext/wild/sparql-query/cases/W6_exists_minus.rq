@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT ?x WHERE { ?x :p :c FILTER EXISTS { ?x :p :c MINUS { ?x :p :c } } }

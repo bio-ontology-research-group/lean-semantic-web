@@ -9,6 +9,8 @@
 - Errata: https://www.w3.org/2007/OWL/wiki/Errata (moved to https://www.w3.org/2001/sw/wiki/OWL_Errata, 9 entries); public-owl-comments archive (Patel-Schneider, 11 Apr 2014, n-ary set-valued constructs); public-owl-wg June 2009 thread "question on forest-like anonymous individuals restriction"; OWL API 5 source (`OWLObjectPropertyManager`, profile violation classes).
 - Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/owl-structural/src/`.
 
+Repairs and Lean coverage table: `audit/semweb/repairs/owl-structural.md` (repair theorems: `repair_equiv_member_not_simple`, `repair_roundtrip_agrees`, `repair_keeps_positive`, `AxA_no_chains`, `repair_DS1_witness_excluded`, `repair_DS1_fragment`, `repair_FS_readings_coincide`, `repair_cond3_weaker`, `repair_cond3_trees`, `repair_anon_examples`).
+
 Lean module: `Owl2Verify/SemWeb/OwlStructural.lean` (compiles with zero errors; all headline theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`).
 
 ## Findings

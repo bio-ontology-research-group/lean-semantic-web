@@ -1,0 +1,36 @@
+=== Native siblingLiar
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Native siblingTruth
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Native variantLiar
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Native variantTruth
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Native zeroLength
+ conforms= True n= ?
+=== Native datatypeDate
+ conforms= True n= ?
+=== Native datatypeMulti
+ conforms= False n= ?
+=== Native zeroLengthControl
+ conforms= False n= ?
+=== Native zeroLengthPresentNoEdge
+ conforms= True n= ?
+=== Sparql siblingLiar
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Sparql siblingTruth
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Sparql variantLiar
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Sparql variantTruth
+ ERR ShaclError SHACL error: Failed to parse SHACL schema from '/mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/case
+=== Sparql zeroLength
+ conforms= True n= ?
+=== Sparql datatypeDate
+ conforms= True n= ?
+=== Sparql datatypeMulti
+ conforms= False n= ?
+=== Sparql zeroLengthControl
+ conforms= False n= ?
+=== Sparql zeroLengthPresentNoEdge
+ conforms= True n= ?

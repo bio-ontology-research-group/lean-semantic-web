@@ -1,0 +1,15 @@
+W1_bind_in_exists: rows=[{"s": "1", "x": "2"}]
+W1b_not_exists_bind: rows=[]
+W1c_bind_same_value: rows=[{"s": "1", "x": "2"}]
+W1d_bind_fresh_control: rows=[{"s": "1", "x": "2"}]
+W2_values_vs_as: rows=[]
+W2c_control: rows=[]
+W3_bindscope7: ERROR HTTP Error 400: Bad Request Virtuoso 37000 Error SP031: SPARQL compiler: The variable name ?o1 and an expression with alias ?o1 are used together in one result set  SPARQL query: PREFIX wd: <http://www.wikidata.org/entity/> PREF
+W4_nps: ERROR <urlopen error [Errno 104] Connection reset by peer> 
+W4b_nps_var: ERROR HTTP Error 405: Not Allowed <html> <head><title>405 Not Allowed</title></head> <body> <center><h1>405 Not Allowed</h1></center> <hr><center>nginx/1.31.10</center> </body> </html> 
+W5c_bnode: ERROR <urlopen error [Errno 104] Connection reset by peer> 
+W6_exists_minus: ERROR HTTP Error 405: Not Allowed <html> <head><title>405 Not Allowed</title></head> <body> <center><h1>405 Not Allowed</h1></center> <hr><center>nginx/1.31.10</center> </body> </html> 
+W8_count_empty: ERROR <urlopen error [Errno 104] Connection reset by peer> 
+W8b_count_emptypattern: rows=[{"c": "1"}]
+W8c_groupby_empty: rows=[{"s": "http://www.wikidata.org/entity/Q42", "c": "0"}]
+W9_nested_filter: rows=[{"v": "1"}]

@@ -1,0 +1,7 @@
+rdflib 7.6.0 owlrl 7.6.2
+spelling kept, datatype axioms off | literals in graph: ['"01"^^<http://www.w3.org/2001/XMLSchema#integer>', '"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+   ex:s rdf:type ex:C derived -> False | owl:sameAs between literals: []
+spelling kept, datatype axioms on | literals in graph: ['"01"^^<http://www.w3.org/2001/XMLSchema#integer>', '"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+   ex:s rdf:type ex:C derived -> False | owl:sameAs between literals: []
+rdflib default normalisation | literals in graph: ['"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+   ex:s rdf:type ex:C derived -> True | owl:sameAs between literals: []

@@ -75,9 +75,16 @@ Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/rif/src/`.
 - Review: CONFIRMED-NARROWER, real but low impact and partly hedged by "partially" and the spec's own bullets.
 - Practical impact: conformance claims for PRD consumers say nothing about completeness.
 
+## Repairs
+
+Spec repairs for RIF-1 to RIF-3, with Lean coverage, are in `audit/semweb/repairs/rif.md`. New Lean theorems:
+- `Agree.agree`, `Agree.exists_final`, `Agree.final_unique`: PRD/BLD agreement on ground assert-only rule sets, previously argued by hand.
+- `Repair.repair_rif1_general`, `Repair.repair_rif1_witness`, `Repair.bldK_iff_herbrand`, `Repair.holdsA_key`, `Repair.repair_value_invariant`, `Repair.repair_match_is_key`, `Repair.repair_conservative`.
+- `Repair.repair_rif2_witness_not_strongly_safe`, `Repair.repair_rif3`.
+
 ## Checked and found sound
 
-- PRD forward chaining vs BLD on terminating, negation-free, assert-only ground Core rule sets with syntactically identical constants: final states are exactly the closure (an unfired instance is never refracted, a fired one always is). Argued by hand, matches the Lean model used for RIF-1; not proved as a general theorem.
+- PRD forward chaining vs BLD on negation-free, assert-only ground Core rule sets with conjunctive atomic bodies and syntactically distinct atoms: a final state is always reached, and its facts are exactly the entailed atoms. Proved: `Agree.exists_final`, `Agree.agree`, `Agree.final_unique`. The reduction of PRD refraction to fire-at-most-once is argued only.
 - BLD `#`/`##` conditions: transitivity of `##` and upward closure of `#` are imposed directly; no unintended entailment found (`##` is not reflexive, as intended).
 - RIF-OWL DL combinations with punning: dl-semantic structures interpret class/property positions with a separate mapping I[C'] and individuals with I[C]; class/individual punning is handled consistently. No defect found.
 - RIF-RDF Simple embedding theorem (Appendix 9.1.3, informative): proof checked; holds modulo the remarks under rejected candidates.

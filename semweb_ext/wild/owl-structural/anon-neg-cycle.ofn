@@ -1,0 +1,7 @@
+Prefix(:=<http://example.org/anon#>)
+Ontology(<http://example.org/anon-neg-cycle>
+  Declaration(ObjectProperty(:hasChild)) Declaration(ObjectProperty(:hasSibling)) Declaration(ObjectProperty(:hasDaughter)) Declaration(ObjectProperty(:hasParent))
+  ObjectPropertyAssertion(:hasSibling _:b1 _:b2)
+  ObjectPropertyAssertion(:hasSibling _:b2 _:b3)
+  ObjectPropertyAssertion(:hasSibling _:b3 _:b1)
+)

@@ -1,0 +1,23 @@
+## ore_ont_12955.owl 240KB chains=1 eq=3
+ore_ont_12955.owl OWL 2 EL inProfile=false
+    Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://iridl.ldeo.columbia.edu/ontologies/rdfcache.owl#hasXslTransform
+ore_ont_12955.owl OWL 2 RL inProfile=false
+## ore_ont_15695.owl 20508KB chains=41 eq=10
+ore_ont_15695.owl OWL 2 EL inProfile=false
+    Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://purl.obolibrary.org/obo/RO_0002202> <http://purl.obolibrary.org
+    Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://purl.obolibrary.org/obo/RO_0002222> <http://purl.obolibrary.org
+    Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://purl.obolibrary.org/obo/RO_0002202> <http://purl.obolibrary.org
+## ore_ont_16630.owl 56KB chains=1 eq=3
+ore_ont_16630.owl OWL 2 EL inProfile=false
+    Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://iridl.ldeo.columbia.edu/ontologies/rdfcache.owl#hasXslTransform
+ore_ont_16630.owl OWL 2 RL inProfile=false
+## ore_ont_2012.owl 40KB chains=1 eq=4
+ore_ont_2012.owl OWL 2 EL inProfile=false
+ore_ont_2012.owl OWL 2 RL inProfile=false
+## ore_ont_714.owl 36KB chains=2 eq=9
+ore_ont_714.owl OWL 2 EL inProfile=false
+    Last property in chain not in imposed data range for data range: ObjectPropertyRange(<http://purl.org/co/item> <http://purl.org/co/Item>) [SubObjectProperty
+ore_ont_714.owl OWL 2 RL inProfile=false
+## ore_ont_7532.owl 548KB chains=2 eq=5
+ore_ont_7532.owl OWL 2 EL inProfile=false
+ore_ont_7532.owl OWL 2 RL inProfile=false

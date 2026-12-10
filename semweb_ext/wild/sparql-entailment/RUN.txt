@@ -1,0 +1,3 @@
+Scratch: /mnt/data2/leechuck/semweb-audit-scratch/sparql-entailment/wild (jars/jena = Jena 5.2.0 binary tarball; rdf4jlib = RDF4J 5.1.3 via Maven; venv = rdflib 7.6.0, owlrl 7.6.2, pyoxigraph 0.5.14; comunica = @comunica/query-sparql-rdfjs 4.5.0 + n3, undici pinned to 7)
+java -Xmx2g -Xss4m -cp "jars/jena/apache-jena-5.2.0/lib/*" JenaTest.java ; java -cp "rdf4jlib/*" Rdf4jTest.java
+venv/bin/python py_test.py ; venv/bin/python py_se4_battery.py ; (cd comunica; node comunica_se4.mjs)

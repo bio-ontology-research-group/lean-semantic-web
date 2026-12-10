@@ -1,0 +1,15 @@
+# PROF-3: passes the literal OWL 2 EL global restriction (Profiles 2.2.6), because the
+# range sits on :s2, which is linked to the chain head :s only by EquivalentObjectProperties.
+# Semantically identical to the forbidden pair {r o t -> s, range(s, A)}.
+# Entailed: SubClassOf(ObjectSomeValuesFrom(:r ObjectSomeValuesFrom(:t owl:Thing))
+#                      ObjectSomeValuesFrom(:r ObjectSomeValuesFrom(:t :A)))
+# An EL profile checker should (under the intended reading) reject this ontology.
+Prefix(:=<http://example.org/prof3#>)
+Ontology(<http://example.org/prof3>
+  Declaration(Class(:A))
+  Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:t))
+  Declaration(ObjectProperty(:s)) Declaration(ObjectProperty(:s2))
+  SubObjectPropertyOf(ObjectPropertyChain(:r :t) :s)
+  EquivalentObjectProperties(:s :s2)
+  ObjectPropertyRange(:s2 :A)
+)

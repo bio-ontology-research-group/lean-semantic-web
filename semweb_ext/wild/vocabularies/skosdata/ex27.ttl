@@ -1,0 +1,4 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> . @prefix x: <http://example.org/t#> .
+x:A a skos:Concept ; skos:prefLabel "A"@en ; skos:broader x:B ; skos:related x:C .
+x:B a skos:Concept ; skos:prefLabel "B"@en ; skos:broader x:C .
+x:C a skos:Concept ; skos:prefLabel "C"@en .

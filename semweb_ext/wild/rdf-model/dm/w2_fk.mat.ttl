@@ -1,0 +1,16 @@
+<http://ex.org/People/ID=7> <http://ex.org/People#fname> "Bob" .
+<http://ex.org/People/ID=8> <http://ex.org/People#fname> "Sue" .
+<http://ex.org/Addresses/ID=18> a <http://ex.org/Addresses> .
+<http://ex.org/People/ID=7> <http://ex.org/People#ref-addr> <http://ex.org/Addresses/ID=18> .
+<http://ex.org/Addresses/ID=18> <http://ex.org/Addresses#state> "MA" .
+<http://ex.org/Student/ID=7> <http://ex.org/Student#x> "s" .
+<http://ex.org/People/ID=8> a <http://ex.org/People> .
+<http://ex.org/People/ID=7> a <http://ex.org/People> .
+<http://ex.org/Addresses/ID=18> <http://ex.org/Addresses#ID> "18"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://ex.org/People/ID=7> <http://ex.org/People#addr> "18"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://ex.org/Student/ID=7> <http://ex.org/Student#ID> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://ex.org/People/ID=8> <http://ex.org/People#ID> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://ex.org/People/ID=7> <http://ex.org/People#ID> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://ex.org/Addresses/ID=18> <http://ex.org/Addresses#city> "Cambridge" .
+<http://ex.org/Student/ID=7> a <http://ex.org/Student>;
+<http://ex.org/Student#ref-ID> <http://ex.org/People/ID=7> .

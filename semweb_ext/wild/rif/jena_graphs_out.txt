@@ -1,0 +1,11 @@
+org.apache.jena.memvalue.GraphMemValue                       find(s,p,1)=1 contains=true
+org.apache.jena.mem.GraphMemFast                             find(s,p,1)=0 contains=false
+org.apache.jena.memvalue.GraphMemValue                       find(s,p,1)=1 contains=true
+org.apache.jena.mem.GraphMemFast                             find(s,p,1)=0 contains=false
+org.apache.jena.memvalue.GraphMemValue                       find(s,p,1)=1 contains=true
+org.apache.jena.sparql.core.DatasetGraphMap$NamedGraphWrapper find(s,p,1)=0 contains=false
+ARQ on DatasetFactory.create() ASK{ex:s ex:p 1} -> false
+ARQ on DatasetFactory.create() ASK{ex:s ex:p ?x FILTER(?x=1)} -> true
+ARQ on DatasetFactory.create() ASK{ex:s ex:p ?x FILTER(sameTerm(?x,1))} -> false
+Jena rule '1'^^xsd:integer on default Model (GraphMemValue) fires: true
+Jena rule '1'^^xsd:integer on SameTerm-graph model (GraphMemFast) fires: false

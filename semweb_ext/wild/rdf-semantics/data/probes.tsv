@@ -1,0 +1,22 @@
+id	data	ask
+RS1-empty-Resource	empty	ASK { <http://example.org/zzz> a rdfs:Resource }
+RS1-inData-subject	rs1_inData	ASK { <http://example.org/zzz> a rdfs:Resource }
+RS1-inData-object	rs1_inData	ASK { <http://example.org/o> a rdfs:Resource }
+RS1-inData-predicate	rs1_inData	ASK { <http://example.org/p> a rdfs:Resource }
+RS2-empty-xsdstring	empty	ASK { ?x a xsd:string }
+RS2-empty-rdfsLiteral	empty	ASK { ?x a rdfs:Literal }
+RS3-object-Property	rs3_object	ASK { rdf:_5 a rdf:Property }
+RS3-object-CMP	rs3_object	ASK { rdf:_5 a rdfs:ContainerMembershipProperty }
+RS3-pred-member	rs3_predicate	ASK { <http://example.org/a> rdfs:member <http://example.org/b> }
+RS3-pred-CMP	rs3_predicate	ASK { rdf:_5 a rdfs:ContainerMembershipProperty }
+RS3-pred-Property	rs3_predicate	ASK { rdf:_5 a rdf:Property }
+RS3-subject-Property	rs3_subject	ASK { rdf:_5 a rdf:Property }
+RS3-subject-CMP	rs3_subject	ASK { rdf:_5 a rdfs:ContainerMembershipProperty }
+RS4-langString	rs4_langstring	ASK { ?x a rdf:langString }
+RS4-langString-lit	rs4_langstring	ASK { "chat"@fr a rdf:langString }
+RS4-lit-RdfsLiteral	rs4_langstring	ASK { "chat"@fr a rdfs:Literal }
+RS4-xsdstring-lit	rs4_typed	ASK { "x"^^xsd:string a xsd:string }
+RS4-integer-lit	rs4_typed	ASK { "5"^^xsd:integer a xsd:integer }
+W3C-az-horst-complete	w3c_horst001	ASK { <http://example.org/baz2> a <http://example.org/foo> }
+REAL-FALDO-rdf_2-gives-member-region2	real_faldo_insdc_nomember	ASK { ?s rdfs:member <http://example.org/insdc#region2> }
+REAL-FALDO-rdf_2-CMP	real_faldo_insdc_nomember	ASK { rdf:_2 a rdfs:ContainerMembershipProperty }

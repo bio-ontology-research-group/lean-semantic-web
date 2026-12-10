@@ -1,0 +1,7 @@
+Prefix(:=<http://example.org/prof3#>)
+Ontology(<http://example.org/prof3>
+  Declaration(Class(:A))
+  Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:t)) Declaration(ObjectProperty(:s))
+  SubObjectPropertyOf(ObjectPropertyChain(:r :t) :s)
+  ObjectPropertyRange(:s :A)
+)

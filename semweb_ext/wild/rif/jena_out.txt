@@ -1,0 +1,37 @@
+Jena parse keeps lexical form: "01"^^xsd:integer
+Node.equals(1,01)=false  sameValueAs=true
+Graph.find(s,p,"1"^^integer) on mem graph returns [http://example.org/s http://example.org/p "01"^^xsd:integer]
+Graph.contains(s,p,"1") on mem graph = true
+[ARQ in-memory dataset]
+   ARQ pattern ex:s ex:p 1 -> true
+   ARQ pattern "1"^^xsd:integer -> true
+   ARQ pattern "01"^^xsd:integer -> true
+   ARQ FILTER(?x=1) -> true
+   ARQ FILTER(sameTerm(?x,1)) -> true
+   ARQ VALUES ?x {1} -> true
+   SELECT ?x -> "01"^^xsd:integer
+[ARQ in-memory dataset, optimizer OFF]
+   ARQ pattern ex:s ex:p 1 -> true
+   ARQ pattern "1"^^xsd:integer -> true
+   ARQ pattern "01"^^xsd:integer -> true
+   ARQ FILTER(?x=1) -> true
+   ARQ FILTER(sameTerm(?x,1)) -> false
+   ARQ VALUES ?x {1} -> false
+   SELECT ?x -> "01"^^xsd:integer
+[TDB2 in-memory]
+   ARQ pattern ex:s ex:p 1 -> true
+   ARQ pattern "1"^^xsd:integer -> true
+   ARQ pattern "01"^^xsd:integer -> true
+   ARQ FILTER(?x=1) -> true
+   ARQ FILTER(sameTerm(?x,1)) -> true
+   ARQ VALUES ?x {1} -> true
+   SELECT ?x -> "1"^^xsd:integer
+[Jena rules]
+   Jena rule [literal in body] FORWARD_RETE derives ex:q ex:yes -> true
+   Jena rule [literal in body] BACKWARD derives -> true
+   Jena rule [literal same spelling '01'] FORWARD_RETE derives ex:q ex:yes -> true
+   Jena rule [literal same spelling '01'] BACKWARD derives -> true
+   Jena rule [equal(?v,1) builtin] FORWARD_RETE derives ex:q ex:yes -> true
+   Jena rule [equal(?v,1) builtin] BACKWARD derives -> true
+   Jena rule [sameValueAs-style: ge/le] FORWARD_RETE derives ex:q ex:yes -> true
+   Jena rule [sameValueAs-style: ge/le] BACKWARD derives -> true

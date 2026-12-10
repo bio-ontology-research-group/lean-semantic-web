@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/anon#>)
+Ontology(<http://example.org/anon-ok-chain>
+  Declaration(ObjectProperty(:hasChild)) Declaration(ObjectProperty(:hasSibling)) Declaration(ObjectProperty(:hasDaughter)) Declaration(ObjectProperty(:hasParent))
+  ObjectPropertyAssertion(:hasChild :Francis _:a1)
+  ObjectPropertyAssertion(:hasChild _:a1 :Meg)
+  ObjectPropertyAssertion(:hasChild _:a1 _:a2)
+  ObjectPropertyAssertion(:hasChild _:a2 :Chris)
+)

@@ -1,0 +1,17 @@
+# PROF-2 premise: OWL 2 RL ontology with a key and an anonymous individual.
+# Conclusion prof2-rl-key-anonymous-conclusion.ofn is NOT entailed under the Direct
+# Semantics (keys apply to NAMED only), but the OWL 2 RL/RDF rules derive it
+# (prp-key, eq-sym, eq-rep-s). Expected (Direct Semantics): non-entailment.
+Prefix(:=<http://example.org/prof2#>)
+Ontology(<http://example.org/prof2>
+  Declaration(Class(:C)) Declaration(Class(:D))
+  Declaration(ObjectProperty(:p))
+  Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:c)) Declaration(NamedIndividual(:b))
+  HasKey(:C (:p) ())
+  ClassAssertion(:C :a)
+  ObjectPropertyAssertion(:p :a :c)
+  ClassAssertion(:C :b)
+  ObjectPropertyAssertion(:p :b :c)
+  ClassAssertion(:D :b)
+  ClassAssertion(ObjectComplementOf(:D) :a)
+)

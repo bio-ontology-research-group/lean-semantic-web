@@ -1,0 +1,74 @@
+=== siblingLiar
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b0 a sh:ValidationReport ;
+  sh:conforms true .
+=== siblingTruth
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:e2d7f586-d9ba-4527-99ea-77b514018aa6> a sh:ValidationResult ;
+  sh:focusNode ns1:x ;
+  sh:resultMessage "Fail at: <http://example.org/P> a sh:PropertyShape ;\n  sh:path <http://example.org/p> ;\n  sh:qualifiedMaxCount 0 ;\n  sh:qualifiedValueShape <http://example.org/Q> ;\n  sh:qualif
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:QualifiedMaxCountConstraintComponent ;
+  sh:sourceShape ns1:P ;
+=== variantLiar
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b0 a sh:ValidationReport ;
+  sh:conforms true .
+=== variantTruth
+OpenJDK 64-Bit Server VM warning: INFO: os::commit_memory(0x00007f7593fb7000, 65536, 1) failed; error='Not enough space' (errno=12)
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 65536 bytes. Error detail: committing reserved memory.
+# An error report file with more information is saved as:
+# /mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/hs_err_pid704267.log
+#
+# Compiler replay data is saved as:
+# /mnt/data2/leechuck/semweb-audit-scratch/shacl/wild/replay_pid704267.log
+=== zeroLength
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b2 a sh:ValidationReport ;
+  sh:conforms true .
+=== datatypeDate
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:73b5b3e9-9af6-4fab-9932-b671b42555bb> a sh:ValidationResult ;
+  sh:focusNode ns1:i ;
+  sh:resultMessage "Fail at: [sh:datatype xsd:date ;\n  sh:path <http://example.org/d>]" ;
+  sh:resultPath ns1:d ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+=== datatypeMulti
+2026-12-10 09:20:08.629 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#dateTime 2017-02-30T00:00:00
+2026-12-10 09:20:08.629 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#dateTime 2017-02-30T00:00:00
+2026-12-10 09:20:08.631 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#dateTime 2017-02-30T00:00:00
+2026-12-10 09:20:08.631 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#dateTime 2017-02-30T00:00:00
+2026-12-10 09:20:08.633 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#boolean yes
+2026-12-10 09:20:08.633 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#boolean yes
+2026-12-10 09:20:08.633 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#boolean yes
+2026-12-10 09:20:08.633 [main] ERROR f.i.c.c.sparql.datatype.DatatypeMap - Datatype error: http://www.w3.org/2001/XMLSchema#boolean yes
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+=== zeroLengthControl
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:bd47a06d-6e91-4b15-bba7-24abcff550b4> a sh:ValidationResult ;
+  sh:focusNode ns1:a ;
+  sh:resultMessage "Fail at: [sh:minCount 1 ;\n  sh:path <http://example.org/p>]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+  sh:sourceShape _:b0 ;
+=== zeroLengthPresentNoEdge
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b2 a sh:ValidationReport ;
+  sh:conforms true .

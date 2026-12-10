@@ -128,6 +128,14 @@ def joinL (Ω1 Ω2 : List Mu) : List Mu :=
 def minusL (Ω1 Ω2 : List Mu) : List Mu :=
   Ω1.filter fun μ => Ω2.all fun μ' => !compat μ μ' || disjointDom μ μ'
 
+/-- dom(μ) ∩ dom(μ') ∩ vs = ∅. -/
+def disjointOn (vs : List Nat) (μ μ' : Mu) : Bool :=
+  vs.all fun v => (getV μ v).isNone || (getV μ' v).isNone
+
+/-- Repaired Minus (#441 proposal): disjointness restricted to the variables `vs`. -/
+def minusOnL (vs : List Nat) (Ω1 Ω2 : List Mu) : List Mu :=
+  Ω1.filter fun μ => Ω2.all fun μ' => !compat μ μ' || disjointOn vs μ μ'
+
 /-- Filter(Join(Ω1,Ω2)) part of LeftJoin, for an abstract test `f` ("expr(μ) has EBV true").
     `f` is a function of the mapping only: in 18.5, expr(μ) depends on μ (and the fixed
     dataset/active graph) and on nothing else. -/
@@ -171,6 +179,9 @@ inductive Pat where
   | filter (e : Expr) (a : Pat)
   | union (a b : Pat)
   | minus (a b : Pat)
+  /-- REPAIR of SPARQLQUERY-7 (proposal in w3c/sparql-query#441): Minus whose
+      disjoint-domain test only looks at the variables `vs` in-scope in the right operand. -/
+  | minusOn (a b : Pat) (vs : List Nat)
   | extend (a : Pat) (x : VT) (e : Expr)
   | values (xs : List VT) (rows : List (List (Option Term)))
   | project (a : Pat) (xs : List VT)
@@ -210,6 +221,7 @@ def wfP : Pat → Bool
   | .filter e a => wfE e && wfP a
   | .union a b => wfP a && wfP b
   | .minus a b => wfP a && wfP b
+  | .minusOn a b _ => wfP a && wfP b
   | .extend a x e => wfP a && isVar x && wfE e
   | .values xs _ => xs.all isVar
   | .project a xs => wfP a && xs.all isVar
@@ -242,6 +254,7 @@ def substP (μ : Mu) : Pat → Pat
   | .filter e a => .filter (substE μ e) (substP μ a)
   | .union a b => .union (substP μ a) (substP μ b)
   | .minus a b => .minus (substP μ a) (substP μ b)
+  | .minusOn a b vs => .minusOn (substP μ a) (substP μ b) vs
   | .extend a x e => .extend (substP μ a) (substVT μ x) (substE μ e)
   | .values xs rows => .values (xs.map (substVT μ)) rows
   | .project a xs => .project (substP μ a) (xs.map (substVT μ))
@@ -426,6 +439,9 @@ def evalP (fuel : Nat) (G : Graph) (sem : Sem) (ctx : Mu) : Pat → Out (List Mu
       | .minus a b =>
         bindOut (evalP n G sem ctx a) fun A => bindOut (evalP n G sem ctx b) fun B =>
           .ok (minusL A B)
+      | .minusOn a b vs =>
+        bindOut (evalP n G sem ctx a) fun A => bindOut (evalP n G sem ctx b) fun B =>
+          .ok (minusOnL vs A B)
       | .filter e a =>
         bindOut (evalP n G sem ctx a) fun A =>
         bindOut (mapOut (fun μ => bindOut (evalE n G sem μ e) fun v => .ok (ebv v == some true)) A)
@@ -838,6 +854,300 @@ theorem w_leftjoin_definition : leftJoinL f11 [mu0] Ω2_11 = [[none, some (.lit 
 theorem w_leftjoin_written_in_full :
     leftJoinFull f11 [mu0] Ω2_11 = [[none, some (.lit 1), none, none], mu0] := by decide
 
+/-! ## 6. Repairs (see audit/semweb/repairs/sparql-query.md) -/
+
+/-! ### Helper lemmas on mappings -/
+
+theorem getV_replicate_none (n v : Nat) : getV (List.replicate n none) v = none := by
+  induction n generalizing v with
+  | zero => rfl
+  | succ k ih => cases v <;> simp [List.replicate, getV, ih]
+
+theorem getV_setV_ne (μ : Mu) (v w : Nat) (t : Term) (h : v ≠ w) :
+    getV (setV μ w t) v = getV μ v := by
+  induction μ generalizing v w with
+  | nil => rfl
+  | cons a as ih =>
+    cases w with
+    | zero => cases v with
+      | zero => exact absurd rfl h
+      | succ v' => rfl
+    | succ w' => cases v with
+      | zero => rfl
+      | succ v' => exact ih v' w' (by omega)
+
+theorem length_setV (μ : Mu) (w : Nat) (t : Term) : (setV μ w t).length = μ.length := by
+  induction μ generalizing w with
+  | nil => rfl
+  | cons a as ih => cases w <;> simp [setV, ih]
+
+theorem memB_cons {α} [DecidableEq α] (a x : α) (xs : List α) :
+    memB a (x :: xs) = (decide (a = x) || memB a xs) := rfl
+
+theorem rowToMu_length (vs : List Nat) (ts : List (Option Term)) : (rowToMu vs ts).length = NV := by
+  induction vs generalizing ts with
+  | nil => cases ts <;> rfl
+  | cons v vs ih =>
+    cases ts with
+    | nil => rfl
+    | cons o ts => cases o <;> simp [rowToMu, length_setV, ih]
+
+theorem rowToMu_unbound (vs : List Nat) (ts : List (Option Term)) (v : Nat)
+    (h : memB v vs = false) : getV (rowToMu vs ts) v = none := by
+  induction vs generalizing ts with
+  | nil => cases ts <;> exact getV_replicate_none NV v
+  | cons w ws ih =>
+    rw [memB_cons] at h
+    simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at h
+    cases ts with
+    | nil => exact getV_replicate_none NV v
+    | cons o ts =>
+      cases o with
+      | none => exact ih ts h.2
+      | some t => simp only [rowToMu]; rw [getV_setV_ne _ v w t h.1]; exact ih ts h.2
+
+theorem varsOf_map_var (xs : List Nat) : varsOf (xs.map VT.var) = some xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [varsOf, ih]
+
+theorem mapOut_ok {β : Type} (f : Mu → Out β) (g : Mu → β) (Ω : List Mu)
+    (h : ∀ μ ∈ Ω, f μ = .ok (g μ)) : mapOut f Ω = .ok (Ω.map g) := by
+  induction Ω with
+  | nil => rfl
+  | cons μ rest ih =>
+    have h1 := h μ (by simp)
+    have h2 := ih (fun ν hν => h ν (by simp [hν]))
+    simp [mapOut, h1, h2]
+
+/-! ### SPARQLQUERY-1 repair: static rule for assignments inside EXISTS
+  Amended rule (repairs file): inside `EXISTS { P }` / `NOT EXISTS { P }`, no `BIND(expr AS v)`
+  or `(expr AS v)` anywhere in P (including nested sub-SELECTs and EXISTS) may name a variable
+  that is in-scope at the FILTER. `assignTargets` collects every Extend target. -/
+mutual
+def assignTargetsE : Expr → List VT
+  | .vt _ => []
+  | .eq a b => assignTargetsE a ++ assignTargetsE b
+  | .bound _ => []
+  | .not a => assignTargetsE a
+  | .exists p => assignTargets p
+
+def assignTargets : Pat → List VT
+  | .bgp _ => []
+  | .join a b => assignTargets a ++ assignTargets b
+  | .leftJoin a b e => assignTargets a ++ assignTargets b ++ assignTargetsE e
+  | .filter e a => assignTargetsE e ++ assignTargets a
+  | .union a b => assignTargets a ++ assignTargets b
+  | .minus a b => assignTargets a ++ assignTargets b
+  | .minusOn a b _ => assignTargets a ++ assignTargets b
+  | .extend a x e => x :: (assignTargets a ++ assignTargetsE e)
+  | .values _ _ => []
+  | .project a _ => assignTargets a
+  | .ctx => []
+end
+
+/-- The repaired static check, given the variables in-scope at the FILTER. -/
+def existsAssignOK (scope : List Nat) (p : Pat) : Bool :=
+  (assignTargets p).all fun x => match x with
+    | .var v => !memB v scope
+    | .term _ => true
+
+/-- The witness of SPARQLQUERY-1 (scope at the FILTER = {?0, ?1}) is rejected. -/
+theorem repair_bind_exists_rejects_witness :
+    existsAssignOK [0, 1] (.extend .ctx x1 (.vt (L 1))) = false := by decide
+
+/-- The positive EXISTS patterns of W1-W3 are still accepted. -/
+theorem repair_bind_exists_keeps_examples :
+    existsAssignOK [0] (.join .ctx (.bgp [(x0, I 4, I 5)])) = true ∧
+    existsAssignOK [0] inner2 = true ∧ existsAssignOK [0, 1] inner3_12 = true := by decide
+
+/-- General, for the class of the witness (a BIND first in the EXISTS group, 1.2 semantics):
+    if the context's domain is covered by the scope (as the in-scope rules guarantee) and the
+    repaired check passes, the target is unbound in μctx and Extend is defined. -/
+theorem repair_bind_exists_class (G : Graph) (sem : Sem) (scope : List Nat) (μ : Mu) (v : Nat)
+    (t : Term) (hdom : ∀ w, getV μ w ≠ none → memB w scope = true)
+    (hok : existsAssignOK scope (.extend .ctx (.var v) (.vt (.term t))) = true) :
+    evalP 3 G sem μ (.extend .ctx (.var v) (.vt (.term t))) = .ok [setV μ v t] := by
+  have hv : getV μ v = none := by
+    cases hg : getV μ v with
+    | none => rfl
+    | some u =>
+      have := hdom v (by simp [hg])
+      simp [existsAssignOK, assignTargets, this] at hok
+  simp [evalP, evalE, bindOut, mapOut, hv]
+
+/-! ### SPARQLQUERY-2 repair: the SELECT-expression check also covers trailing VALUES
+  Amended 18.2.4.4: "variable must not appear in VS, nor in the variables of a trailing VALUES
+  clause, nor in PV". -/
+def selectAsOK (VS valuesVars PV : List Nat) (v : Nat) : Bool :=
+  !memB v VS && !memB v valuesVars && !memB v PV
+
+theorem repair_values_as_rejects_witness : selectAsOK [] [0] [] 0 = false := by decide
+
+/-- General: for every trailing VALUES block (any variables `xs`, any rows) and every
+    `SELECT (t AS ?v) WHERE {}` passing the repaired check, the 18.2.4 algebra
+    Extend(Join(Z, data), ?v, t) is defined and evaluates to the VALUES rows extended by ?v. -/
+theorem repair_values_as_general (G : Graph) (sem : Sem) (xs : List Nat)
+    (rows : List (List (Option Term))) (v : Nat) (t : Term) (PV : List Nat)
+    (hok : selectAsOK [] xs PV v = true) :
+    evalP 3 G sem mu0 (.extend (.join Z (.values (xs.map VT.var) rows)) (.var v) (.vt (.term t)))
+      = .ok ((rows.map (rowToMu xs)).map fun μ => setV μ v t) := by
+  have hx : memB v xs = false := by
+    simp [selectAsOK] at hok
+    cases h : memB v xs <;> simp_all
+  have hlen : ∀ μ ∈ rows.map (rowToMu xs), μ.length = NV := by
+    intro μ hμ
+    simp only [List.mem_map] at hμ
+    obtain ⟨r, _, rfl⟩ := hμ
+    exact rowToMu_length xs r
+  have hj : joinL [mu0] (rows.map (rowToMu xs)) = rows.map (rowToMu xs) := join_unit_left _ hlen
+  have hun : ∀ μ ∈ rows.map (rowToMu xs), getV μ v = none := by
+    intro μ hμ
+    simp only [List.mem_map] at hμ
+    obtain ⟨r, _, rfl⟩ := hμ
+    exact rowToMu_unbound xs r v hx
+  have hm := mapOut_ok
+    (fun μ => match getV μ v with
+      | some _ => Out.undefined
+      | none => bindOut (evalE 1 G sem μ (.vt (.term t))) fun val =>
+          match val with
+          | .term t => .ok (setV μ v t)
+          | .bool b => .ok (setV μ v (boolTerm b))
+          | .err => .ok μ)
+    (fun μ => setV μ v t) (rows.map (rowToMu xs))
+    (by intro μ hμ; simp [hun μ hμ, evalE, bindOut])
+  simp only [evalP, Z, bindOut, varsOf_map_var, evalBGP_empty, hj]
+  exact hm
+
+/-! ### SPARQLQUERY-4 repair (SPARQL 1.2 WD 18.5, PR #420): dom(μ) = Var(x, y) -/
+def npsRep (G : Graph) (S : List Nat) (x y : VT) (μ : Mu) : Prop :=
+  npsLit G S x y μ ∧ ∀ v, getV μ v ≠ none → (x = .var v ∨ y = .var v)
+
+/-- Witness: the repaired definition has exactly one solution μ0 for `:a !:q :b`
+    (among mappings of the model's length). -/
+theorem repair_nps_witness_unique (μ : Mu) (hl : μ.length = NV) :
+    npsRep G7 [9] (I 1) (I 3) μ ↔ μ = mu0 := by
+  constructor
+  · intro ⟨_, hd⟩
+    match μ, hl with
+    | [a, b, c, d], _ =>
+      have ha := hd 0; have hb := hd 1; have hc := hd 2; have hd' := hd 3
+      cases a <;> cases b <;> cases c <;> cases d <;> simp_all [getV, I, mu0, NV]
+  · intro h
+    subst h
+    refine ⟨⟨.iri 1, .iri 2, .iri 3, by simp [G7], rfl, rfl, 2, rfl, by decide⟩, ?_⟩
+    intro v hv
+    exact absurd (getV_replicate_none NV v) hv
+
+/-- General: under the repaired definition, every solution binds only endpoint variables,
+    so the spurious mapping of `w_nps_spurious_binding` is excluded for every t. -/
+theorem repair_nps_excludes_spurious (t : Term) :
+    ¬ npsRep G7 [9] x0 x1 [some (.iri 1), some (.iri 3), some t, none] := by
+  intro ⟨_, hd⟩
+  have := hd 2 (by simp [getV])
+  simp [x0, x1] at this
+
+/-! ### SPARQLQUERY-5, -6: the SPARQL 1.2 EXISTS (μctx) repairs the substitution defects -/
+def Q2_12 : Pat :=
+  .filter (.exists (.minus (.join .ctx (.bgp [(x0, I 1, I 2)])) (.join .ctx (.bgp [(x0, I 1, I 2)]))))
+    (.join .ctx (.bgp [(x0, I 1, I 2)]))
+
+/-- 1.2 gives the intended answer (no rows) where 1.1 substitution returned ?x = :d. -/
+theorem repair_minus_flip_v12 : run G2 .v12 Q2_12 = .ok [] := by decide
+/-- (`w_bnode_v12` is the corresponding repair certificate for SPARQLQUERY-5.) -/
+theorem repair_bnode_v12 : run G1 .v12 Q1_12 = .ok [] := w_bnode_v12
+
+/-! ### SPARQLQUERY-7 repair: Minus restricted to the in-scope variables of the right operand -/
+def Q3_rep : Pat :=
+  .filter (.not (.exists (.minusOn (.join .ctx (.bgp [(x2, I 2, I 3)]))
+    (.join .ctx (.bgp [(x3, I 2, I 3)])) [3]))) (.join .ctx (.bgp [(x0, I 2, x1)]))
+
+/-- Witness: the repaired Minus restores the intended (empty) answer of the #441 query. -/
+theorem repair_ctx_minus_witness : run G3 .v12 Q3_rep = .ok [] := by decide
+
+/-- The repair does not break W2: with in-scope variables {?0} of the MINUS operand,
+    the 1.2 EXISTS still returns no rows. -/
+theorem repair_ctx_minus_keeps_w2 :
+    run G2 .v12 (.filter (.exists (.minusOn (.join .ctx (.bgp [(x0, I 1, I 2)]))
+      (.join .ctx (.bgp [(x0, I 1, I 2)])) [0])) (.join .ctx (.bgp [(x0, I 1, I 2)]))) = .ok [] := by
+  decide
+
+/-- General: outside EXISTS, restricting to all NV variables is the 1.1 Minus (for mappings
+    of the model's length), so the repair changes nothing at top level. -/
+theorem disjointOn_all (μ μ' : Mu) (h1 : μ.length = NV) (h2 : μ'.length = NV) :
+    disjointOn (List.range NV) μ μ' = disjointDom μ μ' := by
+  match μ, μ', h1, h2 with
+  | [a, b, c, d], [a', b', c', d'], _, _ =>
+    cases a <;> cases a' <;> cases b <;> cases b' <;> cases c <;> cases c' <;> cases d <;> cases d' <;>
+      rfl
+
+theorem all_congr_mem {α} (l : List α) (f g : α → Bool) (h : ∀ x ∈ l, f x = g x) :
+    l.all f = l.all g := by
+  induction l with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [List.all_cons, h a (by simp), ih (fun x hx => h x (by simp [hx]))]
+
+theorem repair_minusOn_all (Ω1 Ω2 : List Mu) (h1 : ∀ μ ∈ Ω1, μ.length = NV)
+    (h2 : ∀ μ ∈ Ω2, μ.length = NV) : minusOnL (List.range NV) Ω1 Ω2 = minusL Ω1 Ω2 := by
+  unfold minusOnL minusL
+  apply List.filter_congr
+  intro μ hμ
+  apply all_congr_mem
+  intro μ' hμ'
+  rw [disjointOn_all μ μ' (h1 μ hμ) (h2 μ' hμ')]
+
+/-! ### SPARQLQUERY-8 repair (Seaborne 2020): Group('group-all', Ω) = { (1 → Ω) } -/
+def countStarRowsRep (Ω : List Mu) : List Mu :=
+  [(1, Ω)].map fun kΩ => setV mu0 0 (.lit kΩ.2.length)
+
+theorem repair_count_empty_graph :
+    countStarRowsRep (evalBGP [] [(x0, x1, x2)]) = [[some (.lit 0), none, none, none]] := by decide
+theorem repair_count_empty_pattern :
+    countStarRowsRep (evalBGP [] []) = [[some (.lit 1), none, none, none]] := by decide
+
+theorem dedup_replicate {α} [DecidableEq α] (a : α) (n : Nat) :
+    dedup (List.replicate (n + 1) a) = [a] := by
+  induction n with
+  | zero => simp [dedup, memB]
+  | succ k ih =>
+    rw [List.replicate_succ, dedup]
+    have : memB a (List.replicate (k + 1) a) = true := by simp [List.replicate_succ, memB]
+    rw [this]; exact ih
+
+/-- General: on every non-empty solution multiset the repair agrees with the 1.1 text. -/
+theorem repair_count_agrees_nonempty (Ω : List Mu) (h : Ω ≠ []) :
+    countStarRowsRep Ω = countStarRows Ω := by
+  cases Ω with
+  | nil => exact absurd rfl h
+  | cons μ rest =>
+    have : (μ :: rest).map (fun _ => ((1 : Nat), μ :: rest)) = List.replicate (rest.length + 1) (1, μ :: rest) := by
+      simp [List.map_const', List.replicate_succ]
+    simp only [countStarRows, countStarRowsRep, groupConst, this, dedup_replicate]
+
+/-! ### SPARQLQUERY-9: with the 1.2 translation (groups start with ContextSolution) the
+  "during" simplification can no longer fire; the result is the preferred reading. -/
+def Q9_12 : Pat :=
+  .leftJoin (.join .ctx (.bgp [(x0, I 2, x1)]))
+    (.join .ctx (.filter F9 (.join .ctx (.bgp [(x0, I 3, x2)])))) tt
+
+theorem repair_nested_filter_v12 :
+    run G9 .v12 Q9_12 = .ok [[some (.iri 1), some (.lit 1), none, none]] := by decide
+
+/-! ### SPARQLQUERY-10 repairs (errata-7/7a, errata-9; adopted in the 1.2 WD) -/
+/-- The expansion with clauses 2 and 3 merged (errata-7a) is Diff, i.e. the definition. -/
+def leftJoinFixed (f : Mu → Bool) (Ω1 Ω2 : List Mu) : List Mu :=
+  filterJoin f Ω1 Ω2 ++ Ω1.filter (fun μ1 => Ω2.all fun μ2 => !compat μ1 μ2 || !f (merge μ1 μ2))
+
+theorem repair_leftjoin_fixed (f : Mu → Bool) (Ω1 Ω2 : List Mu) :
+    leftJoinFixed f Ω1 Ω2 = leftJoinL f Ω1 Ω2 := rfl
+
+/-- The 1.2 WD example for `{ ?s :p ?v . {} BIND (2*?v AS ?v2) }`:
+    Extend(Join(Join({}, BGP(?s :p ?v)), {}), ?v2, 2*?v) gives the algorithm's answer. -/
+def Q10_12example : Pat := .extend (.join (.join Z (.bgp [(x0, I 2, x1)])) Z) x2 (.vt x1)
+theorem repair_bind_example_v12 :
+    run G10 .v11 Q10_12example = .ok [[some (.iri 1), some (.lit 1), some (.lit 1), none]] := by decide
+
 /-!
 ## Headline theorems
 
@@ -868,6 +1178,20 @@ Witnesses (kernel-checked by `decide`):
 * `w_nested_filter_after`, `w_nested_filter_during` — simplification readings.
 * `w_bind_example`, `w_bind_algorithm` — errata-query-9.
 * `w_leftjoin_definition`, `w_leftjoin_written_in_full` — errata-query-7.
+
+Repairs (Section 6; see audit/semweb/repairs/sparql-query.md):
+* SPARQLQUERY-1: `repair_bind_exists_rejects_witness`, `repair_bind_exists_keeps_examples`,
+  `repair_bind_exists_class` (general for the witness class: Extend defined).
+* SPARQLQUERY-2: `repair_values_as_rejects_witness`, `repair_values_as_general` (general:
+  every trailing VALUES + SELECT AS passing the repaired check evaluates, no undefined Extend).
+* SPARQLQUERY-4: `repair_nps_witness_unique`, `repair_nps_excludes_spurious`.
+* SPARQLQUERY-5 and -6: `repair_bnode_v12`, `repair_minus_flip_v12`.
+* SPARQLQUERY-7: `repair_ctx_minus_witness`, `repair_ctx_minus_keeps_w2`, `disjointOn_all`,
+  `repair_minusOn_all` (general: equals 1.1 Minus when all variables are considered).
+* SPARQLQUERY-8: `repair_count_empty_graph`, `repair_count_empty_pattern`,
+  `repair_count_agrees_nonempty` (general: unchanged on non-empty input).
+* SPARQLQUERY-9: `repair_nested_filter_v12`.
+* SPARQLQUERY-10: `repair_leftjoin_fixed`, `repair_bind_example_v12`.
 -/
 
 end Owl2Verify.SemWeb.SparqlQuery

@@ -15,6 +15,8 @@
 
 Saved copies: `/mnt/data2/leechuck/semweb-audit-scratch/rdf-semantics/src/`.
 
+Repairs and Lean coverage table: `audit/semweb/repairs/rdf-semantics.md`.
+
 Lean module: `Owl2Verify/SemWeb/RdfSemantics.lean` (compiles with zero errors and zero warnings;
 all headline theorems depend only on `propext`, `Classical.choice`, `Quot.sound`).
 
@@ -38,11 +40,12 @@ normative Sections 7.2 and 9.2 (plain paragraphs, no conformance requirement).
   closure only contains terms of S, of the axioms and of literal values; an IRI occurring only in E is
   never in it. So the document's own Section 9.2 example contradicts its Appendix A theorem.
 - Witness: S = empty graph, E = `ex:zzz rdf:type rdfs:Resource .`
-- Lean: `rs1_completeness_fails r` proves `RdfsEntailsW [] E1 ∧ ¬ ClEntails (RdfsCl r [] E1) E1`
+- Lean: `rs1_completeness_fails_full r` additionally proves RDFS-consistency of the premise and
+  entailment over full RDFS interpretations (`RdfsInterpS`, model `rdfsModel`). `rs1_completeness_fails r` proves `RdfsEntailsW [] E1 ∧ ¬ ClEntails (RdfsCl r [] E1) E1`
   (the entailment holds in every RDFS interpretation; no instance of E1 is in the RDF 1.1 RDFS closure,
   for either reading `r` of GrdfD1).
-- Modelling gaps: entailment proved over a superset of RDFS interpretations (only the RDFS conditions
-  used), which is sound for this direction. RDFS-consistency of the empty graph is not proved in Lean.
+- Modelling gaps: datatypes are abstract elements. RDFS-consistency of the empty graph is now proved
+  (`rs1_premise_rdfs_consistent`).
 - Prior knowledge: KNOWN. w3c/rdf-semantics#46 (A. Zimmermann, Oct 2023); repaired in RDF 1.2 by applying
   rdfs4 to E ("Apply the rule GrdfD1 (and rdfs1 and rdfs4) but using E instead of S").
 - Confidence: high.
@@ -88,8 +91,8 @@ normative Sections 7.2 and 9.2 (plain paragraphs, no conformance requirement).
   closure (`v12 = true`). `rs3_rdfs_completeness_fails r` proves `RdfsEntailsW S3' E3' ∧
   ¬ ClEntails (RdfsCl r S3' E3') E3'` for the RDF 1.1 RDFS closure, through an invariant that rules out
   any triple with predicate rdfs:member.
-- Modelling gaps: RDFS-consistency of S3' is not proved in Lean (a one-triple graph without RDFS
-  vocabulary). The RDFS case is certified for the RDF 1.1 closure only; the RDF 1.2 RDFS additions
+- Modelling gaps: RDFS-consistency of S3' is now proved (`rs3_premise_rdfs_consistent`,
+  full form `rs3_rdfs_completeness_fails_full`). The RDFS case is certified for the RDF 1.1 closure only; the RDF 1.2 RDFS additions
   (rdfs1 and rdfs4 on E, Grdfs14 for triple terms) leave the invariant intact by inspection but are
   not in Lean. The RDF 1.2 rule rdfD1a's fresh blank node is over-approximated by any blank node.
 - Prior knowledge: PARTLY KNOWN. ter Horst's own procedure sent to the RDF WG in 2005 already reads
@@ -193,8 +196,6 @@ normative Sections 7.2 and 9.2 (plain paragraphs, no conformance requirement).
 
 ## Not covered
 
-- RDFS-consistency of the RS-1/RS-3 premises is argued, not proved in Lean. A full RDFS model
-  construction (ter Horst style) was out of budget.
 - The lemma "if E is lean and E' is a proper instance of E, then E does not simply entail E'": it
   holds for finite graphs (an endomorphism onto a finite graph is a permutation), but the written proof
   skips the case where the subgraph is E itself, and infinite graphs were not checked.

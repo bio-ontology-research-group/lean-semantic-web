@@ -1,0 +1,18 @@
+"01"^^<http://www.w3.org/2001/XMLSchema#integer> | body "1"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+"01"^^<http://www.w3.org/2001/XMLSchema#integer> | body 1                                  -> MATCH | fact stored as: 1
+"01"^^<http://www.w3.org/2001/XMLSchema#integer> | body "01"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+"1"^^<http://www.w3.org/2001/XMLSchema#integer> | body "1"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+"1"^^<http://www.w3.org/2001/XMLSchema#integer> | body 1                                  -> MATCH | fact stored as: 1
+"1"^^<http://www.w3.org/2001/XMLSchema#integer> | body "01"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+01                                 | body "1"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+01                                 | body 1                                  -> MATCH | fact stored as: 1
+01                                 | body "01"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+1                                  | body "1"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+1                                  | body 1                                  -> MATCH | fact stored as: 1
+1                                  | body "01"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+"+1"^^<http://www.w3.org/2001/XMLSchema#integer> | body "1"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+"+1"^^<http://www.w3.org/2001/XMLSchema#integer> | body 1                                  -> MATCH | fact stored as: 1
+"+1"^^<http://www.w3.org/2001/XMLSchema#integer> | body "01"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: 1
+"1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | body "1"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: undefined
+"1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | body 1                                  -> no match | fact stored as: undefined
+"1.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | body "01"^^<http://www.w3.org/2001/XMLSchema#integer> -> no match | fact stored as: undefined

@@ -1,0 +1,74 @@
+=== siblingLiar
+-- TopBraid
+conforms=true
+-- RDF4J
+conforms=true
+=== siblingTruth
+-- TopBraid
+conforms=false
+ result null [_:f4b53b97-f851-42c4-8110-1c3e2023047e, http://www.w3.org/ns/shacl#resultMessage, More than 0 values have shape ex:Q]
+-- RDF4J
+conforms=false
+ focusNode http://example.org/x
+ sourceConstraintComponent http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent
+=== variantLiar
+-- TopBraid
+conforms=false
+ result null [_:ef094bfc-6029-44c3-b231-a44651a9cb80, http://www.w3.org/ns/shacl#resultMessage, Less than 1 values have shape ex:Q]
+-- RDF4J
+conforms=true
+=== variantTruth
+-- TopBraid
+conforms=true
+-- RDF4J
+conforms=false
+ focusNode http://example.org/x
+ sourceConstraintComponent http://www.w3.org/ns/shacl#QualifiedMaxCountConstraintComponent
+=== zeroLength
+-- TopBraid
+conforms=true
+-- RDF4J
+conforms=true
+=== datatypeDate
+-- TopBraid
+conforms=false
+ result [_:f1794e1c-1673-455d-9c92-502c72feda9a, http://www.w3.org/ns/shacl#value, "2017-02-30"^^xsd:date] [_:f1794e1c-1673-455d-9c92-502c72feda9a, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type date e.g. ('YYYY-MM-DD')]
+ result [_:3aaf69d7-3fcf-4c3d-a7a2-bbf3ebeee942, http://www.w3.org/ns/shacl#value, "hello"^^xsd:date] [_:3aaf69d7-3fcf-4c3d-a7a2-bbf3ebeee942, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type date e.g. ('YYYY-MM-DD')]
+-- RDF4J
+conforms=false
+ focusNode http://example.org/i
+ value "2017-02-30"^^<http://www.w3.org/2001/XMLSchema#date>
+ sourceConstraintComponent http://www.w3.org/ns/shacl#DatatypeConstraintComponent
+ focusNode http://example.org/i
+ value "hello"^^<http://www.w3.org/2001/XMLSchema#date>
+ sourceConstraintComponent http://www.w3.org/ns/shacl#DatatypeConstraintComponent
+=== datatypeMulti
+-- TopBraid
+conforms=false
+ result [_:23300248-efdf-4cf6-b303-581f376155d5, http://www.w3.org/ns/shacl#value, "P1X"^^xsd:duration] [_:23300248-efdf-4cf6-b303-581f376155d5, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type duration]
+ result [_:9dfc8bdc-eec5-4243-9d80-f00df3290207, http://www.w3.org/ns/shacl#value, "yes"^^xsd:boolean] [_:9dfc8bdc-eec5-4243-9d80-f00df3290207, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type boolean]
+ result [_:c5599d18-bc72-44a0-80ef-459a499211db, http://www.w3.org/ns/shacl#value, "25:00:00"^^xsd:time] [_:c5599d18-bc72-44a0-80ef-459a499211db, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type time]
+ result [_:12a4346d-5540-4b68-af47-80fd87c05a03, http://www.w3.org/ns/shacl#value, "2017-02-30T00:00:00"^^xsd:dateTime] [_:12a4346d-5540-4b68-af47-80fd87c05a03, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type dateTime]
+ result [_:1bbd1ffe-9ade-4bbf-a523-dead3897b0a7, http://www.w3.org/ns/shacl#value, "abc"^^xsd:integer] [_:1bbd1ffe-9ade-4bbf-a523-dead3897b0a7, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type integer]
+ result [_:8a9adcd8-c57e-43a7-9a72-98c3bc9d8951, http://www.w3.org/ns/shacl#value, "300"^^xsd:byte] [_:8a9adcd8-c57e-43a7-9a72-98c3bc9d8951, http://www.w3.org/ns/shacl#resultMessage, Value must be a valid literal of type byte]
+-- RDF4J
+conforms=false
+ focusNode http://example.org/i
+ value "hello"^^<http://www.w3.org/2001/XMLSchema#date>
+ sourceConstraintComponent http://www.w3.org/ns/shacl#DatatypeConstraintComponent
+ focusNode http://example.org/i
+ value "25:00:00"^^<http://www.w3.org/2001/XMLSchema#time>
+ sourceConstraintComponent http://www.w3.org/ns/shacl#DatatypeConstraintComponent
+=== zeroLengthControl
+-- TopBraid
+conforms=false
+ result null [_:f3e91a0c-7c43-486f-bda6-d474662b0fc5, http://www.w3.org/ns/shacl#resultMessage, Property needs to have at least 1 value]
+-- RDF4J
+conforms=false
+ focusNode http://example.org/a
+ sourceConstraintComponent http://www.w3.org/ns/shacl#MinCountConstraintComponent
+=== zeroLengthPresentNoEdge
+-- TopBraid
+conforms=true
+-- RDF4J
+conforms=true

@@ -1,0 +1,33 @@
+pyoxigraph 0.5.14 issue233 2 distinct {'4436854d1881': 51, 'a750e4cc7525': 49}
+pyoxigraph 0.5.14 champin 2 distinct {'ae14c276f61a': 50, '93d2284e1ce1': 50}
+pyoxigraph 0.5.14 hafeok_iri 2 distinct {'51debfd09f2b': 59, '06a7c5d7d016': 41}
+pyoxigraph 0.5.14 control 1 distinct {'b36982b01cbd': 100}
+pyld URDNA2015 issue233 2 distinct {'514eb846fbf6': 52, '70446a5a207d': 48}
+pyld URDNA2015 champin 2 distinct {'93d2284e1ce1': 47, 'ae14c276f61a': 53}
+pyld URDNA2015 hafeok_iri 2 distinct {'51debfd09f2b': 41, '06a7c5d7d016': 59}
+pyld URDNA2015 control 1 distinct {'b36982b01cbd': 100}
+rdf-canonize 5.0.0 maxWorkFactor 1 issue233 errors 100 1 distinct {"af440ad05977":100}
+rdf-canonize 5.0.0 maxWorkFactor 1 champin errors 100 1 distinct {"af440ad05977":100}
+rdf-canonize 5.0.0 maxWorkFactor 1 hafeok_iri errors 0 2 distinct {"06a7c5d7d016":54,"51debfd09f2b":46}
+rdf-canonize 5.0.0 maxWorkFactor 1 control errors 100 1 distinct {"af440ad05977":100}
+rdf-canonize 5.0.0 maxWorkFactor Infinity issue233 errors 0 2 distinct {"a750e4cc7525":49,"4436854d1881":51}
+rdf-canonize 5.0.0 maxWorkFactor Infinity champin errors 0 2 distinct {"93d2284e1ce1":45,"ae14c276f61a":55}
+rdf-canonize 5.0.0 maxWorkFactor Infinity hafeok_iri errors 0 2 distinct {"06a7c5d7d016":54,"51debfd09f2b":46}
+rdf-canonize 5.0.0 maxWorkFactor Infinity control errors 0 1 distinct {"b36982b01cbd":100}
+rdf-normalize 0.7.0
+rdf-normalize rdfc10 issue233 errors=0 2 distinct {"a750e4cc7525"=>49, "4436854d1881"=>51}
+rdf-normalize rdfc10 champin errors=0 2 distinct {"93d2284e1ce1"=>45, "ae14c276f61a"=>55}
+rdf-normalize rdfc10 hafeok_iri errors=0 2 distinct {"06a7c5d7d016"=>50, "51debfd09f2b"=>50}
+rdf-normalize rdfc10 control errors=0 1 distinct {"b36982b01cbd"=>100}
+titanium-rdfc 4.1.1 issue233 errors=0 2 distinct {514eb846fbf6=42, 70446a5a207d=58}
+titanium-rdfc 4.1.1 champin errors=0 2 distinct {93d2284e1ce1=53, ae14c276f61a=47}
+titanium-rdfc 4.1.1 hafeok_iri errors=0 2 distinct {06a7c5d7d016=58, 51debfd09f2b=42}
+titanium-rdfc 4.1.1 control errors=0 1 distinct {b36982b01cbd=100}
+json-gold URDNA2015 issue233 errors 0 2 distinct map[514eb846fbf6:50 70446a5a207d:50]
+json-gold URDNA2015 champin errors 0 2 distinct map[93d2284e1ce1:47 ae14c276f61a:53]
+json-gold URDNA2015 hafeok_iri errors 0 2 distinct map[06a7c5d7d016:48 51debfd09f2b:52]
+json-gold URDNA2015 control errors 0 1 distinct map[b36982b01cbd:100]
+sophia_c14n 0.10.0 issue233 2 distinct {"514eb846fbf6": 61, "70446a5a207d": 39}
+sophia_c14n 0.10.0 champin 2 distinct {"93d2284e1ce1": 43, "ae14c276f61a": 57}
+sophia_c14n 0.10.0 hafeok_iri 2 distinct {"06a7c5d7d016": 58, "51debfd09f2b": 42}
+sophia_c14n 0.10.0 control 1 distinct {"b36982b01cbd": 100}

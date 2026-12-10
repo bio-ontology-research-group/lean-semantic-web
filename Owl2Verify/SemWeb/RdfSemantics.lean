@@ -46,9 +46,9 @@
     identified by aaa" is not modelled).
   * `RdfsInterpW` adds only *some* RDFS conditions.  Every genuine RDFS interpretation
     is one, so an entailment proved over `RdfsInterpW` is a genuine RDFS entailment
-    (the direction we need).  We do NOT prove RDFS-consistency of the premises of RS-1
-    and RS-3(RDFS); they are the empty graph and a one-triple graph without RDFS
-    vocabulary, consistent by the standard ter Horst model (paper argument only; LEAN-GAP).
+    (the direction we need).  `RdfsInterpS` transcribes all RDFS conditions; the premises
+    of RS-1 and RS-3(RDFS) are the empty graph and a one-triple graph, and their RDFS-consistency is proved with the full RDFS interpretation
+    `rdfsModel : RdfsInterpS` (section "Full RDFS interpretations").
     RDF-consistency of the RDF premises IS proved (`rdfModel`).
   * Closures are transcribed from Appendix A as inductive predicates; "closure simply
     entails E" is taken as "an instance of E is a subset of the closure", the criterion
@@ -775,7 +775,7 @@ theorem rs3_rdfs_closure_misses (r : Bool) : ¬ ClEntails (RdfsCl r S3' E3') E3'
   exact h.2.2.2.1 (Or.inl rfl)
 
 /-- RS-3 (RDFS) headline: S3' RDFS-entails E3' but the RDF 1.1 RDFS closure of S3'
-    towards E3' does not entail E3'.  (RDFS-consistency of S3' not proved in Lean.) -/
+    towards E3' does not entail E3'.  (RDFS-consistency: `rs3_rdfs_completeness_fails_full`.) -/
 theorem rs3_rdfs_completeness_fails (r : Bool) :
     RdfsEntailsW S3' E3' ∧ ¬ ClEntails (RdfsCl r S3' E3') E3' :=
   ⟨rs3_rdfs_entails, rs3_rdfs_closure_misses r⟩
@@ -978,6 +978,434 @@ theorem rs5_rdfs_not_rdf : RdfsEntailsW [] E5 ∧ ¬ RdfEntails [] E5 := by
   exact ⟨_, _, _, rfl, rfl, rfl, ip_type I.toRdfInterp,
     I.res_all _ (ir_of_IS I.toRdfInterp (ex 1))⟩
 
+/-! ## Full RDFS interpretations and RDFS-consistency (closes the RS-1 / RS-3 gap) -/
+
+/-- RDFS interpretation recognizing D11 (Section 9): a transcription of every RDFS
+    semantic condition on top of `RdfInterp`.  ICEXT(y) is `IEXT (IS type) · y`.
+    The conditions ICEXT(I(rdf:langString)) = {I(E)} and ICEXT(I(xsd:string)) = value
+    space are the fields `vs_lang`, `vs_str` of `RdfInterp`.  Gap as for `RdfInterp`:
+    datatypes are abstract elements.  Where a condition mentions IEXT(x) we require it
+    for x ∈ IP, as IEXT is only defined on IP. -/
+structure RdfsInterpS extends RdfInterp where
+  res_all : ∀ x, IR x → IEXT (IS type) x (IS Resource)
+  dt : ∀ d ∈ D11, IEXT (IS type) (IS d) (IS Datatype)
+  dom : ∀ x y u v, IEXT (IS domain) x y → IP x → IEXT x u v → IEXT (IS type) u y
+  rng : ∀ x y u v, IEXT (IS range) x y → IP x → IEXT x u v → IEXT (IS type) v y
+  sp_refl : ∀ x, IP x → IEXT (IS subPropertyOf) x x
+  sp_trans : ∀ x y z, IP x → IP y → IP z → IEXT (IS subPropertyOf) x y →
+    IEXT (IS subPropertyOf) y z → IEXT (IS subPropertyOf) x z
+  sub_prop : ∀ x y, IEXT (IS subPropertyOf) x y → IP x ∧ IP y ∧ ∀ u v, IEXT x u v → IEXT y u v
+  class_res : ∀ x, IEXT (IS type) x (IS Class) → IEXT (IS subClassOf) x (IS Resource)
+  sc_refl : ∀ x, IEXT (IS type) x (IS Class) → IEXT (IS subClassOf) x x
+  sc_trans : ∀ x y z, IEXT (IS type) x (IS Class) → IEXT (IS type) y (IS Class) →
+    IEXT (IS type) z (IS Class) → IEXT (IS subClassOf) x y → IEXT (IS subClassOf) y z →
+    IEXT (IS subClassOf) x z
+  sc_sub : ∀ x y, IEXT (IS subClassOf) x y → IEXT (IS type) x (IS Class) ∧
+    IEXT (IS type) y (IS Class) ∧ ∀ u, IEXT (IS type) u x → IEXT (IS type) u y
+  cmp_sub : ∀ x, IEXT (IS type) x (IS CMP) → IEXT (IS subPropertyOf) x (IS member)
+  dt_lit : ∀ x, IEXT (IS type) x (IS Datatype) → IEXT (IS subClassOf) x (IS Literal)
+  axRdfs : ∀ a ∈ rdfsAxV, IP (IS a.2.1) ∧ IEXT (IS a.2.1) (IS a.1) (IS a.2.2)
+  axRdfsCmp : ∀ n, 1 ≤ n → ∀ a ∈ rdfsAxCmpV n,
+    IP (IS a.2.1) ∧ IEXT (IS a.2.1) (IS a.1) (IS a.2.2)
+
+/-- Every full RDFS interpretation is a weak one, so `RdfsEntailsW` implies RDFS entailment. -/
+def RdfsInterpS.toW (I : RdfsInterpS) : RdfsInterpW :=
+  { I.toRdfInterp with
+    res_all := I.res_all, axRdfsCmp := I.axRdfsCmp, cmp_sub := I.cmp_sub, sub_prop := I.sub_prop }
+
+def RdfsEntails (S E : List Triple) : Prop := ∀ I : RdfsInterpS, sat I.toInterp S → sat I.toInterp E
+def RdfsConsistent (S : List Triple) : Prop := ∃ I : RdfsInterpS, sat I.toInterp S
+
+theorem rdfsW_imp (S E : List Triple) (h : RdfsEntailsW S E) : RdfsEntails S E :=
+  fun I hs => h I.toW hs
+
+/-- The model: every non-datatype class has the whole universe as extension, every
+    property other than the five RDFS-structural ones relates everything. -/
+def special (y : Val) : Prop := y = Val.nm xsdString ∨ y = Val.nm langString
+def fullP (y : Val) : Prop :=
+  y ≠ Val.nm type ∧ y ≠ Val.nm domain ∧ y ≠ Val.nm range ∧ y ≠ Val.nm subClassOf ∧
+  y ≠ Val.nm subPropertyOf
+def typeRel (x y : Val) : Prop :=
+  (y = Val.nm xsdString → ∃ s, xmlValid s = true ∧ x = Val.str s) ∧
+  (y = Val.nm langString → ∃ s t, x = Val.lng s (lowerTag t))
+
+def IEXTr (p x y : Val) : Prop :=
+  if p = Val.nm type then typeRel x y
+  else if p = Val.nm domain then ¬ special y
+  else if p = Val.nm range then ¬ special y
+  else if p = Val.nm subClassOf then x = y ∨ ¬ special y
+  else if p = Val.nm subPropertyOf then x = y ∨ fullP y
+  else True
+
+theorem typeRel_ns (x y : Val) (h : ¬ special y) : typeRel x y :=
+  ⟨fun e => absurd (Or.inl e) h, fun e => absurd (Or.inr e) h⟩
+
+theorem IEXTr_type (x y : Val) : IEXTr (Val.nm type) x y = typeRel x y := by simp [IEXTr]
+theorem IEXTr_dom (x y : Val) : IEXTr (Val.nm domain) x y = ¬ special y := by simp [IEXTr]
+theorem IEXTr_rng (x y : Val) : IEXTr (Val.nm range) x y = ¬ special y := by simp [IEXTr]
+theorem IEXTr_sc (x y : Val) : IEXTr (Val.nm subClassOf) x y = (x = y ∨ ¬ special y) := by
+  simp [IEXTr]
+theorem IEXTr_sp (x y : Val) : IEXTr (Val.nm subPropertyOf) x y = (x = y ∨ fullP y) := by
+  simp [IEXTr]
+theorem IEXTr_full (p x y : Val) (h : fullP p) : IEXTr p x y := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  simp [IEXTr, h1, h2, h3, h4, h5]
+
+/-- Decidable check that a ground axiom (s, p, o) is true in the model. -/
+def axOk (a : V × V × V) : Bool :=
+  let o := a.2.2
+  let p := a.2.1
+  let ns := !(decide (o = xsdString) || decide (o = langString))
+  (decide (p = type) && ns) || (decide (p = domain) && ns) || (decide (p = range) && ns) ||
+  (decide (p = subClassOf) && ns) ||
+  (decide (p = subPropertyOf) && decide (o ≠ type) && decide (o ≠ domain) &&
+    decide (o ≠ range) && decide (o ≠ subClassOf) && decide (o ≠ subPropertyOf))
+
+theorem axOk_sound (a : V × V × V) (h : axOk a = true) :
+    IEXTr (Val.nm a.2.1) (Val.nm a.1) (Val.nm a.2.2) := by
+  obtain ⟨s, p, o⟩ := a
+  have hns : (!(decide (o = xsdString) || decide (o = langString))) = true →
+      ¬ special (Val.nm o) := by
+    intro h hs; rcases hs with hs | hs <;> simp_all
+  simp only [axOk, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with (((⟨rfl, h⟩ | ⟨rfl, h⟩) | ⟨rfl, h⟩) | ⟨rfl, h⟩) | ⟨⟨⟨⟨⟨rfl, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩
+  · rw [IEXTr_type]; exact typeRel_ns _ _ (hns h)
+  · rw [IEXTr_dom]; exact hns h
+  · rw [IEXTr_rng]; exact hns h
+  · rw [IEXTr_sc]; exact Or.inr (hns h)
+  · rw [IEXTr_sp]; exact Or.inr ⟨by simpa using h1, by simpa using h2, by simpa using h3,
+      by simpa using h4, by simpa using h5⟩
+
+/-- A genuine RDFS interpretation (all fields of `RdfsInterpS`). -/
+def rdfsModel : RdfsInterpS where
+  U := Val
+  IR := fun _ => True
+  IP := fun _ => True
+  IEXT := IEXTr
+  IS := Val.nm
+  IL := valOf
+  ne := ⟨Val.nm type, trivial⟩
+  ext_dom := fun _ _ _ _ => ⟨trivial, trivial⟩
+  IS_dom := fun _ => Or.inl trivial
+  IL_dom := fun _ _ _ => trivial
+  strVal := Val.str
+  langVal := Val.lng
+  il_str := by intro s; simp [valOf]
+  il_lang := by intro s t; simp [valOf]
+  ip_iff := by
+    intro x; simp only [true_iff]; rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special])
+  vs_str := by
+    intro x; rw [IEXTr_type]
+    constructor
+    · intro h; exact h.1 rfl
+    · intro h; exact ⟨fun _ => h, fun e => by simp at e⟩
+  vs_lang := by
+    intro x; rw [IEXTr_type]
+    constructor
+    · intro h; exact h.2 rfl
+    · intro h; exact ⟨fun e => by simp at e, fun _ => h⟩
+  ax := by
+    intro a ha
+    exact ⟨trivial, axOk_sound a (by revert a; decide)⟩
+  axCmp := by
+    intro n _ a ha
+    simp only [rdfAxCmpV, List.mem_cons, List.not_mem_nil, or_false] at ha
+    subst ha
+    exact ⟨trivial, by rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special])⟩
+  res_all := by intro x _; rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special])
+  dt := by intro d _; rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special])
+  dom := by
+    intro x y u v h _ _; rw [IEXTr_dom] at h; rw [IEXTr_type]; exact typeRel_ns _ _ h
+  rng := by
+    intro x y u v h _ _; rw [IEXTr_rng] at h; rw [IEXTr_type]; exact typeRel_ns _ _ h
+  sp_refl := by intro x _; rw [IEXTr_sp]; exact Or.inl rfl
+  sp_trans := by
+    intro x y z _ _ _ h1 h2
+    rw [IEXTr_sp] at h1 h2 ⊢
+    rcases h2 with rfl | h2
+    · exact h1
+    · exact Or.inr h2
+  sub_prop := by
+    intro x y h
+    rw [IEXTr_sp] at h
+    refine ⟨trivial, trivial, ?_⟩
+    rcases h with rfl | h
+    · exact fun _ _ h => h
+    · exact fun u v _ => IEXTr_full y u v h
+  class_res := by intro x _; rw [IEXTr_sc]; exact Or.inr (by simp [special])
+  sc_refl := by intro x _; rw [IEXTr_sc]; exact Or.inl rfl
+  sc_trans := by
+    intro x y z _ _ _ h1 h2
+    rw [IEXTr_sc] at h1 h2 ⊢
+    rcases h2 with rfl | h2
+    · exact h1
+    · exact Or.inr h2
+  sc_sub := by
+    intro x y h
+    rw [IEXTr_sc] at h
+    refine ⟨by rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special]),
+      by rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special]), ?_⟩
+    rcases h with rfl | h
+    · exact fun _ h => h
+    · intro u _; rw [IEXTr_type]; exact typeRel_ns _ _ h
+  cmp_sub := by
+    intro x _; rw [IEXTr_sp]; exact Or.inr (by simp [fullP])
+  dt_lit := by intro x _; rw [IEXTr_sc]; exact Or.inr (by simp [special])
+  axRdfs := by
+    intro a ha
+    exact ⟨trivial, axOk_sound a (by revert a; decide)⟩
+  axRdfsCmp := by
+    intro n _ a ha
+    simp only [rdfsAxCmpV, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl
+    · exact ⟨trivial, by rw [IEXTr_type]; exact typeRel_ns _ _ (by simp [special])⟩
+    · exact ⟨trivial, by rw [IEXTr_dom]; simp [special]⟩
+    · exact ⟨trivial, by rw [IEXTr_rng]; simp [special]⟩
+
+theorem rs1_premise_rdfs_consistent : RdfsConsistent [] :=
+  ⟨rdfsModel, fun _ => Val.nm type, fun _ => trivial, by simp⟩
+
+theorem rs3_premise_rdfs_consistent : RdfsConsistent S3' := by
+  refine ⟨rdfsModel, fun _ => Val.nm type, fun _ => trivial, ?_⟩
+  intro t ht
+  simp only [S3', List.mem_cons, List.not_mem_nil, or_false] at ht
+  subst ht
+  exact ⟨_, _, _, rfl, rfl, rfl, trivial,
+    IEXTr_full (Val.nm (cmp 5)) (Val.nm (ex 1)) (Val.nm (ex 3)) (by simp [fullP])⟩
+
+/-- RS-1, full form: the premise is RDFS-consistent, the entailment holds in every RDFS
+    interpretation, and the RDF 1.1 closure misses it. -/
+theorem rs1_completeness_fails_full (r : Bool) :
+    RdfsConsistent [] ∧ RdfsEntails [] E1 ∧ ¬ ClEntails (RdfsCl r [] E1) E1 :=
+  ⟨rs1_premise_rdfs_consistent, rdfsW_imp _ _ rs1_empty_rdfs_entails, rs1_closure_misses r⟩
+
+/-- RS-3 (RDFS), full form. -/
+theorem rs3_rdfs_completeness_fails_full (r : Bool) :
+    RdfsConsistent S3' ∧ RdfsEntails S3' E3' ∧ ¬ ClEntails (RdfsCl r S3' E3') E3' :=
+  ⟨rs3_premise_rdfs_consistent, rdfsW_imp _ _ rs3_rdfs_entails, rs3_rdfs_closure_misses r⟩
+
+/-- RS-5 (9.2), full form: ∅ RDFS-entails E5 but does not RDF-entail it. -/
+theorem rs5_rdfs_not_rdf_full : RdfsEntails [] E5 ∧ ¬ RdfEntails [] E5 :=
+  ⟨rdfsW_imp _ _ rs5_rdfs_not_rdf.1, rs5_rdfs_not_rdf.2⟩
+
+/-! ## Repairs
+
+  Repaired Appendix A closure (see audit/semweb/repairs/rdf-semantics.md):
+  * step 2: CMP axioms for every rdf:_n occurring in S **or** E (RS-3, as PR #204);
+  * step 3: rdf:_1 axioms always added (simplification; keeps the old closure inside);
+  * new step: rdfD1a, one triple `_:nnn rdf:type ddd` for each ddd in D (RS-2, as RDF 1.2);
+  * new step: GrdfD1, rdfs1 and rdfs4a/b applied to E (RS-1, as RDF 1.2);
+  * GrdfD1 matches every literal whose datatype IRI is ddd, language-tagged strings
+    counting as rdf:langString, in any position (RS-4). -/
+
+def cmpInG (G : List Triple) (n : Nat) : Prop := 1 ≤ n ∧ ∃ t ∈ G, occ n t.s ∨ occ n t.p ∨ occ n t.o
+
+inductive RdfClR (S E : List Triple) : Triple → Prop where
+  | ax {a} : a ∈ rdfAxV → RdfClR S E (toTr a)
+  | src {t} : t ∈ S → RdfClR S E t
+  | cmpSE {n a} : cmpInG (S ++ E) n → a ∈ rdfAxCmpV n → RdfClR S E (toTr a)
+  | cmp1 {a} : a ∈ rdfAxCmpV 1 → RdfClR S E (toTr a)
+  | grdfD1 {x a y l d} : RdfClR S E ⟨x, a, y⟩ → (l = x ∨ l = a ∨ l = y) →
+      litDT true l = some d → d ∈ D11 → RdfClR S E ⟨l, iri type, iri d⟩
+  | grdfD1E {x a y l d} : ⟨x, a, y⟩ ∈ E → (l = x ∨ l = a ∨ l = y) →
+      litDT true l = some d → d ∈ D11 → RdfClR S E ⟨l, iri type, iri d⟩
+  | rdfD2 {x a y} : RdfClR S E ⟨x, a, y⟩ → RdfClR S E ⟨a, iri type, iri Property⟩
+  | rdfD1a {n d} : d ∈ D11 → RdfClR S E ⟨bnode n, iri type, iri d⟩
+
+inductive RdfsClR (S E : List Triple) : Triple → Prop where
+  | ax {a} : a ∈ rdfAxV ++ rdfsAxV → RdfsClR S E (toTr a)
+  | src {t} : t ∈ S → RdfsClR S E t
+  | cmpSE {n a} : cmpInG (S ++ E) n → a ∈ rdfAxCmpV n ++ rdfsAxCmpV n → RdfsClR S E (toTr a)
+  | cmp1 {a} : a ∈ rdfAxCmpV 1 ++ rdfsAxCmpV 1 → RdfsClR S E (toTr a)
+  | grdfD1 {x a y l d} : RdfsClR S E ⟨x, a, y⟩ → (l = x ∨ l = a ∨ l = y) →
+      litDT true l = some d → d ∈ D11 → RdfsClR S E ⟨l, iri type, iri d⟩
+  | grdfD1E {x a y l d} : ⟨x, a, y⟩ ∈ E → (l = x ∨ l = a ∨ l = y) →
+      litDT true l = some d → d ∈ D11 → RdfsClR S E ⟨l, iri type, iri d⟩
+  | rdfs4E {x a y l} : ⟨x, a, y⟩ ∈ E → (l = x ∨ l = a ∨ l = y) →
+      RdfsClR S E ⟨l, iri type, iri Resource⟩
+  | rdfD2 {x a y} : RdfsClR S E ⟨x, a, y⟩ → RdfsClR S E ⟨a, iri type, iri Property⟩
+  | rdfD1a {n d} : d ∈ D11 → RdfsClR S E ⟨bnode n, iri type, iri d⟩
+  | rdfs1 {d} : d ∈ D11 → RdfsClR S E ⟨iri d, iri type, iri Datatype⟩
+  | rdfs2 {a x y z} : RdfsClR S E ⟨a, iri domain, x⟩ → RdfsClR S E ⟨y, a, z⟩ →
+      RdfsClR S E ⟨y, iri type, x⟩
+  | rdfs3 {a x y z} : RdfsClR S E ⟨a, iri range, x⟩ → RdfsClR S E ⟨y, a, z⟩ →
+      RdfsClR S E ⟨z, iri type, x⟩
+  | rdfs4a {x a y} : RdfsClR S E ⟨x, a, y⟩ → RdfsClR S E ⟨x, iri type, iri Resource⟩
+  | rdfs4b {x a y} : RdfsClR S E ⟨x, a, y⟩ → RdfsClR S E ⟨y, iri type, iri Resource⟩
+  | rdfs5 {x y z} : RdfsClR S E ⟨x, iri subPropertyOf, y⟩ →
+      RdfsClR S E ⟨y, iri subPropertyOf, z⟩ → RdfsClR S E ⟨x, iri subPropertyOf, z⟩
+  | rdfs6 {x} : RdfsClR S E ⟨x, iri type, iri Property⟩ → RdfsClR S E ⟨x, iri subPropertyOf, x⟩
+  | rdfs7 {a b x y} : RdfsClR S E ⟨a, iri subPropertyOf, b⟩ → RdfsClR S E ⟨x, a, y⟩ →
+      RdfsClR S E ⟨x, b, y⟩
+  | rdfs8 {x} : RdfsClR S E ⟨x, iri type, iri Class⟩ →
+      RdfsClR S E ⟨x, iri subClassOf, iri Resource⟩
+  | rdfs9 {x y z} : RdfsClR S E ⟨x, iri subClassOf, y⟩ → RdfsClR S E ⟨z, iri type, x⟩ →
+      RdfsClR S E ⟨z, iri type, y⟩
+  | rdfs10 {x} : RdfsClR S E ⟨x, iri type, iri Class⟩ → RdfsClR S E ⟨x, iri subClassOf, x⟩
+  | rdfs11 {x y z} : RdfsClR S E ⟨x, iri subClassOf, y⟩ → RdfsClR S E ⟨y, iri subClassOf, z⟩ →
+      RdfsClR S E ⟨x, iri subClassOf, z⟩
+  | rdfs12 {x} : RdfsClR S E ⟨x, iri type, iri CMP⟩ →
+      RdfsClR S E ⟨x, iri subPropertyOf, iri member⟩
+  | rdfs13 {x} : RdfsClR S E ⟨x, iri type, iri Datatype⟩ →
+      RdfsClR S E ⟨x, iri subClassOf, iri Literal⟩
+
+theorem litDT_mono (r : Bool) (l : Term) (d : V) (h : litDT r l = some d) :
+    litDT true l = some d := by
+  cases l <;> cases r <;> simp_all [litDT]
+
+/-- The repaired RDF closure contains the RDF 1.1 closure (either reading). -/
+theorem repair_rdf_contains_old (r : Bool) (S E : List Triple) (t : Triple)
+    (h : RdfCl false r S E t) : RdfClR S E t := by
+  induction h with
+  | ax ha => exact RdfClR.ax (by simpa using ha)
+  | src ht => exact RdfClR.src ht
+  | cmpE hn ha =>
+      obtain ⟨h1, t, ht, ho⟩ := hn
+      exact RdfClR.cmpSE ⟨h1, t, List.mem_append_right _ ht, ho⟩ ha
+  | cmp1 _ ha => exact RdfClR.cmp1 ha
+  | grdfD1 _ hl hd ih =>
+      exact RdfClR.grdfD1 ih (Or.inr (Or.inr rfl)) (litDT_mono _ _ _ hl) (by simpa using hd)
+  | rdfD2 _ ih => exact RdfClR.rdfD2 ih
+  | rdfD1a h => simp at h
+  | grdfD1any h => simp at h
+  | grdfD1E h => simp at h
+
+/-- The repaired RDFS closure contains the RDF 1.1 RDFS closure (either reading). -/
+theorem repair_rdfs_contains_old (r : Bool) (S E : List Triple) (t : Triple)
+    (h : RdfsCl r S E t) : RdfsClR S E t := by
+  induction h with
+  | ax ha => exact RdfsClR.ax ha
+  | src ht => exact RdfsClR.src ht
+  | cmpE hn ha =>
+      obtain ⟨h1, t, ht, ho⟩ := hn
+      exact RdfsClR.cmpSE ⟨h1, t, List.mem_append_right _ ht, ho⟩ ha
+  | cmp1 _ ha => exact RdfsClR.cmp1 ha
+  | grdfD1 _ hl hd ih => exact RdfsClR.grdfD1 ih (Or.inr (Or.inr rfl)) (litDT_mono _ _ _ hl) hd
+  | rdfD2 _ ih => exact RdfsClR.rdfD2 ih
+  | rdfs1 hd => exact RdfsClR.rdfs1 hd
+  | rdfs2 _ _ ih1 ih2 => exact RdfsClR.rdfs2 ih1 ih2
+  | rdfs3 _ _ ih1 ih2 => exact RdfsClR.rdfs3 ih1 ih2
+  | rdfs4a _ ih => exact RdfsClR.rdfs4a ih
+  | rdfs4b _ ih => exact RdfsClR.rdfs4b ih
+  | rdfs5 _ _ ih1 ih2 => exact RdfsClR.rdfs5 ih1 ih2
+  | rdfs6 _ ih => exact RdfsClR.rdfs6 ih
+  | rdfs7 _ _ ih1 ih2 => exact RdfsClR.rdfs7 ih1 ih2
+  | rdfs8 _ ih => exact RdfsClR.rdfs8 ih
+  | rdfs9 _ _ ih1 ih2 => exact RdfsClR.rdfs9 ih1 ih2
+  | rdfs10 _ ih => exact RdfsClR.rdfs10 ih
+  | rdfs11 _ _ ih1 ih2 => exact RdfsClR.rdfs11 ih1 ih2
+  | rdfs12 _ ih => exact RdfsClR.rdfs12 ih
+  | rdfs13 _ ih => exact RdfsClR.rdfs13 ih
+
+/-- Repairs work on the witnesses: the repaired closures entail E1, E2, E3, E3', E4. -/
+theorem repair_rs1 : ClEntails (RdfsClR [] E1) E1 := by
+  refine ⟨fun n => bnode n, ?_⟩
+  intro t ht
+  simp only [E1, List.mem_cons, List.not_mem_nil, or_false] at ht
+  subst ht
+  exact RdfsClR.rdfs4E (x := exZ) (a := iri type) (y := iri Resource) (by simp [E1]) (Or.inl rfl)
+
+theorem repair_rs2 : ClEntails (RdfClR [] E2) E2 := by
+  refine ⟨fun n => bnode n, ?_⟩
+  intro t ht
+  simp only [E2, List.mem_cons, List.not_mem_nil, or_false] at ht
+  subst ht
+  exact RdfClR.rdfD1a (n := 0) (by simp [D11])
+
+theorem repair_rs3_rdf : ClEntails (RdfClR S3 E3) E3 := by
+  have h5 : cmpInG (S3 ++ E3) 5 := ⟨by decide, ⟨exA, exP, iri (cmp 5)⟩, by simp [S3], by simp [occ]⟩
+  refine ⟨fun _ => iri (cmp 5), ?_⟩
+  intro t ht
+  simp only [E3, List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl
+  · exact RdfClR.src (by simp [S3, instT, inst])
+  · exact RdfClR.cmpSE (a := (cmp 5, type, Property)) h5 (by simp [rdfAxCmpV])
+
+theorem repair_rs3_rdfs : ClEntails (RdfsClR S3' E3') E3' := by
+  have h5 : cmpInG (S3' ++ E3') 5 :=
+    ⟨by decide, ⟨exA, iri (cmp 5), exB⟩, by simp [S3'], by simp [occ]⟩
+  have hc : RdfsClR S3' E3' ⟨iri (cmp 5), iri type, iri CMP⟩ :=
+    RdfsClR.cmpSE (a := (cmp 5, type, CMP)) h5 (by simp [rdfAxCmpV, rdfsAxCmpV])
+  have hs : RdfsClR S3' E3' ⟨exA, iri (cmp 5), exB⟩ := RdfsClR.src (by simp [S3'])
+  refine ⟨fun n => bnode n, ?_⟩
+  intro t ht
+  simp only [E3', List.mem_cons, List.not_mem_nil, or_false] at ht
+  subst ht
+  exact RdfsClR.rdfs7 (RdfsClR.rdfs12 hc) hs
+
+theorem repair_rs4 : ClEntails (RdfClR S4 E4) E4 := by
+  have h0 : RdfClR S4 E4 ⟨exA, exP, lang "chat" "fr"⟩ := RdfClR.src (by simp [S4])
+  refine ⟨fun _ => lang "chat" "fr", ?_⟩
+  intro t ht
+  simp only [E4, List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl
+  · exact h0
+  · exact RdfClR.grdfD1 h0 (Or.inr (Or.inr rfl)) (by simp [litDT, inst]) (by simp [D11])
+
+/-- The new rules are sound, in general (local soundness of each added rule). -/
+theorem repair_rdfD1a_sound (I : RdfInterp) (d : V) (hd : d ∈ D11) :
+    sat I.toInterp [⟨bnode 0, iri type, iri d⟩] := by
+  simp only [D11, List.mem_cons, List.not_mem_nil, or_false] at hd
+  rcases hd with rfl | rfl
+  · have hIR : I.IR (I.langVal "" (lowerTag "")) :=
+      I.IL_dom (lang "" "") _ (by rw [I.il_lang])
+    refine ⟨fun _ => I.langVal "" (lowerTag ""), fun _ => hIR, ?_⟩
+    intro t ht; simp only [List.mem_cons, List.not_mem_nil, or_false] at ht; subst ht
+    exact ⟨_, _, _, rfl, rfl, rfl, ip_type I, (I.vs_lang _).2 ⟨_, _, rfl⟩⟩
+  · exact rs2_empty_rdf_entails I ⟨someA I.toInterp, someA_ir _, by simp⟩
+
+theorem repair_grdfD1_lang_sound (I : RdfInterp) (A : Nat → I.U) (x a : Term) (s t : String)
+    (h : holds I.toInterp A ⟨x, a, lang s t⟩) :
+    holds I.toInterp A ⟨lang s t, iri type, iri langString⟩ := by
+  obtain ⟨_, _, o, _, _, ho, _, _⟩ := h
+  exact ⟨o, _, _, ho, rfl, rfl, ip_type I, by
+    simp only [den] at ho; rw [I.il_lang] at ho; cases ho
+    exact (I.vs_lang _).2 ⟨_, _, rfl⟩⟩
+
+theorem repair_grdfD1_str_sound (I : RdfInterp) (A : Nat → I.U) (x a : Term) (s : String)
+    (h : holds I.toInterp A ⟨x, a, lit s xsdString⟩) :
+    holds I.toInterp A ⟨lit s xsdString, iri type, iri xsdString⟩ := by
+  obtain ⟨_, _, o, _, _, ho, _, _⟩ := h
+  refine ⟨o, _, _, ho, rfl, rfl, ip_type I, ?_⟩
+  simp only [den] at ho; rw [I.il_str] at ho
+  by_cases hv : xmlValid s = true
+  · simp [hv] at ho; subst ho; exact (I.vs_str _).2 ⟨s, hv, rfl⟩
+  · simp [hv] at ho
+
+theorem repair_cmpS_sound (I : RdfsInterpS) (n : Nat) (hn : 1 ≤ n) (a : V × V × V)
+    (ha : a ∈ rdfAxCmpV n ++ rdfsAxCmpV n) : ∀ A, holds I.toInterp A (toTr a) := by
+  intro A
+  rcases List.mem_append.1 ha with h | h
+  · obtain ⟨h1, h2⟩ := I.axCmp n hn a h
+    exact ⟨_, _, _, rfl, rfl, rfl, h1, h2⟩
+  · obtain ⟨h1, h2⟩ := I.axRdfsCmp n hn a h
+    exact ⟨_, _, _, rfl, rfl, rfl, h1, h2⟩
+
+/-- rdfs4 applied to a term of E is sound whenever that term denotes. -/
+theorem repair_rdfs4E_sound (I : RdfsInterpS) (A : Nat → I.U) (hA : ∀ n, I.IR (A n))
+    (l : Term) (u : I.U) (hu : den I.toInterp A l = some u) :
+    holds I.toInterp A ⟨l, iri type, iri Resource⟩ := by
+  have hIR : I.IR u := by
+    cases l with
+    | iri v => simp only [den] at hu; cases hu; exact ir_of_IS I.toRdfInterp v
+    | bnode n => simp only [den] at hu; cases hu; exact hA n
+    | lit s d => exact I.IL_dom _ _ hu
+    | lang s t => exact I.IL_dom _ _ hu
+  exact ⟨u, _, _, hu, rfl, rfl, ip_type I.toRdfInterp, I.res_all _ hIR⟩
+
+/-- RS-5 repair: the corrected statements hold in general. -/
+theorem repair_rs5_simple_imp_dec (S G : List Triple) (h : SimpleEntails S G) :
+    DecEntails S G := fun I hs => h I.toInterp hs
+
+theorem repair_rs5_rdf_imp_rdfs (S E : List Triple) (h : RdfEntails S E) : RdfsEntails S E :=
+  fun I hs => h I.toRdfInterp hs
+
+theorem repair_rs5 :
+    (∀ S G, SimpleEntails S G → DecEntails S G) ∧ (∀ S E, RdfEntails S E → RdfsEntails S E) ∧
+    (DecEntails S5 G5 ∧ ¬ SimpleEntails S5 G5) ∧ (RdfsEntails [] E5 ∧ ¬ RdfEntails [] E5) :=
+  ⟨repair_rs5_simple_imp_dec, repair_rs5_rdf_imp_rdfs, rs5_dentails_not_simple,
+    rs5_rdfs_not_rdf_full⟩
+
 /-!
 ## Headline theorems
 
@@ -988,6 +1416,17 @@ theorem rs5_rdfs_not_rdf : RdfsEntailsW [] E5 ∧ ¬ RdfEntails [] E5 := by
 * `rs4_readings_diverge`        (RS-4, GrdfD1 and language-tagged strings)
 * `rs5_dentails_not_simple`     (RS-5, Section 7.2 reversed claims)
 * `rs5_rdfs_not_rdf`            (RS-5, Section 9.2 reversed claim)
+* `rs1_completeness_fails_full`, `rs3_rdfs_completeness_fails_full`, `rs5_rdfs_not_rdf_full`
+                                (same, over full RDFS interpretations `RdfsInterpS`, with
+                                 RDFS-consistency of the premises proved via `rdfsModel`)
+
+Repairs (audit/semweb/repairs/rdf-semantics.md):
+* `repair_rs1`, `repair_rs2`, `repair_rs3_rdf`, `repair_rs3_rdfs`, `repair_rs4`
+                                (repaired closures entail the witnesses)
+* `repair_rdf_contains_old`, `repair_rdfs_contains_old` (repaired closure ⊇ RDF 1.1 closure)
+* `repair_rdfD1a_sound`, `repair_grdfD1_lang_sound`, `repair_grdfD1_str_sound`,
+  `repair_cmpS_sound`, `repair_rdfs4E_sound` (local soundness of every added rule)
+* `repair_rs5`                  (corrected 7.2 / 9.2 statements, general, plus strictness)
 -/
 
 end Owl2Verify.SemWeb.RdfSemantics

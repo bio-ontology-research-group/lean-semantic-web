@@ -1,0 +1,9 @@
+siblingLiar sibling-liar-shapes.ttl sibling-data.ttl
+siblingTruth sibling-truthteller-shapes.ttl sibling-data.ttl
+variantLiar sibling-variant-liar-shapes.ttl sibling-data.ttl
+variantTruth sibling-variant-truthteller-shapes.ttl sibling-data.ttl
+zeroLength zero-length-shapes.ttl zero-length-data.ttl
+datatypeDate datatype-date-shapes.ttl datatype-date-data.ttl
+datatypeMulti datatype-multi-shapes.ttl datatype-multi-data.ttl
+zeroLengthControl zero-length-control-shapes.ttl zero-length-data.ttl
+zeroLengthPresentNoEdge zero-length-present-shapes.ttl zero-length-data.ttl

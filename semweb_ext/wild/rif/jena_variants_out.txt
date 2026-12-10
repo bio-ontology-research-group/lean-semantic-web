@@ -1,0 +1,5 @@
+  Jena rule body ex:a p "1"^^decimal (fact "+1"^^decimal) -> fires for [b, a]
+  Jena rule body ex:b p "1.0"^^decimal (fact "1"^^integer) -> fires for [b, a]
+  Jena rule body p "1"^^integer (facts +1 decimal, 1 integer) -> fires for [b, a]
+  ARQ ASK{ex:a ex:p "1"^^xsd:decimal} -> true
+  ARQ ASK{ex:b ex:p "1.0"^^xsd:decimal} -> true

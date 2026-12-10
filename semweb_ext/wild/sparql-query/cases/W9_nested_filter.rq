@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT * WHERE { ?s :p ?v OPTIONAL { { ?s :q ?w FILTER(?v = 1) } } }

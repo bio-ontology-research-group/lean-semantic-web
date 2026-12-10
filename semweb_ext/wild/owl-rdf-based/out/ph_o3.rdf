@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+    <owl:Ontology rdf:about="http://example.org/o3">
+        <p xmlns="http://example.org/" rdf:datatype="http://www.w3.org/2001/XMLSchema#string">v</p>
+    </owl:Ontology>
+    <owl:Annotation owl:annotatedTarget="v">
+        <owl:annotatedSource>
+            <owl:Annotation owl:annotatedTarget="v">
+                <owl:annotatedSource rdf:resource="http://example.org/o3"/>
+                <owl:annotatedProperty rdf:resource="http://example.org/p"/>
+                <q xmlns="http://example.org/" rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</q>
+                <p xmlns="http://example.org/" rdf:datatype="http://www.w3.org/2001/XMLSchema#string">v</p>
+            </owl:Annotation>
+        </owl:annotatedSource>
+        <owl:annotatedProperty rdf:resource="http://example.org/p"/>
+        <q xmlns="http://example.org/" rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</q>
+    </owl:Annotation>
+    <owl:AnnotationProperty rdf:about="http://example.org/p"/>
+    <owl:AnnotationProperty rdf:about="http://example.org/q"/>
+</rdf:RDF>

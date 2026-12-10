@@ -1,0 +1,24 @@
+=== siblingLiar
+Validator encountered a Runtime Error:
+=== siblingTruth
+Validator encountered a Runtime Error:
+=== variantLiar
+Conforms: True
+=== variantTruth
+Conforms: True
+=== zeroLength
+Conforms: True
+=== datatypeDate
+ValueError: day is out of range for month
+    raise ValueError("XSD Date string must contain at least two dashes")
+ValueError: XSD Date string must contain at least two dashes
+Conforms: False
+=== datatypeMulti
+ValueError: day is out of range for month
+    raise ValueError("XSD Date string must contain at least two dashes")
+ValueError: XSD Date string must contain at least two dashes
+ValueError: hour must be in 0..23
+=== zeroLengthControl
+Conforms: False
+=== zeroLengthPresentNoEdge
+Conforms: True

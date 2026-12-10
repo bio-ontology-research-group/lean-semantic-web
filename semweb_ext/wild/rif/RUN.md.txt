@@ -1,0 +1,5 @@
+Scratch tool locations: /mnt/data2/leechuck/semweb-audit-scratch/rif/wild/{v (python venv), jars/apache-jena-6.3.0, rdf4j/eclipse-rdf4j-5.3.2, npm (eyereasoner 21.1.28), nemo (nmo 0.10.1)}
+Run (working dir = this directory): python -I py_sparql.py ; python -I py_sparql2.py ; python -I variants.py ; python -I owlrl_test.py ; python -I shacl_test.py
+java -cp "$JENA/lib/*:classes" JenaTest | JenaVar | JenaGraphs | JenaInf fwd|bwd ; java -cp "$RDF4J/lib/*:classes" Rdf4jTest
+node eye_one.mjs '<fact term>' '<body term>' (one process per call: eye-js wasm runs out of memory if instantiated repeatedly) ; node eye_inf.mjs closure|query
+nmo nemo_data.rls -D out --overwrite-results ; timeout 20 nmo nemo_inf.rls

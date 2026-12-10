@@ -1,0 +1,10 @@
+created literal: "01"^^<http://www.w3.org/2001/XMLSchema#integer>  equals "1"^^<http://www.w3.org/2001/XMLSchema#integer>: false
+stored (programmatic): "01"^^<http://www.w3.org/2001/XMLSchema#integer>
+stored (Turtle parse): "01"^^<http://www.w3.org/2001/XMLSchema#integer>
+   RDF4J SPARQL pattern ex:s ex:p 1 -> false
+   RDF4J SPARQL pattern "1"^^xsd:integer -> false
+   RDF4J SPARQL pattern "01"^^xsd:integer -> true
+   RDF4J SPARQL FILTER(?x=1) -> true
+   RDF4J SPARQL FILTER(sameTerm(?x,1)) -> false
+   RDF4J SPARQL VALUES ?x {1} -> false
+   RDF4J CONSTRUCT-rule with "1"^^xsd:integer derives 0 triple(s)

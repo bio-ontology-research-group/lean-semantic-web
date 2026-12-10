@@ -1,0 +1,9 @@
+triples  bnodes=4 quads=5: 0/2000 datasets with >1 canonical form
+triples  bnodes=5 quads=7: 0/2000 datasets with >1 canonical form
+triples  bnodes=6 quads=9: 0/2000 datasets with >1 canonical form
+iri      bnodes=4 quads=5: 1/2000 datasets with >1 canonical form
+iri      bnodes=5 quads=7: 0/2000 datasets with >1 canonical form
+iri      bnodes=6 quads=9: 1/2000 datasets with >1 canonical form
+bnode    bnodes=4 quads=5: 0/2000 datasets with >1 canonical form
+bnode    bnodes=5 quads=7: 0/2000 datasets with >1 canonical form
+bnode    bnodes=6 quads=9: 0/2000 datasets with >1 canonical form

@@ -1,0 +1,18 @@
+=== siblingLiar
+ERROR RangeError Maximum call stack size exceeded
+=== siblingTruth
+ERROR RangeError Maximum call stack size exceeded
+=== variantLiar
+ERROR RangeError Maximum call stack size exceeded
+=== variantTruth
+ERROR RangeError Maximum call stack size exceeded
+=== zeroLength
+conforms=true
+=== datatypeDate
+conforms=false
+=== datatypeMulti
+conforms=false
+=== zeroLengthControl
+conforms=false
+=== zeroLengthPresentNoEdge
+conforms=true

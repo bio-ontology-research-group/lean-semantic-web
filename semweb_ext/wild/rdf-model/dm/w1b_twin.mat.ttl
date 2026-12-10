@@ -1,0 +1,4 @@
+_:e83272d0dc73058b055eb013728500cce8de8eb998d6911873625217eb1b70c9 a <http://ex.org/T2> .
+_:e80015d1b92fae3c1ac2480a2a22cb6a93687506ed0bd176ef5e5c3df06df4f2 a <http://ex.org/T1> .
+_:eca37f019be0411fa4b0e9a7aa431fdc74c85e36a8cd6c64186cad6992b71b89 <http://ex.org/T2#a> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:e7665277be9d128daa1338ba6222bbee7a213601ef86fa78d4c01d781624b149 <http://ex.org/T1#a> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

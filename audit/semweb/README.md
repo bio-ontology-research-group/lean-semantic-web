@@ -8,7 +8,7 @@ the reviews in `review/`, the Lean modules in `Owl2Verify/SemWeb/`, and test inp
 `semweb_ext/cases/`.
 
 Status, 10 December 2026: 46 defects were claimed; 2 were refuted in review, about 25 were
-narrowed, and 44 remain. All 1,344 theorems in the ten modules are kernel-checked and use only
+narrowed, and 44 remain. All 1,739 theorems in the ten modules (defects, repairs, positive results) are kernel-checked and use only
 `propext`, `Classical.choice`, `Quot.sound` (`lake env lean AuditAxiomsSemWeb.lean`).
 
 "New" below means: not found in errata, issue trackers, mailing lists or papers by either the
@@ -79,12 +79,81 @@ finiteness; SHACL validation is uniquely determined once sibling shapes count as
 RDF graph isomorphism is reflexive and transitive; SKOS examples behave as stated; PROV-O and
 OWL-Time are consistent. Details and theorem names are in the per-area reports.
 
+## G. Lean coverage and specification repairs
+
+Not everything is formalised. Every surviving finding has a kernel-checked witness of the defect,
+except VOC-2 and VOC-4, which are facts about published files (evidence: the files and checker
+output). Every finding now has a written repair (exact replacement wording) in
+`repairs/<area>.md`, each with a coverage table. Summary:
+
+| Area | Repair proved in general | Repair proved on the witness only | Main gaps left |
+|---|---|---|---|
+| OWL 2 Profiles | PROF-1 (two new rules for `owl:onDataRange`, proved sound), PROF-3 (range restriction through the property hierarchy; bypass excluded for every ontology) | PROF-2 (extra precondition on PR1) | completeness of the repaired rule set; the cited PSPACE bound |
+| SHACL | SHACL-1 (sibling shapes count as references: every non-recursive graph has exactly one outcome), SHACL-2 (unchanged for nodes in the data) | SHACL-3, SHACL-4 | only `sh:conforms` is modelled, not result lists |
+| OWL 2 Mapping to RDF | none | OWLRDF-1, OWLRDF-2 (both readings agree under the repair) | modelled fragment of Section 3 only |
+| OWL 2 structural | OWLSTRUCT-1 (equivalence at any arity), -3, -4 | OWLSTRUCT-2 partly | undecidability behind OWLSTRUCT-1 is cited |
+| SPARQL entailment | SE-1, SE-2 for RDF (multiplicity bounded by vocabulary size to the power of query blank nodes) | SE-2 for OWL Direct, SE-3, SE-4 | finiteness of the repaired RIF regime |
+| SPARQL query | -2, -7, -8, errata-7 | -1, -4, -5, -6, -9 (the SPARQL 1.2 wording) | syntax-to-algebra translation and query legality are not modelled |
+| RIF | RIF-1 (value-based matching agrees with BLD on ground rule sets), RIF-2, RIF-3 | | PRD refraction, equality, frames, built-ins |
+| RDF semantics | RS-5 | RS-1 to RS-4 (added rules proved sound) | completeness of the repaired rules (open problem) |
+| RDF model | RDFMODEL-1, -2 (repaired Appendix A equals Section 3 on every database) | RDFMODEL-3, -4, -5 | RDFC-1.0 is fully transcribed and the defect proved, but with a stand-in collision-free hash; no general correctness proof for the repaired algorithm |
+| Vocabularies | VOC-1 (equivalence up to homomorphism), VOC-3, VOC-5 | | VOC-2, VOC-4 not formalised |
+
+Gaps closed since the first version: RDFS-consistency of the RS-1/RS-3 premises; agreement of PRD
+and BLD on terminating ground Core rule sets; the full RDFC-1.0 algorithm; the OWL Direct
+witness for SE-2; well-foundedness in SHACL-1.
+
+The repairs have not been reviewed by a second agent.
+
+## H. In the wild
+
+Each witness was run on released implementations, and real data and issue trackers were
+searched. Details, versions, commands and outputs: `wild/<area>.md` and `semweb_ext/wild/`.
+Searches of GitHub were rate-limited and are samples.
+
+### Wrong or divergent answers on real data, or with user reports
+
+| ID | Evidence |
+|---|---|
+| RDFMODEL-5 language-tag case | `"a"@en` and `"a"@EN`: Jena 4.10 stores two triples, Jena 5/6, RDF4J, rdflib, Oxigraph, N3.js one; canonicalisation output also differs between libraries. User reports exist (Jena 2039, RDF4J 478). |
+| VOC-5 OWL-Time | On the published file Openllet reports `time:January` unsatisfiable; HermiT, JFact, ELK, Whelk do not. |
+| VOC-3 SKOS | With S27/S46 added, Openllet answers "consistent" on the document's own violating examples (it ignores transitivity), HermiT and JFact refuse, ELK ignores the axiom. Published counts of S27 clashes in real vocabularies (13 of 24) were read, not reproduced. |
+| VOC-2 PROV-O | OWL API reports 9 punning violations in the official file; reasoners load it anyway. Reported by users since 2017; file unchanged. |
+| SE-4 blank nodes in INSERT | Jena, RDF4J, Oxigraph, Comunica create one blank node per solution, rdflib one in total. The same ambiguity is reported for CONSTRUCT (Blazegraph differs from five others). |
+| OWLRDF-2 ontology annotations | OWL API 4 and 5 and ROBOT silently drop one of two annotations; in OWL API 4 which one is random. No real ontology with the pattern found. |
+
+### Implementations disagree, on constructed input only
+
+| ID | Evidence |
+|---|---|
+| SHACL-1 | Seven engines, four witnesses: Jena and rdf-validate-shacl overflow the stack, pySHACL errors, TopBraid and pySHACL say conforms where RDF4J and Corese say violation (and the reverse on another witness); rudof rejects all four since a fix in November 2026 for the same gap. 60 real shapes with `qualifiedValueShapesDisjoint` examined: none self-dependent. |
+| SHACL-3 | `"2017-02-30"^^xsd:date` fails in five engines and passes in two. |
+| PROF-1, PROF-2 | The rule engines owlrl and reasonable miss the inconsistency (PROF-1) and derive the unentailed fact (PROF-2); HermiT, Konclude and KM answer correctly. No RL rule file read mentions `owl:onDataRange`. No real RL ontology with the pattern among 1,920. |
+| RIF-1 | Value or spelling for `"01"^^xsd:integer` against `"1"^^xsd:integer`: Jena (default), Oxigraph, rdflib, Nemo match by value; RDF4J, owlrl and Jena's same-term graphs by spelling. No RIF-PRD engine could be run. |
+| RDFMODEL-4 | All seven canonicalisation libraries give two canonical forms for isomorphic copies of the witness; 2 of 12,000 random datasets affected. |
+| SPARQLQUERY-1, -2, -9 | Engines split into two or three groups on each. Comunica also gives a wrong answer on EXISTS with MINUS. |
+| RS-3 | Jena (full) and RDF4J derive `rdfs:member` from `rdf:_5`; owlrl and Jena (default) do not. |
+| OWLSTRUCT-4 | KM rejects the document's own example; the OWL API checker does not check the condition at all. |
+| RDFMODEL-1, -3; VOC-1, VOC-4 | Reproduced on one or two tools. |
+
+### Implementations all deviate from the text in the same sensible way
+
+OWLRDF-1 (annotated annotation assertions: about 600,000 in GO, HP, CL and MONDO; all parsers
+handle them), OWLSTRUCT-1 (all checkers treat n-ary equivalence pairwise), PROF-3 (profile
+checkers count equivalences), SHACL-2 (all seven engines report conformance), SE-1 and SE-2
+(finite answers everywhere, though the counts differ between systems), SPARQLQUERY-4, -5, -8.
+These show how the text should be repaired; the repairs in section G follow them.
+
+### No effect found or not tested
+
+RS-1, RS-2, RS-4, RS-5, RDFMODEL-2, RIF-3: no effect found. SE-3, OWLSTRUCT-2, OWLSTRUCT-3,
+SHACL-4: not tested. Commercial systems (GraphDB, Stardog, RDFox, Virtuoso locally) were not run.
+
 ## F. Limits
 
 - Reviewers saw the auditors' reports, so the review is adversarial but not blind.
 - Several Lean models cover a fragment (stated in each module header). Open gaps: RDFS-consistency
   of the RS-1 and RS-3 premises, the PSPACE-hardness behind PROF-3, the full RDFC-1.0 algorithm.
 - The six known SPARQL items were only spot-checked in review (two of six).
-- Implementations tested: OWL API 5.1.9, HermiT, pySHACL, rdflib only.
 - Not audited: JSON-LD, RDFa, R2RML beyond two sections, Turtle grammar line by line, ShEx in
   Lean, SOSA/SSN, ORG, DCAT, RDF 1.2 triple terms, the OWL 2 RDF-Based semantic condition tables.

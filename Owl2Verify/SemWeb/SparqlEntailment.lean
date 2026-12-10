@@ -1,3 +1,5 @@
+import Owl2Verify.Certify
+
 /-!
   Owl2Verify.SemWeb.SparqlEntailment
 
@@ -428,6 +430,245 @@ theorem update_insert_two_readings_differ :
     templ 1000 1 ≠ templ 1001 1 := by
   decide
 
+/-! ## Repairs
+
+  Spec repairs are in audit/semweb/repairs/sparql-entailment.md.  Each `repair_*`
+  theorem shows the repaired text removes the defect on the witness and, where
+  stated, in general, and keeps a positive example. -/
+
+/-! ### Repair SE-1: D regime (C2) worded as in Sections 6 and 7.2 -/
+
+/-- Repaired D-regime solution: table definition with `C2_fixed` in place of `C2_D`. -/
+def solDfixed (dVMinus : List Term) (SG : Graph) (B : BGP) (μ : Nat → Term) : Prop :=
+  let PB := inst μ (fun _ => .iri 0) B
+  (∀ t ∈ PB, wellFormed t = true) ∧ entailsD SG PB ∧
+  (∀ t ∈ PB, groundT t = true) ∧ entailsD SG PB ∧
+  C2_fixed dVMinus SG B μ
+
+/-- Repair SE-1 on the witness: of the family μ_n only μ_0 (the canonical literal) is a
+  solution; positive example kept: μ_0 = "100"^^xsd:decimal is still an answer. -/
+theorem repair_D_witness (dVMinus : List Term) :
+    solDfixed dVMinus SG1 BGP1 (muD 0) ∧
+    ∀ n, 0 < n → ¬ solDfixed dVMinus SG1 BGP1 (muD n) := by
+  refine ⟨?_, ?_⟩
+  · obtain ⟨h1, h2, h3, h4, _⟩ := D_regime_every_variant_is_solution dVMinus 0
+    refine ⟨h1, h2, h3, h4, ?_⟩
+    intro x _
+    left
+    refine ⟨rfl, ?_⟩
+    show Term.lit 0 0 100 ∈ LitSG SG1
+    decide
+  · intro n hn h
+    exact C2_fixed_rejects_variants dVMinus n hn h.2.2.2.2
+
+/-- Repair SE-1 in general: every binding of a repaired solution lies in the finite
+  list Lit(SG) ++ terms(SG) ++ dV-Minus (so the answer set is finite). -/
+theorem repair_D_general (dVMinus : List Term) (SG : Graph) (B : BGP) (μ : Nat → Term)
+    (h : solDfixed dVMinus SG B μ) :
+    ∀ x ∈ varsOf B, μ x ∈ LitSG SG ++ termsOf SG ++ dVMinus :=
+  C2_fixed_finite dVMinus SG B μ h.2.2.2.2
+
+/-! ### Repair SE-2: multiplicity counts only σ that meet the (C2) vocabulary condition -/
+
+/-- Blank nodes of a BGP, B(BGP). -/
+def bnodesOf (B : BGP) : List Nat :=
+  B.flatMap fun p => [p.1, p.2.1, p.2.2].filterMap fun
+    | .t (.bnode b) => some b
+    | _ => none
+
+/-- Repaired multiplicity test (RDF regime): σ qualifies as before and in addition
+  maps every blank node of the BGP into the regime vocabulary `V`
+  (= terms of SG together with rdfV-Minus, the set (C2) uses for variables). -/
+def qualifiesRDFfixed (V : List Term) (SG : Graph) (B : BGP) (μ σ : Nat → Term) : Prop :=
+  qualifiesRDF SG B μ σ ∧ ∀ b ∈ bnodesOf B, σ b ∈ V
+
+/-- All assignments of values from `V` to `k` blank nodes, as lists of length `k`. -/
+def allAssign : Nat → List Term → List (List Term)
+  | 0, _ => [[]]
+  | k + 1, V => V.flatMap fun x => (allAssign k V).map (x :: ·)
+
+theorem mem_allAssign (V : List Term) :
+    ∀ (bs : List Nat) (σ : Nat → Term), (∀ b ∈ bs, σ b ∈ V) →
+      bs.map σ ∈ allAssign bs.length V
+  | [], _, _ => by simp [allAssign]
+  | b :: bs, σ, h => by
+    simp only [List.map_cons, List.length_cons, allAssign, List.mem_flatMap, List.mem_map]
+    refine ⟨σ b, h b (by simp), bs.map σ, mem_allAssign V bs σ ?_, rfl⟩
+    intro b' hb'
+    exact h b' (by simp [hb'])
+
+/-- A duplicate-free list contained in `m` is no longer than `m`. -/
+theorem length_le_of_nodup_subset {α : Type} [DecidableEq α] :
+    ∀ (l m : List α), l.Nodup → (∀ x ∈ l, x ∈ m) → l.length ≤ m.length
+  | [], _, _, _ => by simp
+  | a :: l, m, hnd, hsub => by
+    rw [List.nodup_cons] at hnd
+    have ha : a ∈ m := hsub a (by simp)
+    have hl : ∀ x ∈ l, x ∈ m.erase a := by
+      intro x hx
+      have hne : x ≠ a := fun h => hnd.1 (h ▸ hx)
+      exact (List.mem_erase_of_ne hne).2 (hsub x (by simp [hx]))
+    have ih := length_le_of_nodup_subset l (m.erase a) hnd.2 hl
+    rw [List.length_erase_of_mem ha] at ih
+    have hpos := List.length_pos_of_mem ha
+    simp only [List.length_cons]
+    omega
+
+/-- Repair SE-2 in general: for any BGP, graph and finite vocabulary `V`, the number of
+  distinct restrictions σ|B(BGP) that qualify under the repaired test is at most the
+  (finite) number of assignments `(allAssign |B(BGP)| V).length` (= |V|^|B(BGP)|), so the
+  repaired multiplicity is a natural number. -/
+theorem repair_multiplicity_bounded (V : List Term) (SG : Graph) (B : BGP) (μ : Nat → Term)
+    (sigmas : List (Nat → Term))
+    (hq : ∀ σ ∈ sigmas, qualifiesRDFfixed V SG B μ σ)
+    (hnd : (sigmas.map fun σ => (bnodesOf B).map σ).Nodup) :
+    sigmas.length ≤ (allAssign (bnodesOf B).length V).length := by
+  have h := length_le_of_nodup_subset _ (allAssign (bnodesOf B).length V) hnd (by
+    intro x hx
+    rw [List.mem_map] at hx
+    obtain ⟨σ, hσ, rfl⟩ := hx
+    exact mem_allAssign V (bnodesOf B) σ (hq σ hσ).2)
+  simpa using h
+
+/-- Model of rdfV-Minus restricted to what the witness needs: no `rdf:_n`. -/
+def rdfVMinusModel : List Term := [rdfType, rdfProperty]
+
+/-- Repair SE-2 on the witness: over the empty graph no σ_n (rdf:_(n+1)) qualifies any
+  more, while σ(_:b) = rdf:type still does (axiom-free positive example below uses a
+  graph term). -/
+theorem repair_multiplicity_witness (μ : Nat → Term) (n : Nat) :
+    ¬ qualifiesRDFfixed (termsOf [] ++ rdfVMinusModel) [] BGP2 μ (sigmaN n) := by
+  intro h
+  have := h.2 0 (by decide)
+  simp [sigmaN, rdfVMinusModel, termsOf, rdfType, rdfProperty] at this
+
+/-- Positive example kept: SG = `ex:s rdf:type rdf:Property`; σ(_:b) = ex:s (a graph
+  term) still qualifies under the repaired test. -/
+theorem repair_multiplicity_keeps_graph_terms (μ : Nat → Term) :
+    qualifiesRDFfixed (termsOf [(exS, rdfType, rdfProperty)] ++ rdfVMinusModel)
+      [(exS, rdfType, rdfProperty)] BGP2 μ (fun _ => exS) := by
+  have hE : entailsRDF [(exS, rdfType, rdfProperty)] (inst μ (fun _ => exS) BGP2) := by
+    intro D I _ hs
+    exact hs
+  refine ⟨⟨?_, hE, ?_, hE⟩, ?_⟩
+  · intro t ht; simp [inst, BGP2, instT] at ht; subst ht; rfl
+  · intro t ht; simp [inst, BGP2, instT] at ht; subst ht; rfl
+  · intro b hb; simp [termsOf]
+
+/-! ### SE-2, OWL 2 Direct Semantics witness (Section 7.2)
+
+  Uses the OWL 2 Direct Semantics core of `Owl2Verify.Certify` (named classes,
+  `top` = owl:Thing, individuals as natural numbers).
+  BGP `_:b rdf:type owl:Thing` maps to `ClassAssertion(owl:Thing _:b)` with `_:b` in
+  AI(BGP).  The queried ontology O(SG) is arbitrary and contains no anonymous
+  individuals, so the Skolemization sk is empty.  For σ_n(_:b) = individual IRI `n`:
+  * P(BGP) is variable-free and parses to `ClassAssertion(owl:Thing n)` (legal);
+  * (C1): that axiom is ground and entailed by sk(O(SG)) = O(SG) (owl:Thing is the
+    whole domain);
+  * (C2): vacuous (no variables);
+  * (C3): adding a class assertion of owl:Thing adds no property axiom, so the OWL 2 DL
+    global restrictions (simple roles, regular hierarchy, which concern property axioms)
+    are unaffected; typing is unaffected since individual IRIs may be fresh.  We
+    model (C3) only through this "no property axioms added" premise.
+  Modelling gap: legality and (C3) beyond that premise are not formalised. -/
+
+open Owl2Verify.Certify in
+/-- The instantiated BGP for σ_n. -/
+def owlInst (n : Nat) : Ontology := [.classAssert .top n]
+
+open Owl2Verify.Certify in
+def noPropertyAxioms (O : Ontology) : Prop :=
+  ∀ ax ∈ O, ∃ c i, ax = .classAssert c i
+
+open Owl2Verify.Certify in
+/-- SE-2 (OWL Direct): for every ontology O(SG), every σ_n satisfies (C1) and the
+  modelled part of (C3); the family is injective, so the multiplicity of the empty
+  solution of `{ _:b rdf:type owl:Thing }` has no maximum. -/
+theorem OWLDirect_multiplicity_unbounded (O : Ontology) :
+    Function.Injective owlInst ∧
+    ∀ n, (∀ ax ∈ owlInst n, Entails O ax) ∧ noPropertyAxioms (owlInst n) := by
+  refine ⟨?_, ?_⟩
+  · intro a b h
+    simp [owlInst] at h
+    exact h
+  · intro n
+    refine ⟨?_, ?_⟩
+    · intro ax hax D I _
+      simp [owlInst] at hax
+      subst hax
+      simp [satAx, evalC]
+    · intro ax hax
+      simp [owlInst] at hax
+      exact ⟨_, _, hax⟩
+
+open Owl2Verify.Certify in
+/-- Individuals occurring in assertions of an ontology (the part of "occurs in O(SG)"
+  relevant to individual positions). -/
+def indsOf : Ontology → List Nat
+  | [] => []
+  | .classAssert _ i :: O => i :: indsOf O
+  | .roleAssert _ i j :: O => i :: j :: indsOf O
+  | _ :: O => indsOf O
+
+open Owl2Verify.Certify in
+/-- Repair SE-2 (OWL Direct witness): with the repaired multiplicity test, σ_n counts
+  iff it passes (C1) and σ_n(_:b) = n occurs in O(SG); since (C1) always holds here,
+  the counted σ_n are exactly those with `n ∈ indsOf O`, a finite list.  For
+  O(SG) = { ClassAssertion(ex:C ex:a) } (ex:a = 0) only σ_0 counts. -/
+theorem repair_OWLDirect_witness (O : Ontology) :
+    (∀ n, ((∀ ax ∈ owlInst n, Entails O ax) ∧ n ∈ indsOf O) ↔ n ∈ indsOf O) ∧
+    (∀ n, ((∀ ax ∈ owlInst n, Entails [.classAssert (.named 1) 0] ax) ∧
+            n ∈ indsOf [.classAssert (.named 1) 0]) ↔ n = 0) := by
+  refine ⟨?_, ?_⟩
+  · intro n
+    exact ⟨fun h => h.2, fun h => ⟨((OWLDirect_multiplicity_unbounded O).2 n).1, h⟩⟩
+  · intro n
+    constructor
+    · intro h; simpa [indsOf] using h.2
+    · intro h
+      exact ⟨((OWLDirect_multiplicity_unbounded _).2 n).1, by simp [indsOf, h]⟩
+
+/-! ### Repair SE-3: RIF regime, canonical literal bindings -/
+
+/-- Repaired RIF solution: the table definition plus "if μ(x) is a literal then μ(x)
+  is the canonical literal for its value". -/
+def solRIFfixed (SG : Graph) (B : BGP) (μ : Nat → Term) : Prop :=
+  solRIF SG B μ ∧ ∀ x ∈ varsOf B, (μ x).isLit = true → canon (μ x) = μ x
+
+/-- Repair SE-3 on the witness: none of the lexical variants μ_n ("0…01"^^xsd:integer)
+  survives, while the canonical literal "1"^^xsd:decimal (same value) is an answer. -/
+theorem repair_RIF_witness :
+    (∀ n, ¬ solRIFfixed SGrif BGP1 (muRIF n)) ∧
+    solRIFfixed SGrif BGP1 (fun _ => .lit 0 0 1) := by
+  refine ⟨?_, ?_⟩
+  · intro n h
+    have := h.2 0 (by decide) rfl
+    simp [canon, muRIF] at this
+  · refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+    · intro t ht; simp [inst, BGP1, instT, exS, exP] at ht; subst ht; rfl
+    · intro t ht; simp [inst, BGP1, instT, exS, exP] at ht; subst ht; rfl
+    · intro D I ⟨A, hA⟩
+      refine ⟨A, ?_⟩
+      intro t ht
+      simp [inst, BGP1, instT, exS, exP] at ht
+      subst ht
+      exact hA (exS, exP, .lit 1 0 1) (by simp [SGrif])
+    · intro x _ _; rfl
+
+/-! ### Repair SE-4: fresh blank nodes per element of the solution sequence -/
+
+/-- The repaired Update text adopts reading B (`insertMultisetReading`).  In general,
+  the repaired insertion produces one triple per solution, and the fresh blank nodes
+  of the triples are pairwise distinct (positions are distinct). -/
+theorem repair_insert_length (sols : List Sol) :
+    (insertMultisetReading sols).length = sols.length := by
+  simp [insertMultisetReading]
+
+theorem repair_insert_witness :
+    insertMultisetReading dupSols = [templ 1000 1, templ 1001 1] ∧
+    templ 1000 1 ≠ templ 1001 1 := by
+  decide
+
 /-!
 ## Headline theorems
 * `D_regime_infinite_answers`          (SE-1, table condition alone)
@@ -437,6 +678,12 @@ theorem update_insert_two_readings_differ :
 * `D_multiplicity_unbounded`           (SE-2, D variant)
 * `RIF_regime_infinite_answers`        (SE-3)
 * `update_insert_two_readings_differ`  (SE-4, two readings)
+* `OWLDirect_multiplicity_unbounded`   (SE-2, OWL Direct witness)
+* `repair_D_witness`, `repair_D_general`                       (repair SE-1)
+* `repair_multiplicity_bounded`, `repair_multiplicity_witness`,
+  `repair_multiplicity_keeps_graph_terms`, `repair_OWLDirect_witness` (repair SE-2)
+* `repair_RIF_witness`                                         (repair SE-3)
+* `repair_insert_length`, `repair_insert_witness`              (repair SE-4)
 -/
 
 end Owl2Verify.SemWeb.SparqlEntailment

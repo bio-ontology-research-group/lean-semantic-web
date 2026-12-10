@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT * WHERE { ?s :p ?x FILTER NOT EXISTS { BIND(1 AS ?x) } }

@@ -1,0 +1,145 @@
+### VOC-2: OWL API profile + reasoners on PROV-O (prov-o.owl, prov-o.ttl, prov.ttl)
+-- prov-o.owl
+loaded; axioms=973 logical=181
+OWL2DL in profile: false violations=9
+  by type: {IllegalPunning=9}
+ReasonerFactory: consistent=true unsatClasses=0 ms=286
+OpenlletReasonerFactory: consistent=true unsatClasses=0 ms=170
+StructuralReasonerFactory: consistent=true unsatClasses=0 ms=19
+-- prov-o.ttl
+loaded; axioms=971 logical=179
+OWL2DL in profile: false violations=9
+  by type: {IllegalPunning=9}
+ReasonerFactory: consistent=true unsatClasses=0 ms=281
+OpenlletReasonerFactory: consistent=true unsatClasses=0 ms=158
+StructuralReasonerFactory: consistent=true unsatClasses=0 ms=18
+-- prov.ttl
+loaded; axioms=1425 logical=284
+OWL2DL in profile: false violations=211
+  by type: {IllegalPunning=32, UseOfUndeclaredAnnotationProperty=96, UseOfUndeclaredClass=4, UseOfUndeclaredObjectProperty=79}
+ReasonerFactory: consistent=true unsatClasses=0 ms=478
+OpenlletReasonerFactory: consistent=true unsatClasses=0 ms=195
+StructuralReasonerFactory: consistent=true unsatClasses=0 ms=28
+### VOC-2: entailments through the punned properties (HermiT, Openllet)
+ReasonerFactory: consistent (y:Activity added; expect inconsistent since spec range Entity, Entity disj Activity) = false
+OpenlletReasonerFactory: consistent (y:Activity added; expect inconsistent since spec range Entity, Entity disj Activity) = false
+ReasonerFactory: consistent=true
+  x types Entity? true  y types Entity? true
+  alternateOf(x,y) entailed? true  (via specializationOf SubPropertyOf alternateOf)
+  wasDerivedFrom(z,q) entailed? true  wasInfluencedBy(z,q)? true
+OpenlletReasonerFactory: consistent=true
+  x types Entity? true  y types Entity? true
+  alternateOf(x,y) entailed? true  (via specializationOf SubPropertyOf alternateOf)
+  wasDerivedFrom(z,q) entailed? true  wasInfluencedBy(z,q)? true
+### VOC-2: owlready2 control
+* Owlready2 * WARNING: ObjectProperty http://www.w3.org/ns/prov#specializationOf belongs to more than one entity types: [owl.AnnotationProperty, owl.ObjectProperty, prov.alternateOf]; I'm trying to fix it...
+* Owlready2 * WARNING: ObjectProperty http://www.w3.org/ns/prov#wasRevisionOf belongs to more than one entity types: [owl.AnnotationProperty, owl.ObjectProperty, prov.wasDerivedFrom]; I'm trying to fix it...
+* Owlready2 * HermiT took 0.8416845798492432 seconds
+* Owlready * Adding relation prov-o.d influenced prov-o.c
+a.alternateOf (via punned specializationOf): []
+c.wasDerivedFrom (via unpunned hadPrimarySource): []
+e.wasDerivedFrom (via punned wasRevisionOf): []
+### VOC-3: S27/S46 matrix (OWL API 5.1.9, HermiT 1.4.6, Openllet 2.6.5)
+== constraint=s27 data=ex26
+[s27] OWL2DL in profile=false {UseOfNonSimplePropertyInDisjointPropertiesAxiom=1}
+  ReasonerFactory: EXC IllegalArgumentException: Non-simple property '<http://www.w3.org/2004/02/skos/core#broaderTransitive>' or its inverse appears in disjoint properties axiom.
+2026-12-10 09:23:29 WARNING openllet.owlapi.PelletVisitor addUnsupportedAxiom Ignoring unsupported axiom: TransitiveObjectProperty(<http://www.w3.org/2004/02/skos/core#broaderTransitive>)
+2026-12-10 09:23:29 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for broaderTransitive
+2026-12-10 09:23:29 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for narrowerTransitive
+  OpenlletReasonerFactory: consistent=false
+== constraint=s27 data=ex27
+[s27] OWL2DL in profile=false {UseOfNonSimplePropertyInDisjointPropertiesAxiom=1}
+  ReasonerFactory: EXC IllegalArgumentException: Non-simple property '<http://www.w3.org/2004/02/skos/core#broaderTransitive>' or its inverse appears in disjoint properties axiom.
+2026-12-10 09:23:29 WARNING openllet.owlapi.PelletVisitor addUnsupportedAxiom Ignoring unsupported axiom: TransitiveObjectProperty(<http://www.w3.org/2004/02/skos/core#broaderTransitive>)
+2026-12-10 09:23:29 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for broaderTransitive
+2026-12-10 09:23:29 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for narrowerTransitive
+  OpenlletReasonerFactory: consistent=true
+== constraint=s27 data=ex29
+[s27] OWL2DL in profile=false {UseOfNonSimplePropertyInDisjointPropertiesAxiom=1}
+  ReasonerFactory: EXC IllegalArgumentException: Non-simple property '<http://www.w3.org/2004/02/skos/core#broaderTransitive>' or its inverse appears in disjoint properties axiom.
+2026-12-10 09:23:30 WARNING openllet.owlapi.PelletVisitor addUnsupportedAxiom Ignoring unsupported axiom: TransitiveObjectProperty(<http://www.w3.org/2004/02/skos/core#broaderTransitive>)
+2026-12-10 09:23:30 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for broaderTransitive
+2026-12-10 09:23:30 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for narrowerTransitive
+  OpenlletReasonerFactory: consistent=true
+== constraint=weak27 data=ex27
+[weak27] OWL2DL in profile=true {}
+  ReasonerFactory: consistent=true
+  OpenlletReasonerFactory: consistent=true
+== constraint=s46 data=s46d
+[s46] OWL2DL in profile=false {UseOfNonSimplePropertyInDisjointPropertiesAxiom=1}
+  ReasonerFactory: EXC IllegalArgumentException: Non-simple property '<http://www.w3.org/2004/02/skos/core#exactMatch>' or its inverse appears in disjoint properties axiom.
+2026-12-10 09:23:32 WARNING openllet.owlapi.PelletVisitor addUnsupportedAxiom Ignoring unsupported axiom: TransitiveObjectProperty(<http://www.w3.org/2004/02/skos/core#exactMatch>)
+2026-12-10 09:23:32 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for exactMatch
+  OpenlletReasonerFactory: consistent=false
+== constraint=s46 data=s46t
+[s46] OWL2DL in profile=false {UseOfNonSimplePropertyInDisjointPropertiesAxiom=1}
+  ReasonerFactory: EXC IllegalArgumentException: Non-simple property '<http://www.w3.org/2004/02/skos/core#exactMatch>' or its inverse appears in disjoint properties axiom.
+2026-12-10 09:23:33 WARNING openllet.owlapi.PelletVisitor addUnsupportedAxiom Ignoring unsupported axiom: TransitiveObjectProperty(<http://www.w3.org/2004/02/skos/core#exactMatch>)
+2026-12-10 09:23:33 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for exactMatch
+  OpenlletReasonerFactory: consistent=true
+### VOC-3: skosify 2.3.0
+== ex26
+WARNING: Concepts http://example.org/t#A and http://example.org/t#B connected by both skos:broaderTransitive and skos:related, removing skos:related
+== ex27
+WARNING: Concepts http://example.org/t#A and http://example.org/t#C connected by both skos:broaderTransitive and skos:related, removing skos:related
+== s46-direct
+== s46-trans
+== s46-related
+### VOC-3: qSKOS 2.0.4 (rc = S27, mc = S46)
+== ex26
+Relation Clashes: FAIL (1)
+Mapping Clashes: OK (no potential problems found)
+== ex27
+Relation Clashes: FAIL (1)
+Mapping Clashes: OK (no potential problems found)
+== s46-direct
+Relation Clashes: OK (no potential problems found)
+Mapping Clashes: FAIL (1)
+== s46-trans
+Relation Clashes: OK (no potential problems found)
+Mapping Clashes: FAIL (1)
+== s46-related
+Relation Clashes: OK (no potential problems found)
+Mapping Clashes: FAIL (1)
+### VOC-1: Cheney PROV-CONSTRAINTS checker (SWI-Prolog 10.0.0)
+== orig run
+size 8
+wasInfluencedBy(_122,a3,e0,[])
+wasInfluencedBy(_4446,a2,_4430,[])
+wasInfluencedBy(_4428,_4430,a1,[])
+wasGeneratedBy(_4428,_4430,a1,_4434,[])
+used(_4446,a2,_4430,_4452,[])
+wasInformedBy(_88,a2,a1,[])
+used(_104,a2,e0,_110,[])
+wasStartedBy(_122,a3,e0,a1,_130,[])
+== orig run2
+size 7
+wasInfluencedBy(_122,a3,e0,[])
+wasInfluencedBy(_104,a2,e0,[])
+wasInfluencedBy(_142,e0,a1,[])
+wasInformedBy(_88,a2,a1,[])
+used(_104,a2,e0,_110,[])
+wasStartedBy(_122,a3,e0,a1,_130,[])
+wasGeneratedBy(_142,e0,a1,_148,[])
+== orig run3
+valid
+== swap run
+size 7
+wasInfluencedBy(_122,a3,e0,[])
+wasInfluencedBy(_104,a2,e0,[])
+wasInfluencedBy(_4436,e0,a1,[])
+wasGeneratedBy(_4436,e0,a1,_4442,[])
+wasInformedBy(_88,a2,a1,[])
+used(_104,a2,e0,_110,[])
+wasStartedBy(_122,a3,e0,a1,_130,[])
+== swap run2
+size 7
+wasInfluencedBy(_122,a3,e0,[])
+wasInfluencedBy(_104,a2,e0,[])
+wasInfluencedBy(_142,e0,a1,[])
+wasInformedBy(_88,a2,a1,[])
+used(_104,a2,e0,_110,[])
+wasStartedBy(_122,a3,e0,a1,_130,[])
+wasGeneratedBy(_142,e0,a1,_148,[])
+== swap run3
+valid

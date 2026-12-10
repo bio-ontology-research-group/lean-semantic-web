@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT * WHERE { :a !:q :b }

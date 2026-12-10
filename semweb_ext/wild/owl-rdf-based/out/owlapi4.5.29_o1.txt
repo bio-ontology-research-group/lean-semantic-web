@@ -1,0 +1,7 @@
+== o1.ofn loaded
+  [input] axioms=4 ontAnnots=0
+    AnnotationAssertion(Annotation(<http://example.org/q> "1") <http://example.org/p> <http://example.org/A> "a")
+  [reload-rdfxml] axioms=4 ontAnnots=0
+    AnnotationAssertion(Annotation(<http://example.org/q> "1") <http://example.org/p> <http://example.org/A> "a")
+  [reload-turtle] axioms=4 ontAnnots=0
+    AnnotationAssertion(Annotation(<http://example.org/q> "1"^^xsd:string) <http://example.org/p> <http://example.org/A> "a"^^xsd:string)

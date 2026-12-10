@@ -1,0 +1,31 @@
+file | disjoint-true shapes | with siblings | recursive by refers | recursive incl siblings
+000__labra__validatingRDFBookExamples__ch05-SHACL__rests__050-qualifiedValueShapesDisjoint.shacl | 2 | 2 | 0 | 0
+001__weso__shaclex__examples__shacl__qualifiedValueShapesDisjoint.ttl | 2 | 2 | 0 | 0
+002__Blackcat-Informatics__purrdf__vectors__shacl__core__property__qualifiedValueShapesDisjoint-001.ttl | 2 | 2 | 0 | 0
+003__Volland__rdf-lean__shacl__ShaclTests__data__core__property__qualifiedValueShapesDisjoint-001.ttl | 2 | 2 | 0 | 0
+010__w3c__data-shapes__shacl12-vocabularies__profiles__cd1.ttl | PARSEFAIL | 0 | 0 | 0
+011__BrickSchema__Brick__bricksrc__root_class_shapes.ttl | 2 | 2 | 0 | 0
+019__labra__validatingRDFBookExamples__ch07-Comparison__Rests__050-tricolor.shacl | 2 | 2 | 0 | 0
+025__rudof-project__rudof__examples__shacl__qualified_disjoint.ttl | 2 | 2 | 0 | 0
+033__Blackcat-Informatics__purrdf__vectors__shacl__core__node__qualified-001-shapes.ttl | 1 | 0 | 0 | 0
+037__Blackcat-Informatics__purrdf__crates__shapes__corpus__48-qualified-disjoint__shapes.ttl | 2 | 2 | 0 | 0
+041__IATA-Cargo__ONE-Record__working_draft__Data-Orchestration__SHACL-Shapes__air-waybill-2026-07.ttl | 4 | 3 | 0 | 0
+042__Blackcat-Informatics__purrdf__vectors__shacl__core__property__qualifiedMinCountDisjoint-001.ttl | 2 | 2 | 0 | 0
+043__labra__validatingRDFBookExamples__ch05-SHACL__550_3_qualifiedValueShapes.ttl | 2 | 2 | 0 | 0
+045__IATA-Cargo__ONE-Record__working_draft__Data-Orchestration__SHACL-Shapes__house-waybill-2026-07.ttl | 3 | 3 | 0 | 0
+046__smart-data-models__incubated__SMARTCITIES__Brick-1.3.0__shacl__BrickEntityShapeBase.ttl | 2 | 2 | 0 | 0
+052__IATA-Cargo__ONE-Record__Documentation_website__docs__Orchestration__assets__shacl__air-waybill-2026-07.ttl | 4 | 3 | 0 | 0
+053__smart-data-models__incubated__SMARTCITIES__Brick-1.3.0__shacl__BrickShape.ttl | 2 | 2 | 0 | 0
+058__IATA-Cargo__ONE-Record__Documentation_website__docs__Orchestration__assets__shacl__house-waybill-2026-07.ttl | 3 | 3 | 0 | 0
+061__Volland__rdf-lean__shacl__ShaclTests__data__core__node__qualified-001-shapes.ttl | 1 | 0 | 0 | 0
+062__labra__validatingRDFBookExamples__ch07-Comparison__Rests__5123_3-qualifiedValueShapes.ttl | 2 | 2 | 0 | 0
+069__SolidOS__form-playground__examples__shape-form-from-shapes.ttl | PARSEFAIL | 0 | 0 | 0
+070__Volland__rdf-lean__shacl__ShaclTests__data__core__property__qualifiedMinCountDisjoint-001.ttl | 2 | 2 | 0 | 0
+075__lreis2415__geovalidator__shapes__L6_SparqlShape.ttl | 2 | 2 | 0 | 0
+079__Shape-Fragments__SHACL2SPARQL__algebra_testfiles__shape_card_qual.ttl | 1 | 1 | 0 | 0
+083__sp4plm__SPLM__app__mod_data_navigation__shacl__shacl_reqs.ttl | 4 | 4 | 0 | 0
+089__Informasjonsforvaltning__skos-ap-no-begrep__shacl__SKOS-AP-NO-Begrep-shape_shape_v2.ttl | 4 | 2 | 0 | 0
+101__BrickSchema__py-brickschema__brickschema__ontologies__1.4__extensions__brick_extension_G36_SP223-v1.0.ttl | 2 | 2 | 0 | 0
+102__Music-Metadata-Tools__MerMEId-MeLODy__configuration__letter.shacl | 2 | 2 | 0 | 0
+106__ACE-IoT-Solutions__ace-s223-explorer__verification__published-vav-oracle__report.nt | 1 | 0 | 0 | 0
+files with disjoint true: 27 shapes: 60 with sibling: 53 recursive refers: 0 recursive full: 0

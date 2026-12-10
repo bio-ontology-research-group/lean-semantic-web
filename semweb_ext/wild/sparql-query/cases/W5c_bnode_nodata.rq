@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT ?x WHERE { { SELECT (BNODE() AS ?x) WHERE { } } FILTER EXISTS { ?x ?p ?o } }

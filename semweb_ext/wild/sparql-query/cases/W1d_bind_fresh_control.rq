@@ -1,0 +1,2 @@
+PREFIX : <http://e/>
+SELECT * WHERE { ?s :p ?x FILTER EXISTS { BIND(?x+1 AS ?y) } }

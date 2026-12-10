@@ -29,9 +29,14 @@
   Modelling gaps (stated, not proved): `bldEntails` quantifies over the
   restricted `Interp` record, not over full BLD semantic structures; every BLD
   model induces an `Interp` model (VS ⊆ D gives an injective `ofVal`), argued
-  only. Refraction is modelled as "an instance fires at most once" (exact for
-  assert-only, negation-free rule sets; argued in a comment). Only the empty
-  initial fact base is considered.
+  only for the RIF-1 witness; for ground atomic-body rule sets over key atoms it
+  is proved (`Repair.bldK_iff_herbrand`). Refraction is modelled as "an
+  instance fires at most once"; that this equals PRD's `lastPicked < recency`
+  test for assert-only, negation-free rule sets is argued, not proved (PRD
+  histories are not modelled). Only the empty initial fact base is considered.
+  PRD/BLD agreement on terminating ground assert-only rule sets with
+  syntactically distinct atoms is proved in `Agree` (termination, agreement,
+  uniqueness of the final fact set).
 
   Self-contained; core Lean only; no sorry / axiom / native_decide.
 -/
@@ -533,6 +538,317 @@ theorem conformance_gap :
 
 end Conf
 
+/-! ## General agreement of PRD and BLD (Herbrand) on ground assert-only rule sets
+
+  Closes the gap "argued by hand" in the audit: for any finite set of ground
+  rules `head :- And(body)` (facts have empty body), PRD forward chaining with
+  the default halting test (fire-at-most-once refraction model) always reaches
+  a final state, and every final state contains exactly the atoms entailed in
+  the Herbrand sense (atoms identified syntactically). This is also the
+  certified content of the RIF-2 repair ("coincide whenever PRD terminates"). -/
+
+namespace Agree
+
+structure GRule (A : Type) where
+  body : List A
+  head : A
+
+structure St (A : Type) where
+  facts : List A
+  fired : List Nat
+
+variable {A : Type}
+
+def enabled (Φ : List A) (r : GRule A) : Prop := ∀ b ∈ r.body, b ∈ Φ
+
+inductive Reach (rs : List (GRule A)) : St A → Prop
+  | init : Reach rs ⟨[], []⟩
+  | step (s : St A) (i : Nat) (r : GRule A) (h : rs[i]? = some r) :
+      Reach rs s → i ∉ s.fired → enabled s.facts r →
+      Reach rs ⟨r.head :: s.facts, i :: s.fired⟩
+
+def Final (rs : List (GRule A)) (s : St A) : Prop :=
+  ∀ i r, rs[i]? = some r → i ∉ s.fired → ¬ enabled s.facts r
+
+/-- Herbrand models: sets of ground atoms closed under the rules. -/
+def Closed (rs : List (GRule A)) (M : A → Prop) : Prop :=
+  ∀ r ∈ rs, (∀ b ∈ r.body, M b) → M r.head
+
+def Entails (rs : List (GRule A)) (a : A) : Prop := ∀ M, Closed rs M → M a
+
+theorem sound {rs : List (GRule A)} {s : St A} (hs : Reach rs s) :
+    ∀ a ∈ s.facts, Entails rs a := by
+  induction hs with
+  | init => intro a ha; simp at ha
+  | step s i r h _ _ hen ih =>
+    intro a ha M hM
+    simp only [List.mem_cons] at ha
+    rcases ha with ha | ha
+    · subst ha
+      exact hM r (List.mem_of_getElem? h) (fun b hb => ih b (hen b hb) M hM)
+    · exact ih a ha M hM
+
+theorem fired_head {rs : List (GRule A)} {s : St A} (hs : Reach rs s) :
+    ∀ i ∈ s.fired, ∃ r, rs[i]? = some r ∧ r.head ∈ s.facts := by
+  induction hs with
+  | init => intro i hi; simp at hi
+  | step s j r h _ _ _ ih =>
+    intro i hi
+    simp only [List.mem_cons] at hi
+    rcases hi with hi | hi
+    · subst hi; exact ⟨r, h, List.mem_cons_self⟩
+    · obtain ⟨r', h', hm⟩ := ih i hi
+      exact ⟨r', h', List.mem_cons_of_mem _ hm⟩
+
+theorem final_closed {rs : List (GRule A)} {s : St A} (hs : Reach rs s)
+    (hf : Final rs s) : Closed rs (· ∈ s.facts) := by
+  intro r hr hb
+  obtain ⟨i, hi⟩ := List.mem_iff_getElem?.mp hr
+  by_cases hfi : i ∈ s.fired
+  · obtain ⟨r', h', hm⟩ := fired_head hs i hfi
+    rw [hi] at h'; cases h'; exact hm
+  · exact absurd hb (hf i r hi hfi)
+
+/-- **Agreement.** In every reachable final PRD state, a ground atom is a fact
+  iff it is entailed (Herbrand semantics). -/
+theorem agree {rs : List (GRule A)} {s : St A} (hs : Reach rs s) (hf : Final rs s) :
+    ∀ a, a ∈ s.facts ↔ Entails rs a :=
+  fun a => ⟨sound hs a, fun h => h _ (final_closed hs hf)⟩
+
+/-- Number of indices in `l` not yet fired. -/
+def unfired (f : List Nat) : List Nat → Nat
+  | [] => 0
+  | x :: t => (if x ∈ f then 0 else 1) + unfired f t
+
+theorem unfired_le (f : List Nat) (i : Nat) (l : List Nat) :
+    unfired (i :: f) l ≤ unfired f l := by
+  induction l with
+  | nil => exact Nat.le_refl _
+  | cons x t ih =>
+    simp only [unfired]
+    have : (if x ∈ i :: f then 0 else 1) ≤ (if x ∈ f then 0 else 1) := by
+      by_cases h1 : x ∈ f
+      · have : x ∈ i :: f := List.mem_cons_of_mem _ h1
+        simp [h1, this]
+      · split <;> simp [h1]
+    omega
+
+theorem unfired_lt (f : List Nat) (i : Nat) (l : List Nat) (hi : i ∈ l) (hn : i ∉ f) :
+    unfired (i :: f) l < unfired f l := by
+  induction l with
+  | nil => simp at hi
+  | cons x t ih =>
+    simp only [unfired]
+    simp only [List.mem_cons] at hi
+    rcases hi with hi | hi
+    · subst hi
+      have h2 := unfired_le f i t
+      simp [hn]; omega
+    · have h3 := ih hi
+      have : (if x ∈ i :: f then 0 else 1) ≤ (if x ∈ f then 0 else 1) := by
+        by_cases h1 : x ∈ f
+        · have : x ∈ i :: f := List.mem_cons_of_mem _ h1
+          simp [this]
+        · split <;> simp [h1]
+      omega
+
+theorem exists_final_from (rs : List (GRule A)) :
+    ∀ k (s : St A), Reach rs s → unfired s.fired (List.range rs.length) ≤ k →
+      ∃ s', Reach rs s' ∧ Final rs s' := by
+  intro k
+  induction k with
+  | zero =>
+    intro s hs hk
+    refine ⟨s, hs, fun i r h hn hen => ?_⟩
+    have hlt : i < rs.length := (List.getElem?_eq_some_iff.mp h).1
+    have := unfired_lt s.fired i _ (List.mem_range.mpr hlt) hn
+    omega
+  | succ k ih =>
+    intro s hs hk
+    by_cases hf : Final rs s
+    · exact ⟨s, hs, hf⟩
+    · have : ∃ i r, rs[i]? = some r ∧ i ∉ s.fired ∧ enabled s.facts r :=
+        Classical.byContradiction fun hn => hf (fun i r h1 h2 h3 => hn ⟨i, r, h1, h2, h3⟩)
+      obtain ⟨i, r, h1, h2, h3⟩ := this
+      have hlt : i < rs.length := (List.getElem?_eq_some_iff.mp h1).1
+      have := unfired_lt s.fired i _ (List.mem_range.mpr hlt) h2
+      exact ih _ (Reach.step s i r h1 hs h2 h3) (by simp only; omega)
+
+/-- **Termination.** Every finite ground rule set has a reachable final state. -/
+theorem exists_final (rs : List (GRule A)) : ∃ s, Reach rs s ∧ Final rs s :=
+  exists_final_from rs _ ⟨[], []⟩ Reach.init (Nat.le_refl _)
+
+/-- Hence the PRD result is determined: all final states have the same facts
+  (as sets). -/
+theorem final_unique {rs : List (GRule A)} {s t : St A}
+    (hs : Reach rs s) (hfs : Final rs s) (ht : Reach rs t) (hft : Final rs t) :
+    ∀ a, a ∈ s.facts ↔ a ∈ t.facts := fun a =>
+  (agree hs hfs a).trans (agree ht hft a).symm
+
+end Agree
+
+/-! ## Repairs -/
+
+namespace Repair
+
+open Lit
+
+/-- RIF-1 repair: data constants are compared by value. `key` is the value-level
+  identity of a ground atom (value for datatype constants, IRI otherwise). -/
+inductive KAtom where
+  | p (k : Sum Nat Nat)
+  | q
+  deriving DecidableEq, Repr
+
+def keyC : Const → Sum Nat Nat
+  | .int l => .inl (lexVal l)
+  | .iri n => .inr n
+
+def key : GAtom → KAtom
+  | .p c => .p (keyC c)
+  | .q => .q
+
+/-- Repaired Sec. 2.2.1 atomic clause: "σ(ψ) ∈ Φ, or Φ contains an atomic
+  formula that differs from σ(ψ) only in constants of datatype symbol spaces
+  having the same value". -/
+def pmatchV (σ : Const) (ψ : Cond) (Φ : List GAtom) : Prop :=
+  match ψ with
+  | .atomP t => ∃ a ∈ Φ, key a = key (.p (subst σ t))
+  | .atomQ => ∃ a ∈ Φ, key a = .q
+  | _ => pmatch σ ψ Φ
+
+/-- The repaired atomic match is exactly membership of keys. -/
+theorem repair_match_is_key (σ : Const) (t : Term) (Φ : List GAtom) :
+    pmatchV σ (.atomP t) Φ ↔ key (.p (subst σ t)) ∈ Φ.map key := by
+  simp only [pmatchV, List.mem_map]
+
+/-- Value invariance: the repaired match cannot distinguish value-equal constants. -/
+theorem repair_value_invariant (σ : Const) (c c' : Const) (Φ : List GAtom)
+    (h : keyC c = keyC c') :
+    pmatchV σ (.atomP (.const c)) Φ ↔ pmatchV σ (.atomP (.const c')) Φ := by
+  simp only [pmatchV, subst, key, h]
+
+/-- The repaired match accepts the RIF-1 witness condition, the original does not. -/
+theorem repair_witness_match :
+    pmatchV c01 (.atomP (.const c1)) [.p c01] ∧ ¬ pmatch c01 (.atomP (.const c1)) [.p c01] :=
+  ⟨⟨.p c01, List.mem_singleton.mpr rfl, by decide⟩, prd_match_not_value_invariant.1⟩
+
+/-- Under the repair, PRD runs over key-normalised atoms; the witness becomes
+  the ground rule set below (fact `p(1)`, rule `q :- p(1)`). -/
+def witnessK : List (Agree.GRule KAtom) :=
+  [⟨[], .p (.inl 1)⟩, ⟨[.p (.inl 1)], .q⟩]
+
+theorem witnessK_is_key_image :
+    witnessK = [⟨[], key (.p c01)⟩, ⟨[key (.p c1)], key .q⟩] := rfl
+
+/-- **RIF-1 repaired, on the witness.** The repaired PRD reaches a final state,
+  and every final state contains `ex:q()`, matching `bld_entails_q`. -/
+theorem repair_rif1_witness :
+    (∃ s, Agree.Reach witnessK s ∧ Agree.Final witnessK s) ∧
+    (∀ s, Agree.Reach witnessK s → Agree.Final witnessK s → KAtom.q ∈ s.facts) ∧
+    bldEntails witness .atomQ := by
+  refine ⟨Agree.exists_final _, ?_, bld_entails_q⟩
+  intro s hs hf
+  apply (Agree.agree hs hf _).mpr
+  intro M hM
+  have h1 : M (.p (.inl 1)) := hM ⟨[], .p (.inl 1)⟩ (by simp [witnessK]) (by simp)
+  exact hM ⟨[.p (.inl 1)], .q⟩ (by simp [witnessK]) (by simpa using h1)
+
+/-- The repair keeps the positive case: for documents without value-equal
+  distinct constants the key map is injective on the atoms used, so the
+  repaired match agrees with the original one. -/
+theorem repair_conservative (σ : Const) (t : Term) (Φ : List GAtom)
+    (hinj : ∀ a ∈ Φ, key a = key (.p (subst σ t)) → a = .p (subst σ t)) :
+    pmatchV σ (.atomP t) Φ ↔ pmatch σ (.atomP t) Φ := by
+  simp only [pmatchV, pmatch]
+  constructor
+  · rintro ⟨a, ha, he⟩; rw [← hinj a ha he]; exact ha
+  · intro h; exact ⟨_, h, rfl⟩
+
+/-- BLD truth of a key atom in a fragment structure. -/
+def holdsK {D : Type} (I : Interp D) : KAtom → Prop
+  | .p (.inl v) => I.P (I.ofVal v)
+  | .p (.inr n) => I.P (I.iriC n)
+  | .q => I.Q
+
+/-- BLD truth of a ground atom depends only on its key. -/
+theorem holdsA_key {D : Type} (I : Interp D) (g : GAtom) : holdsA I g = holdsK I (key g) := by
+  cases g with
+  | p c => cases c <;> rfl
+  | q => rfl
+
+/-- BLD entailment for ground rule sets over key atoms (fragment structures). -/
+def bldEntailsK (rs : List (Agree.GRule KAtom)) (a : KAtom) : Prop :=
+  ∀ (D : Type) (I : Interp D), Agree.Closed rs (holdsK I) → holdsK I a
+
+/-- BLD entailment (over fragment structures) coincides with Herbrand
+  entailment over key atoms: the Herbrand model over keys is itself a BLD
+  structure (domain `Nat ⊕ Nat`, values `inl`, IRIs `inr`). -/
+theorem bldK_iff_herbrand (rs : List (Agree.GRule KAtom)) (a : KAtom) :
+    bldEntailsK rs a ↔ Agree.Entails rs a := by
+  constructor
+  · intro h M hM
+    let I : Interp (Sum Nat Nat) :=
+      { ofVal := Sum.inl, ofVal_inj := fun _ _ e => Sum.inl.inj e, iriC := Sum.inr,
+        P := fun d => M (.p d), Q := M .q }
+    have hk : ∀ x, holdsK I x = M x := by
+      intro x; cases x with
+      | p k => cases k <;> rfl
+      | q => rfl
+    have hc : Agree.Closed rs (holdsK I) := by
+      intro r hr hb; rw [hk]; exact hM r hr (fun b hb' => by rw [← hk]; exact hb b hb')
+    have := h _ I hc; rwa [hk] at this
+  · intro h D I hc; exact h _ hc
+
+/-- **RIF-1 repair, general (ground atomic-body rule sets).** With value-based
+  matching (PRD runs over key atoms), every final PRD state contains exactly the
+  atoms BLD entails, and a final state always exists. -/
+theorem repair_rif1_general (rs : List (Agree.GRule KAtom)) :
+    (∃ s, Agree.Reach rs s ∧ Agree.Final rs s) ∧
+    (∀ s, Agree.Reach rs s → Agree.Final rs s → ∀ a, a ∈ s.facts ↔ bldEntailsK rs a) :=
+  ⟨Agree.exists_final rs, fun _ hs hf a =>
+    (Agree.agree hs hf a).trans (bldK_iff_herbrand rs a).symm⟩
+
+/-! RIF-2 repair: "coincide whenever the RIF-PRD execution reaches a final
+  state". Certified in general by `Agree.agree`/`Agree.exists_final` for ground
+  rule sets; the chain witness shows the qualifier is needed. Strong safeness
+  (Core 6.2) excludes the witness: -/
+
+/-- Strong-safeness check for the `Chain` rule shape (self-recursive rule on one
+  predicate): the dependency edge (a,1)/1 -> (a,1)/1 is labelled with the
+  non-casting DTB function numeric-add iff the body variable occurs under `add`
+  in the head. -/
+def underAdd (v : Nat) : Chain.HTerm → Bool
+  | .var _ => false
+  | .lit _ => false
+  | .add a b => (a.vars ++ b.vars).contains v
+
+def Chain.Rule.stronglySafe (r : Chain.Rule) : Bool := ! underAdd r.bodyVar r.head
+
+theorem repair_rif2_witness_not_strongly_safe :
+    Chain.theRule.safe = true ∧ Chain.Rule.stronglySafe Chain.theRule = false := by
+  decide
+
+/-! RIF-3 repair: add the missing completeness clause. -/
+
+def RepairedConsumer {S L : Type} (FR : S → Prop) (FL : L → Prop) (m : L → S) : Prop :=
+  Conf.SemPreservingConsumer FR FL m ∧ ((∃ s, FR s) → ∃ f, FL f)
+
+/-- **RIF-3 repaired.** The non-halting consumer is rejected on the RIF-1
+  witness, while the identity consumer (L = RIF-PRD, F_L = F_R) is accepted for
+  every rule set. -/
+theorem repair_rif3 :
+    (let FR : Lit.St → Prop := fun s =>
+        Lit.Reach (Lit.toInsts Lit.witness) s ∧ Lit.Final (Lit.toInsts Lit.witness) s
+     ¬ RepairedConsumer FR (fun (_ : Unit) => False) (fun _ => ⟨[], []⟩)) ∧
+    (∀ {S : Type} (FR : S → Prop), RepairedConsumer FR FR id) := by
+  refine ⟨?_, fun FR => ⟨fun _ h => h, fun h => h⟩⟩
+  intro FR ⟨_, h⟩
+  obtain ⟨_, hf⟩ := h ⟨_, Lit.prd_final_exists⟩
+  exact hf
+
+end Repair
+
 /-!
 ## Headline theorems
 * `Owl2Verify.SemWeb.Rif.Lit.core_bld_prd_disagree`
@@ -543,6 +859,12 @@ end Conf
 * `Owl2Verify.SemWeb.Rif.Chain.safe_core_no_prd_final`
 * `Owl2Verify.SemWeb.Rif.Chain.prd_unbounded`
 * `Owl2Verify.SemWeb.Rif.Conf.conformance_gap`
+* `Owl2Verify.SemWeb.Rif.Agree.agree`, `Agree.exists_final`, `Agree.final_unique`
+* `Owl2Verify.SemWeb.Rif.Repair.repair_rif1_general`, `bldK_iff_herbrand`, `holdsA_key`
+* `Owl2Verify.SemWeb.Rif.Repair.repair_rif1_witness`, `repair_value_invariant`,
+  `repair_match_is_key`, `repair_conservative`
+* `Owl2Verify.SemWeb.Rif.Repair.repair_rif2_witness_not_strongly_safe`
+* `Owl2Verify.SemWeb.Rif.Repair.repair_rif3`
 -/
 
 end Owl2Verify.SemWeb.Rif

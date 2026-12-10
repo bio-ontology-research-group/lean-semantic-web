@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:D a sh:NodeShape ; sh:targetNode ex:i ;
+  sh:property [ sh:path ex:date ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path ex:dateHello ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path ex:time ; sh:datatype xsd:time ] ;
+  sh:property [ sh:path ex:gYearMonth ; sh:datatype xsd:gYearMonth ] ;
+  sh:property [ sh:path ex:duration ; sh:datatype xsd:duration ] ;
+  sh:property [ sh:path ex:anyURI ; sh:datatype xsd:anyURI ] ;
+  sh:property [ sh:path ex:dateTime ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path ex:integer ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path ex:byte ; sh:datatype xsd:byte ] ;
+  sh:property [ sh:path ex:boolean ; sh:datatype xsd:boolean ] ;
+  sh:property [ sh:path ex:decimal ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path ex:okDate ; sh:datatype xsd:date ] .

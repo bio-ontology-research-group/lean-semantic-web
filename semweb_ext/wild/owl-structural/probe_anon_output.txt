@@ -1,0 +1,28 @@
+######## anon-neg-cycle
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: functional DL profile: IN rdfxml-roundtrip DL profile: IN 
+-- KM:   "status": "error",   "error": "out of fragment: invalid OWL 2 DL input: object-property assertions contain an anonymous-individual cycle through _:b1; the graph must be a forest" 
+######## anon-neg-double-edge
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: functional DL profile: IN rdfxml-roundtrip DL profile: IN 
+-- KM:   "status": "error",   "error": "out of fragment: invalid OWL 2 DL input: multiple object-property assertions connect anonymous individuals _:b1 and _:b2" 
+######## anon-two-assertions
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: functional DL profile: IN rdfxml-roundtrip DL profile: IN 
+-- KM:   "status": "error",   "error": "out of fragment: invalid OWL 2 DL input: anonymous-individual tree containing _:a1 has no node with at most one object-property assertion to a named individual (formal restriction in OWL 2 section 11.2)" 
+######## anon-one-assertion
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: functional DL profile: IN rdfxml-roundtrip DL profile: IN 
+-- KM:   "status": "ok", 
+######## anon-same-named-twice
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: functional DL profile: IN rdfxml-roundtrip DL profile: IN 
+-- KM:   "status": "error",   "error": "out of fragment: invalid OWL 2 DL input: anonymous-individual tree containing _:a1 has no node with at most one object-property assertion to a named individual (formal restriction in OWL 2 section 11.2)" 
+######## anon-ok-chain
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: functional DL profile: IN rdfxml-roundtrip DL profile: IN 
+-- KM:   "status": "ok", 
+######## anon-third-condition
+-- ROBOT 1.9.11 / OWLAPI 4.5.29: OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+-- OWLAPI 5.1.9: 
+-- KM:   "status": "error",   "error": "out of fragment: invalid OWL 2 DL input: anonymous-individual tree containing _:a1 has no node with at most one object-property assertion to a named individual (formal restriction in OWL 2 section 11.2)" 

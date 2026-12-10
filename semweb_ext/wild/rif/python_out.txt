@@ -1,0 +1,40 @@
+rdflib 7.6.0 pyoxigraph 0.5.14
+[rdflib]
+   A pattern ex:s ex:p 1 (literal in triple pattern) -> True
+   B pattern ex:s ex:p "1"^^xsd:integer -> True
+   C FILTER(?x = 1) -> True
+   D FILTER(sameTerm(?x,1)) -> True
+   E VALUES ?x {1} -> True
+   F pattern ex:s ex:p "01"^^xsd:integer (same spelling) -> False
+   CONSTRUCT-rule derives: 1
+[pyoxigraph]
+   A pattern ex:s ex:p 1 (literal in triple pattern) -> <QueryBoolean true>
+   B pattern ex:s ex:p "1"^^xsd:integer -> <QueryBoolean true>
+   C FILTER(?x = 1) -> <QueryBoolean true>
+   D FILTER(sameTerm(?x,1)) -> <QueryBoolean true>
+   E VALUES ?x {1} -> <QueryBoolean true>
+   F pattern ex:s ex:p "01"^^xsd:integer (same spelling) -> <QueryBoolean true>
+   stored term: ['"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+rdflib lexical form kept: 01 | eq to Literal('1',integer): False
+rdflib stored: ['"01"^^<http://www.w3.org/2001/XMLSchema#integer>']
+  rdflib pattern 1 -> False
+  rdflib pattern "01"^^xsd:integer -> True
+  rdflib FILTER(?x=1) -> True
+  rdflib FILTER(sameTerm(?x,1)) -> False
+rdflib default parse stores: ['"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+oxigraph term: "01"^^<http://www.w3.org/2001/XMLSchema#integer>
+oxigraph stored: ['"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+  oxigraph pattern 1 -> <QueryBoolean true>
+  oxigraph pattern "01"^^xsd:integer -> <QueryBoolean true>
+  oxigraph FILTER(?x=1) -> <QueryBoolean true>
+  oxigraph FILTER(sameTerm(?x,1)) -> <QueryBoolean true>
+  oxigraph SELECT ?x -> ['"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+oxigraph parse keeps: "01"^^<http://www.w3.org/2001/XMLSchema#integer>
+rdflib 7.6.0, NORMALIZE_LITERALS=False, stored: ['"+1"^^<http://www.w3.org/2001/XMLSchema#decimal>', '"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+  rdflib ex:a p "1"^^decimal (fact "+1"^^decimal) -> False
+  rdflib ex:a p "+1"^^decimal (same spelling) -> True
+  rdflib ex:b p "1.0"^^decimal (fact "1"^^integer) -> False
+pyoxigraph 0.5.14 stored: ['"1"^^<http://www.w3.org/2001/XMLSchema#decimal>', '"1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+  oxigraph ex:a p "1"^^decimal (fact "+1"^^decimal) -> <QueryBoolean true>
+  oxigraph ex:a p "+1"^^decimal (same spelling) -> <QueryBoolean true>
+  oxigraph ex:b p "1.0"^^decimal (fact "1"^^integer) -> <QueryBoolean false>

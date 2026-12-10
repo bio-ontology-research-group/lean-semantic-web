@@ -1,0 +1,34 @@
+rdflib 7.6.0 owlrl 7.6.2 pyoxigraph 0.5.14
+==== owlrl RDFS
+closure of empty graph: triples = 141
+[count-bnode-prop] rows=1 [('16',)]
+[count-bnode-res] rows=1 [('30',)]
+[lits] rows=4 [('100',), ('100',), ('1.0',), ('1',)]
+[lit-by-value-100] rows=0 []
+[count-bnode-obj] rows=1 [('4',)]
+==== owlrl RDFS+axioms
+closure of empty graph: triples = 374
+[count-bnode-prop] rows=1 [('16',)]
+[count-bnode-res] rows=1 [('59',)]
+[lits] rows=4 [('100',), ('100',), ('1.0',), ('1',)]
+[lit-by-value-100] rows=0 []
+[count-bnode-obj] rows=1 [('4',)]
+==== owlrl OWLRL
+closure of empty graph: triples = 106
+[count-bnode-prop] rows=1 [('0',)]
+[count-bnode-res] rows=1 [('0',)]
+[lits] rows=4 [('100',), ('100',), ('1.0',), ('1',)]
+[lit-by-value-100] rows=0 []
+[count-bnode-obj] rows=1 [('4',)]
+SE4 rdflib:
+   (rdflib.term.URIRef('http://example.org/k'), rdflib.term.URIRef('http://example.org/t'), rdflib.term.BNode('Nd49eb34ce34041f6a46eac050c2199cd'))
+   (rdflib.term.URIRef('http://example.org/k'), rdflib.term.URIRef('http://example.org/r'), rdflib.term.BNode('N5c3bdda67c3c41628a981b422d64cd6e'))
+   (rdflib.term.URIRef('http://example.org/k'), rdflib.term.URIRef('http://example.org/r'), rdflib.term.BNode('Nd5b53cb4151e464ea3e713d0afc00f8f'))
+   (rdflib.term.BNode('N0d554ff1708d4715bab4d79be26d1bab'), rdflib.term.URIRef('http://example.org/q'), rdflib.term.Literal('1', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer')))
+SE4 oxigraph:
+   <http://example.org/k> <http://example.org/t> _:b6e341bc9cb1a2526c125ebba28c1c1f
+   <http://example.org/k> <http://example.org/t> _:ab14735ca3a48864a4f2c1934879c5a0
+   <http://example.org/k> <http://example.org/r> _:dd8c8169e167c78f30895bc634611b1b
+   <http://example.org/k> <http://example.org/r> _:e9cff5868d5b44c43fb14f7717b7ad0d
+   _:ebb21671b3d01f9972b252532edb8f2f <http://example.org/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+   _:b7635b4e5ca96b37e1a23c739d5de68 <http://example.org/q> "1"^^<http://www.w3.org/2001/XMLSchema#integer>

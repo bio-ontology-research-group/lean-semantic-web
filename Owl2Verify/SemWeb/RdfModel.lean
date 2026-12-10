@@ -20,13 +20,15 @@
     as unique to a row *value*; under the occurrence reading (`dmAocc`) Appendix A agrees
     with §3 on the DM-1 witnesses.  DM-2 holds under both readings.
   * DM-3 shows an IRI coincidence; §3 states no injectivity requirement for generated IRIs.
-  * RDFC-1.0 (Part 3), LEAN GAP: Hash N-Degree Quads (§4.8.3) and steps 5.3/5.4 of §4.4.3 are
-    NOT transcribed.  The file certifies only: n0 and n1 are not automorphic, they have
-    equal first-degree hash inputs, the swap σ = (n0 n1) is compatible with their §4.7.3
-    related records (related nodes kept as node numbers, not as the identifier or hash
-    string §4.7.3 actually appends), and the two possible labellings of the tie differ.
-    That RDFC-1.0 actually ties n0 and n1 and breaks the tie by input order is argued in
-    English and supported by w3c/rdf-canon#233 (open, label ErratumRaised), not proved.
+  * RDFC-1.0: Part 3 checks the witness structure; Part 4 transcribes the whole algorithm
+    (§4.4.3 steps 1-5, §4.5, §4.6.3, §4.7.3, §4.8.3, §5) and certifies by kernel evaluation
+    that one dataset, given in two quad orders, gets two canonical forms
+    (`rdfc10_two_canonical_forms`).  Remaining gaps: the kernel theorems use an idealised
+    collision-free hash (`H := id`), because SHA-256 runs exhaust memory in the kernel; the
+    included SHA-256 (`sha256`) was only *evaluated* (scratch, not a proof): with it the
+    transcription reproduces 37 of the 37 applicable W3C RDFC-1.0 tests (literal-free,
+    at most 8 blank nodes, set inputs, SHA-256) and gives the same two forms on the witness.
+    Ties are broken by a stable sort, one conformant choice for an order the spec leaves open.
 -/
 
 namespace Owl2Verify.SemWeb.RdfModel
@@ -235,6 +237,13 @@ def termEq12 : Term → Term → Bool
 
 theorem lang_rdf12_repair : termEq12 chatFr chatFR = true := by decide
 
+/-- REPAIR for RDFMODEL-5 (RDF 1.2 §3.3), on the witness: under case-insensitive tag
+    comparison the permitted lower-casing maps every literal of the witness graph to a
+    term-equal literal, so both processings give the same graph up to term equality. -/
+theorem repair_lang_lowercasing :
+    gLang.all (fun t => termEq12 t.o (lowerTagTerm t.o)) = true ∧
+    (lowerTags gLang).all (fun t => gLang.any (fun u => termEq12 t.o u.o)) = true := by decide
+
 /-! ## Part 2. A Direct Mapping of Relational Data to RDF
 
   Modelling simplifications (all parts of Part 2):
@@ -383,11 +392,11 @@ def dmA (pkGuard : Bool) (db : DB) : Graph :=
 /-- Appendix A [44] under the **occurrence reading** of "a BlankNode unique to r":
     one blank node per occurrence of a row (the same nodes as Appendix B), with the same
     `lexicals` and primary-key guards as `rowGraphA`. -/
-def rowGraphAocc (pkGuard : Bool) (db : DB) (t : Table) (k : Nat) (row : List (Option Nat)) : Graph :=
+def rowGraphAocc (lex pkGuard : Bool) (db : DB) (t : Table) (k : Nat) (row : List (Option Nat)) : Graph :=
   let s := rowNodeB t k row
   [⟨s, rdfType, tableIRI t⟩] ++
   ((List.range t.cols.length).filterMap fun i =>
-      if isUnaryFKCol t i then none else
+      if lex && isUnaryFKCol t i then none else
       (cell row i).map fun v => ⟨s, litProp t i, natLit v⟩) ++
   (t.fks.flatMap fun fk =>
     if noNulls row fk.src && !(pkGuard && fk.src == t.pk) then
@@ -397,8 +406,17 @@ def rowGraphAocc (pkGuard : Bool) (db : DB) (t : Table) (k : Nat) (row : List (O
       | none => []
     else [])
 
-def dmAocc (pkGuard : Bool) (db : DB) : Graph :=
-  db.flatMap fun t => (withIdx t.body).flatMap fun (k, row) => rowGraphAocc pkGuard db t k row
+/-- `lex = true`: with the `lexicals` restriction of A [18]/[44] (as published). -/
+def dmAocc (lex pkGuard : Bool) (db : DB) : Graph :=
+  db.flatMap fun t => (withIdx t.body).flatMap fun (k, row) => rowGraphAocc lex pkGuard db t k row
+
+/-- **Repair of RDFMODEL-1 and -2, in general.**  Appendix A with the occurrence reading of
+    "a BlankNode unique to r" and with the `lexicals` restriction and the
+    `As ≠ R.PrimaryKey` guard deleted is, for every database, exactly the normative §3
+    direct graph. -/
+theorem repair_dm_appendixA_eq_S3 (db : DB) : dmAocc false false db = dmS3 db := by
+  unfold dmAocc dmS3 rowGraphAocc rowGraphB
+  simp
 
 /-! ### DM-1: duplicate rows in a table without a primary key -/
 
@@ -452,7 +470,7 @@ theorem dm_twin_value_reading_not_iso : ¬ Iso (dmA false dbTwin) (dmS3 dbTwin) 
     the §3 graph on both DM-1 witnesses: the two readings of Appendix A diverge, and only
     the value reading disagrees with §3. -/
 theorem dm_dup_occ_reading_agrees :
-    dmAocc false dbDup = dmS3 dbDup ∧ dmAocc false dbTwin = dmS3 dbTwin := by decide
+    dmAocc true false dbDup = dmS3 dbDup ∧ dmAocc true false dbTwin = dmS3 dbTwin := by decide
 
 /-! ### DM-2: Appendix A drops literal triples of unary-FK columns, and reference triples
     whose columns are the primary key -/
@@ -492,8 +510,8 @@ theorem dm_student_not_iso : ¬ Iso (dmS3 dbStudent) (dmA true dbStudent) := fun
 /-- DM-2 does not depend on the reading of "unique to r": under the occurrence reading
     Appendix A also drops the triple (both syntaxes), and the FK-on-PK reference triple. -/
 theorem dm2_occ_reading_too :
-    addrTriple ∉ dmAocc false dbPeople ∧ addrTriple ∉ dmAocc true dbPeople ∧
-    studentRef ∉ dmAocc true dbStudent ∧ studentRef ∈ dmAocc false dbStudent := by
+    addrTriple ∉ dmAocc true false dbPeople ∧ addrTriple ∉ dmAocc true true dbPeople ∧
+    studentRef ∉ dmAocc true true dbStudent ∧ studentRef ∈ dmAocc true false dbStudent := by
   decide
 
 /-! ### DM-3: literal and reference property IRIs collide -/
@@ -515,6 +533,20 @@ theorem dm_property_iri_clash :
     Triple.mk (.iri "T/ID=1") (.iri "T#ref-addr") (natLit 9) ∈ dmS3 dbClash ∧
     Triple.mk (.iri "T/ID=1") (.iri "T#ref-addr") (.iri "U/ID=5") ∈ dmS3 dbClash := by
   decide
+
+/-- REPAIR for DM-3: in a literal property IRI, a column name that begins with `ref-` is
+    written with its first '-' percent-encoded (`ref%2D...`), so it can no longer coincide
+    with a reference property IRI ("#ref-" followed by column names).  All other literal
+    property IRIs are unchanged. -/
+def litPropFixed (t : Table) (i : Nat) : Term :=
+  let c := colName t i
+  if c.startsWith "ref-" then .iri (ue t.name ++ "#ref%2D" ++ ue (c.drop 4).toString)
+  else litProp t i
+
+theorem repair_dm_property_iri :
+    litPropFixed tClash 2 ≠ refProp tClash ⟨[1], 0, [0]⟩ ∧
+    litPropFixed tClash 0 = litProp tClash 0 ∧ litPropFixed tClash 1 = litProp tClash 1 := by
+  decide +kernel
 
 /-- Positive check: on a database whose tables all have primary keys, no FK column, no
     duplicate rows, §3 and Appendix A agree (here: the Addresses table alone). -/
@@ -661,6 +693,336 @@ theorem canon_tie_two_outputs :
       !sameSet (relabel (outLabel flip false) dsC) (relabel (outLabel flip true) dsC)) = true := by
   decide
 
+/-! ## Part 4. RDFC-1.0 transcribed (§4.4.3, §4.5, §4.6.3, §4.7.3, §4.8.3, §5)
+
+  A direct transcription of the canonicalization algorithm, so that RDFMODEL-4 is certified
+  against the algorithm itself rather than against its inputs.
+
+  Modelling decisions (each is a reading of the spec, stated here):
+  * Strings are lists of Unicode code points (`Str := List Nat`); "code point order" is the
+    lexicographic order `ltStr` on them.
+  * HASH: the hash algorithm is a parameter `H : Str → Str`.  All theorems use `H := id`,
+    an idealised collision-free hash.  Ties in step 5 come from *equal hash inputs*, so they
+    persist under every hash function (SHA-256 included).  What changes with SHA-256 is the
+    order among *distinct* hashes (steps 4, 5, and the Hn order in §4.8.3), hence the exact
+    canonical labels; that dependence is NOT covered by the theorems here.
+  * TIES: the spec says "code point ordered by the hash in result" (§4.4.3 step 5.3) and does
+    not say how to order equal hashes.  We use a stable sort, i.e. ties keep the order of the
+    identifier list, which follows the order of the blank node to quads map; we take that map's
+    key order to be the order of first appearance of blank nodes in the input quad list
+    (subject, object, graph name).  A stable sort is one conformant choice; the theorem shows
+    that for this conformant implementation the output depends on input order.
+  * The early-exit steps of §4.8.3 ("skip to the next p") are omitted.  They are sound to
+    omit: they fire only when `path` is at least as long as `chosen path` and greater in code
+    point order, so `path` is not a prefix of `chosen path`, every extension of `path` stays
+    greater, and `path` would not have been chosen.
+  * Recursion of §4.8.3 is bounded by a fuel argument; each recursive call is on a blank node
+    newly issued by the issuer copy, so the depth is at most the number of blank nodes and the
+    fuel `#blank nodes + 1` is never exhausted.
+  * Quads are a list without duplicates; the input blank node identifier map is the node
+    numbering itself. -/
+
+abbrev Str := List Nat
+
+def str (s : String) : Str := s.toList.map Char.toNat
+
+def ltStr : Str → Str → Bool
+  | [], [] => false
+  | [], _ :: _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a < b then true else if b < a then false else ltStr as bs
+
+/-- Stable insertion: `x` goes after every element whose key is not greater. -/
+def insertBy {α : Type} (key : α → Str) (x : α) : List α → List α
+  | [] => [x]
+  | y :: ys => if ltStr (key x) (key y) then x :: y :: ys else y :: insertBy key x ys
+
+/-- Stable sort by key in code point order. -/
+def sortBy {α : Type} (key : α → Str) (l : List α) : List α :=
+  l.foldl (fun acc x => insertBy key x acc) []
+
+/-- §4.5 identifier issuer: prefix and issued identifiers map, in issuance order. -/
+structure Issuer where
+  pre : String
+  issued : List (Nat × Nat)
+  deriving DecidableEq, Repr
+
+def Issuer.get? (I : Issuer) (n : Nat) : Option Nat := I.issued.lookup n
+
+def Issuer.idStr (I : Issuer) (k : Nat) : Str := str (I.pre ++ toString k)
+
+/-- §4.5.2 Issue Identifier. -/
+def Issuer.issue (I : Issuer) (n : Nat) : Issuer × Str :=
+  match I.get? n with
+  | some k => (I, I.idStr k)
+  | none => ({ I with issued := I.issued ++ [(n, I.issued.length)] }, I.idStr I.issued.length)
+
+def Quad.compsOf (q : Quad) : List QT := [q.s, q.o] ++ (match q.g with | some g => [g] | none => [])
+
+def mentionsN (b : Nat) (q : Quad) : Bool := q.compsOf.contains (.bn b)
+
+/-- Blank nodes in order of first appearance (key order of the blank node to quads map). -/
+def bnodesOf (D : List Quad) : List Nat :=
+  (D.flatMap fun q => q.compsOf.filterMap fun | .bn n => some n | _ => none).foldl
+    (fun acc n => if acc.contains n then acc else acc ++ [n]) []
+
+/-- Canonical n-quads form of a term, blank nodes labelled by `f`. -/
+def serQT (f : Nat → Str) : QT → Str
+  | .iri s => str ("<" ++ s ++ ">")
+  | .bn n => str "_:" ++ f n
+
+def quadLine (f : Nat → Str) (q : Quad) : Str :=
+  serQT f q.s ++ str " " ++ str ("<" ++ q.p ++ ">") ++ str " " ++ serQT f q.o ++
+  (match q.g with | some g => str " " ++ serQT f g | none => []) ++ str " .\n"
+
+/-- §4.6.3 Hash First Degree Quads. -/
+def hashFirstDegree (H : Str → Str) (D : List Quad) (n : Nat) : Str :=
+  H ((sortBy id ((D.filter (mentionsN n)).map
+      (quadLine fun m => if m = n then str "a" else str "z"))).flatten)
+
+/-- The identifier-or-hash §4.7.3 appends for the related node. -/
+def relId (H : Str → Str) (D : List Quad) (canon I : Issuer) (rel : Nat) : Str :=
+  match canon.get? rel with
+  | some k => str "_:" ++ canon.idStr k
+  | none => match I.get? rel with
+    | some k => str "_:" ++ I.idStr k
+    | none => hashFirstDegree H D rel
+
+/-- REPAIR variant of §4.7.3 (after P.-A. Champin's proposal in w3c/rdf-canon#233): the hash
+    input is the canonical n-quads line of the whole quad, with the reference node written
+    `_:a`, the related node *at the position being considered* written as its identifier or
+    first-degree hash, and every other blank-node occurrence written `_:z`, preceded by the
+    position letter. -/
+def relLineFixed (idr : Str) (ref rel : Nat) (q : Quad) (pos : String) : Str :=
+  let lab : String → QT → Str := fun p t => match t with
+    | .iri s => str ("<" ++ s ++ ">")
+    | .bn m => if m = ref then str "_:a" else if m = rel && p = pos then idr else str "_:z"
+  str pos ++ lab "s" q.s ++ str " " ++ str ("<" ++ q.p ++ ">") ++ str " " ++ lab "o" q.o ++
+  (match q.g with | some g => str " " ++ lab "g" g | none => []) ++ str " .\n"
+
+/-- §4.7.3 Hash Related Blank Node.  `fix = false`: RDFC-1.0 as published ("Initialize a
+    string input to the value of position. If position is not g, append <, the value of the
+    predicate in quad, and > to input", then the identifier or first-degree hash).
+    `fix = true`: the repair `relLineFixed`. -/
+def hashRelated (H : Str → Str) (fix : Bool) (D : List Quad) (canon I : Issuer) (ref rel : Nat)
+    (q : Quad) (pos : String) : Str :=
+  if fix then H (relLineFixed (relId H D canon I rel) ref rel q pos)
+  else H (str pos ++ (if pos = "g" then [] else str ("<" ++ q.p ++ ">")) ++ relId H D canon I rel)
+
+def addHn (h : Str) (n : Nat) : List (Str × List Nat) → List (Str × List Nat)
+  | [] => [(h, [n])]
+  | (h', l) :: rest => if h' = h then (h', l ++ [n]) :: rest else (h', l) :: addHn h n rest
+
+/-- §4.8.3 steps 1-3: the map Hn from related hashes to related blank nodes. -/
+def buildHn (H : Str → Str) (fix : Bool) (D : List Quad) (canon I : Issuer) (n : Nat) :
+    List (Str × List Nat) :=
+  (D.filter (mentionsN n)).foldl (fun hn q =>
+    let step := fun (hn : List (Str × List Nat)) (c : Option QT) (pos : String) =>
+      match c with
+      | some (.bn m) => if m = n then hn else addHn (hashRelated H fix D canon I n m q pos) m hn
+      | _ => hn
+    step (step (step hn (some q.s) "s") (some q.o) "o") q.g "g") []
+
+def perms : List Nat → List (List Nat)
+  | [] => [[]]
+  | x :: xs => (perms xs).flatMap fun p => (List.range (p.length + 1)).map fun i => p.take i ++ x :: p.drop i
+
+/-- §4.8.3 Hash N-Degree Quads (with fuel). Returns (hash, issuer). -/
+def hashNDegree (H : Str → Str) (fix : Bool) (D : List Quad) (canon : Issuer) :
+    Nat → Nat → Issuer → Str × Issuer
+  | 0, _, I => ([], I)
+  | fuel + 1, n, I =>
+    let hn := sortBy (·.1) (buildHn H fix D canon I n)
+    let res := hn.foldl (fun (acc : Str × Issuer) (entry : Str × List Nat) =>
+      let data := acc.1 ++ entry.1
+      let issuer := acc.2
+      let best := (perms entry.2).foldl (fun (best : Option (Str × Issuer)) p =>
+        let st := p.foldl (fun (st : Str × Issuer × List Nat) rel =>
+          match canon.get? rel with
+          | some k => (st.1 ++ str "_:" ++ canon.idStr k, st.2.1, st.2.2)
+          | none =>
+            let recl := if (st.2.1.get? rel).isSome then st.2.2 else st.2.2 ++ [rel]
+            let r := st.2.1.issue rel
+            (st.1 ++ str "_:" ++ r.2, r.1, recl)) (([] : Str), issuer, ([] : List Nat))
+        let st2 := st.2.2.foldl (fun (pi : Str × Issuer) rel =>
+          let result := hashNDegree H fix D canon fuel rel pi.2
+          let r := pi.2.issue rel
+          (pi.1 ++ str "_:" ++ r.2 ++ str "<" ++ result.1 ++ str ">", result.2)) (st.1, st.2.1)
+        match best with
+        | none => some st2
+        | some b => if ltStr st2.1 b.1 then some st2 else some b) none
+      match best with
+      | some b => (data ++ b.1, b.2)
+      | none => (data, issuer)) (([] : Str), I)
+    (H res.1, res.2)
+
+def groupBy (l : List (Str × Nat)) : List (Str × List Nat) :=
+  l.foldl (fun acc (h, n) => addHn h n acc) []
+
+/-- §4.4.3 steps 2-3: the hash to blank nodes map, code point ordered by hash. -/
+def hashMap (H : Str → Str) (D : List Quad) : List (Str × List Nat) :=
+  sortBy (·.1) (groupBy ((bnodesOf D).map fun n => (hashFirstDegree H D n, n)))
+
+/-- §4.4.3 step 4: canonical identifiers for blank nodes with a unique first-degree hash. -/
+def canonStep4 (H : Str → Str) (D : List Quad) : Issuer :=
+  (hashMap H D).foldl (fun (c : Issuer) (e : Str × List Nat) =>
+    match e.2 with
+    | [m] => (c.issue m).1
+    | _ => c) ⟨"c14n", []⟩
+
+/-- §4.4.3 steps 1-5: the canonical issuer. -/
+def canonIssuer (H : Str → Str) (fix : Bool) (D : List Quad) : Issuer :=
+  let nodes := bnodesOf D
+  let hmap := hashMap H D
+  let c4 := canonStep4 H D
+  -- step 5
+  hmap.foldl (fun (c : Issuer) (e : Str × List Nat) =>
+    if e.2.length ≤ 1 then c else
+    let paths := e.2.foldl (fun (ps : List (Str × Issuer)) m =>
+      if (c.get? m).isSome then ps else
+      ps ++ [hashNDegree H fix D c (nodes.length + 1) m ((Issuer.issue ⟨"b", []⟩ m).1)]) []
+    (sortBy (·.1) paths).foldl (fun (c' : Issuer) (r : Str × Issuer) =>
+      r.2.issued.foldl (fun (c'' : Issuer) (mk : Nat × Nat) => (c''.issue mk.1).1) c') c) c4
+
+/-- §5 serialized canonical form. -/
+def canonicalize (H : Str → Str) (fix : Bool) (D : List Quad) : Str :=
+  let c := canonIssuer H fix D
+  (sortBy id (D.map (quadLine fun n => c.idStr ((c.get? n).getD 0)))).flatten
+
+
+/-! ### SHA-256 (FIPS 180-4) on byte lists, over `Nat` with explicit `mod 2^32`.
+    Used to run the transcribed algorithm with the hash RDFC-1.0 actually prescribes. -/
+
+def sha256K : List Nat :=
+  [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+   0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+   0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+   0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+   0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+   0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+   0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+   0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]
+
+def sha256H0 : List Nat :=
+  [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]
+
+def m32 : Nat := 4294967296
+def rotr (x n : Nat) : Nat := (x >>> n ||| (x <<< (32 - n))) % m32
+def bnot (x : Nat) : Nat := m32 - 1 - x
+
+def be32 (b : List Nat) : Nat := b.foldl (fun a x => a * 256 + x) 0
+
+def chunks (l : List Nat) : Nat → List (List Nat)
+  | 0 => []
+  | k + 1 => if l = [] then [] else l.take 64 :: chunks (l.drop 64) k
+
+def schedule (w : List Nat) : Nat → List Nat
+  | 0 => w
+  | k + 1 =>
+    let t := w.length
+    let w2 := w.getD (t - 2) 0
+    let w15 := w.getD (t - 15) 0
+    let s0 := rotr w15 7 ^^^ rotr w15 18 ^^^ (w15 >>> 3)
+    let s1 := rotr w2 17 ^^^ rotr w2 19 ^^^ (w2 >>> 10)
+    schedule (w ++ [(s1 + w.getD (t - 7) 0 + s0 + w.getD (t - 16) 0) % m32]) k
+
+def compress (hv : List Nat) (chunk : List Nat) : List Nat :=
+  let w := schedule ((List.range 16).map fun i => be32 ((chunk.drop (4 * i)).take 4)) 48
+  let r := (List.range 64).foldl (fun (v : List Nat) i =>
+    match v with
+    | [a, b, c, d, e, f, g, h] =>
+      let S1 := rotr e 6 ^^^ rotr e 11 ^^^ rotr e 25
+      let ch := (e &&& f) ^^^ (bnot e &&& g)
+      let t1 := (h + S1 + ch + sha256K.getD i 0 + w.getD i 0) % m32
+      let S0 := rotr a 2 ^^^ rotr a 13 ^^^ rotr a 22
+      let mj := (a &&& b) ^^^ (a &&& c) ^^^ (b &&& c)
+      let t2 := (S0 + mj) % m32
+      [(t1 + t2) % m32, a, b, c, (d + t1) % m32, e, f, g]
+    | v => v) hv
+  (hv.zip r).map fun (x, y) => (x + y) % m32
+
+def hexChar (n : Nat) : Nat := if n < 10 then 48 + n else 87 + n
+
+/-- SHA-256 of a code-point list (all inputs here are ASCII, so code points = UTF-8 bytes),
+    returned as lowercase hexadecimal code points. -/
+def sha256 (msg : Str) : Str :=
+  let len := msg.length
+  let padLen := (if len % 64 < 56 then 56 - len % 64 else 120 - len % 64)
+  let bits := 8 * len
+  let padded := msg ++ [0x80] ++ List.replicate (padLen - 1) 0 ++
+    (List.range 8).reverse.map fun i => (bits >>> (8 * i)) % 256
+  let hv := (chunks padded (padded.length / 64 + 1)).foldl compress sha256H0
+  hv.flatMap fun x => (List.range 8).reverse.map fun i => hexChar ((x >>> (4 * i)) % 16)
+
+def asText (s : Str) : String := String.ofList (s.map Char.ofNat)
+
+/-- The RDFMODEL-4 witness in another quad order: the same set of quads. -/
+def dsC' : List Quad :=
+  [⟨.bn 1, "x:p", .bn 0, some (.bn 3)⟩,
+   ⟨.bn 0, "x:p", .bn 1, some (.bn 2)⟩,
+   ⟨.bn 2, "x:p", .bn 3, none⟩]
+
+/-- Second witness from w3c/rdf-canon#233 (Hafeok, 3 Nov 2026), IRI graph name only. -/
+def dsH : List Quad :=
+  [⟨.bn 0, "http://example.org/p", .bn 2, some (.iri "http://example.org/g")⟩,
+   ⟨.bn 1, "http://example.org/p", .bn 2, none⟩,
+   ⟨.bn 0, "http://example.org/p", .bn 3, none⟩,
+   ⟨.bn 1, "http://example.org/p", .bn 3, some (.iri "http://example.org/g")⟩,
+   ⟨.iri "http://example.org/a", "http://example.org/q", .bn 0, none⟩]
+
+def qperms {α : Type} : List α → List (List α)
+  | [] => [[]]
+  | x :: xs => (qperms xs).flatMap fun p => (List.range (p.length + 1)).map fun i => p.take i ++ x :: p.drop i
+
+def relabelQ (f : Nat → Nat) (D : List Quad) : List Quad :=
+  let r : QT → QT := fun | .bn n => .bn (f n) | x => x
+  D.map fun q => ⟨r q.s, q.p, r q.o, q.g.map r⟩
+
+theorem rdfc10_same_dataset : sameSet dsC dsC' = true := by decide
+
+/-- Step 4 issues c14n0/c14n1 to n2/n3; n0 and n1 share a first-degree hash. -/
+theorem rdfc10_step4 :
+    canonStep4 id dsC = ⟨"c14n", [(2, 0), (3, 1)]⟩ ∧
+    hashFirstDegree id dsC 0 = hashFirstDegree id dsC 1 := by decide +kernel
+
+/-- The transcribed Hash N-Degree Quads returns the same hash for n0 and n1 (step 5.2),
+    although they are not automorphic (`canon_not_automorphic`). -/
+theorem rdfc10_ndegree_tie :
+    (hashNDegree id false dsC (canonStep4 id dsC) 5 0 ⟨"b", [(0, 0)]⟩).1 =
+    (hashNDegree id false dsC (canonStep4 id dsC) 5 1 ⟨"b", [(1, 0)]⟩).1 := by decide +kernel
+
+/-- The canonical issuer depends on the quad order of one and the same dataset. -/
+theorem rdfc10_issuers_differ :
+    canonIssuer id false dsC = ⟨"c14n", [(2, 0), (3, 1), (0, 2), (1, 3)]⟩ ∧
+    canonIssuer id false dsC' = ⟨"c14n", [(2, 0), (3, 1), (1, 2), (0, 3)]⟩ := by decide +kernel
+
+/-- **RDFMODEL-4, certified against the transcribed algorithm.**  One and the same dataset,
+    given in two quad orders, gets two different serialized canonical forms. -/
+theorem rdfc10_two_canonical_forms :
+    asText (canonicalize id false dsC) =
+      "_:c14n0 <x:p> _:c14n1 .\n_:c14n2 <x:p> _:c14n3 _:c14n0 .\n_:c14n3 <x:p> _:c14n2 _:c14n1 .\n" ∧
+    asText (canonicalize id false dsC') =
+      "_:c14n0 <x:p> _:c14n1 .\n_:c14n2 <x:p> _:c14n3 _:c14n1 .\n_:c14n3 <x:p> _:c14n2 _:c14n0 .\n" := by
+  decide +kernel
+
+/-- The second witness also gets two forms (orders 0 and 6 of its 120 quad orders). -/
+theorem rdfc10_two_forms_iri_graph :
+    canonicalize id false dsH ≠ canonicalize id false ((qperms dsH).getD 6 []) ∧
+    sameSet dsH ((qperms dsH).getD 6 []) = true := by decide +kernel
+
+/-- **Repair of RDFMODEL-4, on the witnesses.**  With the repaired §4.7.3 (`fix = true`)
+    every quad order of both witnesses, and every relabelling of the first witness's blank
+    nodes in every quad order (6 × 24 inputs), gets one and the same canonical form. -/
+theorem repair_rdfc_witness :
+    (qperms dsC).all (fun d => canonicalize id true d == canonicalize id true dsC) = true ∧
+    ((qperms dsC).flatMap fun d => (qperms [0, 1, 2, 3]).map fun π =>
+        relabelQ (fun n => π.getD n n) d).all
+      (fun d => canonicalize id true d == canonicalize id true dsC) = true := by decide +kernel
+
+theorem repair_rdfc_iri_graph :
+    (qperms dsH).all (fun d => canonicalize id true d == canonicalize id true dsH) = true := by
+  decide +kernel
+
 /-!
 ## Headline theorems
 
@@ -681,9 +1043,14 @@ theorem canon_tie_two_outputs :
   requirement is violated).
 * `dm_agree_simple` : §3 and App. A agree on a single-table database with PK, no FK.
 * `canon_first_degree`, `canon_sigma_hash_invariant`, `canon_sigma_not_global`,
-  `canon_not_automorphic`, `canon_tie_two_outputs` : RDFC-1.0 witness structure only:
-  non-automorphic n0, n1 with equal first-degree inputs and σ-compatible related records,
-  and two different labellings of the tie.  §4.8.3 not transcribed (see header).
+  `canon_not_automorphic`, `canon_tie_two_outputs` : RDFC-1.0 witness structure.
+* `rdfc10_same_dataset`, `rdfc10_step4`, `rdfc10_ndegree_tie`, `rdfc10_issuers_differ`,
+  `rdfc10_two_canonical_forms`, `rdfc10_two_forms_iri_graph` : the transcribed RDFC-1.0
+  (idealised hash, stable tie order) gives two canonical forms to one dataset.
+* Repairs: `repair_dm_appendixA_eq_S3` (general), `repair_dm_property_iri` (witness),
+  `repair_lang_lowercasing` (witness), `lang_rdf12_repair` (witness),
+  `repair_rdfc_witness`, `repair_rdfc_iri_graph` (witnesses, all quad orders, and all
+  relabellings for the first).
 -/
 
 end Owl2Verify.SemWeb.RdfModel

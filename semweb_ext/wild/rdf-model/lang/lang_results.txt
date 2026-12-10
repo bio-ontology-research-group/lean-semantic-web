@@ -1,0 +1,11 @@
+Input lang.nt / lang.ttl: <s> <p> "a"@en , "a"@EN   (same results for N-Triples and Turtle)
+rdflib 7.2.1:        1 triple, LANG()=en, ASK "a"@EN true            (normalises to lower case)
+pyoxigraph 0.5.14:   1 triple, LANG()=en                             (normalises)
+N3.js 2.13.12:       parser yields language 'en' for both, Store size 1 (normalises)
+RDF4J 5.1.4 (MemoryStore, Rio): size 1, lang=en, ASK @EN true       (normalises)
+Jena 4.10.0 (riot/arq): 2 triples, LANG() = "EN","en", COUNT 2        (preserves case, distinct terms)
+Jena 5.2.0:  riot prints "a"@en twice, COUNT 1                        (normalises)
+Jena 6.3.0:  same as 5.2.0, COUNT 1
+Canonicalization of _:b <p> "a"@EN . _:c <p> "a"@en . (RDFC-1.0, lang/canon.nq):
+ pyoxigraph 0.5.14, ruby rdf-normalize 0.7.0: both "a"@en
+ pyld 3.3.0, rdf-canonize 5.0.0, titanium-rdfc 4.1.1: "a"@EN and "a"@en kept apart

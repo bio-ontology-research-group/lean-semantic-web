@@ -1,0 +1,100 @@
+@prefix : <http://example.org/insdc#> .
+@prefix faldo: <http://biohackathon.org/resource/faldo#> .
+@prefix insdc: <http://insdc.org/owl/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix spin: <http://spinrdf.org/spin#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+faldo:begin owl:inverseOf faldo:beginOf .
+
+faldo:end owl:inverseOf faldo:endOf .
+
+faldo:positionOf a owl:DatatypeProperty ;
+    owl:inverseOf faldo:position .
+
+<http://example.org/insdc> a owl:Ontology ;
+    spin:imports <http://topbraid.org/spin/owlrl-all>,
+        <http://topbraid.org/spin/rdfsplus>,
+        <http://topbraid.org/spin/spinowl> ;
+    owl:imports <file:/Users/bolleman/git/INSDC/insdc.ttl>,
+        <http://biohackathon.org/resource/faldo>,
+        <http://spinrdf.org/sp>,
+        <http://spinrdf.org/spin> ;
+    owl:versionInfo "Created with TopBraid Composer"^^xsd:string .
+
+:bagOfRegionsExample a faldo:BagOfRegions ;
+    rdfs:label "Bag of regions"^^xsd:string ;
+    rdf:_1 :region1 ;
+    rdf:_2 :region2 .
+
+:exampleEntry a insdc:Entry ;
+    insdc:feature :exampleFeature ;
+    insdc:sequence :exampleSequence .
+
+:joinRegionCDS a owl:Thing .
+
+:sequenceOfRegions a faldo:ListOfRegions,
+        rdf:Seq ;
+    rdfs:label "sequence of regions"^^xsd:string ;
+    rdf:_1 :region1 ;
+    rdf:_2 :region2 .
+
+:singleRegionCDS a owl:Thing ;
+    faldo:location :region1 .
+
+:exampleFeature a insdc:Feature ;
+    rdfs:label "Just an example feature"^^xsd:string ;
+    faldo:location :exampleLocation .
+
+:exampleLocation a faldo:Region ;
+    rdfs:label "example location"^^xsd:string ;
+    faldo:begin :examplePosition .
+
+:examplePosition a faldo:Position,
+        insdc:Position ;
+    rdfs:label "example position"^^xsd:string .
+
+:exampleSequence a insdc:Sequence ;
+    rdfs:label "example sequence"^^xsd:string .
+
+insdc:Position a owl:Class ;
+    rdfs:label "Position in a insdc record"^^xsd:string ;
+    rdfs:subClassOf faldo:Position .
+
+insdc:reference a owl:ObjectProperty ;
+    rdfs:label "INSDC reference "^^xsd:string ;
+    rdfs:subPropertyOf faldo:reference ;
+    owl:propertyChainAxiom ( faldo:locationOf insdc:featureOf insdc:sequence ),
+        ( faldo:beginOf faldo:locationOf insdc:featureOf insdc:sequence ),
+        ( faldo:endOf faldo:locationOf insdc:featureOf insdc:sequence ) .
+
+insdc:sequenceOf a owl:ObjectProperty ;
+    rdfs:label "sequence of"^^xsd:string ;
+    owl:inverseOf insdc:sequence .
+
+faldo:location owl:inverseOf faldo:locationOf .
+
+faldo:reference owl:inverseOf insdc:reference .
+
+:region2 a faldo:Region,
+        owl:Thing ;
+    rdfs:label "region2"^^xsd:string .
+
+:region1 a faldo:Region,
+        owl:Thing ;
+    rdfs:label "region1"^^xsd:string .
+
+insdc:featureOf a owl:ObjectProperty ;
+    rdfs:domain insdc:Feature ;
+    rdfs:range insdc:Entry ;
+    owl:inverseOf insdc:feature .
+
+faldo:locationOf a owl:ObjectProperty ;
+    rdfs:label "location of"^^xsd:string ;
+    owl:inverseOf faldo:location .
+
+insdc:sequence owl:inverseOf insdc:sequenceOf ;
+    owl:propertyChainAxiom ( faldo:reference faldo:position faldo:location insdc:feature ) .
+
