@@ -1,0 +1,9 @@
+# SHACL-3 witness. xsd:date is not among the SPARQL 1.1 operand datatypes (Sec. 17.1),
+# so by SHACL 4.1.2 an ill-typed xsd:date literal "matches" xsd:date (no result),
+# whereas an ill-typed xsd:byte literal does not (test datatype-ill-formed).
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:D a sh:NodeShape ;
+  sh:targetNode ex:i ;
+  sh:property [ sh:path ex:d ; sh:datatype xsd:date ] .

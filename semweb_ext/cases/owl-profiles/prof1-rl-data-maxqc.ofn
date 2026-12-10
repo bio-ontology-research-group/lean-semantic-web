@@ -1,0 +1,14 @@
+# PROF-1: OWL 2 RL ontology, inconsistent under the Direct Semantics.
+# The OWL 2 RL/RDF rules (Tables 4-9) derive neither `false` nor ClassAssertion(:B :a),
+# because no rule mentions owl:onDataRange. Expected: inconsistent.
+Prefix(:=<http://example.org/prof1#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/prof1>
+  Declaration(Class(:A))
+  Declaration(DataProperty(:dp))
+  Declaration(NamedIndividual(:a))
+  SubClassOf(:A DataMaxCardinality(1 :dp xsd:integer))
+  ClassAssertion(:A :a)
+  DataPropertyAssertion(:dp :a "5"^^xsd:integer)
+  DataPropertyAssertion(:dp :a "6"^^xsd:integer)
+)

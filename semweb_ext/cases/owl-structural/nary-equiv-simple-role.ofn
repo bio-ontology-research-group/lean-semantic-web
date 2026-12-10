@@ -1,0 +1,13 @@
+Prefix(:=<http://example.org/nary#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+# Literal Section 11.1: r is "simple" (the ternary equivalence adds no -> edges),
+# so this passes the OWL 2 DL simple-role check; but r equals the transitive t.
+# Pairwise reading (OWL API OWLObjectPropertyManager): r is non-simple -> not OWL 2 DL.
+Ontology(<http://example.org/nary>
+  Declaration(ObjectProperty(:r))
+  Declaration(ObjectProperty(:s))
+  Declaration(ObjectProperty(:t))
+  EquivalentObjectProperties(:r :s :t)
+  TransitiveObjectProperty(:t)
+  FunctionalObjectProperty(:r)
+)

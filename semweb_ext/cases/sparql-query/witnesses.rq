@@ -1,0 +1,42 @@
+# SPARQL 1.1 Query audit: witness queries (one per block, separated by '# ----').
+# Each block gives the data (Turtle, in comments), the query, the answer under the
+# literal SPARQL 1.1 text, and what rdflib 7.6.0 returned (run 2026-12-10).
+# PREFIX : <http://e/>
+
+# ---- SPARQLQUERY-2 : trailing VALUES vs SELECT (expr AS ?x)
+# data: :a :p 2 .
+# 1.1 text (18.2.4.3 before 18.2.4.4): Extend(Join(Z, data), ?x, 1) -> Extend undefined
+# VALUES joined last (w3c/sparql-query#215 intent): no rows
+# rdflib 7.6.0: one row ?x = 1
+SELECT (1 AS ?x) WHERE { } VALUES ?x { 2 }
+
+# ---- SPARQLQUERY-3 : BIND scope, rdf-tests syntax-BINDscope7.rq (NegativeSyntaxTest11)
+# data: :s :p 1 . :s :q 5 .
+# grammar note 19.8 accepts; 18.2.1 rejects; if accepted, Extend is undefined
+# rdflib 7.6.0: accepts, returns ?o=1 ?o1=2 (silently overwrites ?o1=5)
+PREFIX : <http://e/>
+SELECT * WHERE { { :s :p ?o . :s :q ?o1 . } BIND((1+?o) AS ?o1) }
+
+# ---- SPARQLQUERY-1 : BIND inside EXISTS on an outer variable
+# data: :a :p 2 .
+# 1.1: substitute gives Extend(Z, 2, 1) (not an algebra expression); 1.2 WD: Extend undefined
+# rdflib 7.6.0: one row (?s=:a, ?x=2), i.e. EXISTS true
+PREFIX : <http://e/>
+SELECT * WHERE { ?s :p ?x FILTER EXISTS { BIND(1 AS ?x) } }
+
+# ---- known: EXISTS with blank node (CG issue 3)
+# data: _:c :p :d . :e :q :b .
+# 1.1 text: ?x = _:c ; rdflib 7.6.0: no rows
+PREFIX : <http://e/>
+SELECT ?x WHERE { ?x :p :d FILTER EXISTS { ?x :q :b } }
+
+# ---- known: EXISTS with MINUS (CG issue 4)
+# data: :d :p :c .
+# 1.1 text: ?x = :d ; rdflib 7.6.0: no rows
+PREFIX : <http://e/>
+SELECT ?x WHERE { ?x :p :c FILTER EXISTS { ?x :p :c MINUS { ?x :p :c } } }
+
+# ---- known: COUNT with implicit grouping over no solutions (errata-query-21)
+# data: (empty)
+# 1.1 text: no rows ; rdflib 7.6.0: one row ?c = 0
+SELECT (COUNT(*) AS ?c) WHERE { ?s ?p ?o }

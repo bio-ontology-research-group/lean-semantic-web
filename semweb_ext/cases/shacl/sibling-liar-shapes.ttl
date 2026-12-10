@@ -1,0 +1,21 @@
+# SHACL-1 witness (liar variant). Under SHACL 2017 Sec. 3.4.3 no shape here is recursive:
+# refers = { S->P, S->R, R->P, P->Q }, which is acyclic.
+# Yet by Sec. 4.7.3, x conforms to P iff the number of value nodes v of x for ex:p with
+# (v conforms to Q) and (v does not conform to any sibling shape of P) is >= 1.
+# The sibling shapes of P are { P } (the sh:qualifiedValueShape of R, the other property shape of S).
+# With data  ex:x ex:p ex:x  this reads: x conforms to P iff x does not conform to P.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ;
+  sh:targetNode ex:x ;
+  sh:property ex:P , ex:R .
+ex:P a sh:PropertyShape ;
+  sh:path ex:p ;
+  sh:qualifiedValueShape ex:Q ;
+  sh:qualifiedValueShapesDisjoint true ;
+  sh:qualifiedMinCount 1 .
+ex:R a sh:PropertyShape ;
+  sh:path ex:r ;
+  sh:qualifiedValueShape ex:P ;
+  sh:qualifiedMinCount 0 .
+ex:Q a sh:NodeShape .

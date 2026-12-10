@@ -1,3 +1,13 @@
 import Owl2Verify.Section11
 import Owl2Verify.CalculusFixes
 import Owl2Verify.Certify
+import Owl2Verify.SemWeb.OwlProfiles
+import Owl2Verify.SemWeb.OwlRdfBased
+import Owl2Verify.SemWeb.OwlStructural
+import Owl2Verify.SemWeb.RdfModel
+import Owl2Verify.SemWeb.RdfSemantics
+import Owl2Verify.SemWeb.Rif
+import Owl2Verify.SemWeb.Shacl
+import Owl2Verify.SemWeb.SparqlEntailment
+import Owl2Verify.SemWeb.SparqlQuery
+import Owl2Verify.SemWeb.Vocabularies

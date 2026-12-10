@@ -1,0 +1,11 @@
+Prefix(:=<http://example.org/anon#>)
+# Example from OWL 2 Syntax 11.2 presented as satisfying the anonymous-individual
+# restrictions; _:a1 occurs in four assertions with named individuals, so the
+# literal third condition ("at most one assertion ... with a a named individual") fails.
+Ontology(<http://example.org/anon>
+  Declaration(ObjectProperty(:hasChild))
+  ObjectPropertyAssertion(:hasChild :Francis _:a1)
+  ObjectPropertyAssertion(:hasChild _:a1 :Meg)
+  ObjectPropertyAssertion(:hasChild _:a1 :Chris)
+  ObjectPropertyAssertion(:hasChild _:a1 :Stewie)
+)

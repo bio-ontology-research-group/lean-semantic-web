@@ -1,0 +1,10 @@
+@prefix : <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/o3> a owl:Ontology ; :p "v" .
+:p a owl:AnnotationProperty .
+:q a owl:AnnotationProperty .
+_:w1 a owl:Annotation ; owl:annotatedSource <http://example.org/o3> ; owl:annotatedProperty :p ; owl:annotatedTarget "v" ; :q "1" .
+_:w2 a owl:Annotation ; owl:annotatedSource <http://example.org/o3> ; owl:annotatedProperty :p ; owl:annotatedTarget "v" ; :q "2" .

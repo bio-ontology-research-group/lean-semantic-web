@@ -54,6 +54,10 @@ rev = "main"
 
 Logged evaluation outputs across twelve reasoners live in [`w3c_ext/results/`](w3c_ext/results/), alongside portable harnesses ([`RunW3CExtOwlApi.java`](w3c_ext/RunW3CExtOwlApi.java), [`run_w3c_ext_native.py`](w3c_ext/run_w3c_ext_native.py)) and the suite generator ([`generate_w3c_ext.py`](w3c_ext/generate_w3c_ext.py)).
 
+## Semantic Web extension (branch `semweb-audit`)
+
+[`Owl2Verify/SemWeb/`](Owl2Verify/SemWeb/) extends the audit beyond OWL 2 DL to ten further areas: RDF 1.1 Semantics, the RDF data model with Direct Mapping and RDFC-1.0, OWL 2 Mapping to RDF and RDF-Based Semantics, OWL 2 Profiles, the remaining OWL 2 structural restrictions and datatypes, SPARQL 1.1 Query, SPARQL 1.1 Entailment Regimes and Update, SHACL, RIF, and W3C vocabularies (SKOS, PROV, OWL-Time). The findings, their independent reviews, and what was refuted are summarised in [`audit/semweb/README.md`](audit/semweb/README.md); test inputs are in [`semweb_ext/cases/`](semweb_ext/cases/). Every theorem of these modules is checked for forbidden axioms by `lake env lean AuditAxiomsSemWeb.lean`.
+
 ## Relationship to Kobayashi-MaRust (KM)
 
 `Owl2Verify` is self-contained (zero external Lean packages) and complements the larger Lean 4 formalisations of core description logic calculi and witness archives in [**bio-ontology-research-group/kobayashi-marust**](https://github.com/bio-ontology-research-group/kobayashi-marust):

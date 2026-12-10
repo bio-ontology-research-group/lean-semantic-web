@@ -31,3 +31,9 @@ jobs:
           COUNT=$(grep -c -E "depends on axioms:|does not depend on any axioms" audit.out)
           echo "Verified $COUNT audited theorems cleanly."
           test "$COUNT" -eq 53
+
+      - name: Audit axioms of Semantic Web extension modules (every theorem)
+        run: |
+          lake env lean AuditAxiomsSemWeb.lean > audit-semweb.out
+          cat audit-semweb.out
+          test "$(grep -c ', 0 forbidden axiom uses' audit-semweb.out)" -eq 10

@@ -1,0 +1,9 @@
+# SHACL-2 witness. ex:a is a target but does not occur in the data graph.
+# Sec. 1.1 (Property Value and Path) + Sec. 3.7: value nodes are "nodes in the data graph" reached via
+# SELECT ?s ?o WHERE { ?s p' ?o } with ?s unbound, whose zero-length matches range over nodes(G) only.
+# So the value-node set of ex:a for ex:p* is empty and sh:minCount 1 must give a violation.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:T a sh:NodeShape ;
+  sh:targetNode ex:a ;
+  sh:property [ sh:path [ sh:zeroOrMorePath ex:p ] ; sh:minCount 1 ] .

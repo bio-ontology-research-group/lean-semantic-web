@@ -1,0 +1,5 @@
+Prefix(:=<http://example.org/prof2#>)
+Ontology(
+  Declaration(Class(:D)) Declaration(NamedIndividual(:a))
+  ClassAssertion(:D :a)
+)
