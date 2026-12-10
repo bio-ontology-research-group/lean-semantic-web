@@ -1,0 +1,109 @@
+import Owl2Verify.SemWeb.Full.ShaclFull.Examples
+
+/-!
+  Owl2Verify.SemWeb.Full.ShaclFull.ShaclShacl
+
+  SHACL 2017, Appendix C "SHACL Shapes to Validate Shapes Graphs" (shsh:), PARTLY
+  transcribed: the list shapes (shsh:ListShape, shsh:ListNodeShape) and the path shapes
+  (_:PathPath, shsh:PathShape, shsh:PathNodeShape, shsh:PathListWithAtLeast2Members),
+  verbatim as triples.  shsh:ShapeShape, shsh:NodeShapeShape, shsh:PropertyShapeShape,
+  shsh:ShapesListShape, shsh:ShapesGraphShape and shsh:EntailmentShape are not transcribed;
+  the syntax rules they encode are implemented directly in `Syntax.lean`.
+
+  Running the transcribed part with the full validator checks the translation on the
+  document's most intricate paths (a zero-or-more path over an alternative of sequences) and
+  compares it with the direct path syntax rules.
+-/
+
+namespace Owl2Verify.SemWeb.Full.ShaclFull.Examples
+
+open Owl2Verify.SemWeb.Full.ShaclFull
+
+def shsh (l : String) : Term := .iri ("http://www.w3.org/ns/shacl-shacl#" ++ l)
+
+/-- shsh:ListShape and shsh:ListNodeShape. -/
+def listShapes : Graph :=
+  [ a (shsh "ListShape") (sh "NodeShape"), tr (shsh "ListShape") (sh "property") (b "lp"),
+    tr (b "lp") (sh "path") (b "lpz"), tr (b "lpz") (sh "zeroOrMorePath") (rdf "rest"),
+    tr (b "lp") (sh "hasValue") (rdf "nil"), tr (b "lp") (sh "node") (shsh "ListNodeShape"),
+    a (shsh "ListNodeShape") (sh "NodeShape") ] ++
+  withList (shsh "ListNodeShape") (sh "or") "lnor" [b "lnA", b "lnB"] ++
+  [ tr (b "lnA") (sh "hasValue") (rdf "nil"),
+    tr (b "lnA") (sh "property") (b "a1"), tr (b "a1") (sh "path") (rdf "first"), tr (b "a1") (sh "maxCount") (intLit 0),
+    tr (b "lnA") (sh "property") (b "a2"), tr (b "a2") (sh "path") (rdf "rest"), tr (b "a2") (sh "maxCount") (intLit 0),
+    tr (b "lnB") (sh "not") (b "bn"), tr (b "bn") (sh "hasValue") (rdf "nil"),
+    tr (b "lnB") (sh "property") (b "b1"), tr (b "b1") (sh "path") (rdf "first"),
+    tr (b "b1") (sh "maxCount") (intLit 1), tr (b "b1") (sh "minCount") (intLit 1),
+    tr (b "lnB") (sh "property") (b "b2"), tr (b "b2") (sh "path") (rdf "rest"),
+    tr (b "b2") (sh "maxCount") (intLit 1), tr (b "b2") (sh "minCount") (intLit 1) ]
+
+/-- A blank node path shape of PathNodeShape's sh:xone list: blank node, closed, one value for
+    the path predicate `q`. -/
+def closedPathMember (m q : String) : Graph :=
+  [ tr (b m) (sh "nodeKind") (sh "BlankNode"), tr (b m) (sh "closed") trueT,
+    tr (b m) (sh "property") (b (m ++ "p")), tr (b (m ++ "p")) (sh "path") (sh q),
+    tr (b (m ++ "p")) (sh "minCount") (intLit 1), tr (b (m ++ "p")) (sh "maxCount") (intLit 1) ]
+
+/-- _:PathPath, shsh:PathShape, shsh:PathNodeShape, shsh:PathListWithAtLeast2Members. -/
+def pathShapes : Graph :=
+  -- _:PathPath sh:alternativePath ( ( [sh:zeroOrMorePath rdf:rest] rdf:first )
+  --   ( sh:alternativePath [sh:zeroOrMorePath rdf:rest] rdf:first ) sh:inversePath
+  --   sh:zeroOrMorePath sh:oneOrMorePath sh:zeroOrOnePath )
+  withList (b "PathPath") (sh "alternativePath") "ppalt"
+    [b "seq1_0", b "seq2_0", sh "inversePath", sh "zeroOrMorePath", sh "oneOrMorePath", sh "zeroOrOnePath"] ++
+  (mkList "seq1_" [b "zr1", rdf "first"]).2 ++ [tr (b "zr1") (sh "zeroOrMorePath") (rdf "rest")] ++
+  (mkList "seq2_" [sh "alternativePath", b "zr2", rdf "first"]).2 ++ [tr (b "zr2") (sh "zeroOrMorePath") (rdf "rest")] ++
+  [ a (shsh "PathShape") (sh "NodeShape"), tr (shsh "PathShape") (sh "property") (b "pp"),
+    tr (b "pp") (sh "path") (b "ppz"), tr (b "ppz") (sh "zeroOrMorePath") (b "PathPath"),
+    tr (b "pp") (sh "node") (shsh "PathNodeShape") ] ++
+  withList (shsh "PathNodeShape") (sh "xone") "pnx" [b "m1", b "m2", b "m3", b "m4", b "m5", b "m6", b "m7"] ++
+  [ tr (b "m1") (sh "nodeKind") (sh "IRI"),
+    tr (b "m2") (sh "nodeKind") (sh "BlankNode"), tr (b "m2") (sh "node") (shsh "PathListWithAtLeast2Members") ] ++
+  closedPathMember "m3" "alternativePath" ++
+  [ tr (b "m3p") (sh "node") (shsh "PathListWithAtLeast2Members") ] ++
+  closedPathMember "m4" "inversePath" ++ closedPathMember "m5" "zeroOrMorePath" ++
+  closedPathMember "m6" "oneOrMorePath" ++ closedPathMember "m7" "zeroOrOnePath" ++
+  [ a (shsh "PathListWithAtLeast2Members") (sh "NodeShape"),
+    tr (shsh "PathListWithAtLeast2Members") (sh "node") (shsh "ListShape"),
+    tr (shsh "PathListWithAtLeast2Members") (sh "property") (b "l2"),
+    tr (b "l2") (sh "path") (b "l2p"), tr (b "l2p") (sh "oneOrMorePath") (rdf "rest"),
+    tr (b "l2") (sh "minCount") (intLit 2) ]
+
+/-- Validate the path nodes `ps` of `G` with shsh:PathShape (data graph = `G`, as when a
+    shapes graph is validated by SHACL-SHACL).  The path nodes are made objects of sh:path and
+    targeted with sh:targetObjectsOf sh:path (a blank node may not be a value of
+    sh:targetNode, rule targetNode-nodeKind). -/
+def checkPaths (G : Graph) (ps : List Term) : Outcome ValidationReport :=
+  validate P0 (G ++ ps.map (fun p => tr (ex "holder") (sh "path") p))
+    (listShapes ++ pathShapes ++
+     [tr (ex "T") (sh "targetObjectsOf") (sh "path"), tr (ex "T") (sh "node") (shsh "PathShape")])
+
+/-- The transcribed SHACL-SHACL fragment is well-formed and not recursive. -/
+theorem shaclShacl_wellFormed :
+    wellFormed P0 (listShapes ++ pathShapes) = true ∧ hasRecursiveShape false (listShapes ++ pathShapes) = false := by
+  decide +kernel
+
+/-- shsh:ListShape accepts the list ( ex:a ex:b ) and rejects a list node with two
+    rdf:first values. -/
+theorem shaclShacl_lists :
+    conformsOK (validate P0 (tr (ex "holder") (ex "list") (b "l0") :: (mkList "l" [ex "a", ex "b"]).2)
+      (listShapes ++ [tr (ex "T") (sh "targetObjectsOf") (ex "list"), tr (ex "T") (sh "node") (shsh "ListShape")])) = true ∧
+    conformsOK (validate P0 (tr (ex "holder") (ex "list") (b "l0") :: (mkList "l" [ex "a", ex "b"]).2 ++
+        [tr (b "l0") (rdf "first") (ex "c")])
+      (listShapes ++ [tr (ex "T") (sh "targetObjectsOf") (ex "list"), tr (ex "T") (sh "node") (shsh "ListShape")])) = false := by
+  decide +kernel
+
+/-- shsh:PathShape agrees with the path syntax rules of 2.3.1 on the document's example paths
+    (accepted) and on a node with two path triples and a one-member list (rejected). -/
+theorem shaclShacl_paths :
+    conformsOK (checkPaths pathGraph [ex "parent", b "inv", b "sq0", b "tc0", b "alt"]) = true ∧
+    conformsOK (checkPaths pathGraph [b "two"]) = false ∧
+    conformsOK (checkPaths pathGraph [b "one0"]) = false := by decide +kernel
+
+/-- Appendix C is a subset of the syntax rules: shsh:PathShape accepts the self-referencing
+    path [ sh:inversePath _:loop ] that the rule path-non-recursive (2.3.1) rejects. -/
+theorem shaclShacl_misses_path_recursion :
+    conformsOK (checkPaths pathGraph [b "loop"]) = true ∧ wfPath pathGraph (b "loop") = false := by
+  decide +kernel
+
+end Owl2Verify.SemWeb.Full.ShaclFull.Examples

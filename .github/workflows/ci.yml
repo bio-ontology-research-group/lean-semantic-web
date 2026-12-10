@@ -37,3 +37,9 @@ jobs:
           lake env lean AuditAxiomsSemWeb.lean > audit-semweb.out
           cat audit-semweb.out
           test "$(grep -c ', 0 forbidden axiom uses' audit-semweb.out)" -eq 10
+
+      - name: Audit axioms of the full specification translations (every theorem)
+        run: |
+          lake env lean AuditAxiomsSemWebFull.lean > audit-semweb-full.out
+          cat audit-semweb-full.out
+          test "$(grep -c ', 0 forbidden axiom uses' audit-semweb-full.out)" -eq 32

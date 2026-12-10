@@ -58,6 +58,16 @@ Logged evaluation outputs across twelve reasoners live in [`w3c_ext/results/`](w
 
 [`Owl2Verify/SemWeb/`](Owl2Verify/SemWeb/) extends the audit beyond OWL 2 DL to ten further areas: RDF 1.1 Semantics, the RDF data model with Direct Mapping and RDFC-1.0, OWL 2 Mapping to RDF and RDF-Based Semantics, OWL 2 Profiles, the remaining OWL 2 structural restrictions and datatypes, SPARQL 1.1 Query, SPARQL 1.1 Entailment Regimes and Update, SHACL, RIF, and W3C vocabularies (SKOS, PROV, OWL-Time). The findings, their independent reviews, and what was refuted are summarised in [`audit/semweb/README.md`](audit/semweb/README.md); test inputs are in [`semweb_ext/cases/`](semweb_ext/cases/). Every theorem of these modules is checked for forbidden axioms by `lake env lean AuditAxiomsSemWeb.lean`.
 
+### Full specification translations
+
+`Owl2Verify/SemWeb/Full/` holds complete Lean translations of 32 specification groups (RDF 1.1
+and 1.2, the Turtle family, RDFC-1.0, Direct Mapping, R2RML, RDFa, JSON-LD 1.1, the OWL 2
+documents, SPARQL 1.1 Query, Update and Entailment Regimes, SHACL, ShEx, the RIF dialects, SWRL,
+SKOS, PROV, OWL-Time, SOSA/SSN, ORG, DCAT): about 97,000 lines. Of 4,671 normative items, 3,700
+are translated in full; the rest are simplified, taken as explicit parameters, or omitted, as
+recorded item by item in [`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every
+theorem is axiom-audited by `lake env lean AuditAxiomsSemWebFull.lean`.
+
 ## Relationship to Kobayashi-MaRust (KM)
 
 `Owl2Verify` is self-contained (zero external Lean packages) and complements the larger Lean 4 formalisations of core description logic calculi and witness archives in [**bio-ontology-research-group/kobayashi-marust**](https://github.com/bio-ontology-research-group/kobayashi-marust):

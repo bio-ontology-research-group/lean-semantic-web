@@ -11,3 +11,4 @@ import Owl2Verify.SemWeb.Shacl
 import Owl2Verify.SemWeb.SparqlEntailment
 import Owl2Verify.SemWeb.SparqlQuery
 import Owl2Verify.SemWeb.Vocabularies
+import Owl2Verify.SemWeb.Full
