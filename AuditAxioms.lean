@@ -16,6 +16,13 @@ import Owl2Verify
 #print axioms Owl2Verify.Section11.auto_rep_O4_collapses_equiv
 #print axioms Owl2Verify.Section11.tolerant_repair_sound
 #print axioms Owl2Verify.Section11.tolerant_repair_exact_if_no_drop
+#print axioms Owl2Verify.Section11.general_collapse_models_iff
+#print axioms Owl2Verify.Section11.self_inv_naive_collapse_loses_sym
+#print axioms Owl2Verify.Section11.self_inv_with_sym_preserves_sym
+#print axioms Owl2Verify.Section11.amended_implies_hks_regular
+#print axioms Owl2Verify.Section11.checkRankCertificate_complete
+#print axioms Owl2Verify.Section11.checkRankCertificate_sound_full
+#print axioms Owl2Verify.Section11.amended_iff_rankCertificate
 
 #print axioms Owl2Verify.CalculusFixes.tc_def3_unsat
 #print axioms Owl2Verify.CalculusFixes.tc_def3_unsat_binary

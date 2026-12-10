@@ -30,4 +30,4 @@ jobs:
           fi
           COUNT=$(grep -c -E "depends on axioms:|does not depend on any axioms" audit.out)
           echo "Verified $COUNT audited theorems cleanly."
-          test "$COUNT" -eq 46
+          test "$COUNT" -eq 53

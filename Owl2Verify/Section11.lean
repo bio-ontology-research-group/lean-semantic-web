@@ -937,4 +937,524 @@ theorem tolerant_repair_exact_if_no_drop {Ax M : Type} (sat : M → Ax → Prop)
     · exact hm a h1
     · rw [hnd] at h2; cases h2
 
+/-! ### Self-Inverse Equivalence Classes, Rank-Certificate Completeness, and HKS Regularity Bridge -/
+
+/-- General inverse-closed representative map supporting both non-self-inverse classes
+    (`rep e.inv = (rep e).inv`) and self-inverse / symmetric classes
+    (`RoleEquiv R e e.inv ∧ rep e.inv = rep e`). -/
+structure ValidGeneralCollapse (R : RBox) where
+  rep : RoleExpr → RoleExpr
+  rep_equiv : ∀ e, RoleEquiv R e (rep e)
+  rep_respect : ∀ a b, RoleEquiv R a b → rep a = rep b
+  rep_inv_or_self : ∀ e, rep e.inv = (rep e).inv ∨ (RoleEquiv R e e.inv ∧ rep e.inv = rep e)
+
+/-- Roles explicitly mentioned in an RBox axiom. -/
+def axiomRoles : RAxiom → List RoleExpr
+  | .sub a b => [a, b]
+  | .chain cs b => b :: cs
+  | .equiv a b => [a, b]
+  | .inverseOf a b => [a, b]
+  | .sym a => [a]
+  | .trans a => [a]
+
+def rboxRoles (R : RBox) : List RoleExpr :=
+  R.flatMap axiomRoles
+
+/-- Collapsed RBox augmented with explicit `Sym(rep e)` for every self-inverse
+    equivalence class (`rep e.inv = rep e`), ensuring symmetry is preserved even
+    when axioms like `{r ⊑ s, s ⊑ r⁻}` collapse to syntactic tautologies. -/
+def collapseRBoxWithSym (rep : RoleExpr → RoleExpr) (R : RBox) : RBox :=
+  collapseRBox rep R ++
+    ((rboxRoles R).filter (fun e => rep e.inv == rep e)).map (fun e => RAxiom.sym (rep e))
+
+theorem evalRole_pullback_general {D : Type} {R : RBox} (c : ValidGeneralCollapse R)
+    {I : RInterp D}
+    (hsym : ∀ e, c.rep e.inv = c.rep e → ∀ x y, evalRole I (c.rep e) x y → evalRole I (c.rep e).inv x y)
+    (e : RoleExpr) (x y : D) :
+    evalRole (pullbackInterp c.rep I) e x y ↔ evalRole I (c.rep e) x y := by
+  cases e with
+  | pos r => exact Iff.rfl
+  | neg r =>
+    show evalRole I (c.rep (.pos r)) y x ↔ evalRole I (c.rep (.neg r)) x y
+    rcases c.rep_inv_or_self (.pos r) with hinv | ⟨_, hself⟩
+    · have h1 : c.rep (.neg r) = (c.rep (.pos r)).inv := hinv
+      rw [h1, evalRole_inv]
+    · have h1 : c.rep (.neg r) = c.rep (.pos r) := hself
+      rw [h1]
+      have hs := hsym (.pos r) hself
+      constructor
+      · intro hyx
+        have h' : evalRole I (c.rep (.pos r)).inv y x := hs y x hyx
+        exact (evalRole_inv I (c.rep (.pos r)) y x).mp h'
+      · intro hxy
+        have h' : evalRole I (c.rep (.pos r)).inv x y := hs x y hxy
+        exact (evalRole_inv I (c.rep (.pos r)) x y).mp h'
+
+theorem evalChain_pullback_general {D : Type} {R : RBox} (c : ValidGeneralCollapse R)
+    {I : RInterp D}
+    (hsym : ∀ e, c.rep e.inv = c.rep e → ∀ x y, evalRole I (c.rep e) x y → evalRole I (c.rep e).inv x y)
+    (cs : List RoleExpr) (x y : D) :
+    evalChain (pullbackInterp c.rep I) cs x y ↔ evalChain I (cs.map c.rep) x y := by
+  induction cs generalizing x y with
+  | nil => exact Iff.rfl
+  | cons a rest ih =>
+    cases rest with
+    | nil => exact evalRole_pullback_general c hsym a x y
+    | cons b rest' =>
+      constructor
+      · rintro ⟨m, h1, h2⟩
+        exact ⟨m, (evalRole_pullback_general c hsym a x m).mp h1, (ih m y).mp h2⟩
+      · rintro ⟨m, h1, h2⟩
+        exact ⟨m, (evalRole_pullback_general c hsym a x m).mpr h1, (ih m y).mpr h2⟩
+
+/-- Forward soundness of general inverse-closed + self-inverse collapsing:
+    every model of `R` models `collapseRBoxWithSym c.rep R`. -/
+theorem models_general_collapse_of_models {D : Type} {I : RInterp D} {R : RBox}
+    (c : ValidGeneralCollapse R) (hM : Models I R) :
+    Models I (collapseRBoxWithSym c.rep R) := by
+  have heq : ∀ e x y, evalRole I e x y ↔ evalRole I (c.rep e) x y :=
+    fun e => roleEquiv_sound hM (c.rep_equiv e)
+  have heq_inv : ∀ e x y, evalRole I e.inv x y ↔ evalRole I (c.rep e).inv x y := by
+    intro e x y
+    rw [evalRole_inv, evalRole_inv]
+    exact heq e y x
+  intro ax hax
+  rw [collapseRBoxWithSym, List.mem_append] at hax
+  rcases hax with hcol | hsym_mem
+  · rw [collapseRBox, List.mem_map] at hcol
+    rcases hcol with ⟨orig, horig, rfl⟩
+    have hsat := hM orig horig
+    cases orig with
+    | sub a b =>
+      intro x y h
+      exact (heq b x y).mp (hsat x y ((heq a x y).mpr h))
+    | chain cs b =>
+      intro x y h
+      exact (heq b x y).mp (hsat x y ((evalChain_congr heq cs x y).mpr h))
+    | equiv a b =>
+      intro x y
+      exact (heq a x y).symm.trans ((hsat x y).trans (heq b x y))
+    | inverseOf a b =>
+      intro x y
+      exact (heq a x y).symm.trans ((hsat x y).trans (heq_inv b x y))
+    | sym a =>
+      intro x y h
+      exact (heq_inv a x y).mp (hsat x y ((heq a x y).mpr h))
+    | trans a =>
+      intro x y z h1 h2
+      exact (heq a x z).mp (hsat x y z ((heq a x y).mpr h1) ((heq a y z).mpr h2))
+  · rw [List.mem_map] at hsym_mem
+    rcases hsym_mem with ⟨e, he, rfl⟩
+    rw [List.mem_filter, beq_iff_eq] at he
+    intro x y h
+    rcases c.rep_inv_or_self e with hinv | ⟨heqself, _⟩
+    · have h1 : c.rep e = (c.rep e).inv := he.2.symm.trans hinv
+      rw [← h1]; exact h
+    · have h1 : evalRole I e x y := (heq e x y).mpr h
+      have h2 : evalRole I e.inv x y := (roleEquiv_sound hM heqself x y).mp h1
+      exact (heq_inv e x y).mp h2
+
+/-- Pullback interpretation restricted to roles occurring in `R`: any model `I` of
+    `collapseRBoxWithSym c.rep R` pulls back to a model of `R`, preserving both
+    polarity-flipping pairs and self-inverse classes. -/
+theorem models_pullback_of_general_collapse {D : Type} {I : RInterp D} {R : RBox}
+    (c : ValidGeneralCollapse R)
+    (hI : Models I (collapseRBoxWithSym c.rep R)) :
+    Models (pullbackInterp (fun e => if e ∈ rboxRoles R ∨ e.inv ∈ rboxRoles R then c.rep e else e) I) R := by
+  -- Use a clean local interpretation `J` that agrees with `I` on `c.rep e` for all `e ∈ rboxRoles R`.
+  have hsym_in : ∀ e ∈ rboxRoles R, c.rep e.inv = c.rep e →
+      ∀ x y, evalRole I (c.rep e) x y → evalRole I (c.rep e).inv x y := by
+    intro e he hself
+    apply hI (.sym (c.rep e))
+    rw [collapseRBoxWithSym, List.mem_append]
+    right
+    exact List.mem_map.mpr ⟨e, List.mem_filter.mpr ⟨he, beq_iff_eq.mpr hself⟩, rfl⟩
+  let g : RoleExpr → RoleExpr := fun e => if e ∈ rboxRoles R ∨ e.inv ∈ rboxRoles R then c.rep e else e
+  have heval_in : ∀ e, e ∈ rboxRoles R → ∀ x y,
+      evalRole (pullbackInterp g I) e x y ↔ evalRole I (c.rep e) x y := by
+    intro e he x y
+    cases e with
+    | pos r =>
+      show evalRole I (g (.pos r)) x y ↔ evalRole I (c.rep (.pos r)) x y
+      simp [g, he]
+    | neg r =>
+      show evalRole I (g (.pos r)) y x ↔ evalRole I (c.rep (.neg r)) x y
+      have hpos_in : RoleExpr.pos r ∈ rboxRoles R ∨ (RoleExpr.pos r).inv ∈ rboxRoles R := Or.inr he
+      have hg : g (.pos r) = c.rep (.pos r) := by simp [g, hpos_in]
+      rw [hg]
+      rcases c.rep_inv_or_self (.pos r) with hinv | ⟨_, hself⟩
+      · have h1 : c.rep (.neg r) = (c.rep (.pos r)).inv := hinv
+        rw [h1, evalRole_inv]
+      · have hself_neg : c.rep (RoleExpr.neg r).inv = c.rep (RoleExpr.neg r) := by
+          simpa [RoleExpr.inv] using hself.symm
+        have hs := hsym_in (.neg r) he hself_neg
+        have h1 : c.rep (.pos r) = c.rep (.neg r) := hself.symm
+        rw [h1]
+        constructor
+        · intro hyx
+          exact (evalRole_inv I (c.rep (.neg r)) y x).mp (hs y x hyx)
+        · intro hxy
+          exact (evalRole_inv I (c.rep (.neg r)) x y).mp (hs x y hxy)
+  have heval_chain : ∀ cs, (∀ e ∈ cs, e ∈ rboxRoles R) → ∀ x y,
+      evalChain (pullbackInterp g I) cs x y ↔ evalChain I (cs.map c.rep) x y := by
+    intro cs hcs x y
+    induction cs generalizing x y with
+    | nil => exact Iff.rfl
+    | cons a rest ih =>
+      have ha : a ∈ rboxRoles R := hcs a (by simp)
+      have hrest : ∀ e ∈ rest, e ∈ rboxRoles R := fun e he => hcs e (by simp [he])
+      cases rest with
+      | nil => exact heval_in a ha x y
+      | cons b rest' =>
+        constructor
+        · rintro ⟨m, h1, h2⟩
+          exact ⟨m, (heval_in a ha x m).mp h1, (ih hrest m y).mp h2⟩
+        · rintro ⟨m, h1, h2⟩
+          exact ⟨m, (heval_in a ha x m).mpr h1, (ih hrest m y).mpr h2⟩
+  intro ax hax
+  have hsat : satRAxiom I (collapseAxiom c.rep ax) := by
+    apply hI (collapseAxiom c.rep ax)
+    rw [collapseRBoxWithSym, List.mem_append]
+    left
+    exact List.mem_map.mpr ⟨ax, hax, rfl⟩
+  have hmem : ∀ e ∈ axiomRoles ax, e ∈ rboxRoles R :=
+    fun e he => List.mem_flatMap.mpr ⟨ax, hax, he⟩
+  cases ax with
+  | sub a b =>
+    intro x y h
+    rw [heval_in a (hmem a (by simp [axiomRoles]))] at h
+    rw [heval_in b (hmem b (by simp [axiomRoles]))]
+    exact hsat x y h
+  | chain cs b =>
+    intro x y h
+    rw [heval_chain cs (fun e he => hmem e (by simp [axiomRoles, he]))] at h
+    rw [heval_in b (hmem b (by simp [axiomRoles]))]
+    exact hsat x y h
+  | equiv a b =>
+    intro x y
+    rw [heval_in a (hmem a (by simp [axiomRoles])), heval_in b (hmem b (by simp [axiomRoles]))]
+    exact hsat x y
+  | inverseOf a b =>
+    intro x y
+    have ha := heval_in a (hmem a (by simp [axiomRoles])) x y
+    have hb := heval_in b (hmem b (by simp [axiomRoles])) y x
+    have hbi : evalRole (pullbackInterp g I) b.inv x y ↔ evalRole I (c.rep b).inv x y := by
+      rw [evalRole_inv, evalRole_inv]; exact hb
+    exact ha.trans ((hsat x y).trans hbi.symm)
+  | sym a =>
+    intro x y h
+    have ha1 := heval_in a (hmem a (by simp [axiomRoles])) x y
+    have ha2 := heval_in a (hmem a (by simp [axiomRoles])) y x
+    rw [evalRole_inv]
+    exact ha2.mpr ((evalRole_inv I (c.rep a) x y).mp (hsat x y (ha1.mp h)))
+  | trans a =>
+    intro x y z h1 h2
+    have h1' := (heval_in a (hmem a (by simp [axiomRoles])) x y).mp h1
+    have h2' := (heval_in a (hmem a (by simp [axiomRoles])) y z).mp h2
+    exact (heval_in a (hmem a (by simp [axiomRoles])) x z).mpr (hsat x y z h1' h2')
+
+/-- Full equisatisfiability for inverse-closed + self-inverse role collapsing. -/
+theorem general_collapse_models_iff {D : Type} {R : RBox} (c : ValidGeneralCollapse R) :
+    (∃ I : RInterp D, Models I R) ↔ (∃ I : RInterp D, Models I (collapseRBoxWithSym c.rep R)) :=
+  ⟨fun ⟨I, hI⟩ => ⟨I, models_general_collapse_of_models c hI⟩,
+   fun ⟨_I, hI⟩ => ⟨_, models_pullback_of_general_collapse c hI⟩⟩
+
+/-- Concrete self-inverse witness `{r ⊑ s, s ⊑ r⁻}`: without emitting `Sym(rep r)`,
+    naive collapsing yields tautologies only, losing the symmetry constraint. -/
+def R_self_inv : RBox :=
+  [ .sub (.pos 0) (.pos 1),
+    .sub (.pos 1) (.neg 0) ]
+
+def repSelfInv : RoleExpr → RoleExpr
+  | .pos 0 | .neg 0 | .pos 1 | .neg 1 => .pos 0
+  | e => e
+
+theorem self_inv_naive_collapse_loses_sym :
+    ∃ (I : RInterp Bool),
+      Models I (collapseRBox repSelfInv R_self_inv) ∧
+      ¬ (∀ x y, evalRole I (.pos 0) x y → evalRole I (.pos 0) y x) := by
+  refine ⟨⟨fun _ x y => x = false ∧ y = true⟩, ?_, ?_⟩
+  · intro ax hax
+    simp [collapseRBox, collapseAxiom, R_self_inv, repSelfInv] at hax
+    rcases hax with rfl | rfl <;> (intro x y h; exact h)
+  · intro h
+    have h1 := h false true ⟨rfl, rfl⟩
+    cases h1.1
+
+theorem self_inv_with_sym_preserves_sym :
+    ∀ {D : Type} (I : RInterp D),
+      Models I (collapseRBoxWithSym repSelfInv R_self_inv) →
+      ∀ x y, evalRole I (.pos 0) x y → evalRole I (.pos 0) y x := by
+  intro D I hM x y hxy
+  have hmem : RAxiom.sym (.pos 0) ∈ collapseRBoxWithSym repSelfInv R_self_inv := by decide
+  exact hM (.sym (.pos 0)) hmem x y hxy
+
+/-! ### Completeness of Rank Certificates & Bridge to HKS (2006) Definition 2 Regularity -/
+
+/-- Two-sided inverse-invariant strict partial order on role expressions (matching
+    HKS 2006 Def. 2 after normalizing `ρ ⊑ R⁻` to `inv(ρ) ⊑ R`). -/
+structure TwoSidedStrictRoleOrder (lt : RoleExpr → RoleExpr → Prop) : Prop where
+  irrefl : ∀ a, ¬ lt a a
+  trans : ∀ a b c, lt a b → lt b c → lt a c
+  invL : ∀ a b, lt a b ↔ lt a.inv b
+  invR : ∀ a b, lt a b ↔ lt a b.inv
+
+/-- Horrocks, Kutz, and Sattler (KR 2006, Definition 2) regularity on an RBox
+    without non-trivial equivalent-role cycles: every non-equivalent unary inclusion
+    and every role chain of length ≥ 2 obeys a two-sided strict regular order. -/
+def HKSRegular (R : RBox) : Prop :=
+  ∃ lt : RoleExpr → RoleExpr → Prop,
+    TwoSidedStrictRoleOrder lt ∧
+    (∀ a b, RAxiom.sub a b ∈ R → a ≠ b → a ≠ b.inv → lt a b) ∧
+    (∀ cs p, RAxiom.chain cs p ∈ R → cs.length ≥ 2 → ChainRegular lt cs p)
+
+/-- Two-sided Amended Section 11.2: collapses inverse-closed and self-inverse
+    equivalent-role classes (`ValidGeneralCollapse`), then requires `HKSRegular`
+    on the collapsed RBox (with explicit `Sym` on self-inverse classes). -/
+def AmendedSection11Full (R : RBox) : Prop :=
+  ∃ c : ValidGeneralCollapse R, HKSRegular (collapseRBoxWithSym c.rep R)
+
+/-- Bridge theorem: every RBox admissible under `AmendedSection11Full` reduces via
+    model-preserving quotienting (`general_collapse_models_iff`) to an HKS-regular
+    RBox (whose consistency is decidable by Horrocks, Kutz, and Sattler 2006, Thm. 1). -/
+theorem amended_implies_hks_regular {R : RBox} (h : AmendedSection11Full R) :
+    ∃ c : ValidGeneralCollapse R,
+      HKSRegular (collapseRBoxWithSym c.rep R) ∧
+      ∀ (D : Type), (∃ I : RInterp D, Models I R) ↔ (∃ I : RInterp D, Models I (collapseRBoxWithSym c.rep R)) := by
+  rcases h with ⟨c, hreg⟩
+  exact ⟨c, hreg, fun _ => general_collapse_models_iff c⟩
+
+private theorem countPred_le_of_imp {α : Type} (p q : α → Prop) [DecidablePred p] [DecidablePred q]
+    (xs : List α) (himp : ∀ x ∈ xs, p x → q x) :
+    (xs.filter (fun x => decide (p x))).length ≤ (xs.filter (fun x => decide (q x))).length := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons b bs ih =>
+    have hsub := ih (fun x hx => himp x (List.mem_cons_of_mem b hx))
+    simp only [List.filter_cons]
+    by_cases hpb : p b
+    · have hqb : q b := himp b (List.mem_cons_self ..) hpb
+      simp [hpb, hqb]; omega
+    · by_cases hqb : q b <;> simp [hpb, hqb] <;> omega
+
+private theorem countPred_lt_of_imp {α : Type} (p q : α → Prop) [DecidablePred p] [DecidablePred q]
+    (xs : List α) (himp : ∀ x ∈ xs, p x → q x)
+    (hwit : ∃ w ∈ xs, q w ∧ ¬ p w) :
+    (xs.filter (fun x => decide (p x))).length < (xs.filter (fun x => decide (q x))).length := by
+  induction xs with
+  | nil =>
+    rcases hwit with ⟨w, hw, _⟩
+    cases hw
+  | cons a rest ih =>
+    rcases hwit with ⟨w, hw, hqw, hnpw⟩
+    simp only [List.mem_cons] at hw
+    have himp_rest : ∀ x ∈ rest, p x → q x := fun x hx => himp x (List.mem_cons_of_mem a hx)
+    have hle_rest := countPred_le_of_imp p q rest himp_rest
+    rcases hw with rfl | hwr
+    · simp only [List.filter_cons, decide_eq_true_eq]
+      simp [hqw, hnpw]; omega
+    · have hlt := ih himp_rest ⟨w, hwr, hqw, hnpw⟩
+      simp only [List.filter_cons]
+      by_cases hpa : p a
+      · have hqa : q a := himp a (List.mem_cons_self ..) hpa
+        simp [hpa, hqa]; omega
+      · by_cases hqa : q a <;> simp [hpa, hqa] <;> omega
+
+/-- Completeness of rank certificates: EVERY finite RBox admissible under
+    `AmendedSection11Full` admits an inverse-invariant `Nat`-valued rank function
+    accepted by `checkRankCertificate`. -/
+theorem checkRankCertificate_complete {R : RBox} (c : ValidGeneralCollapse R)
+    (hreg : HKSRegular (collapseRBoxWithSym c.rep R)) :
+    ∃ rank : RoleExpr → Nat,
+      (∀ e, rank e.inv = rank e) ∧
+      checkRankCertificate R c.rep rank = true := by
+  classical
+  rcases hreg with ⟨lt, hord, hsub, hchain⟩
+  let colRoles : List RoleExpr := (rboxRoles R).map c.rep
+  let univ : List Nat := (colRoles.map RoleExpr.base).eraseDups
+  let rank : RoleExpr → Nat := fun e =>
+    (univ.filter (fun k => decide (lt (.pos k) e))).length
+  have hlt_base : ∀ a b, lt a b ↔ lt (.pos a.base) (.pos b.base) := by
+    intro a b
+    have ha : lt a b ↔ lt (.pos a.base) b := by
+      cases a with
+      | pos _ => exact Iff.rfl
+      | neg _ => exact (hord.invL (.pos _) b).symm
+    have hb : lt (.pos a.base) b ↔ lt (.pos a.base) (.pos b.base) := by
+      cases b with
+      | pos _ => exact Iff.rfl
+      | neg _ => exact (hord.invR (.pos _) (.pos _)).symm
+    exact ha.trans hb
+  have hrank_inv : ∀ e, rank e.inv = rank e := by
+    intro e
+    show (univ.filter (fun k => decide (lt (.pos k) e.inv))).length =
+         (univ.filter (fun k => decide (lt (.pos k) e))).length
+    congr 1
+    apply List.filter_congr
+    intro k _
+    simp only [decide_eq_decide]
+    exact (hord.invR (.pos k) e).symm
+  have hrank_mono : ∀ a b, a ∈ colRoles → lt a b → rank a < rank b := by
+    intro a b ha hab
+    apply countPred_lt_of_imp (fun k => lt (.pos k) a) (fun k => lt (.pos k) b) univ
+    · intro k _ hka
+      exact hord.trans _ _ _ hka hab
+    · refine ⟨a.base, ?_, ?_, ?_⟩
+      · exact List.mem_eraseDups.mpr (List.mem_map.mpr ⟨a, ha, rfl⟩)
+      · have h1 := (hlt_base a b).mp hab
+        cases b with
+        | pos _ => exact h1
+        | neg _ => exact (hord.invR (.pos a.base) (.pos _)).mp h1
+      · intro hself
+        have := (hlt_base (.pos a.base) a).mp hself
+        exact hord.irrefl (.pos a.base) this
+  refine ⟨rank, hrank_inv, ?_⟩
+  rw [checkRankCertificate, List.all_eq_true]
+  intro ax hax
+  have hcol_mem : collapseAxiom c.rep ax ∈ collapseRBoxWithSym c.rep R := by
+    rw [collapseRBoxWithSym, List.mem_append]
+    left
+    exact List.mem_map.mpr ⟨ax, hax, rfl⟩
+  have hin_col : ∀ e ∈ axiomRoles ax, c.rep e ∈ colRoles := fun e he =>
+    List.mem_map.mpr ⟨e, List.mem_flatMap.mpr ⟨ax, hax, he⟩, rfl⟩
+  cases ax with
+  | sub a b =>
+    simp only [checkAxiomRank, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq]
+    by_cases h1 : c.rep a = c.rep b
+    · left; left; exact h1
+    · by_cases h2 : c.rep a = (c.rep b).inv
+      · left; right; exact h2
+      · right
+        have hlt := hsub (c.rep a) (c.rep b) hcol_mem h1 h2
+        exact hrank_mono (c.rep a) (c.rep b) (hin_col a (by simp [axiomRoles])) hlt
+  | chain cs p =>
+    simp only [checkAxiomRank]
+    by_cases hlen : cs.length < 2
+    · simp [hlen]
+    · simp only [hlen, ↓reduceIte]
+      have hlen2 : (cs.map c.rep).length ≥ 2 := by simp; omega
+      have hcr := hchain (cs.map c.rep) (c.rep p) hcol_mem hlen2
+      have hcs_in : ∀ x ∈ cs.map c.rep, x ∈ colRoles := by
+        intro x hx
+        rw [List.mem_map] at hx
+        rcases hx with ⟨e, he, rfl⟩
+        exact hin_col e (by simp [axiomRoles, he])
+      unfold checkChainRank
+      simp only [Bool.or_eq_true, beq_iff_eq, List.all_eq_true, decide_eq_true_eq]
+      rcases hcr with h1 | h2 | ⟨tail, h3, h3lt⟩ | ⟨init, h4, h4lt⟩
+      · left; left; left; exact h1
+      · left; left; right
+        intro x hx
+        exact hrank_mono x (c.rep p) (hcs_in x hx) (h2 x hx)
+      · left; right
+        rw [h3]
+        simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, decide_eq_true_eq]
+        refine ⟨trivial, fun x hx => hrank_mono x (c.rep p) (hcs_in x (by rw [h3]; simp [hx])) (h3lt x hx)⟩
+      · right
+        have hrev : (cs.map c.rep).reverse = c.rep p :: init.reverse := by
+          rw [h4, List.reverse_append, List.reverse_singleton, List.singleton_append]
+        rw [hrev]
+        simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, decide_eq_true_eq]
+        refine ⟨trivial, fun x hx => ?_⟩
+        have hx' : x ∈ init := List.mem_reverse.mp hx
+        exact hrank_mono x (c.rep p) (hcs_in x (by rw [h4]; simp [hx'])) (h4lt x hx')
+  | equiv _ _ | inverseOf _ _ | sym _ | trans _ =>
+    simp [checkAxiomRank]
+
+/-- Soundness + completeness equivalence for rank certificates over `AmendedSection11Full`. -/
+theorem checkRankCertificate_sound_full {R : RBox} (c : ValidGeneralCollapse R)
+    (rank : RoleExpr → Nat) (hrinv : ∀ e, rank e.inv = rank e)
+    (hcheck : checkRankCertificate R c.rep rank = true) :
+    AmendedSection11Full R := by
+  refine ⟨c, fun a b => rank a < rank b, ?_, ?_, ?_⟩
+  · constructor
+    · intro a; exact Nat.lt_irrefl _
+    · intro a b d; exact Nat.lt_trans
+    · intro a b; rw [hrinv a]
+    · intro a b; rw [hrinv b]
+  · intro a b hm hne hnei
+    rw [collapseRBoxWithSym, List.mem_append] at hm
+    rcases hm with hcol | hsym
+    · rw [collapseRBox, List.mem_map] at hcol
+      rcases hcol with ⟨orig, horig, hax⟩
+      cases orig with
+      | sub x y =>
+        simp only [collapseAxiom, RAxiom.sub.injEq] at hax
+        rcases hax with ⟨rfl, rfl⟩
+        have ha := List.all_eq_true.mp hcheck (.sub x y) horig
+        simp only [checkAxiomRank, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at ha
+        rcases ha with (h1 | h2) | h3
+        · exact absurd h1 hne
+        · exact absurd h2 hnei
+        · exact h3
+      | chain _ _ | equiv _ _ | inverseOf _ _ | sym _ | trans _ =>
+        simp [collapseAxiom] at hax
+    · rw [List.mem_map] at hsym
+      rcases hsym with ⟨_, _, hax⟩
+      cases hax
+  · intro cs p hm hlen
+    rw [collapseRBoxWithSym, List.mem_append] at hm
+    rcases hm with hcol | hsym
+    · rw [collapseRBox, List.mem_map] at hcol
+      rcases hcol with ⟨orig, horig, hax⟩
+      cases orig with
+      | chain ocs op =>
+        simp only [collapseAxiom, RAxiom.chain.injEq] at hax
+        rcases hax with ⟨rfl, rfl⟩
+        have ha := List.all_eq_true.mp hcheck (.chain ocs op) horig
+        have hlen' : ¬ (ocs.length < 2) := by
+          have : ocs.length = (ocs.map c.rep).length := by simp
+          omega
+        simp only [checkAxiomRank, hlen', ↓reduceIte] at ha
+        exact checkChainRank_sound ha
+      | sub _ _ | equiv _ _ | inverseOf _ _ | sym _ | trans _ =>
+        simp [collapseAxiom] at hax
+    · rw [List.mem_map] at hsym
+      rcases hsym with ⟨_, _, hax⟩
+      cases hax
+
+theorem amended_iff_rankCertificate {R : RBox} (c : ValidGeneralCollapse R) :
+    HKSRegular (collapseRBoxWithSym c.rep R) ↔
+    ∃ rank : RoleExpr → Nat,
+      (∀ e, rank e.inv = rank e) ∧
+      checkRankCertificate R c.rep rank = true :=
+  ⟨checkRankCertificate_complete c, fun ⟨rank, hrinv, hchk⟩ => by
+    refine ⟨fun a b => rank a < rank b, ?_, ?_, ?_⟩
+    · exact ⟨fun _ => Nat.lt_irrefl _, fun _ _ _ => Nat.lt_trans,
+             fun a _ => by rw [hrinv a], fun _ b => by rw [hrinv b]⟩
+    · intro a b hm hne hnei
+      rw [collapseRBoxWithSym, List.mem_append] at hm
+      rcases hm with hcol | hsym
+      · rw [collapseRBox, List.mem_map] at hcol
+        rcases hcol with ⟨orig, horig, hax⟩
+        cases orig with
+        | sub x y =>
+          simp only [collapseAxiom, RAxiom.sub.injEq] at hax
+          rcases hax with ⟨rfl, rfl⟩
+          have ha := List.all_eq_true.mp hchk (.sub x y) horig
+          simp only [checkAxiomRank, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at ha
+          rcases ha with (h1 | h2) | h3
+          · exact absurd h1 hne
+          · exact absurd h2 hnei
+          · exact h3
+        | chain _ _ | equiv _ _ | inverseOf _ _ | sym _ | trans _ => simp [collapseAxiom] at hax
+      · rw [List.mem_map] at hsym; rcases hsym with ⟨_, _, hax⟩; cases hax
+    · intro cs p hm hlen
+      rw [collapseRBoxWithSym, List.mem_append] at hm
+      rcases hm with hcol | hsym
+      · rw [collapseRBox, List.mem_map] at hcol
+        rcases hcol with ⟨orig, horig, hax⟩
+        cases orig with
+        | chain ocs op =>
+          simp only [collapseAxiom, RAxiom.chain.injEq] at hax
+          rcases hax with ⟨rfl, rfl⟩
+          have ha := List.all_eq_true.mp hchk (.chain ocs op) horig
+          have hlen' : ¬ (ocs.length < 2) := by
+            have : ocs.length = (ocs.map c.rep).length := by simp
+            omega
+          simp only [checkAxiomRank, hlen', ↓reduceIte] at ha
+          exact checkChainRank_sound ha
+        | sub _ _ | equiv _ _ | inverseOf _ _ | sym _ | trans _ => simp [collapseAxiom] at hax
+      · rw [List.mem_map] at hsym; rcases hsym with ⟨_, _, hax⟩; cases hax⟩
+
 end Owl2Verify.Section11
