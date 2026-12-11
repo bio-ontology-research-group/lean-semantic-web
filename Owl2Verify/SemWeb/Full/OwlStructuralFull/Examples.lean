@@ -169,7 +169,9 @@ theorem typing_examples :
 
 /-- §7.1 "DataIntersectionOf( xsd:nonNegativeInteger xsd:nonPositiveInteger )" has arity one;
 §8.4.1: a two-property `DataSomeValuesFrom` can never meet "a data range DR whose arity MUST be
-n", since every data range defined by the document is unary. -/
+n", since every data range defined by the document is unary. This is intended: §7 and §8.4 say
+that n-ary data ranges are a hook for extensions of OWL 2 (Observation 13, refuted by the
+review as a defect). -/
 theorem arity_examples :
     (DataRange.DataIntersectionOf [.Datatype (xsd "nonNegativeInteger"),
       .Datatype (xsd "nonPositiveInteger")]).arity = some 1 ∧

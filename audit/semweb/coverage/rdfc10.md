@@ -8,15 +8,29 @@
 | Open Errata for RDF-CANON | fetched 10 Dec 2026; the static page lists no errata (the list is filled in by script from the GitHub issue tracker) | https://w3c.github.io/rdf-canon/errata/ | `.../src/errata.html`, `errata.txt` |
 | RDFC-1.0 test suite (manifest and all 128 non-empty `.nq` files) | fetched 10 Dec 2026 | https://w3c.github.io/rdf-canon/tests/ | `.../src/tests/` |
 
-Lean module: `Owl2Verify/SemWeb/Full/Rdfc10.lean`, namespace `Owl2Verify.SemWeb.Full.Rdfc10`
-(imports the earlier fragment module `Owl2Verify.SemWeb.RdfModel`, only to restate its finding).
+Lean module: `Owl2Verify/SemWeb/Full/Rdfc10.lean`, namespace `Owl2Verify.SemWeb.Full.Rdfc10`. Since the
+completion pass it only imports its parts under `Owl2Verify/SemWeb/Full/Rdfc10/`: `Core` (the
+translation of RDFC-1.0 and the examples), `Validation` (RDFMODEL-4, every-hash results, test
+suite sample; the only part importing the earlier fragment module `Owl2Verify.SemWeb.RdfModel`),
+`NQuads` (step 1: the N-Quads grammar), `Utf8` (the §3.2 UTF-8 note), `Urgna2012` (Appendix C),
+`Checks` (completion-pass checks). Declaration names are unchanged.
+
+Also used: RDF 1.1 N-Quads (W3C Recommendation 25 February 2014, https://www.w3.org/TR/n-quads/)
+and RDF 1.1 N-Triples §4 (Canonical N-Triples), saved for the Turtle-family translation under
+`$DATA/semweb-audit-scratch/full/turtle-family/src/`; official map-test results
+(`testNNN-rdfc10map.json`, fetched 11 Dec 2026) under `.../full/rdfc10/complete/maps/`.
 
 ## Summary
 
-- Inventory: 105 items (one table row each). Full: 92. Simplified: 6. Parameter: 3. Omitted: 4
-  (one of which is the three informative appendices together).
-- Lean: 1,492 lines; 40 theorems and 3 examples, all proved (`decide`, `decide +kernel`,
-  `rfl`, short inductions); no `sorry`, no axioms beyond `propext`/`Classical.choice`/`Quot.sound`.
+- Inventory (after the December 2026 completion pass): 120 items (one table row each). Full: 109.
+  Simplified: 5. Parameter: 3. Omitted: 3. (Before: 105 items; 92 / 6 / 3 / 4.)
+- Lean: 2,829 lines in 7 files (before: 1,492 in one; about 330 of the new lines are test files
+  stored as code points); 76 theorems and 23 examples (before: 40 and 3), all proved (`decide`,
+  `decide +kernel`, `rfl`, `omega`, short inductions); no `sorry`, no axioms beyond
+  `propext`/`Classical.choice`/`Quot.sound`.
+- Step 1 is now included: `canonicalizeDoc` takes an N-Quads document (the grammar of RDF 1.1
+  N-Quads transcribed) and returns the canonical N-Quads text; on eight official test files it
+  returns the official output text exactly.
 - The whole algorithm runs as one total Lean function, `canonicalize : Params → Dataset →
   Except CanonError Str` (steps 1-7 of §4.4.3, with Issue Identifier, Hash First Degree Quads,
   Hash Related Blank Node, Hash N-Degree Quads with the permutation search and both early exits,
@@ -38,8 +52,9 @@ Three most important limits, in plain words:
    the §3.1 claim that it gives equal output exactly for isomorphic datasets (that claim is
    false: the earlier audit's counterexample, RDFMODEL-4, is reproduced here). These hold only
    on the checked examples.
-3. Parsing N-Quads input (step 1, "If the input dataset is an N-Quads document, parse that
-   document") is left out: inputs are Lean values; the test files were converted by a script.
+3. Where the text leaves a choice open, one choice is fixed: the order of results with equal
+   N-degree hashes (step 5.3) and of permutations (step 5.4), and the treatment of blank lines in
+   N-Quads input. IRI syntax (RFC 3987) is not checked beyond the scheme.
 
 ## Coverage table
 
@@ -56,7 +71,7 @@ Three most important limits, in plain words:
 | §3.1 | hash: lowercase hexadecimal representation of a digest | `HashAlgorithm.digest`, `HashAlgorithm.LowerHex` | parameter | property stated as a `Prop`; stand-in `idHash` does not satisfy it |
 | §3.1 | hash algorithm: SHA-256 default; MUST support SHA-256 and SHA-384, parameterised | `HashAlgorithm`, `Params.hash` | parameter | SHA-256/384 not implemented in the module |
 | §3.1 | identifier issuer | `IdentifierIssuer` | full | |
-| §3.1 | input blank node identifier map | `Term.blank`, `inputBlankNodeIdentifierMap` | simplified | blank nodes are represented by their identifiers, so the map is the identity |
+| §3.1 | input blank node identifier map | `Term.blank`, `inputBlankNodeIdentifierMap` | simplified | blank nodes are represented by their identifiers, so the map is the identity. Exact for N-Quads input (step 1 keeps the document's labels); the other case, "identifiers are assigned arbitrarily for each blank node … not previously identified", cannot arise because Lean values have no blank nodes without an identifier |
 | §3.1 | input dataset | `Dataset` | full | |
 | §3.1 | mention (subject, predicate, object or graph name) | `Quad.components`, `mentions` | full | |
 | §3.1 | mention set Q[n] | `mentionSet`, `CanonicalizationState.quadsFor` | full | |
@@ -65,7 +80,7 @@ Three most important limits, in plain words:
 | §3.2 | blank node identifier (string; `_:` prefix in concrete syntax) | `Term.blank`, `termNQ` | full | stored without `_:`; `_:` added on serialization |
 | §3.2 | default graph | `Quad.graphName = none` | full | |
 | §3.2 | graph name | `Quad.graphName` | full | |
-| §3.2 | IRI (conforms to RFC 3987) | `Term.iri` | simplified | IRI syntax not checked (any string) |
+| §3.2 | IRI (conforms to RFC 3987) | `Term.iri` | simplified | IRI syntax not checked (any string) in the algorithm; the N-Quads parser checks the IRIREF characters and the scheme only. Full RFC 3987 syntax is another specification |
 | §3.2 | object, predicate, subject | `Quad` fields, `Quad.wf` | full | RDF 1.1 position restrictions in `Quad.wf` |
 | §3.2 | RDF dataset "considered to be a set of quads" | `Dataset`, `Dataset.toSet` | full | list read as a set; duplicates removed before step 2 |
 | §3.2 | RDF graph, RDF triple | `Quad` with `graphName` | full | a graph is the quads with one graph name |
@@ -73,7 +88,7 @@ Three most important limits, in plain words:
 | §3.2 | string: sequence of Unicode characters | `Str` (list of code points), `isUnicodeScalar` | full | |
 | §3.2 | true and false | `Bool` | full | |
 | §3.2 | Unicode code point order (total order comparing code points) | `Params.lt`, `cpLt`, `IsStrictTotalOrder`, `cpLt_isStrictTotalOrder` | parameter | reference implementation proved to be a strict total order |
-| §3.2 | note: UTF-8 byte order equals code point order | example after `cpLt_isStrictTotalOrder` | simplified | one pair checked (BMP vs astral, where UTF-16 differs) |
+| §3.2 | note: UTF-8 byte order equals code point order | `utf8`, `utf8Encode`, `utf8_order_eq_codepoint_order` | full | proved for all strings of code points up to U+10FFFF (UTF-8 from RFC 3629 §3) |
 | §4.2 | canonicalization state | `CanonicalizationState` | full | |
 | §4.2 | blank node to quads map | `CanonicalizationState.blankNodeToQuads` | full | ordered map, keys in order of first appearance |
 | §4.2 | hash to blank nodes map | `CanonicalizationState.hashToBlankNodes` | full | |
@@ -85,7 +100,16 @@ Three most important limits, in plain words:
 | §4.4.3 | "Implementations MUST defend against potential denial-of-service attacks by raising suitable exceptions and terminating early" | `Guard`, `Budget`, `tickCall`, `tickPerm`, `CanonError` | full | budget of N-degree calls (per blank node, as the Note suggests) and of permutations; limits are parameters |
 | §4.4.3 | Note: limit calls to Hash N-Degree Quads based on number of blank nodes | `initialBudget` | full | |
 | §4.4.3 | step 1: create the canonicalization state | `initState` | full | |
-| §4.4.3 | step 1: "If the input dataset is an N-Quads document, parse that document" | — | omitted | N-Quads parsing is another specification; inputs are Lean values |
+| §4.4.3 | step 1: "If the input dataset is an N-Quads document, parse that document … retaining any blank node identifiers used within that document in the input blank node identifier map" | `canonicalizeDatasetDoc`, `canonicalizeDoc`, `NQuads.parseNQuads`, `DocError` | full | the N-Quads grammar is transcribed (rows marked [N-QUADS] below); labels are kept as the blank nodes' identifiers |
+| [N-QUADS] §4 | [1] nquadsDoc ::= statement? (EOL statement)* EOL?; [8] EOL ::= [#xD#xA]+ | `NQuads.nquadsDoc`, `NQuads.statementsAfter`, `NQuads.mergeEols` | full | `mergeEol = false` is the literal grammar (rejects comment-only lines, RDF 1.1 erratum 24); `true`, used by step 1, merges EOLs separated by white space/comments (Observation 10) |
+| [N-QUADS] §4, §5.2 | [2] statement ::= subject predicate object graphLabel? '.'; triple added to the named graph or the default graph | `NQuads.statement` | full | |
+| [N-QUADS] §4 | [3] subject, [4] predicate, [5] object, [6] graphLabel | `NQuads.nodeTerm`, `NQuads.predTerm`, `NQuads.objectTerm` | full | |
+| [N-QUADS] §4, §5.1 | [7] literal, [144s] LANGTAG; literal constructor (rdf:langString with LANGTAG, xsd:string by default) | `NQuads.objectTerm`, `NQuads.readLang` | full | |
+| [N-QUADS] §4, §5.1 | [10] IRIREF, [11] STRING_LITERAL_QUOTE; "with the escape sequences unescaped" | `NQuads.readIri`, `NQuads.readString`, `NQuads.isIriChar`, `NQuads.isStringChar` | full | |
+| [N-QUADS] §4 | [12] UCHAR, [153s] ECHAR, [162s] HEX | `NQuads.readUchar`, `NQuads.echarVal`, `NQuads.readHex`, `NQuads.isHex` | full | the value of a UCHAR must be a Unicode scalar value (the grammar is silent; Observation 10) |
+| [N-QUADS] §4, §2.4 | [141s] BLANK_NODE_LABEL, [157s] PN_CHARS_BASE, [158s] PN_CHARS_U, [160s] PN_CHARS | `NQuads.readBnode`, `NQuads.isPnCharsBase`, `NQuads.isPnCharsU`, `NQuads.isPnChars` | full | trailing '.' given back to the statement terminator (longest valid token) |
+| [N-QUADS] §4 | white space (tab, space) between terminals; comments '#' to end of line "treated as white space"; code points only U+0-U+10FFFF | `NQuads.tokenize`, `NQuads.skipComment`, `NQuads.parseNQuads` | full | tokenizer fuel = input length + 1 (each step consumes a character) |
+| [N-QUADS] §2.2 | "IRIs may be written only as absolute IRIs" | `NQuads.hasScheme` | simplified | only the scheme part of RFC 3987 absolute-IRI syntax is checked (the rest is RFC 3987 in full) |
 | §4.4.3 | step 2 / 2.1: blank node to quads map | `initState`, `Quad.blankIds` | full | "each blank node" read as each distinct blank node (Observation 1) |
 | §4.4.3 | step 3 / 3.1 / 3.2: first degree hashes into hash to blank nodes map | `step3` | full | |
 | §4.4.3 | step 4 (code point ordered by hash) | `step4` | full | |
@@ -115,6 +139,7 @@ Three most important limits, in plain words:
 | §4.7.3 | step 3: canonical identifier, else issuer's identifier, with `_:` | `hashRelatedBlankNodeInput` | full | |
 | §4.7.3 | step 4: otherwise the first degree hash of related | `hashRelatedBlankNodeInput` | full | recomputed (the text allows reuse) |
 | §4.7.3 | step 5: hash of input | `hashRelatedBlankNode` | full | |
+| §4.8.1 | (informative) "shortest" gossip path: length first, then code point order | `Checks.shorterLt`, `Checks.shorterLt_eq_cpLt_of_length` | full | agrees with the step 5.4.6 order on equal lengths (Observation 4) |
 | §4.8.3 | inputs and outputs (hash and issuer) | `hashNDegreeQuads` | full | |
 | §4.8.3 | step 1: map H[n] | `relatedHashMap` | full | |
 | §4.8.3 | step 2: quads of identifier | `relatedHashMap` | full | |
@@ -148,13 +173,19 @@ Three most important limits, in plain words:
 | App. A | UCHAR (lowercase `\u`, 4 HEX) for U+0000-0007, VT, U+000E-001F, DEL, non-[XML11] Char | `escapeChar`, `isXml11Char`, `uchar4` | full | |
 | App. A | all other characters native | `escapeChar` | full | |
 | App. A | EOL is a single LF; final EOL provided | `quadNQ` | full | |
-| App. A | "Each code point can be represented by only one of UCHAR, ECHAR, or unencoded character" (IRIREF) | `termNQ` | simplified | no rule is given for IRIREF; IRIs are written with native characters (Observation 5), which the test suite confirms |
-| App. A, App. B, App. C | URDNA2015 relation, URGNA2012 differences (non-normative) | — | omitted | informative; URGNA2012's variant is not modelled |
+| App. A | "Each code point can be represented by only one of UCHAR, ECHAR, or unencoded character" (IRIREF) | `termNQ` | full | native characters: Appendix A "updates and extends Canonical N-Triples", whose rule "Characters MUST NOT be represented by UCHAR" covers IRIREF (Observation 5, review NSYN-16); test 060 confirms |
+| App. A (via [N-TRIPLES] §4) | inherited Canonical N-Triples layout: "There MUST be no comments" | `quadNQ` | full | the serializer writes no comments |
+| App. B | URDNA2015: "some control characters were previously represented without escaping" (informative) | — | omitted | the text does not say which characters, so the older form cannot be transcribed |
+| App. C | URGNA2012 bullet 1: graph-name blank nodes serialized as `g` instead of `z` in Hash First Degree Quads (informative) | `Urgna2012.quadNQFirstDegree`, `Urgna2012.hashFirstDegreeQuads` | full | the reference node keeps `a` (literal reading of "instead of z") |
+| App. C | bullet 2: predicate not delimited by `<` and `>` in Hash Related Blank Node | `Urgna2012.hashRelatedBlankNodeInput` | full | |
+| App. C | bullet 3: direction `p` (related node is subject) / `r` (object) instead of position | `Urgna2012.Direction` | full | |
+| App. C | bullet 4: building H[n]: subject if a blank node other than identifier, otherwise object, otherwise next quad | `Urgna2012.relatedHashMap`, `Urgna2012.hashNDegreeQuads`, `Urgna2012.canonicalize` | full | the rest of the algorithm copied unchanged from `Core` |
 
-Counts: full 92, simplified 6 (input identifier map, IRI syntax, the UTF-8 note, step 5.3
-ties, permutation order, IRIREF form), parameter 3 (hash, hash algorithm, code point order; the
-guard limits are parameters too but the DoS requirement itself is fully modelled), omitted 4
-(the §3.1 "if and only if" claim, N-Quads parsing, the media type, the informative appendices).
+Counts (after the completion pass): 120 rows; full 109, simplified 5 (input identifier map,
+IRI syntax, step 5.3 ties, permutation order, absolute IRIs in N-Quads), parameter 3 (hash, hash
+algorithm, code point order; the guard limits are parameters too but the DoS requirement itself
+is fully modelled), omitted 3 (the §3.1 "if and only if" claim, the media type, Appendix B).
+Before the pass: 105 rows; full 92, simplified 6, parameter 3, omitted 4.
 
 ## Validation
 
@@ -187,6 +218,32 @@ Proved in Lean (stand-in hash `idHash` = identity unless stated):
 - Structural facts: `cpLt_isStrictTotalOrder`; `issue_idempotent`; `issue_inv` (counter = number
   of issued identifiers); `sortBy_length`; `idHash_injective`; `example` for permutations of 3
   and the §4.3 "c14n1" example.
+
+Added in the completion pass (December 2026), all proved:
+
+- Step 1 and the N-Quads grammar: N-Quads Examples 1-3 and literal, escape, blank node label and
+  error cases (examples in `NQuads.lean`, `NQuads.example1_comment`); parsing the verbatim test
+  files 002, 003, 005, 017, 020, 043, 060, 062, 063 gives exactly the datasets transcribed by
+  script in wave 1 (`parse_matches_transcribed_inputs`, one theorem per file). The verbatim
+  files are stored as lists of code points (`raw002In`, …), not `String` literals: in Lean 4.36
+  the kernel decodes a `String` literal's UTF-8 bytes, which for a few hundred characters costs
+  gigabytes.
+- The whole algorithm on documents, text in and text out (`canonicalizeDoc`): tests 002, 003, 005,
+  017, 018 (self link, newly checked), 043, 062 (`testsuite_text_exact`) and 060
+  (`testsuite_text_060`) give exactly the official output files; official outputs are fixed
+  points (`testsuite_output_fixed_point`); a syntax error is reported as such.
+- Official map tests 003m, 005m, 017m, 018m (`{"e0": "c14n0"}`, `maptests_single_node`);
+  020m and 063m: the map relates exactly the official keys to exactly c14n0-c14n2
+  (`maptests_diamond`; which key gets which label depends on the SHA-256 order of three unique
+  first degree hashes).
+- §3.2 UTF-8 note for all strings (`utf8_order_eq_codepoint_order`, with
+  `cpLt_utf8_append`), UTF-8 of "aé€😀" (example).
+- Example 9 corrected Table 27 (`example9_tie`).
+- §4.8.1 "shortest" examples ("abc is shorter than bbc, whereas abcd is longer than bcd") and
+  agreement with code point order on equal lengths (`shorterLt_eq_cpLt_of_length`).
+- Appendix C (URGNA2012), hand-derived from the four bullets (no official URGNA2012 vectors):
+  `urgna_first_degree_graph` (Example 10 with `_:g`), `urgna_related_input` (Example 6 without
+  delimiters), `urgna_related_map_subject_only`, `urgna_runs` (all examples labelled).
 
 Evaluated, not proved (scratch file
 `$DATA/semweb-audit-scratch/full/rdfc10/scratch/sha3.lean`, compiled `#eval`): with
@@ -225,6 +282,9 @@ test 075 (SHA-384) and the map tests (`RDFC10MapTest`, JSON output).
    `_:e0 :p _:e0` would be added twice to e0's list and its line hashed twice in §4.6.3. Choice:
    each distinct blank node once (`Quad.blankIds`). The official test 018 ("self link") agrees
    with this reading (evaluated with SHA-256). Minor wording ambiguity; not in the earlier audit.
+   Review: refuted, step 2 itself says "relating each blank node with the set of quads of which it
+   is a component", so the quad is stored once (NSYN-12); the Lean reading (`Quad.blankIds`) is
+   that one, and its doc comment now cites the sentence.
 2. **§4.4.3 step 5.3, equal hashes.** "For each result in the hash path list, code point ordered
    by the hash in result" gives no order for equal hashes, and §4.4.1 says the order "does not
    matter". Choice: stable (hash path list order, which follows the input identifiers). It does
@@ -249,7 +309,11 @@ test 075 (SHA-384) and the map tests (`RDFC10MapTest`, JSON output).
    unencoded character, where the relevant production allows for a choice", but the rules that
    follow cover only STRING_LITERAL_QUOTE; IRIREF also allows UCHAR and no rule is given. Choice:
    native characters (the test suite's test 060 expects this). New as far as checked here; not
-   checked against the issue tracker.
+   checked against the issue tracker. Review (NSYN-16, confirmed narrow, no effect for valid IRIs):
+   Appendix A "updates and extends Canonical N-Triples in [N-TRIPLES]", and Canonical N-Triples
+   says "Characters MUST NOT be represented by UCHAR"; read together, IRIREF uses native
+   characters, so the row is now `full`. Only characters that are not valid in IRIs (DEL, C1
+   controls, non-characters) leave room for doubt.
 6. **§3.1 hash of a string.** The hash is applied to strings ("passing the sorted and concatenated
    nquads through the hash algorithm"), but the text never says how a string becomes bytes for
    SHA-256 (UTF-8 is mentioned only for comparison, §3.2). Choice: the hash is a function on
@@ -269,9 +333,90 @@ test 075 (SHA-384) and the map tests (`RDFC10MapTest`, JSON output).
      rows (related e3 / e1).
    - Example 8 writes `<http://example.com/p>` where Example 2 under the §1.3 directives
      (`BASE <http://example.com/>`, `PREFIX : <#>`) means `<http://example.com/#p>`.
-   New (editorial); not in the earlier audit.
+   New (editorial); not in the earlier audit. Review (NSYN-19): confirmed by recomputing SHA-256;
+   the Example 7 error was fixed in the editor's draft (w3c/rdf-canon PR 230, merged 20 Jan 2026);
+   the Example 8 and 9 errors are still in the editor's draft of 10 Dec 2026. Added in the
+   completion pass: in Example 9 the narration also swaps the nodes: the first call is announced
+   for e0 but Tables 21-24 show e2/e3 ("Result for e2", issuer {e2: b0, e3: b1}), and the second
+   call is announced for e2 but its result is captioned "Result for e0". Both readings give the
+   same hash, 39d609fcd8…, because e0/e1 and e2/e3 are symmetric; `example9_tie` proves the
+   corrected Table 27 shape (issuer {e0: b0, e1: b1}, same N-degree hash as e2) with the stand-in.
 9. **Generalized quads.** §3.1 "mention" includes the predicate, and §4.6.3 replaces "any
    component" that is a blank node, but §4.8.3 step 3.1 looks only at subject, object and graph
    name. For RDF 1.1 datasets (no blank predicates) the two agree; for generalized quads a blank
    predicate is hashed in first degree but never related. Choice: transcribed as written. New,
-   outside RDF 1.1.
+   outside RDF 1.1. Review: refuted, RDFC-1.0 is defined on RDF 1.1 datasets, where a blank
+   predicate cannot occur (NSYN-20); no Lean theorem states it as a defect.
+10. **N-Quads step 1: line structure and escape values** (completion pass). The N-Quads grammar
+    "statement? (EOL statement)* EOL?" with "EOL ::= [#xD#xA]+" rejects a line holding only a
+    comment or white space, including N-Quads' own Example 1 read with a second comment line
+    (`NQuads.example1_comment`); and "UCHAR ::= '\u' HEX HEX HEX HEX | …" places no limit on the
+    escaped value (a surrogate such as `\uD800`). Choice: step 1 merges EOLs separated only by
+    white space and comments (as RDF 1.2 and every parser tested by the review do), and requires
+    UCHAR values to be Unicode scalar values. Both are known for the Turtle family (RDF 1.1
+    erratum 24, review NSYN-1; review NSYN-7); not RDFC-1.0 defects.
+11. **Appendix C bullet 1, the reference node in graph-name position** (completion pass,
+    informative text). "if any blank node was used in the graph name position in the quad, then
+    the value was serialized using the special blank node identifier, g, instead of z" leaves
+    open whether the reference blank node itself, when it is the graph name, keeps `a` or becomes
+    `g`. Choice: keeps `a` ("instead of z" only replaces `z`). New, minor, informative only.
+12. **Appendix A against Canonical N-Triples** (completion pass). Appendix A "updates and extends
+    Canonical N-Triples", which says "Characters MUST NOT be represented by UCHAR" and "Within
+    STRING_LITERAL_QUOTE, only the characters U+0022, U+005C, U+000A, U+000D are encoded using
+    ECHAR", while Appendix A requires ECHAR also for BS, HT, FF and UCHAR for control characters.
+    Choice: Appendix A wins wherever the two conflict ("updates"); the Canonical N-Triples rules
+    are kept where Appendix A says nothing (IRIREF, no comments). Test 060 agrees. New, minor
+    (a reading of "updates and extends", not a contradiction).
+
+## Completion pass (December 2026)
+
+Corrections from the review (`audit/semweb/newdefects/rdf-syntax.md`, NSYN-12 to NSYN-20):
+- Observation 1 (NSYN-12) refuted: noted in the observation; the doc comment of `Quad.blankIds`
+  now cites step 2's "the set of quads of which it is a component" instead of calling the step
+  ambiguous. The Lean behaviour was already the right one.
+- Observation 9 (NSYN-20) refuted: noted; no Lean theorem claimed it as a defect.
+- Observation 5 (NSYN-16): the review's reading via Canonical N-Triples ("Characters MUST NOT be
+  represented by UCHAR") is adopted; the IRIREF row moves to `full`, the `termNQ` doc comment
+  says so.
+- Observation 8 (NSYN-19): review status added (Example 7 fixed in the editor's draft, PR 230);
+  the Example 9 narration swap of e0/e2 is described, and the dangling reference to
+  `example9_tie` in `example9_canonical_issuer`'s comment is now a real theorem (in `Checks`).
+- Observation 4 (NSYN-15): unchanged; the review's argument that all paths of one permutation
+  search have equal length is not machine-checked; `shorterLt_eq_cpLt_of_length` proves the
+  two orders agree on equal lengths.
+
+Rows moved:
+- §4.4.3 step 1 (parse an N-Quads document): omitted → full (new part `NQuads`, with eight new
+  [N-QUADS] rows full and one simplified, absolute IRIs checked by scheme only).
+- §3.2 note on UTF-8 byte order: simplified → full (`utf8_order_eq_codepoint_order`, all strings).
+- Appendix A IRIREF form: simplified → full (review NSYN-16).
+- Appendices A/B/C row split: Appendix C (URGNA2012), four bullets, now full (new part
+  `Urgna2012`); Appendix B stays omitted.
+
+Rows added (re-inventory): the [N-QUADS] grammar rows (9), Appendix C bullets (4), Appendix B (1),
+the inherited Canonical N-Triples "no comments" rule (1), §4.8.1 "shortest" (1). 105 → 120 rows.
+
+Structure: the module was split (it had reached 1,492 lines): `Rdfc10.lean` now only imports
+`Rdfc10/Core.lean` (the former lines 1-1044 unchanged apart from doc comments) and
+`Rdfc10/Validation.lean` (the former rest), plus the new parts. No declaration was renamed or
+removed. `testsuite_exact_small` and `testsuite_up_to_labels` are now assembled from one
+theorem per test (`testsuite_exact_002`, …, `testsuite_up_to_labels_020`, …) with the same
+statements, to keep each kernel check small enough for the machine's memory. For the same reason the
+test-suite data definitions in `Validation` (`test002in`, …, `test074in`) now write their
+strings with `cp! "…"`, a macro that turns a string literal into its list of code points when
+the file is elaborated (same value as `str "…"`, checked on an example); in Lean 4.36 the
+kernel otherwise decodes each `String` literal's UTF-8 bytes, at a cost of gigabytes.
+
+What remains simplified or omitted, and why:
+- input blank node identifier map (simplified): Lean values have no blank nodes without an
+  identifier, so the "assigned arbitrarily" case cannot arise; for N-Quads input it is exact.
+- IRI syntax per RFC 3987 and absolute IRIs in N-Quads (simplified): RFC 3987 is another
+  specification in full; only IRIREF characters and the scheme are checked.
+- step 5.3 ties and the order of permutations in step 5.4 (simplified): the text gives no
+  order (Observations 2 and 3; w3c/rdf-canon#233); one conformant choice is fixed.
+- the §3.1 "if and only if" claim (omitted): a stated claim, false (`rdfmodel4_reproduced`).
+- the media type (omitted): no formal content.
+- Appendix B, URDNA2015 (omitted): the text does not say which characters were escaped
+  differently.
+- parameters unchanged: hash algorithm (SHA-256/384 are FIPS 180-4, not transcribed; SHA-256 was
+  used only in scratch evaluation), code point order, guard limits.

@@ -5,6 +5,9 @@ import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Rif
 import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Instances
 import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples
 import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples2
+import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.OwlParse
+import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples3
+import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples4
 
 /-!
   Owl2Verify.SemWeb.Full.SparqlEntailmentFull
@@ -20,8 +23,15 @@ import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples2
                   multiplicity, datatypes and canonical literals, the RDF, RDFS,
                   D and OWL 2 RDF-Based regime tables, profiles and checkers;
   * `OwlDirect` — §7 and Appendix B;
-  * `Rif`       — §8, §9, §10;
+  * `OwlParse`  — Appendix B.1 in full: the BGP-to-OWL mapping following the
+                  OWL 2 Mapping to RDF Graphs (Tables 3–18), CP 1 – CP 4, and a
+                  concrete Direct-regime background built on it;
+  * `Rif`       — §8, §9, §10 (with a Horn-rule RIF instance, graph merge and
+                  property-path evaluation);
   * `Instances` — concrete simple entailment and a toy XSD datatype map;
   * `Examples`, `Examples2` — the document's examples, Appendix C, and the
-                  earlier audit's findings SE-1 and SE-2 reproduced.
+                  earlier audit's findings SE-1 and SE-2 reproduced;
+  * `Examples3`, `Examples4` — completion-pass checks: handling rows, the
+                  remaining worked examples, the parser on the §6–§7 examples,
+                  §8.1 uniqueness, §8.4.2.2, §10.
 -/

@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.OrgDcat.Dcat
+import Owl2Verify.SemWeb.Full.OrgDcat.DcatExData
 
 /-!
   Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples
@@ -151,16 +152,27 @@ theorem exService_chain :
     ∧ checkAll dcatDatatypes dcatCheckOnt exService = [] := by
   decide +kernel
 
-/-- Appendix C.4, Example 61 as printed types the *dataset* `ga-courts:jc` as `dcat:Dataset` and
-    gives it `dcat:endpointURL` and `dcat:servesDataset`; the domain of both is `dcat:DataService`
-    in the file: the example violates the domain constraint (Observation). -/
-def exCourts : Graph :=
-  [ty "ga-courts:jc" "dcat:Dataset", tr "ga-courts:jc" "dcat:endpointURL" "http://services.ga.gov.au/wms",
-   tr "ga-courts:jc" "dcat:servesDataset" "ga-courts:jc"]
+/-- Appendix C.4, Example 61 (a dataset `ga-courts:jc` and the three data services
+    `ga-courts:jc-esri`, `-wfs`, `-wms`), re-transcribed from the saved text of the document
+    (`dcatEx61`, 43 triples).  CORRECTION (completion pass, after the independent review
+    NVOCB-27): the first transcription gave the *dataset* the properties `dcat:endpointURL` and
+    `dcat:servesDataset`; in the document these belong to the three services, and the dataset only
+    has a `dcterms:Location` with `dcat:bbox` (see `exCourts_dataset_properties`). -/
+def exCourts : Graph := dcatEx61
 
-theorem exCourts_violates :
-    (checkDomainRange dcatDatatypes dcatFile exCourts).any
-      (fun v => v.kind == "domain" && v.subject == .iri "ga-courts:jc") = true := by
+/-- The re-transcribed Example 61 is clean against the ontology file: no domain, range or
+    restriction check reports anything.  This replaces the former theorem `exCourts_violates`
+    (removed: it claimed that the example violates the domains of the file, which came from the
+    mis-transcription). -/
+theorem exCourts_clean : checkAll dcatDatatypes dcatFile exCourts = [] := by decide +kernel
+
+/-- In Example 61 the properties `dcat:endpointURL` and `dcat:servesDataset` are used on the three
+    services only, never on the dataset `ga-courts:jc`. -/
+theorem exCourts_dataset_properties :
+    (exCourts.filter (fun t => t.s == .iri "ga-courts:jc" &&
+        (t.p == "dcat:endpointURL" || t.p == "dcat:servesDataset"))).isEmpty = true
+    ∧ (exCourts.filter (fun t => t.p == "dcat:servesDataset")).map (·.s)
+        = [.iri "ga-courts:jc-esri", .iri "ga-courts:jc-wfs", .iri "ga-courts:jc-wms"] := by
   decide +kernel
 
 /-- §9 Example 19: the distribution is a blank node (the example itself, against the §5.2

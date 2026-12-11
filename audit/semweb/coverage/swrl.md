@@ -7,20 +7,23 @@
 | SWRL: A Semantic Web Rule Language Combining OWL and RuleML | W3C Member Submission, 21 May 2004 | https://www.w3.org/submissions/SWRL/ | `$DATA/semweb-audit-scratch/full/swrl/src/swrl.html` (text: `swrl.txt`) |
 | swrlx.xsd (XML schema, linked from Section 5) | SWRL 0.6 | https://www.w3.org/submissions/SWRL/swrlx.xsd | `.../src/swrlx.xsd` |
 | swrl.owl (OWL ontology, linked from Section 6) | 1.1 2004/05/21 | https://www.w3.org/submissions/SWRL/swrl.owl | `.../src/swrl.owl` |
+| XQuery 1.0 and XPath 2.0 Functions and Operators (source of Section 8) | W3C Working Draft, 23 July 2004 | https://www.w3.org/TR/2004/WD-xpath-functions-20040723/ | `$DATA/semweb-audit-scratch/full/swrl/complete/src/` |
+| XML Schema Part 2: Datatypes (Appendix E, durations and dateTimes) | W3C Recommendation | https://www.w3.org/TR/xmlschema-2/ | same directory |
+| RFC 3986 (section 5, reference resolution) | IETF STD 66, January 2005 | https://www.rfc-editor.org/rfc/rfc3986 | same directory (`rfc3986.txt`) |
 | swrl.rdf (RDF Schema, linked from Section 6) | 1.1 2004/05/21 | https://www.w3.org/submissions/SWRL/swrl.rdf | `.../src/swrl.rdf` |
 
 No errata page exists (https://www.w3.org/submissions/SWRL/errata.html returns 404). The document is a Member Submission: its section 8 and the schemas are part of the submission; the linked schema files are used only for element and property names.
 
 ## Summary
 
-Inventory: 183 items. Status: 98 full, 39 simplified, 39 parameter, 7 omitted.
+Inventory: 194 items. Status: 158 full, 17 simplified, 13 parameter, 6 omitted.
 
-Lean: 2,108 lines in four files (`Owl2Verify/SemWeb/Full/Swrl.lean`, `Swrl/Builtins.lean` 678, `Swrl/Core.lean` 930, `Swrl/Concrete.lean` 485), 44 theorems and 58 `example`s, no `sorry`, no `axiom`, no `native_decide`. All four files compile with zero errors. `#print axioms` on all main theorems: only `propext`, `Classical.choice`, `Quot.sound`.
+Lean: 4,628 lines in ten files (`Owl2Verify/SemWeb/Full/Swrl.lean` 28, `Swrl/Numeric.lean` 239, `Swrl/Calendar.lean` 544, `Swrl/Uri.lean` 205, `Swrl/Builtins.lean` 990, `Swrl/BuiltinChecks.lean` 182, `Swrl/Core.lean` 917, `Swrl/Concrete.lean` 487, `Swrl/XmlSyntax.lean` 589, `Swrl/RdfSyntax.lean` 447), 59 theorems and 191 `example`s, no `sorry`, no `axiom`, no `native_decide`. All ten files compile with zero errors. `#print axioms` on the main theorems: only `propext`, `Classical.choice`, `Quot.sound`.
 
 Three most important limits:
-1. The OWL layer SWRL sits on (descriptions, axioms, interpretations; OWL S&AS) is a minimal fragment written for this module, not the full OWL semantics; entailment is relative to it.
-2. Of the 79 built-ins, comparisons, integer maths, booleans, strings (ASCII case mapping) and lists are concrete; sin/cos/tan, all 27 date/time/duration built-ins, the 2 URI built-ins, the regular-expression ones and any non-integer numbers are parameters (`External`).
-3. The XML and RDF concrete syntaxes are data types only; the OWL descriptions inside atoms are taken in abstract-syntax form (delegated to the OWL XML and RDF/XML specifications), and the XML/RDF to abstract syntax translation is an evident one, not stated in the text.
+1. The OWL layer SWRL sits on (descriptions, axioms, interpretations; OWL S&AS) is a minimal fragment written for this module, not the full OWL semantics; entailment is relative to it. The OWL XML and OWL RDF syntaxes are read only for that fragment.
+2. All 79 built-ins have their stated relation, with the cited XQuery/XPath definitions transcribed (exact rationals, date/time/duration arithmetic of XML Schema Appendix E, RFC 3986). What stays a parameter is only: `xsd:float` and `xsd:double` arithmetic, `sin`/`cos`/`tan`, non-integer powers, values of unknown datatypes (`External.rel`), and the regular-expression dialect, the Unicode case mapping and the implicit timezone (`Context`).
+3. The XML and RDF syntaxes are recognised and translated at the level of XML trees and RDF graphs; XML and RDF/XML text parsing is not modelled, and the translation to the abstract syntax, which the text states only through examples, is an evident one.
 
 ## Coverage table
 
@@ -81,143 +84,164 @@ Three most important limits:
 | 4 | Example 4.1-2 | `ex4_1_2`, `ex4_1_2_equiv` | full | checked, see Validation |
 | 4 | Example 4.1-3 | `ex4_1_3` | full | checked, see Validation |
 | 4 | Example 4.1-4 | `ex4_1_4` | full | checked, see Validation |
-| 5 | XSD swrlx.xsd, namespaces swrlx, ruleml, owlx, xsd | (documented in `Concrete.lean`) | simplified | namespaces and schema are not modelled as data; element structure is |
-| 5 | element Ontology (swrlx:name; content choice list) | `XOntology`, `XOntologyItem` | simplified | OWL XML content carried as `OwlAxiom` or opaque `header` |
+| 5 | XSD swrlx.xsd, namespaces swrlx, ruleml, owlx, xsd | `swrlxNS`, `rulemlNS`, `owlxNS`, `XNode`, `Dialect` | full | XML trees with namespaces and attributes; the schema read in two dialects (`text`, `xsd`; Observation 12) |
+| 5 | element Ontology (swrlx:name; content choice list) | `XOntology`, `XOntologyItem`, `parseOntology?`, `parseOntologyItem?` | simplified | swrlx:name vs owlx:name per dialect; owlx header elements and declarations (VersionInfo, Imports, Class, ...) are carried by name only: their content models belong to OWL XML |
 | 5 | element ruleml:var[axiom] (variable declaration) | `XOntologyItem.var` | full |  |
 | 5 | element ruleml:imp[axiom] (_rlab?, owlx:Annotation*, _body, _head) | `XImp`, `XImp.toRule` | full |  |
 | 5 | element ruleml:_rlab (ruleml:href) | `XImp.rlab` | full |  |
 | 5 | elements ruleml:_body, ruleml:_head (swrlx:atom*) | `XImp.body`, `XImp.head` | full |  |
 | 5 | model group swrlx:atom | `XAtom` | full |  |
-| 5 | element swrlx:classAtom (owlx:description, iObject) | `XAtom.classAtom` | parameter | owlx:description delegated to OWL XML Presentation Syntax (abstract form used) |
-| 5 | element swrlx:datarangeAtom (owlx:datarange, dObject) | `XAtom.datarangeAtom` | parameter | owlx:datarange delegated |
-| 5 | element swrlx:individualPropertyAtom (property, iObject, iObject) | `XAtom.individualPropertyAtom` | full |  |
-| 5 | element swrlx:datavaluedPropertyAtom (property, iObject, dObject) | `XAtom.datavaluedPropertyAtom` | full |  |
-| 5 | element swrlx:sameIndividualAtom (iObject*) | `XAtom.sameIndividualAtom` | full | translation to binary sameAs is a choice (Observations) |
-| 5 | element swrlx:differentIndividualsAtom (iObject*) | `XAtom.differentIndividualsAtom` | full | translation is a choice |
-| 5 | element swrlx:builtinAtom (builtin, dObject*) | `XAtom.builtinAtom` | full |  |
+| 5 | element swrlx:classAtom (owlx:description, iObject) | `XAtom.classAtom`, `parseAtom?` | simplified | content model (description, iObject) validated; `owlx:description` is parsed only for the constructors of `Description` (`parseDescription?`): the rest of OWL XML is another specification |
+| 5 | element swrlx:datarangeAtom (owlx:datarange, dObject) | `XAtom.datarangeAtom`, `parseAtom?` | simplified | content model validated; `owlx:datarange` parsed for `Datatype` and `OneOf` (`parseDataRange?`) |
+| 5 | element swrlx:individualPropertyAtom (property, iObject, iObject) | `XAtom.individualPropertyAtom`, `parseAtom?` | full |  |
+| 5 | element swrlx:datavaluedPropertyAtom (property, iObject, dObject) | `XAtom.datavaluedPropertyAtom`, `parseAtom?` | full |  |
+| 5 | element swrlx:sameIndividualAtom (iObject*) | `XAtom.sameIndividualAtom`, `parseAtom?` | full | translation to binary sameAs is a choice (Observations) |
+| 5 | element swrlx:differentIndividualsAtom (iObject*) | `XAtom.differentIndividualsAtom`, `parseAtom?` | full | translation is a choice; the schema names it `differentIndividualAtom` (dialect `xsd`) |
+| 5 | element swrlx:builtinAtom (builtin, dObject*) | `XAtom.builtinAtom`, `parseAtom?` | full | text allows zero arguments, the schema at least one (dialect; `xml_dialects`) |
 | 5 | model group swrlx:iObject (owlx:Individual | ruleml:var) | `XIObject` | full |  |
 | 5 | model group swrlx:dObject (owlx:DataValue | ruleml:var) | `XDObject`, `XDataValue` | full |  |
 | 5 | element ruleml:var[ID] (reference to a variable) | `XIObject.var`, `XDObject.var` | full |  |
-| 5 | Mapping XML to the abstract syntax (implicit in the examples) | `XAtom.toAtoms`, `XImp.toRule` | simplified | not stated in the text; evident translation, validated on the examples |
-| 5.1 | Example 5-1 (XML) | `ex5_1` | full |  |
-| 5.1 | Example 5-2 (XML) | `ex5_2a`, `ex5_2b` | full |  |
-| 5.1 | Example 5-3 (XML) | `ex5_3a`, `ex5_3b` | full |  |
-| 5.1 | Example 5-4 (XML) | `ex5_4a`, `ex5_4b` | full |  |
-| 5.1 | Example 5-5 (XML) | `ex5_5` | full | translated by `rfl` check |
-| 5.1 | Example 5.1-1 (XML) | `ex5_1_1`, `ex5_1_1_is_4_1_1` | full |  |
-| 5.1 | Example 5.1-2 (XML) | `ex5_1_2` | full |  |
-| 5.1 | Example 5.1-3 (XML) | `ex5_1_3` | full | entities written as prefixes |
-| 5.1 | Example 5.1-4 (XML) | `ex5_1_4a`, `ex5_1_4b`, `ex5_1_4c` | simplified | only the three rules; the background ontology axioms and facts are not transcribed |
-| 5.1 | Example 5.1-5 (XML) | `ex5_1_5`, `ex5_1_5_not_safe` | full |  |
-| 5.1 | Example 5.1-6 (XML) | `ex5_1_6`, `intModel_discount_atom` | full |  |
+| 5 | Mapping XML to the abstract syntax (implicit in the examples) | `XAtom.toAtoms`, `XImp.toRule`, `parseImp?` | simplified | not stated in the text; evident translation, validated on all examples (`xml5_atoms`, `xml5_1_rules`) |
+| 5 | Content-model validation: required attributes (`swrlx:property`, `swrlx:builtin`, `ruleml:href`), number and order of children, `_rlab` empty | `parseAtom?`, `parseImp?`, `xml_invalid` | full | each atom element has its own content model |
+| 5 | Text and `swrlx.xsd` differ: atom names, `builtinAtom` arity, ontology name attribute | `Dialect`, `xml_dialects` | full | both readings are checkable (Observation 12) |
+| 5 | `owlx:DataValue`, `owlx:Individual`, `owlx:Class` and the OWL XML class constructors used by rules | `parseDataValue?`, `parseDataRange?`, `parseDescription?`, `parseIndividualFacts?` | simplified | only the OWL XML elements for the fragment `Description`/`DataRange`/facts |
+| 5.1 | Example 5-1 (XML) | `ex5_1`, XML tree `xml5_1` | full |  |
+| 5.1 | Example 5-2 (XML) | `ex5_2a`, `ex5_2b`, XML tree `xml5_2a`, `xml5_2b` | full |  |
+| 5.1 | Example 5-3 (XML) | `ex5_3a`, `ex5_3b`, XML tree `xml5_3a`, `xml5_3b` | full |  |
+| 5.1 | Example 5-4 (XML) | `ex5_4a`, `ex5_4b`, XML tree `xml5_4a`, `xml5_4b` | full |  |
+| 5.1 | Example 5-5 (XML) | `ex5_5`, XML tree `xml5_5` | full | translated by `rfl` check |
+| 5.1 | Example 5.1-1 (XML) | `ex5_1_1`, `ex5_1_1_is_4_1_1`, XML tree `xml5_1_1` | full |  |
+| 5.1 | Example 5.1-2 (XML) | `ex5_1_2`, XML tree `xml5_1_2` | full |  |
+| 5.1 | Example 5.1-3 (XML) | `ex5_1_3`, XML tree `xml5_1_3` | full | entities written as prefixes |
+| 5.1 | Example 5.1-4 (XML) | `ex5_1_4a`, `ex5_1_4b`, `ex5_1_4c`, XML trees `xml5_1_4a`, `xml5_1_4b`, `xml5_1_4c`, `xml5_1_4_background1`, `xml5_1_4_background2`, `xml5_1_4` | full | the three rules and the background ontology (declarations, `SubClassOf`, individuals with facts) as trees; `xml5_1_4_ontology`; an anonymous individual nested in a property value has no counterpart in the abstract syntax and is carried by name |
+| 5.1 | Example 5.1-5 (XML) | `ex5_1_5`, `ex5_1_5_not_safe`, XML tree `xml5_1_5` | full |  |
+| 5.1 | Example 5.1-6 (XML) | `ex5_1_6`, `intModel_discount_atom`, XML tree `xml5_1_6` | full |  |
 | 6 | swrl:Variable (class) | `RdfDocument.variables` | full |  |
 | 6 | ruleml:Imp with ruleml:body / ruleml:head (collections) | `RdfImp` | full |  |
-| 6 | Linked swrl.owl/swrl.rdf: swrl:ClassAtom (classPredicate, argument1) | `RdfAtom.classAtom` | simplified | class expression / range content is OWL RDF/XML (delegated), abstract form used |
-| 6 | Linked swrl.owl/swrl.rdf: swrl:DataRangeAtom (dataRange, argument1) | `RdfAtom.dataRangeAtom` | simplified | class expression / range content is OWL RDF/XML (delegated), abstract form used |
+| 6 | Linked swrl.owl/swrl.rdf: swrl:ClassAtom (classPredicate, argument1) | `RdfAtom.classAtom`, `Graph.readAtom`, `Graph.readDescription` | simplified | class expressions read from the OWL RDF mapping for named classes, intersection, union, complement, oneOf and some/all/hasValue restrictions only; cardinality and datatype restrictions of OWL RDF are not read |
+| 6 | Linked swrl.owl/swrl.rdf: swrl:DataRangeAtom (dataRange, argument1) | `RdfAtom.dataRangeAtom`, `Graph.readDataRange` | full | datatype URI or `owl:DataRange` with `owl:oneOf` of literals |
 | 6 | Linked swrl.owl/swrl.rdf: swrl:IndividualPropertyAtom (propertyPredicate, argument1, argument2) | `RdfAtom.individualPropertyAtom` | full |  |
 | 6 | Linked swrl.owl/swrl.rdf: swrl:DatavaluedPropertyAtom | `RdfAtom.datavaluedPropertyAtom` | full |  |
 | 6 | Linked swrl.owl/swrl.rdf: swrl:SameIndividualAtom | `RdfAtom.sameIndividualAtom` | full |  |
 | 6 | Linked swrl.owl/swrl.rdf: swrl:DifferentIndividualsAtom | `RdfAtom.differentIndividualsAtom` | full |  |
-| 6 | Linked swrl.owl/swrl.rdf: swrl:BuiltinAtom (builtin, arguments list) | `RdfAtom.builtinAtom` | full |  |
-| 6 | Cardinality and typing restrictions of swrl.owl (OWL ontology for SWRL) | - | omitted | not transcribed; only the atom shapes |
+| 6 | Linked swrl.owl/swrl.rdf: swrl:BuiltinAtom (builtin, arguments list) | `RdfAtom.builtinAtom`, `Graph.readAtom`, `Graph.readList` | full | `swrl:arguments` read as an `rdf:first`/`rdf:rest` collection |
+| 6 | Cardinality and typing restrictions of swrl.owl (OWL ontology for SWRL) | `swrlOwlClasses`, `swrlOwlObjectProperties`, `Graph.WellFormed` | full | all twelve classes of swrl.owl with their `allValuesFrom`, `cardinality 1` and `maxCardinality 1` restrictions as data, checked on a graph; `swrl:argument2` read strictly (`rdfs:Literal`) fails for variables (Observation 28) |
 | 6 | RDF/XML syntax, XSLT mapping from XML syntax to RDF | - | omitted | delegated/informal ('could be easily accomplished') |
-| 6 | Translation RDF to abstract syntax (implicit) | `RdfDocument.atom`, `RdfDocument.rule` | simplified | evident translation; variables identified by declaration |
-| 6.1 | Example 6.1-1 (RDF) | `ex6_1_1`, `ex6_1_1_is_5_1_2` | full |  |
-| 6.1 | Example 6.1-2 (RDF) | `ex6_1_2`, `ex6_1_2_is_5_1_3` | full |  |
-| 6.1 | Example 6.1-3 (RDF) | `ex6_1_3`, `ex6_1_3_ne_5_1_4b` | full | differs from 5.1-4 in the head argument |
+| 6 | Translation RDF to abstract syntax (implicit) | `Graph.imps`, `Graph.toDocument`, `RdfDocument.atom`, `RdfDocument.rule` | simplified | not stated in the text; evident translation from graphs, validated on the three examples (`g6_1_1_reads`, `g6_1_2_reads`, `g6_1_3_reads`) |
+| 6 | RDF triples, `rdf:first`/`rdf:rest` collections | `RTerm`, `Triple`, `Graph`, `Graph.readList`, `mkList` | full | `rdf:parseType="Collection"` expanded |
+| 6 | swrl.owl classes `Imp`, `Variable`, `Atom`, `AtomList`, ..., `DataRangeAtom`, object properties, `rdf:nil` as `swrl:AtomList` | `swrlOwlClasses`, `swrlOwlObjectProperties`, `swrlOwlIndividuals` | full | transcribed from swrl.owl |
+| 6 | Strict reading of `swrl:argument2` as `rdfs:Literal` rejects Example 6.1-3 | `Graph.kindOk`, `examples_wellFormed` | full | both readings proved (Observation 28) |
+| 6.1 | Example 6.1-1 (RDF) | `ex6_1_1`, `ex6_1_1_is_5_1_2`, graph `g6_1_1` | full |  |
+| 6.1 | Example 6.1-2 (RDF) | `ex6_1_2`, `ex6_1_2_is_5_1_3`, graph `g6_1_2` | full |  |
+| 6.1 | Example 6.1-3 (RDF) | `ex6_1_3`, `ex6_1_3_ne_5_1_4b`, graph `g6_1_3` | full | differs from 5.1-4 in the head argument |
 | 7/7.1 | Usage suggestions and cautions (restrict class atoms to named classes, DLP) | `Atom.OwlLite` (named-class restriction only) | omitted | non-normative advice; the named-class restriction is `Atom.OwlLite` |
 | 8 | Built-ins identified in the swrlb namespace; built-ins in builtin atoms | `swrlbNS`, `Builtin.uri`, `Builtin.ofURI?`, `Builtin.ofURI?_uri` | full | namespace with '#' separator (Observations) |
 | 8 | Argument-count conditions of all built-ins | `Builtin.arity`, `Arity.ok` | full | read off the text; n-ary built-ins require at least one operand (modelling choice) |
-| 8 | Value space for the built-ins | `Value`, `External` | parameter | concrete values int/bool/string/untyped/list; every other datatype is an abstract `ext` value |
-| 8.1 | swrlb:equal | `Builtin.equal`, `builtinCore`/`External.rel` | full | equality of values (same kind); other kinds via `ext` parameter |
-| 8.1 | swrlb:notEqual | `Builtin.notEqual`, `builtinCore`/`External.rel` | full | negation of equal, with correct arity |
-| 8.1 | swrlb:lessThan | `Builtin.lessThan`, `builtinCore`/`External.rel` | simplified | int, string, untyped literal orderings; other types parameter |
-| 8.1 | swrlb:lessThanOrEqual | `Builtin.lessThanOrEqual`, `builtinCore`/`External.rel` | simplified | less or equal; other types parameter |
-| 8.1 | swrlb:greaterThan | `Builtin.greaterThan`, `builtinCore`/`External.rel` | simplified | as lessThan |
-| 8.1 | swrlb:greaterThanOrEqual | `Builtin.greaterThanOrEqual`, `builtinCore`/`External.rel` | simplified | as lessThanOrEqual |
-| 8.2 | swrlb:add | `Builtin.add`, `builtinCore`/`External.rel` | simplified | integers; other numeric types parameter |
-| 8.2 | swrlb:subtract | `Builtin.subtract`, `builtinCore`/`External.rel` | simplified | integers |
-| 8.2 | swrlb:multiply | `Builtin.multiply`, `builtinCore`/`External.rel` | simplified | integers |
-| 8.2 | swrlb:divide | `Builtin.divide`, `builtinCore`/`External.rel` | simplified | integers: exact quotient only; decimals parameter |
-| 8.2 | swrlb:integerDivide | `Builtin.integerDivide`, `builtinCore`/`External.rel` | simplified | integers, truncation toward zero |
-| 8.2 | swrlb:mod | `Builtin.mod`, `builtinCore`/`External.rel` | simplified | integers, sign of the dividend; identity `idiv_mod_identity` proved |
-| 8.2 | swrlb:pow | `Builtin.pow`, `builtinCore`/`External.rel` | simplified | integers, with negative exponents only for bases 1 and -1 |
-| 8.2 | swrlb:unaryPlus | `Builtin.unaryPlus`, `builtinCore`/`External.rel` | simplified | integers |
-| 8.2 | swrlb:unaryMinus | `Builtin.unaryMinus`, `builtinCore`/`External.rel` | simplified | integers |
-| 8.2 | swrlb:abs | `Builtin.abs`, `builtinCore`/`External.rel` | simplified | integers |
-| 8.2 | swrlb:ceiling | `Builtin.ceiling`, `builtinCore`/`External.rel` | simplified | integers (identity) |
-| 8.2 | swrlb:floor | `Builtin.floor`, `builtinCore`/`External.rel` | simplified | integers (identity) |
-| 8.2 | swrlb:round | `Builtin.round`, `builtinCore`/`External.rel` | simplified | integers (identity) |
-| 8.2 | swrlb:roundHalfToEven | `Builtin.roundHalfToEven`, `builtinCore`/`External.rel` | simplified | integers, precision as optional third argument (not in the text) |
-| 8.2 | swrlb:sin | `Builtin.sin`, `builtinCore`/`External.rel` | parameter | real numbers |
-| 8.2 | swrlb:cos | `Builtin.cos`, `builtinCore`/`External.rel` | parameter | real numbers |
-| 8.2 | swrlb:tan | `Builtin.tan`, `builtinCore`/`External.rel` | parameter | real numbers |
-| 8.3 | swrlb:booleanNot | `Builtin.booleanNot`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:stringEqualIgnoreCase | `Builtin.stringEqualIgnoreCase`, `builtinCore`/`External.rel` | simplified | ASCII case folding only |
-| 8.4 | swrlb:stringConcat | `Builtin.stringConcat`, `builtinCore`/`External.rel` | full | xsd:string only, n-ary |
-| 8.4 | swrlb:substring | `Builtin.substring`, `builtinCore`/`External.rel` | full | XQuery fn:substring for integer positions |
-| 8.4 | swrlb:stringLength | `Builtin.stringLength`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:normalizeSpace | `Builtin.normalizeSpace`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:upperCase | `Builtin.upperCase`, `builtinCore`/`External.rel` | simplified | ASCII only (`Char.toUpper`) |
-| 8.4 | swrlb:lowerCase | `Builtin.lowerCase`, `builtinCore`/`External.rel` | simplified | ASCII only |
-| 8.4 | swrlb:translate | `Builtin.translate`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:contains | `Builtin.contains`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:containsIgnoreCase | `Builtin.containsIgnoreCase`, `builtinCore`/`External.rel` | simplified | ASCII case folding only |
-| 8.4 | swrlb:startsWith | `Builtin.startsWith`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:endsWith | `Builtin.endsWith`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:substringBefore | `Builtin.substringBefore`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:substringAfter | `Builtin.substringAfter`, `builtinCore`/`External.rel` | full |  |
-| 8.4 | swrlb:matches | `Builtin.«matches»`, `builtinCore`/`External.rel` | parameter | regular-expression engine `RegexEngine.isMatch` |
-| 8.4 | swrlb:replace | `Builtin.replace`, `builtinCore`/`External.rel` | parameter | `RegexEngine.replace` |
-| 8.4 | swrlb:tokenize | `Builtin.tokenize`, `builtinCore`/`External.rel` | parameter | `RegexEngine.tokenize` |
-| 8.5 | swrlb:yearMonthDuration | `Builtin.yearMonthDuration`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:dayTimeDuration | `Builtin.dayTimeDuration`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:dateTime | `Builtin.dateTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:date | `Builtin.date`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:time | `Builtin.time`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addYearMonthDurations | `Builtin.addYearMonthDurations`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractYearMonthDurations | `Builtin.subtractYearMonthDurations`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:multiplyYearMonthDuration | `Builtin.multiplyYearMonthDuration`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:divideYearMonthDurations | `Builtin.divideYearMonthDurations`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addDayTimeDurations | `Builtin.addDayTimeDurations`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDayTimeDurations | `Builtin.subtractDayTimeDurations`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:multiplyDayTimeDurations | `Builtin.multiplyDayTimeDurations`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:divideDayTimeDuration | `Builtin.divideDayTimeDuration`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDates | `Builtin.subtractDates`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractTimes | `Builtin.subtractTimes`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addYearMonthDurationToDateTime | `Builtin.addYearMonthDurationToDateTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addDayTimeDurationToDateTime | `Builtin.addDayTimeDurationToDateTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractYearMonthDurationFromDateTime | `Builtin.subtractYearMonthDurationFromDateTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDayTimeDurationFromDateTime | `Builtin.subtractDayTimeDurationFromDateTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addYearMonthDurationToDate | `Builtin.addYearMonthDurationToDate`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addDayTimeDurationToDate | `Builtin.addDayTimeDurationToDate`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractYearMonthDurationFromDate | `Builtin.subtractYearMonthDurationFromDate`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDayTimeDurationFromDate | `Builtin.subtractDayTimeDurationFromDate`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:addDayTimeDurationToTime | `Builtin.addDayTimeDurationToTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDayTimeDurationFromTime | `Builtin.subtractDayTimeDurationFromTime`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDateTimesYieldingYearMonthDuration | `Builtin.subtractDateTimesYieldingYearMonthDuration`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.5 | swrlb:subtractDateTimesYieldingDayTimeDuration | `Builtin.subtractDateTimesYieldingDayTimeDuration`, `builtinCore`/`External.rel` | parameter | `External.rel` (calendar arithmetic) |
-| 8.6 | swrlb:resolveURI | `Builtin.resolveURI`, `builtinCore`/`External.rel` | parameter | URI resolution |
-| 8.6 | swrlb:anyURI | `Builtin.anyURI`, `builtinCore`/`External.rel` | parameter | URI composition |
-| 8.7 | swrlb:listConcat | `Builtin.listConcat`, `builtinCore`/`External.rel` | full | list values (OWL Full only, per the text) |
-| 8.7 | swrlb:listIntersection | `Builtin.listIntersection`, `builtinCore`/`External.rel` | full | reading: same members as the common members (Observations) |
-| 8.7 | swrlb:listSubtraction | `Builtin.listSubtraction`, `builtinCore`/`External.rel` | full | reading: same members as the difference |
-| 8.7 | swrlb:member | `Builtin.member`, `builtinCore`/`External.rel` | full |  |
-| 8.7 | swrlb:length | `Builtin.length`, `builtinCore`/`External.rel` | full |  |
-| 8.7 | swrlb:first | `Builtin.first`, `builtinCore`/`External.rel` | full |  |
-| 8.7 | swrlb:rest | `Builtin.rest`, `builtinCore`/`External.rel` | full | undefined (unsatisfiable) on the empty list |
-| 8.7 | swrlb:sublist | `Builtin.sublist`, `builtinCore`/`External.rel` | full | contiguous block; first argument contains the second |
-| 8.7 | swrlb:empty | `Builtin.empty`, `builtinCore`/`External.rel` | full |  |
-| 8 | Concrete built-in relation and its delegation rule | `builtinCore`, `builtinConcrete`, `builtinRel` | full | `concrete_independent_of_rel` proves the parameter is only consulted outside the concrete fragment |
+| 8 | Value space for the built-ins | `Value`, `Sem`, `Value.sem`, `External` | parameter | concrete values int/bool/string/untyped/list; `xsd:*` and `xdt:*` values by lexical form (`ext`) parsed into `Sem` (numbers, durations, dateTime, date, time, g-types, anyURI); only `xsd:float`/`xsd:double`, unknown datatypes and malformed lexical forms of unknown kind stay abstract (parameter) |
+| 8.1 | swrlb:equal | `Builtin.equal`, `builtinCoreO`, `Sem.eqv`, `Sem.lt` | full | value equality as `op:numeric-equal`, so `1` equals `1.0` (Observation 17, review NRULE-77); `xsd:float`/`xsd:double` and unknown datatypes through `External.rel` |
+| 8.1 | swrlb:notEqual | `Builtin.notEqual`, `builtinCoreO`, `Sem.eqv`, `Sem.lt` | full | value comparison by `Sem` for numbers (1 equals 1.0), booleans, strings, plain literals, durations, dateTime/date/time/g-types (F&O 10.4, 10.7 comparison functions); `xsd:float`/`xsd:double` and unknown datatypes through `External.rel` |
+| 8.1 | swrlb:lessThan | `Builtin.lessThan`, `builtinCoreO`, `Sem.eqv`, `Sem.lt` | full | value comparison by `Sem` for numbers (1 equals 1.0), booleans, strings, plain literals, durations, dateTime/date/time/g-types (F&O 10.4, 10.7 comparison functions); `xsd:float`/`xsd:double` and unknown datatypes through `External.rel` |
+| 8.1 | swrlb:lessThanOrEqual | `Builtin.lessThanOrEqual`, `builtinCoreO`, `Sem.eqv`, `Sem.lt` | full | value comparison by `Sem` for numbers (1 equals 1.0), booleans, strings, plain literals, durations, dateTime/date/time/g-types (F&O 10.4, 10.7 comparison functions); `xsd:float`/`xsd:double` and unknown datatypes through `External.rel` |
+| 8.1 | swrlb:greaterThan | `Builtin.greaterThan`, `builtinCoreO`, `Sem.eqv`, `Sem.lt` | full | value comparison by `Sem` for numbers (1 equals 1.0), booleans, strings, plain literals, durations, dateTime/date/time/g-types (F&O 10.4, 10.7 comparison functions); `xsd:float`/`xsd:double` and unknown datatypes through `External.rel` |
+| 8.1 | swrlb:greaterThanOrEqual | `Builtin.greaterThanOrEqual`, `builtinCoreO`, `Sem.eqv`, `Sem.lt` | full | value comparison by `Sem` for numbers (1 equals 1.0), booleans, strings, plain literals, durations, dateTime/date/time/g-types (F&O 10.4, 10.7 comparison functions); `xsd:float`/`xsd:double` and unknown datatypes through `External.rel` |
+| 8.2 | swrlb:add | `Builtin.add`, `builtinCoreO`, `builtinRel` | full | `op:numeric-add` on exact rationals `Q`; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:subtract | `Builtin.subtract`, `builtinCoreO`, `builtinRel` | full | `op:numeric-subtract`; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:multiply | `Builtin.multiply`, `builtinCoreO`, `builtinRel` | full | `op:numeric-multiply`; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:divide | `Builtin.divide`, `builtinCoreO`, `builtinRel` | full | `op:numeric-divide`: exact quotient, divisor zero unsatisfiable; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:integerDivide | `Builtin.integerDivide`, `builtinCoreO`, `builtinRel` | full | `op:numeric-integer-divide` (`numIdiv`, truncation toward zero); `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:mod | `Builtin.mod`, `builtinCoreO`, `builtinRel` | full | `op:numeric-mod` (`numMod`, sign of the dividend); `idiv_mod_identity` proved; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:pow | `Builtin.pow`, `builtinCoreO`, `builtinRel` | full | integer exponents exactly (`powInt`), negative exponents as reciprocals; non-integer exponents through `External.rel` (irrational results); `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:unaryPlus | `Builtin.unaryPlus`, `builtinCoreO`, `builtinRel` | full | `op:numeric-unary-plus`; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:unaryMinus | `Builtin.unaryMinus`, `builtinCoreO`, `builtinRel` | full | `op:numeric-unary-minus`; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:abs | `Builtin.abs`, `builtinCoreO`, `builtinRel` | full | `fn:abs`; `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:ceiling | `Builtin.ceiling`, `builtinCoreO`, `builtinRel` | full | `fn:ceiling` (`Q.ceil`); `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:floor | `Builtin.floor`, `builtinCoreO`, `builtinRel` | full | `fn:floor` (`Q.floor`); `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:round | `Builtin.round`, `builtinCoreO`, `builtinRel` | full | `fn:round`: floor(x + 1/2) (`fnRound`); `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:roundHalfToEven | `Builtin.roundHalfToEven`, `builtinCoreO`, `builtinRel` | full | `fn:round-half-to-even` (`fnRoundHalfToEven`), precision as optional third argument (not in the text, Observation 15); `xsd:float`/`xsd:double` operands through `External.rel` |
+| 8.2 | swrlb:sin | `Builtin.sin`, `builtinCoreO`, `builtinRel` | parameter | transcendental function with no XQuery source and no stated domain (Observation 15); always `External.rel` |
+| 8.2 | swrlb:cos | `Builtin.cos`, `builtinCoreO`, `builtinRel` | parameter | transcendental function with no XQuery source and no stated domain (Observation 15); always `External.rel` |
+| 8.2 | swrlb:tan | `Builtin.tan`, `builtinCoreO`, `builtinRel` | parameter | transcendental function with no XQuery source and no stated domain (Observation 15); always `External.rel` |
+| 8.3 | swrlb:booleanNot | `Builtin.booleanNot`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:stringEqualIgnoreCase | `Builtin.stringEqualIgnoreCase`, `builtinCoreO`, `builtinRel` | parameter | Unicode case mapping: `Context.caseMap` (default `asciiCaseMapping`); the relation itself is defined |
+| 8.4 | swrlb:stringConcat | `Builtin.stringConcat`, `builtinCoreO`, `builtinRel` | full | xsd:string only, n-ary |
+| 8.4 | swrlb:substring | `Builtin.substring`, `builtinCoreO`, `builtinRel` | full | XQuery fn:substring for integer positions |
+| 8.4 | swrlb:stringLength | `Builtin.stringLength`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:normalizeSpace | `Builtin.normalizeSpace`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:upperCase | `Builtin.upperCase`, `builtinCoreO`, `builtinRel` | parameter | Unicode case mapping `Context.caseMap.upper` (core Lean has ASCII only); the relation itself is defined |
+| 8.4 | swrlb:lowerCase | `Builtin.lowerCase`, `builtinCoreO`, `builtinRel` | parameter | Unicode case mapping `Context.caseMap.lower`; the relation itself is defined |
+| 8.4 | swrlb:translate | `Builtin.translate`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:contains | `Builtin.contains`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:containsIgnoreCase | `Builtin.containsIgnoreCase`, `builtinCoreO`, `builtinRel` | parameter | Unicode case mapping: `Context.caseMap`; the relation itself is defined |
+| 8.4 | swrlb:startsWith | `Builtin.startsWith`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:endsWith | `Builtin.endsWith`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:substringBefore | `Builtin.substringBefore`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:substringAfter | `Builtin.substringAfter`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.4 | swrlb:matches | `Builtin.«matches»`, `builtinCoreO`, `builtinRel` | parameter | XPath/XML Schema regular-expression dialect and Unicode categories: `Context.regex.isMatch` (default `literalEngine`: literal matching only) |
+| 8.4 | swrlb:replace | `Builtin.replace`, `builtinCoreO`, `builtinRel` | parameter | XPath/XML Schema regular-expression dialect and Unicode categories: `Context.regex.replace` (default `literalEngine`: literal matching only) |
+| 8.4 | swrlb:tokenize | `Builtin.tokenize`, `builtinCoreO`, `builtinRel` | parameter | XPath/XML Schema regular-expression dialect and Unicode categories: `Context.regex.tokenize` (default `literalEngine`: literal matching only) |
+| 8.5 | swrlb:yearMonthDuration | `Builtin.yearMonthDuration`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:dayTimeDuration | `Builtin.dayTimeDuration`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:dateTime | `Builtin.dateTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:date | `Builtin.date`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:time | `Builtin.time`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addYearMonthDurations | `Builtin.addYearMonthDurations`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractYearMonthDurations | `Builtin.subtractYearMonthDurations`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:multiplyYearMonthDuration | `Builtin.multiplyYearMonthDuration`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:divideYearMonthDurations | `Builtin.divideYearMonthDurations`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addDayTimeDurations | `Builtin.addDayTimeDurations`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDayTimeDurations | `Builtin.subtractDayTimeDurations`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:multiplyDayTimeDurations | `Builtin.multiplyDayTimeDurations`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:divideDayTimeDuration | `Builtin.divideDayTimeDuration`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDates | `Builtin.subtractDates`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractTimes | `Builtin.subtractTimes`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addYearMonthDurationToDateTime | `Builtin.addYearMonthDurationToDateTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addDayTimeDurationToDateTime | `Builtin.addDayTimeDurationToDateTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractYearMonthDurationFromDateTime | `Builtin.subtractYearMonthDurationFromDateTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDayTimeDurationFromDateTime | `Builtin.subtractDayTimeDurationFromDateTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addYearMonthDurationToDate | `Builtin.addYearMonthDurationToDate`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addDayTimeDurationToDate | `Builtin.addDayTimeDurationToDate`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractYearMonthDurationFromDate | `Builtin.subtractYearMonthDurationFromDate`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDayTimeDurationFromDate | `Builtin.subtractDayTimeDurationFromDate`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:addDayTimeDurationToTime | `Builtin.addDayTimeDurationToTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDayTimeDurationFromTime | `Builtin.subtractDayTimeDurationFromTime`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDateTimesYieldingYearMonthDuration | `Builtin.subtractDateTimesYieldingYearMonthDuration`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.5 | swrlb:subtractDateTimesYieldingDayTimeDuration | `Builtin.subtractDateTimesYieldingDayTimeDuration`, `builtinCoreO`, `builtinRel` | full | XSD Part 2 Appendix E and F&O 10.x functions transcribed (`DT.addDur`, `subtractDateTimes*`); implicit timezone `Context.implicitTimezone` (a parameter, see row below) |
+| 8.6 | swrlb:resolveURI | `Builtin.resolveURI`, `builtinCoreO`, `builtinRel` | full | RFC 3986 section 5.2 (`resolveUri?`, checked on all of section 5.4) |
+| 8.6 | swrlb:anyURI | `Builtin.anyURI`, `builtinCoreO`, `builtinRel` | full | RFC 3986 section 5.3 recomposition (`composeUri?`); the empty string stands for an undefined component (Observation 27) |
+| 8.7 | swrlb:listConcat | `Builtin.listConcat`, `builtinCoreO`, `builtinRel` | full | list values (OWL Full only, per the text) |
+| 8.7 | swrlb:listIntersection | `Builtin.listIntersection`, `builtinCoreO`, `builtinRel` | full | reading: same members as the common members (Observations) |
+| 8.7 | swrlb:listSubtraction | `Builtin.listSubtraction`, `builtinCoreO`, `builtinRel` | full | reading: same members as the difference |
+| 8.7 | swrlb:member | `Builtin.member`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.7 | swrlb:length | `Builtin.length`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.7 | swrlb:first | `Builtin.first`, `builtinCoreO`, `builtinRel` | full |  |
+| 8.7 | swrlb:rest | `Builtin.rest`, `builtinCoreO`, `builtinRel` | full | undefined (unsatisfiable) on the empty list |
+| 8.7 | swrlb:sublist | `Builtin.sublist`, `builtinCoreO`, `builtinRel` | full | contiguous block; first argument contains the second |
+| 8.7 | swrlb:empty | `Builtin.empty`, `builtinCoreO`, `builtinRel` | full |  |
+| 8 | Concrete built-in relation and its delegation rule | `builtinCore`, `builtinConcrete`, `builtinRel` | full | `concrete_independent_of_rel` proves the parameter is only consulted outside the concrete fragment; `builtinCoreO_ge_int` proves `greaterThanOrEqual` on integers |
+| 8 | Unknown or mis-spelt built-in URI is unsatisfiable (Section 3: not an error) | `swrlbMap_unknown`, `Builtin.ofURI?` | full | proved |
+| 8 | Exact numbers: rationals with cross-multiplication equality | `Q` (Numeric.lean) | full | support for 8.1 and 8.2 |
+| 8 | Typed value semantics: `Sem`, `Value.sem`, value equality and order | `Sem`, `Value.sem`, `Sem.eqv`, `Sem.lt` | full | lexical forms of xsd and xdt numbers, durations, dateTime, date, time, g-types, anyURI |
+| 8.2 | XQuery numeric functions as cited | `fnRound`, `fnRoundHalfToEven`, `numIdiv`, `numMod`, `powInt` | full | F&O 6.2.x and 6.4.x examples checked by `decide` |
+| 8.5 | XML Schema Part 2 Appendix E: adding durations to dateTimes | `DT.addDur`, `dayLoop`, `fQuotient`, `modulo`, `maximumDayInMonthFor` | full | transcribed step by step |
+| 8.5 | Lexical forms of dateTime, date, time, g-types and durations | `parseDateTime?`, `parseDate?`, `parseTime?`, `parseG*?`, `parseDuration?` | full | with timezone handling (Observation 22) |
+| 8.5 | Implicit timezone of the evaluation context (F&O 10.3, 10.7) | `Context.implicitTimezone` | parameter | the value is supplied by the host, not by the text |
+| 8.4 | Default collation for string comparison | `Sem.lt` | full | code point order assumed (Observation 26) |
+| 8.6 | RFC 3986 section 5: parsing, merge, `remove_dot_segments`, recomposition | `parseUriRef?`, `transformReference`, `removeDotSegments`, `recompose`, `rfc3986_normal_examples`, `rfc3986_abnormal_examples` | full | all examples of section 5.4 |
 
 ## Validation
 
-Builtins (`Swrl/Builtins.lean`), all by `decide`:
-- `builtin_count` (79 built-ins listed in 8.1 to 8.7), `ofURI_uri`, `Builtin.ofURI?_uri` (URIs identify built-ins).
+Numeric (`Swrl/Numeric.lean`): the F&O examples of 6.2.x (round, round-half-to-even) and 6.4.x (idiv, mod), exact decimals, by `decide`.
+
+Calendar (`Swrl/Calendar.lean`): XML Schema Appendix E examples of adding durations to dateTimes; F&O 10.4 to 10.7 examples (dateTime, date, time subtraction, addition of durations, comparison with the implicit timezone), by `decide`.
+
+Uri (`Swrl/Uri.lean`): `rfc3986_normal_examples` and `rfc3986_abnormal_examples`, all examples of RFC 3986 section 5.4.
+
+Builtins (`Swrl/Builtins.lean`, `Swrl/BuiltinChecks.lean`), by `decide` / `decide +kernel`:
+- `builtin_count` (79 built-ins listed in 8.1 to 8.7), `ofURI_uri`, `Builtin.ofURI?_uri` (URIs identify built-ins), `swrlbMap_unknown` (an unknown URI is unsatisfiable).
 - Section 3 permissiveness: `swrlb:add` with one argument is unsatisfiable (`sat .add [n 5] = false`); general theorem `builtinRel_wrong_arity`.
-- Example 5.1-5 `multiply`, Example 5.1-6 `greaterThanOrEqual`; `mod` and `integerDivide` sign rules; `idiv_mod_identity` (the identity (a idiv b)*b + (a mod b) = a quoted in 8.2).
-- String built-ins on the XQuery F&O reference values (`substring`, `translate`, `substring-before/after`, `normalize-space`); list built-ins; untyped-literal ordering with differing language tags.
-- `concrete_independent_of_rel`: the parameter is never consulted for concrete built-ins.
+- Example 5.1-5 `multiply`, Example 5.1-6 `greaterThanOrEqual` (`builtinCoreO_ge_int`); `mod` and `integerDivide` sign rules; `idiv_mod_identity` (the identity (a idiv b)*b + (a mod b) = a quoted in 8.2).
+- A check for every one of the 79 built-ins, including the worked examples of the cited F&O definitions (rounding, decimals, durations, dateTime arithmetic, timezone handling, resolve-uri examples), 1 equals 1.0 for `equal`, string built-ins (`substring`, `translate`, `substring-before/after`, `normalize-space`), list built-ins, untyped-literal ordering with differing language tags.
+- `concrete_independent_of_rel`: the parameter is never consulted for concrete built-ins; `External.empty` makes `sin` false.
 
 Core (`Swrl/Core.lean`):
 - Examples 4.1-1 to 4.1-4 as rules (`ex4_1_1` ... `ex4_1_4`), all safe (`ex4_safe`); `ex4_1_1_wellFormed`; `owlLite_examples` (4.1-4 is not OWL Lite).
@@ -229,6 +253,10 @@ Concrete (`Swrl/Concrete.lean`):
 - Example 5-5 translation to chained `sameAs` (`example` by `rfl`); `ex5_1_1_is_4_1_1` (XML 5.1-1 is abstract 4.1-1); `xml_examples_translate`; `xml_examples_safe` (5.1-1 to 5.1-4, 5.1-6); `ex5_1_5_not_safe`.
 - `ex6_1_1_is_5_1_2`, `ex6_1_2_is_5_1_3` (RDF examples equal their XML counterparts), `ex6_1_3_ne_5_1_4b`, `ex4_1_3_ne_5_1_3` (see Observations).
 - `intModel_discount_atom`: in an integer model, the built-in atom of Example 5.1-6 holds iff 500 <= total, through the datatype map.
+
+XmlSyntax (`Swrl/XmlSyntax.lean`): `xml5_1_ok`; `xml5_atoms` (the trees of Examples 5-2 to 5-5 parse to the atoms of `Concrete.lean`); `xml5_1_rules` (the trees of Examples 5.1-1 to 5.1-6 parse to the transcribed rules); `xml5_1_4_ontology` (the background ontology of Example 5.1-4 has 12 items and 3 rules); `xml_dialects` (text against schema); `xml_invalid` (missing attributes, wrong child counts and order are rejected).
+
+RdfSyntax (`Swrl/RdfSyntax.lean`): `g6_1_1_reads`, `g6_1_2_reads`, `g6_1_3_reads` (the three example graphs read to the documents of `Concrete.lean`, including the class expression of the head of 6.1-3); `g6_1_1_is_5_1_2`; `examples_wellFormed` (restrictions of swrl.owl; strict and lenient reading of `swrl:argument2`); `illFormed_graphs` (missing `swrl:argument1`, two `swrl:head` values).
 
 No earlier fragment module for SWRL exists (`Owl2Verify/SemWeb/Rif.lean` covers RIF, a different specification; the audit has no SWRL report), so no earlier headline finding could be re-stated.
 
@@ -261,7 +289,42 @@ None is in an earlier audit (no earlier SWRL audit exists), so all are new.
 14. swrl.owl/swrl.rdf. `DataRangeAtom.argument1` is restricted to `owl:Thing` although a data range atom takes a data object; `argument2` is an `rdf:Property` while `argument1` is an `owl:ObjectProperty`; the entity `ruleml` is bound to the swrl namespace, while Section 5 uses the namespace `http://www.w3.org/2003/11/ruleml`. `swrl:Variable` is one class, so i-variables and d-variables are told apart only by position.
 15. Section 8.2. `swrlb:roundHalfToEven`: "rounded to the given precision" but no precision argument is listed (choice: optional third argument). `swrlb:add` and `multiply`: "the second argument through the last argument" fixes no minimum (choice: at least one operand). `swrlb:mod` and `swrlb:integerDivide` say "Satisfied if" while the others say "iff". `swrlb:pow`, `sin`, `cos`, `tan` have no XQuery source and no stated domain.
 16. Section 8.5. `swrlb:subtractDayTimeDurationFromDate`: "minus the yearMonthDuration the third argument" (a dayTimeDuration is meant). `swrlb:divideYearMonthDurations` and `divideDayTimeDuration`: "the arithmetic remainder ... divided by" (a quotient is meant). The built-ins are delegated, so no choice was needed.
-17. Section 8.1. `swrlb:equal`: "the first argument and the second argument are the same" does not say whether `1` and `1.0` (or `"1"`) are the same. `swrlb:notEqual` is "the negation of swrlb:equal", which makes it hold for ill-typed pairs, while `lessThan` requires both to be in an implemented type. `lessThanOrEqual` is "less than ... or equal", so it holds of equal booleans or lists although `lessThan` has no ordering for them. Choice: literal reading (structural equality of values; `notEqual` still requires the right number of arguments).
+17. Section 8.1. `swrlb:equal`: "the first argument and the second argument are the same" does not say whether `1` and `1.0` (or `"1"`) are the same. `swrlb:notEqual` is "the negation of swrlb:equal", which makes it hold for ill-typed pairs, while `lessThan` requires both to be in an implemented type. `lessThanOrEqual` is "less than ... or equal", so it holds of equal booleans or lists although `lessThan` has no ordering for them. Choice (revised in the completion pass, review NRULE-77): `equal` compares by value, as `op:numeric-equal` and the tools do, so `1` equals `1.0` (`Sem.eqv`); values of different families (a number and a string) are not equal; `notEqual` is its negation for well-formed tuples (still requiring the right number of arguments). The earlier choice was structural equality of the lexical values. Review: structural equality was a literal reading; the value reading is the repair applied to the Lean.
 18. Section 8.7. `listIntersection` ("a list containing elements found in both") and `listSubtraction` do not fix order, duplicates, or whether extra elements are allowed; `sublist` ("the list the first argument contains the list the second argument") does not say contiguous or not; the name suggests the opposite direction. Choice: same members as the common members/difference; contiguous block, first contains second. The note that these built-ins are "not usable in OWL DL or OWL Lite" sits uneasily with the claim that SWRL extends OWL DL; in OWL DL the list built-ins are vacuous.
 19. Sections 1 and 2.1: "a (possibly empty) set of atoms" against the grammar `{ atom }` (a sequence). Choice: sequence; order and repetition are semantically irrelevant (`SatAntecedent_perm`).
 20. Section 3 gives satisfaction for rules and says "The semantic conditions relating to axioms and ontologies are unchanged", but does not say whether interpretations are quantified over a fixed datatype map for entailment. Choice: `Entails` over all well-formed interpretations and `EntailsUnder` for a restricted class.
+21. F&O draft 10.7.1.1 (the XQuery 1.0 and XPath 2.0 Functions and Operators working draft of 23 July 2004, the source of `swrlb:subtractDateTimesYieldingYearMonthDuration`). Quote: `fn:subtract-dateTimes-yielding-yearMonthDuration(xs:dateTime("2004-04-30T00:00:00"), xs:dateTime("2004-03-28T09:00:00")) returns a xdt:yearMonthDuration value corresponding to -1 month.` The definition ("starting from $arg2 and counting towards $arg1, the maximum number of actual whole months") gives 1 month for these arguments, as the first example (11 months) does. Choice: the definition; `subtractDateTimesMonths`.
+22. Section 8.5. `swrlb:dateTime`: "the xsd:dateTime representation consisting of the year the second argument, ..., and timezone the eighth argument" (also `date`, `time`). The type of the timezone argument is not stated (minutes, a string such as `+05:00`, or an `xdt:dayTimeDuration`). Choice: an integer number of minutes or the lexical timezone string or a dayTimeDuration are all accepted as the same timezone (`Sem.tz?`); a missing timezone is an empty string.
+23. Section 8.5. `swrlb:divideYearMonthDurations` is plural and "from XQuery op:divide-yearMonthDuration", whose divisor is a number (a `yearMonthDuration` divided by a `decimal`, result a `yearMonthDuration`, rounded), while the text says "the arithmetic remainder of the yearMonthDuration the second argument divided by the third argument" (see Observation 16). Choice: the F&O function (a duration divided by a number gives a duration, `[.ym r, .ym a, .num k]`; for dayTime likewise).
+24. F&O draft 10.7.4.1. Quote: `fn:subtract-dates-yielding-dayTimeDuration(xs:date("2000-10-30"), xs:date("1999-11-28Z")) returns an xdt:dayTimeDuration value corresponding to 336 days` (with implicit timezone +05:00). The definition (dates as dateTimes at 00:00:00, adjusted to the implicit timezone) gives 336 days and 19 hours; the later F&O Recommendation agrees with the definition. Choice: the definition, checked in `Calendar.lean`.
+25. XML Schema Part 2 (dateTime lexical form, "-0001", Appendix E): XML Schema 1.0 has no year 0 (the year before 1 is -1), while XML Schema 1.1 and ISO 8601 have year 0000; the F&O draft cites 1.0. Choice: 1.0 (`readYear` rejects the year 0000; negative years and years with more than four digits are accepted; the proleptic Gregorian arithmetic of Appendix E is used without a year 0 shift, `daysFromCivil`).
+26. Section 8.1 and 8.4: string comparison (`lessThan`, `greaterThan`, ...) uses "the default collation" of XQuery, which the text never fixes. Choice: code point order (`String` order on code points).
+27. Section 8.6. `swrlb:anyURI`: "the first argument is a URI reference consisting of the scheme the second argument, host the third argument, port the fourth argument, path the fifth argument, query the sixth argument, and fragment the seventh argument". The text has no way to say that a component is absent (a URI without port, query or fragment) and mentions no `userinfo`. Choice: the empty string is an undefined component (RFC 3986 section 5.3 recomposition: `//` only with an authority, `:` only with a port, `?` and `#` only with a component); `composeUri?`.
+28. swrl.owl. `swrl:DatavaluedPropertyAtom` restricts `swrl:argument2` with `owl:allValuesFrom rdfs:Literal`, but in Example 6.1-3 the argument is a variable (`#lat`, `#lon`), a resource typed `swrl:Variable`, not a literal. Read strictly, Example 6.1-3 does not meet the restrictions of swrl.owl (`examples_wellFormed`). Choice: both readings are defined (`Graph.WellFormed strict`); the lenient one accepts a `swrl:Variable` there.
+29. Section 8.2. The F&O example for `op:numeric-multiply` and others use `xs:double` values (for example 2.3 as a double), whose results depend on IEEE 754 rounding (2.3 is not representable). Choice: `xsd:float` and `xsd:double` operands are a parameter (`External.rel`); decimals and integers are exact.
+30. F&O 10.3 and 10.7: the comparison and subtraction of `xs:date`, `xs:time` and `xs:dateTime` values without a timezone uses "an implicit timezone, provided by the evaluation context". SWRL does not provide a context. Choice: `Context.implicitTimezone` is a parameter (minutes; default 0).
+
+## Completion pass (December 2026)
+
+Rows moved from simplified, parameter or omitted to full:
+- Section 8.1: `lessThan`, `lessThanOrEqual`, `greaterThan`, `greaterThanOrEqual` (from simplified), `equal`, `notEqual` (now by value).
+- Section 8.2: `add`, `subtract`, `multiply`, `divide`, `integerDivide`, `mod`, `pow`, `unaryPlus`, `unaryMinus`, `abs`, `ceiling`, `floor`, `round`, `roundHalfToEven` (from simplified: integers only before; now exact rationals with the F&O definitions).
+- Section 8.5: all 27 date, time and duration built-ins (from parameter), with XML Schema Appendix E.
+- Section 8.6: `resolveURI`, `anyURI` (from parameter), with RFC 3986.
+- Section 5: namespaces and schema (from simplified), Example 5.1-4 with its background ontology (from simplified).
+- Section 6: swrl.owl restrictions (from omitted), `swrl:DataRangeAtom` (from simplified).
+- Section 8: Observation 17 revised (equal by value).
+
+Rows added (11, 183 to 194 items): content-model validation of the XML elements; text and schema dialects; the OWL XML elements rules use; RDF triples and collections; swrl.owl classes and properties; strict reading of `swrl:argument2`; unknown built-in URI; exact numbers; typed value semantics; F&O numeric functions; Appendix E; lexical forms of date/time; implicit timezone; default collation; RFC 3986 (the rows listed in the table are 17 and replace some earlier single-row statements; the net inventory change is 11).
+
+Corrections made:
+- The SWRL entries NRULE-61 to NRULE-80 of the review are all CONFIRMED-NARROW and match Observations 1 to 20; none is refuted, so no "Review: refuted" lines. NRULE-77 (`equal` on 1 and 1.0) is applied: `equal` compares by value (Observation 17 edited in place).
+- NRULE-66 and NRULE-71 (unknown or mis-spelt built-in URIs): proved `swrlbMap_unknown`.
+- NRULE-67, NRULE-74, NRULE-78 are covered by Observations 7, 14 and 18 (unchanged).
+- `External` has a `ctx : Context` field in place of the field `regex`; `Builtin.delegated` is now `sin`, `cos`, `tan` only. `xsdNS`, `parseNat?`, `parseInt?` moved from `Core.lean` to `Numeric.lean` (same names).
+- Example proof `intModel_discount_atom` re-proved on top of `builtinCoreO_ge_int`.
+
+Remaining simplified, parameter or omitted, with the reason:
+- Simplified: OWL layer and interpretation rows (OWL S&AS is another specification); rows 3.1 on `standardLex` (lexical maps only for the xsd types the module values need); XML ontology header elements, `owlx:description` and `owlx:datarange` content (OWL XML Presentation Syntax is another specification); RDF class-expression reading (OWL RDF mapping is another specification); the XML-to-abstract and RDF-to-abstract translations (stated by the text only through examples).
+- Parameter: datatype map and value space (`xsd:float`, `xsd:double` rounding, unknown datatypes); `sin`, `cos`, `tan` (no XQuery source, no stated domain); `matches`, `replace`, `tokenize` (XPath regular-expression dialect and Unicode categories); `upperCase`, `lowerCase`, `containsIgnoreCase`, `stringEqualIgnoreCase` (Unicode case mapping; core Lean has ASCII only); implicit timezone (supplied by the host).
+- Omitted: undecidability, sameAs/differentFrom and safety expressiveness claims (stated, not proved); the human-readable syntax (explicitly informal); RDF/XML parsing and the XSLT mapping (other specifications; the text says "easily accomplished"); Section 7 usage advice (non-normative).

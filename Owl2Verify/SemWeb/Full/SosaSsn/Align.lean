@@ -221,9 +221,15 @@ def ssnxRows : List Ax :=
   ssnxEquivClassRows ++ ssnxSubClassRows ++ ssnxComplexClassRows ++ ssnxEquivPropRows ++
   ssnxSubPropRows ++ ssnxObservesRows
 
-/-- Rows of 6.2 as in the file `http://www.w3.org/2017/01/ssn-ssnx/`: the file has only the second
-chain of `oldssn:observes` (the property chain `hasMeasurementCapability ∘ forProperty` of the text
-does not occur in the file). -/
+/-- The printed rows of 6.2 without the first chain of `oldssn:observes`
+(`hasMeasurementCapability ∘ forProperty`), the chain the change log says was removed.
+Correction (completion pass, after review NVOCB-3 and NVOCB-8): this is NOT a transcription of the
+served file `http://www.w3.org/2017/01/ssn-ssnx/`.  The served file also lacks the
+`qualifiedCardinality 1` row on `oldssn:sensingMethodUsed` (it has only `allValuesFrom`) and the
+row `oldssn:hasSurvivalRange ⊑ sosa:hasResult`, states `oldssn:hasValue` and
+`oldssn:observationResult` as sub-properties of `sosa:hasResult` (errata 6) and
+`oldssn:FeatureOfInterest ⊑ sosa:FeatureOfInterest` (errata 7), and contains the rest of the old
+SSN ontology.  The served file is `ssnxFileAxioms` (`AlignFiles`). -/
 def ssnxRowsFile : List Ax := ssnxRows.filter (· != ssnxChain1)
 
 /-! ## 6.3 O&M Alignment Module -/
@@ -339,7 +345,10 @@ def provClassRows : List Ax := [
   scn (sosa "Sample") (provN "Entity") ]
 
 /-- 6.5.3 "simple alignments with PROV properties"; the row for `sosa:invokedBy` is printed in the
-document although SOSA/SSN define no such property. -/
+document although SOSA/SSN define no such property.  Review (NVOCB-6): it is a stale row, since the
+change log records "Renamed invokes and invokedBy to madeActuation and madeByActuator", the same
+table has the `sosa:madeByActuator` row, and the served file `sosa-prov.ttl` (`provFileAxioms`) has
+no `invokedBy` row. -/
 def provPropertyRows : List Ax := [
   spn (sosa "madeByActuator") (provN "wasAssociatedWith"),
   spn (sosa "hasFeatureOfInterest") (provN "used"),

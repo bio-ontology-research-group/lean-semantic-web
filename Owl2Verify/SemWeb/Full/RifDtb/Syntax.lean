@@ -28,8 +28,8 @@ structure Directives where
     "Prefix(p <v>) ... p is an alphanumeric string and the expansion v is a string that forms an
     IRI"; the expansions are taken to be absolute IRIs here. -/
 def Directives.wf (P : Params) (d : Directives) : Bool :=
-  (match d.base with | none => true | some b => P.absIri b) &&
-  d.prefixes.all (fun pv => isPrefixName pv.1 && P.absIri pv.2) &&
+  (match d.base with | none => true | some b => isAbsIri b) &&
+  d.prefixes.all (fun pv => isPrefixName pv.1 && isAbsIri pv.2) &&
   (d.prefixes.map (·.1)).eraseDups.length == d.prefixes.length
 
 /-- The five prefixes this document assumes in all RIF documents (Sec. 2.2). -/
@@ -88,7 +88,7 @@ def resolveBasic (base rel : String) : String :=
 /-- Resolve an IRI reference of a document with respect to its base directive: absolute IRIs are
     unchanged, relative ones are combined with the base (Sec. 2.2.3). -/
 def Directives.resolveIri (P : Params) (res : IriResolver) (d : Directives) (i : String) : String :=
-  if P.absIri i then i else match d.base with | some b => res b i | none => i
+  if isAbsIri i then i else match d.base with | some b => res b i | none => i
 
 /-! ### 2.2.2 Shortcuts for constants in the presentation syntax -/
 

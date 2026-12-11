@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.RifDtb.Values
+import Owl2Verify.SemWeb.Full.RifDtb.Grammars
 
 /-!
   Owl2Verify.SemWeb.Full.RifDtb.Lexical
@@ -29,8 +30,6 @@ structure Params where
   /-- implicit timezone of the XPath dynamic context (minutes), used when comparing date/time
       values of which one has no timezone -/
   implicitTz : Int
-  /-- BCP 47 well-formed language tags (Sec. 4.10) -/
-  langTag : String → Bool
   /-- lexical space of `rdf:XMLLiteral` (RDF Concepts: well-balanced XML content) -/
   xmlWF : String → Bool
   /-- canonical (exclusive C14N) form; the XML value of a lexical form is represented by it -/
@@ -38,9 +37,6 @@ structure Params where
   xml_canon_wf : ∀ s, xmlWF s = true → xmlWF (xmlCanon s) = true
   xml_canon_idem : ∀ s, xmlWF s = true → xmlCanon (xmlCanon s) = xmlCanon s
   xml_nonempty : ∃ s, xmlWF s = true
-  /-- lexical space of `rif:iri`: absolute IRIs (RFC 3987) -/
-  absIri : String → Bool
-  iri_nonempty : ∃ s, absIri s = true
   /-- the interpretation `IC("str"^^rif:iri)` of IRI constants (used by `pred:iri-string`) -/
   iriDenot : String → Obj
   /-- Unicode case mappings (`fn:upper-case`, `fn:lower-case`) -/
@@ -290,7 +286,7 @@ def fvalOk (f : FloatFormat) : FVal → Bool
 /-- The value space of datatype `d` (Sec. 2.3): which values `Val` belong to it. -/
 def Dt.inVS (P : Params) (d : Dt) (v : Val) : Bool :=
   match d, v with
-  | .anyURI, .anyURI _ => true
+  | .anyURI, .anyURI s => allXmlChars s
   | .base64Binary, .b64 bs => bs.all (· < 256)
   | .hexBinary, .hex bs => bs.all (· < 256)
   | .boolean, .bool _ => true
@@ -303,15 +299,16 @@ def Dt.inVS (P : Params) (d : Dt) (v : Val) : Bool :=
   | .decimal, .dec q => q.isDecimal
   | .dayTimeDuration, .dur x => x.valid && x.months == 0
   | .yearMonthDuration, .dur x => x.valid && x.secs.isZero
-  | .string, .str _ => true
-  | .normalizedString, .str s => isNormalized s.toList
-  | .token, .str s => isTokenCS s.toList
+  | .string, .str s => allXmlChars s
+  | .normalizedString, .str s => allXmlChars s && isNormalized s.toList
+  | .token, .str s => allXmlChars s && isTokenCS s.toList
   | .language, .str s => isLanguageCS s.toList
   | .Name, .str s => isName s.toList
   | .NCName, .str s => isNCName s.toList
   | .NMTOKEN, .str s => isNMTOKEN s.toList
-  | .plainLiteral, .str _ => true
-  | .plainLiteral, .pl _ l => !l.isEmpty && P.langTag l && l == lowerAscii l
+  -- RDF-PLAINLITERAL Sec. 2: every character "MUST match the Char production from XML"
+  | .plainLiteral, .str s => allXmlChars s
+  | .plainLiteral, .pl s l => allXmlChars s && !l.isEmpty && bcp47WF l && l == lowerAscii l
   | .xmlLiteral, .xml s => P.xmlWF s && P.xmlCanon s == s
   | d, .dec q =>
     match d.intRange with
@@ -330,7 +327,7 @@ def plainLex (P : Params) (l : CS) : Option Val :=
     let lang := mkStr langRev.reverse
     let s := mkStr sRev.reverse
     if lang.isEmpty then some (.str s)
-    else if P.langTag lang then some (.pl s (lowerAscii lang)) else none
+    else if bcp47WF lang then some (.pl s (lowerAscii lang)) else none
   | _ => none
 
 /-- The lexical-to-value mapping `L[dt]` of datatype `d` (Sec. 2.3); `none` outside the lexical
@@ -381,9 +378,9 @@ def Dt.symbolSpace (P : Params) (d : Dt) : SymbolSpace :=
   ⟨d.iri, d.shortName, d.inLex P⟩
 
 /-- `rif:iri`: lexical space = absolute IRIs. -/
-def rifIriSpace (P : Params) : SymbolSpace := ⟨Dt.rifNs ++ "iri", "iri", P.absIri⟩
+def rifIriSpace (P : Params) : SymbolSpace := ⟨Dt.rifNs ++ "iri", "iri", isAbsIri⟩
 /-- `rif:local`: lexical space = that of `xs:string`. -/
-def rifLocalSpace (_P : Params) : SymbolSpace := ⟨Dt.rifNs ++ "local", "local", fun _ => true⟩
+def rifLocalSpace (_P : Params) : SymbolSpace := ⟨Dt.rifNs ++ "local", "local", allXmlChars⟩
 
 /-- The symbol spaces RIF dialects are expected to include (Sec. 2.2.1): the 35 datatypes
     listed plus `rif:iri` and `rif:local`. -/
@@ -557,14 +554,11 @@ def Params.ref : Params where
   dbl := FloatFormat.ieee 53 (-1022) 1023
   flt := FloatFormat.ieee 24 (-126) 127
   implicitTz := 0
-  langTag := fun s => isLanguageCS s.toList
   xmlWF := fun s => s.toList.head? == some '<' && s.toList.getLast? == some '>'
   xmlCanon := fun s => s
   xml_canon_wf := by intro s h; exact h
   xml_canon_idem := by intro s _; rfl
   xml_nonempty := ⟨"<a/>", by decide⟩
-  absIri := approxAbsIri
-  iri_nonempty := ⟨"http://a.org/", by decide⟩
   iriDenot := fun s => .ind (s.toList.foldl (fun a c => (a * 31 + c.toNat) % 1000003) 7)
   upper := fun s => mkStr (s.toList.map Char.toUpper)
   lower := fun s => mkStr (s.toList.map Char.toLower)

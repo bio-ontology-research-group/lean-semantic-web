@@ -89,7 +89,8 @@ def candidates : List (Re × (Text → Tok)) :=
 
 /-- Tokeniser (longest match).  `mergeEol`: consecutive `EOL` tokens separated only by white
 space or comments are merged into one (see the coverage file, Observation NT-1: without this
-the grammar `triple? (EOL triple)* EOL?` rejects the document's own Example 1).  Fuel: one
+the grammar `triple? (EOL triple)* EOL?` rejects the document's own Example 1; known as RDF 1.1
+erratum 24, repaired in RDF 1.2 by allowing blank and comment-only lines).  Fuel: one
 unit per token; every token consumes at least one code point. -/
 def lexAux (mergeEol : Bool) : Nat → Bool → Text → Except Err (List Tok)
   | 0, _, s => if (skipBlanks false s).isEmpty then .ok [] else .error (.lexical s)
@@ -448,7 +449,10 @@ _:subject2 <http://an.example/predicate2> "object2" .
 "#
 
 /-- The grammar read literally (no merging of `EOL` tokens separated by a comment line) rejects
-the document's own Example 1.  See Observation NT-1. -/
+the document's own Example 1.  See Observation NT-1.  This is the known RDF 1.1 erratum 24
+("Error in the N-Triples Grammar"); RDF 1.2 N-Triples repairs it in prose ("A blank line,
+consisting of only white space and/or a comment, may appear wherever a triple production is
+allowed"), which is what `mergeEol := true` implements. -/
 theorem ex1_literal_reading_rejects : conforms false ex1 = false := by decide +kernel
 
 /-- With adjacent `EOL`s merged, Example 1 is a conforming document. -/

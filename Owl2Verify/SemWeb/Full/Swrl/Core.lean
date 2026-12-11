@@ -477,21 +477,8 @@ def Ontology.EntailsUnder (V : Vocabulary) (P : Interp → Prop) (O1 O2 : Ontolo
 
 /-! ### The datatype map: built-ins are interpreted through Section 8 -/
 
-/-- xsd namespace (Section 2). -/
-def xsdNS : String := "http://www.w3.org/2001/XMLSchema#"
-
-/-- Natural number from a non-empty digit string (`String.toNat?` does not
-  reduce in the kernel, so a direct parser is used). -/
-def parseNat? (l : List Char) : Option Nat :=
-  if l.isEmpty then none else
-  l.foldlM (fun acc c => if c.isDigit then some (acc * 10 + (c.toNat - '0'.toNat)) else none) 0
-
-/-- Integer from a lexical form `[+-]?[0-9]+` (no whitespace handling). -/
-def parseInt? (s : String) : Option Int :=
-  match s.toList with
-  | '-' :: r => (parseNat? r).map (fun n => -(n : Int))
-  | '+' :: r => (parseNat? r).map (fun n => (n : Int))
-  | l => (parseNat? l).map (fun n => (n : Int))
+/-! The xsd namespace `xsdNS` and the number parsers `parseNat?`, `parseInt?` are
+  defined in `Numeric.lean` (moved there unchanged in the completion pass). -/
 
 /-- The standard lexical-to-value map used here for the concrete part of
   Section 8: the xsd integer family (no range checks), xsd:boolean, xsd:string,
@@ -880,6 +867,15 @@ theorem ex4_1_2_equiv (V : Vocabulary) (hS : V.isClass "Student") :
 def swrlbMap (E : External) {R : Type} (val : R → Option Value) (f : String) (rs : List R) :
     Prop :=
   ∃ b, Builtin.ofURI? f = some b ∧ ∃ vs, rs.mapM val = some vs ∧ builtinRel E b vs
+
+/-- A built-in atom whose URI is not one of the 79 built-ins of Section 8 (a mis-spelt name, another
+  namespace, or the `swrlb` namespace without `#`) is unsatisfiable under the canonical datatype map
+  (Observations 6, 11). -/
+theorem swrlbMap_unknown (E : External) {R : Type} (val : R → Option Value) (f : String) (rs : List R)
+    (h : Builtin.ofURI? f = none) : ¬ swrlbMap E val f rs := by
+  rintro ⟨b, hb, _⟩
+  rw [h] at hb
+  cases hb
 
 /-- An interpretation whose datatype map is the canonical one implements all
   built-ins of Section 8: the datatype-map augmentation of Section 3.1 exists

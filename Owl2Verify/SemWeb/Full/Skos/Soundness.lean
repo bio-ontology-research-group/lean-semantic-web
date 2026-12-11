@@ -352,10 +352,8 @@ theorem defDistinct_sound (I : Interp Res) (A : Nat → Res) {a b : Term}
     (h : a.defDistinct b = true) : I.iT A a ≠ I.iT A b := by
   cases a <;> cases b <;> simp [Term.defDistinct] at h <;> intro e
   · rename_i l g l' g'
-    have := I.iPlain_inj _ _ _ _ e
-    rcases h with h | h
-    · exact h this.1
-    · exact h this.2
+    obtain ⟨h1, h2⟩ := I.iPlain_inj _ _ _ _ e
+    simp [h1, h2] at h
   · exact I.plain_ne_typed _ _ _ _ e
   · exact I.plain_ne_typed _ _ _ _ e.symm
 
@@ -368,10 +366,12 @@ def Axiom.Clash (c : Graph) : Axiom → Prop
   | .disjointProps p q => ∃ t ∈ c, t.p = p.term ∧ (⟨t.s, q.term, t.o⟩ : Triple) ∈ c
   | .prefLabelOnePerTag =>
       ∃ t ∈ c, t.p = T.pref ∧ t.o.langOf.isSome = true ∧
-        ∃ u ∈ c, u.p = T.pref ∧ t.s = u.s ∧ t.o.langOf = u.o.langOf ∧ t.o ≠ u.o
+        ∃ u ∈ c, u.p = T.pref ∧ t.s = u.s ∧ t.o.langKey = u.o.langKey ∧
+          t.o.defDistinct u.o = true
   | .prefLabelOnePerTagPrinted =>
       ∃ t ∈ c, t.p = T.pref ∧ t.o.hasTag = true ∧
-        ∃ u ∈ c, u.p = T.pref ∧ t.s = u.s ∧ t.o.langOf = u.o.langOf ∧ t.o ≠ u.o
+        ∃ u ∈ c, u.p = T.pref ∧ t.s = u.s ∧ t.o.langKey = u.o.langKey ∧
+          t.o.defDistinct u.o = true
   | .memberListItems => False
   | .exactlyOne cl p =>
       ∃ t ∈ c, t.p = T.type ∧ t.o = cl.term ∧ ∃ u ∈ c, u.s = t.s ∧ u.p = p.term ∧
@@ -441,37 +441,36 @@ theorem axiomClash_false {a : Axiom} (hI : a.holds I) {c : Graph}
     rintro ⟨t, ht, hp, hq⟩
     exact hI (I.iT A t.s) (I.iT A t.o) ⟨holdsT_of_pred hp (hc t ht), holdsT_of_pred (t := ⟨t.s, q.term, t.o⟩) rfl (hc _ hq)⟩
   | prefLabelOnePerTag =>
-    rintro ⟨t, ht, htp, hsome, u, hu, hup, hs, hl, hne⟩
+    rintro ⟨t, ht, htp, _, u, hu, hup, hs, hl, hd⟩
     have h1 := holdsT_of_pred (p := .skos .prefLabel) htp (hc t ht)
     have h2 := holdsT_of_pred (p := .skos .prefLabel) hup (hc u hu)
     rw [← hs] at h2
-    cases hto : t.o <;> simp [hto, Term.langOf] at hsome hl
-    rename_i l g
-    cases huo : u.o <;> simp [huo] at hl
-    rename_i l' g'
-    subst hl
-    rw [hto] at h1; rw [huo] at h2
+    generalize t.o = a at h1 hl hd
+    generalize u.o = b at h2 hl hd
+    cases a <;> cases b <;> simp [Term.langKey, Term.langOf] at hl <;>
+      first | (simp [Term.defDistinct] at hd; done) | skip
+    rename_i l g l' g'
+    simp only [Interp.iT] at h1 h2
+    rw [← I.iPlain_case l' g g' hl] at h2
     have := hI _ _ _ l l' g h1 h2 rfl rfl
-    have h3 := (I.iPlain_inj _ _ _ _ this).1
-    subst h3
-    exact hne (by rw [hto, huo])
+    exact defDistinct_sound I A hd (this.trans (I.iPlain_case l' g g' hl))
   | prefLabelOnePerTagPrinted =>
-    rintro ⟨t, ht, htp, hsome, u, hu, hup, hs, hl, hne⟩
+    rintro ⟨t, ht, htp, hsome, u, hu, hup, hs, hl, hd⟩
     have h1 := holdsT_of_pred (p := .skos .prefLabel) htp (hc t ht)
     have h2 := holdsT_of_pred (p := .skos .prefLabel) hup (hc u hu)
     rw [← hs] at h2
-    cases hto : t.o <;> simp [hto, Term.hasTag] at hsome
-    rename_i l g
-    cases g <;> simp at hsome
-    rename_i tag
-    cases huo : u.o <;> simp [huo, hto, Term.langOf] at hl
-    rename_i l' g'
-    subst hl
-    rw [hto] at h1; rw [huo] at h2
+    generalize t.o = a at h1 hl hd hsome
+    generalize u.o = b at h2 hl hd
+    cases a <;> cases b <;> simp [Term.langKey, Term.langOf] at hl <;>
+      first | (simp [Term.defDistinct] at hd; done) | (simp [Term.hasTag] at hsome; done) | skip
+    rename_i l g l' g'
+    cases g with
+    | none => simp [Term.hasTag] at hsome
+    | some tag =>
+    simp only [Interp.iT] at h1 h2
+    rw [← I.iPlain_case l' (some tag) g' hl] at h2
     have := hI _ _ _ l l' tag h1 h2 rfl rfl
-    have h3 := (I.iPlain_inj _ _ _ _ this).1
-    subst h3
-    exact hne (by rw [hto, huo])
+    exact defDistinct_sound I A hd (this.trans (I.iPlain_case l' (some tag) g' hl))
   | exactlyOne cl p =>
     rintro ⟨t, ht, htp, hto, u, hu, hus, hup, w, hw, hws, hwp, hd⟩
     have h1 : I.inst (I.iT A t.s) (I.iV cl) := by
@@ -483,11 +482,27 @@ theorem axiomClash_false {a : Axiom} (hI : a.holds I) {c : Graph}
     rw [hus] at h2; rw [hws] at h3
     exact defDistinct_sound I A hd ((huniq _ h2).trans (huniq _ h3).symm)
 
-/-- A clash in the closure proves inconsistency. -/
+/-- A term and its abstract-syntax form (tags in lower case) denote the same resource. -/
+theorem iT_norm (I : Interp Res) (A : Nat → Res) (x : Term) : I.iT A x.norm = I.iT A x := by
+  cases x with
+  | plain l g => exact I.iPlain_case l (g.map normTag) g (tagKeyOpt_normTag g)
+  | _ => rfl
+
+theorem holdsT_norm (I : Interp Res) (A : Nat → Res) (t : Triple) :
+    I.holdsT A t.norm ↔ I.holdsT A t := by
+  unfold Interp.holdsT Triple.norm
+  simp only [iT_norm]
+
+/-- A clash in the closure of the graph (with language tags normalised to lower case, so that
+    literals differing only in the case of the tag are matched) proves inconsistency. -/
 theorem not_consistent_of_clashes {stmts : List Statement} {g : Graph} (fuel : Nat)
-    (h : Clashes stmts (closure stmts fuel g)) : ¬ ConsistentWrt stmts g := by
+    (h : Clashes stmts (closure stmts fuel (g.map Triple.norm))) : ¬ ConsistentWrt stmts g := by
   rintro ⟨R, I, hI, A, hA⟩
-  have hc := closure_sound hI hA fuel
+  have hA' : ∀ t ∈ g.map Triple.norm, I.holdsT A t := by
+    intro t ht
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.1 ht
+    exact (holdsT_norm I A u).2 (hA u hu)
+  have hc := closure_sound hI hA' fuel
   rcases h with h | ⟨a, ha, h⟩
   · exact baseClash_false hI.base hc h
   · obtain ⟨s, hs, ha'⟩ := mem_axiomsOf.1 ha

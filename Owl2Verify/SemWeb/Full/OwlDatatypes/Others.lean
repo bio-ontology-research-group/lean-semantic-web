@@ -55,10 +55,45 @@ def b64Val (c : Char) : Option Nat :=
   else if c = '/' then some 63
   else none
 
-/-- XSD 3.3.16: base64 decoding with the padding rules `B16 ::= [AEIMQUYcgkosw048]` (third
-character before one `=`) and `B04 ::= [AQgw]` (second character before `==`). XSD allows an
-optional space after each character; here all spaces are dropped before decoding (modelling
-simplification). -/
+/-! ### Lexical space of base64Binary: XSD 1.1 3.3.16.1, productions [27]-[38] -/
+
+/-- [34] `B64char ::= [A-Za-z0-9+/]` -/
+def isB64Char (c : Char) : Bool := isAlnum c || c == '+' || c == '/'
+/-- [36] `B16char ::= [AEIMQUYcgkosw048]` ("Base64 characters whose bit-string value ends in
+'00'") -/
+def isB16Char (c : Char) : Bool := "AEIMQUYcgkosw048".toList.contains c
+/-- [38] `B04char ::= [AQgw]` ("Base64 characters whose bit-string value ends in '0000'") -/
+def isB04Char (c : Char) : Bool := "AQgw".toList.contains c
+
+/-- `#x20?` -/
+def reOptSpace : Re Char := Re.opt (Re.lit [' '])
+/-- [33] `B64 ::= B64char #x20?` -/
+def reB64 : Re Char := Re.seq (Re.ch isB64Char) reOptSpace
+/-- [35] `B16 ::= B16char #x20?` -/
+def reB16 : Re Char := Re.seq (Re.ch isB16Char) reOptSpace
+/-- [37] `B04 ::= B04char #x20?` -/
+def reB04 : Re Char := Re.seq (Re.ch isB04Char) reOptSpace
+/-- [28] `B64quad ::= (B64 B64 B64 B64)` -/
+def reB64quad : Re Char := Re.seqs [reB64, reB64, reB64, reB64]
+/-- [30] `B64finalquad ::= (B64 B64 B64 B64char)` -/
+def reB64finalquad : Re Char := Re.seqs [reB64, reB64, reB64, Re.ch isB64Char]
+/-- [31] `Padded16 ::= B64 B64 B16 '='` -/
+def rePadded16 : Re Char := Re.seqs [reB64, reB64, reB16, Re.lit ['=']]
+/-- [32] `Padded8 ::= B64 B04 '=' #x20? '='` -/
+def rePadded8 : Re Char := Re.seqs [reB64, reB04, Re.lit ['='], reOptSpace, Re.lit ['=']]
+/-- [29] `B64final ::= B64finalquad | Padded16 | Padded8` -/
+def reB64final : Re Char := Re.alt reB64finalquad (Re.alt rePadded16 rePadded8)
+/-- [27] `Base64Binary ::= (B64quad* B64final)?`: "The ·lexical space· of base64Binary is the set
+of literals which ·match· the base64Binary production." -/
+def base64BinaryRe : Re Char := Re.opt (Re.seq (Re.star reB64quad) reB64final)
+
+def isBase64Binary (s : Str) : Bool := base64BinaryRe.accepts s
+
+/-- XSD 3.3.16: base64 decoding (RFC 2045 / RFC 3548) of the characters of a lexical form with
+its spaces removed, with the padding rules `B16` (third character before one `=`) and `B04`
+(second character before `==`). Used by `base64BinaryMap` only on members of the lexical space
+(`isBase64Binary`), where the spaces are exactly the optional `#x20` of productions [32], [33],
+[35], [37]. -/
 def b64Decode : Str → Option (List Nat)
   | [] => some []
   | [a, b, c, d] =>
@@ -82,7 +117,12 @@ def b64Decode : Str → Option (List Nat)
       | _, _, _, _, _ => none
   | _ => none
 
-def base64BinaryMap (s : Str) : Option (List Nat) := b64Decode (s.filter (· != ' '))
+/-- The lexical mapping of base64Binary: defined exactly on the lexical space (production [27]);
+"The ·lexical mapping· for base64Binary is as given in [RFC 2045] and [RFC 3548]". (Completion
+pass: the lexical space was "spaces dropped, then decoded" before, which accepted spaces in
+places where the grammar forbids them.) -/
+def base64BinaryMap (s : Str) : Option (List Nat) :=
+  if isBase64Binary s then b64Decode (s.filter (· != ' ')) else none
 
 /-- "binary octets": integers between 0 and 255. -/
 def octetsValid (o : List Nat) : Prop := ∀ x ∈ o, x < 256
@@ -280,6 +320,22 @@ example : base64BinaryMap "TR==".toList = none := by decide
 example : base64BinaryMap "TWF=".toList = none := by decide
 example : base64BinaryMap "TWF".toList = none := by decide
 example : base64BinaryMap "".toList = some [] := by decide
+/-- The grammar of XSD 3.3.16.1: at most one space after a character, none at the start, none
+after the last character of a final quad, an optional space between the two `=` of Padded8; the
+number of non-space characters is a multiple of four. -/
+example : base64BinaryMap "TQ= =".toList = some [77] := by decide
+example : base64BinaryMap "T Q = =".toList = some [77] := by decide
+example : base64BinaryMap "TW E=".toList = some [77, 97] := by decide
+example : base64BinaryMap " TWFu".toList = none := by decide
+example : base64BinaryMap "TWFu ".toList = none := by decide
+example : base64BinaryMap "T  WFu".toList = none := by decide
+example : base64BinaryMap "TWFuT".toList = none := by decide
+example : base64BinaryMap "TQ=".toList = none := by decide
+example : base64BinaryMap "TQ==TWFu".toList = none := by decide
+example : isBase64Binary "TWFu TWFu".toList = true := by decide
+/-- More samples of the lexical space (production [27]) and of strings outside it. -/
+example : ["", "TWFu", "TWE=", "TQ==", "T W F u", "TQ= =", "TWFuTWE="].all (fun s => isBase64Binary s.toList) = true := by decide
+example : [" TWFu", "TWFu ", "TR==", "TWF=", "=", "TWF"].all (fun s => !isBase64Binary s.toList) = true := by decide
 
 /-- The example of Section 4.5: the hexBinary value `[2, 3]` is not a value of base64Binary,
 because the two value spaces are disjoint copies of the octet sequences. So

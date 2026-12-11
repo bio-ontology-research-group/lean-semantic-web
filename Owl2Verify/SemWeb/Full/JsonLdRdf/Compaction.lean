@@ -15,7 +15,7 @@ def getNestResult (ctx : ActiveContext) (result : JMap) (itemActiveProperty : St
     Except JsonLdError (Option String × JMap) :=
   match (ctx.termDef? itemActiveProperty).bind (·.nestValue) with
   | some nestTerm =>
-    if nestTerm != "@nest" && (ctx.termDef? nestTerm).bind (·.iriMapping) != some "@nest" then
+    if nestTerm != "@nest" && iriExpanding ctx nestTerm != some "@nest" then
       .error .invalidNestValue
     else .ok (some nestTerm, ((mget result nestTerm).getD (.obj [])).asMap)
   | none => .ok (none, result)
@@ -46,10 +46,10 @@ def takeFirstValue (compactedItem : JValue) (containerKey : String) :
       (first, .obj m)
   | _ => (none, compactedItem)
 
-/-- "a key expanding to @id" (§6.1 step 12.8.9.8.4): the keyword itself or a keyword alias of
-it. -/
+/-- "a key expanding to @id" (§6.1 step 12.8.9.8.4): IRI expanding the key (§1.4.1 defaults:
+vocab true, document relative false) gives the keyword. -/
 def expandsToKeyword (ctx : ActiveContext) (key kw : String) : Bool :=
-  key == kw || (ctx.termDef? key).bind (·.iriMapping) == some kw
+  iriExpanding ctx key == some kw
 
 /-- §6.1.2 Compaction Algorithm, with fuel (each recursive call decreases it; the depth of the
 element plus a small constant suffices, see `compactionFuel`). "The required inputs are an
@@ -196,6 +196,10 @@ def compactionF (P : CompactParams) : Nat → ActiveContext → Option String �
               if !container.contains "@list" then
                 let lk ← iriCompacting P ac "@list"
                 let mut cm : JMap := [(lk, ci)]
+                -- 12.8.7.2.2 "If expanded item contains the entry @index-value, then add an
+                -- entry ... where the key is the result of IRI compacting @index and value is
+                -- value": `@index-value` is the key-value pair notation; the unbound
+                -- "value" is read as the value of `@index` (Observation 4).
                 if let some idx := expandedItem.get? "@index" then
                   cm := mset cm (← iriCompacting P ac "@index") idx
                 return addValue nestResult iap (.obj cm) asArray
@@ -301,8 +305,11 @@ def compactApi (P : CompactParams) (expand : JValue → Except JsonLdError JValu
     (documentIri : Option String := none) : Except JsonLdError JValue := do
   -- 4. expanded input
   let expandedInput ← expand input
-  -- 5. context base
-  let contextBase := options.base
+  -- 5. "Set context base to the documentUrl from remote document, if available, otherwise to
+  -- the base option from options." (`documentIri` is the documentUrl of the remote document.)
+  let contextBase := match documentIri with
+    | some u => some u
+    | none => options.base
   -- 6.
   let context := match context.get? "@context" with
     | some c => c

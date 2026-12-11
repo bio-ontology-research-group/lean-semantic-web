@@ -12,7 +12,8 @@
     Mapping translates from and to; another module formalises that specification fully,
     this one does not depend on it);
   * a generic s-expression encoding used for structural equivalence (sets compared as
-    sets) and to compute the anonymous individuals of an ontology.
+    sets, lists as lists, anonymous individuals by node ID) and to compute the anonymous
+    individuals of an ontology.
 
   Modelling notes
   * IRIs are natural numbers: reserved vocabulary below 1000, user IRIs from 1000 on.
@@ -361,8 +362,11 @@ the arguments that the Structural Specification treats as SETS: annotations, axi
 the operands of intersection/union/oneOf, the arguments of Equivalent*/Disjoint*/SameIndividual/
 DifferentIndividuals, the class list of DisjointUnion, and both HasKey lists. Property chains,
 the properties of n-ary data restrictions and facet lists keep their order.
-Structural equivalence (Structural Specification Section 3, delegated) is approximated by
-equality of these encodings. -/
+Structural equivalence (Structural Specification Section 3, delegated) is equality of these
+encodings: atomic values are compared by equality, "unordered associations without
+repetitions" as sorted duplicate-free lists, "ordered associations" as lists, and anonymous
+individuals by node ID (Structural Specification 5.6.2: "these two individuals are structurally
+equivalent (because they have the same node ID)"). -/
 
 inductive SExp where
   | nat (n : Nat)
@@ -548,8 +552,8 @@ def canonOntology (o : Ontology) : SExp :=
   .node 200 [canonOpt o.iri, canonOpt o.version, tagSet 0 (o.imports.map canonIRI),
     tagSet 0 (canonAnns o.anns), tagSet 0 (o.axioms.map canonAxiom)]
 
-/-- Structural equivalence of ontologies (approximation: equality of canonical encodings;
-anonymous individuals are compared by their node IDs, not up to renaming). -/
+/-- Structural equivalence of ontologies: equality of canonical encodings (anonymous
+individuals compared by node ID, as Structural Specification 5.6.2 says). -/
 def structEquiv (o1 o2 : Ontology) : Bool := SExp.beq (canonOntology o1) (canonOntology o2)
 
 /-- Structural equivalence of axioms. -/

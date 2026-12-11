@@ -185,13 +185,15 @@ def Qualifies (E : EntailmentRelation) (c2 : C2Cond) (sk : SkolemMap) (SG : Grap
   DomEq μ B.vars ∧ PossibleWitness E SG B μ σ ∧ C1 E sk SG B μ σ ∧ c2 SG B μ
 
 /-- §2 "A possible solution μ is a solution for BGP from SG under RDF entailment
-  if: (C1) ... (C2) ..."  Joint reading: one σ witnesses both the possible
-  solution and (C1).  (The text binds σ in the possible-solution sentence and
-  reuses `P` in (C1); see Observations.) -/
+  if: (C1) ... (C2) ..."  One σ witnesses both the possible solution and (C1):
+  the text binds P = (μ, σ) once, in the possible-solution sentence, and (C1)
+  refers to that P (the reading confirmed by the independent review, NSUE-13). -/
 def Solution (E : EntailmentRelation) (c2 : C2Cond) (sk : SkolemMap) (SG : Graph) (B : BGP)
     (μ : SolMap) : Prop := ∃ σ, Qualifies E c2 sk SG B μ σ
 
-/-- Split reading: possible solution, and some σ with (C1), and (C2). -/
+/-- A weaker formulation (possible solution, and some possibly different σ with
+  (C1), and (C2)), implied by `Solution` (`Solution.toSplit`).  Kept for
+  comparison only; it is not the document's definition. -/
 def SolutionSplit (E : EntailmentRelation) (c2 : C2Cond) (sk : SkolemMap) (SG : Graph) (B : BGP)
     (μ : SolMap) : Prop :=
   PossibleSolution E SG B μ ∧ (∃ σ, InstDomEq σ B.bnodes ∧ C1 E sk SG B μ σ) ∧ c2 SG B μ
@@ -288,7 +290,8 @@ structure CanonicalSetup (Val : Type) where
 /-- §5.1 "Given a literal "l"^^dt, the canonical literal for "l"^^dt is
   "lc"^^dc, where lc is the canonical representation for the data value that
   "l" represents and dc is the canonical datatype for the data value."
-  (lc is taken w.r.t. dc's canonical mapping; see Observations.) -/
+  (lc is taken w.r.t. dc's canonical mapping, the only reading under which
+  "lc"^^dc is a literal of dc.) -/
 def CanonicalSetup.canonicalLiteral {Val} (C : CanonicalSetup Val) (l : Literal) : Option Literal :=
   match C.D.valueOf l with
   | none => none
@@ -385,6 +388,15 @@ structure RDFSEntailment extends RdfBase where
   xml_clash : ∀ G (s : Term) (p : IRI) (l : String),
     ⟨s, .iri p, .lit (.typed l (rdf "XMLLiteral"))⟩ ∈ G → illTypedXML l →
     ⟨.iri p, .iri (rdfs "range"), .iri (rdf "XMLLiteral")⟩ ∈ G → ¬ consistent G
+  /-- §4.1 "'<' is not a valid lexical form for an RDF XML literal and has to be
+    interpreted as some element that is NOT in rdfs:Literal, but at the same
+    time it should be of type rdfs:Literal. The triple derived last is
+    characteristic for an RDFS inconsistency": a graph that entails the
+    (generalised) triple `"<"^^rdf:XMLLiteral rdf:type rdfs:Literal` for an
+    ill-typed XML literal is RDFS-inconsistent. -/
+  xml_not_literal : ∀ G (l : String), illTypedXML l →
+    entails G [⟨.lit (.typed l (rdf "XMLLiteral")), .iri (rdf "type"), .iri (rdfs "Literal")⟩] →
+    ¬ consistent G
 
 /-- D-entailment [RDF Semantics] w.r.t. the datatype map of `C` (§5.1 Entailment
   row).  Property used (§5.1 "The graph D-entails any triple ex:s ex:p "l"^^dt
@@ -414,6 +426,57 @@ structure OWLRDFBasedEntailment {Val : Type} (C : CanonicalSetup Val) extends Rd
 def anyLegalRdfGraph : Graph → Prop := fun G => G.wellFormed = true
 /-- "Legal Queries: Any legal SPARQL query." (at BGP level: predicates in I ∪ V). -/
 def anyLegalQuery : List BGP → Graph → Prop := fun Q _ => ∀ B ∈ Q, ∀ tp ∈ B, tp.legal = true
+
+/-! ### "Any legal RDF graph" in full (RDF Concepts 2004 §6)
+
+  `anyLegalRdfGraph` (used in the regime tables) checks the positions of the
+  terms.  `LegalRdfGraph` adds the remaining conditions of RDF Concepts 2004 on
+  the terms themselves: language tags are RFC 3066 tags "normalized to
+  lowercase" (§6.5), and IRIs (also datatype IRIs) are RDF URI references
+  (§6.4), whose syntax (RFC 3987/2396) is a PARAMETER `iriOK`. -/
+
+def isLowerAlpha (c : Char) : Bool := decide ('a' ≤ c) && decide (c ≤ 'z')
+def isDigitC (c : Char) : Bool := decide ('0' ≤ c) && decide (c ≤ '9')
+
+/-- Split a character list at every `-`. -/
+def splitDash : List Char → List (List Char)
+  | [] => [[]]
+  | c :: cs =>
+    if c = '-' then [] :: splitDash cs
+    else match splitDash cs with
+      | w :: ws => (c :: w) :: ws
+      | [] => [[c]]
+
+/-- RFC 3066 §2.1: "Language-Tag = Primary-subtag *( "-" Subtag );
+  Primary-subtag = 1*8ALPHA; Subtag = 1*8(ALPHA / DIGIT)", in lower case
+  (RDF Concepts 2004 §6.5 "normalized to lowercase"). -/
+def langTagOK (tag : String) : Bool :=
+  match splitDash tag.toList with
+  | p :: subs =>
+    (1 ≤ p.length && p.length ≤ 8 && p.all isLowerAlpha) &&
+    subs.all fun w => 1 ≤ w.length && w.length ≤ 8 && w.all fun c => isLowerAlpha c || isDigitC c
+  | [] => false
+
+/-- Term-level legality: IRIs pass `iriOK`, language tags are legal, datatype
+  IRIs pass `iriOK`. -/
+def Term.legalWith (iriOK : IRI → Bool) : Term → Bool
+  | .iri i => iriOK i
+  | .lit (.plain _) => true
+  | .lit (.lang _ tag) => langTagOK tag
+  | .lit (.typed _ dt) => iriOK dt
+  | .bnode _ => true
+
+/-- "Any legal RDF graph": well-formed triples whose terms are legal. -/
+def LegalRdfGraph (iriOK : IRI → Bool) (G : Graph) : Prop :=
+  G.wellFormed = true ∧ G.terms.all (Term.legalWith iriOK) = true
+
+theorem LegalRdfGraph.anyLegal {iriOK : IRI → Bool} {G : Graph} (h : LegalRdfGraph iriOK G) :
+    anyLegalRdfGraph G := h.1
+
+theorem langTagOK_examples :
+    langTagOK "en" = true ∧ langTagOK "en-us" = true ∧ langTagOK "x-klingon" = true ∧
+    langTagOK "EN" = false ∧ langTagOK "en-" = false ∧ langTagOK "" = false ∧
+    langTagOK "abcdefghi" = false ∧ langTagOK "de-1996" = true := by decide
 
 /-- The solution relation of an RDF-style regime, for *some* Skolemization
   ("sk(SG) a Skolemization of SG ..."). -/
@@ -466,10 +529,19 @@ def dRegime {Val} (C : CanonicalSetup Val) (E : DEntailment C) : EntailmentRegim
 def C2DWithProse {Val} (C : CanonicalSetup Val) : C2Cond := fun SG B μ =>
   C2D C SG B μ ∧ LiteralsCanonical C SG B μ
 
-/-- §6 "Let D be a finite OWL 2 RDF-Based datatype map": the datatype names of D
-  are among the OWL 2 RDF-Based datatype names (Table 3.3). -/
-def IsOwl2RdfBasedDatatypeMap {Val} (C : CanonicalSetup Val) : Prop :=
-  ∀ i ∈ C.D.names, i ∈ owl2DatatypeNames
+/-- §6 "Let D be a finite OWL 2 RDF-Based datatype map".  OWL 2 RDF-Based
+  Semantics, Definition 4.1: "A datatype map D is an OWL 2 RDF-Based datatype
+  map, if and only if for every datatype name u listed in Section 3.3 and its
+  respective set of constraining facets (Section 3.4) there is a name-datatype
+  pair (u, d) in D with the specified lexical space LS(d), value space VS(d),
+  lexical-to-value mapping L2V(d), facet space FS(d) and facet-to-value mapping
+  F2V(d)." ... "Definition 4.1 does not prevent additional datatypes to be in an
+  OWL 2 RDF-Based datatype map."  What "the specified" datatype is for each name
+  (XSD 1.1, rdf:PlainLiteral, owl:real, ...) is the PARAMETER `specified`;
+  finiteness holds because maps are lists.  (Corrected in the completion pass:
+  the earlier version required the converse inclusion, names of D ⊆ Table 3.3.) -/
+def IsOwl2RdfBasedDatatypeMap {Val} (C : CanonicalSetup Val) (specified : IRI → Datatype Val → Prop) : Prop :=
+  ∀ u ∈ owl2DatatypeNames, ∃ d, C.D.lookup u = some d ∧ specified u d
 
 /-- §6 OWL 2 RDF-Based Semantics Entailment Regime table. -/
 def owlRdfBasedRegime {Val} (C : CanonicalSetup Val) (E : OWLRDFBasedEntailment C) : EntailmentRegime where
@@ -516,12 +588,15 @@ structure ProfileClasses where
   isDL : Graph → Prop
   isEL : Graph → Prop
   isQL : Graph → Prop
+  /-- §6.4.4 "OWL 2 RL defines a syntactic subset of OWL 2 DL". -/
+  isRL : Graph → Prop
   rlDerivable : Graph → Graph → Prop
   /-- §6.4.1 "Systems that support OWL 2 DL can also handle ontologies that
     satisfy the restrictions of the OWL 2 EL, QL, and RL profiles because these
-    profiles are even more restrictive." (EL and QL part.) -/
+    profiles are even more restrictive." -/
   el_dl : ∀ G, isEL G → isDL G
   ql_dl : ∀ G, isQL G → isDL G
+  rl_dl : ∀ G, isRL G → isDL G
 
 /-- §6.4.4 allowed input of each kind of checker: "OWL 2 Full entailment checkers,
   which take OWL 2 Full ontology documents as input; OWL 2 DL ...; OWL 2 EL ...;

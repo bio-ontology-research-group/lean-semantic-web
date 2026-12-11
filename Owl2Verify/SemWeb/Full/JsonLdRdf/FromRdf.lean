@@ -7,7 +7,10 @@ reference to value to the array", "a new map consisting of three entries, node, 
 value ... The node entry is set to a reference to node ... and value to a reference to value")
 and later mutates the referenced maps (step 6.1.6, step 6.4.4/6.4.6). Here:
 * a reference to a value is a `ValueRef`: graph name, node identifier, property and position
-  in that property's array (positions never change, because arrays are only appended to);
+  in that property's array (positions never change, because arrays are only appended to). A
+  reference to a value that step 5.7.8 did not append (an equivalent item was already there)
+  is "detached" (`attached := false`): like a reference to a map that is in no array, writing
+  through it changes nothing visible;
 * a reference to a node is the pair (graph name, node identifier);
 * "remove the node id entry from graph object" (steps 6.1.5, 6.4.7) is deferred to the output
   phase (`removed`), because a removed node can still be reached through references;
@@ -24,12 +27,17 @@ namespace Owl2Verify.SemWeb.Full.JsonLdRdf
 /-- §8.5.2 RDF to Object Conversion. "This algorithm takes three required inputs: a value to be
 converted to a map, rdfDirection, and a flag useNativeTypes."
 
-Step 2.4 is read as applying only when one of its sub-conditions holds; otherwise steps 2.5–2.8
-apply (with `useNativeTypes` true, the text read literally would skip steps 2.5–2.8 for every
-literal, losing language tags and datatypes; see Observations). The converted value of a literal
-is its lexical form unless a step replaces it. -/
+Step 2.4 ("If useNativeTypes is true ... 5. Otherwise, if processing mode is not json-ld-1.0
+...") is an if-branch whose "Otherwise" holds steps 2.5–2.8, so read literally a literal
+converted with `useNativeTypes` true never gets its language tag, JSON value or datatype, and
+"converted value", initialised to the RDF literal itself, stays that literal when no sub-step
+of 2.4 applies. This is erratum json-ld-api#670 (fixed in the JSON-LD 1.2 draft, fromRdf test
+t0028). With `literalStep2_4 := false` (the default) steps 2.5–2.8 apply whenever no sub-step
+of 2.4 applied, as in the erratum; with `literalStep2_4 := true` the text is followed as
+written, the RDF literal standing for itself by its lexical form (Observation 8). -/
 def rdfToObject (P : RdfParams) (processingMode : String) (value : RdfObject)
-    (rdfDirection : Option RdfDirection) (useNativeTypes : Bool) : Except JsonLdError JValue :=
+    (rdfDirection : Option RdfDirection) (useNativeTypes : Bool)
+    (literalStep2_4 : Bool := false) : Except JsonLdError JValue :=
   match value with
   -- 1.
   | .node s => .ok (.obj [("@id", .str s)])
@@ -54,6 +62,7 @@ def rdfToObject (P : RdfParams) (processingMode : String) (value : RdfObject)
         if let some n := P.numFmt.lexicalToNumber l.datatype l.value then
           convertedValue := .num n
           handled := true
+      if literalStep2_4 then handled := true
     if !handled then
       -- 2.5 JSON literal
       if processingMode != "json-ld-1.0" && l.datatype == rdfJSON then
@@ -90,6 +99,8 @@ structure ValueRef where
   node : String
   property : String
   idx : Nat
+  /-- `false` for a reference to a value that was not appended (step 5.7.8). -/
+  attached : Bool := true
 deriving Repr, DecidableEq, Inhabited
 
 /-- The value of an entry of "referenced once": `false` or a usage map (node, property,
@@ -112,12 +123,14 @@ deriving Inhabited
 
 /-- Look up a referenced value. -/
 def SerState.getRef (st : SerState) (r : ValueRef) : Option JValue :=
+  if !r.attached then none else
   match st.graphMap.node? r.graph r.node with
   | some n => ((mget n r.property).map JValue.asArray).bind (fun xs => xs[r.idx]?)
   | none => none
 
 /-- Modify a referenced value in place. -/
 def SerState.modifyRef (st : SerState) (r : ValueRef) (f : JValue → JValue) : SerState :=
+  if !r.attached then st else
   { st with graphMap := st.graphMap.modifyNode r.graph r.node (fun n =>
       match mget n r.property with
       | some v => mset n r.property (.arr (v.asArray.mapIdx (fun i x => if i == r.idx then f x else x)))
@@ -148,7 +161,8 @@ def refMarker (r : ValueRef) : JValue :=
 /-- Read a marker back. -/
 def markerRef? (v : JValue) : Option ValueRef :=
   match v with
-  | .obj [("@ref", .arr [.str g, .str n, .str p, .num ⟨i, 0⟩])] => some ⟨g, n, p, i.toNat⟩
+  | .obj [("@ref", .arr [.str g, .str n, .str p, .num ⟨i, 0⟩])] =>
+    some { graph := g, node := n, property := p, idx := i.toNat }
   | _ => none
 
 /-- An RDF term that is an IRI or blank node identifier. -/
@@ -159,7 +173,8 @@ def RdfObject.nodeId? : RdfObject → Option String
 /-- §8.4 step 5.7: process one triple of graph `name`. -/
 def serializeTriple (P : RdfParams) (processingMode : String)
     (rdfDirection : Option RdfDirection) (useNativeTypes useRdfType : Bool) (name : String)
-    (st : SerState) (t : RdfTriple) : Except JsonLdError SerState := do
+    (st : SerState) (t : RdfTriple) (literalStep2_4 : Bool := false) :
+    Except JsonLdError SerState := do
   let subject := t.subject
   let predicate := t.predicate
   let object := t.object
@@ -182,15 +197,19 @@ def serializeTriple (P : RdfParams) (processingMode : String)
       if ts.any (fun x => jEquiv x (.str o)) then mset node "@type" (.arr ts)
       else mset node "@type" (.arr (ts ++ [.str o]))) }
   -- 5.7.6
-  let value ← rdfToObject P processingMode object rdfDirection useNativeTypes
-  -- 5.7.7 / 5.7.8
+  let value ← rdfToObject P processingMode object rdfDirection useNativeTypes literalStep2_4
+  -- 5.7.7 "If node does not have a predicate entry, create one and initialize its value to an
+  -- empty array."  5.7.8 "If there is no item equivalent to value in the array ..., append a
+  -- reference to value to the array." The usages of 5.7.9–5.7.11 reference value itself: when
+  -- it was not appended, that reference is detached (Observation 10).
   let node := (st.graphMap.node? name subject).getD []
   let arr := ((mget node predicate).getD (.arr [])).asArray
-  let (arr, idx) := match indexOfEquiv arr value with
-    | some i => (arr, i)
-    | none => (arr ++ [value], arr.length)
+  let (arr, idx, attached) := match indexOfEquiv arr value with
+    | some _ => (arr, arr.length, false)
+    | none => (arr ++ [value], arr.length, true)
   st := { st with graphMap := st.graphMap.setNode name subject (mset node predicate (.arr arr)) }
-  let ref : ValueRef := ⟨name, subject, predicate, idx⟩
+  let ref : ValueRef :=
+    { graph := name, node := subject, property := predicate, idx := idx, attached := attached }
   -- 5.7.9 rdf:nil
   if object == .node rdfNil then
     let cur := ((st.usages.find? (fun p => p.1 == name)).map (·.2)).getD []
@@ -293,7 +312,7 @@ def traverseList (st : SerState) : Nat → ValueRef → List JValue → List Str
     -- node = head.graph/head.node, property = head.property
     if isWellFormedListNode st head.graph head.node head.property then
       -- 6.4.3.1 / 6.4.3.2
-      let list := list ++ [refMarker ⟨head.graph, head.node, rdfFirst, 0⟩]
+      let list := list ++ [refMarker { graph := head.graph, node := head.node, property := rdfFirst, idx := 0 }]
       let listNodes := listNodes ++ [head.node]
       -- 6.4.3.3 / 6.4.3.4
       match st.refOnce? head.node with
@@ -347,7 +366,8 @@ to false, and the useRdfType flag, defaulting to false." The processing mode (us
 2.5) is an extra input. -/
 def serializeRdfAsJsonLd (P : RdfParams) (dataset : RdfDataset) (ordered : Bool := false)
     (rdfDirection : Option RdfDirection := none) (useNativeTypes : Bool := false)
-    (useRdfType : Bool := false) (processingMode : String := "json-ld-1.1") :
+    (useRdfType : Bool := false) (processingMode : String := "json-ld-1.1")
+    (literalStep2_4 : Bool := false) :
     Except JsonLdError JValue := do
   -- 1. – 4.
   let st0 : SerState := {}
@@ -366,7 +386,8 @@ def serializeRdfAsJsonLd (P : RdfParams) (dataset : RdfDataset) (ordered : Bool 
     -- 5.7 "For each triple in graph": an RDF graph is a set, so a list given with repeated
     -- triples is read without the repetitions.
     (gr.2.foldl RdfGraph.add []).foldlM
-      (serializeTriple P processingMode rdfDirection useNativeTypes useRdfType name) st) st0
+      (fun st t => serializeTriple P processingMode rdfDirection useNativeTypes useRdfType name
+        st t literalStep2_4) st) st0
   let fuel := (dataset.defaultGraph.length + (dataset.namedGraphs.map (·.2.length)).sum) + 2
   -- 6.
   let st ← (mkeys st.graphMap).foldlM (fun st name => do

@@ -107,11 +107,11 @@ theorem double_two_roundtrips_to_integer :
       let (o, _, _) ← objectToRdf P none v [] {}
       return o) = .ok (some (lit "2" xsdInteger)) := by decide +kernel
 
-/-- §8.6 Example 22: the canonical JSON literal `[56,{"1":[],"10":null,"d":true}]` (with the
-canonical-JSON test instance). -/
+/-- §8.6 Example 22: the canonical JSON literal `[56,{"1":[],"10":null,"d":true}]` (RFC 8785
+canonicalisation, `jcsCanonicalJson`). -/
 theorem example22_canonical_json :
-    simpleCanonicalJson (arr [num ⟨560, -1⟩, obj [("d", bool true), ("10", null), ("1", arr [])]])
-      = "[56,{\"1\":[],\"10\":null,\"d\":true}]" := by decide +kernel
+    jcsCanonicalJson (arr [num ⟨560, -1⟩, obj [("d", bool true), ("10", null), ("1", arr [])]])
+      = .ok "[56,{\"1\":[],\"10\":null,\"d\":true}]" := by decide +kernel
 
 /-! ## §4.3 / §4.4 Examples 14–19 -/
 

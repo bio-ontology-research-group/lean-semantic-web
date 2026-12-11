@@ -10,10 +10,13 @@ unrestricted syntax first; it is transcribed here from the Structural Specificat
 Modelling conventions (see the coverage file):
 * IRIs are strings; reserved vocabulary is written with its usual prefixed name
   ("owl:Thing", "xsd:integer", ...), which is the canonical spelling used throughout.
-* Axiom annotations and ontology annotations are not represented: no profile restricts them.
+* `Axiom` and `Ontology` here carry no annotations; the annotated forms (`Annotation`,
+  `AnnotatedAxiom`, `AnnotatedOntology`) and profile membership on them are in
+  `Completion.lean`. No profile restricts annotations.
 * Arity side conditions of the Structural Specification (for example that the data range of an
-  n-ary DataSomeValuesFrom has arity n) are not part of the syntax; the profile grammars state
-  their own arities ("C C { C }"), and those are checked by the profile predicates.
+  n-ary DataSomeValuesFrom has arity n) are not part of these types; they are the separate
+  check `ClassExpression.arityOK` / `Axiom.arityOK` in `Completion.lean`. The profile grammars
+  state their own operand counts ("C C { C }"), which the profile predicates check.
 -/
 
 namespace Owl2Verify.SemWeb.Full.OwlProfilesFull
@@ -124,8 +127,8 @@ inductive SubObjectPropertyExpression where
 deriving DecidableEq, Repr
 
 /-- Structural Specification 9: all axioms (Declaration, ClassAxiom, ObjectPropertyAxiom,
-DataPropertyAxiom, DatatypeDefinition, HasKey, Assertion, AnnotationAxiom). Axiom annotations
-are omitted (no profile restricts them). -/
+DataPropertyAxiom, DatatypeDefinition, HasKey, Assertion, AnnotationAxiom), without their
+axiom annotations (those are added by `AnnotatedAxiom` in `Completion.lean`). -/
 inductive Axiom where
   -- 5.8 declarations
   | declaration (e : Entity)
@@ -176,7 +179,7 @@ inductive Axiom where
 deriving Repr
 
 /-- Structural Specification 3: an ontology (IRI, version IRI, import directives, axioms).
-Ontology annotations are omitted. "The axiom closure Ax" of an ontology (Profiles 2.2.6) is
+Ontology annotations are added by `AnnotatedOntology` in `Completion.lean`. "The axiom closure Ax" of an ontology (Profiles 2.2.6) is
 modelled as `axioms` itself: import resolution is outside this document; callers pass the
 already-merged axiom list. -/
 structure Ontology where

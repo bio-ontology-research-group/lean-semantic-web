@@ -53,6 +53,11 @@ structure RdfLiteral where
   language : Option String := none
 deriving Repr, DecidableEq, Inhabited
 
+/-- §9.2 `RdfLiteral`: "datatype: ... If the value is rdf:langString, language MUST be
+specified. language: ... If this value is specified, datatype MUST be rdf:langString." -/
+def RdfLiteral.wellFormed (l : RdfLiteral) : Bool :=
+  (l.datatype == "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString") == l.language.isSome
+
 /-- §9.2 `RdfTriple._object`: "(USVString or RdfLiteral)" — an IRI or blank node identifier,
 or a literal. -/
 inductive RdfObject where
@@ -208,9 +213,12 @@ def objectToRdfF (P : RdfParams) (rdfDirection : Option RdfDirection) :
       if let some l := item.getStr? "@language" then
         if !P.isWellFormedLang l then return (none, listTriples, g)
       -- 8.
-      let (value, datatype) : JValue × Option String :=
-        if datatype0 == some "@json" then (.str (P.canonicalJson value0), some rdfJSON)
-        else (value0, datatype0)
+      let (value, datatype) : JValue × Option String ←
+        if datatype0 == some "@json" then
+          match P.canonicalJson value0 with
+          | .ok s => pure (.str s, some rdfJSON)
+          | .error e => throw (JsonLdError.delegated e)
+        else pure (value0, datatype0)
       let (value, datatype) : JValue × Option String :=
         match value with
         -- 9.
@@ -236,7 +244,10 @@ def objectToRdfF (P : RdfParams) (rdfDirection : Option RdfDirection) :
         | some .i18nDatatype =>
           return (some (.literal { value := lex, datatype := i18nBase ++ language ++ "_" ++ dir }),
             listTriples, g)
-        -- 13.3
+        -- 13.3 compound-literal. The objects of the rdf:value, rdf:language and
+        -- rdf:direction triples are "the value of @value in item", "language" and "the value of
+        -- @direction in item": JSON strings, written as xsd:string literals (the only RDF term
+        -- a string can be; Observation 11).
         | _ =>
           let (b, g) := g.fresh
           let lt := listTriples ++
@@ -333,17 +344,20 @@ and triples are added. It also takes two optional input variables produceGeneral
 rdfDirection." (Both taken from `options`.) The blank node issuer continues the one used by
 Node Map Generation.
 
-Step 1.1 ("If graph name is not well-formed, continue") is not applied to `@default`, which is
-not an IRI; see Observations. -/
+Step 1.1 ("If graph name is not well-formed, continue with the next graph name-graph pair"):
+the node map key `@default` is neither an IRI nor a blank node identifier, so read literally
+the step drops the default graph. With `literalStep1_1 := false` (the default, the reading of
+every implementation and of step 1.2) the check is not applied to `@default`; with
+`literalStep1_1 := true` it is applied as written (Observation 1; review NJLD-27). -/
 def deserializeJsonLdToRdf (P : RdfParams) (options : JsonLdOptions) (nodeMap : NodeMap)
-    (dataset : RdfDataset) (g : IdentifierIssuer) :
+    (dataset : RdfDataset) (g : IdentifierIssuer) (literalStep1_1 : Bool := false) :
     Except JsonLdError (RdfDataset × IdentifierIssuer) :=
   -- 1. ordered by graph name
   (sortByKey nodeMap).foldlM (fun (acc : RdfDataset × IdentifierIssuer) gp => do
     let (ds, g) := acc
     let graphName := gp.1
     -- 1.1
-    if graphName != "@default" && !P.wfNode graphName then return (ds, g)
+    if (literalStep1_1 || graphName != "@default") && !P.wfNode graphName then return (ds, g)
     -- 1.2
     let triples0 : RdfGraph := if graphName == "@default" then ds.defaultGraph else []
     -- 1.3 ordered by subject

@@ -226,20 +226,38 @@ def langRangeMap {M : RealModel} (p : FacetPair M) (x : DataValue M) : Prop :=
   p.1 = langRangeF ∧ ∃ r s l, p.2 = .str r ∧ isExtendedRange r = true ∧ x = .langStr s l ∧
     extendedMatch r l = true
 
-/-- rdf:PlainLiteral as defined in the rdf:PlainLiteral specification (Table 1), restricted to the
-constraining facets that the OWL 2 specification calls normative: xsd:length, xsd:minLength,
-xsd:maxLength, xsd:pattern and rdf:langRange. (xs:enumeration and xs:assertion of Table 1 are
-omitted: they are not normative in OWL 2 and their constraining value is not a single data
-value.) The langRange facet space allows any extended language range here. -/
+/-- Table 1, first row, for the two facets xs:enumeration and xs:assertion: "( F v ) is in the
+facet space of xs:string". For xs:string, an enumeration value must be in the value space of
+xs:string (XSD 4.3.5.5 "enumeration valid restriction"); a single constraining value stands for
+the one-element set. An assertion value is an XPath test (`Params.assertionValid`). -/
+def plTableOneExtraSpace {M : RealModel} (P : Params M) (p : FacetPair M) : Prop :=
+  (p.1 = enumerationF ∧ ∃ t, p.2 = .str t ∧ t.isXml) ∨
+  (p.1 = assertionF ∧ ∃ t, p.2 = .str t ∧ P.assertionValid t)
+
+/-- Table 1, first row: such a pair is mapped to "all strings of the form "abc" and all pairs of
+the form < "abc" , "lc-langtag" > such that "abc" is contained in the subset of the value space of
+xs:string determined by ( F v )". For enumeration that subset is {v} ("equal or identical to one
+of the values", XSD 4.3.5.4); for assertions it is the set of strings on which the test holds. -/
+def plTableOneExtraMap {M : RealModel} (P : Params M) (p : FacetPair M) (x : DataValue M) : Prop :=
+  plValueSpace M x ∧ ∃ s, x.strPart? = some s ∧
+    ((p.1 = enumerationF ∧ p.2 = .str s) ∨
+     (p.1 = assertionF ∧ ∃ t, p.2 = .str t ∧ P.assertionHolds t (.str s)))
+
+/-- rdf:PlainLiteral as defined in the rdf:PlainLiteral specification, with the whole of Table 1:
+xs:length, xs:minLength, xs:maxLength, xs:pattern (`lengthFacetSpace`), xs:enumeration and
+xs:assertion (`plTableOneExtraSpace`; added in the completion pass), and rdf:langRange with any
+extended language range. The normative facets are those OWL 2 lists. -/
 def plainLiteralDoc (M : RealModel) (P : Params M) : Datatype M where
   iri := rdf "PlainLiteral"
   valueSpace := plValueSpace M
   lexicalSpace := fun s => (plLexMap M s).isSome = true
   lexMap := plLexMap M
   facetSpace := fun p => lengthFacetSpace P true p ∨
-    (p.1 = langRangeF ∧ ∃ r, p.2 = .str r ∧ isExtendedRange r = true)
+    (p.1 = langRangeF ∧ ∃ r, p.2 = .str r ∧ isExtendedRange r = true) ∨
+    plTableOneExtraSpace P p
   facetMap := fun p x => (lengthFacetSpace P true p ∧ lengthFacetMap P (plValueSpace M) p x) ∨
-    (plValueSpace M x ∧ (∃ r, p.2 = .str r ∧ isExtendedRange r = true) ∧ langRangeMap p x)
+    (plValueSpace M x ∧ (∃ r, p.2 = .str r ∧ isExtendedRange r = true) ∧ langRangeMap p x) ∨
+    (plTableOneExtraSpace P p ∧ plTableOneExtraMap P p x)
   normativeFacets := [lengthF, minLengthF, maxLengthF, patternF, langRangeF]
   minLexical := fun _ => False
 
@@ -248,9 +266,11 @@ supported in the rdf:langRange constraining facet". -/
 def plainLiteral (M : RealModel) (P : Params M) : Datatype M :=
   { plainLiteralDoc M P with
     facetSpace := fun p => lengthFacetSpace P true p ∨
-      (p.1 = langRangeF ∧ ∃ r, p.2 = .str r ∧ isBasicRange r = true)
+      (p.1 = langRangeF ∧ ∃ r, p.2 = .str r ∧ isBasicRange r = true) ∨
+      plTableOneExtraSpace P p
     facetMap := fun p x => (lengthFacetSpace P true p ∧ lengthFacetMap P (plValueSpace M) p x) ∨
-      (plValueSpace M x ∧ (∃ r, p.2 = .str r ∧ isBasicRange r = true) ∧ langRangeMap p x) }
+      (plValueSpace M x ∧ (∃ r, p.2 = .str r ∧ isBasicRange r = true) ∧ langRangeMap p x) ∨
+      (plTableOneExtraSpace P p ∧ plTableOneExtraMap P p x) }
 
 /-! ## The XSD string datatypes of Section 4.3 -/
 
@@ -348,15 +368,17 @@ theorem plainLiteral_wf (M : RealModel) (P : Params M) : (plainLiteral M P).Well
     · simp at h
   facet_subset := by
     intro f v _ h
-    rcases h with ⟨_, h, _⟩ | ⟨h, _⟩
+    rcases h with ⟨_, h, _⟩ | ⟨h, _⟩ | ⟨_, h, _⟩
+    · exact h
     · exact h
     · exact h
   facet_outside := by
     intro f v h h'
     apply h
-    rcases h' with h' | ⟨_, ⟨r, hr, hb⟩, hm⟩
+    rcases h' with h' | ⟨_, ⟨r, hr, hb⟩, hm⟩ | ⟨h', _⟩
     · exact Or.inl h'.1
-    · exact Or.inr ⟨hm.1, r, hr, hb⟩
+    · exact Or.inr (Or.inl ⟨hm.1, r, hr, hb⟩)
+    · exact Or.inr (Or.inr h')
   minLexical_sub := fun _ h => h.elim
 
 /-! ## Section 5 of RDF:PLAINLITERAL: functions on rdf:PlainLiteral data values
@@ -421,6 +443,86 @@ def plfnMatchesLanguageRange (arg : Option (DataValue M)) (range : Str) : Bool :
   match arg with
   | some (.langStr _ l) => extendedMatch range l
   | _ => false
+
+/-- Section 2: "fn stands for the http://www.w3.org/2005/xpath-functions namespace", "plfn stands
+for the http://www.w3.org/2009/rdf-PlainLiteral-functions namespace" (the namespaces of the
+QNames of Section 5). -/
+def fnNS : String := "http://www.w3.org/2005/xpath-functions"
+def plfnNS : String := "http://www.w3.org/2009/rdf-PlainLiteral-functions"
+
+/-- The QNames of the functions of Section 5, as (namespace, local name) pairs. -/
+def plfnNames : List (String × String) :=
+  [(plfnNS, "PlainLiteral-from-string-lang"), (plfnNS, "string-from-PlainLiteral"),
+   (plfnNS, "lang-from-PlainLiteral"), (plfnNS, "compare"), (plfnNS, "length"),
+   (plfnNS, "matches-language-range")]
+
+/-! ### Section 5 with the XPath error and the empty sequence made explicit
+
+The functions above return `none` both for a type error and (for `plfn:compare`) for the empty
+sequence. The following versions keep the three outcomes apart, as the summaries of Section 5
+do: a value, the empty sequence, or "type error err:FORG0006". -/
+
+/-- Outcome of a Section 5 function. -/
+inductive XPathResult (α : Type) where
+  | value (a : α)
+  | emptySeq
+  /-- "this function raises type error err:FORG0006" -/
+  | typeErrorFORG0006
+  deriving DecidableEq
+
+/-- "of type rdf:PlainLiteral": a data value of the form s or < s, l >. -/
+def DataValue.isPlainLiteral : DataValue M → Bool
+  | .str _ => true
+  | .langStr _ _ => true
+  | _ => false
+
+/-- 5.1.1 with errors: "Both arguments must be of type xs:string or one of its subtypes, and $arg2 --
+if present -- must be a (nonempty) language tag; otherwise, this function raises type error
+err:FORG0006." -/
+def plfnFromStringLangX (s : Str) (lang : Option Str) : XPathResult (DataValue M) :=
+  match plfnFromStringLang (M := M) s lang with
+  | some v => .value v
+  | none => .typeErrorFORG0006
+
+/-- 5.1.2 with errors: "If $arg is not of type rdf:PlainLiteral, this function raises type error
+err:FORG0006." -/
+def plfnStringX (a : DataValue M) : XPathResult Str :=
+  match plfnString a with
+  | some s => .value s
+  | none => .typeErrorFORG0006
+
+/-- 5.1.3 with errors (same condition). -/
+def plfnLangX (a : DataValue M) : XPathResult Str :=
+  match plfnLang a with
+  | some s => .value s
+  | none => .typeErrorFORG0006
+
+/-- 5.2.1 with errors: "if either $comparand1 or $comparand2 is not of type rdf:PlainLiteral ...
+this function raises type error err:FORG0006. Otherwise, the function returns the empty sequence
+if one of the arguments is empty, if one of $comparand1 and $comparand2 has a language tag and the
+other one does not, or if the language parts ... are unequal; otherwise ... -1, 0, or 1". The
+collation ("determined according to the rules in Section 7.3.1" of XPathFunc) is an argument; the
+`$collation` argument "not of type xs:string" cannot occur, since it is a string here. -/
+def plfnCompareX (collation : Str → Str → Int) (a b : Option (DataValue M)) : XPathResult Int :=
+  if (match a with | some v => !v.isPlainLiteral | none => false) ||
+     (match b with | some v => !v.isPlainLiteral | none => false) then .typeErrorFORG0006
+  else match plfnCompare collation a b with
+    | some i => .value i
+    | none => .emptySeq
+
+/-- 5.3.1 with errors. -/
+def plfnLengthX (a : DataValue M) : XPathResult Nat :=
+  match plfnLength a with
+  | some n => .value n
+  | none => .typeErrorFORG0006
+
+/-- 5.3.2 with errors: "only defined if $arg is a sequence of length 0 or 1 of literals of type
+rdf:PlainLiteral and $range is of type xs:string; if the parameters do not satisfy these typing
+conditions, the function raises a type error err:FORG0006." -/
+def plfnMatchesLanguageRangeX (arg : Option (DataValue M)) (range : Str) : XPathResult Bool :=
+  match arg with
+  | some v => if v.isPlainLiteral then .value (plfnMatchesLanguageRange arg range) else .typeErrorFORG0006
+  | none => .value false
 
 end Functions
 
@@ -510,14 +612,16 @@ theorem langRange_example_contradicts_rfc4647 :
 `< "abc" , "en" >` and, as a plain string is not a pair, not "abc". -/
 example (M : RealModel) (P : Params M) :
     (plainLiteral M P).facetMap (langRangeF, .str "*".toList) (.langStr "abc".toList "en".toList) :=
-  Or.inr ⟨⟨abc_xml, "en".toList, by decide, rfl⟩, ⟨"*".toList, rfl, by decide⟩,
-    rfl, "*".toList, "abc".toList, "en".toList, rfl, by decide, rfl, by decide⟩
+  Or.inr (Or.inl ⟨⟨abc_xml, "en".toList, by decide, rfl⟩, ⟨"*".toList, rfl, by decide⟩,
+    rfl, "*".toList, "abc".toList, "en".toList, rfl, by decide, rfl, by decide⟩)
 example (M : RealModel) (P : Params M) :
     ¬ (plainLiteral M P).facetMap (langRangeF, .str "*".toList) (.str "abc".toList) := by
-  rintro (⟨_, _, h⟩ | ⟨_, _, _, _, _, _, _, _, h, _⟩)
+  rintro (⟨_, _, h⟩ | ⟨_, _, _, _, _, _, _, _, h, _⟩ | ⟨⟨h, _⟩ | ⟨h, _⟩, _⟩)
   · rcases h with ⟨h, _⟩ | ⟨h, _⟩ | ⟨h, _⟩ | ⟨h, _⟩ <;>
       simp [langRangeF, lengthF, minLengthF, maxLengthF, patternF, rdf, xsd, rdfNS, xsdNS] at h
   · cases h
+  · simp [langRangeF, enumerationF, rdf, xsd, rdfNS, xsdNS] at h
+  · simp [langRangeF, assertionF, rdf, xsd, rdfNS, xsdNS] at h
 
 /-- "the subset ... corresponding to the facet pair ( xs:length 3 ) contains the string "abc", as
 well as the pairs < "abc" , "en" > and < "abc" , "de" >." -/
@@ -542,6 +646,47 @@ example : plfnCompare (M := ratModel) codepointCompare (some (.str "a".toList)) 
 example : plfnCompare (M := ratModel) codepointCompare (some (.str "a".toList)) (some (.langStr "a".toList "en".toList)) = none := by decide
 example : plfnCompare (M := ratModel) codepointCompare (some (.langStr "b".toList "en".toList)) (some (.langStr "a".toList "en".toList)) = some 1 := by decide
 example : plfnCompare (M := ratModel) codepointCompare (some (.langStr "b".toList "en".toList)) (some (.langStr "a".toList "de".toList)) = none := by decide
+/-- The error-explicit versions: type errors, the empty sequence, values. -/
+example : plfnCompareX (M := ratModel) codepointCompare (some (.str "a".toList)) (some (.bool true)) = .typeErrorFORG0006 := by decide
+example : plfnCompareX (M := ratModel) codepointCompare none (some (.str "a".toList)) = .emptySeq := by decide
+example : plfnCompareX (M := ratModel) codepointCompare (some (.str "a".toList)) (some (.langStr "a".toList "en".toList)) = .emptySeq := by decide
+example : plfnCompareX (M := ratModel) codepointCompare (some (.langStr "a".toList "en".toList)) (some (.langStr "a".toList "en".toList)) = .value 0 := by decide
+example : plfnFromStringLangX (M := ratModel) "abc".toList (some "".toList) = .typeErrorFORG0006 := by rfl
+example : plfnFromStringLangX (M := ratModel) "abc".toList (some "EN-gb".toList) = .value (.langStr "abc".toList "en-gb".toList) := by rfl
+example : plfnFromStringLangX (M := ratModel) "abc".toList none = .value (.str "abc".toList) := by rfl
+example : plfnStringX (M := ratModel) (.langStr "abc".toList "en".toList) = .value "abc".toList := by decide
+example : plfnStringX (M := ratModel) (.iri "abc".toList) = .typeErrorFORG0006 := by decide
+example : plfnLangX (M := ratModel) (.str "abc".toList) = .value [] := by decide
+example : plfnLengthX (M := ratModel) (.bool false) = .typeErrorFORG0006 := by decide
+example : plfnLengthX (M := ratModel) (.str "Family Guy".toList) = .value 10 := by decide
+/-- "An empty input sequence is treated as a rdf:PlainLiteral data value consisting of the empty
+string, and accordingly on such input this function also returns false." -/
+example : plfnMatchesLanguageRangeX (M := ratModel) none "*".toList = .value false := by decide
+example : plfnMatchesLanguageRangeX (M := ratModel) (some (.hex [1])) "*".toList = .typeErrorFORG0006 := by decide
+example : plfnMatchesLanguageRangeX (M := ratModel) (some (.langStr "x".toList "de-latn-de".toList)) "de-*".toList = .value true := by decide
+example : plfnNames.length = 6 ∧ fnNS ≠ plfnNS := by decide
+
+/-- Table 1, xs:enumeration: the pair ( xs:enumeration "abc" ) is in the facet space of
+rdf:PlainLiteral and is mapped to a set containing "abc" and < "abc" , "en" >, but not "abd". -/
+example (M : RealModel) (P : Params M) :
+    (plainLiteral M P).facetSpace (enumerationF, .str "abc".toList) ∧
+    (plainLiteral M P).facetMap (enumerationF, .str "abc".toList) (.str "abc".toList) ∧
+    (plainLiteral M P).facetMap (enumerationF, .str "abc".toList) (.langStr "abc".toList "en".toList) ∧
+    ¬ (plainLiteral M P).facetMap (enumerationF, .str "abc".toList) (.str "abd".toList) := by
+  have hs : plTableOneExtraSpace P (enumerationF, (.str "abc".toList : DataValue M)) :=
+    Or.inl ⟨rfl, _, rfl, abc_xml⟩
+  refine ⟨Or.inr (Or.inr hs), Or.inr (Or.inr ⟨hs, abc_xml, _, rfl, Or.inl ⟨rfl, rfl⟩⟩),
+    Or.inr (Or.inr ⟨hs, ⟨abc_xml, "en".toList, by decide, rfl⟩, _, rfl, Or.inl ⟨rfl, rfl⟩⟩), ?_⟩
+  rintro (⟨h, _⟩ | ⟨_, _, h, _⟩ | ⟨_, _, s, hs', h⟩)
+  · rcases h with ⟨h | h | h, _⟩ | ⟨_, h, _⟩ <;>
+      simp [enumerationF, lengthF, minLengthF, maxLengthF, patternF, xsd, xsdNS] at h
+  · simp [enumerationF, langRangeF, rdf, xsd, rdfNS, xsdNS] at h
+  · simp [DataValue.strPart?] at hs'
+    subst hs'
+    rcases h with ⟨_, h⟩ | ⟨h, _⟩
+    · simp at h
+    · simp [enumerationF, assertionF, xsd, xsdNS] at h
+
 example : plainLiteralSyntax "Family Guy@".toList = some ("Family Guy".toList, none) := by decide
 example : plainLiteralSyntax "Padre de familia@es".toList = some ("Padre de familia".toList, some "es".toList) := by decide
 

@@ -20,8 +20,11 @@ inductive RTC {α : Type} (r : α → α → Prop) : α → α → Prop where
     [RDF-SEMANTICS] as cited by Section 1.7.1 ("`I` and `IEXT` are functions as defined in
     [RDF-SEMANTICS]").  Everything is a resource (OWL Full: classes and properties are
     resources too).  `iV`/`iEx` is `I` on URI references, `iPlain`/`iTyped` interpret literals
-    (plain literals denote themselves, hence `iPlain_inj`; the datatype map for typed literals
-    is delegated: `iTyped` is an arbitrary function), and `ext p x y` says
+    (plain literals denote themselves, hence `iPlain_inj`, with language tags compared up to
+    case, hence `iPlain_case` ([RDF-CONCEPTS] 6.5: tags "normalized to lowercase"); the
+    datatype map for typed literals is delegated: `iTyped` is an arbitrary function, except
+    that `plain_ne_typed` assumes no typed literal of the examples' own datatypes denotes a
+    plain literal), and `ext p x y` says
     `<x,y> ∈ IEXT(p)`.  The class extension of `c` is `{x | ext rdf:type x c}`.
     Modelling note: the RDF/RDFS/OWL axiomatic triples and the full RDFS semantic conditions
     are not included; only the conditions that the statements and examples use are in
@@ -32,7 +35,8 @@ structure Interp (Res : Type) where
   iPlain : String → Option String → Res
   iTyped : String → Nat → Res
   ext : Res → Res → Res → Prop
-  iPlain_inj : ∀ l g l' g', iPlain l g = iPlain l' g' → l = l' ∧ g = g'
+  iPlain_inj : ∀ l g l' g', iPlain l g = iPlain l' g' → l = l' ∧ tagKeyOpt g = tagKeyOpt g'
+  iPlain_case : ∀ l g g', tagKeyOpt g = tagKeyOpt g' → iPlain l g = iPlain l g'
   plain_ne_typed : ∀ l g l' d, iPlain l g ≠ iTyped l' d
 
 variable {Res : Type}
@@ -56,7 +60,9 @@ def Interp.Satisfies (I : Interp Res) (g : Graph) : Prop :=
 /-- `x` is an instance of the class `c`. -/
 def Interp.inst (I : Interp Res) (x c : Res) : Prop := I.ext (I.iV (.rdf .type)) x c
 
-/-- The class of RDF plain literals (a plain literal denotes itself). -/
+/-- The class of RDF plain literals (a plain literal denotes itself).  RDF 1.1 reading (see
+    `Lit11`): the literals of datatype `xsd:string` (simple literals) or `rdf:langString`; both
+    are `iPlain l g`. -/
 def Interp.IsPlain (I : Interp Res) (x : Res) : Prop := ∃ l g, x = I.iPlain l g
 
 /-- The items of an RDF list: `l` reaches a cell by `rdf:rest` steps whose `rdf:first` is
@@ -563,5 +569,39 @@ theorem entails_of_inconsistent {stmts : List Statement} {g : Graph}
     (h : ¬ ConsistentWrt stmts g) (k : Graph) : EntailsWrt stmts g k := by
   intro R I hI hs
   exact absurd ⟨R, I, hI, hs⟩ h
+
+/-! ## Stated consequences of the data model (notes of Sections 8 and 10) -/
+
+/-- Section 8.4: "Note that because skos:related is a symmetric property, and
+    skos:broaderTransitive and skos:narrowerTransitive are inverses, skos:related is therefore
+    also disjoint with skos:narrowerTransitive." -/
+theorem related_disjoint_narrowerTransitive {I : Interp Res} (h : DataModel I skosStatements)
+    (x y : Res) :
+    ¬ (I.ext (I.iV (.skos .related)) x y ∧ I.ext (I.iV (.skos .narrowerTransitive)) x y) := by
+  rintro ⟨hr, hn⟩
+  have hsym : I.inst (I.iV (.skos .related)) (I.iV (.owl .SymmetricProperty)) :=
+    h.holds S23 (by unfold skosStatements; simp) (isInst (sk .related) (.owl .SymmetricProperty)) (by simp [S23])
+  have hinv : I.ext (I.iV (.owl .inverseOf)) (I.iV (.skos .narrowerTransitive))
+      (I.iV (.skos .broaderTransitive)) :=
+    h.holds S26 (by unfold skosStatements; simp) (invOf (sk .narrowerTransitive) (sk .broaderTransitive)) (by simp [S26])
+  have hdis : (Axiom.disjointProps (.skos .related) (.skos .broaderTransitive)).holds I :=
+    h.holds S27 (by unfold skosStatements; simp) (.disjointProps (sk .related) (sk .broaderTransitive)) (by simp [S27])
+  exact hdis y x ⟨h.base.symmetric _ hsym _ _ hr, (h.base.inverse _ _ hinv x y).1 hn⟩
+
+/-- Section 10.4: "Note that because skos:exactMatch is a symmetric property, and
+    skos:broadMatch and skos:narrowMatch are inverses, skos:exactMatch is therefore also
+    disjoint with skos:narrowMatch." -/
+theorem exactMatch_disjoint_narrowMatch {I : Interp Res} (h : DataModel I skosStatements)
+    (x y : Res) :
+    ¬ (I.ext (I.iV (.skos .exactMatch)) x y ∧ I.ext (I.iV (.skos .narrowMatch)) x y) := by
+  rintro ⟨he, hn⟩
+  have hsym : I.inst (I.iV (.skos .exactMatch)) (I.iV (.owl .SymmetricProperty)) :=
+    h.holds S44 (by unfold skosStatements; simp) (isInst (sk .exactMatch) (.owl .SymmetricProperty)) (by simp [S44])
+  have hinv : I.ext (I.iV (.owl .inverseOf)) (I.iV (.skos .narrowMatch))
+      (I.iV (.skos .broadMatch)) :=
+    h.holds S43 (by unfold skosStatements; simp) (invOf (sk .narrowMatch) (sk .broadMatch)) (by simp [S43])
+  have hdis : (Axiom.disjointProps (.skos .exactMatch) (.skos .broadMatch)).holds I :=
+    h.holds S46 (by unfold skosStatements; simp) (.disjointProps (sk .exactMatch) (sk .broadMatch)) (by simp [S46])
+  exact hdis y x ⟨h.base.symmetric _ hsym _ _ he, (h.base.inverse _ _ hinv x y).1 hn⟩
 
 end Owl2Verify.SemWeb.Full.Skos

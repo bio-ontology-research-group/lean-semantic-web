@@ -5,8 +5,9 @@ import Owl2Verify.SemWeb.Full.RifBldCore.Syntax
 ## Part 4: XML serialization (Section 4), the mapping χ[bld] (Section 4.3)
 
 XML documents are modelled as element trees (`XNode`); `render` prints them without white space
-(the spec's tables use white space only for layout). The normative XML Schema (Appendix 9) is not
-transcribed; validity with respect to it is a parameter of `AdmissibleXML`. Character escaping of
+(the spec's tables use white space only for layout). Validity with respect to the normative XML
+Schema (Appendix 9) is a parameter of `AdmissibleXML`; the schema itself is transcribed in
+`XmlSchema.lean` (`XmlSchema.ValidBLD`, `XmlSchema.AdmissibleBLD`). Character escaping of
 text content is not modelled. Base and Prefix directives are not mapped ("these directives should
 be handled by expanding the associated shortcuts"); all constants are already in full form.
 -/
@@ -148,8 +149,8 @@ def chiDoc (d : Document) : XNode :=
       ((d.annMeta.map fun m => [el "meta" [chi true m]]).getD []))
 
 /-- §4 Definition (Valid BLD document in XML syntax): "an XML document that is valid with
-respect to the XML schema in Appendix XML Schema for BLD". The XML Schema is not transcribed:
-`schemaValid` is a parameter. -/
+respect to the XML schema in Appendix XML Schema for BLD". `schemaValid` is a parameter here;
+`XmlSchema.ValidBLD` instantiates it with the transcribed schema. -/
 def ValidXML (schemaValid : XNode → Prop) (x : XNode) : Prop := schemaValid x
 
 /-- §4 Definition (Admissible BLD document in XML syntax): "a valid BLD document in XML syntax

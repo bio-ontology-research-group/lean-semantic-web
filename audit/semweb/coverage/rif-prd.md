@@ -10,39 +10,45 @@
 
 Lean: `Owl2Verify/SemWeb/Full/RifPrd.lean` importing `RifPrd/Syntax.lean`, `Conditions.lean`,
 `Actions.lean`, `Rules.lean`, `Soundness.lean`, `Safeness.lean`, `ModelTheory.lean`,
-`Conformance.lean`, `Xml.lean`, `Examples.lean` (namespace `Owl2Verify.SemWeb.Full.RifPrd`).
+`Conformance.lean`, `Xml.lean`, `Examples.lean`, and from the completion pass `Bounded.lean`,
+`Completion.lean`, `Schema.lean`, `Presentation.lean`, `CoreXml.lean`, `Checks.lean`,
+`TestCases.lean` (namespace `Owl2Verify.SemWeb.Full.RifPrd`).
 Earlier fragment: `Owl2Verify/SemWeb/Rif.lean`, report `audit/semweb/rif.md` (not imported, not
 edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 
 ## Summary
 
-- 114 normative items in the inventory: 86 full, 13 simplified, 8 parameter, 7 omitted.
-- 4,598 lines of Lean in eleven files; 105 theorems, all proved; axioms used:
+- 122 normative items in the inventory (114 before the completion pass, 8 rows added): 104 full,
+  5 simplified, 8 parameter, 5 omitted (before: 86 full, 13 simplified, 8 parameter, 7 omitted).
+- 6,116 lines of Lean in eighteen files (4,598 lines, 105 theorems before the completion pass);
+  141 theorems, all proved; axioms used:
   `propext`, `Classical.choice`, `Quot.sound` only (checked with `#print axioms` on the main
   theorems). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`.
 - The operational semantics is given twice: as relations that follow the text (matching,
   condition satisfaction, the transition relation of actions, the production rule system with
-  rif:forwardChaining, halting, final fact sets), and as an executable interpreter with fuel
-  (`matchB`, `applyAction`, `runActions`, `conflictSetE`, `stepE`, `runE`, `evalE`). The
-  interpreter is proved correct for matching (`matchB_iff`, an equivalence) and sound for actions
-  and runs (`applyAction_sound`, `stepE_sound`, `stepE_final`, `runE_sound`, `evalE_sound`: a final
-  run of the interpreter is a final state of the system of §4.2.4). Example 4.2 runs to the
-  documented result by kernel evaluation.
+  rif:forwardChaining, halting, final fact sets, on the normalised rule set of §4.2.2), and as an
+  executable interpreter with fuel (`matchB`, `applyAction`, `runActions`, `conflictSetE`,
+  `stepE`, `runE`, `evalE`). The interpreter is proved correct for matching (`matchB_iff`, an
+  equivalence) and sound for actions and runs (`applyAction_sound`, `stepE_sound`, `stepE_final`,
+  `runE_sound`, `evalE_sound`). Example 4.2 runs to the documented result by kernel evaluation,
+  with and without normalisation. Boundedness and safeness (§4.1.3) are inductive relations with
+  sound fuel-bounded checks. The XML schema of Appendix 13 is a validator; the presentation syntax
+  of §9 is a printer checked against Example 9.1; twelve official RIF test cases for PRD pass.
 - Three most important limits:
-  1. Existential witnesses, values for action variable bindings and the "relative" conflict set
-     of the interpreter range over a finite candidate list of ground terms; the soundness theorems
-     relate the interpreter to the relational semantics with matching relativised to that list
-     (the spec's semantics is the special case "all ground terms", which the relations also
-     support but the interpreter does not decide). Completeness of the interpreter for the
-     unrestricted semantics, and sufficiency of fuel, are not proved.
+  1. Existential witnesses, values for action variable bindings and the conflict set of the
+     interpreter range over a finite candidate list of ground terms; the soundness theorems relate
+     the interpreter to the relational semantics with matching relativised to that list (the
+     spec's semantics is the special case "all ground terms", which the relations also support but
+     the interpreter does not decide). Completeness of the interpreter, sufficiency of fuel, and
+     completeness of the fuel-bounded boundedness/safeness checks are not proved.
   2. Built-ins (RIF-DTB functions and predicates, datatypes and their value spaces, binding
-     patterns, act:print side effects), IRI resolution for imports, renaming of rif:local constants
-     and XML parsing are parameters; only rif:forwardChaining is given a meaning (the only strategy
-     the document defines).
-  3. Appendix 12 is translated, but the stated equivalence of the model theory with the
-     operational semantics is not proved; it is refuted for `Not(Exists ...)` (observation O2). The
-     safeness theorems the text implies (safe rules have finitely many matching instances) are not
-     proved.
+     patterns, act:print side effects), IRI resolution for imports, constant syntax (symbol spaces,
+     CURIEs) and XML parsing are parameters; XML attributes and namespaces are not represented;
+     only rif:forwardChaining is given a meaning (the only strategy the document defines). Fact
+     bases are finite.
+  3. The stated equivalence of the model theory (Appendix 12) with the operational semantics is
+     not proved; it is refuted for `Not(Exists ...)` (observation O2). The safeness theorems the
+     text implies (safe rules have finitely many matching instances) are not proved.
 
 ## Coverage table
 
@@ -63,6 +69,7 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 2.1.3 | And, Or (incl. empty) | `Formula.and`, `Formula.or` | full | |
 | 2.1.3 | Negation Not | `Formula.not` | full | |
 | 2.1.3 | Existential Exists | `Formula.ex` | full | |
+| 2.1.3 | Ground formula (Var(φ) = ∅, no existential) | `Formula.isGround` | full | Row added in the completion pass |
 | 2.1.3 | Free variables Var(f) | `Formula.vars` | full | |
 | 2.1.4 | Contexts of constants, coherent signatures | `Ctx`, `Formula.occ`, `uniqueContexts` | full | |
 | 2.1.4 | External schemas (arity) | `ExtSchemas`, `Formula.wfExt` | parameter | Schemas given by name and arity |
@@ -83,10 +90,12 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 3.1.1 | Execute | `Action.execute` | full | |
 | 3.1.1 | Modify (compound) | `Action.modify`, `Action.expand` | full | |
 | 3.1.1 | Atomic vs compound actions | `Action.isAtomic` | full | |
+| 3.1.1 | Definition (Action): atomic or compound | `Action` | full | Row added in the completion pass |
+| 3.1.1 | Ground action | `Action.targetVars`, `Action.isGround` | full | Row added in the completion pass |
 | 3.1.2 | Action variable declarations New() and frame binding | `Binding`, `ActionBlock` | full | |
 | 3.1.2 | Var(action block) | `ActionBlock.vars` | full | Literal reading, see O4 |
 | 3.1.3 | Well-formed actions | `Action.wellFormed` | full | |
-| 3.1.3 | Partial order on bindings, well-formed action block | `declsPartiallyOrdered`, `ActionBlock.wellFormed` | simplified | Read as antisymmetry of the closure (O5) |
+| 3.1.3 | Partial order on bindings, well-formed action block | `declsPartiallyOrdered`, `declsPartiallyOrderedLit`, `ActionBlock.wellFormed` | full | Both readings translated: the literal one (`<` a strict partial order) fails for every frame binding (`declsPartiallyOrderedLit_frame`, O5); the well-formedness check uses antisymmetry of the closure |
 | 3.1.3 | Action language | `ActionLanguage` | full | |
 | 3.2 | Transition relation (5 atomic actions) | `Transition` | full | |
 | 3.2 | Compound action expansion (Modify) | `expandAll`, `instActions` | full | |
@@ -95,27 +104,29 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 4.1.1 | Unconditional, conditional action block | `Rule.uncond`, `Rule.cond` | full | |
 | 4.1.1 | Rule with variable declaration and patterns | `Rule.forallR` | full | |
 | 4.1.1 | Var(r) | `Rule.vars` | full | |
+| 4.1.4 | CVar(r), rule variables | `Rule.cvars` | full | Row added in the completion pass |
 | 4.1.2 | Group with strategy, priority | `Sentence`, `Group` | full | |
-| 4.1.2 | Priority range -10,000..10,000 | `parseGroup` | simplified | Checked in the XML parser only |
+| 4.1.2 | Priority range -10,000..10,000 (stated in §8.5.2 and Appendix 13) | `parseGroup`, `Sentence.prioritiesInRange`, `Group.wellFormedSerialisable` | full | Now also on the abstract syntax, for nested groups too |
 | 4.1.3 | Binding patterns | `BP`, `BindingPatterns` | parameter | |
 | 4.1.3 | DTB binding patterns (incl. iri-string, list-contains) | `dtbPatterns` | full | DTB schema list a parameter |
-| 4.1.3 | Boundedness of terms and variables | `termBound`, `varBound`, `Bound` | simplified | Fuel; constants and lists bound; "argument" = direct argument (O8) |
-| 4.1.3 | Variable safeness | `varSafe`, `Safe` | simplified | Fuel |
+| 4.1.3 | Boundedness of terms and variables | `TermBoundR`, `VarBoundR` (relations); `termBound`, `varBound`, `Bound` (fuel) | full | Relations follow the text (least fixed point); fuel functions proved sound (`bound_sound`, `Bound_sound`), completeness of the fuel not proved; constants and lists bound, "argument" = direct argument (O8) |
+| 4.1.3 | Variable safeness | `VarSafeR` (relation); `varSafe`, `Safe` (fuel) | full | Fuel functions proved sound (`varSafe_sound`, `Safe_sound`) |
 | 4.1.3 | Normal form (renaming, prefix, DNF, negated existentials) | `renameApart`, `dnf`, `normalize` | full | |
 | 4.1.3 | Rule safeness (3 cases, nested declarations) | `Rule.safe`, `Rule.flat` | full | |
 | 4.1.3 | Group safeness | `Sentence.safe`, `Group.safe` | full | |
 | 4.1.4 | Well-formed rules and groups | `Sentence.wellFormed`, `Group.wellFormed` | full | |
 | 4.2.1 | Motivation, Example 4.2 | `Examples.example_4_2_*` | full | Informative; validated |
-| 4.2.2 | Rules normalisation (disjunctions) | `Rule.normalizeRule`, `normalizeRuleSet` | simplified | Existential prefix distributed; equivalence claim refuted (O3) |
+| 4.2.2 | Rules normalisation (disjunctions); semantics defined on the normalised rule set | `Rule.normalizeRule`, `normalizeRuleSet`, `PRDFinalFacts` | full | Existential prefix distributed over the disjuncts (logically equivalent); `PRDFinalFacts` = final states of the normalised rule set (review of O3) |
 | 4.2.2 | Compound action normalisation | `Action.expand` | full | |
 | 4.2.3 | Rule set of a group, priorities | `flattenS`, `Group.ruleSet`, `RuleEntry` | full | |
 | 4.2.3 | Rule instance, instantiate | `RI`, `RuleMatches`, `MatchV` | full | |
+| 4.2.3 | Labeled terminal transition system {C, L, →, T}, T = states without transitions | `LTTS`, `LTTS.FinalIsTerminal`, `fcLTTS`, `fcFinal_terminal` | full | Row added; final states have no transition (proved); the converse fails for stuck states (O14) |
 | 4.2.3 | Conflict set | `InCS`, `conflictSetE` | full | |
-| 4.2.3 | Actions of an instance (New, frame bindings) | `ActionInst`, `ActionsOf`, `actionInstE` | simplified | Fresh constants are IRIs not in the fact base (O6); unbindable frame binding gives no instance (O13) |
+| 4.2.3 | Actions of an instance (New, frame bindings) | `ActionInst`, `ActionsOf`, `actionInstE` | full | Relation literal: a New() constant is any rif:IRI constant not in the fact base (O6); unbindable frame binding: no instance, the text leaves it open (O13). The interpreter `actionInstE` picks fresh constants in sequence |
 | 4.2.3 | System state, history, previous, facts, instance | `Entry`, `Hist`, `Hist.cur` | full | Transitional states kept |
 | 4.2.4 | Production rule system, transition relation | `PRSStep`, `Reach`, `pushStates` | full | |
 | 4.2.4 | Final states, F[R,w,c,h] | `FinalFacts` | full | |
-| 4.2.4 | Executable system | `stepE`, `runE`, `evalE`, `stepE_sound`, `runE_sound`, `evalE_sound` | simplified | Fuel; finite candidate values |
+| 4.2.4 | Executable system | `stepE`, `runE`, `evalE`, `stepE_sound`, `runE_sound`, `evalE_sound` | simplified | Not a spec item but an extra: runs need not terminate (§4.2.4 "zero, one or more final states"), so any executable needs fuel, and values range over a finite candidate list; the relational system is full |
 | 4.2.5 | Refraction (rule R1) | `refracted`, `InR1`, `fcR1` | full | |
 | 4.2.5 | Priority (rule R2) | `InR2`, `fcR2` | full | |
 | 4.2.5 | Recency, lastPicked (rule R3) | `recency`, `lastPicked`, `InR3` | full | |
@@ -128,18 +139,19 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 5.1.2 | Imported (transitively) | `Imported`, `Document.directImports` | full | Dereferencing a parameter (`Resolver`) |
 | 5.1.2 | Document safeness | `DocSafe` | full | |
 | 5.1.3 | Associated strategy | `AssocStrategy` | full | |
-| 5.1.3 | Well-formed document (contexts, rif:local) | `DocWellFormed`, `ImportsAre` | simplified | Imported documents checked non-recursively |
-| 5.2 | Semantics of documents, renaming rif:local | `documentRuleSet`, `DocumentFinalFacts`, `RenamesLocalsApart` | simplified | Renaming a parameter |
+| 5.1.3 | Well-formed document (contexts, rif:local) | `DocWF` (recursive), `docWF_of_no_imports`; earlier `DocWellFormed`, `ImportsAre` | full | Inductive definition through imported documents (one-argument imports, O16; cyclic imports never well formed, O17); the earlier one-level `DocWellFormed` kept |
+| 5.2 | Semantics of documents, renaming rif:local | `DocumentSemantics`; `documentRuleSet`, `DocumentFinalFacts`, `RenamesLocalsApart` | full | `DocumentSemantics` quantifies over every enumeration of the imported documents and every renaming that renames locals apart, and uses the normalised rule set; `DocumentFinalFacts` (fixed renaming) kept |
 | 6 | Built-in actions behave like true predicates | `SemStruct.ActionsOK`, `execute_no_effect` | full | |
 | 6.1.1 | act:print | `ActPrint` | parameter | Printing is a side effect outside the model |
 | 7.1 | RIF-PRD[T,E] rules, RIF-PRD[T,E,C,H] rule sets | `IsPRDRuleTE`, `IsPRDRuleSet` | full | |
 | 7.1 | Semantics-preserving mapping (both directions) | `SemPreservingToL`, `SemPreservingFromL` | full | |
 | 7.2 | Conformant consumer and producer | `ConformantConsumer`, `ConformantProducer` | full | |
 | 7.2 | Reject unsupported features | `RejectsUnsupported` | full | |
+| 7.2 | Admissible document | `Admissible` | full | Row added: schema-valid (`schemaValid`), parses, priorities in range, well formed (`DocWF`) |
 | 7.2 | Strict mode and processor-specific features | none | omitted | No formal content |
 | 7.3 | Core-compatibility conditions | `Rule.coreCompatible` | full | |
-| 7.3 | Core-ification steps 1-4 | `coreify`, `Rule.toCore` | simplified | Abstract syntax target, no XML output |
-| 8.1 | Namespaces, BNF pseudo-schemas | `Tag`, `XNode` | simplified | Element trees, no namespaces |
+| 7.3 | Core-ification steps 1-4 | `coreify`, `Rule.toCore`, `CoreRule.toXml`, `formulaX`, `atomicX`, `termX` | full | XML serialiser added; Example 7.1 checked (`example_7_1`) |
+| 8.1 | Namespaces, BNF pseudo-schemas | `Tag`, `XNode` | simplified | Element trees without namespaces and attributes (`ordered`, `type`, `xml:lang`, `xml:base`); adding them would change the tree type every parser uses; XML parsing itself is a parameter |
 | 8.2 | Relative IRIs, xml:base | `XmlParams` | parameter | |
 | 8.3.1 | TERM: Const, Var, List, External | `parseTerm` | full | |
 | 8.3.2 | ATOMIC: Atom, Equal, Member, Subclass, Frame, External | `parseAtomic`, `parseUniterm`, `parseSlots` | full | |
@@ -150,7 +162,9 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 8.5.2 | Group with behavior | `parseGroup` | full | |
 | 8.6 | Import, Document | `parseDocument` | full | |
 | 8.7.1 | Annotations (id, meta) carry no semantics | `dropMeta` | full | |
-| 9 | Presentation syntax | none | omitted | Informative |
+| 8.3-8.6 | XML serialisation of conditions | `termX`, `atomicX`, `formulaX` | full | Row added; round trip checked on Example 7.1 |
+| 9 | Presentation syntax (EBNF: rule, action, condition languages) | `presTerm`, `presAtomic`, `presFormula`, `presAction`, `presActionBlock`, `presRule`, `presSentence`, `presImport`, `presDocument` | simplified | Informative. A printer, one function per production; no parser. Constants, CURIEs and IRIs printed by a parameter (defined in RIF-DTB); IRIMETA, Base, Prefix not in the abstract syntax |
+| 9 | Example 9.1 (running example in presentation syntax) | `Checks.example_9_1_text`, `Checks.group91_wf` | full | Row added: the four rules print to the tokens of the document's text |
 | 10 | Acknowledgements | none | omitted | Not normative |
 | 11 | References | none | omitted | |
 | 12.1 | Semantic structure | `SemStruct` | full | |
@@ -159,8 +173,8 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 12.1 | Datatypes in semantic structures | `Datatypes`, `SemStruct.DatatypeOK` | parameter | |
 | 12.1 | Built-in functions and predicates | `SemStruct.BuiltinsOK` | full | Relative to the built-in parameter |
 | 12.2 | Truth valuation TVal | `TVal`, `TValAll`, `TValAny` | full | |
-| 12.3 | Models, Herbrand interpretation, w[I], satisfaction | `Models`, `IsHerbrand`, `stateOf`, `SatisfiedMT` | simplified | Herbrand domain given as ground terms; equivalence claim not proved (O2) |
-| 13 | XML schema | `Xml.lean` | omitted | Grammar covered by the parsers of §8, schema text not translated |
+| 12.3 | Models, Herbrand interpretation, w[I], satisfaction | `Models`, `IsHerbrandLit`, `IsHerbrand`, `stateOf`, `SatisfiedMT` | full | Literal definition translated and shown unsatisfiable (`no_herbrand_literal`, O15); the working definition reads "ground atomic formulas" with the Herbrand domain = ground terms. The stated equivalence with §2.2 is a claim, not proved (O2) |
+| 13 | XML schema: every element declaration, named group and complex type | `Ty`, `Part`, `Ty.content`, `IRIMETA`, `TERM`, `GROUNDTERM`, `UNITERM`, `GROUNDUNITERM`, `ATOMIC`, `FORMULA`, `ACTION`, `ACTION_BLOCK`, `CLAUSE`, `RULE`, `INITIALIZATION`, `valid`, `schemaValid` | simplified | All content models transcribed and checked by a backtracking validator; attributes, simple-type lexical spaces (xs:anyURI, xs:int range) and namespaces not checked (no attributes in `XNode`; lexical spaces delegated to `XmlParams`) |
 | 14 | Change log | none | omitted | Not normative |
 
 ## Validation
@@ -181,6 +195,41 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
 - Safeness: an unsafe rule is rejected; boundedness through equality with an external term and
   through pred:list-contains (b, u) behave as specified.
 - XML: an `Implies` element parses to the expected rule (`rfl`).
+- Completion pass (`RifPrd/Checks.lean`):
+  - Example 9.1: the four rules of the running example (GoldRule, DiscountRule,
+    NewCustomerAndWidgetRule, UnknownStatusRule), each in its group, print to the tokens of the
+    document's presentation-syntax text (`example_9_1_text`; the expected token lists were made
+    from the saved document by the scratch script `complete/tok.py`: quoted strings, `->`, `##`,
+    single punctuation, other maximal non-space runs); the whole rule set is well formed and
+    safe, with priorities in range (`group91_wf`).
+  - Example 7.1: rule R is core-compatible; its RIF-Core form has the shape of the example's XML
+    (two `declare`, `Implies`, `if/And` with three conjuncts, `then/And` with two atoms), is valid
+    for the schema, and parses back to the expected rule (`example_7_1`).
+  - Example 4.2 under the normalised semantics: three rules, final state w[2]
+    (`example_4_2_normalised`).
+  - Boundedness relation on the examples (`bound_relation_examples`); priority range
+    (`priority_range`); literal versus antisymmetric partial order on DiscountRule's declarations
+    (`discount_order`); a document with the CheckoutRuleset is well formed (`checkout_doc_wf`).
+  - Appendix 13 and §7.2: a small document is schema-valid, parses, and is admissible
+    (`xDoc_valid`, `xDoc_admissible`); `List` without `items` is parsed but schema-invalid
+    (`empty_list_schema`, O10); `Exists` needs a `declare` (`exists_needs_declare`); a `Forall`
+    with `pattern` before `declare` is parsed but schema-invalid (`forall_order`); Retract targets
+    with one and two terms are valid, with three not (`retract_targets`).
+  - General results: `no_herbrand_literal` (O15), `declsPartiallyOrderedLit_frame` (O5),
+    `fcFinal_terminal`, `bound_sound`, `varSafe_sound`.
+- Official test suite (W3C RIF Test Cases, manifest PRDTests.xml, 115 named files; saved under
+  `semweb-audit-scratch/full/rif-prd/complete/tests/`), sampled in `RifPrd/TestCases.lean`,
+  transcribed by hand from the presentation syntax: PositiveEntailmentTest Assert, AssertRetract
+  (from the normative XML premise), AssertRetract2, Modify, Frame_slots_are_independent (the
+  interpreter reaches a final state satisfying the conclusion); PositiveSyntaxTest Core_Safeness,
+  Core_Safeness_2, Core_Safeness_3 (well formed); NegativeSyntaxTest Core_NonSafeness,
+  Core_NonSafeness_2, No_free_variables (not well formed); PositiveEntailmentTest Modify_loop
+  (count-down from 10 to 0, candidate values ex:foo and 0..10). All 12 give the expected outcome
+  (a negative control with a wrong conclusion fails, as it should). Not sampled: the built-in
+  tests (need RIF-DTB), import, rif:local and RDF/OWL combination tests. Two
+  slips in the test files themselves: the presentation syntax of AssertRetract asserts
+  "unkown" and writes ex:john where the XML has "unknown" and ex:John; that of AssertRetract2
+  lacks a `]`.
 - Earlier audit: RIF-1 reproduced (`lex_not_matched`, `lex_same_truth`: p("1") is not matched by
   p("01") operationally, while every datatype-respecting semantic structure gives both the same
   truth value). RIF-3 reproduced (`nonhalting_consumer_conforms`: a consumer that never halts is
@@ -198,6 +247,12 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
 - §4.2.2: normalised rule sets are "equivalent, logically as well as operationally". Refuted (O3).
 - Completeness of the interpreter for the unrestricted semantics and sufficiency of any fuel bound.
 - §7.3: the RIF-Core rendering is semantics-preserving for core-compatible rule sets.
+- §7.3: "[RIF-Core] is specified as a specialization of RIF-PRD: all valid [RIF-Core] documents are
+  valid RIF-PRD documents" (needs RIF-Core in full).
+- §4.1.3: the normal form can always be reached ("they can always, in principle, be put in that
+  form") and the definitions of boundedness and safeness do not depend on the renaming chosen.
+- Completeness of the fuel-bounded checks `termBound`/`varBound`/`varSafe` for the relations
+  `TermBoundR`/`VarBoundR`/`VarSafeR` (only soundness is proved).
 
 ## Observations
 
@@ -205,20 +260,29 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
   defines previous(s) through the transitional states created by every atomic action ("the
   system goes through as many intermediate states as there are atomic actions"); with the Modify
   of GoldRule expanding into two actions the value is 2 (`example_4_4`). The conclusion of the
-  example (refraction) is unchanged. Choice: follow the definition.
+  example (refraction) is unchanged. Choice: follow the definition. Review (NRULE-13): confirmed,
+  narrow (an error in an example).
 - O2 (new, possible defect). §2.2.1: "σ matches ψ to Φ if and only if there exists a substitution
   σ* that extends σ"; §2.2.2: satisfied "if there is a ground substitution σ that matches ψ".
   Nothing stops σ from binding a variable that is quantified inside ψ, so `Not(Exists ?x (p(?x)))`
   is satisfied in {p(_john)} with σ = {_s1/?x} (`not_exists_satisfied`), while in every semantic
   structure of Appendix 12 where p(_john) holds it is false (`not_exists_model`), contradicting
   the stated equivalence. Choice: follow §2.2 literally; the fix is to require σ to bind only free
-  variables or to let the existential override σ.
+  variables or to let the existential override σ. Review (NRULE-14): confirmed, normative; the
+  intended reading is clear, and production engines (CLIPS, Drools) give the Appendix 12 answer.
 - O3 (new, possible defect). §4.2.2: If C1 Or C2 Then A "is equivalent to the set of rules ... in
   the sense that they are equivalent, logically as well as operationally". With both disjuncts
   true, the original rule has one instance and fires once; the normalised rule set has two
   instances and fires twice. With a New() action the final fact bases differ (3 vs 4 facts,
   `normalisation_not_equivalent`); Execute side effects also double. Also the split into
   disjuncts leaves the existential prefix of the normal form unattached; choice: distribute it.
+  Review (NRULE-15): downgraded to narrow. §4.2.2 says the operational semantics "is specified ...
+  for rules ... that have been normalized", so the normalised rule set is the definition of the
+  Or-rule's semantics, not a claim to test against an un-normalised instance semantics; CLIPS,
+  experta and Drools all fire once per disjunct. Correction made: the semantics of a rule set is
+  now `PRDFinalFacts` (final states of the normalised rule set), `DocumentSemantics` uses it, and
+  the doc comment of `normalisation_not_equivalent` says it compares against a reading the text
+  does not use. No longer rated a possible defect; at most the word "equivalent" is loose.
 - O4 (new). §3.1.2/§2.3: Var(action block) is the variables of its actions, minus the declared
   ones; a variable occurring only in a frame binding, as ?o in (?v ?o[status->?v]), is in no Var
   set, so the rule passes "Var(r[i]) = ∅" of §4.1.4 with a free variable (`free_binding_var`).
@@ -236,9 +300,101 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
 - O10. The XML schema requires `items` in List while §8.3.1.3 shows it optional; `And` as an
   action block allows zero conjuncts while action blocks need m ≥ 1. Parser accepts both forms.
 - O11. "recency" is named inversely (smaller value = more recent); consistent, no change.
+  Review: refuted, the observation itself says the use is consistent; no defect.
 - O12. §2.2.2 constrains `##` transitivity and equality symmetry only between constants; the
   executable matcher assumes `##` transitive on all ground terms (`ExecOK`).
 - O13. An action variable with a frame binding that matches no value: the instance has no
   actions defined (erratum 13 leaves this open). Choice: no action instance, the step is stuck.
   Action variables shadow rule variables of the same name.
 - Earlier audit findings RIF-1 and RIF-3 confirmed on this model (see Validation).
+- O14 (new, completion pass). §4.2.3 Definition (labeled terminal transition system): "T ⊆ C is the
+  set of final states, that is, the set of all the states c from which there are no transitions";
+  §4.2.4 then leaves T to the halting test of §4.2.6. A final state of rif:forwardChaining has no
+  transition (`fcFinal_terminal`), but a non-final state whose picked instance has no action
+  instance (O13) has no transition either and is not final, so the PRS is not an LTTS in the
+  sense of the definition. Choice: T = the halting test (as §4.2.4, §4.2.6, §7.1 use it).
+- O15 (new, completion pass). §12.3 Definition (Herbrand interpretation): "the set of all the
+  ground formulas which are true with respect to I ... is a subset of the corresponding Herbrand
+  base", the base being "the set of all the well-formed ground atomic formulas". And() is a ground
+  formula, "treated as a tautology", and not atomic, so no semantic structure is a Herbrand
+  interpretation (`no_herbrand_literal`). Choice: read "ground atomic formulas"; together with the
+  next sentence (domain = Herbrand domain) this is `IsHerbrand`. Editorial.
+- O16 (new, completion pass). §5.1.3: "the locator IRI provided by all the import directives in D,
+  if any, identify well-formed RIF-PRD documents"; §5.1.1: two-argument directives exist "to enable
+  import of other types of documents" (RDF, OWL). Read literally, a document with a two-argument
+  import is never well formed. Choice: the condition is applied to one-argument directives only
+  (`DocWF`), consistent with `Imported`, which also follows only one-argument directives. The
+  WG's PRD test manifest (PRDTests.xml) contains positive tests whose premises import RDF graphs
+  with two-argument directives (RDF_Combination_*), so the literal reading contradicts the
+  approved tests.
+- O17 (new, completion pass). §5.1.3 well-formedness is recursive through imported documents
+  and §5.1.2 "imported" is transitive, but nothing says whether a document may import itself,
+  directly or through others. Choice: inductive definition (least fixed point), so such a document
+  is never well formed.
+- O18 (new, completion pass, not checked with a schema processor). Appendix 13, `Retract`: the
+  `target` content model is `xs:choice` of Atom, Frame, `TERM` and the sequence `TERM TERM`; on a
+  first child `Const` (or `Var`, `External`, `List`) the particle cannot be determined without
+  looking at the rest of the sequence, which the Unique Particle Attribution constraint of XML
+  Schema 1.0 forbids, unless the two references to group TERM are taken as the same particle.
+  Choice: the validator (`valid`) backtracks, so both readings of a target are tried
+  (`retract_targets`).
+- O19 (new, completion pass, informative section). §9 EBNF: `UNITERM ::= (IRIMETA? Const) '('
+  (TERM* ')'` has an unbalanced parenthesis (as in RIF-Core, NRULE-4), and `Priority ::= Const`
+  while §4.1.2 says "priority is an integer". Choice: print the integer in decimal.
+- O20 (new, completion pass, example). Example 7.1: the condition uses
+  `pred:numeric-greater-than-or-equal(?value 2000)` without `External`, which §2.1.4 makes
+  ill-formed (an instance of an external schema "can occur only as an external term or atomic
+  formula"); the second pattern `?customer[shoppingCart->?shoppingCart]` is shown in the XML as
+  `<Member> ... </Member>`; and the `<then><And>` element is not closed (the XML is not
+  well-formed). Choice: `Checks.ruleR71` restores `External`; the check compares only the shape.
+
+## Completion pass (December 2026)
+
+Corrections from the review (`audit/semweb/newdefects/rules.md`, NRULE-13 to NRULE-25):
+- O3 / NRULE-15 (downgraded): the semantics of a rule set is now defined on the normalised rule
+  set (`PRDFinalFacts` in `Completion.lean`; `DocumentSemantics` uses it); the doc comment of
+  `normalisation_not_equivalent` and the heading above it now say that the theorem compares
+  against the un-normalised reading, which the text does not use, and that this is not a defect
+  of the operational semantics. Row 4.2.2 moved to full.
+- O11 / NRULE-23 (refuted): review note added; no Lean theorem claimed it.
+- O1, O2 (NRULE-13, NRULE-14): review notes added; Lean unchanged (the review found the statements
+  faithful).
+- O4 to O10, O12, O13 were not read against the Lean by the reviewer; unchanged.
+
+Rows moved to full: 3.1.3 partial order (both readings, literal one unsatisfiable), 4.1.2 priority
+range (abstract syntax), 4.1.3 boundedness and variable safeness (inductive relations, fuel checks
+proved sound), 4.2.2 normalisation (semantics on the normalised rule set), 4.2.3 actions of an
+instance (the relation was literal already; the earlier "simplified" described interpreter
+choices), 5.1.3 well-formed documents (recursive `DocWF`), 5.2 document semantics (renaming
+quantified, normalised rule set), 7.3 Core-ification (XML output, Example 7.1), 12.3 Herbrand
+interpretation (literal definition translated and shown unsatisfiable).
+
+Rows moved from omitted to simplified: 9 presentation syntax (printer for every production, checked
+on Example 9.1), 13 XML schema (validator for every content model).
+
+Rows added (8): 2.1.3 ground formula, 3.1.1 Definition (Action), 3.1.1 ground action, 4.1.4 CVar,
+4.2.3 labeled terminal transition system, 7.2 admissible document, 8.3-8.6 XML serialisation, 9
+Example 9.1.
+
+New Lean files: `Bounded.lean`, `Completion.lean`, `Schema.lean`, `Presentation.lean`,
+`CoreXml.lean`, `Checks.lean`, `TestCases.lean` (twelve official test cases). Changed: `Examples.lean` (doc comments only), `RifPrd.lean`
+(imports). No declaration renamed or removed.
+
+Still simplified, with reasons:
+- 2.2.2 state of the fact base: finite fact sets (lists); the ground-atom sets, the matcher and
+  the interpreter are list-based, infinite fact bases would need a different representation.
+- 4.2.4 executable system: an extra, not a spec item; runs need not terminate, so fuel and a
+  finite candidate list are unavoidable; the relational system is full.
+- 8.1 namespaces and attributes: not represented in the element-tree type that every parser uses.
+- 9 presentation syntax: printer only (no parser); constant syntax delegated to RIF-DTB;
+  annotations, Base and Prefix not in the abstract syntax. Informative section.
+- 13 XML schema: attributes, simple-type lexical spaces and namespaces not checked.
+
+Still omitted, with reasons: 4.2.5 other strategies (not defined by the document), 7.2 strict
+mode and annotation preservation (no formal content), 10 acknowledgements, 11 references, 14
+change log (not normative).
+
+New observations: O14 to O20. Possible specification defects among them: O16 (two-argument
+imports make a document ill-formed if read literally) and O18 (the Retract target content model
+may violate Unique Particle Attribution; not checked with a schema processor); O15, O19, O20 are
+editorial or concern examples; O14 and O17 are underspecification.

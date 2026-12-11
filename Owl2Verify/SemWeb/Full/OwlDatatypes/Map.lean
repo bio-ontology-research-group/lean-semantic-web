@@ -3,6 +3,7 @@ import Owl2Verify.SemWeb.Full.OwlDatatypes.Numbers
 import Owl2Verify.SemWeb.Full.OwlDatatypes.Strings
 import Owl2Verify.SemWeb.Full.OwlDatatypes.Others
 import Owl2Verify.SemWeb.Full.OwlDatatypes.Time
+import Owl2Verify.SemWeb.Full.OwlDatatypes.XsdFacets
 
 /-!
 # OWL 2 Datatype Maps: the OWL 2 datatype map
@@ -54,14 +55,29 @@ theorem inj_of_nodup_map {α β : Type} (f : α → β) :
 
 /-- The datatypes of Section 4, in the order of the text: 4.1 (owl:real, owl:rational, xsd:decimal,
 and the thirteen integer types), 4.2 (xsd:double and xsd:float, in the text's order), 4.3
-(rdf:PlainLiteral and the seven XSD string types), 4.4, 4.5, 4.6, 4.7, 4.8. -/
+(rdf:PlainLiteral and the seven XSD string types), 4.4, 4.5, 4.6, 4.7, 4.8. Every xsd: datatype
+has the facet space of XML Schema (`withXsdFacets`, completion pass after review NOWL-19): the
+normative facets of Section 4 plus the other facets applicable in XSD 1.1. owl:real and
+owl:rational have exactly the facet space of Table 4; rdf:PlainLiteral that of its Table 1;
+rdf:XMLLiteral none. -/
 noncomputable def owl2Datatypes (M : RealModel) (P : Params M) : List (Datatype M) :=
-  [owlReal M, owlRational M, xsdDecimal M] ++ intTypes.map (intDatatype M) ++
-  [xsdDouble M P, xsdFloat M P] ++
-  [plainLiteral M P, xsdString M P, xsdNormalizedString M P, xsdToken M P, xsdLanguage M P,
-   xsdName M P, xsdNCName M P, xsdNMTOKEN M P] ++
-  [xsdBoolean M] ++ [xsdHexBinary M P, xsdBase64Binary M P] ++ [xsdAnyURI M P] ++
-  [xsdDateTime M, xsdDateTimeStamp M] ++ [rdfXMLLiteral M P]
+  [owlReal M, owlRational M, (xsdDecimal M).withXsdFacets P decimalFacetConfig] ++
+  intTypes.map (fun t => (intDatatype M t).withXsdFacets P integerFacetConfig) ++
+  [(xsdDouble M P).withXsdFacets P floatFacetConfig, (xsdFloat M P).withXsdFacets P floatFacetConfig] ++
+  [plainLiteral M P,
+   (xsdString M P).withXsdFacets P (stringFacetConfig [wsPreserve, wsReplaceV, wsCollapseV]),
+   (xsdNormalizedString M P).withXsdFacets P (stringFacetConfig [wsReplaceV, wsCollapseV]),
+   (xsdToken M P).withXsdFacets P (stringFacetConfig [wsCollapseV]),
+   (xsdLanguage M P).withXsdFacets P (stringFacetConfig [wsCollapseV]),
+   (xsdName M P).withXsdFacets P (stringFacetConfig [wsCollapseV]),
+   (xsdNCName M P).withXsdFacets P (stringFacetConfig [wsCollapseV]),
+   (xsdNMTOKEN M P).withXsdFacets P (stringFacetConfig [wsCollapseV])] ++
+  [(xsdBoolean M).withXsdFacets P booleanFacetConfig] ++
+  [(xsdHexBinary M P).withXsdFacets P binaryFacetConfig,
+   (xsdBase64Binary M P).withXsdFacets P binaryFacetConfig] ++
+  [(xsdAnyURI M P).withXsdFacets P anyURIFacetConfig] ++
+  [(xsdDateTime M).withXsdFacets P dateTimeFacetConfig,
+   (xsdDateTimeStamp M).withXsdFacets P dateTimeStampFacetConfig] ++ [rdfXMLLiteral M P]
 
 /-- The IRIs listed in Section 4, verbatim and in order. -/
 def owl2DatatypeIRIs : List IRI :=
@@ -90,24 +106,24 @@ theorem owl2Datatypes_wf (M : RealModel) (P : Params M) : ∀ D ∈ owl2Datatype
     (h | h)) | h) | (h | h)) | h
   · subst h; exact owlReal_wf M
   · subst h; exact owlRational_wf M
-  · subst h; exact xsdDecimal_wf M
-  · subst h; exact intDatatype_wf M t
-  · subst h; exact floatDatatype_wf _ _ _ _ _
-  · subst h; exact floatDatatype_wf _ _ _ _ _
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (xsdDecimal_wf M)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (intDatatype_wf M t)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (floatDatatype_wf _ _ _ _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (floatDatatype_wf _ _ _ _ _)
   · subst h; exact plainLiteral_wf M P
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact stringDatatype_wf M P _ _
-  · subst h; exact xsdBoolean_wf M
-  · subst h; exact binaryDatatype_wf M P _ _ _
-  · subst h; exact binaryDatatype_wf M P _ _ _
-  · subst h; exact xsdAnyURI_wf M P
-  · subst h; exact xsdDateTime_wf M
-  · subst h; exact xsdDateTimeStamp_wf M
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (stringDatatype_wf M P _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (xsdBoolean_wf M)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (binaryDatatype_wf M P _ _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (binaryDatatype_wf M P _ _ _)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (xsdAnyURI_wf M P)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (xsdDateTime_wf M)
+  · subst h; exact Datatype.withXsdFacets_wf _ _ _ (xsdDateTimeStamp_wf M)
   · subst h; exact rdfXMLLiteral_wf M P
 
 /-- "A set of datatypes supported by a reasoner is called a datatype map": the OWL 2 datatype map. -/
@@ -144,10 +160,10 @@ def owl2NormativeFacets : List (IRI × List IRI) :=
 theorem owl2Datatypes_normativeFacets (M : RealModel) (P : Params M) :
     (owl2Datatypes M P).map (fun D => (D.iri, D.normativeFacets)) = owl2NormativeFacets := rfl
 
-/-- Normative facets lie in the facet space for some constraining value of every datatype that
-has them. We check the minimal property that the datatype map offers a facet-to-value mapping:
-each datatype's facet space is empty exactly for the datatypes without normative facets that
-the text lists (xsd:boolean, rdf:XMLLiteral) and for owl:real... (not stated; see coverage). -/
+/-- The datatypes without normative facets (Sections 4.4 and 4.8): the facet space of the
+normative-facet part of xsd:boolean is empty, and rdf:XMLLiteral (RDF Concepts 2004 defines no
+facets) has an empty facet space. In the OWL 2 datatype map, xsd:boolean does carry the
+non-normative XSD facets pattern, whiteSpace and assertions (`booleanFacetConfig`). -/
 theorem boolean_xml_no_facets (M : RealModel) (P : Params M) :
     (∀ f, ¬ (xsdBoolean M).facetSpace f) ∧ (∀ f, ¬ (rdfXMLLiteral M P).facetSpace f) :=
   ⟨fun _ h => h, fun _ h => h⟩

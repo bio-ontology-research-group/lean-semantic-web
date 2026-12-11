@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.OwlStructuralFull.Restrictions
+import Owl2Verify.SemWeb.Full.OwlStructuralFull.Lexical
 
 /-!
 # OWL 2 Functional-Style Syntax: tokenisation (§2.2, §2.3) and the grammar (§3.7, Appendix 13)
@@ -8,10 +9,14 @@ seven-step procedure of §2.2 and a recursive-descent parser for every productio
 Appendix 13 grammar, producing the abstract syntax of `Syntax.lean` with abbreviated IRIs and
 literal abbreviations expanded (§2.4, §3.7, §5.7).
 
-Simplifications (recorded in the coverage file): the regular expressions of the terminals that
-the document delegates to other specifications (RFC 3987 `fullIRI`, SPARQL `PNAME_NS`,
-`PNAME_LN`, `BLANK_NODE_LABEL`, BCP 47 `langtag`) are approximated by character classes;
-the precise checks are the `LexicalParams` parameters, applied after tokenisation.
+Two tokenisers are provided. `tokenize` (first version) approximates the regular expressions of
+the terminals that the document delegates to other specifications by character classes and
+leaves the precise checks to the `LexicalParams` parameters. `tokenizeStd` (completion pass)
+implements step 3 exactly: every terminal's regular expression is the transcribed production of
+`Lexical.lean` (RFC 3987 `IRI`, SPARQL 2008 `PNAME_NS`, `PNAME_LN`, `BLANK_NODE_LABEL`, RFC 4646
+`langtag`), and the longest match over all of them wins. `parseOntologyDocumentStd` combines
+`tokenizeStd`, `stdLexicalParams` and the parser. The parser enforces the minimum argument
+counts of the grammar (`X X { X }`, `X { X }`) itself (completion pass).
 -/
 
 namespace Owl2Verify.SemWeb.Full.OwlStructuralFull
@@ -158,7 +163,9 @@ def tokenizeChars : Nat → List Char → Option (List Token)
           else (tokenizeChars n rest).map (t :: ·)
         | [] => some [t]
 
-/-- Tokenise a string (§2.2). -/
+/-- Tokenise a string (§2.2). First version: the terminals are approximated by character classes
+(`isNameChar`, `isLangChar`, anything up to `>` for a full IRI). The exact tokenizer, with the
+terminals of SPARQL, BCP 47 and RFC 3987, is `tokenizeStd` below. -/
 def tokenize (s : String) : Option (List Token) := tokenizeChars (s.length + 1) s.toList
 
 /-! ## Parser (Appendix 13) -/
@@ -279,10 +286,10 @@ def pDataRange (cx : Ctx) : Nat → List Token → Option (DataRange × List Tok
     match ts with
     | .kw "DataIntersectionOf" :: .lparen :: r => do
       let (l, r) ← pDataRanges cx n r
-      pure (.DataIntersectionOf l, r)
+      if atLeast2 l then pure (.DataIntersectionOf l, r) else none
     | .kw "DataUnionOf" :: .lparen :: r => do
       let (l, r) ← pDataRanges cx n r
-      pure (.DataUnionOf l, r)
+      if atLeast2 l then pure (.DataUnionOf l, r) else none
     | .kw "DataComplementOf" :: .lparen :: r => do
       let (d, r) ← pDataRange cx n r
       let r ← expect .rparen r
@@ -290,7 +297,7 @@ def pDataRange (cx : Ctx) : Nat → List Token → Option (DataRange × List Tok
     | .kw "DataOneOf" :: .lparen :: r => do
       let (l, r) := pMany (pLiteral cx) r.length r
       let r ← expect .rparen r
-      pure (.DataOneOf l, r)
+      if atLeast1 l then pure (.DataOneOf l, r) else none
     | .kw "DatatypeRestriction" :: .lparen :: r => do
       let (dt, r) ← pIRI cx r
       let pair : List Token → Option ((IRI × Literal) × List Token) := fun ts => do
@@ -299,7 +306,7 @@ def pDataRange (cx : Ctx) : Nat → List Token → Option (DataRange × List Tok
         pure ((f, v), r)
       let (l, r) := pMany pair r.length r
       let r ← expect .rparen r
-      pure (.DatatypeRestriction dt l, r)
+      if atLeast1 l then pure (.DatatypeRestriction dt l, r) else none
     | _ => (pIRI cx ts).map (fun (i, r) => (.Datatype i, r))
 termination_by structural x => x
 /-- Data ranges up to and including the closing parenthesis. -/
@@ -324,7 +331,7 @@ def pDPEsThenRange (cx : Ctx) (fuel : Nat) (ts : List Token) : Option ((List IRI
   | [] => none
   | d :: ps =>
     let iris := ps.reverse.filterMap (fun | .Datatype i => some i | _ => none)
-    if iris.length = ps.length then pure ((iris, d), r) else none
+    if iris.length = ps.length && atLeast1 iris then pure ((iris, d), r) else none
 
 mutual
 /-- `ClassExpression` (§8): one alternative per production. -/
@@ -334,10 +341,10 @@ def pClassExpression (cx : Ctx) : Nat → List Token → Option (ClassExpression
     match ts with
     | .kw "ObjectIntersectionOf" :: .lparen :: r => do
       let (l, r) ← pClassExpressions cx n r
-      pure (.ObjectIntersectionOf l, r)
+      if atLeast2 l then pure (.ObjectIntersectionOf l, r) else none
     | .kw "ObjectUnionOf" :: .lparen :: r => do
       let (l, r) ← pClassExpressions cx n r
-      pure (.ObjectUnionOf l, r)
+      if atLeast2 l then pure (.ObjectUnionOf l, r) else none
     | .kw "ObjectComplementOf" :: .lparen :: r => do
       let (c, r) ← pClassExpression cx n r
       let r ← expect .rparen r
@@ -345,7 +352,7 @@ def pClassExpression (cx : Ctx) : Nat → List Token → Option (ClassExpression
     | .kw "ObjectOneOf" :: .lparen :: r => do
       let (l, r) := pMany (pIndividual cx) r.length r
       let r ← expect .rparen r
-      pure (.ObjectOneOf l, r)
+      if atLeast1 l then pure (.ObjectOneOf l, r) else none
     | .kw "ObjectSomeValuesFrom" :: .lparen :: r => do
       let (p, r) ← pOPE cx r
       let (c, r) ← pClassExpression cx n r
@@ -468,24 +475,28 @@ def pAxiom (cx : Ctx) (fuel : Nat) : List Token → Option (Axiom × List Token)
     | "Declaration" => do let (e, r) ← pEntity cx r; let r ← close r; pure (.Declaration a e, r)
     | "SubClassOf" => do
       let (x, r) ← ce r; let (y, r) ← ce r; let r ← close r; pure (.SubClassOf a x y, r)
-    | "EquivalentClasses" => do let (l, r) ← ces r; pure (.EquivalentClasses a l, r)
-    | "DisjointClasses" => do let (l, r) ← ces r; pure (.DisjointClasses a l, r)
+    | "EquivalentClasses" => do
+      let (l, r) ← ces r; if atLeast2 l then pure (.EquivalentClasses a l, r) else none
+    | "DisjointClasses" => do
+      let (l, r) ← ces r; if atLeast2 l then pure (.DisjointClasses a l, r) else none
     | "DisjointUnion" => do
-      let (c, r) ← pIRI cx r; let (l, r) ← ces r; pure (.DisjointUnion a c l, r)
+      let (c, r) ← pIRI cx r; let (l, r) ← ces r
+      if atLeast2 l then pure (.DisjointUnion a c l, r) else none
     | "SubObjectPropertyOf" => do
       let (s, r) ← (match r with
         | .kw "ObjectPropertyChain" :: .lparen :: r' => do
           let (l, r') := pMany (pOPE cx) r'.length r'
           let r' ← close r'
-          pure (SubObjectPropertyExpression.ObjectPropertyChain l, r')
+          if atLeast2 l then pure (SubObjectPropertyExpression.ObjectPropertyChain l, r')
+          else none
         | _ => (pOPE cx r).map (fun (e, r) => (SubObjectPropertyExpression.ope e, r)))
       let (o, r) ← pOPE cx r; let r ← close r; pure (.SubObjectPropertyOf a s o, r)
     | "EquivalentObjectProperties" => do
       let (l, r) := pMany (pOPE cx) r.length r; let r ← close r
-      pure (.EquivalentObjectProperties a l, r)
+      if atLeast2 l then pure (.EquivalentObjectProperties a l, r) else none
     | "DisjointObjectProperties" => do
       let (l, r) := pMany (pOPE cx) r.length r; let r ← close r
-      pure (.DisjointObjectProperties a l, r)
+      if atLeast2 l then pure (.DisjointObjectProperties a l, r) else none
     | "InverseObjectProperties" => do
       let (x, r) ← pOPE cx r; let (y, r) ← pOPE cx r; let r ← close r
       pure (.InverseObjectProperties a x y, r)
@@ -514,10 +525,10 @@ def pAxiom (cx : Ctx) (fuel : Nat) : List Token → Option (Axiom × List Token)
       pure (.SubDataPropertyOf a x y, r)
     | "EquivalentDataProperties" => do
       let (l, r) := pMany (pIRI cx) r.length r; let r ← close r
-      pure (.EquivalentDataProperties a l, r)
+      if atLeast2 l then pure (.EquivalentDataProperties a l, r) else none
     | "DisjointDataProperties" => do
       let (l, r) := pMany (pIRI cx) r.length r; let r ← close r
-      pure (.DisjointDataProperties a l, r)
+      if atLeast2 l then pure (.DisjointDataProperties a l, r) else none
     | "DataPropertyDomain" => do
       let (p, r) ← pIRI cx r; let (c, r) ← ce r; let r ← close r
       pure (.DataPropertyDomain a p c, r)
@@ -541,10 +552,10 @@ def pAxiom (cx : Ctx) (fuel : Nat) : List Token → Option (Axiom × List Token)
       pure (.HasKey a c os ds, r)
     | "SameIndividual" => do
       let (l, r) := pMany (pIndividual cx) r.length r; let r ← close r
-      pure (.SameIndividual a l, r)
+      if atLeast2 l then pure (.SameIndividual a l, r) else none
     | "DifferentIndividuals" => do
       let (l, r) := pMany (pIndividual cx) r.length r; let r ← close r
-      pure (.DifferentIndividuals a l, r)
+      if atLeast2 l then pure (.DifferentIndividuals a l, r) else none
     | "ClassAssertion" => do
       let (c, r) ← ce r; let (x, r) ← pIndividual cx r; let r ← close r
       pure (.ClassAssertion a c x, r)
@@ -602,12 +613,117 @@ def pOntology (cx : Ctx) (ts : List Token) : Option (Ontology × List Token) := 
   pure (⟨oi, vi, imps, anns, axs⟩, r)
 
 /-- `ontologyDocument := { prefixDeclaration } Ontology` (§3.7). Rejects documents whose prefix
-declarations violate §3.7, and trailing input. -/
+declarations violate §3.7, and trailing input. First version, on the approximate tokenizer;
+`parseOntologyDocumentStd` below uses the exact one. -/
 def parseOntologyDocument (lp : LexicalParams) (s : String) : Option OntologyDocument := do
   let ts ← tokenize s
   let (ps, r) := pMany pPrefixDeclaration ts.length ts
   if !prefixDeclarationsOK ps then none else
   let (o, r) ← pOntology ⟨lp, ps⟩ r
+  if r.isEmpty then pure ⟨ps, o⟩ else none
+
+/-! ## The exact tokeniser (completion pass)
+
+§2.2 step 1: "For each terminal symbol (including whitespace and comment) mentioned in this
+document, a regular expression is created that can recognize the symbol's characters." Step 3:
+"All regular expressions are matched to the characters in the input starting from p. Matches are
+greedy — that is, if several regular expressions match a portion of the input, a regular
+expression with the longest match wins."
+
+`lexCandidates` lists, for every regular terminal, the longest match at the current position
+(at most one per terminal; for each quoted terminal of the grammar the match is the terminal
+itself). The regular expressions of the borrowed terminals are the transcribed productions of
+`Lexical.lean`. Whitespace and comments cannot start with a character that starts another
+terminal, so they are tried first (`skipWsComment`). -/
+
+/-- Longest nonempty prefix of `run` that satisfies `p` (0 if none). -/
+def longestPrefix (p : List Char → Bool) (run : List Char) : Nat :=
+  ((List.range (run.length + 1)).reverse.find? (fun k => decide (0 < k) && p (run.take k))).getD 0
+
+/-- The longest match of each regular terminal at the start of `cs`: (length, token, whether the
+match ends with a delimiter character). -/
+def lexCandidates (cs : List Char) : List (Nat × Token × Bool) :=
+  -- the quoted terminals '(' ')' '=' '^^'
+  let punct : List (Nat × Token × Bool) := match cs with
+    | '(' :: _ => [(1, .lparen, true)]
+    | ')' :: _ => [(1, .rparen, true)]
+    | '=' :: _ => [(1, .eq, true)]
+    | '^' :: '^' :: _ => [(2, .caret2, true)]
+    | _ => []
+  -- the quoted keyword terminals ('Ontology', 'SubClassOf', ...): they consist of ASCII letters,
+  -- so the longest keyword match is the longest prefix of the letter run that is a keyword
+  let letters := (spanChars isALPHA cs).1
+  let kws :=
+    let k := longestPrefix (fun w => keywords.contains (String.ofList w)) letters
+    if k = 0 then [] else [(k, Token.kw (String.ofList (letters.take k)), false)]
+  -- nonNegativeInteger := a nonempty finite sequence of digits between 0 and 9
+  let digits := (spanChars isDIGIT cs).1
+  let nat := if digits.isEmpty then [] else [(digits.length, Token.nat (digitsToNat digits), false)]
+  -- quotedString (the first unescaped quote closes it, so the match is unique)
+  let quoted := match cs with
+    | '"' :: r => match lexQuoted r with
+      | some (body, rest) => [(cs.length - rest.length, Token.quoted (String.ofList body), false)]
+      | none => []
+    | _ => []
+  -- languageTag := @ followed by a langtag (langtag characters are letters, digits and '-')
+  let lang := match cs with
+    | '@' :: r =>
+      let k := longestPrefix matchLangtag (spanChars (fun c => isAlphanum c || c == '-') r).1
+      if k = 0 then [] else [(k + 1, Token.langTag (String.ofList (r.take k)), false)]
+    | _ => []
+  -- nodeID, prefixName, abbreviatedIRI: their characters are PN_CHARS, '.' and ':'
+  let nameRun := (spanChars (fun c => isPN_CHARS c || c == '.' || c == ':') cs).1
+  let node :=
+    let k := longestPrefix matchBLANK_NODE_LABEL nameRun
+    if k = 0 then [] else [(k, Token.nodeID (String.ofList (nameRun.take k)), false)]
+  let pname :=
+    let k := longestPrefix (fun s => matchPNAME_NS s || matchPNAME_LN s) nameRun
+    if k = 0 then [] else [(k, Token.pname (String.ofList (nameRun.take k)), false)]
+  -- fullIRI: '<' IRI '>'; '>' cannot occur in an RFC 3987 IRI, so the first '>' closes it
+  let iri := match cs with
+    | '<' :: r => match splitAtFirst '>' r with
+      | some (body, _) =>
+        if matchIRI body then [(body.length + 2, Token.fullIRI (String.ofList body), true)] else []
+      | none => []
+    | _ => []
+  punct ++ kws ++ nat ++ quoted ++ lang ++ node ++ pname ++ iri
+
+/-- §2.2 step 3 – 5: the longest match wins (the document states that ties cannot occur). -/
+def lexOneStd (cs : List Char) : Option (Token × Bool × List Char) :=
+  match (lexCandidates cs).foldl (fun best c => match best with
+      | none => some c
+      | some b => if b.1 < c.1 then some c else some b) none with
+  | none => none
+  | some (k, t, d) => some (t, d, cs.drop k)
+
+/-- The tokenisation procedure of §2.2 with the exact regular expressions (steps 2 – 7). Fuel =
+input length + 1. `none` = "the input SHOULD be rejected". -/
+def tokenizeCharsStd : Nat → List Char → Option (List Token)
+  | _, [] => some []
+  | 0, _ :: _ => none
+  | n + 1, cs =>
+    match skipWsComment cs with
+    | some rest => tokenizeCharsStd n rest
+    | none =>
+      match lexOneStd cs with
+      | none => none
+      | some (t, endsDelim, rest) =>
+        match rest with
+        | c :: _ =>
+          if !endsDelim && !isDelimiter c && (skipWsComment rest).isNone then none
+          else (tokenizeCharsStd n rest).map (t :: ·)
+        | [] => some [t]
+
+/-- Tokenise a string with the exact regular expressions (§2.2). -/
+def tokenizeStd (s : String) : Option (List Token) := tokenizeCharsStd (s.length + 1) s.toList
+
+/-- `ontologyDocument := { prefixDeclaration } Ontology` with the exact tokeniser and the
+transcribed lexical productions (`stdLexicalParams`). -/
+def parseOntologyDocumentStd (s : String) : Option OntologyDocument := do
+  let ts ← tokenizeStd s
+  let (ps, r) := pMany pPrefixDeclaration ts.length ts
+  if !prefixDeclarationsOK ps then none else
+  let (o, r) ← pOntology ⟨stdLexicalParams, ps⟩ r
   if r.isEmpty then pure ⟨ps, o⟩ else none
 
 end Owl2Verify.SemWeb.Full.OwlStructuralFull

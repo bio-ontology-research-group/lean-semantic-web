@@ -180,6 +180,49 @@ def xmlRdfaHost (resolve : IRI → Str → IRI) (xmlLiteral : Attrs → List Nod
       | some v => resolve b v
       | none => b }
 
+/-- XML 1.0 production [2] `Char`: "#x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] |
+[#x10000-#x10FFFF]". -/
+def xmlChar (c : Char) : Bool :=
+  c.toNat == 0x9 || c.toNat == 0xA || c.toNat == 0xD || inRange c 0x20 0xD7FF ||
+  inRange c 0xE000 0xFFFD || inRange c 0x10000 0x10FFFF
+
+/-- XML 1.0 production [5] `Name ::= NameStartChar (NameChar)*`, with the host's character classes. -/
+def Host.isXmlName (h : Host) : List Char → Bool
+  | [] => false
+  | c :: cs => h.nameStartChar c && cs.all h.nameChar
+
+/-- §4.3 "The document MUST be well-formed as defined in [XML10-4e]", on a tree: the well-formedness
+constraints that remain meaningful after parsing are checked (names match `Name`; "Unique Att
+Spec": no attribute appears twice on an element; "No < in Attribute Values"; every character
+matches `Char`). Returns descriptions of the violations; an empty list means well-formed. Syntax
+that exists only in the serialisation (tag matching, entity declarations) cannot be violated by a
+tree. Namespace well-formedness (Namespaces in XML) is a separate specification and not checked. -/
+def noDupStr : List Str → Bool
+  | [] => true
+  | x :: xs => !xs.contains x && noDupStr xs
+
+mutual
+def xmlWfNode (h : Host) : Node → List Str
+  | .text s => if s.all xmlChar then [] else [cs% "text contains a character outside the XML Char production"]
+  | .element n as cs =>
+    (if h.isXmlName n then [] else [(cs% "element name is not an XML Name: ") ++ n]) ++
+    (as.filterMap (fun kv => if h.isXmlName kv.1 then none else some ((cs% "attribute name is not an XML Name: ") ++ kv.1))) ++
+    (if noDupStr (as.map (·.1)) then [] else [cs% "duplicate attribute on element"]) ++
+    (as.filterMap (fun kv => if kv.2.contains '<' then some ((cs% "'<' in the value of attribute ") ++ kv.1) else none)) ++
+    xmlWfList h cs
+def xmlWfList (h : Host) : List Node → List Str
+  | [] => []
+  | n :: ns => xmlWfNode h n ++ xmlWfList h ns
+end
+
+/-- The XML+RDFa host of §4.3 that also reports `rdfa:DocumentError` for a tree that is not
+well-formed XML (§4.3 "MUST be well-formed"; §7.6 "A rdfa:DocumentError MUST be generated when the
+document fails to be fully processed as a result of non-conformant Host Language markup"). -/
+def xmlRdfaHostChecked (resolve : IRI → Str → IRI) (xmlLiteral : Attrs → List Node → Str)
+    (ic : InitialContextData) : Host :=
+  let h := xmlRdfaHost resolve xmlLiteral ic
+  { h with documentErrors := xmlWfNode h }
+
 /-! ## The RDFa Vocabulary (appendix B) -/
 
 def rdfsClass : IRI := (cs% "http://www.w3.org/2000/01/rdf-schema#Class")
@@ -254,6 +297,13 @@ def vocabB2 : Graph :=
     vt (rdfa (cs% "context")) (.iri rdfType) (.iri rdfProperty),
     vd (rdfa (cs% "context")) (cs% "Provides extra context for the error, e.g., http response, an XPointer/XPath information, or simply the IRI that created the error."),
     vt (rdfa (cs% "context")) (.iri rdfsDomain) (rdfa (cs% "PGClass")) ]
+
+/-- The class `rdfa:PrefixRedefinition` of the live RDFa vocabulary (https://www.w3.org/ns/rdfa),
+used by HTML+RDFa §3.1: "a warning; to be used when a prefix, either from the initial context or
+inherited from an ancestor node, is redefined in an element". It is not part of Appendix B of RDFa
+Core. -/
+def vocabPrefixRedefinition : Graph :=
+  [ vt (rdfa (cs% "PrefixRedefinition")) (.iri rdfsSubClassOf) (rdfa (cs% "Warning")) ]
 
 /-- Appendix B.3 "Term for vocabulary expansion" (Example 138). -/
 def vocabB3 : Graph :=

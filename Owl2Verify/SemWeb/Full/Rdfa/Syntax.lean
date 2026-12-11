@@ -196,7 +196,44 @@ def defaultIsIReference (s : Str) : Bool :=
   | '/' :: '/' :: _ => false
   | l => !(l.any isWS)
 
+/-- Default test for "syntactically valid IRI" (§6: "the result of expanding a CURIE MUST be a
+syntactically valid IRI"), a parameter of the model. RFC 3987 `IRI-reference` is approximated by:
+no control or space character and none of `<>"{}|\^` and the backquote, and every `%` is
+followed by two hexadecimal digits. The full RFC 3987 grammar is delegated. -/
+def isHexDigit (c : Char) : Bool := inRange c 0x30 0x39 || inRange c 0x41 0x46 || inRange c 0x61 0x66
+
+def percentOk : List Char → Bool
+  | [] => true
+  | '%' :: a :: b :: rest => isHexDigit a && isHexDigit b && percentOk rest
+  | '%' :: _ => false
+  | _ :: rest => percentOk rest
+
+def iriBadChar (c : Char) : Bool :=
+  c.toNat ≤ 0x20 || c.toNat == 0x7F || c == '<' || c == '>' || c == '"' || c == '{' || c == '}' ||
+  c == '|' || c == '\\' || c == '^' || c == '`'
+
+def defaultIsIRI (s : Str) : Bool := !(s.any iriBadChar) && percentOk s
+
 /-! ## Host language parameters (sections 4.2, 4.3, 7.2, 7.5, 9) -/
+
+/-- The Host Language extensions of HTML+RDFa 1.1 §3.1 and XHTML+RDFa 1.1 §3, as switches
+read by the Sequence (all `false` for the generic XML+RDFa host of RDFa Core §4.3). -/
+structure HostRules where
+  /-- HTML+RDFa §3.1 / XHTML+RDFa §3, steps 5 and 6: "if no IRI is provided by a resource
+  attribute ..., then first check to see if the element is the head or body element. If it is,
+  then set new subject to parent object." -/
+  headBody : Bool := false
+  /-- HTML+RDFa §3.1, immediately after step 4: with @property and @rel/@rev on one element, the
+  non-CURIE and non-URI @rel and @rev values are ignored; an emptied attribute counts as absent. -/
+  relRevFilter : Bool := false
+  /-- HTML+RDFa §3.1, step 11: the HTML5 @datetime attribute (and the `time` element's text). -/
+  datetime : Bool := false
+  /-- HTML+RDFa §3.1, step 11: `@datatype` evaluating to `rdf:HTML` gives an HTML literal. -/
+  htmlLiteral : Bool := false
+  /-- HTML+RDFa §3.1, step 3: the `rdfa:PrefixRedefinition` warning. -/
+  prefixRedefinition : Bool := false
+  /-- HTML+RDFa §5.1/§5.2: attribute names starting `xmlns:` are matched case-insensitively. -/
+  xmlnsCaseInsensitive : Bool := false
 
 /-- Everything the specification delegates to the Host Language or to other specifications.
 Each field is a parameter of the translation; the defaults are documented choices, not
@@ -247,6 +284,21 @@ structure Host where
   attribute"). The Sequence itself never changes the base; this hook is applied when an
   element is entered. PARAMETER (default: no change). -/
   updateBase : IRI → Attrs → IRI := fun b _ => b
+  /-- Host Language extensions (HTML+RDFa, XHTML+RDFa). PARAMETER (default: none). -/
+  rules : HostRules := {}
+  /-- HTML+RDFa §3.1: "serializing all child nodes to text" for an `rdf:HTML` literal (HTML
+  fragment serialisation of another specification). PARAMETER. -/
+  htmlSerialize : List Node → Str := fun _ => []
+  /-- §6: "syntactically valid IRI" (RFC 3987). PARAMETER. -/
+  isIRI : Str → Bool := defaultIsIRI
+  /-- §4.2: "When a Host Language does not use the attributes in 'no namespace', they MUST be
+  referenced via the XHTML Namespace". `true`: an attribute `p:name` whose prefix is bound to
+  `http://www.w3.org/1999/xhtml` is read as `name`. PARAMETER. -/
+  xhtmlNamespaceAttrs : Bool := false
+  /-- §7.6: the host-language conformance check that yields `rdfa:DocumentError` ("MUST be
+  generated when the document fails to be fully processed as a result of non-conformant Host
+  Language markup"): descriptions of the problems found in the tree. PARAMETER (default: none). -/
+  documentErrors : Node → List Str := fun _ => []
 
 /-! ## Names: NCName, prefix and term (sections 5, 6, 7.4.3) -/
 
@@ -335,6 +387,8 @@ def RdfaAttr.role : RdfaAttr → Role
 inductive PGClass where
   | pgClass | Error | Warning | Info | DocumentError | VocabReferenceError | UnresolvedTerm
   | UnresolvedCURIE
+  /-- HTML+RDFa §3.1 (and the live RDFa vocabulary): "a prefix ... is redefined" -/
+  | PrefixRedefinition
   deriving DecidableEq, Repr
 
 /-- The IRI of a processor graph class (`rdfa:` namespace). -/
@@ -345,6 +399,7 @@ def PGClass.iri : PGClass → IRI
   | .VocabReferenceError => rdfaNS ++ (cs% "VocabReferenceError")
   | .UnresolvedTerm => rdfaNS ++ (cs% "UnresolvedTerm")
   | .UnresolvedCURIE => rdfaNS ++ (cs% "UnresolvedCURIE")
+  | .PrefixRedefinition => rdfaNS ++ (cs% "PrefixRedefinition")
 
 /-- A processor status message: its class, a "short, human readable but implementation
 dependent description", and the offending value (used as `rdfa:context` information). -/
@@ -412,7 +467,9 @@ inductive CurieOutcome where
 - "Finally, if there is no in-scope mapping for prefix, then the value is not a CURIE";
 - no prefix and no colon: "This specification does not define a 'no prefix' mapping".
 Results that are relative IRIs are resolved against the base (§7.4: "all IRIs must be
-resolved relative to base before being used to create triples"). -/
+resolved relative to base before being used to create triples"). §6: "The expansion of a CURIE
+MUST be a syntactically valid IRI": an expansion that fails `Host.isIRI` makes the value not a
+CURIE. -/
 def evalCurie (h : Host) (env : CurieEnv) (s : Str) : CurieOutcome :=
   match parseCurie h s with
   | none => .notCurie
@@ -420,12 +477,12 @@ def evalCurie (h : Host) (env : CurieEnv) (s : Str) : CurieOutcome :=
   | some ⟨some p, r⟩ =>
     if p.isEmpty then
       match env.defaultPrefix with
-      | some d => .resolved (.iri (h.resolve env.base (d ++ r)))
+      | some d => if h.isIRI (d ++ r) then .resolved (.iri (h.resolve env.base (d ++ r))) else .notCurie
       | none => .notCurie
     else if h.lower p == cs% "_" then .resolved (.bnode (.named r))
     else
       match env.mappings.lookup (h.lower p) with
-      | some v => .resolved (.iri (h.resolve env.base (v ++ r)))
+      | some v => if h.isIRI (v ++ r) then .resolved (.iri (h.resolve env.base (v ++ r))) else .notCurie
       | none => .unboundPrefix p
 
 /-- The warning of §7.6: "A rdfa:Warning MUST be generated when a CURIE prefix fails to be
@@ -538,7 +595,7 @@ the value to map is the value of the attribute". Attributes named `xmlns:p`. -/
 def xmlnsMappings (h : Host) (as : Attrs) : List (Str × IRI) :=
   as.filterMap (fun kv =>
     match splitFirstColon kv.1 with
-    | some (x, p) => if x == cs% "xmlns" && h.isNCName p
+    | some (x, p) => if (x == cs% "xmlns" || (h.rules.xmlnsCaseInsensitive && h.lower x == cs% "xmlns")) && h.isNCName p
         then some (h.lower p, kv.2) else none
     | none => none)
 

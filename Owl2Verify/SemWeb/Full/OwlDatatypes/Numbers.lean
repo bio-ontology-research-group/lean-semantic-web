@@ -234,20 +234,8 @@ end
 
 /-! ## Section 4.2: floating-point numbers -/
 
-def reSign : Re Char := Re.opt (Re.alt (Re.lit ['+']) (Re.lit ['-']))
-def reDigits : Re Char := Re.plus (Re.ch Char.isDigit)
-
-/-- XSD 1.1 3.3.4.2: the lexical space of float and double is given by
-`(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)([Ee](\+|-)?[0-9]+)?|(\+|-)?INF|NaN`. -/
-def floatRepRe : Re Char :=
-  Re.alt
-    (Re.seq reSign (Re.seq
-      (Re.alt (Re.seq reDigits (Re.opt (Re.seq (Re.lit ['.']) (Re.star (Re.ch Char.isDigit)))))
-              (Re.seq (Re.lit ['.']) reDigits))
-      (Re.opt (Re.seq (Re.ch (fun c => c == 'E' || c == 'e')) (Re.seq reSign reDigits)))))
-    (Re.alt (Re.seq reSign (Re.lit "INF".toList)) (Re.lit "NaN".toList))
-
-def isFloatRep (s : Str) : Bool := floatRepRe.accepts s
+/- `reSign`, `reDigits`, `floatRepRe`, `isFloatRep` (the lexical space of float and double) are in
+`Core`, where `FloatParams` needs them. -/
 
 /-- xsd:float / xsd:double. The value space is `FloatVal.valid`; "Although floating-point values
 are numbers, they are not contained in the value space of owl:real": float and double values are
@@ -404,5 +392,35 @@ example : isFloatRep "+NaN".toList = false := by decide
 example : isFloatRep "inf".toList = false := by decide
 example : isFloatRep "1e".toList = false := by decide
 example : isFloatRep "".toList = false := by decide
+
+/-- The decimal number denoted by float numerals (XSD E.1 ·noDecimalMap·, ·decimalPtMap·,
+·scientificMap·); the sign is kept apart so that "-0" can be told from "+0". -/
+example : floatNumeral "+0.0".toList = some (false, 0) := by decide
+example : floatNumeral "-0".toList = some (true, 0) := by decide
+example : floatNumeral "1.5E-3".toList = some (false, Rat.divInt 3 2000) := by decide
+example : floatNumeral ".5e2".toList = some (false, 50) := by decide
+example : floatNumeral "5.".toList = some (false, 5) := by decide
+example : floatNumeral "-17".toList = some (true, 17) := by decide
+example : floatNumeral "INF".toList = none := by decide
+example : floatNumeral "NaN".toList = none := by decide
+example : floatNumeral "1e".toList = none := by decide
+example : floatNumeral ".".toList = none := by decide
+
+/-- Section 4.2 example and OWL 2 test case "Plus and Minus Zero are Distinct"
+(`"+0.0"^^xsd:float` and `"-0.0"^^xsd:float` as two values of a functional property: inconsistent):
+under every admissible rounding parameter the two literals denote the two different zeros. -/
+theorem float_plus_minus_zero_distinct (M : RealModel) (P : Params M) :
+    (xsdFloat M P).lexMap "+0.0".toList = some (.float .pzero) ∧
+    (xsdFloat M P).lexMap "-0.0".toList = some (.float .nzero) ∧
+    (DataValue.float FloatVal.pzero : DataValue M) ≠ DataValue.float FloatVal.nzero := by
+  have h1 : isFloatRep "+0.0".toList = true := by decide
+  have h2 : isFloatRep "-0.0".toList = true := by decide
+  have z1 := P.float32.zeros _ false h1 (by decide)
+  have z2 := P.float32.zeros _ true h2 (by decide)
+  refine ⟨?_, ?_, fun h => by cases h⟩
+  · show (if isFloatRep "+0.0".toList then (P.float32.lexMap "+0.0".toList).map DataValue.float else none) = _
+    rw [h1, z1]; rfl
+  · show (if isFloatRep "-0.0".toList then (P.float32.lexMap "-0.0".toList).map DataValue.float else none) = _
+    rw [h2, z2]; rfl
 
 end Owl2Verify.SemWeb.Full.OwlDatatypes

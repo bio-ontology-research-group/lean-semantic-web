@@ -7,17 +7,21 @@
 | R2RML: RDB to RDF Mapping Language | W3C Recommendation 27 September 2012 | https://www.w3.org/TR/r2rml/ | `semweb-audit-scratch/full/r2rml/src/r2rml.html` (text: `r2rml.txt`) |
 | RDB2RDF Errata | $Id 2012/09/13; R2RML section empty | https://www.w3.org/2001/sw/rdb2rdf/errata.html | `semweb-audit-scratch/full/r2rml/src/errata.html` |
 | RFC 3987 (IRIs), for `iunreserved` / `ucschar` | January 2005 | https://www.rfc-editor.org/rfc/rfc3987.txt | `semweb-audit-scratch/full/r2rml/src/rfc3987.txt` |
+| RFC 3986 (URI generic syntax), §5.2–§5.4 and Appendix B, for the §4 resolution claim | January 2005 | https://www.rfc-editor.org/rfc/rfc3986.txt | `semweb-audit-scratch/full/r2rml/src/rfc3986.txt` |
+| R2RML and Direct Mapping Test Cases (sample D000, D001, D012, D013) | test suite, 2012 | https://www.w3.org/2001/sw/rdb2rdf/test-cases/ (files at dvcs.w3.org/hg/rdb2rdf-tests) | `semweb-audit-scratch/full/r2rml/complete/tc/` |
 
 Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Mapping.lean`,
-`R2rml/Output.lean`, `R2rml/Graph.lean`, `R2rml/Examples.lean` (namespace
-`Owl2Verify.SemWeb.Full.R2rml`).
+`R2rml/Output.lean`, `R2rml/Graph.lean`, `R2rml/Examples.lean`, `R2rml/Resolve.lean`,
+`R2rml/Completion.lean` (namespace `Owl2Verify.SemWeb.Full.R2rml`; the last file uses
+`...R2rml.Completion`).
 
 ## Summary
 
-- 128 normative items in the inventory: 104 full, 6 simplified, 11 parameter, 7 omitted.
-- 2,606 lines of Lean in six files; 74 theorems (no `example`s), all closed with `decide`, `rfl`,
-  `simp` or short structural proofs; axioms used: `propext`, `Classical.choice`, `Quot.sound`
-  only. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`.
+- 133 normative items in the inventory: 113 full, 2 simplified, 15 parameter, 3 omitted
+  (before the December 2026 completion pass: 128 items, 104 / 6 / 11 / 7).
+- 3,454 lines of Lean in eight files; 106 theorems (no `example`s), all closed with `decide`,
+  `rfl`, `simp` or short structural proofs; axioms used: `propext`, `Classical.choice`,
+  `Quot.sound` only. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`.
 - The whole pipeline is executable: an R2RML mapping graph (a list of RDF triples) is read
   into an abstract mapping (`readMapping`, with shortcut expansion), checked against the MUST
   clauses (`checkMapping`), and run against a database through a SQL-connection parameter
@@ -33,8 +37,8 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
      parameters; the examples use approximate checks. The IRI-safe version (§7.3) is,
      however, a full transcription of RFC 3987 `iunreserved` plus UTF-8 percent-encoding.
   3. Turtle (§4.2) is not parsed; mapping documents are given as RDF graphs. Default mapping
-     generators (§4.4, which needs the Direct Mapping) and blank-node renaming (§11) are not
-     modelled.
+     generators (§4.4) are modelled with the Direct Graph as a parameter, since the Direct
+     Mapping is another specification.
 
 ## Coverage table
 
@@ -48,36 +52,38 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §4 | Execution environment: SQL connection (read privileges, default catalog and schema) | `SqlConnection` | parameter | privileges/authentication out of scope (spec says so) |
 | §4 | Base IRI MUST be valid IRI; SHOULD NOT contain ?/#; SHOULD end in / | `baseIRIMust`, `baseIRIShould`, `shouldWarnings` | full | IRI validity is a parameter |
 | §4 | Relative IRIs made absolute by concatenation | `termGenerationRules` (IRI branch) | full | |
-| §4 | Concatenation equals RFC 3986 §5.2 resolution under four conditions | `concatEqualsResolution` | simplified | conditions defined; equivalence not proved (RFC 3986 resolution not transcribed) |
+| §4 | Concatenation equals RFC 3986 §5.2 resolution under four conditions | `concatEqualsResolution`, `rfc3986Resolve`, `concat_eq_resolution_cases`, `concat_ne_resolution_colon` | full | both algorithms and the conditions transcribed; equivalence checked on 10 cases, not proved in general; fails for a colon in the first segment (O14) |
 | §4 | Data validator MUST report all data errors raised while generating the output | `dataValidator` | full | |
 | §4 | Processor MAY include a data validator | — | omitted | permission without formal content |
 | §4.1 | Mapping graph = RDF graph representing a mapping | `readMapping` | full | |
 | §4.1 | R2RML vocabulary = rr: IRIs defined in the spec | `rrVocabulary`, `rrVocabulary_size` | full | 12 classes + 25 properties + 5 other terms |
 | §4.1 | SHOULD NOT include undefined rr: IRIs | `undefinedRrIRIs` | full | |
-| §4.1 | SHOULD NOT use rr: IRIs where not allowed | `disallowedRrUses` | simplified | allowed uses enumerated by hand (properties as predicates; classes as rdf:type objects; term types; rr:SQL2008; rr:defaultGraph) |
+| §4.1 | SHOULD NOT use rr: IRIs where not allowed | `disallowedRrUses`, `example_4_1_disallowed` | full | allowed uses collected from every clause of §5–§9, §11, B.3 (properties as predicates; classes as rdf:type objects; term types; rr:SQL2008; rr:defaultGraph via rr:graph or as a graph map's constant) |
 | §4.1 | SHOULD contain only mapping components referenced by some triples map | `unusedComponents`, `reachable` | full | reachability with fuel = number of triples + 1 (sufficient) |
 | §4.1 | MAY contain other triples; MAY name and reuse components | `readMapping` (node-based reading ignores non-rr triples) | full | |
 | §4.1 | The 12 R2RML classes and their subclass statements | `RrClass`, `subClassAxioms` | full | |
-| §4.1 | Explicit typing is OPTIONAL and has no effect on processors | `readMapping` never reads rdf:type; `stripRrTyping` | simplified | true by construction; no general theorem `readMapping g = readMapping (stripRrTyping g)` |
+| §4.1 | Explicit typing is OPTIONAL and has no effect on processors | `readMapping` never reads rdf:type; `stripRrTyping`, `objs_stripRrTyping`, `typing_has_no_effect_2` | full | property lookups proved unaffected in general; end-to-end equality checked on the §2 mapping with eight typings; no general `readMapping` theorem |
 | §4.1 | Resource SHOULD NOT be typed with a class whose definition it does not meet | `badTypings`, `meetsClass` | full | |
 | §4.2 | Mapping document = Turtle; media type text/turtle; .ttl; processors SHOULD accept Turtle | — | omitted | Turtle parsing out of scope; graphs given as triples |
 | §4.3 | Data error definition and its two conditions (invalid IRI, ill-typed override) | `DataError`, `termGenerationRules` | full | |
 | §4.3 | Processor MUST abort operations touching a data error; MAY give partial access; SHOULD report early | `outputDataset`, `generate` (`.ds` = partial access) | simplified | whole-dataset abort; "as early as possible" not modelled |
 | §4.3 | Data errors do not make a mapping non-conforming | `checkMapping` (data-independent) | full | |
-| §4.4 | Default mapping generator; SHOULD produce the Direct Graph; duplicate-row documentation | — | omitted | needs the Direct Mapping specification (fragment in `RdfModel`) |
+| §4.4 | Default mapping generator; SHOULD produce the Direct Graph; MAY reuse blank nodes for duplicate rows | `DefaultMappingGenerator`, `ShouldGiveDirectGraph` | parameter | the Direct Graph [DM] and the processor run are parameters; duplicate-row relaxation = non-injective blank-node relabelling allowed |
+| §4.4 | Generators MUST document whether duplicate rows are preserved | `DefaultMappingGenerator.preservesDuplicateRows` | full | the documented answer is a field and governs `ShouldGiveDirectGraph` |
 | §5 | Logical table = SQL base table or view, or R2RML view | `LogicalTable` | full | |
 | §5 | Every logical table has an effective SQL query | `LogicalTable.effectiveSqlQuery`, `SqlQuery.render` | full | |
 | §5 | Logical table row | `Row`, `ResultSet.toRows` | full | |
 | §5 | Column name MUST be a valid SQL identifier, unqualified | `isValidIdent`, `checkTermMap` | full | |
-| §5 | SQL identifier MUST match `<identifier>` of [SQL2]; comparison by [SQL2] rules | `parseIdent`, `SqlIdent.normal`, `identEq`, `IdentClasses` | simplified | informative §5 summary only; reserved words not excluded; Unicode classes and case folding are parameters (ASCII instance) |
+| §5 | SQL identifier MUST match `<identifier>` of [SQL2]; comparison by [SQL2] rules | `parseIdent`, `SqlIdent.normal`, `identEq`, `IdentClasses` (`isReserved`), `example_5_reserved` | parameter | informative §5 summary transcribed; reserved words, Unicode classes and case folding are parameters ([SQL2] is not freely available; ASCII instance) |
 | §5.1 | SQL base table or view: exactly one rr:tableName | `readLogicalTable` | full | |
 | §5.1 | rr:tableName MUST be a valid schema-qualified name naming an existing table | `parseSchemaQualified`, `checkLogicalTable` | full | existence = `exec` succeeds |
 | §5.1 | Schema-qualified name: 1–3 identifiers; defaults from the connection | `splitDots`, `parseSchemaQualified`, `resolveSchemaQualified` | full | |
 | §5.1 | Effective SQL query `SELECT * FROM {table}` | `SqlQuery.selectStarFrom` | full | |
 | §5.2 | R2RML view: exactly one rr:sqlQuery, a literal | `readLogicalTable` | full | |
-| §5.2 | SQL query MUST conform to `<direct select statement: multiple rows>` (optional `;`, white space) and be executable | `checkLogicalTable` (exec succeeds) | parameter | SQL grammar not transcribed |
+| §5.2 | SQL query MUST conform to `<direct select statement: multiple rows>` and be executable | `SqlSyntaxEnv.isDirectSelectMultipleRows`, `checkSqlQuerySyntax`, `checkLogicalTable` (exec succeeds) | parameter | SQL grammar is [SQL2]; parameter |
+| §5.2 | OPTIONAL trailing semicolon and OPTIONAL surrounding white space ([TURTLE] WS) | `turtleWS`, `sqlQueryBody`, `example_5_2_body` | full | white space before the semicolon also removed (SQL separator) |
 | §5.2 | Result MUST NOT have duplicate column names | `noDuplicateColumns`, `checkLogicalTable` | full | |
-| §5.2 | Derived columns SHOULD be named | — | omitted | needs SQL parsing |
+| §5.2 | Derived columns SHOULD be named (COUNT example SHOULD NOT be used) | `SqlSyntaxEnv.unnamedDerivedColumns`, `derivedColumnWarnings`, `example_5_2_unnamed` | parameter | recognising unnamed derived columns needs an SQL parser |
 | §5.2 | Unqualified objects in the query use default catalog/schema | `SqlConnection.defaultCatalog/defaultSchema` | parameter | |
 | §5.2 | rr:sqlVersion MAY, values MUST be IRIs; rr:SQL2008 | `readLogicalTable`, `checkLogicalTable`, `rrOtherTerms` | full | |
 | §5.2 | Effective SQL query of an R2RML view = value of rr:sqlQuery | `SqlQuery.text` | full | |
@@ -137,7 +143,8 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §10.2 | Natural RDF literal (character types, table, cast to string fallback) | `naturalRdfLiteralWith`, `naturalRdfLiteral` | full | |
 | §10.2 | Natural-mapping table (9 rows incl. INTERVAL undefined) | `SqlType`, `naturalTableRow` | full | |
 | §10.2 | Lexical-form choice; MUST be consistent; MAY be canonical | `SqlValueEnv.lexicalForm`, `Consistent`, `ChoosesCanonical` | parameter | stated as hypotheses |
-| §10.2 | Extensions behave as additional table rows | `SqlType.other` | simplified | extension rows not modelled; `other` types fall back on cast to string |
+| §10.2 | Extensions behave as additional table rows | `SqlValueEnv.extensionRow`, `SqlValueEnv.tableRow`, `naturalRdfDatatypeE`, `example_10_2_extension` | parameter | extension rows are implementation-defined; used by the natural literal and by the §11.2 datatype comparison |
+| §10.2 | Lexical transformation column (informative): hexBinary mapping, lower-case booleans, TIMESTAMP space → T | `hexBinaryLex`, `booleanLex`, `timestampLex`, `example_10_5` | full | informative; the `lexicalForm` parameter remains the normative hook |
 | §10.2 | Natural RDF datatype | `naturalRdfDatatype` | full | |
 | §10.2 | Natural RDF lexical form (SHOULD canonical) | `naturalRdfLexicalForm` | full | |
 | §10.2 | Canonical RDF lexical form (MUST canonical) | `canonicalRdfLexicalForm`, `natural_eq_canonical_of_choosesCanonical` | full | |
@@ -145,10 +152,11 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §10.3 | Datatype-override RDF literal; ill-typed → data error | `datatypeOverrideLiteral` | full | |
 | §10.3 | Ill-typed typed literal | `XsdEnv.illTyped` | full | lexical spaces are a parameter |
 | §10.3 | Validatable datatypes include the table's (MAY more) | `XsdEnv.validatable`, `IncludesTable` | parameter | |
-| §10.4 | Mapping authors SHOULD NOT use non-string columns in string contexts | — | omitted | needs column SQL types in the checker; not implemented |
+| §10.4 | Mapping authors SHOULD NOT use non-string columns in string contexts (three contexts) | `stringContextIssues`, `stringContextWarnings`, `example_10_4` | simplified | the SQL connection returns no column types, so a column's type is read from its non-NULL values; an all-NULL column is never reported |
 | §11 | Output dataset = generated triples of all triples maps; nothing else | `generate`, `outputDataset` | full | |
 | §11 | Processors MAY expose additional triples | — | omitted | permission without formal content |
-| §11 | Processors MAY rename blank nodes; bijective label function | — | omitted | identity labels used |
+| §11 | Processors MAY rename blank nodes; bijective label function | `renameDataset`, `IsBlankRenaming`, `LabelFunctionOk`, `renameDataset_noEmpty`, `example_11_renaming` | full | renaming injective per graph; used to compare test-suite outputs |
+| §11 | Identifiers matching `[a-zA-Z_][a-zA-Z_0-9-]*` are valid in all syntaxes | `isPortableBNodeLabel`, `portable_label_examples` | full | |
 | §11 | R2RML cannot generate empty named graphs | `output_no_empty_named_graph` | full | proved |
 | §11.1 | Algorithm: sm, rows, classes, sgm | `generatedTriples` | full | |
 | §11.1 | Class triples (target rr:defaultgraph / subject_graphs) | `rowStep` | full | `Reading` switch for the lower-case g (O1) |
@@ -167,7 +175,8 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | App. B.3 | Other terms (5 rows) | `rrOtherTerms` | full | |
 | RFC 3987 (ref.) | IRI syntax, valid absolute IRI | `SyntaxEnv`, `approxAbsoluteIRI` | parameter | approximate instance for examples |
 | BCP 47 (ref.) | Valid language tag | `SyntaxEnv.isLanguageTag`, `approxLanguageTag` | parameter | approximate instance |
-| [SQL2] (ref.) | SQL query evaluation | `SqlConnection.exec` | parameter | toy evaluator in `Examples.toyExec` |
+| [SQL2] (ref.) | SQL query evaluation | `SqlConnection.exec` | parameter | toy evaluators `Examples.toyExec`, `Completion.toyExec2` |
+| RFC 3986 (ref.) | §5.2 relative resolution: Appendix B parse, transform references, merge, remove_dot_segments, §5.3 recomposition | `parseUriRef`, `transformReference`, `mergePaths`, `removeDotSegments`, `UriRef.recompose`, `rfc3986Resolve` | full | strict parser; fuel for remove_dot_segments = path length + 1; all 23 §5.4.1 examples checked |
 
 Informative parts (§1 prose, §2 examples, §10.1, §10.5, Appendix A, C, D) have no rows;
 §2 and §10.5 examples are used for validation, Appendix A terms are realised by `Term`,
@@ -213,7 +222,25 @@ All in `R2rml/Examples.lean`, proved by `decide` (kernel evaluation of the whole
   `generated_empty_of_null_column` (§11.2), `natural_eq_canonical_of_choosesCanonical`
   (§10.2), `rrVocabulary_size`; parameter instances satisfy their hypotheses
   (`valEnv_consistent`, `valEnv_canonical`, `xsdEnv0_includesTable`).
-- The official R2RML test suite [TC] was not run (no SQL engine in core Lean).
+- Official R2RML test suite [TC], sample transcribed by hand from the downloaded files
+  (`Completion.lean`, a second toy connection with DOUBLE values and delimited names):
+  R2RMLTC0000 (empty table, `tc0000`), R2RMLTC0001a and 0001b (`tc0001a_out`,
+  `tc0001b_out`), R2RMLTC0012a and 0012b (duplicate rows and two tables share blank nodes,
+  compared with `mapped*.nq` up to blank-node renaming: `tc0012a_out`, `tc0012b_out`),
+  R2RMLTC0013a (NULL in a template column, `tc0013a_out`). The rest of the suite needs SQL
+  features the toy connection lacks (views, joins over SQL text, other datatypes).
+- Completion pass checks: RFC 3986 Appendix B parse, the two §5.2.4 traces and all 23
+  §5.4.1 resolution examples (`rfc3986_*`); the R2RML §4 equivalence on 10 cases and its
+  counterexample (`concat_eq_resolution_cases`, `concat_ne_resolution_colon`,
+  `concat_ne_resolution_when_conditions_fail`); §5.2 query text and the R2RML view with
+  rr:sqlVersion, the unnamed COUNT column (`example_5_2_body`, `example_5_2_sqlVersion`,
+  `example_5_2_unnamed`); reserved words (`example_5_reserved`); §6 triples-map example
+  (`example_6`); §7.7 NULL quoting (`example_7_7_null`); §10.2 extension rows
+  (`example_10_2_extension`) and binary values (`naturalRdfLiteralWith_binary`); §10.4
+  (`example_10_4`); §10.5 lexical forms (`example_10_5`); §4.1 typing and disallowed uses
+  (`typing_has_no_effect_2`, `objs_stripRrTyping`, `example_4_1_disallowed`); §11 renaming
+  and portable identifiers (`example_11_renaming`, `portable_label_examples`,
+  `renameDataset_noEmpty`).
 - Earlier fragment module `Owl2Verify/SemWeb/RdfModel.lean` (report `rdf-model.md`): its
   ASCII-only IRI-safe encoding `ue` agrees with the full `iriSafe` on all 128 ASCII
   characters and on the §7.3 table and the RDFMODEL-3 witness string `ref-addr`
@@ -226,10 +253,13 @@ All in `R2rml/Examples.lean`, proved by `decide` (kernel evaluation of the whole
 ## Stated claims not proved
 
 - §4: concatenation and RFC 3986 §5.2 resolution are equivalent under the four listed
-  conditions (RFC 3986 resolution not transcribed).
+  conditions (both transcribed; checked on 10 cases, not proved in general; false for a
+  colon in the first segment, O14).
 - §4: concatenation "ensures that the original database value can be reconstructed from the
   generated absolute IRI" (injectivity of `iriSafe` / prefixing not proved).
-- §4.1: explicit typing has no effect (true by construction of `readMapping`; no theorem).
+- §4.1: explicit typing has no effect (proved for property lookups, `objs_stripRrTyping`;
+  checked end to end on the §2 mapping; no general theorem about `readMapping`, whose
+  shortcut expansion numbers fresh blank nodes by position).
 - §6: "The RDF triples generated from one row in the logical table all share the same
   subject" (not proved; note §9.1 makes blank-node subjects in different graphs distinct).
 - §7.1: shortcut properties and their expansion are equivalent (checked on the §7.1 and §9
@@ -238,6 +268,10 @@ All in `R2rml/Examples.lean`, proved by `decide` (kernel evaluation of the whole
   templates" (true by the definition of `templateValueSegs`; no separate theorem).
 - §11.1: "R2RML processors MAY use other means than implementing this algorithm ... as long
   as the result is the same" (no alternative implementation).
+- §11: "If a table or column is not explicitly referenced in a triples map, then no RDF
+  triples will be generated for that table or column" (not proved).
+- §11: a bijective function from values to portable blank node identifiers exists
+  (`LabelFunctionOk` is stated; no instance is given).
 
 ## Observations
 
@@ -277,14 +311,23 @@ All in `R2rml/Examples.lean`, proved by `decide` (kernel evaluation of the whole
   different term maps or tables give the same blank node in a graph
   (`example_blank_node_shared`: EMP.DEPTNO 10 and DEPT.DEPTNO 10 become one node). Choice:
   literal (label = lexical form). Whether sharing across term maps is intended is not stated.
-  Not checked against the RDB2RDF issue tracker.
+  Not checked against the RDB2RDF issue tracker. Review: refuted, the literal reading is the
+  intended one (W3C tests R2RMLTC0012a/b share blank nodes across duplicate rows and across
+  two tables; all four implementations tried do the same); `tc0012b_out` now checks it.
 - **O9 (new).** §4.3 lists exactly two data-error conditions; §10.2 leaves INTERVAL
   "undefined" and cast to string "undefined" for binary, collection, row and some
   user-defined types, but §11.2's outcomes are only "Empty", "An RDF term", "A data error".
   Choice: a fourth outcome `Gen.undefined`, which also blocks `outputDataset`.
+  Correction from review: binary types are not affected, because the §10.2 table maps them
+  to xsd:hexBinary before the cast-to-string fallback is reached (proved:
+  `naturalRdfLiteralWith_binary`); the gap concerns INTERVAL, collection, row, reference and
+  user-defined types without a string CAST.
 - **O10 (new, minor).** §11.1 "Add triples" takes "Subject, an IRI or blank node or empty"
   etc. and has no case for a data error in its inputs (only §4.3 says to abort operations
-  touching it). Choice: record the error (`Out.errors`) and add nothing.
+  touching it). Choice: record the error (`Out.errors`) and add nothing. Review: refuted,
+  §4.3 ("MUST abort any operation that requires inspecting or returning an RDF term whose
+  generation would give rise to a data error") covers the case; the Lean behaviour (record,
+  add nothing, `outputDataset` aborts) follows §4.3.
 - **O11 (new, minor).** §9 "Each triple generated from an R2RML mapping is placed into one or
   more graphs" versus §11.1: when sgm is non-empty but every graph map yields NULL, the
   target set is empty and the triple goes nowhere (`example_null_graph_drops_triple`).
@@ -301,3 +344,64 @@ All in `R2rml/Examples.lean`, proved by `decide` (kernel evaluation of the whole
   natural datatype `none` for unlisted types (`naturalRdfDatatype`).
 - Earlier audit (`rdf-model.md`) touches R2RML §7.3 and §10.2 only for the Direct Mapping
   findings; none of O1–O13 is in it.
+- **O14 (new, completion pass, minor).** §4: "Both algorithms are equivalent if all of the
+  following are true: The base IRI does not contain question marks or hashes, the base IRI
+  ends in a slash, the relative IRI does not start with a slash, and the relative IRI does
+  not contain any “.” or “..” path segments." A value whose first segment contains a colon
+  but that is not an absolute IRI (e.g. `1:x`, from a template such as `{ID}:{NAME}`) meets
+  all four conditions; §11.2 concatenates (`http://example.com/1:x`), while `1:x` is not a
+  relative reference under RFC 3986 §4.2 and its Appendix B parse takes `1` as a scheme, so
+  §5.2 resolution gives `1:x` (`concat_ne_resolution_colon`). Choice: concatenation, as
+  §11.2 prescribes; the equivalence sentence is motivation and needs a fifth condition (no
+  colon in the first segment). Not in the earlier audit or the review.
+
+## Completion pass (December 2026)
+
+Corrections from the review (`audit/semweb/newdefects/rdb.md`):
+- O8 refuted (the shared blank node is intended; W3C tests R2RMLTC0012a/b): "Review: refuted"
+  added; the doc comment of `example_blank_node_shared` no longer presents it as a defect;
+  R2RMLTC0012b is now checked (`tc0012b_out`).
+- O10 refuted (§4.3 covers data errors in "Add triples"): "Review: refuted" added; the Lean
+  already follows §4.3.
+- O9 corrected: binary types are never undefined (the §10.2 table row comes first); proved as
+  `naturalRdfLiteralWith_binary`, O9 text amended.
+- No other Lean change was asked for: O1, O2, O11 were judged faithful transcriptions.
+
+Rows moved from simplified/omitted:
+- §4 concatenation vs RFC 3986 resolution: simplified → full (RFC 3986 §5.2 transcribed in
+  `Resolve.lean`; equivalence checked on cases; new observation O14).
+- §4.1 disallowed rr: uses: simplified → full (allowed uses derived from the clauses;
+  rr:constant rr:defaultGraph now allowed only in graph maps).
+- §4.1 typing has no effect: simplified → full (`objs_stripRrTyping`, end-to-end check).
+- §4.4 default mapping generator: omitted → parameter (Direct Graph is a parameter).
+- §5 SQL identifiers: simplified → parameter (reserved words added as parameter
+  `IdentClasses.isReserved`; changes `parseIdent`; `asciiIdentClasses` keeps no reserved
+  words, so all earlier checks are unchanged).
+- §5.2 unnamed derived columns: omitted → parameter (`SqlSyntaxEnv`).
+- §10.2 extension rows: simplified → parameter (`SqlValueEnv.extensionRow`, default none;
+  `naturalRdfLiteralWith` and the §11.2 datatype comparison in `termGenerationRules` now use
+  the extended table through `SqlValueEnv.tableRow` / `naturalRdfDatatypeE`; `Consistent`
+  now refers to `naturalRdfDatatypeE`).
+- §10.4 non-string columns in string contexts: omitted → simplified (`stringContextWarnings`;
+  column type read from values).
+- §11 blank-node renaming: omitted → full (`IsBlankRenaming`, `LabelFunctionOk`).
+
+Rows added on re-inventory (all full): §4.4 MUST document duplicate-row preservation; §5.2
+optional trailing semicolon and white space (`sqlQueryBody`); §10.2 lexical-transformation
+column (informative, `hexBinaryLex`, `booleanLex`, `timestampLex`); §11 portable blank node
+identifiers (`isPortableBNodeLabel`); RFC 3986 §5.2 resolution (`rfc3986Resolve`).
+
+New validation: six W3C test cases (R2RMLTC0000, 0001a, 0001b, 0012a, 0012b, 0013a), the
+RFC 3986 examples, the §5.2, §6, §7.7, §10.2, §10.4, §10.5 and §11 checks listed under
+Validation. No declaration was renamed or deleted. New files: `R2rml/Resolve.lean`,
+`R2rml/Completion.lean`.
+
+Still simplified or omitted, and why:
+- §4.3 abort and "report as early as possible": simplified; the specification does not define
+  what an "operation" on the output dataset is, and timing has no formal content, so the
+  whole dataset is withheld when any data error occurs.
+- §10.4: simplified; the SQL connection parameter gives no column types.
+- §4 processor MAY include a data validator; §11 processors MAY expose additional triples:
+  omitted, permissions without formal content.
+- §4.2 Turtle syntax and media type: omitted; parsing Turtle is another specification in full.
+

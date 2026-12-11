@@ -8,7 +8,8 @@ import Owl2Verify.SemWeb.Full.RifDtb.Builtins1
   seven-property model of `DTV`/`DateV`/`TimeV` and the (months, seconds) model of `Dur`.
   Instants are exact rationals (seconds since 1970-01-01T00:00:00Z); a value without timezone
   uses `Params.implicitTz` when compared (F&O 10.4).  The restriction of the domains to values
-  within XSD 5.4 minimal conformance is `dtConf` / `durConf`.
+  within XSD 5.4 minimal conformance is `dtConf` / `durConf` (transcribed from the saved XSD 1.1 text
+  in the completion pass).
 -/
 namespace Owl2Verify.SemWeb.Full.RifDtb
 
@@ -36,11 +37,13 @@ def dateInstant (P : Params) (d : DateV) : Q := dtInstant P ⟨d.year, d.month, 
 /-- F&O 10.4: times are compared as `xs:dateTime`s on the date 1972-12-31. -/
 def timeInstant (P : Params) (t : TimeV) : Q := dtInstant P ⟨1972, 12, 31, t.hour, t.minute, t.second, t.tz⟩
 
-/-- Minimal conformance for durations (XSD 5.4, modelled): four-digit years, days below 10000,
-    three fractional-second digits. -/
+/-- XSD 1.1 Sec. 5.4 (transcribed): "All minimally conforming processors must support
+    fractional-second duration values to milliseconds ... duration values with months values in
+    the range -119999 to 119999 months (9999 years and 11 months) and seconds values in the range
+    -31622400 to 31622400 seconds (one leap-year)." -/
 def durConf (d : Dur) : Bool :=
-  d.months.natAbs ≤ 9999 * 12 + 11 && Q.blt (Q.abs d.secs) (Q.ofNat' (10000 * 86400)) &&
-  (Q.mul d.secs 1000).isInt
+  -119999 ≤ d.months && d.months ≤ 119999 &&
+  Q.ble (Q.abs d.secs) (Q.ofNat' 31622400) && msConf d.secs
 
 /-- `dateTime + duration` (XSD 1.1 Appendix E / F&O 10.6): months first (day clamped to the end of
     the month), then seconds with carry. -/
@@ -144,6 +147,20 @@ def Num.finQ? : Num → Option Q
   | .dec q => some q
   | .flt f | .dbl f => f.toQ?
 
+/-- The second argument of `op:multiply-*Duration` / `op:divide-*Duration` is an `xs:double`
+    (F&O 10.6.3, 10.6.4, 10.6.8, 10.6.9); DTB lets integers, decimals and floats be passed and
+    they are promoted to `xs:double` (rounding by the parameter `Params.dbl`). -/
+def argDouble (P : Params) (o : Obj) : Option FVal := do
+  let n ← argNum P o
+  match n.toDbl P with
+  | .dbl f => some f
+  | _ => none
+
+/-- A month count as a double (exact: counts are below 2^53 in the conformance range). -/
+def monthsF (m : Int) : FVal := if m == 0 then .zero false else .fin (Q.ofInt m)
+/-- A seconds value as a double. -/
+def secsF (P : Params) (q : Q) : FVal := if q.num == 0 then .zero false else P.dbl.round q
+
 def funcsDuration : List FuncSpec :=
   [ -- 4.8.1.22-24: differences, domain: values with timezone
     ⟨Dt.funcNs ++ "subtract-dateTimes", .exactly 2, fun P args =>
@@ -151,8 +168,8 @@ def funcsDuration : List FuncSpec :=
       | [a, b] => do
         let x ← argDTS P a
         let y ← argDTS P b
-        let r : Dur := ⟨0, dtInstant P x - dtInstant P y⟩
-        if durConf r then some (Obj.val (.dur r)) else none
+        -- 4.8.1.22: the domain is the value space of xs:dateTimeStamp; no conformance clause
+        some (Obj.val (.dur ⟨0, dtInstant P x - dtInstant P y⟩))
       | _ => none⟩
   , ⟨Dt.funcNs ++ "subtract-dates", .exactly 2, fun P args =>
       match args with
@@ -160,8 +177,7 @@ def funcsDuration : List FuncSpec :=
         let x ← argDate P a
         let y ← argDate P b
         if x.tz.isSome && y.tz.isSome then
-          let r : Dur := ⟨0, dateInstant P x - dateInstant P y⟩
-          if durConf r then some (Obj.val (.dur r)) else none
+          some (Obj.val (.dur ⟨0, dateInstant P x - dateInstant P y⟩))
         else none
       | _ => none⟩
   , ⟨Dt.funcNs ++ "subtract-times", .exactly 2, fun P args =>
@@ -170,8 +186,7 @@ def funcsDuration : List FuncSpec :=
         let x ← argTime P a
         let y ← argTime P b
         if x.tz.isSome && y.tz.isSome then
-          let r : Dur := ⟨0, timeInstant P x - timeInstant P y⟩
-          if durConf r then some (Obj.val (.dur r)) else none
+          some (Obj.val (.dur ⟨0, timeInstant P x - timeInstant P y⟩))
         else none
       | _ => none⟩
   , durFunc2 "add-yearMonthDurations" (fun P args => match args with
@@ -183,16 +198,26 @@ def funcsDuration : List FuncSpec :=
   , durFunc2 "multiply-yearMonthDuration" (fun P args => match args with
       | [a, b] => do
         let x ← argYearMonth P a
-        let n ← argNum P b
-        let q ← n.finQ?
-        some ⟨Q.roundHalfUp (Q.mul (Q.ofInt x.months) q), 0⟩
+        let d ← argDouble P b
+        -- F&O 10.6.3: rounded to the nearest month; +-0 gives the zero duration; +-INF
+        -- overflows and NaN raises FOCA0005 (both outside the domain)
+        match fMul P.dbl (monthsF x.months) d with
+        | .zero _ => some ⟨0, 0⟩
+        | .fin r => some ⟨Q.roundHalfUp r, 0⟩
+        | _ => none
       | _ => none)
   , durFunc2 "divide-yearMonthDuration" (fun P args => match args with
       | [a, b] => do
         let x ← argYearMonth P a
-        let n ← argNum P b
-        let q ← n.finQ?
-        if q.num == 0 then none else some ⟨Q.roundHalfUp (Q.div (Q.ofInt x.months) q), 0⟩
+        let d ← argDouble P b
+        -- F&O 10.6.4: +-INF gives the zero duration; +-0 overflows; NaN raises FOCA0005
+        match d with
+        | .inf _ => some ⟨0, 0⟩
+        | _ =>
+          match fDiv P.dbl (monthsF x.months) d with
+          | .zero _ => some ⟨0, 0⟩
+          | .fin r => some ⟨Q.roundHalfUp r, 0⟩
+          | _ => none
       | _ => none)
   , ⟨Dt.funcNs ++ "divide-yearMonthDuration-by-yearMonthDuration", .exactly 2, fun P args =>
       match args with
@@ -212,16 +237,25 @@ def funcsDuration : List FuncSpec :=
   , durFunc2 "multiply-dayTimeDuration" (fun P args => match args with
       | [a, b] => do
         let x ← argDayTime P a
-        let n ← argNum P b
-        let q ← n.finQ?
-        some ⟨0, Q.mul x.secs q⟩
+        let d ← argDouble P b
+        -- F&O 10.6.8: +-0 gives the zero duration; +-INF overflows; NaN raises FOCA0005
+        match fMul P.dbl (secsF P x.secs) d with
+        | .zero _ => some ⟨0, 0⟩
+        | .fin r => some ⟨0, r⟩
+        | _ => none
       | _ => none)
   , durFunc2 "divide-dayTimeDuration" (fun P args => match args with
       | [a, b] => do
         let x ← argDayTime P a
-        let n ← argNum P b
-        let q ← n.finQ?
-        if q.num == 0 then none else some ⟨0, Q.div x.secs q⟩
+        let d ← argDouble P b
+        -- F&O 10.6.9: +-INF gives the zero duration; +-0 overflows; NaN raises FOCA0005
+        match d with
+        | .inf _ => some ⟨0, 0⟩
+        | _ =>
+          match fDiv P.dbl (secsF P x.secs) d with
+          | .zero _ => some ⟨0, 0⟩
+          | .fin r => some ⟨0, r⟩
+          | _ => none
       | _ => none)
   , ⟨Dt.funcNs ++ "divide-dayTimeDuration-by-dayTimeDuration", .exactly 2, fun P args =>
       match args with
@@ -260,7 +294,7 @@ def addToTime (name : String) (sign : Int) : FuncSpec :=
       let x ← argTime P a
       let u ← argDayTime P b
       let r := addDurTime x (if sign < 0 then negDur u else u)
-      if r.valid then some (Obj.val (.time r)) else none
+      if timeConf r && r.valid then some (Obj.val (.time r)) else none
     | _ => none⟩
 
 def funcsAddDur : List FuncSpec :=

@@ -275,7 +275,11 @@ def finishLevel (P : Alg Fn) (star : Bool) (items : List (Option (Expr Fn (Alg F
     | some (vs, rows) => .join P2 (.toMultiSet (.table (dataOf vs rows)))
     | none => P2
   /- 18.2.4.4 SELECT expressions. "Let VS := list of all variables visible in the pattern,
-     so restricted by sub-SELECT projected variables and GROUP BY variables." -/
+     so restricted by sub-SELECT projected variables and GROUP BY variables. Not visible:
+     only in filter, exists/not exists, masked by a subselect, non-projected GROUP
+     variables, only in the right hand side of MINUS".  The "not visible" list is exactly
+     what the 18.2.1 in-scope definition excludes, so VS is the in-scope set of the WHERE
+     pattern, or the GROUP BY variables when the level is grouped. -/
   let VS := if grouped then gvars else scopeWhere
   let (PV, E) ←
     if star then pure (VS, E0)
@@ -404,7 +408,10 @@ def trSeq (pending : List SynTriple) : List (Elem Fn) → Alg Fn → TM (Alg Fn)
     let G ← flush pending G
     let A ← trGGP p
     trSeq [] r (.join G (.graph g A))
-  /- SERVICE: not translated by Section 18 (Federated Query); kept as a Service node. -/
+  /- SERVICE: not translated by Section 18; SPARQL 1.1 Federated Query 3.1 "If E is of the
+     form SERVICE [SILENT] IRI {P}: Let G := Join(G, Service(IRI, Transform(P), SilentOp))".
+     Federated Query 3.1 also keeps the clause "If E is any other form ... G := Join(G, A)";
+     SERVICE is read as handled by its own clause only (see Observations 32). -/
   | .service s g p :: r, G => do
     let G ← flush pending G
     let A ← trGGP p

@@ -12,33 +12,39 @@ import Owl2Verify.SemWeb.Full.Skos.Soundness
 
 namespace Owl2Verify.SemWeb.Full.Skos
 
-/-- The Herbrand interpretation of a graph: resources are terms; `ext p x y` holds when the
+/-- The Herbrand interpretation of a graph: resources are terms; a plain literal denotes its
+    abstract-syntax form (tag in lower case, [RDF-CONCEPTS] 6.5); `ext p x y` holds when the
     triple `(x, p, y)` is in the graph. -/
 def herbrand (c : Graph) : Interp Term where
   iV := Term.voc
   iEx := Term.ex
-  iPlain := Term.plain
+  iPlain l g := Term.plain l (g.map normTag)
   iTyped := Term.typed
   ext p x y := (⟨x, p, y⟩ : Triple) ∈ c
   iPlain_inj := by
     intro l g l' g' h
     injection h with h1 h2
-    exact ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    rw [← map_normTag_toList g, ← map_normTag_toList g', h2]
+  iPlain_case := by
+    intro l g g' h
+    show Term.plain l (g.map normTag) = Term.plain l (g'.map normTag)
+    rw [map_normTag_eq, map_normTag_eq, h]
   plain_ne_typed := by
     intro l g l' d h
     cases h
 
-theorem herbrand_iT (c : Graph) (t : Term) : (herbrand c).iT Term.bnode t = t := by
+theorem herbrand_iT (c : Graph) (t : Term) : (herbrand c).iT Term.bnode t = t.norm := by
   cases t <;> rfl
 
 theorem herbrand_holdsT (c : Graph) (t : Triple) :
-    (herbrand c).holdsT Term.bnode t ↔ t ∈ c := by
+    (herbrand c).holdsT Term.bnode t ↔ t.norm ∈ c := by
   unfold Interp.holdsT
   rw [herbrand_iT, herbrand_iT, herbrand_iT]
   rfl
 
-theorem herbrand_satisfies {c g : Graph} (h : g ⊆ c) : (herbrand c).Satisfies g :=
-  ⟨Term.bnode, fun t ht => (herbrand_holdsT c t).2 (h ht)⟩
+theorem herbrand_satisfies {c g : Graph} (h : ∀ t ∈ g, t.norm ∈ c) : (herbrand c).Satisfies g :=
+  ⟨Term.bnode, fun t ht => (herbrand_holdsT c t).2 (h t ht)⟩
 
 /-! ## Helper lemmas: rule instances in a saturated graph -/
 
@@ -146,9 +152,10 @@ instance (c : Graph) (a : Axiom) : Decidable (a.Ok c) := by
   cases a <;> simp only [Axiom.Ok] <;> infer_instance
 
 /-- `c` is a certificate that the Herbrand interpretation of `c` models the data model
-    `stmts`. -/
+    `stmts`: closed and clash-free (`BaseOk`), every statement checked, and every language tag
+    in lower-case (abstract-syntax) form. -/
 def ModelOk (stmts : List Statement) (c : Graph) : Prop :=
-  BaseOk c ∧ ∀ a ∈ axiomsOf stmts, a.Ok c
+  BaseOk c ∧ (∀ a ∈ axiomsOf stmts, a.Ok c) ∧ (∀ t ∈ c, t.isNorm = true)
 
 instance (stmts : List Statement) (c : Graph) : Decidable (ModelOk stmts c) := by
   unfold ModelOk; infer_instance
@@ -188,7 +195,8 @@ theorem baseSem_herbrand {c : Graph} (h : BaseOk c) : BaseSem (herbrand c) := by
   · intro x y h
     exact hdiff _ h rfl
 
-theorem axiom_holds_herbrand {c : Graph} {a : Axiom} (h : a.Ok c) : a.holds (herbrand c) := by
+theorem axiom_holds_herbrand {c : Graph} {a : Axiom} (hn : ∀ t ∈ c, t.isNorm = true)
+    (h : a.Ok c) : a.holds (herbrand c) := by
   cases a with
   | triple s p o => exact h
   | rangeUnion p a b =>
@@ -197,21 +205,26 @@ theorem axiom_holds_herbrand {c : Graph} {a : Axiom} (h : a.Ok c) : a.holds (her
   | rangePlain p =>
     intro x y hxy
     have := h ⟨x, p.term, y⟩ hxy rfl
+    have hny : y.isNorm = true := by
+      have := hn _ hxy
+      simp only [Triple.isNorm, Bool.and_eq_true] at this
+      exact this.2
     cases y <;> simp [Term.isPlain] at this
     rename_i l g
-    exact ⟨l, g, rfl⟩
+    exact ⟨l, g, (Term.norm_of_isNorm hny).symm⟩
   | disjointProps p q =>
     intro x y ⟨h1, h2⟩
     exact h ⟨x, p.term, y⟩ h1 rfl h2
   | prefLabelOnePerTag =>
     intro x y₁ y₂ l₁ l₂ g h1 h2 e1 e2
     subst e1; subst e2
-    exact h ⟨x, T.pref, Term.plain l₁ g⟩ h1 rfl rfl ⟨x, T.pref, Term.plain l₂ g⟩ h2 rfl rfl rfl
+    exact h ⟨x, T.pref, Term.plain l₁ (g.map normTag)⟩ h1 rfl rfl
+      ⟨x, T.pref, Term.plain l₂ (g.map normTag)⟩ h2 rfl rfl rfl
   | prefLabelOnePerTagPrinted =>
     intro x y₁ y₂ l₁ l₂ tag h1 h2 e1 e2
     subst e1; subst e2
-    exact h ⟨x, T.pref, Term.plain l₁ (some tag)⟩ h1 rfl rfl
-      ⟨x, T.pref, Term.plain l₂ (some tag)⟩ h2 rfl rfl rfl
+    exact h ⟨x, T.pref, Term.plain l₁ (some (normTag tag))⟩ h1 rfl rfl
+      ⟨x, T.pref, Term.plain l₂ (some (normTag tag))⟩ h2 rfl rfl rfl
   | memberListItems =>
     obtain ⟨h1, h2, h3⟩ := h
     intro cc l x hcl ⟨l', hR, hf⟩
@@ -238,10 +251,11 @@ theorem axiom_holds_herbrand {c : Graph} {a : Axiom} (h : a.Ok c) : a.holds (her
 /-- A certificate gives a model of the data model. -/
 theorem dataModel_herbrand {stmts : List Statement} {c : Graph} (h : ModelOk stmts c) :
     DataModel (herbrand c) stmts :=
-  ⟨baseSem_herbrand h.1, fun s hs a ha => axiom_holds_herbrand (h.2 a (mem_axiomsOf.2 ⟨s, hs, ha⟩))⟩
+  ⟨baseSem_herbrand h.1, fun s hs a ha =>
+    axiom_holds_herbrand h.2.2 (h.2.1 a (mem_axiomsOf.2 ⟨s, hs, ha⟩))⟩
 
-/-- A graph contained in a certificate is consistent. -/
-theorem consistent_of_ok {stmts : List Statement} {g c : Graph} (hg : g ⊆ c)
+/-- A graph whose abstract-syntax form is contained in a certificate is consistent. -/
+theorem consistent_of_ok {stmts : List Statement} {g c : Graph} (hg : ∀ t ∈ g, t.norm ∈ c)
     (h : ModelOk stmts c) : ConsistentWrt stmts g :=
   ⟨Term, herbrand c, dataModel_herbrand h, herbrand_satisfies hg⟩
 
@@ -259,12 +273,13 @@ theorem subset_closure (stmts : List Statement) (fuel : Nat) (g : Graph) :
   refine subset_iter (fun g t ht => ?_) fuel _ (mem_union.2 (Or.inl ht))
   exact mem_union.2 (Or.inl ht)
 
-/-- Certified consistency: if the closure of `g ++ e` (where `e` is a list of extra triples
-    chosen by the user to complete the model, e.g. the types of untyped members) passes the
-    model check, then `g` is consistent. -/
+/-- Certified consistency: if the closure of `g ++ e`, with language tags normalised to lower
+    case (`e` is a list of extra triples chosen by the user to complete the model, e.g. the
+    types of untyped members), passes the model check, then `g` is consistent. -/
 theorem consistent_of_closure {stmts : List Statement} {g : Graph} (e : Graph) (fuel : Nat)
-    (h : ModelOk stmts (closure stmts fuel (g ++ e))) : ConsistentWrt stmts g :=
-  consistent_of_ok (fun t ht => subset_closure stmts fuel _ (List.mem_append_left _ ht)) h
+    (h : ModelOk stmts (closure stmts fuel (g.map Triple.norm ++ e))) : ConsistentWrt stmts g :=
+  consistent_of_ok (fun t ht => subset_closure stmts fuel _
+    (List.mem_append_left _ (List.mem_map_of_mem ht))) h
 
 /-- The term contains no blank node. -/
 def Term.ground : Term → Bool
@@ -275,18 +290,21 @@ def Term.ground : Term → Bool
 def Triple.ground (t : Triple) : Bool := t.s.ground && t.p.ground && t.o.ground
 
 theorem herbrand_iT_ground (c : Graph) (A : Nat → Term) (x : Term) (hx : x.ground = true) :
-    (herbrand c).iT A x = x := by
+    (herbrand c).iT A x = x.norm := by
   cases x <;> first | rfl | simp [Term.ground] at hx
 
-/-- Non-entailment by a certificate: if the closure of `g` passes the model check and a ground
-    triple of `h` is not in it, then `g` does not entail `h`. -/
+/-- Non-entailment by a certificate: if the closure of `g` (tags normalised) passes the model
+    check and the normal form of a ground triple of `h` is not in it, then `g` does not entail
+    `h`. -/
 theorem not_entails_of_closure {stmts : List Statement} {g h : Graph} (fuel : Nat)
     (t : Triple) (ht : t ∈ h) (hgr : t.ground = true)
-    (hd : ModelOk stmts (closure stmts fuel g) ∧ t ∉ closure stmts fuel g) :
+    (hd : ModelOk stmts (closure stmts fuel (g.map Triple.norm)) ∧
+      t.norm ∉ closure stmts fuel (g.map Triple.norm)) :
     ¬ EntailsWrt stmts g h := by
   intro he
-  obtain ⟨A, hA⟩ := he Term (herbrand (closure stmts fuel g)) (dataModel_herbrand hd.1)
-    (herbrand_satisfies (subset_closure stmts fuel g))
+  obtain ⟨A, hA⟩ := he Term (herbrand (closure stmts fuel (g.map Triple.norm)))
+    (dataModel_herbrand hd.1)
+    (herbrand_satisfies (fun t ht => subset_closure stmts fuel _ (List.mem_map_of_mem ht)))
   have h1 := hA t ht
   unfold Interp.holdsT at h1
   simp only [Triple.ground, Bool.and_eq_true] at hgr

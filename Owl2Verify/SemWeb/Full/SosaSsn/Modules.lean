@@ -66,7 +66,12 @@ def oboeAlignOnto (imps : List String) : Onto :=
 def provAlignOnto (imps : List String) : Onto :=
   { iri := provAlignIri, imports := imps, axioms := provRows }
 
-/-- Imports as the served Turtle files declare them (`owl:imports` triples). -/
+/-- Imports as the served Turtle files declare them (`owl:imports` triples), with the alignment
+modules' axioms as the document's tables print them (the four core modules are the served files).
+Completion pass: the library made only of the served files, alignment axioms included, is
+`servedLib` (`FileChecks`).  Modelling note: the DUL alignment file imports
+`http://www.w3.org/ns/sosa/sampling` (no final slash) while the Sample Relations ontology IRI is
+`http://www.w3.org/ns/sosa/sampling/`; here the import is resolved to that ontology. -/
 def fileLib : List Onto :=
   [ sosaOnto, ssnOnto, ssnSystemOnto, samplingOnto,
     dulAlignOnto [dulIri, samplingIri],

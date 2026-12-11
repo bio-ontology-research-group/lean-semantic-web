@@ -156,10 +156,15 @@ structure Interpretation {Val : Type} (D : DatatypeMap Val) (V : Vocabulary) (Δ
   NAMED_mem : ∀ iri, V.VI (.named iri) → NAMED (ind (.named iri))
 
 mutual
-/-- Arity of a data range ("where n is the arity of DR", Table 3). Not defined in the
-    document: "All datatypes in OWL 2 are unary"; enumerations and restrictions are unary;
-    a complement has the arity of its argument; intersections and unions take the arity of
-    their first argument (all arguments must agree, `DataRange.WellFormed`). -/
+/-- Arity of a data range ("where n is the arity of DR", Table 3). The Direct Semantics takes
+    it from the Structural Specification, Section 7, transcribed here: "Each data range is
+    associated with a positive arity ... All datatypes have arity one" (7); intersection and
+    union: "All data ranges DR[i] MUST be of the same arity, and the resulting data range is
+    of that arity as well" (7.1, 7.2); "DataComplementOf( DR ) ... has the arity equal to the
+    arity of DR" (7.3); "DataOneOf ... The resulting data range has arity one" (7.4);
+    "DatatypeRestriction ... The resulting data range is unary" (7.5). For intersections and
+    unions the arity of the first argument is returned; the agreement of all arguments is the
+    well-formedness check `DataRange.wf` (file `WellFormed.lean`). -/
 def DataRange.arity : DataRange → Nat
   | .Datatype _ => 1
   | .DataIntersectionOf drs => DataRange.arityList drs
@@ -429,6 +434,12 @@ def Sat (I : Interpretation D V Δ X) : Axiom → Prop
 def SatOntology (resolve : Resolver) (I : Interpretation D V Δ X) (O : Ontology) : Prop :=
   ∀ ax, InAxiomClosure resolve O ax → I.Sat ax
 
+/-- Section 1: annotations "have no semantic meaning in OWL 2 and are ignored": an annotated
+    ontology is satisfied iff its stripped form is. -/
+def SatAnnotatedOntology (resolve : Resolver) (I : Interpretation D V Δ X)
+    (O : AnnotatedOntology) : Prop :=
+  I.SatOntology resolve O.strip
+
 /-- The interpretation J of Section 2.4: I with the individual interpretation function
     replaced by ⋅J, where ⋅J "coincides with ⋅I on all named individuals". -/
 def withInd (I : Interpretation D V Δ X) (f : Individual → Δ)
@@ -680,7 +691,10 @@ def AtomTrue (I : Interpretation D V Δ X) (σ : Nat → Δ) (τ : Nat → Val �
   | .DP dp s u => I.DP dp (ITerm.val I σ s) (DTerm.val I τ u)
 
 /-- "Q is true in [I] according to the standard definitions of first-order logic": the
-    x-variables range over Δ_I and the y-variables over Δ_D (two-sorted reading). -/
+    x-variables range over Δ_I and the y-variables over Δ_D (two-sorted reading; the review
+    of observation 10 notes that a one-sorted reading gives the same answers, since each
+    variable kind occurs only in positions of one sort). Individuals, named or anonymous,
+    are evaluated with ⋅I of the model, as the text says (observation 9). -/
 def QueryTrue (I : Interpretation D V Δ X) (q : BCQ) : Prop :=
   ∃ (σ : Nat → Δ) (τ : Nat → Val ⊕ X), (∀ j, j < q.ny → I.ΔD (τ j)) ∧
     ∀ at_ ∈ q.atoms, I.AtomTrue σ τ at_

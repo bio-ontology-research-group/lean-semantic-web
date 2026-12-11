@@ -387,4 +387,306 @@ theorem proofsketch_step1_domains_overlap {DS : DatatypeSpec} {D : DatatypeMap D
   exact OwlRdfBased.rdfbased_lv_not_disjoint (U := I.U) (fun _ => True) I.LV
     (fun _ _ => trivial) ⟨_, hLV⟩
 
+
+/-! ## Completion pass (December 2026): further stated facts and worked examples -/
+
+section Completion
+variable {DS : DatatypeSpec} {D : DatatypeMap DS.DV}
+
+/-! ### Section 5.7, the "special cases" stated before Table 5.7 -/
+
+/-- Section 5.7: "If no facet-value pair is applied to a given datatype, then the resulting
+datatype will be equivalent to the original datatype." -/
+theorem t57_no_facets_equivalent (I : DInterp DS D) (hI : IsOwl2Interp I) {z d : I.U}
+    (h1 : I.ext (owl .onDatatype) z d) (h2 : I.ext (owl .withRestrictions) z (I.IS (rdf .nil))) :
+    ∀ x, I.ICEXT z x ↔ I.ICEXT d x := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  have := (sec.t57 z d _ [] rfl (by simp) h1 h2 (by simp)).2
+  intro x
+  rw [this x]
+  simp
+
+/-- Section 5.7: "if a facet-value pair is applied to a datatype without being a member of the
+datatype's facet space, then the ontology cannot be satisfied and will therefore be
+inconsistent". -/
+theorem t57_facet_outside_FS_inconsistent (I : DInterp DS D) (hI : IsOwl2Interp I)
+    {z d s z1 f v : I.U} (h1 : I.ext (owl .onDatatype) z d)
+    (h2 : I.ext (owl .withRestrictions) z s) (hs : I.IsSeq s [z1]) (hf : I.IP f)
+    (hfv : I.IEXT f z1 v) (hn : ¬ IFS D I.toInterp d f v) : False := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  have := sec.t57 z d s [(z1, f, v)] hs
+    (by intro r hr; simp at hr; subst hr; exact hf) h1 h2
+    (by intro r hr; simp at hr; subst hr; exact hfv)
+  exact hn (this.1 _ (List.mem_singleton.2 rfl)).2.2
+
+/-- Section 5.7: "In particular, a datatype restriction with one or more specified facet-value
+pairs will result in an inconsistent ontology, if applied to a datatype with an empty facet
+space." -/
+theorem t57_empty_FS_inconsistent (I : DInterp DS D) (hI : IsOwl2Interp I)
+    {z d s z1 f v : I.U} (h1 : I.ext (owl .onDatatype) z d)
+    (h2 : I.ext (owl .withRestrictions) z s) (hs : I.IsSeq s [z1]) (hf : I.IP f)
+    (hfv : I.IEXT f z1 v) (hempty : ∀ f' v', ¬ IFS D I.toInterp d f' v') : False :=
+  t57_facet_outside_FS_inconsistent I hI h1 h2 hs hf hfv (hempty f v)
+
+/-! ### Section 5.15 -/
+
+/-- Section 5.15: "the second form will coerce the target value of a negative property
+assertion into a data value, due to the range defined for the property owl:targetValue in
+Section 5.3". -/
+theorem npa_targetValue_coerced (I : DInterp DS D) (hI : IsOwl2Interp I) {z v : I.U}
+    (h : I.ext (owl .targetValue) z v) : I.LV v := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  exact ((row53 sec.t53 ⟨owl .targetValue, [.IP], .subProd RNPA .LV⟩ (by decide)).2 z v h).2
+
+/-! ### Section 8.6, the example graph -/
+
+/-- Section 8.6: "one might expect the above example graph [_:x owl:inverseOf ex:p . _:x
+rdfs:subPropertyOf owl:topObjectProperty .] to be generally true". With the comprehension
+condition of Table 8.6 it is: for every property p an inverse z exists, and z is a
+sub property of owl:topObjectProperty (Tables 5.3, 5.8, 5.12). -/
+theorem t86_example (I : DInterp DS D) (hI : IsOwl2Interp I) (h86 : Table86 I.toInterp)
+    (p : I.U) (hp : I.IP p) :
+    ∃ z, I.ext (owl .inverseOf) z p ∧ I.ext (rdfs .subPropertyOf) z (I.IS (owl .topObjectProperty)) := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  obtain ⟨z, hz⟩ := h86 p hp
+  have hzp := (sec.t512 z p).1 hz
+  have htop := row53 sec.t53 ⟨owl .topObjectProperty, [.IP], .eqProd .IR .IR⟩ (by decide)
+  refine ⟨z, hz, (sec.t58.subPropertyOf _ _).2 ⟨hzp.1, htop.1 .IP (by decide), ?_⟩⟩
+  intro x y _
+  exact (htop.2 x y).2 ⟨trivial, trivial⟩
+
+/-! ### Section 9 (Changes from OWL 1), the items that change meaning -/
+
+/-- Section 9, "Aligned Semantics of owl:DataRange and rdfs:Datatype [EXT]": "The class
+owl:DataRange has been made an equivalent class to rdfs:Datatype (see Section 5.2)". -/
+theorem dataRange_equiv_datatype (I : DInterp DS D) (hI : IsOwl2Interp I) :
+    ∀ x, I.cext (owl .DataRange) x ↔ I.cext (rdfs .Datatype) x := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  intro x
+  have h1 := (row52 I sec.t52 ⟨owl .DataRange, .IC, .eq, .IDC⟩ (by decide)).2 x
+  have h2 := (row52 I sec.t52 ⟨rdfs .Datatype, .IC, .eq, .IDC⟩ (by decide)).2 x
+  exact h1.trans h2.symm
+
+/-- Section 9, "Ontology Properties as Annotation Properties [EXT]": "Several properties that
+have been ontology properties in OWL 1, such as owl:priorVersion, have now been specified as
+both ontology properties and annotation properties" (Table 5.3: owl:backwardCompatibleWith,
+owl:incompatibleWith, owl:priorVersion). -/
+theorem ontology_props_are_annotation_props (I : DInterp DS D) (hI : IsOwl2Interp I) :
+    ∀ E ∈ [owl .backwardCompatibleWith, owl .incompatibleWith, owl .priorVersion],
+      I.IOXP (I.IS E) ∧ I.IOAP (I.IS E) := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  intro E hE
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hE
+  rcases hE with rfl | rfl | rfl
+  · have h := (row53 sec.t53 ⟨owl .backwardCompatibleWith, [.IOXP, .IOAP], .subProd .IX .IX⟩
+      (by decide)).1
+    exact ⟨h .IOXP (by decide), h .IOAP (by decide)⟩
+  · have h := (row53 sec.t53 ⟨owl .incompatibleWith, [.IOXP, .IOAP], .subProd .IX .IX⟩
+      (by decide)).1
+    exact ⟨h .IOXP (by decide), h .IOAP (by decide)⟩
+  · have h := (row53 sec.t53 ⟨owl .priorVersion, [.IOXP, .IOAP], .subProd .IX .IX⟩
+      (by decide)).1
+    exact ⟨h .IOXP (by decide), h .IOAP (by decide)⟩
+
+/-- Section 9, "Nonempty Data Value Enumerations [DEV]": the OWL 1 form of the second row of
+Table 5.5, without the premise "n ≥ 1". -/
+def Owl1OneOfDt (I : Interp DS) : Prop :=
+  ∀ z s vs, I.IsSeq s vs → (∀ v ∈ vs, I.LV v) → I.ext (owl .oneOf) z s → I.IDC z
+
+/-- Section 9: "The semantic condition for enumerations of data values in Section 5.5 is now
+restricted to nonempty sets of data values. This prevents the class owl:Nothing from
+unintentionally becoming an instance of the class rdfs:Datatype". Proved: with the OWL 1 form
+of the row, every OWL 2 RDF-Based interpretation makes owl:Nothing a datatype (owl:Nothing is
+the enumeration of the empty sequence by the "iff" row of Table 5.5). -/
+theorem owl1_oneOf_dt_makes_nothing_datatype (I : DInterp DS D) (hI : IsOwl2Interp I)
+    (h : Owl1OneOfDt I.toInterp) : I.IDC (I.IS (owl .Nothing)) := by
+  obtain ⟨_, _, _, sec⟩ := hI
+  have hrow := row52 I sec.t52 ⟨owl .Nothing, .IC, .eq, .empty⟩ (by decide)
+  have hone : I.ext (owl .oneOf) (I.IS (owl .Nothing)) (I.IS (rdf .nil)) := by
+    refine (sec.t55.oneOf _ _ [] rfl).2 ⟨hrow.1, fun x => ⟨fun hx => ?_, fun hx => ?_⟩⟩
+    · exact absurd ((hrow.2 x).1 hx) id
+    · simp at hx
+  exact h _ _ [] rfl (by simp) hone
+
+/-! ### Section 7.3, Step 3 -/
+
+/-- Section 7.3, Step 3, ontology headers: "Otherwise, balancing forces x to be a blank node,
+i.e. x is treated as an existential variable ... From this observation, and from the premise
+that I satisfies g1, it follows that gA is OWL 2 RDF-Based satisfied by I." -/
+theorem step3_header (I : DInterp DS D) (y : Term) (b : Nat) (A : Nat → I.U)
+    (h : I.holds A ⟨y, .iri (rdf .type), .iri (owl .Ontology)⟩) :
+    ∃ A' : Nat → I.U, I.holds A' ⟨.blank b, .iri (rdf .type), .iri (owl .Ontology)⟩ :=
+  ⟨fun _ => I.den A y, trivial, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/-- Section 7.3, Step 3 example calculation: if I+B satisfies gE = "_:x rdf:type owl:Class .
+_:x owl:unionOf ( ex:c2 ex:c3 )", I(ex:c1) ∈ IC and "ICEXT(I(ex:c1)) ⊆ ICEXT(I(ex:c2)) ∪
+ICEXT(I(ex:c3))" (transferred from J), then "( I(ex:cl) , [I+B](_:x) ) ∈
+IEXT(I(rdfs:subClassOf))", so the remaining triple "ex:c1 rdfs:subClassOf _:x" is satisfied
+by I+B. -/
+theorem step3_example (I : DInterp DS D) (hI : IsOwl2Interp I) (B : Nat → I.U)
+    (hgE : ∀ t ∈ list71, I.holds B t) (hV1 : I.V (.iri exC1)) (hc1 : I.IC (I.IS exC1))
+    (hJ : ∀ y, I.cext exC1 y → I.cext exC2 y ∨ I.cext exC3 y) :
+    I.holds B ⟨.iri exC1, .iri (rdfs .subClassOf), bX⟩ := by
+  have hI' := hI
+  obtain ⟨_, _, _, sec⟩ := hI'
+  have hun := hgE ⟨bX, .iri (owl .unionOf), bL1⟩ (by decide)
+  have hf1 := hgE ⟨bL1, .iri (rdf .first), .iri exC2⟩ (by decide)
+  have hr1 := hgE ⟨bL1, .iri (rdf .rest), bL2⟩ (by decide)
+  have hf2 := hgE ⟨bL2, .iri (rdf .first), .iri exC3⟩ (by decide)
+  have hr2 := hgE ⟨bL2, .iri (rdf .rest), .iri (rdf .nil)⟩ (by decide)
+  have hseq : I.IsSeq (B 1) [I.IS exC2, I.IS exC3] :=
+    ⟨hf1.2.2.2.2, B 2, hr1.2.2.2.2, hf2.2.2.2.2, I.IS (rdf .nil), hr2.2.2.2.2, rfl⟩
+  have hu := (sec.t54.unionOf (B 0) (B 1) _ hseq).1 hun.2.2.2.2
+  have hsub : I.ext (rdfs .subClassOf) (I.IS exC1) (B 0) := by
+    refine (sec.t58.subClassOf _ _).2 ⟨hc1, hu.1, fun y hy => ?_⟩
+    rcases hJ y hy with h | h
+    · exact (hu.2.2 y).2 ⟨I.IS exC2, by simp, h⟩
+    · exact (hu.2.2 y).2 ⟨I.IS exC3, by simp, h⟩
+  have hVsc : I.V (.iri (rdfs .subClassOf)) := I.rdfsC.vocab _ rfl
+  exact ⟨hV1, hVsc, trivial, I.IEXT_dom _ _ _ hsub, hsub⟩
+
+end Completion
+
+/-! ## Section 7.1: the Functional-Syntax side of the example
+
+The four ontologies F(G1*), F(G2*), F(G1), F(G2) of Section 7.1, transcribed. Only the
+constructs that occur in them are given a Direct Semantics (OWL 2 Direct Semantics, Sections
+2.2 / 2.3: class names denote subsets of ΔI, ObjectUnionOf denotes the union, SubClassOf and
+EquivalentClasses are inclusion and equality; declarations, ontology IRIs and annotation
+assertions have no formal meaning). The reverse RDF mapping F itself is not recomputed. -/
+
+namespace Fn
+
+/-- Class expressions occurring in Section 7.1: class names and ObjectUnionOf of class names. -/
+inductive ClassExpr where
+  | named (u : IRI)
+  | ObjectUnionOf (us : List IRI)
+  deriving DecidableEq, Repr
+
+/-- Axioms occurring in Section 7.1. -/
+inductive Axiom where
+  | DeclarationClass (u : IRI)
+  | SubClassOf (c d : ClassExpr)
+  | EquivalentClasses (c d : ClassExpr)
+  | AnnotationAssertion (ap subj : IRI) (l : Literal)
+  deriving DecidableEq, Repr
+
+/-- "Ontology( [ontologyIRI] axioms )". -/
+structure Ontology where
+  iri : Option IRI
+  axioms : List Axiom
+  deriving DecidableEq, Repr
+
+/-- A Direct interpretation restricted to the class-name part (ΔI and ⋅C). -/
+structure DirectInterp where
+  Δ : Type
+  nonempty : Nonempty Δ
+  C : IRI → Δ → Prop
+
+/-- ( CE )^C (Direct Semantics Table 4 for ObjectUnionOf). -/
+def ClassExpr.ext (J : DirectInterp) : ClassExpr → J.Δ → Prop
+  | .named u => J.C u
+  | .ObjectUnionOf us => fun x => ∃ u ∈ us, J.C u x
+
+/-- Satisfaction of an axiom (Direct Semantics Table 5; declarations and annotation assertions
+have no formal meaning). -/
+def Axiom.sat (J : DirectInterp) : Axiom → Prop
+  | .DeclarationClass _ => True
+  | .SubClassOf c d => ∀ x, c.ext J x → d.ext J x
+  | .EquivalentClasses c d => ∀ x, c.ext J x ↔ d.ext J x
+  | .AnnotationAssertion _ _ _ => True
+
+/-- J satisfies O: all axioms of O are satisfied (the ontology IRI has no meaning). -/
+def Ontology.sat (J : DirectInterp) (O : Ontology) : Prop := ∀ a ∈ O.axioms, a.sat J
+
+/-- OWL 2 Direct entailment for this fragment. -/
+def DirectEntails (O1 O2 : Ontology) : Prop := ∀ J, O1.sat J → O2.sat J
+
+/-- Section 7.1, F(G1*). -/
+def FG1s : Ontology :=
+  ⟨some exO1, [.DeclarationClass exC1, .DeclarationClass exC2, .SubClassOf (.named exC1) (.named exC2)]⟩
+
+/-- The class expression "ObjectUnionOf( ex:c2 ex:c3 )". -/
+def u23 : ClassExpr := .ObjectUnionOf [exC2, exC3]
+
+/-- Section 7.1, F(G2*). -/
+def FG2s : Ontology :=
+  ⟨some exO2, [.DeclarationClass exC1, .DeclarationClass exC2, .DeclarationClass exC3,
+    .SubClassOf (.named exC1) u23, .AnnotationAssertion (rdfs .label) exC3 (.plain "c3" none)]⟩
+
+/-- Section 7.1, F(G1). -/
+def FG1 : Ontology :=
+  ⟨some exO1, [.DeclarationClass exC1, .DeclarationClass exC2, .DeclarationClass exC3,
+    .SubClassOf (.named exC1) (.named exC2), .EquivalentClasses u23 u23]⟩
+
+/-- Section 7.1, F(G2) (anonymous ontology). -/
+def FG2 : Ontology :=
+  ⟨none, [.DeclarationClass exC1, .DeclarationClass exC2, .DeclarationClass exC3,
+    .SubClassOf (.named exC1) u23]⟩
+
+/-- The SubClassOf( ex:c1 ex:c2 ) axiom entails SubClassOf( ex:c1 ObjectUnionOf( ex:c2 ex:c3 ) ). -/
+theorem sub_union (J : DirectInterp) (h : ∀ x, J.C exC1 x → J.C exC2 x) :
+    Axiom.sat J (.SubClassOf (.named exC1) u23) :=
+  fun x hx => ⟨exC2, by simp, h x hx⟩
+
+/-- Section 7.1: "It follows that F(G1*) OWL 2 Direct entails F(G2*)". -/
+theorem FG1s_entails_FG2s : DirectEntails FG1s FG2s := by
+  intro J h a ha
+  have h12 : ∀ x, J.C exC1 x → J.C exC2 x :=
+      h (.SubClassOf (.named exC1) (.named exC2)) (by simp [FG1s])
+  simp only [FG2s, List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl | rfl
+  · trivial
+  · trivial
+  · trivial
+  · exact sub_union J h12
+  · trivial
+
+/-- Section 7.1: "all the applied changes preserve the formal meaning of the original OWL 2 DL
+ontologies under the OWL 2 Direct Semantics": F(G1) and F(G1*) entail each other, and F(G2)
+and F(G2*) entail each other (relationships 2 and 3 of Theorem 7.1 for this example). -/
+theorem FG1_FG2_equivalent :
+    DirectEntails FG1 FG1s ∧ DirectEntails FG1s FG1 ∧
+    DirectEntails FG2 FG2s ∧ DirectEntails FG2s FG2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro J h a ha
+    simp only [FG1s, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl
+    · trivial
+    · trivial
+    · exact h _ (by simp [FG1])
+  · intro J h a ha
+    have h12 : ∀ x, J.C exC1 x → J.C exC2 x :=
+      h (.SubClassOf (.named exC1) (.named exC2)) (by simp [FG1s])
+    simp only [FG1, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl | rfl | rfl
+    · trivial
+    · trivial
+    · trivial
+    · exact h12
+    · exact fun x => Iff.rfl
+  · intro J h a ha
+    simp only [FG2s, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl | rfl | rfl
+    · trivial
+    · trivial
+    · trivial
+    · exact h _ (by simp [FG2])
+    · trivial
+  · intro J h a ha
+    simp only [FG2, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl | rfl
+    · trivial
+    · trivial
+    · trivial
+    · exact h _ (by simp [FG2s])
+
+/-- Section 7.1: "Hence, it is still the case that F(G1) OWL 2 Direct entails F(G2)". Together
+with `ex71_G1_entails_G2` this is relationship 4 of Theorem 7.1 for the example. -/
+theorem FG1_entails_FG2 : DirectEntails FG1 FG2 := by
+  intro J h
+  exact FG1_FG2_equivalent.2.2.2 J (FG1s_entails_FG2s J (FG1_FG2_equivalent.1 J h))
+
+end Fn
+
 end Owl2Verify.SemWeb.Full.OwlRdfBasedFull

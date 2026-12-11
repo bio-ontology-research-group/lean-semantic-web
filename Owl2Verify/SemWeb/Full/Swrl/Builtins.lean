@@ -1,3 +1,7 @@
+import Owl2Verify.SemWeb.Full.Swrl.Numeric
+import Owl2Verify.SemWeb.Full.Swrl.Calendar
+import Owl2Verify.SemWeb.Full.Swrl.Uri
+
 /-!
   Owl2Verify.SemWeb.Full.Swrl.Builtins
   Complete Lean translation, part 1 of 3, of
@@ -9,13 +13,19 @@
   8.1 to 8.7 are enumerated (`Builtin`), with their identifying URI, their
   argument-count condition and a relation on data values.
 
-  * Concrete (executable, decidable): comparisons (8.1), maths on integers (8.2),
-    booleans (8.3), strings (8.4, the regular-expression ones through a
-    parameter `RegexEngine`), lists (8.7).
-  * Parameters (fields of `External`): maths on numeric types other than
-    integers, `sin`/`cos`/`tan`, every built-in of 8.5 (date, time, duration)
-    and 8.6 (URIs), the regular-expression engine, and the comparison/maths/
-    string built-ins applied to values of types outside the concrete fragment.
+  Completion pass (December 2026).  The relation of every built-in is now
+  defined from the XQuery 1.0 / XPath 2.0 functions it is "from":
+
+  * 8.1 comparisons and 8.2 maths: exact for `xsd:integer` and `xsd:decimal`
+    (`Numeric.lean`), with the numeric functions of F&O Section 6;
+  * 8.4 strings: F&O Section 7 (`fn:substring` with its rounding, `fn:translate`,
+    ...); 8.5 dates, times, durations: XML Schema Appendix E and F&O Section 10
+    (`Calendar.lean`); 8.6 URIs: RFC 3986 Section 5 (`Uri.lean`); 8.7 lists;
+  * what stays a PARAMETER (`Context`, `External`): `xsd:float`/`xsd:double`
+    arguments (IEEE rounding), `sin`/`cos`/`tan` and non-integer powers (real
+    transcendental functions), the XPath regular-expression dialect, the Unicode
+    case mapping tables, the implicit timezone of the evaluation context, and
+    values of datatypes this module does not know.
 
   Core Lean only; no sorry, no axiom, no native_decide.
 -/
@@ -77,13 +87,31 @@ structure RegexEngine where
   replace : String → String → String → String
   tokenize : String → String → List String
 
-/-- Everything Section 8 delegates to other specifications (XQuery/XPath
-  Functions and Operators, XML Schema datatypes, RFC 3986) and that cannot be
-  written in core Lean: the regular-expression engine and one relation on
-  values for every built-in that has no concrete definition here
-  (`Builtin.delegated`), or that is applied to an `ext` value. -/
-structure External where
+/-- PARAMETER: the Unicode case mapping of `fn:upper-case` and `fn:lower-case`
+  ("The precise mapping is the default case mapping defined in section 3.13 of
+  [The Unicode Standard]", F&O 7.4.7); it needs the Unicode character database. -/
+structure CaseMapping where
+  upper : String → String
+  lower : String → String
+
+/-- The evaluation context of the functions Section 8 borrows from XQuery:
+  the regular-expression engine (`RegexEngine`), the Unicode case mapping, and
+  "an implicit timezone, provided by the evaluation context" (F&O 10.3, 10.7),
+  in minutes.  All computable parameters, so the built-in relations on values
+  that need only these can be evaluated. -/
+structure Context where
   regex : RegexEngine
+  caseMap : CaseMapping
+  implicitTimezone : Int
+
+/-- Everything Section 8 delegates to other specifications that cannot be
+  written in core Lean: the computable `Context`, and one relation on values
+  (`rel`, keyed by the built-in's URI) that is consulted only where the text
+  borrows a function this module does not define: `xsd:float`/`xsd:double`
+  arithmetic (IEEE 754 rounding), `sin`, `cos`, `tan`, non-integer powers, and
+  values of datatypes unknown here (`Builtin.usesParameter`). -/
+structure External where
+  ctx : Context
   rel : String → List Value → Prop
 
 /-! ## The built-ins of Section 8 -/
@@ -302,13 +330,11 @@ def Builtin.arity : Builtin → Arity
   | .member | .length | .first | .rest | .sublist => .exactly 2
   | .empty => .exactly 1
 
-/-- Built-ins whose relation is a PARAMETER (`External.rel`): all of 8.5 and
-  8.6 (dates, times, durations, URIs; they need calendars and RFC 3986), and
-  `sin`, `cos`, `tan` (they need real numbers). -/
-def Builtin.delegated (b : Builtin) : Bool :=
-  match b.category with
-  | .dateTime | .uri => true
-  | _ => b == .sin || b == .cos || b == .tan
+/-- Built-ins whose relation is always a PARAMETER (`External.rel`): `sin`, `cos`
+  and `tan` (real transcendental functions; "the sine of the radian value").
+  Every other built-in is defined here; it consults the parameter only for
+  arguments outside the datatypes of this module (`builtinCoreO`). -/
+def Builtin.delegated (b : Builtin) : Bool := b == .sin || b == .cos || b == .tan
 
 /-! ## String helpers (character lists) -/
 
@@ -325,11 +351,15 @@ def findInfix (pat : List Char) : List Char → Nat → Option Nat
 /-- Does the first character list contain the second one as a contiguous block? -/
 def containsList (s pat : List Char) : Bool := (findInfix pat s 0).isSome
 
+/-- The whitespace characters of XML 1.0, which `fn:normalize-space` uses
+  (F&O 7.4.5): TAB (#x9), LINE FEED (#xA), CARRIAGE RETURN (#xD) and SPACE (#x20). -/
+def isXmlSpace (c : Char) : Bool := c == ' ' || c == '\t' || c == '\n' || c == '\r'
+
 /-- Split a character list into maximal runs of non-whitespace characters. -/
 def words : List Char → List (List Char) → List Char → List (List Char)
   | [], acc, cur => if cur.isEmpty then acc.reverse else (cur.reverse :: acc).reverse
   | c :: cs, acc, cur =>
-      if c.isWhitespace then
+      if isXmlSpace c then
         (if cur.isEmpty then words cs acc [] else words cs (cur.reverse :: acc) [])
       else words cs acc (c :: cur)
 
@@ -411,99 +441,155 @@ def isInfixV : List Value → List Value → Bool
 
 /-! ## The relation of each built-in -/
 
-/-- Section 8.1, `swrlb:lessThan`: "Satisfied iff the first argument and the
-  second argument are both in some implemented type and the first argument is
-  less than the second argument according to a type-specific ordering ... The
-  ordering function for the type of untyped literals is the partial order
-  defined as string ordering when the language tags are the same (or both
-  missing) and incomparable otherwise."  Implemented concretely: integers,
-  xsd:strings (string ordering), untyped literals.  Booleans and lists have no
-  ordering here. -/
+/-- Section 8.1, `swrlb:lessThan`, structural fragment kept from the first
+  translation: integers, xsd:strings, untyped literals.  The relation of the
+  built-in itself is `Sem.lt` below, which also covers decimals, durations,
+  dates and times. -/
 def Value.lt : Value → Value → Bool
   | .int a, .int b => decide (a < b)
   | .str a, .str b => decide (a < b)
   | .plain a l, .plain b m => l == m && decide (a < b)
   | _, _ => false
 
-/-- The concrete definitions.  Wrong-typed or wrong-numbered arguments give
-  `false` (Section 3: "simply unsatisfiable, and not a syntax error"). -/
-def builtinCore (re : RegexEngine) (b : Builtin) (args : List Value) : Bool :=
-  if !(b.arity.ok args.length) then false else
+/-! ### The values the relations are defined on -/
+
+/-- The value (in the sense of the datatype map) a `Value` denotes, for the
+  datatypes the relations of Section 8 are defined on here: numbers (exact),
+  booleans, strings (also the types derived from `xsd:string`, F&O 7.1),
+  untyped literals, lists, durations (`xdt:yearMonthDuration`,
+  `xdt:dayTimeDuration`, `xsd:duration`), dateTime, date, time, the `g` types,
+  URIs.  `param`: a value of `xsd:float`/`xsd:double` or of a datatype this
+  module does not know, whose relations are PARAMETERS.  `bad`: a literal of a
+  known datatype outside its lexical space; it has no value, so no relation
+  holds of it. -/
+inductive Sem where
+  | num (q : Q)
+  | bool (b : Bool)
+  | str (s : String)
+  | plain (s : String) (lang : Option String)
+  | list (vs : List Value)
+  | ym (months : Int)
+  | dtd (seconds : Q)
+  | dur (months : Int) (seconds : Q)
+  | dateTime (e : DT)
+  | date (e : DT)
+  | time (e : DT)
+  | g (k : ExtKind) (e : DT)
+  | uri (s : String)
+  | param
+  | bad
+
+/-- `Value` to `Sem`. -/
+def Value.sem : Value → Sem
+  | .int n => .num (Q.ofInt n)
+  | .bool b => .bool b
+  | .str s => .str s
+  | .plain s l => .plain s l
+  | .list vs => .list vs
+  | .ext dt lex =>
+    match extKind dt with
+    | .decimal => (parseDecimal? lex).elim .bad .num
+    | .integer => (parseInt? lex).elim .bad (fun n => .num (Q.ofInt n))
+    | .float => .param
+    | .dateTime => (parseDateTime? lex).elim .bad .dateTime
+    | .date => (parseDate? lex).elim .bad .date
+    | .time => (parseTime? lex).elim .bad .time
+    | .gYearMonth => (parseGYearMonth? lex).elim .bad (.g .gYearMonth)
+    | .gYear => (parseGYear? lex).elim .bad (.g .gYear)
+    | .gMonthDay => (parseGMonthDay? lex).elim .bad (.g .gMonthDay)
+    | .gMonth => (parseGMonth? lex).elim .bad (.g .gMonth)
+    | .gDay => (parseGDay? lex).elim .bad (.g .gDay)
+    | .duration => (parseDuration? lex).elim .bad (fun p => .dur p.1 p.2)
+    | .yearMonthDuration => (parseYearMonthDuration? lex).elim .bad .ym
+    | .dayTimeDuration => (parseDayTimeDuration? lex).elim .bad .dtd
+    | .anyURI => .uri lex
+    | .stringLike => .str lex
+    | .unknown => .param
+
+def Sem.isParam : Sem → Bool
+  | .param => true
+  | _ => false
+
+def Sem.isBad : Sem → Bool
+  | .bad => true
+  | _ => false
+
+/-- "Satisfied iff the first argument and the second argument are the same"
+  (8.1), from `op:numeric-equal`, `op:compare`, `op:boolean-equal`,
+  `op:yearMonthDuration-equal`, `op:dayTimeDuration-equal`, `op:dateTime-equal`,
+  `op:date-equal`, `op:time-equal`, `op:gYearMonth-equal`, `op:gYear-equal`,
+  `op:gMonthDay-equal`, `op:gMonth-equal`, `op:gDay-equal`, `op:anyURI-equal`:
+  equality of VALUES within one family (so the integer 1 and the decimal 1.0 are
+  the same: Observations); values of different families are not the same.
+  `itz` is the implicit timezone. -/
+def Sem.eqv (itz : Int) : Sem → Sem → Bool
+  | .num a, .num b => Q.eq a b
+  | .bool a, .bool b => a == b
+  | .str a, .str b => a == b
+  | .plain a l, .plain b m => a == b && l == m
+  | .list a, .list b => Value.beqList a b
+  | .ym a, .ym b => a == b
+  | .dtd a, .dtd b => Q.eq a b
+  | .dur m s, .dur m' s' => m == m' && Q.eq s s'
+  | .dateTime a, .dateTime b => DT.eqv itz a b
+  | .date a, .date b => DT.eqv itz a b
+  | .time a, .time b => DT.timeEqv itz a b
+  | .g k a, .g k' b => k == k' && DT.eqv itz a b
+  | .uri a, .uri b => a == b
+  | _, _ => false
+
+/-- Section 8.1, `swrlb:lessThan`: "Satisfied iff the first argument and the
+  second argument are both in some implemented type and the first argument is
+  less than the second argument according to a type-specific ordering (partial
+  or total), if there is one defined for the type.  The ordering function for the
+  type of untyped literals is the partial order defined as string ordering when
+  the language tags are the same (or both missing) and incomparable otherwise."
+  Orderings: numbers (`op:numeric-less-than`), strings (`op:compare`, code point
+  collation), untyped literals, `op:yearMonthDuration-less-than`,
+  `op:dayTimeDuration-less-than`, `op:dateTime-less-than`, `op:date-less-than`,
+  `op:time-less-than`.  Booleans, lists, URIs and the `g` types have none. -/
+def Sem.lt (itz : Int) : Sem → Sem → Bool
+  | .num a, .num b => Q.lt a b
+  | .str a, .str b => decide (a < b)
+  | .plain a l, .plain b m => l == m && decide (a < b)
+  | .ym a, .ym b => decide (a < b)
+  | .dtd a, .dtd b => Q.lt a b
+  | .dateTime a, .dateTime b => DT.ltv itz a b
+  | .date a, .date b => DT.ltv itz a b
+  | .time a, .time b => DT.timeLtv itz a b
+  | _, _ => false
+
+def Sem.num? : Sem → Option Q
+  | .num q => some q
+  | _ => none
+
+/-- A timezone given as an argument of `swrlb:dateTime`, `swrlb:date`,
+  `swrlb:time` (the text does not say how; modelling choice, Observations): an
+  integer number of minutes, a string `Z` or `+hh:mm` (the empty string meaning
+  "no timezone"), or a `xdt:dayTimeDuration`. -/
+def Sem.tz? : Sem → Option (Option Int)
+  | .num q => if q.isInt then some (some q.floor) else none
+  | .str s => parseTz s.toList
+  | .dtd t =>
+    let m := Q.mul t ⟨1, 60⟩
+    if m.isInt then some (some m.floor) else none
+  | _ => none
+
+def Sem.uriStr? : Sem → Option String
+  | .str s => some s
+  | .uri s => some s
+  | _ => none
+
+/-- Does the component list `[y, mo, d, h, mi, s]` of an argument list equal the
+  fields of the dateTime `e` (the "representation consisting of" the year, month,
+  day, hours, minutes, seconds)? -/
+def DT.hasFields (e : DT) (y mo d h mi s : Q) : Bool :=
+  Q.eq (Q.ofInt e.year) y && Q.eq (Q.ofInt e.month) mo && Q.eq (Q.ofInt e.day) d &&
+  Q.eq (Q.ofInt e.hour) h && Q.eq (Q.ofInt e.minute) mi && Q.eq e.second s
+
+/-- The relations on lists (8.7), on raw values. -/
+def listCore (b : Builtin) (args : List Value) : Bool :=
   match b, args with
-  -- 8.1
-  | .equal, [x, y] => x == y
-  | .notEqual, [x, y] => !(x == y)
-  | .lessThan, [x, y] => Value.lt x y
-  | .lessThanOrEqual, [x, y] => Value.lt x y || x == y
-  | .greaterThan, [x, y] => Value.lt y x
-  | .greaterThanOrEqual, [x, y] => Value.lt y x || x == y
-  -- 8.2 (integers)
-  | .add, x :: ys => match ints (x :: ys) with
-      | some (a :: bs) => a == bs.foldl (· + ·) 0
-      | _ => false
-  | .multiply, x :: ys => match ints (x :: ys) with
-      | some (a :: bs) => a == bs.foldl (· * ·) 1
-      | _ => false
-  | .subtract, [x, y, z] => match ints [x, y, z] with
-      | some [a, b, c] => a == b - c
-      | _ => false
-  | .divide, [x, y, z] => match ints [x, y, z] with
-      | some [a, b, c] => c != 0 && a * c == b
-      | _ => false
-  | .integerDivide, [x, y, z] => match ints [x, y, z] with
-      | some [a, b, c] => c != 0 && a == Int.tdiv b c
-      | _ => false
-  | .mod, [x, y, z] => match ints [x, y, z] with
-      | some [a, b, c] => c != 0 && a == Int.tmod b c
-      | _ => false
-  | .pow, [x, y, z] => match ints [x, y, z] with
-      | some [a, b, c] => (intPow b c) == some a
-      | _ => false
-  | .unaryPlus, [x, y] => match ints [x, y] with
-      | some [a, b] => a == b
-      | _ => false
-  | .unaryMinus, [x, y] => match ints [x, y] with
-      | some [a, b] => a == -b
-      | _ => false
-  | .abs, [x, y] => match ints [x, y] with
-      | some [a, b] => a == (b.natAbs : Int)
-      | _ => false
-  | .ceiling, [x, y] | .floor, [x, y] | .round, [x, y] => match ints [x, y] with
-      | some [a, b] => a == b
-      | _ => false
-  | .roundHalfToEven, [x, y] => match ints [x, y] with
-      | some [a, b] => a == b
-      | _ => false
-  | .roundHalfToEven, [x, y, p] => match ints [x, y, p] with
-      | some [a, b, c] =>
-          if 0 ≤ c then a == b else a == roundHalfEven b (10 ^ c.natAbs)
-      | _ => false
-  -- 8.3
-  | .booleanNot, [.bool a, .bool b] => a != b
-  -- 8.4 (xsd:strings only)
-  | .stringEqualIgnoreCase, [.str x, .str y] => lowerStr x == lowerStr y
-  | .stringConcat, .str x :: ys => match strs ys with
-      | some ss => x == String.join ss
-      | none => false
-  | .substring, [.str x, .str s, .int st] => x == substringStr s st none
-  | .substring, [.str x, .str s, .int st, .int ln] => x == substringStr s st (some ln)
-  | .stringLength, [.int n, .str s] => n == (s.length : Int)
-  | .normalizeSpace, [.str x, .str s] => x == normalizeSpaceStr s
-  | .upperCase, [.str x, .str s] => x == upperStr s
-  | .lowerCase, [.str x, .str s] => x == lowerStr s
-  | .translate, [.str x, .str s, .str m, .str t] => x == translateStr s m t
-  | .contains, [.str x, .str y] => containsList x.toList y.toList
-  | .containsIgnoreCase, [.str x, .str y] =>
-      containsList (lowerStr x).toList (lowerStr y).toList
-  | .startsWith, [.str x, .str y] => y.toList.isPrefixOf x.toList
-  | .endsWith, [.str x, .str y] => y.toList.reverse.isPrefixOf x.toList.reverse
-  | .substringBefore, [.str x, .str s, .str t] => x == substringBeforeStr s t
-  | .substringAfter, [.str x, .str s, .str t] => x == substringAfterStr s t
-  | .«matches», [.str x, .str p] => re.isMatch p x
-  | .replace, [.str x, .str s, .str p, .str r] => x == re.replace s p r
-  | .tokenize, [x, .str s, .str p] =>
-      x == .list ((re.tokenize s p).map Value.str)
-  -- 8.7
   | .listConcat, x :: ls =>
       let parts := ls.mapM (fun | .list l => some l | _ => none)
       match parts with
@@ -523,23 +609,212 @@ def builtinCore (re : RegexEngine) (b : Builtin) (args : List Value) : Bool :=
   | .empty, [.list l] => l.isEmpty
   | _, _ => false
 
-/-- The relation of a built-in on a tuple of values, concrete part: `none`
-  means "outside the concrete fragment, use the parameter".  That happens for
-  the delegated built-ins (`Builtin.delegated`) and for comparison, maths and
-  string built-ins with an `ext` argument (a value of a datatype outside the
-  concrete fragment, e.g. a decimal). -/
-def builtinConcrete (re : RegexEngine) (b : Builtin) (args : List Value) : Option Bool :=
-  if b.delegated then none
-  else if (b.category == .comparison || b.category == .math || b.category == .string)
-      && args.any Value.isExt then none
-  else some (builtinCore re b args)
+/-- The relation of a built-in on `Sem` values, for argument lists of the right
+  length, none of them `param` or `bad`.  `none` is "defined by the parameter":
+  a non-integer power (a real-number function). -/
+def semCore (c : Context) (b : Builtin) (args : List Value) (ss : List Sem) : Option Bool :=
+  let itz := c.implicitTimezone
+  let sumQ (l : List Q) : Q := l.foldl Q.add Q.zero
+  let prodQ (l : List Q) : Q := l.foldl Q.mul Q.one
+  match b, ss with
+  -- 8.1
+  | .equal, [x, y] => some (x.eqv itz y)
+  | .notEqual, [x, y] => some (!(x.eqv itz y))
+  | .lessThan, [x, y] => some (x.lt itz y)
+  | .lessThanOrEqual, [x, y] => some (x.lt itz y || x.eqv itz y)
+  | .greaterThan, [x, y] => some (y.lt itz x)
+  | .greaterThanOrEqual, [x, y] => some (y.lt itz x || x.eqv itz y)
+  -- 8.2: "the arguments all have to belong to some numeric type"
+  | .add, ss => some (match ss.mapM Sem.num? with
+      | some (a :: bs) => Q.eq a (sumQ bs)
+      | _ => false)
+  | .multiply, ss => some (match ss.mapM Sem.num? with
+      | some (a :: bs) => Q.eq a (prodQ bs)
+      | _ => false)
+  | .subtract, [.num a, .num x, .num y] => some (Q.eq a (Q.sub x y))
+  | .divide, [.num a, .num x, .num y] =>
+      some (match Q.div? x y with | some q => Q.eq a q | none => false)
+  | .integerDivide, [.num a, .num x, .num y] =>
+      some (match numIdiv x y with | some k => Q.eq a (Q.ofInt k) | none => false)
+  | .mod, [.num a, .num x, .num y] =>
+      some (match numMod x y with | some r => Q.eq a r | none => false)
+  | .pow, [.num a, .num x, .num y] =>
+      if y.isInt then some (match powInt x y.floor with | some r => Q.eq a r | none => false)
+      else none
+  | .unaryPlus, [.num a, .num x] => some (Q.eq a x)
+  | .unaryMinus, [.num a, .num x] => some (Q.eq a (Q.neg x))
+  | .abs, [.num a, .num x] => some (Q.eq a (Q.abs x))
+  | .ceiling, [.num a, .num x] => some (Q.eq a (Q.ofInt (Q.ceil x)))
+  | .floor, [.num a, .num x] => some (Q.eq a (Q.ofInt (Q.floor x)))
+  | .round, [.num a, .num x] => some (Q.eq a (Q.ofInt (fnRound x)))
+  | .roundHalfToEven, [.num a, .num x] => some (Q.eq a (fnRoundHalfToEven x 0))
+  | .roundHalfToEven, [.num a, .num x, .num p] =>
+      some (p.isInt && Q.eq a (fnRoundHalfToEven x p.floor))
+  -- 8.3
+  | .booleanNot, [.bool a, .bool b] => some (a != b)
+  -- 8.4 (strings only)
+  | .stringEqualIgnoreCase, [.str x, .str y] => some (c.caseMap.lower x == c.caseMap.lower y)
+  | .stringConcat, .str x :: ys =>
+      some (match ys.mapM (fun | .str s => some s | _ => none) with
+        | some strs => x == String.join strs
+        | none => false)
+  | .substring, [.str x, .str s, .num st] => some (x == substringStr s (fnRound st) none)
+  | .substring, [.str x, .str s, .num st, .num ln] =>
+      some (x == substringStr s (fnRound st) (some (fnRound ln)))
+  | .stringLength, [.num n, .str s] => some (Q.eq n (Q.ofNat s.length))
+  | .normalizeSpace, [.str x, .str s] => some (x == normalizeSpaceStr s)
+  | .upperCase, [.str x, .str s] => some (x == c.caseMap.upper s)
+  | .lowerCase, [.str x, .str s] => some (x == c.caseMap.lower s)
+  | .translate, [.str x, .str s, .str m, .str t] => some (x == translateStr s m t)
+  | .contains, [.str x, .str y] => some (containsList x.toList y.toList)
+  | .containsIgnoreCase, [.str x, .str y] =>
+      some (containsList (c.caseMap.lower x).toList (c.caseMap.lower y).toList)
+  | .startsWith, [.str x, .str y] => some (y.toList.isPrefixOf x.toList)
+  | .endsWith, [.str x, .str y] => some (y.toList.reverse.isPrefixOf x.toList.reverse)
+  | .substringBefore, [.str x, .str s, .str t] => some (x == substringBeforeStr s t)
+  | .substringAfter, [.str x, .str s, .str t] => some (x == substringAfterStr s t)
+  | .«matches», [.str x, .str p] => some (c.regex.isMatch p x)
+  | .replace, [.str x, .str s, .str p, .str r] => some (x == c.regex.replace s p r)
+  | .tokenize, [_, .str s, .str p] =>
+      some (match args with
+        | x :: _ => x == .list ((c.regex.tokenize s p).map Value.str)
+        | [] => false)
+  -- 8.5
+  | .yearMonthDuration, [r, .num y, .num m] =>
+      let target := Q.add (Q.mul y (Q.ofInt 12)) m
+      some (match r with
+        | .ym n => Q.eq (Q.ofInt n) target
+        | .dur n s => s.isZero && Q.eq (Q.ofInt n) target
+        | _ => false)
+  | .dayTimeDuration, [r, .num d, .num h, .num mi, .num s] =>
+      let target := Q.add (Q.add (Q.mul d (Q.ofInt 86400)) (Q.mul h (Q.ofInt 3600)))
+        (Q.add (Q.mul mi (Q.ofInt 60)) s)
+      some (match r with
+        | .dtd t => Q.eq t target
+        | .dur n t => n == 0 && Q.eq t target
+        | _ => false)
+  | .dateTime, [.dateTime e, .num y, .num mo, .num d, .num h, .num mi, .num s, tz] =>
+      some (match tz.tz? with
+        | some z => e.hasFields y mo d h mi s && e.tz == z
+        | none => false)
+  | .date, [.date e, .num y, .num mo, .num d, tz] =>
+      some (match tz.tz? with
+        | some z => e.hasFields y mo d Q.zero Q.zero Q.zero && e.tz == z
+        | none => false)
+  | .time, [.time e, .num h, .num mi, .num s, tz] =>
+      some (match tz.tz? with
+        | some z => Q.eq (Q.ofInt e.hour) h && Q.eq (Q.ofInt e.minute) mi && Q.eq e.second s
+            && e.tz == z
+        | none => false)
+  | .addYearMonthDurations, ss => some (match ss with
+      | .ym r :: rest =>
+        match rest.mapM (fun | .ym n => some n | _ => none) with
+        | some ns => r == ns.foldl (· + ·) 0
+        | none => false
+      | _ => false)
+  | .subtractYearMonthDurations, [.ym r, .ym a, .ym b] => some (r == a - b)
+  | .multiplyYearMonthDuration, [.ym r, .ym a, .num k] =>
+      some (r == fnRound (Q.mul (Q.ofInt a) k))
+  | .divideYearMonthDurations, [.ym r, .ym a, .num k] =>
+      some (match Q.div? (Q.ofInt a) k with | some q => r == fnRound q | none => false)
+  | .addDayTimeDurations, ss => some (match ss with
+      | .dtd r :: rest =>
+        match rest.mapM (fun | .dtd n => some n | _ => none) with
+        | some ns => Q.eq r (ns.foldl Q.add Q.zero)
+        | none => false
+      | _ => false)
+  | .subtractDayTimeDurations, [.dtd r, .dtd a, .dtd b] => some (Q.eq r (Q.sub a b))
+  | .multiplyDayTimeDurations, [.dtd r, .dtd a, .num k] => some (Q.eq r (Q.mul a k))
+  | .divideDayTimeDuration, [.dtd r, .dtd a, .num k] =>
+      some (match Q.div? a k with | some q => Q.eq r q | none => false)
+  | .subtractDates, [.dtd r, .date a, .date b] =>
+      some (Q.eq r (subtractDateTimesSeconds itz a b))
+  | .subtractTimes, [.dtd r, .time a, .time b] => some (Q.eq r (subtractTimesSeconds itz a b))
+  | .addYearMonthDurationToDateTime, [.dateTime r, .dateTime s, .ym d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofMonths d)))
+  | .addDayTimeDurationToDateTime, [.dateTime r, .dateTime s, .dtd d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofSeconds d)))
+  | .subtractYearMonthDurationFromDateTime, [.dateTime r, .dateTime s, .ym d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofMonths d).neg))
+  | .subtractDayTimeDurationFromDateTime, [.dateTime r, .dateTime s, .dtd d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofSeconds d).neg))
+  | .addYearMonthDurationToDate, [.date r, .date s, .ym d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofMonths d)).dropTime)
+  | .addDayTimeDurationToDate, [.date r, .date s, .dtd d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofSeconds d)).dropTime)
+  | .subtractYearMonthDurationFromDate, [.date r, .date s, .ym d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofMonths d).neg).dropTime)
+  | .subtractDayTimeDurationFromDate, [.date r, .date s, .dtd d] =>
+      some (DT.eqv itz r (s.addDur (Dur.ofSeconds d).neg).dropTime)
+  | .addDayTimeDurationToTime, [.time r, .time s, .dtd d] =>
+      some (DT.timeEqv itz r (s.addToTime d))
+  | .subtractDayTimeDurationFromTime, [.time r, .time s, .dtd d] =>
+      some (DT.timeEqv itz r (s.addToTime (Q.neg d)))
+  | .subtractDateTimesYieldingYearMonthDuration, [.ym r, .dateTime a, .dateTime b] =>
+      some (r == subtractDateTimesMonths itz a b)
+  | .subtractDateTimesYieldingDayTimeDuration, [.dtd r, .dateTime a, .dateTime b] =>
+      some (Q.eq r (subtractDateTimesSeconds itz a b))
+  -- 8.6
+  | .resolveURI, [r, rel, base] =>
+      some (match r.uriStr?, rel.uriStr?, base.uriStr? with
+        | some r', some rel', some base' => resolveUri? base' rel' == some r'
+        | _, _, _ => false)
+  | .anyURI, [r, .str sch, .str host, port, .str path, .str query, .str frag] =>
+      let portStr : Option String := match port with
+        | .str p => some p
+        | .num q => if q.isInt && !(q.floor < 0) then some (toString q.floor) else none
+        | _ => none
+      some (match r.uriStr?, portStr with
+        | some r', some p => composeUri? sch host p path query frag == some r'
+        | _, _ => false)
+  | _, _ => some false
 
-/-- The relation `swrlb:b` on values: concrete where defined here, the
-  parameter `External.rel` (keyed by the built-in's URI) elsewhere. -/
+/-- The relation of a built-in on a tuple of values, with `none` meaning "decided
+  by the parameter `External.rel`".  Wrong-numbered arguments (Section 3: "simply
+  unsatisfiable, and not a syntax error"), arguments outside the lexical space of
+  their datatype and arguments of the wrong type give `some false`; `none` only for
+  `sin`/`cos`/`tan`, non-integer powers, and tuples with an `xsd:float`,
+  `xsd:double` or unknown-datatype value (outside the list built-ins of 8.7). -/
+def builtinCoreO (c : Context) (b : Builtin) (args : List Value) : Option Bool :=
+  if !(b.arity.ok args.length) then some false
+  else if b.category == .list then some (listCore b args)
+  else if b.delegated then none
+  else
+    let ss := args.map Value.sem
+    if ss.any Sem.isParam then none
+    else if ss.any Sem.isBad then some false
+    else semCore c b args ss
+
+/-- The built-in relation as a Boolean, `false` where the parameter decides. -/
+def builtinCore (c : Context) (b : Builtin) (args : List Value) : Bool :=
+  (builtinCoreO c b args).getD false
+
+/-- The relation of a built-in on a tuple of values, concrete part: `none` means
+  "outside the concrete fragment, use the parameter". -/
+def builtinConcrete (c : Context) (b : Builtin) (args : List Value) : Option Bool :=
+  builtinCoreO c b args
+
+/-- Does the relation of `b` on `args` consult the parameter `External.rel`? -/
+def Builtin.usesParameter (c : Context) (b : Builtin) (args : List Value) : Bool :=
+  (builtinCoreO c b args).isNone
+
+/-- The relation `swrlb:b` on values: defined here where possible, the parameter
+  `External.rel` (keyed by the built-in's URI) elsewhere.  Where the parameter
+  decides, the derived comparisons keep the connection the text states:
+  `notEqual` is "the negation of swrlb:equal", `lessThanOrEqual` is "less than
+  ... or equal", `greaterThan` is "similarly" `lessThan` with the arguments
+  swapped. -/
 def builtinRel (E : External) (b : Builtin) (args : List Value) : Prop :=
-  match builtinConcrete E.regex b args with
+  match builtinConcrete E.ctx b args with
   | some v => v = true
-  | none => E.rel b.uri args
+  | none =>
+    match b, args with
+    | .notEqual, [x, y] => ¬ E.rel Builtin.equal.uri [x, y]
+    | .lessThanOrEqual, [x, y] => E.rel Builtin.lessThan.uri [x, y] ∨ E.rel Builtin.equal.uri [x, y]
+    | .greaterThan, [x, y] => E.rel Builtin.lessThan.uri [y, x]
+    | .greaterThanOrEqual, [x, y] =>
+        E.rel Builtin.lessThan.uri [y, x] ∨ E.rel Builtin.equal.uri [x, y]
+    | _, _ => E.rel b.uri args
 
 /-! ## Checks -/
 
@@ -550,9 +825,27 @@ def literalEngine : RegexEngine where
   replace s _ _ := s
   tokenize s _ := [s]
 
+/-- The ASCII case mapping (`Char.toUpper`, `Char.toLower`): a stand-in for the
+  Unicode tables, correct on ASCII only. -/
+def asciiCaseMapping : CaseMapping where
+  upper := upperStr
+  lower := lowerStr
+
+/-- The context used by the examples: literal regular expressions, ASCII case
+  mapping, implicit timezone UTC. -/
+def defaultContext : Context where
+  regex := literalEngine
+  caseMap := asciiCaseMapping
+  implicitTimezone := 0
+
 private def n (k : Int) : Value := .int k
 private def s (x : String) : Value := .str x
-private def sat (b : Builtin) (args : List Value) : Bool := builtinCore literalEngine b args
+private def sat (b : Builtin) (args : List Value) : Bool := builtinCore defaultContext b args
+private def dec (x : String) : Value := .ext (xsdNS ++ "decimal") x
+private def xs (t x : String) : Value := .ext (xsdNS ++ t) x
+private def xdt (t x : String) : Value := .ext (xdtNS ++ t) x
+private def satTz (itz : Int) (b : Builtin) (args : List Value) : Bool :=
+  builtinCore { defaultContext with implicitTimezone := itz } b args
 
 /-- Section 8: 79 built-ins are listed (8.1: 6, 8.2: 17, 8.3: 1, 8.4: 17,
   8.5: 27, 8.6: 2, 8.7: 9). -/
@@ -633,23 +926,27 @@ example : sat .sublist [.list [n 1, n 2, n 3], .list [n 2, n 3]] = true := by de
 example : sat .listIntersection [.list [n 2], .list [n 1, n 2], .list [n 2, n 3]] = true := by decide
 example : sat .listSubtraction [.list [n 1], .list [n 1, n 2], .list [n 2, n 3]] = true := by decide
 
-/-- A parameter instance in which every delegated built-in is unsatisfiable. -/
+/-- A parameter instance in which every parametric relation is false. -/
 def External.empty : External where
-  regex := literalEngine
+  ctx := defaultContext
   rel _ _ := False
 
 /-- Delegated built-ins are decided by the parameter. -/
-example : ¬ builtinRel External.empty .date [.ext "xsd:date" "2004-05-21", n 2004, n 5, n 21, n 0] := by
-  intro h; exact h
+example : ¬ builtinRel External.empty .sin [n 0, n 0] := by
+  have h : builtinConcrete External.empty.ctx .sin [n 0, n 0] = none := by
+    show builtinCoreO defaultContext .sin [n 0, n 0] = none
+    decide +kernel
+  unfold builtinRel
+  rw [h]
+  intro h'; exact h'
 
 /-- A concrete built-in is not influenced by the parameter. -/
-theorem concrete_independent_of_rel (E F : External) (h : E.regex = F.regex) (b : Builtin)
-    (args : List Value) (hb : b.delegated = false)
-    (hx : args.any Value.isExt = false) :
+theorem concrete_independent_of_rel (E F : External) (h : E.ctx = F.ctx) (b : Builtin)
+    (args : List Value) (hc : (builtinConcrete E.ctx b args).isSome = true) :
     builtinRel E b args ↔ builtinRel F b args := by
-  unfold builtinRel builtinConcrete
-  rw [← h]
-  simp [hb, hx]
+  obtain ⟨v, hv⟩ := Option.isSome_iff_exists.mp hc
+  unfold builtinRel
+  rw [← h, hv]
 
 /-- Every built-in is in `Builtin.all`. -/
 theorem Builtin.mem_all (b : Builtin) : b ∈ Builtin.all := by
@@ -662,17 +959,32 @@ theorem Builtin.ofURI?_uri (b : Builtin) : Builtin.ofURI? b.uri = some b := by
 
 /-- Section 3: "it is not an error to use a built-in relation with a fixed
   arity with the wrong number of arguments ... simply unsatisfiable". -/
-theorem builtinCore_wrong_arity (re : RegexEngine) (b : Builtin) (args : List Value)
-    (h : b.arity.ok args.length = false) : builtinCore re b args = false := by
-  unfold builtinCore
+theorem builtinCore_wrong_arity (c : Context) (b : Builtin) (args : List Value)
+    (h : b.arity.ok args.length = false) : builtinCore c b args = false := by
+  unfold builtinCore builtinCoreO
   simp [h]
 
-/-- A concrete built-in with the wrong number of arguments is unsatisfiable,
-  whatever the parameters. -/
+/-- A built-in with the wrong number of arguments is unsatisfiable, whatever
+  the parameters. -/
 theorem builtinRel_wrong_arity (E : External) (b : Builtin) (args : List Value)
-    (hd : b.delegated = false) (hx : args.any Value.isExt = false)
     (h : b.arity.ok args.length = false) : ¬ builtinRel E b args := by
-  unfold builtinRel builtinConcrete
-  simp [hd, hx, builtinCore_wrong_arity E.regex b args h]
+  unfold builtinRel builtinConcrete builtinCoreO
+  simp [h]
 
+/-- The relation of `greaterThanOrEqual` on two integers (used for Example 5.1-6). -/
+theorem builtinCoreO_ge_int (c : Context) (a b : Int) :
+    builtinCoreO c .greaterThanOrEqual [.int a, .int b] = some (decide (b ≤ a)) := by
+  have h1 : builtinCoreO c .greaterThanOrEqual [.int a, .int b]
+      = some (Q.lt (Q.ofInt b) (Q.ofInt a) || Q.eq (Q.ofInt a) (Q.ofInt b)) := rfl
+  rw [h1]
+  have : (Q.lt (Q.ofInt b) (Q.ofInt a) || Q.eq (Q.ofInt a) (Q.ofInt b)) = decide (b ≤ a) := by
+    simp only [Q.lt, Q.eq, Q.ofInt, Int.natCast_one, Int.mul_one]
+    rcases Int.lt_trichotomy b a with h | h | h
+    · simp [h, Int.le_of_lt h]
+    · subst h; simp
+    · have h1 : ¬ b ≤ a := by omega
+      have h2 : ¬ b < a := by omega
+      have h3 : ¬ a = b := by omega
+      simp [h1, h2, h3]
+  rw [this]
 end Owl2Verify.SemWeb.Full.Swrl

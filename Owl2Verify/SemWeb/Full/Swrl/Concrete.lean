@@ -87,6 +87,7 @@ structure XImp where
 inductive XOntologyItem where
   | header (element : String) (content : String)
   | owlx (a : OwlAxiom)
+  | owlxAxioms (as : List OwlAxiom)
   | imp (i : XImp)
   | var (name : String)
   deriving Repr
@@ -478,8 +479,9 @@ theorem intModel_discount_atom (E : External) (B : Binding (intModel E)) :
   have hI : (intModel E).ImplementsSwrlb E (fun n => some (Value.int n)) :=
     swrlbMap_implements _ E _ rfl
   rw [Binding.satAtom_builtIn_swrlb B E _ hI]
-  simp [Binding.L, dv, lit500, builtinRel, builtinConcrete, Builtin.delegated, Builtin.category,
-    Value.isExt, builtinCore, Builtin.arity, Arity.ok, Value.lt, Value.int_beq]
-  omega
+  have key : ∀ a : Int, builtinRel E .greaterThanOrEqual [.int a, .int 500] ↔ 500 ≤ a := by
+    intro a
+    simp [builtinRel, builtinConcrete, builtinCoreO_ge_int]
+  simp [Binding.L, dv, lit500, key]
 
 end Owl2Verify.SemWeb.Full.Swrl

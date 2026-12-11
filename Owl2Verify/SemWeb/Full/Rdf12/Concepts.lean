@@ -4,7 +4,8 @@
   Complete Lean translation of what is NEW in the W3C drafts
   * "RDF 1.2 Concepts and Abstract Data Model", Candidate Recommendation Draft, 16 November 2026
     (https://www.w3.org/TR/rdf12-concepts/), and
-  * "RDF 1.2 Semantics", Candidate Recommendation Draft, 24 September 2026
+  * "RDF 1.2 Semantics", Candidate Recommendation Draft, 10 December 2026 (first translated from
+    the 24 September 2026 draft; see the coverage file for the differences)
     (https://www.w3.org/TR/rdf12-semantics/),
   restricted to the changes relative to RDF 1.1: triple terms, rdf:reifies / reifying triples,
   base direction and rdf:dirLangString, the changed definitions of RDF term / triple / graph,
@@ -229,6 +230,10 @@ inductive Triple.IsRdf : Triple → Prop
       Triple.IsRdf ⟨s, p, o⟩
   | nested {s p a b c : Term} : s.isIriOrBnode = true → p.isIri = true →
       Triple.IsRdf ⟨a, b, c⟩ → Triple.IsRdf ⟨s, p, .tt a b c⟩
+
+/-- IRIs and blank nodes are basic terms. -/
+theorem Term.isBasic_of_iriOrBnode {t : Term} (h : t.isIriOrBnode = true) : t.IsBasic = true := by
+  cases t <;> simp_all [Term.isIriOrBnode, Term.IsBasic]
 
 /-- Concepts 3.2: RDF term = basic term or triple term (a triple term is an RDF triple). -/
 def Term.IsRdf (t : Term) : Prop :=
@@ -473,10 +478,13 @@ inductive ValueStatus (Val : Type) where
   | unhandled
 
 /-- Concepts 3.4.2.  `handled` says which datatype IRIs the implementation handles (and their
-datatypes): PARAMETER. -/
+datatypes): PARAMETER.  The language tag in the value is the ASCII-lower-cased tag: Concepts 3.4
+"Two [BCP47]-complying strings that differ only by case represent the same language tag", so the
+tag as written and its lower-case form are one tag (completion pass, December 2026: the earlier
+version kept the tag as written; review NRDF-19 refuted that reading, see `Literal.value_eqv`). -/
 def Literal.value {Val : Type} (handled : Iri → Option (Datatype Val)) (l : Literal) :
     ValueStatus Val :=
-  match l.lang, l.dir with
+  match l.lang.map asciiLower, l.dir with
   | some t, none => if l.dt = rdfLangString then .value (.langStr l.lex t) else
       (match handled l.dt with
        | some d => (match d.l2v l.lex with | some v => .value (.dt v) | none => .illTyped)
@@ -489,6 +497,14 @@ def Literal.value {Val : Type} (handled : Iri → Option (Datatype Val)) (l : Li
       (match handled l.dt with
        | some d => (match d.l2v l.lex with | some v => .value (.dt v) | none => .illTyped)
        | none => .unhandled)
+
+/-- Concepts 3.4 / 3.4.2: term-equal literals (e.g. `"chat"@fr` and `"chat"@FR`) have the same
+literal value. -/
+theorem Literal.value_eqv {Val : Type} (handled : Iri → Option (Datatype Val)) {a b : Literal}
+    (h : a.eqv b) : a.value handled = b.value handled := by
+  obtain ⟨h1, h2, h3, h4⟩ := h
+  unfold Literal.value
+  rw [h1, h2, h3, h4]
 
 /-- Concepts 3.4.2: ill-typed literal -- recognised datatype, lexical form outside the lexical
 space. -/
@@ -514,6 +530,9 @@ example : Literal.IllTyped handledNat ⟨"1", ⟨"http://example.org/unknown"⟩
   decide +kernel
 example : (match Literal.value handledNat (Literal.dirLangStr "x" "ar" .rtl) with
     | .value (.dirLangStr "x" "ar" .rtl) => true | _ => false) = true := by decide +kernel
+/-- Concepts 3.4.2 with 3.4: the value of `"chat"@FR` is the pair of "chat" and the tag `fr`. -/
+example : (match Literal.value handledNat (Literal.langStr "chat" "FR") with
+    | .value (.langStr "chat" "fr") => true | _ => false) = true := by decide +kernel
 
 /-- Concepts 5 Note: the value space of rdf:langString is all pairs, of rdf:dirLangString all
 3-tuples of string, language tag, base direction.  As predicates on `LitValue`. -/

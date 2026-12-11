@@ -44,10 +44,14 @@ theorem ssnx_file_regular :
 /-- Without that chain the text and the file differ by exactly that one axiom. -/
 theorem ssnx_file_is_text_minus_chain1 : ssnxRows.length = ssnxRowsFile.length + 1 := by decide +kernel
 
-/-- In both versions of SSNX, `oldssn:sensingMethodUsed ≡ sosa:usedProcedure` is non-simple (it is
-the right-hand side of three chains of SSN) yet the row for `oldssn:Observation` restricts it by
+/-- In the rows of 6.2 as printed (`ssnxRowsFile` is the printed rows minus one chain),
+`oldssn:sensingMethodUsed ≡ sosa:usedProcedure` is non-simple (`sosa:usedProcedure` is the
+right-hand side of chains of SSN) yet the printed row for `oldssn:Observation` restricts it by
 `qualifiedCardinality 1`: non-simple role in a number restriction (by the text of Section 11.2, in
-which `EquivalentObjectProperties` gives `→` in both directions). -/
+which `EquivalentObjectProperties` gives `→` in both directions).  Correction after review
+(NVOCB-3): this describes the document's table only; the served SSNX file has `allValuesFrom` on
+`sensingMethodUsed` and no number restriction on it, and is free of such violations
+(`served_ssnx_simple`, `FileChecks`). -/
 theorem ssnx_nonsimple_cardinality :
     simpleViolations (sosaOnto.axioms ++ ssnOnto.axioms ++ ssnSystemOnto.axioms ++ ssnxRowsFile) =
       [rn (old "sensingMethodUsed")] := by decide +kernel
@@ -113,7 +117,9 @@ theorem observation_used_procedure :
 /-- A consequence of the System Capabilities axioms that the document does not state: every System
 that has an operating range is a FeatureOfInterest (`hasOperatingRange` is a subproperty of
 `ssn:hasProperty`, whose inverse `ssn:isPropertyOf` is restricted to `sosa:FeatureOfInterest` on
-every `ssn:Property`). -/
+every `ssn:Property`).  This is an entailment, not a defect: review (NVOCB-10) found it intended
+(the working group states that the feature of interest of a system capability is the system
+itself, w3c/sdw-sosa-ssn issue 571). -/
 theorem system_with_range_is_FOI :
     Entails sysAxs (.subClass (.inter (ca (ssn "System")) (.someV (rn (ssnS "hasOperatingRange")) .top))
       (ca (sosa "FeatureOfInterest"))) := by

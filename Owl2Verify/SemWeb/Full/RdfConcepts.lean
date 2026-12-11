@@ -1,6 +1,9 @@
 import Owl2Verify.SemWeb.Full.RdfConcepts.Syntax
 import Owl2Verify.SemWeb.Full.RdfConcepts.Datatypes
 import Owl2Verify.SemWeb.Full.RdfConcepts.Comparison
+import Owl2Verify.SemWeb.Full.RdfConcepts.Abnf
+import Owl2Verify.SemWeb.Full.RdfConcepts.LangTag
+import Owl2Verify.SemWeb.Full.RdfConcepts.Iri
 
 /-!
   Owl2Verify.SemWeb.Full.RdfConcepts
@@ -11,7 +14,11 @@ import Owl2Verify.SemWeb.Full.RdfConcepts.Comparison
                    Skolemization, generalized notions);
   * `Datatypes`  : sections 3.3 (literal value, term equality) and 5 (datatypes, XSD table,
                    rdf:HTML, rdf:XMLLiteral, recognized datatype IRIs);
-  * `Comparison` : sections 3.6 and 4.1 (graph and dataset isomorphism).
+  * `Comparison` : sections 3.6 and 4.1 (graph and dataset isomorphism);
+  * `Abnf`       : a total grammar recogniser used for the delegated grammars;
+  * `LangTag`    : BCP 47 (RFC 5646) well-formedness, for section 3.3;
+  * `Iri`        : RFC 3987 IRI grammar and IRI-to-URI mapping, RFC 3986 resolution, the
+                   section 3.2 normalization advice, 1.4 prefixes, 3.5 well-known IRIs, 6.
   This file adds checks of the well-formedness conditions and of the Skolemization
   statement on a concrete instance.  Coverage table: `audit/semweb/coverage/rdf-concepts.md`.
 -/
@@ -93,6 +100,66 @@ theorem dataset_names_unique_example :
   have := h (.iri "n") g1 g2 ⟨rfl, Or.inl rfl⟩ ⟨rfl, Or.inr rfl⟩
   have h2 := congrFun this ⟨.iri "s", .iri "p", .iri "o"⟩
   simp [g1, g2, Graph.ofList] at h2
+
+/-! ## Delegated grammars and the parameter record (sections 3.2, 3.3) -/
+
+/-- Section 3.3: `Params.isLangTag` is BCP 47 section 2.2.9 well-formedness when it agrees
+    with the transcribed ABNF of RFC 5646 section 2.1. -/
+def Params.LangFaithful (P : Params) : Prop := ∀ s, P.isLangTag s ↔ LangTag.wellFormed s = true
+
+/-- A parameter record that is faithful to every delegated specification that is transcribed
+    (RFC 3987, RFC 3986 resolution, BCP 47); only NFC remains a free parameter. -/
+def Params.Faithful (P : Params) : Prop := P.IriFaithful ∧ P.LangFaithful
+
+/-- Section 3.3, with faithful parameters: `"chat"@fr` is well-formed exactly when its datatype
+    IRI is an IRI (it is), and `"chat"@en US` (a space in the tag) is not well-formed. -/
+theorem lang_wf_faithful (P : Params) (hP : P.Faithful) :
+    (Literal.langString "chat" "fr").Wf P ∧ ¬ (Literal.langString "chat" "en US").Wf P := by
+  obtain ⟨⟨hi, _, _⟩, hl⟩ := hP
+  refine ⟨⟨(hi _).mpr (by decide +kernel), ?_, ?_⟩, ?_⟩
+  · simp [Literal.langString]
+  · intro t ht
+    simp only [Literal.langString, Option.some.injEq] at ht
+    subst ht
+    exact ⟨by decide, (hl _).mpr (by decide +kernel)⟩
+  · rintro ⟨_, _, h⟩
+    exact absurd ((hl _).mp (h "en US" rfl).2) (by decide +kernel)
+
+/-! ## Sections 1.5 and 3.6: sets of triples and term identity -/
+
+/-- Section 1.5 (non-normative): "Since RDF graphs are defined as mathematical sets, adding or
+    removing triples from an RDF graph yields a different RDF graph." -/
+theorem adding_triple_changes_graph {B : Type} (G : Graph B) (t : Triple B) (h : ¬ G t) :
+    (fun x => G x ∨ x = t) ≠ G := by
+  intro e
+  exact h ((congrFun e t) ▸ Or.inr rfl)
+
+/-- Section 3.6 "See also: IRI equality, literal term equality": the node identity used by
+    `Graph.Iso` (equality of `Term`) is IRI equality on IRIs and literal term equality on
+    literals. -/
+theorem term_identity {B : Type} (a b : String) (l l' : Literal) :
+    ((Term.iri a : Term B) = Term.iri b ↔ IriEq a b) ∧
+    ((Term.lit l : Term B) = Term.lit l' ↔ l.TermEq l') := by
+  refine ⟨⟨fun h => by cases h; rfl, fun h => by cases h; rfl⟩, ?_⟩
+  rw [Literal.termEq_iff]
+  exact ⟨fun h => by cases h; rfl, fun h => by cases h; rfl⟩
+
+/-! ## Section 3.3: ill-typed literals are not syntactically ill-formed -/
+
+/-- Section 3.3: an ill-typed literal "produces a semantic inconsistency but is not
+    syntactically ill-formed.  Implementations MUST accept ill-typed literals and produce RDF
+    graphs from them."  The abstract-syntax half: `"abc"^^xsd:integer` is ill-typed for a
+    processor recognizing xsd:integer, yet the triple carrying it is an RDF triple (with any
+    parameters accepting the IRIs used).  Implementation behaviour (accepting, warning) is not
+    modelled. -/
+theorem illTyped_triple_wf (P : Params) (hi : ∀ s, P.isIRI s) :
+    IllTyped concreteMap ⟨"abc", XsdType.integer.iri, none⟩ ∧
+    Triple.Wf P (⟨.iri "http://example.org/s", .iri "http://example.org/p",
+      .lit ⟨"abc", XsdType.integer.iri, none⟩⟩ : Triple Nat) := by
+  refine ⟨illTyped_examples.1, Or.inl trivial, trivial, Or.inr (Or.inl trivial), hi _, hi _, ?_⟩
+  refine ⟨hi _, ?_, fun t ht => by cases ht⟩
+  simp only [Option.isSome_none, Bool.false_eq_true, iff_false]
+  decide
 
 /-! ## Skolemization on a concrete instance (section 3.5) -/
 

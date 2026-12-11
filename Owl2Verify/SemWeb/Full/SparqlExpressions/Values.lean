@@ -195,7 +195,13 @@ def parseTz : List Char → Option (Option Int)
       else none
   | _ => none
 
-/-- Lexical space of xsd:dateTime (24:00:00 is not accepted: simplification). -/
+/-- The day after a date. -/
+def nextDay (y : Int) (m d : Nat) : Int × Nat × Nat :=
+  if d < daysInMonth y m then (y, m, d + 1) else if m < 12 then (y, m + 1, 1) else (y + 1, 1, 1)
+
+/-- Lexical space of xsd:dateTime.  The end-of-day form `24:00:00` (all fractional digits zero) is
+accepted and denotes 00:00:00 of the next day (XML Schema Part 2, 3.2.7.1; F&O examples
+`1999-12-31T24:00:00` = `2000-01-01T00:00:00`). -/
 def parseDateTime (s : String) : Option DateTime :=
   let cs := s.toList
   let (neg, cs) := match cs with
@@ -221,8 +227,13 @@ def parseDateTime (s : String) : Option DateTime :=
     match parseTz r3 with
     | none => none
     | some tz =>
-      if fracOk && 1 ≤ mo && mo ≤ 12 && 1 ≤ d && d ≤ daysInMonth y mo && h ≤ 23 && mi ≤ 59 && se ≤ 59 then
-        some ⟨y, mo, d, h, mi, ⟨((se * (10 ^ frac.length) + digitsToNat frac : Nat) : Int), frac.length⟩, tz⟩
+      let endOfDay := h == 24 && mi == 0 && se == 0 && frac.all (· == '0')
+      if fracOk && 1 ≤ mo && mo ≤ 12 && 1 ≤ d && d ≤ daysInMonth y mo && (h ≤ 23 || endOfDay) && mi ≤ 59 && se ≤ 59 then
+        let sec : Dec := ⟨((se * (10 ^ frac.length) + digitsToNat frac : Nat) : Int), frac.length⟩
+        if endOfDay then
+          let nd := nextDay y mo d
+          some ⟨nd.1, nd.2.1, nd.2.2, 0, 0, sec, tz⟩
+        else some ⟨y, mo, d, h, mi, sec, tz⟩
       else none
   | _ => none
 

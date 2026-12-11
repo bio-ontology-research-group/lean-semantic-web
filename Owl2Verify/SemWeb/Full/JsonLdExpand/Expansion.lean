@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Context
+import Owl2Verify.SemWeb.Full.JsonLdExpand.JsonText
 
 /-!
   Owl2Verify.SemWeb.Full.JsonLdExpand.Expansion
@@ -134,6 +135,109 @@ def valueExpansion (fuel : Nat) (env : Env) (active : ActiveContext)
 
 /-! ## Expansion Algorithm (API §5.1.2) -/
 
+/-- API §5.1.2 step 3: "If active property has a term definition in active context with a local
+context, initialize property-scoped context to that local context." -/
+def propertyScopedContextOf (active : ActiveContext) (activeProperty : Option String) :
+    Option JValue :=
+  (activeProperty.bind active.termDef?).bind (·.context)
+
+/-- API §5.1.2 steps 7-11 for a map `element`: the active context passed to step 9 (the context
+in which an embedded `@context` is processed), the active context in which the entries of the
+map are expanded, and the type-scoped context of step 10.  `propertyScopedContext` is the
+value computed in step 3 (`propertyScopedContextOf`).  Used by `expand` (step 6 onwards) and
+by the grammar of Syntax §9, which needs the same active context to decide which keys are
+terms. -/
+def mapContext (fuel : Nat) (env : Env) (active : ActiveContext)
+    (activeProperty : Option String) (propertyScopedContext : Option JValue) (elem : JObj)
+    (baseURL : Option String) (fromMap : Bool) :
+    M (ActiveContext × ActiveContext × ActiveContext) := do
+  let mut active := active
+  -- 7. "If active context has a previous context, the active context is not propagated.  If
+  --    from map is undefined or false, and element does not contain an entry expanding to
+  --    @value, and element does not consist of a single entry expanding to @id (where entries
+  --    are IRI expanded, set active context to previous context from active context, as the
+  --    scope of a term-scoped context does not apply when processing new node objects."
+  match active.previous with
+  | some prev =>
+    if !fromMap then
+      let mut expandedKeys : List (Option String) := []
+      for e in elem do
+        expandedKeys := expandedKeys ++ [← iriExpand fuel env active e.1]
+      let hasValue := expandedKeys.contains (some "@value")
+      let singleId := expandedKeys == [some "@id"]
+      if !hasValue && !singleId then active := prev
+  | none => pure ()
+  -- 8. "If property-scoped context is defined, set active context to the result of the
+  --    Context Processing algorithm, passing active context, property-scoped context as local
+  --    context, base URL from the term definition for active property, in active context and
+  --    true for override protected."  ("in active context": the active context as it is at
+  --    this step, i.e. after step 7; see the coverage file, Observations.)
+  match propertyScopedContext with
+  | some psc =>
+    let b := (activeProperty.bind active.termDef?).bind (·.baseUrl)
+    active ← processContext fuel env active psc b [] true true true
+  | none => pure ()
+  let beforeEmbedded := active
+  -- 9. "If element contains the entry @context, set active context to the result of the
+  --    Context Processing algorithm, passing active context, the value of the @context entry
+  --    as local context and base URL."
+  match JObj.get? elem "@context" with
+  | some c => active ← processContext fuel env active c baseURL [] false true true
+  | none => pure ()
+  -- 10. "Initialize type-scoped context to active context.  This is used for expanding values
+  --     that may be relevant to any previous type-scoped context."
+  let typeScopedContext := active
+  -- 11. "For each key and value in element ordered lexicographically by key where key IRI
+  --     expands to @type:"
+  for e in sortEntries elem do
+    if (← iriExpand fuel env active e.1) == some "@type" then
+      -- 11.1 "Convert value into an array, if necessary."
+      let value := e.2.asArray
+      -- 11.2 "For each term which is a value of value ordered lexicographically, if term is a
+      --      string, and term's term definition in type-scoped context has a local context,
+      --      set active context to the result Context Processing algorithm, passing active
+      --      context, the value of the term's local context as local context, base URL from
+      --      the term definition for value in active context, and false for propagate."
+      --      ("for value": read as "for term"; see the coverage file, Observations.)
+      for term in sortStrings (value.filterMap JValue.getStr?) do
+        match typeScopedContext.termDef? term with
+        | some td =>
+          match td.context with
+          | some lc =>
+            let tb := (active.termDef? term).bind (·.baseUrl)
+            active ← processContext fuel env active lc tb [] false false true
+          | none => pure ()
+        | none => pure ()
+  return (beforeEmbedded, active, typeScopedContext)
+
+/-- API §5.1.2 steps 13.8.3.1-13.8.3.3: the "map context" for the entry `index` of an index, id
+or type map whose term has container mapping `containerMapping`. -/
+def indexMapContext (fuel : Nat) (env : Env) (active : ActiveContext)
+    (containerMapping : List String) (index : String) : M ActiveContext := do
+  let cm : String → Bool := fun k => containerMapping.contains k
+  let mut mapContext := active
+  -- 13.8.3.1 "If container mapping includes @id or @type, initialize map context to the
+  --          previous context from active context if it exists, otherwise, set map context to
+  --          active context."
+  if cm "@id" || cm "@type" then
+    mapContext := active.previous.getD active
+    -- 13.8.3.2 "If container mapping includes @type and index's term definition in map
+    --          context has a local context, update map context to the result of the Context
+    --          Processing algorithm, passing map context as active context the value of the
+    --          index's local context as local context and base URL from the term definition
+    --          for index in map context."
+    if cm "@type" then
+      match mapContext.termDef? index with
+      | some td =>
+        match td.context with
+        | some lc => mapContext ← processContext fuel env mapContext lc td.baseUrl [] false true true
+        | none => pure ()
+      | none => pure ()
+  -- 13.8.3.3 "Otherwise, set map context to active context."  (Read as the alternative of
+  --          13.8.3.1, i.e. the initial value above when the container mapping includes
+  --          neither @id nor @type; see the coverage file, Observations O2.)
+  return mapContext
+
 mutual
 
 /-- API §5.1.2 Expansion Algorithm.  "The required inputs are an active context, an active
@@ -153,8 +257,7 @@ def expand (fuel : Nat) (env : Env) (active : ActiveContext) (activeProperty : O
     -- 3. "If active property has a term definition in active context with a local context,
     --    initialize property-scoped context to that local context."
     let apDef := activeProperty.bind active.termDef?
-    let propertyScopedContext := apDef.bind (·.context)
-    let apBase := apDef.bind (·.baseUrl)
+    let propertyScopedContext := propertyScopedContextOf active activeProperty
     match element with
     -- 5. "If element is an array,"
     | .arr items => do
@@ -180,57 +283,9 @@ def expand (fuel : Nat) (env : Env) (active : ActiveContext) (activeProperty : O
       return .arr result
     -- 6. "Otherwise element is a map."
     | .obj elem => do
-      let mut active := active
-      -- 7. "If active context has a previous context, the active context is not propagated.
-      --    If from map is undefined or false, and element does not contain an entry
-      --    expanding to @value, and element does not consist of a single entry expanding to
-      --    @id (where entries are IRI expanded, set active context to previous context from
-      --    active context"
-      match active.previous with
-      | some prev =>
-        if !fromMap then
-          let mut expandedKeys : List (Option String) := []
-          for e in elem do
-            expandedKeys := expandedKeys ++ [← iriExpand n env active e.1]
-          let hasValue := expandedKeys.contains (some "@value")
-          let singleId := expandedKeys == [some "@id"]
-          if !hasValue && !singleId then active := prev
-      | none => pure ()
-      -- 8. "If property-scoped context is defined, set active context to the result of the
-      --    Context Processing algorithm, passing active context, property-scoped context as
-      --    local context, base URL from the term definition for active property, in active
-      --    context and true for override protected."
-      match propertyScopedContext with
-      | some psc => active ← processContext n env active psc apBase [] true true true
-      | none => pure ()
-      -- 9. "If element contains the entry @context, set active context to the result of the
-      --    Context Processing algorithm, passing active context, the value of the @context
-      --    entry as local context and base URL."
-      match JObj.get? elem "@context" with
-      | some c => active ← processContext n env active c baseURL [] false true true
-      | none => pure ()
-      -- 10. "Initialize type-scoped context to active context."
-      let typeScopedContext := active
-      -- 11. "For each key and value in element ordered lexicographically by key where key IRI
-      --     expands to @type:"
-      for e in sortEntries elem do
-        if (← iriExpand n env active e.1) == some "@type" then
-          -- 11.1 "Convert value into an array, if necessary."
-          -- 11.2 "For each term which is a value of value ordered lexicographically, if term
-          --      is a string, and term's term definition in type-scoped context has a local
-          --      context, set active context to the result Context Processing algorithm,
-          --      passing active context, the value of the term's local context as local
-          --      context, base URL from the term definition for value in active context, and
-          --      false for propagate."
-          for term in sortStrings (stringsOf e.2) do
-            match typeScopedContext.termDef? term with
-            | some td =>
-              match td.context with
-              | some lc =>
-                let tb := (active.termDef? term).bind (·.baseUrl)
-                active ← processContext n env active lc tb [] false false true
-              | none => pure ()
-            | none => pure ()
+      -- 7.-11. (see `mapContext`)
+      let (_, active, typeScopedContext) ←
+        mapContext n env active activeProperty propertyScopedContext elem baseURL fromMap
       -- 12. "Initialize two empty maps, result and nests.  Initialize input type to expansion
       --     of the last value of the first entry in element expanding to @type (if any),
       --     ordering entries lexicographically by key.  Both the key and value of the matched
@@ -325,7 +380,9 @@ def expand (fuel : Nat) (env : Env) (active : ActiveContext) (activeProperty : O
       --     active context."
       let mut active := active
       match propertyScopedContext with
-      | some psc => active ← processContext n env active psc apBase [] false true true
+      | some psc =>
+        let apBase := (activeProperty.bind active.termDef?).bind (·.baseUrl)
+        active ← processContext n env active psc apBase [] false true true
       | none => pure ()
       -- 4.3 "Return the result of the Value Expansion algorithm, passing the active context,
       --     active property, and element as value."
@@ -366,7 +423,8 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
         if JObj.has result expandedProperty &&
             (env.is10 || !(expandedProperty == "@included" || expandedProperty == "@type")) then
           abort .collidingKeywords
-        let mut expandedValue : JValue := .null
+        -- "expanded value" is undefined until one of 13.4.3-13.4.15 sets it (`none`).
+        let mut expandedValue : Option JValue := none
         -- 13.4.3 "If expanded property is @id:"
         if expandedProperty == "@id" then
           match value with
@@ -375,19 +433,19 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
           --          set, expanded value will be an array of one or more of the values"
           | .str s =>
             let r := optStr (← iriExpand n env active s true false)
-            expandedValue := if frameExpansion then .arr [r] else r
+            expandedValue := some (if frameExpansion then .arr [r] else r)
           | _ =>
             -- 13.4.3.1 "If value is not a string, an invalid @id value error ...  When the
             --          frameExpansion flag is set, value MAY be an empty map, or an array of
             --          one or more strings."
             if frameExpansion && (value == .obj [] ||
                 (value.isArray && !value.asArray.isEmpty && value.asArray.all (·.getStr?.isSome))) then
-              if value == .obj [] then expandedValue := .arr [value]
+              if value == .obj [] then expandedValue := some (.arr [value])
               else
                 let mut acc : List JValue := []
                 for s in stringsOf value do
                   acc := acc ++ [optStr (← iriExpand n env active s true false)]
-                expandedValue := .arr acc
+                expandedValue := some (.arr acc)
             else abort .invalidIdValue
         -- 13.4.4 "If expanded property is @type:"
         else if expandedProperty == "@type" then
@@ -396,7 +454,7 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
           --          using type-scoped context for active context, and true for document
           --          relative."  (a single string stays a string: Note after 13.4.4.5)
           | .str s =>
-            expandedValue := optStr (← iriExpand n env typeScopedContext s true true)
+            expandedValue := some (optStr (← iriExpand n env typeScopedContext s true true))
           | .arr xs =>
             -- 13.4.4.1 "If value is neither a string nor an array of strings, an invalid type
             --          value error"
@@ -404,13 +462,13 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
             let mut acc : List JValue := []
             for s in xs.filterMap JValue.getStr? do
               acc := acc ++ [optStr (← iriExpand n env typeScopedContext s true true)]
-            expandedValue := .arr acc
+            expandedValue := some (.arr acc)
           | .obj m =>
             -- 13.4.4.1 (frame): "value MAY be an empty map, or a default object where the
             --          value of @default is restricted to be an IRI."
             if !frameExpansion then abort .invalidTypeValue
             -- 13.4.4.2 "If value is an empty map, set expanded value to value."
-            if m.isEmpty then expandedValue := value
+            if m.isEmpty then expandedValue := some value
             else
               -- 13.4.4.3 "Otherwise, if value is a default object, set expanded value to a new
               --          default object with the value of @default set to the result of IRI
@@ -419,13 +477,13 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
               | some (.str d) =>
                 if m.length != 1 then abort .invalidTypeValue
                 expandedValue :=
-                  .obj [("@default", optStr (← iriExpand n env typeScopedContext d true true))]
+                  some (.obj [("@default", optStr (← iriExpand n env typeScopedContext d true true))])
               | _ => abort .invalidTypeValue
           | _ => abort .invalidTypeValue
           -- 13.4.4.5 "If result already has an entry for @type, prepend the value of @type in
           --          result to expanded value, transforming it into an array, if necessary."
           match JObj.get? result "@type" with
-          | some t => expandedValue := .arr (t.asArray ++ expandedValue.asArray)
+          | some t => expandedValue := some (.arr (t.asArray ++ (expandedValue.getD .null).asArray))
           | none => pure ()
         -- 13.4.5 "If expanded property is @graph, set expanded value to the result of using
         --        this algorithm recursively passing active context, @graph for active
@@ -433,7 +491,7 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
         --        flags, ensuring that expanded value is an array of one or more maps."
         else if expandedProperty == "@graph" then
           let g ← expand n env active (some "@graph") value baseURL frameExpansion ordered false
-          expandedValue := .arr (toArr g)
+          expandedValue := some (.arr (toArr g))
         -- 13.4.6 "If expanded property is @included:"
         else if expandedProperty == "@included" then
           -- 13.4.6.1 "If processing mode is json-ld-1.0, continue with the next key"
@@ -450,44 +508,44 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
           -- 13.4.6.4 "If result already has an entry for @included, prepend the value of
           --          @included in result to expanded value."
           match JObj.get? result "@included" with
-          | some prev => expandedValue := .arr (prev.asArray ++ incs)
-          | none => expandedValue := .arr incs
+          | some prev => expandedValue := some (.arr (prev.asArray ++ incs))
+          | none => expandedValue := some (.arr incs)
         -- 13.4.7 "If expanded property is @value:"
         else if expandedProperty == "@value" then
           -- 13.4.7.1 "If input type is @json, set expanded value to value.  If processing
           --          mode is json-ld-1.0, an invalid value object value error"
           if inputType == some "@json" then
             if env.is10 then abort .invalidValueObjectValue
-            expandedValue := value
+            expandedValue := some value
           -- 13.4.7.2 "Otherwise, if value is not a scalar or null, an invalid value object
           --          value error ...  When the frameExpansion flag is set, value MAY be an
           --          empty map or an array of scalar values."
           else if !(value.isScalar || value.isNull) then
             if frameExpansion && (value == .obj [] ||
                 (value.isArray && value.asArray.all JValue.isScalar)) then
-              expandedValue := .arr value.asArray
+              expandedValue := some (.arr value.asArray)
             else abort .invalidValueObjectValue
           -- 13.4.7.3 "Otherwise, set expanded value to value.  When the frameExpansion flag is
           --          set, expanded value will be an array"
           else
-            expandedValue := if frameExpansion && !value.isNull then .arr [value] else value
+            expandedValue := some (if frameExpansion && !value.isNull then .arr [value] else value)
           -- 13.4.7.4 "If expanded value is null, set the @value entry of result to null and
           --          continue with the next key from element."
-          if expandedValue.isNull then
+          if expandedValue == some .null then
             result := JObj.set result "@value" .null
             continue
         -- 13.4.8 "If expanded property is @language:"
         else if expandedProperty == "@language" then
           match value with
           -- 13.4.8.2 "Otherwise, set expanded value to value."
-          | .str _ => expandedValue := if frameExpansion then .arr [value] else value
+          | .str _ => expandedValue := some (if frameExpansion then .arr [value] else value)
           | _ =>
             -- 13.4.8.1 "If value is not a string, an invalid language-tagged string error
             --          ...  When the frameExpansion flag is set, value MAY be an empty map or
             --          an array of zero or more strings."
             if frameExpansion && (value == .obj [] ||
                 (value.isArray && value.asArray.all (·.getStr?.isSome))) then
-              expandedValue := .arr value.asArray
+              expandedValue := some (.arr value.asArray)
             else abort .invalidLanguageTaggedString
         -- 13.4.9 "If expanded property is @direction:"
         else if expandedProperty == "@direction" then
@@ -496,15 +554,17 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
           -- 13.4.9.2 "If value is neither "ltr" nor "rtl", an invalid base direction error"
           if value == .str "ltr" || value == .str "rtl" then
             -- 13.4.9.3 "Otherwise, set expanded value to value."
-            expandedValue := if frameExpansion then .arr [value] else value
+            expandedValue := some (if frameExpansion then .arr [value] else value)
           else if frameExpansion && (value == .obj [] ||
               (value.isArray && value.asArray.all (·.getStr?.isSome))) then
-            expandedValue := .arr value.asArray
+            expandedValue := some (.arr value.asArray)
           else abort .invalidBaseDirection
         -- 13.4.10 "If expanded property is @index:"
         else if expandedProperty == "@index" then
           match value with
-          | .str _ => expandedValue := value
+          -- 13.4.10.2 "Otherwise, set expanded value to value."
+          | .str _ => expandedValue := some value
+          -- 13.4.10.1 "If value is not a string, an invalid @index value error"
           | _ => abort .invalidIndexValue
         -- 13.4.11 "If expanded property is @list:"
         else if expandedProperty == "@list" then
@@ -515,12 +575,12 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
           --           recursively passing active context, active property, value for
           --           element, ..., ensuring that the result is an array."
           let l ← expand n env active activeProperty value baseURL frameExpansion ordered false
-          expandedValue := .arr (toArr l)
+          expandedValue := some (.arr (toArr l))
         -- 13.4.12 "If expanded property is @set, set expanded value to the result of using
         --         this algorithm recursively"
         else if expandedProperty == "@set" then
-          expandedValue ← expand n env active activeProperty value baseURL frameExpansion
-            ordered false
+          expandedValue := some (← expand n env active activeProperty value baseURL frameExpansion
+            ordered false)
         -- 13.4.13 "If expanded property is @reverse:"
         else if expandedProperty == "@reverse" then
           -- 13.4.13.1 "If value is not a map, an invalid @reverse value error"
@@ -532,11 +592,12 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
             false
           -- 13.4.13.3 "If expanded value contains an @reverse entry, i.e., properties that are
           --           reversed twice, execute for each of its property and item the
-          --           following steps: Use add value to add item to the property entry in
-          --           result using true for as array."
+          --           following steps:"
           match ev.get? "@reverse" with
           | some (.obj rr) =>
             for pe in rr do
+              -- 13.4.13.3.1 "Use add value to add item to the property entry in result using
+              --             true for as array."
               result := addValue result pe.1 pe.2 true
           | _ => pure ()
           -- 13.4.13.4 "If expanded value contains an entry other than @reverse:"
@@ -550,15 +611,16 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
                 | some (.obj rm) => rm
                 | _ => []
               -- 13.4.13.4.2 "For each property and items in expanded value other than
-              --             @reverse: For each item in items:"
+              --             @reverse:"
               for pe in others do
+                -- 13.4.13.4.2.1 "For each item in items:"
                 for item in pe.2.asArray do
-                  -- "If item is a value object or list object, an invalid reverse property
-                  --  value"
+                  -- 13.4.13.4.2.1.1 "If item is a value object or list object, an invalid
+                  --                 reverse property value"
                   if isValueObject item || isListObject item then
                     abort .invalidReversePropertyValue
-                  -- "Use add value to add item to the property entry in reverse map using
-                  --  true for as array."
+                  -- 13.4.13.4.2.1.2 "Use add value to add item to the property entry in
+                  --                 reverse map using true for as array."
                   reverseMap := addValue reverseMap pe.1 item true
               result := JObj.set result "@reverse" (.obj reverseMap)
           | _ => pure ()
@@ -567,20 +629,24 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
         -- 13.4.14 "If expanded property is @nest, add key to nests, initializing it to an
         --         empty array, if necessary.  Continue with the next key from element."
         else if expandedProperty == "@nest" then
-          if !nests.contains key then nests := nests ++ [key]
+          nests := nests ++ [key]
           continue
         -- 13.4.15 "When the frameExpansion flag is set, if expanded property is any other
         --         framing keyword (@default, @embed, @explicit, @omitDefault, or
         --         @requireAll), set expanded value to the result of performing the Expansion
         --         Algorithm recursively"
         else if frameExpansion && framingKeywords13415.contains expandedProperty then
-          expandedValue ← expand n env active activeProperty value baseURL frameExpansion
-            ordered false
+          expandedValue := some (← expand n env active activeProperty value baseURL frameExpansion
+            ordered false)
         -- 13.4.16 "Unless expanded value is null, expanded property is @value, and input type
         --         is not @json, set the expanded property entry of result to expanded value."
-        --         Modelling note: read as "unless expanded value is null"; see Observations.
-        if !expandedValue.isNull then
-          result := JObj.set result expandedProperty expandedValue
+        --         (Read as written: the entry is skipped only when all three conditions hold;
+        --         when no step of 13.4.3-13.4.15 defined expanded value, nothing is set.)
+        match expandedValue with
+        | some ev =>
+          if !(ev.isNull && expandedProperty == "@value" && inputType != some "@json") then
+            result := JObj.set result expandedProperty ev
+        | none => pure ()
         -- 13.4.17 "Continue with the next key from element."
         continue
       -- 13.5 "Initialize container mapping to key's container mapping in active context."
@@ -652,26 +718,8 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
         --        lexicographically by index if ordered is true:"
         for ie in orderedIf ordered im do
           let index := ie.1
-          let mut mapContext := active
-          -- 13.8.3.1 "If container mapping includes @id or @type, initialize map context to
-          --          the previous context from active context if it exists, otherwise, set
-          --          map context to active context."
-          if cm "@id" || cm "@type" then
-            mapContext := active.previous.getD active
-            -- 13.8.3.2 "If container mapping includes @type and index's term definition in
-            --          map context has a local context, update map context to the result of
-            --          the Context Processing algorithm, passing map context as active
-            --          context the value of the index's local context as local context and
-            --          base URL from the term definition for index in map context."
-            if cm "@type" then
-              match mapContext.termDef? index with
-              | some td =>
-                match td.context with
-                | some lc => mapContext ← processContext n env mapContext lc td.baseUrl [] false true true
-                | none => pure ()
-              | none => pure ()
-          -- 13.8.3.3 "Otherwise, set map context to active context."  (Modelling note: read
-          --          as the alternative of 13.8.3.1; see Observations.)
+          -- 13.8.3.1-13.8.3.3 (see `indexMapContext`)
+          let mapContext ← indexMapContext n env active containerMapping index
           -- 13.8.3.4 "Initialize expanded index to the result of IRI expanding index."
           let expandedIndex ← iriExpand n env active index
           -- 13.8.3.5 "If index value is not an array set index value to an array containing
@@ -755,14 +803,19 @@ def expandEntries (fuel : Nat) (env : Env) (active typeScopedContext : ActiveCon
         expandedValue := .obj [("@list", .arr expandedValue.asArray)]
       -- 13.12 "If container mapping includes @graph, and includes neither @id nor @index,
       --       convert expanded value into an array, if necessary, then convert each value ev
-      --       in expanded value into a graph object: ... a map containing the key-value pair
-      --       @graph-ev where ev is represented as an array."
+      --       in expanded value into a graph object:"
+      -- 13.12.1 "Convert ev into a graph object by creating a map containing the key-value
+      --         pair @graph-ev where ev is represented as an array."
       if cm "@graph" && !cm "@id" && !cm "@index" then
         expandedValue := .arr (expandedValue.asArray.map (fun ev => .obj [("@graph", .arr ev.asArray)]))
       -- 13.13 "If the term definition associated to key indicates that it is a reverse
       --       property"
       if (keyDef.map (·.reverse)).getD false then
-        -- 13.13.1/13.13.2 the reverse map
+        -- 13.13.1 "If result has no @reverse entry, create one and initialize its value to an
+        --         empty map."
+        if !JObj.has result "@reverse" then result := JObj.set result "@reverse" (.obj [])
+        -- 13.13.2 "Reference the value of the @reverse entry in result using the variable
+        --         reverse map."
         let mut reverseMap : JObj := match JObj.get? result "@reverse" with
           | some (.obj rm) => rm
           | _ => []
@@ -809,16 +862,42 @@ end
 
 /-! ## The expand() method (API §9.1) -/
 
-/-- API §9.3 JsonLdOptions: the options read by `expand()`. -/
+/-- API §9.3 "The JsonLdOptions Type": every member of the WebIDL dictionary with its
+default.  `documentLoader` is the parameter `Env.loadDocument`; a processor-built-in loader is
+the same parameter.  `processingMode` is restricted to the two values the specification
+defines ("If set to another value, the JSON-LD processor is allowed to extend or modify the
+algorithms", which is outside the specification).  Only `base`, `expandContext`,
+`frameExpansion`, `ordered` and `processingMode` are read by `expand()`; `extractAllScripts`
+is read only by the LoadDocumentCallback (HTML script extraction, §9.5, outside this
+module); the others are read by compaction, flattening and RDF conversion. -/
 structure ExpandOptions where
-  /-- "base" -/
+  /-- "USVString? base = null" -/
   base : Option String := none
-  /-- "expandContext" -/
+  /-- "boolean compactArrays = true" -/
+  compactArrays : Bool := true
+  /-- "boolean compactToRelative = true" -/
+  compactToRelative : Bool := true
+  /-- "(JsonLdRecord? or USVString) expandContext = null" -/
   expandContext : Option JValue := none
-  /-- "ordered" (default false) -/
-  ordered : Bool := false
-  /-- "frameExpansion" (default false) -/
+  /-- "boolean extractAllScripts = false" -/
+  extractAllScripts : Bool := false
+  /-- "boolean frameExpansion = false" -/
   frameExpansion : Bool := false
+  /-- "boolean ordered = false" -/
+  ordered : Bool := false
+  /-- "USVString processingMode = "json-ld-1.1"" -/
+  processingMode : ProcessingMode := .jsonLd11
+  /-- "boolean produceGeneralizedRdf = true" -/
+  produceGeneralizedRdf : Bool := true
+  /-- "USVString? rdfDirection = null" ("i18n-datatype" or "compound-literal") -/
+  rdfDirection : Option String := none
+  /-- "boolean useNativeTypes = false" -/
+  useNativeTypes : Bool := false
+  /-- "boolean useRdfType = false" -/
+  useRdfType : Bool := false
+
+/-- API §9.3 under its own name. -/
+abbrev JsonLdOptions := ExpandOptions
 
 /-- "set expanded output to an array containing only expanded output" unless it is one. -/
 def wrapArray (x : JValue) : JValue := if x.isArray then x else .arr [x]
@@ -875,22 +954,74 @@ def expandInitialContext (fuel : Nat) (env : Env) (documentUrl : Option String)
   | none => pure ()
   return active
 
-/-- API §9.1 `expand()`, steps 5-8, on a document already in the internal representation.
-Steps 1-4 (promise, dereferencing an IRI input, parsing) and step 9 (serialisation) are
-outside the scope of this translation; `documentUrl` and `contextUrl` are the corresponding
-fields of the RemoteDocument, when there is one. -/
+/-- API §9.1 `expand()`, steps 5-8, on a document already in the internal representation;
+`documentUrl` and `contextUrl` are the corresponding fields of the RemoteDocument, when there
+is one.  API §9.3 processingMode: "Sets the processing mode", so the option overrides the
+processing mode of `env` for the whole run. -/
 def jsonLdExpand (fuel : Nat) (env : Env) (input : JValue) (documentUrl : Option String)
     (contextUrl : Option String) (opts : ExpandOptions) : M JValue := do
+  let env := { env with processingMode := opts.processingMode }
   let active ← expandInitialContext fuel env documentUrl contextUrl opts
   -- 8. "Set expanded output to the result of using the Expansion algorithm, passing the
-  --    active context, document ... as element, null as active property, documentUrl as base
-  --    URL, if available, otherwise to the base option from options, and the frameExpansion
-  --    and ordered flags from options."
+  --    active context, document from remote document or input if there is no remote document
+  --    as element, null as active property, documentUrl as base URL, if available, otherwise
+  --    to the base option from options, and the frameExpansion and and ordered flags from
+  --    options."
   let b := match documentUrl with
     | some d => some d
     | none => opts.base
   let out ← expand fuel env active none input b opts.frameExpansion opts.ordered false
+  -- 8.1-8.3 (see `finalizeOutput`)
   return finalizeOutput out
+
+/-- API §9.1 the `input` argument of `expand()` (WebIDL `JsonLdInput`): "The map, or array of
+maps to perform the expansion upon, or an IRI referencing the JSON-LD document to expand", or
+a RemoteDocument. -/
+inductive JsonLdInput where
+  | remote (rd : RemoteDocument)
+  | iri (url : String)
+  | record (v : JValue)
+
+/-- API §9.1 `expand()` steps 2-8.  Step 1 ("Create a new Promise promise and return it") has
+no counterpart in a pure function; a rejected promise is an `Except.error`. -/
+def expandApi (fuel : Nat) (env : Env) (input : JsonLdInput) (opts : ExpandOptions) :
+    M JValue := do
+  -- 2. "If the provided input is a RemoteDocument, initialize remote document to input."
+  -- 3. "Otherwise, if the provided input is a string representing the IRI of a remote
+  --    document, await and dereference it as remote document using LoadDocumentCallback,
+  --    passing input for url, the extractAllScripts option from options for
+  --    extractAllScripts."  (A failing callback rejects with loading document failed.)
+  let remoteDocument : Option RemoteDocument ← match input with
+    | .remote rd => pure (some rd)
+    | .iri url =>
+      match env.loadDocument url with
+      | some rd => pure (some rd)
+      | none => abort .loadingDocumentFailed
+    | .record _ => pure none
+  match remoteDocument with
+  | some rd =>
+    -- 4. "If document from remote document is a string, transform into the internal
+    --    representation.  If document cannot be transformed to the internal representation,
+    --    reject promise passing a loading document failed error."
+    let doc ← match rd.document with
+      | .str text =>
+        match parseJsonText text with
+        | some v => pure v
+        | none => abort .loadingDocumentFailed
+      | d => pure d
+    -- 5.-8.
+    jsonLdExpand fuel env doc (some rd.documentUrl) rd.contextUrl opts
+  | none =>
+    match input with
+    | .record v => jsonLdExpand fuel env v none none opts
+    | _ => abort .loadingDocumentFailed
+
+/-- API §9.1 `expand()` step 9: "Resolve the promise with expanded output transforming
+expanded output from the internal representation to a JSON serialization." -/
+def expandApiJson (fuel : Nat) (env : Env) (input : JsonLdInput) (opts : ExpandOptions) :
+    M String := do
+  let out ← expandApi fuel env input opts
+  return serializeJson out
 
 /-- API §9.1 steps 8.2/8.3: the output of `expand()` is always an array. -/
 theorem finalizeOutput_isArray (v : JValue) : (finalizeOutput v).isArray = true := by
@@ -902,7 +1033,7 @@ theorem jsonLdExpand_isArray (fuel : Nat) (env : Env) (i : JValue) (d c : Option
     (o : ExpandOptions) (v : JValue) (h : jsonLdExpand fuel env i d c o = .ok v) :
     v.isArray = true := by
   unfold jsonLdExpand at h
-  cases h1 : expandInitialContext fuel env d c o with
+  cases h1 : expandInitialContext fuel { env with processingMode := o.processingMode } d c o with
   | error e => simp [h1, bind, Except.bind] at h
   | ok ac =>
     simp only [h1, bind, Except.bind] at h

@@ -152,11 +152,15 @@ def promote (P : Params) (a b : Num) : Num × Num :=
   | _, _ =>
     if a.isDbl || b.isDbl then (a.toDbl P, b.toDbl P) else (a.toFlt P, b.toFlt P)
 
-/-- Minimal conformance of XSD Sec. 5.4 for decimals: at most sixteen total digits. -/
+/-- XSD 1.1 Sec. 5.4 (transcribed): "All minimally conforming processors must support decimal
+    values whose absolute value can be expressed as i / 10^k, where i and k are nonnegative
+    integers such that i < 10^16 and k <= 16 (i.e., those expressible with sixteen total
+    digits)."  `q` is within the requirement iff some `k <= 16` makes `|q| * 10^k` an integer
+    below `10^16`. -/
 def decOk (q : Q) : Bool :=
-  match q.totalDigits with
-  | some n => n ≤ 16
-  | none => false
+  (List.range 17).any (fun k =>
+    let s := Q.mul (Q.abs q) (Q.powNat 10 k)
+    s.isInt && decide (s.num < 10 ^ 16))
 
 inductive NumOp where
   | add | sub | mul | div | idiv | mod
@@ -197,7 +201,7 @@ where
       | _, .inf _ => some (.dec 0)
       | _, _ =>
         match fDiv fmt x y with
-        | .fin r => some (.dec (Q.ofInt (Q.trunc r)))
+        | .fin r => let q := Q.ofInt (Q.trunc r); if decOk q then some (.dec q) else none
         | .zero _ => some (.dec 0)
         | _ => none
     | .mod =>
@@ -248,11 +252,16 @@ def replaceWs (l : CS) : CS :=
 def collapseWs (l : CS) : CS :=
   (((replaceWs l).splitOn ' ').filter (fun p => !p.isEmpty)).intersperse [' '] |>.flatten
 
-/-- Minimal-conformance bound for the date/time types (XSD 5.4): four-digit years and
-    three fractional-second digits. -/
-def dtConf (d : DTV) : Bool :=
-  -9999 ≤ d.year && d.year ≤ 9999 && (Q.mul d.second 1000).isInt
-def dateConf (d : DateV) : Bool := -9999 ≤ d.year && d.year ≤ 9999
+/-- XSD 1.1 Sec. 5.4 (transcribed): "All minimally conforming processors must support
+    nonnegative year values less than 10000 ... in all datatypes which use the seven-property
+    model ... and have a non-absent value for year (i.e. dateTime, dateTimeStamp, date, ...)"
+    and "second values to milliseconds (i.e. those expressible with three fraction digits) in
+    all datatypes ... (i.e. dateTime, dateTimeStamp, and time)". -/
+def yearConf (y : Int) : Bool := 0 ≤ y && y ≤ 9999
+def msConf (s : Q) : Bool := (Q.mul s 1000).isInt
+def dtConf (d : DTV) : Bool := yearConf d.year && msConf d.second
+def dateConf (d : DateV) : Bool := yearConf d.year
+def timeConf (t : TimeV) : Bool := msConf t.second
 
 /-- Numeric/boolean source value as an exact rational (for casts between numeric types). -/
 def Val.numQ? : Val → Option Q
@@ -270,11 +279,25 @@ def castTo (P : Params) (d : Dt) (v : Val) : Option Val :=
     match v with
     | .str s => d.lexToVal P (mkStr (collapseWs s.toList))
     | _ => none
+  -- F&O 17.5 (casting across the type hierarchy) for the types derived from xs:string with a
+  -- source that is not a string: cast to xs:string (17.1), then down to the target (17.4),
+  -- which succeeds iff the string is in the target's value space (completion pass).
+  let viaString : Option Val :=
+    match v with
+    | .pl _ _ => none
+    | .xml _ => none
+    | _ => ((v.toStr P).map Val.str).filter (d.inVS P)
   match d with
   | .string => match v with | .pl _ _ => none | _ => (v.toStr P).map Val.str
-  | .normalizedString => strSrc.map (fun l => Val.str (mkStr (replaceWs l)))
-  | .token => strSrc.map (fun l => Val.str (mkStr (collapseWs l)))
-  | .language | .Name | .NCName | .NMTOKEN => viaLex
+  | .normalizedString => match strSrc with
+    | some l => some (Val.str (mkStr (replaceWs l)))
+    | none => viaString
+  | .token => match strSrc with
+    | some l => some (Val.str (mkStr (collapseWs l)))
+    | none => viaString
+  | .language | .Name | .NCName | .NMTOKEN => match strSrc with
+    | some _ => viaLex
+    | none => viaString
   | .plainLiteral => match v with | .pl _ _ => none | .xml _ => none | _ => (v.toStr P).map Val.str
   | .xmlLiteral => match v with
     | .str s => if P.xmlWF s then some (.xml (P.xmlCanon s)) else none
@@ -304,15 +327,15 @@ def castTo (P : Params) (d : Dt) (v : Val) : Option Val :=
     | _ => viaLex
   | .dateTime => match v with
     | .dateTime x => if dtConf x then some v else none
-    | .date x => some (.dateTime ⟨x.year, x.month, x.day, 0, 0, 0, x.tz⟩)
+    | .date x => if dateConf x then some (.dateTime ⟨x.year, x.month, x.day, 0, 0, 0, x.tz⟩) else none
     | _ => viaLex.filter (fun r => match r with | .dateTime x => dtConf x | _ => false)
   | .dateTimeStamp => match v with
     | .dateTime x => if dtConf x && x.tz.isSome then some v else none
-    | .date x => if x.tz.isSome then some (.dateTime ⟨x.year, x.month, x.day, 0, 0, 0, x.tz⟩) else none
+    | .date x => if x.tz.isSome && dateConf x then some (.dateTime ⟨x.year, x.month, x.day, 0, 0, 0, x.tz⟩) else none
     | _ => viaLex.filter (fun r => match r with | .dateTime x => dtConf x | _ => false)
   | .date => match v with
     | .date x => if dateConf x then some v else none
-    | .dateTime x => if dtConf x then some (.date ⟨x.year, x.month, x.day, x.tz⟩) else none
+    | .dateTime x => if yearConf x.year then some (.date ⟨x.year, x.month, x.day, x.tz⟩) else none
     | _ => viaLex.filter (fun r => match r with | .date x => dateConf x | _ => false)
   | .time => match v with
     | .time x => some (.time x)
@@ -359,7 +382,7 @@ def predIriString : PredSpec :=
     match args with
     | [iri1, s2] => do
       let str1 ← argStr s2
-      some (P.absIri str1 && iri1 == P.iriDenot str1)
+      some (isAbsIri str1 && iri1 == P.iriDenot str1)
     | _ => none⟩
 
 /-! ### Guards (Sec. 4.1, 4.2, 4.3) -/

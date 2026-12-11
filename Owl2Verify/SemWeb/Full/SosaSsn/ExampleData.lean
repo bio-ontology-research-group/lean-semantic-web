@@ -135,12 +135,15 @@ def ex9fixed : List Fact := ex9.map fun
 /-! ## B.3 apartment 134 (Example 10) -/
 
 /-- Example 10 as printed.  The printed predicates `sosa:actuationMadeBy` (errata entry 5) and
-`sosa:hasSimplResult` (errata entry 9) are not in the vocabulary. -/
+`sosa:hasSimplResult` (errata entry 9) are not in the vocabulary.  (Completion pass: the typing of
+the result node `_b1` and the two `madeObservation` triples of `tempSensor/23` for `/4573` and
+`/4574`, missing from the first transcription, were added.) -/
 def ex10 : List Fact := [
   tA "Observation/235714" (sosa "Observation"),
   rA "Observation/235714" (sosa "observedProperty") "apartment/134/electricConsumption",
   rA "Observation/235714" (sosa "madeBySensor") "sensor/926",
   rA "Observation/235714" (sosa "hasResult") "_b1",
+  tA "_b1" (⟨.qudt, "QuantityValue"⟩),
   rA "Observation/235714" (sosa "phenomenonTime") "_b2",
   tA "_b2" (timeN "Interval"),
   dA "Observation/235714" (sosa "resultTime") "2017-04-16T00:00:12+00:00",
@@ -151,6 +154,8 @@ def ex10 : List Fact := [
   rA "sensor/926" (sosa "madeObservation") "Observation/235716",
   tA "tempSensor/23" (sosa "Sensor"), rA "tempSensor/23" (sosa "observes") "tempSensor/23#temperature",
   rA "tempSensor/23" (sosa "madeObservation") "tempSensor/23/4572",
+  rA "tempSensor/23" (sosa "madeObservation") "tempSensor/23/4573",
+  rA "tempSensor/23" (sosa "madeObservation") "tempSensor/23/4574",
   tA "apartment/134/electricConsumption" (sosa "ObservableProperty"),
   rA "apartment/134/electricConsumption" (sosa "isObservedBy") "sensor/926",
   tA "Observation/235754" (sosa "Observation"), rA "Observation/235754" (sosa "madeBySensor") "sensor/926",

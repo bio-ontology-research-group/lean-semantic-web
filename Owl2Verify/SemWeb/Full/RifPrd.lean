@@ -8,6 +8,13 @@ import Owl2Verify.SemWeb.Full.RifPrd.ModelTheory
 import Owl2Verify.SemWeb.Full.RifPrd.Conformance
 import Owl2Verify.SemWeb.Full.RifPrd.Xml
 import Owl2Verify.SemWeb.Full.RifPrd.Examples
+import Owl2Verify.SemWeb.Full.RifPrd.Bounded
+import Owl2Verify.SemWeb.Full.RifPrd.Completion
+import Owl2Verify.SemWeb.Full.RifPrd.Schema
+import Owl2Verify.SemWeb.Full.RifPrd.Presentation
+import Owl2Verify.SemWeb.Full.RifPrd.CoreXml
+import Owl2Verify.SemWeb.Full.RifPrd.Checks
+import Owl2Verify.SemWeb.Full.RifPrd.TestCases
 
 /-!
 # RIF Production Rule Dialect (Second Edition), W3C Recommendation 5 February 2013
@@ -30,4 +37,16 @@ Lean translation of the whole document (https://www.w3.org/TR/rif-prd/), namespa
 * `Conformance`: §6 built-in actions, §7 conformance and RIF-Core serialisation.
 * `Xml`: §8 and Appendix 13 (XML to abstract syntax).
 * `Examples`: the worked examples and the observations of the audit.
+* `Bounded` (completion pass): §4.1.3 boundedness and variable safeness as inductive relations;
+  the fuel-bounded checks are sound for them.
+* `Completion` (completion pass): the priority range, the literal partial order of §3.1.3, the
+  normalised semantics of §4.2.2, labeled terminal transition systems (§4.2.3), recursive
+  well-formedness and the semantics of documents (§5.1.3, §5.2), the literal Herbrand
+  interpretation of §12.3.
+* `Schema` (completion pass): the XML schema of Appendix 13 as a validator; admissible documents
+  (§7.2).
+* `Presentation` (completion pass): a printer for the presentation syntax of §9.
+* `CoreXml` (completion pass): XML serialisation of conditions and of the RIF-Core form of §7.3.
+* `Checks` (completion pass): further validation (Examples 9.1 and 7.1, schema checks, documents).
+* `TestCases` (completion pass): a sample of the official RIF test cases for PRD.
 -/

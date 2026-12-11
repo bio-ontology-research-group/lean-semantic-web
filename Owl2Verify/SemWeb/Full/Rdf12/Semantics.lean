@@ -2,7 +2,9 @@ import Owl2Verify.SemWeb.Full.Rdf12.Concepts
 
 /-!
   Owl2Verify.SemWeb.Full.Rdf12.Semantics: Part II of the Lean translation of the new parts of
-  "RDF 1.2 Semantics" (CRD 24 September 2026, https://www.w3.org/TR/rdf12-semantics/).
+  "RDF 1.2 Semantics" (CRD 10 December 2026, https://www.w3.org/TR/rdf12-semantics/; first
+  written against the CRD of 24 September 2026, whose Appendix B proofs are kept below as
+  `appBInterp` / `appB_model_fails`).
   See `Rdf12/Concepts.lean` for conventions; coverage table: audit/semweb/coverage/rdf12.md.
 -/
 
@@ -196,8 +198,11 @@ MODELLING: a common carrier `U` with predicates `IR`, `IP` (so that IR and IP ma
 the text says: "The sets IP and IR may overlap, indeed IP can be a subset of IR").  `IEXT x a b`
 means `<a, b> ∈ IEXT(x)`; the partial mapping IEXT is total on `U` with empty extension outside
 `IP` (field `IEXT_prop`).  `IL` is `Option`-valued.  `IT` is a total function on `U` whose values
-outside `IR × IP × IR` are irrelevant.  `IL_eqv` records that IL is a mapping on literals as RDF
-terms (term-equal literals, e.g. differing only in language-tag case, have the same denotation). -/
+outside `IR × IP × IR` are irrelevant.  `IL_eqv` is a REPRESENTATION field, not a reading of the
+text: in RDF 1.2 `"chat"@fr` and `"chat"@FR` are one literal (Concepts 3.4), and IL is a mapping on
+literals; the Lean type `Literal` keeps the tag as written, so two Lean values can stand for the
+same RDF literal, and `IL_eqv` makes IL a function on RDF literals.  (Review NRDF-23: this is not
+a gap in the specification.) -/
 structure SimpleInterp where
   U : Type
   IR : U → Prop
@@ -252,7 +257,9 @@ def SimpleInterp.GraphTrueUnder (I : SimpleInterp) (A : BNode → I.U) (G : Grap
   ∀ t, G t → I.TrueUnder A t
 
 /-- Semantics 5.1, "Semantic condition for blank nodes": "I(E) = true if [I+A](E) = true for some
-mapping A from the set of blank nodes in E to IR". -/
+mapping A from the set of blank nodes appearing in E to IR" (wording of the 10 December 2026 draft;
+the 24 September draft said "blank nodes in E").  `A` is total on all blank nodes; its values on
+blank nodes not appearing in E play no role, so this is the same condition. -/
 def SimpleInterp.Satisfies (I : SimpleInterp) (G : Graph) : Prop :=
   ∃ A : BNode → I.U, (∀ b, I.IR (A b)) ∧ I.GraphTrueUnder A G
 
@@ -467,8 +474,8 @@ theorem every_graph_satisfiable (G : Graph) : Satisfiable G := by
   obtain ⟨z, hz⟩ := treeInterp_den t.o
   exact ⟨x, y, z, hx, hy, hz, trivial, trivial⟩
 
-/-- Semantics Appendix B, proof of "Every graph is simply satisfiable", read literally:
-"the simple interpretation with universe {x} union all (abstract) triple terms which can be
+/-- Semantics Appendix B as it stood in the CRD of 24 September 2026, proof of "Every graph is simply
+satisfiable", read literally: "the simple interpretation with universe {x} union all (abstract) triple terms which can be
 formed from x, IEXT(x) = <x,x>, IS(aaa) = x, IL(aaa) = x, IT(yyy,x,zzz) = <yyy,x,zzz>".
 Here `x = .star`, `IEXT(x) = {<x,x>}`, `IP = {x}`, `IT = tup`. -/
 def appBInterp : SimpleInterp where
@@ -491,10 +498,12 @@ def appBInterp : SimpleInterp where
 def gTT : Graph := Triple.single
   ⟨.iri ⟨"a"⟩, .iri ⟨"p"⟩, .tt (.iri ⟨"a"⟩) (.iri ⟨"p"⟩) (.iri ⟨"a"⟩)⟩
 
-/-- Observation (new): the interpretation described in the proof of "Every graph is simply
-satisfiable" (Appendix B) does NOT satisfy the graph `a p <<(a p a)>>`: the object denotes the
-triple `<x,x,x>`, which is not `x`, so the pair is not in `IEXT(x) = {<x,x>}`.  The statement is
-true (`every_graph_satisfiable`), the proof as written is not. -/
+/-- Observation 2: the interpretation described in the proof of "Every graph is simply
+satisfiable" (Appendix B of the 24 September 2026 draft) does NOT satisfy the graph `a p <<(a p a)>>`:
+the object denotes the triple `<x,x,x>`, which is not `x`, so the pair is not in
+`IEXT(x) = {<x,x>}`.  The statement is true (`every_graph_satisfiable`), the proof as written was
+not.  Already reported (w3c/rdf-semantics #205); the 10 December 2026 draft repairs it with
+`IEXT(x) = IR x IR` (`appBInterp2`, `appB_model_new_satisfies`). -/
 theorem appB_model_fails : ¬ appBInterp.Satisfies gTT := by
   rintro ⟨A, _, h⟩
   obtain ⟨x, y, z, hx, hy, hz, hp, hext⟩ := h _ rfl
@@ -502,6 +511,60 @@ theorem appB_model_fails : ¬ appBInterp.Satisfies gTT := by
   | tt _ _ _ _ _ _ =>
     obtain ⟨_, _, h3⟩ := hext
     cases h3
+
+/-- Semantics Appendix B, 10 December 2026 draft: "the simple interpretation with universe {x}
+union all (abstract) triple terms which can be formed from x, IEXT(x)= IR x IR, IS(aaa)=x,
+IL(aaa) = x, IT(yyy,x,zzz) = <yyy,x,zzz>".  IP = {x}. -/
+def appBInterp2 : SimpleInterp where
+  U := Tree
+  IR := fun _ => True
+  IP := fun y => y = .star
+  IEXT := fun y _ _ => y = .star
+  IS := fun _ => .star
+  IL := fun _ => some .star
+  IT := Tree.tup
+  nonempty := ⟨.star, trivial⟩
+  IEXT_prop := fun _ _ _ h => ⟨h, trivial, trivial⟩
+  IS_mem := fun _ => Or.inl trivial
+  IL_mem := fun _ _ _ => trivial
+  IL_eqv := fun _ _ _ => rfl
+  IT_mem := fun _ _ _ _ _ _ => trivial
+  IT_inj := fun _ _ _ _ _ _ _ _ _ _ _ _ h => by injection h with h1 h2 h3; exact ⟨h1, h2, h3⟩
+
+theorem appBInterp2_basic {t : Term} (h : t.IsBasic = true) :
+    ∃ u, appBInterp2.Den (fun _ => Tree.star) t u := by
+  cases t with
+  | iri _ => exact ⟨_, .iri⟩
+  | bnode _ => exact ⟨_, .bnode⟩
+  | lit _ => exact ⟨_, .lit rfl⟩
+  | tt _ _ _ => simp [Term.IsBasic] at h
+
+theorem appBInterp2_pred {p : Term} (h : p.isIri = true) :
+    appBInterp2.Den (fun _ => Tree.star) p Tree.star := by
+  cases p with
+  | iri _ => exact .iri
+  | _ => simp [Term.isIri] at h
+
+theorem appBInterp2_triple {t : Triple} (h : t.IsRdf) :
+    ∃ x z, appBInterp2.Den (fun _ => Tree.star) t.s x ∧
+      appBInterp2.Den (fun _ => Tree.star) t.p Tree.star ∧ appBInterp2.Den (fun _ => Tree.star) t.o z := by
+  induction h with
+  | basic hs hp ho =>
+    obtain ⟨x, hx⟩ := appBInterp2_basic (Term.isBasic_of_iriOrBnode hs)
+    obtain ⟨z, hz⟩ := appBInterp2_basic ho
+    exact ⟨x, z, hx, appBInterp2_pred hp, hz⟩
+  | nested hs hp _ ih =>
+    obtain ⟨x, hx⟩ := appBInterp2_basic (Term.isBasic_of_iriOrBnode hs)
+    obtain ⟨a, c, ha, hb, hc⟩ := ih
+    exact ⟨x, _, hx, appBInterp2_pred hp, .tt ha hb hc trivial rfl trivial⟩
+
+/-- Appendix B (10 December 2026 draft): "This interpretation satisfies every RDF graph."  Proved
+for RDF graphs (predicates are IRIs, also inside triple terms).  For generalized graphs with a
+triple term or literal in predicate position the claim does not apply (IP = {x}). -/
+theorem appB_model_new_satisfies (G : Graph) (hG : G.IsRdf) : appBInterp2.Satisfies G := by
+  refine ⟨fun _ => Tree.star, fun _ => trivial, fun t ht => ?_⟩
+  obtain ⟨x, z, hx, hy, hz⟩ := appBInterp2_triple (hG t ht)
+  exact ⟨x, Tree.star, z, hx, hy, hz, rfl, rfl⟩
 
 /-! ## 7. Literals and datatypes -/
 
@@ -539,6 +602,15 @@ structure DInterp (env : DtEnv) (D : Iri → Prop) extends SimpleInterp where
   dlsVal_IR : ∀ s t b, IR (dlsVal s t b)
   lsVal_inj : ∀ s t s' t', lsVal s t = lsVal s' t' → s = s' ∧ t = t'
   dlsVal_inj : ∀ s t b s' t' b', dlsVal s t b = dlsVal s' t' b' → s = s' ∧ t = t' ∧ b = b'
+  /-- Completion pass (December 2026): the embedded values are the values themselves ("A literal
+  with datatype d denotes the value obtained by applying this mapping"), so distinct values are
+  distinct elements, and a datatype value, a pair (rdf:langString) and a 3-tuple
+  (rdf:dirLangString) are never the same element.  Needed for the unsatisfiable graphs of 8.1.1
+  and 9.2.1 (disjoint value spaces). -/
+  emb_inj : ∀ v w, emb v = emb w → v = w
+  emb_ne_lsVal : ∀ v s t, emb v ≠ lsVal s t
+  emb_ne_dlsVal : ∀ v s t b, emb v ≠ dlsVal s t b
+  lsVal_ne_dlsVal : ∀ s t s' t' b, lsVal s t ≠ dlsVal s' t' b
   /-- "If rdf:langString is in D, then for every language-tagged string E with lexical form sss
   and language tag ttt, IL(E) = <sss, ttt'>, where ttt' is ttt converted to lower case using
   US-ASCII rules". -/
@@ -597,6 +669,8 @@ def DInterp.mono {env : DtEnv} {D E : Iri → Prop} (h : ∀ i, D i → E i) (I 
     emb := I.emb, embDty := I.embDty, lsVal := I.lsVal, dlsVal := I.dlsVal
     emb_IR := I.emb_IR, embDty_IR := I.embDty_IR, lsVal_IR := I.lsVal_IR
     dlsVal_IR := I.dlsVal_IR, lsVal_inj := I.lsVal_inj, dlsVal_inj := I.dlsVal_inj
+    emb_inj := I.emb_inj, emb_ne_lsVal := I.emb_ne_lsVal, emb_ne_dlsVal := I.emb_ne_dlsVal
+    lsVal_ne_dlsVal := I.lsVal_ne_dlsVal
     d_lang := fun hd => I.d_lang (h _ hd)
     d_dir := fun hd => I.d_dir (h _ hd)
     d_other := fun aaa hd h1 h2 => I.d_other aaa (h _ hd) h1 h2 }

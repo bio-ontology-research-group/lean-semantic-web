@@ -4,15 +4,16 @@
 
 - A Direct Mapping of Relational Data to RDF, W3C Recommendation, 27 September 2012, https://www.w3.org/TR/rdb-direct-mapping/ (fetched 10 Dec 2026; saved as `$DATA/semweb-audit-scratch/full/direct-mapping/src/dm.html`, text extract `dm.txt`). The whole document: Sections 1-4, Appendix A, Appendix B.
 - Errata for the Direct Mapping: https://www.w3.org/2001/sw/rdb2rdf/errata (saved as `src/errata.html`). The list for the Direct Mapping is empty.
-- Delegated to other documents (parameters): R2RML section 7.3 (IRI-safe percent-encoding) and 10.2 (natural mapping of SQL values), RFC 3987 (resolution against a base IRI), SQL `=`.
-- Lean: `Owl2Verify/SemWeb/Full/DirectMapping.lean` (namespace `Owl2Verify.SemWeb.Full.DirectMapping`). Earlier fragment: `Owl2Verify/SemWeb/RdfModel.lean` (Part 2), report `audit/semweb/rdf-model.md`; not imported, not edited.
+- Delegated to other documents: R2RML section 7.3 (IRI-safe percent-encoding; transcribed in the completion pass), R2RML 10.2 (natural mapping and canonical lexical form of SQL values; parameters), RFC 3987 section 6.5 / RFC 3986 section 5.2 (resolution against a base IRI; transcribed in the completion pass), RFC 3987 section 2.2 (`iunreserved`, `ucschar`) and RFC 3629 section 3 (UTF-8; both transcribed), SQL `=` (parameter). Saved under `$DATA/semweb-audit-scratch/full/direct-mapping/complete/src/` (`r2rml.txt`, `rfc3986.txt`, `rfc3987.txt` copied from the R2RML scratch directory; `rfc3629.txt` fetched from https://www.rfc-editor.org/rfc/rfc3629.txt on 11 Dec 2026).
+- W3C RDB2RDF test cases (https://www.w3.org/TR/rdb2rdf-test-cases/, files from https://dvcs.w3.org/hg/rdb2rdf-tests/): `create.sql` and `directGraph.ttl` of D001, D005, D009, D011, D013, D017, D021, D022, D024 fetched 11 Dec 2026 to `complete/tc/`; six of them transcribed (see Validation).
+- Lean: `Owl2Verify/SemWeb/Full/DirectMapping.lean` (imports only), `Owl2Verify/SemWeb/Full/DirectMapping/Core.lean` (the first translation), `Owl2Verify/SemWeb/Full/DirectMapping/Completion.lean` (completion pass); namespace `Owl2Verify.SemWeb.Full.DirectMapping` throughout. Earlier fragment: `Owl2Verify/SemWeb/RdfModel.lean` (Part 2), report `audit/semweb/rdf-model.md`; not imported, not edited.
 
 ## Summary
 
-- 92 items in the inventory: 74 full, 13 simplified, 4 parameter, 1 omitted.
-- 1,435 lines of Lean; 48 theorems and 8 `example`s (most theorems check a worked example or a rule on a concrete database by `decide`); no `sorry`, `axiom`, `native_decide`; `#print axioms` on all 48 theorems gives only `propext`, `Classical.choice`, `Quot.sound` (or fewer).
+- 97 items in the inventory: 81 full, 13 simplified, 2 parameter, 1 omitted (before the completion pass: 92 items, 74 full, 13 simplified, 4 parameter, 1 omitted).
+- 2,058 lines of Lean (Core 1,446, Completion 593, top file 19); 73 theorems and 8 `example`s (most theorems check a worked example, a test case or a rule on a concrete database by `decide`); no `sorry`, `axiom`, `native_decide`; `#print axioms` on all 73 theorems gives only `propext`, `Classical.choice`, `Quot.sound` (or fewer).
 - Limits in plain words:
-  1. Percent-encoding, the SQL-datatype-to-XSD conversion, SQL `=` and IRI resolution are parameters; the examples run on a sample instance (ASCII-only encoding, lexical forms kept as given, resolution by concatenation), so nothing is said about other datatypes or non-ASCII names.
+  1. The conversion of SQL values to RDF literals (natural literal and canonical lexical form, R2RML 10.2, which needs the XSD canonical mappings) and SQL `=` remain parameters; the checks run on sample instances (lexical forms kept as given, or integer-valued numbers canonicalised), so nothing is said about other datatypes. Percent-encoding and IRI resolution are now transcribed in full.
   2. Appendix B is a derivability relation plus an evaluator; their agreement with Section 3 and with Appendix A (as published) is checked on nine concrete databases and, for Appendix A with its restrictions removed, proved in general; the general equality of B and Section 3 is not proved.
   3. A blank node is identified with the row it belongs to; a multiset body is a list; a foreign key names its table; well-formedness of databases is a Boolean check, not part of the types.
 
@@ -21,18 +22,23 @@
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1 | Introduction (no formal content) | - | omitted | Informative prose only; nothing to translate. |
-| 2 | Direct graph is built from relative IRIs resolved against a base IRI | `resolveIri`, `resolveGraph`, `Params.resolve` | parameter | RFC 3987 resolution is a parameter; sample instance is concatenation. |
+| 2 | Direct graph is built from relative IRIs resolved against a base IRI | `resolveIri`, `resolveGraph`, `Params.resolve`, `resolve3986`, `parseUriRef`, `transformRef`, `mergePaths`, `removeDotSegments`, `recompose`, `pFull` | full | Completion pass: RFC 3986 5.2 (Appendix B parse, 5.2.2 strict, 5.2.3, 5.2.4, 5.3) transcribed, as RFC 3987 6.5 directs; all 42 examples of RFC 3986 5.4 checked. `Params.resolve` stays a field; `pFull` uses `resolve3986`. |
+| 2 | "Foreign keys ... establish a reference from any row in a table to exactly one row"; 2.1 prose: subject, predicate "composed from the foreign key column names, the referenced table, and the referenced column names", "reference row identifiers must coincide with the subject", no triples for NULL | `reference_object_is_row_subject`, `fk_same_columns_same_predicate`, `literalTriple_null` | full | Added in the completion pass. Coincidence proved for every database; the predicate prose contradicts Section 3 (Observation 15); "exactly one row" is not proved (Stated claims). |
 | 2.1 | Example: Addresses/People, direct graph (11 triples) | `addresses`, `people21`, `db21`, `exp21`, `ex21_direct_graph` | full | Checked by `decide`. |
 | 2.1 | Example resolved against base `http://foo.example/DB/` | `ex21_resolved` | full | All IRIs absolute; one triple checked verbatim. |
 | 2.2 | Example: foreign key to a candidate key (19 triples) | `db22`, `exp22`, `ex22_direct_graph` | full | One printed triple has a typo (Observation 11). |
 | 2.3 | Example: multi-column primary key | `db23`, `exp23`, `ex23_direct_graph` | full | Only five triples are printed; the rest of `exp23` is derived by replacing the Department identifier. |
 | 2.4 | Example: no primary key, blank nodes | `tweets`, `db24`, `expTweets`, `ex24_tweets_graph`, `ex24_direct_graph` | full | Printed graph differs on `tweeter` (Observation 12); `ex24_printed_plain`. |
 | 2.5 | Example: reference to a table with no primary key | `projects`, `taskAssignments`, `db25`, `ex25_projects_graph`, `ex25_tasks_graph` | full | Printed graph differs in three places (Observations 13, 14). |
+| 3 | "rows of each table and view in a database schema" | `viewTable`, `view_rows_are_blank` | full | Added in the completion pass. A view is a `Table` without keys, so its rows get blank nodes. |
+| 3 | "all IRIs are generated by appending to a base" | `appendBase`, `ex21_resolved_rfc`, `base_readings_differ` | full | Added in the completion pass; differs from the Section 2 RFC 3987 reading (Observation 18). |
 | 3 | SQL table: uniquely-named columns and a set of foreign keys | `Table`, `ForeignKey`, `tableWf` | full | Uniqueness is a Boolean check, not enforced by the type. |
-| 3 | Definition percent-encode | `Params.ue`, `ueR2RML` (sample), `p0_assumptions` | parameter | R2RML 7.3 is delegated. Sample instance is ASCII-only and proved IRI-safe. |
-| 3 | Canonical RDF literal / natural mapping of SQL values (R2RML 10.2) | `Params.natural`, `naturalDefault` (sample), `canon` | parameter | R2RML 10.2 is delegated. Sample instance keeps lexical forms as given. |
+| 3 | Identifiers "separated by the punctuation characters '#', ';', '/' and '='. All SQL identifiers are escaped following R2RML's escaping rules" | `ueIriSafe_escapes_separators` | full | Added in the completion pass: proved for every string. |
+| 3 | Definition percent-encode | `Params.ue`, `ueIriSafe`, `iriSafeChar`, `iunreserved`, `ucschar`, `utf8Octets`, `pctOctet`, `pFull_assumptions`; ASCII sample `ueR2RML` | full | Completion pass: R2RML 7.3 transcribed with RFC 3987 2.2 `iunreserved`/`ucschar` and RFC 3629 UTF-8; all five R2RML 7.3 examples checked (`r2rml_7_3_examples`); `ueR2RML` agrees on the strings of Section 2. |
+| 3 | Natural RDF literal of a SQL value (R2RML 10.2), used by the literal triple | `Params.natural`, `naturalDefault`, `naturalTC` (samples) | parameter | Needs the XSD canonical/lexical mappings for every SQL datatype (floating point, dates). Samples: lexical forms as given; `naturalTC` also canonicalises integer-valued INT and FLOAT. |
+| 3 | Canonical RDF lexical form (R2RML 10.2, "canonical lexical representation ... MUST be chosen"), used by the row node | `Params.canonical`, `canon`, `canonCell` | parameter | Separate parameter since the completion pass (Observation 17); same reason as the natural literal. |
 | 3 | Definition row node, table with a primary key | `rowNode` | full | 'in order' read as the declared order of the primary key list. |
-| 3 | Definition row node, table without a primary key (fresh blank node unique to this row) | `rowNode`, `BNode.pos` | simplified | A blank node is identified with (table, position of the row in the body). |
+| 3 | Definition row node, table without a primary key (fresh blank node unique to this row) | `rowNode`, `BNode.pos` | simplified | A blank node is identified with (table, position of the row in the body). Stays: graph equality up to blank-node renaming is not formalised (the test-suite checks fix the renaming by hand). |
 | 3 | Definition table IRI | `tableIRI` | full |  |
 | 3 | Definition literal property IRI | `literalPropertyIRI` | full |  |
 | 3 | Definition reference property IRI | `referencePropertyIRI` | full |  |
@@ -79,8 +85,8 @@
 | A.3 [32] | TypedLiteral ::= (lexicalForm, IRI) | `Literal.typed` | full |  |
 | A.3 [33] | IRI ::= RDF URI-reference as restricted by SPARQL | `Iri` | simplified | A relative or absolute string; no syntax check. |
 | A.3 [34] | lexicalForm ::= a Unicode String | `String` | full |  |
-| A.4 [35] | ue : String -> String (percent-encoding) | `Params.ue` | parameter | See Section 3 row 'percent-encode'. |
-| A.4 [36] | canon(r, c) (lexical form of the canonical literal) | `canon`, `canonCell` | full | On top of the parameter `Params.natural`. |
+| A.4 [35] | ue : String -> String (percent-encoding) | `Params.ue`, `ueIriSafe` | full | See Section 3 row 'percent-encode'. |
+| A.4 [36] | canon(r, c) (lexical form of the canonical literal) | `canon`, `canonCell` | full | On top of the parameter `Params.canonical`. |
 | A.4 [37] | phi : row node (primary key IRI, else a blank node unique to r) | `phi`, `BNodeReading` | full | Both readings of 'unique to r' (occurrence, value). |
 | A.4 [38] | table_IRI | `tableIRIA` | full |  |
 | A.4 [39] | literal_property_IRI | `litcol` | full |  |
@@ -134,13 +140,20 @@ Every check is a theorem proved by `decide` (kernel evaluation) unless said othe
 | Earlier audit, RDFMODEL-2 (A.4 drops literal and reference triples) | `lexicals_drops_literal`, `pkguard_drops_reference` |
 | Earlier audit, RDFMODEL-3 (literal and reference property IRI coincide) | `property_iri_clash` |
 | Section 2.1: no triples for NULL | `literalTriple_null` (proved for all rows) |
+| Section 2.1 note: reference objects coincide with row subjects | `reference_object_is_row_subject` (proved for every database) |
+| Section 3 base IRI, both readings | `ex21_resolved_rfc` (2.1 example, readings agree), `base_readings_differ` (base without '/', tables `.` and `..`) |
+| Section 3 views; separators escaped | `view_rows_are_blank`; `ueIriSafe_escapes_separators` (all strings) |
+| R2RML 7.3 table of IRI-safe versions (5 rows) and two non-ASCII cases | `r2rml_7_3_examples`, `ueR2RML_agrees_on_examples` |
+| RFC 3986 Appendix B example, 5.2.4 traces, 5.4.1 (23) and 5.4.2 (19) resolution examples | `rfc3986_appendixB_example`, `rfc3986_5_2_4_examples`, `rfc3986_5_4_1_normal`, `rfc3986_5_4_2_abnormal` |
+| Review NRDB-DM15 input `dm15.sql` (two foreign keys on column A) | `fk_same_columns_same_predicate` (same output as r2rml-kit in the review) |
+| W3C test suite D001 (no key, one row), D005 (duplicate rows, FLOAT canonical `3.0E1`), D009 (foreign key, NULL), D017 (Japanese identifiers, composite key, reference from a keyless table), D022 (reference to a UNIQUE key of a keyless table, columns reordered), D024 (NULL in referenced and referencing keys) | `tc_D001`, `tc_D005`, `tc_D009`, `tc_D017`, `tc_D022`, `tc_D024` (expected graph transcribed from `directGraph.ttl`, relative IRIs, blank-node bijection fixed by hand; parameters `pFull`); `rules_agree_tc` (Appendix B on D005 and D022) |
 
-The official RDB2RDF Direct Mapping test suite was not used (it needs SQL engines and full R2RML datatype conversion).
+Six of the 26 Direct Mapping test cases of the official RDB2RDF test suite are checked (above); the SQL input is transcribed by hand, not run through an SQL engine. Cases needing datatypes beyond the sample natural mapping (D016: dates, booleans, binaries, decimals) were not transcribed.
 
 ## Stated claims not proved
 
 - Section 2.5: "Relational database theory tells us that these rows must be unique as foreign keys reference candidate keys": not proved; `dereference` returns a list and is a single row only for well-formed databases (no theorem relating `databaseWf` to uniqueness of the dereferenced row).
-- Section 2.2 note: "Note that these reference row identifiers must coincide with the subject used for the triples generated from the referenced row": true by construction (both use `rowNode`); no separate theorem.
+- Section 2.1 note "these reference row identifiers must coincide with the subject used for the triples generated from the referenced row": proved in the completion pass (`reference_object_is_row_subject`).
 - A.4 "This denotational semantics is what we call the Direct Mapping": false as published (see `lexicals_drops_literal`); true for the `plain` reading (`databaseA_plain_eq_directGraph`).
 - Appendix B computes the same graph as Section 3: checked on nine databases only; `BDerives` and `directGraphB` are not proved equivalent in general.
 - A.2 "Table name uniquely defining this table in the database" and other well-formedness conditions: only a Boolean check (`databaseWf`); no theorem uses it.
@@ -162,6 +175,35 @@ The official RDB2RDF Direct Mapping test suite was not used (it needs SQL engine
 12. Section 2.4 prints `_:a <Tweets#tweeter> "7"` (plain literal) for an INT column, but Section 2.1 prints `<People#ID> 7` for INT; Section 3 gives the natural literal, so `"7"^^xsd:integer` (`ex24_printed_plain`). New (informative example).
 13. Section 2.5 prints `_:c <Projects#lead> <People/ID=8>` and no `ref-lead` triple; Section 3 gives `<Projects#lead> 8` and `<Projects#ref-lead> <People/ID=8>` (`ex25_printed_lead`). New (informative example).
 14. Section 2.5 prints the row IRI `<TaskAssignments/worker=7.project=pencil%20survey>`; Section 3 prescribes ';' (`ex25_printed_separator`). Already in the earlier audit (listed as editorial). The DDL also declares `FOREIGN KEY ("worker")` twice and the header of TaskAssignments says `Departments(name, city)`; ignored (a database holds a set of foreign keys).
-15. Section 3 builds the reference property IRI from the table and the foreign key's columns only, not the referenced table: two foreign keys of one table on the same columns to different tables get the same predicate (objects differ); and a column `ref-X` next to a foreign key on `X` clashes (RDFMODEL-3, `property_iri_clash`). The first part, two foreign keys on the same columns, is not in the earlier audit; no theorem written. No stated requirement is violated. Rated: underspecification, low impact.
-16. Section 3 "row node ... the percent-encoded form of the table name ... '/'": with R2RML 7.3 '.' is unreserved, so a table named `..` gives the relative IRI `../ID=1`, which RFC 3986 resolution rewrites. Already in the earlier audit (dot segments); not modelled (resolution is a parameter).
-17. Section 3 "the percent-encoded lexical form of the canonical RDF literal representation of the column value" (row node) and "the R2RML natural RDF literal representation of the column value" (literal triple) are two phrases for one R2RML function. Choice: `canon` is the lexical form of `natural`. New (editorial).
+15. Section 3 builds the reference property IRI from the table and the foreign key's columns only, not the referenced table: two foreign keys of one table on the same columns to different tables get the same predicate (objects differ); and a column `ref-X` next to a foreign key on `X` clashes (RDFMODEL-3, `property_iri_clash`). The first part, two foreign keys on the same columns, is not in the earlier audit; no theorem written. No stated requirement is violated. Rated: underspecification, low impact. Review (NRDB-DM15): confirmed, and stronger: the informative prose of Section 2.1 says the predicate is "composed from the foreign key column names, the referenced table, and the referenced column names", which the Section 3 definition and every example contradict; r2rml-kit follows Section 3. Completion pass: `fk_same_columns_same_predicate` checks the review's input (`C#ref-A` with objects `T1/ID=1` and `T2/ID=1`).
+16. Section 3 "row node ... the percent-encoded form of the table name ... '/'": with R2RML 7.3 '.' is unreserved, so a table named `..` gives the relative IRI `../ID=1`, which RFC 3986 resolution rewrites. Already in the earlier audit (dot segments). Completion pass: now modelled with the transcribed RFC 3986 resolution (`base_readings_differ`: the row IRI of table `..` resolves to `http://foo.example/ID=1`, outside the base `http://foo.example/DB/`; the table IRI of `.` is the base itself).
+17. Section 3 "the percent-encoded lexical form of the canonical RDF literal representation of the column value" (row node) and "the R2RML natural RDF literal representation of the column value" (literal triple) are two phrases for one R2RML function. Choice: `canon` is the lexical form of `natural`. New (editorial). Review: confirmed (editorial). Completion pass, correction: R2RML 10.2 defines the two separately: the natural RDF literal's lexical form is canonical only by "SHOULD", the "canonical RDF lexical form" by "MUST" ("It is used in the Direct Mapping when IRIs are generated"). So the phrases name two functions that may differ (for example a FLOAT stored as 30: literal `"30"^^xsd:double` allowed, row IRI must use `3.0E1`). The model now has two parameters, `Params.natural` and `Params.canonical`; the earlier choice forced them to agree.
+18. Section 2 (informative): "The algorithms in this document compose a graph of relative IRIs which must be resolved against a base IRI [RFC3987] to form an RDF graph"; Section 3 (normative): "A base IRI defines a web space for the IRIs in this graph; for the purposes of this specification, all IRIs are generated by appending to a base." Resolution (RFC 3986 5.2 via RFC 3987 6.5) and appending agree only when the base ends in '/' and has no query or fragment and the generated relative IRI has no dot segment. For the base `http://foo.example/DB` (no final '/') resolution gives `http://foo.example/People/ID=7` and appending `http://foo.example/DBPeople/ID=7`; for a table named `..` they differ as in Observation 16. Choice: both readings are executable (`resolve3986`, `appendBase`); `base_readings_differ` shows the difference, `ex21_resolved_rfc` that the document's examples (base with final '/') do not distinguish them. The dot-segment part is in the earlier audit; the base-form part is new. Rated: underspecification, low impact (every example and test case uses a base ending in '/').
+
+## Completion pass (December 2026)
+
+Corrections from the review (`audit/semweb/newdefects/rdb.md`, NRDB-DM1..DM17):
+- No Direct Mapping observation was refuted; no Lean change was needed for a refutation.
+- Observation 15 (NRDB-DM15): review result added; new theorem `fk_same_columns_same_predicate` on the review's input.
+- Observation 17: corrected after reading R2RML 10.2: natural literal and canonical lexical form are two functions; new field `Params.canonical`, used by `canonCell` (row node, A [36], `generateRowIRI`); the sample `p0` sets it to the lexical form of `naturalDefault`, so every earlier check is unchanged.
+
+Rows moved to full:
+- Section 2 resolution against a base IRI (was parameter): RFC 3986 5.2 transcribed (`resolve3986` and its parts); 42 RFC examples checked.
+- Section 3 percent-encode and A.4 [35] `ue` (were parameter): R2RML 7.3 transcribed with RFC 3987 `iunreserved`/`ucschar` and RFC 3629 UTF-8 (`ueIriSafe`); R2RML 7.3 examples checked.
+
+Rows added (5): Section 2 / 2.1 prose (reference coincidence proved for every database; predicate prose against Section 3), Section 3 views, Section 3 "appending to a base", Section 3 separators escaped (proved for every string), and the canonical lexical form as a separate parameter.
+
+Other changes: the module is split into `DirectMapping/Core.lean` (the first translation, declarations unchanged except the new field `Params.canonical`) and `DirectMapping/Completion.lean`; `DirectMapping.lean` imports both. New parameter instance `pFull` (full percent-encoding, RFC 3986 resolution, sample `naturalTC`) with `pFull_assumptions`. Six W3C test cases checked (`tc_D001` ... `tc_D024`), and Appendix B checked against Section 3 on two of them (`rules_agree_tc`). Observation 16 is now modelled; Observation 18 added.
+
+Still simplified or parameter, with reasons:
+- Row node blank node (`BNode.pos`), A.3 [29] BlankNode: blank nodes carry the row they belong to; graph equality up to blank-node renaming is not formalised.
+- A.1 notations, A.2.1 [1] Database, [3] Body, A.3 [24] Graph: sets and multisets are lists read up to order (and duplicates); invariance of the mapping under reordering is not proved (blank-node labels depend on row positions, so it would need equality up to renaming).
+- A.2.1 [6] ForeignKey: referenced table by name, because the printed type is cyclic (Observation 1); a defect of the text, not of the translation.
+- A.2.2 [18] lexicals: as printed it is ill-typed; one reading chosen (Observation 2).
+- A.2.2 [21] table: not a function as printed (Observation 3).
+- A.2.2 [23] dereference: returns a list of matching rows; uniqueness for well-formed databases not proved.
+- A.3 [33] IRI: no syntax check; the RFC 3987 IRI grammar with the SPARQL restrictions is another specification in full.
+- B generateRowIRI: needs the schema for column datatypes (Observation 8), a gap in the text.
+- B.2.2: repaired variable clash (Observation 6), a defect in the text.
+- Parameters: the natural RDF literal and the canonical lexical form (R2RML 10.2 needs the XSD canonical mappings of every SQL datatype, including floating point), and SQL `=`.
+- Section 1 (introduction): omitted, no formal content.

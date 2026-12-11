@@ -348,6 +348,99 @@ theorem axiomClosureFuel_sound (resolve : Resolver) (fuel : Nat) (O : Ontology) 
 /-- For the root ontology, standardising apart is the identity. -/
 theorem standardizeApart_none (ax : Axiom) : ax.standardizeApart none = ax := rfl
 
+/-- Structural Specification, Section 5.6.2: "if anonymous individuals with the same node ID
+    occur in two different ontologies in the import closure of O, then one of these
+    individuals MUST be replaced in the axiom closure of O with a fresh anonymous individual".
+    Anonymous individuals as written in an ontology have the empty scope; import IRIs are
+    nonempty. Then two anonymous individuals reached under different keys never coincide
+    after standardisation, whatever their node IDs. -/
+theorem standardizeInd_apart {k1 k2 : Option IRI} (hk : k1 ≠ k2)
+    (h1 : ∀ i, k1 = some i → i ≠ "") (h2 : ∀ i, k2 = some i → i ≠ "") (n1 n2 : String) :
+    standardizeInd k1 (.anon "" n1) ≠ standardizeInd k2 (.anon "" n2) := by
+  match k1, k2 with
+  | none, none => exact absurd rfl hk
+  | none, some j =>
+    intro h
+    simp only [standardizeInd, Individual.anon.injEq] at h
+    exact h2 j rfl h.1.symm
+  | some i, none =>
+    intro h
+    simp only [standardizeInd, Individual.anon.injEq] at h
+    exact h1 i rfl h.1
+  | some i, some j =>
+    intro h
+    simp only [standardizeInd, Individual.anon.injEq] at h
+    exact hk (by rw [h.1])
+
+/-! ## Annotations (Section 1)
+
+Section 1: "OWL 2 allows ontologies, anonymous individuals, and axioms to be annotated;
+furthermore, annotations themselves can contain additional annotations. All these types of
+annotations, however, have no semantic meaning in OWL 2 and are ignored in this document."
+The annotation syntax is transcribed from the Structural Specification (Sections 3, 10.1,
+10.2); `AnnotatedOntology.strip` forgets it, and satisfaction of an annotated ontology is
+satisfaction of its stripped form (`Interpretation.SatAnnotatedOntology`). -/
+
+/-- Structural Specification 10.1: "AnnotationValue := AnonymousIndividual | IRI | Literal". -/
+inductive AnnotationValue where
+  | anonymousIndividual (a : Individual)
+  | iri (i : IRI)
+  | literal (lt : Literal)
+
+/-- Structural Specification 10.1: "Annotation := 'Annotation' '(' annotationAnnotations
+    AnnotationProperty AnnotationValue ')'", "annotationAnnotations := { Annotation }". -/
+inductive Annotation where
+  | mk (annotationAnnotations : List Annotation) (property : IRI) (value : AnnotationValue)
+
+/-- Structural Specification 10.2.1: "AnnotationSubject := IRI | AnonymousIndividual". -/
+inductive AnnotationSubject where
+  | iri (i : IRI)
+  | anonymousIndividual (a : Individual)
+
+/-- Structural Specification 10.2: "AnnotationAxiom := AnnotationAssertion |
+    SubAnnotationPropertyOf | AnnotationPropertyDomain | AnnotationPropertyRange", each with
+    its axiom annotations. -/
+inductive AnnotationAxiomContent where
+  | AnnotationAssertion (axiomAnnotations : List Annotation) (ap : IRI)
+      (subject : AnnotationSubject) (value : AnnotationValue)
+  | SubAnnotationPropertyOf (axiomAnnotations : List Annotation) (sub sup : IRI)
+  | AnnotationPropertyDomain (axiomAnnotations : List Annotation) (ap : IRI) (domain : IRI)
+  | AnnotationPropertyRange (axiomAnnotations : List Annotation) (ap : IRI) (range : IRI)
+
+/-- An axiom as it occurs in an ontology: a logical axiom or declaration with its
+    "axiomAnnotations := { Annotation }", or an annotation axiom. -/
+inductive AnnotatedAxiom where
+  | axiom (axiomAnnotations : List Annotation) (ax : Axiom)
+  | annotationAxiom (content : AnnotationAxiomContent)
+
+/-- Structural Specification 3.5 / functional syntax: "Ontology := 'Ontology' '('
+    [ ontologyIRI [ versionIRI ] ] directlyImportsDocuments ontologyAnnotations axioms ')'". -/
+structure AnnotatedOntology where
+  ontologyIRI : Option IRI := none
+  versionIRI : Option IRI := none
+  imports : List IRI := []
+  annotations : List Annotation := []
+  axioms : List AnnotatedAxiom
+
+/-- Forget axiom annotations; annotation axioms become the meaningless `AnnotationAxiom`. -/
+def AnnotatedAxiom.strip : AnnotatedAxiom → Axiom
+  | .axiom _ ax => ax
+  | .annotationAxiom _ => .AnnotationAxiom
+
+/-- Forget ontology annotations, the version IRI and all axiom annotations ("ignored in this
+    document"). -/
+def AnnotatedOntology.strip (O : AnnotatedOntology) : Ontology :=
+  { ontologyIRI := O.ontologyIRI, imports := O.imports,
+    axioms := O.axioms.map AnnotatedAxiom.strip }
+
+/-- Ontology annotations do not change the stripped ontology. -/
+theorem AnnotatedOntology.strip_annotations (O : AnnotatedOntology) (anns : List Annotation) :
+    ({ O with annotations := anns }).strip = O.strip := rfl
+
+/-- Axiom annotations do not change the stripped axiom. -/
+theorem AnnotatedAxiom.strip_axiomAnnotations (anns anns' : List Annotation) (ax : Axiom) :
+    (AnnotatedAxiom.axiom anns ax).strip = (AnnotatedAxiom.axiom anns' ax).strip := rfl
+
 /-- The axiom closure of an ontology without imports is its own axiom list. -/
 theorem inAxiomClosure_noImports (resolve : Resolver) (O : Ontology) (h : O.imports = [])
     (ax : Axiom) : InAxiomClosure resolve O ax ↔ ax ∈ O.axioms := by

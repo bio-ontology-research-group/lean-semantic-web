@@ -60,15 +60,18 @@ Logged evaluation outputs across twelve reasoners live in [`w3c_ext/results/`](w
 
 ### Full specification translations
 
-`Owl2Verify/SemWeb/Full/` holds complete Lean translations of 32 specification groups (RDF 1.1
-and 1.2, the Turtle family, RDFC-1.0, Direct Mapping, R2RML, RDFa, JSON-LD 1.1, the OWL 2
-documents, SPARQL 1.1 Query, Update and Entailment Regimes, SHACL, ShEx, the RIF dialects, SWRL,
-SKOS, PROV, OWL-Time, SOSA/SSN, ORG, DCAT): about 97,000 lines. Of 4,671 normative items, 3,700
-are translated in full; the rest are simplified, taken as explicit parameters, or omitted, as
-recorded item by item in [`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every
-theorem is axiom-audited by `lake env lean AuditAxiomsSemWebFull.lean`.
+`Owl2Verify/SemWeb/Full/` holds Lean translations of 50 specification groups (RDF 1.1 and 1.2,
+RDF Schema, RDF/XML, the Turtle family, RDFC-1.0, XSD datatypes, Direct Mapping, R2RML, RDFa,
+CSV on the Web, JSON-LD 1.1 with framing, the OWL 2 documents including the Manchester and XML
+syntaxes, SPARQL 1.1 Query, Update, Entailment Regimes, Federated Query, result formats, Protocol
+and Service Description, SHACL, ShEx, the RIF dialects, SWRL, SKOS, PROV, OWL-Time, SOSA/SSN,
+ORG, DCAT, Data Cube, LDP, Web Annotation, ODRL, Verifiable Credentials): about 213,000 lines.
+Of 6,981 normative items, 5,957 are translated in full; the rest are simplified, taken as
+explicit parameters, or omitted, as recorded item by item in
+[`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every theorem is axiom-audited by
+`lake env lean AuditAxiomsSemWebFull.lean`.
 
-Translating produced 524 observations about the texts. An independent audit of each
+The first 32 translations produced 524 observations about the texts (observations from the December 2026 extension are recorded in the coverage files and not yet audited). An independent audit of each
 ([`audit/semweb/newdefects/`](audit/semweb/newdefects/README.md)) confirmed 41 defects in
 normative text, found 55 already known and refuted 83; for 11 there is evidence of wrong or
 divergent behaviour with real data, real code or user reports, and for about 20 more the tested

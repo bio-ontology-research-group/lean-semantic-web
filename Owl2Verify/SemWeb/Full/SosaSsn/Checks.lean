@@ -128,16 +128,19 @@ theorem doc_core_modules_closed :
     [sosaIri, ssnIri, ssnSystemIri].all (Lib.signatureClosed docLib) = true ∧
     (Lib.undeclared docLib samplingIri) = [skosN "Concept"] := by decide +kernel
 
-/-- Under the file imports, every module of the specification except the DUL and PROV alignments is
-signature-closed. -/
+/-- Under the file imports (alignment axioms as printed), every module of the specification except
+the DUL and PROV alignments is signature-closed.  With the served alignment files the PROV module
+is closed as well (`served_prov_closed`, `FileChecks`). -/
 theorem file_modules_closed :
     [sosaIri, ssnIri, ssnSystemIri, samplingIri, ssnxAlignIri, omAlignIri, oboeAlignIri].all
       (Lib.signatureClosed fileLib) = true := by decide +kernel
 
 /-- Section 2: "the Dolce-UltraLite Alignment Module imports the SSN Ontology which itself imports
 the SOSA Ontology."  The served file `ssn/dul` does not import SSN (it imports DUL and the Sample
-Relations module): SSN is not in its import closure, and 15 names it uses from SSN or old SSN are
-declared nowhere in the closure. -/
+Relations module): SSN is not in its import closure, and 15 names its printed rows use from SSN
+or old SSN (13 SSN names and the two old-SSN names of the last row of 6.1.2) are declared nowhere
+in the closure.  For the served file, whose rows use the 13 SSN names only, see
+`served_dul_undeclared` (`FileChecks`). -/
 theorem dul_file_does_not_import_ssn :
     (Lib.closure fileLib dulAlignIri).contains ssnIri = false ∧
     (Lib.undeclared fileLib dulAlignIri).length = 15 := by decide +kernel
@@ -155,7 +158,10 @@ theorem ssnx_doc_missing_system_import :
   decide +kernel
 
 /-- Section 6.5.3 prints `sosa:invokedBy sub-property of prov:wasAssociatedWith`, but SOSA/SSN
-define no `sosa:invokedBy`: it is the only undeclared name of the PROV alignment. -/
+define no `sosa:invokedBy`: it is the only undeclared name of the PROV alignment as printed (both
+libraries use the printed rows).  Review (NVOCB-6): a stale row left after the rename of
+`invokedBy` to `madeByActuator` (change log); the served file has no such row
+(`served_prov_closed`, `FileChecks`). -/
 theorem prov_invokedBy_undeclared :
     (Lib.undeclared docLib provAlignIri) = [sosa "invokedBy"] ∧
     (Lib.undeclared fileLib provAlignIri) = [sosa "invokedBy"] := by decide +kernel

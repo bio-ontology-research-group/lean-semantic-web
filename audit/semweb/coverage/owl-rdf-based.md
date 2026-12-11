@@ -17,19 +17,22 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 
 ## Summary
 
-- 267 items: 240 full, 12 simplified, 5 parameter, 10 omitted.
-- 3,105 Lean lines (7 files), 57 theorems and examples; no sorry, axioms only propext, Classical.choice, Quot.sound.
+- 283 items: 259 full, 8 simplified, 5 parameter, 11 omitted (before the completion pass of December 2026:
+  267 items, 240 / 12 / 5 / 10).
+- 3,496 Lean lines (7 files), 73 theorems and examples (before: 3,105 lines, 57); no sorry, axioms only propext,
+  Classical.choice, Quot.sound.
 - Every row of Tables 3.1-3.4, 4.1, 5.1-5.15, 6.1-6.5 and 8.1-8.6 is a separate Lean field or list entry.
   Tables 5.2 and 5.3 are data (31 + 33 and 55 + 9 rows) read by one interpreter; the check
   `table32_covered_by_52_53` proves every IRI of Table 3.2 has exactly one row there.
 - Three most important limits:
   1. The datatypes of the Structural Specification (lexical spaces, value spaces, facets) are a parameter
      (`DatatypeSpec`); only the properties used here (xsd:nonNegativeInteger = natural numbers, plain literals,
-     injectivity) are assumed. Datatypes are named by IRIs but are not themselves elements of the universe
-     (IS(u) = d is simplified to "names of the same datatype denote the same individual").
+     injectivity) are assumed.
   2. Section 7 depends on the Direct Semantics, the reverse RDF mapping and the OWL 2 DL restrictions; these
      are parameters, so Theorem 7.1 and the Balancing Lemma are stated, not proved (only the step "lemma +
-     relationship 4 imply the theorem" is proved). The proof sketch itself is not formalised.
+     relationship 4 imply the theorem" is proved). The proof sketch itself is not formalised beyond its two
+     example calculations; the Section 7.1 example is checked on both sides (RDF-Based and, for the constructs
+     it uses, Direct).
   3. No model of the semantics is built: consistency of Sections 4-5 is not shown, and under the literal
      reading of Table 5.7 datatype restrictions with facets are in fact unsatisfiable (Observation 2). The
      n-ary owl:onProperties rows use an undefined tuple membership and are modelled with a parameter
@@ -63,18 +66,18 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 4.1 | Datatype map: set of name-datatype pairs, no IRI twice | `DatatypeMap`, `DatatypeMap.WF` | full | partial function makes uniqueness structural |
 | 4.1 | Definition 4.1 OWL 2 RDF-Based Datatype Map | `IsOwl2DatatypeMap` | full | over the parameter `DatatypeSpec.spec`; extra datatypes allowed |
 | 4.1 | Note: for D exclusively of Table 3.3 datatypes, all facet values have datatypes | `Claim41_FacetValuesAvailable`, `FacetValuesCovered`, `ExclusivelyTable33` | parameter | stated claim; depends on the delegated datatypes; not proved |
-| 4.2 | D-interpretation tuple (IR, IP, IEXT, IS, IL, LV) | `Interp` | simplified | IR is a type `U`; IEXT total with `IEXT_dom` (empty outside IP); data values embedded by injective `dv` |
+| 4.2 | D-interpretation tuple (IR, IP, IEXT, IS, IL, LV) | `Interp` | full | equivalent representation: IR is a type `U`; IEXT total with `IEXT_dom` (empty outside IP); data values and datatypes are members of IR through the injective embeddings `dv`, `dtv` |
 | 4.2 | IR nonempty, contains denotations of names | `Interp.nonempty` | full |  |
 | 4.2 | LV ⊆ IR contains plain literals in V | `SimpleConds.plain_LV` | full | plain literals as data values via `DatatypeSpec.plain` (parameter) |
 | 4.2 | LV contains the value spaces of each datatype of D | `DConds.VS_LV` | full |  |
-| 4.2 | IS(u) = d for (u,d) ∈ D | `DConds.IS_dt` | simplified | datatypes are not elements of `U`; names of D denote the same individual iff they name the same datatype |
+| 4.2 | IS(u) = d for (u,d) ∈ D | `DConds.IS_eq`, `Interp.dtv`, `DConds.IS_dt` | full | IS(u) = dtv(d); `DConds.IS_dt` (names of D co-denote iff they name the same datatype) is now a derived theorem |
 | 4.2 | IL("s"^^u) = L2V(d)(s) if IS(u)=d, s ∈ LS(d); otherwise not in LV | `DConds.IL_known`, `DConds.IL_unknown` | full | `IL_unknown` is the Section 4.2 wording, stronger than RDF Semantics 5.1 (Observation 1) |
 | 4.2 | Convention I(x) for IL/IS | `Interp.den`, `Interp.denLit` | full |  |
 | 4.2 | Semantic conditions for ground graphs and blank nodes (RDF Semantics 1.4, 1.5) | `Interp.holds`, `Interp.satisfies`, `Interp.holdsG` | full | blank assignment total on identifiers |
-| 4.2 | RDF interpretation conditions + RDF axiomatic triples (RDF Semantics 3.1) | `RdfConds`, `rdfAxioms`, `rdfAxiomsCmp` | simplified | rdf:XMLLiteral conditions only via the datatype map (XML canonicalisation delegated) |
+| 4.2 | RDF interpretation conditions + RDF axiomatic triples (RDF Semantics 3.1) | `RdfConds`, `rdfAxioms`, `rdfAxiomsCmp`, `rdf_xmlLiteral_conds` | full | the two rdf:XMLLiteral conditions are proved from the datatype conditions (`rdf_xmlLiteral_conds`); the XML value itself is L2V of the parameter datatype (row 3.3) |
 | 4.2 | RDFS interpretation conditions + RDFS axiomatic triples (RDF Semantics 4.1) | `RdfsConds`, `rdfsAxioms`, `rdfsAxiomsCmp` | full | all 11 conditions; ICEXT/IC definitional |
 | 4.2 | General semantic conditions for datatypes (RDF Semantics 5.1) | `DConds` | full | see IS(u)=d simplification |
-| 4.2 | D-interpretation with facets (facet IRIs in V; facet values in some VS(d*)) | `FacetConds` | full | second clause constrains D only (Observation 6) |
+| 4.2 | D-interpretation with facets (facet IRIs in V; facet values in some VS(d*)) | `FacetConds` | full | second clause constrains D only (Observation 6; review: not a defect) |
 | 4.2 | Definition 4.2 OWL 2 RDF-Based Interpretation | `IsOwl2Interp`, `DInterp` | full | vocabulary requirement `isOwl2RequiredVocab`; `tupleExt` for n-ary rows (Observation 3) |
 | 4.3 | Definition 4.3 OWL 2 RDF-Based Satisfaction | `Owl2Satisfies` | full |  |
 | 4.3 | Definition 4.4 OWL 2 RDF-Based Consistency | `Owl2Consistent` | simplified | universes restricted to Lean `Type` |
@@ -193,6 +196,7 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 5.3 | Table 5.3 row owl:withRestrictions: I(E) ∈ IP, IEXT(I(E)) ⊆ IDC × ISEQ | `table53` entry 55, `PropRow.holds`, `Table53` | full |  |
 | 5.3 | Facet IRIs of Section 3.4: I(E) ∈ IODP, IEXT(I(E)) ⊆ IR × LV | `table53Facets`, `Table53` | full | 9 generated rows |
 | 5.3 | Informative notes (top/bottom properties) | `top_bottom_properties` | full | proved |
+| 5.3 | Informative note: values of owl:deprecated / owl:hasSelf unrestricted, no nontrivial conclusions | `table53` rows (⊆ IR × IR), `Table56.hasSelf` | full | the value v is universally quantified and unused in the owl:hasSelf row |
 | 5.4 | Table 5.4 row intersectionOf iff | `Table54.intersectionOf` | full | n = 0 gives ICEXT(z) = IR |
 | 5.4 | Table 5.4 row intersectionOf of datatypes, n ≥ 1 → z ∈ IDC | `Table54.intersectionOf_dt` | full |  |
 | 5.4 | Table 5.4 row unionOf iff | `Table54.unionOf` | full |  |
@@ -219,7 +223,9 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 5.7 | IFS(d) := {(I(F), v) | (F,v) ∈ FS(d)} | `IFS` | full | d an individual: datatypes of D named by u with IS(u) = d |
 | 5.7 | IF2V(d)((I(F),v)) := F2V(d)((F,v)) | `IF2V` | simplified | read as a relation; ill-defined when two facet IRIs co-denote (Observation 4) |
 | 5.7 | Table 5.7 row (datatype restriction) | `Table57` | full | literal reading; makes restrictions with ≥ 1 facet unsatisfiable (Observation 2, `g57_inconsistent`) |
-| 5.7 | Special cases (no facets: equivalent datatype; facet outside FS: inconsistent) (informative) | `Table57` | full | consequences of the row, not separately proved |
+| 5.7 | Special case: no facet-value pair gives a datatype equivalent to the original | `t57_no_facets_equivalent` | full | proved (completion pass) |
+| 5.7 | Special case: facet-value pair outside the facet space makes the ontology inconsistent | `t57_facet_outside_FS_inconsistent` | full | proved |
+| 5.7 | Special case: a restriction with ≥ 1 facet on a datatype with empty facet space is inconsistent | `t57_empty_FS_inconsistent` | full | proved |
 | 5.8 | Table 5.8 row rdfs:subClassOf iff | `Table58.subClassOf` | full |  |
 | 5.8 | Table 5.8 row rdfs:subPropertyOf iff | `Table58.subPropertyOf` | full |  |
 | 5.8 | Table 5.8 row rdfs:domain iff | `Table58.domain` | full |  |
@@ -255,6 +261,7 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 5.15 | Table 5.15 row … if-then-exists | `Table515.npa_individual_ex` | full |  |
 | 5.15 | Table 5.15 row sourceIndividual/assertionProperty/targetValue, if-then | `Table515.npa_value` | full |  |
 | 5.15 | Table 5.15 row … if-then-exists | `Table515.npa_value_ex` | full |  |
+| 5.15 | Note: the owl:targetValue form coerces the target into a data value | `npa_targetValue_coerced` | full | proved |
 | 5 | All of Section 5 | `Sec5` | full |  |
 | 6 | Introduction: no normative axiomatic triples (informative) | — | omitted | no formal content |
 | 6.1 | Examples (1)–(5) and their restatement as conditions | `sec61Examples`, `sec61Examples_are_axioms`, `sec61_restated` | full | proved |
@@ -267,18 +274,21 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 6.4 | Table 6.5 (17 triples) | `table65`, `table6_sizes`, `table6_derivable`, `table6_valid` | full | all derivable and valid |
 | 7 | OWL 2 DL entailment query; OWL 2 Direct entailment | `DirectSide` | parameter | reverse mapping, DL restrictions and Direct Semantics delegated |
 | 7.1 | Example graphs G1*, G2*, G1, G2 | `g71G1s`, `g71G2s`, `g71G1`, `g71G2`, `ex71_resolutions` | full |  |
-| 7.1 | F(G1*), F(G2*), F(G1), F(G2) in Functional Syntax; Direct entailment between them | — | omitted | needs the Structural Specification and Direct Semantics |
+| 7.1 | F(G1*), F(G2*), F(G1), F(G2) in Functional Syntax; "F(G1*) OWL 2 Direct entails F(G2*)", "F(G1) OWL 2 Direct entails F(G2)" | `Fn.Ontology`, `Fn.FG1s`, `Fn.FG2s`, `Fn.FG1`, `Fn.FG2`, `Fn.DirectEntails`, `Fn.FG1s_entails_FG2s`, `Fn.FG1_entails_FG2` | full | Direct Semantics given for exactly the constructs that occur (class names, ObjectUnionOf, SubClassOf, EquivalentClasses; declarations, annotations, ontology IRIs without meaning); the reverse mapping F is not recomputed |
+| 7.1 | "all the applied changes preserve the formal meaning ... under the OWL 2 Direct Semantics" | `Fn.FG1_FG2_equivalent` | full | F(G1) ≡ F(G1*), F(G2) ≡ F(G2*) proved |
 | 7.1 | Reasons 1–4: G1* does not RDF-Based entail G2* | — | omitted | would need an OWL 2 RDF-Based countermodel; not proved |
 | 7.1 | G1 OWL 2 RDF-Based entails G2 | `ex71_G1_entails_G2` | full | proved for every datatype map |
 | 7.2 | Technical note: corresponding datatype map F(D) | `DirectDatatypeMap`, `translateDM`, `translateDM_table33` | full | ⋅FS indexed by datatype (Observation 8) |
 | 7.2 | Theorem 7.1 (Correspondence Theorem) | `Theorem71` | parameter | stated claim over delegated parameters; not proved |
-| 7.3 | Definition (Balanced) | `Balanced`, `HeaderCond`, `LitOcc`, `SubGraph`, `CPView` | simplified | CP outputs (entity types, encodings of constructs) are parameters |
-| 7.3 | Balancing Lemma | `BalancingLemma` | simplified | stated claim; "an algorithm exists" weakened to existence of outputs; not proved |
+| 7.3 | Definition (Balanced) | `Balanced`, `HeaderCond`, `LitOcc`, `SubGraph`, `CPView` | simplified | CP outputs (entity types, encodings of constructs) are parameters: they belong to the canonical parsing of the Mapping to RDF Graphs, which this module may not import |
+| 7.3 | Condition 2.1: entity types and their vocabulary class IRIs (Mapping Table 7) | `EntityType`, `EntityType.vocabClass`, `CPView.typing` | full | the entity types found by CP stay a parameter (`CPView.entityType`) |
+| 7.3 | Balancing Lemma, valid inputs | `ValidInput` | full |  |
+| 7.3 | Balancing Lemma | `BalancingLemma` | simplified | stated claim, not proved; "an algorithm exists that terminates" is a total function `alg` on graph pairs (output independent of D); computability is not expressed because graphs are predicates |
 | 7.3 | Proof of the Balancing Lemma (steps 1–11, A–D) | — | omitted | informative proof sketch over delegated CP |
 | 7.3 | Proof of the theorem from the lemma (relationships 1–3) | `BalancedEntailment`, `theorem71_of_parts` | full | the composition step is proved; relationship 4 stays a stated claim |
 | 7.3 | Step 1: construction of J (ΔI := IR, ΔD := LV) | `proofsketch_step1_domains_overlap` | simplified | only the domain clash is formalised (earlier audit's slip) |
 | 7.3 | Step 2 example calculation | `step2_example` | full | proved |
-| 7.3 | Step 3 example calculation | `ex71_G1_entails_G2` (subClassOf case) | simplified | covered inside the 7.1 proof |
+| 7.3 | Step 3 example calculation and the ontology-header case | `step3_example`, `step3_header` | full | proved |
 | 8 | Comprehension conditions not normative; "proven to lead to formal inconsistency" | `comprehension_inconsistent`, `no_owl2_interp_with_comprehension` | full | proved (Russell argument with hasSelf on rdf:type and complementOf) |
 | 8.1 | Table 8.1 sequences | `Table81` | full | n = 0 omitted (vacuous) |
 | 8.2 | Table 8.2 row intersectionOf | `Table82.intersectionOf` | full |  |
@@ -303,8 +313,17 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 8.4 | Table 8.4 row QC_data | `Table84.QC_data` | full |  |
 | 8.5 | Table 8.5 datatype restrictions | `Table85` | full |  |
 | 8.6 | Table 8.6 inverse properties | `Table86` | full |  |
+| 8.6 | Example graph "_:x owl:inverseOf ex:p . _:x rdfs:subPropertyOf owl:topObjectProperty" true with Table 8.6 | `t86_example` | full | proved |
 | 8 | All comprehension conditions | `Comprehension` | full |  |
-| 9 | Changes from OWL 1 (informative): generalized syntax, facets, comprehension, Issue 120, AllDifferent, DataRange, ontology properties, nonempty enumerations, nomenclature | — | omitted | history; the Issue 119 claim is proved under Section 8; the current conditions they describe are in Section 5 |
+| 9 | Generalized Graph Syntax [EXT]: IRIs, generalized triples; OWL 1 graphs still legal | `Triple`, `Graph.isStandard` | full | standard graphs are a special case of `Graph` |
+| 9 | Facets for Datatypes [EXT] | Section 4.1 / 4.2 rows (`Datatype.FS`, `FacetConds`) | full |  |
+| 9 | Correspondence Theorem and Comprehension Conditions [DEV]: comprehension + Section 5 inconsistent (Issue 119) | `no_owl2_interp_with_comprehension` | full | proved |
+| 9 | Flawed Semantics of Language Constructs with Argument Lists [DEV] (Issue 120) | — | omitted | the OWL 1 conditions are not quoted in this document (would need the OWL 1 RDF-Compatible Semantics); the revised conditions are Tables 5.4 / 5.5 |
+| 9 | Incomplete Semantics of owl:AllDifferent [EXT] | — | omitted | the missing OWL 1 condition is not named in the text; the current conditions are Table 5.10 |
+| 9 | Aligned Semantics of owl:DataRange and rdfs:Datatype [EXT] | `dataRange_equiv_datatype` | full | proved |
+| 9 | Ontology Properties as Annotation Properties [EXT] | `ontology_props_are_annotation_props` | full | proved for owl:backwardCompatibleWith, owl:incompatibleWith, owl:priorVersion |
+| 9 | Nonempty Data Value Enumerations [DEV]: prevents owl:Nothing becoming a datatype | `Owl1OneOfDt`, `owl1_oneOf_dt_makes_nothing_datatype` | full | proved: the OWL 1 form of the row makes I(owl:Nothing) ∈ IDC in every interpretation |
+| 9 | Terminological clarifications, modified abbreviations, tuple notation [NOM]; deprecated owl:DataRange [DPR] | — | omitted | no formal content |
 | 10–12 | Change log, acknowledgments, references | — | omitted | no formal content |
 
 ## Validation
@@ -330,6 +349,16 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
   row of Table 8.2 (Russell's argument on rdf:type).
 - Table sizes and completeness of the enumerations against the spec (77 / 33 / 9 IRIs, 31 / 55 / 51 / 156 / 66 /
   27 / 17 rows) are checked with `decide`.
+- Completion pass additions: the Functional-Syntax side of the Section 7.1 example (`Fn.FG1s_entails_FG2s`,
+  `Fn.FG1_FG2_equivalent`, `Fn.FG1_entails_FG2`: F(G1*) Direct-entails F(G2*), the resolutions preserve the Direct
+  meaning, F(G1) Direct-entails F(G2)); the Section 7.3 Step 3 example and header case (`step3_example`,
+  `step3_header`); the three special cases of Section 5.7 (`t57_no_facets_equivalent`,
+  `t57_facet_outside_FS_inconsistent`, `t57_empty_FS_inconsistent`); the Section 5.15 coercion note
+  (`npa_targetValue_coerced`); the Section 8.6 example graph (`t86_example`); the RDF Semantics rdf:XMLLiteral
+  conditions (`rdf_xmlLiteral_conds`); three Section 9 claims (`dataRange_equiv_datatype`,
+  `ontology_props_are_annotation_props`, `owl1_oneOf_dt_makes_nothing_datatype`).
+- No official test suite is specific to the RDF-Based Semantics beyond the OWL 2 test cases; none were added in this
+  pass (the review report already compares the two approved RDF-Based consistency tests with Table 5.7).
 - Not checked: no model of the full semantics is constructed, so the conditions might be jointly inconsistent
   in further ways not found here.
 
@@ -337,11 +366,15 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 
 - Theorem 7.1 (OWL 2 Correspondence Theorem): `Theorem71`, over parameters for the Direct Semantics, the reverse
   mapping and the OWL 2 DL restrictions.
-- Balancing Lemma (Section 7.3): `BalancingLemma` ("an algorithm exists" weakened to "outputs exist").
+- Balancing Lemma (Section 7.3): `BalancingLemma` ("an algorithm exists" stated as a total function on graph pairs;
+  computability not expressed).
 - Relationship 4 for balanced pairs (core of the Section 7.3 proof sketch): `BalancedEntailment`.
 - Section 4.1 note that for a datatype map containing exactly the Table 3.3 datatypes every facet value lies in
   some value space: `Claim41_FacetValuesAvailable` (depends on the delegated datatypes).
-- Section 7.1: "G1* does not OWL 2 RDF-Based entail G2*" is not formalised (would need a countermodel).
+- Section 7.1: "G1* does not OWL 2 RDF-Based entail G2*" (Reasons 1-4) is not formalised (would need a countermodel,
+  i.e. a full OWL 2 RDF-Based interpretation, which also needs a concrete instance of the datatype parameter).
+- Section 7.3, proof of the Balancing Lemma (steps 1-11, parts A-D): not formalised; every step works on sub graphs
+  identified by the canonical parsing of the Mapping to RDF Graphs (a parameter here).
 - Implicit: the semantics is consistent (some OWL 2 RDF-Based interpretation exists). Not proved, and
   contradicted for datatype restrictions under the literal reading of Table 5.7 (Observation 2).
 
@@ -352,7 +385,10 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
    LV." The RDF Semantics 2004 condition only covers u naming a datatype of D; the RDF-Based wording also puts
    literals with unknown datatype IRIs outside LV. Choice: modelled as written (`DConds.IL_unknown`).
    Consequence proved in `unknown_datatype_literal`: "ex:a rdfs:label "s"^^ex:5" forces ex:5 to denote a
-   datatype of D, because rdfs:label has range LV (Table 5.3). New (not in the earlier audit).
+   datatype of D, because rdfs:label has range LV (Table 5.3). New (not in the earlier audit). Review (NORDF-2):
+   confirmed, low severity. The reviewer's remark that `IL_unknown` drops the lexical-space clause is covered by
+   `IL_known`, whose second half puts IL("s"^^u) outside LV when u names a datatype of D and s is not in LS(d);
+   the two fields together are the whole "otherwise".
 2. **Table 5.7 makes datatype restrictions unsatisfiable (possible new spec defect).** The row reads "s
    sequence of z1 , … , zn ∈ IR , f1 , … , fn ∈ IP , ( z , d ) ∈ IEXT(I(owl:onDatatype)) , ( z , s ) ∈
    IEXT(I(owl:withRestrictions)) , ( z1 , v1 ) ∈ IEXT(f1) , … | f1 , … , fn ∈ IODP , v1 , … , vn ∈ LV ,
@@ -361,31 +397,95 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
    constraining value of d. Proved: `t57_every_individual_is_facet_value`, `datatype_restriction_unsat`, and
    `g57_inconsistent` (the graph for "xsd:integer with xsd:minInclusive 0" is OWL 2 RDF-Based inconsistent for
    any datatype map where some data value is not a constraining value of xsd:integer). Intended reading is
-   probably "for the facet triples of z1 that use facet IRIs". Choice: kept the literal reading. New.
+   probably "for the facet triples of z1 that use facet IRIs". Choice: kept the literal reading. New. Review
+   (NORDF-1): confirmed normative; the approved W3C tests `consistent-dataproperty-disjointness` and
+   `Consistent-dateTime` contradict the literal reading, and a Working Group draft named the facet IRIs.
 3. **Table 5.6, n-ary owl:onProperties.** "( y1 , … , yn ) ∈ ICEXT(c)" uses tuple membership in a class
    extension that the document never defines. Choice: a parameter `tupleExt` that agrees with ICEXT on
-   1-tuples. New, minor (the feature is optional).
+   1-tuples. New, minor (the feature is optional). Review (NORDF-4): confirmed, narrow.
 4. **Section 5.7, IF2V.** "IF2V(d)(( I(F) , v )) := F2V(d)(( F , v ))" is not a function when two facet IRIs
    denote the same individual (nothing forbids I(xsd:minInclusive) = I(xsd:maxInclusive)). Choice: a relation
-   (`IF2V`), union over all names. New, minor.
+   (`IF2V`), union over all names. New, minor. Review (NORDF-5): confirmed, narrow.
 5. **Section 6 typos.** Table 6.2 contains "owl:topObjectProperty rdf:type rdf:ObjectProperty ." (rdf:ObjectProperty
    is not a vocabulary term; owl:ObjectProperty was meant): `table6_derivable` proves it is the only
    non-derivable triple of Tables 6.1-6.5. Section 6.2 says "corresponds to an RDF triple of the form "C1
    owl:subClassOf C2"" (should be rdfs:subClassOf). Choice: the typo triple is kept as `.ex 0` and excluded from
-   `table6_valid`. New (editorial; Section 6 is informative).
+   `table6_valid`. New (editorial; Section 6 is informative). Review (NORDF-3): confirmed; the typo was copied into
+   a published Turtle transcription.
 6. **Section 4.2, D-interpretation with facets.** "a name-datatype pair ( u* , d* ) exists in D, such that v is
    in the value space VS(d*)" is a condition on D alone stated as a condition on interpretations: for a datatype
-   map violating it no interpretation exists. Modelled in `FacetConds.facet_value`. New, minor.
+   map violating it no interpretation exists. Modelled in `FacetConds.facet_value`. New, minor. Review: refuted,
+   Section 4.1 already guarantees the condition for the OWL 2 datatype map, so it is only a plausible
+   well-formedness requirement on extended maps; no conformant input reads differently.
 7. **Table 5.11 with n = 0 / Table 5.9 disjointUnionOf.** An empty property chain denotes the identity
    (reflexivity); disjointness by list position forces repeated classes to be empty. Read as written. New,
-   minor (not excluded by the RDF-Based Semantics, only by the OWL 2 DL syntax).
+   minor (not excluded by the RDF-Based Semantics, only by the OWL 2 DL syntax). Review (NORDF-7): the repeated-member
+   case is known (OWL 2 erratum 6, not fixed); the empty chain is not a defect.
 8. **Section 7.2 technical note.** "set ( F , v ) FS := F2V(d)(( F , v ))" drops the datatype index that the
    Direct Semantics' ⋅FS needs when two datatypes share a facet-value pair. Choice: indexed by u (`translateDM`).
-   New, editorial.
+   New, editorial. Review (NORDF-8): confirmed, narrow.
 9. **Section 7.3, Step 1.** "ΔI := IR and ΔD := LV", while the Direct Semantics requires ΔD to be disjoint from
    ΔI; LV ⊆ IR and LV is nonempty. Restated against this model in `proofsketch_step1_domains_overlap`. Already in
    the earlier audit (audit/semweb/owl-rdf-based.md, "Checked and found sound" note on Step 1).
 10. **Table 4.1 redefines IR, LV, IP** as class extensions of rdfs:Resource, rdfs:Literal, rdf:Property; shown
-    to agree with the tuple components (`table41_agrees_with_tuple`). No defect.
+    to agree with the tuple components (`table41_agrees_with_tuple`). No defect. Review: refuted, recorded as no
+    defect (the agreement holds).
 11. **Sections 8/9, comprehension inconsistency.** "have proven to lead to formal inconsistency" is confirmed
-    with two rows (`no_owl2_interp_with_comprehension`). No defect; the claim is correct.
+    with two rows (`no_owl2_interp_with_comprehension`). No defect; the claim is correct. Review: refuted as a
+    defect, the claim is correct.
+12. **Section 7.3, Definition (Balanced), condition 4.4.** "G2 does not contain: ... an annotation property axiom
+    based on "rdfs:subClassOf", "rdfs:domain" and "rdfs:range" (see Table 16 in the OWL 2 RDF Mapping)". The
+    annotation property axioms of Table 16 are SubAnnotationPropertyOf ("rdfs:subPropertyOf"),
+    AnnotationPropertyDomain and AnnotationPropertyRange; "rdfs:subClassOf" should be "rdfs:subPropertyOf".
+    Choice: condition 4.4 stays the parameter `CPView.annPropAxiom` (annotation property axioms as found by CP),
+    which follows the cited table rather than the wrong IRI. New, editorial (informative appendix).
+
+## Completion pass (December 2026)
+
+Counts: 267 rows (240 full, 12 simplified, 5 parameter, 10 omitted) before; 283 rows (259 full, 8 simplified,
+5 parameter, 11 omitted) after. Lean: 3,105 lines and 57 theorems before, 3,496 lines and 73 after.
+
+Rows moved to full:
+- 4.2 D-interpretation tuple: data values and now also datatypes are members of IR through injective embeddings;
+  the representation is equivalent to the set-based tuple.
+- 4.2 IS(u) = d: new field `Interp.dtv` (datatypes as individuals) and `DConds.IS_eq`; the former field
+  `DConds.IS_dt` is now a theorem of the same name and statement (no caller changed).
+- 4.2 RDF interpretation conditions: the rdf:XMLLiteral conditions of RDF Semantics 3.1 are proved from the datatype
+  conditions (`rdf_xmlLiteral_conds`).
+- 7.1 Functional-Syntax ontologies and the Direct entailments (namespace `Fn`).
+- 7.3 Step 3 example (`step3_example`, `step3_header`).
+- 9 (Changes from OWL 1): the single omitted row is split into nine; six are full (three proved new claims).
+
+Rows added (all full): 5.3 note on unrestricted owl:deprecated / owl:hasSelf values; the 5.7 special-cases row split
+into three proved rows; 5.15 coercion note; 7.1 meaning preservation; 7.3 entity types (Mapping Table 7) and
+valid inputs of the Balancing Lemma; 8.6 example graph.
+
+Changed declarations (names kept): `CPView.typing` was a field and is now a definition from the new field
+`CPView.entityType` and `EntityType.vocabClass`; `BalancingLemma` now asserts a total function on graph pairs
+instead of a separate output per input (the proof of `theorem71_of_parts` was adapted). No declaration was
+renamed or deleted.
+
+Corrections from the review report (audit/semweb/newdefects/owl-rdf.md, RDF-Based entries NORDF-1 to NORDF-11):
+- NORDF-6, NORDF-10, NORDF-11 refuted: "Review: refuted" added to Observations 6, 10, 11; no Lean theorem states
+  them as defects (`FacetConds`, `table41_agrees_with_tuple`, `no_owl2_interp_with_comprehension` are neutral).
+- NORDF-1, 2, 3, 4, 5, 7, 8: review verdict recorded at the end of Observations 2, 1, 5, 3, 4, 7, 8. No Lean change
+  was needed; the Table 5.7 theorems (`t57_every_individual_is_facet_value`, `datatype_restriction_unsat`,
+  `g57_inconsistent`) are unchanged.
+- NORDF-2 remark on the lexical-space clause: answered in Observation 1 (the clause is in `IL_known`).
+
+New observation: 12 (Section 7.3 condition 4.4 names rdfs:subClassOf instead of rdfs:subPropertyOf; editorial).
+
+Still simplified (8), with reasons:
+- 2.1 IRIs: IRI syntax (RFC 3987) is another specification; reserved vocabularies are enumerated.
+- 4.3 Definition 4.4: universes restricted to Lean `Type` (universe level).
+- 5.6 owl:someValuesFrom / owl:allValuesFrom with owl:onProperties (two rows): "( y1 , … , yn ) ∈ ICEXT(c)" is not
+  defined by the document (Observation 3, confirmed by review); modelled by the parameter `tupleExt`.
+- 5.7 IF2V: not a function when facet IRIs co-denote (Observation 4, confirmed); read as a relation.
+- 7.3 Definition (Balanced) and Balancing Lemma: the canonical parsing of the Mapping to RDF Graphs is a parameter
+  (this module may not import the Mapping module); computability of the algorithm is not expressed.
+- 7.3 Step 1 (construction of J): needs the Direct Semantics; only the domain clash is formalised.
+
+Still omitted (11), with reasons: Section 1 introduction, RFC 2119 keywords, 2.2 content of ontologies, 3.2
+owl:DataRange deprecation, 6 introduction, 9 nomenclature / deprecation, 10-12 (no formal content); 7.1
+non-entailment of G2* by G1* (needs a full countermodel); 7.3 proof steps of the Balancing Lemma (operate on CP
+outputs); 9 Issue 120 and owl:AllDifferent items (the OWL 1 conditions are not given in this document).

@@ -298,15 +298,39 @@ structure SqlValueEnv (V : Type) where
   canonicalLexical : V → String
   sameValue : V → V → Bool
   quoteAndEscape : V → String
+  /-- §10.2 "R2RML extensions that handle vendor-specific or user-defined datatypes beyond
+      those of Core SQL 2008 are expected to behave as if the table above contained additional
+      rows that associate the SQL datatypes with appropriate RDF-compatible datatypes".
+      PARAMETER: the RDF datatype of an extension row for a SQL datatype that has no row in
+      the §10.2 table (`none` = no extension row; default: no extensions). -/
+  extensionRow : SqlType → Option String := fun _ => none
 
 namespace SqlValueEnv
 variable {V : Type} (E : SqlValueEnv V)
 
+/-- The §10.2 table extended by the extension rows: a Core SQL 2008 row wins; character
+    string types never get an extension row (step 2 handles them first). -/
+def tableRow (dt : SqlType) : Option (Option String) :=
+  match naturalTableRow dt with
+  | some r => some r
+  | none => if dt.isCharacterString then none else (E.extensionRow dt).map some
+
+/-- §10.2 natural RDF datatype in the presence of extension rows. -/
+def naturalRdfDatatypeE (dt : SqlType) : Option String := (E.tableRow dt).getD none
+
+/-- Without extension rows, `naturalRdfDatatypeE` is the table's `naturalRdfDatatype`. -/
+theorem naturalRdfDatatypeE_noExt (h : ∀ t, E.extensionRow t = none) (dt : SqlType) :
+    E.naturalRdfDatatypeE dt = naturalRdfDatatype dt := by
+  unfold naturalRdfDatatypeE tableRow naturalRdfDatatype
+  cases hr : naturalTableRow dt with
+  | some r => rfl
+  | none => simp [h]
+
 /-- §10.2 hypothesis "the choice MUST be made so that given a target RDF datatype and value,
     the same lexical form is chosen consistently". -/
 def Consistent : Prop :=
-  ∀ v w, naturalRdfDatatype (E.typeOf v) = naturalRdfDatatype (E.typeOf w) →
-    (naturalRdfDatatype (E.typeOf v)).isSome → E.sameValue v w = true →
+  ∀ v w, E.naturalRdfDatatypeE (E.typeOf v) = E.naturalRdfDatatypeE (E.typeOf w) →
+    (E.naturalRdfDatatypeE (E.typeOf v)).isSome → E.sameValue v w = true →
     E.lexicalForm v = E.lexicalForm w
 
 /-- §10.2 "The canonical lexical representation [XMLSCHEMA2] MAY be chosen"; §10.2 natural
@@ -348,8 +372,8 @@ def naturalRdfLiteralWith {V : Type} (E : SqlValueEnv V) (lex : V → String) (v
     | some s => .ok (.plain s none)
     | none => .error (.castUndefined dt)
   else
-    -- step 3: listed in the table
-    match naturalTableRow dt with
+    -- step 3: listed in the table (or in an extension row, §10.2 last paragraph)
+    match E.tableRow dt with
     | some (some rdfDt) => .ok (.typed (lex v) rdfDt)
     | some none => .error .intervalUndefined
     -- step 4: otherwise, plain literal of the value cast to string
@@ -357,6 +381,15 @@ def naturalRdfLiteralWith {V : Type} (E : SqlValueEnv V) (lex : V → String) (v
       match E.castToString v with
       | some s => .ok (.plain s none)
       | none => .error (.castUndefined dt)
+
+/-- Review correction (NRDB-O9): binary types have a row in the §10.2 table (xsd:hexBinary),
+    so the "cast to string ... undefined for ... binary types" clause is never reached for
+    them: the natural RDF literal of a binary value is always defined. -/
+theorem naturalRdfLiteralWith_binary {V : Type} (E : SqlValueEnv V) (lex : V → String) (v : V)
+    (h : E.typeOf v = .binary ∨ E.typeOf v = .binaryVarying ∨ E.typeOf v = .binaryLargeObject) :
+    naturalRdfLiteralWith E lex v = .ok (.typed (lex v) (xsd "hexBinary")) := by
+  rcases h with h | h | h <;>
+    simp [naturalRdfLiteralWith, h, SqlType.isCharacterString, SqlValueEnv.tableRow, naturalTableRow]
 
 /-- §10.2 natural RDF literal (implementation's lexical-form choice). -/
 def naturalRdfLiteral {V : Type} (E : SqlValueEnv V) (v : V) : Except Undef Term :=
@@ -420,10 +453,15 @@ structure IdentClasses where
   isStart : Char → Bool
   isPart : Char → Bool
   toUpper : Char → Char
+  /-- PARAMETER: the reserved words of [SQL2] (`<reserved word>`), given in upper case.  A
+      `<regular identifier>` must not be a reserved word ([SQL2] 5.2 syntax rule); the list
+      is part of ISO/IEC 9075-2, which is not freely available, so it is a parameter
+      (default: no reserved words). -/
+  isReserved : String → Bool := fun _ => false
 
 /-- ASCII instance: letters start; letters, digits and `_` (connector punctuation) continue. -/
 def asciiIdentClasses : IdentClasses :=
-  ⟨Char.isAlpha, fun c => c.isAlphanum || c == '_', Char.toUpper⟩
+  { isStart := Char.isAlpha, isPart := fun c => c.isAlphanum || c == '_', toUpper := Char.toUpper }
 
 /-- §5 "SQL identifiers can be delimited identifiers (with double quotes), or regular
     identifiers." -/
@@ -440,16 +478,18 @@ def unescapeDelimited : List Char → Option (List Char)
   | '"' :: _ => none
   | c :: rest => (c :: ·) <$> unescapeDelimited rest
 
-/-- §5 SQL identifier syntax (informative summary of `<identifier>` in [SQL2]).
-    Simplified: reserved words (which are not regular identifiers in SQL) are not excluded,
-    and only the summary's rules are checked. -/
+/-- §5 SQL identifier syntax (informative summary of `<identifier>` in [SQL2]), plus the
+    [SQL2] rule that a regular identifier is not a reserved word (compared in upper case;
+    the word list is the parameter `C.isReserved`). -/
 def parseIdent (C : IdentClasses) (s : String) : Option SqlIdent :=
   match s.toList with
   | '"' :: rest =>
     match rest.reverse with
     | '"' :: inner => (fun b => SqlIdent.delimited (String.ofList b)) <$> unescapeDelimited inner.reverse
     | _ => none
-  | c :: rest => if C.isStart c && rest.all C.isPart then some (.regular s) else none
+  | c :: rest =>
+    if C.isStart c && rest.all C.isPart && !C.isReserved (String.ofList (s.toList.map C.toUpper))
+    then some (.regular s) else none
   | [] => none
 
 /-- §5 "Regular identifiers are case-insensitive.  Delimited identifiers are case-sensitive."
@@ -635,8 +675,8 @@ def baseIRIShould (b : String) : Bool :=
 
 /-- §4 sufficient conditions under which concatenation and RFC 3986 §5.2 resolution agree:
     base has no `?`/`#`, ends in `/`; relative IRI does not start with `/` and has no `.` or
-    `..` path segments.  (The equivalence itself is not proved: RFC 3986 resolution is not
-    transcribed.) -/
+    `..` path segments.  RFC 3986 §5.2 resolution is transcribed in `R2rml/Resolve.lean`;
+    the equivalence is checked there on cases, not proved in general. -/
 def concatEqualsResolution (b rel : String) : Bool :=
   baseIRIShould b && !strStartsWith rel "/" &&
   !(splitChar '/' rel.toList).any (fun seg => seg == ['.'] || seg == ['.', '.'])

@@ -368,6 +368,63 @@ inductive JsonLdErrorCode where
   | protectedTermRedefinition
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- API §9.6.2: the string value of each `JsonLdErrorCode` member of the WebIDL enumeration
+(`enum JsonLdErrorCode { "colliding keywords", ... }`). -/
+def JsonLdErrorCode.name : JsonLdErrorCode → String
+  | .collidingKeywords => "colliding keywords"
+  | .conflictingIndexes => "conflicting indexes"
+  | .contextOverflow => "context overflow"
+  | .cyclicIRIMapping => "cyclic IRI mapping"
+  | .invalidIdValue => "invalid @id value"
+  | .invalidImportValue => "invalid @import value"
+  | .invalidIncludedValue => "invalid @included value"
+  | .invalidIndexValue => "invalid @index value"
+  | .invalidNestValue => "invalid @nest value"
+  | .invalidPrefixValue => "invalid @prefix value"
+  | .invalidPropagateValue => "invalid @propagate value"
+  | .invalidProtectedValue => "invalid @protected value"
+  | .invalidReverseValue => "invalid @reverse value"
+  | .invalidVersionValue => "invalid @version value"
+  | .invalidBaseDirection => "invalid base direction"
+  | .invalidBaseIRI => "invalid base IRI"
+  | .invalidContainerMapping => "invalid container mapping"
+  | .invalidContextEntry => "invalid context entry"
+  | .invalidContextNullification => "invalid context nullification"
+  | .invalidDefaultLanguage => "invalid default language"
+  | .invalidIRIMapping => "invalid IRI mapping"
+  | .invalidJSONLiteral => "invalid JSON literal"
+  | .invalidKeywordAlias => "invalid keyword alias"
+  | .invalidLanguageMapValue => "invalid language map value"
+  | .invalidLanguageMapping => "invalid language mapping"
+  | .invalidLanguageTaggedString => "invalid language-tagged string"
+  | .invalidLanguageTaggedValue => "invalid language-tagged value"
+  | .invalidLocalContext => "invalid local context"
+  | .invalidRemoteContext => "invalid remote context"
+  | .invalidReversePropertyMap => "invalid reverse property map"
+  | .invalidReversePropertyValue => "invalid reverse property value"
+  | .invalidReverseProperty => "invalid reverse property"
+  | .invalidScopedContext => "invalid scoped context"
+  | .invalidScriptElement => "invalid script element"
+  | .invalidSetOrListObject => "invalid set or list object"
+  | .invalidTermDefinition => "invalid term definition"
+  | .invalidTypeMapping => "invalid type mapping"
+  | .invalidTypeValue => "invalid type value"
+  | .invalidTypedValue => "invalid typed value"
+  | .invalidValueObjectValue => "invalid value object value"
+  | .invalidValueObject => "invalid value object"
+  | .invalidVocabMapping => "invalid vocab mapping"
+  | .iriConfusedWithPrefix => "IRI confused with prefix"
+  | .keywordRedefinition => "keyword redefinition"
+  | .loadingDocumentFailed => "loading document failed"
+  | .loadingRemoteContextFailed => "loading remote context failed"
+  | .multipleContextLinkHeaders => "multiple context link headers"
+  | .processingModeConflict => "processing mode conflict"
+  | .protectedTermRedefinition => "protected term redefinition"
+
+/-- All 49 codes, in the order of API §9.6.2. -/
+def JsonLdErrorCode.all : List JsonLdErrorCode :=
+  [.collidingKeywords, .conflictingIndexes, .contextOverflow, .cyclicIRIMapping, .invalidIdValue, .invalidImportValue, .invalidIncludedValue, .invalidIndexValue, .invalidNestValue, .invalidPrefixValue, .invalidPropagateValue, .invalidProtectedValue, .invalidReverseValue, .invalidVersionValue, .invalidBaseDirection, .invalidBaseIRI, .invalidContainerMapping, .invalidContextEntry, .invalidContextNullification, .invalidDefaultLanguage, .invalidIRIMapping, .invalidJSONLiteral, .invalidKeywordAlias, .invalidLanguageMapValue, .invalidLanguageMapping, .invalidLanguageTaggedString, .invalidLanguageTaggedValue, .invalidLocalContext, .invalidRemoteContext, .invalidReversePropertyMap, .invalidReversePropertyValue, .invalidReverseProperty, .invalidScopedContext, .invalidScriptElement, .invalidSetOrListObject, .invalidTermDefinition, .invalidTypeMapping, .invalidTypeValue, .invalidTypedValue, .invalidValueObjectValue, .invalidValueObject, .invalidVocabMapping, .iriConfusedWithPrefix, .keywordRedefinition, .loadingDocumentFailed, .loadingRemoteContextFailed, .multipleContextLinkHeaders, .processingModeConflict, .protectedTermRedefinition]
+
 /-- The outcome of an aborted run: a JSON-LD error ("an ... error has been detected and
 processing is aborted"), or exhaustion of the recursion fuel (modelling artefact). -/
 inductive Err where
@@ -446,6 +503,9 @@ theorem hasKeywordForm_ignoreMe : hasKeywordForm "@ignoreMe" = true := by decide
 theorem hasKeywordForm_dot : hasKeywordForm "@foo.bar" = false := by decide
 theorem isKeyword_type : isKeyword "@type" = true := by decide
 theorem syntaxKeywords_length : syntaxKeywords.length = 23 := by decide
+/-- API §9.6.2 lists 49 distinct error codes. -/
+theorem errorCodes_count : JsonLdErrorCode.all.length = 49 ∧
+    (JsonLdErrorCode.all.map JsonLdErrorCode.name).length = 49 := by decide
 theorem syntaxKeywords_have_form : syntaxKeywords.all hasKeywordForm = true := by decide
 theorem oneOne : JNum.isOnePointOne ⟨110, -2⟩ = true := by decide
 theorem oneOne' : JNum.isOnePointOne ⟨1, 0⟩ = false := by decide

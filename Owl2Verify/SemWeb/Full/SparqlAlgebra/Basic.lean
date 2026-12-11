@@ -430,6 +430,9 @@ structure Choice.Admissible (c : Choice) : Prop where
   reduce_card : ∀ {α : Type} [DecidableEq α] (l : List α) (x : α), x ∈ l →
     1 ≤ (c.reduce l).count x ∧ (c.reduce l).count x ≤ l.count x
   reduce_sub : ∀ {α : Type} [DecidableEq α] (l : List α) (x : α), x ∈ c.reduce l → x ∈ l
+  /-- 18.5 Reduced: "The order of Reduced(Ψ) must preserve any ordering given by OrderBy."
+  Read as: the result is a subsequence of the input (completion pass, December 2026). -/
+  reduce_order : ∀ {α : Type} [DecidableEq α] (l : List α), (c.reduce l).Sublist l
   pick_mem : ∀ {α : Type} (l : List α) (x : α), c.pick l = some x → x ∈ l
   pick_some : ∀ {α : Type} (l : List α), l ≠ [] → (c.pick l).isSome
 

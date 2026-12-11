@@ -3,6 +3,10 @@ import Owl2Verify.SemWeb.Full.TurtleFamily.NTriples
 import Owl2Verify.SemWeb.Full.TurtleFamily.NQuads
 import Owl2Verify.SemWeb.Full.TurtleFamily.Turtle
 import Owl2Verify.SemWeb.Full.TurtleFamily.TriG
+import Owl2Verify.SemWeb.Full.TurtleFamily.Rfc3986
+import Owl2Verify.SemWeb.Full.TurtleFamily.Encoding
+import Owl2Verify.SemWeb.Full.TurtleFamily.Html
+import Owl2Verify.SemWeb.Full.TurtleFamily.TestSuite
 import Owl2Verify.SemWeb.RdfModel
 
 /-!
@@ -13,7 +17,14 @@ Parts:
   processing, RDF terms/triples/quads/datasets, graph isomorphism, parameters;
 * `TurtleFamily/NTriples.lean`, `NQuads.lean`, `Turtle.lean`, `TriG.lean`: grammar (terminals as
   regular expressions, tokeniser, syntax trees, recognisers), the "Parsing" sections as
-  executable functions from syntax trees to triples/quads, the documents' examples.
+  executable functions from syntax trees to triples/quads, the documents' examples;
+* `TurtleFamily/Rfc3986.lean`: RFC 3986 §5 reference resolution (the algorithm Turtle §6.3 and
+  TriG §4.3 name), with the RFC's 42 examples;
+* `TurtleFamily/Encoding.lean`: UTF-8 (RFC 3629), the Unicode range sentence, the US-ASCII
+  media types (N-Triples §6.1, N-Quads §3.1.1), the Turtle charset rules and the four media type
+  registrations;
+* `TurtleFamily/Html.lean`: Turtle Appendix A (Turtle in HTML script elements);
+* `TurtleFamily/TestSuite.lean`: a hand-transcribed sample of the W3C RDF 1.1 test suites.
 
 This module re-exports the parts and adds checks that relate them to each other and to the
 earlier audit module `Owl2Verify.SemWeb.RdfModel`.  Coverage table:
@@ -103,6 +114,30 @@ language tags (RDF 1.1 Concepts §3.3 "MAY"), so two conformant processings of o
 non-isomorphic graphs. -/
 theorem lang_tags_two_processings_differ : ¬ RdfModel.Iso RdfModel.gLang (RdfModel.lowerTags RdfModel.gLang) :=
   RdfModel.lang_lowercasing_not_iso
+
+/-- N-Quads §3 Note: "N-Quads documents do not provide a way of serializing empty graphs that may
+be part of an RDF dataset": every named graph of the dataset built from quads (§5.2) has at least
+one triple. -/
+theorem nquads_no_empty_named_graph (qs : List Quad) :
+    ∀ p ∈ (Dataset.ofQuads qs).named, p.2 ≠ [] := by
+  intro p hp
+  simp only [Dataset.ofQuads, List.append_nil, List.mem_map] at hp
+  obtain ⟨g, hg, rfl⟩ := hp
+  simp at hg
+  obtain ⟨q, hq, hqg⟩ := hg
+  intro h
+  have : q.t ∈ ((qs.filter fun q' => decide (q'.g = some g)).map Quad.t).eraseDups := by
+    simp
+    exact ⟨q, ⟨hq, hqg⟩, rfl⟩
+  simp_all
+
+/-- With the RFC 3986 resolver (instead of the naive test resolver) Turtle Example 9 and TriG
+Example 2 give the same triples: their relative references have no dot segments. -/
+theorem examples_same_with_rfc3986 :
+    (Turtle.parse (rfcParams []) Turtle.ex9).toOption = (Turtle.parse testParams Turtle.ex9).toOption ∧
+    (Turtle.parse (rfcParams []) Turtle.ex1).toOption = (Turtle.parse testParams Turtle.ex1).toOption ∧
+    (TriG.parseQuads (rfcParams []) TriG.ex2).toOption = (TriG.parseQuads testParams TriG.ex2).toOption := by
+  decide +kernel
 
 end CrossChecks
 

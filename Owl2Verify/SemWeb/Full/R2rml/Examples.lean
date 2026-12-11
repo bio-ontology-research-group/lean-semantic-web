@@ -659,9 +659,11 @@ theorem example_null_graph_drops_triple :
         tr (B "p") (rr "objectMap") (B "o"), tr (B "o") (rr "column") (L "A") ])
       ⟨[], []⟩ = true := by decide
 
-/-- §11.2 rr:BlankNode under the literal reading "unique to the natural RDF lexical form": two
+/-- §11.2 rr:BlankNode "a blank node that is unique to the natural RDF lexical form": two
     different triples maps over different tables (EMP.DEPTNO and DEPT.DEPTNO, both 10) yield the
-    same blank node in the same graph (Observation O8). -/
+    same blank node in the same graph.  This is what the text says and what the working group
+    intended (W3C test R2RMLTC0012a, "Duplicate tuples generate same blank node"); the review
+    refuted Observation O8 as a defect, and four implementations behave this way. -/
 theorem example_blank_node_shared :
     outputIs (runGraph .intended "" db21
       [ tr (mp "E") (rr "logicalTable") (B "lt1"), tr (B "lt1") (rr "tableName") (L "EMP"),

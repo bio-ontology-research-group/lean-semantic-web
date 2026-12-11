@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.SparqlUpdate.Model
+import Owl2Verify.SemWeb.Full.SparqlUpdate.Syntax
 
 /-!
 # SPARQL 1.1 Update: validation
@@ -36,8 +37,15 @@ inductive SPat where
   | filter (c : FCond) (p : SPat)
   deriving DecidableEq, Repr
 
+/-- Blank node syntax in a WHERE pattern acts as a variable (SPARQL Query 4.1.4, "Blank nodes in
+Graph Patterns"): the label `b` is read as the variable `bnVar b`, which no template mentions. -/
+def bnVar (b : Nat) : Nat := 1000000 + b
+
 /-- Match a template position against a term, extending the mapping. -/
 def matchVT (μ : Mu) : VT → Term → Option Mu
+  | .term (.bnode b), u => match lookupMu μ (bnVar b) with
+    | some w => if w = u then some μ else none
+    | none => some ((bnVar b, u) :: μ)
   | .term t, u => if t = u then some μ else none
   | .var v, u => match lookupMu μ v with
     | some w => if w = u then some μ else none
@@ -93,13 +101,22 @@ def evalS (ds : Dataset) : Graph → SPat → List Mu
         if compatMu μ [(v, .iri q.1)] then some (mergeMu μ [(v, .iri q.1)]) else none))
   | ag, .filter c p => (evalS ds ag p).filter (fun μ => c.holds μ)
 
-/-- Variables of an `SPat` do not matter for blank node labels in the small evaluator. -/
+/-- Blank node labels occurring in a pattern of the small evaluator (Query 19.6). -/
+def SPat.labels : SPat → List Nat
+  | .bgp tps => TP.labels tps
+  | .join a b => a.labels ++ b.labels
+  | .opt a b => a.labels ++ b.labels
+  | .union a b => a.labels ++ b.labels
+  | .graph _ p => p.labels
+  | .filter _ p => p.labels
+
+/-- The small evaluator as an instance of the parameters of the model. -/
 def miniE : Params SPat where
   evalPrime := fun ds ag p => evalS ds ag p
   bgp := SPat.bgp
   graphP := SPat.graph
   joinP := SPat.join
-  patLabels := fun _ => []
+  patLabels := SPat.labels
   trDataset := defaultTrDataset
 
 /-- Run a request on a store under the literal formal policy and compare with the expected store. -/
@@ -550,18 +567,28 @@ theorem obs_copy_empty_source_creates_nothing :
      | .ok g => g.hasGraph 2 == false
      | .failure => false) = true := by decide
 
-/-- OBS-4 (3.2.4): MOVE SILENT of a missing source: the expansion's final `DROP` is not SILENT, so (on a
-store that records empty graphs) it fails, and SILENT turns the failure into "success, store unchanged"
--- the destination is NOT dropped, unlike COPY SILENT of a missing source, which drops it. -/
+/-- OBS-4 (3.2.4, NSUE-4): the expansion of MOVE ends in a `DROP` without SILENT.  The earlier version
+of this model wrapped that literal `DROP`, so `MOVE SILENT` of a missing source left the destination
+untouched while `COPY SILENT` dropped it; the review of NSUE-4 calls that asymmetry a modelling
+artefact.  Now the final `DROP` of a `MOVE SILENT` is silent (`expandMoveS`): the destination is
+dropped, as for COPY SILENT. -/
 theorem obs_move_silent_missing_source :
-    execRequest miniE (Policy.formal) 0 ⟨[], [(2, [tr (I 93) (I 91) (L 2)])]⟩
-      [.move true (.graph 1) (.graph 2)] = .ok ⟨[], [(2, [tr (I 93) (I 91) (L 2)])]⟩ := by decide
+    (match execRequest miniE (Policy.formal) 0 ⟨[], [(2, [tr (I 93) (I 91) (L 2)])]⟩
+        [.move true (.graph 1) (.graph 2)] with
+     | .ok g => g.equivB ⟨[], []⟩
+     | .failure => false) = true := by decide
 
 theorem obs_copy_silent_missing_source :
     (match execRequest miniE (Policy.formal) 0 ⟨[], [(2, [tr (I 93) (I 91) (L 2)])]⟩
         [.copy true (.graph 1) (.graph 2)] with
      | .ok g => g.equivB ⟨[], []⟩
      | .failure => false) = true := by decide
+
+/-- ... and without SILENT both fail when the source is missing (the final DROP of MOVE fails; COPY
+fails only if the policy says "MAY return failure if the input graph does not exist"). -/
+theorem obs_move_missing_source_fails :
+    execRequest miniE (Policy.formal) 0 ⟨[], [(2, [tr (I 93) (I 91) (L 2)])]⟩
+      [.move false (.graph 1) (.graph 2)] = .failure := by decide
 
 /-- COPY of a graph onto itself performs no operation (3.2.3), whereas the DROP/INSERT expansion
 empties it ("Using DROP/INSERT in this situation would result in an empty graph"). -/

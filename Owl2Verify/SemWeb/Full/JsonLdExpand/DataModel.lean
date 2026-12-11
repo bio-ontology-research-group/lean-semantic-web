@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Json
+import Owl2Verify.SemWeb.Full.JsonLdExpand.Iri
 
 /-!
   Owl2Verify.SemWeb.Full.JsonLdExpand.DataModel
@@ -132,6 +133,25 @@ def DMParams.nativeDatatype (p : DMParams) : JsonLdValue → Option String
   | .number n => some (if n.hasNonZeroFraction || !p.fitsInteger n then xsd ++ "double" else xsd ++ "integer")
   | .boolean _ => some (xsd ++ "boolean")
   | _ => none
+
+/-- The standard instance: IRIs by the RFC 3987 `IRI` production and language tags by the
+RFC 5646 (BCP 47) `Language-Tag` production, both transcribed in Part 8 (`Iri`).  The integer
+bound stays a parameter: the API leaves the integer range to the processor ("too large to
+represent as integers" in the processor's native integer type). -/
+def DMParams.standard (fitsInteger : JNum → Bool) : DMParams where
+  isIRI := rfc3987IsIRI
+  isWellFormedLanguageTag := bcp47WellFormed
+  fitsInteger := fitsInteger
+
+/-- §8 with the standard instance: an RFC 3987 IRI and a well-formed tag are accepted; a
+string with a space is not an IRI, and `en_US` is not a well-formed tag. -/
+theorem standard_examples :
+    (DMParams.standard (fun _ => true)).isIRI "http://x.example/s" = true ∧
+    (DMParams.standard (fun _ => true)).wfValue (.langString "colour" "en-GB" none) = true ∧
+    (DMParams.standard (fun _ => true)).wfArc
+      ⟨.iri "http://x.example/a b", "http://x.example/p", .iri "http://x.example/o"⟩ = false ∧
+    (DMParams.standard (fun _ => true)).wfValue (.langString "x" "en_US" none) = false := by
+  decide +kernel
 
 /-- A parameter instance for the checks below. -/
 def sampleParams : DMParams where

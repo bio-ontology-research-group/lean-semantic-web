@@ -10,6 +10,9 @@ import Owl2Verify.SemWeb.Full.OwlTime.Model
 import Owl2Verify.SemWeb.Full.OwlTime.Examples
 import Owl2Verify.SemWeb.Full.OwlTime.Checks
 import Owl2Verify.SemWeb.Full.OwlTime.Appendix
+import Owl2Verify.SemWeb.Full.OwlTime.Xsd
+import Owl2Verify.SemWeb.Full.OwlTime.XsdChecks
+import Owl2Verify.SemWeb.Full.OwlTime.Completion
 /-!
 # Time Ontology in OWL (W3C Candidate Recommendation Draft, 15 November 2022): full Lean translation
 
@@ -27,7 +30,11 @@ Namespace `Owl2Verify.SemWeb.Full.OwlTime`.  Parts:
   temporal reference systems as parameters, temporal positions and instants;
 * `OwlTime.Model`: a model of the temporal-topology axioms over any time line;
 * `OwlTime.Examples`: the document's worked examples checked;
-* `OwlTime.Appendix`: Section 2 namespaces and Appendix A checked against Section 4.
+* `OwlTime.Appendix`: Section 2 namespaces and Appendix A checked against Section 4;
+* `OwlTime.Xsd`, `XsdChecks`: the XML Schema 1.1 date/time and duration datatypes OWL-Time uses
+  (lexical spaces, lexical maps, `timeOnTimeline`), the seven position properties of an instant,
+  `hasXSDDuration`, checked against both documents;
+* `OwlTime.Completion`: items added in the completion pass (December 2026).
 
 The coverage table is `audit/semweb/coverage/owl-time.md`.
 -/

@@ -4,6 +4,13 @@ import Owl2Verify.SemWeb.Full.OrgDcat.Org
 import Owl2Verify.SemWeb.Full.OrgDcat.OrgExamples
 import Owl2Verify.SemWeb.Full.OrgDcat.Dcat
 import Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples
+import Owl2Verify.SemWeb.Full.OrgDcat.Conformance
+import Owl2Verify.SemWeb.Full.OrgDcat.OrgExData
+import Owl2Verify.SemWeb.Full.OrgDcat.OrgMore
+import Owl2Verify.SemWeb.Full.OrgDcat.DcatExData
+import Owl2Verify.SemWeb.Full.OrgDcat.DcatMore
+import Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples2
+import Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples3
 /-!
   Owl2Verify.SemWeb.Full.OrgDcat
 
@@ -24,6 +31,12 @@ import Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples
   * `Dcat`, `DcatExamples`: the same for DCAT, the table of inverse properties of section 7,
     and the usage constraints of the prose as checks over graphs (series, versions, records,
     landing pages, licences, checksums, periods), with the document's examples.
+
+  * `Conformance`, `OrgMore`, `DcatMore`, `OrgExData`, `DcatExData`, `DcatExamples2` (completion pass,
+    December 2026): conformance facts proved in the semantics (subgraphs, extra triples, extended
+    profiles), the formal content of the usage notes and sources they rely on, the SPARQL rules
+    as specifications, every Turtle example of both documents as generated literal transcriptions
+    with checks.
 
   Core Lean 4 only.  See audit/semweb/coverage/org-dcat.md for the coverage table.
 -/

@@ -177,6 +177,129 @@ def ActiveContext.getInverse (ctx : ActiveContext) : JValue :=
   | some ic => ic
   | none => inverseContextCreation ctx
 
+/-- §4.1: the inverse context is a cache. The Context Processing algorithm (§4.1.2 step 1,
+"cloning active context, with inverse context set to null") resets it whenever the context
+changes, so a cached inverse context is always the one Inverse Context Creation would give. -/
+def ActiveContext.inverseFresh (ctx : ActiveContext) : Prop :=
+  ctx.inverseContext = none ∨ ctx.inverseContext = some (inverseContextCreation ctx)
+
+/-- Under the §4.1 reset discipline, reading the inverse context through the cache gives the
+result of Inverse Context Creation. -/
+theorem ActiveContext.getInverse_eq (ctx : ActiveContext) (h : ctx.inverseFresh) :
+    ctx.getInverse = inverseContextCreation ctx := by
+  unfold ActiveContext.getInverse
+  rcases h with h | h <;> rw [h]
+
+/-! ## §5.2 IRI Expansion, for the calls made by §6–§8 (no local context) -/
+
+/-- ASCII letter. -/
+def isAsciiAlpha (c : Char) : Bool := ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z')
+
+/-- ASCII digit. -/
+def isAsciiDigit (c : Char) : Bool := '0' ≤ c && c ≤ '9'
+
+/-- §5.2 step 2 "has the form of a keyword (i.e., it matches the ABNF rule "@"1*ALPHA from
+[RFC5234])". -/
+def hasKeywordForm (s : String) : Bool :=
+  match s.toList with
+  | '@' :: rest => !rest.isEmpty && rest.all isAsciiAlpha
+  | _ => false
+
+/-- "has the form of an IRI" (§5.2 step 6.5): an absolute IRI begins with a scheme
+([RFC3986] §3.1 `scheme = ALPHA *( ALPHA / DIGIT / "+" / "-" / "." )`) followed by a colon.
+(Full IRI syntax is `isWellFormedIriRfc3987` in `WellFormed.lean`; the algorithm only needs
+the form.) -/
+def hasIriForm (s : String) : Bool :=
+  let cs := s.toList
+  let scheme := cs.takeWhile (· ≠ ':')
+  cs.contains ':' && (match scheme with
+    | c :: rest => isAsciiAlpha c &&
+        rest.all (fun d => isAsciiAlpha d || isAsciiDigit d || d == '+' || d == '-' || d == '.')
+    | [] => false)
+
+/-- §5.2.2 IRI Expansion, the steps that apply when no local context and no defined map are
+passed (every call in §6–§8 and §9): "The required inputs are an active context and a value to
+be expanded. The optional inputs are two flags, document relative and vocab ..." Steps 3 and
+6.3 invoke Create Term Definition only "If local context is not null", so they never fire
+here. Step 8 resolves against the base IRI with the function `resolve` (RFC 3986 §5.2,
+delegated); with a null base IRI the value is returned unchanged (expand test t0060).
+1. If value is a keyword or null, return value as is.
+2. If value has the form of a keyword, ... return null.
+4. If active context has a term definition for value, and the associated IRI mapping is a
+   keyword, return that keyword.
+5. If vocab is true and the active context has a term definition for value, return the
+   associated IRI mapping.
+6. If value contains a colon (:) anywhere after the first character, ... (6.1 split, 6.2 `_`
+   or `//`, 6.4 prefix term, 6.5 form of an IRI).
+7. If vocab is true, and active context has a vocabulary mapping, return the concatenation.
+8. Otherwise, if document relative is true set value to the result of resolving value against
+   the base IRI from active context.
+9. Return value as is. -/
+def iriExpansion (ctx : ActiveContext) (value : Option String) (documentRelative : Bool := false)
+    (vocab : Bool := false) (resolve : String → String → String := fun _ v => v) :
+    Option String :=
+  match value with
+  -- 1.
+  | none => none
+  | some v =>
+    if isKeyword v then some v
+    -- 2.
+    else if hasKeywordForm v then none
+    else
+    -- 4.
+    let keywordMapping : Option String := match ctx.termDef? v with
+      | some d => match d.iriMapping with
+        | some m => if isKeyword m then some m else none
+        | none => none
+      | none => none
+    if let some kw := keywordMapping then some kw
+    -- 5.
+    else if vocab && ctx.hasTerm v then (ctx.termDef? v).bind (·.iriMapping)
+    else
+    -- 6.
+    let cs := v.toList
+    let afterFirst := cs.drop 1
+    let step6 : Option (Option String) :=
+      if afterFirst.contains ':' then
+        -- 6.1
+        let pfx := String.ofList (cs.takeWhile (· ≠ ':'))
+        let suffix := String.ofList ((cs.dropWhile (· ≠ ':')).drop 1)
+        -- 6.2
+        if pfx == "_" || startsWith suffix "//" then some (some v)
+        else
+          -- 6.4
+          match ctx.termDef? pfx with
+          | some d =>
+            match d.iriMapping with
+            | some m => if d.prefixFlag then some (some (m ++ suffix))
+                else if hasIriForm v then some (some v) else none
+            | none => if hasIriForm v then some (some v) else none
+          -- 6.5
+          | none => if hasIriForm v then some (some v) else none
+      else none
+    match step6 with
+    | some r => r
+    | none =>
+      -- 7.
+      match ctx.vocabularyMapping with
+      | some vm => if vocab then some (vm ++ v)
+          else if documentRelative then some (match ctx.baseIri with
+            | some b => resolve b v
+            | none => v)
+          else some v
+      | none =>
+        -- 8.
+        if documentRelative then some (match ctx.baseIri with
+          | some b => resolve b v
+          | none => v)
+        -- 9.
+        else some v
+
+/-- §1.4.1 "IRI expanding": "Unless specified, the document relative flag defaults to false,
+and the vocab flag defaults to true." -/
+def iriExpanding (ctx : ActiveContext) (value : String) : Option String :=
+  iriExpansion ctx (some value) (documentRelative := false) (vocab := true)
+
 /-! ## §4.4 Term Selection -/
 
 /-- §4.4.2 Term Selection. "This algorithm has five required inputs. They are: an active
@@ -430,9 +553,11 @@ def iriCompacting (P : CompactParams) (ctx : ActiveContext) (var : String)
 /-- §6.3.2 Value Compaction. "This algorithm has three required inputs: an active context, an
 active property, and a value to be compacted."
 
-Steps 9 and 10 read "the value associated with the @value entry"; they are applied only when
-`value` has an `@value` entry (for a node object with `@id` and other entries the text would
-take a non-existent entry; see Observations). -/
+Steps 9 and 10 are applied as written, also to a node object that reaches them (one with `@id`
+and other entries, from §6.1 step 7): its missing `@value` entry is null, which "is not a
+string", so step 9.1 sets result to null. §6.1 step 7 uses the result only when it is a scalar
+(or for an `@json` type mapping, which expansion gives only value objects), so the null is
+discarded and compaction continues (Observation 7; JSON-LD review NJLD-31). -/
 def valueCompaction (P : CompactParams) (ctx : ActiveContext) (activeProperty : Option String)
     (value : JValue) : Except JsonLdError JValue := do
   -- 1. result
@@ -473,12 +598,12 @@ def valueCompaction (P : CompactParams) (ctx : ActiveContext) (activeProperty : 
         result := .obj (mset m "@type" (.arr tys'))
       | _ => pure ()
     | _ => pure ()
-  -- 9.
-  else if value.has "@value" && !((value.get? "@value").map
+  -- 9. "the value of the @value entry is not a string" (a missing entry is null)
+  else if !((value.get? "@value").map
       (fun v => match v with | .str _ => true | _ => false) == some true) then
     if indexOk then result := (value.get? "@value").getD .null
-  -- 10.
-  else if value.has "@value" then
+  -- 10. (here the @value entry is a string)
+  else
     let langMatches := match language with
       | some l => (value.getStr? "@language").map toLower == some (toLower l)
       | none => !value.has "@language"

@@ -256,7 +256,8 @@ def imposesRangeB (Ax : List Axiom) (n : Nat) (op : IRI) (ce : ClassExpression) 
     (rangeAxioms Ax).any fun rc => rc.1 == q && ClassExpression.beq rc.2 ce
 
 /-- Executable 2.2.6 check. Fuel: `|subPropEdges Ax|` steps, which suffices because a shortest
-SubObjectPropertyOf path never repeats an edge (stated, not proved: see the coverage file). -/
+SubObjectPropertyOf path never visits a property twice (proved in `ELGlobal.lean`:
+`imposesRange_iff_bounded`, `elRangeRestrictionB_correct`). -/
 def elRangeRestrictionB (Ax : List Axiom) : Bool :=
   let n := (subPropEdges Ax).length
   (chainAxioms Ax).all fun (last, op) =>

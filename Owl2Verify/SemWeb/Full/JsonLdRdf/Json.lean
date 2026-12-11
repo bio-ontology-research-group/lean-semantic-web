@@ -443,36 +443,120 @@ def JValue.isGraphObject (v : JValue) : Bool :=
 def JValue.isSimpleGraphObject (v : JValue) : Bool := v.isGraphObject && !v.has "@id"
 
 /-- §1.4 "node object" (for expanded input): a map that has none of `@value`, `@list`,
-`@set`. -/
+`@set`. This is the test the algorithms of §7–§8 apply to items of an expanded document; the
+full terminology entry is `JValue.isNodeObjectDef`. -/
 def JValue.isNodeObject (v : JValue) : Bool :=
   v.isMap && !v.has "@value" && !v.has "@list" && !v.has "@set"
 
-/-! ## §9.3 JsonLdOptions (the options used by the algorithms of this part) -/
+/-- §1.4 "node object", the whole terminology entry: "A map is a node object if it exists
+outside of the JSON-LD context and: it does not contain the @value, @list, or @set keywords,
+or it is not the top-most map in the JSON-LD document consisting of no other entries than
+@graph and @context." The two position conditions are arguments (`insideContext`: the map
+occurs inside a `@context` value; `topMost`: it is the top-most map of the document). The
+"or" is read as "and", as in the normative grammar of JSON-LD 1.1 Syntax §9.2 (read
+literally, "or" would make almost every map a node object; JSON-LD review NJLD-9). -/
+def JValue.isNodeObjectDef (v : JValue) (insideContext topMost : Bool) : Bool :=
+  v.isMap && !insideContext &&
+    (!v.has "@value" && !v.has "@list" && !v.has "@set") &&
+    !(topMost && v.keysWithin ["@graph", "@context"])
 
-/-- §9.3 `rdfDirection`: "i18n-datatype" or "compound-literal". -/
-inductive RdfDirection where
-  | i18nDatatype
-  | compoundLiteral
+/-! ## §9.6 Error handling -/
+
+/-- §9.6.2 "enum JsonLdErrorCode": "the collection of valid JSON-LD error codes" (all 49
+values, in the order of the WebIDL enumeration). -/
+inductive JsonLdErrorCode where
+  | collidingKeywords | conflictingIndexes | contextOverflow | cyclicIriMapping
+  | invalidIdValue | invalidImportValue | invalidIncludedValue | invalidIndexValue
+  | invalidNestValue | invalidPrefixValue | invalidPropagateValue | invalidProtectedValue
+  | invalidReverseValue | invalidVersionValue | invalidBaseDirection | invalidBaseIri
+  | invalidContainerMapping | invalidContextEntry | invalidContextNullification
+  | invalidDefaultLanguage | invalidIriMapping | invalidJsonLiteral | invalidKeywordAlias
+  | invalidLanguageMapValue | invalidLanguageMapping | invalidLanguageTaggedString
+  | invalidLanguageTaggedValue | invalidLocalContext | invalidRemoteContext
+  | invalidReversePropertyMap | invalidReversePropertyValue | invalidReverseProperty
+  | invalidScopedContext | invalidScriptElement | invalidSetOrListObject
+  | invalidTermDefinition | invalidTypeMapping | invalidTypeValue | invalidTypedValue
+  | invalidValueObjectValue | invalidValueObject | invalidVocabMapping
+  | iriConfusedWithPrefix | keywordRedefinition | loadingDocumentFailed
+  | loadingRemoteContextFailed | multipleContextLinkHeaders | processingModeConflict
+  | protectedTermRedefinition
 deriving Repr, DecidableEq, Inhabited
 
-/-- §9.3 dictionary JsonLdOptions, the members used by compaction, flattening and RDF
-conversion, with the WebIDL defaults. `documentLoader`, `expandContext`,
-`extractAllScripts` and `frameExpansion` belong to expansion/loading and are not modelled. -/
-structure JsonLdOptions where
-  base : Option String := none
-  compactArrays : Bool := true
-  compactToRelative : Bool := true
-  ordered : Bool := false
-  processingMode : String := "json-ld-1.1"
-  produceGeneralizedRdf : Bool := true
-  rdfDirection : Option RdfDirection := none
-  useNativeTypes : Bool := false
-  useRdfType : Bool := false
-deriving Repr, Inhabited
+/-- §9.6.2 the string value of each error code, as written in the WebIDL enumeration. -/
+def JsonLdErrorCode.toStr : JsonLdErrorCode → String
+  | .collidingKeywords => "colliding keywords"
+  | .conflictingIndexes => "conflicting indexes"
+  | .contextOverflow => "context overflow"
+  | .cyclicIriMapping => "cyclic IRI mapping"
+  | .invalidIdValue => "invalid @id value"
+  | .invalidImportValue => "invalid @import value"
+  | .invalidIncludedValue => "invalid @included value"
+  | .invalidIndexValue => "invalid @index value"
+  | .invalidNestValue => "invalid @nest value"
+  | .invalidPrefixValue => "invalid @prefix value"
+  | .invalidPropagateValue => "invalid @propagate value"
+  | .invalidProtectedValue => "invalid @protected value"
+  | .invalidReverseValue => "invalid @reverse value"
+  | .invalidVersionValue => "invalid @version value"
+  | .invalidBaseDirection => "invalid base direction"
+  | .invalidBaseIri => "invalid base IRI"
+  | .invalidContainerMapping => "invalid container mapping"
+  | .invalidContextEntry => "invalid context entry"
+  | .invalidContextNullification => "invalid context nullification"
+  | .invalidDefaultLanguage => "invalid default language"
+  | .invalidIriMapping => "invalid IRI mapping"
+  | .invalidJsonLiteral => "invalid JSON literal"
+  | .invalidKeywordAlias => "invalid keyword alias"
+  | .invalidLanguageMapValue => "invalid language map value"
+  | .invalidLanguageMapping => "invalid language mapping"
+  | .invalidLanguageTaggedString => "invalid language-tagged string"
+  | .invalidLanguageTaggedValue => "invalid language-tagged value"
+  | .invalidLocalContext => "invalid local context"
+  | .invalidRemoteContext => "invalid remote context"
+  | .invalidReversePropertyMap => "invalid reverse property map"
+  | .invalidReversePropertyValue => "invalid reverse property value"
+  | .invalidReverseProperty => "invalid reverse property"
+  | .invalidScopedContext => "invalid scoped context"
+  | .invalidScriptElement => "invalid script element"
+  | .invalidSetOrListObject => "invalid set or list object"
+  | .invalidTermDefinition => "invalid term definition"
+  | .invalidTypeMapping => "invalid type mapping"
+  | .invalidTypeValue => "invalid type value"
+  | .invalidTypedValue => "invalid typed value"
+  | .invalidValueObjectValue => "invalid value object value"
+  | .invalidValueObject => "invalid value object"
+  | .invalidVocabMapping => "invalid vocab mapping"
+  | .iriConfusedWithPrefix => "IRI confused with prefix"
+  | .keywordRedefinition => "keyword redefinition"
+  | .loadingDocumentFailed => "loading document failed"
+  | .loadingRemoteContextFailed => "loading remote context failed"
+  | .multipleContextLinkHeaders => "multiple context link headers"
+  | .processingModeConflict => "processing mode conflict"
+  | .protectedTermRedefinition => "protected term redefinition"
 
-/-! ## §9.6.2 JsonLdErrorCode (the codes raised by the algorithms of this part) -/
+/-- All 49 error codes, in enumeration order. -/
+def JsonLdErrorCode.all : List JsonLdErrorCode :=
+  [.collidingKeywords, .conflictingIndexes, .contextOverflow, .cyclicIriMapping,
+   .invalidIdValue, .invalidImportValue, .invalidIncludedValue, .invalidIndexValue,
+   .invalidNestValue, .invalidPrefixValue, .invalidPropagateValue, .invalidProtectedValue,
+   .invalidReverseValue, .invalidVersionValue, .invalidBaseDirection, .invalidBaseIri,
+   .invalidContainerMapping, .invalidContextEntry, .invalidContextNullification,
+   .invalidDefaultLanguage, .invalidIriMapping, .invalidJsonLiteral, .invalidKeywordAlias,
+   .invalidLanguageMapValue, .invalidLanguageMapping, .invalidLanguageTaggedString,
+   .invalidLanguageTaggedValue, .invalidLocalContext, .invalidRemoteContext,
+   .invalidReversePropertyMap, .invalidReversePropertyValue, .invalidReverseProperty,
+   .invalidScopedContext, .invalidScriptElement, .invalidSetOrListObject,
+   .invalidTermDefinition, .invalidTypeMapping, .invalidTypeValue, .invalidTypedValue,
+   .invalidValueObjectValue, .invalidValueObject, .invalidVocabMapping,
+   .iriConfusedWithPrefix, .keywordRedefinition, .loadingDocumentFailed,
+   .loadingRemoteContextFailed, .multipleContextLinkHeaders, .processingModeConflict,
+   .protectedTermRedefinition]
 
-/-- Errors raised in sections 6–8, plus errors returned by the context-processing parameter
+/-- The error code with a given string, if any. -/
+def JsonLdErrorCode.ofStr? (s : String) : Option JsonLdErrorCode :=
+  JsonLdErrorCode.all.find? (fun c => c.toStr == s)
+
+/-- Errors raised in sections 6–9, plus errors returned by the context-processing parameter
 and `outOfFuel` (a modelling artefact: the fuel bound was too small). -/
 inductive JsonLdError where
   /-- §6.1 step 12.7.2.1 / 12.8.2.1 "invalid @nest value". -/
@@ -487,11 +571,100 @@ inductive JsonLdError where
   | invalidLanguageTaggedString
   /-- §8.4 step 6.1.6.4 "invalid base direction". -/
   | invalidBaseDirection
-  /-- An error reported by a delegated algorithm (context processing, expansion). -/
+  /-- §9.1 expand() step 4, §9.5.1 steps 2, 4, 6.1 "loading document failed". -/
+  | loadingDocumentFailed
+  /-- §9.5.2 step 1 "invalid script element". -/
+  | invalidScriptElement
+  /-- An error reported by a delegated algorithm (context processing, expansion, a document
+  loader, or the JSON canonicalisation of §8.2 step 8, which RFC 8785 §3.2.2.3 requires to
+  "terminate with an appropriate error" for a number that is not finite). -/
   | delegated (code : String)
   /-- Modelling artefact: recursion fuel exhausted. -/
   | outOfFuel
 deriving Repr, DecidableEq, Inhabited
+
+/-- §9.6.1 "dictionary JsonLdError { JsonLdErrorCode code; USVString? message = null; }":
+the code of an error (`none` for `outOfFuel` and for a delegated error whose text is not one of
+the 49 codes). Messages are "outside the scope of this specification" and not modelled. -/
+def JsonLdError.code? : JsonLdError → Option JsonLdErrorCode
+  | .invalidNestValue => some .invalidNestValue
+  | .iriConfusedWithPrefix => some .iriConfusedWithPrefix
+  | .conflictingIndexes => some .conflictingIndexes
+  | .invalidJsonLiteral => some .invalidJsonLiteral
+  | .invalidLanguageTaggedString => some .invalidLanguageTaggedString
+  | .invalidBaseDirection => some .invalidBaseDirection
+  | .loadingDocumentFailed => some .loadingDocumentFailed
+  | .invalidScriptElement => some .invalidScriptElement
+  | .delegated c => JsonLdErrorCode.ofStr? c
+  | .outOfFuel => none
+
+/-! ## §9.4 Remote document and context retrieval (data types) -/
+
+/-- §9.4.3 `RemoteDocument.document`: "The retrieved document. This can either be the raw
+payload or the already parsed document." -/
+inductive RemoteDocumentBody where
+  | raw (payload : String)
+  | parsed (document : JValue)
+deriving Repr, Inhabited
+
+/-- §9.4.3 "interface RemoteDocument { contentType; contextUrl; document; documentUrl;
+profile }". `contentType` is "exclusive of any optional parameters". -/
+structure RemoteDocument where
+  contentType : Option String := none
+  contextUrl : Option String := none
+  document : RemoteDocumentBody
+  documentUrl : String
+  profile : Option String := none
+deriving Repr, Inhabited
+
+/-- §9.4.2 "dictionary LoadDocumentOptions { boolean extractAllScripts = false; USVString
+profile = null; (USVString or sequence<USVString>) requestProfile = null; }" (a single
+`requestProfile` string is the one-element list; null is the empty list). -/
+structure LoadDocumentOptions where
+  extractAllScripts : Bool := false
+  profile : Option String := none
+  requestProfile : List String := []
+deriving Repr, Inhabited
+
+/-- §9.4.1 "callback LoadDocumentCallback = Promise<RemoteDocument> (USVString url, optional
+LoadDocumentOptions? options)". The promise is modelled by `Except` (rejection = error). -/
+abbrev LoadDocumentCallback := String → LoadDocumentOptions → Except JsonLdError RemoteDocument
+
+/-! ## §9.3 JsonLdOptions -/
+
+/-- §9.3 `rdfDirection`: "i18n-datatype" or "compound-literal". -/
+inductive RdfDirection where
+  | i18nDatatype
+  | compoundLiteral
+deriving Repr, DecidableEq, Inhabited
+
+/-- §9.3 "dictionary JsonLdOptions", all thirteen members with their WebIDL defaults.
+`expandContext` ("(JsonLdRecord? or USVString)") is a map or a string value; `documentLoader`
+is an optional callback ("otherwise, if not specified, the processor's built-in loader is
+used"). The `processingMode` string is kept as given ("If set to another value, the JSON-LD
+processor is allowed to extend or modify the algorithms"). -/
+structure JsonLdOptions where
+  base : Option String := none
+  compactArrays : Bool := true
+  compactToRelative : Bool := true
+  documentLoader : Option LoadDocumentCallback := none
+  expandContext : Option JValue := none
+  extractAllScripts : Bool := false
+  frameExpansion : Bool := false
+  ordered : Bool := false
+  processingMode : String := "json-ld-1.1"
+  produceGeneralizedRdf : Bool := true
+  rdfDirection : Option RdfDirection := none
+  useNativeTypes : Bool := false
+  useRdfType : Bool := false
+deriving Inhabited
+
+/-- §9.3 `rdfDirection` "USVString? rdfDirection = null": the option values "i18n-datatype"
+and "compound-literal". -/
+def RdfDirection.ofStr? : String → Option RdfDirection
+  | "i18n-datatype" => some .i18nDatatype
+  | "compound-literal" => some .compoundLiteral
+  | _ => none
 
 /-! ## Parameters delegated to other specifications -/
 
@@ -521,8 +694,9 @@ structure RdfParams where
   isWellFormedLang : String → Bool
   /-- §8.2 step 8 / §8.6: "convert value to the canonical lexical form using the result of
   transforming the internal representation of value to JSON" (JCS [RFC8785] per the issue
-  note). -/
-  canonicalJson : JValue → String
+  note; transcribed as `jcsCanonicalJson` in `Jcs.lean`). An error is a JCS failure, which
+  RFC 8785 §3.2.2.3 requires for numbers that are not finite. -/
+  canonicalJson : JValue → Except String String
   /-- §8.5 step 5: "turning the lexical value of value into the JSON-LD internal
   representation"; `none` when "not valid JSON according to the JSON Grammar [RFC8259]". -/
   parseJson : String → Option JValue

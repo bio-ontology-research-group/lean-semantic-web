@@ -5,8 +5,8 @@ executable check of the OWL 2 EL global restriction (Section 2.2.6).
 Proved: the Boolean check `elRangeRestrictionB` is equivalent to the 2.2.6 restriction in which
 "imposes a range restriction" is limited to SubObjectPropertyOf paths of at most |E| steps
 (E = the SubObjectPropertyOf axioms between named properties), and the unbounded relation
-`ImposesRange` of 2.2.6 is the union over all path lengths. Not proved: that |E| steps suffice
-(a shortest path repeats no edge); see the coverage file.
+`ImposesRange` of 2.2.6 is the union over all path lengths. Completion pass: |E| steps suffice
+(`imposesRange_iff_bounded`), so the check decides 2.2.6 exactly (`elRangeRestrictionB_correct`).
 -/
 import Owl2Verify.SemWeb.Full.OwlProfilesFull.Profiles
 
@@ -387,5 +387,125 @@ theorem elRangeRestrictionB_iff (Ax : List Axiom) :
       exact (imposesRangeB_iff Ax c _ _).mpr
         (h ops op c hcax hne (reach_range_iff.mp ⟨a, hq, mem_rangeAxioms.mp hr⟩))
     · left; exact haq
+
+/-! ## |E| SubObjectPropertyOf steps suffice (completion pass, December 2026)
+
+A shortest SubObjectPropertyOf path never visits a property twice, and every property at which
+a step starts is the source of one of the |E| edges; so a path of at most |E| steps exists
+whenever any path exists. With this, the executable check decides the unbounded restriction of
+2.2.6 exactly. -/
+
+/-- Monotonicity of the bounded relation in the bound. -/
+theorem ImposesRangeWithin.mono {Ax : List Axiom} {n : Nat} {op : IRI} {ce : ClassExpression}
+    (h : ImposesRangeWithin Ax n op ce) : ∀ m, n ≤ m → ImposesRangeWithin Ax m op ce := by
+  induction h with
+  | range hr => intro m _; exact .range hr
+  | step he _ ih =>
+      intro m hm
+      obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+      exact .step he (ih m' (by omega))
+
+/-- A witness of "imposes a range restriction to CE on OP" listing the properties at which its
+SubObjectPropertyOf steps start, in order. -/
+inductive RangeWitness (Ax : List Axiom) (ce : ClassExpression) : List IRI → IRI → Prop where
+  | range {op : IRI} :
+      Axiom.objectPropertyRange (.prop op) ce ∈ Ax → RangeWitness Ax ce [] op
+  | step {l : List IRI} {op1 op2 : IRI} :
+      Axiom.subObjectPropertyOf (.ope (.prop op1)) (.prop op2) ∈ Ax →
+      RangeWitness Ax ce l op2 → RangeWitness Ax ce (op1 :: l) op1
+
+/-- Cutting a cycle: from any property on the path there is a witness using a sub-list of the
+steps. -/
+theorem RangeWitness.cut {Ax : List Axiom} {ce : ClassExpression} {l : List IRI} {y : IRI}
+    (h : RangeWitness Ax ce l y) : ∀ x, x ∈ l → ∃ l', l'.Sublist l ∧ RangeWitness Ax ce l' x := by
+  induction h with
+  | range _ => intro x hx; simp at hx
+  | @step l op1 op2 he hw ih =>
+      intro x hx
+      by_cases hxo : x = op1
+      · subst hxo; exact ⟨_, List.Sublist.refl _, .step he hw⟩
+      · have hxl : x ∈ l := by
+          rcases List.mem_cons.mp hx with h | h
+          · exact absurd h hxo
+          · exact h
+        obtain ⟨l', hs, hw'⟩ := ih x hxl
+        exact ⟨l', hs.cons _, hw'⟩
+
+/-- Every witness can be made duplicate-free. -/
+theorem imposesRange_nodup_witness {Ax : List Axiom} {op : IRI} {ce : ClassExpression}
+    (h : ImposesRange Ax op ce) : ∃ l : List IRI, l.Nodup ∧ RangeWitness Ax ce l op := by
+  induction h with
+  | range hr => exact ⟨[], List.nodup_nil, .range hr⟩
+  | @step op1 op2 _ he _ ih =>
+      obtain ⟨l, hnd, hw⟩ := ih
+      by_cases hin : op1 ∈ l
+      · obtain ⟨l', hs, hw'⟩ := hw.cut op1 hin
+        exact ⟨l', hnd.sublist hs, hw'⟩
+      · exact ⟨op1 :: l, List.nodup_cons.mpr ⟨hin, hnd⟩, .step he hw⟩
+
+/-- A witness with `l` steps gives the relation bounded by `l.length`. -/
+theorem RangeWitness.within {Ax : List Axiom} {ce : ClassExpression} {l : List IRI} {op : IRI}
+    (h : RangeWitness Ax ce l op) : ImposesRangeWithin Ax l.length op ce := by
+  induction h with
+  | range hr => exact .range hr
+  | step he _ ih => exact .step he ih
+
+/-- Every step of a witness starts at the source of a SubObjectPropertyOf edge. -/
+theorem RangeWitness.sources {Ax : List Axiom} {ce : ClassExpression} {l : List IRI} {op : IRI}
+    (h : RangeWitness Ax ce l op) : ∀ x ∈ l, x ∈ (subPropEdges Ax).map Prod.fst := by
+  induction h with
+  | range _ => intro x hx; simp at hx
+  | @step l op1 op2 he _ ih =>
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | h
+      · exact List.mem_map.mpr ⟨(x, op2), mem_subPropEdges.mpr he, rfl⟩
+      · exact ih x h
+
+/-- Counting: a duplicate-free list whose elements all occur in `L` is at most as long as `L`. -/
+theorem nodup_length_le_of_subset : ∀ {l L : List IRI}, l.Nodup → (∀ x ∈ l, x ∈ L) →
+    l.length ≤ L.length
+  | [], _, _, _ => Nat.zero_le _
+  | x :: l, L, hnd, hsub => by
+      obtain ⟨hx, hnd'⟩ := List.nodup_cons.mp hnd
+      have hxL : x ∈ L := hsub x (List.mem_cons_self ..)
+      have hsub' : ∀ y ∈ l, y ∈ L.erase x := by
+        intro y hy
+        have hyx : y ≠ x := fun h => hx (h ▸ hy)
+        exact (List.mem_erase_of_ne hyx).mpr (hsub y (List.mem_cons_of_mem _ hy))
+      have ih := nodup_length_le_of_subset hnd' hsub'
+      rw [List.length_erase_of_mem hxL] at ih
+      have hpos := List.length_pos_of_mem hxL
+      simp only [List.length_cons]
+      omega
+
+/-- 2.2.6: "imposes a range restriction" holds iff it holds within |E| SubObjectPropertyOf
+steps (E = the SubObjectPropertyOf axioms between named properties). -/
+theorem imposesRange_iff_bounded {Ax : List Axiom} {op : IRI} {ce : ClassExpression} :
+    ImposesRange Ax op ce ↔ ImposesRangeWithin Ax (subPropEdges Ax).length op ce := by
+  constructor
+  · intro h
+    obtain ⟨l, hnd, hw⟩ := imposesRange_nodup_witness h
+    have hle : l.length ≤ (subPropEdges Ax).length := by
+      have := nodup_length_le_of_subset hnd hw.sources
+      simpa using this
+    exact hw.within.mono _ hle
+  · intro h; exact imposesRange_iff_within.mpr ⟨_, h⟩
+
+/-- The unbounded 2.2.6 restriction equals the one bounded by |E| steps. -/
+theorem elRangeRestriction_iff_bounded (Ax : List Axiom) :
+    ELRangeRestriction Ax ↔ ELRangeRestrictionWithin Ax (subPropEdges Ax).length := by
+  simp only [ELRangeRestriction, ELRangeRestrictionWithin, imposesRange_iff_bounded]
+
+/-- The executable check of 2.2.6 decides the restriction exactly as stated. -/
+theorem elRangeRestrictionB_correct (Ax : List Axiom) :
+    elRangeRestrictionB Ax = true ↔ ELRangeRestriction Ax := by
+  rw [elRangeRestrictionB_iff, elRangeRestriction_iff_bounded]
+
+/-- OWL 2 EL membership, unfolded: the Section 11 parameter, the grammar of 6.1 on every axiom,
+and the 2.2.6 restriction (unbounded, as stated). -/
+theorem inEL_iff (S11 : Ontology → Bool) (O : Ontology) :
+    inEL S11 O = true ↔
+      S11 O = true ∧ (∀ ax ∈ O.axioms, elAxiom ax = true) ∧ ELRangeRestriction O.axioms := by
+  simp only [inEL, Bool.and_eq_true, List.all_eq_true, elRangeRestrictionB_correct, and_assoc]
 
 end Owl2Verify.SemWeb.Full.OwlProfilesFull

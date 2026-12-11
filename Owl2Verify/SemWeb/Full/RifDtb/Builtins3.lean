@@ -35,11 +35,13 @@ def argPL (P : Params) (o : Obj) : Option (String × String) :=
   | some (.pl s l) => some (s, l)
   | _ => none
 
-/-- RFC 4647 basic filtering as used by `plfn:matches-language-range`. -/
+/-- `plfn:matches-language-range` (RDF-PLAINLITERAL 5.3.2): "$arg is an rdf:PlainLiteral data value
+    of the form < s, l > with l a language tag that matches the extended language range $range as
+    specified by the extended filtering algorithm" (RFC 4647 Section 3.3.2, `extendedFilter`);
+    a plain string value (empty language) never matches.  (Corrected in the completion pass:
+    the first version used basic filtering.) -/
 def langRangeMatches (tag range : String) : Bool :=
-  let t := (lowerAscii tag).toList
-  let r := (lowerAscii range).toList
-  if r == ['*'] then !t.isEmpty else t == r || (r ++ ['-']).isPrefixOf t
+  !tag.isEmpty && extendedFilter range tag
 
 def funcsPlainLiteral : List FuncSpec :=
   [ ⟨Dt.funcNs ++ "PlainLiteral-from-string-lang", .exactly 2, fun P args =>
@@ -47,7 +49,7 @@ def funcsPlainLiteral : List FuncSpec :=
       | [a, b] => do
         let s ← argStr a
         let l ← argStr b
-        if !l.isEmpty && P.langTag l then some (Obj.val (.pl s (lowerAscii l))) else none
+        if !l.isEmpty && bcp47WF l then some (Obj.val (.pl s (lowerAscii l))) else none
       | _ => none⟩
   , ⟨Dt.funcNs ++ "string-from-PlainLiteral", .exactly 1, fun P args =>
       match args with
@@ -75,7 +77,7 @@ def predsPlainLiteral : List PredSpec :=
       | [a, b] => do
         let x ← argPL P a
         let r ← argStr b
-        if !r.isEmpty && P.langTag r then some (langRangeMatches x.2 r) else none
+        if !r.isEmpty && bcp47WF r then some (langRangeMatches x.2 r) else none
       | _ => none⟩ ]
 
 /-! ### 4.11 RIF lists -/

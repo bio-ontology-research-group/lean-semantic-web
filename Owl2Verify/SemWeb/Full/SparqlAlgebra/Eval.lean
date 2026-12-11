@@ -16,9 +16,11 @@ import Owl2Verify.SemWeb.Full.SparqlAlgebra.Algebra
 namespace Owl2Verify.SemWeb.Full.SparqlAlgebra
 
 /-- The parameters of evaluation: the expression semantics (section 17), the choices left
-open by the specification, and SERVICE evaluation (SPARQL 1.1 Federated Query, outside
-Section 18): `service silent endpoint pattern` returns the remote solutions or `none` on
-failure. -/
+open by the specification, and SERVICE invocation (SPARQL 1.1 Federated Query 3.2, outside
+Section 18): `service silent endpoint pattern` is the "multiset of solution mappings
+corresponding to the results of executing query SELECT * WHERE Q against the service
+endpoint ... in case of a successful service invocation according to the SPARQL protocol",
+or `none` when the invocation fails (remote execution and the protocol are a parameter). -/
 structure Ctx (Fn : Type) where
   sem : ExprSem Fn
   ch : Choice
@@ -193,7 +195,13 @@ def eval (c : Ctx Fn) : Nat → Dataset → Graph → Alg Fn → Except Err Res
           let Ω ← (← eval c f D Gi a).toMs
           return opJoin Ω (omegaSingle v (.iri i))
         return .ms (parts.foldl opUnion [])
-    /- SERVICE (SPARQL 1.1 Federated Query; parameter). -/
+    /- SPARQL 1.1 Federated Query 3.2, Definition: Evaluation of a Service Pattern.
+       "eval(D(G), Service(IRI,P,SilentOp)) = Invocation( iri, P, SilentOp ) where:
+       Invocation(IRI, P, SilentOp) is the multiset of solution mappings corresponding to the
+       results of executing query SELECT * WHERE Q against the service endpoint with IRI
+       iri ... in case of a successful service invocation ..., and otherwise Ω0 in case
+       SilentOp is true, and otherwise error."  SERVICE with a variable has no official
+       semantics (Federated Query 4 is informative): evaluation fails. -/
     | .service silent g _ =>
       match g with
       | .term t =>
@@ -206,7 +214,8 @@ def eval (c : Ctx Fn) : Nat → Dataset → Graph → Alg Fn → Except Err Res
     | .extend a v e => do
       let Ω ← (← eval c f D G a).toMs
       return .ms (← opExtend Ω v (ev e))
-    /- Minus: evaluated like Join (the 18.6 list has no separate rule; see Observations). -/
+    /- Minus: evaluated like Join (the 18.6 list has no separate rule; see Observations 22;
+       the SPARQL 1.2 draft adds exactly this rule, w3c/sparql-query#357). -/
     | .minus a b => do
       let Ω1 ← (← eval c f D G a).toMs
       let Ω2 ← (← eval c f D G b).toMs

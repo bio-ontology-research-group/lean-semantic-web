@@ -15,7 +15,10 @@ Parts (namespace `Owl2Verify.SemWeb.Full.OwlProfilesFull`):
 * `PR1`        -- Theorem PR1 stated (with its conditions as decidable checks) and Table 10 of
                   Section 5 as stated claims;
 * `Validation` -- checks of the feature tables, interpreter runs, and reproduction of the
-                  earlier audit's findings (`Owl2Verify/SemWeb/OwlProfiles.lean`).
+                  earlier audit's findings (`Owl2Verify/SemWeb/OwlProfiles.lean`);
+* `Completion` -- completion pass (December 2026): annotations, data-range arity, the
+                  "rules are not minimal" and "most, but not all of the RDFS rules" claims,
+                  and a sample of the official OWL 2 test cases.
 Coverage table: `audit/semweb/coverage/owl-profiles.md`.
 -/
 import Owl2Verify.SemWeb.Full.OwlProfilesFull.Syntax
@@ -25,3 +28,4 @@ import Owl2Verify.SemWeb.Full.OwlProfilesFull.Rules
 import Owl2Verify.SemWeb.Full.OwlProfilesFull.Engine
 import Owl2Verify.SemWeb.Full.OwlProfilesFull.PR1
 import Owl2Verify.SemWeb.Full.OwlProfilesFull.Validation
+import Owl2Verify.SemWeb.Full.OwlProfilesFull.Completion

@@ -228,11 +228,17 @@ def undefinedRrIRIs (g : Graph) : List String :=
   (rrIRIsOf g).filter fun s => !rrVocabulary.contains s
 
 /-- §4.1 "SHOULD NOT include IRIs from the R2RML vocabulary where such use is not explicitly
-    allowed or required by a clause in this specification."  SIMPLIFIED: an rr: IRI is
-    allowed (a) as predicate if it is an R2RML property; (b) as object of rdf:type if it is
-    an R2RML class; (c) rr:IRI, rr:BlankNode, rr:Literal as object of rr:termType;
-    (d) rr:SQL2008 as object of rr:sqlVersion; (e) rr:defaultGraph as object of rr:graph or
-    rr:constant.  Every other occurrence is reported. -/
+    allowed or required by a clause in this specification."  The clauses that allow or
+    require an rr: IRI, collected by walking §5–§9, §11 and Appendix B.3:
+    (a) as predicate, if it is an R2RML property (B.2; §5–§9 define each property);
+    (b) as object of rdf:type, if it is an R2RML class (§4.1 "Explicit typing ... is
+        OPTIONAL");
+    (c) rr:IRI, rr:BlankNode, rr:Literal as object of rr:termType (§7.4);
+    (d) rr:SQL2008 as object of rr:sqlVersion (§5.2);
+    (e) rr:defaultGraph as object of rr:graph, or of rr:constant on a node that is the value
+        of an rr:graphMap (§9 "If a graph map generates the special IRI rr:defaultGraph";
+        B.3 "used with property rr:graph").
+    No clause allows an rr: IRI as subject, so every other occurrence is reported. -/
 def disallowedRrUses (g : Graph) : List Triple :=
   g.filter fun t =>
     let isRr : Term → Bool := fun | .iri s => strStartsWith s rrNs | _ => false
@@ -244,7 +250,8 @@ def disallowedRrUses (g : Graph) : List Triple :=
       (t.p = .iri (rr "termType") &&
         [rr "IRI", rr "BlankNode", rr "Literal"].any (fun c => t.o = .iri c)) ||
       (t.p = .iri (rr "sqlVersion") && t.o = .iri (rr "SQL2008")) ||
-      ((t.p = .iri (rr "graph") || t.p = .iri (rr "constant")) && t.o = .iri (rr "defaultGraph"))
+      ((t.p = .iri (rr "graph") || (t.p = .iri (rr "constant") && isValueOf g t.s (rr "graphMap")))
+        && t.o = .iri (rr "defaultGraph"))
     !(pOk && oOk && !isRr t.s)
 
 /-- Nodes reachable from `n` along rr: properties, with fuel (the number of triples bounds
@@ -280,5 +287,31 @@ def badTypings (g : Graph) : List (Term × RrClass) :=
     all rdf:type triples whose object is an R2RML class. -/
 def stripRrTyping (g : Graph) : Graph :=
   g.filter fun t => !(t.p = .iri rdfType && (RrClass.all.map RrClass.iri).any (fun c => t.o = .iri c))
+
+/-- §4.1 "Explicit typing ... has no effect": every property lookup the reader performs
+    (`objs` for a property other than rdf:type) is the same on the graph without R2RML
+    typing triples.  (The reader `readMapping` reads the graph only through `objs` with rr:
+    properties, `triplesMapNodes` and `freshOk`; an end-to-end check is in
+    `Completion.typing_has_no_effect_2`.) -/
+theorem objs_filter (g : Graph) (s : Term) (p : String) (keep : Triple → Bool)
+    (hk : ∀ t, keep t = false → t.p ≠ .iri p) : objs (g.filter keep) s p = objs g s p := by
+  induction g with
+  | nil => rfl
+  | cons t ts ih =>
+    unfold objs at ih ⊢
+    cases hkt : keep t with
+    | true => simp [List.filter_cons, hkt, List.filterMap_cons, ih]
+    | false =>
+      have hne := hk t hkt
+      simp [List.filter_cons, hkt, List.filterMap_cons, hne, ih]
+
+theorem objs_stripRrTyping (g : Graph) (s : Term) (p : String) (hp : p ≠ rdfType) :
+    objs (stripRrTyping g) s p = objs g s p := by
+  unfold stripRrTyping
+  apply objs_filter
+  intro t h heq
+  rw [heq] at h
+  have : Term.iri p ≠ Term.iri rdfType := fun e => hp (by cases e; rfl)
+  simp [this] at h
 
 end Owl2Verify.SemWeb.Full.R2rml

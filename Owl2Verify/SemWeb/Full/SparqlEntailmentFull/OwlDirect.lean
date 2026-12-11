@@ -415,10 +415,29 @@ def EntityRef.toDP : EntityRef → DataPropertyE
   | .iri i => .iri i
   | .var v => .var v
 
-/-- Built-in classes assumed declared (§7.3 "Built-in entities such as
-  owl:Thing are assumed to be present in any ontology"). -/
+/-- OWL 2 Structural Specification §5.5: "The annotation properties with the IRIs
+  listed below are available in OWL 2 as built-in annotation properties". -/
+def builtinAnnotationProperties : List IRI :=
+  [rdfs "label", rdfs "comment", rdfs "seeAlso", rdfs "isDefinedBy", owl "deprecated",
+   owl "versionInfo", owl "priorVersion", owl "backwardCompatibleWith", owl "incompatibleWith"]
+
+/-- §7.3 "Built-in entities such as owl:Thing are assumed to be present in any
+  ontology (see Table 5 [OWL 2 Structural Specification]), i.e., O(SG)
+  automatically includes declarations for these built-in entities."  OWL 2
+  Structural Specification Table 5 "Declarations of Built-In Entities":
+  owl:Thing, owl:Nothing (classes), owl:topObjectProperty,
+  owl:bottomObjectProperty (object properties), owl:topDataProperty,
+  owl:bottomDataProperty (data properties), rdfs:Literal and every datatype of
+  the OWL 2 datatype map (datatypes; the names of Table 3.3 of the RDF-Based
+  Semantics, which "equals the set of datatypes described in Section 4 of the
+  OWL 2 Structural Specification"), and the built-in annotation properties. -/
 def builtinDecls : List (EntityType × EntityRef) :=
-  [(.class_, .iri (owl "Thing")), (.class_, .iri (owl "Nothing"))]
+  [(.class_, .iri (owl "Thing")), (.class_, .iri (owl "Nothing")),
+   (.objectProperty, .iri (owl "topObjectProperty")), (.objectProperty, .iri (owl "bottomObjectProperty")),
+   (.dataProperty, .iri (owl "topDataProperty")), (.dataProperty, .iri (owl "bottomDataProperty")),
+   (.datatype, .iri (rdfs "Literal"))] ++
+  owl2DatatypeNames.map (fun i => (.datatype, .iri i)) ++
+  builtinAnnotationProperties.map (fun i => (.annotationProperty, .iri i))
 
 /-- CP 4 for one triple of the fragment: "Analyze BGP and populate OE(BGP) by
   instantiating appropriate classes from the extended structural specification.

@@ -12,8 +12,9 @@
     partial map "IEXT : IP → P(IR × IR)" is read.
   * Data values form a parameter type `DS.DV` embedded injectively into the universe (`dv`).
     "LV ... contains the value spaces of each datatype of D" is stated through `dv`.
-  * "IS(u) = d" (a datatype IS an individual) is modelled by `DConds.IS_dt`: two datatype names
-    denote the same individual iff they name the same datatype.
+  * "IS(u) = d" (a datatype IS an individual): datatypes are embedded injectively into the
+    universe (`dtv`), and `DConds.IS_eq` requires IS(u) = dtv(d) for (u, d) ∈ D. (Before the
+    completion pass this was only the weaker `DConds.IS_dt`, now a derived theorem.)
   * The datatypes of Table 3.3 (their LS, VS, L2V, FS, F2V) are delegated to the OWL 2
     Structural Specification, Section 4: they are the parameter `DatatypeSpec.spec`.
 -/
@@ -117,7 +118,9 @@ vocabulary V, plus the embedding of data values (see the module header).
 * "IS is a mapping from IRIs in V to their denotations in IR" (total here; values outside V
   are irrelevant because satisfaction checks V-membership).
 * "IL is a mapping from typed literals "s"^^u in V to their denotations in IR": `IL s u`.
-* "LV, the data values of I, is a subset of IR". -/
+* "LV, the data values of I, is a subset of IR".
+* Data values and datatypes are elements of IR: they are embedded injectively by `dv` and
+  `dtv` (a representation choice equivalent to taking them as members of the set IR). -/
 structure Interp (DS : DatatypeSpec) where
   U : Type
   nonempty : Nonempty U
@@ -130,6 +133,9 @@ structure Interp (DS : DatatypeSpec) where
   LV : U → Prop
   dv : DS.DV → U
   dv_inj : ∀ a b, dv a = dv b → a = b
+  /-- "IS(u) = d": a datatype d is itself an individual of IR. -/
+  dtv : Datatype DS.DV → U
+  dtv_inj : ∀ a b, dtv a = dtv b → a = b
 
 namespace Interp
 variable {DS : DatatypeSpec} (I : Interp DS)
@@ -317,8 +323,8 @@ structure RdfsConds (I : Interp DS) : Prop where
 /-- D-interpretation (RDF Semantics 5.1, "General semantic conditions for datatypes") together
 with the datatype clauses of Section 4.2 of this document:
 * "IS(u) = d for any name-datatype pair ( u , d ) in D" / "if <aaa,x> is in D then I(aaa) = x"
-  — SIMPLIFIED to `IS_dt`: names of D denote the same individual iff they name the same
-  datatype (datatypes are not literally elements of `U`);
+  — `IS_eq`, with the datatype d as the individual `dtv d` (consequence `DConds.IS_dt`: names of
+  D denote the same individual iff they name the same datatype);
 * "if <aaa,x> is in D then ICEXT(x) is the value space of x and is a subset of LV";
 * "LV ... contains ... the value spaces of each datatype of D" (Section 4.2);
 * "IL("s"^^u) = L2V(d)(s), provided that d is a datatype of D, IS(u) = d, and s is in the
@@ -329,7 +335,7 @@ with the datatype clauses of Section 4.2 of this document:
 * the interpretation is "of V union {aaa: < aaa, x > in D}": datatype names are in V. -/
 structure DConds (D : DatatypeMap DS.DV) (I : Interp DS) : Prop where
   vocab : ∀ u d, D u = some d → I.V (.iri u)
-  IS_dt : ∀ u1 u2 d1 d2, D u1 = some d1 → D u2 = some d2 → (I.IS u1 = I.IS u2 ↔ d1 = d2)
+  IS_eq : ∀ u d, D u = some d → I.IS u = I.dtv d
   ext_VS : ∀ u d, D u = some d → ∀ x, I.ICEXT (I.IS u) x ↔ ∃ v, d.VS v ∧ x = I.dv v
   VS_LV : ∀ u d, D u = some d → ∀ v, d.VS v → I.LV (I.dv v)
   IL_known : ∀ u d s ddd, D u = some d → I.V (.lit (.typed s ddd)) → I.IS ddd = I.IS u →
@@ -337,6 +343,15 @@ structure DConds (D : DatatypeMap DS.DV) (I : Interp DS) : Prop where
   IL_unknown : ∀ s ddd, I.V (.lit (.typed s ddd)) →
     (¬ ∃ u d, D u = some d ∧ I.IS ddd = I.IS u) → ¬ I.LV (I.IL s ddd)
   isDatatype : ∀ u d, D u = some d → I.IDC (I.IS u)
+
+/-- Consequence of "IS(u) = d" (Section 4.2): two names of D denote the same individual iff
+they name the same datatype. (A field of `DConds` before the completion pass; now derived
+from `DConds.IS_eq` and the injectivity of `dtv`.) -/
+theorem DConds.IS_dt {D : DatatypeMap DS.DV} {I : Interp DS} (h : DConds D I) :
+    ∀ u1 u2 d1 d2, D u1 = some d1 → D u2 = some d2 → (I.IS u1 = I.IS u2 ↔ d1 = d2) := by
+  intro u1 u2 d1 d2 h1 h2
+  rw [h.IS_eq u1 d1 h1, h.IS_eq u2 d2 h2]
+  exact ⟨I.dtv_inj _ _, fun e => e ▸ rfl⟩
 
 /-- Section 4.2, "D-interpretation with facets": "for each name-datatype pair ( u , d ) in D
 and each facet-value pair ( F , v ) in the facet space FS(d) F is in the vocabulary V of I;
@@ -411,6 +426,36 @@ theorem IC_rdfsClass : I.IC (I.IS (rdfs .Class)) := by
   have hax2 : I.holdsG (tr (rdfs .Datatype) (rdfs .subClassOf) (rdfs .Class)) :=
     I.rdfsC.axioms _ (by simp [rdfsAxioms])
   exact ICEXT_class I (I.rdfsC.domain _ _ _ _ (ext_of_holdsG I hax) (ext_of_holdsG I hax2))
+
+/-- RDF Semantics 3.1, the two rdf:XMLLiteral conditions of an RDF interpretation: "If
+"xxx"^^rdf:XMLLiteral is in V and xxx is a well-typed XML literal string, then
+IL("xxx"^^rdf:XMLLiteral) is the XML value of xxx; IL("xxx"^^rdf:XMLLiteral) is in LV;
+IEXT(I(rdf:type)) contains <IL("xxx"^^rdf:XMLLiteral), I(rdf:XMLLiteral)>" and "If ... xxx is an
+ill-typed XML literal string, then IL("xxx"^^rdf:XMLLiteral) is not in LV; IEXT(I(rdf:type))
+does not contain <IL("xxx"^^rdf:XMLLiteral), I(rdf:XMLLiteral)>". They follow from the
+datatype conditions (`DConds`) because rdf:XMLLiteral is in every OWL 2 RDF-Based datatype map
+(Table 3.3); "well-typed" is "in the lexical space" and the "XML value" is L2V of the
+parameter datatype `DS.spec .XMLLiteral`. -/
+theorem rdf_xmlLiteral_conds (hD : IsOwl2DatatypeMap DS D) (s : String)
+    (hV : I.V (.lit (.typed s (xsd .XMLLiteral)))) :
+    ((DS.spec .XMLLiteral).LS s →
+      I.IL s (xsd .XMLLiteral) = I.dv ((DS.spec .XMLLiteral).L2V s) ∧
+      I.LV (I.IL s (xsd .XMLLiteral)) ∧ I.cext (xsd .XMLLiteral) (I.IL s (xsd .XMLLiteral))) ∧
+    (¬ (DS.spec .XMLLiteral).LS s →
+      ¬ I.LV (I.IL s (xsd .XMLLiteral)) ∧
+      ¬ I.cext (xsd .XMLLiteral) (I.IL s (xsd .XMLLiteral))) := by
+  have hd := hD.2 .XMLLiteral
+  have hk := I.dC.IL_known _ _ s (xsd .XMLLiteral) hd hV rfl
+  have hext := I.dC.ext_VS _ _ hd (I.IL s (xsd .XMLLiteral))
+  refine ⟨fun hs => ?_, fun hs => ?_⟩
+  · have heq := hk.1 hs
+    have hVS := (DS.spec_wf .XMLLiteral).l2v_mem s hs
+    refine ⟨heq, ?_, ?_⟩
+    · rw [heq]; exact I.dC.VS_LV _ _ hd _ hVS
+    · exact hext.2 ⟨_, hVS, heq⟩
+  · refine ⟨hk.2 hs, fun hc => ?_⟩
+    obtain ⟨v, hv, he⟩ := hext.1 hc
+    exact hk.2 hs (he ▸ I.dC.VS_LV _ _ hd v hv)
 
 end Parts
 

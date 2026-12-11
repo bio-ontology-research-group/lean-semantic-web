@@ -6,28 +6,30 @@
 |---|---|---|---|
 | OWL 2 Web Ontology Language Profiles (Second Edition) | W3C Recommendation, 11 December 2012 | https://www.w3.org/TR/owl2-profiles/ | `$DATA/semweb-audit-scratch/full/owl-profiles/src/owl2-profiles.html` (text: `owl2-profiles.txt`) |
 | OWL Errata (W3C wiki; the old URL redirects here) | fetched 10 Dec 2026 | https://www.w3.org/2007/OWL/errata | `$DATA/semweb-audit-scratch/full/owl-profiles/src/owl2-errata.html` (no entry on Profiles) |
+| OWL 2 test case export (all test cases not rejected; completion pass) | fetched 11 Dec 2026 | https://www.w3.org/2009/11/owl-test/all.rdf | `$DATA/semweb-audit-scratch/full/owl-profiles/complete/dl/all.rdf` |
+| RDF Semantics (cited as [RDF Semantics]; Section 7.3 RDFS entailment rules; completion pass) | W3C Recommendation, 10 February 2004 | https://www.w3.org/TR/2004/REC-rdf-mt-20040210/ | `$DATA/semweb-audit-scratch/full/owl-profiles/complete/dl/rdf-mt-2004.html` |
 
 Lean module: `Owl2Verify/SemWeb/Full/OwlProfilesFull.lean`, which imports the parts
-`Owl2Verify/SemWeb/Full/OwlProfilesFull/{Syntax,Profiles,ELGlobal,Rules,Engine,PR1,Validation}.lean`
+`Owl2Verify/SemWeb/Full/OwlProfilesFull/{Syntax,Profiles,ELGlobal,Rules,Engine,PR1,Validation,Completion}.lean`
 (namespace `Owl2Verify.SemWeb.Full.OwlProfilesFull`).
 
 ## Summary
 
-- Inventory: 93 normative items (table rows; the 78 rules of Tables 4-9 are grouped into one row
-  per table, and each rule is its own entry of `rlRules`). Full: 73; simplified: 5;
-  parameter: 6; omitted: 9.
-- Lean: 2,792 lines in 8 files; 77 theorems and examples (all proved, no
-  `sorry`, no axioms beyond `propext`, `Classical.choice`, `Quot.sound`).
+- Inventory: 99 normative items (table rows; the 78 rules of Tables 4-9 are grouped into one row
+  per table, and each rule is its own entry of `rlRules`). Full: 80; simplified: 2;
+  parameter: 6; omitted: 11. (Before the completion pass of December 2026: 93 items, 73 / 5 /
+  6 / 9.)
+- Lean: 3,510 lines in 9 files; 102 theorems and examples (all proved, no `sorry`, no axioms
+  beyond `propext`, `Classical.choice`, `Quot.sound`).
 - Most important limits, in plain words:
   1. Theorem PR1 is stated but not proved: the Direct Semantics, the mapping to RDF graphs and the
      datatype map it relies on belong to other documents and enter as parameters (and the
      earlier audit shows the theorem is false as written).
   2. The global restrictions of Section 11 of the Structural Specification, required by every
      profile, are a parameter; so is the expansion of imports into the "axiom closure".
-  3. The rule interpreter is proved sound but not complete: lists are walked to a bounded depth,
-     the fact rules for literals are instantiated only for literals in the graph, and the check
-     of the EL range/chain restriction is proved exact only for paths of at most |E| steps (that
-     |E| steps suffice is stated, not proved).
+  3. The rule interpreter is proved sound but not complete (no finite interpreter can be: the
+     datatype rules of Table 8 have one instance per literal); the datatype map of Table 8 is a
+     parameter, and ontologies are checked as syntax trees, not read from functional-syntax text.
 
 ## Coverage table
 
@@ -40,7 +42,10 @@ formalised (reason given).
 | 1 | Profiles defined by restricting the functional-style grammar | `inEL`, `inQL`, `inRL` | full | Bool-valued, hence decidable |
 | 1 | "none of the profiles is a subset of another" | `Validation.profiles_not_nested` | full | proved by four witnesses |
 | 1 | RFC 2119 keywords | (none) | omitted | no formal content |
-| (Struct. Spec. 5-10) | Full OWL 2 abstract syntax the profiles restrict | `Literal`, `Individual`, `ObjectPropertyExpression`, `DataRange`, `ClassExpression`, `Entity`, `Axiom`, `Ontology` | simplified | all constructors; axiom and ontology annotations not represented (no profile restricts them); IRIs as strings |
+| (Struct. Spec. 5-10) | Full OWL 2 abstract syntax the profiles restrict | `Literal`, `Individual`, `ObjectPropertyExpression`, `DataRange`, `ClassExpression`, `Entity`, `Axiom`, `Ontology` | full | all constructors; IRIs as strings; annotations in the rows below (completion pass: was simplified) |
+| (Struct. Spec. 3, 10.1, 13.1) | Annotations: `Annotation` (nested), `axiomAnnotations`, `ontologyAnnotations`, annotated ontology | `Annotation`, `AnnotatedAxiom`, `AnnotatedOntology`, `AnnotatedOntology.strip` | full | added in completion pass |
+| 6.1-6.3 | Profile membership of annotated ontologies (annotation productions taken unchanged from Struct. Spec. 13.1) | `inELA`, `inQLA`, `inRLA`, `profiles_ignore_annotations` | full | added in completion pass; test cases `test_suite_annotations` |
+| (Struct. Spec. 7, 8.4, 8.5, 9.3.5, 9.4) | Arity conditions: all datatypes unary, operands of DataIntersectionOf/DataUnionOf of equal arity, DR of arity n in n-ary DataSomeValuesFrom/DataAllValuesFrom, unary ranges elsewhere | `DataRange.hasArity`, `ClassExpression.arityOK`, `Axiom.arityOK`, `DataRange.hasArity_one`, `dataQuantifier_one_property` | full | added in completion pass; separate check, not built into `inEL`/`inQL`/`inRL` (which presuppose an OWL 2 ontology); Observation O5 |
 | (Struct. Spec. 4) | OWL 2 datatype map (34 datatypes) | `owl2DatatypeMap` | full | |
 | (Struct. Spec. 11) | Global restrictions (simple properties, regularity, anonymous individuals) | parameter `S11` of `inEL`/`inQL`/`inRL` | parameter | another specification |
 | 2 | EL: consistency, subsumption, instance checking in polynomial time | `table10` | omitted | stated claim, see below |
@@ -64,7 +69,7 @@ formalised (reason given).
 | 2.2.5 | Assertions, DatatypeDefinition, HasKey, annotation axioms as in the structural specification with the EL expressions | `elAxiom` | full | |
 | 2.2.6 | "imposes a range restriction to CE on OP1" | `ImposesRange` (Prop), `imposesRangeB`, `ImposesRangeWithin` | full | literal reading (only SubObjectPropertyOf steps; Observation O8); `imposesRange_iff_within`, `imposesRangeB_iff` |
 | 2.2.6 | Axiom closure MUST obey Section 11 | parameter `S11` | parameter | |
-| 2.2.6 | Chain/range restriction (MUST impose a range restriction to CE on OPn) | `ELRangeRestriction` (Prop), `elRangeRestrictionB`, `ELRangeRestrictionWithin` | simplified | Bool check proved exact for paths of at most |E| steps (`elRangeRestrictionB_iff`); that |E| suffices is not proved |
+| 2.2.6 | Chain/range restriction (MUST impose a range restriction to CE on OPn) | `ELRangeRestriction` (Prop), `elRangeRestrictionB`, `ELRangeRestrictionWithin`, `imposesRange_iff_bounded`, `elRangeRestrictionB_correct`, `inEL_iff` | full | completion pass: proved that |E| steps suffice, so the Bool check decides the unbounded restriction exactly (was simplified) |
 | 2.2.6 | "vacuously true ... without a property chain"; no extra restriction on reflexive/transitive roles | `elRangeRestrictionB` (only chain axioms are inspected) | full | |
 | 3 | QL query answering in AC0 / LOGSPACE; DL-Lite_R basis; SameIndividual remark | `table10` | omitted | stated claims and informal remarks |
 | 3.1 | Table 1, subclass and superclass columns | `qlSub`, `qlSuper`; `Validation.ql_table1` | full | |
@@ -114,22 +119,25 @@ formalised (reason given).
 | 4.3 | Table 8 (dt-type1, dt-type2, dt-eq, dt-diff, dt-not-type) | `table8`, `Guard`, `Guard.check` | parameter | value spaces and data values come from the `DatatypeMap` parameter; ill-typed literals: Observation O10 |
 | 4.3 | Table 9 (scm-cls, scm-sco, scm-eqc1, scm-eqc2, scm-op, scm-dp, scm-spo, scm-eqp1, scm-eqp2, scm-dom1, scm-dom2, scm-rng1, scm-rng2, scm-hv, scm-svf1, scm-svf2, scm-avf1, scm-avf2, scm-int, scm-uni) | `table9` | full | 20 rules |
 | 4.3 | R = all rules; 78 rules with unique names | `rlRules`, `rlRules_counts`, `rlRules_names_unique` | full | |
-| 4.3 | Forward-chaining use of the rules (executable interpreter) | `checkItem`, `enumBody`, `fire`, `step`, `closure`, `runRL` | simplified | fuel: list depth |G|+1, literal facts only for literals in the graph, round bound (Observation O11) |
+| 4.3 | Forward-chaining use of the rules (executable interpreter) | `checkItem`, `enumBody`, `fire`, `step`, `closure`, `runRL` | simplified | the document defines no algorithm, only the rules; the interpreter is proved sound, not complete. Kept simplified because completeness is impossible for any finite interpreter: Table 8's fact rules have one instance per literal (infinitely many) and cyclic lists match LIST[...] for every n (Observation O11); fuel: list depth |G|+1, round bound |
+| 4.3 | "OWL 2 RL/RDF rules include most, but not all of the entailment rules of RDFS" | `rdfsRules`, `Rule.sameUpTo`, `rdfs_rules_in_RL`, `rdfs_rules_not_in_RL` | full | added in completion pass; the 14 RDFS rules of RDF Semantics (2004) 7.3 transcribed; rdfs2, 3, 5, 7, 9, 11 equal RL rules up to variable names, the other 8 use vocabulary no RL rule mentions |
 | 4.3 | Axiomatic triples of RDF/RDFS/OWL not included; implementations MAY add them | (none) | omitted | permission only, no formal content |
-| 4.3 | "The set of rules ... is not minimal" | `Validation.rules_not_minimal_example` | simplified | one instance (cax-eqc1 vs scm-eqc1 + cax-sco), not the general implication |
+| 4.3 | "The set of rules ... is not minimal" | `Validation.rules_not_minimal_example`, `cax_eqc_implied`, `prp_eqp_implied`, `implied_rule_names` | full | completion pass: proved in every interpretation of T that scm-eqc1 + cax-sco imply cax-eqc1 and cax-eqc2, and scm-eqp1 + prp-spo1 imply prp-eqp1 and prp-eqp2 (was simplified: one run) |
 | 4.3 | Theorem PR1, condition 1 (no IRI used for more than one type of entity) | `EntityKind`, `sigCE`, `sigAxiom`, `signature`, `noPunning` | full | |
 | 4.3 | Theorem PR1, condition 2 (no SubAnnotationPropertyOf, AnnotationPropertyDomain, AnnotationPropertyRange in O1) | `noAnnotationPropertyAxioms` | full | |
 | 4.3 | Theorem PR1, condition 3 (O2 consists of the four assertion forms on named individuals) | `pr1Assertion`, `pr1Assertions` | full | |
 | 4.3 | RDF(O), FO(·), Direct Semantics entailment | `PR1Params.RDF`, `FOEntails`, `PR1Params.DirectEntails` | parameter | FO entailment over Herbrand interpretations of T, blank nodes as constants (exact for Horn rules with ground goals) |
 | 4.3 | Theorem PR1 statement | `TheoremPR1` | full | stated as a Prop, not proved (false as written: PROF-1, PROF-2) |
 | 4.3 | Proof sketch (normalisation, DLP derivation trees) | (none) | omitted | informal argument; Observation O12 |
-| 5 | Four complexity measures | `complexityMeasures` | simplified | definitions recorded as text |
+| 5 | Four complexity measures | `complexityMeasures` | simplified | definitions recorded as text; a formal version needs a machine model and complexity classes, which core Lean does not have |
 | 5 | Meaning of table entries and complexity classes | (none) | omitted | textbook definitions, no formal content specific to the document |
 | 5 | Table 10, 12 rows | `table10`, `table10_rows` | full | recorded verbatim as stated claims, none proved |
-| 6.1 | Complete EL grammar (all productions) | `elCE`, `elDataRange`, `elAxiom`, `elOPE`, `isNamed` | full | as 2.2; Declaration, Entity, annotation productions missing from the appendix (Observation O15) |
+| 6.1 | Complete EL grammar (all productions) | `elCE`, `elDataRange`, `elAxiom`, `elOPE`, `isNamed` | full | as 2.2; Declaration, Entity and annotation productions from Struct. Spec. 13.1, as the appendix says (Observation O15, refuted by review) |
+| 6.1-6.3 | Lexical productions (`lexicalForm := quotedString`, `stringLiteralWithLanguage := quotedString languageTag`, `Class := IRI`, ...) and reading ontologies from functional-syntax text | `Literal`, `IRI` (abstract only) | omitted | concrete-syntax parsing belongs to Struct. Spec. 13 (another document); the profile grammars are checked on abstract syntax trees |
 | 6.2 | Complete QL grammar | `qlSub`, `qlSuper`, `qlDataRange`, `qlAxiomG` | full | `DataSomeValuesFrom` with one property (Observation O5) |
 | 6.3 | Complete RL grammar | `rlSub`, `rlSuper`, `rlEquiv`, `rlDataRange`, `rlAxiom` | full | Observations O1, O2 |
 | 7-9 | Change log, acknowledgements, references | (none) | omitted | informative |
+| 1 | "An ontology in any profile can be written into an ontology document by using any of the syntaxes of OWL 2" | (none) | omitted | no formal content (added in completion pass) |
 
 Validation and proof declarations not listed above: `el_datatype_partition`,
 `rl_datatype_partition`, `profile_datatypes_in_map` (Syntax); `ClassExpression.beq_sound`,
@@ -152,8 +160,21 @@ Validation and proof declarations not listed above: `el_datatype_partition`,
   `engine_cax_sco` (plain atoms), `engine_cls_int` (`all`, `member`), `engine_prp_spo2`
   (`chain`), `engine_eq_diff2` (`pair`, `false`), `engine_datatypes` (guards: dt-type2, dt-eq,
   dt-diff, dt-not-type with a toy datatype map), `rules_not_minimal_example`.
-- The document has no worked examples and no official test suite of its own (the OWL 2 test
-  cases are attached to Conformance); none were run.
+- The document has no worked examples and no test suite of its own. Completion pass: a sample of
+  21 profile-identification cases of the OWL 2 test suite (attached to Conformance; export
+  https://www.w3.org/2009/11/owl-test/all.rdf, fetched 11 Dec 2026, saved under
+  `$DATA/semweb-audit-scratch/full/owl-profiles/complete/dl/`) transcribed by hand:
+  `TestSuite.test_suite_sample` (19 ontologies, agreeing with every positive `test:profile`
+  assertion), `TestSuite.test_suite_annotations` (AnnotationAnnotations-001, AxiomAnnotations-001),
+  `TestSuite.testsuite_reflexive_rl_disagreement` and `TestSuite.testsuite_float_el_disagreement`
+  (two cases where the suite's annotation contradicts the Profiles text: Observations O18, O19).
+  The export carries only positive profile assertions; negative expected values come from the
+  Profiles text, section given in the doc comment.
+- Completion pass, other new checks: `imposesRange_iff_bounded`, `elRangeRestrictionB_correct`,
+  `inEL_iff` (2.2.6 decided exactly); `cax_eqc_implied`, `prp_eqp_implied` (4.3, rules not
+  minimal, all models); `rdfs_rules_in_RL`, `rdfs_rules_not_in_RL` (4.3, RDFS rules);
+  `profiles_ignore_annotations`; `DataRange.hasArity_one`, `dataQuantifier_one_property`,
+  `arity_examples`.
 - Reproduction of the earlier audit (`audit/semweb/owl-profiles.md`):
   - PROF-1: `no_rule_for_onDataRange` (no rule of the full set of 78 mentions owl:onDataRange; the
     4 rules mentioning owl:maxQualifiedCardinality all need owl:onClass),
@@ -179,11 +200,10 @@ Validation and proof declarations not listed above: `el_datatype_partition`,
   empty or infinite.
 - 4: an implementation of the rules on arbitrary RDF graphs "will still produce only correct
   entailments" (soundness w.r.t. the RDF-Based Semantics).
-- 4.3: the general claim that some rules are implied by others (one instance checked).
 - 4.3: Theorem PR1 (stated as `TheoremPR1`; false as written per the earlier audit).
 - 5: every cell of Table 10.
-- Modelling claim of this translation: |E| SubObjectPropertyOf steps suffice for 2.2.6 (so that
-  `elRangeRestrictionB` decides the unbounded restriction); completeness of the interpreter.
+- Modelling claim of this translation: completeness of the interpreter (cannot hold in general:
+  see the coverage row). (That |E| SubObjectPropertyOf steps suffice for 2.2.6 is now proved.)
 
 ## Observations
 
@@ -216,12 +236,16 @@ Validation and proof declarations not listed above: `el_datatype_partition`,
   '(' DataPropertyExpression DataRange ')'" (one). Since all QL data ranges have arity 1, the
   structural arity condition makes the readings coincide. Choice: 6.2. The EL and RL appendices
   keep the n-ary form; their data ranges are also unary, so n = 1 there too in effect.
+  Completion pass: proved (`dataQuantifier_one_property`, from `DataRange.hasArity_one`) under the
+  Structural Specification's arity conditions, which are a separate check `Axiom.arityOK`; `inEL`
+  and `inRL` on their own accept a two-property DataSomeValuesFrom (`arity_examples`).
 - O6 (editorial). 2.2.5: "with the difference that class object property expressions are
   restricted" (garbled phrase). No effect on the translation.
 - O7 (note). Table 3 defines LIST only for n ≥ 1; rules never match the empty list rdf:nil
   (e.g. HasKey with no properties, whose list is rdf:nil, never fires prp-key). The RL grammar
   forbids empty intersections/unions, so only keys without properties are affected, where the
-  rule correctly has nothing to do.
+  rule correctly has nothing to do. Review: refuted, the rule has nothing to do for an empty key;
+  the note claims no defect.
 - O8 (earlier audit PROF-3, reproduced). 2.2.6 counts only "SubObjectPropertyOf( OP1 OP2) ...
   SubObjectPropertyOf( OPk-1 OPk )" steps; EquivalentObjectProperties bypasses the restriction.
   Choice: literal reading (`prof3_literal_bypass`).
@@ -237,7 +261,8 @@ Validation and proof declarations not listed above: `el_datatype_partition`,
   T(h, rdf:rest, rdf:nil)); then LIST[h, p, p, ..., p] matches for every n and prp-spo2 makes the
   chain of every length a subproperty. The rules are still well defined, but a forward-chaining
   implementation that walks lists once will not find these instances (the interpreter here
-  walks to depth |G|+1). Not relevant for RDF(O) of an ontology.
+  walks to depth |G|+1). Not relevant for RDF(O) of an ontology. Review: refuted, the rules are
+  well defined and no text is wrong; this is a property of implementations only.
 - O12 (new, editorial). PR1's proof sketch: "replacing each rule from DLP(O1) with a
   corresponding rule from Tables 3–8"; the rules are in Tables 4–9 (Table 3 is the LIST
   expansion, Table 9 the schema rules).
@@ -253,9 +278,82 @@ Validation and proof declarations not listed above: `el_datatype_partition`,
   defining them (Section 13.1 of the Structural Specification only has the lexical
   definitions). Choice: take them from the structural specification unchanged. Consequence:
   AnonymousIndividual remains allowed in annotation subjects and values in EL and QL, although
-  2.2.1 and 3.2.1 say the profiles "do not support anonymous individuals".
+  2.2.1 and 3.2.1 say the profiles "do not support anonymous individuals". Review: refuted,
+  Section 13.1 "General Definitions" of the Structural Specification does define Ontology,
+  Declaration, Entity, axiomAnnotations, Annotation and AnnotationAxiom, so Appendix 6 is
+  complete; only the residue about anonymous individuals in annotations remains, an ambiguity
+  with a clear reading ("as individuals in logical axioms") that all tested OWL API versions
+  follow. The translation reads it that way (`inELA`, `inQLA` in `Completion.lean`).
 - O16 (note). 4.2.1 excludes owl:topObjectProperty etc. only in prose; `ObjectPropertyExpression
   := ObjectProperty | InverseObjectProperty` in 6.3 does not. Choice: enforce in every property
   position.
 - O17 (earlier audit PROF-2, reproduced). prp-key identifies a blank-node individual with a named
   one (`prof2_rules_entail`), which the Direct Semantics does not.
+- O18 (new; test suite, not the Profiles text). The OWL 2 test case New-Feature-ReflexiveProperty-001
+  (status approved) asserts `test:profile` RL for an ontology containing
+  `ReflexiveObjectProperty( :knows )`, but Profiles 4.1 says "OWL 2 RL supports all axioms of OWL 2
+  apart from disjoint unions of classes (DisjointUnion) and reflexive object property axioms
+  (ReflexiveObjectProperty)", and the ObjectPropertyAxiom production of 4.2.5/6.3 has no
+  ReflexiveObjectProperty. Choice: the Profiles text (`testsuite_reflexive_rl_disagreement`: EL and
+  QL true, RL false). This matches the review's side result that OWL API 3.5.7 and 4.0.2 accepted
+  reflexive properties in RL (fixed in 4.5.29). Not in the earlier audit; the export of the test
+  suite carries no errata.
+- O19 (new; test suite, not the Profiles text). The test case "Plus and Minus Zero are Distinct"
+  (approved) asserts `test:profile` EL for an ontology whose data property assertions use
+  `"+0.0"^^xsd:float` and `"-0.0"^^xsd:float`, while 2.2.1 says xsd:float "MUST NOT be used in
+  OWL 2 EL". Choice: the Profiles text (`testsuite_float_el_disagreement`: EL false, RL true). A
+  scan of all 83 functional-syntax premise ontologies of the export for EL/QL-forbidden datatypes
+  and RL-excluded constructs found only O18 and O19 (QL-annotated tests with
+  IrreflexiveObjectProperty: none, so the test suite does not settle O4).
+
+## Completion pass (December 2026)
+
+Corrections from the review (`audit/semweb/newdefects/owl-profiles.md`):
+- O15 refuted (Structural Specification 13.1 does define Declaration, Entity, annotations and
+  Ontology): "Review: refuted" added to O15; the 6.1 row no longer says those productions are
+  missing. No Lean declaration claimed O15 as a defect.
+- O7 and O11 refuted (notes that claim no defect): "Review: refuted" added. The Lean only uses
+  them as modelling notes (Engine header), not as defect claims.
+- The review found the Lean faithful for O3, O4, O9, O10, O15 (residue) and O16; no Lean change
+  was needed.
+
+Rows moved to full:
+- Full OWL 2 abstract syntax (was simplified: annotations missing): annotations added
+  (`Annotation`, `AnnotatedAxiom`, `AnnotatedOntology`).
+- 2.2.6 chain/range restriction (was simplified: |E| bound not proved): `imposesRange_iff_bounded`,
+  `elRangeRestrictionB_correct`, `inEL_iff`.
+- 4.3 "The set of rules ... is not minimal" (was simplified: one run): `cax_eqc_implied`,
+  `prp_eqp_implied` hold in every interpretation of T.
+
+Rows added (re-inventory): annotations (Struct. Spec. 3, 10.1, 13.1); profile membership of
+annotated ontologies (`inELA`, `inQLA`, `inRLA`); arity conditions of data ranges
+(`Axiom.arityOK`); 4.3 "include most, but not all of the entailment rules of RDFS" (`rdfsRules`,
+`rdfs_rules_in_RL`, `rdfs_rules_not_in_RL`; RDF Semantics 2004 fetched to
+`$DATA/semweb-audit-scratch/full/owl-profiles/complete/dl/rdf-mt-2004.html`); lexical productions of
+Appendix 6 (omitted: concrete syntax, Struct. Spec. 13); Section 1 sentence on ontology documents
+(omitted: no formal content).
+
+Validation added: 21 hand-transcribed cases of the official OWL 2 test suite (Validation section).
+Two disagreements between the suite's profile assertions and the Profiles text became new
+observations O18 and O19 (defects of the test suite's annotations, not of the Profiles text).
+
+New file: `Owl2Verify/SemWeb/Full/OwlProfilesFull/Completion.lean` (imported by the top module).
+No declaration was renamed or removed; doc comments of `elRangeRestrictionB` and of the `Axiom`
+and `Ontology` types were updated.
+
+Still simplified or omitted, with reasons:
+- Interpreter (4.3), simplified: the document defines no algorithm; the interpreter is sound, and
+  completeness is impossible for a finite interpreter (Table 8 fact rules for every literal,
+  cyclic lists).
+- Complexity measures (5), simplified: need a machine model and complexity classes.
+- Omitted: RFC 2119 keywords, Section 1 sentence on ontology documents, the change log /
+  acknowledgements / references, the meaning of complexity classes (no formal content); the
+  complexity and correctness claims of Sections 2, 3, 4 and Table 10 (stated claims, recorded in
+  `table10`); the value-space intersection claim of 2.2.1/3.2.1 (needs the value spaces of the
+  datatype map, another document); the MAY on axiomatic triples (permission); PR1's proof sketch
+  (informal); the lexical productions (concrete syntax, Struct. Spec. 13).
+- Parameters unchanged: Section 11 global restrictions and the datatype map (other documents,
+  not small: Section 11 needs regularity of property hierarchies and the anonymous-individual
+  forest condition; the datatype map needs value spaces of 34 datatypes including floats and
+  dates); the RDF mapping and the Direct Semantics for PR1.
+

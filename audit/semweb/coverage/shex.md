@@ -9,23 +9,28 @@
   Saved: `semweb-audit-scratch/full/shex/src/shex-semantics.html`,
   `shex-semantics-20191008.html`, text dump `shex-semantics.txt`.
 - No errata page exists; issues live in the GitHub tracker shexSpec/spec (not consulted).
-- Lean: `Owl2Verify/SemWeb/Full/Shex.lean` importing `Owl2Verify/SemWeb/Full/Shex/{Syntax,
-  Semantics, Validation, Examples, SchemaExamples}.lean`, namespace
-  `Owl2Verify.SemWeb.Full.Shex`.
+- Lean: `Owl2Verify/SemWeb/Full/Shex.lean` importing the 36 parts under
+  `Owl2Verify/SemWeb/Full/Shex/`: Syntax, Semantics, Validation, Examples, SchemaExamples,
+  ShExCLex, ShExC, ShExJ, ShExCExamples, ShExCExamplesB, ShExCExamplesC, C2-C5,
+  ShExCExamplesD, D2, D3, ShExCExamplesE, ShExCChecks, ShExCChecks2, ShExCChecks3, ShExR,
+  ShExRPieces1-13; namespace `Owl2Verify.SemWeb.Full.Shex`.
 
 ## Summary
 
-- Inventory: 282 items (174 outside the ShExC grammar, 108 ShExC productions).
-- Status: 147 full, 5 simplified, 9 parameter, 121 omitted (108 of them the ShExC grammar
-  of Sec. 6; the other 13 are JSON/JSON-LD/RDF serialisation, conformance of documents,
-  two stated claims, one unused terminal component and the non-normative appendices).
-- Lean: 2,681 lines in six files; 32 theorems (8 of them the mutual reflexivity lemma of
-  structural Shape equality) and 91 `example`s, all closed by `decide +kernel`, `simp`, `rfl`
-  or short proofs. Axioms of the theorems: `propext`, `Classical.choice`, `Quot.sound` only.
+- Inventory: 282 items (174 outside the ShExC grammar, 108 ShExC productions and terminals).
+- Status: 261 full, 5 simplified, 9 parameter, 7 omitted (before the December 2026 completion
+  pass: 147 / 5 / 9 / 121). The omitted rows are the JSON-LD interpretation and RDF forms of
+  ShExJ documents (another specification), two stated claims of 5.2, and the IANA and
+  security appendices (no formal content).
+- Lean: 7,987 lines in 37 files (the aggregator and 36 parts); 197 theorems and 92 `example`s,
+  all closed by `decide +kernel`, `simp`, `rfl` or short proofs. Axioms of all 197 theorems:
+  `propext`, `Classical.choice`, `Quot.sound` only (checked with `#print axioms`).
 - The executable validator: `isValidB` / `validate` (Validation.lean) computes
   completeTyping stratum by stratum as a greatest fixed point and uses `matchesShapeB`, a
   search over all splits of the neighbourhood and all partitions of the matched triples.
-  Reference following uses fuel.
+  Reference following uses fuel. The ShExC compact syntax (Sec. 6) is a tokenizer
+  (`ShExCLex.lean`) and a parser with the document's ShExJ mapping rules (`ShExC.lean`);
+  ShExJ is read and printed as JSON text (`ShExJ.lean`).
 - Three most important limits, in plain words:
   1. The executable matcher and the declarative definitions (`matchesP`, `matchesShapeP`,
      `completeTypingOn`) are only shown to agree on the document's examples (and, for
@@ -37,14 +42,16 @@
      semantic action evaluation, and fetching/parsing imported schemas are parameters.
      The example instances supply only an xsd:date check and one hand-written matcher for
      the pattern of String Facets example 2.
-  3. The ShExC compact syntax (Sec. 6) is not translated, and ShExJ is modelled as an
-     abstract syntax tree, not as JSON / JSON-LD text.
+  3. Kernel evaluation of the ShExC and ShExJ parsers costs one to six gigabytes of memory per
+     check, so the parsers are checked on the document's examples one by one (and Appendix B
+     declaration by declaration), not on the official test suite; ShExJ's JSON-LD reading
+     (the @context, the RDF form) is not modelled.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 2 | "RDF terms are represented as JSON-LD nodes": IRI, blank node, literal (xsd:string / language-tagged / datatyped) | `Term`, `Term.str`, `Term.langStr`, `Term.typed` | simplified | abstract terms; the JSON string/object encoding is not modelled |
+| 2 | "RDF terms are represented as JSON-LD nodes": IRI, blank node, literal (xsd:string / language-tagged / datatyped) | `Term`, `Term.str`, `Term.langStr`, `Term.typed`, `ObjectValue.toTerm`; JSON form `ShExJ.decObjectValue`, `ShExJ.encObjectValue`, `ShExJ.decLabel` | full | abstract terms, and their JSON string / `{"value": ...}` object encoding in the ShExJ reader and printer (checked by the `ex_L*` agreement theorems, e.g. `ex_L1690`, `ex_L3195`) |
 | 2.1 | JSON grammar meta-notation (typeName { member* }, arrays, choice, `? + * {m,}`) | inductive types of Syntax.lean | simplified | realised by Lean types; `+`/`{2,}` arities checked by `ShapeExpr.arityOk` |
 | 2.2 | shapeExprLabel = IRIREF \| BNODE; tripleExprLabel = IRI \| BNODE | `Label` | full | |
 | 2.2 | shapeExprRef / tripleExprRef alternatives | `ShapeExpr.ref`, `TripleExpr.ref` | full | |
@@ -62,9 +69,9 @@
 | 3 | predicatesIn(G, n) | `predicatesIn` | full | |
 | 3 | neigh(G, n) = arcsOut ∪ arcsIn | `neigh` | full | set union (self-loop counted once) |
 | 3 | predicates(G, n) | `predicates` | full | |
-| 3 | namespaces foaf, rdf, rdfs, shex, xsd | `xsdNs`, `rdf_type`, `rdf_langString`, ... | simplified | only the IRIs used are defined |
-| 4 | ShExC document conformance (grammar of Sec. 6 yielding valid ShExJ) | — | omitted | ShExC not translated |
-| 4 | ShExJ document conformance (valid JSON-LD, conforms to Appendix A) | — | omitted | JSON/JSON-LD text not modelled; abstract-syntax conformance is `Schema.wf` |
+| 3 | namespaces foaf, rdf, rdfs, shex, xsd | `ShExCChecks.docNamespaces`, `xsdNs`, `rdf_type`, `rdf_langString`; `docNamespaces_consistent` | full | the five bindings of the table, checked against the built-in IRIs |
+| 4 | ShExC document conformance (grammar of Sec. 6 yielding valid ShExJ) | `ShExC.parseShExC`, `ShExC.parseShExCWith`, `ShExJ.Schema.toShExJ`; `ShExCExamples*`, `ShExCChecks` | full | text to abstract syntax; the ShExJ text of the result is printed by `toShExJ` |
+| 4 | ShExJ document conformance (valid JSON-LD, conforms to Appendix A) | `ShExJ.parseJson`, `ShExJ.parseShExJ`, `decodeSchema` | simplified | JSON text and Appendix A are checked strictly; the JSON-LD part (expansion with the context) is not modelled, see the @context row |
 | 4 | interpreting JSON as JSON-LD (JSON-LD 4.8) | — | omitted | delegated to JSON-LD |
 | 4 | other RDF documents graph-isomorphic to a ShExJ document | — | omitted | RDF serialisation of schemas not modelled |
 | 5.1 | Schema { startActs, start, imports, shapes } | `Schema` | full | `[X+]?` as `List X` (empty = absent) |
@@ -83,8 +90,8 @@
 | 5.2 | "it is sufficient to compute only a portion of completeTyping" | — | omitted | algorithmic remark; the validator computes the whole typing |
 | 5.3 | four kinds of objects combined with And, Or, Not | `ShapeExpr` | full | |
 | 5.3.1 | shapeExpr alternatives | `ShapeExpr` | full | |
-| 5.3.1 | ShapeOr { id? shapeExprs:[shapeExpr{2,}] } | `ShapeExpr.shapeOr`, `arityOk` | full | |
-| 5.3.1 | ShapeAnd { id? shapeExprs:[shapeExpr{2,}] } | `ShapeExpr.shapeAnd`, `arityOk` | full | |
+| 5.3.1 | ShapeOr { id? shapeExprs:[shapeExpr{2,}] } | `ShapeExpr.shapeOr`, `ShapeExpr.arityOk` | full | |
+| 5.3.1 | ShapeAnd { id? shapeExprs:[shapeExpr{2,}] } | `ShapeExpr.shapeAnd`, `ShapeExpr.arityOk` | full | |
 | 5.3.1 | ShapeNot { id? shapeExpr } | `ShapeExpr.shapeNot` | full | |
 | 5.3.1 | ShapeExternal { id? } | `ShapeExpr.shapeExternal` | full | |
 | 5.3.2 | satisfies: NodeConstraint → satisfies2 | `satStep` | full | |
@@ -138,8 +145,8 @@
 | 5.5 | triple expressions with grouping and choice; shapes with flags | `TripleExpr`, `Shape` | full | |
 | 5.5.1 | Shape { id? closed? extra? expression? semActs? annotations? } | `Shape.mk` + accessors | full | |
 | 5.5.1 | tripleExpr = EachOf \| OneOf \| TripleConstraint \| tripleExprRef | `TripleExpr` | full | |
-| 5.5.1 | EachOf { id? expressions{2,} min? max? semActs? annotations? } | `TripleExpr.eachOf`, `arityOk` | full | |
-| 5.5.1 | OneOf { ... } | `TripleExpr.oneOf`, `arityOk` | full | |
+| 5.5.1 | EachOf { id? expressions{2,} min? max? semActs? annotations? } | `TripleExpr.eachOf`, `TripleExpr.arityOk` | full | |
+| 5.5.1 | OneOf { ... } | `TripleExpr.oneOf`, `TripleExpr.arityOk` | full | |
 | 5.5.1 | TripleConstraint { id? inverse? predicate valueExpr? min? max? semActs? annotations? } | `TripleExpr.tripleConstraint` | full | |
 | 5.5.1 | tripleExprLabel = IRIREF \| BNODE | `Label` | full | |
 | 5.5.2 | matchesShape: neigh partitioned into matched / remainder with matches(matched, expression) | `matchesShapeP`, `matchesShapeB` | full | |
@@ -194,8 +201,8 @@
 | 5.9 | annotations appear in Shape, OneOf, EachOf, TripleConstraint | `Shape.annotations`, `TripleExpr.annotations` | full | |
 | 5.9.1 | informative: annotations do not affect conformance | `Sec59` example | full | holds by construction (no rule reads annotations); general invariance theorem not stated |
 | 5.10 | validation examples 5.10.1–5.10.7 | `Sec5101` … `Sec5107` | full | all verdicts reproduced; trace errors noted (Observation 18) |
-| 6 | ShExC prose: semantic actions before the first declaration are startActs, after it belong to the previous declaration | — | omitted | ShExC not translated |
-| A | ShExJ @context http://www.w3.org/ns/shex.jsonld (MAY include; MUST act as if present) | — | omitted | JSON-LD |
+| 6 | ShExC prose: semantic actions before the first declaration are startActs, after it belong to the previous declaration | `ShExC.startActions`, `statement`, `buildSchema`; `p1_startActs` | full | |
+| A | ShExJ @context http://www.w3.org/ns/shex.jsonld (MAY include; MUST act as if present) | `ShExJ.shexContext`, `decodeSchema` | simplified | the context value is accepted and ignored, as if present; JSON-LD expansion is not modelled |
 | A | ShExJ as serialisation of an RDF graph in the ShEx vocabulary; processors MAY interpret it so | — | omitted | RDF form not modelled |
 | A | "In ShExJ, the unbounded cardinality constraint is -1" | `TripleExpr.maxC`, `cardP`, `cardB` | full | |
 | A | complete ShExJ grammar (repeats Sec. 5) | Syntax.lean types | full | differences in `+` marks noted (Observation 19) |
@@ -207,7 +214,7 @@
 | A | terminal DOUBLE | `Terminal.isDOUBLE` | full | |
 | A | terminal LANGTAG | `Terminal.isLANGTAG` | full | |
 | A | terminal STRING ("any JSON string") | `String` | full | |
-| A | component PN_PREFIX | — | omitted | not referenced by any ShExJ terminal |
+| A | component PN_PREFIX | `ShExC.scanPnPrefix`; `t140_173` | full | used by the ShExC terminals PNAME_NS and PNAME_LN |
 | A | component PN_CHARS_BASE | `Terminal.isPN_CHARS_BASE` | full | |
 | A | component PN_CHARS | `Terminal.isPN_CHARS` | full | |
 | A | component PN_CHARS_U | `Terminal.isPN_CHARS_U` | full | |
@@ -215,121 +222,122 @@
 | A | component HEX | `Terminal.isHEX` | full | |
 | A | component EXPONENT | `Terminal.isEXPONENT` | full | |
 | A | terminals used in the abstract syntax are not enforced by `Schema.wf` | — | simplified | recognizers exist but are not wired into `Schema.wf` |
-| B | ShEx Shape (ShEx schema of ShEx schemas) | — | omitted | non-normative |
+| B | ShEx Shape (ShEx schema of ShEx schemas) | `ShExR.shexrText`, `shexrPieces`, `shexrShapes`, `shexrSchemaT`, `shexrSchema`; `shexr_header`, `shexr_piece1` … `shexr_piece37`, `shexr_parses`, `shexr_requirements`, `shexr_start`, `g1_typing_correct`, `g1_closed`, `g_badtype`, `g2_typing_correct`, `g2_badkind` | full | transcribed verbatim (38 pieces); each declaration parsed by the ShExC parser in the kernel; the parse of the whole text in one piece is too large for the kernel and was confirmed only by evaluation; validation by exhibited correct typings, not by `isValidB` (memory); see Observation 51 |
 | C | IANA Considerations (media type registration) | — | omitted | no formal content |
 | D | Security Considerations | — | omitted | informative, no formal content |
-| 6 | ShExC [1] shexDoc and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [2] directive and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [3] baseDecl and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [4] prefixDecl and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [4½] importDecl and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [5] notStartAction and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [6] start and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [7] startActions and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [8] statement and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [9] shapeExprDecl and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [10] shapeExpression and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [11] inlineShapeExpression and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [12] shapeOr and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [13] inlineShapeOr and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [14] shapeAnd and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [15] inlineShapeAnd and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [16] shapeNot and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [17] inlineShapeNot and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [18] shapeAtom and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [19] shapeAtomNoRef and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [20] inlineShapeAtom and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [21] shapeOrRef and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [22] inlineShapeOrRef and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [23] shapeRef and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [24] litNodeConstraint and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [25] nonLitNodeConstraint and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [26] nonLiteralKind and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [27] xsFacet and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [28] stringFacet and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [29] stringLength and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [30] numericFacet and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [31] numericRange and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [32] numericLength and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [33] shapeDefinition and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [34] inlineShapeDefinition and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [35] extraPropertySet and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [36] tripleExpression and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [37] oneOfTripleExpr and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [38] multiElementOneOf and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [40] groupTripleExpr and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [41] singleElementGroup and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [42] multiElementGroup and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [43] unaryTripleExpr and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [44] bracketedTripleExpr and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [45] tripleConstraint and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [46] cardinality and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [47] senseFlags and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [48] valueSet and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [49] valueSetValue and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [50] exclusion and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [51] iriRange and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [52] iriExclusion and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [53] literalRange and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [54] literalExclusion and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [55] languageRange and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [56] languageExclusion and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [57] include and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [58] annotation and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [59] semanticActions and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [60] codeDecl and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [13t] literal and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [61] predicate and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [62] datatype and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [63] shapeExprLabel and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [64] tripleExprLabel and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [16t] numericLiteral and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [65] rdfLiteral and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [134s] booleanLiteral and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [135s] string and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [66] langString and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [136s] iri and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [137s] prefixedName and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [138s] blankNode and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [67] <CODE> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [68] <REPEAT_RANGE> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [69] <RDF_TYPE> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [18t] <IRIREF> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [140s] <PNAME_NS> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [141s] <PNAME_LN> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [70] <ATPNAME_NS> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [71] <ATPNAME_LN> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [72] <REGEXP> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [142s] <BLANK_NODE_LABEL> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [145s] <LANGTAG> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [19t] <INTEGER> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [20t] <DECIMAL> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [21t] <DOUBLE> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [155s] <EXPONENT> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [156s] <STRING_LITERAL1> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [157s] <STRING_LITERAL2> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [158s] <STRING_LITERAL_LONG1> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [159s] <STRING_LITERAL_LONG2> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [73] <LANG_STRING_LITERAL1> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [74] <LANG_STRING_LITERAL2> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [75] <LANG_STRING_LITERAL_LONG1> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [76] <LANG_STRING_LITERAL_LONG2> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [26t] <UCHAR> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [160s] <ECHAR> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [164s] <PN_CHARS_BASE> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [165s] <PN_CHARS_U> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [167s] <PN_CHARS> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [168s] <PN_PREFIX> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [77] <PN_LOCAL> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [170s] <PLX> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [171s] <PERCENT> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [172s] <HEX> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [173s] <PN_LOCAL_ESC> and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
-| 6 | ShExC [98] PASSED TOKENS and its ShExJ mapping | — | omitted | concrete syntax; not in the scope set for this translation (no ShExC parser) |
+| 6 | ShExC [1] shexDoc and its ShExJ mapping | `ShExC.shexDoc`, `buildSchema`; `p1_empty`, `p1_startActs` | full | see Observations 30-51 |
+| 6 | ShExC [2] directive and its ShExJ mapping | `ShExC.directive` | full | transcribed, with its mapping |
+| 6 | ShExC [3] baseDecl and its ShExJ mapping | `ShExC.baseDecl`; `p3_base` | full | transcribed, with its mapping |
+| 6 | ShExC [4] prefixDecl and its ShExJ mapping | `ShExC.prefixDecl`; `p4_prefix` | full | transcribed, with its mapping |
+| 6 | ShExC [4½] importDecl and its ShExJ mapping | `ShExC.importDecl`; `p4h_import` | full | transcribed, with its mapping |
+| 6 | ShExC [5] notStartAction and its ShExJ mapping | `ShExC.notStartAction` | full | transcribed, with its mapping |
+| 6 | ShExC [6] start and its ShExJ mapping | `ShExC.startP`; `p6_start`, `p6_two_starts` | full | transcribed, with its mapping |
+| 6 | ShExC [7] startActions and its ShExJ mapping | `ShExC.startActions`; `p1_startActs` | full | transcribed, with its mapping |
+| 6 | ShExC [8] statement and its ShExJ mapping | `ShExC.statement`; `p6_start` | full | transcribed, with its mapping |
+| 6 | ShExC [9] shapeExprDecl and its ShExJ mapping | `ShExC.shapeExprDecl`, `ShapeExpr.setId`; `p9_decl`, `p9_ref_decl` | full | see Observations 30-51 |
+| 6 | ShExC [10] shapeExpression and its ShExJ mapping | `ShExC.shapeExpression` | full | transcribed, with its mapping |
+| 6 | ShExC [11] inlineShapeExpression and its ShExJ mapping | `ShExC.inlineShapeExpression` | full | transcribed, with its mapping |
+| 6 | ShExC [12] shapeOr and its ShExJ mapping | `ShExC.shapeOr`, `mkOr`; `p12_or` | full | transcribed, with its mapping |
+| 6 | ShExC [13] inlineShapeOr and its ShExJ mapping | `ShExC.inlineShapeOr`; `p13_inline` | full | transcribed, with its mapping |
+| 6 | ShExC [14] shapeAnd and its ShExJ mapping | `ShExC.shapeAnd`, `mkAnd`; `p14_and_not` | full | transcribed, with its mapping |
+| 6 | ShExC [15] inlineShapeAnd and its ShExJ mapping | `ShExC.inlineShapeAnd`; `p13_inline` | full | transcribed, with its mapping |
+| 6 | ShExC [16] shapeNot and its ShExJ mapping | `ShExC.shapeNot`; `p14_and_not` | full | transcribed, with its mapping |
+| 6 | ShExC [17] inlineShapeNot and its ShExJ mapping | `ShExC.inlineShapeNot`; `p13_inline` | full | transcribed, with its mapping |
+| 6 | ShExC [18] shapeAtom and its ShExJ mapping | `ShExC.shapeAtom`, `andNC`; `p18_atoms`, `p18_paren_dot` | full | see Observations 30-51 |
+| 6 | ShExC [19] shapeAtomNoRef and its ShExJ mapping | `ShExC.shapeAtomNoRef`; `p19_noref` | full | see Observations 30-51 |
+| 6 | ShExC [20] inlineShapeAtom and its ShExJ mapping | `ShExC.inlineShapeAtom`; `p18_atoms` | full | see Observations 30-51 |
+| 6 | ShExC [21] shapeOrRef and its ShExJ mapping | `ShExC.shapeOrRef`; `p23_refs` | full | transcribed, with its mapping |
+| 6 | ShExC [22] inlineShapeOrRef and its ShExJ mapping | `ShExC.inlineShapeOrRef` | full | transcribed, with its mapping |
+| 6 | ShExC [23] shapeRef and its ShExJ mapping | `ShExC.shapeRef`; `p23_refs` | full | transcribed, with its mapping |
+| 6 | ShExC [24] litNodeConstraint and its ShExJ mapping | `ShExC.litNodeConstraint`; `p24_lit` | full | transcribed, with its mapping |
+| 6 | ShExC [25] nonLitNodeConstraint and its ShExJ mapping | `ShExC.nonLitNodeConstraint`; `p25_nonlit` | full | transcribed, with its mapping |
+| 6 | ShExC [26] nonLiteralKind and its ShExJ mapping | `ShExC.nonLiteralKind`; `p25_nonlit` | full | transcribed, with its mapping |
+| 6 | ShExC [27] xsFacet and its ShExJ mapping | `ShExC.xsFacet`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [28] stringFacet and its ShExJ mapping | `ShExC.stringFacet`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [29] stringLength and its ShExJ mapping | `ShExC.stringLength`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [30] numericFacet and its ShExJ mapping | `ShExC.numericFacet`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [31] numericRange and its ShExJ mapping | `ShExC.numericRange`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [32] numericLength and its ShExJ mapping | `ShExC.numericLength`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [33] shapeDefinition and its ShExJ mapping | `ShExC.shapeDefinition`, `mkShape`; `p33_shape`, `p33_open` | full | transcribed, with its mapping |
+| 6 | ShExC [34] inlineShapeDefinition and its ShExJ mapping | `ShExC.inlineShapeDefinition`; `p34_inline` | full | transcribed, with its mapping |
+| 6 | ShExC [35] extraPropertySet and its ShExJ mapping | `ShExC.extraPropertySet`; `p33_shape` | full | transcribed, with its mapping |
+| 6 | ShExC [36] tripleExpression and its ShExJ mapping | `ShExC.tripleExpression` | full | transcribed, with its mapping |
+| 6 | ShExC [37] oneOfTripleExpr and its ShExJ mapping | `ShExC.oneOfTripleExpr`; `p38_oneof` | full | transcribed, with its mapping |
+| 6 | ShExC [38] multiElementOneOf and its ShExJ mapping | `ShExC.multiElementOneOf`, `mkOneOf`; `p38_oneof` | full | transcribed, with its mapping |
+| 6 | ShExC [40] groupTripleExpr and its ShExJ mapping | `ShExC.groupTripleExpr`; `p42_eachof` | full | transcribed, with its mapping |
+| 6 | ShExC [41] singleElementGroup and its ShExJ mapping | `ShExC.singleElementGroup`; `ex_L1993` | full | transcribed, with its mapping |
+| 6 | ShExC [42] multiElementGroup and its ShExJ mapping | `ShExC.multiElementGroup`, `mkEachOf`; `p42_eachof` | full | transcribed, with its mapping |
+| 6 | ShExC [43] unaryTripleExpr and its ShExJ mapping | `ShExC.unaryTripleExpr`, `TripleExpr.setId`; `p43_labels` | full | transcribed, with its mapping |
+| 6 | ShExC [44] bracketedTripleExpr and its ShExJ mapping | `ShExC.bracketedTripleExpr`, `applyPostfix`; `p44_bracketed`, `p44_nested_wrap` | full | see Observations 30-51 |
+| 6 | ShExC [45] tripleConstraint and its ShExJ mapping | `ShExC.tripleConstraint`; `p45_tc` | full | transcribed, with its mapping |
+| 6 | ShExC [46] cardinality and its ShExJ mapping | `ShExC.cardinality`; `p46_cardinality` | full | transcribed, with its mapping |
+| 6 | ShExC [47] senseFlags and its ShExJ mapping | `ShExC.senseFlags`; `p45_tc` | full | transcribed, with its mapping |
+| 6 | ShExC [48] valueSet and its ShExJ mapping | `ShExC.valueSet`; `p48_values`, `p48_empty` | full | transcribed, with its mapping |
+| 6 | ShExC [49] valueSetValue and its ShExJ mapping | `ShExC.valueSetValue`, `wildcardRange`; `p49_wildcard`, `p49_mixed`, `p49_printed_rejects_example3` | full | see Observations 30-51 |
+| 6 | ShExC [50] exclusion and its ShExJ mapping | `ShExC.exclusion`; `p49_wildcard` | full | see Observations 30-51 |
+| 6 | ShExC [51] iriRange and its ShExJ mapping | `ShExC.iriRange`; `p51_iri`, `p51_printed_rejects_example2` | full | see Observations 30-51 |
+| 6 | ShExC [52] iriExclusion and its ShExJ mapping | `ShExC.iriExclusion`; `p51_iri` | full | transcribed, with its mapping |
+| 6 | ShExC [53] literalRange and its ShExJ mapping | `ShExC.literalRange`; `p53_literal` | full | transcribed, with its mapping |
+| 6 | ShExC [54] literalExclusion and its ShExJ mapping | `ShExC.literalExclusion`; `p53_literal` | full | transcribed, with its mapping |
+| 6 | ShExC [55] languageRange and its ShExJ mapping | `ShExC.languageRange`; `p55_language`, `p55_at_tilde` | full | see Observations 30-51 |
+| 6 | ShExC [56] languageExclusion and its ShExJ mapping | `ShExC.languageExclusion`; `p55_language` | full | transcribed, with its mapping |
+| 6 | ShExC [57] include and its ShExJ mapping | `ShExC.includeP`; `p57_include` | full | transcribed, with its mapping |
+| 6 | ShExC [58] annotation and its ShExJ mapping | `ShExC.annotation`; `p58_annotation` | full | transcribed, with its mapping |
+| 6 | ShExC [59] semanticActions and its ShExJ mapping | `ShExC.semanticActions`; `p1_startActs` | full | transcribed, with its mapping |
+| 6 | ShExC [60] codeDecl and its ShExJ mapping | `ShExC.codeDecl`; `p60_code` | full | transcribed, with its mapping |
+| 6 | ShExC [13t] literal and its ShExJ mapping | `ShExC.literal`; `p48_values` | full | transcribed, with its mapping |
+| 6 | ShExC [61] predicate and its ShExJ mapping | `ShExC.predicate`; `p33_shape` | full | transcribed, with its mapping |
+| 6 | ShExC [62] datatype and its ShExJ mapping | `ShExC.datatype`; `p24_lit` | full | transcribed, with its mapping |
+| 6 | ShExC [63] shapeExprLabel and its ShExJ mapping | `ShExC.shapeExprLabel`; `p9_decl` | full | transcribed, with its mapping |
+| 6 | ShExC [64] tripleExprLabel and its ShExJ mapping | `ShExC.tripleExprLabel`; `p43_labels` | full | transcribed, with its mapping |
+| 6 | ShExC [16t] numericLiteral and its ShExJ mapping | `ShExC.numericLiteral`; `p27_facets` | full | transcribed, with its mapping |
+| 6 | ShExC [65] rdfLiteral and its ShExJ mapping | `ShExC.rdfLiteral`; `p48_values` | full | transcribed, with its mapping |
+| 6 | ShExC [134s] booleanLiteral and its ShExJ mapping | `ShExC.booleanLiteral`; `p48_values` | full | transcribed, with its mapping |
+| 6 | ShExC [135s] string and its ShExJ mapping | `ShExC.string`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [66] langString and its ShExJ mapping | `ShExC.langString`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [136s] iri and its ShExJ mapping | `ShExC.iri`; `p3_base` | full | transcribed, with its mapping |
+| 6 | ShExC [137s] prefixedName and its ShExJ mapping | `ShExC.prefixedName`; `p4_prefix` | full | transcribed, with its mapping |
+| 6 | ShExC [138s] blankNode and its ShExJ mapping | `ShExC.blankNode`; `p9_decl` | full | transcribed, with its mapping |
+| 6 | ShExC [67] <CODE> and its ShExJ mapping | `scanCode`; `t67_68` | full | see Observations 30-51 |
+| 6 | ShExC [68] <REPEAT_RANGE> and its ShExJ mapping | `scanRepeat`; `t67_68` | full | transcribed, with its mapping |
+| 6 | ShExC [69] <RDF_TYPE> and its ShExJ mapping | `classifyWord`; `t69` | full | transcribed, with its mapping |
+| 6 | ShExC [18t] <IRIREF> and its ShExJ mapping | `scanIriref`, `resolveIRI`; `t18t`, `resolve_*` | full | transcribed, with its mapping |
+| 6 | ShExC [140s] <PNAME_NS> and its ShExJ mapping | `scanName`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [141s] <PNAME_LN> and its ShExJ mapping | `scanName`, `scanPnLocal`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [70] <ATPNAME_NS> and its ShExJ mapping | `scanAt`; `t70_145` | full | transcribed, with its mapping |
+| 6 | ShExC [71] <ATPNAME_LN> and its ShExJ mapping | `scanAt`; `t70_145` | full | transcribed, with its mapping |
+| 6 | ShExC [72] <REGEXP> and its ShExJ mapping | `scanRegexp`; `t72`, `ex_L1543` | full | see Observations 30-51 |
+| 6 | ShExC [142s] <BLANK_NODE_LABEL> and its ShExJ mapping | `scanBlank`; `t142` | full | transcribed, with its mapping |
+| 6 | ShExC [145s] <LANGTAG> and its ShExJ mapping | `scanLangtag`; `t70_145` | full | transcribed, with its mapping |
+| 6 | ShExC [19t] <INTEGER> and its ShExJ mapping | `scanNumber`; `t19_21` | full | transcribed, with its mapping |
+| 6 | ShExC [20t] <DECIMAL> and its ShExJ mapping | `scanNumber`; `t19_21` | full | see Observations 30-51 |
+| 6 | ShExC [21t] <DOUBLE> and its ShExJ mapping | `scanNumber`; `t19_21` | full | transcribed, with its mapping |
+| 6 | ShExC [155s] <EXPONENT> and its ShExJ mapping | `scanExponent`; `t19_21` | full | transcribed, with its mapping |
+| 6 | ShExC [156s] <STRING_LITERAL1> and its ShExJ mapping | `scanShortStr`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [157s] <STRING_LITERAL2> and its ShExJ mapping | `scanShortStr`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [158s] <STRING_LITERAL_LONG1> and its ShExJ mapping | `scanLongStr`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [159s] <STRING_LITERAL_LONG2> and its ShExJ mapping | `scanLongStr`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [73] <LANG_STRING_LITERAL1> and its ShExJ mapping | `scanString`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [74] <LANG_STRING_LITERAL2> and its ShExJ mapping | `scanString`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [75] <LANG_STRING_LITERAL_LONG1> and its ShExJ mapping | `scanString`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [76] <LANG_STRING_LITERAL_LONG2> and its ShExJ mapping | `scanString`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [26t] <UCHAR> and its ShExJ mapping | `scanUchar`; `t18t`, `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [160s] <ECHAR> and its ShExJ mapping | `scanEchar`; `t156_76` | full | transcribed, with its mapping |
+| 6 | ShExC [164s] <PN_CHARS_BASE> and its ShExJ mapping | `Terminal.isPN_CHARS_BASE` (reused); `t164_167` | full | transcribed, with its mapping |
+| 6 | ShExC [165s] <PN_CHARS_U> and its ShExJ mapping | `Terminal.isPN_CHARS_U`; `t164_167` | full | transcribed, with its mapping |
+| 6 | ShExC [167s] <PN_CHARS> and its ShExJ mapping | `Terminal.isPN_CHARS`; `t164_167` | full | transcribed, with its mapping |
+| 6 | ShExC [168s] <PN_PREFIX> and its ShExJ mapping | `scanPnPrefix`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [77] <PN_LOCAL> and its ShExJ mapping | `scanPnLocal`, `scanLocalRest`; `t140_173` | full | see Observations 30-51 |
+| 6 | ShExC [170s] <PLX> and its ShExJ mapping | `scanPlx`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [171s] <PERCENT> and its ShExJ mapping | `scanPlx`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [172s] <HEX> and its ShExJ mapping | `Terminal.isHEX`, `hexVal`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [173s] <PN_LOCAL_ESC> and its ShExJ mapping | `localEscChars`, `scanPlx`; `t140_173` | full | transcribed, with its mapping |
+| 6 | ShExC [98] PASSED TOKENS and its ShExJ mapping | `skipWs`, `skipBlockComment`; `t98` | full | see Observations 30-51 |
 
 ## Validation
 
-All checks are `example`s or theorems in `Examples.lean` and `SchemaExamples.lean`, closed by
+All checks are `example`s or theorems in `Examples.lean`, `SchemaExamples.lean`,
+`ShExCExamples*.lean`, `ShExCChecks*.lean` and `ShExR.lean`, closed by
 `decide +kernel` (kernel evaluation of the executable definitions; no `native_decide`) or
 short proofs. The parameters are `exParams` (built-in integers, strings, booleans; example
 oracles for xsd:date and for the one regular expression of String Facets example 2).
@@ -341,7 +349,7 @@ oracles for xsd:date and for the one regular expression of String Facets example
 | 5.4.2 Node Kind example 1 | `Sec54` (`nkSch`) | pass, fail, fail |
 | 5.4.3 Datatype examples 1 and 2 | `Sec54` (`dt1Sch`, `dt2Sch`) | as stated (example 1 needs the xsd:date extension) |
 | 5.4.4 String Facets examples 1 and 2 | `Sec54` (`sf1Sch`, `sf2Sch`) | as stated (example 2 with the example regex oracle) |
-| 5.4.4 String Facets example 3 (escapes in patterns) | — | not checked: needs a regular-expression engine (parameter) |
+| 5.4.4 String Facets example 3 (escapes in patterns) | `ex_L1543` | ShExC pattern unescaped to the printed ShExJ pattern; the matching verdicts are not checked (needs a regular-expression engine, parameter) |
 | 5.4.5 Numeric Facets example 1 | `Sec54` (`nf1Sch`) | pass, pass, fail, fail |
 | 5.4.6 Values examples 1–3 | `Sec54` (`v1Sch`, `v2Sch`, `v3Sch`) | as stated; extra language-stem and literal-range checks |
 | 5.5.2 cardinality {2,3}, EachOf, inverse ^dc:author, tripleExprRef | `Sec552` | as stated |
@@ -351,22 +359,33 @@ oracles for xsd:date and for the one regular expression of String Facets example
 | 5.7.4 nine negation-requirement examples | `Sec574.negation_examples` | 8 of 9 verdicts as stated; the US/UT example disagrees (Observation 5) |
 | 5.8.2 Semantic Actions example 1 | `Sec58` | pass, pass, fail |
 | 5.9.1 Annotations example 1 | `Sec59` | annotations change nothing |
-| 5.10.1 Simple examples (IntConstraint; UserShape; EXTRA a) | `Sec5101`, `userShape_declarative` | pass; declarative matchesShape proved with the trace's partition |
+| 5.10.1 Simple examples (IntConstraint; UserShape; EXTRA a) | `Sec5101`, `Sec5101.userShape_declarative` | pass; declarative matchesShape proved with the trace's partition |
 | 5.10.2 Disjunction (three graphs, EXTRA, CLOSED) | `Sec5102` | pass, pass, fail, closed fail; the EXTRA claim fails (Observation 12) |
 | 5.10.3 Dependent shape | `Sec5103` | pass; brute force over all 64 typings = greatest fixed point; typing correct |
 | 5.10.4 Recursion | `Sec5104` | pass ×3; brute force (8 typings) = greatest fixed point |
 | 5.10.5 Repeated property (two graphs + a failing one) | `Sec5105` | pass, pass, fail |
 | 5.10.6 Repeated property with dependent shapes | `Sec5106` | pass; two stratifications give the same typing |
-| 5.10.7 Negation via max 0 | `Sec5107`, `eachOf_declarative` | pass, fail; declarative matches proved with partition [[t1], []] |
+| 5.10.7 Negation via max 0 | `Sec5107`, `Sec5107.eachOf_declarative` | pass, fail; declarative matches proved with partition [[t1], []] |
 | Appendix A terminals | `AppA` | LANGTAG, INTEGER, DECIMAL, DOUBLE, BNODE, IRIREF samples |
 | Sec. 2.2 well-formedness | `WF` | ids, nested ids, `{2,}` |
+| Sec. 3 namespace table | `docNamespaces_consistent` | agrees with the built-in IRIs |
+| Every example printed in both ShExC and ShExJ (5.4.2-5.4.6, 5.5.2, 5.7.2-5.7.4, 5.8.2, 5.9.1, 5.10.1-5.10.7) | `ex_L<line>` in `ShExCExamples`, `ShExCExamplesB`, `C`-`C5`, `E` (e.g. `ex_L1341`, `ex_L1690`, `ex_L3411`, `ex_L4005`) | the ShExC text parses to the same abstract syntax as the ShExJ text |
+| ShExJ-only examples of 2.2 and 5.5.2 given a ShExC counterpart | `ex_L861`, `ex_L873`, `ex_L1843`, `ex_L1895`, `ex_L1919`, `ex_L1933`, `ex_L1993`, `ex_L2012` | agree (5.5.2 fragments read with Appendix A member names, Observation 48) |
+| 5.6 Import examples 1-4 in ShExC and ShExJ | `ex_L2105_*`, `ex_L2152_*`, `ex_L2214_*`, `ex_L2259_*` (`ShExCExamplesC2`, `D`, `D2`, `D3`) | printed forms fail where Observations 45 and 46 say; corrected forms agree |
+| 5.10.7 ShExJ with duplicate members | `ex_L4166_json_printed_invalid`, `ex_L4166` | printed ShExJ rejected (Observation 47); corrected form agrees |
+| Sec. 6 productions and terminals, one mapping check each | `p1_empty` … `p60_code` (`ShExCChecks`, `ShExCChecks2`), `t67_68` … `t98`, `p_rejects` (`ShExCChecks3`) | as the mapping rules state |
+| Sec. 6 printed grammar [49]-[51] against Values examples 2 and 3 | `p49_printed_rejects_example3`, `p51_printed_rejects_example2`, `p51_printed_accepts_dot_form` | the printed grammar rejects both examples (Observation 39) |
+| Turtle 6.3 / RFC 3986 Sec. 5.4 examples (relative IRI resolution of [18t]) | `resolve_rfc3986` | 18 of the 23 normal examples (5.4.1) and 3 abnormal ones (5.4.2) as in RFC 3986, and the BASE of Appendix B |
+| Appendix B ShExR schema | `ShExR.shexr_header`, `shexr_piece1` … `shexr_piece37`, `shexr_parses`, `shexr_requirements`, `shexr_start`, `shexr_named_shapes`, `g1_typing_correct`, `g1_closed`, `g_badtype`, `g2_typing_correct`, `g2_badkind` | 37 shape expressions, each declaration parsed; meets 5.7; correct typings for the RDF form of two small schemas, three ill-formed variants rejected under the universal typing |
 
 Earlier audit: `audit/semweb/shacl.md` read ShEx 2.1 without formalising it and concluded that
 the negation requirement counts both odd ShapeNot nesting and EXTRA predicates as negative
 edges. Reproduced on the full model: `Sec574.extra_gives_negative_edge` (EXTRA self-reference
 is a negative self-loop) and `Sec574.negation_examples` (ShapeNot parity through references).
-The official test suite (shexSpec/shexTest) was not sampled: its cases are written in ShExC
-and Turtle, for which no parser exists here.
+The official test suite (shexSpec/shexTest) was not sampled. Its schemas are ShExC/ShExJ pairs
+that the parsers here could now check, but each ShExC-against-ShExJ check costs one to six
+gigabytes of memory and up to a minute and a half of kernel evaluation on the shared machine,
+and its validation cases need a Turtle parser, which this module does not have.
 
 ## Stated claims not proved
 
@@ -386,6 +405,13 @@ and Turtle, for which no parser exists here.
   `completeTypingOnGfp` and `completeTypingOnBrute` with `completeTypingOn`; fuel larger than
   the number of labels plus one is enough for schemas meeting 5.7.2 and 5.7.3;
   `computeStratification` always yields a stratification.
+- Modelling claims of the completion pass, not proved in general: the PEG-style ShExC parser
+  accepts exactly the language of the grammar of Sec. 6 (checked on every example and one
+  case per production); the fuel `16 * (n + 1)` suffices; `encodeSchema` followed by
+  `decodeSchema` is the identity on well-formed schemas; parsing Appendix B in one piece gives
+  the same schema as parsing its 38 pieces (confirmed by evaluation with `#eval`, too large
+  for the kernel); matchesShape is monotone in the typing for schemas without negative
+  dependency edges (used to read the Appendix B rejection checks under the universal typing).
 
 ## Observations
 
@@ -395,7 +421,7 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
 1. **5.4.4 minlength/maxlength reversed.** "for "minlength" constraints, v >= len, for
    "maxlength" constraints, v <= len". Read literally MINLENGTH 10 rejects the 20-character
    IRI and accepts "Bob", the opposite of String Facets example 1
-   (`Obs54.minlength_text_contradicts_example`, `maxlength_text_reversed`). Choice: the
+   (`Obs54.minlength_text_contradicts_example`, `Obs54.maxlength_text_reversed`). Choice: the
    examples' reading (len ≥ v, len ≤ v); the literal one is `stringFacetLiteral`. New;
    possible specification defect (normative text contradicts its example).
 2. **5.4.5 totaldigits/fractiondigits reversed.** "v is less than or equals the number of
@@ -471,7 +497,7 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
     the set of SPARQL operand data types" and that those "required by SPARQL XPath
     Constructor Functions MUST be tested" (two different lists); Datatype example 1 rejects
     "2016-07"^^xsd:date, a type in neither, so the example presupposes an extension.
-    Parameter `testedDatatype` with the operand list as assumption. Related to SHACL-3 of
+    Parameter `Params.testedDatatype` with the operand list as assumption. Related to SHACL-3 of
     the earlier audit (same phrase in SHACL); the ShEx instance is new.
 18. **Example traces.** 5.10.1 omits t4 from the remainder; 5.10.1 says the extra list is
     ["...#Teacher"] (it is rdf:type); 5.10.2 gives "outs = [t4] ... unmatchables = [t5]"
@@ -487,7 +513,7 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
     node in G", so a focus node absent from G fails every Shape, even `{ }`
     (`Sec571` last example). Kept literal. New (ambiguity; implementations differ).
 21. **Shape identity.** Typings pair nodes with Shapes; two structurally equal Shapes in
-    different places cannot be told apart. Choice: structural equality. New (modelling).
+    different places cannot be told apart. Choice: structural equality. New (modelling). Review: refuted, matchesShape depends only on the Shape's structure, so equal Shapes always get the same verdict.
 22. **Closure does not enter Shapes.** "sl appears as an atomic shapeExprRef in se" must not
     look inside a Shape's triple constraints, or the recursion example (5.10.4) would break
     5.7.2. Choice made accordingly. New (ambiguity).
@@ -497,9 +523,9 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
     Observation 5. New (ambiguity).
 24. **semActs and cardinality.** The semActs rule precedes the cardinality rule, so the
     actions of a repeated expression run once per match of the whole, not per repetition.
-    Kept as written. New (minor).
+    Kept as written. New (minor). Review: refuted, the rule order states the design choice and nothing contradicts it.
 25. **completeTypingOn(1) uses "stratum(s) = 1", later strata "≤ i".** Equivalent because
-    strata start at 1; modelled literally. No issue.
+    strata start at 1; modelled literally. No issue. Review: refuted, equivalent since strata start at 1.
 26. **Cardinality bounds.** No requirement min ≥ 0 or min ≤ max (or max ≥ -1) is stated.
     Not added to `Schema.wf`. New (gap).
 27. **Circular imports.** Treating "circular imports" as one import needs the importing
@@ -509,3 +535,175 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
 29. **Language tags compared exactly.** Language value-set entries use "l = lt" while
     LanguageStem uses RFC 4647 matching (case-insensitive); so `[@en]` rejects "x"@EN but
     `[@en~]` accepts it. Kept as written. New (minor).
+30. **No tokenization rule for ShExC (Sec. 6, Terminals).** The grammar gives terminals as
+    regular productions but no rule for choosing between overlapping ones: `{` starts a CODE
+    ([67]), a REPEAT_RANGE ([68]) or a shape; `@` starts ATPNAME, LANGTAG or is `@`; `+`, `-`
+    and `.` may start a number. Choice: longest match with the order CODE, REPEAT_RANGE, `{`;
+    ATPNAME, LANGTAG, `@`; number before punctuation; `//` before `/*` before REGEXP.
+    New (gap). Possible specification defect (underspecified lexing).
+31. **Keyword case.** Keywords are printed in capitals ("BASE", "MINLENGTH") and as
+    `"start"`; nothing says whether they are case-insensitive. Choice: case-insensitive for all
+    keywords except `a`, `true`, `false`. New (gap).
+32. **Block comments.** [98]: `"/*" ([^*] | '*' ([^/] | '\\/'))* "*/"`. A `*` directly followed
+    by `*` is consumed as a pair, so `/* a **/` never closes (`t98`). Kept as written. New
+    (editorial slip).
+33. **PN_LOCAL may end in ".".** [77] `(PN_CHARS_U | ":" | [0-9] | PLX) (PN_CHARS | "." | ":" |
+    PLX)*`; Turtle and SPARQL forbid a final ".". Kept as written (`ex:a.` is one name). The
+    returns clause also says "unescaping the reserved characters [rfc7159]" (the JSON RFC;
+    [173s] lists the Turtle escapes). New (editorial; possible defect).
+34. **REGEXP escape class.** [72] `'\\' [nrt\\|.?*+(){}$-\[\]^/]`: read as a character class,
+    `$-\[` is the range from `$` to `[`, which would make `\A`..`\Z` and `\0`..`\9` legal
+    escapes. Choice: `$` and `-` as separate members, the list `n r t \ | . ? * + ( ) { } $ -
+    [ ] ^ /`. New (editorial).
+35. **Escapes inside CODE.** [67] allows `"\\" [%\\]` and UCHAR, but the returns clause says
+    only that "the numeric escape sequences" are unescaped. Choice: `\%` and `\\` are
+    unescaped as well (otherwise `\%` could not be written). New (gap).
+36. **Label of a bare reference.** [9] shapeExprDecl `shapeExprLabel shapeExpression` with
+    `shapeExpression` a shapeRef (`ex:S @ex:T`) is grammatical, but a shapeExprRef is a bare
+    label with no `id` member. The mapping says "shapeExprDecl returns shapeExpression"
+    without saying what happens to the label. Choice: no ShExJ result (the parse fails)
+    (`p9_ref_decl`). New (gap). Possible specification defect.
+37. **Order of nc and shapeOrRef.** [18]-[20]: "a ShapeAnd object with shapeExprs containing
+    the list of nc and a shapeOrRef" for both `nc shapeOrRef` and `shapeOrRef nc`. Choice:
+    always [nc, shapeOrRef] (`p18_atoms`). New (ambiguity).
+38. **No mapping for [44] bracketedTripleExpr.** The cardinality, annotations and semantic
+    actions after `( ... )` have no stated destination, nor does `$label` on it. Choice: merge
+    into an EachOf/OneOf/TripleConstraint that has none of them yet, else wrap in a
+    one-element EachOf (which violates the `{2,}` arity of Appendix A, `p44_nested_wrap`).
+    New (gap). Possible specification defect.
+39. **[49]-[51] contradict the examples and the prose.** [50] is `exclusion ::= '.' '-' (iri |
+    literal | LANGTAG) '~'?`, so `[ . - <a>~ - <b>~ ]` (Values Constraint example 3) and
+    `<mailto:sales->~ - <mailto:sales-contacts>~` (example 2) are not derivable
+    (`p49_printed_rejects_example3`, `p51_printed_rejects_example2`); [51] iriRange uses
+    `exclusion*` while the text under it says iriExclusion, and [52] iriExclusion is otherwise
+    unused; the prose "If "~" matches with no exclusion, valueSetValue returns a Wildcard
+    object" has no production. Choice: [49] `'.' exclusion+`, [50] without the dot, [51] with
+    iriExclusion; the printed reading is available as `parseShExCPrinted`. New. Possible
+    specification defect (printed grammar rejects the document's own examples).
+40. **DECIMAL returns xsd:double.** [20t] "returns: literal The literal has a lexical form of
+    the input string, and a datatype of xsd:double." (DOUBLE says the same.) Choice:
+    xsd:decimal for DECIMAL, as in Turtle (`p48_values`). New (editorial; possible defect).
+41. **Cardinality to min/max.** Only "In ShExJ, "*" is represented as -1" is stated. Choice:
+    `*` (0,-1), `+` (1,-1), `?` (0, no max), `{m}` (m,m), `{m,}` and `{m,*}` (m,-1), `{m,n}`
+    (m,n), as in the document's ShExJ examples. `?` yields only `min: 0`. New (gap).
+42. **Stems and exclusions of literals.** ShExJ stems and exclusions are STRINGs, but [53],
+    [54] and [50] accept any `literal`. Choice: only plain string literals are accepted,
+    others fail. New (gap).
+43. **`@~` gives a LanguageStemRange with an empty stem and no exclusions.** [55] "LanguageStemRange
+    { stem: "" }" violates Appendix A (`exclusions:[... +]`, stem a LANGTAG or Wildcard);
+    `p55_at_tilde` shows the printer giving the document's `{"type":"LanguageStemRange","stem":""}` and the ShExJ reader rejecting it. Kept as stated. New (possible
+    defect).
+44. **[19] shapeAtomNoRef is unreferenced.** No other production uses it. Transcribed. New
+    (editorial).
+45. **Import example 1 (5.6).** The printed ShExC of schema1 lacks the IMPORT of its ShExJ, and
+    schema2's `foaf:name ;` has no value expression although [45] requires one. New
+    (editorial). 
+46. **Import examples 2 and 4 (5.6).** In example 2, `IMPORT <s2> <s3>` is one keyword with
+    two IRIs (importDecl has one), the three ShExC shapes lack their closing braces and
+    schema3's ShExJ has a trailing comma. In example 4, the start action is `%@<...>%` (no `@`
+    in [60]), its ShExJ type is `"semAct"`, and the explanation says the import fails because
+    "an included schema has a start directive" where schema2 has a startActs member (and no
+    start). Checked in corrected form beside the failure of the printed form
+    (`ex_L2152_*`, `ex_L2259_*`). New (editorial).
+47. **Duplicate members (5.10.7).** The ShExJ of the last example has `min` and `max` twice in
+    one TripleConstraint. New (editorial).
+48. **Stale ShExJ in the fragments of 5.5.2.** `"type": "TripleExpression"`, `"shapeExprs"`
+    for EachOf/OneOf: not in Appendix A. New (editorial).
+49. **Two `start`s.** [1] allows `start` in every statement but Schema has one `start`.
+    Choice: reject. New (gap).
+50. **`type` in ObjectLiteral.** Appendix A `ObjectLiteral { value language? type? }` uses
+    `type` for the datatype while every other object uses `type` as its tag; the ShExJ reader
+    decides by the presence of `value`. New (ambiguity).
+51. **BASE in Appendix B.** `BASE <http://www.w3.org/ns/shex#>` with `<Schema>` resolves, by
+    RFC 3986, to `http://www.w3.org/ns/Schema` (`shexr_start`), not `.../shex#Schema`; the
+    schema is consistent in itself, but its shape labels are not in the vocabulary namespace.
+    New (editorial; non-normative appendix).
+52. **RDF_TYPE returns the namespace.** [69] `<RDF_TYPE> ::= "a"`, "returns: IRI The iri
+    http://www.w3.org/1999/02/22-rdf-syntax-ns# is returned." Read literally, `a` is the rdf
+    namespace IRI, not rdf:type; the document's own examples (5.10.1 `EXTRA a { a
+    [ex:Teacher] }` with ShExJ `".../22-rdf-syntax-ns#type"`, `ex_L3329`) need rdf:type.
+    Choice: rdf:type (`ShExC.predicate`). New (editorial slip).
+53. **REGEXP illustration keeps a UCHAR.** [72] says pattern is formed "by unescaping matches
+    of '\\' '/' in the terminal pattern as well as the numeric escape sequences matched by
+    UCHAR. The remaining escape sequences are included verbatim in pattern, e.g.
+    ^\/\t\\\U0001D4B8$ would become ^/\t\\\U0001D4B8$", where `\U0001D4B8` (a UCHAR after
+    the escape `\\`) is kept, contradicting the rule and String Facets example 3, whose ShExJ
+    has the character itself (`"^/\\t\\\\𝒸\\?$"`, checked by `ex_L1543`).
+    Choice: the rule and example 3 (`scanRegexp`). New (editorial).
+
+## Completion pass (December 2026)
+
+Counts: before 147 full / 5 simplified / 9 parameter / 121 omitted (282 rows); after 261 full /
+5 simplified / 9 parameter / 7 omitted (282 rows). Lean: before 2,681 lines in 6 files, 32
+theorems, 91 examples; after 7,987 lines in 37 files, 197 theorems, 92 examples.
+
+Rows moved to full:
+- The whole ShExC grammar of Sec. 6 (108 rows: productions [1]-[64], [13t], [16t], [65],
+  [66], [134s]-[138s] with their ShExJ mapping rules, and the terminals [67]-[77],
+  [18t]-[26t], [140s]-[173s], [98]): `ShExCLex.lean` (tokenizer, RFC 3986 resolution),
+  `ShExC.lean` (parser and mapping), one check per production and terminal in
+  `ShExCChecks.lean`, `ShExCChecks2.lean`, `ShExCChecks3.lean`.
+- Sec. 4 ShExC document conformance; Sec. 6 prose on start actions; Appendix A component
+  PN_PREFIX; Appendix B (the ShExR schema, `ShExR.lean`, `ShExRPieces1..13.lean`); Sec. 3
+  namespace table (`docNamespaces`); Sec. 2 JSON encoding of RDF terms (`ShExJ.lean`).
+- ShExJ as JSON text: `ShExJ.lean` (JSON parser, strict decoder to the abstract syntax,
+  printer); Sec. 4 ShExJ document conformance and the Appendix A @context stay simplified
+  because their JSON-LD part is another specification.
+
+Checks added: 61 example theorems (`ex_L*`) comparing ShExC with ShExJ for every example the document
+prints in both forms, plus the ShExJ-only fragments of 2.2 and 5.5.2 (`ShExCExamples*.lean`);
+the printed Import examples of 5.6 and the 5.10.7 ShExJ, which are not valid as printed, are
+checked both as printed (failure) and corrected (agreement); 56 production and terminal
+checks; 21 RFC 3986 resolution cases; Appendix B parsed declaration by declaration (37
+theorems), its structural requirements, and correct typings for the RDF forms of two small
+schemas with three rejected variants.
+
+Corrections made in this pass (to the previous agent's unfinished work, which had never been
+compiled):
+- Every new file now compiles. The example files were split (`ShExCExamplesC2..C5`, `D2`,
+  `D3`, `ShExCChecks2`, `ShExCChecks3`) because kernel evaluation of the parsers needs one to
+  six gigabytes of memory per check and memory accumulates within a file; no theorem
+  statement was changed by the split.
+- `ShExR.lean` as left behind did not compile (kernel "deep recursion" on the 5,000-character
+  appendix text, and the validator on the whole schema exhausts memory). The appendix is now
+  stored as 38 verbatim pieces whose concatenation is the appendix; each declaration is
+  parsed in the kernel (`shexr_piece1` … `shexr_piece37`); `shexrSchemaT` is the assembled
+  schema. The unfinished theorems `g1_conforms` and `g2_conforms` (which claimed validation by
+  `isValidB`) were replaced by `g1_typing_correct` and `g2_typing_correct` (a correct typing
+  is exhibited); `g1_closed`, `g_badtype`, `g2_badkind` now state failure of matchesShape
+  under the universal typing; `shexr_header` and `shexr_named_shapes` are new. These names
+  were never compiled before, so no published reference is affected.
+- `p55_at_tilde` expected an `"exclusions":[]` member that the document's mapping rule does not
+  print; the ShExJ printer now omits `exclusions` for an empty LanguageStemRange exclusion
+  list (`ShExJ.encValueSetValue`), as [55] prints `LanguageStemRange { stem: "" }`, and the
+  reader check uses that form. No other expected value was changed; no check failed.
+- Coverage: `ex_L1543` and `ex_L1993` are real theorems (`ShExCExamples.lean`,
+  `ShExCExamplesE.lean`); `ShExCLex.scanPnPrefix` corrected to `ShExC.scanPnPrefix`; every
+  backticked Lean name in this file was checked with `#check` against the compiled module
+  (names of namespaces such as `Sec54`, and of declarations inside them, resolve there).
+- Observations 30-51 were checked against the saved specification text. Corrected: 43 (what
+  the printer gives), 46 (which slip belongs to which Import example; added the "start
+  directive" explanation of example 4, where schema2 has startActs). The others are accurate
+  as written. New: 52 (RDF_TYPE returns the rdf namespace IRI) and 53 (the REGEXP
+  illustration keeps a UCHAR escape the rule says to unescape).
+- Observations 21, 24 and 25 (refuted by review): no Lean comment or theorem presents them as
+  defects; they remain only as modelling notes in the table.
+
+Still simplified (5): Sec. 2.1 JSON meta-notation (realised by Lean types, not by a grammar of
+the notation itself); Sec. 2.4 SPARQL BGP access (direct filtering, SPARQL not modelled);
+Sec. 4 ShExJ conformance and Appendix A @context (the JSON-LD expansion is another
+specification); Appendix A terminals not wired into `Schema.wf` (enforcing the literal IRIREF
+terminal would reject ordinary IRIs with `?`, Observation 14, and would change the base
+definition every file depends on).
+
+Still omitted (7): interpreting ShExJ as JSON-LD and RDF documents isomorphic to it (Sec. 4,
+Appendix A: needs JSON-LD to RDF in full); the claim that completeTyping exists and is unique,
+and the remark that a portion of it suffices (5.2: stated claims, not definitions); Appendices
+C and D (no formal content).
+
+Parameters unchanged (9): ShapeExternal, the XSD lexical and value spaces, regular
+expressions, canonical digit counts, numeric promotion, import resolution, semantic action
+evaluation.
+
+Not done: the shexTest suite was not sampled (memory cost per check, no Turtle parser);
+Appendix B validation does not run `isValidB` on the whole appendix schema.

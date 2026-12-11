@@ -380,6 +380,38 @@ theorem Graph.rename_id (G : Graph) : G.rename id = G := by
 theorem Graph.Equivalent.refl (G : Graph) : G.Equivalent G :=
   ⟨id, id, fun _ => rfl, fun _ => rfl, by rw [Graph.rename_id]; exact fun _ => Iff.rfl⟩
 
+/-! ### §1.1.1 Turtle abbreviations taken as expanded
+
+  "Standard Turtle abbreviations are taken to be expanded into their full form in
+  the queried graph and the query ... when a is used in a predicate position it
+  is considered to be expanded to rdf:type ... if a Turtle document contains a
+  list of the form ( ex:a ex:b ), it is assumed that vocabulary of the queried
+  graph contains rdf:first, rdf:rest, and rdf:nil because the expanded form of
+  the list is [ rdf:first ex:a; rdf:rest [ rdf:first ex:b; rdf:rest rdf:nil ] ]."
+  The Turtle grammar itself is another specification; only the two expansions
+  the document names are transcribed.  Blank-node labels for list cells are
+  supplied by the caller (`fresh i` for the i-th cell). -/
+
+/-- A predicate token of a Turtle triple: the keyword `a` or an IRI. -/
+inductive TurtlePred where
+  | a
+  | iri (i : IRI)
+  deriving DecidableEq, Repr
+
+/-- "when a is used in a predicate position it is considered to be expanded to rdf:type". -/
+def TurtlePred.expand : TurtlePred → Term
+  | .a => .iri (rdf "type")
+  | .iri i => .iri i
+
+/-- Expansion of a Turtle collection `( y1 ... yn )` starting with cell number
+  `k`: its main node and its triples (`rdf:nil` for the empty collection). -/
+def expandCollection (fresh : Nat → BNode) (k : Nat) : List Term → Term × Graph
+  | [] => (.iri (rdf "nil"), [])
+  | y :: ys =>
+    let r := expandCollection fresh (k + 1) ys
+    (.bnode (fresh k),
+      ⟨.bnode (fresh k), .iri (rdf "first"), y⟩ :: ⟨.bnode (fresh k), .iri (rdf "rest"), r.1⟩ :: r.2)
+
 /-! ## Simple entailment: a concrete instance (RDF Semantics 2004 §2) -/
 
 /-- Instance of a term / triple / graph under a *total* blank-node map. -/
@@ -504,12 +536,13 @@ def Condition3 (E : EntailmentRelation) (ans : Graph → BGP → SolMap → Inst
       InstGraph Ps[i].1 (fun b => Ps[i].2 b) (B.renameB (fs i)) Gs[i]) →
     E.entails SG (SG ++ Gs.flatten)
 
-/-- §1.3 condition 4 (MUST part, finiteness reading used by Appendix C): for
-  every SG and BGP, the set of solution mappings is finite — all solutions lie
+/-- §1.3 condition 4, SHOULD part (finiteness, the reading Appendix C argues):
+  for every SG and BGP, the set of solution mappings is finite — all solutions lie
   in some finite list. "Each SPARQL extension MUST provide conditions on answer
   sets which guarantee that the set of triples obtained by instantiating BGP with
   each solution μ is uniquely specified up to RDF graph equivalence, and SHOULD
-  provide further conditions to prevent trivial infinite answers". -/
+  provide further conditions to prevent trivial infinite answers".  The MUST
+  (uniqueness) part is `Condition4Unique`. -/
 def Condition4Finite (sol : Graph → BGP → SolMap → Prop) : Prop :=
   ∀ SG B, ∃ l : List (List (Var × Term)), ∀ μ, sol SG B μ → (B.vars.map fun v => (v, μ v)) ∈
     l.map (fun a => a.map fun p => (p.1, some p.2))
@@ -519,6 +552,27 @@ def Condition4Finite (sol : Graph → BGP → SolMap → Prop) : Prop :=
   in one finite list depending only on SG and BGP. -/
 def BindingsFinite (sol : Graph → BGP → SolMap → Prop) : Prop :=
   ∀ SG B, ∃ l : List Term, ∀ μ, sol SG B μ → ∀ v t, μ v = some t → t ∈ l
+
+/-- A solution mapping with its blank-node values renamed by `f`. -/
+def SolMap.rename (f : BNode → BNode) (μ : SolMap) : SolMap := fun v => (μ v).map (Term.rename f)
+
+/-- §1.3 condition 4, MUST part: "the set of triples obtained by instantiating
+  BGP with each solution μ is uniquely specified up to RDF graph equivalence".
+  Formal reading: the answers depend on the scoping graph only up to RDF graph
+  equivalence — if SG' is SG with its blank nodes renamed by a bijection f, then
+  μ is a solution from SG exactly when μ with f applied to its values is a
+  solution from SG'.  Statement only (not proved for any regime; see the
+  coverage file, "Stated claims not proved"). -/
+def Condition4Unique (sol : Graph → BGP → SolMap → Prop) : Prop :=
+  ∀ (SG SG' : Graph) (B : BGP) (f g : BNode → BNode),
+    (∀ b, g (f b) = b) → (∀ b, f (g b) = b) → Graph.SetEq (SG.rename f) SG' →
+    (∀ b ∈ B.bnodes, f b = b) →
+    ∀ μ, sol SG B μ ↔ sol SG' B (μ.rename f)
+
+/-- §1.3 condition 4 in full: the MUST part (uniqueness) and the SHOULD part
+  (no trivial infinite answers, read as finiteness). -/
+def Condition4 (sol : Graph → BGP → SolMap → Prop) : Prop :=
+  Condition4Unique sol ∧ Condition4Finite sol
 
 /-! ## 1.4 Parts of an Entailment Regime -/
 

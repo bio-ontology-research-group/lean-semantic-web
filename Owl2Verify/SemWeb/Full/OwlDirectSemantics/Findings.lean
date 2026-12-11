@@ -356,6 +356,68 @@ theorem TheoremDS1_false (isDL : Ontology → Prop) (h1 : isDL O1ds) (h2 : isDL 
     DS1_mentioned.1 DS1_mentioned.2 Dds_extends
   exact DS1_not_entails_D (this.2 DS1_entails_D')
 
+/-! ### Proof of DS1, first step of the (⇐) direction
+
+"The (⇐) direction is trivial since each interpretation I w.r.t. D' and V is also an
+interpretation w.r.t. D and V." Formalised: the same tuple is an interpretation for D
+(`Interpretation.ofExtension`), and ⋅LT and ⋅FA, the only components computed from the
+datatype map, agree on V_LT and V_FA of D. The remaining steps of the proof (negation normal
+form, unfolding datatype definitions, the construction of I' for (⇒)) are not formalised; the
+theorem itself is false as stated (`TheoremDS1_false`). -/
+
+/-- Each interpretation w.r.t. D' (an extension of D) is an interpretation w.r.t. D: all
+    components are kept; only the condition "⋅DT is the same as in D for each DT ∈ N_DT"
+    has to be re-established, from N_DT ⊆ N_DT' and ⋅DT' extending ⋅DT. -/
+def Interpretation.ofExtension {Val : Type} {D D' : DatatypeMap Val} {V : Vocabulary}
+    {Δ X : Type} (hE : ExtendsMap D D') (I : Interpretation D' V Δ X) :
+    Interpretation D V Δ X where
+  ΔI_nonempty := I.ΔI_nonempty
+  ΔD := I.ΔD
+  ΔD_nonempty := I.ΔD_nonempty
+  C := I.C
+  C_thing := I.C_thing
+  C_nothing := I.C_nothing
+  OP := I.OP
+  OP_top := I.OP_top
+  OP_bottom := I.OP_bottom
+  DP := I.DP
+  DP_sub := I.DP_sub
+  DP_top := I.DP_top
+  DP_bottom := I.DP_bottom
+  ind := I.ind
+  DT := I.DT
+  DT_sub := I.DT_sub
+  DT_map dt h y := by
+    rw [I.DT_map dt (hE.1 dt h) y]
+    constructor
+    · rintro ⟨v, rfl, hv⟩; exact ⟨v, rfl, (hE.2.2.2.1 dt h v).2 hv⟩
+    · rintro ⟨v, rfl, hv⟩; exact ⟨v, rfl, (hE.2.2.2.1 dt h v).1 hv⟩
+  DT_literal := I.DT_literal
+  NAMED := I.NAMED
+  NAMED_mem := I.NAMED_mem
+
+/-- ⋅LT agrees on V_LT of D. -/
+theorem ofExtension_LT {Val : Type} {D D' : DatatypeMap Val} {V : Vocabulary} {Δ X : Type}
+    (hE : ExtendsMap D D') (I : Interpretation D' V Δ X) (lt : Literal) (h : VLT D lt) :
+    (I.ofExtension hE).LT lt = I.LT lt := by
+  simp only [Interpretation.LT]
+  rw [hE.2.2.2.2.1 lt.datatype lt.lexicalForm h.1 h.2]
+
+/-- ⋅FA agrees on V_FA of D. -/
+theorem ofExtension_FA {Val : Type} {D D' : DatatypeMap Val} {V : Vocabulary} {Δ X : Type}
+    (hE : ExtendsMap D D') (I : Interpretation D' V Δ X) (F : IRI) (lt : Literal)
+    (h : VFA D F lt) (y : Val ⊕ X) :
+    (I.ofExtension hE).FA F lt y ↔ I.FA F lt y := by
+  obtain ⟨hlt, dt, hdt, hfs⟩ := h
+  simp only [Interpretation.FA]
+  have hls := hE.2.2.2.2.1 lt.datatype lt.lexicalForm hlt.1 hlt.2
+  rw [← hls]
+  constructor
+  · rintro ⟨v, rfl, hv⟩
+    exact ⟨v, rfl, (hE.2.2.2.2.2 dt F _ hdt hfs v).1 hv⟩
+  · rintro ⟨v, rfl, hv⟩
+    exact ⟨v, rfl, (hE.2.2.2.2.2 dt F _ hdt hfs v).2 hv⟩
+
 /-! ## Section 2.1: one facet function for all datatypes -/
 
 /-- Read literally, ( F , v )^FS must lie inside the value space of EVERY datatype of N_DT

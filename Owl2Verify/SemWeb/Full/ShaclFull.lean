@@ -9,6 +9,7 @@ import Owl2Verify.SemWeb.Full.ShaclFull.Facts
 import Owl2Verify.SemWeb.Full.ShaclFull.Examples
 import Owl2Verify.SemWeb.Full.ShaclFull.ExamplesSparql
 import Owl2Verify.SemWeb.Full.ShaclFull.ShaclShacl
+import Owl2Verify.SemWeb.Full.ShaclFull.Completion
 
 /-!
   Owl2Verify.SemWeb.Full.ShaclFull
@@ -34,8 +35,12 @@ import Owl2Verify.SemWeb.Full.ShaclFull.ShaclShacl
   * `Report`    1.5 entailment, 3.1 / 3.3 shapes graph assembly, 3.4 main `validate`
                 function (data graph × shapes graph → validation report), 3.6.1 results graph.
   * `Facts`     structural lemmas.
-  * `Examples`, `ExamplesSparql`, `ShaclShacl`: the document's worked examples, the earlier
-                audit's findings, and part of Appendix C, checked by `decide`.
+  * `Examples`, `ExamplesSparql`: the document's worked examples and the earlier audit's
+                findings, checked by `decide`.
+  * `ShaclShacl` Appendix C, the whole SHACL-SHACL shapes graph as triples.
+  * `Completion` completion pass (December 2026): BCP 47 language tags (RFC 5646 grammar),
+                the "same language tag" recommendations, 2.3.2 non-validating properties,
+                3.6 result limits, 6.2.2 label templates, a sample of the W3C test suite.
 
   The executable validator is `validate : Params → Graph → Graph → Bool →
   Except String ValidationReport` (Report.lean).

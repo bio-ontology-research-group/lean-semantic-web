@@ -9,6 +9,15 @@ import Owl2Verify.SemWeb.Full.SparqlExpressions.Forms
 import Owl2Verify.SemWeb.Full.SparqlExpressions.WellFormed
 import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation
 import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation2
+import Owl2Verify.SemWeb.Full.SparqlExpressions.DateTimeOrder
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Lit
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Grammar
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Recogniser
+import Owl2Verify.SemWeb.Full.SparqlExpressions.GrammarChecks
+import Owl2Verify.SemWeb.Full.SparqlExpressions.GrammarChecks2
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation3
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation4
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation5
 /-!
 # SPARQL 1.1 Query Language, sections 15, 16, 17 and 19 (complete translation)
 
@@ -25,7 +34,14 @@ Module map (namespace `Owl2Verify.SemWeb.Full.SparqlExpressions`):
 * `Translate`: tokens to values; the expression productions to `Expr`.
 * `Forms`: solution sequences and modifiers (15), query forms (16).
 * `WellFormed`: grammar notes of 19.5, 19.6, 19.8 and the restrictions of 15.1, 16.1 as predicates.
-* `Validation`, `Validation2`: the document's examples as `decide` checks.
+* `DateTimeOrder`: xsd:dateTime order with the implicit timezone of XPath F&O (concrete `dtCompare`).
+* `Lit`, `Grammar`, `Recogniser`: keyword/punctuation enumeration, all 138 productions of 19.8 as
+  EBNF data, the tokenizer (19.2 to 19.4, longest match) and a recogniser for query and update strings.
+* `GrammarChecks`, `GrammarChecks2`: one accepted sample per production, the queries of the document,
+  escape, white space and comment rules.
+* `Validation`, `Validation2`, `Validation3`, `Validation4`, `Validation5`: the document's examples
+  and the function tables, the operator table, the casting table, extensibility and the notes of 19
+  as `decide` checks.
 
 Section 18 (the algebra) is deliberately not translated here.
 -/

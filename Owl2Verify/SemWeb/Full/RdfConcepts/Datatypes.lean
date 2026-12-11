@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.RdfConcepts.Syntax
+import Owl2Verify.SemWeb.Full.RdfConcepts.Abnf
 
 /-!
   Owl2Verify.SemWeb.Full.RdfConcepts.Datatypes
@@ -12,9 +13,10 @@ import Owl2Verify.SemWeb.Full.RdfConcepts.Syntax
     `Val` with a predicate `valSpace`; equality of values is a field `veq` (the document
     needs it for rdf:HTML / rdf:XMLLiteral, where value equality is `isEqualNode`).
   * XSD datatypes with a fully specified, core-Lean-expressible lexical space are defined
-    concretely: xsd:string, normalizedString, token, boolean, the thirteen integer types and
-    hexBinary.  The other RDF-compatible XSD types (decimal, float, double, dates and times,
-    durations, base64Binary, anyURI, language, NMTOKEN, Name, NCName) come from `XsdParams`.
+    concretely: xsd:string, normalizedString, token, boolean, the thirteen integer types,
+    hexBinary, and (completion pass) decimal, base64Binary, anyURI, language, NMTOKEN, Name,
+    NCName.  The other fourteen RDF-compatible XSD types (float, double, the date/time types,
+    the recurring and partial dates and the durations) come from `XsdParams`.
   * rdf:HTML and rdf:XMLLiteral are built from `DomParams` (DOM4, HTML5 parsing, XML
     well-formedness and exclusive canonicalization are other specifications).
 -/
@@ -446,8 +448,181 @@ def dtHexBinary : Datatype where
   l2v_total := fun _ h => h
   l2v_unique := fun _ _ _ h1 h2 => Option.some.inj (h1.symm.trans h2)
 
+/-! ### Types added in the completion pass (XSD 1.1 Part 2, XML 1.0 fifth edition) -/
+
+/-- XSD 1.1 Part 2, 3.3.17 anyURI: lexical space "the set of finite-length sequences of zero
+    or more characters ... that match the Char production from [XML]"; value space the same
+    set; "if two 'equivalent' URIs or IRIs are different character sequences, they map to
+    different values" (identity mapping). -/
+def dtAnyURI : Datatype := stringLike (fun s => ∀ c ∈ s.toList, isXmlChar c = true)
+
+/-- XSD 1.1 Part 2, 3.4.3 language: lexical space given by the pattern
+    `[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*` (values: the strings themselves). -/
+def languagePattern : Abnf.Rx :=
+  Abnf.seqs [.rep 1 (some 8) Abnf.ALPHA,
+    Abnf.star (Abnf.seqs [Abnf.chr '-', .rep 1 (some 8) (.cls [(0x41, 0x5A), (0x61, 0x7A), (0x30, 0x39)])])]
+
+def dtLanguage : Datatype := stringLike (fun s => Abnf.accepts languagePattern s = true)
+
+/-- XML 1.0 (fifth edition) [4] `NameStartChar ::= ":" | [A-Z] | "_" | [a-z] | [#xC0-#xD6] |
+    [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF] | [#x200C-#x200D] |
+    [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] |
+    [#x10000-#xEFFFF]` -/
+def nameStartRanges : List (Nat × Nat) :=
+  [(0x3A, 0x3A), (0x41, 0x5A), (0x5F, 0x5F), (0x61, 0x7A), (0xC0, 0xD6), (0xD8, 0xF6),
+   (0xF8, 0x2FF), (0x370, 0x37D), (0x37F, 0x1FFF), (0x200C, 0x200D), (0x2070, 0x218F),
+   (0x2C00, 0x2FEF), (0x3001, 0xD7FF), (0xF900, 0xFDCF), (0xFDF0, 0xFFFD), (0x10000, 0xEFFFF)]
+
+/-- XML 1.0 [4a] `NameChar ::= NameStartChar | "-" | "." | [0-9] | #xB7 | [#x0300-#x036F] |
+    [#x203F-#x2040]` -/
+def nameCharRanges : List (Nat × Nat) :=
+  nameStartRanges ++ [(0x2D, 0x2D), (0x2E, 0x2E), (0x30, 0x39), (0xB7, 0xB7), (0x300, 0x36F),
+    (0x203F, 0x2040)]
+
+/-- XML 1.0 [5] `Name ::= NameStartChar (NameChar)*` -/
+def xmlName : Abnf.Rx := Abnf.seqs [.cls nameStartRanges, Abnf.star (.cls nameCharRanges)]
+/-- XML 1.0 [7] `Nmtoken ::= (NameChar)+` -/
+def xmlNmtoken : Abnf.Rx := Abnf.plus (.cls nameCharRanges)
+
+/-- XSD 1.1 Part 2, 3.4.4 NMTOKEN: strings matching `Nmtoken` of [XML]. -/
+def dtNMTOKEN : Datatype := stringLike (fun s => Abnf.accepts xmlNmtoken s = true)
+/-- XSD 1.1 Part 2, 3.4.6 Name: strings matching `Name` of [XML]. -/
+def dtName : Datatype := stringLike (fun s => Abnf.accepts xmlName s = true)
+/-- XSD 1.1 Part 2, 3.4.7 NCName: Namespaces in XML 1.0 [4] `NCName ::= Name - (Char* ':'
+    Char*)`, "An XML Name, minus the ':'". -/
+def dtNCName : Datatype :=
+  stringLike (fun s => Abnf.accepts xmlName s = true ∧ ':' ∉ s.toList)
+
+/-- Value of an ASCII decimal digit string. -/
+def decDigits (ds : List Char) : Nat := ds.foldl (fun a c => a * 10 + digitVal c) 0
+
+/-- Remove trailing decimal zeros: `(m, k)` stands for m / 10^k. -/
+def normDec : Int → Nat → Int × Nat
+  | m, 0 => (m, 0)
+  | m, k + 1 => if m % 10 = 0 then normDec (m / 10) k else (m, k + 1)
+
+theorem normDec_idem : ∀ (k : Nat) (m : Int), normDec (normDec m k).1 (normDec m k).2 = normDec m k
+  | 0, _ => rfl
+  | k + 1, m => by
+    by_cases h : m % 10 = 0
+    · have e : normDec m (k + 1) = normDec (m / 10) k := by simp [normDec, h]
+      rw [e]; exact normDec_idem k (m / 10)
+    · have e : normDec m (k + 1) = (m, k + 1) := by simp [normDec, h]
+      rw [e]; simp [normDec, h]
+
+/-- XSD 1.1 Part 2, 3.3.3 decimal: lexical space `(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)`,
+    "The mapping from lexical representations to values is the usual one for decimal
+    numerals".  Values are rationals m / 10^k in lowest decimal form. -/
+def parseDecimalRaw (s : String) : Option (Int × Nat) :=
+  let (neg, body) := match s.toList with
+    | '+' :: r => (false, r)
+    | '-' :: r => (true, r)
+    | r => (false, r)
+  let ip := body.takeWhile Char.isDigit
+  let rest := body.dropWhile Char.isDigit
+  let (fp, ok) := match rest with
+    | [] => ([], true)
+    | '.' :: r => (r, r.all Char.isDigit)
+    | _ => ([], false)
+  if ok && (!ip.isEmpty || !fp.isEmpty) then
+    let m : Int := Int.ofNat (decDigits (ip ++ fp))
+    some (if neg then -m else m, fp.length)
+  else none
+
+/-- The decimal lexical mapping, value in lowest decimal form. -/
+def parseDecimal (s : String) : Option (Int × Nat) :=
+  (parseDecimalRaw s).map (fun p => normDec p.1 p.2)
+
+def dtDecimal : Datatype where
+  Val := Int × Nat
+  valSpace v := normDec v.1 v.2 = v
+  veq := Eq
+  veq_equiv := eqEquiv (Int × Nat)
+  lexSpace s := ∃ v, parseDecimal s = some v
+  l2v s v := parseDecimal s = some v
+  l2v_lex := fun _ v h => ⟨v, h⟩
+  l2v_val := by
+    intro s v h
+    simp only [parseDecimal, Option.map_eq_some_iff] at h
+    obtain ⟨p, _, rfl⟩ := h
+    exact normDec_idem _ _
+  l2v_total := fun _ h => h
+  l2v_unique := fun _ _ _ h1 h2 => Option.some.inj (h1.symm.trans h2)
+
+/-- XSD 1.1 Part 2, 3.3.16 base64Binary, productions [27]-[38]:
+    `Base64Binary ::= (B64quad* B64final)?`, `B64quad ::= (B64 B64 B64 B64)`,
+    `B64final ::= B64finalquad | Padded16 | Padded8`, `B64finalquad ::= (B64 B64 B64 B64char)`,
+    `Padded16 ::= B64 B64 B16 '='`, `Padded8 ::= B64 B04 '=' #x20? '='`,
+    `B64 ::= B64char #x20?`, `B64char ::= [A-Za-z0-9+/]`, `B16 ::= B16char #x20?`,
+    `B16char ::= [AEIMQUYcgkosw048]`, `B04 ::= B04char #x20?`, `B04char ::= [AQgw]`. -/
+def b64char : Abnf.Rx := .cls [(0x41, 0x5A), (0x61, 0x7A), (0x30, 0x39), (0x2B, 0x2B), (0x2F, 0x2F)]
+def b64 : Abnf.Rx := Abnf.seqs [b64char, Abnf.opt (Abnf.xch 0x20)]
+def b16 : Abnf.Rx := Abnf.seqs [Abnf.oneOf "AEIMQUYcgkosw048", Abnf.opt (Abnf.xch 0x20)]
+def b04 : Abnf.Rx := Abnf.seqs [Abnf.oneOf "AQgw", Abnf.opt (Abnf.xch 0x20)]
+def b64quad : Abnf.Rx := Abnf.seqs [b64, b64, b64, b64]
+def b64finalquad : Abnf.Rx := Abnf.seqs [b64, b64, b64, b64char]
+def padded16 : Abnf.Rx := Abnf.seqs [b64, b64, b16, Abnf.xch 0x3D]
+def padded8 : Abnf.Rx := Abnf.seqs [b64, b04, Abnf.xch 0x3D, Abnf.opt (Abnf.xch 0x20), Abnf.xch 0x3D]
+def base64Grammar : Abnf.Rx :=
+  Abnf.opt (Abnf.seqs [Abnf.star b64quad, Abnf.alts [b64finalquad, padded16, padded8]])
+
+/-- Six-bit value of a Base64 character (RFC 2045 Table 1). -/
+def b64Val (c : Char) : Nat :=
+  if 'A' ≤ c ∧ c ≤ 'Z' then c.toNat - 65
+  else if 'a' ≤ c ∧ c ≤ 'z' then c.toNat - 71
+  else if '0' ≤ c ∧ c ≤ '9' then c.toNat + 4
+  else if c = '+' then 62 else 63
+
+/-- RFC 2045 decoding: concatenate the six-bit groups, emit octets; pad characters and the
+    (grammar-zero) leftover bits are dropped. -/
+def b64DecodeAux : List Char → Nat → Nat → List Nat
+  | [], _, _ => []
+  | c :: cs, acc, bits =>
+    if c = ' ' ∨ c = '=' then b64DecodeAux cs acc bits
+    else
+      let acc' := acc * 64 + b64Val c
+      if bits + 6 ≥ 8 then
+        (acc' / 2 ^ (bits + 6 - 8)) % 256 :: b64DecodeAux cs (acc' % 2 ^ (bits + 6 - 8)) (bits + 6 - 8)
+      else b64DecodeAux cs acc' (bits + 6)
+
+def b64Decode (s : String) : List Nat := b64DecodeAux s.toList 0 0
+
+theorem b64DecodeAux_lt : ∀ (cs : List Char) (acc bits : Nat), ∀ x ∈ b64DecodeAux cs acc bits, x < 256
+  | [], _, _ => by simp [b64DecodeAux]
+  | c :: cs, acc, bits => by
+    unfold b64DecodeAux
+    split
+    · exact b64DecodeAux_lt cs acc bits
+    · split
+      · intro x hx
+        rcases List.mem_cons.mp hx with rfl | hx
+        · exact Nat.mod_lt _ (by decide)
+        · exact b64DecodeAux_lt cs _ _ x hx
+      · exact b64DecodeAux_lt cs _ _
+
+/-- XSD 1.1 Part 2, 3.3.16 base64Binary: "The lexical mapping for base64Binary is as given in
+    [RFC 2045] and [RFC 3548]"; values are finite sequences of octets. -/
+def dtBase64Binary : Datatype where
+  Val := List Nat
+  valSpace v := ∀ x ∈ v, x < 256
+  veq := Eq
+  veq_equiv := eqEquiv (List Nat)
+  lexSpace s := Abnf.accepts base64Grammar s = true
+  l2v s v := Abnf.accepts base64Grammar s = true ∧ v = b64Decode s
+  l2v_lex := fun _ _ h => h.1
+  l2v_val := fun _ _ h => by rw [h.2]; exact b64DecodeAux_lt _ _ _
+  l2v_total := fun s h => ⟨_, h, rfl⟩
+  l2v_unique := fun _ _ _ h1 h2 => h1.2.trans h2.2.symm
+
 /-- The XSD types defined concretely above. -/
 def xsdConcrete : XsdType → Option Datatype
+  | .decimal => some dtDecimal
+  | .anyURI => some dtAnyURI
+  | .language => some dtLanguage
+  | .NMTOKEN => some dtNMTOKEN
+  | .Name => some dtName
+  | .NCName => some dtNCName
+  | .base64Binary => some dtBase64Binary
   | .string => some dtString
   | .normalizedString => some dtNormalizedString
   | .token => some dtToken
@@ -468,10 +643,10 @@ def xsdConcrete : XsdType → Option Datatype
   | .hexBinary => some dtHexBinary
   | _ => none
 
-/-- Parameters for the RDF-compatible XSD types that are not defined concretely (decimal,
-    float, double, date/time types, durations, base64Binary, anyURI, language, NMTOKEN, Name,
-    NCName): the XSD 1.1 Part 2 datatypes, one per table row, agreeing with the concrete
-    definitions where those exist. -/
+/-- Parameters for the RDF-compatible XSD types that are not defined concretely (float,
+    double, date, time, dateTime, dateTimeStamp, gYear, gMonth, gDay, gYearMonth, gMonthDay,
+    duration, yearMonthDuration, dayTimeDuration): the XSD 1.1 Part 2 datatypes, one per table
+    row, agreeing with the concrete definitions where those exist. -/
 structure XsdParams where
   dt : XsdType → Datatype
   agrees : ∀ t d, xsdConcrete t = some d → dt t = d
@@ -696,5 +871,53 @@ theorem hexBinary_example :
   refine ⟨(by decide : parseHex "0FB8".toList = some [15, 184]), ?_, ?_⟩
   · rintro ⟨v, h⟩; rw [e1] at h; cases h
   · rintro ⟨v, h⟩; rw [e2] at h; cases h
+
+/-! ### Checks of the types added in the completion pass -/
+
+/-- XSD 1.1 Part 2, 3.3.3.1, the examples "'-1.23', '12678967.543233', '+100000.00', '210'"
+    are in the lexical space (with their usual values); "1.0", "01" and "1" have the same
+    value; ".", "" and "1e3" are not decimal numerals. -/
+theorem decimal_examples :
+    parseDecimal "-1.23" = some (-123, 2) ∧ parseDecimal "12678967.543233" = some (12678967543233, 6) ∧
+    parseDecimal "+100000.00" = some (100000, 0) ∧ parseDecimal "210" = some (210, 0) ∧
+    parseDecimal "1.0" = parseDecimal "01" ∧ parseDecimal "01" = parseDecimal "1" ∧
+    parseDecimal ".5" = some (5, 1) ∧ parseDecimal "5." = some (5, 0) ∧
+    parseDecimal "." = none ∧ parseDecimal "" = none ∧ parseDecimal "1e3" = none := by
+  decide +kernel
+
+/-- base64Binary: "Zm9v" is the three octets of "foo", padding forms decode to two and one
+    octets, single spaces after characters are allowed; a non-multiple of four, a final
+    character with non-zero spare bits and a misplaced "=" are not in the lexical space. -/
+theorem base64_examples :
+    Abnf.accepts base64Grammar "Zm9v" = true ∧ b64Decode "Zm9v" = [102, 111, 111] ∧
+    Abnf.accepts base64Grammar "Zm8=" = true ∧ b64Decode "Zm8=" = [102, 111] ∧
+    Abnf.accepts base64Grammar "Zg==" = true ∧ b64Decode "Zg==" = [102] ∧
+    Abnf.accepts base64Grammar "Zm 9v" = true ∧ Abnf.accepts base64Grammar "" = true ∧
+    Abnf.accepts base64Grammar "Zm9" = false ∧ Abnf.accepts base64Grammar "Zh==" = false ∧
+    Abnf.accepts base64Grammar "Z=g=" = false := by decide +kernel
+
+/-- Name, NCName, NMTOKEN, language. -/
+theorem name_examples :
+    Abnf.accepts xmlName "xs:foo" = true ∧ Abnf.accepts xmlName "1a" = false ∧
+    Abnf.accepts xmlNmtoken "1a" = true ∧ Abnf.accepts xmlName "_é1" = true ∧
+    Abnf.accepts languagePattern "en-US" = true ∧ Abnf.accepts languagePattern "abcdefghi" = false ∧
+    Abnf.accepts languagePattern "de-1901" = true := by decide +kernel
+
+theorem ncname_example : dtNCName.lexSpace "_a1" ∧ ¬ dtNCName.lexSpace "xs:foo" := by
+  refine ⟨⟨by decide +kernel, by decide⟩, fun h => h.2 (by decide)⟩
+
+/-- With the extended table, xsd:decimal literals get values: `"1.50"^^xsd:decimal` and
+    `"1.5"^^xsd:decimal` have the same value (15, 1), i.e. 15 / 10, `"1.5e0"^^xsd:decimal` is ill-typed. -/
+theorem decimal_literals :
+    LiteralValue concreteMap ⟨"1.50", XsdType.decimal.iri, none⟩ (.typed dtDecimal ((15 : Int), 1)) ∧
+    LiteralValue concreteMap ⟨"1.5", XsdType.decimal.iri, none⟩ (.typed dtDecimal ((15 : Int), 1)) ∧
+    IllTyped concreteMap ⟨"1.5e0", XsdType.decimal.iri, none⟩ := by
+  have hm : concreteMap XsdType.decimal.iri = some dtDecimal := concreteMap_fixed _ _ rfl
+  refine ⟨.typed rfl hm (show parseDecimal "1.50" = some ((15 : Int), 1) by decide +kernel),
+    .typed rfl hm (show parseDecimal "1.5" = some ((15 : Int), 1) by decide +kernel), ⟨rfl, dtDecimal, hm, ?_⟩⟩
+  rintro ⟨v, h⟩
+  have h' : parseDecimal "1.5e0" = some v := h
+  rw [(by decide +kernel : parseDecimal "1.5e0" = none)] at h'
+  cases h'
 
 end Owl2Verify.SemWeb.Full.RdfConcepts

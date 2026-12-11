@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Json
+import Owl2Verify.SemWeb.Full.JsonLdExpand.JsonText
 
 /-!
   Owl2Verify.SemWeb.Full.JsonLdExpand.Context
@@ -217,6 +218,16 @@ def resolveOpt (env : Env) (s : String) (base : Option String) : String :=
   | some b => env.resolve s b
   | none => s
 
+/-- "transformed into the internal representation" (API §4.1.2 steps 5.2.5.1, 5.6.5; §9.1
+`expand()` step 4): API §9.4.3 RemoteDocument "document: The retrieved document.  This can
+either be the raw payload or the already parsed document."  A raw payload is represented as a
+string holding the JSON text and is parsed with RFC 8259 (`parseJsonText`); `none` if it is
+not valid JSON text. -/
+def toInternal (d : JValue) : Option JValue :=
+  match d with
+  | .str text => parseJsonText text
+  | v => some v
+
 mutual
 
 /-- API §4.1.2 Context Processing Algorithm.  "The required inputs are an active context, a
@@ -305,15 +316,28 @@ def processContextItems (fuel : Nat) (env : Env) (active result : ActiveContext)
           --       remote contexts."
           if remoteContexts.length > env.maxRemoteContexts then abort .contextOverflow
           let remote' := remoteContexts ++ [ctxUrl]
-          -- 5.2.4/5.2.5 dereference (see `Env.loadDocument` for the cache of 5.2.4)
-          -- 5.2.5.1 "If context cannot be dereferenced ... a loading remote context failed"
+          -- 5.2.4 "If context was previously dereferenced, then the processor MUST NOT do a
+          --       further dereference, and context is set to the previously established
+          --       internal representation".  (`Env.loadDocument` is a pure function: a second
+          --       dereference returns the same document, so 5.2.4 and 5.2.5 coincide.)
+          -- 5.2.5 "Otherwise, set context document to the RemoteDocument obtained by
+          --       dereferencing context using the LoadDocumentCallback, passing context for
+          --       url, and http://www.w3.org/ns/json-ld#context for profile and for
+          --       requestProfile."  (profile and requestProfile only shape the request made by
+          --       the callback, which is a parameter.)
+          -- 5.2.5.1 "If context cannot be dereferenced, or the document from context document
+          --         cannot be transformed into the internal representation , a loading remote
+          --         context failed error has been detected"
           let doc ← match env.loadDocument ctxUrl with
             | some d => pure d
             | none => abort .loadingRemoteContextFailed
+          let document ← match toInternal doc.document with
+            | some d => pure d
+            | none => abort .loadingRemoteContextFailed
           -- 5.2.5.2 "If the document has no top-level map with an @context entry, an invalid
-          --         remote context has been detected"; 5.2.5.3 "Set loaded context to the
-          --         value of that entry."
-          let loaded ← match doc.document with
+          --         remote context has been detected"
+          -- 5.2.5.3 "Set loaded context to the value of that entry."
+          let loaded ← match document with
             | .obj m =>
               match JObj.get? m "@context" with
               | some c => pure c
@@ -355,14 +379,21 @@ def processContextItems (fuel : Nat) (env : Env) (active result : ActiveContext)
           -- 5.6.3 "Initialize import to the result of resolving the value of @import against
           --       base URL."
           let importUrl := resolveOpt env impStr baseURL
-          -- 5.6.4/5.6.5 dereference; "a loading remote context failed error"
+          -- 5.6.4 "Dereference import using the LoadDocumentCallback, passing import for url,
+          --       and http://www.w3.org/ns/json-ld#context for profile and for requestProfile."
+          -- 5.6.5 "If import cannot be dereferenced, or cannot be transformed into the internal
+          --       representation, a loading remote context failed error"
           let doc ← match env.loadDocument importUrl with
+            | some d => pure d
+            | none => abort .loadingRemoteContextFailed
+          let document ← match toInternal doc.document with
             | some d => pure d
             | none => abort .loadingRemoteContextFailed
           -- 5.6.6 "If the dereferenced document has no top-level map with an @context entry,
           --       or if the value of @context is not a context definition (i.e., it is not
-          --       an map), an invalid remote context"
-          let importContext ← match doc.document with
+          --       an map), an invalid remote context ...; otherwise, set import context to
+          --       the value of that entry."
+          let importContext ← match document with
             | .obj m =>
               match JObj.get? m "@context" with
               | some (.obj ic) => pure ic
@@ -375,6 +406,7 @@ def processContextItems (fuel : Nat) (env : Env) (active result : ActiveContext)
         | none => pure ()
         -- 5.7 "If context has an @base entry and remote contexts is empty"
         if remoteContexts.isEmpty then
+          -- 5.7.1 "Initialize value to the value associated with the @base entry."
           match JObj.get? ctx "@base" with
           -- 5.7.2 "If value is null, remove the base IRI of result."
           | some .null => result := result.setBase none
@@ -394,6 +426,7 @@ def processContextItems (fuel : Nat) (env : Env) (active result : ActiveContext)
           | some _ => abort .invalidBaseIRI
           | none => pure ()
         -- 5.8 "If context has an @vocab entry:"
+        -- 5.8.1 "Initialize value to the value associated with the @vocab entry."
         match JObj.get? ctx "@vocab" with
         -- 5.8.2 "If value is null, remove any vocabulary mapping from result."
         | some .null => result := result.setVocab none
@@ -410,17 +443,29 @@ def processContextItems (fuel : Nat) (env : Env) (active result : ActiveContext)
         | some _ => abort .invalidVocabMapping
         | none => pure ()
         -- 5.9 "If context has an @language entry:"
+        -- 5.9.1 "Initialize value to the value associated with the @language entry."
         match JObj.get? ctx "@language" with
+        -- 5.9.2 "If value is null, remove any default language from result."
         | some .null => result := result.setLanguage none
+        -- 5.9.3 "Otherwise, if value is a string, the default language of result is set to
+        --       value.  If it is not a string, an invalid default language error ...  If
+        --       value is not well-formed according to section 2.2.9 of [BCP47], processors
+        --       SHOULD issue a warning."  (Warnings are not modelled.)
         | some (.str l) => result := result.setLanguage (some l)
         | some _ => abort .invalidDefaultLanguage
         | none => pure ()
         -- 5.10 "If context has an @direction entry:"
         match JObj.get? ctx "@direction" with
         | some d =>
+          -- 5.10.1 "If processing mode is json-ld-1.0, an invalid context entry error"
           if env.is10 then abort .invalidContextEntry
+          -- 5.10.2 "Initialize value to the value associated with the @direction entry."
           match d with
+          -- 5.10.3 "If value is null, remove any base direction from result."
           | .null => result := result.setDirection none
+          -- 5.10.4 "Otherwise, if value is a string, the base direction of result is set to
+          --        value.  If it is not null, "ltr", or "rtl", an invalid base direction
+          --        error"
           | .str s =>
             if s == "ltr" || s == "rtl" then result := result.setDirection (some s)
             else abort .invalidBaseDirection
@@ -429,7 +474,10 @@ def processContextItems (fuel : Nat) (env : Env) (active result : ActiveContext)
         -- 5.11 "If context has an @propagate entry:"
         match JObj.get? ctx "@propagate" with
         | some p =>
+          -- 5.11.1 "If processing mode is json-ld-1.0, an invalid context entry error"
           if env.is10 then abort .invalidContextEntry
+          -- 5.11.2 "Otherwise, if the value of @propagate is not boolean true or false, an
+          --        invalid @propagate value error"
           match p with
           | .bool _ => pure ()
           | _ => abort .invalidPropagateValue
@@ -507,10 +555,15 @@ def createTermDefinition (fuel : Nat) (env : Env) (active : ActiveContext)
     --    context, removing that term definition from active context."
     let previousDefinition := active.termDef? term
     let mut active := active.removeTerm term
-    -- 7./8./9. normalise value to a map; "simple term"
     let (value, simpleTerm) ← match value0 with
+      -- 7. "If value is null, convert it to a map consisting of a single entry whose key is
+      --    @id and whose value is null."
       | .null => pure ([("@id", JValue.null)], false)
+      -- 8. "Otherwise, if value is a string, convert it to a map consisting of a single entry
+      --    whose key is @id and whose value is value.  Set simple term to true."
       | .str s => pure ([("@id", JValue.str s)], true)
+      -- 9. "Otherwise, value MUST be a map, if not, an invalid term definition error has
+      --    been detected and processing is aborted.  Set simple term to false."
       | .obj m => pure (m, false)
       | _ => abort .invalidTermDefinition
     -- 10. "Create a new term definition, definition, initializing prefix flag to false,
@@ -597,6 +650,7 @@ def createTermDefinition (fuel : Nat) (env : Env) (active : ActiveContext)
       match JObj.get? value "@id" with
       -- 14.1 "If the @id entry of value is null, the term is not used for IRI expansion"
       | some .null => pure ()
+      -- 14.2 "Otherwise:" (a string; other values are 14.2.1 below)
       | some (.str ids) =>
         -- 14.2.2 "If the value ... is not a keyword, but has the form of a keyword ...,
         --        return"
@@ -664,10 +718,11 @@ def createTermDefinition (fuel : Nat) (env : Env) (active : ActiveContext)
           | none => definition := { definition with iri := some term }
         | none => definition := { definition with iri := some term }
       | none => definition := { definition with iri := some term }
-    -- 16. "Otherwise if the term contains a slash (/): Term is a relative IRI reference.
-    --     Set the IRI mapping of definition to the result of IRI expanding term.  If the
-    --     resulting IRI mapping is not an IRI, an invalid IRI mapping error"
+    -- 16. "Otherwise if the term contains a slash (/):"
     else if strHasChar term '/' then
+      -- 16.1 "Term is a relative IRI reference."  (A statement; no action.)
+      -- 16.2 "Set the IRI mapping of definition to the result of IRI expanding term.  If the
+      --      resulting IRI mapping is not an IRI, an invalid IRI mapping error"
       let (r, _, _) ← expandIRI n env active (some term) false true none []
       match r with
       | some e =>
@@ -734,8 +789,10 @@ def createTermDefinition (fuel : Nat) (env : Env) (active : ActiveContext)
     -- 21. "If value contains the entry @context:"
     match JObj.get? value "@context" with
     | some c =>
-      -- 21.1
+      -- 21.1 "If processing mode is json-ld-1.0, an invalid term definition"
       if env.is10 then abort .invalidTermDefinition
+      -- 21.2 "Initialize context to the value associated with the @context entry, which is
+      --      treated as a local context."  (`c`)
       -- 21.3 "Invoke the Context Processing algorithm using the active context, context as
       --      local context, base URL, true for override protected, a copy of remote
       --      contexts, and false for validate scoped context.  If any error is detected, an
@@ -749,12 +806,21 @@ def createTermDefinition (fuel : Nat) (env : Env) (active : ActiveContext)
     | none => pure ()
     -- 22. "If value contains the entry @language and does not contain the entry @type:"
     if JObj.has value "@language" && !JObj.has value "@type" then
+      -- 22.1 "Initialize language to the value associated with the @language entry, which
+      --      MUST be either null or a string.  If language is not well-formed according to
+      --      section 2.2.9 of [BCP47], processors SHOULD issue a warning.  Otherwise, an
+      --      invalid language mapping error"  (Warnings are not modelled.)
+      -- 22.2 "Set the language mapping of definition to language."
       match JObj.get? value "@language" with
       | some .null => definition := { definition with language := some none }
       | some (.str l) => definition := { definition with language := some (some l) }
       | _ => abort .invalidLanguageMapping
     -- 23. "If value contains the entry @direction and does not contain the entry @type:"
     if JObj.has value "@direction" && !JObj.has value "@type" then
+      -- 23.1 "Initialize direction to the value associated with the @direction entry, which
+      --      MUST be either null, "ltr", or "rtl".  Otherwise, an invalid base direction
+      --      error"
+      -- 23.2 "Set the direction mapping of definition to direction."
       match JObj.get? value "@direction" with
       | some .null => definition := { definition with direction := some none }
       | some (.str d) =>
@@ -764,6 +830,7 @@ def createTermDefinition (fuel : Nat) (env : Env) (active : ActiveContext)
     -- 24. "If value contains the entry @nest:"
     match JObj.get? value "@nest" with
     | some nv =>
+      -- 24.1 "If processing mode is json-ld-1.0, an invalid term definition"
       if env.is10 then abort .invalidTermDefinition
       -- 24.2 "which MUST be a string and MUST NOT be a keyword other than @nest"
       match nv with
@@ -856,6 +923,7 @@ def expandIRI (fuel : Nat) (env : Env) (active : ActiveContext) (value : Option 
       -- 6. "If value contains a colon (:) anywhere after the first character, it is either
       --    an IRI, a compact IRI, or a blank node identifier:"
       if hasColonAfterFirst v then
+        -- 6.1 "Split value into a prefix and suffix at the first occurrence of a colon (:)."
         match splitPrefix? v with
         | some (pfx, sfx) =>
           -- 6.2 "If prefix is underscore (_) or suffix begins with double-forward-slash (//),

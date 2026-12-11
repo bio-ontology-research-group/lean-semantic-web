@@ -322,7 +322,7 @@ def termGenerationRules (E : TermEnv V) (pos : Position) (tm : TermMap) (val : T
     | none =>
       match tm.datatype with
       | some dt =>
-        if some dt ≠ naturalRdfDatatype (implicitSqlDatatype E val) then
+        if some dt ≠ E.vals.naturalRdfDatatypeE (implicitSqlDatatype E val) then
           match datatypeOverrideLiteral E.xsdEnv (val.naturalLex E) dt with
           | .error u => .undefined u
           | .ok (.error e) => .dataError e

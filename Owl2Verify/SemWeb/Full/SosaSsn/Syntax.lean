@@ -31,13 +31,70 @@ inductive Ns where
   | ex
   /-- the IRI `http://www.w3.org/ns/sosa#` (no final slash) used by Example 9 -/
   | sosaHash
+  /-- Dublin Core elements `http://purl.org/dc/elements/1.1/` (used by the O&M and OBOE alignment
+  files; added in the completion pass) -/
+  | dc
+  /-- the ontology IRI `http://www.w3.org/ns/ssn/dul` of the DUL alignment file (its header) -/
+  | ssnDul
   deriving DecidableEq, Repr
+
+/-- Section 4.1, 5.1, 5.2 and the namespace tables 6.1.1, 6.2.1, 6.3.2, 6.4.1, 6.5.1: the IRI of
+each namespace.  For `iso19156` this is the common stem of the five ISO 19156 namespaces of 6.3.2;
+the part after the stem is kept in the local name (`Nm.iri`).  `ex` is the `@base` of the
+examples. -/
+def Ns.iri : Ns → String
+  | .sosa => "http://www.w3.org/ns/sosa/"
+  | .ssn => "http://www.w3.org/ns/ssn/"
+  | .ssnSystem => "http://www.w3.org/ns/ssn/systems/"
+  | .sampling => "http://www.w3.org/ns/sosa/sampling/"
+  | .sosaOm => "http://www.w3.org/ns/sosa/om#"
+  | .sosaProv => "http://www.w3.org/ns/sosa/prov/"
+  | .sosaOboe => "http://www.w3.org/ns/sosa/oboe#"
+  | .dul => "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
+  | .oldssn => "http://purl.oclc.org/NET/ssnx/ssn#"
+  | .oboe => "http://ecoinformatics.org/oboe/oboe.1.0/oboe-core.owl#"
+  | .iso19156 => "http://def.isotc211.org/iso19156/2011/"
+  | .prov => "http://www.w3.org/ns/prov#"
+  | .skos => "http://www.w3.org/2004/02/skos/core#"
+  | .time => "http://www.w3.org/2006/time#"
+  | .rdf => "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  | .rdfs => "http://www.w3.org/2000/01/rdf-schema#"
+  | .owl => "http://www.w3.org/2002/07/owl#"
+  | .xsd => "http://www.w3.org/2001/XMLSchema#"
+  | .schema => "http://schema.org/"
+  | .qudt => "http://qudt.org/1.1/schema/qudt#"
+  | .geo => "http://www.w3.org/2003/01/geo/wgs84_pos#"
+  | .om2 => "http://www.ontology-of-units-of-measure.org/resource/om-2/"
+  | .cdt => "http://w3id.org/lindt/custom_datatypes#"
+  | .foaf => "http://xmlns.com/foaf/0.1/"
+  | .dcterms => "http://purl.org/dc/terms/"
+  | .vann => "http://purl.org/vocab/vann/"
+  | .voaf => "http://purl.org/vocommons/voaf#"
+  | .ex => "http://example.org/data/"
+  | .sosaHash => "http://www.w3.org/ns/sosa#"
+  | .dc => "http://purl.org/dc/elements/1.1/"
+  | .ssnDul => "http://www.w3.org/ns/ssn/dul"
+
 
 /-- A name: a namespace and a local name (both IRI parts are kept symbolic). -/
 structure Nm where
   ns : Ns
   l : String
   deriving DecidableEq, Repr
+
+/-- The five ISO 19156 namespaces of the table of 6.3.2, by the short tag used in local names. -/
+def isoSubNs : List (String × String) :=
+  [("gfi/", "GeneralFeatureInstance#"), ("om/", "Observation#"), ("sf/", "SamplingFeature#"),
+   ("sfs/", "SpatialSamplingFeature#"), ("sp/", "Specimen#")]
+
+/-- The full IRI of a name (namespace IRI followed by the local name; ISO 19156 tags expanded). -/
+def Nm.iri (n : Nm) : String :=
+  match n.ns with
+  | .iso19156 =>
+    match isoSubNs.find? (fun (t, _) => n.l.startsWith t) with
+    | some (t, s) => Ns.iri .iso19156 ++ s ++ (n.l.drop t.length).toString
+    | none => Ns.iri .iso19156 ++ n.l
+  | ns => ns.iri ++ n.l
 
 /-- Property expression: a property name or the inverse of one (`[ owl:inverseOf p ]`). -/
 inductive Role where

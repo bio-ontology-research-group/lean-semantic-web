@@ -1,16 +1,19 @@
 /-
-JSON-LD 1.1 API, Part 7: simple instances of the delegated parameters, used ONLY to run the
-validation checks. They are not translations of the delegated specifications:
-* `simpleIriCheck`, `simpleBNodeCheck`, `simpleLangCheck`: rough syntactic checks, enough for
-  the test inputs (not the RFC 3987 ABNF, Turtle BLANK_NODE_LABEL or BCP 47 grammar);
-* `simpleCanonicalJson`: sorted keys, no whitespace, minimal escaping; numbers with integral
-  value below 10^21 as integers, others as plain decimals (JCS/ECMAScript number formatting is
-  not reproduced);
-* `simpleParseJson`: a small RFC 8259 parser (permissive about number syntax);
-* `tableContext`: a stand-in for the Context Processing algorithm that maps given local
-  contexts to hand-built active contexts.
+JSON-LD 1.1 API, Part 7: instances of the delegated parameters used to run the validation
+checks.
+* `testRdfParams` uses the transcribed RFC 8785 canonicalisation (`jcsCanonicalJson`), the
+  RFC 8259 parser (`parseJsonText`) and the IEEE 754 number formatting
+  (`ieeeNumberFormatting`), and quick rough well-formedness checks (`simpleIriCheck`,
+  `simpleBNodeCheck`, `simpleLangCheck`) so that the kernel checks stay fast; the transcribed
+  RFC 3987 / Turtle / BCP 47 recognisers are used by `specRdfParams` (Api.lean), which a
+  sample of the checks also runs with.
+* The earlier stand-ins `simpleCanonicalJson` (sorted keys, plain decimals) and
+  `simpleParseJson` (permissive about number syntax) are kept for reference; they are not
+  translations of RFC 8785 / RFC 8259.
+* `tableContext`: a stand-in for the Context Processing algorithm (another module's part) that
+  maps given local contexts to hand-built active contexts.
 -/
-import Owl2Verify.SemWeb.Full.JsonLdRdf.FromRdf
+import Owl2Verify.SemWeb.Full.JsonLdRdf.Api
 
 namespace Owl2Verify.SemWeb.Full.JsonLdRdf
 
@@ -197,9 +200,9 @@ def testRdfParams : RdfParams where
   isWellFormedIri := simpleIriCheck
   isWellFormedBNode := simpleBNodeCheck
   isWellFormedLang := simpleLangCheck
-  canonicalJson := simpleCanonicalJson
-  parseJson := simpleParseJson
-  numFmt := decimalNumberFormatting
+  canonicalJson := jcsCanonicalJson
+  parseJson := parseJsonText
+  numFmt := ieeeNumberFormatting
 
 /-- Stand-in for the Context Processing algorithm: a table from local contexts (compared by
 equivalence) to active contexts; any other local context leaves the active context unchanged. -/

@@ -643,6 +643,7 @@ inductive Update1 (Pat : Type) where
   | deleteWhere (qp : QuadPattern)
   /-- [41] `( WITH iri )? ( DeleteClause InsertClause? | InsertClause ) UsingClause* WHERE GroupGraphPattern` -/
   | modify (with_ : Option Nat) (cl : ModifyClauses) (usings : List UsingClause) (where_ : Pat)
+  deriving DecidableEq
 
 /-- Grammar [29] `Update ::= Prologue ( Update1 ( ';' Update )? )?`: a request is a sequence of zero
 or more operations (1.1.2 Terminology: "Request - A sequence of zero or more operations"). -/
@@ -797,6 +798,19 @@ DROP ( GRAPH IRIref_from | DEFAULT)" (the last DROP is not SILENT in the text). 
 def expandMove {Pat : Type} (E : Params Pat) (src dst : GraphOrDefault) : List (Update1 Pat) :=
   expandCopy E src dst ++ [.drop false src.toRef]
 
+/-- The expansion of `MOVE SILENT?` as `execOp` runs it: the final `DROP` carries the `SILENT` flag
+of the `MOVE` itself ("If SILENT is present, the result of the operation will always be success",
+3.2.4), so that `MOVE SILENT` and `COPY SILENT` treat a missing source alike (review of NSUE-4:
+the earlier asymmetry, where `MOVE SILENT` of a missing source left the destination untouched
+and `COPY SILENT` dropped it, was an artefact of wrapping a non-SILENT `DROP`).  For `silent =
+false` this is `expandMove`. -/
+def expandMoveS {Pat : Type} (E : Params Pat) (silent : Bool) (src dst : GraphOrDefault) :
+    List (Update1 Pat) :=
+  expandCopy E src dst ++ [.drop silent src.toRef]
+
+theorem expandMoveS_false {Pat : Type} (E : Params Pat) (src dst : GraphOrDefault) :
+    expandMoveS E false src dst = expandMove E src dst := rfl
+
 /-! ## Section 3: store behaviour (failure, SILENT, graph creation) -/
 
 /-- Behaviour the document leaves to "implementations" (Sections 2, 3.1 - 3.2.5); these are the
@@ -928,9 +942,9 @@ def execCoreList {Pat : Type} (E : Params Pat) (P : Policy) (ctx : Nat × Nat) :
     | .failure => .failure
 
 /-- One update operation: Table 1 for the eight core forms; ADD, MOVE, COPY "are understood as
-shortcuts" and run as their expansions.  COPY/MOVE of a graph onto itself performs no operation
-(3.2.3, 3.2.4); a missing source graph fails when `failOnMissingSource` is set; with SILENT any
-failure leaves the store unchanged and succeeds. -/
+shortcuts" and run as their expansions (MOVE through `expandMoveS`).  COPY/MOVE of a graph onto
+itself performs no operation (3.2.3, 3.2.4); a missing source graph fails when
+`failOnMissingSource` is set; with SILENT any failure leaves the store unchanged and succeeds. -/
 def execOp {Pat : Type} (E : Params Pat) (P : Policy) (ctx : Nat × Nat) (gs : GraphStore) :
     Update1 Pat → Outcome
   | .add silent src dst =>
@@ -943,7 +957,7 @@ def execOp {Pat : Type} (E : Params Pat) (P : Policy) (ctx : Nat × Nat) (gs : G
   | .move silent src dst =>
       if P.failOnMissingSource && !src.exists gs then Outcome.silently silent gs .failure
       else if src = dst then .ok gs
-      else Outcome.silently silent gs (execCoreList E P ctx gs (expandMove E src dst))
+      else Outcome.silently silent gs (execCoreList E P ctx gs (expandMoveS E silent src dst))
   | o => execCore E P ctx gs o
 
 /-- Section 4.5 Table 1, first row, `Tr(GS, R1 ; R2) = Tr(Tr(GS, R1), R2)`, with the abort rule of

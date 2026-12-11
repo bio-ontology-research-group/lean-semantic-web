@@ -430,6 +430,15 @@ def minLengthF : IRI := xsd "minLength"
 def maxLengthF : IRI := xsd "maxLength"
 def patternF : IRI := xsd "pattern"
 def langRangeF : IRI := rdf "langRange"
+/-- The XSD 1.1 constraining facets that Section 4 does not list as normative (XSD 1.1 Part 2,
+4.3.5, 4.3.6, 4.3.11-4.3.14). `assertionF` uses the element name `assertion`, as RDF:PLAINLITERAL
+Table 1 does ("xs:assertion"). -/
+def enumerationF : IRI := xsd "enumeration"
+def whiteSpaceF : IRI := xsd "whiteSpace"
+def totalDigitsF : IRI := xsd "totalDigits"
+def fractionDigitsF : IRI := xsd "fractionDigits"
+def assertionF : IRI := xsd "assertion"
+def explicitTimezoneF : IRI := xsd "explicitTimezone"
 
 def boundingFacets : List IRI := [minInclusive, maxInclusive, minExclusive, maxExclusive]
 
@@ -441,26 +450,84 @@ def boundSet {α : Type} (eqv lt : α → α → Prop) (F : IRI) (v x : α) : Pr
   (F = minExclusive ∧ lt v x) ∨
   (F = maxExclusive ∧ lt x v)
 
+/-! ## Lexical space of xsd:float / xsd:double (XSD 1.1 3.3.4.2) -/
+
+def reSign : Re Char := Re.opt (Re.alt (Re.lit ['+']) (Re.lit ['-']))
+def reDigits : Re Char := Re.plus (Re.ch Char.isDigit)
+
+/-- XSD 1.1 3.3.4.2: the lexical space of float and double is given by
+`(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)([Ee](\+|-)?[0-9]+)?|(\+|-)?INF|NaN`. -/
+def floatRepRe : Re Char :=
+  Re.alt
+    (Re.seq reSign (Re.seq
+      (Re.alt (Re.seq reDigits (Re.opt (Re.seq (Re.lit ['.']) (Re.star (Re.ch Char.isDigit)))))
+              (Re.seq (Re.lit ['.']) reDigits))
+      (Re.opt (Re.seq (Re.ch (fun c => c == 'E' || c == 'e')) (Re.seq reSign reDigits)))))
+    (Re.alt (Re.seq reSign (Re.lit "INF".toList)) (Re.lit "NaN".toList))
+
+def isFloatRep (s : Str) : Bool := floatRepRe.accepts s
+
+/-- Value of a string of decimal digits. -/
+def decDigitsVal (ds : Str) : Nat := ds.foldl (fun a c => a * 10 + (c.toNat - 48)) 0
+
+/-- The decimal number denoted by a float/double numeral (XSD 1.1 3.3.4.2 and E.1:
+·noDecimalMap·, ·decimalPtMap·, ·scientificMap· applied to the part of the lexical form without
+its sign): the sign (`true` for a leading '-') and the magnitude. `none` for the special literals
+`INF`, `+INF`, `-INF`, `NaN` and for strings that are not numerals. This is the number that
+·floatingPointRound· then rounds; it is transcribed, not a parameter. -/
+def floatNumeral (s : Str) : Option (Bool × Rat) :=
+  let sr : Bool × Str := match s with
+    | '+' :: r => (false, r)
+    | '-' :: r => (true, r)
+    | r => (false, r)
+  let r := sr.2
+  let ip := r.takeWhile Char.isDigit
+  let r1 := r.dropWhile Char.isDigit
+  let fr : Option (Str × Str) := match r1 with
+    | '.' :: f => some (f.takeWhile Char.isDigit, f.dropWhile Char.isDigit)
+    | _ => some ([], r1)
+  match fr with
+  | none => none
+  | some (fp, rest) =>
+    if ip.isEmpty && fp.isEmpty then none
+    else
+      let n : Int := Int.ofNat (decDigitsVal (ip ++ fp))
+      match rest with
+      | [] => some (sr.1, Rat.divInt n ((10 : Int) ^ fp.length))
+      | e :: ex =>
+        if e == 'e' || e == 'E' then
+          let er : Bool × Str := match ex with
+            | '+' :: d => (false, d)
+            | '-' :: d => (true, d)
+            | d => (false, d)
+          if er.2.isEmpty = false ∧ er.2.all Char.isDigit = true then
+            let k := decDigitsVal er.2
+            some (sr.1, if er.1 then Rat.divInt n ((10 : Int) ^ (fp.length + k))
+                        else Rat.divInt (n * (10 : Int) ^ k) ((10 : Int) ^ fp.length))
+          else none
+        else none
+
 /-! ## Parameters the specification delegates to other documents -/
 
 /-- IEEE 754 rounding of lexical forms is outside the document ("Any lexical mapping that maps
 the lexical space just described onto the value space, is a function, satisfies the requirements
 of [IEEE 754-2008], and correctly handles the mapping of the literals 'INF', 'NaN', etc., ... is
 conformant", XSD 1.1 3.3.4.2). The mapping is therefore a parameter, with the properties that the
-text states: it is a function on the lexical space (a regular expression, defined in
-`Numbers`), values are in the value space, special literals are mapped to special values, exactly
-representable numerals are mapped to themselves. -/
+text states: it is a function defined on the whole lexical space (`total`), values are in the
+value space, special literals are mapped to special values, numerals denoting zero to the zero of
+their sign, and exactly representable numerals to themselves. The numerical value of a numeral is
+the transcribed `floatNumeral` (completion pass: it was an unconstrained field before, which made
+`zeros` and `exact` vacuous). -/
 structure FloatParams (F : FloatFormat) where
-  /-- numerical value of a numeral: sign (true for negative) and magnitude. -/
-  numeral : Str → Option (Bool × Rat)
   lexMap : Str → Option FloatVal
+  total : ∀ s, isFloatRep s = true → (lexMap s).isSome = true
   lexMap_valid : ∀ s v, lexMap s = some v → v.valid F
   inf : lexMap "INF".toList = some .pinf ∧ lexMap "+INF".toList = some .pinf ∧
         lexMap "-INF".toList = some .ninf
   nan : lexMap "NaN".toList = some .nan
-  zeros : ∀ s neg, numeral s = some (neg, 0) →
+  zeros : ∀ s neg, isFloatRep s = true → floatNumeral s = some (neg, 0) →
         lexMap s = some (if neg then .nzero else .pzero)
-  exact : ∀ s neg r, numeral s = some (neg, r) → r ≠ 0 →
+  exact : ∀ s neg r, isFloatRep s = true → floatNumeral s = some (neg, r) → r ≠ 0 →
         (FloatVal.fin (if neg then -r else r)).valid F →
         lexMap s = some (.fin (if neg then -r else r))
 
@@ -478,5 +545,10 @@ structure Params (M : RealModel) where
   /-- Lexical space of rdf:XMLLiteral (RDF Concepts 5.1): well-balanced, self-contained XML
   content with the canonicalisation and namespace conditions (delegated). -/
   xmlLexical : Str → Prop
+  /-- XSD 1.1 4.3.13 assertions facet: `assertionValid t` says that `t` is a legal XPath 2.0
+  test expression; `assertionHolds t x` that `t` "evaluates to true" with `$value` bound to `x`
+  "without raising any dynamic error or type error" (XPath 2.0 evaluation, delegated). -/
+  assertionValid : Str → Prop
+  assertionHolds : Str → DataValue M → Prop
 
 end Owl2Verify.SemWeb.Full.OwlDatatypes

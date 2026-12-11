@@ -13,6 +13,11 @@
   Edition)**, https://www.w3.org/TR/owl2-syntax/ (saved: `owl2-syntax.html`, `owl2-syntax.txt`):
   Section 3.6 (canonical parsing, CP 3.1 AllDecl), Table 5 (built-in declarations), Section 11.2
   (restrictions on anonymous individuals). Not translated here (another agent does that).
+- For NN_INT only (completion pass): **W3C XML Schema Definition Language (XSD) 1.1 Part 2:
+  Datatypes**, W3C Recommendation 5 April 2012, https://www.w3.org/TR/xmlschema11-2/ (saved:
+  `$DATA/semweb-audit-scratch/full/owl-mapping-rdf/complete/xmlschema11-2.html`, text
+  `xmlschema11-2.txt`): Appendix E.1 (numerals) and Sections 3.4.13-3.4.25 (integer datatypes);
+  and Structural Specification Sections 4.1-4.2 (owl:real, owl:rational, floating point).
 - Earlier fragment: `Owl2Verify/SemWeb/OwlRdfBased.lean`, report `audit/semweb/owl-rdf-based.md`
   (findings OWLRDF-1, OWLRDF-2). Read; not edited, not imported. Both findings are re-stated
   against this model (`owlrdf1_*`, `owlrdf2_*`).
@@ -21,28 +26,37 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.OwlMappingRdf`):
 `Owl2Verify/SemWeb/Full/OwlMappingRdf.lean` (imports the parts),
 `.../OwlMappingRdf/Syntax.lean` (Section 1 notation, vocabulary, OWL 2 abstract syntax,
 structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Section 3),
-`.../Checks.lean` (validation; sub-namespace `Checks`).
+`.../Checks.lean` (validation; sub-namespace `Checks`), and, from the completion pass,
+`.../Order.lean` (Section 3 without a fixed match order) and `.../Completion.lean` (checks of
+the completion pass; sub-namespace `Completion`). The old `Checks.lean` was split into
+`Checks.lean`, `ChecksRT.lean` (round trips of oData ... oHeader) and `ChecksObs.lean`
+(observations, OWL 1 DL, errors, includes, row counts) only so that each file compiles on the
+loaded machine; every declaration keeps its name in namespace `Checks`.
 
 ## Summary
 
-- Inventory: 289 items. full 275, simplified 8, parameter
-  3, omitted 3 (counted from the table below).
-- Lean: 2,696 lines in 5 files; 52 theorems (no `example`s), all proved, no
+- Inventory: 292 items (289 before the completion pass, 3 rows added). full 284, simplified 3,
+  parameter 2, omitted 3 (counted from the table below). Before the completion pass: full 275,
+  simplified 8, parameter 3, omitted 3.
+- Lean: 3,601 lines in 9 files (2,696 in 5 before); 94 theorems (52 before), all proved, no
   `sorry`/`axiom`/`native_decide`/`partial`/`opaque`; checks use `decide` / `decide +kernel`.
-  Axioms check: `#print axioms` on 18 headline theorems (all round trips, OWLRDF-1/2, Observation 1, OWL 1 tables, includes, lists, `tSeq_length`) gives only `propext`, `Classical.choice`, `Quot.sound`.
+  Axioms check: `#print axioms` on 33 headline theorems (round trips, OWLRDF-1/2, Observation 1,
+  the order-free soundness theorems, NORDF-17, NN_INT, list condition, Table 5, structural
+  equivalence) gives only `propext`, `Classical.choice`, `Quot.sound` (or none).
 - Limits, in plain words:
-  1. The reverse mapping is one deterministic run: rows in table order, matches in graph order,
-     one match removed at a time. The document fixes only the order of the phases, so other
-     orders (and the "all matches of a round at once" reading) are not explored; where the
-     order matters (OWLRDF-2, `InverseObjectProperties` with an inverse) this is said below.
-  2. Round trips are checked on 10 small ontologies (together they use every row of Table 1
-     and every shape of Section 2.3), not proved for all ontologies; logical equivalence
-     (Section 1) is not modelled at all, only structural equivalence, and that is itself an
-     approximation (set-valued arguments compared as sorted sets; anonymous individuals by name).
-  3. What the document borrows is a parameter: retrieval and RDF parsing of included documents,
-     the declarations of imported documents and the built-in declarations (AllDecl), and the
-     value mapping behind NN_INT(n) (default: decimal digits of xsd:nonNegativeInteger and
-     xsd:integer). IRIs are numbers and literal lexical forms are uninterpreted strings.
+  1. Round trips are checked on 10 small ontologies (together they use every row of Table 1 and
+     every shape of Section 2.3), not proved for all ontologies; the claims of Section 1
+     (logical equivalence, OWL 1 DL models) are not modelled at all, because that needs the
+     Direct Semantics.
+  2. The text's "any order" reading of Section 3 is the relation `ParseRel`; the executable
+     parser follows one order and is proved to be one of its outcomes, but nothing is proved
+     about ALL outcomes (the enumerator that explores all orders is sound but not proved
+     complete, and is only usable on very small graphs). Termination of the phases (with the
+     executable fuel) is not proved.
+  3. What the document borrows stays a parameter: retrieval and RDF parsing of included and
+     imported documents, and the declarations of imported documents (AllDecl); IRIs are
+     numbers. The default parser uses a fast list check that is stricter than the literal list
+     condition on lists entered from their middle (both are available).
 
 ## Coverage table
 
@@ -165,19 +179,21 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
 | 2.3.2 | Example `SameIndividual( ... a:Meg a:Megan a:Megan_Griffin )` | `Checks.ex232_same` | full | |
 | 2.3.3 | Blank-node axioms: annotations attached to `_:x` | `tAxiom` (`Shape.node`) | full | |
 | 2.3.3 | Example `NegativeObjectPropertyAssertion` | `Checks.ex233_npa` | full | |
-| 3 | Results of CP 2.2 and CP 3.3; implementations MUST give structurally equivalent results | `parseWith`, `structEquiv` | simplified | structural equivalence approximated (sets sorted, anonymous individuals by name) |
-| 3 | RDF syntax ontology document | `Graph` input of `parseWith` | simplified | documents are given as graphs; RDF syntaxes not modelled |
+| 3 | Results of CP 2.2 and CP 3.3; implementations MUST give structurally equivalent results | `ParseRel`, `parseWith_sound`, `parseWith`, `structEquiv` | full | `ParseRel` = every result the text allows (any match order); the deterministic `parseWith` is proved to compute one of them (completion pass; was simplified) |
+| 3 (delegated) | Structural equivalence (Structural Specification Section 3; anonymous individuals 5.6.2) | `structEquiv`, `canonOntology`, `sset` | full | atomic values by equality, unordered associations as sorted duplicate-free lists, ordered ones as lists, anonymous individuals by node ID as 5.6.2 says; `structEquiv_sets`, `structEquiv_lists_and_anon` (completion pass: re-read, was counted as an approximation) |
+| 3 | RDF syntax ontology document | `IsRdfSyntaxOntologyDocument` | full | "the ontology document D is identified in this section with the corresponding RDF graph G"; retrieval and RDF parsing are `Params.retrieve` / the given graph; `examples_are_documents`, `headerless_not_document` (completion pass; was simplified) |
 | 3 | Variable-size patterns: the maximal possible subset MUST be matched | `listWalk`, `parseHeader` (all imports), `pick` | full | |
-| 3 | `NN_INT(n)` | `Params.nnInt`, `defaultNNInt`, `digitsVal` | parameter | value mapping delegated to XSD; default covers decimal digits of two datatypes |
+| 3 | `NN_INT(n)` | `xsdNNInt`, `intValue`, `defaultNNInt`, `Params.nnInt` | full | value of a literal under the OWL 2 datatype map (row below); still replaceable through `Params.nnInt`; float/double excluded (Observation 17); whitespace not collapsed (completion pass; was parameter) |
+| 3 (delegated) | Integer values of the OWL 2 datatype map: XSD 1.1 Part 2 E.1 numerals, xsd:integer and its 12 derived datatypes with their bounds, xsd:decimal, owl:rational (Structural Specification 4.1), owl:real without lexical forms | `digitsVal`, `noDecimalPtVal`, `unsignedDecimalIntVal`, `decimalIntVal`, `rationalIntVal`, `integerTypes`, `inBounds` | full | `nnint_integer_examples`, `nnint_nonNegativeInteger`, `nnint_bounds`, `nnint_decimal`, `nnint_rational_and_others`, `card_by_value` (completion pass, new row) |
 | 3 | Conditions `{ }`, optional parts `[ ]` | guards in rows; `parseHeader` (versionIRI) | full | |
 | 3 | List variables pairwise different nodes | `listWalk` (visited list) | full | |
-| 3 | No two maximal list-pattern matches sharing a node | `matchSeq` | simplified | read as "no shared tails, crossings, cycles" (Observation 2); `shared_tail_rejected` |
+| 3 | No two maximal list-pattern matches sharing a node | `listInsts`, `maximalListInsts`, `listViolation`, `matchSeqLit`; fast check `matchSeq` | full | literal transcription `matchSeqLit` (maximal = largest set of triples), chosen with `Params.literalLists`; the default parser uses `matchSeq`, which agrees on well-formed lists, shared tails, crossing lists, cycles and the worked examples, and is stricter on a list entered from its middle (`suffix_differs`, Observation 18); `shared_tail_both`, `crossing_both`, `cycle_both`, `two_first_both`, `examples_roundtrip_literal_lists` (completion pass; was simplified) |
 | T3 | `SEQ` ↦ `rdf:nil` | `listWalk` | full | |
 | T3 | `SEQ y` | `listWalk` | full | |
 | T3 | `SEQ y1 ... yn`, n > 1 | `listWalk` | full | |
 | 3.1.1 | Include rule: owl:imports of a document without header merged into G, import triple removed | `resolveIncludes`, `importPairs`, `rdfMerge` | full | `include_merged` |
 | 3.1.1 | Retrieval by the augmented retrieval process and parsing into G' | `Params.retrieve` | parameter | |
-| 3.1.1 | "as long as the following rule is applicable" | `resolveIncludes` fuel `Params.importsFuel` | simplified | bounded by fuel (default 8) |
+| 3.1.1 | "as long as the following rule is applicable" | `resolveIncludes` fuel `Params.importsFuel` | simplified | bounded by fuel (default 8): with an arbitrary retrieval function the text's process need not terminate (each retrieved document can bring new `owl:imports` pairs), so some bound is needed |
 | 3.1.2 | Table 4 row 1 (IRI header, optional version IRI, imports, ontology-property condition) | `headerCandidates`, `parseHeader` | full | `header_ontology_property` |
 | 3.1.2 | Table 4 row 2 (blank header) | `parseHeader` | full | `oAnon_roundtrip` |
 | 3.1.2 | Exactly one pattern, exactly one way; matched triples removed; Imp(G) | `parseHeader`, `PErr.header`, `PErr.headerVersion`, `Header.imports` | full | `two_headers`, `no_header`, `two_versions` |
@@ -195,7 +211,7 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
 | T5 | Row `owl:AnnotationProperty` + `rdf:Property` | `table5Rows` | full | |
 | T5 | Row `owl:OntologyProperty` + `rdf:Property` | `table5Rows` | full | |
 | T5 | Row `rdf:List` + `rdf:first` + `rdf:rest` | `table5Rows` | full | |
-| T5 | Application of Table 5 | `table5`, `table5Row` | simplified | rows in table order, each on all its matches in the current G (order not stated) |
+| T5 | Application of Table 5 | `table5Simul` (all rows on the same G, removals at once); `table5`, `table5Row` (rows in sequence, used by the parser) | full | the two agree on a graph with every row and the interacting rows (`table5_order_irrelevant_all_rows`, `table5_result`), on the OWL 1 DL graph and on a round-trip graph; a general proof of agreement is not done (review NORDF-23 gives the argument) (completion pass; was simplified) |
 | T6 | Row `owl:OntologyProperty` ↦ `owl:AnnotationProperty` | `table6Once` | full | |
 | T6 | Row `owl:InverseFunctionalProperty` adds `owl:ObjectProperty` | `table6Once` | full | |
 | T6 | Row `owl:TransitiveProperty` adds `owl:ObjectProperty` | `table6Once` | full | `owl1_parses` |
@@ -333,9 +349,10 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
 | T18 | `*:x owl:intersectionOf (y1 ... yn)` | `table18` | full | |
 | T18 | `*:x owl:oneOf ()` | `table18` | full | |
 | T18 | `*:x owl:oneOf (*:y1 ... *:yn)` | `table18` | full | |
-| 3.2.5 | "At the end of this process, the graph G MUST be empty." | `parseWith`, `PErr.nonEmpty`, `leftover` | full | |
-| 3.2.x | Order of matches inside a phase | `findSome?` over rows then candidates | simplified | one deterministic order; the document fixes none |
-| 3.2.x | Termination of the repeat-until-no-match phases | `loop` with fuel (size of G)+1, `PErr.fuel` | simplified | fuel guard, sufficiency not proved |
+| 3.2.5 | "At the end of this process, the graph G MUST be empty." | `parseWith`, `PErr.nonEmpty`, `leftover`, `ParseRel` (`s6.g = []`) | full | |
+| 3.2.5 | Note before Table 18: `*:x rdf:type owl:Class` triples are already removed ("as specified in Section 3.1.2") | `runWith` (Table 16 declaration rows run before Table 18) | full | informative; the triples are in fact removed by Table 16, not in 3.1.2 (Observation 16); `owl1_parses` (completion pass, new row) |
+| 3.2.x | Order of matches inside a phase | `annStepAll`, `exprAll`, `annotatedAll`, `plainAll`, `t18All`, `PhaseOut`, `ParseRel`; `loop_sound`, `parseWith_sound`; enumerator `phaseAll`, `parseAllWith`, `parseAll_sound` | full | every row returns every match; `PhaseOut` applies any of them until none is left (no fuel); the deterministic parser takes the first and is proved to be one outcome; `invprops_allows_original`, `invprops_allows_other` (completion pass; was simplified) |
+| 3.2.x | Termination of the repeat-until-no-match phases | `loop` with fuel (size of G)+1, `PErr.fuel` | simplified | the relation `PhaseOut` needs no fuel; the executable loop and the enumerator have a fuel guard whose sufficiency is not proved |
 | 4 | Change log | – | omitted | informative |
 
 ## Validation
@@ -367,7 +384,27 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
   reading) `owlrdf2_leftover_four`, `owlrdf2_not_roundtrip`.
 - Structural lemmas: `tSeq_length` (T(SEQ) gives 2n triples and n fresh nodes),
   `removeAll_sub`, `removeAll_gone`, `table5Row_sub`.
-- No official test suite exists for the Mapping alone (the OWL 2 test cases were not used).
+- Completion pass (`Completion.lean`):
+  - NN_INT on the XSD 1.1 Part 2 examples ("-1, 0, 12678967543233, +100000"; "-0" for
+    nonNegativeInteger), datatype bounds, decimals, owl:rational, owl:real, xsd:double, plain
+    literals: `nnint_integer_examples`, `nnint_nonNegativeInteger`, `nnint_bounds`,
+    `nnint_decimal`, `nnint_rational_and_others`; cardinalities written as
+    `"01"^^xsd:nonNegativeInteger`, `"1"^^xsd:integer`, `"4/2"^^owl:rational` parse by value
+    (`card_by_value`, inputs of the review's NORDF-24 file).
+  - List condition, literal and fast check: `list_ok_both`, `list_nil_both`, `shared_tail_both`,
+    `crossing_both`, `cycle_both`, `two_first_both`, `suffix_differs` (where they differ),
+    `list_checks_agree_examples`, `examples_roundtrip_literal_lists` (the worked examples parse
+    back with the literal condition).
+  - Table 5 in sequence vs. at once: `table5_result` (expected graph from the table),
+    `table5_order_irrelevant_all_rows`, `..._owl1`, `..._roundtrip`, `table5Simul_sub`.
+  - Order-free semantics: `loop_sound`, `parseWith_sound`, `phaseAll_sound`, `parseAll_sound`,
+    `allowsEquiv_sound`, `roundTrips_sound` and `oCE_/oData_/oProps_/oAssert_/oAnn_textAllowed`;
+    NORDF-17: `invprops_allows_original`, `invprops_allows_other`, `invprops_results_differ`;
+    OWLRDF-1 in every explored order: `owlrdf1_explored_orders_fail`.
+  - Structural equivalence: `structEquiv_sets`, `structEquiv_lists_and_anon`.
+  - RDF syntax ontology documents: `examples_are_documents`, `headerless_not_document`.
+- No official test suite exists for the Mapping alone; the OWL 2 test cases were not sampled in
+  the completion pass either (their RDF/XML would need an RDF parser).
 
 ## Stated claims not proved
 
@@ -379,9 +416,15 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
   condition prevents infinite matches." Not proved; `table6` has fuel (size of G)+1.
 - Sections 3.2.2, 3.2.4, 3.2.5: the repeat-until-no-match processes terminate. Obvious (each step
   removes a triple) but not proved; `loop` has fuel (size of G)+1 and would report `PErr.fuel`.
+  The order-free relation `PhaseOut` has no fuel; that every sequence of steps is finite is not
+  proved either.
 - Section 3: "An OWL 2 tool MAY implement these steps in any way it chooses; however, the results
   MUST be structurally equivalent" presupposes that the result is unique; it is not in general
-  (OWLRDF-2, Observation 6). Not proved either way beyond those examples.
+  (OWLRDF-2, Observation 6). Not proved either way beyond those examples. Completion pass: for
+  Observation 6 it is now shown against the order-free relation `ParseRel`
+  (`invprops_allows_original`, `invprops_allows_other`, `invprops_results_differ`).
+- Review NORDF-23: Table 5 gives the same graph whether its rows are applied in sequence or at
+  once. Checked on three graphs (`table5_order_irrelevant_*`), not proved in general.
 
 ## Observations
 
@@ -400,6 +443,8 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
    excludes the header node and then the round trip holds (`ontAnn_skip_header_roundtrip`,
    `peter_skip_header_roundtrip`). The earlier fragment module silently took the second reading
    (its `result'` filters out the header node); its report does not mention it.
+   Review: confirmed (NORDF-12, CONFIRMED-NORMATIVE); no parser tested returns the extra
+   assertions (OWL API 4 and 5, py-horned-owl, owlready2).
 2. **The list condition, read literally, rejects every list of length ≥ 2** (new; wording).
    "it MUST NOT be possible to match the list pattern to two maximal subsets of G such that some
    list variable in the first pattern instance is matched to the same node as some (possibly
@@ -408,30 +453,44 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
    a list is accepted when its cells after the head are the object of exactly one triple (the
    predecessor's `rdf:rest`) and a blank head is not the object of an `rdf:rest` triple; this
    rejects shared tails, crossing lists and cycles, which the text gives as the purpose.
+   Review: refuted, "maximal" means maximal under inclusion and a tail's triples are a proper
+   subset of the whole list's, so a tail is not a maximal instance. Completion pass: the
+   literal condition is now transcribed as `matchSeqLit` (Observation 18 for what it leaves
+   open); the `matchSeq` doc comment no longer claims the literal reading rejects every list.
 3. **The reverse direction of the literal rows is not stated** (new; underspecified). Table 1 maps
    `"abc@langTag"^^rdf:PlainLiteral` to `"abc"@langTag`, but Section 3 copies `lt` and `xlt`
    from G without saying how an RDF plain literal becomes a structural literal. Choice
    (`rlitToLit`): the inverse of Table 1.
+   Review: known (NORDF-14; OWL API issues #172, #174, #19); OWL API returns `"abc"^^xsd:string`,
+   py-horned-owl `"abc"` as rdf:PlainLiteral.
 4. **The 2.3.1 list of axiom types with a main triple is incomplete** (new; editorial). "This is the
    case if ax' is of type SubClassOf, ..., or AnnotationAssertion." The list omits
    SubAnnotationPropertyOf, AnnotationPropertyDomain, AnnotationPropertyRange and
    DatatypeDefinition, which also produce a single triple and appear in no list of 2.3.1-2.3.3.
    Choice: the general first sentence of 2.3.1 applies to them; they round-trip (`oAnn_roundtrip`).
+   Review: confirmed, editorial (NORDF-15); tools write and read all four with reification.
 5. **`T(CE2)` appears twice in the EquivalentClasses row** (new; ambiguity). "T(CE1)
    owl:equivalentClass T(CE2) . ... T(CEn-1) owl:equivalentClass T(CEn) ." If each occurrence is
    an invocation, a complex CEi (1 < i < n) is translated twice with different fresh nodes.
    Choice: one invocation per operand (same for EquivalentObjectProperties and SameIndividual).
    Either way the reverse mapping returns n-1 binary axioms (`equiv3_parses_binary`), logically
    but not structurally equal to the original.
+   Review: confirmed (NORDF-16); OWL API and py-horned-owl both emit each operand once.
 6. **`InverseObjectProperties( ObjectInverseOf( P ) Q )` depends on match order** (new;
    underspecified, harmless). T gives `_:b owl:inverseOf P` (subexpression) and
    `_:b owl:inverseOf Q` (main triple); both match Table 11, so OPE(_:b) is ObjectInverseOf(P) or
    ObjectInverseOf(Q) depending on which is matched first, and the remaining triple yields the
    original axiom or `InverseObjectProperties( ObjectInverseOf( Q ) P )` (equivalent). With the
    graph order used here the original comes back (`invprops_inverse_first`).
+   Review: confirmed (NORDF-17); OWL API 4, OWL API 5 and py-horned-owl give three different
+   results. Completion pass: under the order-free reading `ParseRel` both results are allowed
+   (`invprops_allows_original`, `invprops_allows_other`) and they are not structurally equivalent
+   (`invprops_results_differ`).
 7. **`ObjectPropertyAssertion( ObjectInverseOf( OP ) a1 a2 )` comes back swapped**
    (known consequence of Table 1, not a defect): `opa_inverse_parses_swapped`. Section 1 claims
    only logical equivalence.
+   Review: refuted, Section 1 claims only logical equivalence, which holds; the theorem states
+   the structural fact only and does not call it a defect.
 8. **OWLRDF-1 reproduced** (earlier audit): an annotated AnnotationAssertion leaves exactly the
    four owl:Axiom triples in G (`owlrdf1_leftover`).
 9. **OWLRDF-2 reproduced** under the one-match reading (earlier audit): `owlrdf2_leftover_four`.
@@ -441,20 +500,112 @@ structural equivalence), `.../Forward.lean` (Section 2), `.../Reverse.lean` (Sec
     ≠ ε"; Table 16 DisjointUnion pattern uses `*:x` but the condition says "CE(x) ≠ ε" and the
     result `DisjointUnion( CE(*:x) ... )` where DisjointUnion takes a class. Choice: `*:x` must be
     an IRI with CE defined; its IRI is the class.
+    Review: confirmed, editorial (NORDF-21); not in the errata.
 11. **Annotated blank-node axioms and the "annotated first" rule** (new; underspecified, harmless).
     "All annotated axioms are parsed first" but the axioms of owl:AllDisjointClasses etc. take
     their annotations from ANN(_:x) and have no Table 17 pattern. Choice: they are parsed in the
     Table 16 phase with ANN(_:x); their triples cannot interfere with Table 17.
+    Review: refuted, the sentence just before it in 3.2.5 says that these axioms take their
+    annotations from ANN(_:x) and only "all other axioms" use Table 17.
 12. **Table 5 and Table 17 leave application details open** (new; minor). Table 5 does not say
     whether rows are applied in sequence or all on the initial G; Table 17's "possible necessary
     side triples" is read as the RDF list of the DisjointUnion, property chain and HasKey rows.
+    Review: refuted, "side triples" is defined in 2.3.1, and Table 5 gives the same G in any row
+    order (each removed triple that another row needs is removed by that row too). Completion
+    pass: `table5Simul` (all at once) agrees with `table5` on the checks
+    (`table5_order_irrelevant_*`).
 13. **ObjectHasSelf is matched by lexical form, cardinalities by value** (new; minor). Table 13
     writes `_:x owl:hasSelf "true"^^xsd:boolean` but `NN_INT(n)` "can be matched to any literal
     whose value n is a nonnegative integer". A graph with `"1"^^xsd:boolean` does not match the
     hasSelf row. Choice: literal reading (exact lexical form).
+    Review: confirmed (NORDF-24); every tool tested matches by value (and even accepts plain
+    strings). Completion pass: NN_INT now uses the full value mapping (`card_by_value`).
 14. **Anonymous individuals in ObjectOneOf / ObjectHasValue are not parsed** (Table 13 uses `*:y`,
     `*:z`; `oneOf_anon_not_parsed`). Consistent with OWL 2 DL, whose global restrictions forbid
     anonymous individuals there (Structural Specification 11.2); not a defect.
+    Review: refuted, outside OWL 2 DL, as said here.
 15. **AllDecl needs the built-in declarations**: without CP 3.1's built-ins (Structural
     Specification Table 5) the reverse mapping cannot type owl:Thing, rdfs:label, xsd datatypes.
     Supplied as the default parameter `builtinDeclarations`; not a defect.
+    Review: refuted, CP 3.1 of the Structural Specification supplies them, as said here.
+16. **The note before Table 18 names the wrong step** (new, completion pass; editorial,
+    harmless). 3.2.5: "(Note that the patterns from the table do not contain triples of the form
+    *:x rdf:type owl:Class because such triples are removed while parsing the entity
+    declarations, as specified in Section 3.1.2.)" But Section 3.1.2 says of Table 7: "The
+    matched triples are not removed from G"; the triples are removed by the declaration rows
+    of Table 16 in 3.2.5, which run before Table 18. Choice: follow Tables 7 and 16 (no
+    removal in 3.1.2); the note's conclusion holds (`owl1_parses`).
+17. **Which literals have "a nonnegative integer" as value** (new, completion pass; minor
+    ambiguity). Section 3: "The notation NN_INT(n) can be matched to any literal whose value n is
+    a nonnegative integer." Values come from the OWL 2 datatype map: `"2.0"^^xsd:decimal` and
+    `"4/2"^^owl:rational` have the value 2; for `"2"^^xsd:double` the Structural Specification
+    4.2 says the value spaces of xsd:double and xsd:float are disjoint from owl:real ("fresh
+    copies"), so its value is arguably not an integer. Choice (`xsdNNInt`): integer datatypes,
+    xsd:decimal and owl:rational count, xsd:double/xsd:float do not; RDF plain literals (strings)
+    do not; lexical forms are not whitespace-collapsed.
+18. **The literal list condition leaves two things open** (new, completion pass; minor). "it MUST
+    NOT be possible to match the list pattern to two maximal subsets of G such that ..." does not
+    say (a) whether the two maximal instances must be related to the list being matched, or
+    (b) whether the instance being matched must itself be maximal. Choice (`matchSeqLit`): (a)
+    yes, one of them must share a cell with the instance being matched; (b) no, only the
+    "two maximal subsets" clause is applied. Consequence: a list entered from its middle
+    (`x p _:c` where `_:c` is the second cell of another list) is not rejected by the literal
+    condition (`suffix_differs`), only one maximal instance exists. The whole parse still
+    fails, because matching either list breaks the other and its triples remain in G. The fast
+    check `matchSeq` rejects that case directly.
+
+## Completion pass (December 2026)
+
+Corrections from the review (`audit/semweb/newdefects/owl-rdf.md`):
+
+- Observation 2 (NORDF-13) refuted: the `matchSeq` doc comment no longer says that a literal
+  reading rejects every list; the literal condition is transcribed (`matchSeqLit`).
+- Observations 7, 11, 12, 14, 15 refuted: "Review: refuted" added; no theorem claims them as
+  defects (`opa_inverse_parses_swapped` and `oneOf_anon_not_parsed` state structural facts and
+  say they are not defects).
+- Confirmed and known observations (1, 3, 4, 5, 6, 10, 13) got a one-line review note; 8 and 9
+  are the earlier audit's findings.
+- No Lean declaration was found wrong by the review; none was renamed or deleted.
+
+Rows moved to full:
+
+- Section 3, "results MUST be structurally equivalent" and 3.2.x "order of matches": every row of
+  Tables 10-18 now returns every match (`annStepAll`, `exprAll`, `annotatedAll`, `plainAll`,
+  `t18All`); the order-free reading is the relation `ParseRel` (new file `Order.lean`), with
+  `parseWith_sound` (the deterministic parser computes one of its results), `roundTrips_sound`
+  (every round trip of `Checks` is a statement about `ParseRel`), and an enumerator
+  `parseAllWith` with `parseAll_sound`. The deterministic step functions keep their names and
+  are now "first element of the list of all steps".
+- RDF syntax ontology document: `IsRdfSyntaxOntologyDocument`.
+- NN_INT(n): from parameter to full; the value mapping of the OWL 2 datatype map is transcribed
+  from XSD 1.1 Part 2 (saved under `semweb-audit-scratch/full/owl-mapping-rdf/complete/`) and
+  Structural Specification 4.1. `defaultNNInt` keeps its name and now uses it.
+- List condition: literal transcription `matchSeqLit` (selectable by `Params.literalLists`).
+- Table 5 application: `table5Simul`.
+- Structural equivalence: re-read against Structural Specification Section 3 and 5.6.2
+  (anonymous individuals ARE compared by node ID there); the encoding was already faithful.
+
+Rows added: structural equivalence (delegated), integer values of the datatype map (delegated),
+the note before Table 18. Observations 16-18 added.
+
+`Checks.lean` split into three files (`Checks`, `ChecksRT`, `ChecksObs`; names and namespace
+unchanged) because the whole file could not be compiled within the machine's memory limit.
+
+Structural changes to existing declarations (names kept): `ERow` and `ARow.f` return lists;
+`withList`, `seqRow`, `onPropsRow` take `Params`; `runWith` is now written with `prelude` and
+`withAssertions` (same computation); `parseWith` uses `ontologyOf`.
+
+Still simplified or omitted, and why:
+
+- Section 1, IRIs as numbers: the string form and prefix abbreviation are notation only.
+- Section 1, both claims (logical equivalence; OWL 1 DL models): need the Direct Semantics and
+  OWL 1 semantics, which are other specifications.
+- 3.1.1 "as long as the rule is applicable": with an arbitrary retrieval function the process
+  need not terminate; bounded by `Params.importsFuel`.
+- 3.2.x termination: the relation needs no fuel; the executable loops keep a fuel guard whose
+  sufficiency is not proved.
+- Section 4 (change log): informative.
+- Parameters kept: document retrieval and RDF parsing (3.1.1), and AllDecl's imported
+  declarations (CP 3.1 of the Structural Specification, which needs the whole import closure);
+  the built-in declarations are supplied as the default.
+

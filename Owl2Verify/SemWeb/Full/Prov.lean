@@ -5,6 +5,10 @@ import Owl2Verify.SemWeb.Full.Prov.Normalise
 import Owl2Verify.SemWeb.Full.Prov.ConstraintsExamples
 import Owl2Verify.SemWeb.Full.Prov.Ontology
 import Owl2Verify.SemWeb.Full.Prov.Mapping
+import Owl2Verify.SemWeb.Full.Prov.DmExtra
+import Owl2Verify.SemWeb.Full.Prov.ConstraintsExtra
+import Owl2Verify.SemWeb.Full.Prov.ConstraintsTests
+import Owl2Verify.SemWeb.Full.Prov.OntologyExtra
 /-!
   Owl2Verify.SemWeb.Full.Prov
 
@@ -21,6 +25,11 @@ import Owl2Verify.SemWeb.Full.Prov.Mapping
   * `Prov.Ontology` — PROV-O: every class, property and axiom of the OWL file as data, the
     document's normative tables checked against it, a direct-semantics reading of the axioms.
   * `Prov.Mapping` — PROV-DM ↔ PROV-O through the qualification pattern.
+  * Completion pass (December 2026): `Prov.DmExtra` (PROV-DM Tables 1, 2, 5, Example 54, and
+    the PROV-N/SPARQL lexical grammar of qualified names that PROV-DM delegates),
+    `Prov.ConstraintsExtra` (PROV-CONSTRAINTS Table 2, §3 compliance, exact §7.2 document
+    equivalence), `Prov.ConstraintsTests` (37 cases of the official PROV-CONSTRAINTS test
+    suite), `Prov.OntologyExtra` (PROV-O Table 1, Example 7 as printed).
 
   Coverage, limits and observations: audit/semweb/coverage/prov.md.
 -/

@@ -822,21 +822,28 @@ example : runQ (ds []) (selQ false [.as (.agg .avg false false [.var (v "o")] []
     (.group [.triples [(V "s", .var (v "p"), V "o")]])) = some [] := by decide
 
 
-/-! ## Observations 10, 16, 17 of the coverage file (possible new issues) -/
+/-! ## Observations 10, 16, 17 of the coverage file
+
+Review (audit/semweb/newdefects/sparql-query.md): Observation 10 is KNOWN
+(w3c/sparql-query#393, #402; fixed in the SPARQL 1.2 draft by PR #417); 16 is confirmed
+but narrow (section 11.2 states the intended meaning); 17 is confirmed. The theorems state
+what the literal Section 18 text gives. -/
 
 /-- Observation 10: a blank node as endpoint of a non-trivial path is an RDF term (x:term)
 in 18.4, so `_:b :p* ?y` starts ALP at the query's own blank node: the zero-length step
 returns ?y = _:b (a blank node of the query, in no graph), while the one-step matches go
 through the BGP rule, where the same blank node acts as a variable. In the triple pattern
-`_:b :p ?y` only the variable reading applies. -/
+`_:b :p ?y` only the variable reading applies. (Known: w3c/sparql-query#393, #402.) -/
 theorem bnode_path_endpoint :
     okMs (runA (ds Gcyc) (.path (.term (.bnode 9)) (.zeroOrMore (.link ":p")) (V "y"))) =
       some [[(v "y", .bnode 9)], [(v "y", iri ":b")], [(v "y", iri ":a")]] ∧
     okMs (runA (ds Gcyc) (.bgp [(.term (.bnode 9), I ":p", V "y")])) =
       some [[(v "y", iri ":b")], [(v "y", iri ":a")]] := by decide
 
-/-- Observation 16: GROUP BY (expr AS v) never binds v under the literal translation:
-"SELECT ?k (COUNT(*) AS ?n) WHERE { ?a rdf:value ?val } GROUP BY (?a AS ?k)". -/
+/-- Observation 16: GROUP BY (expr AS v) never binds v under the literal 18.2.4.1
+translation: "SELECT ?k (COUNT(*) AS ?n) WHERE { ?a rdf:value ?val } GROUP BY (?a AS ?k)".
+Section 11.2 states the intended meaning ("equivalent to { ... BIND (?x + ?y AS ?z) } GROUP
+BY ?z"), which the 18.2.4.1 algorithm does not realise. -/
 theorem group_by_as_unbound :
     runQ (ds Gval) (selQ false [.var (v "k"), .as (.agg .count false true [] []) (v "n")]
       (grp1 (V "a") rdfValue (V "val")) (gb := [.as (.var (v "a")) (v "k")])) =

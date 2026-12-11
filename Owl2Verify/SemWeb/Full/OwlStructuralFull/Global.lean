@@ -515,6 +515,299 @@ theorem hierarchyCertificate_sound {rd : EquivReading} {Ax : List Axiom}
     · omega
     · exact chainOKB_sound h
 
+/-! ### Restriction on the Property Hierarchy: a complete decision procedure (completion pass)
+
+`hierarchyCertificateB` checks a *given* order. `propertyHierarchyB` decides whether *some* order
+exists. Every chain axiom must satisfy one of the five options of the third condition; each
+option asks for a set of pairs `OPEi < OPE`. For every way of choosing one option per chain axiom
+(`allChoices`), the least relation that contains the chosen pairs and is closed under
+transitivity and under the first condition (`OP1 < OP2` iff `INV(OP1) < OP2`) is computed
+(`hierClosureN`) and checked with `hierarchyCertificateB`. Any valid order contains the least
+relation of the choice it satisfies, and the conditions that rule an order out (irreflexivity,
+"OPE2 →* OPE1 does not hold", membership in AllOPE(Ax)) carry over to sub-relations, so some
+candidate passes iff an order exists (`propertyHierarchyB_correct`). The number of candidates is
+exponential in the number of chain axioms (at most 5 per axiom). -/
+
+/-- The axioms `SubObjectPropertyOf( ObjectPropertyChain( OPE1 ... OPEn ) OPE )` with n ≥ 2. -/
+def chainAxioms (Ax : List Axiom) :
+    List (List ObjectPropertyExpression × ObjectPropertyExpression) :=
+  Ax.filterMap (fun
+    | .SubObjectPropertyOf _ (.ObjectPropertyChain l) o =>
+        if 2 ≤ l.length then some (l, o) else none
+    | _ => none)
+
+theorem mem_chainAxioms {Ax : List Axiom} {an : List Annotation}
+    {l : List ObjectPropertyExpression} {o : ObjectPropertyExpression}
+    (h : Axiom.SubObjectPropertyOf an (.ObjectPropertyChain l) o ∈ Ax) (hl : 2 ≤ l.length) :
+    (l, o) ∈ chainAxioms Ax := by
+  unfold chainAxioms
+  exact List.mem_filterMap.mpr ⟨_, h, by simp [hl]⟩
+
+theorem of_mem_chainAxioms {Ax : List Axiom} {c : List ObjectPropertyExpression × ObjectPropertyExpression}
+    (h : c ∈ chainAxioms Ax) :
+    ∃ an, Axiom.SubObjectPropertyOf an (.ObjectPropertyChain c.1) c.2 ∈ Ax ∧ 2 ≤ c.1.length := by
+  unfold chainAxioms at h
+  obtain ⟨ax, hax, he⟩ := List.mem_filterMap.mp h
+  cases ax with
+  | SubObjectPropertyOf an s o =>
+    cases s with
+    | ope _ => simp at he
+    | ObjectPropertyChain l =>
+      by_cases hl : 2 ≤ l.length
+      · simp only [hl, ite_true, Option.some.injEq] at he
+        subst he; exact ⟨an, hax, hl⟩
+      · simp [hl] at he
+  | _ => simp at he
+
+/-- The options of the third condition for one chain axiom, each given by the pairs it
+requires: "OPE is equal to owl:topObjectProperty" (none), "n = 2 and OPE1 = OPE2 = OPE" (none),
+"OPEi < OPE for each 1 ≤ i ≤ n", "OPE1 = OPE and OPEi < OPE for each 2 ≤ i ≤ n", "OPEn = OPE and
+OPEi < OPE for each 1 ≤ i ≤ n-1". -/
+def chainOptions (l : List ObjectPropertyExpression) (o : ObjectPropertyExpression) :
+    List (Edges ObjectPropertyExpression) :=
+  (if o = topOPE then [[]] else []) ++ (if l = [o, o] then [[]] else []) ++
+  [l.map (fun x => (x, o))] ++
+  (if l.head? = some o then [l.tail.map (fun x => (x, o))] else []) ++
+  (if l.getLast? = some o then [l.dropLast.map (fun x => (x, o))] else [])
+
+theorem chainOptions_of_chainOK {lt : ObjectPropertyExpression → ObjectPropertyExpression → Prop}
+    {l : List ObjectPropertyExpression} {o : ObjectPropertyExpression} (h : ChainOK lt l o) :
+    ∃ e ∈ chainOptions l o, ∀ p ∈ e, lt p.1 p.2 := by
+  rcases h with h | h | h | ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact ⟨[], by simp [chainOptions, h], by simp⟩
+  · exact ⟨[], by simp [chainOptions, h], by simp⟩
+  · refine ⟨l.map (fun x => (x, o)), by simp [chainOptions], ?_⟩
+    intro p hp; obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hp; exact h x hx
+  · refine ⟨l.tail.map (fun x => (x, o)), by simp [chainOptions, h1], ?_⟩
+    intro p hp; obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hp; exact h2 x hx
+  · refine ⟨l.dropLast.map (fun x => (x, o)), by simp [chainOptions, h1], ?_⟩
+    intro p hp; obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hp; exact h2 x hx
+
+theorem chainOKB_of_option {S : Edges ObjectPropertyExpression} {l : List ObjectPropertyExpression}
+    {o : ObjectPropertyExpression} {e : Edges ObjectPropertyExpression}
+    (he : e ∈ chainOptions l o) (hS : ∀ p ∈ e, p ∈ S) : chainOKB S l o = true := by
+  simp only [chainOptions, List.mem_append, List.mem_ite_nil_right,
+    List.mem_cons, List.not_mem_nil, or_false] at he
+  simp only [chainOKB, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, List.all_eq_true,
+    List.contains_iff_mem]
+  rcases he with (((⟨h, -⟩ | ⟨h, -⟩) | rfl) | ⟨h, rfl⟩) | ⟨h, rfl⟩
+  · exact Or.inl (Or.inl (Or.inl (Or.inl h)))
+  · exact Or.inl (Or.inl (Or.inl (Or.inr h)))
+  · exact Or.inl (Or.inl (Or.inr fun x hx => hS _ (List.mem_map_of_mem hx)))
+  · exact Or.inl (Or.inr ⟨h, fun x hx => hS _ (List.mem_map_of_mem hx)⟩)
+  · exact Or.inr ⟨h, fun x hx => hS _ (List.mem_map_of_mem hx)⟩
+
+/-- All ways of choosing one entry from each list, concatenated. -/
+def allChoices {α : Type} : List (List (List α)) → List (List α)
+  | [] => [[]]
+  | os :: rest => os.flatMap (fun e => (allChoices rest).map (fun R => e ++ R))
+
+theorem exists_choice {α γ : Type} (opts : γ → List (List α)) (P : α → Prop) :
+    ∀ cs : List γ, (∀ c ∈ cs, ∃ e ∈ opts c, ∀ p ∈ e, P p) →
+      ∃ R ∈ allChoices (cs.map opts), (∀ p ∈ R, P p) ∧ ∀ c ∈ cs, ∃ e ∈ opts c, ∀ p ∈ e, p ∈ R
+  | [], _ => ⟨[], by simp [allChoices], by simp, by simp⟩
+  | c :: cs, h => by
+    obtain ⟨e, he, hP⟩ := h c (List.mem_cons_self ..)
+    obtain ⟨R, hR, hRP, hRc⟩ :=
+      exists_choice opts P cs (fun c' hc' => h c' (List.mem_cons_of_mem _ hc'))
+    refine ⟨e ++ R, ?_, ?_, ?_⟩
+    · simp only [List.map_cons, allChoices, List.mem_flatMap, List.mem_map]
+      exact ⟨e, he, R, hR, rfl⟩
+    · intro p hp
+      rcases List.mem_append.mp hp with h1 | h1
+      · exact hP p h1
+      · exact hRP p h1
+    · intro c' hc'
+      rcases List.mem_cons.mp hc' with rfl | hc'
+      · exact ⟨e, he, fun p hp => List.mem_append_left _ hp⟩
+      · obtain ⟨e', he', hsub⟩ := hRc c' hc'
+        exact ⟨e', he', fun p hp => List.mem_append_right _ (hsub p hp)⟩
+
+/-- The first condition as a closure rule: from `OPE < OP2` (OP2 an object property) derive
+`INV(OPE) < OP2`. -/
+def invRule (S : Edges ObjectPropertyExpression) : Edges ObjectPropertyExpression :=
+  S.filterMap (fun p => match p.2 with
+    | .ObjectProperty _ => some (INV p.1, p.2)
+    | .ObjectInverseOf _ => none)
+
+theorem mem_invRule {S : Edges ObjectPropertyExpression} {p : ObjectPropertyExpression × ObjectPropertyExpression} :
+    p ∈ invRule S ↔ ∃ a q, (a, ObjectPropertyExpression.ObjectProperty q) ∈ S ∧
+      p = (INV a, .ObjectProperty q) := by
+  unfold invRule
+  constructor
+  · intro h
+    obtain ⟨⟨a, b⟩, hm, he⟩ := List.mem_filterMap.mp h
+    cases b with
+    | ObjectProperty q => simp only [Option.some.injEq] at he; exact ⟨a, q, hm, he.symm⟩
+    | ObjectInverseOf _ => simp at he
+  · rintro ⟨a, q, hm, rfl⟩
+    exact List.mem_filterMap.mpr ⟨(a, .ObjectProperty q), hm, rfl⟩
+
+/-- `n` rounds of closing `R` under transitivity and the first condition. -/
+def hierClosureN (R : Edges ObjectPropertyExpression) : Nat → Edges ObjectPropertyExpression
+  | 0 => R
+  | n + 1 =>
+    let S := hierClosureN R n
+    S ++ (compose S S ++ invRule S).filter (fun p => !S.contains p)
+
+/-- `S` is closed under transitivity and the first condition. -/
+def hierClosedB (S : Edges ObjectPropertyExpression) : Bool :=
+  (compose S S).all (fun p => S.contains p) && (invRule S).all (fun p => S.contains p)
+
+theorem subset_hierClosureN (R : Edges ObjectPropertyExpression) :
+    ∀ n, ∀ p ∈ R, p ∈ hierClosureN R n
+  | 0, p, h => h
+  | n + 1, p, h => by
+    simp only [hierClosureN]
+    exact List.mem_append_left _ (subset_hierClosureN R n p h)
+
+/-- Every pair of the computed closure is in each transitive relation that contains `R` and is
+closed under the first condition. -/
+theorem hierClosureN_least {lt : ObjectPropertyExpression → ObjectPropertyExpression → Prop}
+    (R : Edges ObjectPropertyExpression) (hR : ∀ p ∈ R, lt p.1 p.2)
+    (htr : ∀ a b c, lt a b → lt b c → lt a c)
+    (hinv : ∀ a q, lt a (.ObjectProperty q) → lt (INV a) (.ObjectProperty q)) :
+    ∀ n, ∀ p ∈ hierClosureN R n, lt p.1 p.2
+  | 0, p, h => hR p h
+  | n + 1, p, h => by
+    simp only [hierClosureN, List.mem_append, List.mem_filter] at h
+    rcases h with h | ⟨h | h, _⟩
+    · exact hierClosureN_least R hR htr hinv n p h
+    · obtain ⟨s, hs, e, he, h1, rfl⟩ := mem_compose.mp h
+      have h2 := hierClosureN_least R hR htr hinv n e he
+      rw [h1] at h2
+      exact htr _ _ _ (hierClosureN_least R hR htr hinv n s hs) h2
+    · obtain ⟨a, q, hm, rfl⟩ := mem_invRule.mp h
+      exact hinv a q (hierClosureN_least R hR htr hinv n _ hm)
+
+theorem mem_allOPE {Ax : List Axiom} {x : ObjectPropertyExpression} :
+    x ∈ allOPE Ax ↔ ∃ e ∈ axiomsEntities Ax, e.type = .ObjectProperty ∧
+      (x = .ObjectProperty e.iri ∨ x = .ObjectInverseOf e.iri) := by
+  simp only [allOPE, List.mem_flatMap, List.mem_filter, beq_iff_eq, List.mem_cons,
+    List.not_mem_nil, or_false]
+  constructor
+  · rintro ⟨e, ⟨he, ht⟩, hx⟩; exact ⟨e, he, ht, hx⟩
+  · rintro ⟨e, he, ht, hx⟩; exact ⟨e, ⟨he, ht⟩, hx⟩
+
+theorem allOPE_inv_iff {Ax : List Axiom} {p : IRI} :
+    ObjectPropertyExpression.ObjectInverseOf p ∈ allOPE Ax ↔
+      ObjectPropertyExpression.ObjectProperty p ∈ allOPE Ax := by
+  simp only [mem_allOPE, ObjectPropertyExpression.ObjectInverseOf.injEq,
+    ObjectPropertyExpression.ObjectProperty.injEq, reduceCtorEq, or_false, false_or]
+
+/-- A closed relation inside a valid order passes the certificate check. -/
+theorem certificate_of_order {rd : EquivReading} {Ax : List Axiom} {fuel : Nat}
+    {lt : ObjectPropertyExpression → ObjectPropertyExpression → Prop}
+    {T S : Edges ObjectPropertyExpression}
+    (hT : checkedClosure (arrowEdges rd Ax) fuel = some T)
+    (hdom : ∀ a b, lt a b → a ∈ allOPE Ax ∧ b ∈ allOPE Ax) (hirr : ∀ a, ¬ lt a a)
+    (harrow : ∀ a b, lt a b → ¬ ArrowStar rd Ax b a)
+    (hSlt : ∀ p ∈ S, lt p.1 p.2) (hcl : hierClosedB S = true)
+    (hchains : ∀ c ∈ chainAxioms Ax, ∃ e ∈ chainOptions c.1 c.2, ∀ p ∈ e, p ∈ S) :
+    hierarchyCertificateB rd Ax S fuel = true := by
+  simp only [hierClosedB, Bool.and_eq_true, List.all_eq_true, List.contains_iff_mem] at hcl
+  obtain ⟨hcomp, hinvS⟩ := hcl
+  have hinvS' : ∀ a q, (a, ObjectPropertyExpression.ObjectProperty q) ∈ S →
+      (INV a, ObjectPropertyExpression.ObjectProperty q) ∈ S :=
+    fun a q h => hinvS _ (mem_invRule.mpr ⟨a, q, h, rfl⟩)
+  unfold hierarchyCertificateB
+  rw [hT]
+  simp only [Bool.and_eq_true, List.all_eq_true, List.contains_iff_mem, bne_iff_ne, ne_eq,
+    Bool.or_eq_true, Bool.not_eq_true']
+  refine ⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  · intro p hp
+    have h := hSlt p hp
+    refine ⟨⟨(hdom _ _ h).1, (hdom _ _ h).2⟩, ?_⟩
+    intro heq; rw [heq] at h; exact hirr _ h
+  · intro p hp q hq
+    by_cases he : p.2 = q.1
+    · exact Or.inr (hcomp _ (mem_compose.mpr ⟨p, hp, q, hq, he.symm, rfl⟩))
+    · exact Or.inl he
+  · intro x _ y _
+    cases x with
+    | ObjectProperty a =>
+      cases y with
+      | ObjectProperty b =>
+        show (S.contains _ == S.contains _) = true
+        have hiff : (ObjectPropertyExpression.ObjectProperty a, ObjectPropertyExpression.ObjectProperty b) ∈ S ↔
+            (INV (.ObjectProperty a), ObjectPropertyExpression.ObjectProperty b) ∈ S :=
+          ⟨fun h => hinvS' _ _ h, fun h => by
+            have := hinvS' _ _ h; simpa only [INV_INV] using this⟩
+        cases h1 : S.contains (ObjectPropertyExpression.ObjectProperty a, ObjectPropertyExpression.ObjectProperty b) <;>
+          cases h2 : S.contains (INV (ObjectPropertyExpression.ObjectProperty a), ObjectPropertyExpression.ObjectProperty b) <;>
+          simp_all
+      | ObjectInverseOf _ => rfl
+    | ObjectInverseOf _ => cases y <;> rfl
+  · intro p hp
+    cases hm : T.contains (p.2, p.1)
+    · rfl
+    · have hstar : ArrowStar rd Ax p.2 p.1 :=
+        Or.inr ((checkedClosure_spec hT p.2 p.1).mp (List.contains_iff_mem.mp hm))
+      exact absurd hstar (harrow _ _ (hSlt p hp))
+  · intro ax hax
+    cases ax with
+    | SubObjectPropertyOf an s o =>
+      cases s with
+      | ope _ => rfl
+      | ObjectPropertyChain l =>
+        show (decide (l.length < 2) || chainOKB S l o) = true
+        by_cases hl : l.length < 2
+        · simp [hl]
+        · obtain ⟨e, he, hsub⟩ := hchains (l, o) (mem_chainAxioms hax (by omega))
+          simp [chainOKB_of_option he hsub]
+    | _ => rfl
+
+/-- Decision procedure for `PropertyHierarchyOK` (`none` = a closure did not stabilise within
+`fuel`). -/
+def propertyHierarchyB (rd : EquivReading) (Ax : List Axiom) (fuel : Nat) : Option Bool :=
+  let cands := (allChoices ((chainAxioms Ax).map (fun (c : List ObjectPropertyExpression × ObjectPropertyExpression) => chainOptions c.1 c.2))).map
+    (fun R => hierClosureN R fuel)
+  if cands.any (fun S => hierarchyCertificateB rd Ax S fuel) then some true
+  else if (checkedClosure (arrowEdges rd Ax) fuel).isSome && cands.all hierClosedB then some false
+  else none
+
+theorem propertyHierarchyB_correct {rd : EquivReading} {Ax : List Axiom} {fuel : Nat} {b : Bool}
+    (h : propertyHierarchyB rd Ax fuel = some b) : PropertyHierarchyOK rd Ax ↔ b = true := by
+  unfold propertyHierarchyB at h
+  simp only at h
+  split at h
+  · rename_i hany
+    cases h
+    obtain ⟨S, -, hS⟩ := List.any_eq_true.mp hany
+    exact ⟨fun _ => rfl, fun _ => hierarchyCertificate_sound hS⟩
+  · rename_i hnany
+    split at h
+    · rename_i hcl
+      cases h
+      simp only [Bool.and_eq_true, Option.isSome_iff_exists, List.all_eq_true] at hcl
+      obtain ⟨⟨T, hT⟩, hallcl⟩ := hcl
+      refine ⟨fun hok => ?_, fun h => by cases h⟩
+      exfalso
+      obtain ⟨lt, hdom, hirr, htr, hiff, harrow, hch⟩ := hok
+      have hinv : ∀ a q, lt a (.ObjectProperty q) → lt (INV a) (.ObjectProperty q) := by
+        intro a q hl
+        obtain ⟨ha, hq⟩ := hdom _ _ hl
+        cases a with
+        | ObjectProperty p => exact (hiff p q ha hq).mp hl
+        | ObjectInverseOf p => exact (hiff p q (allOPE_inv_iff.mp ha) hq).mpr hl
+      have hopts : ∀ c ∈ chainAxioms Ax, ∃ e ∈ chainOptions c.1 c.2, ∀ p ∈ e, lt p.1 p.2 := by
+        intro c hc
+        obtain ⟨an, hax, hl⟩ := of_mem_chainAxioms hc
+        exact chainOptions_of_chainOK (hch an c.1 c.2 hax hl)
+      obtain ⟨R, hR, hRlt, hRc⟩ :=
+        exists_choice (fun (c : List ObjectPropertyExpression × ObjectPropertyExpression) => chainOptions c.1 c.2) (fun p => lt p.1 p.2) _ hopts
+      let S := hierClosureN R fuel
+      have hSmem : S ∈ (allChoices ((chainAxioms Ax).map (fun (c : List ObjectPropertyExpression × ObjectPropertyExpression) => chainOptions c.1 c.2))).map
+          (fun R => hierClosureN R fuel) := List.mem_map.mpr ⟨R, hR, rfl⟩
+      have hcert : hierarchyCertificateB rd Ax S fuel = true :=
+        certificate_of_order hT hdom hirr harrow (hierClosureN_least R hRlt htr hinv fuel)
+          (hallcl S hSmem)
+          (fun c hc => by
+            obtain ⟨e, he, hsub⟩ := hRc c hc
+            exact ⟨e, he, fun p hp => subset_hierClosureN R fuel p (hsub p hp)⟩)
+      exact absurd (List.any_eq_true.mpr ⟨S, hSmem, hcert⟩) hnany
+    · cases h
+
 /-! ### Restrictions on the Usage of Anonymous Individuals -/
 
 /-- §11.2 first bullet: "No anonymous individual occurs in Ax in an axiom of type from the
@@ -554,7 +847,9 @@ def neighbours (E : Edges String) (vs : List String) (x : String) : List String 
 
 /-- Leaf peeling: repeatedly delete a vertex with at most one remaining neighbour. A finite
 simple graph without loops is a forest iff this deletes every vertex. Fuel = number of vertices
-(each round removes one vertex). -/
+(each round removes one vertex). First-version test, not proved correct; superseded by
+`AnonForest` / `anonForestB` (completion pass), with which it agrees on the document's
+examples. -/
 def peel (E : Edges String) : Nat → List String → Bool
   | _, [] => true
   | 0, _ :: _ => false
@@ -636,6 +931,172 @@ def anonymousIndividualsOK (rd : AnonCond3Reading) (Ax : List Axiom) : Bool :=
   anonAxiomTypesOK Ax && anonClassExpressionsOK Ax && anonForest Ax && anonPairsOK Ax &&
   anonRootOK rd Ax
 
+/-! ### Anonymous individuals: the graph conditions as propositions, with proved decisions
+(completion pass)
+
+`anonForest` (leaf peeling) and `anonRootOK` (components by search) above are executable tests
+that are not proved correct. The propositions below state the conditions directly, and the
+procedures `anonForestB`, `anonRootB` decide them through the checked closure computation of
+§11.1, so a result `some b` is proved correct (`none` = the closure did not stabilise within the
+fuel).
+
+"F is a forest — that is, it should be possible to partition F into zero or more disjoint
+undirected trees": a tree is taken in the usual sense of a connected graph that becomes
+disconnected when any edge is removed (minimally connected), and F is partitioned into its
+connected components, so F is a forest iff it has no loop and every edge is a bridge. This
+choice of definition of "tree" is ours; the document gives none. -/
+
+/-- The undirected edges of the anonymous individual graph, in both directions. -/
+def symEdges (E : Edges String) : Edges String := E ++ E.map (fun e => (e.2, e.1))
+
+/-- `x` and `y` are connected in the undirected graph with edges `E` (reflexive). -/
+def Connected (E : Edges String) (x y : String) : Prop := Star (symEdges E) x y
+
+/-- The same undirected edge. -/
+def sameEdge (f e : String × String) : Bool :=
+  (f.1 == e.1 && f.2 == e.2) || (f.1 == e.2 && f.2 == e.1)
+
+/-- The graph without the undirected edge `e` (all its parallel copies). -/
+def withoutEdge (E : Edges String) (e : String × String) : Edges String :=
+  E.filter (fun f => !sameEdge f e)
+
+/-- §11.2 "F is a forest": no loop, and removing an edge disconnects its end points. -/
+def AnonForest (Ax : List Axiom) : Prop :=
+  (∀ e ∈ anonEdges Ax, e.1 ≠ e.2) ∧
+  ∀ e ∈ anonEdges Ax, ¬ Connected (withoutEdge (anonEdges Ax) e) e.1 e.2
+
+/-- Bridge test for the edges `L` of the graph `E`. -/
+def bridgesB (E L : Edges String) (fuel : Nat) : Option Bool :=
+  L.foldr (fun e acc =>
+    match checkedClosure (symEdges (withoutEdge E e)) fuel, acc with
+    | some S, some b => some (!(S.contains (e.1, e.2)) && b)
+    | _, _ => none) (some true)
+
+/-- Decision procedure for `AnonForest`. -/
+def anonForestB (Ax : List Axiom) (fuel : Nat) : Option Bool :=
+  if (anonEdges Ax).any (fun e => e.1 == e.2) then some false
+  else bridgesB (anonEdges Ax) (anonEdges Ax) fuel
+
+theorem connected_iff_mem {E : Edges String} {fuel : Nat} {S : Edges String} {x y : String}
+    (hS : checkedClosure (symEdges E) fuel = some S) (hxy : x ≠ y) :
+    Connected E x y ↔ (x, y) ∈ S := by
+  unfold Connected Star
+  rw [checkedClosure_spec hS x y]
+  constructor
+  · rintro (h | h)
+    · exact absurd h hxy
+    · exact h
+  · exact Or.inr
+
+theorem bridgesB_correct (E : Edges String) (fuel : Nat) :
+    ∀ (L : Edges String) (b : Bool), (∀ e ∈ L, e.1 ≠ e.2) → bridgesB E L fuel = some b →
+      ((∀ e ∈ L, ¬ Connected (withoutEdge E e) e.1 e.2) ↔ b = true)
+  | [], b, _, h => by simp only [bridgesB, List.foldr_nil, Option.some.injEq] at h; subst h; simp
+  | e :: L, b, hl, h => by
+    simp only [bridgesB, List.foldr_cons] at h
+    split at h
+    · rename_i S c hS hrest
+      cases h
+      have ih := bridgesB_correct E fuel L c (fun f hf => hl f (List.mem_cons_of_mem _ hf)) hrest
+      have he := connected_iff_mem hS (hl e (List.mem_cons_self ..))
+      simp only [List.mem_cons, forall_eq_or_imp, Bool.and_eq_true, Bool.not_eq_true',
+        ← ih, he]
+      constructor
+      · rintro ⟨h1, h2⟩
+        refine ⟨?_, h2⟩
+        cases hc : S.contains (e.1, e.2)
+        · rfl
+        · exact absurd (List.contains_iff_mem.mp hc) h1
+      · rintro ⟨h1, h2⟩
+        refine ⟨fun hm => ?_, h2⟩
+        rw [List.contains_iff_mem.mpr hm] at h1; cases h1
+    · cases h
+
+theorem anonForestB_correct {Ax : List Axiom} {fuel : Nat} {b : Bool}
+    (h : anonForestB Ax fuel = some b) : AnonForest Ax ↔ b = true := by
+  unfold anonForestB at h
+  split at h
+  · rename_i hloop
+    cases h
+    obtain ⟨e, he, heq⟩ := List.any_eq_true.mp hloop
+    simp only [beq_iff_eq] at heq
+    exact ⟨fun hf => absurd heq (hf.1 e he), fun h => by cases h⟩
+  · rename_i hloop
+    have hl : ∀ e ∈ anonEdges Ax, e.1 ≠ e.2 := by
+      intro e he heq
+      exact hloop (List.any_eq_true.mpr ⟨e, he, by simp [heq]⟩)
+    rw [← bridgesB_correct (anonEdges Ax) fuel (anonEdges Ax) b hl h]
+    exact ⟨fun hf => hf.2, fun hb => ⟨hl, hb⟩⟩
+
+/-- The property of `_:x` in the third condition, under the two readings: "the set Ax contains
+at most one assertion of the form ObjectPropertyAssertion( OPE _:x a ) or
+ObjectPropertyAssertion( OPE a _:x ) with a a named individual". -/
+def goodRoot (rd : AnonCond3Reading) (Ax : List Axiom) (x : String) : Bool :=
+  match rd with
+  | .literal => decide (namedLinkCount Ax x (fun _ => true) ≤ 1)
+  | .perNamed => (namedLinks Ax x).all (fun a => decide (namedLinkCount Ax x (· == a) ≤ 1))
+
+/-- §11.2 third condition: "each tree in F contains at least one anonymous individual _:x such
+that ...". The trees are the connected components of F, so: every vertex is connected to a
+suitable `_:x`. -/
+def AnonRootCond (rd : AnonCond3Reading) (Ax : List Axiom) : Prop :=
+  ∀ x ∈ anonVertices Ax, ∃ y, Connected (anonEdges Ax) x y ∧ goodRoot rd Ax y = true
+
+/-- Decision procedure for `AnonRootCond`. -/
+def anonRootB (rd : AnonCond3Reading) (Ax : List Axiom) (fuel : Nat) : Option Bool :=
+  match checkedClosure (symEdges (anonEdges Ax)) fuel with
+  | none => none
+  | some S => some ((anonVertices Ax).all (fun x =>
+      goodRoot rd Ax x || S.any (fun p => p.1 == x && goodRoot rd Ax p.2)))
+
+theorem anonRootB_correct {rd : AnonCond3Reading} {Ax : List Axiom} {fuel : Nat} {b : Bool}
+    (h : anonRootB rd Ax fuel = some b) : AnonRootCond rd Ax ↔ b = true := by
+  unfold anonRootB at h
+  split at h
+  · cases h
+  · rename_i S hS
+    cases h
+    have spec := checkedClosure_spec hS
+    simp only [AnonRootCond, List.all_eq_true, Bool.or_eq_true, List.any_eq_true,
+      Bool.and_eq_true, beq_iff_eq]
+    constructor
+    · intro hc x hx
+      obtain ⟨y, hcon, hg⟩ := hc x hx
+      rcases hcon with rfl | ht
+      · exact Or.inl hg
+      · exact Or.inr ⟨(x, y), (spec x y).mpr ht, rfl, hg⟩
+    · intro hc x hx
+      rcases hc x hx with hg | ⟨p, hp, rfl, hg⟩
+      · exact ⟨x, Or.inl rfl, hg⟩
+      · exact ⟨p.2, Or.inr ((spec p.1 p.2).mp hp), hg⟩
+
+/-- §11.2 Restrictions on the Usage of Anonymous Individuals (all bullets), as a proposition. -/
+def AnonymousIndividualsRestriction (rd : AnonCond3Reading) (Ax : List Axiom) : Prop :=
+  anonAxiomTypesOK Ax = true ∧ anonClassExpressionsOK Ax = true ∧ AnonForest Ax ∧
+  anonPairsOK Ax = true ∧ AnonRootCond rd Ax
+
+/-- Decision procedure for `AnonymousIndividualsRestriction`. -/
+def anonymousIndividualsB (rd : AnonCond3Reading) (Ax : List Axiom) (fuel : Nat) : Option Bool :=
+  match anonForestB Ax fuel, anonRootB rd Ax fuel with
+  | some f, some r =>
+      some (anonAxiomTypesOK Ax && anonClassExpressionsOK Ax && f && anonPairsOK Ax && r)
+  | _, _ => none
+
+theorem anonymousIndividualsB_correct {rd : AnonCond3Reading} {Ax : List Axiom} {fuel : Nat}
+    {b : Bool} (h : anonymousIndividualsB rd Ax fuel = some b) :
+    AnonymousIndividualsRestriction rd Ax ↔ b = true := by
+  unfold anonymousIndividualsB at h
+  split at h
+  · rename_i f r hf hr
+    cases h
+    unfold AnonymousIndividualsRestriction
+    rw [anonForestB_correct hf, anonRootB_correct hr]
+    simp only [Bool.and_eq_true]
+    constructor
+    · rintro ⟨a, b, c, d, e⟩; exact ⟨⟨⟨⟨a, b⟩, c⟩, d⟩, e⟩
+    · rintro ⟨⟨⟨⟨a, b⟩, c⟩, d⟩, e⟩; exact ⟨a, b, c, d, e⟩
+  · cases h
+
 /-- The readings chosen for the ambiguous points of Section 11 (see Observations in the
 coverage file). `default` = the literal text everywhere except where the literal reading is
 plainly unintended (`SimpleScope.own`). -/
@@ -651,7 +1112,33 @@ def GlobalRestrictions (rs : Readings) (dm : DatatypeMapParam) (Ax : List Axiom)
   datatypesExactlyOneOK dm Ax = true ∧ DatatypeOrderExists Ax ∧
   SimpleRolesOK rs.equiv rs.scope Ax ∧
   PropertyHierarchyOK rs.equiv Ax ∧
-  anonymousIndividualsOK rs.cond3 Ax = true
+  AnonymousIndividualsRestriction rs.cond3 Ax
+
+/-- Decision procedure for `GlobalRestrictions` (completion pass). `none` = some closure did not
+stabilise within `fuel`. -/
+def globalRestrictionsB (rs : Readings) (dm : DatatypeMapParam) (Ax : List Axiom) (fuel : Nat) :
+    Option Bool :=
+  match datatypeOrderB Ax fuel, simpleRolesB rs.equiv rs.scope Ax fuel,
+    propertyHierarchyB rs.equiv Ax fuel, anonymousIndividualsB rs.cond3 Ax fuel with
+  | some a, some b, some c, some d =>
+      some (topDataPropertyOK Ax && datatypesExactlyOneOK dm Ax && a && b && c && d)
+  | _, _, _, _ => none
+
+theorem globalRestrictionsB_correct {rs : Readings} {dm : DatatypeMapParam} {Ax : List Axiom}
+    {fuel : Nat} {b : Bool} (h : globalRestrictionsB rs dm Ax fuel = some b) :
+    GlobalRestrictions rs dm Ax ↔ b = true := by
+  unfold globalRestrictionsB at h
+  split at h
+  · rename_i a b' c d ha hb hc hd
+    cases h
+    unfold GlobalRestrictions
+    rw [datatypeOrderB_correct ha, simpleRolesB_correct hb, propertyHierarchyB_correct hc,
+      anonymousIndividualsB_correct hd]
+    simp only [Bool.and_eq_true]
+    constructor
+    · rintro ⟨h1, h2, h3, h4, h5, h6⟩; exact ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩
+    · rintro ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩; exact ⟨h1, h2, h3, h4, h5, h6⟩
+  · cases h
 
 /-! ## Section 3, second list: OWL 2 DL ontologies -/
 

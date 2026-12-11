@@ -42,6 +42,13 @@ cax-eqc2." The rule bodies are those of OWL 2 Profiles §4.3 (Tables 5 and 7):
 - cax-eqc2: T(?c1, owl:equivalentClass, ?c2), T(?x, rdf:type, ?c2) ⟹ T(?x, rdf:type, ?c1) -/
 inductive RuleId where
   | prpSpo1 | prpEqp1 | prpEqp2 | caxSco | caxEqc1 | caxEqc2
+  /-- the schema rules of OWL 2 RL Table 9 over the same five terms, used by the stronger regime
+  of §10.1.1 ("Processors may, of course, choose to follow more powerful entailment regimes"):
+  scm-sco: T(?c1, rdfs:subClassOf, ?c2), T(?c2, rdfs:subClassOf, ?c3) ⟹ T(?c1, rdfs:subClassOf, ?c3);
+  scm-eqc1: T(?c1, owl:equivalentClass, ?c2) ⟹ both subclass triples;
+  scm-eqc2: both subclass triples ⟹ T(?c1, owl:equivalentClass, ?c2); scm-spo, scm-eqp1,
+  scm-eqp2: the same for properties. -/
+  | scmSco | scmEqc1 | scmEqc2 | scmSpo | scmEqp1 | scmEqp2
   deriving DecidableEq, Repr
 
 /-- The consequences of one rule applied to one schema triple `ax` over the graph `T`. -/
@@ -66,8 +73,28 @@ def applyRule (T : Graph) (r : RuleId) (ax : Triple) : Graph :=
     | .caxEqc2 => if ax.p == .iri owlEquivalentClass then
         T.filterMap (fun t => if t.p == .iri rdfType && t.o == .res c2 then
           some ⟨t.s, .iri rdfType, .res c1⟩ else none) else []
+    | .scmSco => if ax.p == .iri rdfsSubClassOf then
+        T.filterMap (fun t => if t.p == .iri rdfsSubClassOf && t.s == c2 then
+          some ⟨c1, .iri rdfsSubClassOf, t.o⟩ else none) else []
+    | .scmEqc1 => if ax.p == .iri owlEquivalentClass then
+        [⟨c1, .iri rdfsSubClassOf, .res c2⟩, ⟨c2, .iri rdfsSubClassOf, .res c1⟩] else []
+    | .scmEqc2 => if ax.p == .iri rdfsSubClassOf && T.contains ⟨c2, .iri rdfsSubClassOf, .res c1⟩ then
+        [⟨c1, .iri owlEquivalentClass, .res c2⟩] else []
+    | .scmSpo => if ax.p == .iri rdfsSubPropertyOf then
+        T.filterMap (fun t => if t.p == .iri rdfsSubPropertyOf && t.s == c2 then
+          some ⟨c1, .iri rdfsSubPropertyOf, t.o⟩ else none) else []
+    | .scmEqp1 => if ax.p == .iri owlEquivalentProperty then
+        [⟨c1, .iri rdfsSubPropertyOf, .res c2⟩, ⟨c2, .iri rdfsSubPropertyOf, .res c1⟩] else []
+    | .scmEqp2 => if ax.p == .iri rdfsSubPropertyOf && T.contains ⟨c2, .iri rdfsSubPropertyOf, .res c1⟩ then
+        [⟨c1, .iri owlEquivalentProperty, .res c2⟩] else []
 
 def allRules : List RuleId := [.prpSpo1, .prpEqp1, .prpEqp2, .caxSco, .caxEqc1, .caxEqc2]
+
+/-- The six schema rules of the stronger regime (OWL 2 RL Table 9 over the five terms of §10.1.1). -/
+def schemaRules : List RuleId := [.scmSco, .scmEqc1, .scmEqc2, .scmSpo, .scmEqp1, .scmEqp2]
+
+/-- The stronger regime: the six rules of §10.1.1 and the schema rules. -/
+def strongerRules : List RuleId := allRules ++ schemaRules
 
 /-- One round of all rules on `T` (the parameter `rules` selects the rule set; §10.1.1
 "Processors may, of course, choose to follow more powerful entailment regimes"). -/

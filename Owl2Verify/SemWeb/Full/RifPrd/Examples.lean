@@ -385,7 +385,8 @@ theorem not_exists_model (S : SemStruct K) (V : Var → S.D)
   · simp at hx; simp [hx]
   · simpa [TVal, SemStruct.atomic, SemStruct.termL, SemStruct.term, SemStruct.withV, c, v] using h
 
-/-! ### Observation: normalisation of disjunctive conditions is not operationally equivalent -/
+/-! ### Observation O3: normalised rule set versus the un-normalised Or-rule (reading not used by
+the text, see the review note) -/
 
 /-- If Or(p() q()) Then Do((?n New()) Assert(?n # ex1:Customer)). -/
 def orRule : Rule K :=
@@ -397,8 +398,14 @@ def phiPQ : List (GAtom K) := [.atom .pP [], .atom .pQ []]
 
 /-- §4.2.2 "the rule R: If C[1] Or ... Or C[n] Then A is equivalent to the set of rules ... in the
 sense that they are equivalent, logically as well as operationally": with both disjuncts true, the
-original rule fires once and creates one new customer; the normalised rule set fires twice and
-creates two. -/
+rule taken WITHOUT normalisation (the §4.2.3 definitions applied to the Or-rule itself) fires once
+and creates one new customer; the normalised rule set fires twice and creates two.
+Review (NRULE-15): this compares against a reading the text does not use. §4.2.2 says the operational
+semantics "is specified ... for rules ... that have been normalized", so the normalised rule set IS
+the semantics of the Or-rule (`PRDFinalFacts` in `Completion.lean`), and production engines (CLIPS,
+Drools, experta) also fire once per disjunct. The theorem shows only that "equivalent" cannot mean
+equivalence with the un-normalised instance semantics; it is not a defect of the operational
+semantics. -/
 theorem normalisation_not_equivalent :
     (evalE (XK []) [⟨orRule, 0⟩] 10 phiPQ).isFinal = true ∧
     (evalE (XK []) [⟨orRule, 0⟩] 10 phiPQ).facts.length = 3 ∧

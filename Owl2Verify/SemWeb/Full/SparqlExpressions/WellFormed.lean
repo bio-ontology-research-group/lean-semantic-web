@@ -283,7 +283,14 @@ structure GroupState where
   scope : List String
   lastTB : List String
   ok : Bool
+  /-- blank node labels of the closed basic graph patterns -/
   bgps : List (List String)
+  /-- blank node labels of the basic graph pattern still open: 18.2.2.2 removes the FILTERs from the
+  group, so triple blocks separated only by FILTERs are adjacent and form one BGP (18.2.2.5) -/
+  cur : Option (List String)
+
+/-- The closed basic graph patterns together with the open one. -/
+def GroupState.closed (st : GroupState) : List (List String) := st.bgps ++ st.cur.toList
 
 /-- Patterns of the EXISTS of an expression must themselves be well-formed. -/
 def existsInfos (ps : List GroupGraphPattern) (ginfo : GroupGraphPattern → PatInfo) : PatInfo :=
@@ -372,49 +379,50 @@ def ggpInfo : Nat → GroupGraphPattern → PatInfo
   | f + 1, .subSelect s => ssInfo f s
   | f + 1, .patterns (.mk first rest) =>
       let tb0 := match first with | none => [] | some tb => lTB synFuel tb
-      let s0 : GroupState := ⟨nodeVars tb0, nodeVars tb0, true, if first.isSome then [nodeLabels tb0] else []⟩
+      let s0 : GroupState := ⟨nodeVars tb0, nodeVars tb0, true, [], if first.isSome then some (nodeLabels tb0) else none⟩
       let s := rest.foldl (fun st it => itemStep f st it) s0
-      ⟨s.scope, s.ok, s.bgps⟩
+      ⟨s.scope, s.ok, s.closed⟩
 /-- One element of [54]. -/
-def itemStep (f : Nat) (st : GroupState) : GGPItem → GroupState
-  | .mk g _ tb =>
+def itemStep : Nat → GroupState → GGPItem → GroupState
+  | 0, st, _ => { st with ok := false }
+  | f + 1, st, .mk g _ tb =>
       let st1 : GroupState :=
         match g with
         | .groupOrUnion (.mk first rest) =>
             let is := (first :: rest).map (ggpInfo f)
-            ⟨st.scope ++ is.flatMap (·.scope), [], st.ok && is.all (·.ok), st.bgps ++ is.flatMap (·.bgps)⟩
+            ⟨st.scope ++ is.flatMap (·.scope), [], st.ok && is.all (·.ok), st.closed ++ is.flatMap (·.bgps), none⟩
         | .optional (.mk p) =>
             let i := ggpInfo f p
-            ⟨st.scope ++ i.scope, [], st.ok && i.ok, st.bgps ++ i.bgps⟩
+            ⟨st.scope ++ i.scope, [], st.ok && i.ok, st.closed ++ i.bgps, none⟩
         | .minus (.mk p) =>
             let i := ggpInfo f p
-            ⟨st.scope, [], st.ok && i.ok, st.bgps ++ i.bgps⟩
+            ⟨st.scope, [], st.ok && i.ok, st.closed ++ i.bgps, none⟩
         | .graph (.mk n p) =>
             let i := ggpInfo f p
             let nv := match n with | .var v => [v.name] | .iri _ => []
-            ⟨st.scope ++ nv ++ i.scope, [], st.ok && i.ok, st.bgps ++ i.bgps⟩
+            ⟨st.scope ++ nv ++ i.scope, [], st.ok && i.ok, st.closed ++ i.bgps, none⟩
         | .service (.mk _ n p) =>
             let i := ggpInfo f p
             let nv := match n with | .var v => [v.name] | .iri _ => []
-            ⟨st.scope ++ nv ++ i.scope, [], st.ok && i.ok, st.bgps ++ i.bgps⟩
+            ⟨st.scope ++ nv ++ i.scope, [], st.ok && i.ok, st.closed ++ i.bgps, none⟩
         | .filter (.mk c) =>
             let fa := c.facts
             let ex := existsInfos fa.patterns (ggpInfo f)
-            ⟨st.scope, [], st.ok && !fa.hasAgg && ex.ok, st.bgps ++ ex.bgps⟩
+            ⟨st.scope, [], st.ok && !fa.hasAgg && ex.ok, st.bgps ++ ex.bgps, st.cur⟩
         | .bind (.mk e v) =>
             let fa := e.facts
             let ex := existsInfos fa.patterns (ggpInfo f)
             -- "must not be already in-use within the immediately preceding TriplesBlock" and
             -- 18.2.1 "not in-scope from the preceeding elements"
             let fresh := !(occurs v.name st.lastTB) && !(occurs v.name st.scope)
-            ⟨st.scope ++ [v.name], [], st.ok && fresh && !fa.hasAgg && ex.ok, st.bgps ++ ex.bgps⟩
+            ⟨st.scope ++ [v.name], [], st.ok && fresh && !fa.hasAgg && ex.ok, st.closed ++ ex.bgps, none⟩
         | .inlineData (.mk d) =>
-            ⟨st.scope ++ d.vars, [], st.ok && d.arityOk, st.bgps⟩
+            ⟨st.scope ++ d.vars, [], st.ok && d.arityOk, st.closed, none⟩
       match tb with
       | none => st1
       | some t =>
           let ns := lTB synFuel t
-          ⟨st1.scope ++ nodeVars ns, nodeVars ns, st1.ok, st1.bgps ++ [nodeLabels ns]⟩
+          ⟨st1.scope ++ nodeVars ns, nodeVars ns, st1.ok, st1.bgps, some (st1.cur.getD [] ++ nodeLabels ns)⟩
 /-- [8] SubSelect: the projection hides variables; SELECT-AS conditions. -/
 def ssInfo : Nat → SubSelect → PatInfo
   | 0, _ => PatInfo.bad

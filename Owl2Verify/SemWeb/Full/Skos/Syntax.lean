@@ -213,8 +213,10 @@ def Voc.uri (v : Voc) : String := v.ns.uri ++ v.name
     the kernel).  `plain lex lang` is an RDF plain literal (Section 5.1: "a lexical form ... and
     an optional language tag"); `typed lex dt` is a typed literal (Section 6.5.1: "a UNICODE
     string combined with a datatype URI"; the datatype URI is a base-namespace code).
-    Modelling note: language tags are compared as strings (BCP 47 case-insensitivity is not
-    modelled; BCP 47 is delegated). -/
+    Language tags are kept as written; they are compared up to ASCII case (`tagKey`,
+    [RDF-CONCEPTS] 6.5, RFC 5646 2.1.1), and the interpretation identifies plain literals whose
+    tags differ only in case (`Interp.iPlain_case`).  The well-formedness of a tag (the BCP 47
+    grammar) is not checked: the examples only use well-formed tags. -/
 inductive Term where
   | voc (v : Voc)
   | ex (n : Nat)
@@ -255,12 +257,119 @@ def Term.langOf : Term → Option (Option String)
   | .plain _ g => some g
   | _ => none
 
+/-! ## Language tags: case-insensitive comparison (Section 5.1, [BCP47], [RDF-CONCEPTS] 6.5)
+
+  Section 5.1: "an optional language tag, which is a string of characters conforming to the
+  syntax defined by [BCP47]".  [RDF-CONCEPTS] (2004) 6.5: plain literals have "optionally a
+  language tag as defined by [RFC-3066], normalized to lowercase"; "the result of comparing two
+  language tags should not be sensitive to the case of the original input".  RFC 5646 (BCP 47)
+  2.1.1: "the uppercase US-ASCII letters in the range 'A' through 'Z' are always considered
+  equivalent and mapped directly to their US-ASCII lowercase equivalents in the range 'a'
+  through 'z'".  RDF 1.1 Concepts 3.3: "The value space of language tags is always in lower
+  case."  So tags are compared after mapping 'A'-'Z' to 'a'-'z' (no other case folding). -/
+
+/-- RFC 5646 2.1.1: US-ASCII 'A'..'Z' (code points 65..90) map to 'a'..'z'; every other
+    character is unchanged. -/
+def lowerC (c : Char) : Char :=
+  if 65 ≤ c.toNat ∧ c.toNat ≤ 90 then Char.ofNat (c.toNat + 32) else c
+
+/-- The comparison key of a language tag: its characters with ASCII letters lower-cased. -/
+def tagKey (s : String) : List Char := s.toList.map lowerC
+
+/-- [RDF-CONCEPTS] 6.5: the language tag "normalized to lowercase". -/
+def normTag (s : String) : String := String.ofList (tagKey s)
+
+/-- The tag is already in normal (lower-case) form. -/
+def tagIsLower (s : String) : Bool := s.toList.all fun c => decide (lowerC c = c)
+
+theorem normTag_toList (s : String) : (normTag s).toList = tagKey s := String.toList_ofList
+
+theorem normTag_of_tagIsLower {s : String} (h : tagIsLower s = true) : normTag s = s := by
+  unfold normTag tagKey
+  have : s.toList.map lowerC = s.toList := by
+    unfold tagIsLower at h
+    rw [List.all_eq_true] at h
+    conv => rhs; rw [← List.map_id s.toList]
+    apply List.map_congr_left
+    intro c hc; have := h c hc; simpa using this
+  rw [this, String.ofList_toList]
+
+/-- Optional tags compare equal up to case. -/
+def tagKeyOpt (g : Option String) : Option (List Char) := g.map tagKey
+
+theorem map_normTag_eq (g : Option String) : g.map normTag = (tagKeyOpt g).map String.ofList := by
+  cases g <;> rfl
+
+theorem map_normTag_toList (g : Option String) :
+    (g.map normTag).map String.toList = tagKeyOpt g := by
+  cases g <;> simp [tagKeyOpt, normTag_toList]
+
+/-- The language tag of a plain literal, up to case (`some none`: plain literal without tag;
+    `none`: not a plain literal). -/
+def Term.langKey (t : Term) : Option (Option (List Char)) := t.langOf.map tagKeyOpt
+
+/-- Lower-casing is idempotent. -/
+theorem lowerC_idem (c : Char) : lowerC (lowerC c) = lowerC c := by
+  by_cases h : 65 ≤ c.toNat ∧ c.toNat ≤ 90
+  · have key : ∀ n, n < 26 →
+        lowerC (lowerC (Char.ofNat (65 + n))) = lowerC (Char.ofNat (65 + n)) := by decide
+    have hc : c = Char.ofNat (65 + (c.toNat - 65)) := by
+      rw [show 65 + (c.toNat - 65) = c.toNat by omega, Char.ofNat_toNat]
+    rw [hc]; exact key _ (by omega)
+  · have : lowerC c = c := by simp [lowerC, h]
+    rw [this, this]
+
+theorem tagKey_normTag (s : String) : tagKey (normTag s) = tagKey s := by
+  simp only [tagKey, normTag, String.toList_ofList, List.map_map]
+  apply List.map_congr_left
+  intro c _
+  exact lowerC_idem c
+
+theorem tagKeyOpt_normTag (g : Option String) : tagKeyOpt (g.map normTag) = tagKeyOpt g := by
+  cases g <;> simp [tagKeyOpt, tagKey_normTag]
+
+/-- The abstract-syntax form of a term ([RDF-CONCEPTS] 6.5): language tags in lower case. -/
+def Term.norm : Term → Term
+  | .plain l g => .plain l (g.map normTag)
+  | t => t
+
+/-- The term is in abstract-syntax (lower-case tag) form. -/
+def Term.isNorm : Term → Bool
+  | .plain _ (some t) => tagIsLower t
+  | _ => true
+
+theorem Term.norm_of_isNorm {t : Term} (h : t.isNorm = true) : t.norm = t := by
+  cases t with
+  | plain l g =>
+    cases g with
+    | none => rfl
+    | some s => simp [Term.isNorm] at h; simp [Term.norm, normTag_of_tagIsLower h]
+  | _ => rfl
+
+def Triple.norm (t : Triple) : Triple := ⟨t.s.norm, t.p.norm, t.o.norm⟩
+
+def Triple.isNorm (t : Triple) : Bool := t.s.isNorm && t.p.isNorm && t.o.isNorm
+
+theorem Triple.norm_of_isNorm {t : Triple} (h : t.isNorm = true) : t.norm = t := by
+  simp only [Triple.isNorm, Bool.and_eq_true] at h
+  cases t
+  simp [Triple.norm, Term.norm_of_isNorm h.1.1, Term.norm_of_isNorm h.1.2,
+    Term.norm_of_isNorm h.2]
+
+/-- RFC 5646 2.1.1: "the tag "I-AMI" is considered equivalent to that value "i-ami"". -/
+example : tagKey "I-AMI" = tagKey "i-ami" ∧ normTag "I-AMI" = "i-ami" := by decide +kernel
+/-- Tags of the examples: "en-GB" and "en-US" stay different; "ja-Hani" normalises to
+    "ja-hani"; "en-GB" and "EN-gb" are the same tag. -/
+example : tagKey "en-GB" ≠ tagKey "en-US" ∧ normTag "ja-Hani" = "ja-hani" ∧
+    tagKey "en-GB" = tagKey "EN-gb" ∧ tagIsLower "ja-Hani" = false ∧
+    tagIsLower "en" = true := by decide +kernel
+
 /-- Two terms that are certainly different resources in every interpretation: plain literals
-    with different lexical form or tag, and a plain against a typed literal (Section 6.5.4: "a
-    typed literal does not have a language tag, and a plain literal does not have a datatype
-    URI"). -/
+    with different lexical form or tag (tags compared up to case), and a plain against a typed
+    literal (Section 6.5.4: "a typed literal does not have a language tag, and a plain literal
+    does not have a datatype URI"). -/
 def Term.defDistinct : Term → Term → Bool
-  | .plain l g, .plain l' g' => !(decide (l = l') && decide (g = g'))
+  | .plain l g, .plain l' g' => !(decide (l = l') && decide (tagKeyOpt g = tagKeyOpt g'))
   | .plain _ _, .typed _ _ => true
   | .typed _ _, .plain _ _ => true
   | _, _ => false
@@ -271,6 +380,64 @@ def Voc.term (v : Voc) : Term := .voc v
 /-- Plain literal without language tag, and with language tag. -/
 def lit (s : String) : Term := .plain s none
 def litL (s : String) (l : String) : Term := .plain s (some l)
+
+/-! ## RDF 1.1 reading of "RDF plain literal" (S12, S51)
+
+  The document cites [RDF-CONCEPTS] of 2004, where a plain literal is a lexical form with an
+  optional language tag.  RDF 1.1 Concepts 3.3 removes the name but keeps both forms: "Simple
+  literals are syntactic sugar for abstract syntax literals with the datatype IRI
+  http://www.w3.org/2001/XMLSchema#string.  Similarly, most concrete syntaxes represent
+  language-tagged strings without the datatype IRI because it always equals
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#langString."  The RDF 1.1 literal forms are
+  mapped to `Term` below; the class of RDF plain literals is then the class of literals whose
+  datatype is `xsd:string` or `rdf:langString`, which is exactly what `Term.plain` covers. -/
+
+/-- RDF 1.1 literals as written: a simple literal, a language-tagged string, an explicit
+    `xsd:string` literal, or a literal with another datatype (a base-namespace code). -/
+inductive Lit11 where
+  | simple (lex : String)
+  | langString (lex : String) (tag : String)
+  | xsdString (lex : String)
+  | other (lex : String) (dt : Nat)
+  deriving DecidableEq, Repr
+
+/-- RDF 1.1 Concepts 3.3: the simple literal "x" and "x"^^xsd:string are the same literal; a
+    language-tagged string is an `rdf:langString`. -/
+def Lit11.toTerm : Lit11 → Term
+  | .simple l => .plain l none
+  | .langString l t => .plain l (some t)
+  | .xsdString l => .plain l none
+  | .other l d => .typed l d
+
+/-- RDF 1.1 reading of "the class of RDF plain literals": the datatype is `xsd:string` or
+    `rdf:langString`. -/
+def Lit11.isPlain11 : Lit11 → Bool
+  | .other _ _ => false
+  | _ => true
+
+/-- The 2004 class of plain literals and the RDF 1.1 reading agree on every literal. -/
+theorem Lit11.isPlain_toTerm (l : Lit11) : l.toTerm.isPlain = l.isPlain11 := by
+  cases l <;> rfl
+
+/-- "x" and "x"^^xsd:string are one term. -/
+theorem Lit11.simple_eq_xsdString (l : String) :
+    (Lit11.simple l).toTerm = (Lit11.xsdString l).toTerm := rfl
+
+/-! ## URI abbreviations (Section 1.7.2) -/
+
+/-- Section 1.7.2: "skos:Concept is an abbreviation of
+    <http://www.w3.org/2004/02/skos/core#Concept>". -/
+example : (Voc.skos .Concept).uri = "http://www.w3.org/2004/02/skos/core#Concept" := by
+  decide +kernel
+
+/-- Section 1.7.2: "<example> and <http://example.org/ns/example> are the same URI" (relative
+    URIs are resolved against the base URI by concatenation). -/
+def relUri (local_ : String) : String := Ns.base.uri ++ local_
+
+example : relUri "example" = "http://example.org/ns/example" := by decide +kernel
+
+/-- Appendix B.1: "skosxl:Label" expands to <http://www.w3.org/2008/05/skos-xl#Label>. -/
+example : (Voc.xl .Label).uri = "http://www.w3.org/2008/05/skos-xl#Label" := by decide +kernel
 
 /-- Convenience: a triple of a term, a vocabulary property and a term. -/
 def tr (s : Term) (p : Voc) (o : Term) : Triple := ⟨s, p.term, o⟩

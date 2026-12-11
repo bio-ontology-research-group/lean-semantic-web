@@ -12,8 +12,9 @@ import Owl2Verify.SemWeb.Full.SparqlAlgebra.Eval
   18.2.2.1 (for the abbreviations that are in the abstract syntax), 18.2.1 variable scope
   and the scope restrictions stated in 18.2.1.
 
-  The concrete grammar (section 19) and the IRI/literal abbreviations of section 4 are not
-  part of Section 18: the input here is the tree after parsing.
+  The concrete grammar (section 19) is not part of Section 18: the input here is the tree
+  after parsing. The full section 4 expansion (prefixed names, relative IRIs, literals,
+  blank node syntax, collections) is in `Abbrev.lean`.
 -/
 
 namespace Owl2Verify.SemWeb.Full.SparqlAlgebra
@@ -109,7 +110,8 @@ inductive VerbA where
 
 /-- "Expand abbreviations for IRIs and triple patterns given in section 4": predicate-object
 lists (`;`), object lists (`,`) and the keyword `a` (rdf:type). Prefixed names, relative
-IRIs, collections, `[ ]` blank nodes and literal abbreviations are not modelled. -/
+IRIs, collections, `[ ]` blank nodes and literal abbreviations are handled by the full
+expansion of section 4 in `Abbrev.lean` (completion pass, December 2026). -/
 def expandPropertyList (s : TV) (pos : List (VerbA × List TV)) : List SynTriple :=
   pos.flatMap fun (vb, os) =>
     let v : Verb := match vb with

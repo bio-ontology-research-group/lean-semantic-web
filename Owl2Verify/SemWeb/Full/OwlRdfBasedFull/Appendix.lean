@@ -91,15 +91,34 @@ def Theorem71 (DS : DatatypeSpec) (P : DirectSide DS) : Prop :=
 
 /-! ## Section 7.3: Definition (Balanced) and the Balancing Lemma, as stated -/
 
+/-- The entity types of the OWL 2 Structural Specification (Section 5.8 there), as used in
+Condition 2.1 of the definition of balanced pairs: "for every entity type T of u". -/
+inductive EntityType where
+  | Class | Datatype | ObjectProperty | DataProperty | AnnotationProperty | NamedIndividual
+  deriving DecidableEq, Repr
+
+/-- Condition 2.1: "t is the vocabulary class IRI corresponding to T (see Table 7 in the OWL 2
+RDF Mapping ...)". Table 7 of the Mapping to RDF Graphs: Declaration( Class( C ) ) ↦ "C rdf:type
+owl:Class", Datatype ↦ rdfs:Datatype, ObjectProperty ↦ owl:ObjectProperty, DataProperty ↦
+owl:DatatypeProperty, AnnotationProperty ↦ owl:AnnotationProperty, NamedIndividual ↦
+owl:NamedIndividual. -/
+def EntityType.vocabClass : EntityType → IRI
+  | .Class => owl .Class
+  | .Datatype => rdfs .Datatype
+  | .ObjectProperty => owl .ObjectProperty
+  | .DataProperty => owl .DatatypeProperty
+  | .AnnotationProperty => owl .AnnotationProperty
+  | .NamedIndividual => owl .NamedIndividual
+
 /-- PARAMETERS for the definition of balanced pairs: the outputs of the canonical parsing
 process (CP) of the Mapping to RDF Graphs, which "identif[ies] within these graphs all entity
 types for every non-built-in IRI ... and all sub graphs that correspond to OWL 2 language
 constructs".
-* `typing G t`: t is a typing triple "u rdf:type t" for some non-built-in IRI u of G and some
-  entity type of u (Condition 2.1);
+* `entityType G u T`: CP finds in G that the non-built-in IRI u has entity type T
+  (Condition 2.1);
 * the remaining fields say that a sub graph g of G is the RDF encoding of the named kind. -/
 structure CPView (DS : DatatypeSpec) extends DirectSide DS where
-  typing : Graph → Triple → Prop
+  entityType : Graph → IRI → EntityType → Prop
   annotationEnc : Graph → Graph → Prop
   ontologyPropStmt : Graph → Graph → Prop
   deprecationStmt : Graph → Graph → Prop
@@ -109,6 +128,13 @@ structure CPView (DS : DatatypeSpec) extends DirectSide DS where
   classExprEnc : Graph → Graph → Prop
   dataRangeEnc : Graph → Graph → Prop
   seqEnc : Graph → Graph → Prop
+
+/-- Condition 2.1: the typing triples required for G, "a declaration statement of the form
+"u rdf:type t", where t is the vocabulary class IRI corresponding to T", for every non-built-in
+IRI u and entity type T of u found by CP. (A field of `CPView` before the completion pass;
+now defined from `CPView.entityType` and Table 7 of the Mapping.) -/
+def CPView.typing {DS : DatatypeSpec} (P : CPView DS) (G : Graph) (t : Triple) : Prop :=
+  ∃ u T, P.entityType G u T ∧ t = tr u (rdf .type) T.vocabClass
 
 /-- A literal occurs in a graph. -/
 def LitOcc (G : Graph) (l : Literal) : Prop :=
@@ -147,15 +173,28 @@ def Balanced {DS : DatatypeSpec} (P : CPView DS) (G1 G2 : Graph) : Prop :=
   (∀ g, P.classExprEnc G2 g → SubGraph g G1) ∧ (∀ g, P.dataRangeEnc G2 g → SubGraph g G1) ∧
   (∀ g, P.seqEnc G2 g → SubGraph g G1)
 
+/-- Balancing Lemma, valid inputs: "all the pairs of RDF graphs ( G1* , G2* ), where G1* and
+G2* are OWL 2 DL ontologies in RDF graph form, with F(G1*) and F(G2*) being the OWL 2 DL
+ontologies in Functional Syntax form ... Further, F(G1*) and F(G2*) have to mutually meet the
+restrictions on OWL 2 DL ontologies". The same premises as Theorem 7.1. -/
+def ValidInput {DS : DatatypeSpec} (P : DirectSide DS) (G1s G2s : Graph) : Prop :=
+  ∃ O1s O2s, P.F G1s = some O1s ∧ P.F G2s = some O2s ∧ P.MutuallyDL O1s O2s
+
 /-- STATED CLAIM, not proved. Balancing Lemma: "An algorithm exists that terminates on every
-valid input and that has the following input/output behavior: ... the output ... is a pair of
-RDF graphs ( G1 , G2 ) ... such that for any OWL 2 RDF-Based datatype map D ...: The pair
-( G1 , G2 ) is balanced. F(G1) OWL 2 Direct entails F(G1*) ... and conversely ... F(G2) ...
-F(G2*) ... and conversely". SIMPLIFIED: the existence of an algorithm is weakened to the
-existence of an output pair for each valid input. -/
+valid input and that has the following input/output behavior: ... For a valid input, the
+output of the algorithm is a pair of RDF graphs ( G1 , G2 ), where G1 and G2 are OWL 2 DL
+ontologies in RDF graph form, such that for any OWL 2 RDF-Based datatype map D ... all the
+following relationships hold ...: The pair ( G1 , G2 ) is balanced. F(G1) OWL 2 Direct entails
+F(G1*) with respect to F(D), and F(G1*) OWL 2 Direct entails F(G1) with respect to F(D). F(G2)
+OWL 2 Direct entails F(G2*) ..., and F(G2*) OWL 2 Direct entails F(G2) ...". The algorithm is
+a total function `alg` on graph pairs (totality = termination; the output does not depend on
+D, as in the text). SIMPLIFIED: graphs are predicates, so computability of `alg` is not
+expressed. -/
 def BalancingLemma {DS : DatatypeSpec} (P : CPView DS) : Prop :=
+  ∃ alg : Graph → Graph → Graph × Graph,
   ∀ G1s G2s O1s O2s, P.F G1s = some O1s → P.F G2s = some O2s → P.MutuallyDL O1s O2s →
-    ∃ G1 G2 O1 O2, P.F G1 = some O1 ∧ P.F G2 = some O2 ∧ Balanced P G1 G2 ∧
+    ∃ O1 O2, P.F (alg G1s G2s).1 = some O1 ∧ P.F (alg G1s G2s).2 = some O2 ∧
+      Balanced P (alg G1s G2s).1 (alg G1s G2s).2 ∧
       ∀ D : DatatypeMap DS.DV, IsOwl2DatatypeMap DS D →
         (P.DirectEntails (translateDM D) O1 O1s ∧ P.DirectEntails (translateDM D) O1s O1) ∧
         (P.DirectEntails (translateDM D) O2 O2s ∧ P.DirectEntails (translateDM D) O2s O2)
@@ -175,7 +214,10 @@ graph pairs. Further, the claimed relationships 2 and 3 ... follow directly ..."
 theorem theorem71_of_parts {DS : DatatypeSpec} (P : CPView DS)
     (hB : BalancingLemma P) (hE : BalancedEntailment P) : Theorem71 DS P.toDirectSide := by
   intro D hD G1s G2s O1s O2s h1 h2 hm
-  obtain ⟨G1, G2, O1, O2, hF1, hF2, hbal, hrel⟩ := hB G1s G2s O1s O2s h1 h2 hm
+  obtain ⟨alg, hB⟩ := hB
+  obtain ⟨O1, O2, hF1, hF2, hbal, hrel⟩ := hB G1s G2s O1s O2s h1 h2 hm
+  generalize (alg G1s G2s).1 = G1 at hF1 hbal
+  generalize (alg G1s G2s).2 = G2 at hF2 hbal
   obtain ⟨O1', O2', hF1', hF2', hmut⟩ := hbal.1
   rw [hF1] at hF1'
   rw [hF2] at hF2'
