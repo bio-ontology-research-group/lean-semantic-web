@@ -1,0 +1,62 @@
+== OWL API 3.5.7 : o10-annprop-range-integer.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+LOAD-ERROR ManchesterOWLSyntaxParserException: Encountered integer at line 4 column 9. Expected one of:
+	<$IRI$>
+ (Line 4)
+== OWL API 4.0.2 : o10-annprop-range-integer.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o10-annprop-range-integer.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4397ad89
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4397ad89
+Encountered integer at line 4 column 9. Expected one of:
+	<$IRI$>
+ (Line 4)
+
+
+== OWL API 4.5.29 : o10-annprop-range-integer.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o10-annprop-range-integer.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@192c3f1e
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@192c3f1e
+    Stack trace:
+Encountered integer at line 4 column 9. Expected one of:
+	<$IRI$>
+ (Line 4 column 9)        org....
+== OWL API 5.1.20 : o10-annprop-range-integer.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o10-annprop-range-integer.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@484970b0
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@484970b0
+    Stack trace:
+Encountered integer at line 4 column 9. Expected one of:
+	<$IRI$>
+ (Line 4)        org.semanticw...
+== OWL API 5.5.1 : o10-annprop-range-integer.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o10-annprop-range-integer.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@3059cbc
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@3059cbc
+    Stack trace:
+Encountered integer at line 4 column 9. Expected one of:
+	<$IRI$>
+ (Line 4)        org.semanticweb...

@@ -1,0 +1,18 @@
+# Group rdf-more (ids NRDFM-n). DATA = scratch root (semweb-audit-scratch). All runs 2026-12-11.
+# Tools reused (not modified): $DATA/rdf-model/wild/{venv (rdflib 7.2.1, pyoxigraph 0.5.14), rdf4j/lib (RDF4J 5.1.4), jena/ex/apache-jena-{6.3.0,5.2.0}};
+#   $DATA/newdefects/owl-rdf/venv (owlrl 7.6.2, rdflib 7.6.0); system rapper 2.0.16 (Raptor).
+# Installed here: $DATA/newdefects/rdf-more/work/lib/rdf4j-rio-rdfxml-5.1.4.jar (Maven Central);
+#   $DATA/newdefects/rdf-more/venv: saxonche 13.1.1 (SaxonC-HE 13.1), xmlschema 4.3.2, elementpath 5.1.4, lxml 6.2.1 (libxml2 2.14.6).
+#
+# RDF/XML parser matrix (rdflib, pyoxigraph, RDF4J Rio, Jena riot 6.3.0 and 5.2.0, rapper), base http://base.example/doc:
+#   javac -d $DATA/newdefects/rdf-more/work -cp "$DATA/newdefects/rdf-more/work/lib/*:$DATA/rdf-model/wild/rdf4j/lib/*" scripts/RioX.java
+#   DATA=... scripts/run_all_xml.sh rdfxml/x*.rdf            -> rdfxml/out/parsers_raw.txt (x04b, x09b: parsers_raw2.txt)
+#   x13 N-Triples re-parse (rapper / riot / rdflib on rapper's and pyoxigraph's output) -> rdfxml/out/x13_reparse.txt
+#   gh search issues ... (read-only)                           -> rdfxml/out/gh_search.txt
+# RDFS (rdf:predicate):
+#   jena-6.3.0/bin/infer --rdfs=rdfs/rdfs_vocab.ttl rdfs/o1_predicate.ttl ; owlrl RDFS_Semantics -> rdfs/out/o1_reasoners.txt
+# XSD:
+#   venv/bin/python -I xsd/xpath_values.py saxon|ep xsd/xpath_values.txt  -> xsd/out/xpath_saxon.txt, xpath_elementpath.txt
+#   jena-6.3.0/bin/arq --query=xsd/jena_values.rq --results=tsv              -> xsd/out/jena_values.txt
+#   rdflib Literal checks                                                    -> xsd/out/rdflib_values.txt
+#   venv/bin/python -I xsd/schema_tests.py xmlschema11|xmlschema10|lxml xsd  -> xsd/out/schema_tests.txt

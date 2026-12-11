@@ -1,0 +1,21 @@
+== rdfa25a_headbody_incomplete.html
+<http://example.org/base> <http://example.org/ns#p> <http://example.org/base#x> .
+== rdfa25b_body_typeof.html
+<http://example.org/base> <http://example.org/ns#name> "N" .
+<http://example.org/base> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#T> .
+== rdfa26_rdfhtml.html
+<http://example.org/base#s> <http://example.org/ns#h> "<b>bold</b> text"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .
+== rdfa27_datetime.html
+_:N683f7e9c5b8241239907ffd661da262c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#T> .
+<http://example.org/base#s> <http://example.org/ns#d1> "c" .
+<http://example.org/r> <http://example.org/ns#d2> "2012-03-04"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:N683f7e9c5b8241239907ffd661da262c <http://example.org/ns#d3> "2012-03-04"^^<http://www.w3.org/2001/XMLSchema#date> .
+== rdfa28_relfilter.html
+<http://example.org/base#s> <http://example.org/ns#q> <http://example.org/h> .
+<http://example.org/base#s> <http://example.org/ns#p> "t" .
+== rdfa31_absiri.html
+<http://example.org/base#s> <http://example.org/v#name> "n" .
+<http://example.org/base#s> <http://example.org/v2> "m"^^<http://example.org/dt#d> .
+== rdfa28b_rel_noproperty.html
+<http://example.org/base#s> <http://www.w3.org/1999/xhtml/vocab#license> <http://example.org/h> .
+<http://example.org/base#s> <http://example.org/ns#q> <http://example.org/h> .

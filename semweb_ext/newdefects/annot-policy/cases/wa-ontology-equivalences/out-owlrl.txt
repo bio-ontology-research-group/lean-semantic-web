@@ -1,0 +1,8 @@
+files: ['oa-live.ttl', 'data.ttl']
+ note1 a oa:TextualBody: False
+ anno1 oa:hasScope scope1: False
+ anno1 dc:language "en": False
+files: ['oa-live.ttl', 'data.ttl', 'doc-axioms.ttl']
+ note1 a oa:TextualBody: True
+ anno1 oa:hasScope scope1: True
+ anno1 dc:language "en": True

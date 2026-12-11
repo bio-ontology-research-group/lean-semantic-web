@@ -1,0 +1,6 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+DataProperty: k1
+DataProperty: k2
+Class: K
+  HasKey: k1, k2

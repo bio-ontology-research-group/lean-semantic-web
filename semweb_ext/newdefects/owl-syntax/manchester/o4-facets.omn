@@ -1,0 +1,8 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Datatype: NegInt
+  EquivalentTo: xsd:integer[< 0]
+Datatype: personAge
+  EquivalentTo: xsd:integer[<= 0 , >= 150]
+Datatype: teenAge
+  EquivalentTo: xsd:integer[< 12 , >= 19]

@@ -1,0 +1,17 @@
+[PrefixDeclaration]
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+owl:		http://www.w3.org/2002/07/owl#
+xsd:		http://www.w3.org/2001/XMLSchema#
+obda:		https://w3id.org/obda/vocabulary#
+
+[MappingDeclaration] @collection [[
+mappingId	MAPPING-ID1
+target		<http://foo.example/DB/Prices/P={P}> a <http://foo.example/DB/Prices> ; <http://foo.example/DB/Prices#P> {P}^^xsd:double ; <http://foo.example/DB/Prices#label> {label}^^xsd:string . 
+source		SELECT * FROM "Prices"
+
+mappingId	MAPPING-ID2
+target		<http://foo.example/DB/People/ID={ID}> a <http://foo.example/DB/People> ; <http://foo.example/DB/People#ID> {ID}^^xsd:integer ; <http://foo.example/DB/People#fname> {fname}^^xsd:string . 
+source		SELECT * FROM "People"
+]]
+

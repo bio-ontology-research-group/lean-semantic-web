@@ -1,0 +1,41 @@
+
+From: Boris Motik <<address removed>>
+Date: Mon, 29 Mar 2010 16:21:08 +0100
+To: <address removed>
+Message-Id: <<address removed>>
+Hello,
+Michael Wessel from the RACER development team reported a minor bug in the OWL 2 XML Schema, where there should be a choice between the full and the abbreviated IRI in the definitions of the AnnotationPropertyDomain element and the AnnotationPropertyRange element (this choice is available for other elements in the schema).
+The definition of the AnnotationPropertyDomain element in the OWL 2 Schema is currently like this:
+<xsd:complexType name="AnnotationPropertyDomain">
+<xsd:complexContent>
+  <xsd:extension base="owl:AnnotationAxiom">
+    <xsd:sequence>
+      <xsd:element ref="owl:AnnotationProperty"/>
+      <xsd:element ref="owl:IRI"/>
+      <xsd:element ref="owl:AbbreviatedIRI"/>
+    </xsd:sequence>
+  </xsd:extension>
+</xsd:complexContent>
+</xsd:complexType>
+<xsd:element name="AnnotationPropertyDomain" type="owl:AnnotationPropertyDomain"/>
+Note that both owl:IRI and owl:AbbreviatedIRI are listed as mandator. The definition should be as follows:
+<xsd:complexType name="AnnotationPropertyDomain">
+<xsd:complexContent>
+  <xsd:extension base="owl:AnnotationAxiom">
+    <xsd:sequence>
+      <xsd:element ref="owl:AnnotationProperty"/>
+       <xsd:choice>
+         <xsd:element ref="owl:IRI"/>
+         <xsd:element ref="owl:AbbreviatedIRI"/>
+       </xsd:choice>
+    </xsd:sequence>
+  </xsd:extension>
+</xsd:complexContent>
+</xsd:complexType>
+<xsd:element name="AnnotationPropertyDomain" type="owl:AnnotationPropertyDomain"/>
+An analogous change is required in the definition of the AnnotationPropertyRange element.
+I propose to fix these editorial errors when we republish the OWL specification.
+Regards,
+Boris
+Received on Monday, 29 March 2010 15:21:36 UTC
+

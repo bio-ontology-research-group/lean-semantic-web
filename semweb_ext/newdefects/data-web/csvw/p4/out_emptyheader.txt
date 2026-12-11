@@ -1,0 +1,49 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal emptyheader.csv
+WARN      Schema has invalid property 'columns': expected array of Column
+_:g460640 <file:$CASE/emptyheader.csv#a> "1" .
+_:g460640 <file:$CASE/emptyheader.csv#c> "2" .
+_:g460640 <file:$CASE/emptyheader.csv#_col.3> "3" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal emptyheader.csv
+WARN      Schema has invalid property 'columns': expected array of Column
+[
+  {
+    "a": "1",
+    "c": "2",
+    "_col.3": "3"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular emptyheader.csv
+WARN      Schema has invalid property 'columns': expected array of Column
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t emptyheader.csv -m minimal
+
+_:bnode__1 <file:$CASE/emptyheader.csv#a>
+    "1";
+  <file:$CASE/emptyheader.csv#>
+    "2";
+  <file:$CASE/emptyheader.csv#c>
+    "3" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py emptyheader.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "emptyheader.csv",
+   "row": [
+    {
+     "url": "emptyheader.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "1",
+       "_col.2": "2",
+       "_col.3": "3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v emptyheader.csv
+OK

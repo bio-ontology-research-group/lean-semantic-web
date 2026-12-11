@@ -1,0 +1,3 @@
+PREFIX : <http://wrong.example/>
+PREFIX : <http://example.org/>
+SELECT ?o { :s :p ?o }

@@ -1,0 +1,7 @@
+## Jena 6.3.0 infer --rdfs=rdfs_vocab.ttl o1_predicate.ttl (lines mentioning P)
+<http://example.org/st> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/P> .
+<http://example.org/P> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource> .
+## owlrl 7.6.2 RDFS_Semantics (axiomatic triples on), triples with subject ex:P
+  <http://example.org/P> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Resource>
+  P a rdf:Property ? False
+  rdflib 7.6.0

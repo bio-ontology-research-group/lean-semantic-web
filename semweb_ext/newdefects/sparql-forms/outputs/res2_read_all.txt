@@ -1,0 +1,28 @@
+== jena
+c18a_zero_vars_one_row.csv: vars=[] rows=[=""^^<http://www.w3.org/2001/XMLSchema#string>]
+c18b_one_var_unbound_row.csv: vars=[x] rows=[x=""^^<http://www.w3.org/2001/XMLSchema#string>]
+t18a_zero_vars_one_row.tsv: vars=[] rows=[]
+t18b_one_var_unbound_row.tsv: vars=[x] rows=[x=UNBOUND]
+t18c_one_var_empty_string.tsv: vars=[x] rows=[x=""^^<http://www.w3.org/2001/XMLSchema#string>]
+t21_escapes.tsv: vars=[x, y] rows=[x="a\b"^^<http://www.w3.org/2001/XMLSchema#string> y="q"r"^^<http://www.w3.org/2001/XMLSchema#string>]
+== rdf4j
+c18a_zero_vars_one_row.csv: vars=[] rows=[=UNBOUND]
+c18b_one_var_unbound_row.csv: vars=[x] rows=[x=UNBOUND]
+t18a_zero_vars_one_row.tsv: vars=[] rows=[=UNBOUND]
+t18b_one_var_unbound_row.tsv: vars=[x] rows=[x=UNBOUND]
+t18c_one_var_empty_string.tsv: vars=[x] rows=[x=""^^<http://www.w3.org/2001/XMLSchema#string>]
+t21_escapes.tsv: vars=[x, y] rows=[x="a\b"^^<http://www.w3.org/2001/XMLSchema#string> y="q"r"^^<http://www.w3.org/2001/XMLSchema#string>]
+== rdflib
+c18a_zero_vars_one_row.csv: vars=[] rows=[]
+c18b_one_var_unbound_row.csv: vars=['x'] rows=[]
+t18a_zero_vars_one_row.tsv: ERROR ParseException: Expected {Combine:({Suppress:('?') Re:('[_A-Za-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-\u1fff\u200c-\u200d⁰-\u218fⰀ-\u2fef、-\ud7ff豈-﷏ﷰ-�𐀀-\U000effff0-9][_A-Za-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-\u1fff\u200
+t18b_one_var_unbound_row.tsv: vars=['x'] rows=[]
+t18c_one_var_empty_string.tsv: vars=['x'] rows=['x=""^^<http://www.w3.org/2001/XMLSchema#string>']
+t21_escapes.tsv: vars=['x', 'y'] rows=['x="a\\b"^^<http://www.w3.org/2001/XMLSchema#string> y="q"r"^^<http://www.w3.org/2001/XMLSchema#string>']
+== oxigraph
+c18a_zero_vars_one_row.csv: ERROR SyntaxError: CSV SPARQL results syntax is lossy and can't be parsed to a proper RDF representation
+c18b_one_var_unbound_row.csv: ERROR SyntaxError: CSV SPARQL results syntax is lossy and can't be parsed to a proper RDF representation
+t18a_zero_vars_one_row.tsv: vars=[] rows=['']
+t18b_one_var_unbound_row.tsv: vars=['x'] rows=['x=UNBOUND']
+t18c_one_var_empty_string.tsv: vars=['x'] rows=['x=""^^<http://www.w3.org/2001/XMLSchema#string>']
+t21_escapes.tsv: vars=['x', 'y'] rows=['x="a\\b"^^<http://www.w3.org/2001/XMLSchema#string> y="q"r"^^<http://www.w3.org/2001/XMLSchema#string>']

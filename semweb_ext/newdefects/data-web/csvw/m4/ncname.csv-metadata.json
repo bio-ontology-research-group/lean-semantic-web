@@ -1,0 +1,2 @@
+{"@context": "http://www.w3.org/ns/csvw", "url": "ncname.csv",
+ "tableSchema": {"columns": [{"name": "name", "titles": "name"}, {"name": "n", "titles": "n", "datatype": "NCName"}], "aboutUrl": "#{name}"}}

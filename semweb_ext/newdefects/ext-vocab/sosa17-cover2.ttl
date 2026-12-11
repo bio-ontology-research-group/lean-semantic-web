@@ -1,0 +1,6 @@
+@prefix sosa-om: <http://www.w3.org/ns/sosa/om#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+# a procedure that is none of the three: inconsistent if the partition (covering) of sosa:Procedure is kept
+ex:r a sosa:Procedure , [ owl:complementOf sosa-om:ActuationProcedure ] , [ owl:complementOf sosa-om:SamplingProcedure ] , [ owl:complementOf sosa-om:ObservationProcedure ] .

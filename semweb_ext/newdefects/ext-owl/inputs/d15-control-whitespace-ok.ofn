@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/o>
+  Declaration(DataProperty(:dp))
+  Declaration(NamedIndividual(:a))
+  DataPropertyAssertion(:dp :a "a")
+  ClassAssertion(DataAllValuesFrom(:dp DatatypeRestriction(xsd:string xsd:whiteSpace "collapse")) :a)
+)

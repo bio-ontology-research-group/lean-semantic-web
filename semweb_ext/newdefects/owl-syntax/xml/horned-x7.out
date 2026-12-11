@@ -1,0 +1,11 @@
+py-horned-owl 3.0.0
+== x7-literal-s1.owx
+   AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s1> "plain")
+== x7-literal-s2.owx
+   AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "lang"@en)
+== x7-literal-s3.owx
+  LOAD-ERROR ValueError Failed to open ontology: ValidityError("Broken literal", BytePosition(387))
+== x7-literal-s4.owx
+   AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s4> "inherited")
+== x7-literal-s5.owx
+   AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s5> "pl@fr"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral>)

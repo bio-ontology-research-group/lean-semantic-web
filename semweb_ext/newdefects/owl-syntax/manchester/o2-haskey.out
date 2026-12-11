@@ -1,0 +1,26 @@
+== OWL API 3.5.7 : o2-haskey.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://example.org/m#Person>))
+  Declaration(DataProperty(<http://example.org/m#hasSSN>))
+  HasKey(<http://example.org/m#Person> () (<http://example.org/m#hasSSN> ))
+== OWL API 4.0.2 : o2-haskey.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Person>))
+  Declaration(DataProperty(<http://example.org/m#hasSSN>))
+  HasKey(<http://example.org/m#Person> () (<http://example.org/m#hasSSN> ))
+== OWL API 4.5.29 : o2-haskey.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Person>))
+  Declaration(DataProperty(<http://example.org/m#hasSSN>))
+  HasKey(<http://example.org/m#Person> () (<http://example.org/m#hasSSN>))
+== OWL API 5.1.20 : o2-haskey.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Person>))
+  Declaration(DataProperty(<http://example.org/m#hasSSN>))
+  HasKey(<http://example.org/m#Person> () (<http://example.org/m#hasSSN>))
+== OWL API 5.5.1 : o2-haskey.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Person>))
+  Declaration(DataProperty(<http://example.org/m#hasSSN>))
+  HasKey(<http://example.org/m#Person> () (<http://example.org/m#hasSSN>))

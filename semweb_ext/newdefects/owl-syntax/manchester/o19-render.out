@@ -1,0 +1,51 @@
+== OWL API 3.5.7 : o19-render.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(AnnotationProperty(<http://example.org/m#a>))
+  Declaration(NamedIndividual(<http://example.org/m#i>))
+  Declaration(NamedIndividual(<http://example.org/m#v>))
+  Declaration(NamedIndividual(<http://example.org/m#w>))
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  ObjectPropertyAssertion(<http://example.org/m#q> <http://example.org/m#i> <http://example.org/m#w>)
+  ObjectPropertyAssertion(Annotation(<http://example.org/m#a> "x") <http://example.org/m#p> <http://example.org/m#i> <http://example.org/m#v>)
+== OWL API 4.0.2 : o19-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(AnnotationProperty(<http://example.org/m#a>))
+  Declaration(NamedIndividual(<http://example.org/m#i>))
+  Declaration(NamedIndividual(<http://example.org/m#v>))
+  Declaration(NamedIndividual(<http://example.org/m#w>))
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  ObjectPropertyAssertion(<http://example.org/m#q> <http://example.org/m#i> <http://example.org/m#w>)
+  ObjectPropertyAssertion(Annotation(<http://example.org/m#a> "x") <http://example.org/m#p> <http://example.org/m#i> <http://example.org/m#v>)
+== OWL API 4.5.29 : o19-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(AnnotationProperty(<http://example.org/m#a>))
+  Declaration(NamedIndividual(<http://example.org/m#i>))
+  Declaration(NamedIndividual(<http://example.org/m#v>))
+  Declaration(NamedIndividual(<http://example.org/m#w>))
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  ObjectPropertyAssertion(<http://example.org/m#q> <http://example.org/m#i> <http://example.org/m#w>)
+  ObjectPropertyAssertion(Annotation(<http://example.org/m#a> "x") <http://example.org/m#p> <http://example.org/m#i> <http://example.org/m#v>)
+== OWL API 5.1.20 : o19-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(AnnotationProperty(<http://example.org/m#a>))
+  Declaration(NamedIndividual(<http://example.org/m#i>))
+  Declaration(NamedIndividual(<http://example.org/m#v>))
+  Declaration(NamedIndividual(<http://example.org/m#w>))
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  ObjectPropertyAssertion(<http://example.org/m#q> <http://example.org/m#i> <http://example.org/m#w>)
+  ObjectPropertyAssertion(Annotation(<http://example.org/m#a> "x"^^xsd:string) <http://example.org/m#p> <http://example.org/m#i> <http://example.org/m#v>)
+== OWL API 5.5.1 : o19-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(AnnotationProperty(<http://example.org/m#a>))
+  Declaration(NamedIndividual(<http://example.org/m#i>))
+  Declaration(NamedIndividual(<http://example.org/m#v>))
+  Declaration(NamedIndividual(<http://example.org/m#w>))
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  ObjectPropertyAssertion(<http://example.org/m#q> <http://example.org/m#i> <http://example.org/m#w>)
+  ObjectPropertyAssertion(Annotation(<http://example.org/m#a> "x"^^xsd:string) <http://example.org/m#p> <http://example.org/m#i> <http://example.org/m#v>)

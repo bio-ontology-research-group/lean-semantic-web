@@ -1,0 +1,4 @@
+[DEPRECATION] @last  is not a valid value of @embed in 1.1 mode.
+[DEPRECATION] @last  is not a valid value of @embed in 1.1 mode.
+[DEPRECATION] @first  is not a valid value of @embed in 1.1 mode.
+[DEPRECATION] @first  is not a valid value of @embed in 1.1 mode.

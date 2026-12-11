@@ -1,0 +1,16 @@
+== OWL API 3.5.7 : x4-iri-both.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://example.org/x#B>))
+== OWL API 4.0.2 : x4-iri-both.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://example.org/x#B>))
+== OWL API 4.5.29 : x4-iri-both.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://example.org/x#B>))
+== OWL API 5.1.20 : x4-iri-both.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://example.org/x#B>))
+== OWL API 5.5.1 : x4-iri-both.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://example.org/x#B>))

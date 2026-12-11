@@ -1,0 +1,51 @@
+JSON-LD Framing new-defects audit (report jsonld-framing, ids NJLDF-n): how the outputs were produced
+=================================================================================================
+
+$DATA = the audit scratch directory (semweb-audit-scratch). Date of runs: 11 Dec 2026. No network access
+during the runs: every document loader serves local files.
+
+Implementations (installed by the earlier JSON-LD audit, reused read-only)
+- jsonld.js 9.0.0 (Node 20.19.2)                 $DATA/newdefects/jsonld/node/node_modules/jsonld
+- PyLD 3.3.0 (Python 3.12.12)                    $DATA/newdefects/jsonld/py
+- Ruby json-ld gem 3.3.2 (Ruby 3.3.8)            $DATA/newdefects/jsonld/gems
+- Titanium JSON-LD 1.7.0 (OpenJDK 21.0.11)        $DATA/newdefects/jsonld/java (jars)
+- Titanium JSON-LD 2.0.0                          $DATA/newdefects/jsonld/java/v2 (only the O26 expansion case)
+- rdflib 7.6.0 (only the toRdf cases of rdf-cases/, through the old runner)
+SuiteTitanium.class is compiled into $DATA/newdefects/jsonld-framing/java:
+  javac -cp "$(ls $DATA/newdefects/jsonld/java/*.jar | tr '\n' ':')" -d $DATA/newdefects/jsonld-framing/java runners/SuiteTitanium.java
+
+1. Official framing test suite (manifest and files saved by the translator,
+   $DATA/full/jsonld-framing/src/repo/json-ld-framing-main/tests, = https://w3c.github.io/json-ld-framing/tests/)
+     F=$DATA/full/jsonld-framing/src/repo/json-ld-framing-main/tests
+     DATA=$DATA bash runners/runall.sh $F $F/frame-manifest.jsonld suite
+     python3 -I runners/compare.py $F $F/frame-manifest.jsonld suite/jsonld.js.json suite/pyld.json \
+         suite/ruby-json-ld.json suite/titanium.json > suite/comparison.tsv
+   Raw outputs: suite/<tool>.json (framed output or error per test); pass/fail: suite/comparison.tsv.
+   Comparison: JSON equality, arrays unordered except @list, blank node labels ignored.
+
+2. Constructed framing cases (one manifest in the same format)
+     cd cases && python3 -I make_cases.py           # writes *-in.jsonld, *-frame.jsonld, o24/, manifest.jsonld
+     DATA=$DATA bash ../runners/runall.sh $PWD $PWD/manifest.jsonld $PWD/out
+     python3 -I ../runners/show.py manifest.jsonld out > out/summary.txt
+   Extra manifest options understood by the runners: "byUrl" (input and frame passed as URLs and loaded
+   through the local loader), "noBase" (no base option).
+
+3. Expansion cases for the jsonld-expand observations O26-O30 (expand-cases/<name>/case.json), run with the
+   earlier audit's per-case runner (semweb_ext/newdefects/jsonld/runners/runall.sh, unchanged):
+     DATA=$DATA bash ../jsonld/runners/runall.sh expand-cases/<name>
+   Titanium 2.0.0 on the O26 cases:
+     java -Xmx512m -cp "$(ls $DATA/newdefects/jsonld/java/v2/*.jar | tr '\n' ':')$DATA/newdefects/jsonld/java/v2" \
+         RunTitanium2 expand-cases/<name>
+   Official tests copied from the json-ld-api snapshot ($DATA/full/jsonld-expand/complete/tarball/json-ld-api-main/tests):
+   t0092 t0110 t0111 t0112 t0124 t0125 t0131 tc037 tc038 tin07 tin08 tin09; pass/fail in expand-cases/expand-results.txt.
+   Constructed: o26-scoped-base-after-revert, o26-control-no-revert.
+
+4. RDF/compaction cases for jsonld-rdf observations 18 and 19 (rdf-cases/), same per-case runner:
+   toRdf tdi09-tdi12 (with the test's rdfDirection), compact t0112, t0113.
+
+5. Side check: frame expansion of top-level framing flags (side-frame-expansion/):
+     JSONLD_JS=... node side-frame-expansion/expand_frame.js; $DATA/newdefects/jsonld/py/bin/python -I side-frame-expansion/expand_frame.py
+     Ruby: JSON::LD::API.expand(frame, frameExpansion: true) and (frame, framing: true); output in ruby-json-ld.txt.
+
+Issue tracker lookups (read-only, gh api / gh search): w3c/json-ld-framing, w3c/json-ld-api, w3c/json-ld-syntax,
+digitalbazaar/jsonld.js, digitalbazaar/pyld, filip26/titanium-json-ld. URLs are cited in the report.

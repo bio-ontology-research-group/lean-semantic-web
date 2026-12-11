@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x">
+  <Declaration><AnnotationProperty IRI="http://example.org/x#ap"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty IRI="http://example.org/x#ap"/><IRI>http://example.org/x#s1</IRI><Literal>plain</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty IRI="http://example.org/x#ap"/><IRI>http://example.org/x#s2</IRI><Literal xml:lang="en">lang</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty IRI="http://example.org/x#ap"/><IRI>http://example.org/x#s3</IRI><Literal xml:lang="en" datatypeIRI="http://www.w3.org/2001/XMLSchema#string">both</Literal></AnnotationAssertion>
+  <AnnotationAssertion xml:lang="de"><AnnotationProperty IRI="http://example.org/x#ap"/><IRI>http://example.org/x#s4</IRI><Literal>inherited</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty IRI="http://example.org/x#ap"/><IRI>http://example.org/x#s5</IRI><Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral">pl@fr</Literal></AnnotationAssertion>
+</Ontology>

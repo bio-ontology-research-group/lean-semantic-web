@@ -1,0 +1,20 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal norows.csv
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal norows.csv
+[
+
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular norows.csv
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t norows.csv -m minimal
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py norows.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "norows.csv",
+   "row": []
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v norows.csv
+OK

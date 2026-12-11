@@ -1,0 +1,18 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p",
+            "valueExpr": {
+               "type": "NodeConstraint",
+               "pattern": "^/\\t\\\\\ud835\udcb8$"
+            }
+         }
+      }
+   ]
+}
+rc=0

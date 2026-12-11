@@ -1,0 +1,22 @@
+--- xerces
+SCHEMA $SCRATCH/xsd/prd/PRD.xsd loaded
+  error line 567: cos-nonambig: "http://www.w3.org/2007/rif#":Const and "http://www.w3.org/2007/rif#":Const (or elements from their substitution group) violate "Unique Particle Attribution". During validation against this schema, ambiguity would be created for those two particles.
+VALID   prd_retract_1term_published.rif
+INVALID prd_retract_2.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+INVALID prd_retract_3.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+INVALID prd_retract_ex8_9_pair.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+--- jdk
+SCHEMA $SCRATCH/xsd/prd/PRD.xsd loaded
+  error line 567: cos-nonambig: "http://www.w3.org/2007/rif#":Const and "http://www.w3.org/2007/rif#":Const (or elements from their substitution group) violate "Unique Particle Attribution". During validation against this schema, ambiguity would be created for those two particles.
+VALID   prd_retract_1term_published.rif
+INVALID prd_retract_2.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+INVALID prd_retract_3.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+INVALID prd_retract_ex8_9_pair.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+--- libxml2
+SCHEMA $SCRATCH/xsd/prd/PRD.xsd FAILED TO LOAD: local complex type: The content model is not determinist., line 567

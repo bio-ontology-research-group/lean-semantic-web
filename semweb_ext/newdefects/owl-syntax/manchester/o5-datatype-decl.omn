@@ -1,0 +1,6 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Datatype: D
+  EquivalentTo: xsd:integer[>= 1]
+DataProperty: dp
+  Range: D

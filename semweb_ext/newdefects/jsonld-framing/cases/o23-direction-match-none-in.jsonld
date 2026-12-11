@@ -1,0 +1,23 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/"
+ },
+ "@id": "http://example.org/s",
+ "@type": "S",
+ "label": [
+  {
+   "@value": "a",
+   "@language": "ar",
+   "@direction": "rtl"
+  },
+  {
+   "@value": "b",
+   "@language": "en",
+   "@direction": "ltr"
+  },
+  {
+   "@value": "c",
+   "@language": "en"
+  }
+ ]
+}

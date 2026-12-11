@@ -1,0 +1,67 @@
+== SD: GET endpoint, no query string
+[SD GET Accept=None] status=200 ctype=application/n-quads location=None body=_:bbf40108e2e5c70c571cc1c8118eca2d <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sparql-service-description#Service> .\n_:bbf40108e2e5c70c571cc1c8118eca2d <http://www.w3.org/ns/sparql-service-description#endpoint> <http://127.0.0.1:38432/query> .\n_:bbf40108e2e5c70c571cc1c8
+[SD GET Accept=text/turtle] status=200 ctype=text/turtle location=None body=@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .\n_:a8503ddc0ca962091eb24f624009291b a sd:Service ;\n	sd:endpoint <> ;\n	sd:supportedLanguage sd:SPARQL10Query , sd:SPARQL11Query ;\n	sd:resultFormat <http://www.w3.org/ns/formats/SPARQL_Results_JSON> , <http://www.w3.org/ns/formats/SPA
+== T1 (obs1): URL-encoded POST with both query= and update=
+[T1 POST /query] status=200 ctype=application/sparql-results+json location=None body={"head":{},"boolean":true}
+  state after T1 POST /query: [('-', 'd', 'default'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+[T1 POST /update] status=204 ctype=None location=None body=
+  state after T1 POST /update: [('-', 'd', 'default'), ('-', 'new', 'inserted'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+== T2 (obs2): URL-encoded POST query in body, default-graph-uri in the URL
+[T2 body query, URL dataset] status=200 ctype=application/sparql-results+json location=None body={"head":{"vars":["s"]},"results":{"bindings":[{"s":{"type":"uri","value":"http://ex/x1"}}]}}
+[T2b URL query, empty form body] status=200 ctype=application/sparql-results+json location=None body={"head":{"vars":["s"]},"results":{"bindings":[{"s":{"type":"uri","value":"http://ex/d"}}]}}
+== T3 (obs3): protocol gives only default-graph-uri, query has FROM NAMED (and converse)
+[T3a FROM NAMED g2 in query + default-graph-uri=g1] status=200 ctype=application/sparql-results+json location=None body={"head":{"vars":["g","s"]},"results":{"bindings":[{"s":{"type":"uri","value":"http://ex/x1"}}]}}
+[T3b FROM g1 in query + named-graph-uri=g2] status=200 ctype=application/sparql-results+json location=None body={"head":{"vars":["g","s"]},"results":{"bindings":[{"g":{"type":"uri","value":"http://ex/g2"},"s":{"type":"uri","value":"http://ex/x2"}}]}}
+[T3c baseline: FROM g1 FROM NAMED g2 in query only] status=200 ctype=application/sparql-results+json location=None body={"head":{"vars":["g","s"]},"results":{"bindings":[{"s":{"type":"uri","value":"http://ex/x1"}},{"g":{"type":"uri","value":"http://ex/g2"},"s":{"type":"uri","value":"http://ex/x2"}}]}}
+[T3d baseline: protocol default-graph-uri=g1 only] status=200 ctype=application/sparql-results+json location=None body={"head":{"vars":["g","s"]},"results":{"bindings":[{"s":{"type":"uri","value":"http://ex/x1"}}]}}
+== T4 (obs5): using-graph-uri together with WITH / USING in the update
+[T4 WITH + using-graph-uri=g2] status=400 ctype=text/plain; charset=utf-8 location=None body=using-graph-uri and using-named-graph-uri must not be used with a SPARQL UPDATE containing USING
+  state after T4 WITH: [('-', 'd', 'default'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+[T4 USING + using-graph-uri=g2] status=400 ctype=text/plain; charset=utf-8 location=None body=using-graph-uri and using-named-graph-uri must not be used with a SPARQL UPDATE containing USING
+  state after T4 USING: [('-', 'd', 'default'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+== T5 (obs6): using-graph-uri with operations that have no USING in the grammar
+[T5 INSERT DATA + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 INSERT DATA: [('-', 'd', 'default'), ('-', 'new', 'n'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+[T5 DELETE WHERE + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 DELETE WHERE: [('-', 'd', 'default'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+[T5 CLEAR DEFAULT + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 CLEAR DEFAULT: [('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+[T5 DELETE/INSERT + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 DELETE/INSERT: [('-', 'd', 'default'), ('-', 'new', 'g1'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+== T6 (obs8): ASK with Accept text/csv and text/tab-separated-values
+[T6 ASK Accept=text/csv] status=200 ctype=text/csv; charset=utf-8 location=None body=true
+[T6 ASK Accept=text/tab-separated-values] status=200 ctype=text/tab-separated-values; charset=utf-8 location=None body=true
+== T7 (obs7): direct update with charset=ISO-8859-1
+[T7 direct update latin-1] status=400 ctype=text/plain; charset=utf-8 location=None body=Invalid UTF-8 body: invalid utf-8 sequence of 1 bytes from index 48
+  state after T7: [('-', 'd', 'default'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+== T8 (obs13): GSP query components other than one graph= or default
+[T8 GET graph twice] status=400 ctype=text/plain; charset=utf-8 location=None body=The URL query parameter graph must be set at most once
+[T8 GET graph+default] status=400 ctype=text/plain; charset=utf-8 location=None body=Both graph and default parameters should not be set at the same time
+[T8 GET default+other] status=200 ctype=application/n-triples location=None body=<http://ex/d> <http://ex/p> "default" .\n
+[T8 GET graph relative] status=404 ctype=text/plain; charset=utf-8 location=None body=The graph <http://127.0.0.1:38432/g1> does not exists
+[T8 GET default=] status=200 ctype=application/n-triples location=None body=<http://ex/d> <http://ex/p> "default" .\n
+== T9 (obs14): methods on the Graph Store IRI itself, unknown method
+[T9 GET store] status=400 ctype=text/plain; charset=utf-8 location=None body=It is not possible to serialize the full RDF dataset using N-Triples that does not support named graphs
+[T9 PROPFIND ?default] status=404 ctype=text/plain; charset=utf-8 location=None body=PROPFIND /store is not supported by this server
+[T9 PUT store (turtle)] status=204 ctype=None location=None body=
+  state after T9 PUT store: [('-', 's', 'put-store')]
+[T9 DELETE store] status=204 ctype=None location=None body=
+  state after T9 DELETE store: []
+== T10 (obs15): POST to a graph that does not exist
+[T10 POST ?graph=g3 (missing)] status=201 ctype=None location=None body=
+  state after T10: [('-', 'd', 'default'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2'), ('g3', 'x3', 'g3')]
+== T11 (obs16): POST with empty body to the Graph Store IRI and to an existing graph
+[T11 POST store empty turtle] status=201 ctype=None location=http://127.0.0.1:38432/store/8113f89c9ded1167e471f5e006d744da body=
+  graphs (GRAPH ?g {}) after T11 store: ['http://ex/g1', 'http://ex/g2']
+[T11 POST store non-empty turtle] status=201 ctype=None location=http://127.0.0.1:38432/store/425f3958c51f307808f79c845eec5c44 body=
+  state after T11 store non-empty: [('-', 'd', 'default'), ('http://127.0.0.1:38432/store/425f3958c51f307808f79c845eec5c44', 'x4', 'new'), ('g1', 'x1', 'g1'), ('g2', 'x2', 'g2')]
+  graphs (GRAPH ?g {}) after T11 store non-empty: ['http://127.0.0.1:38432/store/425f3958c51f307808f79c845eec5c44', 'http://ex/g1', 'http://ex/g2']
+[T11 POST ?graph=g1 empty turtle] status=204 ctype=None location=None body=
+== T12 (obs18): DELETE ?default, DELETE missing graph, DELETE twice default
+[T12 DELETE ?default] status=204 ctype=None location=None body=
+[T12 DELETE ?default again (now empty)] status=204 ctype=None location=None body=
+[T12 DELETE ?graph=g3 (missing)] status=404 ctype=text/plain; charset=utf-8 location=None body=The graph <http://ex/g3> does not exists
+== T13 (obs19): PUT with empty body to a new graph
+[T13 PUT ?graph=g5 empty turtle] status=201 ctype=None location=None body=
+  graphs (GRAPH ?g {}) after T13: ['http://ex/g1', 'http://ex/g2', 'http://ex/g5']
+[T13 GET ?graph=g5] status=200 ctype=application/n-triples location=None body=

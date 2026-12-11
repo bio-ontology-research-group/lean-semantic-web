@@ -1,0 +1,31 @@
+== OWL API 3.5.7 : o9-haskey-comma.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k1>))
+  Declaration(DataProperty(<http://example.org/m#k2>))
+  HasKey(<http://example.org/m#K> () (<http://example.org/m#k1> <http://example.org/m#k2> ))
+== OWL API 4.0.2 : o9-haskey-comma.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k1>))
+  Declaration(DataProperty(<http://example.org/m#k2>))
+  HasKey(<http://example.org/m#K> () (<http://example.org/m#k1> <http://example.org/m#k2> ))
+== OWL API 4.5.29 : o9-haskey-comma.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k1>))
+  Declaration(DataProperty(<http://example.org/m#k2>))
+  HasKey(<http://example.org/m#K> () (<http://example.org/m#k1> <http://example.org/m#k2>))
+== OWL API 5.1.20 : o9-haskey-comma.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k1>))
+  Declaration(DataProperty(<http://example.org/m#k2>))
+  HasKey(<http://example.org/m#K> () (<http://example.org/m#k1> <http://example.org/m#k2>))
+== OWL API 5.5.1 : o9-haskey-comma.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k1>))
+  Declaration(DataProperty(<http://example.org/m#k2>))
+  HasKey(<http://example.org/m#K> () (<http://example.org/m#k1> <http://example.org/m#k2>))

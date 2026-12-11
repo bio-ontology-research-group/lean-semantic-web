@@ -1,0 +1,21 @@
+--- xerces
+SCHEMA $SCRATCH/xsd/prd/PRD-repaired.xsd loaded
+VALID   prd_retract_1term_published.rif
+VALID   prd_retract_2.rif
+INVALID prd_retract_3.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+VALID   prd_retract_ex8_9_pair.rif
+--- jdk
+SCHEMA $SCRATCH/xsd/prd/PRD-repaired.xsd loaded
+VALID   prd_retract_1term_published.rif
+VALID   prd_retract_2.rif
+INVALID prd_retract_3.rif
+  error line 23: cvc-complex-type.2.4.d: Invalid content was found starting with element 'Const'. No child element is expected at this point.
+VALID   prd_retract_ex8_9_pair.rif
+--- libxml2
+SCHEMA $SCRATCH/xsd/prd/PRD-repaired.xsd loaded
+VALID   prd_retract_1term_published.rif
+VALID   prd_retract_2.rif
+INVALID prd_retract_3.rif
+   line 23 Element '{http://www.w3.org/2007/rif#}Const': This element is not expected.
+VALID   prd_retract_ex8_9_pair.rif

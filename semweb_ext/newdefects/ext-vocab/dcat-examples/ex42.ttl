@@ -1,0 +1,65 @@
+@prefix iso: <http://example.org/iso#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix dap: <http://example.org/dap#> .
+@prefix ga-courts: <http://example.org/ga-courts/> .
+@prefix mycity-bus: <http://example.org/mycity-bus/> .
+@prefix gsp: <http://www.opengis.net/ont/geosparql#> .
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdo: <https://schema.org/> .
+@prefix xhv: <http://www.w3.org/1999/xhtml/vocab#> .
+@prefix ex: <http://example.org/> .
+ex:genoaBusStopsDataset
+  dqv:hasQualityMeasurement ex:genoaBusStopsDatasetCompletenessMeasurement .
+
+ex:genoaBusStopsDatasetCompletenessMeasurement a dqv:QualityMeasurement ;
+  dqv:computedOn ex:genoaBusStopsDataset ;
+  dqv:isMeasurementOf ex:completenessWRTExpectedNumberOfEntities ;
+  dqv:value "0.6833333"^^xsd:decimal  ;
+  prov:wasAttributedTo ex:myQualityChecker ;
+  prov:generatedAtTime "2018-05-27T02:52:02Z"^^xsd:dateTime ;
+  prov:wasGeneratedBy ex:myQualityChecking
+  .
+
+ex:completenessWRTExpectedNumberOfEntities a dqv:Metric ;
+  skos:definition "The degree of completeness as ratio between the actual number of entities included in the dataset and the declared expected number of entities."@en ;
+  dqv:expectedDataType xsd:decimal ;
+  dqv:inDimension ldqd:completeness .
+
+# ex:myQualityChecker is a service computing some quality metrics
+ex:myQualityChecker a prov:SoftwareAgent ;
+  rdfs:label "A quality assessment service"@en .
+  # Further details about quality service/software can be provided, for example,
+  # deploying  vocabularies such as Dataset Usage Vocabulary (DUV), Dublin Core or ADMS.SW
+
+# ex:myQualityChecking is the activity that has generated 
+# ex:genoaBusStopsDatasetCompletenessMeasurement from ex:genoaBusStopsDataset
+ex:myQualityChecking a prov:Activity ;
+  rdfs:label "The checking of genoaBusStopsDataset's quality"@en ;
+  prov:wasAssociatedWith ex:myQualityChecker ;
+  prov:used ex:genoaBusStopsDataset ;
+  prov:generated ex:genoaBusStopsDatasetCompletenessMeasurement ;
+  prov:endedAtTime "2018-05-27T02:52:02Z"^^xsd:dateTime ;
+  prov:startedAtTime "2018-05-27T00:52:02Z"^^xsd:dateTime .

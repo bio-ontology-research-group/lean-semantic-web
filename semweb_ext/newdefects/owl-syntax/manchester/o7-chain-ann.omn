@@ -1,0 +1,6 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+ObjectProperty: q
+ObjectProperty: r
+ObjectProperty: p
+  SubPropertyChain: Annotations: rdfs:comment "chain note" q o r

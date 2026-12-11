@@ -1,0 +1,11 @@
+== OWL API 3.5.7 : x10-root-class.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+LOAD-ERROR NullPointerException: Cannot invoke "org.coode.owlapi.owlxmlparser.OWLElementHandler.handleChild(org.coode.owlapi.owlxmlparser.AbstractOWLAxiomElementHandler)" because the return value of "org.coode.owlapi.owlxmlparser.AbstractOWLAxiomElementHandler.getParentHandler()" is null
+== OWL API 4.0.2 : x10-root-class.owx
+LOAD-ERROR IllegalStateException: parentHandler cannot be null at this point
+== OWL API 4.5.29 : x10-root-class.owx
+LOAD-ERROR IllegalStateException: parentHandler cannot be null at this point
+== OWL API 5.1.20 : x10-root-class.owx
+LOAD-ERROR NullPointerException: Cannot invoke "org.semanticweb.owlapi.owlxml.parser.OWLEH.handleChild(org.semanticweb.owlapi.owlxml.parser.AxiomEH)" because "parent" is null
+== OWL API 5.5.1 : x10-root-class.owx
+LOAD-ERROR NullPointerException: Cannot invoke "org.semanticweb.owlapi.owlxml.parser.OWLEH.handleChild(org.semanticweb.owlapi.owlxml.parser.AxiomEH)" because "parent" is null

@@ -1,0 +1,8 @@
+owlrl 7.6.2 RDFS+OWL-RL closure: 179 -> 1103 triples; owl:Nothing members: 0; error-like triples: 0
+HermiT/OWLAPI4.5: OWL 2 DL: inProfile=false violations=102
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://www.w3.org/2007/05/powder-s#describedby> in annotation [Annotation(<http://www.w3.org/2007/05/powder-s#describedby> <https://joinup.ec.europa.eu/node/55858>) in AnnotationAssertion(<http://www.w3.org/2007/05/powder-s#describedby> <http://www.w3.org/ns/locn#geometry> <https://joinup.ec.europa.eu/node/55858>)]
+   - UseOfUndeclaredAnnotationProperty: Use of undeclared annotation property: <http://www.w3.org/ns/locn#geometry> in annotation [Annotation(<http://www.w3.org/ns/locn#geometry> "POLYGON ((
+    ))"^^<http://www.opengis.net/ont/geosparql#wktLiteral>) in AnnotationAssertion(<http://www.w3.org/ns/locn#geometry> _:genid2147483648 "POLYGON ((
+   - IllegalPunning: Cannot pun between properties: <http://www.w3.org/ns/locn#geometry> [AnnotationAssertion(<http://www.w3.org/ns/locn#geometry> _:genid2147483648 "POLYGON ((
+Openllet/OWLAPI5: openllet: consistent=true
+hermit: consistent=true

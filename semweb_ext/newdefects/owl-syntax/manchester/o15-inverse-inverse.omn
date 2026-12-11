@@ -1,0 +1,5 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+ObjectProperty: p
+ObjectProperty: q
+  SubPropertyOf: inverse (inverse p)

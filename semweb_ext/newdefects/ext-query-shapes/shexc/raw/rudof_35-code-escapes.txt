@@ -1,0 +1,2 @@
+Error: ShEx error: Failed to compile ShEx schema: Semantic action error: No extension registered for IRI http://ex.example/#a
+rc=1

@@ -1,0 +1,12 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Class: A
+Class: B
+Class: C1
+Class: C2
+DataProperty: dp
+  Characteristics: Functional
+Datatype: D
+  EquivalentTo: xsd:integer[>= 1]
+EquivalentClasses: A, B
+DisjointClasses: C1, C2

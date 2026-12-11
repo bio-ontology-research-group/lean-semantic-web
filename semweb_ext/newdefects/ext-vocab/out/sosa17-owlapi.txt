@@ -1,0 +1,19 @@
+## OWL API 4.5 (robot.jar 1.9.11): axioms on the procedure classes, DL profile, HermiT
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#ObservationProcedure> <http://def.isotc211.org/iso19156/2011/Observation#OM_Process>)
+AX DisjointClasses(<http://www.w3.org/ns/sosa/om#ActuationProcedure> <http://www.w3.org/ns/sosa/om#SamplingProcedure>)
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#ActuationProcedure> <http://www.w3.org/ns/sosa/Procedure>)
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#ObservationProcedure> <http://www.w3.org/ns/sosa/Procedure>)
+AX DisjointClasses(<http://www.w3.org/ns/sosa/om#ObservationProcedure> <http://www.w3.org/ns/sosa/om#SamplingProcedure>)
+AX EquivalentClasses(<http://def.isotc211.org/iso19156/2011/Specimen#SF_Process> ObjectUnionOf(<http://www.w3.org/ns/sosa/Sampler> <http://www.w3.org/ns/sosa/om#SamplingProcedure>))
+AX DisjointClasses(<http://www.w3.org/ns/sosa/om#ActuationProcedure> <http://www.w3.org/ns/sosa/om#ObservationProcedure>)
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#SamplingProcedure> <http://def.isotc211.org/iso19156/2011/Specimen#SF_Process>)
+AX EquivalentClasses(<http://def.isotc211.org/iso19156/2011/Observation#OM_Process> ObjectUnionOf(<http://www.w3.org/ns/sosa/Sensor> <http://www.w3.org/ns/sosa/om#ObservationProcedure>))
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#SamplingProcedure> <http://www.w3.org/ns/sosa/Procedure>)
+OWL 2 DL: inProfile=false violations=19
+OWL 2 EL: inProfile=false violations=33
+OWL 2 RL: inProfile=false violations=21
+hermit: consistent=false
+## HermiT q-only types
+hermit: consistent=true
+## OWL API 5.1.20 axioms + Openllet 2.6.5
+openllet: consistent=false

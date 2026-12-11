@@ -1,0 +1,511 @@
+{
+    "#o4-last-11": {
+        "error": "The value for @embed is not one recognized for the object embed flag [code=INVALID_KEYWORD_EMBED_VALUE].",
+        "message": "The value for @embed is not one recognized for the object embed flag [@embed = @last]."
+    },
+    "#o4-first-11": {
+        "error": "The value for @embed is not one recognized for the object embed flag [code=INVALID_KEYWORD_EMBED_VALUE].",
+        "message": "The value for @embed is not one recognized for the object embed flag [@embed = @first]."
+    },
+    "#o5-two-frames": {
+        "error": "The document could not be loaded or parsed [code=LOADING_DOCUMENT_FAILED].",
+        "message": "Frame is not JSON object but [[{\"@context\":{\"@vocab\":\"http://example.org/\"},\"@type\":\"Book\"},{\"@context\":{\"@vocab\":\"http://example.org/\"},\"@type\":\"Chapter\"}]]."
+    },
+    "#o6-empty-map": {
+        "out": {
+            "@graph": [
+                {
+                    "@id": "http://example.org/library",
+                    "@type": "http://example.org/Library",
+                    "http://example.org/contains": {
+                        "@id": "http://example.org/book",
+                        "@type": "http://example.org/Book",
+                        "http://example.org/contains": {
+                            "@id": "http://example.org/chapter",
+                            "@type": "http://example.org/Chapter",
+                            "http://example.org/title": "The Introduction"
+                        },
+                        "http://example.org/creator": "Plato",
+                        "http://example.org/title": "The Republic"
+                    },
+                    "http://example.org/location": "Athens"
+                },
+                {
+                    "@id": "http://example.org/book",
+                    "@type": "http://example.org/Book",
+                    "http://example.org/contains": {
+                        "@id": "http://example.org/chapter",
+                        "@type": "http://example.org/Chapter",
+                        "http://example.org/title": "The Introduction"
+                    },
+                    "http://example.org/creator": "Plato",
+                    "http://example.org/title": "The Republic"
+                },
+                {
+                    "@id": "http://example.org/chapter",
+                    "@type": "http://example.org/Chapter",
+                    "http://example.org/title": "The Introduction"
+                }
+            ]
+        }
+    },
+    "#o6-empty-array": {
+        "error": "The document could not be loaded or parsed [code=LOADING_DOCUMENT_FAILED].",
+        "message": "Frame is not JSON object but [[]]."
+    },
+    "#o6-context-only": {
+        "out": {
+            "@graph": [
+                {
+                    "@id": "http://example.org/library",
+                    "@type": "Library",
+                    "contains": {
+                        "@id": "http://example.org/book",
+                        "@type": "Book",
+                        "contains": {
+                            "@id": "http://example.org/chapter",
+                            "@type": "Chapter",
+                            "title": "The Introduction"
+                        },
+                        "creator": "Plato",
+                        "title": "The Republic"
+                    },
+                    "location": "Athens"
+                },
+                {
+                    "@id": "http://example.org/book",
+                    "@type": "Book",
+                    "contains": {
+                        "@id": "http://example.org/chapter",
+                        "@type": "Chapter",
+                        "title": "The Introduction"
+                    },
+                    "creator": "Plato",
+                    "title": "The Republic"
+                },
+                {
+                    "@id": "http://example.org/chapter",
+                    "@type": "Chapter",
+                    "title": "The Introduction"
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o7-explicit-string": {
+        "out": {
+            "@id": "http://example.org/book",
+            "@type": "Book",
+            "title": "The Republic",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o7-explicit-number": {
+        "error": "The frame is invalid [code=INVALID_FRAME].",
+        "message": "The frame is invalid [code=INVALID_FRAME]."
+    },
+    "#o7-explicit-true": {
+        "out": {
+            "@id": "http://example.org/book",
+            "@type": "Book",
+            "title": "The Republic",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o1-cycle-always": {
+        "out": {
+            "@id": "http://example.org/a",
+            "@type": "T",
+            "p": {
+                "@id": "http://example.org/b",
+                "p": {
+                    "@id": "http://example.org/a"
+                }
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o1-self-always": {
+        "out": {
+            "@id": "http://example.org/a",
+            "@type": "T",
+            "p": {
+                "@id": "http://example.org/a"
+            },
+            "q": "x",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o1-self-once": {
+        "out": {
+            "@id": "http://example.org/a",
+            "@type": "T",
+            "p": {
+                "@id": "http://example.org/a"
+            },
+            "q": "x",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o9-two-parents-once": {
+        "out": {
+            "@graph": [
+                {
+                    "@id": "http://example.org/lib1",
+                    "@type": "Library",
+                    "contains": {
+                        "@id": "http://example.org/book",
+                        "@type": "Book",
+                        "title": "T"
+                    }
+                },
+                {
+                    "@id": "http://example.org/lib2",
+                    "@type": "Library",
+                    "contains": {
+                        "@id": "http://example.org/book",
+                        "@type": "Book",
+                        "title": "T"
+                    }
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o9-one-parent-twice-once": {
+        "out": {
+            "@id": "http://example.org/s",
+            "@type": "S",
+            "p": {
+                "@id": "http://example.org/o",
+                "v": "x"
+            },
+            "q": {
+                "@id": "http://example.org/o"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o10-id-match-none": {
+        "error": "The frame is invalid [code=INVALID_FRAME].",
+        "message": "Frame @id value is not valid [@id = []]."
+    },
+    "#o10-id-other-type-wildcard": {
+        "out": {
+            "@id": "http://example.org/a",
+            "@type": "T",
+            "v": "1",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o10-id-other-type-wildcard-requireAll": {
+        "out": {
+            "@id": "http://example.org/a",
+            "@type": "T",
+            "v": "1",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o11-absent-match-none": {
+        "out": {
+            "@graph": [
+                {
+                    "@id": "http://example.org/library",
+                    "@type": "Library",
+                    "contains": {
+                        "@id": "http://example.org/book",
+                        "@type": "Book",
+                        "contains": {
+                            "@id": "http://example.org/chapter",
+                            "@type": "Chapter",
+                            "title": "The Introduction"
+                        },
+                        "creator": "Plato",
+                        "title": "The Republic"
+                    },
+                    "location": "Athens",
+                    "creator": null
+                },
+                {
+                    "@id": "http://example.org/chapter",
+                    "@type": "Chapter",
+                    "title": "The Introduction",
+                    "creator": null
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o20-two-reverse": {
+        "out": {
+            "@id": "http://example.org/t",
+            "@type": "Target",
+            "@reverse": {
+                "p": [
+                    {
+                        "@id": "http://example.org/s1",
+                        "p": {
+                            "@id": "http://example.org/t"
+                        }
+                    },
+                    {
+                        "@id": "http://example.org/s2",
+                        "p": {
+                            "@id": "http://example.org/t"
+                        }
+                    }
+                ],
+                "q": {
+                    "@id": "http://example.org/s3",
+                    "q": {
+                        "@id": "http://example.org/t"
+                    }
+                }
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o20-reverse-none": {
+        "out": {
+            "@id": "http://example.org/t",
+            "@type": "Target",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o23-direction-pattern": {
+        "out": {
+            "@id": "http://example.org/s",
+            "@type": "S",
+            "label": [
+                {
+                    "@value": "a",
+                    "@language": "ar",
+                    "@direction": "rtl"
+                },
+                {
+                    "@value": "b",
+                    "@language": "en",
+                    "@direction": "ltr"
+                },
+                {
+                    "@value": "c",
+                    "@language": "en"
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o23-direction-match-none": {
+        "error": "java.lang.ClassCastException",
+        "message": "class org.eclipse.parsson.JsonArrayBuilderImpl$JsonArrayImpl cannot be cast to class jakarta.json.JsonString (org.eclipse.parsson.JsonArrayBuilderImpl$JsonArrayImpl and jakarta.json.JsonString are in unnamed module of loader 'app')"
+    },
+    "#o24-base-by-url": {
+        "out": {
+            "@id": "data/a",
+            "@type": "T",
+            "link": {
+                "@id": "data/b"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o24-base-by-url-ctr-false": {
+        "out": {
+            "@id": "data/a",
+            "@type": "T",
+            "link": {
+                "@id": "data/b"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o13-filter-values": {
+        "out": {
+            "@id": "http://example.org/s",
+            "@type": "S",
+            "label": {
+                "@value": "a",
+                "@language": "ar",
+                "@direction": "rtl"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o14-typed-vs-untyped-pattern": {
+        "out": {
+            "@id": "http://example.org/s",
+            "@type": "S",
+            "v": "2",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o18-type-default": {
+        "out": {
+            "@id": "http://example.org/s",
+            "name": "n",
+            "@type": "D",
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o24-dirs-default": {
+        "out": {
+            "@id": "a",
+            "@type": "T",
+            "link": {
+                "@id": "b"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o24-dirs-ctr-true": {
+        "out": {
+            "@id": "a",
+            "@type": "T",
+            "link": {
+                "@id": "b"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o24-dirs-ctr-false": {
+        "out": {
+            "@id": "a",
+            "@type": "T",
+            "link": {
+                "@id": "b"
+            },
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o8-node-pattern-in-named-graph": {
+        "out": {
+            "@id": "http://example.org/g",
+            "@graph": [
+                {
+                    "@id": "http://example.org/s",
+                    "p": {
+                        "@id": "http://example.org/x",
+                        "@type": "B"
+                    }
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o8-node-pattern-in-named-graph-A": {
+        "out": {
+            "@id": "http://example.org/g",
+            "@graph": [
+                {
+                    "@id": "http://example.org/s",
+                    "p": null
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o8-node-pattern-default-B": {
+        "out": {
+            "@id": "http://example.org/s",
+            "@type": "S",
+            "p": null,
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o8-node-pattern-default-B-requireAll": {
+        "out": {
+            "@id": "http://example.org/s",
+            "@type": "S",
+            "p": null,
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o8-node-pattern-named-only": {
+        "out": {
+            "@id": "http://example.org/g",
+            "@graph": [
+                {
+                    "@id": "http://example.org/s",
+                    "p": {
+                        "@id": "http://example.org/x",
+                        "@type": "B",
+                        "r": "in-g"
+                    }
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    },
+    "#o8-id-pattern-named-only": {
+        "out": {
+            "@id": "http://example.org/g",
+            "@graph": [
+                {
+                    "@id": "http://example.org/s",
+                    "p": {
+                        "@id": "http://example.org/x",
+                        "@type": "B",
+                        "r": "in-g"
+                    }
+                }
+            ],
+            "@context": {
+                "@vocab": "http://example.org/"
+            }
+        }
+    }
+}

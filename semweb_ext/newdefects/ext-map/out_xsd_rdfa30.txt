@@ -1,0 +1,9 @@
+lxml 6.2.1 libxml2 (2, 14, 6) xmlschema 4.3.2
+about="" lxml: valid  xmlschema: valid
+curies="" lxml: valid  xmlschema: valid
+term="a/b" lxml: invalid  xmlschema: invalid
+term="ab" lxml: valid  xmlschema: valid
+any="a/b" lxml: valid  xmlschema: valid
+any="ab" lxml: valid  xmlschema: valid
+curie="" lxml: invalid  xmlschema: invalid
+curie="a" lxml: valid  xmlschema: valid

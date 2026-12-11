@@ -1,0 +1,8 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Class: Person
+AnnotationProperty: initialCreator
+AnnotationProperty: creator
+  Domain: <http://example.org/m#Person>
+  Range: xsd:integer
+  SubPropertyOf: initialCreator

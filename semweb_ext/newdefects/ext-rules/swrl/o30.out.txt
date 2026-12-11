@@ -1,0 +1,17 @@
+=== o30_ge_tz_vs_notz.ofn SWRLAPI
+new axioms after infer: 0
+=== o30_ge_tz_vs_notz.ofn Openllet
+openllet consistent=true
+IND i types: | a->1^^integer
+=== o30_lt_tz_vs_notz.ofn SWRLAPI
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#res> <http://example.org/t#i> "yes"^^xsd:string)
+=== o30_lt_tz_vs_notz.ofn Openllet
+openllet consistent=true
+IND i types: | a->1^^integer
+=== TZ=UTC SWRLAPI o30_lt
+new axioms after infer: 1
+=== TZ=Asia/Kolkata SWRLAPI o30_lt
+new axioms after infer: 1
+=== TZ=America/New_York SWRLAPI o30_lt
+new axioms after infer: 1

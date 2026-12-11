@@ -1,0 +1,21 @@
+== OWL API 3.5.7 : x8-base-prefix.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://a.example/base/rel#D>))
+  Declaration(Class(<http://b.example/other/rel#C>))
+== OWL API 4.0.2 : x8-base-prefix.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://a.example/base/rel#D>))
+  Declaration(Class(<http://b.example/other/rel#C>))
+== OWL API 4.5.29 : x8-base-prefix.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://a.example/base/rel#D>))
+  Declaration(Class(<http://b.example/other/rel#C>))
+== OWL API 5.1.20 : x8-base-prefix.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://a.example/base/rel#D>))
+  Declaration(Class(<http://b.example/other/rel#C>))
+== OWL API 5.5.1 : x8-base-prefix.owx
+FORMAT OWLXMLDocumentFormat
+  Declaration(Class(<http://a.example/base/rel#D>))
+  Declaration(Class(<http://b.example/other/rel#C>))

@@ -1,0 +1,73 @@
+## rdflib 7.2.1 (format=nt)
+ttl11_bom.nt ERROR ParserError Invalid line: ﻿<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> .
+nt2_nonascii_bnode.nt ERROR ParserError Invalid line: _:é <http://ex.org/p> "x" .
+nt3_lower_hex.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> "éé"
+c12_prefixed_as_iri.nt OK 1
+    <http://ex.org/s> <rdf:type> <xsd:string>
+r14_dirlang_no_tag.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
+## pyoxigraph 0.5.14
+ttl11_bom.nt ERROR SyntaxError Parser error at line 1 between columns 1 and 2: The subject of a triple must be an IRI or a blank node (line 1)
+nt2_nonascii_bnode.nt OK 1
+    _:é <http://ex.org/p> "x"
+nt3_lower_hex.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> "éé"
+c12_prefixed_as_iri.nt OK 1
+    <http://ex.org/s> <rdf:type> <xsd:string>
+r14_dirlang_no_tag.nt ERROR SyntaxError Parser error at line 1 between columns 42 and 100: The datatype of a literal without a base direction must not be rdf:dirLangString (line 1)
+## N3.js 2.13.12 (N-Triples)
+ttl11_bom.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o>
+nt2_nonascii_bnode.nt OK 1
+    _:b <http://ex.org/p> "x"^^<http://www.w3.org/2001/XMLSchema#string>
+nt3_lower_hex.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> "éé"^^<http://www.w3.org/2001/XMLSchema#string>
+c12_prefixed_as_iri.nt OK 1
+    <http://ex.org/s> <rdf:type> <xsd:string>
+r14_dirlang_no_tag.nt ERROR Detected illegal (directional) languaged-tagged string with explicit datatype on line 1.
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+ttl11_bom.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o>
+nt2_nonascii_bnode.nt ERROR RDFParseException Expected a letter or number or underscore, found: é [line 1]
+nt3_lower_hex.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> "éé"^^<http://www.w3.org/2001/XMLSchema#string>
+c12_prefixed_as_iri.nt OK 1
+    <http://ex.org/s> <rdf:type> <xsd:string>
+r14_dirlang_no_tag.nt OK 1
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
+## Jena riot 6.3.0
+ttl11_bom.nt
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o> .
+nt2_nonascii_bnode.nt
+    _:Bdaaf7d0ba90760bf0e108d19b6eac35b <http://ex.org/p> "x" .
+nt3_lower_hex.nt
+    <http://ex.org/s> <http://ex.org/p> "éé" .
+c12_prefixed_as_iri.nt
+    <http://ex.org/s> <rdf:type> <xsd:string> .
+r14_dirlang_no_tag.nt
+    14:55:11 WARN  riot            :: [line: 1, col: 37] Literal has datatype http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString but no language tag and no base direction
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> .
+## Jena riot 5.2.0
+ttl11_bom.nt
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o> .
+nt2_nonascii_bnode.nt
+    _:B3b35578cae27aa4e9f648d52babe901b <http://ex.org/p> "x" .
+nt3_lower_hex.nt
+    <http://ex.org/s> <http://ex.org/p> "éé" .
+c12_prefixed_as_iri.nt
+    <http://ex.org/s> <rdf:type> <xsd:string> .
+r14_dirlang_no_tag.nt
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> .
+## rapper 2.0.16 (ntriples)
+ttl11_bom.nt
+    rapper: Error - URI ttl11_bom.nt:1 column 0 - Saw '�', expected subject term <URIref> or _:bnodeID
+nt2_nonascii_bnode.nt
+    _:é <http://ex.org/p> "x" .
+nt3_lower_hex.nt
+    <http://ex.org/s> <http://ex.org/p> "\u00E9\u00E9" .
+c12_prefixed_as_iri.nt
+    <http://ex.org/s> <rdf:type> <xsd:string> .
+r14_dirlang_no_tag.nt
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> .

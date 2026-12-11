@@ -1,0 +1,5 @@
+@prefix cdt: <http://w3id.org/lindt/custom_datatypes#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+<observation/123> a sosa:Observation ;
+  sosa:hasSimpleResult "12.4 m"^^cdt:length .

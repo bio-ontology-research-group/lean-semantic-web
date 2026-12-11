@@ -1,0 +1,15 @@
+{
+  "type": "Schema",
+  "start": "http://www.w3.org/ns/Schema",
+  "shapes": [
+    {
+      "id": "http://www.w3.org/ns/Schema",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape"
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}
+rc=0

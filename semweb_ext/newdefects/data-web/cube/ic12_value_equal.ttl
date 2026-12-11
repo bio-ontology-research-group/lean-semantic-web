@@ -1,0 +1,13 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+ex:dsd a qb:DataStructureDefinition ; qb:component [ qb:componentProperty ex:year ], [ qb:componentProperty ex:val ] .
+ex:year a qb:DimensionProperty ; rdfs:range xsd:integer .
+ex:val a qb:MeasureProperty .
+ex:ds a qb:DataSet ; qb:structure ex:dsd .
+ex:o1 a qb:Observation ; qb:dataSet ex:ds ; ex:year "2010"^^xsd:integer ; ex:val 1 .
+ex:o2 a qb:Observation ; qb:dataSet ex:ds ; ex:year "02010"^^xsd:integer ; ex:val 2 .

@@ -1,0 +1,5 @@
+[{"@id":"http://example.com/c1","@type":["http://www.w3.org/ns/odrl/2/Constraint"],
+  "http://www.w3.org/ns/odrl/2/leftOperand":[{"@id":"http://www.w3.org/ns/odrl/2/industry"}],
+  "http://www.w3.org/ns/odrl/2/operator":[{"@id":"http://www.w3.org/ns/odrl/2/eq"}],
+  "http://www.w3.org/ns/odrl/2/rightOperand":[{"@value":"publishing"}],
+  "http://www.w3.org/ns/odrl/2/dataType":[{"@id":"http://www.w3.org/2001/XMLSchema#string"}]}]

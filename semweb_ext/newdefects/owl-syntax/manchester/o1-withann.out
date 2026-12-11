@@ -1,0 +1,72 @@
+== OWL API 3.5.7 : o1-withann.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+LOAD-ERROR ManchesterOWLSyntaxParserException: Encountered Annotations: at line 8 column 16. Expected one of:
+	Datatype name
+	not
+	{
+ (Line 8)
+== OWL API 4.0.2 : o1-withann.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o1-withann.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@31add175
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@31add175
+Encountered Annotations: at line 8 column 16. Expected one of:
+	Datatype name
+	not
+	{
+ (Line 8)
+
+
+== OWL API 4.5.29 : o1-withann.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o1-withann.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@2898ac89
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@2898ac89
+    Stack trace:
+Encountered xsd:integer at line 8 column 46. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Datatype:
+	Dat...
+== OWL API 5.1.20 : o1-withann.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o1-withann.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@46fa7c39
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@46fa7c39
+    Stack trace:
+Encountered xsd:integer at line 8 column 46. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Datatype:
+	Dat...
+== OWL API 5.5.1 : o1-withann.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o1-withann.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@156b88f5
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@156b88f5
+    Stack trace:
+Encountered xsd:integer at line 8 column 46. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Datatype:
+	Dat...

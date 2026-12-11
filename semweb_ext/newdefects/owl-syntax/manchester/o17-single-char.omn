@@ -1,0 +1,6 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Class: o
+Class: e
+Class: E
+  SubClassOf: o, e

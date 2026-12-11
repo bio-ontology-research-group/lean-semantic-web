@@ -1,0 +1,11 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT * WHERE {
+  BIND("--02-29"^^xsd:gMonthDay = "--03-01"^^xsd:gMonthDay AS ?feb29_eq_mar1)
+  BIND(sameTerm(xsd:gMonthDay("--02-29"), "--02-29"^^xsd:gMonthDay) AS ?feb29_cast_ok)
+  BIND(isLiteral("--02-29"^^xsd:gMonthDay) && datatype("--02-29"^^xsd:gMonthDay) = xsd:gMonthDay AS ?dt)
+  BIND("--02-30"^^xsd:gMonthDay = "--02-30"^^xsd:gMonthDay AS ?feb30_selfeq)
+  BIND(STR(xsd:yearMonthDuration("P0Y")) AS ?ymd0)
+  BIND(STR("P1Y"^^xsd:yearMonthDuration - "P1Y"^^xsd:yearMonthDuration) AS ?ymd_sub)
+  BIND(STR("PT1H"^^xsd:dayTimeDuration - "PT1H"^^xsd:dayTimeDuration) AS ?dtd_sub)
+  BIND(STR(xsd:dayTimeDuration("PT36H")) AS ?dtd36)
+}

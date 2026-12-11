@@ -1,0 +1,5 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex: <http://example.org/> .
+ex:S a skos:ConceptScheme ; skos:hasTopConcept ex:dog .
+ex:dog a skos:Concept ; skos:inScheme ex:S ; skos:topConceptOf ex:S ;
+  skos:prefLabel "dog"@en , "hound"@en .

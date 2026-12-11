@@ -1,0 +1,21 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p",
+            "semActs": [
+               {
+                  "type": "SemAct",
+                  "name": "http://ex.example/#a",
+                  "code": " x%y\\z "
+               }
+            ]
+         }
+      }
+   ]
+}
+rc=0

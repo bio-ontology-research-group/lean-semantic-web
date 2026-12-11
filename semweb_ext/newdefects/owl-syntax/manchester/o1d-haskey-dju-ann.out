@@ -1,0 +1,55 @@
+== OWL API 3.5.7 : o1d-haskey-dju-ann.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k>))
+  DisjointUnion(Annotation(rdfs:comment "d") <http://example.org/m#K> <http://example.org/m#C1> <http://example.org/m#C2> )
+  HasKey(Annotation(rdfs:comment "k") <http://example.org/m#K> () (<http://example.org/m#k> ))
+== OWL API 4.0.2 : o1d-haskey-dju-ann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k>))
+  DisjointUnion(Annotation(rdfs:comment "d") <http://example.org/m#K> <http://example.org/m#C1> <http://example.org/m#C2> )
+  HasKey(Annotation(rdfs:comment "k") <http://example.org/m#K> () (<http://example.org/m#k> ))
+== OWL API 4.5.29 : o1d-haskey-dju-ann.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o1d-haskey-dju-ann.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@1dac5ef
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@1dac5ef
+    Stack trace:
+Encountered DisjointUnionOf: at line 8 column 2. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Data...
+== OWL API 5.1.20 : o1d-haskey-dju-ann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(Class(<http://example.org/m#K>))
+  Declaration(DataProperty(<http://example.org/m#k>))
+  DisjointUnion(Annotation(rdfs:comment "d"^^xsd:string) <http://example.org/m#K> <http://example.org/m#C1> <http://example.org/m#C2>)
+  HasKey(Annotation(rdfs:comment "k"^^xsd:string) <http://example.org/m#K> () (<http://example.org/m#k>))
+== OWL API 5.5.1 : o1d-haskey-dju-ann.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o1d-haskey-dju-ann.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@429bffaa
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@429bffaa
+    Stack trace:
+Encountered DisjointUnionOf: at line 8 column 2. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Da...

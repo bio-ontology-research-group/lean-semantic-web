@@ -1,0 +1,18 @@
+PyLD ?
+## URGNA2012
+<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> _:c14n1 .
+_:c14n0 <http://ex.org/p> "v18" .
+## URDNA2015
+<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> _:c14n0 .
+_:c14n1 <http://ex.org/p> "v18" .
+## hand-computed SHA-1 first-degree hashes
+x, reference node kept as _:a : 4327ce24bc8c59a7c715806b22dab9e6739a477e
+x, reference node written _:g  : 4e7dbf778a92fd7ccec771d1618112837e95834a
+y                              : 4e07c045f45f188e994ef159c4890534699c90a0
+rdf-normalize 0.7.0
+## urgna2012
+<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> _:c14n0 .
+_:c14n1 <http://ex.org/p> "v18" .
+## rdfc10
+<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> _:c14n0 .
+_:c14n1 <http://ex.org/p> "v18" .

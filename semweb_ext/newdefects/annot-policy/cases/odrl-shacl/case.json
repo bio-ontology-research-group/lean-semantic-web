@@ -1,0 +1,1 @@
+{"op":"toRdf","input":"input2.json","base":"http://example.org/doc","docs":{"http://www.w3.org/ns/odrl.jsonld":"ctx.json"}}

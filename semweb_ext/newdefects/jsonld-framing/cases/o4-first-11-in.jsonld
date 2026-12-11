@@ -1,0 +1,28 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/",
+  "contains": {
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "http://example.org/library",
+   "@type": "Library",
+   "location": "Athens",
+   "contains": "http://example.org/book"
+  },
+  {
+   "@id": "http://example.org/book",
+   "@type": "Book",
+   "creator": "Plato",
+   "title": "The Republic",
+   "contains": "http://example.org/chapter"
+  },
+  {
+   "@id": "http://example.org/chapter",
+   "@type": "Chapter",
+   "title": "The Introduction"
+  }
+ ]
+}

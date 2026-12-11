@@ -1,0 +1,53 @@
+######## fld/FLDSkyline.xsd
+--- libxml2 (lxml)
+SCHEMA $SCRATCH/xsd/fld/FLDSkyline.xsd loaded
+INVALID fld_directive_as_table.rif
+   line 3 Element '{http://www.w3.org/2007/rif#}Import': This element is not expected. Expected is one of ( {http://www.w3.org/2007/rif#}DIRECTIVE-IMPORT, {http://www.w3.org/2007/rif#}DIRECTIVE-MODULE ).
+   line 4 Element '{http://www.w3.org/2007/rif#}Module': This element is not expected. Expected is one of ( {http://www.w3.org/2007/rif#}DIRECTIVE-IMPORT, {http://www.w3.org/2007/rif#}DIRECTIVE-MODULE ).
+VALID   fld_directive_as_schema.rif
+INVALID fld_aggregate_m0.rif
+   line 5 Element '{http://www.w3.org/2007/rif#}formula': This element is not expected. Expected is ( {http://www.w3.org/2007/rif#}declare ).
+VALID   fld_aggregate_m1.rif
+INVALID fld_empty_list_items.rif
+   line 5 Element '{http://www.w3.org/2007/rif#}items': Missing child element(s). Expected is one of ( {http://www.w3.org/2007/rif#}Const, {http://www.w3.org/2007/rif#}Expr, {http://www.w3.org/2007/rif#}Equal, {http://www.w3.org/2007/rif#}Member, {http://www.w3.org/2007/rif#}Subclass, {http://www.w3.org/2007/rif#}Frame, {http://www.w3.org/2007/rif#}AGGREGATE, {http://www.w3.org/2007/rif#}Min, {http://www.w3.org/2007/rif#}Max, {http://www.w3.org/2007/rif#}Sum ).
+VALID   fld_empty_list_noitems.rif
+INVALID fld_var_row_as_printed.rif
+   line 5 Element '{http://www.w3.org/2007/rif#}Name': This element is not expected. Expected is one of ( {http://www.w3.org/2007/rif#}And, {http://www.w3.org/2007/rif#}Or, {http://www.w3.org/2007/rif#}NEWCONNECTIVE, {http://www.w3.org/2007/rif#}Exists, {http://www.w3.org/2007/rif#}Forall, {http://www.w3.org/2007/rif#}NEWQUANTIFIER, {http://www.w3.org/2007/rif#}Neg, {http://www.w3.org/2007/rif#}Naf, {http://www.w3.org/2007/rif#}Remote, {http://www.w3.org/2007/rif#}Const ).
+INVALID fld_example5_as_printed.rif
+   line 9 Element 'Document': No matching global declaration available for the validation root.
+VALID   fld_Hamlet_published.rif
+--- Xerces-J
+SCHEMA $SCRATCH/xsd/fld/FLDSkyline.xsd loaded
+INVALID fld_directive_as_table.rif
+  error line 3: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Import}'. One of '{"http://www.w3.org/2007/rif#":DIRECTIVE-IMPORT, "http://www.w3.org/2007/rif#":DIRECTIVE-MODULE}' is expected.
+  error line 4: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Module}'. One of '{"http://www.w3.org/2007/rif#":DIRECTIVE-IMPORT, "http://www.w3.org/2007/rif#":DIRECTIVE-MODULE}' is expected.
+  error line 4: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":internal}'. One of '{"http://www.w3.org/2007/rif#":id, "http://www.w3.org/2007/rif#":meta, "http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Expr}' is expected.
+VALID   fld_directive_as_schema.rif
+INVALID fld_aggregate_m0.rif
+  error line 5: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":formula}'. One of '{"http://www.w3.org/2007/rif#":declare}' is expected.
+VALID   fld_aggregate_m1.rif
+INVALID fld_empty_list_items.rif
+  error line 5: cvc-complex-type.2.4.b: The content of element 'items' is not complete. One of '{"http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Expr, "http://www.w3.org/2007/rif#":Equal, "http://www.w3.org/2007/rif#":Member, "http://www.w3.org/2007/rif#":Subclass, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External, "http://www.w3.org/2007/rif#":AGGREGATE, "http://www.w3.org/2007/rif#":NEWTERM}' is expected.
+VALID   fld_empty_list_noitems.rif
+INVALID fld_var_row_as_printed.rif
+  error line 5: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Name}'. One of '{"http://www.w3.org/2007/rif#":And, "http://www.w3.org/2007/rif#":Or, "http://www.w3.org/2007/rif#":NEWCONNECTIVE, "http://www.w3.org/2007/rif#":Exists, "http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":NEWQUANTIFIER, "http://www.w3.org/2007/rif#":Neg, "http://www.w3.org/2007/rif#":Naf, "http://www.w3.org/2007/rif#":Remote, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Expr, "http://www.w3.org/2007/rif#":Equal, "http://www.w3.org/2007/rif#":Member, "http://www.w3.org/2007/rif#":Subclass, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External, "http://www.w3.org/2007/rif#":AGGREGATE, "http://www.w3.org/2007/rif#":NEWTERM, "http://www.w3.org/2007/rif#":Implies}' is expected.
+VALID   fld_example5_as_printed.rif
+VALID   fld_Hamlet_published.rif
+--- JDK
+SCHEMA $SCRATCH/xsd/fld/FLDSkyline.xsd loaded
+INVALID fld_directive_as_table.rif
+  error line 3: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Import}'. One of '{"http://www.w3.org/2007/rif#":DIRECTIVE-IMPORT, "http://www.w3.org/2007/rif#":DIRECTIVE-MODULE}' is expected.
+  error line 4: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Module}'. One of '{"http://www.w3.org/2007/rif#":DIRECTIVE-IMPORT, "http://www.w3.org/2007/rif#":DIRECTIVE-MODULE}' is expected.
+  error line 4: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":internal}'. One of '{"http://www.w3.org/2007/rif#":id, "http://www.w3.org/2007/rif#":meta, "http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Expr}' is expected.
+VALID   fld_directive_as_schema.rif
+INVALID fld_aggregate_m0.rif
+  error line 5: cvc-complex-type.2.4.b: The content of element 'Count' is not complete. One of '{"http://www.w3.org/2007/rif#":declare}' is expected.
+VALID   fld_aggregate_m1.rif
+INVALID fld_empty_list_items.rif
+  error line 5: cvc-complex-type.2.4.b: The content of element 'items' is not complete. One of '{"http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Expr, "http://www.w3.org/2007/rif#":Equal, "http://www.w3.org/2007/rif#":Member, "http://www.w3.org/2007/rif#":Subclass, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External, "http://www.w3.org/2007/rif#":AGGREGATE, "http://www.w3.org/2007/rif#":NEWTERM}' is expected.
+VALID   fld_empty_list_noitems.rif
+INVALID fld_var_row_as_printed.rif
+  error line 5: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Name}'. One of '{"http://www.w3.org/2007/rif#":And, "http://www.w3.org/2007/rif#":Or, "http://www.w3.org/2007/rif#":NEWCONNECTIVE, "http://www.w3.org/2007/rif#":Exists, "http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":NEWQUANTIFIER, "http://www.w3.org/2007/rif#":Neg, "http://www.w3.org/2007/rif#":Naf, "http://www.w3.org/2007/rif#":Remote, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Expr, "http://www.w3.org/2007/rif#":Equal, "http://www.w3.org/2007/rif#":Member, "http://www.w3.org/2007/rif#":Subclass, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External, "http://www.w3.org/2007/rif#":AGGREGATE, "http://www.w3.org/2007/rif#":NEWTERM, "http://www.w3.org/2007/rif#":Implies}' is expected.
+INVALID fld_example5_as_printed.rif
+  error line 9: cvc-elt.1.a: Cannot find the declaration of element 'Document'.
+VALID   fld_Hamlet_published.rif

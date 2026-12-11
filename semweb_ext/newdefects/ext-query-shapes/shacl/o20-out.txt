@@ -1,0 +1,109 @@
+##### pySHACL
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "More than one String shares the same Language" ;
+            sh:resultPath ex:p ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:UniqueLangConstraintComponent ;
+            sh:sourceShape _:n3195fc0f0e754f23bf94bacb93a308acb1 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:b ;
+            sh:resultMessage "More than one String shares the same Language" ;
+            sh:resultPath ex:p ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:UniqueLangConstraintComponent ;
+            sh:sourceShape _:n3195fc0f0e754f23bf94bacb93a308acb1 ] .
+_:n3195fc0f0e754f23bf94bacb93a308acb1 sh:path ex:p ;
+    sh:uniqueLang true .
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "UniqueLang[true] Duplicate langtag: en-GB";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:UniqueLangConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      "colour"@en-GB
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:b;
+                 sh:resultMessage              "UniqueLang[true] Duplicate langtag: en";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:UniqueLangConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      "colour"@en
+               ]
+] .
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "Language \"en-GB\" used more than once";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:UniqueLangConstraintComponent;
+                 sh:sourceShape                _:b0
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:b;
+                 sh:resultMessage              "Language \"en\" used more than once";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:UniqueLangConstraintComponent;
+                 sh:sourceShape                _:b0
+               ]
+] .
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:e922da77-e88f-4f6a-ad12-f5a05fd2a02f> a sh:ValidationResult ;
+  sh:focusNode ns1:a ;
+  sh:resultMessage "Fail at: [sh:path <http://example.org/p> ;\n  sh:uniqueLang true]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:UniqueLangConstraintComponent ;
+  sh:sourceShape _:b0 ;
+  sh:value "en-gb" .
+<urn:uuid:e0618ea1-3233-43b2-9e30-be6d56a0fff6> a sh:ValidationResult ;
+  sh:focusNode ns1:b ;
+  sh:resultMessage "Fail at: [sh:path <http://example.org/p> ;\n  sh:uniqueLang true]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:UniqueLangConstraintComponent ;
+  sh:sourceShape _:b0 ;
+  sh:value "en" .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:e922da77-e88f-4f6a-ad12-f5a05fd2a02f> ;
+  sh:result <urn:uuid:e0618ea1-3233-43b2-9e30-be6d56a0fff6> .
+##### rdf-validate-shacl 0.7.0
+conforms=false
+  http://example.org/a http://www.w3.org/ns/shacl#UniqueLangConstraintComponent
+  http://example.org/b http://www.w3.org/ns/shacl#UniqueLangConstraintComponent

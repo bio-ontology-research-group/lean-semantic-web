@@ -1,0 +1,9 @@
+# sources: https://raw.githubusercontent.com/melaniebouland/ontologie_Ariane/962b0911500ca200ac49c43e3c3e599b0e81e343/public/V6/code/CAO_CRM.owx and https://raw.githubusercontent.com/1moledu/TCC/d15a43ff4f1165d4856723af2d7980f7767c33bb/ontologias/grupos-pet.owx (fetched 11 Dec 2026, kept in scratch)
+## schema file
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+CAO_CRM.owx: INVALID cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2002/07/owl#":AbbreviatedIRI}'. One of '{"http://www.w3.org/2002/07/owl#":IRI}' is expected.
+grupos-pet.owx: INVALID cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2002/07/owl#":AbbreviatedIRI}'. One of '{"http://www.w3.org/2002/07/owl#":IRI}' is expected.
+## schema printed
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+CAO_CRM.owx: VALID
+grupos-pet.owx: VALID

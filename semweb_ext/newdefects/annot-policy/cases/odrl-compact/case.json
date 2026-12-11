@@ -1,0 +1,1 @@
+{"op":"compact","input":"input.json","context":"cctx.json","docs":{"http://www.w3.org/ns/odrl.jsonld":"ctx.json"}}

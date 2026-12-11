@@ -1,0 +1,59 @@
+== Oxigraph 0.5.14 GET /query Accept text/turtle
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+_:dc8f10cbcebf1cb2a1ca15c6905c5d05 a sd:Service ;
+	sd:endpoint <> ;
+	sd:supportedLanguage sd:SPARQL10Query , sd:SPARQL11Query ;
+	sd:resultFormat <http://www.w3.org/ns/formats/SPARQL_Results_JSON> , <http://www.w3.org/ns/formats/SPARQL_Results_XML> , <http://www.w3.org/ns/formats/SPARQL_Results_CSV> , <http://www.w3.org/ns/formats/SPARQL_Results_TSV> , <http://www.w3.org/ns/formats/N-Triples> , <http://www.w3.org/ns/formats/N-Quads> , <http://www.w3.org/ns/formats/Turtle> , <http://www.w3.org/ns/formats/TriG> , <http://www.w3.org/ns/formats/N3> , <http://www.w3.org/ns/formats/RDF_XML> ;
+	sd:feature sd:BasicFederatedQuery , sd:EmptyGraphs ;
+	sd:defaultEntailmentRegime <http://www.w3.org/ns/entailment/Simple> ;
+	sd:extensionFunction <http://www.opengis.net/def/function/geosparql/area> , <http://www.opengis.net/def/function/geosparql/asGeoJSON> , <http://www.opengis.net/def/function/geosparql/centroid> , <http://www.opengis.net/def/function/geosparql/convexHull> , <http://www.opengis.net/def/function/geosparql/coordinateDimension> , <http://www.opengis.net/def/function/geosparql/difference> , <http://www.opengis.net/def/function/geosparql/dimension> , <http://www.opengis.net/def/function/geosparql/distance> , <http://www.opengis.net/def/function/geosparql/ehContains> , <http://www.opengis.net/def/function/geosparql/ehCoveredBy> , <http://www.opengis.net/def/function/geosparql/ehCovers> , <http://www.opengis.net/def/function/geosparql/ehDisjoint> , <http://www.opengis.net/def/function/geosparql/ehEquals> , <http://www.opengis.net/def/function/geosparql/ehInside> , <http://www.opengis.net/def/function/geosparql/ehMeet> , <http://www.opengis.net/def/function/geosparql/ehOverlap> , <http://www.opengis.net/def/function/geosparql/envelope> , <http://www.opengis.net/def/function/geosparql/getSRID> , <http://www.opengis.net/def/function/geosparql/intersection> , <http://www.opengis.net/def/function/geosparql/isEmpty> , <http://www.opengis.net/def/function/geosparql/isSimple> , <http://www.opengis.net/def/function/geosparql/length> , <http://www.opengis.net/def/function/geosparql/perimeter> , <http://www.opengis.net/def/function/geosparql/rcc8dc> , <http://www.opengis.net/def/function/geosparql/rcc8ec> , <http://www.opengis.net/def/function/geosparql/rcc8eq> , <http://www.opengis.net/def/function/geosparql/rcc8ntpp> , <http://www.opengis.net/def/function/geosparql/rcc8ntppi> , <http://www.opengis.net/def/function/geosparql/rcc8po> , <http://www.opengis.net/def/function/geosparql/rcc8tpp> , <http://www.opengis.net/def/function/geosparql/rcc8tppi> , <http://www.opengis.net/def/function/geosparql/relate> , <http://www.opengis.net/def/function/geosparql/sfContains> , <http://www.opengis.net/def/function/geosparql/sfCrosses> , <http://www.opengis.net/def/function/geosparql/sfDisjoint> , <http://www.opengis.net/def/function/geosparql/sfEquals> , <http://www.opengis.net/def/function/geosparql/sfIntersects> , <http://www.opengis.net/def/function/geosparql/sfOverlaps> , <http://www.opengis.net/def/function/geosparql/sfTouches> , <http://www.opengis.net/def/function/geosparql/sfWithin> , <http://www.opengis.net/def/function/geosparql/spatialDimension> , <http://www.opengis.net/def/function/geosparql/symDifference> , <http://www.opengis.net/def/function/geosparql/union> .
+
+== rdflib-endpoint 0.6.3 GET / Accept text/turtle
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sd:Service ;
+    rdfs:label "SPARQL endpoint for RDFLib graph" ;
+    dc:description """A SPARQL endpoint to serve any logic implemented in Python. 
+[Source code](https://github.com/vemonet/rdflib-endpoint)""" ;
+    sd:defaultDataset [ a sd:Dataset ;
+            sd:defaultGraph [ a sd:Graph ] ;
+            sd:namedGraph [ a sd:NamedGraph ;
+                    sd:graph [ a sd:Graph ;
+                            void:triples 1 ] ;
+                    sd:name <http://ex/g1> ],
+                [ a sd:NamedGraph ;
+                    sd:graph [ a sd:Graph ;
+                            void:triples 1 ] ;
+                    sd:name <http://ex/g2> ] ] ;
+    sd:endpoint <http://127.0.0.1:8000/> ;
+    sd:feature sd:BasicFederatedQuery,
+        sd:UnionDefaultGraph ;
+    sd:inputFormat formats:JSON_LD,
+        formats:N_Quads,
+        formats:N_Triples,
+        formats:RDF_XML,
+        formats:TriG,
+        formats:Turtle ;
+    sd:resultFormat formats:RDF_XML,
+        formats:SPARQL_Results_CSV,
+        formats:SPARQL_Results_JSON,
+        formats:Turtle ;
+    sd:supportedLanguage sd:SPARQL11Query,
+        sd:SPARQL11Update .
+
+
+== Fuseki 6.3.0 GET /ds/sparql and /ds
+Service Description: /ds/sparql
+ status=404
+<http://ex/d> <http://ex/p> "default" .
+<http://ex/x2> <http://ex/p> "g2" <http://ex/g2> .
+<http://ex/x1> <http://ex/p> "g1" <http://ex/g1> .
+ status=200
+
+== RDF4J 5.3.2 GET repository endpoint
+Missing parameter: query status=400

@@ -1,0 +1,11 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "url": "doubles.csv",
+  "tableSchema": {
+    "columns": [
+      {"name": "name", "titles": "name"},
+      {"name": "d", "titles": "d", "datatype": "double"}
+    ],
+    "aboutUrl": "#{name}"
+  }
+}

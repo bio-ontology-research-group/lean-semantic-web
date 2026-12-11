@@ -1,0 +1,88 @@
+=== o21_ym_draft_ex1.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+2026-12-11 15:04:33 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), subtractDateTimesYieldingYearMonthDuration([?urn:v:r, "2000-10-30T11:12:00"^^dateTime, "1999-11-28T09:00:00"^^dateTime])] => [res(?urn:v:x,?urn:v:r)]): No builtin for http://www.w3.org/2003/11/swrlb#subtractDateTimesYieldingYearMonthDuration
+openllet consistent=true
+IND i types: | a->1^^integer
+=== o21_ym_draft_ex3.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+2026-12-11 15:04:34 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), subtractDateTimesYieldingYearMonthDuration([?urn:v:r, "2004-04-30T00:00:00"^^dateTime, "2004-03-28T09:00:00"^^dateTime])] => [res(?urn:v:x,?urn:v:r)]): No builtin for http://www.w3.org/2003/11/swrlb#subtractDateTimesYieldingYearMonthDuration
+openllet consistent=true
+IND i types: | a->1^^integer
+=== o22_dateTime_check.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet consistent=true
+IND i types: | a->1^^integer | res->yes^^string
+=== o22_dateTime_tz_dur.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet ERROR: openllet.atom.OpenError: Unsupported rule Rule([a(?urn:v:x,?urn:v:p), dateTime([?urn:v:r, "2004"^^integer, "4"^^integer, "30"^^integer, "10"^^integer, "0"^^integer, "0"^^integer, "PT5H"^^dayTimeDuration])] => [res(?urn:v:x,?urn:v:r)])
+=== o22_dateTime_tz_int.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet ERROR: openllet.atom.OpenError: Unsupported rule Rule([a(?urn:v:x,?urn:v:p), dateTime([?urn:v:r, "2004"^^integer, "4"^^integer, "30"^^integer, "10"^^integer, "0"^^integer, "0"^^integer, "300"^^integer])] => [res(?urn:v:x,?urn:v:r)])
+=== o22_dateTime_tz_string.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet ERROR: openllet.atom.OpenError: Unsupported rule Rule([a(?urn:v:x,?urn:v:p), dateTime([?urn:v:r, "2004"^^integer, "4"^^integer, "30"^^integer, "10"^^integer, "0"^^integer, "0"^^integer, "+05:00"^^string])] => [res(?urn:v:x,?urn:v:r)])
+=== o23_divideYM.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+2026-12-11 15:04:38 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), divideYearMonthDurations([?urn:v:r, "P1Y"^^yearMonthDuration, "2"^^integer])] => [res(?urn:v:x,?urn:v:r)]): No builtin for http://www.w3.org/2003/11/swrlb#divideYearMonthDurations
+openllet consistent=true
+IND i types: | a->1^^integer
+=== o24_dates_dt.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+2026-12-11 15:04:39 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), subtractDatesYieldingDayTimeDuration([?urn:v:r, "2000-10-30"^^date, "1999-11-28Z"^^date])] => [res(?urn:v:x,?urn:v:r)]): No builtin for http://www.w3.org/2003/11/swrlb#subtractDatesYieldingDayTimeDuration
+openllet consistent=true
+IND i types: | a->1^^integer
+=== o25_year0.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+2026-12-11 15:04:40 WARNING openllet.core.rules.builtins.ComparisonTesters$OrderingTester test Unexpected datatype reasoner exception comparaing two literals ('literal(0000-01-01,(),http://www.w3.org/2001/XMLSchema#date)','literal(0001-01-01,(),http://www.w3.org/2001/XMLSchema#date)'). Treating as incomparable.
+openllet.core.datatypes.exceptions.InvalidLiteralException: '0000-01-01' is not in the lexical space of datatype http://www.w3.org/2001/XMLSchema#date
+	at openllet.core.datatypes.types.datetime.AbstractTimelineDatatype.getValue(AbstractTimelineDatatype.java:73)
+	at openllet.core.datatypes.types.datetime.AbstractTimelineDatatype.getCanonicalRepresentation(AbstractTimelineDatatype.java:27)
+	at openllet.core.datatypes.DatatypeReasonerImpl.getCanonicalRepresentation(DatatypeReasonerImpl.java:368)
+	at openllet.core.rules.builtins.ComparisonTesters$OrderingTester.test(ComparisonTesters.java:156)
+	at openllet.core.rules.builtins.BinaryTester.test(BinaryTester.java:33)
+	at openllet.core.rules.builtins.TesterBuiltIn.apply(TesterBuiltIn.java:108)
+	at openllet.core.rules.rete.BetaBuiltinNode.activate(BetaBuiltinNode.java:45)
+	at openllet.core.rules.rete.BetaNode.activateChildren(BetaNode.java:28)
+	at openllet.core.rules.rete.BetaTopNode.activate(BetaTopNode.java:33)
+	at openllet.core.rules.rete.AlphaNode.lambda$activate$1(AlphaNode.java:49)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at openllet.core.rules.rete.AlphaNode.activate(AlphaNode.java:49)
+	at openllet.core.rules.rete.AlphaEdgeNode.activate(AlphaEdgeNode.java:76)
+	at openllet.core.rules.rete.AlphaNetwork.activateEdge(AlphaNetwork.java:161)
+	at openllet.core.rules.rete.AlphaNetwork.activateIndividual(AlphaNetwork.java:140)
+	at java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)
+	at openllet.core.rules.rete.AlphaNetwork.activateAll(AlphaNetwork.java:119)
+	at openllet.core.rules.rete.Interpreter.run(Interpreter.java:60)
+	at openllet.core.rules.ContinuousRulesStrategy.applyRete(ContinuousRulesStrategy.java:145)
+	at openllet.core.rules.ContinuousRulesStrategy.complete(ContinuousRulesStrategy.java:224)
+	at openllet.core.boxes.abox.ABoxImpl.lambda$isConsistent$12(ABoxImpl.java:1417)
+	at openllet.core.utils.Timers.execute(Timers.java:118)
+	at openllet.core.boxes.abox.ABoxImpl.isConsistent(ABoxImpl.java:1417)
+	at openllet.core.boxes.abox.ABoxImpl.isConsistent(ABoxImpl.java:1269)
+	at openllet.core.KnowledgeBaseImpl.consistency(KnowledgeBaseImpl.java:1802)
+	at openllet.core.KnowledgeBaseImpl.isConsistent(KnowledgeBaseImpl.java:1877)
+	at openllet.core.KnowledgeBaseImplFullSync.isConsistent(KnowledgeBaseImplFullSync.java:403)
+	at openllet.owlapi.PelletReasoner.isConsistent(PelletReasoner.java:1032)
+	at SProbe.main(SProbe.java:25)
+Caused by: java.lang.IllegalArgumentException: "0000-01-01" is not a valid representation of an XML Gregorian Calendar value.
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.datatype.XMLGregorianCalendarImpl.<init>(XMLGregorianCalendarImpl.java:458)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.datatype.DatatypeFactoryImpl.newXMLGregorianCalendar(DatatypeFactoryImpl.java:536)
+	at openllet.core.datatypes.types.datetime.AbstractTimelineDatatype.getValue(AbstractTimelineDatatype.java:61)
+	... 28 more
+
+openllet consistent=false
+=== o26_lessThan_a_B.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet consistent=true
+IND i types: | a->1^^integer
+=== o26_lessThan_B_a.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet consistent=true
+IND i types: | a->1^^integer | res->yes^^string
+=== o27_anyURI_check.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet ERROR: openllet.atom.OpenError: Unsupported rule Rule([a(?urn:v:x,?urn:v:p), anyURI(["http://example.org/p"^^anyURI, ?urn:v:r, ?urn:v:h, ?urn:v:po, ?urn:v:pa, ?urn:v:q, ?urn:v:f])] => [res(?urn:v:x,?urn:v:r)])
+=== o27_anyURI_noport.ofn
+AX: DataPropertyAssertion(<http://example.org/t#a> <http://example.org/t#i> "1"^^xsd:integer)
+openllet consistent=true
+IND i types: | a->1^^integer | res->http://example.org/p^^string

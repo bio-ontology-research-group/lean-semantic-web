@@ -1,0 +1,86 @@
+######## bld/BLDRule.xsd
+--- libxml2 (lxml)
+SCHEMA $SCRATCH/xsd/bld/BLDRule.xsd loaded
+INVALID bld_ex8_published.rif
+   line 14 Element '{http://www.w3.org/2007/rif#}Document', attribute '{http://www.w3.org/XML/1998/namespace}base': The attribute '{http://www.w3.org/XML/1998/namespace}base' is not allowed.
+VALID   bld_ex8_without_xmlbase.rif
+VALID   core_ground_list_external.rif
+INVALID core_bogus_GROUNDUNITERM.rif
+   line 9 Element '{http://www.w3.org/2007/rif#}GROUNDUNITERM': This element is not expected. Expected is one of ( {http://www.w3.org/2007/rif#}id, {http://www.w3.org/2007/rif#}meta, {http://www.w3.org/2007/rif#}op ).
+INVALID annotated_head_and.rif
+   line 8 Element '{http://www.w3.org/2007/rif#}id': This element is not expected. Expected is ( {http://www.w3.org/2007/rif#}formula ).
+VALID   unannotated_head_and.rif
+INVALID import_location_const.rif
+   line 3 Element '{http://www.w3.org/2007/rif#}location': Element content is not allowed, because the type definition is simple.
+VALID   import_location_text.rif
+--- Xerces-J
+SCHEMA $SCRATCH/xsd/bld/BLDRule.xsd loaded
+INVALID bld_ex8_published.rif
+  error line 14: cvc-complex-type.3.2.2: Attribute 'xml:base' is not allowed to appear in element 'Document'.
+VALID   bld_ex8_without_xmlbase.rif
+VALID   core_ground_list_external.rif
+INVALID core_bogus_GROUNDUNITERM.rif
+  error line 9: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":GROUNDUNITERM}'. One of '{"http://www.w3.org/2007/rif#":id, "http://www.w3.org/2007/rif#":meta, "http://www.w3.org/2007/rif#":op}' is expected.
+INVALID annotated_head_and.rif
+  error line 8: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":id}'. One of '{"http://www.w3.org/2007/rif#":formula}' is expected.
+VALID   unannotated_head_and.rif
+INVALID import_location_const.rif
+  error line 3: cvc-type.3.1.2: Element 'location' is a simple type, so it must have no element information item [children].
+VALID   import_location_text.rif
+--- JDK
+SCHEMA $SCRATCH/xsd/bld/BLDRule.xsd loaded
+INVALID bld_ex8_published.rif
+  error line 14: cvc-complex-type.3.2.2: Attribute 'xml:base' is not allowed to appear in element 'Document'.
+VALID   bld_ex8_without_xmlbase.rif
+VALID   core_ground_list_external.rif
+INVALID core_bogus_GROUNDUNITERM.rif
+  error line 9: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":GROUNDUNITERM}'. One of '{"http://www.w3.org/2007/rif#":id, "http://www.w3.org/2007/rif#":meta, "http://www.w3.org/2007/rif#":op}' is expected.
+INVALID annotated_head_and.rif
+  error line 8: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":id}'. One of '{"http://www.w3.org/2007/rif#":formula}' is expected.
+VALID   unannotated_head_and.rif
+INVALID import_location_const.rif
+  error line 3: cvc-type.3.1.2: Element 'location' is a simple type, so it must have no element information item [children].
+VALID   import_location_text.rif
+######## core/CoreRule.xsd
+--- libxml2 (lxml)
+SCHEMA $SCRATCH/xsd/core/CoreRule.xsd loaded
+INVALID bld_ex8_published.rif
+   line 14 Element '{http://www.w3.org/2007/rif#}Document', attribute '{http://www.w3.org/XML/1998/namespace}base': The attribute '{http://www.w3.org/XML/1998/namespace}base' is not allowed.
+VALID   bld_ex8_without_xmlbase.rif
+INVALID core_ground_list_external.rif
+   line 10 Element '{http://www.w3.org/2007/rif#}op': This element is not expected. Expected is ( {http://www.w3.org/2007/rif#}GROUNDUNITERM ).
+VALID   core_bogus_GROUNDUNITERM.rif
+INVALID annotated_head_and.rif
+   line 8 Element '{http://www.w3.org/2007/rif#}id': This element is not expected. Expected is ( {http://www.w3.org/2007/rif#}formula ).
+VALID   unannotated_head_and.rif
+INVALID import_location_const.rif
+   line 3 Element '{http://www.w3.org/2007/rif#}location': Element content is not allowed, because the type definition is simple.
+VALID   import_location_text.rif
+--- Xerces-J
+SCHEMA $SCRATCH/xsd/core/CoreRule.xsd loaded
+INVALID bld_ex8_published.rif
+  error line 14: cvc-complex-type.3.2.2: Attribute 'xml:base' is not allowed to appear in element 'Document'.
+VALID   bld_ex8_without_xmlbase.rif
+INVALID core_ground_list_external.rif
+  error line 10: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":op}'. One of '{"http://www.w3.org/2007/rif#":GROUNDUNITERM}' is expected.
+VALID   core_bogus_GROUNDUNITERM.rif
+INVALID annotated_head_and.rif
+  error line 8: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":id}'. One of '{"http://www.w3.org/2007/rif#":formula}' is expected.
+VALID   unannotated_head_and.rif
+INVALID import_location_const.rif
+  error line 3: cvc-type.3.1.2: Element 'location' is a simple type, so it must have no element information item [children].
+VALID   import_location_text.rif
+--- JDK
+SCHEMA $SCRATCH/xsd/core/CoreRule.xsd loaded
+INVALID bld_ex8_published.rif
+  error line 14: cvc-complex-type.3.2.2: Attribute 'xml:base' is not allowed to appear in element 'Document'.
+VALID   bld_ex8_without_xmlbase.rif
+INVALID core_ground_list_external.rif
+  error line 10: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":op}'. One of '{"http://www.w3.org/2007/rif#":GROUNDUNITERM}' is expected.
+VALID   core_bogus_GROUNDUNITERM.rif
+INVALID annotated_head_and.rif
+  error line 8: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":id}'. One of '{"http://www.w3.org/2007/rif#":formula}' is expected.
+VALID   unannotated_head_and.rif
+INVALID import_location_const.rif
+  error line 3: cvc-type.3.1.2: Element 'location' is a simple type, so it must have no element information item [children].
+VALID   import_location_text.rif

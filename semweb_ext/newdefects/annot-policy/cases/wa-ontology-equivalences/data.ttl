@@ -1,0 +1,3 @@
+@prefix as: <http://www.w3.org/ns/activitystreams#> . @prefix oa: <http://www.w3.org/ns/oa#> . @prefix dc: <http://purl.org/dc/elements/1.1/> .
+<http://example.org/note1> a as:Note .
+<http://example.org/anno1> as:context <http://example.org/scope1> ; oa:processingLanguage "en" .

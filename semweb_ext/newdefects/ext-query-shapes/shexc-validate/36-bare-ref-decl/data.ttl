@@ -1,0 +1,2 @@
+@prefix ex: <http://ex.example/#> .
+ex:n ex:p 1 .

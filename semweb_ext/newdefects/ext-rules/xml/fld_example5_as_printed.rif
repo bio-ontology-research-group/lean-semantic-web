@@ -1,0 +1,169 @@
+<!DOCTYPE Document [
+  <!ENTITY dc     "http://purl.org/dc/terms/">
+  <!ENTITY ex     "http://example.org/ontology#">
+  <!ENTITY rif    "http://www.w3.org/2007/rif#">
+  <!ENTITY xs     "http://www.w3.org/2001/XMLSchema#">
+]>
+
+<Document
+        xml:base="http://www.shakespeare-literature.com/Hamlet/">
+        dialect="FOL">
+  <payload>
+   <Group>
+    <meta>
+      <Frame>
+        <object>
+          <Const type="&rif;iri">assertions</Const>
+        </object>
+        <slot ordered="yes">
+          <Const type="&rif;iri">&dc;title</Const>
+          <Const type="&xs;string">Hamlet</Const>
+        </slot>
+        <slot ordered="yes">
+          <Const type="&rif;iri">&dc;creator</Const>
+          <Const type="&xs;string">Shakespeare</Const>
+        </slot>
+      </Frame>
+    </meta>
+    <sentence>
+     <Exists>
+       <declare><Var>X</Var></declare>
+       <formula>
+         <And>
+           <formula>
+             <Member>
+               <instance><Var>X</Var></instance>
+               <class><Const type="&rif;iri">ex:RottenThing</Const></class>
+             </Member>
+           </formula>
+           <formula>
+             <Atom>
+               <op><Const type="&rif;iri">ex:partof</Const></op>
+               <args ordered="yes">
+                 <Var>X</Var>
+                 <Const type="&rif;iri">http://www.denmark.dk</Const>
+               </args>
+             </Atom>
+           </formula>
+         </And>
+       </formula>
+     </Exists>
+    </sentence>
+    <sentence>
+     <Forall>
+       <declare><Var>X</Var></declare>
+       <formula>
+         <Or>
+           <formula>
+             <Atom>
+               <op><Const type="&rif;iri">tobe</Const></op>
+               <args ordered="yes"><Var>X</Var></args>
+             </Atom>
+           </formula>
+           <formula>
+             <Naf>
+               <formula>
+                 <Atom>
+                   <op><Const type="&rif;iri">tobe</Const></op>
+                   <args ordered="yes"><Var>X</Var></args>
+                 </Atom>
+               </formula>
+             </Naf>
+           </formula>
+         </Or>
+       </formula>
+     </Forall>
+    </sentence>
+    <sentence>
+     <Forall>
+       <declare><Var>X</Var></declare>
+       <formula>
+         <Implies>
+           <if>
+             <Member>
+               <instance><Var>X</Var></instance>
+               <class><Const type="&rif;iri">ex:man</Const></class>
+             </Member>
+           </if>
+           <then>
+             <And>
+               <formula>
+                 <Exists>
+                   <declare><Var>B</Var></declare>
+                   <formula>
+                    <And>
+                     <formula>
+                       <Atom>
+                         <op><Const type="&rif;iri">ex:has</Const></op>
+                         <args>
+                           <Var>X</Var>
+                           <Var>B</Var>
+                         </args>
+                       </Atom>
+                     </formula>
+                     <formula>
+                       <Member>
+                         <instance><Var>B</Var></instance>
+                         <class><Const type="&rif;iri">ex:business</Const></class>
+                       </Member>
+                     </formula>
+                   </And>
+                  </formula>
+                 </Exists>
+               </formula>
+               <formula>
+                 <Exists>
+                   <declare><Var>D</Var></declare>
+                   <formula>
+                    <And>
+                     <formula>
+                       <Atom>
+                         <op><Const type="&rif;iri">ex:has</Const></op>
+                         <args>
+                           <Var>X</Var>
+                           <Var>D</Var>
+                         </args>
+                       </Atom>
+                     </formula>
+                     <formula>
+                       <Member>
+                         <instance><Var>D</Var></instance>
+                         <class><Const type="&rif;iri">ex:desire</Const></class>
+                       </Member>
+                     </formula>
+                   </And>
+                  </formula>
+                 </Exists>
+               </formula>
+             </And>
+           </then>
+         </Implies>
+       </formula>
+     </Forall>
+   </sentence>
+   <sentence>
+     <Group>
+       <meta>
+         <Frame>
+           <object>
+             <Const type="&rif;iri">facts</Const>
+           </object>
+         </Frame>
+       </meta>
+       <sentence>
+         <Member>
+           <instance><Const type="&rif;iri">Yorick</Const></instance>
+           <class><Const type="&rif;iri">ex:poor</Const></class>
+         </Member>
+       </sentence>
+       <sentence>
+         <Member>
+           <instance><Const type="&rif;iri">Hamlet</Const></instance>
+           <class><Const type="&rif;iri">ex:prince</Const></class>
+         </Member>
+       </sentence>
+     </Group>
+    </sentence>
+   </Group>
+  </payload>
+ </Document>

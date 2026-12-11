@@ -1,0 +1,2 @@
+prefix ex: <http://ex.example/#>
+ex:S iri minlength 3

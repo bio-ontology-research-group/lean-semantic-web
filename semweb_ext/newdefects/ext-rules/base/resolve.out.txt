@@ -1,0 +1,7 @@
+java.net.URI 21.0.11: http://example.com/John
+java.net.URI 21.0.11: http://example.com/Mary
+Python 3.12.12 urllib.parse.urljoin: http://example.com/John
+Python 3.12.12 urllib.parse.urljoin: http://example.com/Mary
+node v20.19.2 WHATWG URL: http://example.com/John
+node v20.19.2 WHATWG URL: http://example.com/Mary
+rdflib 7.6.0 Turtle with base: ['http://example.com/John', 'http://example.com/Mary']

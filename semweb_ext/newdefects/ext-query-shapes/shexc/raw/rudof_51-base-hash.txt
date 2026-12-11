@@ -1,0 +1,16 @@
+{
+  "@context": "http://www.w3.org/ns/shex.jsonld",
+  "type": "Schema",
+  "start": "http://www.w3.org/ns/Schema",
+  "shapes": [
+    {
+      "type": "ShapeDecl",
+      "id": "http://www.w3.org/ns/Schema",
+      "abstract": false,
+      "shapeExpr": {
+        "type": "Shape"
+      }
+    }
+  ],
+  "base": "http://www.w3.org/ns/shex#"
+}rc=0

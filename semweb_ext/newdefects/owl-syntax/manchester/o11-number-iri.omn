@@ -1,0 +1,6 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+  Annotations: creationYear 2008
+AnnotationProperty: creationYear
+Class: A
+  Annotations: creationYear 2008

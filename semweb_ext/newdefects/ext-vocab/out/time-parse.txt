@@ -1,0 +1,38 @@
+=== time51-printed.ttl
+--- Jena riot 6.3.0 --validate
+   14:54:27 ERROR riot            :: [line: 8, col: 28] Triples not terminated by DOT
+   exit=1
+--- rdflib
+   rdflib 7.6.0: FAIL BadSyntax: at line 8 of <>:
+--- RDF4J Rio 5.3.2 (default, then verify datatype values)
+   time51-printed.ttl: FAIL Expected '.', found '-' [line 8]
+      FATAL l8: Expected '.', found '-'
+   time51-printed.ttl: FAIL Expected '.', found '-' [line 8]
+      FATAL l8: Expected '.', found '-'
+=== time51-quoted.ttl
+--- Jena riot 6.3.0 --validate
+   exit=0
+--- rdflib
+   rdflib 7.6.0: OK triples=15 ill_typed=[]
+--- RDF4J Rio 5.3.2 (default, then verify datatype values)
+   time51-quoted.ttl: OK triples=15
+   time51-quoted.ttl: OK triples=15 (verify datatypes)
+=== time56-printed.ttl
+--- Jena riot 6.3.0 --validate
+   14:54:31 WARN  riot            :: [line: 16, col: 24] Lexical form '2006-11-05T18:00:00-5:00' not valid for datatype XSD dateTimeStamp
+   14:54:31 WARN  riot            :: [line: 20, col: 24] Lexical form '2006-11-05T14:00:00-8:00' not valid for datatype XSD dateTimeStamp
+   exit=0
+--- rdflib
+   rdflib 7.6.0: OK triples=11 ill_typed=[]
+--- RDF4J Rio 5.3.2 (default, then verify datatype values)
+   time56-printed.ttl: OK triples=11
+   time56-printed.ttl: FAIL '2006-11-05T18:00:00-5:00' is not a valid value for datatype http://www.w3.org/2001/XMLSchema#dateTimeStamp [line 16]
+      ERROR l16: '2006-11-05T18:00:00-5:00' is not a valid value for datatype http://www.w3.org/2001/XMLSchema#dateTimeStamp
+=== time56-fixed.ttl
+--- Jena riot 6.3.0 --validate
+   exit=0
+--- rdflib
+   rdflib 7.6.0: OK triples=11 ill_typed=[]
+--- RDF4J Rio 5.3.2 (default, then verify datatype values)
+   time56-fixed.ttl: OK triples=11
+   time56-fixed.ttl: OK triples=11 (verify datatypes)

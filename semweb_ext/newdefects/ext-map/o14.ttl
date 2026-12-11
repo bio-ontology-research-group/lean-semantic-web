@@ -1,0 +1,15 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.org/ns#> .
+# XMAP O14: relative IRIs whose first segment holds a colon; plus a plain relative template.
+<http://example.org/map#TM1> rr:logicalTable [ rr:tableName "T" ];
+  rr:subjectMap [ rr:template "{ID}:{V}" ];
+  rr:predicateObjectMap [ rr:predicate ex:p1; rr:objectMap [ rr:constant "template {ID}:{V}" ] ] .
+<http://example.org/map#TM2> rr:logicalTable [ rr:tableName "T" ];
+  rr:subjectMap [ rr:column "C"; rr:termType rr:IRI ];
+  rr:predicateObjectMap [ rr:predicate ex:p2; rr:objectMap [ rr:constant "column C = 1:x" ] ] .
+<http://example.org/map#TM3> rr:logicalTable [ rr:tableName "T" ];
+  rr:subjectMap [ rr:template "r/{ID}" ];
+  rr:predicateObjectMap [ rr:predicate ex:p3; rr:objectMap [ rr:constant "template r/{ID}" ] ] .
+<http://example.org/map#TM4> rr:logicalTable [ rr:tableName "T" ];
+  rr:subjectMap [ rr:template "http://example.com/{ID}#me" ];
+  rr:predicateObjectMap [ rr:predicate ex:p4; rr:objectMap [ rr:constant "absolute template with fragment" ] ] .

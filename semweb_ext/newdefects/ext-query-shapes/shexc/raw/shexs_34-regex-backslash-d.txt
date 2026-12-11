@@ -1,0 +1,13 @@
+line 2:14 token recognition error at: '\'
+line 2:15 token recognition error at: 'd+'
+line 2:13 no viable alternative at input 'ex:p/^'
+line 2:12 mismatched input '/' expecting {'!', '(', '.', '@', '{', '-', '[', '&', KW_EXTENDS, KW_RESTRICTS, KW_EXTERNAL, KW_CLOSED, KW_EXTRA, KW_LITERAL, KW_IRI, KW_NONLITERAL, KW_BNODE, KW_MININCLUSIVE, KW_MINEXCLUSIVE, KW_MAXINCLUSIVE, KW_MAXEXCLUSIVE, KW_LENGTH, KW_MINLENGTH, KW_MAXLENGTH, KW_TOTALDIGITS, KW_FRACTIONDIGITS, KW_NOT, IRIREF, PNAME_NS, PNAME_LN, ATPNAME_NS, ATPNAME_LN, REGEXP}
+Error Error at 2:14 token recognition error at: '\'
+
+Error at 2:15 token recognition error at: 'd+'
+
+Error at 2:13 no viable alternative at input 'ex:p/^'
+
+Error at 2:12 mismatched input '/' expecting {'!', '(', '.', '@', '{', '-', '[', '&', KW_EXTENDS, KW_RESTRICTS, KW_EXTERNAL, KW_CLOSED, KW_EXTRA, KW_LITERAL, KW_IRI, KW_NONLITERAL, KW_BNODE, KW_MININCLUSIVE, KW_MINEXCLUSIVE, KW_MAXINCLUSIVE, KW_MAXEXCLUSIVE, KW_LENGTH, KW_MINLENGTH, KW_MAXLENGTH, KW_TOTALDIGITS, KW_FRACTIONDIGITS, KW_NOT, IRIREF, PNAME_NS, PNAME_LN, ATPNAME_NS, ATPNAME_LN, REGEXP}
+
+rc=1

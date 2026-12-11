@@ -1,0 +1,41 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal spaces.csv
+_:g461260 <file:$CASE/spaces.csv#a> "  x  " .
+_:g461260 <file:$CASE/spaces.csv#b> "  y  " .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal spaces.csv
+[
+  {
+    "a": "  x  ",
+    "b": "  y  "
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular spaces.csv
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t spaces.csv -m minimal
+
+_:bnode__1 <file:$CASE/spaces.csv#a>
+    "x";
+  <file:$CASE/spaces.csv#b>
+    "y" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py spaces.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "spaces.csv",
+   "row": [
+    {
+     "url": "spaces.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "  x  ",
+       "_col.2": "  y  "
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v spaces.csv
+OK

@@ -1,0 +1,11 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/"
+ },
+ "@type": "S",
+ "label": {
+  "@value": {},
+  "@language": {},
+  "@direction": []
+ }
+}

@@ -1,0 +1,3 @@
+{"@context":"http://www.w3.org/ns/anno.jsonld","id":"http://example.org/page42","type":"AnnotationPage",
+ "partOf":{"id":"http://example.org/collection1","total":2},"prev":"http://example.org/page41","startIndex":1,
+ "items":[{"id":"http://example.org/anno2","type":"Annotation","body":"http://example.net/comment2","target":"http://example.com/book/chapter2"}]}

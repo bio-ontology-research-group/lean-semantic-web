@@ -1,0 +1,69 @@
+repo:w3c/sdw-sosa-ssn+syntax+example 19 
+  557 Provide JSON-LD versions of all RDF examples open https://github.com/w3c/sdw-sosa-ssn/issues/557
+  573 CR transition request (vocab-ssn-2023) open https://github.com/w3c/sdw-sosa-ssn/issues/573
+  525 Repository checks in Linked-Data Python, and a script that publishes the namespace closed https://github.com/w3c/sdw-sosa-ssn/pull/525
+  455 Respec error in config.js closed https://github.com/w3c/sdw-sosa-ssn/issues/455
+  373 Example for OMS section closed https://github.com/w3c/sdw-sosa-ssn/issues/373
+  350 minor syntax fixes in examples closed https://github.com/w3c/sdw-sosa-ssn/pull/350
+  372 syntax highlighting for Turtle with respec closed https://github.com/w3c/sdw-sosa-ssn/issues/372
+  347 Example 27 - minor glitch closed https://github.com/w3c/sdw-sosa-ssn/issues/347
+  224 Modelling of monitoring campaign / activity / project closed https://github.com/w3c/sdw-sosa-ssn/issues/224
+  307 bug: Do not use xsd:minInclusive and xsd:maxInclusive closed https://github.com/w3c/sdw-sosa-ssn/issues/307
+repo:w3c/sdw-sosa-ssn+prefix+example 24 
+  581 Namespaces: write every core term with sosa:, and check the names closed https://github.com/w3c/sdw-sosa-ssn/pull/581
+  559 http vs https namespace closed https://github.com/w3c/sdw-sosa-ssn/issues/559
+  525 Repository checks in Linked-Data Python, and a script that publishes the namespace closed https://github.com/w3c/sdw-sosa-ssn/pull/525
+  528 No core, extension or vocabulary module is in the OWL 2 DL profile closed https://github.com/w3c/sdw-sosa-ssn/issues/528
+  439 Implementation of sosa:SpatialSample closed https://github.com/w3c/sdw-sosa-ssn/issues/439
+  410 Rebuilt long beer example. closed https://github.com/w3c/sdw-sosa-ssn/pull/410
+  373 Example for OMS section closed https://github.com/w3c/sdw-sosa-ssn/issues/373
+  347 Example 27 - minor glitch closed https://github.com/w3c/sdw-sosa-ssn/issues/347
+  224 Modelling of monitoring campaign / activity / project closed https://github.com/w3c/sdw-sosa-ssn/issues/224
+  348 MinMax Temperature&Humidity via I-ADOPT closed https://github.com/w3c/sdw-sosa-ssn/issues/348
+repo:w3c/sdw-sosa-ssn+turtle 32 
+  574 Errata of the 2017 Recommendation: four slips not recorded (sosa:hasProperty in B.10, ssn: open https://github.com/w3c/sdw-sosa-ssn/issues/574
+  573 CR transition request (vocab-ssn-2023) open https://github.com/w3c/sdw-sosa-ssn/issues/573
+  572 System capabilities: align hasSystemCapability and SurvivableConditions between chapter an closed https://github.com/w3c/sdw-sosa-ssn/pull/572
+  571 System capabilities: two mismatches between the chapter and sosa-system.ttl closed https://github.com/w3c/sdw-sosa-ssn/issues/571
+  580 Quantity values: when to use a simple result, and a datatype on it closed https://github.com/w3c/sdw-sosa-ssn/pull/580
+  521 39 definitions differ between the Turtle and the prose closed https://github.com/w3c/sdw-sosa-ssn/issues/521
+  523 Align the Turtle definitions on the prose where the prose is newer closed https://github.com/w3c/sdw-sosa-ssn/pull/523
+  586 I18n review closed https://github.com/w3c/sdw-sosa-ssn/issues/586
+  525 Repository checks in Linked-Data Python, and a script that publishes the namespace closed https://github.com/w3c/sdw-sosa-ssn/pull/525
+  469 I-ADOPT mention in the standard is misleading and should be improved closed https://github.com/w3c/sdw-sosa-ssn/issues/469
+repo:w3c/sdw-sosa-ssn+sampling+import 16 
+  573 CR transition request (vocab-ssn-2023) open https://github.com/w3c/sdw-sosa-ssn/issues/573
+  460 TERN/BDR implementation evidence for alignments, examples, imports closed https://github.com/w3c/sdw-sosa-ssn/issues/460
+  528 No core, extension or vocabulary module is in the OWL 2 DL profile closed https://github.com/w3c/sdw-sosa-ssn/issues/528
+  530 Bring the SAREF alignment back in step with SOSA and with SAREF V4.1.1 closed https://github.com/w3c/sdw-sosa-ssn/pull/530
+  524 Cite every module by its ontology IRI and its version IRI closed https://github.com/w3c/sdw-sosa-ssn/pull/524
+  446 Flemish Government Industrial Emissions Portal closed https://github.com/w3c/sdw-sosa-ssn/issues/446
+  324 identifiers for Requirements per OGC ModSpec closed https://github.com/w3c/sdw-sosa-ssn/issues/324
+  390 SSN does not import SOSA closed https://github.com/w3c/sdw-sosa-ssn/issues/390
+  410 Rebuilt long beer example. closed https://github.com/w3c/sdw-sosa-ssn/pull/410
+  334 simplified System Capabilities Module as per #333 closed https://github.com/w3c/sdw-sosa-ssn/pull/334
+repo:w3c/sdw-sosa-ssn+disjointUnionOf 0 
+repo:w3c/sdw-sosa-ssn+qualityOfObservation 5 
+  233 Simplified (core) system capabilities closed https://github.com/w3c/sdw-sosa-ssn/issues/233
+  221 Guidance on resultQuality usage closed https://github.com/w3c/sdw-sosa-ssn/issues/221
+  215 Retire ssn-system:qualityOfObservation closed https://github.com/w3c/sdw-sosa-ssn/pull/215
+  138 Clarify relationship between  sosa-oms:resultQuality and ssn-system:qualityOfObservation closed https://github.com/w3c/sdw-sosa-ssn/issues/138
+  222 Change ssn-system:qualityOfObservation to sosa:resultQuality in B.9 DHT22 Description closed https://github.com/w3c/sdw-sosa-ssn/pull/222
+repo:w3c/sdw-sosa-ssn+processingDetails 3 
+  132 Move extra OMS terms into SOSA core closed https://github.com/w3c/sdw-sosa-ssn/issues/132
+  104 Create an explicit SOSA-OMS alignment graph closed https://github.com/w3c/sdw-sosa-ssn/issues/104
+  139 OMS alignment table closed https://github.com/w3c/sdw-sosa-ssn/pull/139
+repo:w3c/sdw-sosa-ssn+isDefinedBy 19 
+  534 Provide label, definition, isDefinedBy for sp: terms closed https://github.com/w3c/sdw-sosa-ssn/pull/534
+  518 sosa-prov.ttl mints two terms without rdfs:isDefinedBy closed https://github.com/w3c/sdw-sosa-ssn/issues/518
+  525 Repository checks in Linked-Data Python, and a script that publishes the namespace closed https://github.com/w3c/sdw-sosa-ssn/pull/525
+  324 identifiers for Requirements per OGC ModSpec closed https://github.com/w3c/sdw-sosa-ssn/issues/324
+  364 Check tabulation of inverses closed https://github.com/w3c/sdw-sosa-ssn/issues/364
+  390 SSN does not import SOSA closed https://github.com/w3c/sdw-sosa-ssn/issues/390
+  367 Term definition duplicates closed https://github.com/w3c/sdw-sosa-ssn/issues/367
+  235 Procedure specializations  closed https://github.com/w3c/sdw-sosa-ssn/issues/235
+  208 sosa:Property values versus result values. closed https://github.com/w3c/sdw-sosa-ssn/issues/208
+  294 Add (abstract) super-property invForProperty closed https://github.com/w3c/sdw-sosa-ssn/pull/294
+repo:w3c/sdw+sosa+sampling+import 2 
+  691 SSN - tweak SSN ontology documentation closed https://github.com/w3c/sdw/pull/691
+  517 Some proposals for SSN to import & reuse SOSA classes and properties closed https://github.com/w3c/sdw/pull/517

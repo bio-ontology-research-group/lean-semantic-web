@@ -1,0 +1,544 @@
+{
+ "#o4-last-11": {
+  "error": "invalid @embed value",
+  "message": "('Invalid JSON-LD syntax; invalid value of @embed.',)"
+ },
+ "#o4-first-11": {
+  "error": "invalid @embed value",
+  "message": "('Invalid JSON-LD syntax; invalid value of @embed.',)"
+ },
+ "#o5-two-frames": {
+  "error": "AttributeError",
+  "message": "'list' object has no attribute 'get'"
+ },
+ "#o6-empty-map": {
+  "out": {
+   "@graph": [
+    {
+     "@id": "http://example.org/book",
+     "@type": "http://example.org/Book",
+     "http://example.org/contains": {
+      "@id": "http://example.org/chapter",
+      "@type": "http://example.org/Chapter",
+      "http://example.org/title": "The Introduction"
+     },
+     "http://example.org/creator": "Plato",
+     "http://example.org/title": "The Republic"
+    },
+    {
+     "@id": "http://example.org/chapter",
+     "@type": "http://example.org/Chapter",
+     "http://example.org/title": "The Introduction"
+    },
+    {
+     "@id": "http://example.org/library",
+     "@type": "http://example.org/Library",
+     "http://example.org/contains": {
+      "@id": "http://example.org/book",
+      "@type": "http://example.org/Book",
+      "http://example.org/contains": {
+       "@id": "http://example.org/chapter",
+       "@type": "http://example.org/Chapter",
+       "http://example.org/title": "The Introduction"
+      },
+      "http://example.org/creator": "Plato",
+      "http://example.org/title": "The Republic"
+     },
+     "http://example.org/location": "Athens"
+    }
+   ]
+  }
+ },
+ "#o6-empty-array": {
+  "error": "AttributeError",
+  "message": "'list' object has no attribute 'get'"
+ },
+ "#o6-context-only": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/book",
+     "@type": "Book",
+     "contains": {
+      "@id": "http://example.org/chapter",
+      "@type": "Chapter",
+      "title": "The Introduction"
+     },
+     "creator": "Plato",
+     "title": "The Republic"
+    },
+    {
+     "@id": "http://example.org/chapter",
+     "@type": "Chapter",
+     "title": "The Introduction"
+    },
+    {
+     "@id": "http://example.org/library",
+     "@type": "Library",
+     "contains": {
+      "@id": "http://example.org/book",
+      "@type": "Book",
+      "contains": {
+       "@id": "http://example.org/chapter",
+       "@type": "Chapter",
+       "title": "The Introduction"
+      },
+      "creator": "Plato",
+      "title": "The Republic"
+     },
+     "location": "Athens"
+    }
+   ]
+  }
+ },
+ "#o7-explicit-string": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/book",
+   "@type": "Book",
+   "title": "The Republic"
+  }
+ },
+ "#o7-explicit-number": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/book",
+   "@type": "Book",
+   "title": "The Republic"
+  }
+ },
+ "#o7-explicit-true": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/book",
+   "@type": "Book",
+   "title": "The Republic"
+  }
+ },
+ "#o1-cycle-always": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/a",
+   "@type": "T",
+   "p": {
+    "@id": "http://example.org/b",
+    "p": {
+     "@id": "http://example.org/a"
+    }
+   }
+  }
+ },
+ "#o1-self-always": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/a",
+   "@type": "T",
+   "p": {
+    "@id": "http://example.org/a",
+    "@type": "T",
+    "p": {
+     "@id": "http://example.org/a"
+    },
+    "q": "x"
+   },
+   "q": "x"
+  }
+ },
+ "#o1-self-once": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/a",
+   "@type": "T",
+   "p": {
+    "@id": "http://example.org/a"
+   },
+   "q": "x"
+  }
+ },
+ "#o9-two-parents-once": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/lib1",
+     "@type": "Library",
+     "contains": {
+      "@id": "http://example.org/book",
+      "@type": "Book",
+      "title": "T"
+     }
+    },
+    {
+     "@id": "http://example.org/lib2",
+     "@type": "Library",
+     "contains": {
+      "@id": "http://example.org/book",
+      "@type": "Book",
+      "title": "T"
+     }
+    }
+   ]
+  }
+ },
+ "#o9-one-parent-twice-once": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "p": {
+    "@id": "http://example.org/o",
+    "v": "x"
+   },
+   "q": {
+    "@id": "http://example.org/o"
+   }
+  }
+ },
+ "#o10-id-match-none": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/a",
+     "@type": "T",
+     "v": "1"
+    },
+    {
+     "@id": "http://example.org/b",
+     "@type": "T",
+     "v": "2"
+    }
+   ]
+  }
+ },
+ "#o10-id-other-type-wildcard": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/a",
+   "@type": "T",
+   "v": "1"
+  }
+ },
+ "#o10-id-other-type-wildcard-requireAll": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/a",
+   "@type": "T",
+   "v": "1"
+  }
+ },
+ "#o11-absent-match-none": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/chapter",
+     "@type": "Chapter",
+     "creator": null,
+     "title": "The Introduction"
+    },
+    {
+     "@id": "http://example.org/library",
+     "@type": "Library",
+     "contains": {
+      "@id": "http://example.org/book",
+      "@type": "Book",
+      "contains": {
+       "@id": "http://example.org/chapter",
+       "@type": "Chapter",
+       "title": "The Introduction"
+      },
+      "creator": "Plato",
+      "title": "The Republic"
+     },
+     "creator": null,
+     "location": "Athens"
+    }
+   ]
+  }
+ },
+ "#o20-two-reverse": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/t",
+   "@reverse": {
+    "p": [
+     {
+      "@id": "http://example.org/s1",
+      "p": {
+       "@id": "http://example.org/t"
+      }
+     },
+     {
+      "@id": "http://example.org/s2",
+      "p": {
+       "@id": "http://example.org/t"
+      }
+     }
+    ],
+    "q": {
+     "@id": "http://example.org/s3",
+     "q": {
+      "@id": "http://example.org/t"
+     }
+    }
+   },
+   "@type": "Target"
+  }
+ },
+ "#o20-reverse-none": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/t",
+   "@type": "Target"
+  }
+ },
+ "#o23-direction-pattern": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "label": [
+    {
+     "@language": "ar",
+     "@direction": "rtl",
+     "@value": "a"
+    },
+    {
+     "@language": "en",
+     "@direction": "ltr",
+     "@value": "b"
+    },
+    {
+     "@language": "en",
+     "@value": "c"
+    }
+   ]
+  }
+ },
+ "#o23-direction-match-none": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "label": [
+    {
+     "@language": "ar",
+     "@direction": "rtl",
+     "@value": "a"
+    },
+    {
+     "@language": "en",
+     "@direction": "ltr",
+     "@value": "b"
+    },
+    {
+     "@language": "en",
+     "@value": "c"
+    }
+   ]
+  }
+ },
+ "#o24-base-by-url": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "data/a",
+   "@type": "T",
+   "link": {
+    "@id": "data/b"
+   }
+  }
+ },
+ "#o24-base-by-url-ctr-false": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "data/a",
+   "@type": "T",
+   "link": {
+    "@id": "data/b"
+   }
+  }
+ },
+ "#o13-filter-values": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "label": {
+    "@language": "ar",
+    "@direction": "rtl",
+    "@value": "a"
+   }
+  }
+ },
+ "#o14-typed-vs-untyped-pattern": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "v": "2"
+  }
+ },
+ "#o18-type-default": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "D",
+   "name": "n"
+  }
+ },
+ "#o24-dirs-default": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "a",
+   "@type": "T",
+   "link": {
+    "@id": "b"
+   }
+  }
+ },
+ "#o24-dirs-ctr-true": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "a",
+   "@type": "T",
+   "link": {
+    "@id": "b"
+   }
+  }
+ },
+ "#o24-dirs-ctr-false": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "a",
+   "@type": "T",
+   "link": {
+    "@id": "b"
+   }
+  }
+ },
+ "#o8-node-pattern-in-named-graph": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/s",
+     "p": {
+      "@id": "http://example.org/x",
+      "@type": "B"
+     }
+    }
+   ],
+   "@id": "http://example.org/g"
+  }
+ },
+ "#o8-node-pattern-in-named-graph-A": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/s",
+     "p": null
+    }
+   ],
+   "@id": "http://example.org/g"
+  }
+ },
+ "#o8-node-pattern-default-B": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "p": null
+  }
+ },
+ "#o8-node-pattern-default-B-requireAll": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "p": null
+  }
+ },
+ "#o8-node-pattern-named-only": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/s",
+     "p": {
+      "@id": "http://example.org/x",
+      "@type": "B",
+      "r": "in-g"
+     }
+    }
+   ],
+   "@id": "http://example.org/g"
+  }
+ },
+ "#o8-id-pattern-named-only": {
+  "error": "KeyError",
+  "message": "'http://example.org/x'"
+ }
+}

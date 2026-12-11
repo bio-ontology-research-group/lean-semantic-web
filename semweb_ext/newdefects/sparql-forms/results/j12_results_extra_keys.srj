@@ -1,0 +1,1 @@
+{"head":{"vars":["x"]},"results":{"distinct":false,"ordered":true,"bindings":[{"x":{"type":"literal","value":"a"}}]}}

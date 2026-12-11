@@ -1,0 +1,4 @@
+Phase1 IC-3 (Jena 6.3.0 update then sparql):
+no
+RDFS closure (Jena 6.3.0 infer --rdfs=vocab-cube.ttl) IC-3:
+yes

@@ -1,0 +1,15 @@
+## covering test: types of ex:r
+# HermiT 1.4.x via OWL API 4.5 (robot 1.9.11)
+hermit: consistent=true
+ TYPES http://example.org/r : [http://org.semanticweb.owlapi/error#Error1, http://www.w3.org/ns/sosa/Procedure]
+# Openllet 2.6.5 via OWL API 5.1.20
+openllet: consistent=true
+openllet: EXCEPTION ClassNotFoundException: org.jgrapht.Graph
+# OWL API 5 axioms
+OWL 2 DL: inProfile=false violations=19
+OWL 2 EL: inProfile=false violations=37
+OWL 2 RL: inProfile=false violations=21
+# OWL API 4.5 (robot 1.9.11): axioms mentioning the error class
+AX EquivalentClasses(<http://org.semanticweb.owlapi/error#Error1> <http://www.w3.org/ns/sosa/Procedure>)
+# OWL API 5.1.20
+# OWL API 5.1.20, ObjectComplementOf in class assertions

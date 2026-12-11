@@ -1,0 +1,222 @@
+SCHEMA $SCRATCH/xsd/core/CoreRule.xsd loaded
+VALID   Assert/Assert-conclusion.rif
+INVALID Assert/Assert-premise.rif
+  error line 21: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+VALID   AssertRetract2/AssertRetract2-conclusion.rif
+INVALID AssertRetract2/AssertRetract2-premise.rif
+  error line 25: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+VALID   AssertRetract/AssertRetract-conclusion.rif
+INVALID AssertRetract/AssertRetract-premise.rif
+  error line 25: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+  error line 50: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":INeg}'. One of '{"http://www.w3.org/2007/rif#":And, "http://www.w3.org/2007/rif#":Or, "http://www.w3.org/2007/rif#":Exists, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Equal, "http://www.w3.org/2007/rif#":Member, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 65: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+VALID   Builtin_literal-not-identical/Builtin_literal-not-identical-conclusion.rif
+VALID   Builtin_literal-not-identical/Builtin_literal-not-identical-premise.rif
+VALID   Builtins_anyURI/Builtins_anyURI-conclusion.rif
+VALID   Builtins_anyURI/Builtins_anyURI-premise.rif
+VALID   Builtins_Binary/Builtins_Binary-conclusion.rif
+VALID   Builtins_Binary/Builtins_Binary-premise.rif
+VALID   Builtins_boolean/Builtins_boolean-conclusion.rif
+VALID   Builtins_boolean/Builtins_boolean-premise.rif
+VALID   Builtins_List/Builtins_List-conclusion.rif
+VALID   Builtins_List/Builtins_List-premise.rif
+VALID   Builtins_Numeric/Builtins_Numeric-conclusion.rif
+VALID   Builtins_Numeric/Builtins_Numeric-premise.rif
+VALID   Builtins_PlainLiteral/Builtins_PlainLiteral-conclusion.rif
+VALID   Builtins_PlainLiteral/Builtins_PlainLiteral-premise.rif
+VALID   Builtins_String/Builtins_String-conclusion.rif
+VALID   Builtins_String/Builtins_String-premise.rif
+VALID   Builtins_Time/Builtins_Time-conclusion.rif
+VALID   Builtins_Time/Builtins_Time-premise.rif
+VALID   Builtins_XMLLiteral/Builtins_XMLLiteral-conclusion.rif
+VALID   Builtins_XMLLiteral/Builtins_XMLLiteral-premise.rif
+VALID   Chaining_strategy_numeric-add_1/Chaining_strategy_numeric-add_1-conclusion.rif
+VALID   Chaining_strategy_numeric-add_1/Chaining_strategy_numeric-add_1-premise.rif
+VALID   Chaining_strategy_numeric-add_2/Chaining_strategy_numeric-add_2-conclusion.rif
+VALID   Chaining_strategy_numeric-add_2/Chaining_strategy_numeric-add_2-premise.rif
+VALID   Chaining_strategy_numeric-subtract_1/Chaining_strategy_numeric-subtract_1-conclusion.rif
+VALID   Chaining_strategy_numeric-subtract_1/Chaining_strategy_numeric-subtract_1-premise.rif
+VALID   Chaining_strategy_numeric-subtract_2/Chaining_strategy_numeric-subtract_2-conclusion.rif
+VALID   Chaining_strategy_numeric-subtract_2/Chaining_strategy_numeric-subtract_2-premise.rif
+VALID   Classification-inheritance/Classification-inheritance-conclusion.rif
+INVALID Classification-inheritance/Classification-inheritance-premise.rif
+  error line 69: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Classification_non-inheritance/Classification_non-inheritance-nonconclusion.rif
+INVALID Classification_non-inheritance/Classification_non-inheritance-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Class_Membership/Class_Membership-conclusion.rif
+INVALID Class_Membership/Class_Membership-premise.rif
+  error line 74: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+  error line 84: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Conflict_resolution/Conflict_resolution-conclusion.rif
+INVALID Conflict_resolution/Conflict_resolution-premise.rif
+  error line 7: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":behavior}'. One of '{"http://www.w3.org/2007/rif#":id, "http://www.w3.org/2007/rif#":meta, "http://www.w3.org/2007/rif#":sentence}' is expected.
+  error line 24: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+  error line 50: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":behavior}'. One of '{"http://www.w3.org/2007/rif#":id, "http://www.w3.org/2007/rif#":meta, "http://www.w3.org/2007/rif#":sentence}' is expected.
+  error line 99: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Core_NonSafeness_2/Core_NonSafeness_2-input.rif
+VALID   Core_NonSafeness/Core_NonSafeness-input.rif
+VALID   Core_Safeness_2/Core_Safeness_2-input.rif
+VALID   Core_Safeness_3/Core_Safeness_3-input.rif
+VALID   Core_Safeness/Core_Safeness-input.rif
+VALID   EBusiness_Contract/EBusiness_Contract-conclusion.rif
+VALID   EBusiness_Contract/EBusiness_Contract-premise.rif
+VALID   ElementEqualityFromListEquality/ElementEqualityFromListEquality-conclusion.rif
+INVALID ElementEqualityFromListEquality/ElementEqualityFromListEquality-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   EntailEverything/EntailEverything-conclusion.rif
+VALID   EntailEverything/EntailEverything-premise.rif
+VALID   Equality_in_conclusion_1/Equality_in_conclusion_1-conclusion.rif
+INVALID Equality_in_conclusion_1/Equality_in_conclusion_1-premise.rif
+  error line 52: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+INVALID Equality_in_conclusion_2/Equality_in_conclusion_2-conclusion.rif
+  error line 11: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 21: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+INVALID Equality_in_conclusion_2/Equality_in_conclusion_2-premise.rif
+  error line 30: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+  error line 32: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 42: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+INVALID Equality_in_conclusion_3/Equality_in_conclusion_3-conclusion.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 23: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 40: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 45: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 61: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 66: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 71: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 85: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 90: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 95: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+INVALID Equality_in_conclusion_3/Equality_in_conclusion_3-premise.rif
+  error line 52: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+  error line 54: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 64: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 107: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 112: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+VALID   Equality_in_condition/Equality_in_condition-conclusion.rif
+VALID   Equality_in_condition/Equality_in_condition-premise.rif
+VALID   Factorial_Forward_Chaining/Factorial_Forward_Chaining-conclusion.rif
+VALID   Factorial_Forward_Chaining/Factorial_Forward_Chaining-premise.rif
+INVALID Factorial_Functional/Factorial_Functional-conclusion.rif
+  error line 14: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+INVALID Factorial_Functional/Factorial_Functional-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+  error line 15: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 52: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+  error line 54: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+  error line 72: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Expr}'. One of '{"http://www.w3.org/2007/rif#":Const, "http://www.w3.org/2007/rif#":Var, "http://www.w3.org/2007/rif#":List, "http://www.w3.org/2007/rif#":External}' is expected.
+VALID   Factorial_Relational/Factorial_Relational-conclusion.rif
+VALID   Factorial_Relational/Factorial_Relational-premise.rif
+VALID   Frames/Frames-conclusion.rif
+VALID   Frames/Frames-premise.rif
+VALID   Frame_slots_are_independent/Frame_slots_are_independent-conclusion.rif
+VALID   Frame_slots_are_independent/Frame_slots_are_independent-premise.rif
+VALID   Guards_and_subtypes/Guards_and_subtypes-conclusion.rif
+VALID   Guards_and_subtypes/Guards_and_subtypes-premise.rif
+VALID   Inconsistent_Entailment/Inconsistent_Entailment-conclusion.rif
+INVALID Inconsistent_Entailment/Inconsistent_Entailment-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Individual-Data_Separation_Inconsistency/Individual-Data_Separation_Inconsistency-conclusion.rif
+VALID   Individual-Data_Separation_Inconsistency/Individual-Data_Separation_Inconsistency-premise.rif
+VALID   IRI_from_IRI/IRI_from_IRI-conclusion.rif
+INVALID IRI_from_IRI/IRI_from_IRI-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   IRI_from_RDF_Literal/IRI_from_RDF_Literal-conclusion.rif
+VALID   IRI_from_RDF_Literal/IRI_from_RDF_Literal-premise.rif
+VALID   ListConstantEquality/ListConstantEquality-conclusion.rif
+INVALID ListConstantEquality/ListConstantEquality-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   ListEqualityFromElementEquality/ListEqualityFromElementEquality-conclusion.rif
+INVALID ListEqualityFromElementEquality/ListEqualityFromElementEquality-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   ListLiteralEquality/ListLiteralEquality-conclusion.rif
+INVALID ListLiteralEquality/ListLiteralEquality-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Local_Constant/Local_Constant-nonconclusion.rif
+VALID   Local_Constant/Local_Constant-premise.rif
+VALID   Local_Predicate/Local_Predicate-nonconclusion.rif
+VALID   Local_Predicate/Local_Predicate-premise.rif
+VALID   Modeling_Brain_Anatomy/Modeling_Brain_Anatomy-conclusion.rif
+VALID   Modeling_Brain_Anatomy/Modeling_Brain_Anatomy-premise.rif
+VALID   Modify_loop/Modify_loop-conclusion.rif
+INVALID Modify_loop/Modify_loop-premise.rif
+  error line 41: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+VALID   Modify/Modify-conclusion.rif
+INVALID Modify/Modify-premise.rif
+  error line 21: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+VALID   Multiple_Context_Error/Multiple_Context_Error-import001.rif
+VALID   Multiple_Context_Error/Multiple_Context_Error-input.rif
+VALID   Multiple_IRIs_from_String/Multiple_IRIs_from_String-conclusion.rif
+INVALID Multiple_IRIs_from_String/Multiple_IRIs_from_String-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   Multiple_Strings_from_IRI/Multiple_Strings_from_IRI-conclusion.rif
+INVALID Multiple_Strings_from_IRI/Multiple_Strings_from_IRI-premise.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Equal}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+INVALID Named_Arguments/Named_Arguments-conclusion.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+INVALID Named_Arguments/Named_Arguments-premise.rif
+  error line 24: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+  error line 35: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+  error line 61: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+  error line 72: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+  error line 91: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+INVALID Named_Argument_Uniterms_non-polymorphic/Named_Argument_Uniterms_non-polymorphic-nonconclusion.rif
+  error line 13: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+INVALID Named_Argument_Uniterms_non-polymorphic/Named_Argument_Uniterms_non-polymorphic-premise.rif
+  error line 17: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":slot}'. One of '{"http://www.w3.org/2007/rif#":args}' is expected.
+VALID   NestedListsAreNotFlatLists/NestedListsAreNotFlatLists-nonconclusion.rif
+VALID   NestedListsAreNotFlatLists/NestedListsAreNotFlatLists-premise.rif
+VALID   No_free_variables/No_free_variables-input.rif
+VALID   Non-Annotation_Entailment/Non-Annotation_Entailment-nonconclusion.rif
+VALID   Non-Annotation_Entailment/Non-Annotation_Entailment-premise.rif
+VALID   OpenLists/OpenLists-nonconclusion.rif
+INVALID OpenLists/OpenLists-premise.rif
+  error line 22: cvc-complex-type.2.4.d: Invalid content was found starting with element 'rest'. No child element is expected at this point.
+VALID   OWL_Combination_Invalid_DL_Formula/OWL_Combination_Invalid_DL_Formula-input.rif
+VALID   OWL_Combination_Invalid_DL_Import/OWL_Combination_Invalid_DL_Import-input.rif
+VALID   OWL_Combination_Vocabulary_Separation_Inconsistency_1/OWL_Combination_Vocabulary_Separation_Inconsistency_1-conclusion.rif
+VALID   OWL_Combination_Vocabulary_Separation_Inconsistency_1/OWL_Combination_Vocabulary_Separation_Inconsistency_1-premise.rif
+VALID   OWL_Combination_Vocabulary_Separation_Inconsistency_2/OWL_Combination_Vocabulary_Separation_Inconsistency_2-conclusion.rif
+VALID   OWL_Combination_Vocabulary_Separation_Inconsistency_2/OWL_Combination_Vocabulary_Separation_Inconsistency_2-premise.rif
+VALID   Positional_Arguments/Positional_Arguments-conclusion.rif
+VALID   Positional_Arguments/Positional_Arguments-premise.rif
+VALID   RDF_Combination_Blank_Node/RDF_Combination_Blank_Node-conclusion.rif
+VALID   RDF_Combination_Blank_Node/RDF_Combination_Blank_Node-premise.rif
+VALID   RDF_Combination_Constant_Equivalence_1/RDF_Combination_Constant_Equivalence_1-conclusion.rif
+VALID   RDF_Combination_Constant_Equivalence_1/RDF_Combination_Constant_Equivalence_1-premise.rif
+VALID   RDF_Combination_Constant_Equivalence_2/RDF_Combination_Constant_Equivalence_2-conclusion.rif
+VALID   RDF_Combination_Constant_Equivalence_2/RDF_Combination_Constant_Equivalence_2-premise.rif
+VALID   RDF_Combination_Constant_Equivalence_3/RDF_Combination_Constant_Equivalence_3-conclusion.rif
+VALID   RDF_Combination_Constant_Equivalence_3/RDF_Combination_Constant_Equivalence_3-premise.rif
+VALID   RDF_Combination_Constant_Equivalence_4/RDF_Combination_Constant_Equivalence_4-conclusion.rif
+VALID   RDF_Combination_Constant_Equivalence_4/RDF_Combination_Constant_Equivalence_4-premise.rif
+VALID   RDF_Combination_Constant_Equivalence_Graph_Entailment/RDF_Combination_Constant_Equivalence_Graph_Entailment-premise.rif
+VALID   RDF_Combination_Invalid_Constant_1/RDF_Combination_Invalid_Constant_1-input.rif
+VALID   RDF_Combination_Invalid_Constant_2/RDF_Combination_Invalid_Constant_2-input.rif
+VALID   RDF_Combination_Invalid_Profiles_1/RDF_Combination_Invalid_Profiles_1-input.rif
+VALID   RDF_Combination_Member_1/RDF_Combination_Member_1-conclusion.rif
+INVALID RDF_Combination_Member_1/RDF_Combination_Member_1-premise.rif
+  error line 19: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Subclass}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+  error line 29: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   RDF_Combination_SubClass_2/RDF_Combination_SubClass_2-conclusion.rif
+VALID   RDF_Combination_SubClass_2/RDF_Combination_SubClass_2-premise.rif
+VALID   RDF_Combination_SubClass_3/RDF_Combination_SubClass_3-nonconclusion.rif
+INVALID RDF_Combination_SubClass_3/RDF_Combination_SubClass_3-premise.rif
+  error line 19: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Subclass}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   RDF_Combination_SubClass_4/RDF_Combination_SubClass_4-conclusion.rif
+INVALID RDF_Combination_SubClass_4/RDF_Combination_SubClass_4-premise.rif
+  error line 19: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Subclass}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   RDF_Combination_SubClass_5/RDF_Combination_SubClass_5-nonconclusion.rif
+VALID   RDF_Combination_SubClass_5/RDF_Combination_SubClass_5-premise.rif
+VALID   RDF_Combination_SubClass_6/RDF_Combination_SubClass_6-conclusion.rif
+INVALID RDF_Combination_SubClass_6/RDF_Combination_SubClass_6-premise.rif
+  error line 19: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Subclass}'. One of '{"http://www.w3.org/2007/rif#":Forall, "http://www.w3.org/2007/rif#":Implies, "http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":Group}' is expected.
+VALID   RDF_Combination_SubClass/RDF_Combination_SubClass-nonconclusion.rif
+VALID   RDF_Combination_SubClass/RDF_Combination_SubClass-premise.rif
+VALID   Retract/Retract-nonconclusion.rif
+INVALID Retract/Retract-premise.rif
+  error line 21: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Do}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+VALID   YoungParentDiscount_1/YoungParentDiscount_1-conclusion.rif
+INVALID YoungParentDiscount_1/YoungParentDiscount_1-premise.rif
+  error line 120: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.
+  error line 212: cvc-complex-type.2.4.a: Invalid content was found starting with element '{"http://www.w3.org/2007/rif#":Member}'. One of '{"http://www.w3.org/2007/rif#":Atom, "http://www.w3.org/2007/rif#":Frame, "http://www.w3.org/2007/rif#":And}' is expected.

@@ -1,0 +1,59 @@
+{
+  "type": "Failure",
+  "node": "http://ex.example/#n1",
+  "shape": "http://ex.example/#S",
+  "errors": [
+    {
+      "type": "FeasibilityViolation",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.example/#n1",
+        "predicate": "http://ex.example/#p",
+        "object": {
+          "value": "1",
+          "type": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      "constraints": [
+        {
+          "type": "TripleConstraint",
+          "predicate": "http://ex.example/#p",
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "repairs": [
+        {
+          "type": "AddArcs",
+          "arcs": [
+            {
+              "property": "http://ex.example/#p"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": -1
+        }
+      ]
+    },
+    {
+      "type": "NearestBag",
+      "cost": 1,
+      "arcs": [
+        {
+          "property": "http://ex.example/#p",
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}

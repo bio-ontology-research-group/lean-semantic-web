@@ -1,0 +1,14 @@
+# Mapping Section 3 list condition. ex:E's list starts at _:c2, the second cell of ex:A's list.
+# Only ONE inclusion-maximal list instance exists (the one from _:c1), so the literal condition
+# ("two maximal subsets") does not fire; G still cannot be emptied (one owl:unionOf triple remains),
+# so a parser that follows the text ends with a non-empty G (Section 3: "G MUST be empty").
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+<http://example.org/o> a owl:Ontology .
+ex:A a owl:Class . ex:B a owl:Class . ex:C a owl:Class . ex:D a owl:Class . ex:E a owl:Class .
+ex:A owl:equivalentClass [ a owl:Class ; owl:unionOf _:c1 ] .
+ex:E owl:equivalentClass [ a owl:Class ; owl:unionOf _:c2 ] .
+_:c1 rdf:first ex:B ; rdf:rest _:c2 .
+_:c2 rdf:first ex:C ; rdf:rest _:c3 .
+_:c3 rdf:first ex:D ; rdf:rest rdf:nil .

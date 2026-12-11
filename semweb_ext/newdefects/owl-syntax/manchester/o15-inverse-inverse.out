@@ -1,0 +1,39 @@
+== OWL API 3.5.7 : o15-inverse-inverse.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  SubObjectPropertyOf(<http://example.org/m#q> InverseOf(InverseOf(<http://example.org/m#p>)))
+== OWL API 4.0.2 : o15-inverse-inverse.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  SubObjectPropertyOf(<http://example.org/m#q> InverseOf(InverseOf(<http://example.org/m#p>)))
+== OWL API 4.5.29 : o15-inverse-inverse.omn
+LOAD-ERROR IllegalArgumentException: ObjectInverseOf can only be applied to Object Properties
+== OWL API 5.1.20 : o15-inverse-inverse.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o15-inverse-inverse.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@55740540
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@55740540
+    Stack trace:
+Encountered p at line 5 column 34. Expected one of:
+	Inverse construct uses nested object property exp...
+== OWL API 5.5.1 : o15-inverse-inverse.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o15-inverse-inverse.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4d02f94e
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4d02f94e
+    Stack trace:
+Encountered p at line 5 column 34. Expected one of:
+	Inverse construct uses nested object property exp...

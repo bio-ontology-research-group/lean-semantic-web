@@ -71,7 +71,7 @@ explicit parameters, or omitted, as recorded item by item in
 [`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every theorem is axiom-audited by
 `lake env lean AuditAxiomsSemWebFull.lean`.
 
-The first 32 translations produced 524 observations about the texts (observations from the December 2026 extension are recorded in the coverage files and not yet audited). An independent audit of each
+The first 32 translations produced 524 observations about the texts (the December 2026 extension produced 513 more; their audit confirmed 39 further defects in normative text and refuted 106, see the second-round section of the same report). An independent audit of each
 ([`audit/semweb/newdefects/`](audit/semweb/newdefects/README.md)) confirmed 41 defects in
 normative text, found 55 already known and refuted 83; for 11 there is evidence of wrong or
 divergent behaviour with real data, real code or user reports, and for about 20 more the tested

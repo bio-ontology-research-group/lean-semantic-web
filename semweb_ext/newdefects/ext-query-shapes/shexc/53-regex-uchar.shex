@@ -1,0 +1,2 @@
+PREFIX ex: <http://ex.example/#>
+ex:S { ex:p /^\/\t\\\U0001D4B8$/ }

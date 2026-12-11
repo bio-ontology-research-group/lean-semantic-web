@@ -1,0 +1,15 @@
+ic12_no_dimension.rq: ASK=false
+ic12_same_term.rq: ASK=true
+ic12_unknown_dt.rq: ASK=true
+ic12_value_equal.rq: ASK=true
+ic15_undeclared_measure.rq: ASK=false
+ic16_undeclared_measure.rq: ASK=false
+ic17_good.rq: ASK=false
+ic17_missing_measure.rq: ASK=true
+ic17_rewritten_missing.rq: ASK=true
+ic17_select_missing.rq: rows(1)=[numMeasures="2"^^<http://www.w3.org/2001/XMLSchema#integer> count="1"^^<http://www.w3.org/2001/XMLSchema#integer>]
+ic17_undeclared_measure.rq: ASK=false
+ic20_inst.rq: rows(2)=[p=<http://example.org/hasPart>, p=<http://www.w3.org/2004/02/skos/core#narrower>]
+ic20_two_hier_hasPart.rq: ASK=true
+ic20_two_hier_narrower.rq: ASK=true
+ic4_undeclared_dim.rq: ASK=true

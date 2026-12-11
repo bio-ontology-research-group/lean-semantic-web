@@ -1,0 +1,100 @@
+== X1 (obs1) Fuseki combined dataset endpoint /ds, both query= and update=
+--- fuseki /ds both
+status=200 ctype=application/sparql-results+json; charset=utf-8 location=
+{ 
+  "head" : { } ,
+  "boolean" : false
+}
+
+--- fuseki /ds check new exists
+status=200 ctype=application/sparql-results+json; charset=utf-8 location=
+{ 
+  "head" : { } ,
+  "boolean" : false
+}
+
+== X2 (obs5) W3C test bad_update_dataset_conflict, direct POST, exact request
+--- fuseki
+status=400 ctype=text/plain;charset=utf-8 location=
+SPARQL Update: Protocol using-graph-uri or using-named-graph-uri present where update request has USING, USING NAMED or WITH
+
+--- oxigraph
+status=400 ctype=text/plain; charset=utf-8 location=
+using-graph-uri and using-named-graph-uri must not be used with a SPARQL UPDATE containing USING
+--- rdf4j
+status=204 ctype= location=
+
+== X3 (obs7) W3C test bad_update_non_utf8: CLEAR NAMED in UTF-16
+--- fuseki
+status=400 ctype=text/plain;charset=utf-8 location=
+Bad charset: UTF-16
+
+--- oxigraph
+status=400 ctype=text/plain; charset=utf-8 location=
+Invalid UTF-8 body: invalid utf-8 sequence of 1 bytes from index 0
+--- rdf4j
+status=204 ctype= location=
+
+== X4 (obs14) unsupported verbs on graph IRI: PROPFIND/BREW (unknown), PROPFIND with relative graph (malformed)
+--- fuseki BREW ?default
+status=501 ctype=text/plain;charset=utf-8 location=
+Unknown method: BREW
+
+--- oxigraph BREW ?default
+status=404 ctype=text/plain; charset=utf-8 location=
+BREW /store is not supported by this server
+--- rdf4j BREW ?default
+status=500 ctype=text/plain;charset=UTF-8 location=
+Request method 'BREW' not supported
+--- fuseki PROPFIND ?graph=rel
+status=501 ctype=text/plain;charset=utf-8 location=
+Unknown method: PROPFIND
+
+--- oxigraph PROPFIND ?graph=rel
+status=404 ctype=text/plain; charset=utf-8 location=
+PROPFIND /store is not supported by this server
+--- rdf4j PROPFIND ?graph=rel
+status=500 ctype=text/plain;charset=UTF-8 location=
+Request method 'PROPFIND' not supported
+--- fuseki OPTIONS ?default
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:59:05 GMT
+Vary: Origin
+Fuseki-Request-Id: 112
+Allow: GET,HEAD,OPTIONS,PUT,DELETE,POST
+Content-Length: 0
+
+status=200 ctype= location=
+
+== X5 (obs16) Oxigraph empty POST to store: is the Location a graph?
+location=
+--- oxigraph GET location
+curl: option : blank argument where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+
+--- oxigraph GET ?graph=location
+status=404 ctype=text/plain; charset=utf-8 location=
+The graph <http://127.0.0.1:38432/store> does not exists
+== X5b (obs16) Oxigraph empty POST to store, Location header and the graph it names
+tee: /h.txt: Permission denied
+HTTP/1.1 201 Created
+location: http://127.0.0.1:38432/store/635ac771c7a97dfe2ff96df5366641c9
+server: Oxigraph/0.5.14
+content-length: 0
+
+ugrep: warning: /h.txt: No such file or directory
+GET ?graph=:
+The graph <http://127.0.0.1:38432/store> does not exists status=404
+GET :
+curl: option : blank argument where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+== X5c (obs16) retry with TMPDIR set
+HTTP/1.1 201 Created
+location: http://127.0.0.1:38432/store/76c85faa7884969ada7f1d689715e77e
+server: Oxigraph/0.5.14
+content-length: 0
+
+GET ?graph=http://127.0.0.1:38432/store/76c85faa7884969ada7f1d689715e77e:
+The graph <http://127.0.0.1:38432/store/76c85faa7884969ada7f1d689715e77e> does not exists status=404
+GET http://127.0.0.1:38432/store/76c85faa7884969ada7f1d689715e77e (direct):
+The graph <http://127.0.0.1:38432/store/76c85faa7884969ada7f1d689715e77e> does not exists status=404

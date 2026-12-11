@@ -1,0 +1,2 @@
+ex:n2@!ex:S
+   # ex:n2@ex:S: # of values for ex:p=2 doesn't match ?

@@ -1,0 +1,4 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Datatype: D
+  EquivalentTo: Annotations: rdfs:comment "y" xsd:integer[>= 1]

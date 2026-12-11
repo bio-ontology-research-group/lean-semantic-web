@@ -1,0 +1,24 @@
+@prefix : <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix greg: <http://www.w3.org/ns/time/gregorian#> .
+@prefix ex: <http://example.org/time/> .
+ex:telecon
+  a             :Interval ;
+  :hasBeginning ex:teleconStart .
+
+ex:meeting
+  a                       :Interval ;
+  :hasBeginning           ex:meetingStart ;
+  :hasDurationDescription ex:meetingDuration .
+
+ex:teleconStart
+  a               :Instant ;
+  :inXSDDateTimeStamp  "2006-11-05T18:00:00-05:00"^^xsd:dateTimeStamp .
+
+ex:meetingStart
+  a               :Instant ;
+  :inXSDDateTimeStamp  "2006-11-05T14:00:00-08:00"^^xsd:dateTimeStamp .
+
+ex:meetingDuration
+  a         :DurationDescription ;
+  :minutes  45 .

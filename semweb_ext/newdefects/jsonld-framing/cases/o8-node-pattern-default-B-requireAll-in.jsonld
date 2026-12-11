@@ -1,0 +1,24 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/",
+  "p": {
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "http://example.org/s",
+   "@type": "S",
+   "p": "http://example.org/x"
+  },
+  {
+   "@id": "http://example.org/x",
+   "@type": "A"
+  },
+  {
+   "@id": "http://example.org/t",
+   "@type": "S",
+   "q": "v"
+  }
+ ]
+}

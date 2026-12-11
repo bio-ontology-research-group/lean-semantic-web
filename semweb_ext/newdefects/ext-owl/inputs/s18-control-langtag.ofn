@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/>)
+Ontology(<http://example.org/o>
+  Declaration(DataProperty(:dp))
+  Declaration(NamedIndividual(:a))
+  DataPropertyAssertion(:dp :a "x"@ar-a-aaa-b-bbb)
+)

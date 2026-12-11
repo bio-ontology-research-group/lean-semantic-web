@@ -1,0 +1,64 @@
+ex01.ttl | Jena: OK | rdflib 7.6.0: OK triples=11 ill_typed=[] | RDF4J: ex01.ttl: OK triples=11
+ex02.ttl | Jena: OK | rdflib 7.6.0: OK triples=3 ill_typed=[] | RDF4J: ex02.ttl: OK triples=3
+ex03.ttl | Jena: OK | rdflib 7.6.0: OK triples=24 ill_typed=[] | RDF4J: ex03.ttl: OK triples=24
+ex04.ttl | Jena: OK | rdflib 7.6.0: OK triples=6 ill_typed=[] | RDF4J: ex04.ttl: OK triples=6
+ex05.ttl | Jena: OK | rdflib 7.6.0: OK triples=4 ill_typed=[] | RDF4J: ex05.ttl: OK triples=4
+ex06.ttl | Jena: OK | rdflib 7.6.0: OK triples=3 ill_typed=[] | RDF4J: ex06.ttl: OK triples=3
+ex07.ttl | Jena: OK | rdflib 7.6.0: OK triples=3 ill_typed=[] | RDF4J: ex07.ttl: OK triples=4
+ex08.ttl | Jena: OK | rdflib 7.6.0: OK triples=11 ill_typed=[] | RDF4J: ex08.ttl: OK triples=11
+ex09.ttl | Jena: OK | rdflib 7.6.0: OK triples=4 ill_typed=[] | RDF4J: ex09.ttl: OK triples=4
+ex10.ttl | Jena: OK | rdflib 7.6.0: OK triples=6 ill_typed=[] | RDF4J: ex10.ttl: OK triples=6
+ex11.ttl | Jena: OK | rdflib 7.6.0: OK triples=6 ill_typed=[] | RDF4J: ex11.ttl: OK triples=6
+ex12.ttl | Jena: OK | rdflib 7.6.0: OK triples=24 ill_typed=[] | RDF4J: ex12.ttl: OK triples=24
+ex13.ttl | Jena: OK | rdflib 7.6.0: OK triples=2 ill_typed=[] | RDF4J: ex13.ttl: OK triples=2
+ex14.ttl | Jena: OK | rdflib 7.6.0: OK triples=2 ill_typed=[] | RDF4J: ex14.ttl: OK triples=2
+ex15.ttl | Jena: OK | rdflib 7.6.0: OK triples=16 ill_typed=[] | RDF4J: ex15.ttl: OK triples=16
+ex16.ttl | Jena: ERROR riot            :: [line: 35, col: 4 ] Out of place: [DOT]  | rdflib 7.6.0: FAIL BadSyntax: at line 35 of <>: | RDF4J: ex16.ttl: FAIL Object for statement missing [line 35]
+ex17.ttl | Jena: ERROR riot            :: [line: 35, col: 4 ] Out of place: [DOT]  | rdflib 7.6.0: FAIL BadSyntax: at line 35 of <>: | RDF4J: ex17.ttl: FAIL Object for statement missing [line 35]
+ex18.ttl | Jena: OK | rdflib 7.6.0: OK triples=2 ill_typed=[] | RDF4J: ex18.ttl: OK triples=2
+ex19.ttl | Jena: OK | rdflib 7.6.0: OK triples=8 ill_typed=[] | RDF4J: ex19.ttl: OK triples=8
+ex20.ttl | Jena: OK | rdflib 7.6.0: OK triples=18 ill_typed=[] | RDF4J: ex20.ttl: OK triples=18
+ex21.ttl | Jena: OK | rdflib 7.6.0: OK triples=3 ill_typed=[] | RDF4J: ex21.ttl: OK triples=3
+ex22.ttl | Jena: OK | rdflib 7.6.0: OK triples=3 ill_typed=[] | RDF4J: ex22.ttl: OK triples=3
+ex23.ttl | Jena: OK | rdflib 7.6.0: OK triples=5 ill_typed=[] | RDF4J: ex23.ttl: OK triples=5
+ex24.ttl | Jena: OK | rdflib 7.6.0: OK triples=10 ill_typed=[] | RDF4J: ex24.ttl: OK triples=10
+ex25.ttl | Jena: OK | rdflib 7.6.0: OK triples=10 ill_typed=[] | RDF4J: ex25.ttl: OK triples=10
+ex26.ttl | Jena: OK | rdflib 7.6.0: OK triples=16 ill_typed=[] | RDF4J: ex26.ttl: OK triples=16
+ex27.ttl | Jena: OK | rdflib 7.6.0: OK triples=4 ill_typed=[] | RDF4J: ex27.ttl: OK triples=4
+ex28.ttl | Jena: OK | rdflib 7.6.0: OK triples=6 ill_typed=[] | RDF4J: ex28.ttl: OK triples=6
+ex29.ttl | Jena: OK | rdflib 7.6.0: OK triples=4 ill_typed=[] | RDF4J: ex29.ttl: OK triples=4
+ex30.ttl | Jena: OK | rdflib 7.6.0: OK triples=4 ill_typed=[] | RDF4J: ex30.ttl: OK triples=4
+ex31.ttl | Jena: OK | rdflib 7.6.0: OK triples=4 ill_typed=[] | RDF4J: ex31.ttl: OK triples=4
+ex32.ttl | Jena: OK | rdflib 7.6.0: OK triples=9 ill_typed=[] | RDF4J: ex32.ttl: OK triples=9
+ex33.ttl | Jena: ERROR riot            :: [line: 35, col: 4 ] Out of place: [DOT]  | rdflib 7.6.0: FAIL BadSyntax: at line 35 of <>: | RDF4J: ex33.ttl: FAIL Object for statement missing [line 35]
+ex34.ttl | Jena: ERROR riot            :: [line: 35, col: 4 ] Out of place: [DOT]  | rdflib 7.6.0: FAIL BadSyntax: at line 35 of <>: | RDF4J: ex34.ttl: FAIL Object for statement missing [line 35]
+ex35.ttl | Jena: ERROR riot            :: [line: 37, col: 4 ] Out of place: [DOT]  | rdflib 7.6.0: FAIL BadSyntax: at line 37 of <>: | RDF4J: ex35.ttl: FAIL Object for statement missing [line 37]
+ex36.ttl | Jena: OK | rdflib 7.6.0: OK triples=11 ill_typed=[] | RDF4J: ex36.ttl: OK triples=11
+ex37.ttl | Jena: OK | rdflib 7.6.0: OK triples=16 ill_typed=[] | RDF4J: ex37.ttl: OK triples=16
+ex38.ttl | Jena: OK | rdflib 7.6.0: OK triples=20 ill_typed=[] | RDF4J: ex38.ttl: OK triples=20
+ex39.ttl | Jena: OK | rdflib 7.6.0: OK triples=34 ill_typed=[] | RDF4J: ex39.ttl: OK triples=34
+ex40.ttl | Jena: ERROR riot            :: [line: 37, col: 20] Triples not terminated by DOT  | rdflib 7.6.0: FAIL BadSyntax: at line 37 of <>: | RDF4J: ex40.ttl: FAIL Expected '.', found '"' [line 37]
+ex41.ttl | Jena: OK | rdflib 7.6.0: OK triples=13 ill_typed=[] | RDF4J: ex41.ttl: OK triples=13
+ex42.ttl | Jena: OK | rdflib 7.6.0: OK triples=21 ill_typed=[] | RDF4J: ex42.ttl: OK triples=21
+ex43.ttl | Jena: OK | rdflib 7.6.0: OK triples=5 ill_typed=[] | RDF4J: ex43.ttl: OK triples=5
+ex44.ttl | Jena: OK | rdflib 7.6.0: OK triples=2 ill_typed=[] | RDF4J: ex44.ttl: OK triples=2
+ex45.ttl | Jena: OK | rdflib 7.6.0: OK triples=5 ill_typed=[] | RDF4J: ex45.ttl: OK triples=5
+ex47.ttl | Jena: ERROR riot            :: [line: 44, col: 5 ] Triples not terminated properly in []-list  | rdflib 7.6.0: FAIL BadSyntax: at line 44 of <>: | RDF4J: ex47.ttl: FAIL Expected ']', found 'p' [line 44]
+ex48.ttl | Jena: OK | rdflib 7.6.0: OK triples=10 ill_typed=[] | RDF4J: ex48.ttl: OK triples=10
+ex49.ttl | Jena: OK | rdflib 7.6.0: OK triples=6 ill_typed=[] | RDF4J: ex49.ttl: OK triples=6
+ex50.ttl | Jena: ERROR riot            :: [line: 46, col: 43] Unrecognized (expected an RDF Term): [DOT]  | rdflib 7.6.0: FAIL BadSyntax: at line 46 of <>: | RDF4J: ex50.ttl: FAIL Object for statement missing [line 46]
+ex51.ttl | Jena: ERROR riot            :: [line: 58, col: 29] Triples not terminated properly in []-list  | rdflib 7.6.0: FAIL BadSyntax: at line 58 of <>: | RDF4J: ex51.ttl: FAIL Expected ']', found '.' [line 58]
+ex53.ttl | Jena: OK | rdflib 7.6.0: OK triples=9 ill_typed=[] | RDF4J: ex53.ttl: OK triples=9
+ex54.ttl | Jena: OK | rdflib 7.6.0: OK triples=10 ill_typed=[] | RDF4J: ex54.ttl: OK triples=10
+ex55.ttl | Jena: OK | rdflib 7.6.0: OK triples=10 ill_typed=[] | RDF4J: ex55.ttl: OK triples=10
+ex56.ttl | Jena: OK | rdflib 7.6.0: OK triples=26 ill_typed=[] | RDF4J: ex56.ttl: OK triples=26
+ex57.ttl | Jena: OK | rdflib 7.6.0: OK triples=79 ill_typed=[] | RDF4J: ex57.ttl: OK triples=79
+ex58.ttl | Jena: OK | rdflib 7.6.0: OK triples=12 ill_typed=[] | RDF4J: ex58.ttl: OK triples=12
+ex59.ttl | Jena: OK | rdflib 7.6.0: OK triples=7 ill_typed=[] | RDF4J: ex59.ttl: OK triples=7
+ex60.ttl | Jena: ERROR riot            :: [line: 40, col: 1 ] Broken token (newline in string)  | rdflib 7.6.0: FAIL BadSyntax: at line 39 of <>: | RDF4J: ex60.ttl: FAIL Illegal carriage return or new line in literal [line 39]
+ex61.ttl | Jena: OK | rdflib 7.6.0: OK triples=43 ill_typed=[] | RDF4J: ex61.ttl: OK triples=43
+ex62.ttl | Jena: OK | rdflib 7.6.0: OK triples=7 ill_typed=[] | RDF4J: ex62.ttl: OK triples=7
+ex63.ttl | Jena: OK | rdflib 7.6.0: OK triples=7 ill_typed=[] | RDF4J: ex63.ttl: OK triples=7
+ex64.ttl | Jena: OK | rdflib 7.6.0: OK triples=8 ill_typed=[] | RDF4J: ex64.ttl: OK triples=8
+ex52-subject-fixed.trig | Jena: OK | rdflib 7.6.0: OK triples=22 ill_typed=[] | RDF4J: ex52-subject-fixed.trig: OK triples=22
+ex52.trig | Jena: ERROR riot            :: [line: 70, col: 3 ] Out of place: [KEYWORD:a]  | rdflib 7.6.0: FAIL BadSyntax: at line 72 of <>: | RDF4J: ex52.trig: FAIL Expected ':', found ' ' [line 70]

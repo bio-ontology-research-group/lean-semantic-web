@@ -1,0 +1,14 @@
+<http://example.org/anno39> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation>  .
+<http://example.org/anno39> <http://www.w3.org/ns/oa#hasBody> _:N004ba681decb44298655b632519f4ba3  .
+<http://example.org/anno39> <http://www.w3.org/ns/oa#hasTarget> _:N85632c011fa84d5ea1acbf5b372e6f99  .
+<http://example.org/anno39> <http://www.w3.org/ns/oa#motivatedBy> <http://www.w3.org/ns/oa#commenting>  .
+_:N004ba681decb44298655b632519f4ba3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#TextualBody>  .
+_:N004ba681decb44298655b632519f4ba3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "These pages together provide evidence of the conspiracy"  .
+_:N2319a4b571c9494491ea0aea50dfdaab <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/page6>  .
+_:N2319a4b571c9494491ea0aea50dfdaab <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N916cbf4382564a2b92028d177e73ca28  .
+_:N6172693c722b4ed599d7a0e1fca3cdb6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.com/page1>  .
+_:N6172693c722b4ed599d7a0e1fca3cdb6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N2319a4b571c9494491ea0aea50dfdaab  .
+_:N85632c011fa84d5ea1acbf5b372e6f99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Composite>  .
+_:N85632c011fa84d5ea1acbf5b372e6f99 <http://www.w3.org/ns/activitystreams#items> _:N6172693c722b4ed599d7a0e1fca3cdb6  .
+_:N916cbf4382564a2b92028d177e73ca28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.net/page4>  .
+_:N916cbf4382564a2b92028d177e73ca28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>  .

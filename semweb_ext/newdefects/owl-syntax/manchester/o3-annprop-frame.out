@@ -1,0 +1,66 @@
+== OWL API 3.5.7 : o3-annprop-frame.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+LOAD-ERROR ManchesterOWLSyntaxParserException: Encountered xsd:integer at line 7 column 9. Expected one of:
+	<$IRI$>
+ (Line 7)
+== OWL API 4.0.2 : o3-annprop-frame.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o3-annprop-frame.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@768fc0f2
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@768fc0f2
+Encountered xsd:integer at line 7 column 9. Expected one of:
+	<$IRI$>
+ (Line 7)
+
+
+== OWL API 4.5.29 : o3-annprop-frame.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o3-annprop-frame.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@e4487af
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@e4487af
+    Stack trace:
+Encountered xsd:integer at line 7 column 9. Expected one of:
+	or
+	and
+	<$IRI$>
+ (Line 7 column 9)        or...
+== OWL API 5.1.20 : o3-annprop-frame.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o3-annprop-frame.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@1018bde2
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@1018bde2
+    Stack trace:
+Encountered xsd:integer at line 7 column 9. Expected one of:
+	<$IRI$>
+ (Line 7)        org.semanticweb.ow...
+== OWL API 5.5.1 : o3-annprop-frame.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o3-annprop-frame.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@14555e0a
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@14555e0a
+    Stack trace:
+Encountered xsd:integer at line 7 column 9. Expected one of:
+	or
+	and
+	<$IRI$>
+ (Line 7)        org.seman...

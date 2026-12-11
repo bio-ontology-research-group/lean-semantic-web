@@ -1,0 +1,50 @@
+## rdflib 7.2.1 (format=turtle)
+ttl11_bom.ttl OK 1
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o>
+r14_dirlang_no_tag.ttl OK 1
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
+## pyoxigraph 0.5.14
+ttl11_bom.ttl ERROR SyntaxError Parser error at line 1 between columns 1 and 2: ï»¿ is not a valid subject or graph name (line 1)
+r14_dirlang_no_tag.ttl ERROR SyntaxError Parser error at line 2 between columns 42 and 59: The datatype of a literal without a base direction must not be rdf:dirLangString (line 2)
+## N3.js 2.13.12 (Turtle)
+ttl11_bom.ttl OK 1
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o>
+r14_dirlang_no_tag.ttl ERROR Detected illegal (directional) languaged-tagged string with explicit datatype on line 2.
+## RDF4J Rio 5.1.4
+ttl11_bom.ttl OK 1
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o>
+r14_dirlang_no_tag.ttl OK 1
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString>
+## Jena riot 6.3.0
+ttl11_bom.ttl
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o> .
+r14_dirlang_no_tag.ttl
+    14:55:26 WARN  riot            :: [line: 2, col: 37] Literal has datatype http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString but no language tag and no base direction
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> .
+## Jena riot 5.2.0
+ttl11_bom.ttl
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o> .
+r14_dirlang_no_tag.ttl
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> .
+## rapper 2.0.16 (turtle)
+ttl11_bom.ttl
+    rapper: Error - URI ttl11_bom.ttl:0 - syntax error at 'ï'
+    rapper: Failed to parse file inputs/ttl11_bom.ttl turtle content
+r14_dirlang_no_tag.ttl
+    <http://ex.org/s> <http://ex.org/p> "x"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> .
+## rdflib 7.2.1 (format=nquads)
+ttl11_bom.nq ERROR ParserError Invalid line (Subject must be uriref or nodeID): '\ufeff<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> <http://ex.org/g> .'
+## pyoxigraph 0.5.14
+ttl11_bom.nq ERROR SyntaxError Parser error at line 1 between columns 1 and 2: The subject of a triple must be an IRI or a blank node (line 1)
+## N3.js 2.13.12 (N-Quads)
+ttl11_bom.nq OK 1
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o>
+## Jena riot 6.3.0
+ttl11_bom.nq
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o> <http://ex.org/g> .
+## Jena riot 5.2.0
+ttl11_bom.nq
+    <http://ex.org/s> <http://ex.org/p> <http://ex.org/o> <http://ex.org/g> .
+## rapper 2.0.16 (nquads)
+ttl11_bom.nq
+    rapper: Error - URI ttl11_bom.nq:1 column 0 - Saw 'ï', expected subject term <URIref> or _:bnodeID

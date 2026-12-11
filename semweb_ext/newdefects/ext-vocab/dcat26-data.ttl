@@ -1,0 +1,4 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix ex: <http://example.org/> .
+ex:busStops2023 dcat:isVersionOf ex:busStops .
+ex:busStops dcat:hasVersion ex:busStops2024 .

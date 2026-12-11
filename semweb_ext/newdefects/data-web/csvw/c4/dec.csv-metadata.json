@@ -1,0 +1,12 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "url": "dec.csv",
+  "tableSchema": {
+    "columns": [
+      {"name": "name", "titles": "name"},
+      {"name": "values", "titles": "values", "datatype": "decimal", "separator": " ",
+       "valueUrl": "{?values}"}
+    ],
+    "aboutUrl": "#{name}"
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- (* ex:r1 *) And(p q) :- r  : Implies with annotated conjunction in <then> -->
+<Document xmlns="http://www.w3.org/2007/rif#">
+ <payload><Group><sentence>
+  <Implies>
+   <if><Atom><op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/r</Const></op></Atom></if>
+   <then><And>
+     <id><Const type="http://www.w3.org/2007/rif#iri">http://example.org/r1</Const></id>
+     <formula><Atom><op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/p</Const></op></Atom></formula>
+     <formula><Atom><op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/q</Const></op></Atom></formula>
+   </And></then>
+  </Implies>
+ </sentence></Group></payload>
+</Document>

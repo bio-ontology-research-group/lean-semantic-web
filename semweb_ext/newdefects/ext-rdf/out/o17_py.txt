@@ -1,0 +1,13 @@
+rdflib 7.6.0 owlrl 7.6.2
+== rdflib, no reasoner
+1 _:x rdf:type rdf:langString | false
+2 _:x rdf:type xsd:string | false
+== owlrl RDFS_Semantics (axiomatic_triples=True)
+1 _:x rdf:type rdf:langString | false
+2 _:x rdf:type xsd:string | false
+== owlrl OWLRL_Semantics (axiomatic_triples=True)
+1 _:x rdf:type rdf:langString | false
+2 _:x rdf:type xsd:string | false
+== pyoxigraph 0.5.14 no reasoner
+"1 _:x rdf:type rdf:langString" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"2 _:x rdf:type xsd:string" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>

@@ -1,0 +1,2 @@
+HermiT/OWLAPI4.5 (probe ds not an Entity): hermit: consistent=true
+Openllet/OWLAPI5: openllet: consistent=true

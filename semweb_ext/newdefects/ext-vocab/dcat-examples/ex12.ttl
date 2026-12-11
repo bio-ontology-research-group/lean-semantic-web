@@ -1,0 +1,70 @@
+@prefix iso: <http://example.org/iso#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix dap: <http://example.org/dap#> .
+@prefix ga-courts: <http://example.org/ga-courts/> .
+@prefix mycity-bus: <http://example.org/mycity-bus/> .
+@prefix gsp: <http://www.opengis.net/ont/geosparql#> .
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdo: <https://schema.org/> .
+@prefix xhv: <http://www.w3.org/1999/xhtml/vocab#> .
+@prefix ex: <http://example.org/> .
+ex:dataset-004
+  rdf:type dcat:Dataset ;
+  dcat:distribution ex:dataset-004-csv ;
+  dcat:distribution ex:dataset-004-png ;
+  .
+
+ex:dataset-004-csv
+  rdf:type dcat:Distribution ;
+  dcat:accessService ex:table-service-005 ;
+  dcat:accessURL <http://dcat.example.org/api/table-005> ;
+  dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> ;
+  .
+
+ex:dataset-004-png
+  rdf:type dcat:Distribution ;
+  dcat:accessService ex:figure-service-006 ;
+  dcat:accessURL <http://dcat.example.org/api/figure-006> ;
+  dcat:mediaType <http://www.iana.org/assignments/media-types/image/png> ;
+  .
+
+ex:figure-service-006
+  rdf:type dcat:DataService ;
+  dcterms:conformsTo <http://dcat.example.org/apidef/figure/v1.0> ;
+  dcterms:type <https://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceType/view> ;
+  dcat:endpointDescription <http://dcat.example.org/api/figure-006/params> ;
+  dcat:endpointURL <http://dcat.example.org/api/figure-006> ;
+  dcat:servesDataset ex:dataset-004 ;
+  .
+
+ex:table-service-005
+  rdf:type dcat:DataService ;
+  dcterms:conformsTo <http://dcat.example.org/apidef/table/v2.2> ;
+  dcterms:type <https://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceType/download> ;
+  dcat:endpointDescription <http://dcat.example.org/api/table-005/capability> ;
+  dcat:endpointURL <http://dcat.example.org/api/table-005> ;
+  dcat:servesDataset ex:dataset-003, ex:dataset-004 ;
+  .

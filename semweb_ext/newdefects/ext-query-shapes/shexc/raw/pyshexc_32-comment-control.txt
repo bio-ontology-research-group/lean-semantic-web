@@ -1,0 +1,14 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p"
+         }
+      }
+   ]
+}
+rc=0

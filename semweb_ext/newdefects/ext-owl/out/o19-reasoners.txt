@@ -1,0 +1,20 @@
+#### o19-PlusMinusZeroDistinct.ofn
+  axiom: Declaration(DataProperty(<http://example.org/numberOfChildren>))
+  axiom: FunctionalDataProperty(<http://example.org/numberOfChildren>)
+  axiom: Declaration(NamedIndividual(<http://example.org/Meg>))
+  axiom: DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float)
+  axiom: DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=false
+ElkReasonerFactory null 0.0.0: consistent=true
+#### o19-PlusMinusZeroDistinct.ofn
+  axiom: DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float)
+  axiom: DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float)
+  axiom: FunctionalDataProperty(<http://example.org/numberOfChildren>)
+  axiom: Declaration(NamedIndividual(<http://example.org/Meg>))
+  axiom: Declaration(DataProperty(<http://example.org/numberOfChildren>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+{info} 14:57:47:161 >> Ontology 'inputs/o19-PlusMinusZeroDistinct.ofn' is consistent.

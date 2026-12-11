@@ -1,0 +1,6 @@
+<http://foo.example/DBPrices/P=3.0E1> <http://foo.example/DBPrices#P> "3.0E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+<http://foo.example/DBPrices/P=3.0E1> <http://foo.example/DBPrices#label> "thirty" .
+<http://foo.example/DBPrices/P=3.0E1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://foo.example/DBPrices> .
+<http://foo.example/DBPeople/ID=7> <http://foo.example/DBPeople#ID> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://foo.example/DBPeople/ID=7> <http://foo.example/DBPeople#fname> "Bob" .
+<http://foo.example/DBPeople/ID=7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://foo.example/DBPeople> .

@@ -1,0 +1,41 @@
+== OWL API 3.5.7 : o4-facets.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  DatatypeDefinition(<http://example.org/m#NegInt> DataRangeRestriction(xsd:integer facetRestriction(maxExclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#personAge> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "150"^^xsd:integer) facetRestriction(maxInclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#teenAge> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "19"^^xsd:integer) facetRestriction(maxExclusive "12"^^xsd:integer)))
+  Declaration(Datatype(<http://example.org/m#NegInt>))
+  Declaration(Datatype(<http://example.org/m#personAge>))
+  Declaration(Datatype(<http://example.org/m#teenAge>))
+== OWL API 4.0.2 : o4-facets.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#NegInt> DataRangeRestriction(xsd:integer facetRestriction(maxExclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#personAge> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "150"^^xsd:integer) facetRestriction(maxInclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#teenAge> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "19"^^xsd:integer) facetRestriction(maxExclusive "12"^^xsd:integer)))
+  Declaration(Datatype(<http://example.org/m#NegInt>))
+  Declaration(Datatype(<http://example.org/m#personAge>))
+  Declaration(Datatype(<http://example.org/m#teenAge>))
+== OWL API 4.5.29 : o4-facets.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#NegInt> DatatypeRestriction(xsd:integer facetRestriction(maxExclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#personAge> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "150"^^xsd:integer) facetRestriction(maxInclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#teenAge> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "19"^^xsd:integer) facetRestriction(maxExclusive "12"^^xsd:integer)))
+  Declaration(Datatype(<http://example.org/m#NegInt>))
+  Declaration(Datatype(<http://example.org/m#personAge>))
+  Declaration(Datatype(<http://example.org/m#teenAge>))
+== OWL API 5.1.20 : o4-facets.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#NegInt> DatatypeRestriction(xsd:integer facetRestriction(maxExclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#personAge> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "150"^^xsd:integer) facetRestriction(maxInclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#teenAge> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "19"^^xsd:integer) facetRestriction(maxExclusive "12"^^xsd:integer)))
+  Declaration(Datatype(<http://example.org/m#NegInt>))
+  Declaration(Datatype(<http://example.org/m#personAge>))
+  Declaration(Datatype(<http://example.org/m#teenAge>))
+== OWL API 5.5.1 : o4-facets.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#NegInt> DatatypeRestriction(xsd:integer facetRestriction(maxExclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#personAge> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "150"^^xsd:integer) facetRestriction(maxInclusive "0"^^xsd:integer)))
+  DatatypeDefinition(<http://example.org/m#teenAge> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "19"^^xsd:integer) facetRestriction(maxExclusive "12"^^xsd:integer)))
+  Declaration(Datatype(<http://example.org/m#NegInt>))
+  Declaration(Datatype(<http://example.org/m#personAge>))
+  Declaration(Datatype(<http://example.org/m#teenAge>))

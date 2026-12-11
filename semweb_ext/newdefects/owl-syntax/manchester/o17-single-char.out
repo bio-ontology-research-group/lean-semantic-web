@@ -1,0 +1,36 @@
+== OWL API 3.5.7 : o17-single-char.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://example.org/m#E>))
+  Declaration(Class(<http://example.org/m#e>))
+  Declaration(Class(<http://example.org/m#o>))
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#e>)
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#o>)
+== OWL API 4.0.2 : o17-single-char.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#E>))
+  Declaration(Class(<http://example.org/m#e>))
+  Declaration(Class(<http://example.org/m#o>))
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#e>)
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#o>)
+== OWL API 4.5.29 : o17-single-char.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#E>))
+  Declaration(Class(<http://example.org/m#e>))
+  Declaration(Class(<http://example.org/m#o>))
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#e>)
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#o>)
+== OWL API 5.1.20 : o17-single-char.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#E>))
+  Declaration(Class(<http://example.org/m#e>))
+  Declaration(Class(<http://example.org/m#o>))
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#e>)
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#o>)
+== OWL API 5.5.1 : o17-single-char.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#E>))
+  Declaration(Class(<http://example.org/m#e>))
+  Declaration(Class(<http://example.org/m#o>))
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#e>)
+  SubClassOf(<http://example.org/m#E> <http://example.org/m#o>)

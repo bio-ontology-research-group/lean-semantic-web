@@ -1,0 +1,6 @@
+<http://example.com/c1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/odrl/2/Constraint> .
+<http://example.com/c1> <http://www.w3.org/ns/odrl/2/datatype> "xsd:decimal"^^<http://www.w3.org/2001/XMLSchema#anyType> .
+<http://example.com/c1> <http://www.w3.org/ns/odrl/2/datatype> "xsd:float"^^<http://www.w3.org/2001/XMLSchema#anyType> .
+<http://example.com/c1> <http://www.w3.org/ns/odrl/2/leftOperand> <http://www.w3.org/ns/odrl/2/payAmount> .
+<http://example.com/c1> <http://www.w3.org/ns/odrl/2/operator> <http://www.w3.org/ns/odrl/2/lteq> .
+<http://example.com/c1> <http://www.w3.org/ns/odrl/2/rightOperand> "10.00" .

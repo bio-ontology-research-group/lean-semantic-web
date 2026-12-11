@@ -1,0 +1,2 @@
+_:b <http://ex.org/p> "x" . # trailing comment
+_:b <http://ex.org/q> "y" .

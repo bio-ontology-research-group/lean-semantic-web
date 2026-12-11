@@ -1,0 +1,62 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal lastquoted.csv
+_:g460640 <file:$CASE/lastquoted.csv#a> "1" .
+_:g460640 <file:$CASE/lastquoted.csv#b> "x" .
+_:g460680 <file:$CASE/lastquoted.csv#a> "2" .
+_:g460680 <file:$CASE/lastquoted.csv#b> "y" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal lastquoted.csv
+[
+  {
+    "a": "1",
+    "b": "x"
+  },
+  {
+    "a": "2",
+    "b": "y"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular lastquoted.csv
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t lastquoted.csv -m minimal
+
+_:bnode__1 <file:$CASE/lastquoted.csv#a>
+    "1";
+  <file:$CASE/lastquoted.csv#b>
+    "x" .
+
+_:bnode__2 <file:$CASE/lastquoted.csv#a>
+    "2";
+  <file:$CASE/lastquoted.csv#b>
+    "y" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py lastquoted.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "lastquoted.csv",
+   "row": [
+    {
+     "url": "lastquoted.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "1",
+       "_col.2": "x"
+      }
+     ]
+    },
+    {
+     "url": "lastquoted.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "_col.1": "2",
+       "_col.2": "y"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v lastquoted.csv
+OK

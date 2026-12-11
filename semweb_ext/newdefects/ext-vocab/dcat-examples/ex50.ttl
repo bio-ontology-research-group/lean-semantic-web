@@ -1,0 +1,66 @@
+@prefix iso: <http://example.org/iso#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix dap: <http://example.org/dap#> .
+@prefix ga-courts: <http://example.org/ga-courts/> .
+@prefix mycity-bus: <http://example.org/mycity-bus/> .
+@prefix gsp: <http://www.opengis.net/ont/geosparql#> .
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdo: <https://schema.org/> .
+@prefix xhv: <http://www.w3.org/1999/xhtml/vocab#> .
+@prefix ex: <http://example.org/> .
+ex:assertion a earl:Assertion ;
+  earl:subject ex:Dataset ;
+  earl:test ex:conformanceTest ;
+  earl:result ex:testResult ;
+  # let's indicate if the test was manual, automatic, or what ..
+  earl:mode earl:automatic ;
+  earl:assertedBy <http://validator.example.org/> ;
+  prov:wasAttributedTo  <http://validator.example.org/> .
+
+ex:conformanceTest a earl:TestRequirement, prov:Plan ;
+  dcterms:title "Set of conformance test derived from the W3C Data on the Web Best Practices"@en ;
+  # it includes different subtests
+  dcterms:hasPart ex:testBP1, ex:testBP2, ...,  ex:testBP35 ;
+  #It is derived  by the reference standard
+  prov:wasDerivedFrom  <https://www.w3.org/TR/dwbp/> .
+
+ex:testResult a earl:TestResult ;
+  #  results in conformancy .
+  dcterms:type  ex:conformant ;
+  prov:wasGeneratedBy ex:testingActivity;
+  #the overall set of tests have been passed
+  earl:outcome earl:passed .
+
+# the description of the validator
+<http://validator.example.org/> a earl:Assertor, prov:Agent ;
+  dcterms:description "A test execution service that runs conformance test suites."@en ;
+  dcterms:title "Validator"@en .
+
+#the testing activity
+ex:testingActivity a prov:Activity ;
+  prov:generated ex:assertion, ex:testResult ;
+  prov:use ex:Dataset ;
+  prov:wasAssociatedWith <http://validator.example.org/> .

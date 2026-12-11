@@ -1,0 +1,79 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal values.csv-metadata.json
+<file:$CASE/values.csv#r1> <file:$CASE/values.csv#name> "r1" .
+<file:$CASE/values.csv#r1> <file:$CASE/values.csv#values> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<file:$CASE/values.csv#r1> <file:$CASE/values.csv#values> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<file:$CASE/values.csv#r2> <file:$CASE/values.csv#name> "r2" .
+<file:$CASE/values.csv#r2> <file:$CASE/values.csv#values> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal values.csv-metadata.json
+[
+  {
+    "@id": "file:$CASE/values.csv#r1",
+    "name": "r1",
+    "values": [
+      "1",
+      "5"
+    ]
+  },
+  {
+    "@id": "file:$CASE/values.csv#r2",
+    "name": "r2",
+    "values": [
+      "5"
+    ]
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular values.csv-metadata.json
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t values.csv -u values.csv-metadata.json -m minimal
+
+<file:$CASE/values.csv#r1>
+  <file:$CASE/values.csv#name>
+    "r1";
+  <file:$CASE/values.csv#values>
+    1, 5 .
+
+<file:$CASE/values.csv#r2>
+  <file:$CASE/values.csv#name>
+    "r2";
+  <file:$CASE/values.csv#values>
+    5 .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py values.csv-metadata.json (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "values.csv",
+   "row": [
+    {
+     "url": "values.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "@id": "#r1",
+       "name": "r1",
+       "values": [
+        1,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "url": "values.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "@id": "#r2",
+       "name": "r2",
+       "values": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v values.csv-metadata.json
+OK

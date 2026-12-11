@@ -1,0 +1,82 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal ex20.csv
+_:g460640 <file:$CASE/ex20.csv#GID> "1" .
+_:g460640 <file:$CASE/ex20.csv#On%20Street> "ADDISON AV" .
+_:g460640 <file:$CASE/ex20.csv#Species> "Celtis australis" .
+_:g460640 <file:$CASE/ex20.csv#Trim%20Cycle> "Large Tree Routine Prune" .
+_:g460640 <file:$CASE/ex20.csv#Inventory%20Date> "10/18/2010" .
+_:g460680 <file:$CASE/ex20.csv#GID> "2" .
+_:g460680 <file:$CASE/ex20.csv#Species> "Liquidambar styraciflua" .
+_:g460680 <file:$CASE/ex20.csv#Trim%20Cycle> "Large Tree Routine Prune" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal ex20.csv
+[
+  {
+    "GID": "1",
+    "On Street": "ADDISON AV",
+    "Species": "Celtis australis",
+    "Trim Cycle": "Large Tree Routine Prune",
+    "Inventory Date": "10/18/2010"
+  },
+  {
+    "GID": "2",
+    "Species": "Liquidambar styraciflua",
+    "Trim Cycle": "Large Tree Routine Prune"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular ex20.csv
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t ex20.csv -m minimal
+
+_:bnode__1 <file:$CASE/ex20.csv#GID>
+    "1";
+  <file:$CASE/ex20.csv#On%20Street>
+    "ADDISON AV";
+  <file:$CASE/ex20.csv#Species>
+    "Celtis australis";
+  <file:$CASE/ex20.csv#Trim%20Cycle>
+    "Large Tree Routine Prune";
+  <file:$CASE/ex20.csv#Inventory%20Date>
+    "10/18/2010" .
+
+_:bnode__2 <file:$CASE/ex20.csv#GID>
+    "2";
+  <file:$CASE/ex20.csv#Species>
+    "Liquidambar styraciflua";
+  <file:$CASE/ex20.csv#Trim%20Cycle>
+    "Large Tree Routine Prune" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py ex20.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "ex20.csv",
+   "row": [
+    {
+     "url": "ex20.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "1",
+       "_col.2": "ADDISON AV",
+       "_col.3": "Celtis australis",
+       "_col.4": "Large Tree Routine Prune",
+       "_col.5": "10/18/2010"
+      }
+     ]
+    },
+    {
+     "url": "ex20.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "_col.1": "2",
+       "_col.3": "Liquidambar styraciflua",
+       "_col.4": "Large Tree Routine Prune"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v ex20.csv
+OK

@@ -1,0 +1,10 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+DataProperty: hasSSN
+Class: Person
+  HasKey: hasSSN
+AnnotationProperty: initialCreator
+AnnotationProperty: creator
+  Domain: Person
+  Range: xsd:integer
+  SubPropertyOf: initialCreator

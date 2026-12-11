@@ -1,0 +1,2560 @@
+{
+ "#t0001": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0002": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "ex:act": "ex:ActOne",
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0003": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": []
+  }
+ },
+ "#t0004": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#",
+    "ex:contains": {
+     "@type": "@id"
+    }
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0005": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "ex:null": null,
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0006": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0007": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": [
+      "ex:Library",
+      "ex:Building"
+     ],
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0008": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/vocab#",
+    "ex:embedded": {
+     "@container": "@set"
+    },
+    "ex:literal": {
+     "@container": "@set"
+    },
+    "ex:mixed": {
+     "@container": "@set"
+    },
+    "ex:single": {
+     "@container": "@set"
+    }
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#example",
+     "@type": "ex:Example",
+     "ex:embedded": [
+      {
+       "@id": "http://example.org/test#subject1",
+       "ex:prop": "property"
+      }
+     ],
+     "ex:literal": [
+      "str1",
+      "str2",
+      "str3"
+     ],
+     "ex:mixed": [
+      {
+       "@id": "http://example.org/test#iri1"
+      },
+      "literal1",
+      {
+       "@id": "http://example.org/test#iri2"
+      },
+      "literal2",
+      {
+       "@id": "http://example.org/test#subject2"
+      }
+     ],
+     "ex:single": [
+      "single"
+     ]
+    }
+   ]
+  }
+ },
+ "#t0009": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/vocab#",
+    "ex:p7": {
+     "@container": "@set"
+    }
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#example1",
+     "@type": "ex:Example1",
+     "ex:p1": "non-default",
+     "ex:p2": "custom-default",
+     "ex:p3": 3,
+     "ex:p5": null,
+     "ex:p6": {
+      "@id": "http://example.org/test/#example2",
+      "@type": "ex:Example2",
+      "ex:p3": 4
+     },
+     "ex:p7": []
+    }
+   ]
+  }
+ },
+ "#t0010": {
+  "error": "IRI confused with prefix",
+  "message": "Absolute IRI \"dcterms:creator\" confused with prefix \"dcterms\"."
+ },
+ "#t0011": {
+  "out": {
+   "@context": {
+    "ex": "http://www.example.com/#"
+   },
+   "@id": "ex:subject",
+   "@type": "ex:Thing",
+   "ex:embed": {
+    "@id": "ex:embedded",
+    "ex:title": "Embedded"
+   },
+   "ex:noembed": {
+    "@id": "ex:notembedded"
+   }
+  }
+ },
+ "#t0012": {
+  "out": {
+   "@context": {
+    "sp": "http://smartplatforms.org/terms#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/fill-1",
+     "@type": "sp:Fulfillment",
+     "sp:hasMedication": {
+      "@id": "http://example.org/med-1"
+     },
+     "sp:label": "30 pills on 2/2/2011"
+    },
+    {
+     "@id": "http://example.org/med-1",
+     "@type": "sp:Medication",
+     "sp:hasFulfillment": {
+      "@id": "http://example.org/fill-1"
+     },
+     "sp:label": "Lisinopril"
+    }
+   ]
+  }
+ },
+ "#t0013": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ex:forgotten"
+    },
+    {
+     "@id": "ex:looker",
+     "ex:canSee": [
+      {
+       "@id": "ex:forgotten"
+      },
+      {
+       "@id": "ex:spotted"
+      }
+     ]
+    },
+    {
+     "@id": "ex:spotted"
+    }
+   ]
+  }
+ },
+ "#t0014": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ex:a",
+     "@type": "ex:Node",
+     "ex:sees": {
+      "@id": "ex:b",
+      "@type": "ex:Node",
+      "ex:sees": {
+       "@id": "_:b0",
+       "ex:remember_me": "This value should not disappear."
+      }
+     }
+    },
+    {
+     "@id": "ex:b",
+     "@type": "ex:Node",
+     "ex:sees": {
+      "@id": "_:b0",
+      "ex:remember_me": "This value should not disappear."
+     }
+    }
+   ]
+  }
+ },
+ "#t0015": {
+  "out": {
+   "@context": {
+    "api": "http://smartplatforms.org/terms/api#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "sp": "http://smartplatforms.org/terms#",
+    "sp:abnormalInterpretation": {
+     "@type": "@id"
+    },
+    "sp:address": {
+     "@type": "@id"
+    },
+    "sp:alertLevel": {
+     "@type": "@id"
+    },
+    "sp:allergicReaction": {
+     "@type": "@id"
+    },
+    "sp:allergyExclusionName": {
+     "@type": "@id"
+    },
+    "sp:belongsTo": {
+     "@type": "@id"
+    },
+    "sp:bloodPressure": {
+     "@type": "@id"
+    },
+    "sp:bodyMassIndex": {
+     "@type": "@id"
+    },
+    "sp:bodyPosition": {
+     "@type": "@id"
+    },
+    "sp:bodySite": {
+     "@type": "@id"
+    },
+    "sp:category": {
+     "@type": "@id"
+    },
+    "sp:code": {
+     "@type": "@id"
+    },
+    "sp:created": {
+     "@type": "@id"
+    },
+    "sp:denominator": {
+     "@type": "@id"
+    },
+    "sp:diastolic": {
+     "@type": "@id"
+    },
+    "sp:drugAllergen": {
+     "@type": "@id"
+    },
+    "sp:drugClass": {
+     "@type": "@id"
+    },
+    "sp:drugClassAllergen": {
+     "@type": "@id"
+    },
+    "sp:drugName": {
+     "@type": "@id"
+    },
+    "sp:encounter": {
+     "@type": "@id"
+    },
+    "sp:encounterType": {
+     "@type": "@id"
+    },
+    "sp:facility": {
+     "@type": "@id"
+    },
+    "sp:foodAllergen": {
+     "@type": "@id"
+    },
+    "sp:frequency": {
+     "@type": "@id"
+    },
+    "sp:fulfillment": {
+     "@type": "@id"
+    },
+    "sp:hasStatement": {
+     "@type": "@id"
+    },
+    "sp:heartRate": {
+     "@type": "@id"
+    },
+    "sp:height": {
+     "@type": "@id"
+    },
+    "sp:labName": {
+     "@type": "@id"
+    },
+    "sp:labResult": {
+     "@type": "@id"
+    },
+    "sp:labSpecimenCollected": {
+     "@type": "@id"
+    },
+    "sp:labStatus": {
+     "@type": "@id"
+    },
+    "sp:maximum": {
+     "@type": "@id"
+    },
+    "sp:medicalRecordNumber": {
+     "@type": "@id"
+    },
+    "sp:medication": {
+     "@type": "@id"
+    },
+    "sp:method": {
+     "@type": "@id"
+    },
+    "sp:minimum": {
+     "@type": "@id"
+    },
+    "sp:narrativeResult": {
+     "@type": "@id"
+    },
+    "sp:nominalResult": {
+     "@type": "@id"
+    },
+    "sp:nonCriticalRange": {
+     "@type": "@id"
+    },
+    "sp:normalRange": {
+     "@type": "@id"
+    },
+    "sp:numerator": {
+     "@type": "@id"
+    },
+    "sp:ordinalResult": {
+     "@type": "@id"
+    },
+    "sp:organization": {
+     "@type": "@id"
+    },
+    "sp:oxygenSaturation": {
+     "@type": "@id"
+    },
+    "sp:participant": {
+     "@type": "@id"
+    },
+    "sp:person": {
+     "@type": "@id"
+    },
+    "sp:pharmacy": {
+     "@type": "@id"
+    },
+    "sp:problemName": {
+     "@type": "@id"
+    },
+    "sp:provenance": {
+     "@type": "@id"
+    },
+    "sp:provider": {
+     "@type": "@id"
+    },
+    "sp:quantitativeResult": {
+     "@type": "@id"
+    },
+    "sp:quantity": {
+     "@type": "@id"
+    },
+    "sp:quantityDispensed": {
+     "@type": "@id"
+    },
+    "sp:respiratoryRate": {
+     "@type": "@id"
+    },
+    "sp:severity": {
+     "@type": "@id"
+    },
+    "sp:specimenCollected": {
+     "@type": "@id"
+    },
+    "sp:systolic": {
+     "@type": "@id"
+    },
+    "sp:temperature": {
+     "@type": "@id"
+    },
+    "sp:translationFidelity": {
+     "@type": "@id"
+    },
+    "sp:valueAndUnit": {
+     "@type": "@id"
+    },
+    "sp:vitalName": {
+     "@type": "@id"
+    },
+    "sp:weight": {
+     "@type": "@id"
+    },
+    "spcode": "http://smartplatforms.org/terms/codes/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "vcard:adr": {
+     "@type": "@id"
+    },
+    "vcard:n": {
+     "@type": "@id"
+    },
+    "vcard:tel": {
+     "@type": "@id"
+    }
+   },
+   "@graph": [
+    {
+     "@id": "http://localhost:7000/records/999888",
+     "@type": "sp:MedicalRecord",
+     "sp:hasStatement": {
+      "@id": "http://localhost:7000/records/999888/vital_signs/c9ddca3e-3df8-4f13-9a16-eecd80aa8ff6",
+      "@type": "sp:VitalSigns",
+      "sp:belongsTo": "http://localhost:7000/records/999888",
+      "sp:bloodPressure": {
+       "@id": "_:b2",
+       "@type": "sp:BloodPressure",
+       "sp:systolic": {
+        "@id": "_:b0",
+        "@type": "sp:VitalSign",
+        "sp:unit": "mm[Hg]",
+        "sp:value": "111.226458141",
+        "sp:vitalName": {
+         "@id": "_:b1",
+         "@type": "sp:CodedValue",
+         "dcterms:title": "Systolic blood pressure",
+         "sp:code": "http://loinc.org/codes/8480-6"
+        }
+       }
+      }
+     }
+    },
+    {
+     "@id": "http://localhost:7000/records/999888/vital_signs/c9ddca3e-3df8-4f13-9a16-eecd80aa8ff6",
+     "@type": "sp:VitalSigns",
+     "sp:belongsTo": {
+      "@id": "http://localhost:7000/records/999888",
+      "@type": "sp:MedicalRecord",
+      "sp:hasStatement": "http://localhost:7000/records/999888/vital_signs/c9ddca3e-3df8-4f13-9a16-eecd80aa8ff6"
+     },
+     "sp:bloodPressure": {
+      "@id": "_:b2",
+      "@type": "sp:BloodPressure",
+      "sp:systolic": {
+       "@id": "_:b0",
+       "@type": "sp:VitalSign",
+       "sp:unit": "mm[Hg]",
+       "sp:value": "111.226458141",
+       "sp:vitalName": {
+        "@id": "_:b1",
+        "@type": "sp:CodedValue",
+        "dcterms:title": "Systolic blood pressure",
+        "sp:code": "http://loinc.org/codes/8480-6"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "#t0016": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#untyped",
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0017": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0018": {
+  "out": {
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "http://example.org/vocab#Library",
+     "http://example.org/vocab#contains": {
+      "@id": "http://example.org/test#book"
+     }
+    }
+   ]
+  }
+ },
+ "#t0019": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/terms#"
+   },
+   "@graph": [
+    {
+     "@id": "ex:node1",
+     "@type": "ex:Node",
+     "ex:color": "blue",
+     "ex:sees": {
+      "@id": "ex:node2",
+      "@type": "ex:Node",
+      "ex:color": "red",
+      "ex:sees": {
+       "@id": "ex:node1"
+      }
+     }
+    },
+    {
+     "@id": "ex:node2",
+     "@type": "ex:Node",
+     "ex:color": "red",
+     "ex:sees": {
+      "@id": "ex:node1",
+      "@type": "ex:Node",
+      "ex:color": "blue",
+      "ex:sees": {
+       "@id": "ex:node2"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "#t0020": {
+  "out": {
+   "@graph": [
+    {
+     "@id": "_:b0",
+     "http://rdf.data-vocabulary.org/#ingredients": [
+      "12 fresh mint leaves",
+      "1/2 lime, juiced with pulp",
+      "1 tablespoons white sugar",
+      "1 cup ice cubes",
+      "2 fluid ounces white rum",
+      "1/2 cup club soda"
+     ],
+     "http://rdf.data-vocabulary.org/#instructions": [
+      {
+       "@id": "_:b1",
+       "http://rdf.data-vocabulary.org/#description": "Crush lime juice, mint and sugar together in glass.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+       }
+      },
+      {
+       "@id": "_:b2",
+       "http://rdf.data-vocabulary.org/#description": "Fill glass to top with ice cubes.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 2
+       }
+      },
+      {
+       "@id": "_:b3",
+       "http://rdf.data-vocabulary.org/#description": "Pour white rum over ice.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 3
+       }
+      },
+      {
+       "@id": "_:b4",
+       "http://rdf.data-vocabulary.org/#description": "Fill the rest of glass with club soda, stir.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 4
+       }
+      },
+      {
+       "@id": "_:b5",
+       "http://rdf.data-vocabulary.org/#description": "Garnish with a lime wedge.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5
+       }
+      }
+     ],
+     "http://rdf.data-vocabulary.org/#name": "Mojito",
+     "http://rdf.data-vocabulary.org/#yield": "1 cocktail"
+    },
+    {
+     "@id": "_:b1",
+     "http://rdf.data-vocabulary.org/#description": "Crush lime juice, mint and sugar together in glass.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 1
+     }
+    },
+    {
+     "@id": "_:b2",
+     "http://rdf.data-vocabulary.org/#description": "Fill glass to top with ice cubes.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 2
+     }
+    },
+    {
+     "@id": "_:b3",
+     "http://rdf.data-vocabulary.org/#description": "Pour white rum over ice.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 3
+     }
+    },
+    {
+     "@id": "_:b4",
+     "http://rdf.data-vocabulary.org/#description": "Fill the rest of glass with club soda, stir.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 4
+     }
+    },
+    {
+     "@id": "_:b5",
+     "http://rdf.data-vocabulary.org/#description": "Garnish with a lime wedge.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 5
+     }
+    }
+   ]
+  }
+ },
+ "#t0021": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#",
+    "ex:list": {
+     "@container": "@list"
+    }
+   },
+   "@graph": [
+    {
+     "@id": "_:b0",
+     "dcterms:title": "Book type"
+    },
+    {
+     "@id": "http://example.org/library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/library/the-republic",
+      "@type": "_:b0",
+      "ex:contains": {
+       "@id": "http://example.org/library/the-republic#introduction",
+       "@type": "ex:Chapter",
+       "ex:list": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        5
+       ],
+       "dcterms:description": "An introductory chapter on The Republic.",
+       "dcterms:title": "The Introduction"
+      },
+      "dcterms:creator": "Plato",
+      "dcterms:title": "The Republic"
+     }
+    },
+    {
+     "@id": "http://example.org/library/the-republic",
+     "@type": "_:b0",
+     "ex:contains": {
+      "@id": "http://example.org/library/the-republic#introduction",
+      "@type": "ex:Chapter",
+      "ex:list": [
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       5
+      ],
+      "dcterms:description": "An introductory chapter on The Republic.",
+      "dcterms:title": "The Introduction"
+     },
+     "dcterms:creator": "Plato",
+     "dcterms:title": "The Republic"
+    },
+    {
+     "@id": "http://example.org/library/the-republic#introduction",
+     "@type": "ex:Chapter",
+     "ex:list": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      4,
+      5
+     ],
+     "dcterms:description": "An introductory chapter on The Republic.",
+     "dcterms:title": "The Introduction"
+    }
+   ]
+  }
+ },
+ "#t0022": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ex:Sub1",
+     "@type": "ex:Type1"
+    }
+   ]
+  }
+ },
+ "#t0023": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": null,
+   "ex:q": "bar"
+  }
+ },
+ "#t0024": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ex:Sub1",
+     "ex:p": "foo",
+     "ex:q": null
+    },
+    {
+     "@id": "ex:Sub2",
+     "ex:p": null,
+     "ex:q": "bar"
+    }
+   ]
+  }
+ },
+ "#t0025": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ex:Sub1",
+     "ex:p": "foo",
+     "ex:q": "Bar"
+    },
+    {
+     "@id": "ex:Sub2",
+     "ex:p": "Foo",
+     "ex:q": "bar"
+    },
+    {
+     "@id": "ex:Sub3",
+     "ex:p": "foo",
+     "ex:q": "bar"
+    }
+   ]
+  }
+ },
+ "#t0026": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type1"
+  }
+ },
+ "#t0027": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type1",
+   "ex:null": null,
+   "ex:prop1": "Property 1",
+   "ex:prop2": {
+    "@id": "ex:Obj1"
+   }
+  }
+ },
+ "#t0028": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@reverse": {
+    "ex:includes": {
+     "@id": "ex:Sub2",
+     "@type": "ex:Type2",
+     "ex:includes": {
+      "@id": "ex:Sub1"
+     }
+    }
+   },
+   "@type": "ex:Type1"
+  }
+ },
+ "#t0029": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/",
+    "excludes": {
+     "@reverse": "ex:includes"
+    }
+   },
+   "@id": "ex:Sub1",
+   "excludes": {
+    "@id": "ex:Sub2",
+    "@type": "ex:Type2",
+    "ex:includes": {
+     "@id": "ex:Sub1"
+    }
+   },
+   "@type": "ex:Type1"
+  }
+ },
+ "#t0030": {
+  "out": {
+   "@context": {
+    "ex": "http://www.example.com/#"
+   },
+   "@id": "ex:subject",
+   "@type": "ex:Thing",
+   "ex:embed": {
+    "@id": "ex:embedded",
+    "ex:title": "Embedded"
+   },
+   "ex:noembed": {
+    "@id": "ex:notembedded"
+   }
+  }
+ },
+ "#t0031": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub2",
+   "ex:p": "Bar"
+  }
+ },
+ "#t0032": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type1"
+  }
+ },
+ "#t0033": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ex:Sub1",
+     "@type": "ex:Type1"
+    },
+    {
+     "@id": "ex:Sub2",
+     "@type": "ex:Type2"
+    }
+   ]
+  }
+ },
+ "#t0034": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": null,
+   "ex:q": "bar"
+  }
+ },
+ "#t0035": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type1",
+   "ex:p": {
+    "@id": "ex:Sub2",
+    "@type": "ex:Type2",
+    "ex:q": "foo"
+   }
+  }
+ },
+ "#t0036": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": "P",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   },
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0037": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": "P",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   },
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0038": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   }
+  }
+ },
+ "#t0039": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0040": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": "P",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   },
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0041": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": "P",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   },
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0042": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": "P",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   },
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0043": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   }
+  }
+ },
+ "#t0044": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0045": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "ex:p": "P",
+   "ex:q": {
+    "@type": "ex:q",
+    "@value": "Q"
+   },
+   "ex:r": {
+    "@language": "r",
+    "@value": "R"
+   }
+  }
+ },
+ "#t0046": {
+  "out": {
+   "@context": {
+    "@vocab": "urn:"
+   },
+   "@graph": [
+    {
+     "@id": "urn:id-1",
+     "@type": "Class",
+     "preserve": {
+      "@id": "_:b0"
+     }
+    }
+   ]
+  }
+ },
+ "#t0047": {
+  "out": {
+   "@context": {
+    "@vocab": "urn:"
+   },
+   "@id": "urn:id-1",
+   "@type": "Class",
+   "preserve": {
+    "@graph": {
+     "@id": "urn:id-2",
+     "term": "data"
+    },
+    "@id": "urn:gr-1"
+   }
+  }
+ },
+ "#t0048": {
+  "out": {
+   "@context": {
+    "@vocab": "urn:"
+   },
+   "@id": "urn:id-1",
+   "@type": "Class",
+   "merge": {
+    "@id": "urn:id-2",
+    "term": "foo"
+   },
+   "preserve": {
+    "@graph": {
+     "@id": "urn:id-3",
+     "term": "bar"
+    },
+    "@id": "urn:graph-1"
+   }
+  }
+ },
+ "#t0049": {
+  "out": {
+   "@context": {
+    "@vocab": "urn:"
+   },
+   "@graph": [
+    {
+     "@id": "urn:id-1",
+     "@type": "Class",
+     "merge": {
+      "@id": "urn:id-2",
+      "term": "foo"
+     },
+     "preserve": {
+      "@id": "_:b0",
+      "deep": {
+       "@graph": {
+        "@id": "urn:id-3",
+        "term": "bar"
+       },
+       "@id": "_:b1"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "#t0050": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example.org/"
+   },
+   "@id": "http://example.org/library",
+   "@type": "Library",
+   "contains": {
+    "@graph": {
+     "@id": "http://example.org/library/the-republic",
+     "@type": "Book",
+     "contains": {
+      "@id": "http://example.org/library/the-republic#introduction",
+      "@type": "Chapter",
+      "description": "An introductory chapter on The Republic.",
+      "title": "The Introduction"
+     },
+     "creator": "Plato",
+     "title": "The Republic"
+    },
+    "@id": "http://example.org/graphs/books"
+   },
+   "name": "Library"
+  }
+ },
+ "#t0051": {
+  "out": {
+   "@context": {
+    "schema": "http://schema.org/",
+    "name": "schema:name",
+    "url": {
+     "@id": "schema:url",
+     "@type": "schema:URL"
+    }
+   },
+   "name": "Jane Doe",
+   "url": "http://example.com"
+  }
+ },
+ "#t0052": {
+  "error": "invalid frame",
+  "message": "Invalid JSON-LD syntax; invalid @id in frame."
+ },
+ "#t0053": {
+  "error": "invalid frame",
+  "message": "Invalid JSON-LD syntax; invalid @type in frame."
+ },
+ "#t0054": {
+  "error": "invalid @embed value",
+  "message": "Invalid JSON-LD syntax; invalid value of @embed."
+ },
+ "#t0055": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type1",
+   "ex:mixedlist": {
+    "@list": [
+     {
+      "@id": "ex:Sub2",
+      "@type": "ex:Type2"
+     },
+     "literal1"
+    ]
+   }
+  }
+ },
+ "#t0056": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "ex:list-i": null,
+     "ex:list-l": null,
+     "ex:list-t": null,
+     "ex:list-v": {
+      "@list": [
+       "V"
+      ]
+     }
+    },
+    {
+     "ex:list-i": null,
+     "ex:list-l": {
+      "@list": [
+       {
+        "@language": "l",
+        "@value": "L"
+       }
+      ]
+     },
+     "ex:list-t": null,
+     "ex:list-v": null
+    },
+    {
+     "ex:list-i": null,
+     "ex:list-l": null,
+     "ex:list-t": {
+      "@list": [
+       {
+        "@type": "ex:t",
+        "@value": "T"
+       }
+      ]
+     },
+     "ex:list-v": null
+    },
+    {
+     "ex:list-i": {
+      "@list": [
+       {
+        "@id": "I",
+        "@type": "ex:T"
+       }
+      ]
+     },
+     "ex:list-l": null,
+     "ex:list-t": null,
+     "ex:list-v": null
+    }
+   ]
+  }
+ },
+ "#t0057": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "ex": "http://example.org/"
+   },
+   "@graph": [
+    {
+     "ex:list-i": null,
+     "ex:list-l": null,
+     "ex:list-t": null,
+     "ex:list-v": {
+      "@list": [
+       "V",
+       {
+        "@language": "l",
+        "@value": "L"
+       }
+      ]
+     }
+    },
+    {
+     "ex:list-i": null,
+     "ex:list-l": {
+      "@list": [
+       {
+        "@language": "l",
+        "@value": "L"
+       },
+       {
+        "@type": "ex:t",
+        "@value": "T"
+       }
+      ]
+     },
+     "ex:list-t": null,
+     "ex:list-v": null
+    },
+    {
+     "ex:list-i": null,
+     "ex:list-l": null,
+     "ex:list-t": {
+      "@list": [
+       {
+        "@type": "ex:t",
+        "@value": "T"
+       }
+      ]
+     },
+     "ex:list-v": null
+    },
+    {
+     "ex:list-i": {
+      "@list": [
+       "V",
+       {
+        "@id": "I",
+        "@type": "ex:T"
+       }
+      ]
+     },
+     "ex:list-l": null,
+     "ex:list-t": null,
+     "ex:list-v": null
+    }
+   ]
+  }
+ },
+ "#t0058": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "ex": "http://example.org/"
+   },
+   "@graph": []
+  }
+ },
+ "#t0059": {
+  "out": {
+   "@context": {
+    "ex": "http://www.example.com/#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example/outer",
+     "@type": "ex:Thing",
+     "ex:embed1": {
+      "@id": "http://example/embedded"
+     },
+     "ex:embed2": {
+      "@id": "http://example/embedded",
+      "ex:name": "Embedded"
+     }
+    }
+   ]
+  }
+ },
+ "#t0060": {
+  "out": {
+   "@context": {
+    "ex": "http://www.example.com/#"
+   },
+   "@id": "http://example/outer",
+   "@type": "ex:Thing",
+   "ex:embed1": {
+    "@id": "http://example/embedded",
+    "ex:name": "Embedded"
+   },
+   "ex:embed2": {
+    "@id": "http://example/embedded"
+   }
+  }
+ },
+ "#t0061": {
+  "out": {
+   "@context": {
+    "@base": "http://example.org/",
+    "@vocab": "http://example.org/vocab#",
+    "@version": 1.1
+   },
+   "characters": {
+    "@id": "m3",
+    "@type": "ContinuousCells",
+    "format": {
+     "char": [
+      {
+       "@id": "ContinuousCharacter1",
+       "label": "this is character 1",
+       "states": {}
+      },
+      {
+       "@id": "ContinuousCharacter2",
+       "states": {}
+      },
+      {
+       "@id": "ContinuousCharacter3",
+       "states": {}
+      },
+      {
+       "@id": "ContinuousCharacter4",
+       "states": {}
+      },
+      {
+       "@id": "ContinuousCharacter5",
+       "states": {}
+      }
+     ]
+    },
+    "label": "Continuous characters"
+   }
+  }
+ },
+ "#t0062": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "@vocab": "http://example.org/vocab#",
+    "Production": {
+     "@context": {
+      "part": {
+       "@type": "@id",
+       "@container": "@set"
+      }
+     }
+    }
+   },
+   "@id": "http://example.org/1",
+   "@type": "HumanMadeObject",
+   "produced_by": {
+    "@type": "Production",
+    "_label": "Top Production",
+    "part": [
+     {
+      "@type": "Production",
+      "_label": "Test Part"
+     }
+    ]
+   }
+  }
+ },
+ "#t0063": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "ex": "http://example.org/vocab#",
+    "ex:p3": {
+     "@container": "@set"
+    }
+   },
+   "@id": "http://example.org/test/#example1",
+   "@type": "ex:Example",
+   "ex:p1": "non-default",
+   "ex:p2": null,
+   "ex:p3": []
+  }
+ },
+ "#t0064": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Foo",
+   "ex:foo": "bar"
+  }
+ },
+ "#t0065": {
+  "out": {
+   "@context": {
+    "@vocab": "https://schema.org/"
+   },
+   "@id": "JOHN",
+   "@type": "Person",
+   "givenName": "John"
+  }
+ },
+ "#t0066": {
+  "out": {
+   "@context": {
+    "@vocab": "https://schema.org/"
+   },
+   "@id": "JOHN",
+   "@type": "Person",
+   "follows": {
+    "@id": "https://schema.org/JANE"
+   },
+   "givenName": "John"
+  }
+ },
+ "#t0067": {
+  "out": {
+   "@context": {
+    "@vocab": "https://schema.org/"
+   },
+   "@graph": [
+    {
+     "@id": "ALICE",
+     "@type": "Person",
+     "follows": {
+      "@list": [
+       {
+        "@id": "https://schema.org/JANE"
+       }
+      ]
+     },
+     "givenName": "Alice"
+    },
+    {
+     "@id": "JOHN",
+     "@type": "Person",
+     "follows": {
+      "@list": [
+       {
+        "@id": "https://schema.org/JANE"
+       }
+      ]
+     },
+     "givenName": "John"
+    }
+   ]
+  }
+ },
+ "#t0068": {
+  "out": {
+   "@context": {
+    "ex": "http://example.com#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   },
+   "@id": "ex:entity1",
+   "@type": [
+    "ex:Type1",
+    "ex:Type2",
+    "ex:Type3"
+   ],
+   "ex:multipleValues": [
+    "ex:One",
+    "ex:Two",
+    "ex:Three"
+   ],
+   "ex:tags": "tag1 tag2",
+   "ex:title": "some title"
+  }
+ },
+ "#t0069": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/vocab#",
+    "ex:info": {
+     "@type": "@json"
+    }
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:info": {
+    "author": "JOHN",
+    "pages": 200
+   }
+  }
+ },
+ "#t0070": {
+  "out": {
+   "@graph": [
+    {
+     "ex:p1": {
+      "@id": "ex:1",
+      "@type": "ex:T",
+      "ex:p2": {
+       "@id": "ex:test"
+      }
+     }
+    },
+    {
+     "@id": "ex:1",
+     "@type": "ex:T",
+     "ex:p2": {
+      "@id": "ex:test"
+     }
+    },
+    {
+     "@id": "ex:test"
+    }
+   ]
+  }
+ },
+ "#teo01": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "ex": "http://www.example.com/#"
+   },
+   "@id": "ex:subject",
+   "@type": "ex:Thing",
+   "ex:embed": {
+    "@id": "ex:embedded",
+    "ex:title": "Embedded"
+   },
+   "ex:noembed": {
+    "@id": "ex:notembedded"
+   }
+  }
+ },
+ "#tg001": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:contains": {
+    "@id": "http://example.org/test#book",
+    "@type": "ex:Book",
+    "ex:contains": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "dcterms:description": "Fun",
+     "dcterms:title": "Chapter One"
+    },
+    "dcterms:contributor": "Writer",
+    "dcterms:title": "My Book"
+   }
+  }
+ },
+ "#tg002": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:contains": {
+    "@id": "http://example.org/test#book",
+    "@type": "ex:Book",
+    "ex:bookmark": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "dcterms:description": "Fun",
+     "dcterms:title": "Chapter One"
+    },
+    "ex:contains": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "dcterms:description": "Fun",
+     "dcterms:title": "Chapter One"
+    },
+    "dcterms:contributor": "Writer",
+    "dcterms:title": "My Book"
+   }
+  }
+ },
+ "#tg003": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:contains": {
+    "@id": "http://example.org/test#book",
+    "@type": "ex:Book",
+    "ex:contains": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "dcterms:description": "Fun",
+     "dcterms:title": "Chapter One"
+    },
+    "ex:topic": {
+     "@id": "http://example.org/test/#library"
+    },
+    "dcterms:contributor": "Writer",
+    "dcterms:title": "My Book about a library"
+   }
+  }
+ },
+ "#tg004": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:contains": {
+    "@id": "http://example.org/test#book",
+    "@type": "ex:Book",
+    "ex:contains": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "ex:topic": {
+      "@id": "http://example.org/test/#library"
+     },
+     "dcterms:description": "Fun",
+     "dcterms:title": "Chapter One"
+    },
+    "dcterms:contributor": "Writer",
+    "dcterms:title": "My Book about a library"
+   }
+  }
+ },
+ "#tg005": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@graph": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "ex:topic": [
+        {
+         "@id": "http://example.org/test/#library"
+        },
+        {
+         "@id": "http://example.org/test/#library2",
+         "@type": "ex:Library",
+         "ex:name": "Another library"
+        }
+       ],
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book about a library"
+     },
+     "ex:name": "My local library"
+    },
+    {
+     "@id": "http://example.org/test/#library2",
+     "@type": "ex:Library",
+     "ex:name": "Another library"
+    }
+   ]
+  }
+ },
+ "#tg006": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@id": "http://example.org/town/#123",
+   "@type": "ex:Town",
+   "ex:hasLibrary": [
+    {
+     "@id": "http://example.org/test/#library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/test#book",
+      "@type": "ex:Book",
+      "ex:contains": {
+       "@id": "http://example.org/test#chapter",
+       "@type": "ex:Chapter",
+       "ex:topic": [
+        {
+         "@id": "http://example.org/test/#library"
+        },
+        {
+         "@id": "http://example.org/test/#library2",
+         "@type": "ex:Library",
+         "ex:name": "Another library"
+        }
+       ],
+       "dcterms:description": "Fun",
+       "dcterms:title": "Chapter One"
+      },
+      "dcterms:contributor": "Writer",
+      "dcterms:title": "My Book about a library"
+     },
+     "ex:name": "My local library"
+    },
+    {
+     "@id": "http://example.org/test/#library2",
+     "@type": "ex:Library",
+     "ex:contains": null,
+     "ex:name": "Another library"
+    }
+   ],
+   "ex:name": "My town"
+  }
+ },
+ "#tg007": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#"
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:contains": {
+    "@id": "http://example.org/test#book",
+    "@type": "ex:Book",
+    "ex:bookmark": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "ex:topic": [
+      {
+       "@id": "http://example.org/test#subject1",
+       "@type": "ex:Topic",
+       "dcterms:description": "Topic 1"
+      },
+      {
+       "@id": "http://example.org/test#subject2",
+       "@type": "ex:Topic",
+       "dcterms:description": "Topic 2"
+      },
+      {
+       "@id": "http://example.org/test#subject3",
+       "@type": "ex:Topic",
+       "dcterms:description": "Topic 3"
+      }
+     ],
+     "dcterms:description": "Fun",
+     "dcterms:title": "Chapter One"
+    },
+    "ex:contains": [
+     {
+      "@id": "http://example.org/test#chapter",
+      "@type": "ex:Chapter",
+      "ex:topic": [
+       {
+        "@id": "http://example.org/test#subject1",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 1"
+       },
+       {
+        "@id": "http://example.org/test#subject2",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 2"
+       },
+       {
+        "@id": "http://example.org/test#subject3",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 3"
+       }
+      ],
+      "dcterms:description": "Fun",
+      "dcterms:title": "Chapter One"
+     },
+     {
+      "@id": "http://example.org/test#chapter2",
+      "@type": "ex:Chapter",
+      "ex:topic": [
+       {
+        "@id": "http://example.org/test#subject1",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 1"
+       },
+       {
+        "@id": "http://example.org/test#subject4",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 4"
+       },
+       {
+        "@id": "http://example.org/test#subject5",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 5"
+       }
+      ],
+      "dcterms:description": "More Fun",
+      "dcterms:title": "Chapter Two"
+     }
+    ],
+    "dcterms:contributor": "Writer",
+    "dcterms:title": "My Book"
+   }
+  }
+ },
+ "#tg008": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#",
+    "ex:relatesTo": {
+     "@type": "@id"
+    }
+   },
+   "@id": "http://example.org/test/#library",
+   "@type": "ex:Library",
+   "ex:contains": {
+    "@id": "http://example.org/test#book",
+    "@type": "ex:Book",
+    "ex:bookmark": {
+     "@id": "http://example.org/test#chapter",
+     "@type": "ex:Chapter",
+     "ex:topic": [
+      {
+       "@id": "http://example.org/test#subject1",
+       "@type": "ex:Topic",
+       "ex:relatesTo": "http://example.org/test/#library",
+       "dcterms:description": "Topic 1"
+      },
+      {
+       "@id": "http://example.org/test#subject2",
+       "@type": "ex:Topic",
+       "dcterms:description": "Topic 2"
+      },
+      {
+       "@id": "http://example.org/test#subject3",
+       "@type": "ex:Topic",
+       "dcterms:description": "Topic 3"
+      }
+     ],
+     "dcterms:description": "Fun",
+     "dcterms:subject": {
+      "@id": "http://example.org/test/#library"
+     },
+     "dcterms:title": "Chapter One"
+    },
+    "ex:contains": [
+     {
+      "@id": "http://example.org/test#chapter",
+      "@type": "ex:Chapter",
+      "ex:topic": [
+       {
+        "@id": "http://example.org/test#subject1",
+        "@type": "ex:Topic",
+        "ex:relatesTo": "http://example.org/test/#library",
+        "dcterms:description": "Topic 1"
+       },
+       {
+        "@id": "http://example.org/test#subject2",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 2"
+       },
+       {
+        "@id": "http://example.org/test#subject3",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 3"
+       }
+      ],
+      "dcterms:description": "Fun",
+      "dcterms:subject": {
+       "@id": "http://example.org/test/#library"
+      },
+      "dcterms:title": "Chapter One"
+     },
+     {
+      "@id": "http://example.org/test#chapter2",
+      "@type": "ex:Chapter",
+      "ex:topic": [
+       {
+        "@id": "http://example.org/test#subject1",
+        "@type": "ex:Topic",
+        "ex:relatesTo": "http://example.org/test/#library",
+        "dcterms:description": "Topic 1"
+       },
+       {
+        "@id": "http://example.org/test#subject4",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 4"
+       },
+       {
+        "@id": "http://example.org/test#subject5",
+        "@type": "ex:Topic",
+        "dcterms:description": "Topic 5"
+       }
+      ],
+      "dcterms:description": "More Fun",
+      "dcterms:title": "Chapter Two"
+     }
+    ],
+    "dcterms:contributor": "Writer",
+    "dcterms:title": "My Book"
+   }
+  }
+ },
+ "#tg009": {
+  "out": {
+   "@context": {
+    "ex": "http://example.com/",
+    "embed": {
+     "@id": "ex:embed",
+     "@container": "@set"
+    },
+    "shouldExist": "ex:shouldExist"
+   },
+   "@id": "ex:root",
+   "@type": "ex:TreeRoot",
+   "embed": [
+    {
+     "@id": "ex:node-d1-with-leaf",
+     "embed": [
+      {
+       "@id": "ex:leaf",
+       "shouldExist": "shows when embedded"
+      }
+     ]
+    },
+    {
+     "@id": "ex:node-d1-with-node",
+     "embed": [
+      {
+       "@id": "ex:node-d2-with-leaf",
+       "embed": [
+        {
+         "@id": "ex:leaf",
+         "shouldExist": "shows when embedded"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "#tg010": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "proof": {
+     "@id": "ex:proof",
+     "@container": "@graph"
+    }
+   },
+   "@id": "ex:cred",
+   "proof": {
+    "@type": "ex:Proof",
+    "ex:name": "the proof",
+    "ex:signer": {
+     "@id": "ex:Subject",
+     "ex:name": "something different"
+    }
+   },
+   "ex:subject": {
+    "@id": "ex:Subject",
+    "ex:knows": {
+     "@id": "ex:issuer",
+     "ex:name": "Someone else"
+    },
+    "ex:name": "the subject"
+   }
+  }
+ },
+ "#tin01": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "@vocab": "http://example.org/",
+    "included": {
+     "@id": "@included",
+     "@container": "@set"
+    }
+   },
+   "included": [
+    {
+     "foo": "bar",
+     "prop": "value2"
+    }
+   ],
+   "foo": "bar",
+   "prop": "value"
+  }
+ },
+ "#tin02": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "@vocab": "http://example.org/"
+   },
+   "@included": {
+    "foo": "bar",
+    "prop": "value2"
+   },
+   "foo": "bar",
+   "prop": "value"
+  }
+ },
+ "#tin03": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "@vocab": "http://example.org/vocab#",
+    "@base": "http://example.org/base/",
+    "id": "@id",
+    "type": "@type",
+    "included": {
+     "@id": "@included",
+     "@container": "@set"
+    },
+    "author": {
+     "@type": "@id"
+    },
+    "self": {
+     "@type": "@id"
+    },
+    "related": {
+     "@type": "@id"
+    }
+   },
+   "id": "1",
+   "included": [
+    {
+     "id": "9",
+     "type": "people",
+     "first-name": "Dan",
+     "last-name": "Gebhardt",
+     "related": "http://example.com/articles/1/author",
+     "self": [
+      "http://example.com/articles/1/relationships/author",
+      "http://example.com/people/9"
+     ],
+     "twitter": "dgeb"
+    }
+   ],
+   "type": "articles",
+   "author": "9",
+   "comments": {
+    "related": "http://example.com/articles/1/comments",
+    "self": "http://example.com/articles/1/relationships/comments"
+   },
+   "self": "http://example.com/articles/1",
+   "title": "JSON:API paints my bikeshed!"
+  }
+ },
+ "#tp020": {
+  "out": {
+   "@graph": [
+    {
+     "http://rdf.data-vocabulary.org/#ingredients": [
+      "12 fresh mint leaves",
+      "1/2 lime, juiced with pulp",
+      "1 tablespoons white sugar",
+      "1 cup ice cubes",
+      "2 fluid ounces white rum",
+      "1/2 cup club soda"
+     ],
+     "http://rdf.data-vocabulary.org/#instructions": [
+      {
+       "@id": "_:b1",
+       "http://rdf.data-vocabulary.org/#description": "Crush lime juice, mint and sugar together in glass.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+       }
+      },
+      {
+       "@id": "_:b2",
+       "http://rdf.data-vocabulary.org/#description": "Fill glass to top with ice cubes.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 2
+       }
+      },
+      {
+       "@id": "_:b3",
+       "http://rdf.data-vocabulary.org/#description": "Pour white rum over ice.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 3
+       }
+      },
+      {
+       "@id": "_:b4",
+       "http://rdf.data-vocabulary.org/#description": "Fill the rest of glass with club soda, stir.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 4
+       }
+      },
+      {
+       "@id": "_:b5",
+       "http://rdf.data-vocabulary.org/#description": "Garnish with a lime wedge.",
+       "http://rdf.data-vocabulary.org/#step": {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5
+       }
+      }
+     ],
+     "http://rdf.data-vocabulary.org/#name": "Mojito",
+     "http://rdf.data-vocabulary.org/#yield": "1 cocktail"
+    },
+    {
+     "@id": "_:b1",
+     "http://rdf.data-vocabulary.org/#description": "Crush lime juice, mint and sugar together in glass.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 1
+     }
+    },
+    {
+     "@id": "_:b2",
+     "http://rdf.data-vocabulary.org/#description": "Fill glass to top with ice cubes.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 2
+     }
+    },
+    {
+     "@id": "_:b3",
+     "http://rdf.data-vocabulary.org/#description": "Pour white rum over ice.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 3
+     }
+    },
+    {
+     "@id": "_:b4",
+     "http://rdf.data-vocabulary.org/#description": "Fill the rest of glass with club soda, stir.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 4
+     }
+    },
+    {
+     "@id": "_:b5",
+     "http://rdf.data-vocabulary.org/#description": "Garnish with a lime wedge.",
+     "http://rdf.data-vocabulary.org/#step": {
+      "@type": "http://www.w3.org/2001/XMLSchema#integer",
+      "@value": 5
+     }
+    }
+   ]
+  }
+ },
+ "#tp021": {
+  "out": {
+   "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "http://example.org/vocab#",
+    "ex:list": {
+     "@container": "@list"
+    }
+   },
+   "@graph": [
+    {
+     "@id": "_:b0",
+     "dcterms:title": "Book type"
+    },
+    {
+     "@id": "http://example.org/library",
+     "@type": "ex:Library",
+     "ex:contains": {
+      "@id": "http://example.org/library/the-republic",
+      "@type": "_:b0",
+      "ex:contains": {
+       "@id": "http://example.org/library/the-republic#introduction",
+       "@type": "ex:Chapter",
+       "ex:list": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        5
+       ],
+       "dcterms:description": "An introductory chapter on The Republic.",
+       "dcterms:title": "The Introduction"
+      },
+      "dcterms:creator": "Plato",
+      "dcterms:title": "The Republic"
+     }
+    },
+    {
+     "@id": "http://example.org/library/the-republic",
+     "@type": "_:b0",
+     "ex:contains": {
+      "@id": "http://example.org/library/the-republic#introduction",
+      "@type": "ex:Chapter",
+      "ex:list": [
+       1,
+       2,
+       3,
+       4,
+       4,
+       4,
+       5
+      ],
+      "dcterms:description": "An introductory chapter on The Republic.",
+      "dcterms:title": "The Introduction"
+     },
+     "dcterms:creator": "Plato",
+     "dcterms:title": "The Republic"
+    },
+    {
+     "@id": "http://example.org/library/the-republic#introduction",
+     "@type": "ex:Chapter",
+     "ex:list": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      4,
+      5
+     ],
+     "dcterms:description": "An introductory chapter on The Republic.",
+     "dcterms:title": "The Introduction"
+    }
+   ]
+  }
+ },
+ "#tp046": {
+  "out": {
+   "@context": {
+    "@vocab": "urn:"
+   },
+   "@id": "urn:id-1",
+   "@type": "Class",
+   "preserve": {}
+  }
+ },
+ "#tp049": {
+  "out": {
+   "@context": {
+    "@vocab": "urn:"
+   },
+   "@id": "urn:id-1",
+   "@type": "Class",
+   "merge": {
+    "@id": "urn:id-2",
+    "term": "foo"
+   },
+   "preserve": {
+    "deep": {
+     "@graph": {
+      "@id": "urn:id-3",
+      "term": "bar"
+     }
+    }
+   }
+  }
+ },
+ "#tp050": {
+  "out": {
+   "@context": {
+    "@vocab": "http://example/",
+    "id": "@id"
+   },
+   "name": "foo"
+  }
+ },
+ "#tra01": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type",
+   "ex:p": "foo"
+  }
+ },
+ "#tra02": {
+  "out": {
+   "@context": {
+    "ex": "http://example.org/"
+   },
+   "@id": "ex:Sub1",
+   "@type": "ex:Type",
+   "ex:p": "foo"
+  }
+ },
+ "#tra03": {
+  "out": {
+   "@context": {
+    "@version": 1.1,
+    "@vocab": "https://schema.org/"
+   },
+   "@id": "1",
+   "@type": "Person",
+   "familyName": "Doe",
+   "givenName": "John",
+   "name": "John Doe"
+  }
+ }
+}

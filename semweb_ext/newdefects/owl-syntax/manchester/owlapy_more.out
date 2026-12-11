@@ -1,0 +1,7 @@
+'not hates Self' -> OWLObjectComplementOf(OWLObjectHasSelf(OWLObjectProperty(IRI('http://example.org/m#', 'hates'))))
+'not (hates Self)' -> OWLObjectComplementOf(OWLObjectHasSelf(OWLObjectProperty(IRI('http://example.org/m#', 'hates'))))
+'not hates some Person' -> OWLObjectComplementOf(OWLObjectSomeValuesFrom(property=OWLObjectProperty(IRI('http://example.org/m#', 'hates')),filler=OWLClass(IRI('http://example.org/m#', 'Person'))))
+'Person and not hates some Person' -> OWLObjectIntersectionOf((OWLClass(IRI('http://example.org/m#', 'Person')), OWLObjectComplementOf(OWLObjectSomeValuesFrom(property=OWLObjectProperty(IRI('http://example.org/m#', 'hates')),filler=OWLClass(IRI('http://example.org/m#', 'Person'))))))
+'o' -> OWLClass(IRI('http://example.org/m#', 'o'))
+'e' -> OWLClass(IRI('http://example.org/m#', 'e'))
+'hasChild some o' -> OWLObjectSomeValuesFrom(property=OWLObjectProperty(IRI('http://example.org/m#', 'hasChild')),filler=OWLClass(IRI('http://example.org/m#', 'o')))

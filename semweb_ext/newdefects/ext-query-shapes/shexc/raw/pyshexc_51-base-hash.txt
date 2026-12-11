@@ -1,0 +1,11 @@
+{
+   "type": "Schema",
+   "start": "http://www.w3.org/ns/shex#Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://www.w3.org/ns/shex#Schema"
+      }
+   ]
+}
+rc=0

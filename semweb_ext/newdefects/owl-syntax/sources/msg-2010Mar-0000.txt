@@ -1,0 +1,30 @@
+
+From: Christoph LANGE <<address removed>>
+Date: Tue, 2 Mar 2010 15:53:58 +0100
+To: <address removed>
+Message-Id: <<address removed>>
+Dear all,
+  the OWL 2 XML spec defines the content of the AnnotationPropertyDomain and
+AnnotationPropertyRange elements as follows:
+<xsd:sequence>
+    <xsd:element ref="owl:AnnotationProperty"/>
+    <xsd:element ref="owl:IRI"/>
+    <xsd:element ref="owl:AbbreviatedIRI"/>
+</xsd:sequence>
+That means: a reference to an annotation property, then an IRI, then an
+abbreviated IRI.  I thought it's rather "IRI _or_ abbreviated IRI", i.e.
+<xsd:sequence>
+    <xsd:element ref="owl:AnnotationProperty"/>
+    <xsd:choice>
+        <xsd:element ref="owl:IRI"/>
+        <xsd:element ref="owl:AbbreviatedIRI"/>
+    </xsd:choice>
+</xsd:sequence>
+That's at least what Prot�g� outputs when I created an annotation property
+with domain/range information.
+Cheers,
+Christoph
+-- 
+Christoph Lange, Jacobs Univ. Bremen, http://kwarc.info/clange, Skype duke4701
+Received on Tuesday,  2 March 2010 14:53:57 UTC
+

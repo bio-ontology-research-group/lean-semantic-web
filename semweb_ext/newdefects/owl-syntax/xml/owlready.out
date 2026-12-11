@@ -1,0 +1,116 @@
+Traceback (most recent call last):
+  File "owlready2_optimized.pyx", line 992, in owlready2_optimized.parse_owlxml
+  File "./Modules/pyexpat.c", line 486, in EndElement
+  File "owlready2_optimized.pyx", line 896, in owlready2_optimized.parse_owlxml.endElement
+  File "owlready2_optimized.pyx", line 643, in owlready2_optimized.parse_owlxml._unabbreviate_IRI
+KeyError: ' x'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/driver.py", line 242, in do_parse
+    elif format == "owlxml": owlready2_optimized.parse_owlxml(f, queue, default_base, batch_size)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "owlready2_optimized.pyx", line 995, in owlready2_optimized.parse_owlxml
+owlready2.base.OwlReadyOntologyParsingError: OWL/XML parsing error in file $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x11-abbrev-ws.owx, line 5, column 113.
+  http://example.org/x#s1   does not look like a valid URI, trying to serialize this will break.
+Traceback (most recent call last):
+  File "owlready2_optimized.pyx", line 992, in owlready2_optimized.parse_owlxml
+  File "./Modules/pyexpat.c", line 432, in StartElement
+  File "owlready2_optimized.pyx", line 675, in owlready2_optimized.parse_owlxml.startElement
+  File "owlready2_optimized.pyx", line 655, in owlready2_optimized.parse_owlxml.get_IRI
+  File "owlready2_optimized.pyx", line 643, in owlready2_optimized.parse_owlxml._unabbreviate_IRI
+KeyError: 'xsd'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/driver.py", line 242, in do_parse
+    elif format == "owlxml": owlready2_optimized.parse_owlxml(f, queue, default_base, batch_size)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "owlready2_optimized.pyx", line 995, in owlready2_optimized.parse_owlxml
+owlready2.base.OwlReadyOntologyParsingError: OWL/XML parsing error in file $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x3-xsd-undeclared.owx, line 6, column 44.
+Traceback (most recent call last):
+  File "owlready2_optimized.pyx", line 992, in owlready2_optimized.parse_owlxml
+  File "./Modules/pyexpat.c", line 432, in StartElement
+  File "owlready2_optimized.pyx", line 671, in owlready2_optimized.parse_owlxml.startElement
+  File "owlready2_optimized.pyx", line 655, in owlready2_optimized.parse_owlxml.get_IRI
+KeyError: 'abbreviatedIRI'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/driver.py", line 242, in do_parse
+    elif format == "owlxml": owlready2_optimized.parse_owlxml(f, queue, default_base, batch_size)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "owlready2_optimized.pyx", line 995, in owlready2_optimized.parse_owlxml
+owlready2.base.OwlReadyOntologyParsingError: OWL/XML parsing error in file $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x4-iri-neither.owx, line 3, column 23.
+owlready2 0.51
+== x10-root-class.owx
+   (rdflib.term.URIRef('file://$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x10-root-class.owx'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#A'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Class'))
+== x11-abbrev-ws.owx
+  LOAD-ERROR OwlReadyOntologyParsingError ('error', ('OWL/XML parsing error in file $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x11-abbrev-ws.owx, line 5, column 113.',))
+== x11-iri-ws.owx
+   (rdflib.term.URIRef('  http://example.org/x#s1  '), rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.Literal('v', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#string')))
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#AnnotationProperty'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x14-ternary.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#t'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#equivalentProperty'), rdflib.term.URIRef('http://example.org/x#s'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x1-apdomain-both.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#Person'), rdflib.term.URIRef('http://www.w3.org/2000/01/rdf-schema#domain'), rdflib.term.URIRef('http://example.org/x#Animal'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x1-apdomain-one.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#AnnotationProperty'))
+   (rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.URIRef('http://www.w3.org/2000/01/rdf-schema#domain'), rdflib.term.URIRef('http://example.org/x#Person'))
+   (rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.URIRef('http://www.w3.org/2000/01/rdf-schema#range'), rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x2-prefix-plain.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x2-prefix-undertie-2spaces.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x2-prefix-undertie.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x3-xsd-undeclared.owx
+  LOAD-ERROR OwlReadyOntologyParsingError ('error', ('OWL/XML parsing error in file $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x3-xsd-undeclared.owx, line 6, column 44.',))
+== x4-iri-both.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#A'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Class'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x4-iri-neither.owx
+  LOAD-ERROR OwlReadyOntologyParsingError ('error', ('OWL/XML parsing error in file $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x4-iri-neither.owx, line 3, column 23.',))
+== x6-nodeid-digit.owx
+   (rdflib.term.BNode('1'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/x#A'))
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x6-nodeid-plain.owx
+   (rdflib.term.BNode('1'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/x#A'))
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x6-nodeid-prefixed.owx
+   (rdflib.term.BNode('1'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/x#A'))
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x7-literals.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#AnnotationProperty'))
+   (rdflib.term.URIRef('http://example.org/x#s1'), rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.Literal('plain', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#string')))
+   (rdflib.term.URIRef('http://example.org/x#s2'), rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.Literal('lang', lang='en'))
+   (rdflib.term.URIRef('http://example.org/x#s3'), rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.Literal('both', lang='en'))
+   (rdflib.term.URIRef('http://example.org/x#s4'), rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.Literal('inherited', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#string')))
+   (rdflib.term.URIRef('http://example.org/x#s5'), rdflib.term.URIRef('http://example.org/x#ap'), rdflib.term.Literal('pl@fr', datatype=rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral')))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+== x8-base-prefix.owx
+   (rdflib.term.URIRef('http://anonymous'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Ontology'))
+   (rdflib.term.URIRef('rel#C'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Class'))
+   (rdflib.term.URIRef('rel#D'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://www.w3.org/2002/07/owl#Class'))

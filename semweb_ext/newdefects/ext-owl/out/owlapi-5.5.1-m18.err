@@ -1,0 +1,5 @@
+Exception in thread "main" java.lang.NullPointerException: operands cannot be null or empty
+	at org.semanticweb.owlapi.util.OWLAPIPreconditions.checkValidForNAryExpressions(OWLAPIPreconditions.java:120)
+	at uk.ac.manchester.cs.owl.owlapi.OWLNaryBooleanClassExpressionImpl.<init>(OWLNaryBooleanClassExpressionImpl.java:39)
+	at uk.ac.manchester.cs.owl.owlapi.OWLObjectUnionOfImpl.<init>(OWLObjectUnionOfImpl.java:35)
+	at uk.ac.manchester.cs.owl.owlapi.OWLDataFactoryImpl.getOWLObjectUnionOf(OWLDataFactoryImpl.java:650)

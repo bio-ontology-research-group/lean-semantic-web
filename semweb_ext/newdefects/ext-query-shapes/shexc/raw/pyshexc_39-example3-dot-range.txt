@@ -1,0 +1,35 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p",
+            "valueExpr": {
+               "type": "NodeConstraint",
+               "values": [
+                  {
+                     "type": "IriStemRange",
+                     "stem": {
+                        "type": "Wildcard"
+                     },
+                     "exclusions": [
+                        {
+                           "type": "IriStem",
+                           "stem": "http://a.example/a"
+                        },
+                        {
+                           "type": "IriStem",
+                           "stem": "http://a.example/b"
+                        }
+                     ]
+                  }
+               ]
+            }
+         }
+      }
+   ]
+}
+rc=0

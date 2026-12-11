@@ -1,0 +1,37 @@
+## rdflib 7.2.1
+x04b_empty_datatype_int.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://example.org/dt>
+    <http://example.org/s> <http://example.org/ns#q> ""^^<http://example.org/dt>
+x09b_parsetype_other_props.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "<ex:q xmlns:ex=\"http://example.org/ns#\">x</ex:q>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+## pyoxigraph 0.5.14
+x04b_empty_datatype_int.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://example.org/dt>
+    <http://example.org/s> <http://example.org/ns#q> ""^^<http://example.org/dt>
+x09b_parsetype_other_props.rdf OK 0
+## RDF4J Rio (lib: rdf4j-rio-rdfxml rdf4j-rio-rdfxml-5.1.4)
+x04b_empty_datatype_int.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://example.org/dt>
+    <http://example.org/s> <http://example.org/ns#q> ""^^<http://example.org/dt>
+  WARN unknown parseType: Other
+x09b_parsetype_other_props.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "<ex:q xmlns:ex="http://example.org/ns#">x</ex:q>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+## Jena riot 6.3.0
+x04b_empty_datatype_int.rdf
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://example.org/dt> .
+    <http://example.org/s> <http://example.org/ns#q> ""^^<http://example.org/dt> .
+x09b_parsetype_other_props.rdf
+    14:54:41 ERROR riot            :: [line: 3, col: 81] Not a legal value for rdf:parseType: 'Other'
+## Jena riot 5.2.0
+x04b_empty_datatype_int.rdf
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://example.org/dt> .
+    <http://example.org/s> <http://example.org/ns#q> ""^^<http://example.org/dt> .
+x09b_parsetype_other_props.rdf
+    14:54:43 ERROR riot            :: [line: 3, col: 81] Not a legal value for rdf:parseType: 'Other'
+## rapper 2.0.16
+x04b_empty_datatype_int.rdf
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://example.org/dt> .
+    <http://example.org/s> <http://example.org/ns#q> ""^^<http://example.org/dt> .
+x09b_parsetype_other_props.rdf
+    rapper: Warning - URI http://base.example/doc:3 - Unknown rdf:parseType value 'Other' taken as 'Literal'
+    <http://example.org/s> <http://example.org/ns#p> "<ex:q xmlns:ex=\"http://example.org/ns#\">x</ex:q>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .

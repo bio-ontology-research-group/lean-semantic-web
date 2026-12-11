@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT ?s (STR(?o) AS ?lex) { ?s :p ?o } ORDER BY ?s

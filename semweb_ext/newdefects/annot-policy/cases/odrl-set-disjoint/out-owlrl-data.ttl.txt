@@ -1,0 +1,2 @@
+owlrl 7.6.2 error triples: 1
+  Disjoint classes http://www.w3.org/ns/odrl/2/Set and http://www.w3.org/ns/odrl/2/Agreement have a common individual http://example.com/policy:1

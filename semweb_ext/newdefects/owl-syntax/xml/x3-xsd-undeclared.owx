@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x">
+  <Declaration><DataProperty IRI="http://example.org/x#dp"/></Declaration>
+  <DataPropertyRange>
+    <DataProperty IRI="http://example.org/x#dp"/>
+    <Datatype abbreviatedIRI="xsd:integer"/>
+  </DataPropertyRange>
+  <SubClassOf>
+    <Class IRI="http://example.org/x#A"/>
+    <Class abbreviatedIRI="owl:Thing"/>
+  </SubClassOf>
+</Ontology>

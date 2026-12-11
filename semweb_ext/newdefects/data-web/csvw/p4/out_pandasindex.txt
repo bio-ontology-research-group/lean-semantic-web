@@ -1,0 +1,75 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal pandasindex.csv
+WARN      Schema has invalid property 'columns': expected array of Column
+_:g460640 <file:$CASE/pandasindex.csv#a> "0" .
+_:g460640 <file:$CASE/pandasindex.csv#b> "x" .
+_:g460640 <file:$CASE/pandasindex.csv#_col.3> "y" .
+_:g460680 <file:$CASE/pandasindex.csv#a> "1" .
+_:g460680 <file:$CASE/pandasindex.csv#b> "z" .
+_:g460680 <file:$CASE/pandasindex.csv#_col.3> "w" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal pandasindex.csv
+WARN      Schema has invalid property 'columns': expected array of Column
+[
+  {
+    "a": "0",
+    "b": "x",
+    "_col.3": "y"
+  },
+  {
+    "a": "1",
+    "b": "z",
+    "_col.3": "w"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular pandasindex.csv
+WARN      Schema has invalid property 'columns': expected array of Column
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t pandasindex.csv -m minimal
+
+_:bnode__1 <file:$CASE/pandasindex.csv#>
+    "0";
+  <file:$CASE/pandasindex.csv#a>
+    "x";
+  <file:$CASE/pandasindex.csv#b>
+    "y" .
+
+_:bnode__2 <file:$CASE/pandasindex.csv#>
+    "1";
+  <file:$CASE/pandasindex.csv#a>
+    "z";
+  <file:$CASE/pandasindex.csv#b>
+    "w" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py pandasindex.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "pandasindex.csv",
+   "row": [
+    {
+     "url": "pandasindex.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "0",
+       "_col.2": "x",
+       "_col.3": "y"
+      }
+     ]
+    },
+    {
+     "url": "pandasindex.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "_col.1": "1",
+       "_col.2": "z",
+       "_col.3": "w"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v pandasindex.csv
+OK

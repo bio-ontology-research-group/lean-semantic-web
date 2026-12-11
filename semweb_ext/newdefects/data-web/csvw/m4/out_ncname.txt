@@ -1,0 +1,46 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal ncname.csv-metadata.json
+<file:$CASE/ncname.csv#r1> <file:$CASE/ncname.csv#name> "r1" .
+<file:$CASE/ncname.csv#r1> <file:$CASE/ncname.csv#n> "abc"^^<http://www.w3.org/2001/XMLSchema#NCName> .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal ncname.csv-metadata.json
+[
+  {
+    "@id": "file:$CASE/ncname.csv#r1",
+    "name": "r1",
+    "n": "abc"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular ncname.csv-metadata.json
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t ncname.csv -u ncname.csv-metadata.json -m minimal
+At path ["tableSchema" "columns" 1 "datatype"]: Expected one of float, json, anyAtomicType, boolean, int, yearMonthDuration, unsignedInt, QName, token, string, xml, hexBinary, negativeInteger, long, binary, dateTime, short, gMonth, any, unsignedByte, unsignedLong, NMTOKEN, dateTimeStamp, number, time, normalizedString, dayTimeDuration, gYearMonth, datetime, integer, duration, gDay, nonNegativeInteger, double, anyURI, nonPositiveInteger, date, gYear, html, Name, language, base64Binary, unsignedShort, gMonthDay, byte, positiveInteger, decimal
+
+<file:$CASE/ncname.csv#r1>
+  <file:$CASE/ncname.csv#name>
+    "r1";
+  <file:$CASE/ncname.csv#n>
+    "abc" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py ncname.csv-metadata.json (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "ncname.csv",
+   "row": [
+    {
+     "url": "ncname.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "@id": "#r1",
+       "name": "r1",
+       "n": "abc"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: False warnings: ['Invalid value for property: NCName']
+### csvw (Python) 4.2.0 csvwvalidate -v ncname.csv-metadata.json
+FAIL
+Invalid value for property: NCName

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x" xml:base="http://a.example/base/">
+  <Prefix name="p" IRI="rel#"/>
+  <Declaration xml:base="http://b.example/other/"><Class abbreviatedIRI="p:C"/></Declaration>
+  <Declaration><Class abbreviatedIRI="p:D"/></Declaration>
+</Ontology>

@@ -1,0 +1,17 @@
+c00_baseline.csv: ERROR SyntaxError: CSV SPARQL results syntax is lossy and can't be parsed to a proper RDF representation
+j00_baseline.srj: vars=['x'] rows=['x="a"^^<http://www.w3.org/2001/XMLSchema#string>']
+j09_head_array.srj: ERROR SyntaxError: SPARQL JSON results head must be an object
+j12_results_extra_keys.srj: vars=['x'] rows=['x="a"^^<http://www.w3.org/2001/XMLSchema#string>']
+j13_typed_literal.srj: vars=['x'] rows=['x="1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+j14_ask_with_vars.srj: BOOLEAN=True
+j15_duplicate_value_key.srj: vars=['x'] rows=['x="second"^^<http://www.w3.org/2001/XMLSchema#string>']
+t00_baseline.tsv: vars=['x'] rows=['x="a"^^<http://www.w3.org/2001/XMLSchema#string>']
+t23_numbers.tsv: vars=['x', 'y'] rows=['x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="1"^^<http://www.w3.org/2001/XMLSchema#double>']
+x00_baseline.srx: vars=['x'] rows=['x="a"^^<http://www.w3.org/2001/XMLSchema#string>']
+x01_ns2007.srx: vars=['x'] rows=['x="a"^^<http://www.w3.org/2001/XMLSchema#string>']
+x02_ask_head_variable.srx: BOOLEAN=True
+x03_index_attr.srx: vars=['x'] rows=['x="a"^^<http://www.w3.org/2001/XMLSchema#string>']
+x04a_boolean_1.srx: ERROR SyntaxError: Unexpected boolean value. Found '1'
+x04b_boolean_ws.srx: BOOLEAN=True
+x04c_boolean_0.srx: ERROR SyntaxError: Unexpected boolean value. Found '0'
+x06_lang_and_datatype.srx: ERROR SyntaxError: xml:lang value 'en' provided with the datatype <http://www.w3.org/2001/XMLSchema#string>

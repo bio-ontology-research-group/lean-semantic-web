@@ -1,0 +1,36 @@
+=== o21_ym_draft_ex1.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / IllegalArgumentException: Invalid date string does not match pattern.
+new axioms after infer: 0
+=== o21_ym_draft_ex3.ofn
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#res> <http://example.org/t#i> "P1M"^^xsd:duration)
+=== o22_dateTime_check.ofn
+new axioms after infer: 0
+=== o22_dateTime_tz_dur.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / LiteralException: cannot convert value of type xsd:dayTimeDuration to xsd:string
+new axioms after infer: 0
+=== o22_dateTime_tz_int.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / LiteralException: cannot convert value of type xsd:integer to xsd:string
+new axioms after infer: 0
+=== o22_dateTime_tz_string.ofn
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#res> <http://example.org/t#i> "2004-4-30T10:0:0GMT"^^xsd:dateTime)
+=== o23_divideYM.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / NoSuchMethodException: org.swrlapi.builtins.swrlb.SWRLBuiltInLibraryImpl.divideYearMonthDurations(java.util.List)
+new axioms after infer: 0
+=== o24_dates_dt.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / NoSuchMethodException: org.swrlapi.builtins.swrlb.SWRLBuiltInLibraryImpl.subtractDatesYieldingDayTimeDuration(java.util.List)
+new axioms after infer: 0
+=== o25_year0.ofn
+new axioms after infer: 0
+=== o26_lessThan_a_B.ofn
+new axioms after infer: 0
+=== o26_lessThan_B_a.ofn
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#res> <http://example.org/t#i> "yes"^^xsd:string)
+=== o27_anyURI_check.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInNotImplementedException: built-in not yet implemented
+new axioms after infer: 0
+=== o27_anyURI_noport.ofn
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInNotImplementedException: built-in not yet implemented
+new axioms after infer: 0

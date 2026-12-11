@@ -1,0 +1,62 @@
+== OWL API 3.5.7 : o19-nested-ann-annprop.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+LOAD-ERROR ManchesterOWLSyntaxParserException: Encountered q at line 9 column 34. Expected one of:
+	Annotation property
+ (Line 9)
+== OWL API 4.0.2 : o19-nested-ann-annprop.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o19-nested-ann-annprop.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@45a37759
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@45a37759
+Encountered q at line 9 column 34. Expected one of:
+	Annotation property
+ (Line 9)
+
+
+== OWL API 4.5.29 : o19-nested-ann-annprop.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o19-nested-ann-annprop.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4c309d4d
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4c309d4d
+    Stack trace:
+Encountered q at line 9 column 34. Expected one of:
+	Annotation property
+ (Line 9 column 34)       ...
+== OWL API 5.1.20 : o19-nested-ann-annprop.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o19-nested-ann-annprop.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@2a266d09
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@2a266d09
+    Stack trace:
+Encountered q at line 9 column 34. Expected one of:
+	Annotation property
+ (Line 9)        org.seman...
+== OWL API 5.5.1 : o19-nested-ann-annprop.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o19-nested-ann-annprop.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@3c73951
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@3c73951
+    Stack trace:
+Encountered q at line 9 column 34. Expected one of:
+	Annotation property
+ (Line 9)        org.semanti...

@@ -1,0 +1,46 @@
+== SD: GET endpoint, no query string
+[SD GET Accept=None] status=200 ctype=application/xml location=None body=<?xml version="1.0" encoding="utf-8"?>\n<rdf:RDF\n   xmlns:dc="http://purl.org/dc/elements/1.1/"\n   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"\n   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"\n   xmlns:sd="http://www.w3.org/ns/sparql-service-description#"\n   xmlns:void="http://r
+[SD GET Accept=text/turtle] status=200 ctype=text/turtle; charset=utf-8 location=None body=@prefix dc: <http://purl.org/dc/elements/1.1/> .\n@prefix formats: <http://www.w3.org/ns/formats/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .\n@prefix void: <http://rdfs.org/ns/void#> .\n@prefix xsd: <http://www.w3.org
+== T1 (obs1): URL-encoded POST with both query= and update=
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T1 POST /] status=400 ctype=application/json location=None body={"message":"Cannot do both query and update"}
+  state after T1 POST /: []
+== T2 (obs2): URL-encoded POST query in body, default-graph-uri in the URL
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T2 body query, URL dataset] status=200 ctype=application/sparql-results+json location=None body={"results": {"bindings": []}, "head": {"vars": ["s"]}}
+[T2b URL query, empty form body] status=200 ctype=application/xml location=None body=<?xml version="1.0" encoding="utf-8"?>\n<rdf:RDF\n   xmlns:dc="http://purl.org/dc/elements/1.1/"\n   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"\n   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"\n   xmlns:sd="http://www.w3.org/ns/sparql-service-description#"\n   xmlns:void="http://rdfs.org/ns/void#"\n>\n  <rdf:Description rdf:nodeID="N6d297f4d76204addbd62f933f98cb9bc">\n    <rdf:t
+== T3 (obs3): protocol gives only default-graph-uri, query has FROM NAMED (and converse)
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T3a FROM NAMED g2 in query + default-graph-uri=g1] status=400 ctype=application/json location=None body={"message":"Error executing the SPARQL query on the RDFLib Graph: Could not load http://ex/g2 as either RDF/XML, N3 or NTriples"}
+[T3b FROM g1 in query + named-graph-uri=g2] status=400 ctype=application/json location=None body={"message":"Error executing the SPARQL query on the RDFLib Graph: Could not load http://ex/g1 as either RDF/XML, N3 or NTriples"}
+[T3c baseline: FROM g1 FROM NAMED g2 in query only] status=400 ctype=application/json location=None body={"message":"Error executing the SPARQL query on the RDFLib Graph: Could not load http://ex/g1 as either RDF/XML, N3 or NTriples"}
+[T3d baseline: protocol default-graph-uri=g1 only] status=200 ctype=application/sparql-results+json location=None body={"results": {"bindings": []}, "head": {"vars": ["g", "s"]}}
+== T4 (obs5): using-graph-uri together with WITH / USING in the update
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T4 WITH + using-graph-uri=g2] status=204 ctype=None location=None body=
+  state after T4 WITH: []
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T4 USING + using-graph-uri=g2] status=400 ctype=application/json location=None body={"message":"Error executing the SPARQL update on the RDFLib Graph: Could not load http://ex/g1 as either RDF/XML, N3 or NTriples"}
+  state after T4 USING: []
+== T5 (obs6): using-graph-uri with operations that have no USING in the grammar
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T5 INSERT DATA + using-graph-uri=g1] status=400 ctype=application/json location=None body={"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}
+  state after T5 INSERT DATA: []
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T5 DELETE WHERE + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 DELETE WHERE: []
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T5 CLEAR DEFAULT + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 CLEAR DEFAULT: []
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T5 DELETE/INSERT + using-graph-uri=g1] status=204 ctype=None location=None body=
+  state after T5 DELETE/INSERT: []
+== T6 (obs8): ASK with Accept text/csv and text/tab-separated-values
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T6 ASK Accept=text/csv] status=422 ctype=application/json location=None body={"message":"Error serializing the SPARQL query results with RDFLib: CSVSerializer can only serialize select query results"}
+[T6 ASK Accept=text/tab-separated-values] status=200 ctype=application/sparql-results+xml location=None body=<?xml version="1.0" encoding="utf-8"?>\n<sparql xmlns="http://www.w3.org/2005/sparql-results#" xmlns:xml="http://www.w3.org/XML/1998/namespace"><head></head><boolean>false</boolean></sparql>
+== T7 (obs7): direct update with charset=ISO-8859-1
+RESET FAILED (204, None, None, '') (400, 'application/json', None, '{"message":"Error executing the SPARQL update on the RDFLib Graph: not enough values to unpack (expected 4, got 3)"}')
+[T7 direct update latin-1] status=500 ctype=text/plain; charset=utf-8 location=None body=Internal Server Error
+  state after T7: []

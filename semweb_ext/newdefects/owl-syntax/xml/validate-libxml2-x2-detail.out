@@ -1,0 +1,4 @@
+x2-prefix-undertie.owx False
+   x2-prefix-undertie.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element '{http://www.w3.org/2002/07/owl#}Prefix', attribute 'name': [facet 'pattern'] The value 'a‿' is not accepted by the pattern '([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-῿]|[‌-‍]|[⁰-↏]|[Ⰰ-⿯]|[、-퟿]|[豈-﷏]|[ﷰ-�]|[𐀀-󯿿])(([A-Z]|[a-z]
+   x2-prefix-undertie.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{http://www.w3.org/2002/07/owl#}Prefix', attribute 'name': Warning: No precomputed value available, the value was either invalid or something strange happened.
+x2-prefix-undertie-2spaces.owx True

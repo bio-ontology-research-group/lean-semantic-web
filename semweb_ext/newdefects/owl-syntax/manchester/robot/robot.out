@@ -1,0 +1,10 @@
+== ROBOT o4-facets
+DatatypeDefinition(:NegInt DatatypeRestriction(xsd:integer xsd:maxExclusive "0"^^xsd:integer))
+DatatypeDefinition(:personAge DatatypeRestriction(xsd:integer xsd:minInclusive "150"^^xsd:integer xsd:maxInclusive "0"^^xsd:integer))
+DatatypeDefinition(:teenAge DatatypeRestriction(xsd:integer xsd:minInclusive "19"^^xsd:integer xsd:maxExclusive "12"^^xsd:integer))
+== ROBOT o6-not-restriction
+Annotation(<http://www.geneontology.org/formats/oboInOwl#SubClassOf> "not hates Self")
+Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#SubClassOf>))
+== ROBOT o9-haskey-nocomma
+Annotation(<http://www.geneontology.org/formats/oboInOwl#HasKey> "k1 k2")
+Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#HasKey>))

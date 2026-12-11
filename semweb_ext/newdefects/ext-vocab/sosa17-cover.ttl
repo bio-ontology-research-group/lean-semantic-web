@@ -1,0 +1,7 @@
+@prefix sosa-om: <http://www.w3.org/ns/sosa/om#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+# a procedure that is neither an actuation nor a sampling procedure:
+# under the intended partition it must be an observation procedure
+ex:r a sosa:Procedure , [ owl:complementOf sosa-om:ActuationProcedure ] , [ owl:complementOf sosa-om:SamplingProcedure ] .

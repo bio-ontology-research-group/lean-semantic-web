@@ -1,0 +1,2 @@
+frameExpansion: [{"@type":["http://ex.org/T"],"http://ex.org/p":[{}]}]
+framing: [{"@type":["http://ex.org/T"],"@explicit":[{"@value":true}],"@embed":[{"@value":"@never"}],"http://ex.org/p":[{"@explicit":[{"@value":true}]}]}]

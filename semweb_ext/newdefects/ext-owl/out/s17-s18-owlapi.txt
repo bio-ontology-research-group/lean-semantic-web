@@ -1,0 +1,46 @@
+### OWL API 5.1.9 (HermiT 1.4.6 classpath)
+#### s17-relative-iri.ofn
+  axiom: Declaration(Class(<#comment>))
+  axiom: Declaration(Class(<http://example.org/A>))
+  axiom: SubClassOf(<http://example.org/A> <#comment>)
+OWL2DLProfile inProfile=false
+   violation UseOfNonAbsoluteIRI: IRI is relative: #comment [Declaration(Class(<#comment>)) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+   violation UseOfNonAbsoluteIRI: IRI is relative: #comment [SubClassOf(<http://example.org/A> <#comment>) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+#### s17-control-absolute.ofn
+  axiom: SubClassOf(<http://example.org/A> <http://example.org/#comment>)
+  axiom: Declaration(Class(<http://example.org/#comment>))
+  axiom: Declaration(Class(<http://example.org/A>))
+OWL2DLProfile inProfile=true
+#### s18-langtag-repeated-singleton.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb-a-ccc)
+  axiom: Declaration(AnnotationProperty(<http://example.org/note>))
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true
+#### s18-control-langtag.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb)
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true
+### OWL API 4.5.29 (ROBOT 1.9.11)
+#### s17-relative-iri.ofn
+  axiom: SubClassOf(<http://example.org/A> <http://example.org/#comment>)
+  axiom: Declaration(Class(<http://example.org/#comment>))
+  axiom: Declaration(Class(<http://example.org/A>))
+OWL2DLProfile inProfile=true
+#### s17-control-absolute.ofn
+  axiom: SubClassOf(<http://example.org/A> <http://example.org/#comment>)
+  axiom: Declaration(Class(<http://example.org/#comment>))
+  axiom: Declaration(Class(<http://example.org/A>))
+OWL2DLProfile inProfile=true
+#### s18-langtag-repeated-singleton.ofn
+  axiom: Declaration(AnnotationProperty(<http://example.org/note>))
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb-a-ccc)
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true
+#### s18-control-langtag.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb)
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true

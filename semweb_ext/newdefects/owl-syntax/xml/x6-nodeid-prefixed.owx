@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x">
+  <ClassAssertion><Class IRI="http://example.org/x#A"/><AnonymousIndividual nodeID="_:b1"/></ClassAssertion>
+</Ontology>

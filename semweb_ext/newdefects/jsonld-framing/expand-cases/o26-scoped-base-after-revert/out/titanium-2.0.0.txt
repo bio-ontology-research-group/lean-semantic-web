@@ -1,0 +1,1 @@
+ERROR: JsonLdException Context URI is not absolute [sub/ctx2.jsonld].

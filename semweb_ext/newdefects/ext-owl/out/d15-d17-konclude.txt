@@ -1,0 +1,12 @@
+#### inputs/d15-control-whitespace-ok.ofn
+{info} 14:54:58:196 >> Ontology 'inputs/d15-control-whitespace-ok.ofn' is consistent.
+#### inputs/d15-whitespace-collapse.ofn
+{info} 14:54:58:228 >> Ontology 'inputs/d15-whitespace-collapse.ofn' is consistent.
+#### inputs/d17a-control-one-enumeration.ofn
+{info} 14:54:58:263 >> Ontology 'inputs/d17a-control-one-enumeration.ofn' is consistent.
+#### inputs/d17a-two-enumerations.ofn
+{info} 14:54:58:295 >> Ontology 'inputs/d17a-two-enumerations.ofn' is consistent.
+#### inputs/d17b-control-one-pattern.ofn
+{info} 14:54:58:329 >> Ontology 'inputs/d17b-control-one-pattern.ofn' is consistent.
+#### inputs/d17b-two-patterns.ofn
+{info} 14:54:58:362 >> Ontology 'inputs/d17b-two-patterns.ofn' is consistent.

@@ -1,0 +1,8 @@
+line 2:18 no viable alternative at input 'ex:p[ex:a.]'
+line 2:18 mismatched input ']' expecting '-'
+line 2:20 extraneous input '}' expecting {<EOF>, KW_ABSTRACT, KW_BASE, KW_IMPORT, KW_PREFIX, KW_START, IRIREF, PNAME_NS, PNAME_LN, BLANK_NODE_LABEL}
+line 2:18 no viable alternative at input 'ex:p[ex:a.]'
+line 2:18 mismatched input ']' expecting '-'
+line 2:20 extraneous input '}' expecting {<EOF>, KW_ABSTRACT, KW_BASE, KW_IMPORT, KW_PREFIX, KW_START, IRIREF, PNAME_NS, PNAME_LN, BLANK_NODE_LABEL}
+PARSE FAILED (None)
+rc=0

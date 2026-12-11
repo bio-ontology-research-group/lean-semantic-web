@@ -1,0 +1,21 @@
+== OWL API 3.5.7 : x11-abbrev-ws.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+FORMAT DefaultOntologyFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "v")
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 4.0.2 : x11-abbrev-ws.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "v")
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 4.5.29 : x11-abbrev-ws.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "v")
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 5.1.20 : x11-abbrev-ws.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "v"^^xsd:string)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 5.5.1 : x11-abbrev-ws.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "v"^^xsd:string)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))

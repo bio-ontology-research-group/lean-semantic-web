@@ -1,0 +1,43 @@
+== jena qparse --print=op
+(prefix ((: <http://example.org/>))
+  (join
+    (join
+      (bgp (triple ?s :p1 ?v1))
+      (service :srvc
+        (bgp (triple ?s :p2 ?v2))))
+    (bgp (triple ?s :p3 ?v2))))
+== rdflib translateQuery
+SelectQuery(
+    p = Project(
+        p = Join(
+            p1 = Join(
+                p1 = BGP(
+                    triples = [(rdflib.term.Variable('s'), rdflib.term.URIRef('http://example.org/p1'), rdflib.term.Variable('v1'))]
+                    _vars = {rdflib.term.Variable('v1'), rdflib.term.Variable('s')}
+                    )
+                p2 = ServiceGraphPattern(
+                    service_string = SERVICE <http://example.org/srvc> {?s :p2 ?v2 }
+                    term = http://example.org/srvc
+                    graph = GroupGraphPatternSub(
+                        part = [TriplesBlock_{'triples': [[rdflib.term.Variable('s'), rdflib.term.URIRef('http://example.org/p2'), rdflib.term.Variable('v2')]], '_vars': {rdflib.term.Variable('v2'), rdflib.term.Variable('s')}}]
+                        _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('s')}
+                        )
+                    _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('s')}
+                    )
+                lazy = True
+                _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('v1'), rdflib.term.Variable('s')}
+                )
+            p2 = BGP(
+                triples = [(rdflib.term.Variable('s'), rdflib.term.URIRef('http://example.org/p3'), rdflib.term.Variable('v2'))]
+                _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('s')}
+                )
+            lazy = False
+            _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('v1'), rdflib.term.Variable('s')}
+            )
+        PV = [rdflib.term.Variable('v2'), rdflib.term.Variable('v1'), rdflib.term.Variable('s')]
+        _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('v1'), rdflib.term.Variable('s')}
+        )
+    datasetClause = None
+    PV = [rdflib.term.Variable('v2'), rdflib.term.Variable('v1'), rdflib.term.Variable('s')]
+    _vars = {rdflib.term.Variable('v2'), rdflib.term.Variable('v1'), rdflib.term.Variable('s')}
+    )

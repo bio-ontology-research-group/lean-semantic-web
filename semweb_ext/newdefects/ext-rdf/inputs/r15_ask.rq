@@ -1,0 +1,11 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex: <http://ex.org/>
+SELECT ?row ?present WHERE {
+  VALUES (?row ?s ?p ?o) {
+    ("1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)" ex:b rdf:type rdfs:Proposition)
+    ("2 rdf:reifies a rdf:Property (RDF 1.2 axiom)" rdf:reifies rdf:type rdf:Property)
+    ("3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" rdf:reifies rdfs:range rdfs:Proposition)
+  }
+  BIND(EXISTS { ?s ?p ?o } AS ?present)
+} ORDER BY ?row

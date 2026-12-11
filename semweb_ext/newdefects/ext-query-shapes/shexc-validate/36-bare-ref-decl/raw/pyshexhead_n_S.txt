@@ -1,0 +1,4 @@
+Errors:
+  Focus: http://ex.example/#n
+  Start: http://ex.example/#S
+  Reason:   Shape: http://ex.example/#S not found in Schema

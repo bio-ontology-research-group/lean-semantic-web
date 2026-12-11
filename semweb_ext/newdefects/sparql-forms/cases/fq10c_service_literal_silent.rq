@@ -1,0 +1,1 @@
+SELECT * { VALUES ?svc { "notAnIRI" } SERVICE SILENT ?svc { ?s ?p ?o } }

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+  File "$DATA/rdf-model/wild/venv/lib/python3.12/site-packages/rdflib/term.py", line 1421, in eq
+    raise TypeError(
+TypeError: I cannot know that these two lexical forms do not map to the same value: --02-29 and --03-01
+# rdflib 7.2.1
+--02-29 gMonthDay ill_typed= None value= None
+--02-30 gMonthDay ill_typed= None value= None
+P0Y yearMonthDuration ill_typed= False value= datetime.timedelta(0)
+PT36H dayTimeDuration ill_typed= False value= datetime.timedelta(days=1, seconds=43200)

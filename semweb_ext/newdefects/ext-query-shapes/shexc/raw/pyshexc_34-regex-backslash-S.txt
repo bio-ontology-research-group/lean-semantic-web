@@ -1,0 +1,4 @@
+line 2:12 token recognition error at: '/^\S'
+line 2:18 token recognition error at: '/ }\n'
+PARSE FAILED (None)
+rc=0

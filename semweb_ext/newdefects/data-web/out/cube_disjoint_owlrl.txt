@@ -1,0 +1,3 @@
+owlrl 7.6.2 OWLRL_Semantics on file+data, error triples: 2
+  Disjoint classes http://purl.org/linked-data/cube#MeasureProperty and http://purl.org/linked-data/cube#DimensionProperty have a common individual http://example.org/p
+  Disjoint classes http://purl.org/linked-data/cube#DimensionProperty and http://purl.org/linked-data/cube#MeasureProperty have a common individual http://example.org/p

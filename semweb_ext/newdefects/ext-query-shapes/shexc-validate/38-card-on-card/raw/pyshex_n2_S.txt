@@ -1,0 +1,8 @@
+Errors:
+  Focus: http://ex.example/#n2
+  Start: http://ex.example/#S
+  Reason:   Testing ex:n2 against shape http://ex.example/#S
+    Triples:
+      ex:n2 ex:p "1"^^xsd:integer .
+      ex:n2 ex:p "2"^^xsd:integer .
+   2 triples exceeds max {0,1}

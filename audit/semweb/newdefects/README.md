@@ -150,3 +150,42 @@ example.
 - Commercial systems (Stardog, GraphDB, RDFox, Virtuoso, Blazegraph) were not tested; official
   test suites were consulted for individual entries, not run in full.
 - Nothing was reported to any working group or maintainer.
+
+## Second round: the extension of December 2026
+
+The completion pass over the first 32 translations and the 18 added specifications produced 513
+further observations. Thirteen independent auditors reviewed them under the same brief (review
+against the text, errata, issue trackers and successor drafts; minimal inputs run on released
+implementations; search for field evidence). Reports named `ext-*` cover observations added to
+specifications of the first round.
+
+| Group (report) | Observations | Normative defect | Narrow | Known | In earlier audit | Refuted |
+|---|---|---|---|---|---|---|
+| RDF Schema, RDF/XML, XSD datatypes ([rdf-more](rdf-more.md)) | 48 | 4 | 33 | 2 | 1 | 8 |
+| JSON-LD 1.1 Framing; new expansion and RDF observations ([jsonld-framing](jsonld-framing.md)) | 39 | 9 | 18 | 9 | 0 | 3 |
+| OWL 2 Manchester and XML syntaxes, Conformance ([owl-syntax](owl-syntax.md)) | 51 | 5 | 32 | 4 | 1 | 9 |
+| SPARQL 1.1 grammar and query forms, Federated Query, result formats ([sparql-forms](sparql-forms.md)) | 51 | 1 | 22 | 11 | 3 | 14 |
+| SPARQL 1.1 Protocol, Graph Store Protocol, Service Description ([sparql-protocol](sparql-protocol.md)) | 35 | 1 | 16 | 4 | 0 | 14 |
+| LDP, Data Cube, CSV on the Web ([data-web](data-web.md)) | 58 | 5 | 40 | 4 | 0 | 9 |
+| Web Annotation, ODRL, Verifiable Credentials ([annot-policy](annot-policy.md)) | 63 | 4 | 26 | 6 | 0 | 27 |
+| RDF 1.1 / 1.2, Turtle family, RDFC-1.0 (new observations) ([ext-rdf](ext-rdf.md)) | 24 | 2 | 7 | 9 | 2 | 4 |
+| Direct Mapping, R2RML, RDFa (new observations) ([ext-map](ext-map.md)) | 21 | 1 | 8 | 0 | 7 | 5 |
+| OWL 2 (new observations) ([ext-owl](ext-owl.md)) | 17 | 0 | 11 | 0 | 3 | 3 |
+| SPARQL 1.1, SHACL, ShEx (new observations) ([ext-query-shapes](ext-query-shapes.md)) | 39 | 3 | 27 | 3 | 5 | 1 |
+| RIF dialects, SWRL (new observations) ([ext-rules](ext-rules.md)) | 45 | 4 | 30 | 3 | 3 | 5 |
+| SKOS, PROV, OWL-Time, SOSA/SSN, ORG, DCAT (new observations) ([ext-vocab](ext-vocab.md)) | 22 | 0 | 15 | 1 | 2 | 4 |
+| **Total** | **513** | **39** | **285** | **56** | **27** | **106** |
+
+Of the 39 defects in normative text, implementations give different answers on a constructed
+input for 19, all tested implementations depart from the text in the same way for 8, all follow
+the literal text for 8, and 4 show wrong or divergent behaviour on published files or in user
+reports: the comparison facets of the Manchester syntax (NOWLS-4), blank-node identifiers in
+OWL/XML (NOWLS-27), the byte order mark in the Turtle family (XRDF-19) and `xml:base` in the RIF
+schemas (XRULE-3). Across all verdicts, 16 entries of this round have such evidence.
+
+Limits of this round: each verdict is that of one auditor; the coordinator checked the reports
+for completeness and format, not each verdict. No LDP server and no RIF engine could be run.
+Lean files were read, not recompiled, by the auditors. Nothing was reported to a working group
+or maintainer. Where an auditor found that a translation models a reading the text excludes
+(for example the RDFa `@rel` term filter, the ODRL duty example, the DCAT geometry range), the
+Lean module has not yet been corrected.

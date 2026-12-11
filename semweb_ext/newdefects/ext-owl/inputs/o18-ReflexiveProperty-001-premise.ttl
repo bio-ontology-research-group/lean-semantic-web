@@ -1,0 +1,8 @@
+# Premise of W3C test New-Feature-ReflexiveProperty-001 (RDF/XML premise of the export, transcribed to Turtle).
+# Conclusion: ex:Peter ex:knows ex:Peter . The export tags this test with profile RL.
+@prefix : <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+[] a owl:Ontology .
+:knows a owl:ObjectProperty .
+:Peter a owl:NamedIndividual .
+:knows a owl:ReflexiveProperty .

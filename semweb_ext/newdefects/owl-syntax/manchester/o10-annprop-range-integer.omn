@@ -1,0 +1,4 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+AnnotationProperty: creator
+  Range: integer

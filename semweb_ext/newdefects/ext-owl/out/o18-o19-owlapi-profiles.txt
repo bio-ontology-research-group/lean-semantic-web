@@ -1,0 +1,73 @@
+== OWL API 3.5.7
+o18-ReflexiveProperty-001.ofn EL inProfile=true
+o19-PlusMinusZeroDistinct.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 4.0.2
+o18-ReflexiveProperty-001.ofn EL inProfile=true
+o19-PlusMinusZeroDistinct.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 4.5.29
+o18-ReflexiveProperty-001.ofn EL inProfile=true
+o19-PlusMinusZeroDistinct.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 5.1.20
+o18-ReflexiveProperty-001.ofn EL inProfile=true
+o19-PlusMinusZeroDistinct.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 5.5.1
+o18-ReflexiveProperty-001.ofn EL inProfile=true
+o19-PlusMinusZeroDistinct.ofn EL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 3.5.7
+o18-ReflexiveProperty-001.ofn QL inProfile=true
+o19-PlusMinusZeroDistinct.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    FunctionalDataProperty axioms are not allowed in profile. FunctionalDataProperty(<http://example.org/numberOfChildren>) [in ontology OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 4.0.2
+o18-ReflexiveProperty-001.ofn QL inProfile=true
+o19-PlusMinusZeroDistinct.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Axiom type not allowed in profile [FunctionalDataProperty(<http://example.org/numberOfChildren>) in OntologyID(Anonymous-7)]
+== OWL API 4.5.29
+o18-ReflexiveProperty-001.ofn QL inProfile=true
+o19-PlusMinusZeroDistinct.ofn QL inProfile=false
+    Axiom type not allowed in profile [FunctionalDataProperty(<http://example.org/numberOfChildren>) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 5.1.20
+o18-ReflexiveProperty-001.ofn QL inProfile=true
+o19-PlusMinusZeroDistinct.ofn QL inProfile=false
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Axiom type not allowed in profile [FunctionalDataProperty(<http://example.org/numberOfChildren>) in OntologyID(Anonymous-7)]
+== OWL API 5.5.1
+o18-ReflexiveProperty-001.ofn QL inProfile=true
+o19-PlusMinusZeroDistinct.ofn QL inProfile=false
+    Axiom type not allowed in profile [FunctionalDataProperty(<http://example.org/numberOfChildren>) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+    Use of data range not in profile: http://www.w3.org/2001/XMLSchema#float [DataPropertyAssertion(<http://example.org/numberOfChildren> <http://example.org/Meg> "-0.0"^^xsd:float) in OntologyID(Anonymous-7)]
+== OWL API 3.5.7
+o18-ReflexiveProperty-001.ofn RL inProfile=true
+o19-PlusMinusZeroDistinct.ofn RL inProfile=true
+== OWL API 4.0.2
+o18-ReflexiveProperty-001.ofn RL inProfile=true
+o19-PlusMinusZeroDistinct.ofn RL inProfile=true
+== OWL API 4.5.29
+o18-ReflexiveProperty-001.ofn RL inProfile=false
+    Axiom type not allowed in profile [ReflexiveObjectProperty(<http://example.org/knows>) in OntologyID(Anonymous-3)]
+o19-PlusMinusZeroDistinct.ofn RL inProfile=true
+== OWL API 5.1.20
+o18-ReflexiveProperty-001.ofn RL inProfile=false
+    Axiom type not allowed in profile [ReflexiveObjectProperty(<http://example.org/knows>) in OntologyID(Anonymous-3)]
+o19-PlusMinusZeroDistinct.ofn RL inProfile=true
+== OWL API 5.5.1
+o18-ReflexiveProperty-001.ofn RL inProfile=false
+    Axiom type not allowed in profile [ReflexiveObjectProperty(<http://example.org/knows>) in OntologyID(Anonymous-3)]
+o19-PlusMinusZeroDistinct.ofn RL inProfile=true

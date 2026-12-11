@@ -1,0 +1,60 @@
+Error: ShEx error: Failed to parse ShEx schema from '34-regex-backslash-S.shex' in format 'ShExC': Parsing error: Parse error on line 2, column 1: Expected ShEx statement
+at "ex:S { ex:p /^\S+$/ }"
+----^
+Context:
+  Parse error on line 2, column 1: Expected shape expression declaration
+  at "ex:S { ex:p /^\S+$/ }"
+  ----^
+  Context:
+    Parse error on line 2, column 6: Expected shape expression definition or external 
+    at "ex:S { ex:p /^\S+$/ }"
+    ---------^
+    Context:
+      Parse error on line 2, column 6: Expected shape expr
+      at "ex:S { ex:p /^\S+$/ }"
+      ---------^
+      Context:
+        Parse error on line 2, column 6: Expected Shape Atom
+        at "ex:S { ex:p /^\S+$/ }"
+        ---------^
+        Context:
+          Parse error on line 2, column 6: Expected shape definition of shape reference
+          at "ex:S { ex:p /^\S+$/ }"
+          ---------^
+          Context:
+            Parse error on line 2, column 6: Expected shape definition
+            at "ex:S { ex:p /^\S+$/ }"
+            ---------^
+            Context:
+              Parse error on line 2, column 8: Expected triple expression
+              at "ex:S { ex:p /^\S+$/ }"
+              -----------^
+              Context:
+                Parse error on line 2, column 8: Expected OneOf triple expression
+                at "ex:S { ex:p /^\S+$/ }"
+                -----------^
+                Context:
+                  Parse error on line 2, column 8: Expected unary triple expression
+                  at "ex:S { ex:p /^\S+$/ }"
+                  -----------^
+                  Context:
+                    Parse error on line 2, column 8: Expected triple constraint
+                    at "ex:S { ex:p /^\S+$/ }"
+                    -----------^
+                    Context:
+                      Parse error on line 2, column 13: Expected inline shape expr
+                      at "ex:S { ex:p /^\S+$/ }"
+                      ----------------^
+                      Context:
+                        Parse error on line 2, column 13: Expected inline shape atom
+                        at "ex:S { ex:p /^\S+$/ }"
+                        ----------------^
+                        Context:
+                          Parse error on line 2, column 13: Expected non literal inline node constraint followed by optional shape or shape reference
+                          at "ex:S { ex:p /^\S+$/ }"
+                          ----------------^
+                          Context:
+                            Parse error on line 2, column 15: Syntax error: Char
+                            at "ex:S { ex:p /^\S+$/ }"
+                            ------------------^
+rc=1

@@ -1,0 +1,14 @@
+## dcat26-noinv
+# HermiT (OWL API 4.5)
+hermit: consistent=true
+# owlrl
+owlrl 7.6.2 prov:specializationOf triples about example.org: []
+## dcat26-inv
+# HermiT (OWL API 4.5)
+hermit: consistent=true
+ INFERRED http://example.org/busStops http://www.w3.org/ns/prov#generalizationOf http://example.org/busStops2024
+ INFERRED http://example.org/busStops http://www.w3.org/ns/prov#generalizationOf http://example.org/busStops2023
+ INFERRED http://example.org/busStops2023 http://www.w3.org/ns/prov#specializationOf http://example.org/busStops
+ INFERRED http://example.org/busStops2024 http://www.w3.org/ns/prov#specializationOf http://example.org/busStops
+# owlrl
+owlrl 7.6.2 prov:specializationOf triples about example.org: [('http://example.org/busStops2023', 'http://example.org/busStops'), ('http://example.org/busStops2024', 'http://example.org/busStops')]

@@ -1,0 +1,16 @@
+[
+ {
+  "@type": [
+   "http://ex.org/T"
+  ],
+  "http://ex.org/p": [
+   {
+    "http://other.org/q": [
+     {
+      "@value": "v"
+     }
+    ]
+   }
+  ]
+ }
+]

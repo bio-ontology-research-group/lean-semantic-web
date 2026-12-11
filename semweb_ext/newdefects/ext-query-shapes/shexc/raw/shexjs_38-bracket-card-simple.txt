@@ -1,0 +1,20 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://ex.example/#S",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://ex.example/#p",
+          "min": 0,
+          "max": 1
+        }
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}
+rc=0

@@ -1,0 +1,30 @@
+## xmlschema11 xmlschema 4.3.2 lxml (6, 2, 1, 0) libxml2 (2, 14, 6)
+s01_gmonthday.xsd SCHEMA OK '--02-29':valid '--02-30':invalid '--03-01':valid
+s12_yearmonthduration.xsd SCHEMA OK 'P0Y':valid 'P0M':valid 'PT0S':valid
+s13_daytimeduration.xsd SCHEMA OK 'P1D':valid 'PT1H':valid 'P':invalid 'P1Y':invalid 'PT':invalid '-P1DT2H':valid
+s15a_ws_collapse_to_replace.xsd SCHEMA ERROR XMLSchemaParseError facet value can be only 'collapse':  Schema component:    <xs:whiteSpace xmlns:xs="http://www.w3.org/2001/XMLSchema" value="replace" />  Path: /xs:schema/xs:sim
+s15b_ws_replace_to_collapse.xsd SCHEMA OK ' a  b ':valid
+s23a_minEx_eq_maxEx.xsd SCHEMA OK '5':invalid
+s23b_minIn_eq_maxEx.xsd SCHEMA ERROR XMLSchemaParseError 'minInclusive' must be lesser than 'maxExclusive':  Schema component:    <xs:restriction xmlns:xs="http://www.w3.org/2001/XMLSchema" base="xs:integer"><xs:minIn
+s23c_minEx_eq_maxIn.xsd SCHEMA ERROR XMLSchemaParseError 'minExclusive' must be lesser than 'maxInclusive':  Schema component:    <xs:restriction xmlns:xs="http://www.w3.org/2001/XMLSchema" base="xs:integer"><xs:minEx
+s23d_minEx_eq_maxEx_twosteps.xsd SCHEMA ERROR XMLSchemaParseError invalid restriction: value has to be greater than 5:  Schema component:    <xs:maxExclusive xmlns:xs="http://www.w3.org/2001/XMLSchema" value="5" />  Path: /xs:
+## xmlschema10 xmlschema 4.3.2 lxml (6, 2, 1, 0) libxml2 (2, 14, 6)
+s01_gmonthday.xsd SCHEMA OK '--02-29':valid '--02-30':invalid '--03-01':valid
+s12_yearmonthduration.xsd SCHEMA ERROR XMLSchemaParseError unknown type 'xs:yearMonthDuration':  Schema component:    <xs:restriction xmlns:xs="http://www.w3.org/2001/XMLSchema" base="xs:yearMonthDuration" />  Path: /xs
+s13_daytimeduration.xsd SCHEMA ERROR XMLSchemaParseError unknown type 'xs:dayTimeDuration':  Schema component:    <xs:restriction xmlns:xs="http://www.w3.org/2001/XMLSchema" base="xs:dayTimeDuration" />  Path: /xs:sch
+s15a_ws_collapse_to_replace.xsd SCHEMA ERROR XMLSchemaParseError facet value can be only 'collapse':  Schema component:    <xs:whiteSpace xmlns:xs="http://www.w3.org/2001/XMLSchema" value="replace" />  Path: /xs:schema/xs:sim
+s15b_ws_replace_to_collapse.xsd SCHEMA OK ' a  b ':valid
+s23a_minEx_eq_maxEx.xsd SCHEMA OK '5':invalid
+s23b_minIn_eq_maxEx.xsd SCHEMA ERROR XMLSchemaParseError 'minInclusive' must be lesser than 'maxExclusive':  Schema component:    <xs:restriction xmlns:xs="http://www.w3.org/2001/XMLSchema" base="xs:integer"><xs:minIn
+s23c_minEx_eq_maxIn.xsd SCHEMA ERROR XMLSchemaParseError 'minExclusive' must be lesser than 'maxInclusive':  Schema component:    <xs:restriction xmlns:xs="http://www.w3.org/2001/XMLSchema" base="xs:integer"><xs:minEx
+s23d_minEx_eq_maxEx_twosteps.xsd SCHEMA ERROR XMLSchemaParseError invalid restriction: value has to be greater than 5:  Schema component:    <xs:maxExclusive xmlns:xs="http://www.w3.org/2001/XMLSchema" value="5" />  Path: /xs:
+## lxml xmlschema 4.3.2 lxml (6, 2, 1, 0) libxml2 (2, 14, 6)
+s01_gmonthday.xsd SCHEMA OK '--02-29':valid '--02-30':invalid '--03-01':valid
+s12_yearmonthduration.xsd SCHEMA ERROR XMLSchemaParseError simple type 't', attribute 'base': The QName value '{http://www.w3.org/2001/XMLSchema}yearMonthDuration' does not resolve to a(n) simple type definition., line 
+s13_daytimeduration.xsd SCHEMA ERROR XMLSchemaParseError simple type 't', attribute 'base': The QName value '{http://www.w3.org/2001/XMLSchema}dayTimeDuration' does not resolve to a(n) simple type definition., line 2
+s15a_ws_collapse_to_replace.xsd SCHEMA ERROR XMLSchemaParseError facet 'whiteSpace': The 'whitespace' value has to be equal to or stronger than the 'whitespace' value of the base type., line 3
+s15b_ws_replace_to_collapse.xsd SCHEMA OK ' a  b ':valid
+s23a_minEx_eq_maxEx.xsd SCHEMA OK '5':invalid
+s23b_minIn_eq_maxEx.xsd SCHEMA ERROR XMLSchemaParseError facet 'minInclusive': 'minInclusive' has to be less than 'maxExclusive'.
+s23c_minEx_eq_maxIn.xsd SCHEMA ERROR XMLSchemaParseError facet 'minExclusive': 'minExclusive' has to be less than 'maxInclusive'.
+s23d_minEx_eq_maxEx_twosteps.xsd SCHEMA ERROR XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}maxExclusive': [facet 'minExclusive'] The value '5' must be greater than '5'., line 3

@@ -1,0 +1,24 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "EachOf",
+            "id": "http://ex.example/#L",
+            "expressions": [
+               {
+                  "type": "TripleConstraint",
+                  "predicate": "http://ex.example/#p"
+               },
+               {
+                  "type": "TripleConstraint",
+                  "predicate": "http://ex.example/#q"
+               }
+            ]
+         }
+      }
+   ]
+}
+rc=0

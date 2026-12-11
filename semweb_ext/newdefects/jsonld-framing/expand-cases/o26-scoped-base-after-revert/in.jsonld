@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "@vocab": "http://ex.org/",
+    "T": {"@id": "http://ex.org/T", "@context": {
+      "@propagate": false,
+      "p": {"@id": "http://ex.org/p", "@context": "sub/ctx2.jsonld"}
+    }}
+  },
+  "@type": "T",
+  "p": {"q": "v"}
+}

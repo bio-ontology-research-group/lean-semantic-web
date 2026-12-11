@@ -1,0 +1,1 @@
+SELECT * FROM <file:///nonexistent-dir-xyz/none.ttl> { ?s ?p ?o }

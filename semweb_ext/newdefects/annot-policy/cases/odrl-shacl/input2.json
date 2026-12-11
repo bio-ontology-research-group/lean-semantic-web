@@ -1,0 +1,2 @@
+{"@context":"http://www.w3.org/ns/odrl.jsonld","uid":"http://example.com/c1","@type":"Constraint",
+ "leftOperand":"payAmount","operator":"lteq","rightOperand":"10.00","dataType":["xsd:decimal","xsd:float"]}

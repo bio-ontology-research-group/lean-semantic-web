@@ -1,0 +1,6 @@
+# header
+
+_:b <http://ex.org/p> "x" .
+   # indented comment
+
+_:b <http://ex.org/q> "y" .

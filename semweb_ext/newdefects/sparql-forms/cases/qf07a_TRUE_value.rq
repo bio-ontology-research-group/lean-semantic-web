@@ -1,0 +1,1 @@
+SELECT (TRUE AS ?b) (STR(TRUE) AS ?lex) (DATATYPE(False) AS ?dt) (STR(False) AS ?lexf) {}

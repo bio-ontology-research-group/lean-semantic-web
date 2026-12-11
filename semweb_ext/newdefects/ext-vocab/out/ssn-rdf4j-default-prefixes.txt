@@ -1,0 +1,6 @@
+(http://example.org/data/tree/124#height, http://www.w3.org/1999/02/22-rdf-syntax-ns#type, http://www.w3.org/ns/ssn/Property) [null]
+(http://example.org/data/tree/125#height, http://www.w3.org/1999/02/22-rdf-syntax-ns#type, http://www.w3.org/ns/ssn/Property) [null]
+default namespaces setting: 55 prefixes
+(https://data.grandlyon.com/Air, http://www.w3.org/2000/01/rdf-schema#label, "The air."@en) [null]
+(https://data.grandlyon.com/IP68_Outdoor_Temperature_Sensor, http://www.w3.org/2000/01/rdf-schema#label, "IP68 Outdoor Temperature Sensor"@en) [null]
+(https://data.grandlyon.com/Air?lat=45.75&long=4.85, http://www.w3.org/2000/01/rdf-schema#label, "The air at lat 45.75 and long 4.85."@en) [null]

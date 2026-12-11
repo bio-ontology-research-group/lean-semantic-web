@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://www.w3.org/2007/rif#">
+ <directive><Import><location><Const type="http://www.w3.org/2007/rif#iri">http://example.org/other.rif</Const></location></Import></directive>
+</Document>

@@ -1,0 +1,38 @@
+{
+  "@context": "http://www.w3.org/ns/shex.jsonld",
+  "type": "Schema",
+  "shapes": [
+    {
+      "type": "ShapeDecl",
+      "id": "http://ex.example/#S",
+      "abstract": false,
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://ex.example/#p",
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStemRange",
+                "stem": "mailto:sales-",
+                "exclusions": [
+                  {
+                    "type": "IriStem",
+                    "stem": "mailto:sales-contacts"
+                  },
+                  "mailto:sales-interns"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "prefixmap": {
+    "ex": "http://ex.example/#"
+  },
+  "base": "file://$REPO/semweb_ext/newdefects/ext-query-shapes/shexc/"
+}rc=0

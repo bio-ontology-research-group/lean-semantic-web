@@ -1,0 +1,10 @@
+## HermiT (OWL API 4.5): inferred object property values and types
+hermit: consistent=true
+ TYPES http://example.org/proc : [http://def.isotc211.org/iso19156/2011/Specimen#PreparationStep, http://def.isotc211.org/iso19156/2011/Specimen#SF_Process, http://www.w3.org/ns/sosa/Sampling]
+ TYPES http://example.org/specimen : [http://def.isotc211.org/iso19156/2011/SamplingFeature#SF_SamplingFeature, http://def.isotc211.org/iso19156/2011/Specimen#SF_Specimen, http://www.w3.org/ns/sosa/Sample]
+ TYPES http://example.org/step : [http://def.isotc211.org/iso19156/2011/Specimen#PreparationStep, http://www.w3.org/ns/sosa/Sampling]
+ INFERRED http://example.org/proc http://www.w3.org/ns/sosa/hasResult http://example.org/step
+ INFERRED http://example.org/step http://www.w3.org/ns/sosa/isResultOf http://example.org/proc
+## probe proc not a Sampling
+HermiT: hermit: consistent=false
+Openllet: openllet: consistent=false

@@ -1,0 +1,21 @@
+PREFIX ex:   <http://example.org/>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX qb:   <http://purl.org/linked-data/cube#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+ex:ds   rdf:type      qb:DataSet;
+        qb:structure  ex:dsd .
+
+ex:year  rdf:type   qb:DimensionProperty;
+        rdfs:range  xsd:gYear .
+
+ex:o1   rdf:type    qb:Observation;
+        ex:year     "2010"^^xsd:gYear;
+        qb:dataSet  ex:ds .
+
+ex:dsd  qb:component  [ qb:componentProperty  ex:year;
+                        qb:dimension          ex:year
+                      ] .

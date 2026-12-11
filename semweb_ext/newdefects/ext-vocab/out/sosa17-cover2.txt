@@ -1,0 +1,19 @@
+## sosa17-data-m
+HermiT/OWLAPI4.5: hermit: consistent=false
+Openllet/OWLAPI5.1.20: openllet: consistent=false
+## sosa17-data-named-m
+HermiT/OWLAPI4.5: hermit: consistent=false
+Openllet/OWLAPI5.1.20: openllet: consistent=false
+## sosa17-cover2-m
+HermiT/OWLAPI4.5: hermit: consistent=true
+Openllet/OWLAPI5.1.20: openllet: consistent=true
+## sosa17-cover2-named-m
+HermiT/OWLAPI4.5: hermit: consistent=false
+Openllet/OWLAPI5.1.20: openllet: consistent=false
+## OWL API 4.5 axioms for sosa:Procedure in the served file
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#ActuationProcedure> <http://www.w3.org/ns/sosa/Procedure>)
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#ObservationProcedure> <http://www.w3.org/ns/sosa/Procedure>)
+AX ClassAssertion(<http://www.w3.org/ns/sosa/Procedure> <http://example.org/r>)
+AX Declaration(Class(<http://www.w3.org/ns/sosa/Procedure>))
+AX EquivalentClasses(<http://org.semanticweb.owlapi/error#Error1> <http://www.w3.org/ns/sosa/Procedure>)
+AX SubClassOf(<http://www.w3.org/ns/sosa/om#SamplingProcedure> <http://www.w3.org/ns/sosa/Procedure>)

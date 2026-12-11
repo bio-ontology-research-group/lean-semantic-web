@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://www.w3.org/2007/rif#">
+
+ <payload><Group><sentence>
+  <Atom><op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/p</Const></op><args ordered="yes"><List/></args></Atom>
+ </sentence></Group></payload>
+</Document>

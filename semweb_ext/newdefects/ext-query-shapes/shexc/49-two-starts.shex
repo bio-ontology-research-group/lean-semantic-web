@@ -1,0 +1,5 @@
+PREFIX ex: <http://ex.example/#>
+start = @ex:S
+start = @ex:T
+ex:S { ex:p . }
+ex:T { ex:q . }

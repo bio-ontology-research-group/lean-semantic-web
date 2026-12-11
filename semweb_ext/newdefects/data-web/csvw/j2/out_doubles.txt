@@ -1,0 +1,116 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal doubles.csv-metadata.json
+<file:$CASE/doubles.csv#r1> <file:$CASE/doubles.csv#name> "r1" .
+<file:$CASE/doubles.csv#r1> <file:$CASE/doubles.csv#d> "INF"^^<http://www.w3.org/2001/XMLSchema#double> .
+<file:$CASE/doubles.csv#r2> <file:$CASE/doubles.csv#name> "r2" .
+<file:$CASE/doubles.csv#r2> <file:$CASE/doubles.csv#d> "NaN"^^<http://www.w3.org/2001/XMLSchema#double> .
+<file:$CASE/doubles.csv#r3> <file:$CASE/doubles.csv#name> "r3" .
+<file:$CASE/doubles.csv#r3> <file:$CASE/doubles.csv#d> "-INF"^^<http://www.w3.org/2001/XMLSchema#double> .
+<file:$CASE/doubles.csv#r4> <file:$CASE/doubles.csv#name> "r4" .
+<file:$CASE/doubles.csv#r4> <file:$CASE/doubles.csv#d> "1.5"^^<http://www.w3.org/2001/XMLSchema#double> .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal doubles.csv-metadata.json
+[
+  {
+    "@id": "file:$CASE/doubles.csv#r1",
+    "name": "r1",
+    "d": "INF"
+  },
+  {
+    "@id": "file:$CASE/doubles.csv#r2",
+    "name": "r2",
+    "d": "NaN"
+  },
+  {
+    "@id": "file:$CASE/doubles.csv#r3",
+    "name": "r3",
+    "d": "-INF"
+  },
+  {
+    "@id": "file:$CASE/doubles.csv#r4",
+    "name": "r4",
+    "d": 1.5
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular doubles.csv-metadata.json
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t doubles.csv -u doubles.csv-metadata.json -m minimal
+
+<file:$CASE/doubles.csv#r1>
+  <file:$CASE/doubles.csv#name>
+    "r1";
+  <file:$CASE/doubles.csv#d>
+    "Infinity"^^<http://www.w3.org/2001/XMLSchema#double> .
+
+<file:$CASE/doubles.csv#r2>
+  <file:$CASE/doubles.csv#name>
+    "r2";
+  <file:$CASE/doubles.csv#d>
+    "NaN"^^<http://www.w3.org/2001/XMLSchema#double> .
+
+<file:$CASE/doubles.csv#r3>
+  <file:$CASE/doubles.csv#name>
+    "r3";
+  <file:$CASE/doubles.csv#d>
+    "-Infinity"^^<http://www.w3.org/2001/XMLSchema#double> .
+
+<file:$CASE/doubles.csv#r4>
+  <file:$CASE/doubles.csv#name>
+    "r4";
+  <file:$CASE/doubles.csv#d>
+    1.5E0 .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py doubles.csv-metadata.json (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "doubles.csv",
+   "row": [
+    {
+     "url": "doubles.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "@id": "#r1",
+       "name": "r1",
+       "d": "INF"
+      }
+     ]
+    },
+    {
+     "url": "doubles.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "@id": "#r2",
+       "name": "r2",
+       "d": "NaN"
+      }
+     ]
+    },
+    {
+     "url": "doubles.csv#row=4",
+     "rownum": 3,
+     "describes": [
+      {
+       "@id": "#r3",
+       "name": "r3",
+       "d": "-INF"
+      }
+     ]
+    },
+    {
+     "url": "doubles.csv#row=5",
+     "rownum": 4,
+     "describes": [
+      {
+       "@id": "#r4",
+       "name": "r4",
+       "d": 1.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v doubles.csv-metadata.json
+OK

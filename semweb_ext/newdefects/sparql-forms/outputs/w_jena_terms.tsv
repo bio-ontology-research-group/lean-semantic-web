@@ -1,0 +1,8 @@
+?s	?o
+<http://example.org/a>	"1"^^<http://www.w3.org/2001/XMLSchema#double>
+<http://example.org/b>	01
+<http://example.org/c>	1.50
+<http://example.org/d>	1e0
+<http://example.org/e>	"1.0"^^<http://www.w3.org/2001/XMLSchema#double>
+<http://example.org/f>	"back\\slash quote\" tab\t end"
+<http://example.org/g>	+5

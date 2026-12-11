@@ -1,0 +1,2 @@
+{"@context":"http://www.w3.org/ns/anno.jsonld","id":"http://example.org/anno1","type":"Annotation",
+ "body":{"id":"http://example.org/sound1.mp3","type":"Sound"},"target":{"id":"http://example.org/audio1.mp3","type":"Audio"}}

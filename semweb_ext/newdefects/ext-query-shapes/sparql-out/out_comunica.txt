@@ -1,0 +1,9 @@
+a34_group_by_error_key.rq: rows(3)=["k=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer> n=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>","k=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer> n=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>","k=UNBOUND n=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"]
+e20_deletewhere_nospace.ru: ERROR Parse error on line 1 DELETEWHERE { ?s ?p ?o } ------^ Expecting --> { <-- but found --> 'WHERE' <--
+e20_insertdata_nospace.ru: ERROR unexpected character: ->D<- at offset: 6, skipped 0 characters.
+e20_insertdata_ws_ctrl.ru: UPDATE OK, triples now 1
+e21_datetime_implicit_tz.rq: rows(1)=["eq=\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> lt5h=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> lt2d=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> gt5h=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]
+e21_datetime_orderby.rq: rows(3)=["d=\"1999-12-31T19:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime>","d=\"2000-01-01T00:00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime>","d=\"2000-01-01T05:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime>"]
+e22_deletewhere_comment.ru: UPDATE OK, triples now 0
+e22_insertdata_comment.ru: UPDATE OK, triples now 1
+ent_o12_zero_or_more.rq: rows(8)=["x=<http://example.org/ns#C> type=<http://example.org/ns#C>","x=<http://example.org/ns#C> type=<http://example.org/ns#D>","x=<http://example.org/ns#D> type=<http://example.org/ns#D>","x=<http://example.org/ns#a> type=<http://example.org/ns#a>","x=<http://example.org/ns#b> type=<http://example.org/ns#b>","x=<http://example.org/ns#c> type=<http://example.org/ns#c>","x=<http://example.org/ns#p2> type=<http://example.org/ns#p2>","x=<http://example.org/ns#p3> type=<http://example.org/ns#p3>"]

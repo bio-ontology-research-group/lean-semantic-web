@@ -1,0 +1,25 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/",
+  "contains": {
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "http://example.org/lib1",
+   "@type": "Library",
+   "contains": "http://example.org/book"
+  },
+  {
+   "@id": "http://example.org/lib2",
+   "@type": "Library",
+   "contains": "http://example.org/book"
+  },
+  {
+   "@id": "http://example.org/book",
+   "@type": "Book",
+   "title": "T"
+  }
+ ]
+}

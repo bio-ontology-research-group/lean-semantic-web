@@ -1,0 +1,12 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "NodeConstraint",
+         "id": "http://ex.example/#S",
+         "nodeKind": "iri",
+         "minlength": 3
+      }
+   ]
+}
+rc=0

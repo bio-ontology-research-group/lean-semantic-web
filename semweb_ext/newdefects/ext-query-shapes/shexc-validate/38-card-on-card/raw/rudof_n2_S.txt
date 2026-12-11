@@ -1,0 +1,8 @@
+╭───────┬───────┬────────┬─────────────────────────────────────────────────────╮
+│ Node  │ Shape │ Status │ Summary                                             │
+├───────┼───────┼────────┼─────────────────────────────────────────────────────┤
+│ ex:n2 │ ex:S  │ FAIL   │ property ex:p: expected at most 1 value, found 2 (… │
+╰───────┴───────┴────────┴─────────────────────────────────────────────────────╯
+
+ex:n2@ex:S FAIL
+  ex:n2 does not conform to ex:S: property ex:p: expected at most 1 value, found 2 (at @ex:S~ex:p)

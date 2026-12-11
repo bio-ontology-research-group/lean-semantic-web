@@ -1,0 +1,72 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal nohead.csv-metadata.json
+_:g461240 <file:$CASE/nohead.csv#_col.1> "1" .
+_:g461240 <file:$CASE/nohead.csv#_col.2> "2" .
+_:g461240 <file:$CASE/nohead.csv#_col.3> "3" .
+_:g461280 <file:$CASE/nohead.csv#_col.1> "4" .
+_:g461280 <file:$CASE/nohead.csv#_col.2> "5" .
+_:g461280 <file:$CASE/nohead.csv#_col.3> "6" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal nohead.csv-metadata.json
+[
+  {
+    "_col.1": "1",
+    "_col.2": "2",
+    "_col.3": "3"
+  },
+  {
+    "_col.1": "4",
+    "_col.2": "5",
+    "_col.3": "6"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular nohead.csv-metadata.json
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t nohead.csv -u nohead.csv-metadata.json -m minimal
+
+_:bnode__1 <file:$CASE/nohead.csv#_col.1>
+    "1";
+  <file:$CASE/nohead.csv#_col.2>
+    "2";
+  <file:$CASE/nohead.csv#_col.3>
+    "3" .
+
+_:bnode__2 <file:$CASE/nohead.csv#_col.1>
+    "4";
+  <file:$CASE/nohead.csv#_col.2>
+    "5";
+  <file:$CASE/nohead.csv#_col.3>
+    "6" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py nohead.csv-metadata.json (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "nohead.csv",
+   "row": [
+    {
+     "url": "nohead.csv#row=1",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "1",
+       "_col.2": "2",
+       "_col.3": "3"
+      }
+     ]
+    },
+    {
+     "url": "nohead.csv#row=2",
+     "rownum": 2,
+     "describes": [
+      {
+       "_col.1": "4",
+       "_col.2": "5",
+       "_col.3": "6"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v nohead.csv-metadata.json
+OK

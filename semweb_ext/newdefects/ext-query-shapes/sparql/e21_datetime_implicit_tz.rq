@@ -1,0 +1,7 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?eq ?lt5h ?lt2d ?gt5h WHERE {
+  BIND( ("2000-01-01T00:00:00"^^xsd:dateTime = "2000-01-01T00:00:00Z"^^xsd:dateTime) AS ?eq )
+  BIND( ("2000-01-01T00:00:00"^^xsd:dateTime < "2000-01-01T05:00:00Z"^^xsd:dateTime) AS ?lt5h )
+  BIND( ("2000-01-01T00:00:00"^^xsd:dateTime < "2000-01-03T00:00:00Z"^^xsd:dateTime) AS ?lt2d )
+  BIND( ("2000-01-01T00:00:00"^^xsd:dateTime > "1999-12-31T19:00:00Z"^^xsd:dateTime) AS ?gt5h )
+}

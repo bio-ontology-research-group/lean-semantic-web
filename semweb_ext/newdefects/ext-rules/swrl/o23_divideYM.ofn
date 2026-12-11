@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/t#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+Ontology(<http://example.org/t>
+Declaration(DataProperty(:a)) Declaration(DataProperty(:res)) Declaration(NamedIndividual(:i))
+DataPropertyAssertion(:a :i "1"^^xsd:integer)
+DLSafeRule(Body(DataPropertyAtom(:a Variable(<urn:v:x>) Variable(<urn:v:p>)) BuiltInAtom(swrlb:divideYearMonthDurations Variable(<urn:v:r>) "P1Y"^^xsd:yearMonthDuration "2"^^xsd:integer))
+ Head(DataPropertyAtom(:res Variable(<urn:v:x>) Variable(<urn:v:r>)))))

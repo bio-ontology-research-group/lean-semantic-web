@@ -1,0 +1,4 @@
+CREATE TABLE "People" ("ID" INTEGER PRIMARY KEY, "fname" VARCHAR(20));
+INSERT INTO "People" VALUES (7,'Bob');
+CREATE TABLE "Prices" ("P" FLOAT PRIMARY KEY, "label" VARCHAR(10));
+INSERT INTO "Prices" VALUES (30,'thirty');

@@ -1,0 +1,16 @@
+#### s18-privateuse-grandfathered.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@x-private)
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "y"@i-klingon)
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true
+#### s18-privateuse-grandfathered.ofn
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@x-private)
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "y"@i-klingon)
+OWL2DLProfile inProfile=true
+ERROR:root:function DataPropertyAssertion(:dp, :a, x)
+py-horned-owl 3.0.0 funowl 0.2.3
+s18-privateuse-grandfathered.ofn horned-owl OK: ['DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@x-private)', 'DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "y"@i-klingon)', 'Declaration(DataProperty(<http://example.org/dp>))', 'Declaration(NamedIndividual(<http://example.org/a>))']
+s18-privateuse-grandfathered.ofn funowl ERROR: TypeError Type mismatch between x-private (type: <class 'str'> and [<class 'funowl.general_definitions.LanguageTag'>, <class 'NoneType'>]

@@ -1,0 +1,31 @@
+== OWL API 3.5.7 : o12-render.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  AnnotationAssertion(rdfs:comment <http://example.org/m#A> "a class comment")
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  SubClassOf(<http://example.org/m#A> <http://example.org/m#B>)
+== OWL API 4.0.2 : o12-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(rdfs:comment <http://example.org/m#A> "a class comment")
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  SubClassOf(<http://example.org/m#A> <http://example.org/m#B>)
+== OWL API 4.5.29 : o12-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(rdfs:comment <http://example.org/m#A> "a class comment")
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  SubClassOf(<http://example.org/m#A> <http://example.org/m#B>)
+== OWL API 5.1.20 : o12-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(rdfs:comment <http://example.org/m#A> "a class comment"^^xsd:string)
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  SubClassOf(<http://example.org/m#A> <http://example.org/m#B>)
+== OWL API 5.5.1 : o12-render.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(rdfs:comment <http://example.org/m#A> "a class comment"^^xsd:string)
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  SubClassOf(<http://example.org/m#A> <http://example.org/m#B>)

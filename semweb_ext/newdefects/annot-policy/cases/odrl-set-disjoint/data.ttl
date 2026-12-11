@@ -1,0 +1,4 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+# IM 2.1: "A Policy class MUST be disjoint will all Policy subclasses (except for Set)"
+# A policy typed as both Agreement and Set (allowed by the IM text, forbidden by ODRL22.ttl)
+<http://example.com/policy:1> a odrl:Agreement, odrl:Set .

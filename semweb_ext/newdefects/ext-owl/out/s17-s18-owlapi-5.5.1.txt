@@ -1,0 +1,6 @@
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=s17-relative-iri.ofn
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  SubClassOf(<http://example.org/A> <#comment>)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=s18-langtag-repeated-singleton.ofn
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb-a-ccc)

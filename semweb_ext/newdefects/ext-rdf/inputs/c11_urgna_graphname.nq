@@ -1,0 +1,2 @@
+<http://ex.org/s> <http://ex.org/p> <http://ex.org/o> _:x .
+_:y <http://ex.org/p> "v18" .

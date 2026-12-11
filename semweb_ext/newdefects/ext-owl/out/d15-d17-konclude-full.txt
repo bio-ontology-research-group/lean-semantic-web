@@ -1,0 +1,30 @@
+#### d17b-control-pattern-mismatch (full log)
+{info} 14:55:10:445 >> Starting Konclude ... 
+{info} 14:55:10:446 >> Konclude - Uni Ulm Parallel Reasoner
+{info} 14:55:10:446 >> Reasoner for the SROIQV(D) Description Logic, 64-bit, Version v0.7.0-1138 - 500e11d9 (Jun 18 2021)
+
+{info} 14:55:10:451 >> Starting consistency checking for 'inputs/d17b-control-pattern-mismatch.ofn'.
+{info} 14:55:10:452 >> Initializing reasoner. Creating calculation context.
+{info} 14:55:10:459 >> Reasoner initialized with 1 processing unit(s).
+{info} 14:55:10:459 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 14:55:10:459 >> Preprocessing ontology 'http://konclude.com/test/kb'.
+{info} 14:55:10:461 >> Finished preprocessing in 2 ms for ontology 'http://konclude.com/test/kb'.
+{info} 14:55:10:461 >> Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+{info} 14:55:10:464 >> Finished precomputing in 3 ms for ontology 'http://konclude.com/test/kb'.
+{info} 14:55:10:464 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 14:55:10:464 >> Ontology 'inputs/d17b-control-pattern-mismatch.ofn' is consistent.
+#### d15-whitespace-collapse (full log)
+{info} 14:55:10:475 >> Starting Konclude ... 
+{info} 14:55:10:476 >> Konclude - Uni Ulm Parallel Reasoner
+{info} 14:55:10:476 >> Reasoner for the SROIQV(D) Description Logic, 64-bit, Version v0.7.0-1138 - 500e11d9 (Jun 18 2021)
+
+{info} 14:55:10:481 >> Starting consistency checking for 'inputs/d15-whitespace-collapse.ofn'.
+{info} 14:55:10:482 >> Initializing reasoner. Creating calculation context.
+{info} 14:55:10:488 >> Reasoner initialized with 1 processing unit(s).
+{info} 14:55:10:488 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 14:55:10:489 >> Preprocessing ontology 'http://konclude.com/test/kb'.
+{info} 14:55:10:492 >> Finished preprocessing in 3 ms for ontology 'http://konclude.com/test/kb'.
+{info} 14:55:10:492 >> Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'ALEI(D)+'.
+{info} 14:55:10:495 >> Finished precomputing in 3 ms for ontology 'http://konclude.com/test/kb'.
+{info} 14:55:10:495 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 14:55:10:495 >> Ontology 'inputs/d15-whitespace-collapse.ofn' is consistent.

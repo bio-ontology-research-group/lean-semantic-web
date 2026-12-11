@@ -1,0 +1,26 @@
+== OWL API 3.5.7 : x3-xsd-undeclared.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+FORMAT DefaultOntologyFormat
+  DataPropertyRange(<http://example.org/x#dp> xsd:integer)
+  Declaration(DataProperty(<http://example.org/x#dp>))
+  SubClassOf(<http://example.org/x#A> owl:Thing)
+== OWL API 4.0.2 : x3-xsd-undeclared.owx
+FORMAT OWLXMLDocumentFormat
+  DataPropertyRange(<http://example.org/x#dp> xsd:integer)
+  Declaration(DataProperty(<http://example.org/x#dp>))
+  SubClassOf(<http://example.org/x#A> owl:Thing)
+== OWL API 4.5.29 : x3-xsd-undeclared.owx
+FORMAT OWLXMLDocumentFormat
+  DataPropertyRange(<http://example.org/x#dp> xsd:integer)
+  Declaration(DataProperty(<http://example.org/x#dp>))
+  SubClassOf(<http://example.org/x#A> owl:Thing)
+== OWL API 5.1.20 : x3-xsd-undeclared.owx
+FORMAT OWLXMLDocumentFormat
+  DataPropertyRange(<http://example.org/x#dp> xsd:integer)
+  Declaration(DataProperty(<http://example.org/x#dp>))
+  SubClassOf(<http://example.org/x#A> owl:Thing)
+== OWL API 5.5.1 : x3-xsd-undeclared.owx
+FORMAT OWLXMLDocumentFormat
+  DataPropertyRange(<http://example.org/x#dp> xsd:integer)
+  Declaration(DataProperty(<http://example.org/x#dp>))
+  SubClassOf(<http://example.org/x#A> owl:Thing)

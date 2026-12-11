@@ -1,0 +1,13 @@
+
+From: Bijan Parsia <<address removed>>
+Date: Tue, 29 Jul 2014 20:55:02 -0400
+To: <address removed>
+Message-Id: <<address removed>>
+http://www.w3.org/TR/owl2-conformance/#Tool_Conformance
+"A given tool is characterized by three largely independent parameters:�
+But then only two are given (document type and semantics).
+I agree that the null parameter is independent of the other two, though :)
+Cheers,
+Bijan.
+Received on Wednesday, 30 July 2014 00:55:32 UTC
+

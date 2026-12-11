@@ -1,0 +1,41 @@
+== OWL API 3.5.7 : x7-literals.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+FORMAT DefaultOntologyFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s1> "plain")
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "lang"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s3> "both"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s4> "inherited")
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s5> "pl@fr")
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 4.0.2 : x7-literals.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s1> "plain")
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "lang"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s3> "both"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s4> "inherited")
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s5> "pl@fr")
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 4.5.29 : x7-literals.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s1> "plain")
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "lang"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s3> "both"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s4> "inherited")
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s5> "pl@fr")
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 5.1.20 : x7-literals.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s1> "plain"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "lang"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s3> "both"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s4> "inherited"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s5> "pl@fr"^^xsd:string)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 5.5.1 : x7-literals.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s1> "plain"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s2> "lang"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s3> "both"@en)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s4> "inherited"^^xsd:string)
+  AnnotationAssertion(<http://example.org/x#ap> <http://example.org/x#s5> "pl@fr"^^xsd:string)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))

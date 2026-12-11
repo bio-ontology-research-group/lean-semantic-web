@@ -1,0 +1,7 @@
+Error: error parsing ShEx file://$REPO/semweb_ext/newdefects/ext-query-shapes/shexc/49-two-starts.shex(4:0): Parse error: start already defined
+    at Object.performAction ($DATA/npm/node_modules/@shexjs/parser/lib/ShExJison.js:276:20)
+    at JisonParser.parse ($DATA/npm/node_modules/@ts-jison/parser/lib/parser.js:200:44)
+    at ShExJisonParser.runParser [as parse] ($DATA/npm/node_modules/@shexjs/parser/lib/shex-parser.js:261:28)
+    at parseShExC ($DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:314:35)
+    at $DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:229:32
+rc=99

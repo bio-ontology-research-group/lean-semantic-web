@@ -1,0 +1,1 @@
+_:N43d19a64472f451b9912375c2fb16739 <http://example.org/label> "en-US"@en-US  .

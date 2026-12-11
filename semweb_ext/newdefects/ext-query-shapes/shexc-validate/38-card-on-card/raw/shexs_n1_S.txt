@@ -1,0 +1,2 @@
+ex:n1@ex:S
+   # Node ex:n1: number of values (1) for path ex:p fits card ?

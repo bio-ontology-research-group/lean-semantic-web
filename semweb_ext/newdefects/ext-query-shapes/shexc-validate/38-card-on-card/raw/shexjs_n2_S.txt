@@ -1,0 +1,43 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#n2",
+  "shape": "http://ex.example/#S",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+            "predicate": "http://ex.example/#p",
+            "min": 2,
+            "max": 2,
+            "solutions": [
+              {
+                "type": "TestedTriple",
+                "subject": "http://ex.example/#n2",
+                "predicate": "http://ex.example/#p",
+                "object": {
+                  "value": "1",
+                  "type": "http://www.w3.org/2001/XMLSchema#integer"
+                }
+              },
+              {
+                "type": "TestedTriple",
+                "subject": "http://ex.example/#n2",
+                "predicate": "http://ex.example/#p",
+                "object": {
+                  "value": "2",
+                  "type": "http://www.w3.org/2001/XMLSchema#integer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "min": 0,
+    "max": 1
+  }
+}

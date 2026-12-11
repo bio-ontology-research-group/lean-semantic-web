@@ -1,0 +1,23 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p",
+            "valueExpr": {
+               "type": "NodeConstraint",
+               "values": [
+                  {
+                     "value": ".5",
+                     "type": "http://www.w3.org/2001/XMLSchema#decimal"
+                  }
+               ]
+            }
+         }
+      }
+   ]
+}
+rc=0

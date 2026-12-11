@@ -1,0 +1,31 @@
+== OWL API 3.5.7 : o11-number-iri.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  AnnotationAssertion(<http://example.org/m#creationYear> <http://example.org/m#A> "2008"^^xsd:integer)
+  Declaration(AnnotationProperty(<http://example.org/m#creationYear>))
+  Declaration(Class(<http://example.org/m#A>))
+  ONTOLOGY-ANNOTATION Annotation(<http://example.org/m#creationYear> "2008"^^xsd:integer)
+== OWL API 4.0.2 : o11-number-iri.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(<http://example.org/m#creationYear> <http://example.org/m#A> "2008"^^xsd:integer)
+  Declaration(AnnotationProperty(<http://example.org/m#creationYear>))
+  Declaration(Class(<http://example.org/m#A>))
+  ONTOLOGY-ANNOTATION Annotation(<http://example.org/m#creationYear> "2008"^^xsd:integer)
+== OWL API 4.5.29 : o11-number-iri.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(<http://example.org/m#creationYear> <http://example.org/m#A> "2008"^^xsd:integer)
+  Declaration(AnnotationProperty(<http://example.org/m#creationYear>))
+  Declaration(Class(<http://example.org/m#A>))
+  ONTOLOGY-ANNOTATION Annotation(<http://example.org/m#creationYear> "2008"^^xsd:integer)
+== OWL API 5.1.20 : o11-number-iri.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(<http://example.org/m#creationYear> <http://example.org/m#A> "2008"^^xsd:integer)
+  Declaration(AnnotationProperty(<http://example.org/m#creationYear>))
+  Declaration(Class(<http://example.org/m#A>))
+  ONTOLOGY-ANNOTATION Annotation(<http://example.org/m#creationYear> "2008"^^xsd:integer)
+== OWL API 5.5.1 : o11-number-iri.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  AnnotationAssertion(<http://example.org/m#creationYear> <http://example.org/m#A> "2008"^^xsd:integer)
+  Declaration(AnnotationProperty(<http://example.org/m#creationYear>))
+  Declaration(Class(<http://example.org/m#A>))
+  ONTOLOGY-ANNOTATION Annotation(<http://example.org/m#creationYear> "2008"^^xsd:integer)

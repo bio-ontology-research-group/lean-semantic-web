@@ -1,0 +1,8 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+DataProperty: k
+Class: C1
+Class: C2
+Class: K
+  HasKey: Annotations: rdfs:comment "k" k
+  DisjointUnionOf: Annotations: rdfs:comment "d" C1, C2

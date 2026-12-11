@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/>)
+Ontology(<http://example.org/o>
+  Declaration(Class(<#comment>))
+  Declaration(Class(:A))
+  SubClassOf(:A <#comment>)
+)

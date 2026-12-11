@@ -1,0 +1,17 @@
+== qf11a_from_missing (jena sparql CLI, no --data)
+org.apache.jena.riot.RiotNotFoundException: Not found: file:///nonexistent-dir-xyz/none.ttl
+	at org.apache.jena.riot.RDFParser.openTypedInputStream(RDFParser.java:476)
+	at org.apache.jena.riot.RDFParser.parseURI(RDFParser.java:363)
+	at org.apache.jena.riot.RDFParser.parse(RDFParser.java:357)
+	at org.apache.jena.riot.RDFParserBuilder.parse(RDFParserBuilder.java:493)
+== qf11b_fromnamed_missing (jena sparql CLI, no --data)
+org.apache.jena.riot.RiotNotFoundException: Not found: file:///nonexistent-dir-xyz/none.ttl
+	at org.apache.jena.riot.RDFParser.openTypedInputStream(RDFParser.java:476)
+	at org.apache.jena.riot.RDFParser.parseURI(RDFParser.java:363)
+	at org.apache.jena.riot.RDFParser.parse(RDFParser.java:357)
+	at org.apache.jena.riot.RDFParserBuilder.parse(RDFParserBuilder.java:493)
+== qf11a with --data
+-------------
+| s | p | o |
+=============
+-------------

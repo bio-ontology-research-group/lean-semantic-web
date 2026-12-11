@@ -1,0 +1,4 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Constraint written with the ontology's property odrl:dataType, two values (IM 2.5.1: none or one)
+<http://example.com/c1> a odrl:Constraint ; odrl:leftOperand odrl:payAmount ; odrl:operator odrl:lteq ;
+   odrl:rightOperand "10.00" ; odrl:dataType xsd:decimal, xsd:float .

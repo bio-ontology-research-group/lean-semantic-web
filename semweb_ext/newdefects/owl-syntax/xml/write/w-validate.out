@@ -1,0 +1,16 @@
+## schema file
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+w-out.owx.3.5.7: INVALID cvc-datatype-valid.1.2.1: '_:genid1' is not a valid value for 'NCName'.
+w-out.owx.4.0.2: INVALID cvc-datatype-valid.1.2.1: '_:1x' is not a valid value for 'NCName'.
+w-out.owx.4.5.29: INVALID cvc-datatype-valid.1.2.1: '_:genid2147483648' is not a valid value for 'NCName'.
+w-out.owx.5.1.20: INVALID cvc-datatype-valid.1.2.1: '_:genid2147483648' is not a valid value for 'NCName'.
+w-out.owx.5.5.1: INVALID cvc-datatype-valid.1.2.1: '_:genid2147483648' is not a valid value for 'NCName'.
+w-out-horned.owx: INVALID cvc-datatype-valid.1.2.1: ':A' is not a valid value for 'anyURI'.
+## schema printed
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+w-out.owx.3.5.7: INVALID cvc-datatype-valid.1.2.1: '_:genid1' is not a valid value for 'NCName'.
+w-out.owx.4.0.2: INVALID cvc-datatype-valid.1.2.1: '_:1x' is not a valid value for 'NCName'.
+w-out.owx.4.5.29: INVALID cvc-datatype-valid.1.2.1: '_:genid2147483648' is not a valid value for 'NCName'.
+w-out.owx.5.1.20: INVALID cvc-datatype-valid.1.2.1: '_:genid2147483648' is not a valid value for 'NCName'.
+w-out.owx.5.5.1: INVALID cvc-datatype-valid.1.2.1: '_:genid2147483648' is not a valid value for 'NCName'.
+w-out-horned.owx: INVALID cvc-datatype-valid.1.2.1: ':A' is not a valid value for 'anyURI'.

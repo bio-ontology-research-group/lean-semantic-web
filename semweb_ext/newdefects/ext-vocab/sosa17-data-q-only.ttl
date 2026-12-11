@@ -1,0 +1,3 @@
+@prefix sosa-om: <http://www.w3.org/ns/sosa/om#> .
+@prefix ex: <http://example.org/> .
+ex:q a sosa-om:ObservationProcedure .

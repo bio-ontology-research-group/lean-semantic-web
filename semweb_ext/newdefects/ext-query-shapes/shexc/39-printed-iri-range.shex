@@ -1,0 +1,2 @@
+PREFIX ex: <http://ex.example/#>
+ex:S { ex:p [ <mailto:sales->~ . - <mailto:sales-contacts> ] }

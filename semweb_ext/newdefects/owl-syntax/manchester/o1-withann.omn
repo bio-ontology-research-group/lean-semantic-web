@@ -1,0 +1,9 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Class: A
+Class: B
+DataProperty: dp
+  Characteristics: Annotations: rdfs:comment "x" Functional
+Datatype: D
+  EquivalentTo: Annotations: rdfs:comment "y" xsd:integer[>= 1]
+EquivalentClasses: Annotations: rdfs:comment "z" A, B

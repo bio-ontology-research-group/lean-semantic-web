@@ -1,0 +1,20 @@
+== OWL API 3.5.7 : din-as-printed.ofn
+LOAD-ERROR OWLParserException: Encountered " <PN_LOCAL> "Namespace "" at line 1, column 1.
+    "Ontology" ...
+     (Line 0)
+== OWL API 4.5.29 : din-as-printed.ofn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/conformance/din-as-printed.ofn
+    Stack trace:
+Encountered " <PN_LOCAL> "Namespace "" at line 1, column 1.
+    "Ontology" ...
+    "Prefix" ...
+     (Line 0...
+== OWL API 5.5.1 : din-as-printed.ofn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/conformance/din-as-printed.ofn
+    Stack trace:
+Encountered unexpected token: "Namespace" <PN_LOCAL>
+    at line 1, column 1.
+    "Ontology"
+    "Prefix...
+== py-horned-owl 3.0.0
+  LOAD-ERROR Failed to open ontology: ParserError(SyntaxError { line: 1, col: 1, caret: 0, expected: ["`Prefix` or `Ontology`"], within: None, found: "`Namespace( owl =  <http:...`", line_text: "Namespace( owl =  

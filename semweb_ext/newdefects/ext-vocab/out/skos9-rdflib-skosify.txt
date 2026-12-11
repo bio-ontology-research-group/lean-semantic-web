@@ -1,0 +1,7 @@
+rdflib 7.6.0
+Literal('a',lang='EN').language = 'EN'
+Literal('a',lang='EN') == Literal('a',lang='en'): True
+== skos9-tagcase.ttl prefLabels after skosify: ['dog@en', 'hound@EN']
+   log: []
+== skos9-control.ttl prefLabels after skosify: ['dog@en']
+   log: ['Resource http://example.org/dog has more than one prefLabel@en: choosing dog (policy: shortest)']

@@ -1,0 +1,26 @@
+== OWL API 3.5.7 : o8-equivprops.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  EquivalentObjectProperties(<http://example.org/m#q> InverseOf(<http://example.org/m#p>) )
+== OWL API 4.0.2 : o8-equivprops.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  EquivalentObjectProperties(<http://example.org/m#q> InverseOf(<http://example.org/m#p>) )
+== OWL API 4.5.29 : o8-equivprops.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  EquivalentObjectProperties(<http://example.org/m#q> ObjectInverseOf(<http://example.org/m#p>))
+== OWL API 5.1.20 : o8-equivprops.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  EquivalentObjectProperties(<http://example.org/m#q> ObjectInverseOf(<http://example.org/m#p>))
+== OWL API 5.5.1 : o8-equivprops.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(ObjectProperty(<http://example.org/m#p>))
+  Declaration(ObjectProperty(<http://example.org/m#q>))
+  EquivalentObjectProperties(<http://example.org/m#q> ObjectInverseOf(<http://example.org/m#p>))

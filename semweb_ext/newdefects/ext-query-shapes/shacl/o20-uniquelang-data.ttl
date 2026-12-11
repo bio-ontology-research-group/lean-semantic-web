@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/> .
+# ex:a: tags differ only in case; ex:b: control, same tag
+ex:a ex:p "colour"@en-GB, "color"@EN-gb .
+ex:b ex:p "colour"@en, "color"@en .

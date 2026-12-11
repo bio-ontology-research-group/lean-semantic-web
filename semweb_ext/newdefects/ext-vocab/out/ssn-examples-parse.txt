@@ -1,0 +1,25 @@
+ex01.ttl | Jena: ERROR riot            :: [line: 7, col: 4 ] Undefined prefix: rdfs  | rdflib 7.6.0: FAIL BadSyntax: at line 7 of <>: | RDF4J: ex01.ttl: FAIL Illegal carriage return or new line in literal [line 7]
+ex02.ttl | Jena: ERROR riot            :: [line: 6, col: 4 ] Undefined prefix: rdfs  | rdflib 7.6.0: FAIL BadSyntax: at line 6 of <>: | RDF4J: ex02.ttl: FAIL Illegal carriage return or new line in literal [line 6]
+ex03.ttl | Jena: OK | rdflib 7.6.0: OK triples=2 ill_typed=[] | RDF4J: ex03.ttl: OK triples=2
+ex04.ttl | Jena: ERROR riot            :: [line: 1, col: 1 ] Undefined prefix: ex  | rdflib 7.6.0: FAIL BadSyntax: at line 1 of <>: | RDF4J: ex04.ttl: FAIL Namespace prefix 'ex' used but not defined [line 1]
+ex05.ttl | Jena: ERROR riot            :: [line: 1, col: 1 ] Undefined prefix: ex  | rdflib 7.6.0: FAIL BadSyntax: at line 1 of <>: | RDF4J: ex05.ttl: FAIL Namespace prefix 'ex' used but not defined [line 1]
+ex06.ttl | Jena: ERROR riot            :: [line: 1, col: 1 ] Undefined prefix: ex  | rdflib 7.6.0: FAIL BadSyntax: at line 1 of <>: | RDF4J: ex06.ttl: FAIL Namespace prefix 'ex' used but not defined [line 1]
+ex07.ttl | Jena: ERROR riot            :: [line: 1, col: 1 ] Undefined prefix: ex  | rdflib 7.6.0: FAIL BadSyntax: at line 1 of <>: | RDF4J: ex07.ttl: FAIL Namespace prefix 'ex' used but not defined [line 1]
+ex08.ttl | Jena: OK | rdflib 7.6.0: OK triples=26 ill_typed=[] | RDF4J: ex08.ttl: OK triples=26
+ex09.ttl | Jena: WARN  riot            :: [line: 51, col: 20] Lexical form '2017-06-02-T03:00:00-7:00' not valid for datatype XSD dateTime  | log WARNING: Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#dateTime, Converter=<built-in method fromisoformat of ty | RDF4J: ex09.ttl: OK triples=36
+ex10.ttl | Jena: OK | rdflib 7.6.0: OK triples=42 ill_typed=[] | RDF4J: ex10.ttl: OK triples=49
+ex11.ttl | Jena: OK | rdflib 7.6.0: OK triples=40 ill_typed=[] | RDF4J: ex11.ttl: OK triples=47
+ex12.ttl | Jena: OK | rdflib 7.6.0: OK triples=33 ill_typed=[] | RDF4J: ex12.ttl: OK triples=33
+ex13.ttl | Jena: ERROR riot            :: [line: 30, col: 58] Undefined prefix: ssn  | rdflib 7.6.0: FAIL BadSyntax: at line 30 of <>: | RDF4J: ex13.ttl: OK triples=29
+ex14.ttl | Jena: ERROR riot            :: [line: 46, col: 85] Triples not terminated by DOT  | rdflib 7.6.0: FAIL BadSyntax: at line 46 of <>: | RDF4J: ex14.ttl: FAIL Unexpected end of file
+ex15.ttl | Jena: ERROR riot            :: [line: 29, col: 81] Undefined prefix: ssn  | rdflib 7.6.0: FAIL BadSyntax: at line 29 of <>: | RDF4J: ex15.ttl: OK triples=25
+ex16.ttl | Jena: OK | rdflib 7.6.0: OK triples=7 ill_typed=[] | RDF4J: ex16.ttl: OK triples=7
+ex17.ttl | Jena: OK | rdflib 7.6.0: OK triples=22 ill_typed=[] | RDF4J: ex17.ttl: OK triples=23
+ex18.ttl | Jena: OK | rdflib 7.6.0: OK triples=14 ill_typed=[] | RDF4J: ex18.ttl: OK triples=15
+ex19.ttl | Jena: OK | rdflib 7.6.0: OK triples=19 ill_typed=[] | RDF4J: ex19.ttl: OK triples=19
+ex20.ttl | Jena: OK | rdflib 7.6.0: OK triples=18 ill_typed=[] | RDF4J: ex20.ttl: OK triples=18
+ex21.ttl | Jena: ERROR riot            :: [line: 108, col: 37] Triples not terminated by DOT  | rdflib 7.6.0: FAIL BadSyntax: at line 108 of <>: | RDF4J: ex21.ttl: FAIL Expected '.', found 'e' [line 108]
+ex22.ttl | Jena: ERROR riot            :: [line: 26, col: 16] Expected IRI for predicate: got: [LITERAL_LANG:The embedded temperature sensor, a specific instance of temperature sensor.:en;[STRING:The embedded temperature sensor, a specific instance of temperature sensor.]]  | rdflib 7.6.0: FAIL BadSyntax: at line 26 of <>: | RDF4J: ex22.ttl: FAIL Illegal predicate value: "The embedded temperature sensor, a specific instance of temperature sensor."@en [line 26]
+ex23.ttl | Jena: OK | rdflib 7.6.0: OK triples=67 ill_typed=[] | RDF4J: ex23.ttl: OK triples=67
+ex24.ttl | Jena: OK | rdflib 7.6.0: OK triples=47 ill_typed=[] | RDF4J: ex24.ttl: OK triples=47
+ex25.ttl | Jena: ERROR riot            :: [line: 21, col: 3 ] Undefined prefix: rdfs  | rdflib 7.6.0: FAIL BadSyntax: at line 21 of <>: | RDF4J: ex25.ttl: OK triples=94

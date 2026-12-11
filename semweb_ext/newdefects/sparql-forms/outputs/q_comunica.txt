@@ -1,0 +1,16 @@
+fq10a_service_unbound.rq: ERROR Query operation processing failed: none of the configured actors were able to handle the operation type service     Error messages of failing actors:         Actor urn:comunica:default:query-operation
+fq10b_service_unbound_silent.rq: ERROR Query operation processing failed: none of the configured actors were able to handle the operation type service     Error messages of failing actors:         Actor urn:comunica:default:query-operation
+fq10c_service_literal_silent.rq: ERROR Query operation processing failed: none of the configured actors were able to handle the operation type service     Error messages of failing actors:         Actor urn:comunica:default:query-operation
+qf04a_prefix_twice_same.rq: rows(2)=["y=<http://people.example/bob> minName=\"B. Bar\"^^<http://www.w3.org/2001/XMLSchema#string>","y=<http://people.example/carol> minName=\"C. Baz\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+qf04b_prefix_twice_different.rq: rows(1)=["o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"]
+qf06a_bind_after_filter.rq: rows(0)=[]
+qf06b_bind_after_minus.rq: rows(0)=[]
+qf06c_bind_after_optional_nonadjacent.rq: ERROR Variable used to bind is already bound (?z)
+qf06d_bind_after_notexists.rq: rows(1)=["o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer> s=<http://example.org/s> z=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>"]
+qf06e_bindscope7_suite.rq: ERROR Variable used to bind is already bound (?o1)
+qf07a_TRUE_value.rq: rows(1)=["b=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> lex=\"true\"^^<http://www.w3.org/2001/XMLSchema#string> dt=<http://www.w3.org/2001/XMLSchema#boolean> lexf=\"false\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+qf07b_TRUE_match.rq: rows(1)=["s=<http://example.org/s>"]
+qf07c_TRUE_sameTerm.rq: ASK=true
+qf07d_TRUE_filter.rq: ASK=true
+qf11a_from_missing.rq: rows(0)=[]
+qf11b_fromnamed_missing.rq: rows(0)=[]

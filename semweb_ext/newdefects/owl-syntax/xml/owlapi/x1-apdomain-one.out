@@ -1,0 +1,26 @@
+== OWL API 3.5.7 : x1-apdomain-one.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+FORMAT DefaultOntologyFormat
+  AnnotationPropertyDomain(<http://example.org/x#ap> <http://example.org/x#Person>)
+  AnnotationPropertyRange(<http://example.org/x#ap> <http://www.w3.org/2001/XMLSchema#integer>)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 4.0.2 : x1-apdomain-one.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationPropertyDomain(<http://example.org/x#ap> <http://example.org/x#Person>)
+  AnnotationPropertyRange(<http://example.org/x#ap> <http://www.w3.org/2001/XMLSchema#integer>)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 4.5.29 : x1-apdomain-one.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationPropertyDomain(<http://example.org/x#ap> <http://example.org/x#Person>)
+  AnnotationPropertyRange(<http://example.org/x#ap> <http://www.w3.org/2001/XMLSchema#integer>)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 5.1.20 : x1-apdomain-one.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationPropertyDomain(<http://example.org/x#ap> <http://example.org/x#Person>)
+  AnnotationPropertyRange(<http://example.org/x#ap> <http://www.w3.org/2001/XMLSchema#integer>)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== OWL API 5.5.1 : x1-apdomain-one.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationPropertyDomain(<http://example.org/x#ap> <http://example.org/x#Person>)
+  AnnotationPropertyRange(<http://example.org/x#ap> <http://www.w3.org/2001/XMLSchema#integer>)
+  Declaration(AnnotationProperty(<http://example.org/x#ap>))

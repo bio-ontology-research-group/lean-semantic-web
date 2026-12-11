@@ -1,0 +1,5 @@
+jena: qf03_spec_94_trailing_dot.rq: ERROR QueryParseException: Encountered " "." ". "" at line 1, column 57. Was expecting one of:     "base" ...     "prefix" ...     "version" ...     "select" ...     "json" ...     "describe" ...     "construct" ..
+rdf4j: qf03_spec_94_trailing_dot.rq: ERROR MalformedQueryException: Encountered " "." ". "" at line 1, column 57. Was expecting one of:     "base" ...     "prefix" ...     "select" ...     "construct" ...     "describe" ...     "ask" ...     
+rdflib: qf03_spec_94_trailing_dot.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found '.'  (at char 56), (line:1, col:57)
+oxigraph: qf03_spec_94_trailing_dot.rq: ERROR SyntaxError: error at 2:8: expected CONSTRUCT
+comunica: qf03_spec_94_trailing_dot.rq: ERROR Parse error on line 1 PREFIX  rdfs:   <http://www.w3.org/2000/01/rdf-schema#> . --------------------------------------------------------^ Redundant input, expecting EOF but found: .

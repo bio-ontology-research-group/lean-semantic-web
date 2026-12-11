@@ -1,0 +1,5 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Class: Class
+Class: NamedIndividual
+  SubClassOf: Class

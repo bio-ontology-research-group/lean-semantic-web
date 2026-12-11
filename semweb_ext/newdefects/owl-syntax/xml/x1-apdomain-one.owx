@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x">
+  <Declaration><AnnotationProperty IRI="http://example.org/x#ap"/></Declaration>
+  <AnnotationPropertyDomain>
+    <AnnotationProperty IRI="http://example.org/x#ap"/>
+    <IRI>http://example.org/x#Person</IRI>
+  </AnnotationPropertyDomain>
+  <AnnotationPropertyRange>
+    <AnnotationProperty IRI="http://example.org/x#ap"/>
+    <IRI>http://www.w3.org/2001/XMLSchema#integer</IRI>
+  </AnnotationPropertyRange>
+</Ontology>

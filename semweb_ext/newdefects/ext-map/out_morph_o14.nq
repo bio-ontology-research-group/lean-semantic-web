@@ -1,0 +1,4 @@
+<1:x> <http://example.org/ns#p1> "template 1:x"  .
+<1:x> <http://example.org/ns#p2> "column C = 1:x"  .
+<r/1> <http://example.org/ns#p3> "template r/1"  .
+<http://example.com/1#me> <http://example.org/ns#p4> "absolute template with fragment"  .

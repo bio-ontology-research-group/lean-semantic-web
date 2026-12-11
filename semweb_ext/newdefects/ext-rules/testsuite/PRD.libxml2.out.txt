@@ -1,0 +1,1 @@
+SCHEMA $SCRATCH/xsd/prd/PRD.xsd FAILED TO LOAD: local complex type: The content model is not determinist., line 567

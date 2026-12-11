@@ -1,0 +1,3 @@
+{"@context":"http://www.w3.org/ns/anno.jsonld","id":"http://example.org/anno12","type":"Annotation",
+ "creator":{"id":"http://example.org/user1","type":"Person","name":"My Pseudonym","email":"mailto:user1@example.org"},
+ "body":"http://example.net/review1","target":"http://example.com/restaurant1"}

@@ -1,0 +1,41 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal triplequote.csv
+_:g460640 <file:$CASE/triplequote.csv#a> "\"Q\", rest" .
+_:g460640 <file:$CASE/triplequote.csv#b> "x" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal triplequote.csv
+[
+  {
+    "a": "\"Q\", rest",
+    "b": "x"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular triplequote.csv
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t triplequote.csv -m minimal
+
+_:bnode__1 <file:$CASE/triplequote.csv#a>
+    "\"Q\", rest";
+  <file:$CASE/triplequote.csv#b>
+    "x" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py triplequote.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "triplequote.csv",
+   "row": [
+    {
+     "url": "triplequote.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "\"Q\", rest",
+       "_col.2": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v triplequote.csv
+OK

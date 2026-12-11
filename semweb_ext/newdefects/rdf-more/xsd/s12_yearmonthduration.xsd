@@ -1,0 +1,4 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:simpleType name="t"><xs:restriction base="xs:yearMonthDuration"/></xs:simpleType>
+<xs:element name="e" type="t"/>
+</xs:schema>

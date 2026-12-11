@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/w#>)
+Ontology(<http://example.org/w>
+Declaration(Class(:A))
+Declaration(AnnotationProperty(:ap))
+AnnotationPropertyDomain(:ap :A)
+ClassAssertion(:A _:1x)
+ClassAssertion(:A _:b2)
+)

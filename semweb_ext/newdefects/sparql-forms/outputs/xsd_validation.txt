@@ -1,0 +1,9 @@
+output.srx: INVALID cvc-elt.1.a: Cannot find the declaration of element 'sparql'.
+output2.srx: INVALID cvc-elt.1.a: Cannot find the declaration of element 'sparql'.
+x01_ns2007.srx: VALID
+x00_baseline_ns2007.srx: VALID
+x02_ask_head_variable_ns2007.srx: VALID
+x03_index_attr_ns2007.srx: VALID
+x04a_boolean_1_ns2007.srx: VALID
+x04b_boolean_ws_ns2007.srx: VALID
+x06_lang_and_datatype_ns2007.srx: VALID

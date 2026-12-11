@@ -1,0 +1,21 @@
+== OWL API 3.5.7 : o1a-char-ann.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  FunctionalDataProperty(Annotation(rdfs:comment "x") <http://example.org/m#dp>)
+== OWL API 4.0.2 : o1a-char-ann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  FunctionalDataProperty(Annotation(rdfs:comment "x") <http://example.org/m#dp>)
+== OWL API 4.5.29 : o1a-char-ann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  FunctionalDataProperty(Annotation(rdfs:comment "x") <http://example.org/m#dp>)
+== OWL API 5.1.20 : o1a-char-ann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  FunctionalDataProperty(Annotation(rdfs:comment "x"^^xsd:string) <http://example.org/m#dp>)
+== OWL API 5.5.1 : o1a-char-ann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  FunctionalDataProperty(Annotation(rdfs:comment "x"^^xsd:string) <http://example.org/m#dp>)

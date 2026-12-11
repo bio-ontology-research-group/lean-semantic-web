@@ -1,0 +1,36 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://ex.example/#S",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://ex.example/#p",
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "IriStem",
+                "stem": "mailto:sales-"
+              },
+              {
+                "type": "IriStemRange",
+                "stem": {
+                  "type": "Wildcard"
+                },
+                "exclusions": [
+                  "mailto:sales-contacts"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}
+rc=0

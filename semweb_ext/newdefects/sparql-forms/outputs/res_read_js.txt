@@ -1,0 +1,14 @@
+j00_baseline.srj: rows=["x=\"a\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+j09_head_array.srj: rows=["x=\"a\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+j12_results_extra_keys.srj: rows=["x=\"a\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+j13_typed_literal.srj: rows=["x=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"]
+j14_ask_with_vars.srj: BOOLEAN=true
+j15_duplicate_value_key.srj: rows=["x=\"second\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+x00_baseline.srx: rows=["x=\"a\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+x01_ns2007.srx: rows=["x=\"a\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+x02_ask_head_variable.srx: BOOLEAN=true
+x03_index_attr.srx: rows=["x=\"a\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+x04a_boolean_1.srx: BOOLEAN=false
+x04b_boolean_ws.srx: BOOLEAN=false
+x04c_boolean_0.srx: BOOLEAN=false
+x06_lang_and_datatype.srx: rows=["x=\"a\"@en"]

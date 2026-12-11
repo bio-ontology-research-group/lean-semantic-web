@@ -1,0 +1,13 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "url": "values.csv",
+  "tableSchema": {
+    "columns": [
+      {"name": "name", "titles": "name"},
+      {"name": "values", "titles": "values",
+       "datatype": {"base": "integer", "minimum": 1, "maximum": 10},
+       "default": "5", "separator": " "}
+    ],
+    "aboutUrl": "#{name}"
+  }
+}

@@ -1,0 +1,7 @@
+{"@context":["https://www.w3.org/ns/credentials/v2","https://www.w3.org/ns/credentials/examples/v2"],
+ "type":["VerifiablePresentation","ExamplePresentation"],
+ "verifiableCredential":[{"@context":["https://www.w3.org/ns/credentials/v2","https://www.w3.org/ns/credentials/examples/v2"],
+   "type":["VerifiableCredential","ExampleAssertionCredential"],"issuer":"did:example:76e12ec21ebhyu1f712ebc6f1z2",
+   "credentialSubject":{"id":"did:example:76e12ec21ebhyu1f712ebc6f1z2","name":"Herman Jørgensen"}}],
+ "proof":{"type":"DataIntegrityProof","cryptosuite":"eddsa-rdfc-2022","created":"2021-11-13T18:19:39Z",
+   "verificationMethod":"did:example:76e12ec21ebhyu1f712ebc6f1z2#key-1","proofPurpose":"authentication","proofValue":"z3FXQ"}}

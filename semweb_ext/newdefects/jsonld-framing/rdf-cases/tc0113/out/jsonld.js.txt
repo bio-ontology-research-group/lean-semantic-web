@@ -1,0 +1,22 @@
+{
+ "@context": {
+  "ex": "http://example.org/ns/",
+  "prop": {
+   "@id": "ex:prop",
+   "@container": "@index",
+   "@index": "http://example.org/ns/name"
+  }
+ },
+ "prop": {
+  "@none": [
+   {
+    "@id": "ex:bar",
+    "ex:name": "bar"
+   },
+   {
+    "@id": "ex:foo",
+    "ex:name": "foo"
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+@prefix : <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix greg: <http://www.w3.org/ns/time/gregorian#> .
+@prefix ex: <http://example.org/time/> .
+ex:meetingStart
+  a                    :Instant ;
+  :inDateTime          ex:meetingStartDescription ;
+  :inXSDDateTimeStamp  "2017-04-12T10:30:00+10:00"^^xsd:dateTimeStamp .
+
+ex:meetingStartDescription
+  a             :DateTimeDescription ;
+  :unitType     :unitMinute ;
+  :minute       30 ;
+  :hour         10 ;
+  :day          "---12"^^xsd:gDay ;
+  :dayOfWeek    :Wednesday ;
+  :dayOfYear    102 ;
+  :week         15 ;
+  :month        "--04"^^xsd:gMonth ;
+  :monthOfYear  greg:April ;
+  :timeZone     <https://www.timeanddate.com/time/zones/aest> ;
+  :year         "2017"^^xsd:gYear .

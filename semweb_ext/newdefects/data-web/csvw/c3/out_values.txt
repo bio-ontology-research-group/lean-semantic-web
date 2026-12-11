@@ -1,0 +1,124 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal values.csv-metadata.json
+ERROR    Table file:$CASE/values.csv row 1(src 2, col 2): 7.0 is not a valid integer
+$W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:266:in `each_statement': Errors found during processing (RDF::ReaderError)
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:554:in `block in exec'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:710:in `block (2 levels) in parse'
+	from $W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:157:in `block (2 levels) in initialize'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/util/logger.rb:264:in `log_depth'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/util/logger.rb:198:in `log_depth'
+	from $W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:98:in `block in initialize'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:334:in `instance_eval'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:334:in `initialize'
+	from $W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:76:in `initialize'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:250:in `new'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:250:in `block in open'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/util/file.rb:349:in `open_file'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:227:in `open'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:218:in `open'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:708:in `block in parse'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:707:in `each'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:707:in `parse'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:553:in `exec'
+	from $W/gems/gems/rdf-3.3.4/bin/rdf:13:in `<top (required)>'
+	from $W/gems/bin/rdf:25:in `load'
+	from $W/gems/bin/rdf:25:in `<main>'
+$W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:266:in `each_statement': Errors found during processing (RDF::ReaderError)
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:554:in `block in exec'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:710:in `block (2 levels) in parse'
+	from $W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:157:in `block (2 levels) in initialize'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/util/logger.rb:264:in `log_depth'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/util/logger.rb:198:in `log_depth'
+	from $W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:98:in `block in initialize'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:334:in `instance_eval'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:334:in `initialize'
+	from $W/gems/gems/rdf-tabular-3.3.0/lib/rdf/tabular/reader.rb:76:in `initialize'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:250:in `new'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:250:in `block in open'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/util/file.rb:349:in `open_file'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:227:in `open'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/reader.rb:218:in `open'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:708:in `block in parse'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:707:in `each'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:707:in `parse'
+	from $W/gems/gems/rdf-3.3.4/lib/rdf/cli.rb:553:in `exec'
+	from $W/gems/gems/rdf-3.3.4/bin/rdf:13:in `<top (required)>'
+	from $W/gems/bin/rdf:25:in `load'
+	from $W/gems/bin/rdf:25:in `<main>'
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal values.csv-metadata.json
+WARN    Table file:$CASE/values.csv row 1(src 2, col 2): : 7.0 is not a valid integer
+[
+  {
+    "@id": "file:$CASE/values.csv#r1",
+    "name": "r1",
+    "values": [
+      "1",
+      "5",
+      "7.0"
+    ]
+  },
+  {
+    "@id": "file:$CASE/values.csv#r2",
+    "name": "r2",
+    "values": [
+      "5"
+    ]
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular values.csv-metadata.json
+WARN    Table file:$CASE/values.csv row 1(src 2, col 2): 7.0 is not a valid integer
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t values.csv -u values.csv-metadata.json -m minimal
+Cannot parse '7.0' as type 'integer': For input string: "7.0"
+
+<file:$CASE/values.csv#r1>
+  <file:$CASE/values.csv#name>
+    "r1";
+  <file:$CASE/values.csv#values>
+    1, 5, "7.0" .
+
+<file:$CASE/values.csv#r2>
+  <file:$CASE/values.csv#name>
+    "r2";
+  <file:$CASE/values.csv#values>
+    5 .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py values.csv-metadata.json (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "values.csv",
+   "row": [
+    {
+     "url": "values.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "@id": "#r1",
+       "name": "r1",
+       "values": [
+        1,
+        5,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "url": "values.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "@id": "#r2",
+       "name": "r2",
+       "values": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v values.csv-metadata.json
+OK

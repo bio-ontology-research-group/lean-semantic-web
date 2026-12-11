@@ -1,0 +1,33 @@
+<Forall>
+   <declare><Var>?customer</Var></declare>
+   <declare><Var>?shoppingCart</Var></declare>
+   <formula>
+      <Implies>
+         <if>
+            <And>
+               <formula>   <!-- first pattern -->
+                  <And>
+                     <formula><Member> ... </Member></formula>
+                     <formula><Frame> ... </Frame></formula>
+                  </And>
+               </formula>
+               <formula>   <!-- second pattern -->
+                  <Member> ... </Member>
+               </formula>
+               <formula>   <!-- original existential condition -->
+                  ...
+               </formula>
+           </And>
+        </if>
+        <then>
+           <And>
+              <formula>   <!-- serialization of ex1:Foo(?customer) -->
+                 ...
+              </formula>
+              <formula>   <!-- serialization of ex1:Bar(?shoppingCart) -->
+                 ...
+              </formula>
+        </then>
+     </Implies>
+  </formula>
+</Forall>

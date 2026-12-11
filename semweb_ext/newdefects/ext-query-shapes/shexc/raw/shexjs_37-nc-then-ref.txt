@@ -1,0 +1,32 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://ex.example/#S",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "ShapeAnd",
+        "shapeExprs": [
+          {
+            "type": "NodeConstraint",
+            "nodeKind": "iri"
+          },
+          "http://ex.example/#T"
+        ]
+      }
+    },
+    {
+      "id": "http://ex.example/#T",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://ex.example/#p"
+        }
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}
+rc=0

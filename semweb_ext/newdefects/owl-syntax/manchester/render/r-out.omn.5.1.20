@@ -1,0 +1,83 @@
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+Prefix: xml: <http://www.w3.org/XML/1998/namespace>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+Prefix: : <http://example.org/r>
+
+
+
+Ontology: <http://example.org/r>
+
+
+AnnotationProperty: <http://example.org/m#a>
+
+    
+AnnotationProperty: rdfs:comment
+
+    
+Datatype: <http://example.org/m#NegInt>
+
+    EquivalentTo: 
+        xsd:integer[< 0]
+    
+    
+Datatype: xsd:integer
+
+    
+Datatype: xsd:string
+
+    
+ObjectProperty: <http://example.org/m#hates>
+
+    
+ObjectProperty: <http://example.org/m#p>
+
+    
+ObjectProperty: <http://example.org/m#q>
+
+    
+DataProperty: <http://example.org/m#k1>
+
+    
+DataProperty: <http://example.org/m#k2>
+
+    
+Class: <http://example.org/m#A>
+
+    Annotations: 
+        rdfs:comment "a class comment"
+    
+    SubClassOf: 
+        <http://example.org/m#B>
+    
+    
+Class: <http://example.org/m#B>
+
+    SubClassOf: 
+        not (<http://example.org/m#hates> Self )
+    
+    
+Class: <http://example.org/m#K>
+
+    HasKey: 
+        <http://example.org/m#k1>, 
+        <http://example.org/m#k2>
+    
+    
+Individual: <http://example.org/m#i>
+
+    Facts:  
+     
+     Annotations: <http://example.org/m#a> "x"
+                 
+                 <http://example.org/m#p>  <http://example.org/m#v>,
+     <http://example.org/m#q>  <http://example.org/m#w>
+    
+    
+Individual: <http://example.org/m#v>
+
+    
+Individual: <http://example.org/m#w>
+
+    

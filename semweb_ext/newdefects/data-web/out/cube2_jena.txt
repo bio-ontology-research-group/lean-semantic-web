@@ -1,0 +1,2 @@
+ic4_measuretype_novocab.rq: ASK=true
+ic8_slicekey_measure.rq: ASK=false

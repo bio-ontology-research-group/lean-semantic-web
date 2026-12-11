@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://www.w3.org/2007/rif#">
+<directive><Import><location>http://example.org/u</location></Import></directive>
+<directive><Module><internal><Const type="http://www.w3.org/2007/rif#iri">http://example.org/univ1</Const></internal><location>http://example.org/university#1</location></Module></directive>
+ <payload><Group><sentence>
+  <Atom><op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/p</Const></op><args ordered="yes"><Var>X</Var></args></Atom>
+ </sentence></Group></payload>
+</Document>

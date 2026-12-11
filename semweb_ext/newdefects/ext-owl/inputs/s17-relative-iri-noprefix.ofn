@@ -1,0 +1,4 @@
+Prefix(ex:=<http://other.example/ns/>)
+Ontology(<http://example.org/o>
+  Declaration(Class(<#comment>))
+)

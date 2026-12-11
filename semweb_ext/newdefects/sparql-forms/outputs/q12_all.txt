@@ -1,0 +1,5 @@
+jena: qf12_bnode_label_path.rq: rows(1)=[x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="2"^^<http://www.w3.org/2001/XMLSchema#integer>]
+rdf4j: qf12_bnode_label_path.rq: rows(1)=[x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="2"^^<http://www.w3.org/2001/XMLSchema#integer>]
+rdflib: qf12_bnode_label_path.rq: rows(1)=['y="2"^^<http://www.w3.org/2001/XMLSchema#integer> x="1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+oxigraph: qf12_bnode_label_path.rq: rows(1)=['x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+comunica: qf12_bnode_label_path.rq: rows(1)=["x=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer> y=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>"]

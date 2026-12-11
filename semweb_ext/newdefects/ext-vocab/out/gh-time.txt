@@ -1,0 +1,66 @@
+repo:w3c/sdw+dateTimeStamp 5 
+  1347 Bug in Example Use Case open https://github.com/w3c/sdw/issues/1347
+  1429 time-prov: Drop subproperty axiom that leads to datatype conflict closed https://github.com/w3c/sdw/pull/1429
+  1238 Temporal-relations test suite closed https://github.com/w3c/sdw/pull/1238
+  1007 Remove explicit declaration of xsd:dateTimeStamp. closed https://github.com/w3c/sdw/pull/1007
+  280 minor formatting issues; correct spelling of dateTimeStamp. closed https://github.com/w3c/sdw/pull/280
+repo:w3c/sdw+%22-5:00%22 3 
+  1347 Bug in Example Use Case open https://github.com/w3c/sdw/issues/1347
+  1467 TPAC 2026 planning closed https://github.com/w3c/sdw/issues/1467
+  1136 Video Metadata Question: Use cases & requirements for interpolation schemes closed https://github.com/w3c/sdw/issues/1136
+repo:w3c/sdw+inXSDDateTimeStamp 3 
+  1428 time-prov: Drop alignment axioms that lead to deprecated property closed https://github.com/w3c/sdw/pull/1428
+  1429 time-prov: Drop subproperty axiom that leads to datatype conflict closed https://github.com/w3c/sdw/pull/1429
+  1238 Temporal-relations test suite closed https://github.com/w3c/sdw/pull/1238
+repo:w3c/sdw-sosa-ssn+owl-time 47 
+  560 Promotional videos of SOSA/SSN open https://github.com/w3c/sdw-sosa-ssn/issues/560
+  573 CR transition request (vocab-ssn-2023) open https://github.com/w3c/sdw-sosa-ssn/issues/573
+  529 Declare what OWL 2 DL asks for, and fix two plain slips closed https://github.com/w3c/sdw-sosa-ssn/pull/529
+  528 No core, extension or vocabulary module is in the OWL 2 DL profile closed https://github.com/w3c/sdw-sosa-ssn/issues/528
+  460 TERN/BDR implementation evidence for alignments, examples, imports closed https://github.com/w3c/sdw-sosa-ssn/issues/460
+  537 OGC connected systems API alignment closed https://github.com/w3c/sdw-sosa-ssn/pull/537
+  425 Class disjointness in Data example closed https://github.com/w3c/sdw-sosa-ssn/issues/425
+  439 Implementation of sosa:SpatialSample closed https://github.com/w3c/sdw-sosa-ssn/issues/439
+  342 reuse of SSN for static (aka nominal) properties closed https://github.com/w3c/sdw-sosa-ssn/issues/342
+  401 398 alignment with bfo closed https://github.com/w3c/sdw-sosa-ssn/pull/401
+repo:w3c/sdw+%22non-zero%22 0 
+repo:w3c/sdw+inXSDDate 0 
+repo:w3c/sdw+GPS+week 1 
+  311 Update sosa.ttl closed https://github.com/w3c/sdw/pull/311
+repo:w3c/sdw-time+dateTimeStamp 7 
+  11 Unsupported datatype - xsd:DateTimeStamp open https://github.com/w3c/sdw-time/issues/11
+  14 TIME: time:inXSDDateTime deprecation impact on PROV alignment and other use cases open https://github.com/w3c/sdw-time/issues/14
+  7 OWL-Time test suite open https://github.com/w3c/sdw-time/issues/7
+  12 Implementation of SWRL Rules for Time Ontology open https://github.com/w3c/sdw-time/issues/12
+  17 On the definition and naming of temporal entities and their usage in the examples open https://github.com/w3c/sdw-time/issues/17
+  3 [OWL-Time] OWL 2 violation: `DateTimeDescription` uses `xsd:gDay`, `xsd:gMonth`, `xsd:gYea open https://github.com/w3c/sdw-time/issues/3
+  20 RIF rules for OWL-Time closed https://github.com/w3c/sdw-time/issues/20
+repo:w3c/sdw-time+example 24 
+  17 On the definition and naming of temporal entities and their usage in the examples open https://github.com/w3c/sdw-time/issues/17
+  14 TIME: time:inXSDDateTime deprecation impact on PROV alignment and other use cases open https://github.com/w3c/sdw-time/issues/14
+  11 Unsupported datatype - xsd:DateTimeStamp open https://github.com/w3c/sdw-time/issues/11
+  12 Implementation of SWRL Rules for Time Ontology open https://github.com/w3c/sdw-time/issues/12
+  3 [OWL-Time] OWL 2 violation: `DateTimeDescription` uses `xsd:gDay`, `xsd:gMonth`, `xsd:gYea open https://github.com/w3c/sdw-time/issues/3
+  10 The domain of `time:inside` open https://github.com/w3c/sdw-time/issues/10
+  19 Clarify the intended directionality of time:before and time:after open https://github.com/w3c/sdw-time/issues/19
+  24 Replace published OWL-Time with version that includes IANA section open https://github.com/w3c/sdw-time/issues/24
+  50 A Deterministic Rule Layer for Calendars (Evaluation Contexts & Expressions) / patterns fr open https://github.com/w3c/sdw-time/issues/50
+  52 BFO alignment and property hierarchy closed https://github.com/w3c/sdw-time/issues/52
+  36 Gregorian Time example served with incorrect character encoding closed https://github.com/w3c/sdw-time/issues/36
+  27 Extension of OWL-Time with additional temporal relations (Draft W3C note) closed https://github.com/w3c/sdw-time/issues/27
+repo:w3c/sdw-time+inXSDDate 0 
+repo:w3c/sdw-time+inXSDDateTime 3 
+  14 TIME: time:inXSDDateTime deprecation impact on PROV alignment and other use cases open https://github.com/w3c/sdw-time/issues/14
+  11 Unsupported datatype - xsd:DateTimeStamp open https://github.com/w3c/sdw-time/issues/11
+  12 Implementation of SWRL Rules for Time Ontology open https://github.com/w3c/sdw-time/issues/12
+repo:w3c/sdw-time+%22time+zone%22 6 
+  14 TIME: time:inXSDDateTime deprecation impact on PROV alignment and other use cases open https://github.com/w3c/sdw-time/issues/14
+  11 Unsupported datatype - xsd:DateTimeStamp open https://github.com/w3c/sdw-time/issues/11
+  12 Implementation of SWRL Rules for Time Ontology open https://github.com/w3c/sdw-time/issues/12
+  43 description of time zone closed https://github.com/w3c/sdw-time/issues/43
+  38 non-standard time zone reference closed https://github.com/w3c/sdw-time/issues/38
+  31 OGC Coordinate Reference System Standards Working Group comments on OWL-Time closed https://github.com/w3c/sdw-time/issues/31
+repo:w3c/sdw+%22meetingStart%22 0 
+repo:w3c/sdw+%222017-04-12%22 2 
+  661 Update ssn.ttl closed https://github.com/w3c/sdw/pull/661
+  874 BP12: Example about the GeoDCAT-AP API closed https://github.com/w3c/sdw/pull/874

@@ -1,0 +1,1 @@
+SELECT * FROM NAMED <file:///nonexistent-dir-xyz/none.ttl> { GRAPH ?g { ?s ?p ?o } }

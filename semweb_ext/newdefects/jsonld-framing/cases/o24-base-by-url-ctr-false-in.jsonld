@@ -1,0 +1,10 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/"
+ },
+ "@id": "http://case.example/data/a",
+ "@type": "T",
+ "link": {
+  "@id": "http://case.example/data/b"
+ }
+}

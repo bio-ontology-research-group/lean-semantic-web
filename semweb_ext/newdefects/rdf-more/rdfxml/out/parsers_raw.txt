@@ -1,0 +1,266 @@
+## rdflib 7.2.1
+x03_base_fragment.rdf OK 2
+    <http://example.org/file#bar> <http://example.org/ns#q> "v"
+    <http://example.org/file#foo> <http://example.org/ns#p> <http://example.org/file>
+x04_empty_datatype.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://www.w3.org/2001/XMLSchema#string>
+x05_relative_datatype.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<#t>
+    <http://example.org/s> <http://example.org/ns#q> "w"^^<dt>
+x06b_pi_in_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abcd"
+x06_comment_in_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abcd"
+x07b_no_namespace_node.rdf OK 1
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/base/Thing>
+x07_no_namespace_element.rdf OK 1
+    <http://example.org/s> <http://example.org/base/p> "v"
+x08_duplicate_id_two_bases.rdf OK 7
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "v"
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "w"
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/ns#p>
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s>
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement>
+    <http://example.org/s> <http://example.org/ns#p> "v"
+    <http://example.org/s> <http://example.org/ns#p> "w"
+x09_parsetype_other_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abc <b>x</b>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+x11_resource_lang_li.rdf OK 4
+    _:b <http://example.org/ns#q> "x"@fr
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://other.example/d/r>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "y"@fr
+    <http://example.org/s> <http://example.org/ns#p> _:b
+x12b_rdfns_extended_declared.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "v"
+x12c_rdfns_extended_used.rdf OK 1
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#morep> "v"
+x12_xml_reserved_element.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> "v"
+    <http://example.org/s> <http://example.org/xf#q> "w"
+x13_nodeid_trailing_dot.rdf OK 1
+    _:b <http://example.org/ns#p> _:b
+x14_xmlliteral_empty_elem.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "<br/>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+x15_ws_with_resource.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> <http://example.org/o>
+## pyoxigraph 0.5.14
+x03_base_fragment.rdf OK 2
+    <http://example.org/file#bar> <http://example.org/ns#q> "v"
+    <http://example.org/file#foo> <http://example.org/ns#p> <http://example.org/file>
+x04_empty_datatype.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> ""
+x05_relative_datatype.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<http://example.org/dir/doc#t>
+    <http://example.org/s> <http://example.org/ns#q> "w"^^<http://example.org/dir/dt>
+x06b_pi_in_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abcd"
+x06_comment_in_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abcd"
+x07b_no_namespace_node.rdf ERROR SyntaxError XML namespaces are required in RDF/XML
+x07_no_namespace_element.rdf ERROR SyntaxError XML namespaces are required in RDF/XML
+x08_duplicate_id_two_bases.rdf ERROR SyntaxError <http://example.org/b#x> has already been used as rdf:ID value
+x09_parsetype_other_text.rdf OK 0
+x11_resource_lang_li.rdf OK 4
+    <http://example.org/s> <http://example.org/ns#p> _:b5cacdb1e4659675db9e84d4cb1b88b4
+    _:b5cacdb1e4659675db9e84d4cb1b88b4 <http://example.org/ns#q> "x"@fr
+    _:b5cacdb1e4659675db9e84d4cb1b88b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://other.example/d/r>
+    _:b5cacdb1e4659675db9e84d4cb1b88b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "y"@fr
+x12b_rdfns_extended_declared.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "v"
+x12c_rdfns_extended_used.rdf OK 1
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#morep> "v"
+x12_xml_reserved_element.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> "v"
+    <http://example.org/s> <http://example.org/xf#q> "w"
+x13_nodeid_trailing_dot.rdf OK 1
+    _:a. <http://example.org/ns#p> _:a.
+x14_xmlliteral_empty_elem.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "<br xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/ns#\"></br>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+x15_ws_with_resource.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> <http://example.org/o>
+## RDF4J Rio (lib: rdf4j-rio-rdfxml rdf4j-rio-rdfxml-5.1.4)
+x03_base_fragment.rdf OK 2
+    <http://example.org/file#bar> <http://example.org/ns#q> "v"^^<http://www.w3.org/2001/XMLSchema#string>
+    <http://example.org/file#foo> <http://example.org/ns#p> <http://example.org/file>
+x04_empty_datatype.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://www.w3.org/2001/XMLSchema#string>
+x05_relative_datatype.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<http://example.org/dir/doc#t>
+    <http://example.org/s> <http://example.org/ns#q> "w"^^<http://example.org/dir/dt>
+x06b_pi_in_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abcd"^^<http://www.w3.org/2001/XMLSchema#string>
+x06_comment_in_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abcd"^^<http://www.w3.org/2001/XMLSchema#string>
+x07b_no_namespace_node.rdf OK 1
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/base/#Thing>
+  ERR unqualified property element <p> not allowed
+x07_no_namespace_element.rdf ERROR RDFParseException unqualified property element <p> not allowed [line 3, column 68]
+  ERR ID 'x' has already been defined
+x08_duplicate_id_two_bases.rdf ERROR RDFParseException ID 'x' has already been defined [line 4, column 105]
+  WARN unknown parseType: Other
+x09_parsetype_other_text.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "abc <b>x</b>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+x11_resource_lang_li.rdf OK 4
+    <http://example.org/s> <http://example.org/ns#p> _:b
+    _:b <http://example.org/ns#q> "x"@fr
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://other.example/d/r>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "y"@fr
+x12b_rdfns_extended_declared.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<http://www.w3.org/2001/XMLSchema#string>
+x12c_rdfns_extended_used.rdf OK 1
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#morep> "v"^^<http://www.w3.org/2001/XMLSchema#string>
+x12_xml_reserved_element.rdf OK 2
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<http://www.w3.org/2001/XMLSchema#string>
+    <http://example.org/s> <http://example.org/xf#q> "w"^^<http://www.w3.org/2001/XMLSchema#string>
+x13_nodeid_trailing_dot.rdf OK 1
+    _:b <http://example.org/ns#p> _:b
+x14_xmlliteral_empty_elem.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> "<br></br>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral>
+x15_ws_with_resource.rdf OK 1
+    <http://example.org/s> <http://example.org/ns#p> <http://example.org/o>
+## Jena riot 6.3.0
+x03_base_fragment.rdf
+    <http://example.org/file#foo> <http://example.org/ns#p> <http://example.org/file> .
+    <http://example.org/file#bar> <http://example.org/ns#q> "v" .
+x04_empty_datatype.rdf
+    <http://example.org/s> <http://example.org/ns#p> "" .
+x05_relative_datatype.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<#t> .
+    <http://example.org/s> <http://example.org/ns#q> "w"^^<dt> .
+x06b_pi_in_text.rdf
+    14:53:41 WARN  riot            :: [line: 3, col: 69] XML Processing instruction - ignored
+    <http://example.org/s> <http://example.org/ns#p> "abcd" .
+x06_comment_in_text.rdf
+    <http://example.org/s> <http://example.org/ns#p> "abcd" .
+x07b_no_namespace_node.rdf
+    14:53:43 ERROR riot            :: [line: 3, col: 53] Unqualified typed node element not allowed: <Thing>
+x07_no_namespace_element.rdf
+    14:53:44 ERROR riot            :: [line: 3, col: 65] Unqualified property element not allowed: <p>
+x08_duplicate_id_two_bases.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/ns#p> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "v" .
+    14:53:45 WARN  riot            :: [line: 4, col: 102] Reuse of rdf:ID 'x' at [Line: 3, Col: 134]
+    <http://example.org/s> <http://example.org/ns#p> "w" .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/ns#p> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "w" .
+x09_parsetype_other_text.rdf
+    14:53:45 ERROR riot            :: [line: 3, col: 81] Not a legal value for rdf:parseType: 'Other'
+x11_resource_lang_li.rdf
+    <http://example.org/s> <http://example.org/ns#p> _:B4baf1ae52764cbdd213fba38bcb74af4 .
+    _:B4baf1ae52764cbdd213fba38bcb74af4 <http://example.org/ns#q> "x"@fr .
+    _:B4baf1ae52764cbdd213fba38bcb74af4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://other.example/d/r> .
+    _:B4baf1ae52764cbdd213fba38bcb74af4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "y"@fr .
+x12b_rdfns_extended_declared.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+x12c_rdfns_extended_used.rdf
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#morep> "v" .
+x12_xml_reserved_element.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+    <http://example.org/s> <http://example.org/xf#q> "w" .
+x13_nodeid_trailing_dot.rdf
+    _:Bb0df3cfaddc8c855740725c170098fae <http://example.org/ns#p> _:Bb0df3cfaddc8c855740725c170098fae .
+x14_xmlliteral_empty_elem.rdf
+    <http://example.org/s> <http://example.org/ns#p> "<br></br>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+x15_ws_with_resource.rdf
+    <http://example.org/s> <http://example.org/ns#p> <http://example.org/o> .
+    14:53:52 ERROR riot            :: [line: 3, col: 98] Expected empty element after
+## Jena riot 5.2.0
+x03_base_fragment.rdf
+    <http://example.org/file#foo> <http://example.org/ns#p> <http://example.org/file> .
+    <http://example.org/file#bar> <http://example.org/ns#q> "v" .
+x04_empty_datatype.rdf
+    <http://example.org/s> <http://example.org/ns#p> "" .
+x05_relative_datatype.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<#t> .
+    <http://example.org/s> <http://example.org/ns#q> "w"^^<dt> .
+x06b_pi_in_text.rdf
+    14:53:56 WARN  riot            :: [line: 3, col: 69] XML Processing instruction - ignored
+    <http://example.org/s> <http://example.org/ns#p> "abcd" .
+x06_comment_in_text.rdf
+    <http://example.org/s> <http://example.org/ns#p> "abcd" .
+x07b_no_namespace_node.rdf
+    14:53:58 ERROR riot            :: [line: 3, col: 53] Unqualified typed node element not allowed: <Thing>
+x07_no_namespace_element.rdf
+    14:53:59 ERROR riot            :: [line: 3, col: 65] Unqualified property element not allowed: <p>
+x08_duplicate_id_two_bases.rdf
+    14:54:00 WARN  riot            :: [line: 4, col: 102] Reuse of rdf:ID 'x' at [Line: 3, Col: 134]
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/ns#p> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "v" .
+    <http://example.org/s> <http://example.org/ns#p> "w" .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/ns#p> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "w" .
+x09_parsetype_other_text.rdf
+    14:54:00 ERROR riot            :: [line: 3, col: 81] Not a legal value for rdf:parseType: 'Other'
+x11_resource_lang_li.rdf
+    <http://example.org/s> <http://example.org/ns#p> _:Bcdb55854f85266c4cca602c21d84d5a9 .
+    _:Bcdb55854f85266c4cca602c21d84d5a9 <http://example.org/ns#q> "x"@fr .
+    _:Bcdb55854f85266c4cca602c21d84d5a9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://other.example/d/r> .
+    _:Bcdb55854f85266c4cca602c21d84d5a9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "y"@fr .
+x12b_rdfns_extended_declared.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+x12c_rdfns_extended_used.rdf
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#morep> "v" .
+x12_xml_reserved_element.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+    <http://example.org/s> <http://example.org/xf#q> "w" .
+x13_nodeid_trailing_dot.rdf
+    _:B2013c261deae88faadb3448593a032e5 <http://example.org/ns#p> _:B2013c261deae88faadb3448593a032e5 .
+x14_xmlliteral_empty_elem.rdf
+    <http://example.org/s> <http://example.org/ns#p> "<br></br>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+x15_ws_with_resource.rdf
+    <http://example.org/s> <http://example.org/ns#p> <http://example.org/o> .
+## rapper 2.0.16
+x03_base_fragment.rdf
+    <http://example.org/file#foo> <http://example.org/ns#p> <http://example.org/file> .
+    <http://example.org/file#bar> <http://example.org/ns#q> "v" .
+x04_empty_datatype.rdf
+    <http://example.org/s> <http://example.org/ns#p> ""^^<http://www.w3.org/2001/XMLSchema#string> .
+x05_relative_datatype.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v"^^<http://example.org/dir/doc#t> .
+    <http://example.org/s> <http://example.org/ns#q> "w"^^<http://example.org/dir/dt> .
+x06b_pi_in_text.rdf
+    <http://example.org/s> <http://example.org/ns#p> "abcd" .
+x06_comment_in_text.rdf
+    <http://example.org/s> <http://example.org/ns#p> "abcd" .
+x07b_no_namespace_node.rdf
+    rapper: Error - URI http://base.example/doc:3 - Using an element 'RDF' without a namespace is forbidden.
+x07_no_namespace_element.rdf
+    rapper: Error - URI http://base.example/doc:3 - Using an element 'Description' without a namespace is forbidden.
+x08_duplicate_id_two_bases.rdf
+    rapper: Error - URI http://base.example/doc:4 - Duplicated rdf:ID value 'x'
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/ns#p> .
+    <http://example.org/b#x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> "v" .
+x09_parsetype_other_text.rdf
+    rapper: Warning - URI http://base.example/doc:3 - Unknown rdf:parseType value 'Other' taken as 'Literal'
+    <http://example.org/s> <http://example.org/ns#p> "abc <b>x</b>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+x11_resource_lang_li.rdf
+    _:genid1 <http://example.org/ns#q> "x"@fr .
+    _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://other.example/d/r> .
+    _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "y"@fr .
+    <http://example.org/s> <http://example.org/ns#p> _:genid1 .
+x12b_rdfns_extended_declared.rdf
+    rapper: Error - URI http://base.example/doc - Declaring a namespace URI http://www.w3.org/1999/02/22-rdf-syntax-ns#more to which the RDF namespace URI is a prefix is forbidden.
+x12c_rdfns_extended_used.rdf
+    rapper: Error - URI http://base.example/doc - Declaring a namespace URI http://www.w3.org/1999/02/22-rdf-syntax-ns#more to which the RDF namespace URI is a prefix is forbidden.
+x12_xml_reserved_element.rdf
+    <http://example.org/s> <http://example.org/ns#p> "v" .
+    <http://example.org/s> <http://example.org/xf#q> "w" .
+x13_nodeid_trailing_dot.rdf
+    _:a. <http://example.org/ns#p> _:a. .
+x14_xmlliteral_empty_elem.rdf
+    <http://example.org/s> <http://example.org/ns#p> "<br></br>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+x15_ws_with_resource.rdf
+    <http://example.org/s> <http://example.org/ns#p> <http://example.org/o> .

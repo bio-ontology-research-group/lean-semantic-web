@@ -1,0 +1,44 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal dec.csv-metadata.json
+<file:$CASE/dec.csv#r1> <file:$CASE/dec.csv#name> "r1" .
+<file:$CASE/dec.csv#r1> <file:$CASE/dec.csv#values> <file:$CASE/dec.csv?values=1,5,7.0> .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal dec.csv-metadata.json
+[
+  {
+    "@id": "file:$CASE/dec.csv#r1",
+    "name": "r1",
+    "values": "file:$CASE/dec.csv?values=1,5,7.0"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular dec.csv-metadata.json
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t dec.csv -u dec.csv-metadata.json -m minimal
+
+<file:$CASE/dec.csv#r1>
+  <file:$CASE/dec.csv#name>
+    "r1";
+  <file:$CASE/dec.csv#values>
+    <file:$CASE/?values=1,5,7.0> .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py dec.csv-metadata.json (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "dec.csv",
+   "row": [
+    {
+     "url": "dec.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "@id": "#r1",
+       "name": "r1",
+       "values": "?values=1,5,7.0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v dec.csv-metadata.json
+OK

@@ -1,0 +1,5 @@
+@prefix sp: <http://def.isotc211.org/iso19156/2011/Specimen#> .
+@prefix ex: <http://example.org/> .
+# a specimen preparation step and the process it applied (ISO 19156:2011 ontology terms)
+ex:step a sp:PreparationStep ; sp:PreparationStep.processingDetails ex:proc .
+ex:specimen a sp:SF_Specimen .

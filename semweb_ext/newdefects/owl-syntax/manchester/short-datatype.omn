@@ -1,0 +1,8 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+DataProperty: dp
+  Range: integer
+DataProperty: dq
+  Range: string[minLength 1]
+Datatype: NegInt
+  EquivalentTo: integer[< 0]

@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x">
+  <EquivalentObjectProperties><ObjectProperty IRI="http://example.org/x#r"/><ObjectProperty IRI="http://example.org/x#s"/><ObjectProperty IRI="http://example.org/x#t"/></EquivalentObjectProperties>
+</Ontology>

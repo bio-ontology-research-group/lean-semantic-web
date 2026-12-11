@@ -1,0 +1,21 @@
+== fuseki
+T3a FROM NAMED g2 + proto default-graph-uri=g1: [('-', 'x1')]
+T3b FROM g1 + proto named-graph-uri=g2: [('g2', 'x2')]
+T3c query only FROM g1 FROM NAMED g2: [('-', 'x1'), ('g2', 'x2')]
+T3d proto default-graph-uri=g1 only: [('-', 'x1')]
+T3e proto named-graph-uri=g2 only: [('g2', 'x2')]
+T3f no dataset anywhere: [('-', 'd'), ('g1', 'x1'), ('g2', 'x2')]
+== oxigraph
+T3a FROM NAMED g2 + proto default-graph-uri=g1: [('-', 'x1')]
+T3b FROM g1 + proto named-graph-uri=g2: [('g2', 'x2')]
+T3c query only FROM g1 FROM NAMED g2: [('-', 'x1'), ('g2', 'x2')]
+T3d proto default-graph-uri=g1 only: [('-', 'x1')]
+T3e proto named-graph-uri=g2 only: [('g2', 'x2')]
+T3f no dataset anywhere: [('-', 'd'), ('g1', 'x1'), ('g2', 'x2')]
+== rdf4j
+T3a FROM NAMED g2 + proto default-graph-uri=g1: [('-', 'x1'), ('g2', 'x2')]
+T3b FROM g1 + proto named-graph-uri=g2: [('-', 'x1'), ('g2', 'x2')]
+T3c query only FROM g1 FROM NAMED g2: [('-', 'x1'), ('g2', 'x2')]
+T3d proto default-graph-uri=g1 only: [('-', 'x1')]
+T3e proto named-graph-uri=g2 only: [('g2', 'x2')]
+T3f no dataset anywhere: [('-', 'd'), ('-', 'x1'), ('-', 'x2'), ('g1', 'x1'), ('g2', 'x2')]

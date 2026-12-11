@@ -1,0 +1,3 @@
+## Jena arq 6.3.0
+?feb29_eq_mar1	?feb29_cast_ok	?dt	?feb30_selfeq	?ymd0	?ymd_sub	?dtd_sub	?dtd36
+false	true	true	true	"P0Y"	"P0Y"	"PT0H"	"PT36H"

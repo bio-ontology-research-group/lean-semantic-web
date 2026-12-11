@@ -1,0 +1,4 @@
+ex:n@ex:S
+,
+ex:n@ex:T
+   # Node ex:n: number of values (1) for path ex:p fits card {1,1}

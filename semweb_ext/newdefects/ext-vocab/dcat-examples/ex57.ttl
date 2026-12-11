@@ -1,0 +1,129 @@
+@prefix iso: <http://example.org/iso#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix dap: <http://example.org/dap#> .
+@prefix ga-courts: <http://example.org/ga-courts/> .
+@prefix mycity-bus: <http://example.org/mycity-bus/> .
+@prefix gsp: <http://www.opengis.net/ont/geosparql#> .
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdo: <https://schema.org/> .
+@prefix xhv: <http://www.w3.org/1999/xhtml/vocab#> .
+@prefix ex: <http://example.org/> .
+dap:d33937
+  rdf:type dcat:Dataset ;
+  dcterms:title "The data"@en ;
+  dcterms:conformsTo <http://resource.geosciml.org/ontology/timescale/gts> ;
+  dcterms:description "A set of RDF graphs representing the International [Chrono]stratigraphic Chart [...]"@en ;
+  dcterms:identifier "https://doi.org/10.25919/5b4d2b83cbf2d" ;
+  dcterms:issued "2018-07-07"^^xsd:date ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:publisher <http://www.csiro.au> ;
+  dcterms:hasPart <http://stratigraphy.org/ICSchart/ChronostratChart2017-02.jpg> ;
+  dcterms:hasPart <http://stratigraphy.org/ICSchart/ChronostratChart2017-02.pdf> ;
+  dcterms:hasPart [
+    rdf:type dcat:Dataset ;
+    dcterms:conformsTo <https://www.w3.org/TR/owl2-overview/> ;
+    dcterms:title "The ontology used for the data"@en ;
+    dcterms:description "This is an RDF/OWL representation of the GeoSciML Geologic Timescale model ..."@en ;
+    dcterms:issued "2011-01-01"^^xsd:date ;
+    dcterms:modified "2017-04-28"^^xsd:date ;
+    dcterms:title "Geologic Timescale model" ;
+    dcterms:type <http://purl.org/adms/assettype/DomainModel> ;
+    dcat:distribution [
+      rdf:type dcat:Distribution ;
+      dcterms:title "RDF/XML representation of the ontology used for the data"@en ;
+      dcat:downloadURL <http://resource.geosciml.org/ontology/timescale/gts.rdf> ;
+      dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> ;
+    ] ;
+    dcat:distribution [
+      rdf:type dcat:Distribution ;
+      dcterms:title "TTL representation of the ontology used for the data"@en ;
+      dcat:downloadURL <http://resource.geosciml.org/ontology/timescale/gts.ttl> ;
+      dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> ;
+    ] ;
+    dcat:distribution [
+      rdf:type dcat:Distribution ;
+      dcterms:title "Webpage describing the ontology used for the data"@en ;
+      dcat:downloadURL <http://resource.geosciml.org/ontology/timescale/gts.html> ;
+      dcat:mediaType <http://www.iana.org/assignments/media-types/text/html> ;
+    ] ;
+    dcat:landingPage <http://resource.geosciml.org/ontology/timescale/gts> ;
+  ] ;
+  dcat:distribution [
+    rdf:type dcat:Distribution ;
+    dcterms:conformsTo <https://www.w3.org/TR/rdf-schema/> ;
+    dcterms:title "RDF representation of the data"@en ;
+    dcat:accessService [
+      rdf:type dcat:DataService ;
+      dcterms:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+      dcterms:title "International Chronostratigraphic Chart hosted at Research Vocabularies Australia"@en ;
+      dcterms:description "Service that supports queries to obtain RDF representations of subsets of the data"@en ;
+      dcat:endpointURL <http://vocabs.ands.org.au/repository/api/sparql/csiro_international-chronostratigraphic-chart_2017> ;
+      dcat:landingPage <https://vocabs.ands.org.au/viewById/196> ;
+    ] ;
+  ] ;
+  dcat:distribution [
+    rdf:type dcat:Distribution ;
+    dcterms:identifier "isc2017.jsonld" ;
+    dcterms:title "JSON-LD serialization of the RDF representation of the entire dataset"@en ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/ld+json> ;
+  ] ;
+  dcat:distribution [
+    rdf:type dcat:Distribution ;
+    dcterms:identifier "isc2017.nt" ;
+    dcterms:title "N-Triples serialization of the RDF representation of the entire dataset"@en ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/n-triples> ;
+  ] ;
+  dcat:distribution [
+    rdf:type dcat:Distribution ;
+    dcterms:identifier "isc2017.rdf" ;
+    dcterms:title "RDF/XML serialization of the RDF representation of the entire dataset"@en ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/application/rdf+xml> ;
+  ] ;
+  dcat:distribution [
+    rdf:type dcat:Distribution ;
+    dcterms:identifier "isc2017.ttl" ;
+    dcterms:title "TTL serialization of the RDF representation of the entire dataset"@en ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/turtle> ;
+  ] ;
+  dcat:landingPage <https://data.csiro.au/dap/landingpage?pid=csiro:33937> ;
+.
+
+<http://stratigraphy.org/ICSchart/ChronostratChart2017-02.jpg>
+  rdf:type foaf:Document ;
+  dcterms:type <http://purl.org/dc/dcmitype/Image> ;
+  dcterms:format  <http://www.iana.org/assignments/media-types/img/jpeg> ;
+  dcterms:description "Coloured image representation of the International Chronostratigraphic Chart"@en ;
+  dcterms:issued "2017-02-01"^^xsd:date ;
+  dcterms:title "International Chronostratigraphic Chart"@en ;
+.
+<http://stratigraphy.org/ICSchart/ChronostratChart2017-02.pdf>
+  rdf:type foaf:Document ;
+  dcterms:type <http://purl.org/dc/dcmitype/Image> ;
+  dcterms:format <http://www.iana.org/assignments/media-types/application/pdf> ;
+  dcterms:description "Coloured image representation of the International Chronostratigraphic Chart"@en ;
+  dcterms:issued "2017-02-01"^^xsd:date ;
+  dcterms:title "International Chronostratigraphic Chart"@en ;
+.

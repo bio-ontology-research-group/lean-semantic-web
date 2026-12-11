@@ -1,0 +1,25 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "ShapeAnd",
+         "id": "http://ex.example/#S",
+         "shapeExprs": [
+            {
+               "type": "NodeConstraint",
+               "nodeKind": "iri"
+            },
+            "http://ex.example/#T"
+         ]
+      },
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#T",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p"
+         }
+      }
+   ]
+}
+rc=0

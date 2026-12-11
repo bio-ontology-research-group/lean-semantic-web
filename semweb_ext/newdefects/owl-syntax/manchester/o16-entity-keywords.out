@@ -1,0 +1,26 @@
+== OWL API 3.5.7 : o16-entity-keywords.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  Declaration(Class(<http://example.org/m#Class>))
+  Declaration(Class(<http://example.org/m#NamedIndividual>))
+  SubClassOf(<http://example.org/m#NamedIndividual> <http://example.org/m#Class>)
+== OWL API 4.0.2 : o16-entity-keywords.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Class>))
+  Declaration(Class(<http://example.org/m#NamedIndividual>))
+  SubClassOf(<http://example.org/m#NamedIndividual> <http://example.org/m#Class>)
+== OWL API 4.5.29 : o16-entity-keywords.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Class>))
+  Declaration(Class(<http://example.org/m#NamedIndividual>))
+  SubClassOf(<http://example.org/m#NamedIndividual> <http://example.org/m#Class>)
+== OWL API 5.1.20 : o16-entity-keywords.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Class>))
+  Declaration(Class(<http://example.org/m#NamedIndividual>))
+  SubClassOf(<http://example.org/m#NamedIndividual> <http://example.org/m#Class>)
+== OWL API 5.5.1 : o16-entity-keywords.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  Declaration(Class(<http://example.org/m#Class>))
+  Declaration(Class(<http://example.org/m#NamedIndividual>))
+  SubClassOf(<http://example.org/m#NamedIndividual> <http://example.org/m#Class>)

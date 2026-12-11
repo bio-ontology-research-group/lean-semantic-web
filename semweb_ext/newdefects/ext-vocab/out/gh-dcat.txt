@@ -1,0 +1,47 @@
+repo:w3c/dx-dcat+trig 4 
+  203 referencing named graph of endpoint or RDF quad file open https://github.com/w3c/dx-dcat/issues/203
+  248 Relation among Dataset, Distribution and Data Service open https://github.com/w3c/dx-dcat/issues/248
+  389 How to express distributions provided as compressed files closed https://github.com/w3c/dx-dcat/issues/389
+  334 Reflect all 'Usage notes' into DCAT RDF representation   closed https://github.com/w3c/dx-dcat/issues/334
+repo:w3c/dx-dcat+syntax+example 25 
+  255 Dedicated support for HTTP compliant datasets open https://github.com/w3c/dx-dcat/issues/255
+  278 Scope notes for URL properties open https://github.com/w3c/dx-dcat/issues/278
+  18 How to provide an RDF Representation of the schema of a dct:Distribution (CSV file) ? open https://github.com/w3c/dx-dcat/issues/18
+  138 Suggestion to add dct:format and dcat:mediaType to dcat:DataService open https://github.com/w3c/dx-dcat/issues/138
+  225 DCAT: Proposal for an updated definition for the concept “dataset” open https://github.com/w3c/dx-dcat/issues/225
+  128 How to model dct:temporal for continously evolving Datasets? open https://github.com/w3c/dx-dcat/issues/128
+  202 Service vs endpoint open https://github.com/w3c/dx-dcat/issues/202
+  114 JSON-LD context missing as a canonical resource and duplicated in-line in examples closed https://github.com/w3c/dx-dcat/issues/114
+  90 Examples 37 and 38 not available in the examples folder closed https://github.com/w3c/dx-dcat/issues/90
+  184 Example 47 seems to be missing relation links closed https://github.com/w3c/dx-dcat/issues/184
+repo:w3c/dx-dcat+turtle+example+error 5 
+  498 Add machine-processable representation of DCAT open https://github.com/w3c/dx-dcat/issues/498
+  114 JSON-LD context missing as a canonical resource and duplicated in-line in examples closed https://github.com/w3c/dx-dcat/issues/114
+  302 Editorial comments on DCAT ED closed https://github.com/w3c/dx-dcat/issues/302
+  334 Reflect all 'Usage notes' into DCAT RDF representation   closed https://github.com/w3c/dx-dcat/issues/334
+  215 question > is a software solution a dcat:Dataset? closed https://github.com/w3c/dx-dcat/issues/215
+repo:w3c/dx-dcat+locn:geometry 6 
+  177 Range of locn:geometry closed https://github.com/w3c/dx-dcat/issues/177
+  199 Wrong namespace prefix for dcat:bbox in §9.2 closed https://github.com/w3c/dx-dcat/issues/199
+  19 Specification: dcat:contactPoint has wrong link to range (vcard:Kind) closed https://github.com/w3c/dx-dcat/issues/19
+  468 Spatial coverage [RSC] closed https://github.com/w3c/dx-dcat/issues/468
+  146 Ranges for dcat:bbox and dcat:centroid closed https://github.com/w3c/dx-dcat/issues/146
+  398 Example of catalogued service closed https://github.com/w3c/dx-dcat/issues/398
+repo:w3c/dx-dcat+wktLiteral 6 
+  207 WKT examples have wrong datatype closed https://github.com/w3c/dx-dcat/issues/207
+  146 Ranges for dcat:bbox and dcat:centroid closed https://github.com/w3c/dx-dcat/issues/146
+  468 Spatial coverage [RSC] closed https://github.com/w3c/dx-dcat/issues/468
+  251 EXAMPLE 49 Data Catalog Vocabulary (DCAT) - Version 2 coordinates are in wrong order closed https://github.com/w3c/dx-dcat/issues/251
+  133 Semantics of the dcat:bbox attribute could (should?) be more explicit closed https://github.com/w3c/dx-dcat/issues/133
+  398 Example of catalogued service closed https://github.com/w3c/dx-dcat/issues/398
+repo:w3c/dx-dcat+generalizationOf 1 
+  10 Versioning in DCAT 3 – omit pav subproperty definition open https://github.com/w3c/dx-dcat/issues/10
+repo:w3c/dxwg+generalizationOf 2 
+  1633 Remove dependency on pav in dcat:hasCurrentVersion definition closed https://github.com/w3c/dxwg/pull/1633
+  1505 Addressing issue #1503 closed https://github.com/w3c/dxwg/pull/1505
+repo:w3c/dxwg+trig+example 1 
+  1062 Dcat - RDF examples in TTL and JSON-LD closed https://github.com/w3c/dxwg/pull/1062
+repo:w3c/dxwg+locn:geometry+range 3 
+  1303 Fix range of locn:geometry closed https://github.com/w3c/dxwg/pull/1303
+  1306 Fix range of locn:geometry  in rdf closed https://github.com/w3c/dxwg/pull/1306
+  919 DCAT: Editorial fixes closed https://github.com/w3c/dxwg/pull/919

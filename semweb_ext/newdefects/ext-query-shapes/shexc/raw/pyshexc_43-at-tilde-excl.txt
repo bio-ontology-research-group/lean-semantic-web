@@ -1,0 +1,26 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p",
+            "valueExpr": {
+               "type": "NodeConstraint",
+               "values": [
+                  {
+                     "type": "LanguageStemRange",
+                     "stem": "",
+                     "exclusions": [
+                        "fr"
+                     ]
+                  }
+               ]
+            }
+         }
+      }
+   ]
+}
+rc=0

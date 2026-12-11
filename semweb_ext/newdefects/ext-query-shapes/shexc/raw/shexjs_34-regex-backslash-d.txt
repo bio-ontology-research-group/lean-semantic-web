@@ -1,0 +1,10 @@
+Error: error parsing ShEx file://$REPO/semweb_ext/newdefects/ext-query-shapes/shexc/34-regex-backslash-d.shex(2:12): Parse error on line 2:
+...mple/#>ex:S { ex:p /^\d+$/ }
+----------------------^
+Expecting 'IRIREF', 'PNAME_NS', 'IT_NOT', '(', '.', 'ATPNAME_LN', 'ATPNAME_NS', '@', 'IT_LITERAL', 'IT_IRI', 'IT_BNODE', 'IT_NONLITERAL', 'REGEXP', 'IT_LENGTH', 'IT_MINLENGTH', 'IT_MAXLENGTH', 'IT_MININCLUSIVE', 'IT_MINEXCLUSIVE', 'IT_MAXINCLUSIVE', 'IT_MAXEXCLUSIVE', 'IT_TOTALDIGITS', 'IT_FRACTIONDIGITS', '{', 'IT_CLOSED', 'IT_EXTRA', '[', '&', 'PNAME_LN', 'IT_EXTENDS', got 'invalid character /'
+    at JisonParser.parseError ($DATA/npm/node_modules/@ts-jison/parser/lib/parser.js:16:25)
+    at JisonParser.parse ($DATA/npm/node_modules/@ts-jison/parser/lib/parser.js:97:26)
+    at ShExJisonParser.runParser [as parse] ($DATA/npm/node_modules/@shexjs/parser/lib/shex-parser.js:261:28)
+    at parseShExC ($DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:314:35)
+    at $DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:229:32
+rc=99

@@ -1,0 +1,15 @@
+# NN_INT(n) "any literal whose value n is a nonnegative integer" (Mapping Section 3).
+# Readings: value under the OWL 2 datatype map (float/double values are "fresh copies", Syntax 4.2) vs. lexical integer.
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/o> a owl:Ontology .
+ex:p a owl:ObjectProperty .
+ex:C1 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1"^^xsd:double ] .
+ex:C2 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1.0"^^xsd:double ] .
+ex:C3 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1E0"^^xsd:double ] .
+ex:C4 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1.0"^^xsd:decimal ] .
+ex:C6 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1"^^xsd:float ] .
+ex:C7 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality " 1 "^^xsd:nonNegativeInteger ] .
+ex:C8 a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality "1.5"^^xsd:decimal ] .

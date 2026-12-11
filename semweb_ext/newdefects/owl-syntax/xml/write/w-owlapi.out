@@ -1,0 +1,20 @@
+== OWL API 3.5.7 : w-input.ofn
+  ClassAssertion(<http://example.org/w#A> _:genid1)
+  ClassAssertion(<http://example.org/w#A> _:genid2)
+SAVED $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/write/w-out.owx.3.5.7
+== OWL API 4.0.2 : w-input.ofn
+  ClassAssertion(<http://example.org/w#A> _:1x)
+  ClassAssertion(<http://example.org/w#A> _:b2)
+SAVED $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/write/w-out.owx.4.0.2
+== OWL API 4.5.29 : w-input.ofn
+  ClassAssertion(<http://example.org/w#A> _:genid2147483648)
+  ClassAssertion(<http://example.org/w#A> _:genid2147483649)
+SAVED $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/write/w-out.owx.4.5.29
+== OWL API 5.1.20 : w-input.ofn
+  ClassAssertion(<http://example.org/w#A> _:genid2147483648)
+  ClassAssertion(<http://example.org/w#A> _:genid2147483649)
+SAVED $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/write/w-out.owx.5.1.20
+== OWL API 5.5.1 : w-input.ofn
+  ClassAssertion(<http://example.org/w#A> _:genid2147483648)
+  ClassAssertion(<http://example.org/w#A> _:genid2147483649)
+SAVED $DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/write/w-out.owx.5.5.1

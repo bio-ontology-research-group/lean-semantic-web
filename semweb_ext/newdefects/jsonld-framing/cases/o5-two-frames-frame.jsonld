@@ -1,0 +1,14 @@
+[
+ {
+  "@context": {
+   "@vocab": "http://example.org/"
+  },
+  "@type": "Book"
+ },
+ {
+  "@context": {
+   "@vocab": "http://example.org/"
+  },
+  "@type": "Chapter"
+ }
+]

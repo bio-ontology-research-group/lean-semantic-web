@@ -1,0 +1,2 @@
+<http://example.com/base/r/1> <http://example.org/ns#p3> "template r/{ID}" .
+<http://example.com/1#me> <http://example.org/ns#p4> "absolute template with fragment" .

@@ -1,0 +1,15 @@
+test cases: 489
+status counts: Counter({'Approved': 355, 'Proposed': 86, 'Extracredit': 19}) no status: 29
+ALT WebOnt-Class-005 Proposed -> WebOnt-Class-005-direct Proposed 
+ALT WebOnt-Class-005-direct Proposed -> WebOnt-Class-005 Proposed 
+ALT WebOnt-I4.6-005 Proposed -> WebOnt-I4.6-005-Direct Approved 
+ALT WebOnt-I4.6-005-Direct Approved -> WebOnt-I4.6-005 Proposed 
+ALT WebOnt-Restriction-005 Proposed -> WebOnt-Restriction-005-direct Proposed 
+ALT WebOnt-Restriction-005-direct Proposed -> WebOnt-Restriction-005 Proposed 
+ALT WebOnt-Thing-004 Approved -> WebOnt-Thing-005 Proposed 
+ALT WebOnt-Thing-005 Proposed -> WebOnt-Thing-004 Approved 
+ALT WebOnt-equivalentClass-008 Proposed -> WebOnt-equivalentClass-008-Direct Approved 
+ALT WebOnt-equivalentClass-008-Direct Approved -> WebOnt-equivalentClass-008 Proposed 
+ALT WebOnt-miscellaneous-302 Proposed -> WebOnt-miscellaneous-302-Direct Approved 
+ALT WebOnt-miscellaneous-302-Direct Approved -> WebOnt-miscellaneous-302 Proposed 
+types: {'Ontology': 1, 'AnnotationProperty': 1, 'TestCase': 489, 'ProfileIdentificationTest': 418, 'PositiveEntailmentTest': 206, 'ConsistencyTest': 354, 'NegativePropertyAssertion': 1191, 'InconsistencyTest': 128, 'NegativeEntailmentTest': 23, 'Thing': 14}

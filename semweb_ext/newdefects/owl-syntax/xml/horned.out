@@ -1,0 +1,39 @@
+py-horned-owl 3.0.0
+== x10-root-class.owx
+  LOAD-ERROR ValueError Failed to open ontology: ValidityError("Unexpected EoF", BytePosition(126))
+== x11-abbrev-ws.owx
+   AnnotationAssertion(<http://example.org/x#ap> <%20x:s2%20> "v")
+   Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== x11-iri-ws.owx
+   AnnotationAssertion(<http://example.org/x#ap> <%20%20http://example.org/x#s1%20%20> "v")
+   Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== x14-ternary.owx
+   EquivalentObjectProperties(<http://example.org/x#r> <http://example.org/x#s> <http://example.org/x#t>)
+== x1-apdomain-both.owx
+  LOAD-ERROR ValueError Failed to open ontology: ValidityError("Unexpected end tag: expected AbbreviatedIRI", BytePosition(329))
+== x1-apdomain-one.owx
+   AnnotationPropertyDomain(<http://example.org/x#ap> <http://example.org/x#Person>)
+   AnnotationPropertyRange(<http://example.org/x#ap> <http://www.w3.org/2001/XMLSchema#integer>)
+   Declaration(AnnotationProperty(<http://example.org/x#ap>))
+== x2-prefix-plain.owx
+== x2-prefix-undertie-2spaces.owx
+== x2-prefix-undertie.owx
+== x3-xsd-undeclared.owx
+   DataPropertyRange(<http://example.org/x#dp> <xsd:integer>)
+   Declaration(DataProperty(<http://example.org/x#dp>))
+   SubClassOf(<http://example.org/x#A> <owl:Thing>)
+== x4-iri-both.owx
+   Declaration(Class(<http://example.org/x#A>))
+== x4-iri-neither.owx
+  LOAD-ERROR ValueError Failed to open ontology: ValidityError("Missing Element: expected IRI", BytePosition(130))
+== x6-nodeid-digit.owx
+   ClassAssertion(<http://example.org/x#A> _:1x)
+== x6-nodeid-plain.owx
+   ClassAssertion(<http://example.org/x#A> _:b1)
+== x6-nodeid-prefixed.owx
+   ClassAssertion(<http://example.org/x#A> _:b1)
+== x7-literals.owx
+  LOAD-ERROR ValueError Failed to open ontology: ValidityError("Broken literal", BytePosition(710))
+== x8-base-prefix.owx
+   Declaration(Class(<rel#C>))
+   Declaration(Class(<rel#D>))

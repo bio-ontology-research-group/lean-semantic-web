@@ -1,0 +1,39 @@
+ex40.json collections/collectionMusts.test all assertions pass
+ex40.json collections/pages/pageMusts.test all assertions pass
+lastpage.json collections/pages/pageMusts.test all assertions pass
+textualbody-no-id.json annotations/annotationMusts.test all assertions pass
+email-mailto.json annotations/annotationMusts.test all assertions pass
+  FAIL annotations/3.3.2-annotationCreatorAgentNicknameImplemented.json (should) ["/creator must have required property 'nickname'","/creator must NOT be valid"]
+  FAIL annotations/3.3.2-annotationCreatorAgentEmail_sha1Implemented.json (may) ["/creator must have required property 'email_sha1'","/creator must NOT be valid"]
+  FAIL annotations/3.3.2-annotationCreatorAgentHomepageImplemented.json (may) ["/creator must have required property 'homepage'","/creator must NOT be valid"]
+  FAIL annotations/3.3.1-annotationGeneratorImplemented.json (may) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentIdImplemented.json (should) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentTypeImplemented.json (should) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentNicknameImplemented.json (should) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentSingleNameImplemented.json (should) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentNameImplemented.json (may) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentEmailImplemented.json (may) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentEmail_sha1Implemented.json (may) [" must have required property 'generator'"]
+  FAIL annotations/3.3.2-annotationGeneratorAgentHomepageImplemented.json (may) [" must have required property 'generator'"]
+  FAIL annotations/bodiesTargets/3.3.1-bodyCreator.json (may) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentIdImplemented.json (should) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentTypeImplemented.json (should) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentNicknameImplemented.json (should) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentSingleNameImplemented.json (should) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentNameImplemented.json (may) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentEmailImplemented.json (may) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentEmail_sha1Implemented.json (may) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-bodyCreatorAgentHomepageImplemented.json (may) ["/body must be object","/body must be object"]
+  FAIL annotations/bodiesTargets/3.3.1-targCreator.json (may) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentIdImplemented.json (should) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentTypeImplemented.json (should) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentNicknameImplemented.json (should) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentSingleNameImplemented.json (should) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentNameImplemented.json (may) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentEmailImplemented.json (may) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentEmail_sha1Implemented.json (may) ["/target must be object","/target must be object"]
+  FAIL annotations/bodiesTargets/3.3.2-targCreatorAgentHomepageImplemented.json (may) ["/target must be object","/target must be object"]
+email-mailto.json annotations/annotationsAgentOptionals.test 30 assertion(s) fail
+  FAIL collections/pages/5.2-pageItemsValidated.json (must) [" must have required property 'items'"," must have required property 'first'"]
+  FAIL collections/pages/5.2-pageNextValidated.json (must) ["/next must be string","/next must be array"]
+control-bad-page.json collections/pages/pageMusts.test 2 assertion(s) fail

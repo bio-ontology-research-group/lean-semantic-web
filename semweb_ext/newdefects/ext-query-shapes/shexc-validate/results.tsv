@@ -1,0 +1,5 @@
+case	node	shape	literal	intended	shexjs	pyshex	rudof	shexs	pyshex_head
+36-bare-ref-decl	ex:n	ex:S	pass	pass	pass	fail	pass	pass	fail
+38-card-on-card	ex:n2	ex:S	fail	pass	pass	fail	fail	fail	fail
+38-card-on-card	ex:n1	ex:S	pass	fail	fail	pass	pass	pass	pass
+38-card-on-card	ex:n0	ex:S	pass	pass	pass	pass	pass	pass	pass

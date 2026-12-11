@@ -1,0 +1,62 @@
+### rdf-tabular 3.3.0 minimal RDF: rdf serialize --input-format tabular --output-format ntriples --minimal hash.csv
+_:g460640 <file:$CASE/hash.csv#a> "#c" .
+_:g460640 <file:$CASE/hash.csv#b> "d" .
+_:g460680 <file:$CASE/hash.csv#a> "e" .
+_:g460680 <file:$CASE/hash.csv#b> "f" .
+### rdf-tabular 3.3.0 tabular-json: rdf tabular-json --input-format tabular --minimal hash.csv
+[
+  {
+    "a": "#c",
+    "b": "d"
+  },
+  {
+    "a": "e",
+    "b": "f"
+  }
+]
+### rdf-tabular 3.3.0 validate: rdf validate --input-format tabular hash.csv
+Input is valid
+### Swirrl csv2rdf 0.7.1 minimal: csv2rdf -t hash.csv -m minimal
+
+_:bnode__1 <file:$CASE/hash.csv#a>
+    "#c";
+  <file:$CASE/hash.csv#b>
+    "d" .
+
+_:bnode__2 <file:$CASE/hash.csv#a>
+    "e";
+  <file:$CASE/hash.csv#b>
+    "f" .
+### csvw (Python) 4.2.0 via API: python -I csvw_py.py hash.csv (CSVW(...).to_json())
+{
+ "tables": [
+  {
+   "url": "hash.csv",
+   "row": [
+    {
+     "url": "hash.csv#row=2",
+     "rownum": 1,
+     "describes": [
+      {
+       "_col.1": "#c",
+       "_col.2": "d"
+      }
+     ]
+    },
+    {
+     "url": "hash.csv#row=3",
+     "rownum": 2,
+     "describes": [
+      {
+       "_col.1": "e",
+       "_col.2": "f"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+is_valid: True warnings: []
+### csvw (Python) 4.2.0 csvwvalidate -v hash.csv
+OK

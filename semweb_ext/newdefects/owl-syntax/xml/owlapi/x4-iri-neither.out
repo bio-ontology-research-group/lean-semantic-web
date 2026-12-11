@@ -1,0 +1,51 @@
+== OWL API 3.5.7 : x4-iri-neither.owx
+NOTE no format hint in this version; calling parser org.coode.owlapi.owlxmlparser.OWLXMLParser directly
+LOAD-ERROR OWLXMLParserAttributeNotFoundException: Attribute not found: IRI (Line 3)
+== OWL API 4.0.2 : x4-iri-neither.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x4-iri-neither.owx
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@31bcf236
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@31bcf236
+Attribute not found: IRI (Line 3)
+
+
+== OWL API 4.5.29 : x4-iri-neither.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x4-iri-neither.owx
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@783a467b
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@783a467b
+    Stack trace:
+Attribute not found: IRI (Line 3 column 24)        org.semanticweb.owlapi.owlxml.parser.OWLElementHandler.ensureAttributeNotNull(PARSER_OWLXMLVocabulary.java:499)
+        org.s...
+== OWL API 5.1.20 : x4-iri-neither.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x4-iri-neither.owx
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@659499f1
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@659499f1
+    Stack trace:
+== OWL API 5.5.1 : x4-iri-neither.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/xml/x4-iri-neither.owx
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@2767e23c
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.owlxml.parser.OWLXMLParser@2767e23c
+    Stack trace:

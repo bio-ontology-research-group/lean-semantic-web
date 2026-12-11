@@ -1,0 +1,72 @@
+== OWL API 3.5.7 : o6-not-restriction.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+LOAD-ERROR ManchesterOWLSyntaxParserException: Encountered hates at line 5 column 18. Expected one of:
+	Class name
+	(
+	{
+ (Line 5)
+== OWL API 4.0.2 : o6-not-restriction.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o6-not-restriction.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@1bd39d3c
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@1bd39d3c
+Encountered hates at line 5 column 18. Expected one of:
+	Class name
+	(
+	{
+ (Line 5)
+
+
+== OWL API 4.5.29 : o6-not-restriction.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o6-not-restriction.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@561b6512
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@561b6512
+    Stack trace:
+Encountered hates at line 5 column 18. Expected one of:
+	Class name
+	(
+	{
+ (Line 5 column 18)        or...
+== OWL API 5.1.20 : o6-not-restriction.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o6-not-restriction.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@7748410a
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@7748410a
+    Stack trace:
+Encountered hates at line 5 column 18. Expected one of:
+	Class name
+	(
+	{
+ (Line 5)        org.semantic...
+== OWL API 5.5.1 : o6-not-restriction.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o6-not-restriction.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@10feca44
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@10feca44
+    Stack trace:
+Encountered hates at line 5 column 18. Expected one of:
+	Class name
+	(
+	{
+ (Line 5)        org.semantic...

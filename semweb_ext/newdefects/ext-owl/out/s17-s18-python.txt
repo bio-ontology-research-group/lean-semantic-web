@@ -1,0 +1,11 @@
+ERROR:root:function DataPropertyAssertion(:dp, :a, x)
+ERROR:root:function DataPropertyAssertion(:dp, :a, x)
+py-horned-owl 3.0.0 funowl 0.2.3
+s17-relative-iri.ofn horned-owl ERROR: ValueError Failed to open ontology: ValidityError("not a valid absolute IRI (line 3, column 21)", ByteSpan(84..94))
+s17-relative-iri.ofn funowl OK: ['#comment', ':A', "SubClassOf(subClassExpression=Class(v=':A'), superClassExpression=Class(v='#comment'), annotations=[])"]
+s17-control-absolute.ofn horned-owl OK: ['Declaration(Class(<http://example.org/#comment>))', 'Declaration(Class(<http://example.org/A>))', 'SubClassOf(<http://example.org/A> <http://example.org/#comment>)']
+s17-control-absolute.ofn funowl OK: ['http://example.org/#comment', ':A', "SubClassOf(subClassExpression=Class(v=':A'), superClassExpression=Class(v='http://example.org/#comment'), annotations=[])"]
+s18-langtag-repeated-singleton.ofn horned-owl OK: ['DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb-a-ccc)', 'Declaration(AnnotationProperty(<http://example.org/note>))', 'Declaration(DataProperty(<http://example.org/dp>))', 'Declaration(NamedIndividual(<http://example.org/a>))']
+s18-langtag-repeated-singleton.ofn funowl ERROR: TypeError Type mismatch between ar-a-aaa-b-bbb-a-ccc (type: <class 'str'> and [<class 'funowl.general_definitions.LanguageTag'>, <class 'NoneType'>]
+s18-control-langtag.ofn horned-owl OK: ['DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "x"@ar-a-aaa-b-bbb)', 'Declaration(DataProperty(<http://example.org/dp>))', 'Declaration(NamedIndividual(<http://example.org/a>))']
+s18-control-langtag.ofn funowl ERROR: TypeError Type mismatch between ar-a-aaa-b-bbb (type: <class 'str'> and [<class 'funowl.general_definitions.LanguageTag'>, <class 'NoneType'>]

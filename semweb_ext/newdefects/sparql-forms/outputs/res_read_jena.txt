@@ -1,0 +1,17 @@
+c00_baseline.csv: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+j00_baseline.srj: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+j09_head_array.srj: ERROR ResultSetException: JSON Syntax error: Expected a com.google.gson.JsonObject but was com.google.gson.JsonArray; at path $.head
+j12_results_extra_keys.srj: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+j13_typed_literal.srj: vars=[x] rows=[x="1"^^<http://www.w3.org/2001/XMLSchema#integer>]
+j14_ask_with_vars.srj: BOOLEAN=true
+j15_duplicate_value_key.srj: vars=[x] rows=[x="second"^^<http://www.w3.org/2001/XMLSchema#string>]
+t00_baseline.tsv: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+t23_numbers.tsv: vars=[x, y] rows=[x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="1"^^<http://www.w3.org/2001/XMLSchema#double>]
+x00_baseline.srx: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+x01_ns2007.srx: ERROR ResultSetException: skipToHead: Unexpected tag: {http://www.w3.org/2007/SPARQL/results#}sparql
+x02_ask_head_variable.srx: BOOLEAN=true
+x03_index_attr.srx: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+x04a_boolean_1.srx: ERROR ResultSetException: Unknown boolean value: 1
+x04b_boolean_ws.srx: ERROR ResultSetException: Unknown boolean value:  true 
+x04c_boolean_0.srx: ERROR ResultSetException: Unknown boolean value: 0
+x06_lang_and_datatype.srx: ERROR JenaException: Datatype is not rdf:langString but a language was given

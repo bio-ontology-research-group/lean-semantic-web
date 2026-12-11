@@ -1,0 +1,30 @@
+{
+   "type": "Schema",
+   "shapes": [
+      {
+         "type": "Shape",
+         "id": "http://ex.example/#S",
+         "expression": {
+            "type": "TripleConstraint",
+            "predicate": "http://ex.example/#p",
+            "valueExpr": {
+               "type": "NodeConstraint",
+               "values": [
+                  {
+                     "type": "IriStemRange",
+                     "stem": "mailto:sales-",
+                     "exclusions": [
+                        {
+                           "type": "IriStem",
+                           "stem": "mailto:sales-contacts"
+                        },
+                        "mailto:sales-interns"
+                     ]
+                  }
+               ]
+            }
+         }
+      }
+   ]
+}
+rc=0

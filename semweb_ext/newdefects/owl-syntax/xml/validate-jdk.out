@@ -1,0 +1,38 @@
+######## schema file
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+x10-root-class.owx: VALID
+x11-abbrev-ws.owx: INVALID cvc-pattern-valid: Value ' x:s2 ' is not facet-valid with respect to pattern '(((([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-῿]|[‌-‍]|[⁰-↏]|[Ⰰ-⿯]|[、-퟿]|[豈-﷏]|[ﷰ-�]|[𐀀-�
+x11-iri-ws.owx: VALID
+x14-ternary.owx: VALID
+x1-apdomain-both.owx: VALID
+x1-apdomain-one.owx: INVALID cvc-complex-type.2.4.b: The content of element 'AnnotationPropertyDomain' is not complete. One of '{"http://www.w3.org/2002/07/owl#":AbbreviatedIRI}' is expected.
+x2-prefix-plain.owx: VALID
+x2-prefix-undertie-2spaces.owx: VALID
+x2-prefix-undertie.owx: INVALID cvc-pattern-valid: Value 'a‿' is not facet-valid with respect to pattern '([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-῿]|[‌-‍]|[⁰-↏]|[Ⰰ-⿯]|[、-퟿]|[豈-﷏]|[ﷰ-�]|[𐀀-�
+x3-xsd-undeclared.owx: VALID
+x4-iri-both.owx: VALID
+x4-iri-neither.owx: VALID
+x6-nodeid-digit.owx: INVALID cvc-datatype-valid.1.2.1: '1x' is not a valid value for 'NCName'.
+x6-nodeid-plain.owx: VALID
+x6-nodeid-prefixed.owx: INVALID cvc-datatype-valid.1.2.1: '_:b1' is not a valid value for 'NCName'.
+x7-literals.owx: VALID
+x8-base-prefix.owx: VALID
+######## schema printed
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+x10-root-class.owx: VALID
+x11-abbrev-ws.owx: INVALID cvc-pattern-valid: Value ' x:s2 ' is not facet-valid with respect to pattern '(((([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-῿]|[‌-‍]|[⁰-↏]|[Ⰰ-⿯]|[、-퟿]|[豈-﷏]|[ﷰ-�]|[𐀀-�
+x11-iri-ws.owx: VALID
+x14-ternary.owx: VALID
+x1-apdomain-both.owx: INVALID cvc-complex-type.2.4.d: Invalid content was found starting with element 'AbbreviatedIRI'. No child element is expected at this point.
+x1-apdomain-one.owx: VALID
+x2-prefix-plain.owx: VALID
+x2-prefix-undertie-2spaces.owx: VALID
+x2-prefix-undertie.owx: INVALID cvc-pattern-valid: Value 'a‿' is not facet-valid with respect to pattern '([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-῿]|[‌-‍]|[⁰-↏]|[Ⰰ-⿯]|[、-퟿]|[豈-﷏]|[ﷰ-�]|[𐀀-�
+x3-xsd-undeclared.owx: VALID
+x4-iri-both.owx: VALID
+x4-iri-neither.owx: VALID
+x6-nodeid-digit.owx: INVALID cvc-datatype-valid.1.2.1: '1x' is not a valid value for 'NCName'.
+x6-nodeid-plain.owx: VALID
+x6-nodeid-prefixed.owx: INVALID cvc-datatype-valid.1.2.1: '_:b1' is not a valid value for 'NCName'.
+x7-literals.owx: VALID
+x8-base-prefix.owx: VALID

@@ -1,0 +1,30 @@
+c-context-string.json
+  ajv INVALID /@context must be array
+  vc.js rejected: "https://www.w3.org/2018/credentials/v1" or "https://www.w3.org/ns/credentials/v2" needs to be first in the list of contexts.
+c-control.json
+  ajv valid
+  vc.js accepted
+c-example1.json
+  ajv INVALID / must have required property 'issuer'
+  vc.js rejected: "issuer" property is required.
+c-status-key.json
+  ajv valid
+  vc.js accepted
+c-subject-id-only.json
+  ajv valid
+  vc.js accepted
+c-validfrom-feb31.json
+  ajv INVALID /validFrom must match format "date-time"
+  vc.js accepted
+c-validfrom-no-offset.json
+  ajv INVALID /validFrom must match pattern "-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?|(24:00:00(\.0+)?))(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))"; /validFrom must match format "date-time"
+  vc.js accepted
+p-example18.json
+  ajv INVALID /verifiableCredential must be object; /verifiableCredential/0 must have required property 'issuer'; /verifiableCredential/0 must have required property 'credentialSubject'; /verifiableCredential/0/@context must be array; /verifiableCredential/0/type must be array; /verifiableCredential/0/type must be equal to one of the allowed values; /verifiableCredential/0/type must match exactly one schema in oneOf; /verifiableCredential must match exactly one schema in oneOf
+  vc.js accepted
+p-example19-enveloped-toplevel.json
+  ajv INVALID /@context must be array; /type must be array; /type must be equal to one of the allowed values; /type must match exactly one schema in oneOf
+  vc.js rejected: "type" must include "VerifiablePresentation".
+p-selfasserted-no-holder.json
+  ajv valid
+  vc.js accepted

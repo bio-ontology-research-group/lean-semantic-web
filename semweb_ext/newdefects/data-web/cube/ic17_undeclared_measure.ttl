@@ -1,0 +1,17 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <http://example.org/> .
+ex:dsd a qb:DataStructureDefinition ;
+  qb:component [ qb:componentProperty ex:area ], [ qb:componentProperty qb:measureType ],
+               [ qb:componentProperty ex:m1 ], [ qb:componentProperty ex:m2 ] .
+ex:area a qb:DimensionProperty ; rdfs:range ex:Area .
+qb:measureType a qb:DimensionProperty ; rdfs:range qb:MeasureProperty .
+ex:m1 a qb:MeasureProperty . ex:m2 a qb:MeasureProperty .
+ex:ds a qb:DataSet ; qb:structure ex:dsd .
+ex:m3 a qb:MeasureProperty .
+ex:o1 a qb:Observation ; qb:dataSet ex:ds ; ex:area ex:A ; qb:measureType ex:m1 ; ex:m1 1 .
+ex:o3 a qb:Observation ; qb:dataSet ex:ds ; ex:area ex:A ; qb:measureType ex:m3 ; ex:m3 3 .

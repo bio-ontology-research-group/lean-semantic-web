@@ -110,7 +110,7 @@ from the independent review applied, omitted and simplified items closed, more v
 ## Observations made while translating
 
 Each coverage file ends with an "Observations" section: places where the text is ambiguous,
-contradicts itself, or cannot be transcribed as written. These were candidates only when written. The 524 recorded up to 9 December 2026 have since been audited independently
+contradicts itself, or cannot be transcribed as written. These were candidates only when written. All have since been audited independently, the first 524 in one round and the 513 of the December 2026 extension in a second
 (review against the text, prior knowledge, tests on real implementations): see
 [`../newdefects/README.md`](../newdefects/README.md), which confirms 41 as normative defects,
 refutes 83 and corrects several of the ratings below. The ones the translators rated highest:

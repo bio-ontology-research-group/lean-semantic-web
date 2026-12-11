@@ -1,0 +1,20 @@
+c-context-string.json
+  python-jsonschema INVALID @context 'https://www.w3.org/ns/credentials/v2' is not of type 'array'
+c-control.json
+  python-jsonschema valid
+c-example1.json
+  python-jsonschema INVALID  'issuer' is a required property
+c-status-key.json
+  python-jsonschema valid
+c-subject-id-only.json
+  python-jsonschema valid
+c-validfrom-feb31.json
+  python-jsonschema INVALID validFrom '2010-02-31T00:00:00Z' is not a 'date-time'
+c-validfrom-no-offset.json
+  python-jsonschema INVALID validFrom '2010-01-01T19:23:24' is not a 'date-time'; validFrom '2010-01-01T19:23:24' does not match '-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|
+p-example18.json
+  python-jsonschema INVALID verifiableCredential [{'@context': 'https://www.w3.org/ns/credentials/v2', 'id': 'data:application/vc+sd-jwt,QzVjV...RMjU', 'type': 'Envelope
+p-example19-enveloped-toplevel.json
+  python-jsonschema INVALID @context 'https://www.w3.org/ns/credentials/v2' is not of type 'array'; type 'EnvelopedVerifiablePresentation' is not valid under any of the given schemas
+p-selfasserted-no-holder.json
+  python-jsonschema valid

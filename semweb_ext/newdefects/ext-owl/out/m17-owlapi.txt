@@ -1,0 +1,41 @@
+2026-12-11 14:55:54,223 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error1 for type Class
+2026-12-11 14:55:54,230 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error2 for type Class
+2026-12-11 14:55:54,231 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error3 for type Class
+2026-12-11 14:55:54,231 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error4 for type Class
+2026-12-11 14:55:54,231 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error5 for type Class
+2026-12-11 14:55:54,233 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error6 for type Class
+2026-12-11 14:55:54,234 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error7 for type Class
+OWL API null  file=m17-nnint-values.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  AnnotationAssertion(owl:maxCardinality _:genid2147483648 "1.0"^^xsd:double)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483649 "1.0"^^xsd:decimal)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483650 "2/2"^^owl:rational)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483651 "1.0"^^xsd:float)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483652 "1.5"^^xsd:decimal)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483653 "1.0"^^xsd:double)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483654 "1.0"^^xsd:double)
+  SubClassOf(<http://example.org/C1> <http://org.semanticweb.owlapi/error#Error7>)
+  SubClassOf(<http://example.org/C2> <http://org.semanticweb.owlapi/error#Error4>)
+  SubClassOf(<http://example.org/C3> <http://org.semanticweb.owlapi/error#Error3>)
+  SubClassOf(<http://example.org/C4> <http://org.semanticweb.owlapi/error#Error2>)
+  SubClassOf(<http://example.org/C5> <http://org.semanticweb.owlapi/error#Error1>)
+  SubClassOf(<http://example.org/C6> <http://org.semanticweb.owlapi/error#Error6>)
+  SubClassOf(<http://example.org/C7> ObjectMaxCardinality(1 <http://example.org/p> owl:Thing))
+  SubClassOf(<http://example.org/C8> <http://org.semanticweb.owlapi/error#Error5>)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=m17-nnint-values.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  AnnotationAssertion(owl:maxCardinality _:genid2147483648 "1.0"^^xsd:double)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483649 "2/2"^^owl:rational)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483650 "1.0"^^xsd:decimal)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483651 "1.0"^^xsd:double)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483652 "1.0"^^xsd:double)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483653 "1.5"^^xsd:decimal)
+  AnnotationAssertion(owl:maxCardinality _:genid2147483654 "1.0"^^xsd:float)
+  SubClassOf(<http://example.org/C1> <http://org.semanticweb.owlapi/error#Error7>)
+  SubClassOf(<http://example.org/C2> <http://org.semanticweb.owlapi/error#Error4>)
+  SubClassOf(<http://example.org/C3> <http://org.semanticweb.owlapi/error#Error3>)
+  SubClassOf(<http://example.org/C4> <http://org.semanticweb.owlapi/error#Error2>)
+  SubClassOf(<http://example.org/C5> <http://org.semanticweb.owlapi/error#Error1>)
+  SubClassOf(<http://example.org/C6> <http://org.semanticweb.owlapi/error#Error6>)
+  SubClassOf(<http://example.org/C7> ObjectMaxCardinality(1 <http://example.org/p> owl:Thing))
+  SubClassOf(<http://example.org/C8> <http://org.semanticweb.owlapi/error#Error5>)

@@ -1,0 +1,1 @@
+{"@context": "http://www.w3.org/ns/csvw", "url": "nohead.csv", "dialect": {"header": false}}

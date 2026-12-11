@@ -1,0 +1,16 @@
+fq10a_service_unbound.rq: ERROR RuntimeError: The variable encoding the service name is unbound
+fq10b_service_unbound_silent.rq: rows(1)=['o=UNBOUND p=UNBOUND s=UNBOUND']
+fq10c_service_literal_silent.rq: rows(1)=['o=UNBOUND p=UNBOUND s=UNBOUND svc="notAnIRI"^^<http://www.w3.org/2001/XMLSchema#string>']
+qf04a_prefix_twice_same.rq: rows(2)=['y=<http://people.example/bob> minName="B. Bar"^^<http://www.w3.org/2001/XMLSchema#string>', 'y=<http://people.example/carol> minName="C. Baz"^^<http://www.w3.org/2001/XMLSchema#string>']
+qf04b_prefix_twice_different.rq: rows(1)=['o="1"^^<http://www.w3.org/2001/XMLSchema#integer>']
+qf06a_bind_after_filter.rq: rows(0)=[]
+qf06b_bind_after_minus.rq: rows(0)=[]
+qf06c_bind_after_optional_nonadjacent.rq: ERROR SyntaxError: error at 3:1: expected [_]
+qf06d_bind_after_notexists.rq: rows(1)=['o="1"^^<http://www.w3.org/2001/XMLSchema#integer> s=<http://example.org/s> z="2"^^<http://www.w3.org/2001/XMLSchema#integer>']
+qf06e_bindscope7_suite.rq: ERROR SyntaxError: error at 3:1: expected [_]
+qf07a_TRUE_value.rq: ERROR SyntaxError: error at 1:23: expected ENCODE_FOR_URI
+qf07b_TRUE_match.rq: ERROR SyntaxError: error at 2:23: expected one of ".", ":", ['-' | '0' ..= '9' | '\u{00B7}' | '\u{0300}'..='\u{036F}' | '\u{203F}'..='\u{2040}'], ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='\u{00D6}' | '\u{00D8}'..='\u{0
+qf07c_TRUE_sameTerm.rq: ERROR SyntaxError: error at 1:37: expected ENCODE_FOR_URI
+qf07d_TRUE_filter.rq: ERROR SyntaxError: error at 2:1: expected one of COALESCE, CONTAINS, DATATYPE, PREDICATE, STRAFTER, STRBEFORE, STRSTARTS, TIMEZONE, [_], isLITERAL, isNUMERIC, isTriple, sameTerm
+qf11a_from_missing.rq: rows(0)=[]
+qf11b_fromnamed_missing.rq: rows(0)=[]

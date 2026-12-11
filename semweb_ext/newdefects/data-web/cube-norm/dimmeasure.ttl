@@ -1,0 +1,4 @@
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <http://example.org/> .
+ex:p a qb:DimensionProperty , qb:MeasureProperty ; rdfs:range rdfs:Literal .

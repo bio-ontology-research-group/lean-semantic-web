@@ -1,0 +1,9 @@
+[
+ {
+  "http://example.org/property": [
+   {
+    "@value": "should be in /nest"
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+fq10a_service_unbound.rq: ERROR QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: SERVICE variables must be bound at evaluation time.
+fq10b_service_unbound_silent.rq: ERROR QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: SERVICE variables must be bound at evaluation time.
+fq10c_service_literal_silent.rq: rows(1)=[svc="notAnIRI"^^<http://www.w3.org/2001/XMLSchema#string> s=UNBOUND p=UNBOUND o=UNBOUND]
+qf04a_prefix_twice_same.rq: ERROR MalformedQueryException: Multiple prefix declarations for prefix ''
+qf04b_prefix_twice_different.rq: ERROR MalformedQueryException: Multiple prefix declarations for prefix ''
+qf06a_bind_after_filter.rq: rows(0)=[]
+qf06b_bind_after_minus.rq: rows(0)=[]
+qf06c_bind_after_optional_nonadjacent.rq: ERROR MalformedQueryException: BIND clause alias 'z' was previously used
+qf06d_bind_after_notexists.rq: rows(1)=[s=<http://example.org/s> o="1"^^<http://www.w3.org/2001/XMLSchema#integer> z="2"^^<http://www.w3.org/2001/XMLSchema#integer>]
+qf06e_bindscope7_suite.rq: ERROR MalformedQueryException: BIND clause alias 'o1' was previously used
+qf07a_TRUE_value.rq: rows(1)=[b="true"^^<http://www.w3.org/2001/XMLSchema#boolean> lex="true"^^<http://www.w3.org/2001/XMLSchema#string> dt=<http://www.w3.org/2001/XMLSchema#boolean> lexf="false"^^<http://www.w3.org/2001/XMLSchema#string>]
+qf07b_TRUE_match.rq: rows(1)=[s=<http://example.org/s>]
+qf07c_TRUE_sameTerm.rq: ASK=true
+qf07d_TRUE_filter.rq: ASK=true
+qf11a_from_missing.rq: rows(0)=[]
+qf11b_fromnamed_missing.rq: rows(0)=[]

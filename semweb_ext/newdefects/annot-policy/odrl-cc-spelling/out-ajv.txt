@@ -1,0 +1,2 @@
+cc:CommercialUse INVALID "must be equal to one of the allowed values"
+cc:CommericalUse valid

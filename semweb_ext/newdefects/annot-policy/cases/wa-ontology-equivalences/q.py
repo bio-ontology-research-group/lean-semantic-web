@@ -1,0 +1,10 @@
+import sys, rdflib, owlrl
+g = rdflib.Graph()
+for f in sys.argv[1:]: g.parse(f, format='turtle')
+owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g)
+OA = rdflib.Namespace('http://www.w3.org/ns/oa#'); DC = rdflib.Namespace('http://purl.org/dc/elements/1.1/')
+ex = rdflib.Namespace('http://example.org/')
+print('files:', [f.split('/')[-1] for f in sys.argv[1:]])
+print(' note1 a oa:TextualBody:', (ex.note1, rdflib.RDF.type, OA.TextualBody) in g)
+print(' anno1 oa:hasScope scope1:', (ex.anno1, OA.hasScope, ex.scope1) in g)
+print(' anno1 dc:language "en":', (ex.anno1, DC.language, rdflib.Literal('en')) in g)

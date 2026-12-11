@@ -1,0 +1,2 @@
+PREFIX ex: <http://ex.example/#>
+ex:S IRI MINLENGTH 3

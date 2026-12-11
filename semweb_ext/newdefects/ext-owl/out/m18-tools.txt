@@ -1,0 +1,10 @@
+OWL API null  file=m18-list-entered-from-middle.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  EquivalentClasses(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C> <http://example.org/D>))
+  EquivalentClasses(<http://example.org/E> ObjectUnionOf())
+py-horned-owl 3.0.0 file m18-list-entered-from-middle.ttl
+   EquivalentClasses EquivalentClasses(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C> <http://example.org/D>))
+owlready2 0.51 file m18-list-entered-from-middle.ttl
+   example.org.A EquivalentTo example.org.B | example.org.C | example.org.D
+   example.org.E EquivalentTo example.org.C | example.org.D
+OWL API 5.5.1: load failed with exception (stack trace in owlapi-5.5.1-m18.err)

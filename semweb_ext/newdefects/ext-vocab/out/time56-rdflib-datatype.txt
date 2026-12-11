@@ -1,0 +1,2 @@
+http://www.w3.org/2001/XMLSchema#dateTime ill_typed= True value= None
+http://www.w3.org/2001/XMLSchema#dateTimeStamp ill_typed= None value= None

@@ -1,0 +1,16 @@
+{
+  "type": "Schema",
+  "shapes": [
+    {
+      "id": "http://ex.example/#S",
+      "type": "ShapeDecl",
+      "shapeExpr": {
+        "type": "NodeConstraint",
+        "nodeKind": "iri",
+        "minlength": 3
+      }
+    }
+  ],
+  "@context": "http://www.w3.org/ns/shex.jsonld"
+}
+rc=0

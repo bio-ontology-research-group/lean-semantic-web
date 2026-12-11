@@ -1,0 +1,10 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+AnnotationProperty: a
+ObjectProperty: p
+ObjectProperty: q
+Individual: v
+Individual: w
+Individual: i
+  Facts: Annotations: a "x" p v
+  Facts: q w

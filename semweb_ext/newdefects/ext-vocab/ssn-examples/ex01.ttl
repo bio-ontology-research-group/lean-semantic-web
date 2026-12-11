@@ -1,0 +1,21 @@
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix qudt-1-1: <http://qudt.org/1.1/schema/qudt#> .
+@prefix qudt-unit-1-1: <http://qudt.org/1.1/vocab/unit#> .
+
+<Observation/234534> a sosa:Observation ;
+   rdfs:comment "Observation of the difference between 
+                    the outside temperature and the inside temperature."@en ;
+   sosa:hasFeatureOfInterest <apartment/134> ;
+   sosa:hasResult [
+      a qudt-1-1:QuantityValue ;
+      qudt-1-1:unit qudt-unit-1-1:DegreeCelsius ;
+      qudt-1-1:numericValue "-29.9"^^xsd:double ] .
+
+<Observation/83985> a sosa:Observation ;
+   rdfs:comment "Observation of the temperature inside apartment #134."@en ;
+   sosa:hasFeatureOfInterest <apartment/134> ;
+   sosa:hasResult [
+      a qudt-1-1:QuantityValue ;
+      qudt-1-1:unit qudt-unit-1-1:DegreeCelsius ;
+      qudt-1-1:numericValue "22.4"^^xsd:double ] .

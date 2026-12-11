@@ -1,0 +1,106 @@
+######## schema file
+lxml 6.2.1 libxml2 2.14.6 | xmlschema 4.3.2
+x10-root-class.owx: libxml2 VALID
+x10-root-class.owx: xmlschema-1.0 VALID
+x10-root-class.owx: xmlschema-1.1 VALID
+x11-abbrev-ws.owx: libxml2 INVALID x11-abbrev-ws.owx:5:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element '{http://www.w3.org/2002/07/owl#}AbbreviatedIRI': [facet 'pattern'] The value ' x:s2 ' is not accepted by the pat
+x11-abbrev-ws.owx: xmlschema-1.0 INVALID failed validating ' x:s2 ' with XsdPatternFacets(['(((([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[...']): Reason: value doesn't match any pattern of 
+x11-abbrev-ws.owx: xmlschema-1.1 INVALID failed validating ' x:s2 ' with XsdPatternFacets(['(((([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[...']): Reason: value doesn't match any pattern of 
+x11-iri-ws.owx: libxml2 VALID
+x11-iri-ws.owx: xmlschema-1.0 VALID
+x11-iri-ws.owx: xmlschema-1.1 VALID
+x14-ternary.owx: libxml2 VALID
+x14-ternary.owx: xmlschema-1.0 VALID
+x14-ternary.owx: xmlschema-1.1 VALID
+x1-apdomain-both.owx: libxml2 VALID
+x1-apdomain-both.owx: xmlschema-1.0 VALID
+x1-apdomain-both.owx: xmlschema-1.1 VALID
+x1-apdomain-one.owx: libxml2 INVALID x1-apdomain-one.owx:8:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{http://www.w3.org/2002/07/owl#}AnnotationPropertyRange': Missing child element(s). Expected is ( {http://www.
+x1-apdomain-one.owx: xmlschema-1.0 INVALID failed validating <Element '{http://www.w3.org/2002/07/owl#}AnnotationPropertyDomain' at 0x7f35093aacf0> with XsdGroup(model='sequence', occurs=[1, 1]): Reason: The content of e
+x1-apdomain-one.owx: xmlschema-1.1 INVALID failed validating <Element '{http://www.w3.org/2002/07/owl#}AnnotationPropertyDomain' at 0x7f35093a9bc0> with Xsd11Group(model='sequence', occurs=[1, 1]): Reason: The content of
+x2-prefix-plain.owx: libxml2 VALID
+x2-prefix-plain.owx: xmlschema-1.0 VALID
+x2-prefix-plain.owx: xmlschema-1.1 VALID
+x2-prefix-undertie-2spaces.owx: libxml2 VALID
+x2-prefix-undertie-2spaces.owx: xmlschema-1.0 VALID
+x2-prefix-undertie-2spaces.owx: xmlschema-1.1 VALID
+x2-prefix-undertie.owx: libxml2 INVALID x2-prefix-undertie.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{http://www.w3.org/2002/07/owl#}Prefix', attribute 'name': Warning: No precomputed value available, the value wa
+x2-prefix-undertie.owx: xmlschema-1.0 INVALID failed validating 'a&#8255;' with XsdPatternFacets(['([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[⁰-\...']): Reason: attribute name='a‿': val
+x2-prefix-undertie.owx: xmlschema-1.1 INVALID failed validating 'a&#8255;' with XsdPatternFacets(['([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[⁰-\...']): Reason: attribute name='a‿': val
+x3-xsd-undeclared.owx: libxml2 VALID
+x3-xsd-undeclared.owx: xmlschema-1.0 VALID
+x3-xsd-undeclared.owx: xmlschema-1.1 VALID
+x4-iri-both.owx: libxml2 VALID
+x4-iri-both.owx: xmlschema-1.0 VALID
+x4-iri-both.owx: xmlschema-1.1 VALID
+x4-iri-neither.owx: libxml2 VALID
+x4-iri-neither.owx: xmlschema-1.0 VALID
+x4-iri-neither.owx: xmlschema-1.1 VALID
+x6-nodeid-digit.owx: libxml2 INVALID x6-nodeid-digit.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{http://www.w3.org/2002/07/owl#}AnonymousIndividual', attribute 'nodeID': '1x' is not a valid value o
+x6-nodeid-digit.owx: xmlschema-1.0 INVALID failed validating '1x' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='1x': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema component
+x6-nodeid-digit.owx: xmlschema-1.1 INVALID failed validating '1x' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='1x': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema component
+x6-nodeid-plain.owx: libxml2 VALID
+x6-nodeid-plain.owx: xmlschema-1.0 VALID
+x6-nodeid-plain.owx: xmlschema-1.1 VALID
+x6-nodeid-prefixed.owx: libxml2 INVALID x6-nodeid-prefixed.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{http://www.w3.org/2002/07/owl#}AnonymousIndividual', attribute 'nodeID': '_:b1' is not a valid
+x6-nodeid-prefixed.owx: xmlschema-1.0 INVALID failed validating '_:b1' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='_:b1': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema co
+x6-nodeid-prefixed.owx: xmlschema-1.1 INVALID failed validating '_:b1' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='_:b1': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema co
+x7-literals.owx: libxml2 VALID
+x7-literals.owx: xmlschema-1.0 VALID
+x7-literals.owx: xmlschema-1.1 VALID
+x8-base-prefix.owx: libxml2 VALID
+x8-base-prefix.owx: xmlschema-1.0 VALID
+x8-base-prefix.owx: xmlschema-1.1 VALID
+######## schema printed
+lxml 6.2.1 libxml2 2.14.6 | xmlschema 4.3.2
+x10-root-class.owx: libxml2 VALID
+x10-root-class.owx: xmlschema-1.0 VALID
+x10-root-class.owx: xmlschema-1.1 VALID
+x11-abbrev-ws.owx: libxml2 INVALID x11-abbrev-ws.owx:5:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element '{http://www.w3.org/2002/07/owl#}AbbreviatedIRI': [facet 'pattern'] The value ' x:s2 ' is not accepted by the pat
+x11-abbrev-ws.owx: xmlschema-1.0 INVALID failed validating ' x:s2 ' with XsdPatternFacets(['(((([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[...']): Reason: value doesn't match any pattern of 
+x11-abbrev-ws.owx: xmlschema-1.1 INVALID failed validating ' x:s2 ' with XsdPatternFacets(['(((([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[...']): Reason: value doesn't match any pattern of 
+x11-iri-ws.owx: libxml2 VALID
+x11-iri-ws.owx: xmlschema-1.0 VALID
+x11-iri-ws.owx: xmlschema-1.1 VALID
+x14-ternary.owx: libxml2 VALID
+x14-ternary.owx: xmlschema-1.0 VALID
+x14-ternary.owx: xmlschema-1.1 VALID
+x1-apdomain-both.owx: libxml2 INVALID x1-apdomain-both.owx:7:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{http://www.w3.org/2002/07/owl#}AbbreviatedIRI': This element is not expected.
+x1-apdomain-both.owx: xmlschema-1.0 INVALID failed validating <Element '{http://www.w3.org/2002/07/owl#}AnnotationPropertyDomain' at 0x7fe43b00f470> with XsdGroup(model='sequence', occurs=[1, 1]): Reason: Unexpected chil
+x1-apdomain-both.owx: xmlschema-1.1 INVALID failed validating <Element '{http://www.w3.org/2002/07/owl#}AnnotationPropertyDomain' at 0x7fe43b00d990> with Xsd11Group(model='sequence', occurs=[1, 1]): Reason: Unexpected ch
+x1-apdomain-one.owx: libxml2 VALID
+x1-apdomain-one.owx: xmlschema-1.0 VALID
+x1-apdomain-one.owx: xmlschema-1.1 VALID
+x2-prefix-plain.owx: libxml2 VALID
+x2-prefix-plain.owx: xmlschema-1.0 VALID
+x2-prefix-plain.owx: xmlschema-1.1 VALID
+x2-prefix-undertie-2spaces.owx: libxml2 VALID
+x2-prefix-undertie-2spaces.owx: xmlschema-1.0 VALID
+x2-prefix-undertie-2spaces.owx: xmlschema-1.1 VALID
+x2-prefix-undertie.owx: libxml2 INVALID x2-prefix-undertie.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{http://www.w3.org/2002/07/owl#}Prefix', attribute 'name': Warning: No precomputed value available, the value wa
+x2-prefix-undertie.owx: xmlschema-1.0 INVALID failed validating 'a&#8255;' with XsdPatternFacets(['([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[⁰-\...']): Reason: attribute name='a‿': val
+x2-prefix-undertie.owx: xmlschema-1.1 INVALID failed validating 'a&#8255;' with XsdPatternFacets(['([A-Z]|[a-z]|[À-Ö]|[Ø-ö]|[ø-˿]|[Ͱ-ͽ]|[Ϳ-\u1fff]|[\u200c-\u200d]|[⁰-\...']): Reason: attribute name='a‿': val
+x3-xsd-undeclared.owx: libxml2 VALID
+x3-xsd-undeclared.owx: xmlschema-1.0 VALID
+x3-xsd-undeclared.owx: xmlschema-1.1 VALID
+x4-iri-both.owx: libxml2 VALID
+x4-iri-both.owx: xmlschema-1.0 VALID
+x4-iri-both.owx: xmlschema-1.1 VALID
+x4-iri-neither.owx: libxml2 VALID
+x4-iri-neither.owx: xmlschema-1.0 VALID
+x4-iri-neither.owx: xmlschema-1.1 VALID
+x6-nodeid-digit.owx: libxml2 INVALID x6-nodeid-digit.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{http://www.w3.org/2002/07/owl#}AnonymousIndividual', attribute 'nodeID': '1x' is not a valid value o
+x6-nodeid-digit.owx: xmlschema-1.0 INVALID failed validating '1x' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='1x': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema component
+x6-nodeid-digit.owx: xmlschema-1.1 INVALID failed validating '1x' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='1x': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema component
+x6-nodeid-plain.owx: libxml2 VALID
+x6-nodeid-plain.owx: xmlschema-1.0 VALID
+x6-nodeid-plain.owx: xmlschema-1.1 VALID
+x6-nodeid-prefixed.owx: libxml2 INVALID x6-nodeid-prefixed.owx:3:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{http://www.w3.org/2002/07/owl#}AnonymousIndividual', attribute 'nodeID': '_:b1' is not a valid
+x6-nodeid-prefixed.owx: xmlschema-1.0 INVALID failed validating '_:b1' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='_:b1': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema co
+x6-nodeid-prefixed.owx: xmlschema-1.1 INVALID failed validating '_:b1' with XsdPatternFacets(['[\\i-[:]][\\c-[:]]*']): Reason: attribute nodeID='_:b1': value doesn't match any pattern of ['[\\i-[:]][\\c-[:]]*'] Schema co
+x7-literals.owx: libxml2 VALID
+x7-literals.owx: xmlschema-1.0 VALID
+x7-literals.owx: xmlschema-1.1 VALID
+x8-base-prefix.owx: libxml2 VALID
+x8-base-prefix.owx: xmlschema-1.0 VALID
+x8-base-prefix.owx: xmlschema-1.1 VALID

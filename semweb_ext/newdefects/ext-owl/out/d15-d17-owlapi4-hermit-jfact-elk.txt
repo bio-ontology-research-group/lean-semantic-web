@@ -1,0 +1,35 @@
+#### d15-control-whitespace-ok.ofn
+LOAD ERROR: NullPointerException / NullPointerException: facet cannot be null
+#### d15-whitespace-collapse.ofn
+LOAD ERROR: NullPointerException / NullPointerException: facet cannot be null
+#### d17a-control-one-enumeration.ofn
+LOAD ERROR: NullPointerException / NullPointerException: facet cannot be null
+#### d17a-two-enumerations.ofn
+LOAD ERROR: NullPointerException / NullPointerException: facet cannot be null
+#### d17b-control-one-pattern.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "a")
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/dp> DatatypeRestriction(xsd:string facetRestriction(pattern "a"))) <http://example.org/a>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true
+#### d17b-two-patterns.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "a")
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/dp> DatatypeRestriction(xsd:string facetRestriction(pattern "a") facetRestriction(pattern "b"))) <http://example.org/a>)
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true
+#### d17b-control-pattern-mismatch.ofn
+  axiom: DataPropertyAssertion(<http://example.org/dp> <http://example.org/a> "a")
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/dp> DatatypeRestriction(xsd:string facetRestriction(pattern "b"))) <http://example.org/a>)
+  axiom: Declaration(DataProperty(<http://example.org/dp>))
+  axiom: Declaration(NamedIndividual(<http://example.org/a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true

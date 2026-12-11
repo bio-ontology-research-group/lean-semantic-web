@@ -1,0 +1,15 @@
+ext-rules audit (wave 4), December 2026. DATA=$DATA/semweb-audit-scratch; scratch $DATA/newdefects/ext-rules
+Schemas: fetched from http://www.w3.org/2010/rif-schema/{bld,core,prd,fld}/ (the locations the RIF documents name),
+  xml.xsd from http://www.w3.org/2001/xml.xsd; local copies with schemaLocation of xml.xsd rewritten to ../xml.xsd.
+  tools/extract_xsd.py: the appendix schemas extracted from the saved REC HTML are identical (whitespace/comments
+  normalised) to the published files: BLDCond, BLDRule, CoreCond, CoreRule, PRD, FLDBaseline, FLDSkyline.
+Validators:
+  libxml2 2.14.6 via lxml 6.2.1 (the engine of xmllint; xmllint itself is not installed): tools/lxv.py <xsd> <files>
+  Apache Xerces-J 2.12.2 (xercesImpl-2.12.2.jar, xml-apis-1.4.01.jar): java -cp tools:xercesImpl.jar:xml-apis.jar XV xerces <xsd> <files>
+  JDK 21.0.11 built-in validator (internal Xerces fork): java XV jdk <xsd> <files>
+Outputs: xml/validate_bld_core.out.txt, xml/validate_fld.out.txt, xml/validate_prd.out.txt, xml/validate_prd_repaired.out.txt,
+  testsuite/{PRD,CoreRule,BLDRule}.{xerces,jdk,libxml2}.out.txt (all .rif files of https://www.w3.org/2005/rules/test/repository/tc/)
+Base resolution: base/Resolve.java, base/resolve.out.txt (java.net.URI, Python urljoin, node WHATWG URL, rdflib 7.6.0)
+SWRL: swrl/*.ofn; SWRLAPI 2.1.4 + Drools 7.74.1 (SwrlApiProbe from ../rules/java, run as in ../rules/run_swrlapi.sh) -> swrl/swrlapi.out.txt;
+  OWL API 5.5.1 + Openllet 2.6.5 (SProbe from ../rules, run as ../rules/run5.sh with arg openllet) -> swrl/openllet.out.txt;
+  implicit timezone: swrl/o30.out.txt (SWRLAPI also run with TZ=UTC, Asia/Kolkata, America/New_York).

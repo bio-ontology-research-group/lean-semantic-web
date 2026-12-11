@@ -1,0 +1,3 @@
+ex:n2 ex:S fail pass
+ex:n1 ex:S pass fail
+ex:n0 ex:S pass pass

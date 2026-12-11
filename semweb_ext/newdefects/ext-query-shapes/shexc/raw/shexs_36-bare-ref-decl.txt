@@ -1,0 +1,2 @@
+shape labels: ex:S, ex:T
+rc=0

@@ -1,0 +1,4 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <http://ex.org/> .
+# valid RDF 1.1 data (rdf:reifies is an ordinary IRI in RDF 1.1)
+ex:a rdf:reifies ex:b .

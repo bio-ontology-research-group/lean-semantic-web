@@ -1,0 +1,2 @@
+{"frameExpansion":true} [{"@embed":["@never"],"@explicit":[true],"@type":["http://ex.org/T"],"http://ex.org/p":[{"@explicit":[true]}]}]
+{"isFrame":true,"keepFreeFloatingNodes":true} [{"@embed":["@never"],"@explicit":[true],"@type":["http://ex.org/T"],"http://ex.org/p":[{"@explicit":[true]}]}]

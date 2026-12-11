@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xh11d="http://www.w3.org/1999/xhtml/datatypes/">
+  <xs:import namespace="http://www.w3.org/1999/xhtml/datatypes/" schemaLocation="xhtml-datatypes-1.xsd.live"/>
+  <xs:element name="t"><xs:complexType>
+    <xs:attribute name="term" type="xh11d:TERM"/>
+    <xs:attribute name="any" type="xh11d:TERMorCURIEorAbsIRIs"/>
+    <xs:attribute name="curie" type="xh11d:CURIE"/>
+    <xs:attribute name="about" type="xh11d:SafeCURIEorCURIEorIRI"/>
+    <xs:attribute name="curies" type="xh11d:CURIEs"/>
+  </xs:complexType></xs:element>
+</xs:schema>

@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT * { ?s :p ?o FILTER(?z != 1) BIND(1 AS ?z) }

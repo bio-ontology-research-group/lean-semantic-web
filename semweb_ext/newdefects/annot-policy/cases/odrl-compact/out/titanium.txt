@@ -1,0 +1,11 @@
+{
+    "uid": "http://example.com/c1",
+    "type": "Constraint",
+    "leftOperand": "odrl:industry",
+    "operator": "eq",
+    "rightOperand": "publishing",
+    "odrl:dataType": {
+        "uid": "xsd:string"
+    },
+    "@context": "http://www.w3.org/ns/odrl.jsonld"
+}

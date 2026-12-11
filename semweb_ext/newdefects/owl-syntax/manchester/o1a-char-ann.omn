@@ -1,0 +1,4 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+DataProperty: dp
+  Characteristics: Annotations: rdfs:comment "x" Functional

@@ -1,0 +1,3 @@
+owlrl 7.6.2 rdflib 7.6.0
+errors: []
+ex:Peter ex:knows ex:Peter: False

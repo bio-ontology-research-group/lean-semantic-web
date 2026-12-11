@@ -1,0 +1,4 @@
+line 2:0 extraneous input '/* a **/' expecting {<EOF>, '%', KW_ABSTRACT, KW_BASE, KW_IMPORT, KW_PREFIX, KW_START, IRIREF, PNAME_NS, PNAME_LN, BLANK_NODE_LABEL}
+line 2:0 extraneous input '/* a **/' expecting {<EOF>, '%', KW_ABSTRACT, KW_BASE, KW_IMPORT, KW_PREFIX, KW_START, IRIREF, PNAME_NS, PNAME_LN, BLANK_NODE_LABEL}
+PARSE FAILED (None)
+rc=0

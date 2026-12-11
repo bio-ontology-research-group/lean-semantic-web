@@ -1,0 +1,6 @@
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+Class: A
+  Annotations: rdfs:comment "a class comment"
+  SubClassOf: B
+Class: B

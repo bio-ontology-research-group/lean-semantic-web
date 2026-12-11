@@ -1,0 +1,1 @@
+DELETEWHERE { ?s ?p ?o }

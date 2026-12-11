@@ -1,0 +1,2 @@
+rdflib 7.6.0 Phase1 then IC-3: False
+owlrl 7.6.2 RDFS_Semantics closure then IC-3: True

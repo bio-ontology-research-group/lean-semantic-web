@@ -1,0 +1,6 @@
+@prefix sp: <http://def.isotc211.org/iso19156/2011/Specimen#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex: <http://example.org/> .
+ex:step a sp:PreparationStep ; sp:PreparationStep.processingDetails ex:proc .
+# probe: is proc entailed to be a sosa:Sampling? add its negation
+ex:proc a [ a <http://www.w3.org/2002/07/owl#Class> ; <http://www.w3.org/2002/07/owl#complementOf> sosa:Sampling ] .

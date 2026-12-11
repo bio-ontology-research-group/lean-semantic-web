@@ -1,0 +1,43 @@
+### apache/jena: rdf:datatype relative
+  closed https://github.com/apache/jena/issues/2473 RDFXML: can't parse rdf:XMLLiteral
+### apache/jena: parseType unknown
+  closed https://github.com/apache/jena/issues/2473 RDFXML: can't parse rdf:XMLLiteral
+### apache/jena: whitespace empty property element
+### apache/jena: unqualified element
+  closed https://github.com/apache/jena/issues/2630 RRX: Make unqualified, unrecognized attributes an error.
+### oxigraph/oxigraph: parseType
+### oxigraph/oxigraph: nodeID
+  open https://github.com/oxigraph/oxigraph/issues/1977 UNSTABLE_HASHED_IDS: RDF/XML output doesn't parse back, and tied blank nodes still renumber
+### oxigraph/oxigraph: blank node dot
+  closed https://github.com/oxigraph/oxigraph/issues/1363 last line of ttl does not parse if object is blank node
+### RDFLib/rdflib: datatype relative xml
+  closed https://github.com/RDFLib/rdflib/issues/3321 Prefixes Don't Appear in XML Serialization of rdf:datatype
+### RDFLib/rdflib: unqualified rdfxml
+### dajobe/raptor: nodeID
+### eclipse-rdf4j/rdf4j: unqualified
+  closed https://github.com/eclipse-rdf4j/rdf4j/issues/841 unqualified attribute 'lang' not allowed [line 2, column 21]
+### eclipse-rdf4j/rdf4j: parseType
+  open https://github.com/eclipse-rdf4j/rdf4j/issues/6089 RDF/XML parser drops processing instructions and comments inside rdf:parseType="Literal"
+  closed https://github.com/eclipse-rdf4j/rdf4j/issues/6068 RDF/XML parser injects unnecessary namespace declarations into rdf:XMLLiteral content
+  closed https://github.com/eclipse-rdf4j/rdf4j/issues/511 RDF/XML parser accepts multiple property elements without parseType="collection"
+  closed https://github.com/eclipse-rdf4j/rdf4j/issues/543 Loading RDFXML where rdf:parseType="Literal" contains xml with namespace can go wrong
+  closed https://github.com/eclipse-rdf4j/rdf4j/issues/237 Nested Query Not Working as SPIN:constructor
+  closed https://github.com/eclipse-rdf4j/rdf4j/issues/231 SPIN Rule Runs Multiple/Variable Number of Times for One Instantiation of Associated Class
+### w3c/rdf-tests: rdfxml
+  open https://github.com/w3c/rdf-tests/issues/303 rdf12-xml-dir-* tests
+### w3c/rdf-xml: datatype
+  open https://github.com/w3c/rdf-xml/issues/86 Evolving 1.2 triple term features : rdf:parseType, rdf:annotation
+  open https://github.com/w3c/rdf-xml/issues/106 Use `parseTriple` instead of `parseResource` in `parseTypeTriplePropertyElt`
+  open https://github.com/w3c/rdf-xml/issues/105 Define `annotationAttr` and `annotationNodeIDAttr` in the RELAX NG schema
+  open https://github.com/w3c/rdf-xml/issues/104 Fix syntax error in the RELAX NG Compact schema in `propertyAttr`
+  open https://github.com/w3c/rdf-xml/issues/123 Consider removing the RELAX NG Compact schema fragments
+  open https://github.com/w3c/rdf-xml/issues/109 Allow `its:dir` on node elements and restrict its allowed values
+  open https://github.com/w3c/rdf-xml/issues/108 Allow `rdf:version` where RDF 1.2 features require an in-scope version announcement
+  closed https://github.com/w3c/rdf-xml/issues/52 Support for Triple Annotations
+### w3c/rdf-xml: emptyPropertyElt
+  open https://github.com/w3c/rdf-xml/issues/105 Define `annotationAttr` and `annotationNodeIDAttr` in the RELAX NG schema
+### w3c/rdf-tests: rdf:datatype empty
+### w3c/rdf-xml: fragment base
+### w3c/rdf-xml: comment text
+### w3c/rdf-xml: whitespace
+### w3c/rdf-xml: unqualified

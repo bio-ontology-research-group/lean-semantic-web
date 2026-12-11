@@ -1,0 +1,180 @@
+=== #o4-last-11 (O4): @embed @last with the default processing mode json-ld-1.1
+  jsonld.js     {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}
+  pyld          ERROR invalid @embed value | ('Invalid JSON-LD syntax; invalid value of @embed.',)
+  ruby-json-ld  {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}
+  titanium      ERROR The value for @embed is not one recognized for the object embed flag [code=INVALID_KEYWORD_EMBED_VALUE]. | The value for @embed is not one recognized for the object embed flag [@embed = @last].
+=== #o4-first-11 (O4): @embed @first with the default processing mode json-ld-1.1
+  jsonld.js     {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}
+  pyld          ERROR invalid @embed value | ('Invalid JSON-LD syntax; invalid value of @embed.',)
+  ruby-json-ld  {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}
+  titanium      ERROR The value for @embed is not one recognized for the object embed flag [code=INVALID_KEYWORD_EMBED_VALUE]. | The value for @embed is not one recognized for the object embed flag [@embed = @first].
+=== #o5-two-frames (O5): top-level frame is an array of two frame objects
+  jsonld.js     ERROR jsonld.SyntaxError | Invalid JSON-LD syntax; a JSON-LD frame must be a single object.
+  pyld          ERROR AttributeError | 'list' object has no attribute 'get'
+  ruby-json-ld  ERROR NoMethodError | undefined method `[]' for nil
+  titanium      ERROR The document could not be loaded or parsed [code=LOADING_DOCUMENT_FAILED]. | Frame is not JSON object but [[{"@context":{"@vocab":"http://example.org/"},"@type":"Book"},{"@context":{"@vocab":"http:
+=== #o6-empty-map (O6): frame {} (expands to [])
+  jsonld.js     {"@graph": [{"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, {"@id": "http://example.org/library", "@type": "http://example.org/Library", "http://example.org/contains": {"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, "http://example.org/location": "Athens"}]}
+  pyld          {"@graph": [{"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, {"@id": "http://example.org/library", "@type": "http://example.org/Library", "http://example.org/contains": {"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, "http://example.org/location": "Athens"}]}
+  ruby-json-ld  {"@graph": [{"@id": "http://example.org/library", "@type": "http://example.org/Library", "http://example.org/contains": {"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, "http://example.org/location": "Athens"}, {"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}]}
+  titanium      {"@graph": [{"@id": "http://example.org/library", "@type": "http://example.org/Library", "http://example.org/contains": {"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, "http://example.org/location": "Athens"}, {"@id": "http://example.org/book", "@type": "http://example.org/Book", "http://example.org/contains": {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}, "http://example.org/creator": "Plato", "http://example.org/title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "http://example.org/Chapter", "http://example.org/title": "The Introduction"}]}
+=== #o6-empty-array (O6): frame [] (literal empty array)
+  jsonld.js     ERROR jsonld.SyntaxError | Invalid JSON-LD syntax; a JSON-LD frame must be a single object.
+  pyld          ERROR AttributeError | 'list' object has no attribute 'get'
+  ruby-json-ld  ERROR NoMethodError | undefined method `[]' for nil
+  titanium      ERROR The document could not be loaded or parsed [code=LOADING_DOCUMENT_FAILED]. | Frame is not JSON object but [[]].
+=== #o6-context-only (O6): frame with only @context
+  jsonld.js     {"@graph": [{"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}]}
+  pyld          {"@graph": [{"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}]}
+  ruby-json-ld  {"@graph": [{"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}, {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}]}
+  titanium      {"@graph": [{"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "location": "Athens"}, {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}]}
+=== #o7-explicit-string (O7): @explicit given as the string "true"
+  jsonld.js     {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  pyld          {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  ruby-json-ld  {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  titanium      {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+=== #o7-explicit-number (O7): @explicit given as the number 1
+  jsonld.js     {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  pyld          {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  ruby-json-ld  {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  titanium      ERROR The frame is invalid [code=INVALID_FRAME]. | The frame is invalid [code=INVALID_FRAME].
+=== #o7-explicit-true (O7): control: @explicit true
+  jsonld.js     {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  pyld          {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  ruby-json-ld  {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+  titanium      {"@id": "http://example.org/book", "@type": "Book", "title": "The Republic"}
+=== #o1-cycle-always (O1): a -> b -> a with @embed @always
+  jsonld.js     {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/b", "p": {"@id": "http://example.org/a"}}}
+  pyld          {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/b", "p": {"@id": "http://example.org/a"}}}
+  ruby-json-ld  {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/b", "p": {"@id": "http://example.org/a"}}}
+  titanium      {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/b", "p": {"@id": "http://example.org/a"}}}
+=== #o1-self-always (O1): a -> a with @embed @always
+  jsonld.js     {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}
+  pyld          {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}, "q": "x"}
+  ruby-json-ld  {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}, "q": "x"}
+  titanium      {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}
+=== #o1-self-once (O1): a -> a with default @once (issue #30 shape)
+  jsonld.js     {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}
+  pyld          {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}
+  ruby-json-ld  {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}
+  titanium      {"@id": "http://example.org/a", "@type": "T", "p": {"@id": "http://example.org/a"}, "q": "x"}
+=== #o9-two-parents-once (O9): two top-level matches share an embedded node, @once
+  jsonld.js     {"@graph": [{"@id": "http://example.org/lib1", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}, {"@id": "http://example.org/lib2", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}]}
+  pyld          {"@graph": [{"@id": "http://example.org/lib1", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}, {"@id": "http://example.org/lib2", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}]}
+  ruby-json-ld  {"@graph": [{"@id": "http://example.org/lib1", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}, {"@id": "http://example.org/lib2", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}]}
+  titanium      {"@graph": [{"@id": "http://example.org/lib1", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}, {"@id": "http://example.org/lib2", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "title": "T"}}]}
+=== #o9-one-parent-twice-once (O9): one node references the same node through two properties, @once
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "p": {"@id": "http://example.org/o", "v": "x"}, "q": {"@id": "http://example.org/o"}}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "p": {"@id": "http://example.org/o", "v": "x"}, "q": {"@id": "http://example.org/o"}}
+  ruby-json-ld  {"@id": "http://example.org/s", "@type": "S", "p": {"@id": "http://example.org/o", "v": "x"}, "q": {"@id": "http://example.org/o"}}
+  titanium      {"@id": "http://example.org/s", "@type": "S", "p": {"@id": "http://example.org/o", "v": "x"}, "q": {"@id": "http://example.org/o"}}
+=== #o10-id-match-none (O10): frame {"@id": []}
+  jsonld.js     {"@graph": [{"@id": "http://example.org/a", "@type": "T", "v": "1"}, {"@id": "http://example.org/b", "@type": "T", "v": "2"}]}
+  pyld          {"@graph": [{"@id": "http://example.org/a", "@type": "T", "v": "1"}, {"@id": "http://example.org/b", "@type": "T", "v": "2"}]}
+  ruby-json-ld  {"@graph": [{"@id": "http://example.org/a", "@type": "T", "v": "1"}, {"@id": "http://example.org/b", "@type": "T", "v": "2"}]}
+  titanium      ERROR The frame is invalid [code=INVALID_FRAME]. | Frame @id value is not valid [@id = []].
+=== #o10-id-other-type-wildcard (O10): frame @id a and @type wildcard: does b match (literal step 2.1.2)?
+  jsonld.js     {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+  pyld          {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+  ruby-json-ld  {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+  titanium      {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+=== #o10-id-other-type-wildcard-requireAll (O10): same with @requireAll true
+  jsonld.js     {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+  pyld          {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+  ruby-json-ld  {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+  titanium      {"@id": "http://example.org/a", "@type": "T", "v": "1"}
+=== #o11-absent-match-none (O11): frame {"creator": []}: nodes without creator
+  jsonld.js     {"@graph": [{"@id": "http://example.org/chapter", "@type": "Chapter", "creator": null, "title": "The Introduction"}, {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "creator": null, "location": "Athens"}]}
+  pyld          {"@graph": [{"@id": "http://example.org/chapter", "@type": "Chapter", "creator": null, "title": "The Introduction"}, {"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "creator": null, "location": "Athens"}]}
+  ruby-json-ld  {"@graph": [{"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "creator": null, "location": "Athens"}, {"@id": "http://example.org/chapter", "@type": "Chapter", "creator": null, "title": "The Introduction"}]}
+  titanium      {"@graph": [{"@id": "http://example.org/library", "@type": "Library", "contains": {"@id": "http://example.org/book", "@type": "Book", "contains": {"@id": "http://example.org/chapter", "@type": "Chapter", "title": "The Introduction"}, "creator": "Plato", "title": "The Republic"}, "creator": null, "location": "Athens"}, {"@id": "http://example.org/chapter", "@type": "Chapter", "creator": null, "title": "The Introduction"}]}
+=== #o20-two-reverse (O20): frame with two reverse properties, two subjects for one of them
+  jsonld.js     {"@id": "http://example.org/t", "@reverse": {"p": [{"@id": "http://example.org/s1", "p": {"@id": "http://example.org/t"}}, {"@id": "http://example.org/s2", "p": {"@id": "http://example.org/t"}}], "q": {"@id": "http://example.org/s3", "q": {"@id": "http://example.org/t"}}}, "@type": "Target"}
+  pyld          {"@id": "http://example.org/t", "@reverse": {"p": [{"@id": "http://example.org/s1", "p": {"@id": "http://example.org/t"}}, {"@id": "http://example.org/s2", "p": {"@id": "http://example.org/t"}}], "q": {"@id": "http://example.org/s3", "q": {"@id": "http://example.org/t"}}}, "@type": "Target"}
+  ruby-json-ld  {"@id": "http://example.org/t", "@reverse": {"p": [{"@id": "http://example.org/s1", "p": {"@id": "http://example.org/t"}}, {"@id": "http://example.org/s2", "p": {"@id": "http://example.org/t"}}], "q": {"@id": "http://example.org/s3", "q": {"@id": "http://example.org/t"}}}, "@type": "Target"}
+  titanium      {"@id": "http://example.org/t", "@reverse": {"p": [{"@id": "http://example.org/s1", "p": {"@id": "http://example.org/t"}}, {"@id": "http://example.org/s2", "p": {"@id": "http://example.org/t"}}], "q": {"@id": "http://example.org/s3", "q": {"@id": "http://example.org/t"}}}, "@type": "Target"}
+=== #o20-reverse-none (O20): frame with @reverse that nothing satisfies
+  jsonld.js     {"@id": "http://example.org/t", "@type": "Target"}
+  pyld          {"@id": "http://example.org/t", "@type": "Target"}
+  ruby-json-ld  {"@id": "http://example.org/t", "@type": "Target"}
+  titanium      {"@id": "http://example.org/t", "@type": "Target"}
+=== #o23-direction-pattern (O23): value pattern with @direction rtl
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+  ruby-json-ld  {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+  titanium      {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+=== #o23-direction-match-none (O23): value pattern with @direction [] (match none)
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+  ruby-json-ld  {"@id": "http://example.org/s", "@type": "S", "label": [{"@direction": "rtl", "@language": "ar", "@value": "a"}, {"@direction": "ltr", "@language": "en", "@value": "b"}, {"@language": "en", "@value": "c"}]}
+  titanium      ERROR java.lang.ClassCastException | class org.eclipse.parsson.JsonArrayBuilderImpl$JsonArrayImpl cannot be cast to class jakarta.json.JsonString (org.eclips
+=== #o24-base-by-url (O24): input and frame loaded by URL, no base option; which base compacts @id?
+  jsonld.js     {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+  pyld          {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+  ruby-json-ld  {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+  titanium      {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+=== #o24-base-by-url-ctr-false (O24): same with compactToRelative false
+  jsonld.js     {"@id": "http://case.example/data/a", "@type": "T", "link": {"@id": "http://case.example/data/b"}}
+  pyld          {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+  ruby-json-ld  {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+  titanium      {"@id": "data/a", "@type": "T", "link": {"@id": "data/b"}}
+=== #o13-filter-values (O13): only values matching the pattern are output
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "label": {"@direction": "rtl", "@language": "ar", "@value": "a"}}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "label": {"@direction": "rtl", "@language": "ar", "@value": "a"}}
+  ruby-json-ld  {"@id": "http://example.org/s", "@type": "S", "label": {"@direction": "rtl", "@language": "ar", "@value": "a"}}
+  titanium      {"@id": "http://example.org/s", "@type": "S", "label": {"@direction": "rtl", "@language": "ar", "@value": "a"}}
+=== #o14-typed-vs-untyped-pattern (O14): pattern {"@value": {}} (no @type) against a typed and a plain value
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "v": "2"}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "v": "2"}
+  ruby-json-ld  {"@id": "http://example.org/s", "@type": "S", "v": "2"}
+  titanium      {"@id": "http://example.org/s", "@type": "S", "v": "2"}
+=== #o18-type-default (O18): @type default object on a node without @type
+  jsonld.js     {"@id": "http://example.org/s", "@type": "D", "name": "n"}
+  pyld          {"@id": "http://example.org/s", "@type": "D", "name": "n"}
+  ruby-json-ld  {"@id": "http://example.org/s", "@type": "D", "name": "n"}
+  titanium      {"@id": "http://example.org/s", "@type": "D", "name": "n"}
+=== #o24-dirs-default (O24): input in o24/data/, frame in o24/frames/, loaded by URL, no base option {}: 'a' = input URL is the base, '../data/a' = frame URL, absolute = null base
+  jsonld.js     {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  pyld          {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  ruby-json-ld  {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  titanium      {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+=== #o24-dirs-ctr-true (O24): input in o24/data/, frame in o24/frames/, loaded by URL, no base option {"compactToRelative": true}: 'a' = input URL is the base, '../data/a' = frame URL, absolute = null base
+  jsonld.js     {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  pyld          {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  ruby-json-ld  {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  titanium      {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+=== #o24-dirs-ctr-false (O24): input in o24/data/, frame in o24/frames/, loaded by URL, no base option {"compactToRelative": false}: 'a' = input URL is the base, '../data/a' = frame URL, absolute = null base
+  jsonld.js     {"@id": "http://case.example/o24/data/a", "@type": "T", "link": {"@id": "http://case.example/o24/data/b"}}
+  pyld          {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  ruby-json-ld  {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+  titanium      {"@id": "a", "@type": "T", "link": {"@id": "b"}}
+=== #o8-node-pattern-in-named-graph (O8): inside graph g, s p x; x is a B in g and an A in the default graph; subframe p: {@type: B}
+  jsonld.js     {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B"}}], "@id": "http://example.org/g"}
+  pyld          {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B"}}], "@id": "http://example.org/g"}
+  ruby-json-ld  {"@id": "http://example.org/g"}
+  titanium      {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B"}}], "@id": "http://example.org/g"}
+=== #o8-node-pattern-in-named-graph-A (O8): same, subframe p: {@type: A}
+  jsonld.js     {"@graph": [{"@id": "http://example.org/s", "p": null}], "@id": "http://example.org/g"}
+  pyld          {"@graph": [{"@id": "http://example.org/s", "p": null}], "@id": "http://example.org/g"}
+  ruby-json-ld  {"@graph": [{"@id": "http://example.org/s", "p": null}], "@id": "http://example.org/g"}
+  titanium      {"@graph": [{"@id": "http://example.org/s", "p": null}], "@id": "http://example.org/g"}
+=== #o8-node-pattern-default-B (O8): default graph only: s p x, x is an A; frame {p: {@type: B}} (step 2.9: s must not match)
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "p": null}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "p": null}
+  ruby-json-ld  {"@graph": []}
+  titanium      {"@id": "http://example.org/s", "@type": "S", "p": null}
+=== #o8-node-pattern-default-B-requireAll (O8): same with @type S and @requireAll
+  jsonld.js     {"@id": "http://example.org/s", "@type": "S", "p": null}
+  pyld          {"@id": "http://example.org/s", "@type": "S", "p": null}
+  ruby-json-ld  {"@graph": []}
+  titanium      {"@id": "http://example.org/s", "@type": "S", "p": null}
+=== #o8-node-pattern-named-only (O8): x exists only in graph g; subframe p: {r: {}} (x matches only if g's map is used)
+  jsonld.js     {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B", "r": "in-g"}}], "@id": "http://example.org/g"}
+  pyld          {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B", "r": "in-g"}}], "@id": "http://example.org/g"}
+  ruby-json-ld  {"@id": "http://example.org/g"}
+  titanium      {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B", "r": "in-g"}}], "@id": "http://example.org/g"}
+=== #o8-id-pattern-named-only (O8): x exists only in graph g; subframe p: {@id: x}
+  jsonld.js     {"@id": "http://example.org/g"}
+  pyld          ERROR KeyError | 'http://example.org/x'
+  ruby-json-ld  {"@id": "http://example.org/g"}
+  titanium      {"@graph": [{"@id": "http://example.org/s", "p": {"@id": "http://example.org/x", "@type": "B", "r": "in-g"}}], "@id": "http://example.org/g"}

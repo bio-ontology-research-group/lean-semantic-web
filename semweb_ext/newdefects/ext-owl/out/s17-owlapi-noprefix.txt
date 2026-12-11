@@ -1,0 +1,8 @@
+#### s17-relative-iri-noprefix.ofn
+  axiom: Declaration(Class(<#comment>))
+OWL2DLProfile inProfile=false
+   violation UseOfNonAbsoluteIRI: IRI is relative: #comment [Declaration(Class(<#comment>)) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+#### s17-relative-iri-noprefix.ofn
+  axiom: Declaration(Class(<#comment>))
+OWL2DLProfile inProfile=false
+   violation UseOfNonAbsoluteIRI: IRI is relative: #comment [Declaration(Class(<#comment>)) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]

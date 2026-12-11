@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- the element the Core schema declares by mistake: <Expr><GROUNDUNITERM>anything</GROUNDUNITERM></Expr> -->
+<Document xmlns="http://www.w3.org/2007/rif#">
+ <payload><Group><sentence>
+  <Atom>
+   <op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/p</Const></op>
+   <args ordered="yes">
+    <List><items ordered="yes">
+     <External><content><Expr><GROUNDUNITERM><anything xmlns="urn:x">free text</anything></GROUNDUNITERM></Expr></content></External>
+    </items></List>
+   </args>
+  </Atom>
+ </sentence></Group></payload>
+</Document>

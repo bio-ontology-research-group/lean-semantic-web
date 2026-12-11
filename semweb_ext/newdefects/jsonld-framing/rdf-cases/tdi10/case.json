@@ -1,0 +1,1 @@
+{"op": "toRdf", "input": "in.jsonld", "base": "https://w3c.github.io/json-ld-api/tests/toRdf/di10-in.jsonld", "options": {"rdfDirection": "i18n-datatype"}}

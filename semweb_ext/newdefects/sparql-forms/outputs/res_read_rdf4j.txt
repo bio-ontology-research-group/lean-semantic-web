@@ -1,0 +1,17 @@
+c00_baseline.csv: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+j00_baseline.srj: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+j09_head_array.srj: ERROR QueryResultParseException: Did not find object under head field
+j12_results_extra_keys.srj: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+j13_typed_literal.srj: vars=[x] rows=[x="1"^^<http://www.w3.org/2001/XMLSchema#integer>]
+j14_ask_with_vars.srj: BOOLEAN=true
+j15_duplicate_value_key.srj: vars=[x] rows=[x="second"^^<http://www.w3.org/2001/XMLSchema#string>]
+t00_baseline.tsv: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+t23_numbers.tsv: vars=[x, y] rows=[x="1"^^<http://www.w3.org/2001/XMLSchema#integer> y="1"^^<http://www.w3.org/2001/XMLSchema#double>]
+x00_baseline.srx: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+x01_ns2007.srx: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+x02_ask_head_variable.srx: BOOLEAN=true
+x03_index_attr.srx: vars=[x] rows=[x="a"^^<http://www.w3.org/2001/XMLSchema#string>]
+x04a_boolean_1.srx: ERROR QueryResultParseException: org.xml.sax.SAXException: Illegal value for element boolean: 1
+x04b_boolean_ws.srx: ERROR QueryResultParseException: org.xml.sax.SAXException: Illegal value for element boolean:  true 
+x04c_boolean_0.srx: ERROR QueryResultParseException: org.xml.sax.SAXException: Illegal value for element boolean: 0
+x06_lang_and_datatype.srx: vars=[x] rows=[x="a"@en]

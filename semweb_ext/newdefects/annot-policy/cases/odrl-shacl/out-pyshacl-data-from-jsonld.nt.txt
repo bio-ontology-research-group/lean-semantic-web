@@ -1,0 +1,21 @@
+Validation Report
+Conforms: False
+Results (3):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: odrl:datatypeRangeShape
+	Focus Node: Literal("xsd:decimal", datatype=xsd:anyType)
+	Value Node: Literal("xsd:decimal", datatype=xsd:anyType)
+	Message: Value does not have class rdfs:Datatype
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: odrl:datatypeRangeShape
+	Focus Node: Literal("xsd:float", datatype=xsd:anyType)
+	Value Node: Literal("xsd:float", datatype=xsd:anyType)
+	Message: Value does not have class rdfs:Datatype
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:path odrl:datatype ]
+	Focus Node: <http://example.com/c1>
+	Result Path: odrl:datatype
+	Message: More than 1 values on <http://example.com/c1>->odrl:datatype

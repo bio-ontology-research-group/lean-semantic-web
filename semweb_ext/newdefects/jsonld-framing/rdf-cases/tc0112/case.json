@@ -1,0 +1,1 @@
+{"op": "compact", "input": "in.jsonld", "context": "context.jsonld", "base": "https://w3c.github.io/json-ld-api/tests/compact/0112-in.jsonld"}

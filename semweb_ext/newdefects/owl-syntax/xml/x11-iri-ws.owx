@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/x">
+  <Declaration><AnnotationProperty IRI="http://example.org/x#ap"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty IRI="http://example.org/x#ap"/><IRI>  http://example.org/x#s1  </IRI><Literal>v</Literal></AnnotationAssertion>
+</Ontology>

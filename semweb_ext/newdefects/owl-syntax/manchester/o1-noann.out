@@ -1,0 +1,61 @@
+== OWL API 3.5.7 : o1-noann.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+FORMAT DefaultOntologyFormat
+  DatatypeDefinition(<http://example.org/m#D> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "1"^^xsd:integer)))
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  Declaration(Datatype(<http://example.org/m#D>))
+  DisjointClasses(<http://example.org/m#C1> <http://example.org/m#C2>)
+  EquivalentClasses(<http://example.org/m#A> <http://example.org/m#B> )
+  FunctionalDataProperty(<http://example.org/m#dp>)
+== OWL API 4.0.2 : o1-noann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#D> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "1"^^xsd:integer)))
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  Declaration(Datatype(<http://example.org/m#D>))
+  DisjointClasses(<http://example.org/m#C1> <http://example.org/m#C2>)
+  EquivalentClasses(<http://example.org/m#A> <http://example.org/m#B> )
+  FunctionalDataProperty(<http://example.org/m#dp>)
+== OWL API 4.5.29 : o1-noann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#D> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "1"^^xsd:integer)))
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  Declaration(Datatype(<http://example.org/m#D>))
+  DisjointClasses(<http://example.org/m#C1> <http://example.org/m#C2>)
+  EquivalentClasses(<http://example.org/m#A> <http://example.org/m#B>)
+  FunctionalDataProperty(<http://example.org/m#dp>)
+== OWL API 5.1.20 : o1-noann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#D> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "1"^^xsd:integer)))
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  Declaration(Datatype(<http://example.org/m#D>))
+  DisjointClasses(<http://example.org/m#C1> <http://example.org/m#C2>)
+  EquivalentClasses(<http://example.org/m#A> <http://example.org/m#B>)
+  FunctionalDataProperty(<http://example.org/m#dp>)
+== OWL API 5.5.1 : o1-noann.omn
+FORMAT ManchesterSyntaxDocumentFormat
+  DatatypeDefinition(<http://example.org/m#D> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "1"^^xsd:integer)))
+  Declaration(Class(<http://example.org/m#A>))
+  Declaration(Class(<http://example.org/m#B>))
+  Declaration(Class(<http://example.org/m#C1>))
+  Declaration(Class(<http://example.org/m#C2>))
+  Declaration(DataProperty(<http://example.org/m#dp>))
+  Declaration(Datatype(<http://example.org/m#D>))
+  DisjointClasses(<http://example.org/m#C1> <http://example.org/m#C2>)
+  EquivalentClasses(<http://example.org/m#A> <http://example.org/m#B>)
+  FunctionalDataProperty(<http://example.org/m#dp>)

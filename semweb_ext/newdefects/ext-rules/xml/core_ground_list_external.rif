@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RIF-Core: p(List(External(func:numeric-add(1 2)))) as a fact -->
+<Document xmlns="http://www.w3.org/2007/rif#">
+ <payload><Group><sentence>
+  <Atom>
+   <op><Const type="http://www.w3.org/2007/rif#iri">http://example.org/p</Const></op>
+   <args ordered="yes">
+    <List><items ordered="yes">
+     <External><content><Expr>
+       <op><Const type="http://www.w3.org/2007/rif#iri">http://www.w3.org/2007/rif-builtin-function#numeric-add</Const></op>
+       <args ordered="yes"><Const type="http://www.w3.org/2001/XMLSchema#integer">1</Const><Const type="http://www.w3.org/2001/XMLSchema#integer">2</Const></args>
+     </Expr></content></External>
+    </items></List>
+   </args>
+  </Atom>
+ </sentence></Group></payload>
+</Document>

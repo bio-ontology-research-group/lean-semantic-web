@@ -1,0 +1,80 @@
+@prefix iso: <http://example.org/iso#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix dap: <http://example.org/dap#> .
+@prefix ga-courts: <http://example.org/ga-courts/> .
+@prefix mycity-bus: <http://example.org/mycity-bus/> .
+@prefix gsp: <http://www.opengis.net/ont/geosparql#> .
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdo: <https://schema.org/> .
+@prefix xhv: <http://www.w3.org/1999/xhtml/vocab#> .
+@prefix ex: <http://example.org/> .
+ex:errors
+  a dqv:QualityAnnotation ;
+  #this annotation is derived by the measurement
+  prov:wasGeneratedBy  ex:testingActivity;
+  oa:hasTarget ex:Dataset ;
+  oa:hasBody [
+    #errors/failed test description
+    a oa:TextualBody ;
+    rdf:value  """
+      <test-method duration-ms="47" finished-at="2015-09-29T11:50:00Z"
+        name="validate" signature="validate()" started-at="2015-09-29T11:50:00Z"
+        status="FAIL">
+        <exception class="java.lang.AssertionError">
+          <message>
+            Total validation errors found: 2
+          </message>
+        </exception>
+      </test-method>"""^^rdf:XMLLiteral ;
+    #it can be in any format supported by dc
+    dc:format  "application/xml" ;
+  ] ;
+  oa:motivatedBy dqv:qualityAssessment , oa:assessing ;
+  dqv:inDimension iso:compliance ;
+  .
+
+ex:testResult
+  a dqv:QualityMetadata ;
+  #  change the the dcterms:type according to the resulted compliance
+  dcterms:type <http://inspire.ec.europa.eu/metadata-codelist/DegreeOfConformity/conformant> ;
+  prov:wasAttributedTo <http://validator.example.org/> ;
+  prov:generatedAtTime "2018-05-27T02:52:02Z"^^xsd:dateTime ;
+  prov:wasGeneratedBy ex:testingActivity .
+
+# The graph contains the rest of the statements presented in the previous examples.
+# The graph is expressed according to TRIG syntax not TTL (see https://www.w3.org/TR/trig/)
+ex:testResult {
+  ex:testResult a dcat:Dataset ;
+  dqv:hasQualityMeasurement ex:measurement_complianceToDWBP ;
+  dqv:hasQualityAnnotation ex:errors .
+}
+
+#the testing activity
+ex:testingActivity a prov:Activity ;
+  prov:generated  ex:testResult ;
+  prov:use ex:Dataset ;
+  prov:wasAssociatedWith <http://validator.example.org/> ;
+  .

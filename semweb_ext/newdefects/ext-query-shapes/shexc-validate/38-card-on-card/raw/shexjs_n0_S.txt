@@ -1,0 +1,11 @@
+{
+  "type": "ShapeTest",
+  "node": "http://ex.example/#n0",
+  "shape": "http://ex.example/#S",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [],
+    "min": 0,
+    "max": 1
+  }
+}

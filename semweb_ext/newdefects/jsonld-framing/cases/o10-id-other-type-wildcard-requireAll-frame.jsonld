@@ -1,0 +1,8 @@
+{
+ "@context": {
+  "@vocab": "http://example.org/"
+ },
+ "@id": "http://example.org/a",
+ "@type": {},
+ "@requireAll": true
+}

@@ -1,0 +1,5 @@
+2026-12-11 14:57:25,074 ERROR org.obolibrary.robot.IOHelper - Input ontology contains 2 triple(s) that could not be parsed:
+ - _:genid-nodeid-node1k9ife5qlx16 <http://www.w3.org/2002/07/owl#unionOf> _:genid-nodeid-node1k9ife5qlx17.
+ - _:genid-nodeid-node1k9ife5qlx23 <http://www.w3.org/2002/07/owl#unionOf> _:genid-nodeid-node1k9ife5qlx24.
+
+2026-12-11 14:57:25,314 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations

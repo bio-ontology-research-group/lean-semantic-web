@@ -1,0 +1,16 @@
+## hermit time56-printed (time.ttl merged)
+AX ClassAssertion(<http://www.w3.org/2006/time#Instant> <http://example.org/time/teleconStart>)
+AX ObjectPropertyAssertion(<http://www.w3.org/2006/time#hasBeginning> <http://example.org/time/telecon> <http://example.org/time/teleconStart>)
+AX DataPropertyAssertion(<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://example.org/time/teleconStart> "2006-11-05T18:00:00-5:00"^^xsd:dateTimeStamp)
+hermit: EXCEPTION MalformedLiteralException: Literal "2006-11-05T18:00:00-5:00"^^<http://www.w3.org/2001/XMLSchema#dateTimeStamp> is malformed
+## hermit time56-fixed (time.ttl merged)
+AX ClassAssertion(<http://www.w3.org/2006/time#Instant> <http://example.org/time/teleconStart>)
+AX ObjectPropertyAssertion(<http://www.w3.org/2006/time#hasBeginning> <http://example.org/time/telecon> <http://example.org/time/teleconStart>)
+AX DataPropertyAssertion(<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://example.org/time/teleconStart> "2006-11-05T18:00:00-05:00"^^xsd:dateTimeStamp)
+hermit: consistent=true
+## openllet (OWLAPI 5) time56-printed
+merged axioms=1075 logical=278
+openllet: consistent=false
+## openllet (OWLAPI 5) time56-fixed
+merged axioms=1075 logical=278
+openllet: consistent=true

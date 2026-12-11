@@ -1,0 +1,9 @@
+@prefix : <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:a :p "1"^^xsd:double .
+:b :p "01"^^xsd:integer .
+:c :p "1.50"^^xsd:decimal .
+:d :p "1e0"^^xsd:double .
+:e :p "1.0"^^xsd:double .
+:f :p "back\\slash quote\" tab\t end" .
+:g :p "+5"^^xsd:integer .

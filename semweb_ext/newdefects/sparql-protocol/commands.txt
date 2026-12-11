@@ -1,0 +1,39 @@
+NSPP audit (SPARQL 1.1 Protocol, Graph Store HTTP Protocol, Service Description), 11 Dec 2026.
+All servers bound to 127.0.0.1, started for this audit and stopped afterwards. $S = $DATA/semweb-audit-scratch/newdefects/sparql-protocol (scratch and installs).
+
+Servers
+- Apache Jena Fuseki 6.3.0 (apache-jena-fuseki-6.3.0.tar.gz from dlcdn.apache.org), OpenJDK 21.0.11:
+    java -Xmx1g -jar $S/dl/apache-jena-fuseki-6.3.0/fuseki-server.jar --localhost --port 38431 --mem --update /ds
+    endpoints: /ds/sparql (query), /ds/update, /ds/data (GSP), /ds (combined)
+- Oxigraph server 0.5.14 (oxigraph_v0.5.14_x86_64_linux_gnu release binary):
+    oxigraph serve --location $S/run/oxdata --bind 127.0.0.1:38432
+    endpoints: /query, /update, /store
+- Eclipse RDF4J server 5.3.2 (rdf4j-http-server-5.3.2.war from Maven Central) on Apache Tomcat 9.0.125, -Xmx1g,
+    memory repository "test" created with PUT /rdf4j-server/repositories/test (config: rep.type openrdf:SailRepository, sail.type openrdf:MemoryStore)
+    endpoints: /repositories/test (query), /repositories/test/statements (update), /repositories/test/rdf-graphs/service (GSP)
+    (Tomcat 10.1.63 was tried first: RDF4J 5.3.2 still needs javax.servlet, so it failed to deploy.)
+- rdflib-endpoint 0.6.3 (rdflib 7.6.0, fastapi 0.167.0, uvicorn 0.56.0), pip venv:
+    rdflib-endpoint serve --host 127.0.0.1 --port 38433 --enable-update seed.trig
+    endpoint "/" (query and update). Its store is a single rdflib Graph, so named-graph updates fail
+    ("not enough values to unpack"); only its T1, T6 and service-description results are used.
+
+Probes
+- python3 -I run_tests.py <fuseki|oxigraph|rdf4j|rdflib> out_<server>.txt   (T_sd, T1..T13; every test resets the store with seed data)
+- inline Python summarising T3 (partial dataset) -> out_T3_summary.txt
+- ./extra_probes.sh (curl) -> out_extra.txt (X1 combined endpoint, X2 W3C test bad_update_dataset_conflict exact request,
+  X3 W3C test bad_update_non_utf8, X4 unknown HTTP methods, X5 Oxigraph Location after empty POST; the first X5 attempt
+  failed because TMPDIR was unset, X5c is the valid run)
+- curl GETs of the service description at each endpoint -> out_sd.txt
+
+Seed data (seed.trig): default graph <http://ex/d> <http://ex/p> "default"; graph <http://ex/g1> { <http://ex/x1> <http://ex/p> "g1" };
+graph <http://ex/g2> { <http://ex/x2> <http://ex/p> "g2" }.
+Note: RDF4J's default graph for queries is the union of all graphs (its implementation-defined default dataset), so
+rows ('-', 'x1', ...) appear in its dumps; this does not affect the protocol-dataset tests.
+
+Documents read (fetched 11 Dec 2026 with a generic client name)
+- live RECs https://www.w3.org/TR/sparql11-protocol/ , /sparql11-http-rdf-update/ , /sparql11-service-description/ (byte-identical to the translator's saved copies)
+- https://www.w3.org/2013/sparql-errata (rev 1.72, identical to saved copy)
+- SPARQL 1.2 WDs: sparql12-protocol (20 Nov 2026), sparql12-graph-store-protocol (19 Nov 2026), sparql12-service-description (2 Dec 2026), sparql12-results-csv-tsv (19 Nov 2026)
+- editor's drafts: spec/index.html on main of github.com/w3c/sparql-protocol, w3c/sparql-graph-store-protocol, w3c/sparql-service-description
+- W3C test manifests: rdf-tests sparql/sparql11/protocol/manifest.ttl, graph-store-protocol/manifest-indirect.ttl (checkout 5a757a5)
+- namespace document http://www.w3.org/ns/sparql-service-description (Accept: text/turtle), identical to the saved sd.ttl

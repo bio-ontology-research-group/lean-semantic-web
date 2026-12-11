@@ -1,0 +1,31 @@
+Prefix(:=<http://example.org/m#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(<http://example.org/m>
+
+Declaration(Datatype(:NegInt))
+Declaration(Datatype(:personAge))
+Declaration(Datatype(:teenAge))
+############################
+#   Datatypes
+############################
+
+# Datatype: :NegInt (:NegInt)
+
+DatatypeDefinition(:NegInt DatatypeRestriction(xsd:integer xsd:maxExclusive "0"^^xsd:integer))
+
+# Datatype: :personAge (:personAge)
+
+DatatypeDefinition(:personAge DatatypeRestriction(xsd:integer xsd:minInclusive "150"^^xsd:integer xsd:maxInclusive "0"^^xsd:integer))
+
+# Datatype: :teenAge (:teenAge)
+
+DatatypeDefinition(:teenAge DatatypeRestriction(xsd:integer xsd:minInclusive "19"^^xsd:integer xsd:maxExclusive "12"^^xsd:integer))
+
+
+)

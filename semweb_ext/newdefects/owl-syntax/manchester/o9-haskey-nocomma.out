@@ -1,0 +1,85 @@
+== OWL API 3.5.7 : o9-haskey-nocomma.omn
+NOTE no format hint in this version; calling parser org.coode.owlapi.manchesterowlsyntax.ManchesterOWLSyntaxOntologyParser directly
+LOAD-ERROR ManchesterOWLSyntaxParserException: Encountered k2 at line 6 column 13. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Rule:
+	Datatype:
+	DataProperty:
+	ObjectProperty:
+	DisjointProperties:
+	ValuePartition:
+	EquivalentClasses:
+	Import:
+	Prefix:
+	DisjointClasses:
+	Class:
+	SameIndividual:
+	DifferentIndividuals:
+ (Line 6)
+== OWL API 4.0.2 : o9-haskey-nocomma.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o9-haskey-nocomma.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4ddbbdf8
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@4ddbbdf8
+Encountered k2 at line 6 column 13. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Datatype:
+	DataProperty:
+	ObjectP...
+== OWL API 4.5.29 : o9-haskey-nocomma.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o9-haskey-nocomma.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@6aaceffd
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@6aaceffd
+    Stack trace:
+Encountered k2 at line 6 column 13. Expected one of:
+	Individual:
+	AnnotationProperty:
+	or
+	Datatype:
+	D...
+== OWL API 5.1.20 : o9-haskey-nocomma.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o9-haskey-nocomma.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@568ff82
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@568ff82
+    Stack trace:
+Encountered k2 at line 6 column 13. Expected one of:
+	Individual:
+	AnnotationProperty:
+	Datatype:
+	DataPro...
+== OWL API 5.5.1 : o9-haskey-nocomma.omn
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/semweb_ext/newdefects/owl-syntax/manchester/o9-haskey-nocomma.omn
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@3c73951
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.manchestersyntax.parser.ManchesterOWLSyntaxOntologyParser@3c73951
+    Stack trace:
+Encountered k2 at line 6 column 13. Expected one of:
+	Individual:
+	AnnotationProperty:
+	or
+	Datatype:
+	Dat...

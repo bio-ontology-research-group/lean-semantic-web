@@ -1,0 +1,5 @@
+Prefix: xsd: <http://example.org/notxsd#>
+Prefix: : <http://example.org/m#>
+Ontology: <http://example.org/m>
+DataProperty: dp
+  Range: xsd:integer
