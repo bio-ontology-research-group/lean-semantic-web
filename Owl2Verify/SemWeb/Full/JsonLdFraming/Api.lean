@@ -11,9 +11,9 @@ import Owl2Verify.SemWeb.Full.JsonLdFraming.Algorithm
   The algorithms of the JSON-LD 1.1 API that frame() calls (the expand method with the
   frameExpansion option, Context Processing, Inverse Context Creation, the compact method,
   IRI compacting, IRI expansion of a top-level key, the LoadDocumentCallback) are PARAMETERS
-  (`Processors`): they belong to another specification.  The asynchronous Promise of step 1
-  and the JSON serialisation of step 22 are not modelled (the result is returned in the
-  internal representation).
+  (`Processors`): they belong to another specification.  The asynchronous Promise of steps 1
+  and 22 is not modelled; `frameApi` returns the internal representation and `frameApiJson`
+  adds the JSON serialisation of step 22 (completion pass).
 -/
 
 namespace Owl2Verify.SemWeb.Full.JsonLdFraming
@@ -239,8 +239,8 @@ def resolveInput {Ctx Inv : Type} (P : Processors Ctx Inv) (options : JsonLdOpti
   | .json v => pure (v, none)
 
 /-- §5.1 `JsonLdProcessor.frame(input, frame, options)`: "Frames the given input using frame
-according to the steps in the Framing Algorithm".  Step 1 (the Promise) and step 22 (the JSON
-serialisation) are not modelled; the result is in the internal representation. -/
+according to the steps in the Framing Algorithm".  Step 1 (the Promise) is not modelled; the
+result is in the internal representation (step 22's serialisation: `frameApiJson`). -/
 def frameApi {Ctx Inv : Type} (P : Processors Ctx Inv) (R : Readings) (isIRI : String → Bool)
     (input frame : JsonLdInput) (options : JsonLdOptions := {}) : M JValue := do
   -- 2. / 3.
@@ -299,6 +299,15 @@ def frameApi {Ctx Inv : Type} (P : Processors Ctx Inv) (R : Readings) (isIRI : S
   let compacted := replaceNull compacted
   -- 21.
   return applyOmitGraph options.omitGraphFlag compacted
+
+/-- §5.1 frame() including step 22: "Resolve the promise with compacted results, transforming
+compacted results from the internal representation to a JSON serialization."  The Promise
+(steps 1, 22) is not modelled; the serialisation is `JValue.serialize` ([RFC8259]).  Added in
+the completion pass. -/
+def frameApiJson {Ctx Inv : Type} (P : Processors Ctx Inv) (R : Readings) (isIRI : String → Bool)
+    (input frame : JsonLdInput) (options : JsonLdOptions := {}) : M String := do
+  let compacted ← frameApi P R isIRI input frame options
+  return compacted.serialize
 
 /-! ## Checks of the post-processing steps -/
 

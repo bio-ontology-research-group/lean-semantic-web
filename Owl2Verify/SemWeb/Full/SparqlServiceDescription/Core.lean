@@ -152,7 +152,9 @@ without any query parameter strings provided", at the service endpoint. -/
 def IsDescriptionRequest (ep : String) (r : HttpRequest) : Prop :=
   r.method = Method.get ∧ r.url = ep ∧ r.query = none
 
-/-- HTTP success class (the document does not name a status code, see Observations). -/
+/-- HTTP success class.  The document names no status code; "return a service description
+document" is read under HTTP semantics as a successful (2xx) response, and the document's own
+traces in Section 4 show `200 OK` (review NSPP-27: not a defect). -/
 def statusOk (n : Nat) : Bool := 200 ≤ n && n < 300
 
 /-- The RDF graph a response carries, if any. -/
@@ -305,7 +307,10 @@ def docEntries : List DocEntry := [
   { sec := "3.4.8", name := "BasicFederatedQuery", paras := ["sd:BasicFederatedQuery, when used as the object of the sd:feature property, indicates that the SPARQL service supports basic federated query using the SERVICE keyword as defined by SPARQL 1.1 Federation Extensions [SPARQLFED]."],
     types := [.sd "Feature"], subPropertyOf := [], subClassOf := [], domain := [], range := [] }]
 
-/-- The published vocabulary file (Turtle form of `http://www.w3.org/ns/sparql-service-description`), one entry per subject, axiom by axiom. -/
+/-- The published vocabulary file (Turtle form of `http://www.w3.org/ns/sparql-service-description`), one entry per subject, axiom by axiom.
+Note (review NSPP-24, NSPP-25): the namespace document now serves the SPARQL 1.2 vocabulary,
+which adds `sd:supportedVersion`, `sd:SPARQLQuery` and `sd:SPARQLUpdate`; the differences to the
+1.1 Recommendation recorded below are the file being ahead of the 1.1 text, not a slip in it. -/
 def fileEntries : List FileEntry := [
   { name := "endpoint", types := [.rdf "Property", .owl "InverseFunctionalProperty"], subPropertyOf := [], subClassOf := [], domain := [.sd "Service"], range := [],
     label := "endpoint", comment := "The SPARQL endpoint of an sd:Service that implements the SPARQL Protocol service. The object of the sd:endpoint property is an IRI." },

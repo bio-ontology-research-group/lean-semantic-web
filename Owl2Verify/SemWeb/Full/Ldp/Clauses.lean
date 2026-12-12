@@ -50,13 +50,40 @@ def c4_2_1_5 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
   (∃ r, Hosted σ rq r) →
   rs.baseUri = (if rq.method = .POST ∧ rs.status = 201 then rs.location else some rq.uri)
 
+/-- 4.2.1.6, "requests that fail due to violation of those constraints": a create or update
+request to an LDPR whose content violates a constraint of the server on what clients may
+create or update: for PUT, content the server's own constraint rejects (`Policy.acceptable`,
+4.2.4.4) or that changes LDP-server-managed triples (`offending`, 4.2.4.3); for PATCH, the
+same for the patched graph; for POST, content the constraint rejects (resolved against some
+base, the URI the server will assign) or that supplies containment triples. -/
+def FailsByConstraint (P : Policy) (σ : Server) (rq : Req) : Prop :=
+  ∃ r, Hosted σ rq r ∧
+   ((rq.method = .PUT ∧ ∃ g, rq.body = .rdf g ∧
+       (P.acceptable (g.map (resolveTriple P r.uri)) = false ∨
+        offending σ r (g.map (resolveTriple P r.uri)) ≠ [])) ∨
+    (rq.method = .PATCH ∧ ∃ g, rq.patch (effGraph σ r) = some g ∧
+       (P.acceptable g = false ∨ offending σ r g ≠ [])) ∨
+    (rq.method = .POST ∧ ∃ g b, rq.body = .rdf g ∧
+       (P.acceptable (g.map (resolveTriple P b)) = false ∨
+        (g.map (resolveTriple P b)).any (containmentShape b) = true)))
+
 /-- 4.2.1.6: "LDP servers MUST publish any constraints on LDP clients' ability to create or
 update LDPRs, by adding a Link header with an appropriate context URI, a link relation of
 http://www.w3.org/ns/ldp#constrainedBy, and a target URI identifying a set of constraints, to
-all responses to requests that fail due to violation of those constraints." (The example
-names 4xx responses to refused PUT, POST, PATCH; the default context is the effective request
-URI.) -/
-def c4_2_1_6 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+all responses to requests that fail due to violation of those constraints ... unless the
+response is otherwise constrained, the default (the effective request URI) SHOULD be used":
+every 4xx answer to a request that violates a constraint (`FailsByConstraint`) carries the
+link to the constraints document, with the effective request URI as context. -/
+def c4_2_1_6 (P : Policy) (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  FailsByConstraint P σ rq → Is4xx rs →
+  ∃ l ∈ rs.links, l.target = P.constraints ∧ l.rel = V.constrainedBy ∧ l.context = some rq.uri
+
+/-- 4.2.1.6, "For example, a server that refuses resource creation requests via HTTP PUT,
+POST, or PATCH would return this Link header on its 4xx responses to such requests. The same
+Link header MAY be provided on other responses": the stronger behaviour of the reference
+server (the link on every 4xx answer to POST, PUT, PATCH), which the earlier translation used
+as the clause itself (review NDW-16). -/
+def c4_2_1_6_all4xx (σ : Server) (rq : Req) (rs : Resp) : Prop :=
   (∃ r, Hosted σ rq r) →
   (rq.method = .POST ∨ rq.method = .PUT ∨ rq.method = .PATCH) → Is4xx rs →
   ∃ l ∈ rs.links, l.rel = V.constrainedBy ∧ l.context = some rq.uri
@@ -142,9 +169,18 @@ def c4_2_4_5b (P : Policy) (σ σ' : Server) (rq : Req) (rs : Resp) : Prop :=
    containerWf r.model r.uri (putGraph σ r tg) = true) →
   rs.status ≠ 405 → rs.status = 428 ∧ σ' = σ
 
-/-- 4.2.6.1: "LDP servers MUST support the HTTP HEAD method", with the headers of GET (4.2.6
-note): the HEAD response has the status and all headers of the GET response and no entity. -/
-def c4_2_6_1 (σ : Server) (rqGet rqHead : Req) (rsGet rsHead : Resp) : Prop :=
+/-- 4.2.6.1: "LDP servers MUST support the HTTP HEAD method": a HEAD to an LDPR is answered
+like a GET (a success or a content-negotiation failure), never with 405. -/
+def c4_2_6_1 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  (∃ r, Hosted σ rq r) → rq.method = .HEAD → rs.status = 200 ∨ rs.status = 406
+
+/-- The notes of 4.2.6 ("HTTP generally requires that HEAD responses include the same headers
+as GET responses") and 5.2.6 ("HTTP recommends ..."), i.e. RFC 7231 4.3.2, "The server SHOULD
+send the same header fields in response to a HEAD request as it would have sent if the request
+had been a GET": the HEAD response has the status and all headers of the GET response and no
+entity.  A SHOULD of HTTP restated in notes, not an LDP MUST (review NDW-15); the earlier
+translation had it as the content of `c4_2_6_1`. -/
+def c4_2_6_sameHeaders (σ : Server) (rqGet rqHead : Req) (rsGet rsHead : Resp) : Prop :=
   rqGet.method = .GET → rqHead = { rqGet with method := .HEAD } →
   rsHead = { rsGet with graph := none, nrBody := none }
 
@@ -189,11 +225,15 @@ def c4_3_1_4 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
 
 /-- 4.3.1.10: "LDP servers MUST NOT require LDP clients to implement inferencing in order to
 recognize the subset of content defined by LDP ... all content defined by LDP must be
-explicitly represented": in the unhinted representation of a container, the containment
-triples of its stored state and its membership triples are in the response graph. -/
-def c4_3_1_10 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
-  ∀ r, Hosted σ rq r → r.model.isContainer = true → rq.method = .GET → rq.prefer = none →
-  ∀ g, rs.graph = some g → (∀ t ∈ r.graph, t ∈ g) ∧ (∀ t ∈ r.members, t ∈ g)
+explicitly represented": in the unhinted representation of an LDP-RS, its stored triples
+(for a container: with its containment triples) and the membership triples in which it is the
+membership resource are explicit; a container's own membership triples are explicit in its
+representation when the server counts them as part of the container's state
+(`Policy.membersInContainer`; Section 2 leaves this open, review NDW-5). -/
+def c4_3_1_10 (P : Policy) (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  ∀ r, Hosted σ rq r → r.model.isRS = true → rq.method = .GET → rq.prefer = none →
+  ∀ g, rs.graph = some g → (∀ t ∈ r.graph, t ∈ g) ∧ (∀ t ∈ memberTriplesFor σ r.uri, t ∈ g) ∧
+    (r.model.isContainer = true → P.membersInContainer = true → ∀ t ∈ r.members, t ∈ g)
 
 /-- 4.3.1.11: "A LDP client MUST preserve all triples retrieved from a LDP-RS using HTTP GET
 that it doesn't change whether it understands the predicates or not, when its intent is to
@@ -360,11 +400,15 @@ HTTP OPTIONS responses, listing POST request media type(s) supported by the serv
 def c5_2_3_13 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
   (∃ r, Hosted σ rq r) → rq.method = .OPTIONS → Method.POST ∈ rs.allow → rs.acceptPost.isSome
 
-/-- 5.2.4.2: "LDP servers that allow LDPR creation via PUT SHOULD NOT re-use URIs": this
-server does not create by PUT (4.2.4.6, MAY): a PUT never changes the set of hosted
-resources or the record of assigned URIs. -/
+/-- 5.2.4.2: "LDP servers that allow LDPR creation via PUT SHOULD NOT re-use URIs": a PUT
+that creates a resource (none at the request URI before, one after) uses a URI never assigned
+before; every assigned URI stays recorded; a PUT to an existing resource neither adds nor
+removes resources. -/
 def c5_2_4_2 (σ σ' : Server) (rq : Req) : Prop :=
-  rq.method = .PUT → SameUris σ σ' ∧ σ'.used = σ.used
+  rq.method = .PUT →
+  (σ.get? rq.uri = none → (σ'.get? rq.uri).isSome → rq.uri ∉ σ.used) ∧
+  (∀ v, v ∈ σ.used → v ∈ σ'.used) ∧
+  ((σ.get? rq.uri).isSome → SameUris σ σ' ∧ σ'.used = σ.used)
 
 /-- 5.2.5.1: "When a contained LDPR is deleted, the LDPC server MUST also remove the
 corresponding containment triple, which has the effect of removing the deleted LDPR from the
@@ -471,5 +515,94 @@ Accept-Post HTTP header SHOULD appear in the OPTIONS response for any resource t
 the use of the POST method." -/
 def c7_1_2 (σ : Server) (rq : Req) (rs : Resp) : Prop :=
   (∃ r, Hosted σ rq r) → (rs.acceptPost.isSome ↔ Method.POST ∈ rs.allow)
+
+/-! ## Clauses added in the completion pass (December 2026) -/
+
+/-- 4.2.1.5, second case: "and to the URI of the created resource when the request results in
+the creation of a new resource", for a creation by PUT (4.2.4.6): the request URI is not
+hosted before, the answer is 201, and the base URI and `Location` are the request URI. -/
+def c4_2_1_5_put (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  rq.method = .PUT → σ.get? rq.uri = none → rs.status = 201 →
+  rs.baseUri = some rq.uri ∧ rs.location = some rq.uri
+
+/-- 4.2.4.3, second sentence: "LDP servers SHOULD provide a corresponding response body
+containing information about which properties could not be persisted": a PUT refused with 409
+whose RDF entity adds or removes LDP-server-managed triples names every such triple in the
+response body (`Resp.problem`). -/
+def c4_2_4_3_body (P : Policy) (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  ∀ r g, Hosted σ rq r → rq.method = .PUT → rq.body = .rdf g → rs.status = 409 →
+  let tg := g.map (resolveTriple P r.uri)
+  ∀ t, ((t ∈ tg ∧ managedShape σ r t = true ∧ t ∉ managedNow σ r) ∨
+        (t ∈ managedNow σ r ∧ t ∉ tg)) → t ∈ rs.problem
+
+/-- 4.2.4.4, second sentence (the same SHOULD): a PUT refused with 409 whose content the
+server's constraint does not accept reports the content in the body; since the constraint is a
+parameter on whole graphs, the whole resolved entity is reported. -/
+def c4_2_4_4_body (P : Policy) (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  ∀ r g, Hosted σ rq r → rq.method = .PUT → rq.body = .rdf g → rs.status = 409 →
+  P.acceptable (g.map (resolveTriple P r.uri)) = false →
+  ∀ t ∈ g.map (resolveTriple P r.uri), t ∈ rs.problem
+
+/-- 4.2.4.5, second sentence: "LDP servers SHOULD require the HTTP If-Match header and HTTP
+ETags to detect collisions": a server that requires them (`Policy.requireIfMatch`) never
+accepts a PUT or PATCH without `If-Match`, and such a request changes nothing. -/
+def c4_2_4_5_require (P : Policy) (σ σ' : Server) (rq : Req) (rs : Resp) : Prop :=
+  P.requireIfMatch = true → (∃ r, Hosted σ rq r) → (rq.method = .PUT ∨ rq.method = .PATCH) →
+  rq.ifMatch = none → ¬ Is2xx rs ∧ σ' = σ
+
+/-- 7.2.2.1 to 7.2.2.4: the portions a `Prefer: return=representation` hint asks for, when it
+is not conflicting (only `include` or only `omit`, 7.2.2.3) and names at least one of the
+defined URIs (other URIs have no meaning, 7.2.2.4): `include` keeps the named portions, `omit`
+keeps the others.  `none`: no LDP-defined hint to respect. -/
+def HintKeep (h : Hints) : Option (Portion → Bool) :=
+  if h.retRep = false then none
+  else
+    match h.inc, h.exc with
+    | some i, none =>
+      let ps := i.filterMap Portion.ofIri
+      if ps.isEmpty then none else some (fun p => decide (p ∈ ps))
+    | none, some o =>
+      let ps := o.filterMap Portion.ofIri
+      if ps.isEmpty then none else some (fun p => decide (p ∉ ps))
+    | _, _ => none
+
+/-- 5.2.1.5: "LDP servers SHOULD respect all of a client's LDP-defined hints, for example
+which subsets of LDP-defined state the client is interested in processing, to influence the
+set of triples returned in representations of a LDPC", for every non-conflicting hint: the
+representation contains every triple of the kept portions (containment triples, the other
+stored triples = minimal-container triples, the container's membership triples) and nothing
+from a dropped portion, except that when the membership portion is kept the server may add
+triples about the members and the membership resource (6.3.2). -/
+def c5_2_1_5_all (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  ∀ r h keep g, Hosted σ rq r → r.model.isContainer = true → rq.method = .GET →
+  rq.prefer = some h → HintKeep h = some keep → rs.graph = some g →
+  (keep .containment = true → ∀ t ∈ r.graph, containmentShape r.uri t = true → t ∈ g) ∧
+  (keep .minimal = true → ∀ t ∈ r.graph, containmentShape r.uri t = false → t ∈ g) ∧
+  (keep .membership = true → ∀ t ∈ r.members, t ∈ g) ∧
+  (∀ t ∈ g, (keep .containment = true ∧ t ∈ r.graph ∧ containmentShape r.uri t = true) ∨
+            (keep .minimal = true ∧ t ∈ r.graph ∧ containmentShape r.uri t = false) ∨
+            keep .membership = true)
+
+/-- 5.2.3.6: "LDP servers SHOULD use the Content-Type request header to determine the request
+representation's format when the request has an entity body": a successful creation by POST
+from an RDF entity had an RDF media type the server accepts (or none, read as Turtle, 6.2.6);
+from a non-RDF entity, a stated media type the server accepts for LDP-NRs. -/
+def c5_2_3_6 (P : Policy) (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  rq.method = .POST → (∃ r, Hosted σ rq r) → rs.status = 201 →
+  (∀ g ct, rq.body = .rdf g → rq.contentType = some ct → ct ∈ P.acceptPost) ∧
+  (∀ d, rq.body = .raw d → ∃ ct, rq.contentType = some ct ∧ ct ∈ P.acceptNr)
+
+/-- 5.2.3.4, note: "LDP assumes that the interaction model of a resource is fixed when the
+resource is created": every resource hosted before and after a request keeps its model. -/
+def c5_2_3_4_fixed (σ σ' : Server) : Prop :=
+  ∀ u r r', σ.get? u = some r → σ'.get? u = some r' → r'.model = r.model
+
+/-- 5.5.1.2: "indirect container member creation is only well-defined by LDP when the document
+supplied by the client as input to the create request has an RDF media type": a POST of a
+non-RDF entity to a container whose `ldp:insertedContentRelation` is not `ldp:MemberSubject`
+does not create a member. -/
+def c5_5_1_2_rdfOnly (σ : Server) (rq : Req) (rs : Resp) : Prop :=
+  rq.method = .POST → ∀ c cf d, σ.get? rq.uri = some c → c.cfg = some cf →
+  cf.icr ≠ V.MemberSubject → rq.body = .raw d → rs.status ≠ 201
 
 end Owl2Verify.SemWeb.Full.Ldp

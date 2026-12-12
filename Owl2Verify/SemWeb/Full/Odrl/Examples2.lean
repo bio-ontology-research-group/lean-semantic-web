@@ -480,12 +480,13 @@ def ex23Duty : Rule := ((firstPerm ex23).linked "odrl:duty").headD (duty [] [])
 /-- A world with the given events in which duty constraints are relaxed after a consequence. -/
 def wEv (evs : List Event) : World := { w0 with events := evs, relaxed := fun _ => true }
 
-/-- IM 2.6.3 / 2.6.6, Example 23: the two readings of the duty-with-consequence text.  When only
-the consequence (`acceptTracking`) was carried out, reading A (first paragraph of 2.6.3) calls the
-duty fulfilled, reading B (original duty and consequence both required) does not. -/
-theorem ex23_readings :
-    (wEv [{ action := "odrl:acceptTracking" }]).dutyFulfilledA [] ex23Duty = true
-    ∧ (wEv [{ action := "odrl:acceptTracking" }]).dutyFulfilled [] ex23Duty = false
+/-- IM 2.6.3 / 2.6.6, Example 23: a consequence is an additional duty and never replaces the
+original one (IM 2.6.3 "That is, consequences are additional Duties that must also be
+fulfilled"; Example 23's use case "they will also be tracked").  When only the consequence
+(`acceptTracking`) was carried out, the duty to attribute is not fulfilled; when the attribution
+was made it is; when nothing was done it is not. -/
+theorem ex23_consequence_does_not_replace_duty :
+    (wEv [{ action := "odrl:acceptTracking" }]).dutyFulfilled [] ex23Duty = false
     ∧ (wEv [{ action := "odrl:acceptTracking" }, { action := "odrl:attribute" }]).dutyFulfilled [] ex23Duty = true
     ∧ (wEv []).dutyFulfilled [] ex23Duty = false := by
   decide +kernel

@@ -565,8 +565,11 @@ theorem skolem_entails {G : Graph} (hG : G.PredBnodeFree) (sk : BNode → Iri) :
     SimpleEntails (G.skolem sk) G := by
   rw [Graph.skolem_eq_image]; exact instance_entails hG _
 
-/-- Property 1 fails for generalized graphs: with `_:0 ↦ ex:p`, `sk({ex:a _:0 ex:c})` does not
-entail `{ex:a _:0 ex:c}` (review NRDF-3/NRDF-20). -/
+/-- Semantics 6, property 1, read for generalized graphs (Semantics 4 and Appendix A apply the
+definitions to generalized graphs): with `_:0 ↦ ex:p`, `sk({ex:a _:0 ex:c})` does not entail
+`{ex:a _:0 ex:c}` (review NRDF-3/NRDF-20).  This does not bear on Concepts Appendix B, whose
+sentence "This transformation produces a new graph which entails the original one" is about RDF
+graphs, where no blank node is a predicate; there `skolem_entails` proves it (review XRDF-8). -/
 theorem skolem_entails_fails_generalized :
     ¬ SimpleEntails (gBnPred.skolem (fun _ => ⟨"http://example.org/p"⟩)) gBnPred := by
   rw [Graph.skolem_eq_image]

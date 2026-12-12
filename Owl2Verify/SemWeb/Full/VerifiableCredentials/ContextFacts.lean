@@ -176,7 +176,8 @@ theorem redefine_name_same : (protectedRedefinitions (Json.obj [("name", Json.st
 theorem vocab_well_formed : vocabWellFormed = true := by decide
 theorem vocab_size : vocabEntries.length = 34 := by decide
 -- Comparisons of the context IRIs with the vocabulary's `schema:mentions` list (differences listed
--- in Observations 13 and 14 of the coverage file) were computed by evaluation (`#eval`); stating
+-- in Observations 13 and 14 of the coverage file; review NAP-57: they belong to the version 2.1
+-- draft served at the namespace, not to the Recommendation) were computed by evaluation (`#eval`); stating
 -- them as `decide` theorems exhausts the kernel's memory, so they are not theorems.
 theorem doc_properties_declared : docPropertiesMissing = [] := by decide
 theorem doc_classes_declared : docClassesMissing = [] := by decide
@@ -184,8 +185,11 @@ theorem doc_datatypes_declared : docDatatypesMissing = [] := by decide
 theorem base_classes_ranges : baseClassRangesAgree = true := by decide
 /-- Terms of the vocabulary that the document never mentions. -/
 theorem vocab_extra_terms : vocabNotInDoc = ["exchangeData", "expirationDate", "issuanceDate"] := by decide
-/-- 5.10 calls `confidenceMethod` and `renderMethod` reserved; the vocabulary marks the classes
-as reserved and the properties as stable. -/
+/-- In the version 2.1 draft of the vocabulary now served at the namespace URL (not the
+Recommendation's version 2.0), the classes `ConfidenceMethod`, `RenderMethod` are reserved and
+the properties stable.  This is a property of the draft, not a difference within the
+Recommendation (review NAP-58: refuted); version 2.0 agrees with 5.10, see
+`v2_reserved_agrees_with_5_10`. -/
 theorem reserved_status : ((vocabEntries.filter (fun e => e.status == "reserved")).map (·.name) == ["ConfidenceMethod", "RenderMethod"]
     && (vocabEntry? "confidenceMethod").map (·.status) == some "stable") = true := by decide
 /-- Domain of the properties: `holder` only on presentations, `termsOfUse` on both. -/
@@ -193,6 +197,20 @@ theorem property_domains :
     ((vocabEntry? "holder").map (·.domain) == some ["VerifiablePresentation"]
      && (vocabEntry? "termsOfUse").map (·.domain) == some ["VerifiableCredential", "VerifiablePresentation"]
      && (vocabEntry? "credentialSubject").map (·.domain) == some ["VerifiableCredential"]) = true := by decide
+/-- Section 5.10 ("none of these properties are defined by this specification"): in the
+Recommendation's vocabulary 2.0 exactly the two reserved properties and their classes are
+`reserved` (completion pass, review NAP-58). -/
+theorem v2_reserved_agrees_with_5_10 :
+    ((v2VocabularySource.filter (fun e => e.2.1 == "reserved")).map (·.1)
+      == ["ConfidenceMethod", "RenderMethod", "confidenceMethod", "renderMethod"]) = true := by decide
+
+/-- The version 2.1 draft differs from version 2.0 by the one name `exchangeData` (same
+declarations otherwise, same deprecated terms). -/
+theorem v21_minus_v2 :
+    ((vocabEntries.map (·.name)).filter (fun n => !((v2VocabularySource.map (·.1)).contains n)) == ["exchangeData"]
+     && (v2VocabularySource.map (·.1)).all (fun n => (vocabEntries.map (·.name)).contains n)
+     && ((v2VocabularySource.filter (·.2.2)).map (·.1) == ["expirationDate", "issuanceDate"])) = true := by decide
+
 /-- Deprecated 1.x terms are in the vocabulary (as deprecated), not in the context. -/
 theorem deprecated_terms : (vocabEntries.filter (·.deprecated)).map (·.name) = ["expirationDate", "issuanceDate"] := by decide
 

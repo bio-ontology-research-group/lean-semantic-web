@@ -38,11 +38,12 @@ against this model (`rs5a`).
 
 ## Summary
 
-* 120 inventory items: 94 full, 8 simplified, 9 parameter, 9 omitted (before the completion pass: 95 items, 59
-  full, 16 simplified, 8 parameter, 12 omitted). Six of the omitted items are non-normative prose without formal
+* 121 inventory items: 96 full, 7 simplified, 9 parameter, 9 omitted (before the second correction pass: 120
+  items, 94 / 8 / 9 / 9; before the completion pass: 95 items, 59 full, 16 simplified, 8 parameter, 12 omitted). Six of the omitted items are non-normative prose without formal
   content; three are stated properties not reached (lean graphs, Skolemization 3 and 4) or complexity claims.
-* 4,482 lines of Lean (Concepts 824, Semantics 1,699, Versions 445, BasicEncoding 260, Interpolation 608,
-  Patterns 640, top file 6); 235 theorems and 42 `example`s, all proved; no `sorry`, no `axiom`, no
+* 4,675 lines of Lean (Concepts 824, Semantics 1,699, Versions 445, BasicEncoding 260, Interpolation 611,
+  Patterns 830, top file 6); 248 theorems and 42 `example`s (before the second correction pass: 4,482 lines,
+  235 theorems), all proved; no `sorry`, no `axiom`, no
   `native_decide`. The only axioms used are `propext`, `Classical.choice`, `Quot.sound` (checked with
   `#print axioms` on 42 main results, scratch file `$DATA/semweb-audit-scratch/full/rdf12/complete/ax.lean`).
 * Three most important limits: (1) datatypes (XSD, HTML, XML, JSON), BCP47, the IRI grammar and the HTTP
@@ -66,7 +67,7 @@ against this model (`rs5a`).
 | Concepts 2 | Full and Basic conformance (graphs) | `ConformanceLevel`, `Graph.MeetsLevel`, `Triple.OnlyBasic` | full | The draft says "Full / Basic" (Observation 1). |
 | Concepts 2 | Full and Basic conformance (datasets) | `Dataset.MeetsLevel`, `Dataset.basic_to_full`, `Dataset.meetsLevel_default` | full | New row. |
 | Concepts 2.1 | version labels "1.2", "1.2-basic", "1.1" and their syntax column; 1.1 valid as 1.2-basic valid as 1.2 | `VersionLabel`, `VersionLabel.ofText`, `Graph.ConformsTo`, `Graph.ValidAs`, `Literal.WellFormed11`, `Graph.validAs_v12basic_v12`, `Graph.validAs_v11_v12basic`, `v11_not_v12basic` | full | Completion pass: was simplified. Literal well-formedness of each version now included; "1.1 valid as 1.2-basic" holds except for `rdf:dirLangString`-typed 1.1 literals (Observation 14). |
-| Concepts 2.1 | "Data conforming to version "1.1" has the same semantics under RDF 1.1 Semantics and under RDF 1.2 Semantics" | `rdf_reifies_from_empty` (1.2 half only) | simplified | New row. Needs RDF 1.1 Semantics in full (another module, not imported). Observation 15. |
+| Concepts 2.1 | "Data conforming to version "1.1" has the same semantics under RDF 1.1 Semantics and under RDF 1.2 Semantics" | `rdf_reifies_from_empty`, `reifies_data_entails_proposition` (1.2 half only) | simplified | New row. Needs RDF 1.1 Semantics in full (another module, not imported). Observation 15. |
 | Concepts 2.1 | in-line announcement "SHOULD be made early ... before serializing any feature depending on that version" | `AnnouncedBeforeFeatures`, `Triple.DependsOnVersion` | full | New row; checked on Figure 3 both ways. |
 | Concepts 2.1 Note | producers announce the minimum version the data complies with; consumers accept any | `minimumVersion`, `minimumVersion_le`, `minimumVersion_valid` | full | New row. |
 | Concepts 2.2 | RDF string, string identity | `RdfString`, `RdfString.identical` | full | Lean `String` is a sequence of Unicode scalar values. |
@@ -110,7 +111,7 @@ against this model (`rs5a`).
 | Concepts A.1 | rdf:HTML datatype | `DomDatatype.html` | parameter | DOM, HTML parsing, `normalize` are parameter fields. |
 | Concepts A.2 | rdf:XMLLiteral datatype | `DomDatatype.xmlLiteral` | parameter | Same; well-balancedness is a field. |
 | Concepts A.3 | rdf:JSON value space and lexical-to-value mapping | `JsonVal`, `JsonDatatype`, `JsonDatatype.toDatatype` | parameter | The JSON parser and xsd:double are parameters; equality of maps modulo member order is not formalised. |
-| Concepts B | replacing blank nodes by IRIs (Skolem IRIs); "produces a new graph which entails the original one" | `Term.skolem`, `Triple.skolem`, `Graph.skolem`, `isWellKnownGenid`, `skolem_entails`, `skolem_entails_fails_generalized` | full | Completion pass: was simplified. Entailment of the original proved for graphs without blank nodes in predicate position (all RDF graphs); false for generalized graphs (Observation 9). |
+| Concepts B | replacing blank nodes by IRIs (Skolem IRIs); "produces a new graph which entails the original one" | `Term.skolem`, `Triple.skolem`, `Graph.skolem`, `isWellKnownGenid`, `skolem_entails` | full | Completion pass: was simplified. Entailment of the original proved for graphs without blank nodes in predicate position, which covers every RDF graph, the only kind the sentence speaks of (second pass, review XRDF-8: `skolem_entails_fails_generalized` concerns Semantics 6 for generalized graphs, Observation 9, not this sentence). |
 | Concepts C.1 | downgrading: drop triples with triple terms; drop base directions | `Graph.dropTripleTerms`, `Graph.dropTripleTerms_basic`, `Literal.dropDir`, `Graph.mapLit`, `Graph.mapLit_dropDir_noDirection`, `Triple.IsRdf.mapLit` | full | Completion pass: was omitted (non-normative). |
 | Concepts C.1 | rewrite directional strings to i18n-namespace datatypes (JSON-LD 1.1) | `Literal.toI18n` | parameter | New row. The i18n datatype IRI construction belongs to JSON-LD 1.1; it is the argument `i18n`. |
 | Concepts C.1 | rewrite triple terms by basic encoding | see RDF 1.2 Interoperability rows | full | |
@@ -130,7 +131,8 @@ against this model (`rs5a`).
 | Semantics 4 | instance, proper instance, lean; Examples 1 and 2 | `Term.inst`, `Graph.IsInstance`, `Graph.IsProperInstance`, `Graph.Lean`, `ex1_not_lean`, `ex2_lean` | full | Both examples proved. |
 | Semantics 4 | "Any graph is an instance of itself, an instance of an instance of G is an instance of G, ... every triple in H is an instance of at least one triple in G" | `Graph.instance_refl`, `Graph.IsInstance.trans`, `Graph.IsInstance.triple`, `instComp`, `Term.inst_comp` | full | New row. |
 | Semantics 4 | isomorphic graphs | `Graph.Isomorphic` | full | Taken from Concepts 3.7. |
-| Semantics 4.1 | union, merge, standardizing apart | `Graph.union`, `Graph.rename`, `Graph.IsMerge` | simplified | Standardizes apart all blank nodes of the second graph, not only the shared ones; "the union is always an instance of the merge" and "merge and union are identical" without shared blank nodes are not proved (not reached). |
+| Semantics 4.1 | union, merge, standardizing apart | `Graph.union`, `Graph.rename`, `Graph.IsMerge` | full | Standardizes apart all blank nodes of both graphs by injective renamings (the merge is defined up to isomorphism, so any such copy is a merge). |
+| Semantics 4.1 | "The union is always an instance of the merge. If graphs have no blank nodes in common, then their merge and union are identical." | `Graph.union_instance_merge`, `Graph.union_isMerge`, `Graph.rename_id`, `Triple.IsRdf.appears_of_occurs` | full | Second pass: was part of the simplified 4.1 row. First sentence proved for RDF graphs (there every blank node that occurs also "appears", which `Graph.IsMerge` uses to keep the copies apart); second: the union of graphs without a common blank node is a merge of them. |
 | Semantics 5 | simple interpretation with injective `IT` (new in 1.2) | `SimpleInterp` | full | Common carrier with predicates IR, IP; `IL_eqv` is a representation field (Observation 5, refuted as a defect). |
 | Semantics 5 | semantic conditions for ground graphs (incl. ground triple terms) | `SimpleInterp.GDen`, `GTrue`, `GGraphTrue`, `den_of_gden`, `gden_of_den`, `satisfies_ground` | full | |
 | Semantics 5.1 | blank nodes, `[I+A]` including triple terms | `SimpleInterp.Den`, `TrueUnder`, `GraphTrueUnder`, `Satisfies`, `den_unique` | full | 10 December wording "blank nodes appearing in E": same condition (A is total; values elsewhere unused). |
@@ -229,8 +231,6 @@ model does not parse; the examples above are taken from the specifications thems
 * Semantics 6 / Appendix B: Skolemization properties 3 and 4 ("if sk(G) simply entails H then there is a graph H'
   such that G entails H' and H=sk(H')"; "sk(G) simply entails H if and only if G simply entails H" for H without
   the new IRIs).
-* Semantics 4.1: "The union is always an instance of the merge. If graphs have no blank nodes in common, then
-  their merge and union are identical."
 * Completeness of the generalized closures (Appendix A: "postulated to be complete"), the finiteness and
   polynomial-time claims, NP-completeness of simple entailment (`RdfCompletenessConjecture`,
   `RdfsCompletenessConjecture` are statements only; soundness of the closure as a whole is not proved, soundness
@@ -256,7 +256,7 @@ model does not parse; the examples above are taken from the specifications thems
    `IEXT(x)`. The statement itself is true (`every_graph_satisfiable`, with IEXT(x) = all pairs). Same proof,
    interpolation lemma: the Herbrand model puts "n in IP ... only when the triple <a n b> is in the graph", but a
    predicate that occurs only inside a triple term must also be in IP, or the triple term has no denotation
-   (`IT` is defined on IR x IP x IR). New. Possible specification defect (informative appendix, easy repair). Review: KNOWN, w3c/rdf-semantics issue #205 and PRs #206/#207 (NRDF-16). Fixed in the 10 December 2026 draft: "IEXT(x)= IR x IR" and a new Herbrand model with "IP is the set of all n such that some triple <a n b> appears in G" and IR closed under IT. Both checked here: `appB_model_new_satisfies` (every RDF graph is satisfied by the new model; generalized graphs with a non-IRI predicate are not covered by the text) and `herbInterp` / `herb_satisfies` / `interpolation_only_if`.
+   (`IT` is defined on IR x IP x IR). New. Possible specification defect (informative appendix, easy repair). Review: KNOWN, w3c/rdf-semantics issue #205 and PRs #206/#207 (NRDF-16). Fixed in the 10 December 2026 draft: "IEXT(x)= IR x IR" and a new Herbrand model with "IP is the set of all n such that some triple <a n b> appears in G" and IR closed under IT. Both checked here: `appB_model_new_satisfies` (every RDF graph is satisfied by the new model, which is what the proof claims: "This interpretation satisfies every RDF graph") and `herbInterp` / `herb_satisfies` / `interpolation_only_if`. Review (2nd round): refuted, XRDF-7, for the completion-pass remark that the new model "does not cover generalized graphs": the proof claims only RDF graphs, so nothing is missing; the remark is withdrawn (reworded above). The original observation stays KNOWN (NRDF-16).
 3. rdfs:Proposition. Quote: "RDFS also introduces the class rdfs:Proposition, whose extension is exactly
    the set of propositions". The only condition is "If exist x,y,z such that IT(x,z,y)=r then <r,
    I(rdfs:Proposition)> is in IEXT(I(rdf:type))", an inclusion (`IPR_subset_Proposition`); nothing forces the
@@ -284,7 +284,7 @@ model does not parse; the examples above are taken from the specifications thems
 9. IP versus IR. 5: "A mapping IS from IRIs into (IR union IP)", while blank-node mappings go into IR. For
    generalized graphs with a blank node in predicate position the interpolation lemma can fail when the denotation
    of a predicate is in IP but not in IR. Argued, not formalised. For standard RDF graphs no issue arises, and
-   `ip_ir` shows IP is inside IR in every RDF interpretation. New. Review: confirmed, narrow (NRDF-20, same as NRDF-3 for RDF 1.1). Now formalised: `instance_not_entails_generalized` (`ex:a ex:p ex:c` is an instance of `ex:a _:0 ex:c` but does not simply entail it) and `skolem_entails_fails_generalized`; the positive results are proved for graphs without blank nodes in predicate position (`instance_entails`, `skolem_entails`, `interpolation`).
+   `ip_ir` shows IP is inside IR in every RDF interpretation. New. Review: confirmed, narrow (NRDF-20, same as NRDF-3 for RDF 1.1). Now formalised: `instance_not_entails_generalized` (`ex:a ex:p ex:c` is an instance of `ex:a _:0 ex:c` but does not simply entail it) and `skolem_entails_fails_generalized`; the positive results are proved for graphs without blank nodes in predicate position (`instance_entails`, `skolem_entails`, `interpolation`). Review (2nd round): refuted, XRDF-8, for the completion-pass addition applying `skolem_entails_fails_generalized` to Concepts Appendix B: that sentence ("produces a new graph which entails the original one") is about RDF graphs, where no blank node is a predicate, and `skolem_entails` proves it; the theorem bears only on Semantics 6 read for generalized graphs (NRDF-20). Its doc comment and the Concepts B row now say so.
 10. rdfD1 and language-tagged literals. The pattern is written for `"sss"^^ddd`; read literally it does not apply to
     language-tagged strings. Choice: any well-formed literal whose datatype IRI is in D. Already in the earlier
     audit (RS-4). Review: already audited (NRDF-25).
@@ -303,7 +303,7 @@ model does not parse; the examples above are taken from the specifications thems
     1.1 data (a literal with an unknown datatype); in RDF 1.2, Concepts 3.4 requires a language tag and a base
     direction for exactly that datatype IRI, so the same data is not valid 1.2-basic data. Proved:
     `v11_not_v12basic`. Choice: the sentence holds when `rdf:dirLangString` is not used as a datatype IRI
-    (`Graph.validAs_v11_v12basic`). New. Possible specification defect (narrow; the example is unlikely data).
+    (`Graph.validAs_v11_v12basic`). New. Possible specification defect (narrow; the example is unlikely data). Review (2nd round): CONFIRMED-NORMATIVE, XRDF-9 (sentence added by w3c/rdf-concepts PR 261; RDF 1.2-aware parsers reject such data while §2.1 says it is valid; `v11_not_v12basic` judged faithful).
 15. "Same semantics" of 1.1 data. Concepts 2.1: "Data conforming to version "1.1" has the same semantics under RDF
     1.1 Semantics and under RDF 1.2 Semantics." RDF 1.2 adds the RDF axiom `rdf:reifies rdf:type rdf:Property .`,
     the RDFS axioms for `rdf:reifies` and `rdfs:Proposition`, pattern rdfs14a, and makes `rdf:dirLangString` a
@@ -311,13 +311,16 @@ model does not parse; the examples above are taken from the specifications thems
     rdf:Property .` under RDF 1.2 (`rdf_reifies_from_empty`) but not under RDF 1.1, where `rdf:reifies` is an
     ordinary IRI (argued; the 1.1 half needs the RDF 1.1 Semantics module, which is not imported). Choice: the row
     stays simplified; the sentence is read as a claim about the truth conditions of the data's own triples. New.
-    Possible specification defect (wording).
+    Possible specification defect (wording). Review (2nd round): CONFIRMED-NARROW, XRDF-10, with a sharper
+    witness: `ex:a rdf:reifies ex:b .` RDFS-entails `ex:b rdf:type rdfs:Proposition .` under RDF 1.2 (now
+    `reifies_data_entails_proposition`) and not under RDF 1.1 (argued, as before).
 16. "Some rdfs-valid triples" in RDF 1.2. The Section 9 table lists `rdf:XMLLiteral rdf:type rdfs:Class .` and
     `rdf:HTML rdf:type rdfs:Class .`, but 8 says these datatypes "MAY fail to [be recognized]", and no axiom names
     them. Proved: every other row is RDFS-valid for every D, and these two rows are when the IRI is in D
     (`rdfsValidTable_sound`, `classRow_recognized`). Already reported by the review (NRDF-1, confirmed as normative
     for RDF 1.1 and the RDF 1.2 drafts); the RDF 1.2 table also omits rdf:JSON, which is consistent with the
-    conditions.
+    conditions. Review (2nd round): ALREADY AUDITED, XRDF-6 (NRDF-1; the rdf:JSON remark is not a defect, as
+    said).
 17. RDF 1.2 Interoperability (non-normative Group Note Draft, 23 July 2026), basic decoding. 3.2: "if the input graph
     contains at the same time a triple term and an asserted triple (b, rdf:type, rdf:PropositionForm) where b is
     the same blank node", while 3.3 says "where b is a blank node"; "the same" has no antecedent. The decoding
@@ -325,7 +328,7 @@ model does not parse; the examples above are taken from the specifications thems
     proposition-form blank nodes form a cycle (`_:b1 rdf:propositionFormObject _:b2 . _:b2
     rdf:propositionFormObject _:b1 .`), which input not produced by basic encoding can contain. Choices: the 3.3
     wording (`basicDecode`); a cycle is an error (`decodeOne`). New; a draft note, not a defect of the two
-    specifications.
+    specifications. Review (2nd round): KNOWN, XRDF-12 (the note itself says "Issue 2: Write this algorithm").
 
 ## Completion pass (December 2026)
 
@@ -378,3 +381,43 @@ content); Semantics 5.3 lean property and Semantics 6 Skolemization 3 and 4 (not
 claims (need a cost model).
 Parameters (9, unchanged except one added): IRI grammar and resolution, BCP47, XSD and other datatype
 environments, rdf:HTML, rdf:XMLLiteral, rdf:JSON, the JSON-LD i18n datatype IRI construction (new).
+
+## Second correction pass (December 2026)
+
+Review report `audit/semweb/newdefects/ext-rdf.md` (XRDF-n); XRDF-6 to XRDF-10 and XRDF-12 concern this module.
+
+Corrections:
+* XRDF-7 (Observation 2 addition, refuted): the remark that the repaired Appendix B model "does not cover
+  generalized graphs" is withdrawn from the observation (the proof claims only RDF graphs). The doc comment of
+  `appB_model_new_satisfies` already said only that the claim is about RDF graphs; unchanged.
+* XRDF-8 (Observation 9 addition, refuted): `skolem_entails_fails_generalized` was listed against Concepts
+  Appendix B. Its doc comment (Interpolation part) now says it concerns Semantics 6 read for generalized graphs
+  and that the Concepts sentence, about RDF graphs, is proved by `skolem_entails`; the Concepts B table row no
+  longer lists it. Statement and name unchanged (the statement is true and is still what the name says).
+* XRDF-10 (Observation 15, CONFIRMED-NARROW): the reviewer's sharper witness added as
+  `reifies_data_entails_proposition` (Patterns part): `ex:a rdf:reifies ex:b .` RDFS-entails
+  `ex:b rdf:type rdfs:Proposition .` under RDF 1.2.
+* Review status added to Observations 2, 9 (refuted additions), 14 (CONFIRMED-NORMATIVE, XRDF-9), 15
+  (CONFIRMED-NARROW, XRDF-10), 16 (ALREADY AUDITED, XRDF-6), 17 (KNOWN, XRDF-12).
+
+Reviewer claims not followed: none.
+
+Rows moved to full: Semantics 4.1 (union, merge) was simplified; its two stated properties are now proved in a
+new row (`Graph.union_instance_merge` for RDF graphs, `Graph.union_isMerge`), so the row is full and the
+sentence leaves "Stated claims not proved". 13 new theorems, all in the Patterns part; no declaration renamed or
+deleted.
+
+Counts (recounted from the table): before 120 items, 94 full / 8 simplified / 9 parameter / 9 omitted, 4,482
+lines, 235 theorems; after 121 items, 96 / 7 / 9 / 9, 4,675 lines, 248 theorems.
+
+Still simplified (7): media-type parameter (RFC 9110 grammar only in simplified form); Concepts 2.1 "same
+semantics" (needs RDF 1.1 Semantics in full, another module); Concepts 5.1 XSD table (XSD 1.1 Part 2);
+Interoperability 3 properties (round trip on examples only); Semantics 9 rdfs:Proposition "exactly" (only an
+inclusion in the normative condition); Semantics Appendix B (lean and Skolem 3/4 proofs); Appendix C claim (b)
+(a metatheorem). Still omitted (9): unchanged (non-normative prose; lean property, Skolem 3 and 4 not reached;
+complexity claims).
+
+Compile: all seven files recompiled in dependency order (Concepts, Semantics, Versions, BasicEncoding,
+Interpolation, Patterns to `.olean`, then `Rdf12.lean`), zero errors. `#print axioms` on the new and changed
+theorems (scratch file `$DATA/semweb-audit-scratch/full/rdf12/wave5/ax.lean`): only `propext`,
+`Classical.choice`, `Quot.sound`.

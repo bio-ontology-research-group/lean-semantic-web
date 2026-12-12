@@ -318,9 +318,12 @@ theorem charset_rules_differ :
     Turtle.charsetOkB (some (cps! "iso-8859-1")) (cps! "<http://a/s> <http://a/p> <http://a/o> .") = false := by
   decide +kernel
 
-/-- Observation TTL-11: none of the documents mentions a byte order mark.  RFC 3629 decodes the
-UTF-8 BOM to U+FEFF, which is not white space in any of the four grammars, so a document starting
-with a BOM is not in the language. -/
+/-- Observation TTL-11, "character" reading: none of the documents mentions a byte order mark.
+If the initial U+FEFF is passed to the grammar as a character (RFC 3629 §6: "U+FEFF in the first
+position of a stream MAY be interpreted as a zero-width non-breaking space"), it is not white
+space in any of the four grammars, and a document starting with a BOM is not in the language.
+This is one of two readings the text admits (review XRDF-19); the other is
+`bom_signature_reading`. -/
 theorem bom_not_whitespace :
     (Turtle.parseBytes testParams [0xEF, 0xBB, 0xBF, 0x3C, 0x68, 0x3A, 0x73, 0x3E, 0x20, 0x3C, 0x68,
       0x3A, 0x70, 0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x6F, 0x3E, 0x20, 0x2E]).toOption = none ∧
@@ -329,6 +332,28 @@ theorem bom_not_whitespace :
       some [spo! "h:s" "h:p" "h:o"] ∧
     NTriples.conforms true [0xFEFF, 0x3C, 0x68, 0x3A, 0x73, 0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x70,
       0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x6F, 0x3E, 0x20, 0x2E] = false := by
+  decide +kernel
+
+/-- RFC 3629 §6, "signature" reading: "When interpreted as a signature, the Unicode standard
+suggests than an initial U+FEFF character may be stripped before processing the text."  In UTF-8
+the signature "will always appear as the octet sequence EF BB BF".  None of the four documents
+forbids the signature (RFC 3629 §6: "A protocol SHOULD forbid use of U+FEFF as a signature for
+those textual protocol elements that the protocol mandates to be always UTF-8"), so a decoder may
+strip it before the grammar applies. -/
+def Utf8.stripSignature : List Nat → List Nat
+  | 0xEF :: 0xBB :: 0xBF :: rest => rest
+  | bs => bs
+
+/-- Observation TTL-11, "signature" reading (review XRDF-19): with the initial EF BB BF stripped
+as a signature, the same BOM-prefixed bytes that `bom_not_whitespace` rejects give the triple, in
+Turtle and in N-Triples.  Both readings follow the text, and they disagree on the same bytes. -/
+theorem bom_signature_reading :
+    (Turtle.parseBytes testParams (Utf8.stripSignature [0xEF, 0xBB, 0xBF, 0x3C, 0x68, 0x3A, 0x73,
+      0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x70, 0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x6F, 0x3E, 0x20,
+      0x2E])).toOption = some [spo! "h:s" "h:p" "h:o"] ∧
+    (NTriples.parseBytes testParams true (Utf8.stripSignature [0xEF, 0xBB, 0xBF, 0x3C, 0x68, 0x3A,
+      0x73, 0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x70, 0x3E, 0x20, 0x3C, 0x68, 0x3A, 0x6F, 0x3E, 0x20,
+      0x2E])).toOption = some [spo! "h:s" "h:p" "h:o"] := by
   decide +kernel
 
 /-- The registrations agree with the media type constants of the parts. -/

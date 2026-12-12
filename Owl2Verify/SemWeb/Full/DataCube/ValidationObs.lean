@@ -12,13 +12,15 @@ namespace Owl2Verify.SemWeb.Full.DataCube
 
 /-! ## Observation 11: `HAVING` in IC-17 mentions the alias `?count` of the select clause -/
 
-/-- Read as written, with the aliases of the select clause visible in `HAVING`, IC-17 finds the
-point of the cube that lacks an observation for one measure. -/
-theorem ic17_with_aliases : violated dm {} v17 17 = true := by decide +kernel
+/-- With the aliases of the select clause visible in `HAVING` (the lenient reading of Jena and
+RDF4J, not SPARQL 1.1), IC-17 finds the point of the cube that lacks an observation for one
+measure. -/
+theorem ic17_with_aliases : violated dm lenientCfg v17 17 = true := by decide +kernel
 
-/-- Under the strict reading of SPARQL 1.1 section 18.2.4 (the select clause is evaluated after
-`HAVING`, so `?count` is unbound there and the comparison is an error), the query returns no
-solution on this graph. -/
+/-- Under SPARQL 1.1 section 18.2.4.2 ("expressions projected by the SELECT clause are not
+visible to the HAVING clause"; the default configuration since the completion pass), `?count`
+is unbound in `HAVING`, the comparison is an error, and the query returns no solution on this
+graph.  Confirmed on rdflib and Oxigraph by the second review (NDW-27). -/
 theorem ic17_strict_reading : violated dm {havingSeesAliases := false} v17 17 = false := by
   decide +kernel
 

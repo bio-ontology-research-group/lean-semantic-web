@@ -57,11 +57,13 @@ def ex9Obs : Graph :=
 /-- Example 9: the data set and its observations in normalized form. -/
 def ex9 : Graph :=
   [(eg "dataset-le1", rdfType, qb "DataSet"), (eg "dataset-le1", rdfs "label", en "Life expectancy"),
+   (eg "dataset-le1", rdfs "comment", en "Life expectancy within Welsh Unitary authorities - extracted from Stats Wales"),
    (eg "dataset-le1", qb "structure", eg "dsd-le")] ++ ex9Obs
 
 /-- Example 10: the abbreviated form, with the unit of measure on the data set. -/
 def ex10 : Graph :=
   [(eg "dataset-le1", rdfType, qb "DataSet"), (eg "dataset-le1", rdfs "label", en "Life expectancy"),
+   (eg "dataset-le1", rdfs "comment", en "Life expectancy within Welsh Unitary authorities - extracted from Stats Wales"),
    (eg "dataset-le1", qb "structure", eg "dsd-le"),
    (eg "dataset-le1", sdmxAttribute "unitMeasure", year)] ++
   (ex9Obs.filter (fun t => t.2.1 != sdmxAttribute "unitMeasure"))
@@ -132,6 +134,7 @@ observations; the dimension values are repeated on the observations. -/
 def ex11_12 : Graph := ex1to3 ++ sexDeclaration ++ sexCodeList ++
   [(eg "sliceByRegion", rdfType, qb "SliceKey"),
    (eg "sliceByRegion", rdfs "label", en "slice by region"),
+   (eg "sliceByRegion", rdfs "comment", en "Slice by grouping regions together, fixing sex and time values"),
    (eg "sliceByRegion", qb "componentProperty", eg "refPeriod"),
    (eg "sliceByRegion", qb "componentProperty", sdmxDimension "sex"),
    (eg "dsd-le-slice1", rdfType, qb "DataStructureDefinition"),
@@ -146,7 +149,9 @@ def ex11_12 : Graph := ex1to3 ++ sexDeclaration ++ sexCodeList ++
    (bn "e11e", qb "attribute", sdmxAttribute "unitMeasure"),
    (bn "e11e", qb "componentAttachment", qb "DataSet"),
    (eg "dsd-le-slice1", qb "sliceKey", eg "sliceByRegion"),
-   (eg "dataset-le2", rdfType, qb "DataSet"), (eg "dataset-le2", qb "structure", eg "dsd-le-slice1"),
+   (eg "dataset-le2", rdfType, qb "DataSet"), (eg "dataset-le2", rdfs "label", en "Life expectancy"),
+   (eg "dataset-le2", rdfs "comment", en "Life expectancy within Welsh Unitary authorities - extracted from Stats Wales"),
+   (eg "dataset-le2", qb "structure", eg "dsd-le-slice1"),
    (eg "dataset-le2", sdmxAttribute "unitMeasure", year), (eg "dataset-le2", qb "slice", eg "slice2"),
    (eg "slice2", rdfType, qb "Slice"), (eg "slice2", qb "sliceStructure", eg "sliceByRegion"),
    (eg "slice2", eg "refPeriod", period "2004"), (eg "slice2", sdmxDimension "sex", sdmxCode "sex-M"),

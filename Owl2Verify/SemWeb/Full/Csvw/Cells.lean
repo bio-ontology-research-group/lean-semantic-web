@@ -43,8 +43,9 @@ def numIntPart (gc : List Char) : Nat → List Char → Bool → Bool → List C
     (0-9), 5. followed by an optional exponent, consisting of an E followed by an optional + or
     - sign followed by one or more decimal digits (0-9), or 6. followed by an optional percent
     (%) or per-mille (‰) sign. or that are one of the special values: 1. NaN, 2. INF, or 3.
-    -INF."  Read with "or" between 5 and 6: an exponent or a percent/per-mille sign, not both
-    (Observation C2).  "Implementations MUST use the sign, exponent, percent, and per-mille
+    -INF."  The list says what implementations MUST at least recognise; it forbids nothing (review
+    NDW-43 refuted Observation C2 as a defect).  This transcription accepts exactly the listed
+    forms (an exponent or a percent/per-mille sign, not both), which the text permits.  "Implementations MUST use the sign, exponent, percent, and per-mille
     signs ... "-25%" must be interpreted as -0.25 and the string value "1E6" as 1000000." -/
 def parseNumberNoPattern (dc gc : List Char) (l : List Char) : NumParse :=
   if l = (chars "NaN") then .special .nan
@@ -538,5 +539,17 @@ example : parseDateTimeFmt .time "HH:mm x" "15:02 Z" = none := by decide +kernel
     recognised and proceed as if no date format pattern had been provided": M/D/YYYY (the
     pattern of Model §5.4 Example 7 / §8.2.1.1) is not one of the listed patterns. -/
 example : (parseDateTime .date (some (.str "M/D/YYYY")) "10/18/2010").warnings ≠ [] := by decide +kernel
+
+/-- Model §4.6.2 with the XSD order (completion pass): a dateTime minimum with a timezone; a
+    cell without timezone 13 hours after it is incomparable (an error), one 2 days after it
+    is valid; a duration maximum P1M is incomparable with P30D and exceeded by P32D. -/
+example : (parseCell sampleParams { datatype := { base := .dateTime, minimum := some "2015-01-01T00:00:00Z" } }
+      "2015-01-01T13:00:00").errors = ["minimum (incomparable)"] ∧
+    (parseCell sampleParams { datatype := { base := .dateTime, minimum := some "2015-01-01T00:00:00Z" } }
+      "2015-01-03T00:00:00").errors = [] ∧
+    (parseCell sampleParams { datatype := { base := .duration, maximum := some "P1M" } } "P30D").errors =
+      ["maximum (incomparable)"] ∧
+    (parseCell sampleParams { datatype := { base := .duration, maximum := some "P1M" } } "P32D").errors =
+      ["maximum"] := by decide +kernel
 
 end Owl2Verify.SemWeb.Full.Csvw

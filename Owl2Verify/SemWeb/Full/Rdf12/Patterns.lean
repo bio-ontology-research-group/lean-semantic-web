@@ -305,6 +305,16 @@ theorem rdf_reifies_from_empty (env : DtEnv) (D : Iri → Prop) :
   have := I.toSimpleInterp.sat_axiom I.rdf_axioms hax
   exact SimpleInterp.trueUnder_iri.2 ⟨_, _, .iri, .iri, this.1, this.2⟩
 
+/-- Observation 15, the witness of review XRDF-10: the graph `ex:a rdf:reifies ex:b .` (valid
+"1.1" data, where `rdf:reifies` is an ordinary IRI) RDFS-entails `ex:b rdf:type rdfs:Proposition .`
+under RDF 1.2 (axiom `rdf:reifies rdfs:range rdfs:Proposition`).  Under RDF 1.1 RDFS it does not
+(argued: no RDF 1.1 axiom or condition mentions either IRI; the RDF 1.1 half is not formalised
+here). -/
+theorem reifies_data_entails_proposition (env : DtEnv) (D : Iri → Prop) :
+    RdfsEntails env D (Triple.single ⟨exI "a", .iri rdfReifies, exI "b"⟩)
+      (Triple.single ⟨exI "b", .iri rdfType, .iri rdfsProposition⟩) :=
+  reifies_object_proposition _ _ _ rfl
+
 /-! ## 9 Consequences stated in the RDFS section -/
 
 section Rdfs
@@ -636,5 +646,185 @@ theorem Dataset.isomorphic_refl (D : Dataset) : D.Isomorphic D :=
 theorem isDatasetMerge_of_apart (Ds : List Dataset) (h : StandardizedApart Ds) :
     IsDatasetMerge Ds (datasetMerge Ds) :=
   ⟨Ds, rfl, fun _ _ => Dataset.isomorphic_refl _, h, rfl⟩
+
+/-! ## 4.1 Union and merge (second correction pass, December 2026) -/
+
+/-- The blank-node renaming used by `Graph.rename`, as an instance mapping. -/
+def renameMap (f : BNode → BNode) : BNode → Option Term := fun b => some (.bnode (f b))
+
+theorem Term.Occurs.rename {b : BNode} {x : Term} (f : BNode → BNode)
+    (h : Term.Occurs (.bnode b) x) : Term.Occurs (.bnode (f b)) (x.inst (renameMap f)) := by
+  induction h with
+  | refl => exact .refl _
+  | subS _ ih => exact .subS ih
+  | subP _ ih => exact .subP ih
+  | subO _ ih => exact .subO ih
+
+/-- An instance mapping that fixes every blank node occurring in `t` leaves `t` unchanged. -/
+theorem Term.inst_eq_self (M : BNode → Option Term) :
+    ∀ t : Term, (∀ b, Term.Occurs (.bnode b) t → M b = some (.bnode b)) → t.inst M = t
+  | .iri _, _ => rfl
+  | .lit _, _ => rfl
+  | .bnode b, h => by simp [Term.inst, h b (.refl _)]
+  | .tt s p o, h => by
+    simp only [Term.inst]
+    rw [Term.inst_eq_self M s (fun b hb => h b (.subS hb)),
+      Term.inst_eq_self M p (fun b hb => h b (.subP hb)),
+      Term.inst_eq_self M o (fun b hb => h b (.subO hb))]
+
+theorem Graph.rename_id (G : Graph) : G.rename (fun b => b) = G := by
+  funext t
+  apply propext
+  constructor
+  · rintro ⟨t0, h0, rfl⟩
+    have e : ∀ x : Term, x.inst (fun b => some (.bnode b)) = x :=
+      fun x => Term.inst_eq_self _ x (fun _ _ => rfl)
+    simpa [Triple.inst, e] using h0
+  · intro h
+    refine ⟨t, h, ?_⟩
+    have e : ∀ x : Term, x.inst (fun b => some (.bnode b)) = x :=
+      fun x => Term.inst_eq_self _ x (fun _ _ => rfl)
+    simp [Triple.inst, e]
+
+/-- Semantics 4.1: "If graphs have no blank nodes in common, then their merge and union are
+identical": the union of two graphs without a common blank node is a merge of them. -/
+theorem Graph.union_isMerge {G H : Graph} (h : ∀ b, ¬ (G.HasBNode b ∧ H.HasBNode b)) :
+    Graph.IsMerge G H (G.union H) :=
+  ⟨fun b => b, fun b => b, fun _ _ e => e, fun _ _ e => e,
+    by rw [Graph.rename_id, Graph.rename_id]; exact h,
+    by rw [Graph.rename_id, Graph.rename_id]⟩
+
+theorem Term.occurs_basic {x y : Term} (h : Term.Occurs x y) (hy : y.IsBasic = true) : x = y := by
+  cases h with
+  | refl => rfl
+  | _ => simp [Term.IsBasic] at hy
+
+theorem Term.isBasic_of_isIri {t : Term} (h : t.isIri = true) : t.IsBasic = true := by
+  cases t <;> simp_all [Term.isIri, Term.IsBasic]
+
+/-- In an RDF triple every blank node that occurs (at any depth) appears (Concepts 3.2). -/
+theorem Triple.IsRdf.appears_of_occurs {t : Triple} (ht : t.IsRdf) {b : BNode}
+    (h : Term.Occurs (.bnode b) t.s ∨ Term.Occurs (.bnode b) t.p ∨ Term.Occurs (.bnode b) t.o) :
+    t.Appears (.bnode b) := by
+  induction ht with
+  | basic hs hp ho =>
+    rcases h with h | h | h
+    · rw [Term.occurs_basic h (Term.isBasic_of_iriOrBnode hs)]; exact .subj
+    · dsimp only at h
+      have e := Term.occurs_basic h (Term.isBasic_of_isIri hp)
+      subst e; simp [Term.isIri] at hp
+    · rw [Term.occurs_basic h ho]; exact .obj
+  | nested hs hp _ ih =>
+    rcases h with h | h | h
+    · rw [Term.occurs_basic h (Term.isBasic_of_iriOrBnode hs)]; exact .subj
+    · dsimp only at h
+      have e := Term.occurs_basic h (Term.isBasic_of_isIri hp)
+      subst e; simp [Term.isIri] at hp
+    · cases h with
+      | subS h => exact .nested (ih (.inl h))
+      | subP h => exact .nested (ih (.inr (.inl h)))
+      | subO h => exact .nested (ih (.inr (.inr h)))
+
+/-- Renaming blank nodes keeps RDF triples RDF triples. -/
+theorem Triple.IsRdf.rename {t : Triple} (ht : t.IsRdf) (f : BNode → BNode) :
+    (t.inst (renameMap f)).IsRdf := by
+  induction ht with
+  | basic hs hp ho =>
+    rename_i s p o
+    refine .basic ?_ ?_ ?_
+    · cases s <;> simp_all [Term.inst, Term.isIriOrBnode, renameMap]
+    · cases p <;> simp_all [Term.inst, Term.isIri]
+    · cases o <;> simp_all [Term.inst, Term.IsBasic, renameMap]
+  | nested hs hp _ ih =>
+    rename_i s p a b c _
+    refine .nested ?_ ?_ ih
+    · cases s <;> simp_all [Term.inst, Term.isIriOrBnode, renameMap]
+    · cases p <;> simp_all [Term.inst, Term.isIri]
+
+theorem Graph.IsRdf.hasBNode_of_occ {G : Graph} (hG : G.IsRdf) {b : BNode}
+    (h : G.Occ (.bnode b)) : G.HasBNode b := by
+  obtain ⟨t, ht, ho⟩ := h
+  exact ⟨t, ht, (hG t ht).appears_of_occurs ho⟩
+
+theorem Graph.IsRdf.rename {G : Graph} (hG : G.IsRdf) (f : BNode → BNode) :
+    (G.rename f).IsRdf := by
+  rintro _ ⟨t, ht, rfl⟩
+  exact (hG t ht).rename f
+
+theorem Graph.occ_rename {G : Graph} {t : Triple} (ht : G t) (f : BNode → BNode) {b : BNode}
+    (h : Term.Occurs (.bnode b) t.s ∨ Term.Occurs (.bnode b) t.p ∨ Term.Occurs (.bnode b) t.o) :
+    (G.rename f).Occ (.bnode (f b)) :=
+  ⟨t.inst (renameMap f), ⟨t, ht, rfl⟩, by
+    rcases h with h | h | h
+    · exact .inl (Term.Occurs.rename f h)
+    · exact .inr (.inl (Term.Occurs.rename f h))
+    · exact .inr (.inr (Term.Occurs.rename f h))⟩
+
+/-- Semantics 4.1: "The union is always an instance of the merge."  Proved for RDF graphs (the
+standardizing apart of `Graph.IsMerge` is stated with "appears", which for RDF graphs covers every
+blank node, `Triple.IsRdf.appears_of_occurs`). -/
+theorem Graph.union_instance_merge {G H M : Graph} (hG : G.IsRdf) (hH : H.IsRdf)
+    (hM : Graph.IsMerge G H M) : (G.union H).IsInstance M := by
+  classical
+  obtain ⟨f, g, hf, hg, hd, rfl⟩ := hM
+  let N : BNode → Option Term := fun b' =>
+    if h1 : ∃ b, f b = b' ∧ (G.rename f).HasBNode b' then some (.bnode (Classical.choose h1))
+    else if h2 : ∃ c, g c = b' then some (.bnode (Classical.choose h2)) else none
+  have NG : ∀ b, (G.rename f).HasBNode (f b) → N (f b) = some (.bnode b) := by
+    intro b hb
+    have h1 : ∃ b0, f b0 = f b ∧ (G.rename f).HasBNode (f b) := ⟨b, rfl, hb⟩
+    simp only [N, dif_pos h1]
+    exact congrArg (fun x => some (Term.bnode x)) (hf (Classical.choose_spec h1).1)
+  have NH : ∀ c, (H.rename g).HasBNode (g c) → N (g c) = some (.bnode c) := by
+    intro c hc
+    have h1 : ¬ ∃ b0, f b0 = g c ∧ (G.rename f).HasBNode (g c) :=
+      fun ⟨_, _, hb⟩ => hd (g c) ⟨hb, hc⟩
+    have h2 : ∃ c0, g c0 = g c := ⟨c, rfl⟩
+    simp only [N, dif_neg h1, dif_pos h2]
+    exact congrArg (fun x => some (Term.bnode x)) (hg (Classical.choose_spec h2))
+  have backG : ∀ t, G t → (t.inst (renameMap f)).inst N = t := by
+    intro t ht
+    have key : ∀ x : Term, (x = t.s ∨ x = t.p ∨ x = t.o) → (x.inst (renameMap f)).inst N = x := by
+      intro x hx
+      rw [Term.inst_comp]
+      apply Term.inst_eq_self
+      intro b hb
+      have ho : Term.Occurs (.bnode b) t.s ∨ Term.Occurs (.bnode b) t.p ∨
+          Term.Occurs (.bnode b) t.o := by
+        rcases hx with rfl | rfl | rfl
+        · exact .inl hb
+        · exact .inr (.inl hb)
+        · exact .inr (.inr hb)
+      have := NG b ((hG.rename f).hasBNode_of_occ (Graph.occ_rename ht f ho))
+      simp [instComp, renameMap, Term.inst, this]
+    obtain ⟨s, p, o⟩ := t
+    simp only [Triple.inst, key s (.inl rfl), key p (.inr (.inl rfl)), key o (.inr (.inr rfl))]
+  have backH : ∀ t, H t → (t.inst (renameMap g)).inst N = t := by
+    intro t ht
+    have key : ∀ x : Term, (x = t.s ∨ x = t.p ∨ x = t.o) → (x.inst (renameMap g)).inst N = x := by
+      intro x hx
+      rw [Term.inst_comp]
+      apply Term.inst_eq_self
+      intro b hb
+      have ho : Term.Occurs (.bnode b) t.s ∨ Term.Occurs (.bnode b) t.p ∨
+          Term.Occurs (.bnode b) t.o := by
+        rcases hx with rfl | rfl | rfl
+        · exact .inl hb
+        · exact .inr (.inl hb)
+        · exact .inr (.inr hb)
+      have := NH b ((hH.rename g).hasBNode_of_occ (Graph.occ_rename ht g ho))
+      simp [instComp, renameMap, Term.inst, this]
+    obtain ⟨s, p, o⟩ := t
+    simp only [Triple.inst, key s (.inl rfl), key p (.inr (.inl rfl)), key o (.inr (.inr rfl))]
+  refine ⟨N, ?_⟩
+  funext t
+  apply propext
+  constructor
+  · rintro (h | h)
+    · exact ⟨t.inst (renameMap f), .inl ⟨t, h, rfl⟩, backG t h⟩
+    · exact ⟨t.inst (renameMap g), .inr ⟨t, h, rfl⟩, backH t h⟩
+  · rintro ⟨_, (⟨t0, h0, rfl⟩ | ⟨t0, h0, rfl⟩), rfl⟩
+    · exact (congrArg (G.union H) (backG t0 h0)).mpr (.inl h0)
+    · exact (congrArg (G.union H) (backH t0 h0)).mpr (.inr h0)
 
 end Owl2Verify.SemWeb.Full.Rdf12

@@ -223,12 +223,14 @@ def rows : List Row := [
   R [.composite, .list, .independents] pId 0 .must (some 1) .must "D"]
 
 /-- Roles whose resources MUST have exactly one `type`, namely their own class
-(Model 3.2.7, 4.2.1 to 4.2.8, 4.3.1, 4.3.2). -/
+(Model 3.2.7, 4.2.1 to 4.2.8, 4.3.1, 4.3.2, and the proposed model of Appendix D: "The set MUST
+have exactly 1 type class, taken from the options below", added in the completion pass). -/
 def exactTypeRoles : List (Role × String × String) := [
   (.choice, cChoice, "3.2.7"), (.fragSel, cFragment, "4.2.1"), (.cssSel, cCss, "4.2.2"),
   (.xpathSel, cXPath, "4.2.3"), (.tqSel, cTextQuote, "4.2.4"), (.tpSel, cTextPosition, "4.2.5"),
   (.dpSel, cDataPosition, "4.2.6"), (.svgSel, cSvg, "4.2.7"), (.rangeSel, cRange, "4.2.8"),
-  (.timeState, cTimeState, "4.3.1"), (.httpState, cHttpState, "4.3.2")]
+  (.timeState, cTimeState, "4.3.1"), (.httpState, cHttpState, "4.3.2"),
+  (.composite, cComposite, "D"), (.list, cList, "D"), (.independents, cIndependents, "D")]
 
 /-- The role a class name gives (type-driven roles). -/
 def classRole : String → Option Role

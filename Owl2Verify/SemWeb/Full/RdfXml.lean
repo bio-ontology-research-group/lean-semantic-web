@@ -3,6 +3,9 @@ import Owl2Verify.SemWeb.Full.RdfXml.Grammar
 import Owl2Verify.SemWeb.Full.RdfXml.Harness
 import Owl2Verify.SemWeb.Full.RdfXml.Examples
 import Owl2Verify.SemWeb.Full.RdfXml.Suite
+import Owl2Verify.SemWeb.Full.RdfXml.Suite2
+import Owl2Verify.SemWeb.Full.RdfXml.Completion
+import Owl2Verify.SemWeb.Full.RdfXml.Schema
 
 /-!
 # RDF 1.1 XML Syntax: complete Lean translation (entry module)
@@ -19,7 +22,13 @@ Parts:
   transformation `parse` from a document information item to triples;
 * `RdfXml/Harness.lean`: test parameters, transcription builders, isomorphism certificate;
 * `RdfXml/Examples.lean`: Examples 1–20 of section 2;
-* `RdfXml/Suite.lean`: a sample of the official RDF/XML test suite (positive and negative).
+* `RdfXml/Suite.lean`: a sample of the official RDF/XML test suite (positive and negative);
+* `RdfXml/Suite2.lean`: the rest of the suite but two cases (completion pass), and an
+  exclusive-canonical instance of the XML-literal parameter;
+* `RdfXml/Completion.lean`: items added by the completion pass (BLANK_NODE_LABEL and the label
+  proofs, the strict reading of §5.1, NFC as a parameter, the informative notes, §8 with the
+  Letter class as a parameter);
+* `RdfXml/Schema.lean`: Appendix C.1, the informative RELAX NG schema, as a validator.
 
 This module adds structural facts stated or relied on by the document.  Coverage table:
 `audit/semweb/coverage/rdf-xml.md`.
@@ -200,6 +209,15 @@ def serializable (g : List Triple) : Bool :=
   g.all fun t =>
     (qnameSplit t.p).isSome && !syntaxTerms.contains t.p &&
     (match t.o with | .typed _ d => d != rdf "HTML" | _ => true)
+
+/-- `qnameSplit` is the instance of the parameterised split of `Completion.lean` that reads
+"Letter or '_'" as an NCName start character. -/
+theorem qnameSplit_eq_with (iri : String) :
+    qnameSplit iri = qnameSplitWith isNCNameStartChar iri := rfl
+
+/-- `serializable` is the corresponding instance of `serializableWith`. -/
+theorem serializable_eq_with (g : List Triple) :
+    serializable g = serializableWith isNCNameStartChar g := rfl
 
 theorem serializable_examples :
     qnameSplit "http://example.org/stuff/1.0/editor" = some ("http://example.org/stuff/1.0/", "editor") ∧

@@ -8,9 +8,10 @@ import Owl2Verify.SemWeb.Full.SparqlResults.Core
   Modelling: a namespace-aware XML element tree (`XNode`) is the "abstract document".  Parsing
   XML characters into the tree and printing it back (entity escaping, `<?xml?>` declaration,
   encodings, namespace prefixes) is a PARAMETER (`XmlCodec`).  The serialiser `toXml` and
-  reader `fromXml` are fully executable; `xmlValid` is the normative RELAX NG schema
-  (result.rnc) / W3C XML Schema (result.xsd), with the XSD datatypes `xs:NMTOKEN` and
-  `xs:anyURI` as parameters (`XsdLex`).
+  reader `fromXml` are fully executable; `xmlValidRnc` is the normative RELAX NG schema
+  (result.rnc), `xmlValidXsd` the W3C XML Schema (result.xsd), and `xmlValid` their
+  disjunction (section 2), with the XSD datatypes `xs:NMTOKEN` and `xs:anyURI` as parameters
+  (`XsdLex`).
 -/
 
 namespace Owl2Verify.SemWeb.Full.SparqlResults
@@ -229,6 +230,14 @@ def fromXml (x : XNode) : Option SrDoc :=
           | none => none
     | _ => none
 
+/-- XML 2.2: `link` "with an href attribute containing a relative URI ... The relative URI is
+resolved against the in-scope base URI which is usually the query results format document URI."
+Reference resolution is RFC 3986 section 5 (another specification): a PARAMETER `resolve`
+(base, reference ↦ target).  The abstract document keeps the `href` text as written. -/
+def Header.resolvedLinks (resolve : String → String → String) (base : String) (h : Header) :
+    List String :=
+  h.links.map (resolve base)
+
 /-! ## XML character-level parsing and printing: a parameter -/
 
 /-- Parameter (section 2: "an XML document"; the XML 1.0 syntax is another specification).
@@ -239,7 +248,22 @@ structure XmlCodec where
   parse : String → Option XNode
   parse_print : ∀ x, parse (print x) = some x
 
-/-! ## XML Schema (section 4) -/
+/-! ## XML Schemas (section 4)
+
+Section 2: "A SPARQL Results Document is an XML document that is valid with respect to either
+the RELAX NG XML Schema or the W3C XML Schema in Section 4."  Both schemas are transcribed as
+executable checkers over the element tree.  They declare the same elements; they differ, as
+schema LANGUAGES, in three places, which `SchemaFlavor` records:
+* attributes in the `xsi:` namespace: result.rnc allows only `xsi:schemaLocation`, and only on
+  `sparql` (`xsiSchemaLoc?`); a W3C XML Schema processor allows `xsi:schemaLocation` and
+  `xsi:noNamespaceSchemaLocation` on every element (XML Schema Part 1, 3.3.4 and 3.4.4);
+  `xsi:type` and `xsi:nil` are rejected here (the elements are not nillable; `xsi:type` naming a
+  derived type is not modelled);
+* whitespace inside the empty elements `variable` and `link`: RELAX NG ignores whitespace-only
+  text there; XML Schema requires the content to be absent;
+* `xml:lang`: `text` in result.rnc; in result.xsd the attribute of xml.xsd, whose type is the
+  union of `xs:language` and the empty string.
+-/
 
 /-- Parameters: the XSD datatypes `xs:NMTOKEN` (needs the XML 1.0 NameChar tables) and
 `xs:anyURI` (any string for XSD 1.0 processors, but kept abstract). -/
@@ -258,102 +282,155 @@ def isPositiveInteger (s : String) : Bool :=
   let ds := match cs with | '+' :: r => r | _ => cs
   !ds.isEmpty && ds.all Char.isDigit && ds.any (· != '0')
 
-/-- Attribute declarations: (name, required?, datatype check); `xsi:*` attributes are always
-allowed (result.rnc `xsiSchemaLoc?`). -/
-def allowedAttrs (spec : List (QName × Bool × (String → Bool))) (a : List (QName × String)) :
-    Bool :=
-  a.all (fun p => p.1.ns == xsiNs || spec.any (fun s => s.1 == p.1 && s.2.2 p.2)) &&
+def isAsciiAlpha (c : Char) : Bool := ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z')
+def isAsciiAlnum (c : Char) : Bool := isAsciiAlpha c || ('0' ≤ c && c ≤ '9')
+
+/-- Inside a subtag of `-[a-zA-Z0-9]{1,8}`, `n` characters read so far (structural). -/
+def xsLangSub : Nat → List Char → Bool
+  | n, [] => 0 < n && n ≤ 8
+  | n, '-' :: r => 0 < n && n ≤ 8 && xsLangSub 0 r
+  | n, c :: r => isAsciiAlnum c && xsLangSub (n + 1) r
+
+/-- Subtags `(-[a-zA-Z0-9]{1,8})*` after the first. -/
+def xsLangRest : List Char → Bool
+  | [] => true
+  | '-' :: r => xsLangSub 0 r
+  | _ => false
+
+/-- `xs:language`: pattern `[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*`, whitespace collapsed. -/
+def isXsLanguage (s : String) : Bool :=
+  let cs := (trimWs s).toList
+  let a := cs.takeWhile isAsciiAlpha
+  !a.isEmpty && a.length ≤ 8 && xsLangRest (cs.dropWhile isAsciiAlpha)
+
+/-- The three points where the RELAX NG and the W3C XML Schema readings differ. -/
+structure SchemaFlavor where
+  /-- `xsi:` attributes allowed: element local name, attribute local name. -/
+  xsiOk : String → String → Bool
+  /-- Content allowed in an element declared with empty content (`variable`, `link`). -/
+  emptyOk : List XNode → Bool
+  /-- Lexical space of `xml:lang`. -/
+  langOk : String → Bool
+
+/-- result.rnc / result.rng. -/
+def rncFlavor : SchemaFlavor :=
+  ⟨fun e a => e == "sparql" && a == "schemaLocation",
+   fun k => match elemKids k with | some [] => true | _ => false,
+   fun _ => true⟩
+
+/-- result.xsd (with xml.xsd for `xml:lang`). -/
+def xsdFlavor : SchemaFlavor :=
+  ⟨fun _ a => a == "schemaLocation" || a == "noNamespaceSchemaLocation",
+   fun k => k.isEmpty,
+   fun l => l == "" || isXsLanguage l⟩
+
+/-- Attribute declarations: (name, required?, datatype check); `xsiOk` says which `xsi:`
+attributes the element admits. -/
+def allowedAttrs (xsiOk : String → Bool) (spec : List (QName × Bool × (String → Bool)))
+    (a : List (QName × String)) : Bool :=
+  a.all (fun p => (p.1.ns == xsiNs && xsiOk p.1.ln) ||
+    spec.any (fun s => s.1 == p.1 && s.2.2 p.2)) &&
   spec.all (fun s => !s.2.1 || a.any (fun p => p.1 == s.1))
 
-/-- Schema `term` choice: `uri | bnode | literal` (result.rnc). -/
-def vTerm (ns : String) (lx : XsdLex) : XNode → Bool
+/-- `uri = element uri { text }`, `bnode = element bnode { text }`,
+`literal = element literal { datatypeAttr?, xmlLang?, text }`; their choice in `binding`. -/
+def vTerm (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    (q == ⟨ns, "uri"⟩ && allowedAttrs [] a && k.all isText) ||
-    (q == ⟨ns, "bnode"⟩ && allowedAttrs [] a && k.all isText) ||
+    (q == ⟨ns, "uri"⟩ && allowedAttrs (fl.xsiOk "uri") [] a && k.all isText) ||
+    (q == ⟨ns, "bnode"⟩ && allowedAttrs (fl.xsiOk "bnode") [] a && k.all isText) ||
     (q == ⟨ns, "literal"⟩ &&
-      allowedAttrs [(datatypeAttr, false, lx.anyURI), (langAttr, false, fun _ => true)] a &&
+      allowedAttrs (fl.xsiOk "literal")
+        [(datatypeAttr, false, lx.anyURI), (langAttr, false, fl.langOk)] a &&
       k.all isText)
 
 /-- `binding = element binding { nameAttr, (uri | bnode | literal) }`. -/
-def vBinding (ns : String) (lx : XsdLex) : XNode → Bool
+def vBinding (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "binding"⟩ && allowedAttrs [(nameAttr, true, lx.nmtoken)] a &&
+    q == ⟨ns, "binding"⟩ && allowedAttrs (fl.xsiOk "binding") [(nameAttr, true, lx.nmtoken)] a &&
     (match elemKids k with
-     | some [t] => vTerm ns lx t
+     | some [t] => vTerm fl ns lx t
      | _ => false)
 
 /-- `result = element result { indexAttr?, binding* }`. -/
-def vResult (ns : String) (lx : XsdLex) : XNode → Bool
+def vResult (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "result"⟩ && allowedAttrs [(indexAttr, false, isPositiveInteger)] a &&
+    q == ⟨ns, "result"⟩ &&
+    allowedAttrs (fl.xsiOk "result") [(indexAttr, false, isPositiveInteger)] a &&
     (match elemKids k with
-     | some bs => bs.all (vBinding ns lx)
+     | some bs => bs.all (vBinding fl ns lx)
      | none => false)
 
 /-- `results = element results { result* }`. -/
-def vResults (ns : String) (lx : XsdLex) : XNode → Bool
+def vResults (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "results"⟩ && allowedAttrs [] a &&
+    q == ⟨ns, "results"⟩ && allowedAttrs (fl.xsiOk "results") [] a &&
     (match elemKids k with
-     | some rs => rs.all (vResult ns lx)
+     | some rs => rs.all (vResult fl ns lx)
      | none => false)
 
 /-- `boolean = element boolean { xsd:boolean }`. -/
-def vBoolean (ns : String) : XNode → Bool
+def vBoolean (fl : SchemaFlavor) (ns : String) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "boolean"⟩ && allowedAttrs [] a &&
+    q == ⟨ns, "boolean"⟩ && allowedAttrs (fl.xsiOk "boolean") [] a &&
     (match textContent k with
      | some s => (parseXsBoolean s).isSome
      | none => false)
 
 /-- `varName = element variable { nameAttr }` (empty content). -/
-def vVariable (ns : String) (lx : XsdLex) : XNode → Bool
+def vVariable (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "variable"⟩ && allowedAttrs [(nameAttr, true, lx.nmtoken)] a &&
-    (match elemKids k with
-     | some [] => true
-     | _ => false)
+    q == ⟨ns, "variable"⟩ && allowedAttrs (fl.xsiOk "variable") [(nameAttr, true, lx.nmtoken)] a &&
+    fl.emptyOk k
 
 /-- `link = element link { hrefAttr }` (empty content). -/
-def vLink (ns : String) (lx : XsdLex) : XNode → Bool
+def vLink (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "link"⟩ && allowedAttrs [(hrefAttr, true, lx.anyURI)] a &&
-    (match elemKids k with
-     | some [] => true
-     | _ => false)
+    q == ⟨ns, "link"⟩ && allowedAttrs (fl.xsiOk "link") [(hrefAttr, true, lx.anyURI)] a &&
+    fl.emptyOk k
 
 def isNamed (ns ln : String) : XNode → Bool
   | .text _ => false
   | .elem q _ _ => q == ⟨ns, ln⟩
 
 /-- `head = element head { varName*, link* }`. -/
-def vHead (ns : String) (lx : XsdLex) : XNode → Bool
+def vHead (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "head"⟩ && allowedAttrs [] a &&
+    q == ⟨ns, "head"⟩ && allowedAttrs (fl.xsiOk "head") [] a &&
     (match elemKids k with
      | some ks =>
-         (ks.takeWhile (isNamed ns "variable")).all (vVariable ns lx) &&
-         (ks.dropWhile (isNamed ns "variable")).all (vLink ns lx)
+         (ks.takeWhile (isNamed ns "variable")).all (vVariable fl ns lx) &&
+         (ks.dropWhile (isNamed ns "variable")).all (vLink fl ns lx)
      | none => false)
 
-/-- `sparql = element sparql { xsiSchemaLoc?, head, (results | boolean) }`; the schema is
-parametrised by the namespace its element declarations use (`sparqlNs` per the prose of
-section 2.1, `schemaTargetNs` per the files of section 4). -/
-def xmlValid (ns : String) (lx : XsdLex) : XNode → Bool
+/-- `sparql = element sparql { xsiSchemaLoc?, head, (results | boolean) }`, checked with one
+of the two schema flavours; the schema is parametrised by the namespace its element
+declarations use (`sparqlNs` per the prose of section 2.1, `schemaTargetNs` per the files of
+section 4). -/
+def xmlValidWith (fl : SchemaFlavor) (ns : String) (lx : XsdLex) : XNode → Bool
   | .text _ => false
   | .elem q a k =>
-    q == ⟨ns, "sparql"⟩ && allowedAttrs [] a &&
+    q == ⟨ns, "sparql"⟩ && allowedAttrs (fl.xsiOk "sparql") [] a &&
     (match elemKids k with
-     | some [h, b] => vHead ns lx h && (vResults ns lx b || vBoolean ns b)
+     | some [h, b] => vHead fl ns lx h && (vResults fl ns lx b || vBoolean fl ns b)
      | _ => false)
+
+/-- Valid against result.rnc (equivalently result.rng). -/
+def xmlValidRnc (ns : String) (lx : XsdLex) (x : XNode) : Bool := xmlValidWith rncFlavor ns lx x
+
+/-- Valid against result.xsd. -/
+def xmlValidXsd (ns : String) (lx : XsdLex) (x : XNode) : Bool := xmlValidWith xsdFlavor ns lx x
+
+/-- Section 2, Definition "SPARQL Results Document": valid with respect to EITHER schema. -/
+def xmlValid (ns : String) (lx : XsdLex) (x : XNode) : Bool :=
+  xmlValidRnc ns lx x || xmlValidXsd ns lx x
 
 /-- The prose of 2.1 and the normative schema files of section 4 disagree on the namespace. -/
 theorem schemaNs_ne_documentNs : schemaTargetNs ≠ sparqlNs := by decide
@@ -497,14 +574,14 @@ def SrDoc.LexOk (lx : XsdLex) (d : SrDoc) : Prop :=
       ∀ s dt, p.2 = Term.lit s (.typed dt) → lx.anyURI dt = true
   | .boolean _ => True
 
-theorem allowedAttrs_nil : allowedAttrs [] [] = true := rfl
+theorem allowedAttrs_nil (f : String → Bool) : allowedAttrs f [] [] = true := rfl
 
 theorem all_isText_textKids (s : String) : (textKids s).all isText = true := by
   unfold textKids; split <;> simp [isText]
 
 theorem vTerm_termToXml (lx : XsdLex) (t : Term)
     (h : ∀ s dt, t = Term.lit s (.typed dt) → lx.anyURI dt = true) :
-    vTerm sparqlNs lx (termToXml t) = true := by
+    vTerm rncFlavor sparqlNs lx (termToXml t) = true := by
   cases t with
   | iri i => simp [vTerm, termToXml, sr, allowedAttrs_nil, all_isText_textKids]
   | bnode b => simp [vTerm, termToXml, sr, allowedAttrs_nil, all_isText_textKids]
@@ -513,7 +590,7 @@ theorem vTerm_termToXml (lx : XsdLex) (t : Term)
     | plain => simp [vTerm, termToXml, sr, allowedAttrs, all_isText_textKids]
     | lang l =>
       simp [vTerm, termToXml, sr, allowedAttrs, langAttr, datatypeAttr, all_isText_textKids,
-        xsiNs, xmlNs]
+        xsiNs, xmlNs, rncFlavor]
     | typed d =>
       have := h s d rfl
       simp [vTerm, termToXml, sr, allowedAttrs, langAttr, datatypeAttr, all_isText_textKids,
@@ -530,14 +607,14 @@ theorem elemKids_term (t : Term) : elemKids [termToXml t] = some [termToXml t] :
 
 theorem vBinding_bindingToXml (lx : XsdLex) (p : String × Term) (hn : lx.nmtoken p.1 = true)
     (h : ∀ s dt, p.2 = Term.lit s (.typed dt) → lx.anyURI dt = true) :
-    vBinding sparqlNs lx (bindingToXml p) = true := by
+    vBinding rncFlavor sparqlNs lx (bindingToXml p) = true := by
   simp [vBinding, bindingToXml, sr, allowedAttrs, nameAttr, xsiNs, hn, elemKids_term,
     vTerm_termToXml lx p.2 h]
 
 theorem vResult_resultToXml (lx : XsdLex) (μ : Solution)
     (h : ∀ p ∈ μ, lx.nmtoken p.1 = true ∧
       ∀ s dt, p.2 = Term.lit s (.typed dt) → lx.anyURI dt = true) :
-    vResult sparqlNs lx (resultToXml μ) = true := by
+    vResult rncFlavor sparqlNs lx (resultToXml μ) = true := by
   have hk : elemKids (μ.map bindingToXml) = some (μ.map bindingToXml) := by
     apply elemKids_of_all
     intro x hx
@@ -573,7 +650,7 @@ theorem dropWhile_headKids (vs ls : List String) :
 
 theorem vHead_headToXml (lx : XsdLex) (h : Header)
     (hv : ∀ v ∈ h.vars, lx.nmtoken v = true) (hl : ∀ l ∈ h.links, lx.anyURI l = true) :
-    vHead sparqlNs lx (headToXml h) = true := by
+    vHead rncFlavor sparqlNs lx (headToXml h) = true := by
   have hk : elemKids (h.vars.map variableToXml ++ h.links.map linkToXml)
       = some (h.vars.map variableToXml ++ h.links.map linkToXml) := by
     apply elemKids_of_all
@@ -582,16 +659,19 @@ theorem vHead_headToXml (lx : XsdLex) (h : Header)
     rcases hx with ⟨v, _, rfl⟩ | ⟨l, _, rfl⟩ <;> rfl
   simp only [vHead, headToXml, hk, takeWhile_headKids, dropWhile_headKids]
   simp [sr, allowedAttrs, vVariable, vLink, variableToXml, linkToXml, elemKids, nameAttr,
-    hrefAttr, xsiNs]
+    hrefAttr, xsiNs, rncFlavor]
   constructor
   · intro v hm; exact hv v hm
   · intro l hm; exact hl l hm
 
-theorem xmlValid_toXml (lx : XsdLex) (d : SrDoc) (hd : d.BooleanHeadOk) (hl : d.LexOk lx) :
-    xmlValid sparqlNs lx (toXml d) = true := by
+/-- The serialiser's output is valid against result.rnc (for documents whose names and IRIs
+are in the lexical spaces of the schema datatypes). -/
+theorem xmlValidRnc_toXml (lx : XsdLex) (d : SrDoc) (hl : d.LexOk lx) :
+    xmlValidRnc sparqlNs lx (toXml d) = true := by
   obtain ⟨hv, hk, hb⟩ := hl
   obtain ⟨hh, b⟩ := d
   have hh' := vHead_headToXml lx hh hv hk
+  unfold xmlValidRnc
   cases b with
   | bindings sols =>
     have hr : elemKids [headToXml hh, XNode.elem (sr "results") [] (sols.map resultToXml)]
@@ -603,7 +683,7 @@ theorem xmlValid_toXml (lx : XsdLex) (d : SrDoc) (hd : d.BooleanHeadOk) (hl : d.
       simp at hx
       obtain ⟨p, _, rfl⟩ := hx
       rfl
-    simp only [toXml, xmlValid, hr]
+    simp only [toXml, xmlValidWith, hr]
     simp [sr, allowedAttrs, hh', vResults, hk2]
     left
     intro μ hm
@@ -611,9 +691,16 @@ theorem xmlValid_toXml (lx : XsdLex) (d : SrDoc) (hd : d.BooleanHeadOk) (hl : d.
   | boolean v =>
     have hr : elemKids [headToXml hh, booleanToXml v] = some [headToXml hh, booleanToXml v] :=
       elemKids_of_all _ (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> rfl)
-    simp only [toXml, xmlValid, hr]
+    simp only [toXml, xmlValidWith, hr]
     cases v
     · simp [sr, allowedAttrs, hh', vResults, vBoolean, booleanToXml, textContent, parse_false]
     · simp [sr, allowedAttrs, hh', vResults, vBoolean, booleanToXml, textContent, parse_true]
+
+/-- The serialiser produces SPARQL Results Documents (section 2's definition).  (The hypothesis
+`BooleanHeadOk` is not needed for validity: the schema allows variables in a boolean head; it is
+kept so that the statement is unchanged from the first version.) -/
+theorem xmlValid_toXml (lx : XsdLex) (d : SrDoc) (_hd : d.BooleanHeadOk) (hl : d.LexOk lx) :
+    xmlValid sparqlNs lx (toXml d) = true := by
+  simp [xmlValid, xmlValidRnc_toXml lx d hl]
 
 end Owl2Verify.SemWeb.Full.SparqlResults

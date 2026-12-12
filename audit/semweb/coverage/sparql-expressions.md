@@ -11,7 +11,7 @@ Lean files (all under `Owl2Verify/SemWeb/Full/`): `SparqlExpressions.lean` (impo
 
 ## Summary
 
-193 items in the inventory: 160 full, 10 simplified, 20 parameter, 3 omitted. 6393 lines of Lean in 21 files; 107 theorems and 534 examples (the examples are `decide` checks of the document's worked examples and of the operator, function and casting tables). No `sorry`, no axiom, no `native_decide`; see the axioms check in the final message.
+193 items in the inventory: 160 full, 10 simplified, 20 parameter, 3 omitted (unchanged by the second correction pass). 6405 lines of Lean in 21 files; 111 theorems and 534 examples (the examples are `decide` checks of the document's worked examples and of the operator, function and casting tables). No `sorry`, no axiom, no `native_decide`; see the axioms check in the final message.
 
 The three most important limits:
 
@@ -161,7 +161,7 @@ The three most important limits:
 | 19.2 | Codepoint escape sequences \u (4 hex) and \U (8 hex), anywhere | unescapeCodepoints | simplified | non-scalar escapes left unchanged; fuel = length |
 | 19.2 | Escapes only for characters legal at that point | tokenizeRequest, accepts, escape_illegal | full | the request is unescaped first and the result must be accepted by the grammar, so an escape yielding an illegal character is rejected (`?x\u0020y`) |
 | 19.3 | White space, tokens (example ?a<?b&&?c>?d) | Gram.skipWs, nextToken, tokenizeRequest | full | the example tokenizes to VAR1, IRIREF `<?b&&?c>`, VAR1 |
-| 19.4 | Comments | Gram.skipWs | full | `#` to end of line (LF or CR) or end of input; not inside IRIs or strings; checked |
+| 19.4 | Comments | Gram.skipWs | full | `#` to end of line (LF or CR) or end of input; not inside IRIs or strings; also between the words of INSERT DATA / DELETE DATA / DELETE WHERE (Observation 22); checked |
 | 19.5 | IRIREF and PrefixedName conform to RFC 3987 | - | parameter | not checked (parameter); only Token.wf lexical shape |
 | 19.5 | BASE must be absolute; PREFIX not re-declared | Prologue.wf | simplified | absoluteness is the parameter isAbs; applied per prologue; checked in Validation5 |
 | 19.6 | No blank nodes in DELETE WHERE, DELETE DATA, DeleteClause | Update1.wf, noBlank | simplified | "blank node syntax" read as labels, [], ( ) |
@@ -171,7 +171,7 @@ The three most important limits:
 | 19.8 | Keywords case-insensitive except a; escapes case-sensitive | keywordMatches, keywords | full |  |
 | 19.8 | Longest match and tokenization | Gram.longestTerm, nextToken, tokenizeRequest | full | longest match over the terminals and keywords; checked on `INSERTDATA`, `a`, signed numbers |
 | 19.8 | Signed numbers: no white space; AdditiveExpression rule yields addition/subtraction | AdditiveTail.signedPositive/Negative, addE | full | white space part is lexical |
-| 19.8 | INSERT DATA / DELETE DATA / DELETE WHERE tokens with any white space | Gram.matchWords, Lit.INSERT_DATA, DELETE_DATA, DELETE_WHERE | full | one or more white space characters between the words (Observation 20) |
+| 19.8 | INSERT DATA / DELETE DATA / DELETE WHERE tokens with any white space | Gram.matchWords, Lit.INSERT_DATA, DELETE_DATA, DELETE_WHERE | full | one or more characters of white space or comments between the words (Observations 20, 22; "any amount" read as one or more, the zero reading is also admitted by the text) |
 | 19.8 | QuadData must not allow variables | Update1.wf, noVars | full |  |
 | 19.8 | Blank node syntax not allowed in DELETE WHERE, DeleteClause, DELETE DATA | Update1.wf, noBlank | simplified |  |
 | 19.8 | VALUES: number of variables equals the length of each value list | DataBlock.arityOk | full |  |
@@ -279,14 +279,14 @@ Earlier audit: `audit/semweb/sparql-query.md` covers sections 18 and 19.8 (BIND 
 12. **SELECT AS against a trailing VALUES (19.8 and 18.2.4.4).** `SELECT (1 AS ?x) {} VALUES ?x {2}` passes the notes as read here (in-scope is tested against the WHERE pattern only), as in the earlier audit's SPARQLQUERY-2 (by reading, not executed). Already in the earlier audit. Review: NSQ-43, already audited.
 13. **SUBSTR argument types (17.4.3.3).** The signature says xsd:integer, the text says "corresponds to fn:substring", whose arguments are doubles. Choice: only integers (and derived integer types) are accepted. Not in the earlier audit. Review: NSQ-44, known.
 14. **REGEX and REPLACE argument kinds (17.4.3.14).** "simple literal pattern" / "simple literal flags": the model rejects an xsd:string-typed pattern. Not in the earlier audit. Review: refuted, RDF 1.0 type split; same term in RDF 1.1.
-15. **Blank node syntax in DELETE (19.6, 19.8).** "Blank node syntax is not allowed in DELETE WHERE": the model reads this as blank node labels, `[]`, `[ ... ]` and collections (which create blank nodes); `()` (NIL) is rdf:nil. Not in the earlier audit. Review: NSQ-46, confirmed (narrow).
+15. **Blank node syntax in DELETE (19.6, 19.8).** "Blank node syntax is not allowed in DELETE WHERE": the model reads this as blank node labels, `[]`, `[ ... ]` and collections (which create blank nodes); `()` (NIL) is rdf:nil. Not in the earlier audit. Review: NSQ-46, confirmed (narrow). Review (2nd round): the same question in the Update module (OBS-12) is ALREADY AUDITED as NSQ-46, XQS-8.
 16. **BGP in the blank-node-label rule (19.6).** "two basic graph patterns": the model takes every TriplesBlock occurrence as one BGP; the algebra (18.2.2) merges triple blocks separated only by FILTERs into one BGP, so the model was stricter. Completion pass: `GroupState.cur` now merges blocks separated only by FILTERs, so the model follows 18.2.2.2 and 18.2.2.5. Not in the earlier audit. Review: NSQ-47, confirmed (narrow).
 17. **DATATYPE of a language-tagged literal (17.4.2.7).** "rdf:langString ... should be considered experimental (and non-normative)". Modelled as normative text. Not in the earlier audit. Review: refuted, deliberate status note.
 18. **Codepoint escapes (19.2).** Escapes are replaced in one left-to-right pass anywhere, including inside strings and IRIs; an escape that is not a Unicode scalar value is left unchanged (the text says only that "only escape sequences for characters that would be legal at that point may be given"). Not in the earlier audit. Review: NSQ-49, known.
 19. **Two error values (17.2).** "A logical-or or logical-and that encounters errors on both branches will produce either of the errors." The model has a single error value, so "either" cannot be distinguished; no observable difference in the model. Not in the earlier audit. Review: refuted, no observable consequence.
-20. **White space inside `INSERT DATA` (19.3 / 19.8).** Quote: "The tokens INSERT DATA, DELETE DATA, DELETE WHERE allow any amount of white space between the words." Choice: one or more white space characters, because with zero characters `INSERTDATA` would be a different token. Not in the earlier audit.
-21. **Time-line order of xsd:dateTime without timezone (17.3).** Quote: "A = B | xsd:dateTime | xsd:dateTime | op:dateTime-equal(A, B)" with the text of 17.1 pointing to F&O. F&O compares a value without timezone by giving it an implicit timezone, which makes `=` and `<` depend on the implementation, whereas the XSD order is partial. Choice: `dtCompareImplicit` takes the implicit timezone as an argument (`Params.dtCompare` stays the interface; the instance in Validation4 uses -05:00). The 24:00:00 form is accepted and normalised to the next day. Possible spec gap: the SPARQL text does not say which implicit timezone applies. Not in the earlier audit.
-22. **Comments between the words of `INSERT DATA` (19.4 / 19.8).** Quote: "Comments are treated as white space." together with "allow any amount of white space between the words". Choice: only white space characters (WS) may stand between the words, not comments, because 19.8 speaks of white space inside one token and 19.4 treats comments as white space only between tokens. `INSERT#c` newline `DATA` is therefore not one token. Not in the earlier audit.
+20. **White space inside `INSERT DATA` (19.3 / 19.8).** Quote: "The tokens INSERT DATA, DELETE DATA, DELETE WHERE allow any amount of white space between the words." Choice: one or more white space characters, because with zero characters `INSERTDATA` would be a different token. Not in the earlier audit. Review (2nd round): CONFIRMED-NORMATIVE (minor), XQS-4; "any amount" also admits zero, and Jena, RDF4J and Oxigraph accept `INSERTDATA` while rdflib and Comunica reject it; the model keeps one or more, now stated as one of two readings (`Gram.matchWords`, `insert_data_joined`).
+21. **Time-line order of xsd:dateTime without timezone (17.3).** Quote: "A = B | xsd:dateTime | xsd:dateTime | op:dateTime-equal(A, B)" with the text of 17.1 pointing to F&O. F&O compares a value without timezone by giving it an implicit timezone, which makes `=` and `<` depend on the implementation, whereas the XSD order is partial. Choice: `dtCompareImplicit` takes the implicit timezone as an argument (`Params.dtCompare` stays the interface; the instance in Validation4 uses -05:00). The 24:00:00 form is accepted and normalised to the next day. Possible spec gap: the SPARQL text does not say which implicit timezone applies. Not in the earlier audit. Review (2nd round): KNOWN, XQS-5 (w3c/sparql-query#116, open); five engines show three behaviours; `dtCompareImplicit` with the implicit timezone as an argument expresses the gap.
+22. **Comments between the words of `INSERT DATA` (19.4 / 19.8).** Quote: "Comments are treated as white space." together with "allow any amount of white space between the words". Choice: only white space characters (WS) may stand between the words, not comments, because 19.8 speaks of white space inside one token and 19.4 treats comments as white space only between tokens. `INSERT#c` newline `DATA` is therefore not one token. Not in the earlier audit. Review (2nd round): refuted, 19.4 makes comments white space and the 19.8 note allows white space between the words (XQS-6); the tokenizer now accepts comments there (`Gram.matchWords`, checks `insert_data_comment`, `insert_data_comment_only`, `delete_where_comment`, `insert_data_comment_updates`).
 
 ## Completion pass (December 2026)
 
@@ -299,3 +299,18 @@ Corrections: the review refuted Observations 1, 4, 6, 8, 14, 17 and 19 (reasons 
 Still simplified: ASK with modifiers (kept in conflict with the grammar, Observation 3, confirmed), CONSTRUCT WHERE short form (matching is section 18), xsd:decimal division (precision implementation-defined), SUBSTR on non-integer numerics, constructor functions only for the seven table targets, codepoint escapes for surrogates (Lean `Char` excludes them), BASE absoluteness (parameter `isAbs`), blank node syntax in DELETE (reading of "blank node syntax"), the in-scope table of 18.2.1 (algebra is another module).
 Still omitted: result serialisations (other specifications), blank node label scope of the request string (semantic), LL(1) (no definition of the class in the text; FIRST/FOLLOW not computed).
 Parameters unchanged: IEEE floats, regular expressions, case mapping, hash functions, IRI resolution (RFC 3986/3987), fresh values, EXISTS, DESCRIBE.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-query-shapes.md` (XQS-4, XQS-5, XQS-6; XQS-8 concerns Observation 15 as well).
+
+Corrections:
+- XQS-6 (Observation 22, refuted): 19.4 makes comments white space, so a comment may stand between the words of `INSERT DATA`, `DELETE DATA`, `DELETE WHERE`. `Gram.matchWords` (Recogniser.lean) now skips white space and comments there with `Gram.skipWs` (moved above it); new checks `insert_data_comment`, `insert_data_comment_only`, `delete_where_comment`, `insert_data_comment_updates` (GrammarChecks2.lean). Rows 19.4 and 19.8 (INSERT DATA tokens) updated.
+- XQS-4 (Observation 20, confirmed normative): no change of behaviour; the doc comments of `Gram.matchWords` and `insert_data_joined` now say that "one or more" is one of two readings the text admits.
+- XQS-5 (Observation 21, known, w3c/sparql-query#116) and XQS-8 (Observation 15, already audited as NSQ-46): verdicts recorded, no change.
+- No declaration renamed or removed.
+
+Reviewer claims not followed: none.
+
+Rows moved to full: none. The 10 simplified and 3 omitted rows listed in the Completion pass remain, for the reasons given there (each needs another specification, a SPARQL algebra module, or a definition the text does not give).
+

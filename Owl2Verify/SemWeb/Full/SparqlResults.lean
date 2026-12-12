@@ -3,6 +3,7 @@ import Owl2Verify.SemWeb.Full.SparqlResults.Xml
 import Owl2Verify.SemWeb.Full.SparqlResults.XmlExamples
 import Owl2Verify.SemWeb.Full.SparqlResults.Json
 import Owl2Verify.SemWeb.Full.SparqlResults.JsonExamples
+import Owl2Verify.SemWeb.Full.SparqlResults.JsonText
 import Owl2Verify.SemWeb.Full.SparqlResults.Csv
 import Owl2Verify.SemWeb.Full.SparqlResults.CsvExamples
 import Owl2Verify.SemWeb.Full.SparqlResults.Tsv

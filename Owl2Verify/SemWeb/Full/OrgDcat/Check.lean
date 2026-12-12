@@ -29,6 +29,12 @@ structure Datatypes where
       `foaf:Agent`, whose typing the specifications' examples leave implicit): a non-literal
       satisfies such a class. -/
   implicitOk : IRI → Bool
+  /-- Classes (not datatypes) that the specification says admit literal members, and which
+      literals.  Under the RDF-based semantics a class extension may contain literals; the
+      constraint reading below excludes literals from a non-datatype class unless the text says
+      otherwise (second correction pass: DCAT 6.16.1, `locn:Geometry` "allows for any type of
+      geometry specification. E.g., the geometry could be encoded by a literal").  Default: none. -/
+  literalOk : IRI → Term → Bool := fun _ _ => false
 
 private def isDecimalLex (s : String) : Bool :=
   let cs := s.toList
@@ -88,12 +94,14 @@ def dedup {α : Type} [BEq α] (l : List α) : List α :=
 
 /-- Constraint reading of a class expression on a term `x` in graph `g` (which should be a
     closure).  A named class that is a datatype holds of literals in its value space; any other
-    named class holds of non-literals explicitly typed; `rdfs:Resource` holds of everything. -/
+    named class holds of non-literals explicitly typed, and of the literals the oracle's
+    `literalOk` admits for it; `rdfs:Resource` holds of everything. -/
 def ClassExpr.holds (D : Datatypes) (g : Graph) : ClassExpr → Term → Bool
   | .named c, x =>
       if c == "rdfs:Resource" then true
       else if D.isDatatype c then x.isLit && D.inSpace x c
-      else !x.isLit && (D.implicitOk c || g.isA x c)
+      else if x.isLit then D.literalOk c x
+      else D.implicitOk c || g.isA x c
   | .union a b, x => a.holds D g x || b.holds D g x
   | .inter a b, x => a.holds D g x && b.holds D g x
   | .allValuesFrom p c, x => (g.objs x p).all (fun y => c.holds D g y)

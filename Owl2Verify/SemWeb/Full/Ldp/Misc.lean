@@ -1,4 +1,4 @@
-import Owl2Verify.SemWeb.Full.Ldp.Proofs5
+import Owl2Verify.SemWeb.Full.Ldp.Proofs6
 /-!
   Owl2Verify.SemWeb.Full.Ldp.Misc
 
@@ -119,20 +119,26 @@ theorem holds_c5_4_1_5 (cf : Config) (u : String) (g : Graph) : c5_4_1_5 cf u g 
 
 /-! ## Section 3: the bundle -/
 
-/-- All clauses over a transition. -/
+/-- All clauses over a transition (the completion pass added `c4_2_1_5_put`, `c4_2_4_3_body`,
+`c4_2_4_4_body`, `c4_2_4_5_require`, `c4_2_6_1` in its corrected one-transition form,
+`c5_2_1_5_all`, `c5_2_3_4_fixed`, `c5_2_3_6`, `c5_5_1_2_rdfOnly`; `c4_2_1_6` and `c4_3_1_10`
+now take the policy). -/
 def ServerClauses (P : Policy) (σ : Server) (rq : Req) (rs : Resp) (σ' : Server) : Prop :=
-  c4_2_1_3 σ rq rs ∧ c4_2_1_4 σ rq rs ∧ c4_2_1_5 σ rq rs ∧ c4_2_1_6 σ rq rs ∧
+  c4_2_1_3 σ rq rs ∧ c4_2_1_4 σ rq rs ∧ c4_2_1_5 σ rq rs ∧ c4_2_1_6 P σ rq rs ∧
   c4_2_2_1 σ rq rs ∧ c4_2_2_2 σ rq rs ∧
   c4_2_1_PutReplace P σ σ' rq rs ∧ c4_2_4_3 P σ σ' rq rs ∧ c4_2_4_4 P σ σ' rq rs ∧
   c4_2_4_5a P σ σ' rq rs ∧ c4_2_4_5b P σ σ' rq rs ∧
   c4_2_7_1 σ rq rs ∧ c4_2_8_1 σ rq rs ∧ c4_2_8_2 σ rq rs ∧ c4_2_8_2' σ rq rs ∧
-  c4_3_1_4 σ rq rs ∧ c4_3_1_10 σ rq rs ∧ c4_3_2_1 σ rq rs ∧ c4_3_2_2 σ rq rs ∧ c4_3_2_3 σ rq rs ∧
+  c4_3_1_4 σ rq rs ∧ c4_3_1_10 P σ rq rs ∧ c4_3_2_1 σ rq rs ∧ c4_3_2_2 σ rq rs ∧ c4_3_2_3 σ rq rs ∧
   c4_4_1_2 σ rq rs ∧ c5_2_1_4 σ rq rs ∧ c5_2_1_5 σ rq rs ∧
   c5_2_3_1 σ σ' rq rs ∧ c5_2_3_2 σ σ' rq rs ∧ c5_2_3_4 σ σ' rq rs ∧ c5_2_3_4' σ rq rs ∧
   c5_2_3_4'' σ σ' rq rs ∧ c5_2_3_5 P σ rq rs ∧ c5_2_3_14 P σ rq rs ∧
   c5_2_3_7 P σ σ' rq rs ∧ c5_2_3_11 σ σ' rq rs ∧ c5_2_3_12 σ σ' rq rs ∧ c5_2_3_13 σ rq rs ∧
   c5_2_4_2 σ σ' rq ∧ c5_2_5_1 σ σ' rq rs ∧ c5_2_5_2 σ σ' rq rs ∧ c5_2_8_1 σ rq rs ∧
-  c5_4_2_1 σ σ' rq rs ∧ c5_4_3_1 σ σ' rq rs ∧ c5_5_2_1 σ σ' rq rs ∧ c7_1_2 σ rq rs
+  c5_4_2_1 σ σ' rq rs ∧ c5_4_3_1 σ σ' rq rs ∧ c5_5_2_1 σ σ' rq rs ∧ c7_1_2 σ rq rs ∧
+  c4_2_1_5_put σ rq rs ∧ c4_2_4_3_body P σ rq rs ∧ c4_2_4_4_body P σ rq rs ∧
+  c4_2_4_5_require P σ σ' rq rs ∧ c4_2_6_1 σ rq rs ∧ c5_2_1_5_all σ rq rs ∧
+  c5_2_3_4_fixed σ σ' ∧ c5_2_3_6 P σ rq rs ∧ c5_5_1_2_rdfOnly σ rq rs
 
 /-- Section 3: the reference server satisfies every clause on every request in every state. -/
 theorem serve_conforms (P : Policy) (σ : Server) (rq : Req) :
@@ -149,7 +155,10 @@ theorem serve_conforms (P : Policy) (σ : Server) (rq : Req) :
    serve_c5_2_3_4'' P σ rq, serve_c5_2_3_5 P σ rq, serve_c5_2_3_14 P σ rq,
    serve_c5_2_3_7 P σ rq, serve_c5_2_3_11 P σ rq, serve_c5_2_3_12 P σ rq, serve_c5_2_3_13 P σ rq,
    serve_c5_2_4_2 P σ rq, serve_c5_2_5_1 P σ rq, serve_c5_2_5_2 P σ rq, serve_c5_2_8_1 P σ rq,
-   serve_c5_4_2_1 P σ rq, serve_c5_4_3_1 P σ rq, serve_c5_5_2_1 P σ rq, serve_c7_1_2 P σ rq⟩
+   serve_c5_4_2_1 P σ rq, serve_c5_4_3_1 P σ rq, serve_c5_5_2_1 P σ rq, serve_c7_1_2 P σ rq,
+   serve_c4_2_1_5_put P σ rq, serve_c4_2_4_3_body P σ rq, serve_c4_2_4_4_body P σ rq,
+   serve_c4_2_4_5_require P σ rq, serve_c4_2_6_1 P σ rq, serve_c5_2_1_5_all P σ rq,
+   serve_c5_2_3_4_fixed P σ rq, serve_c5_2_3_6 P σ rq, serve_c5_5_1_2_rdfOnly P σ rq⟩
 
 /-- 5.2.3.5 and 5.2.3.14 as a property of a policy: Turtle and JSON-LD are accepted on POST
 (the reference policy does). -/

@@ -486,6 +486,9 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
    results. Completion pass: under the order-free reading `ParseRel` both results are allowed
    (`invprops_allows_original`, `invprops_allows_other`) and they are not structurally equivalent
    (`invprops_results_differ`).
+   Review (2nd round): already audited, XOWL-13 (NORDF-17 stays CONFIRMED-NARROW): the claim and
+   the three theorems are faithful, but either result satisfies the MUST, the two are logically
+   equivalent, and no conformance test observes structural form.
 7. **`ObjectPropertyAssertion( ObjectInverseOf( OP ) a1 a2 )` comes back swapped**
    (known consequence of Table 1, not a defect): `opa_inverse_parses_swapped`. Section 1 claims
    only logical equivalence.
@@ -535,6 +538,8 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
     matched triples are not removed from G"; the triples are removed by the declaration rows
     of Table 16 in 3.2.5, which run before Table 18. Choice: follow Tables 7 and 16 (no
     removal in 3.1.2); the note's conclusion holds (`owl1_parses`).
+    Review (2nd round): CONFIRMED-NARROW, XOWL-10 (wrong cross-reference in an informative
+    note; the conclusion holds).
 17. **Which literals have "a nonnegative integer" as value** (new, completion pass; minor
     ambiguity). Section 3: "The notation NN_INT(n) can be matched to any literal whose value n is
     a nonnegative integer." Values come from the OWL 2 datatype map: `"2.0"^^xsd:decimal` and
@@ -543,6 +548,9 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
     copies"), so its value is arguably not an integer. Choice (`xsdNNInt`): integer datatypes,
     xsd:decimal and owl:rational count, xsd:double/xsd:float do not; RDF plain literals (strings)
     do not; lexical forms are not whitespace-collapsed.
+    Review (2nd round): CONFIRMED-NARROW, XOWL-11 (the ambiguity is confined to xsd:float and
+    xsd:double; decimal and rational literals with an integer value match under either reading,
+    as `xsdNNInt` has it).
 18. **The literal list condition leaves two things open** (new, completion pass; minor). "it MUST
     NOT be possible to match the list pattern to two maximal subsets of G such that ..." does not
     say (a) whether the two maximal instances must be related to the list being matched, or
@@ -553,6 +561,10 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
     condition (`suffix_differs`), only one maximal instance exists. The whole parse still
     fails, because matching either list breaks the other and its triples remain in G. The fast
     check `matchSeq` rejects that case directly.
+    Review (2nd round): CONFIRMED-NARROW, XOWL-12. The reviewer's reading: a list entered from
+    its middle shares a tail with the other list, which the sentence names as a target, so the
+    condition misses part of its stated purpose; the outcome is fixed by "the graph G MUST be
+    empty". Points (a) and (b) change no outcome.
 
 ## Completion pass (December 2026)
 
@@ -608,4 +620,21 @@ Still simplified or omitted, and why:
 - Parameters kept: document retrieval and RDF parsing (3.1.1), and AllDecl's imported
   declarations (CP 3.1 of the Structural Specification, which needs the whole import closure);
   the built-in declarations are supplied as the default.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-owl.md` (XOWL-10 to XOWL-13 concern this file).
+
+Corrections: none to the Lean. The reviewer found `xsdNNInt`, `card_by_value`, `suffix_differs`
+and the three `invprops_*` theorems faithful. Review lines were added to Observations 6
+(XOWL-13, already audited as NORDF-17), 16 (XOWL-10), 17 (XOWL-11) and 18 (XOWL-12, with the
+reviewer's point that (a) and (b) change no outcome). No observation of this file was refuted.
+
+Reviewer claims not followed: none.
+
+Rows moved to full: none. No Lean file was changed, so nothing was recompiled. Counts unchanged:
+292 items, full 284, simplified 3, parameter 2, omitted 3. The remaining simplified and omitted
+rows (IRIs written as strings, the two Section 1 claims that need the Direct Semantics and OWL 1
+semantics, the import-closure fuel, the change log) are listed with their reasons in the
+Completion pass section.
 

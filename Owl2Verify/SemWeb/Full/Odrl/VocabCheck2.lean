@@ -107,6 +107,33 @@ theorem policy_subclasses_disjoint :
     ∧ (docTerms.find? (fun d => d.name == "odrl:Set")).any (fun d => d.disjoint.length == 6) = true := by
   decide +kernel
 
+/-- `owl:disjointWith` in the ontology data, read symmetrically (OWL 2: `DisjointClasses` is
+symmetric): one of the two classes lists the other. -/
+def ontDisjoint (a b : String) : Bool :=
+  (ontEntry? a).any (fun e => e.disjointWith.contains b)
+  || (ontEntry? b).any (fun e => e.disjointWith.contains a)
+
+/-- A set of class types for one individual clashes when two of its types are declared disjoint
+in the ontology (the individual is then inconsistent under the OWL semantics of
+`owl:disjointWith`). -/
+def typesClash (ts : List String) : Bool :=
+  ts.any (fun a => ts.any (fun b => a != b && ontDisjoint a b))
+
+/-- The defect itself (Observation 14, review NAP-41, CONFIRMED-NORMATIVE).  IM 2.1 (normative):
+"A Policy class MUST be disjoint will all Policy subclasses (except for Set)", so a policy may be
+typed Set together with another subclass.  The published ontology still declares `Set`
+disjoint with each of the other six subclasses, so a policy typed Agreement and Set (and so
+for each of the six) is inconsistent, while the same policy typed Agreement and Policy is not.
+The VOC 3.2.3 Set entry repeats the six disjoint classes. -/
+theorem set_disjointness_excludes_typed_set :
+    ["odrl:Agreement", "odrl:Offer", "odrl:Assertion", "odrl:Privacy", "odrl:Request",
+      "odrl:Ticket"].all (fun a => ontDisjoint "odrl:Set" a && typesClash [a, "odrl:Set"]
+        && !typesClash [a, "odrl:Policy"]) = true
+    ∧ (docTerms.find? (fun d => d.name == "odrl:Set")).any (fun d => sameSet d.disjoint
+        ["odrl:Agreement", "odrl:Assertion", "odrl:Offer", "odrl:Privacy", "odrl:Request",
+         "odrl:Ticket"]) = true := by
+  decide +kernel
+
 /-- Ontology: the Rule subclasses Permission, Prohibition, Duty are pairwise disjoint (IM 2.6
 "A Rule class MUST be disjoint with all other Rule subclasses"). -/
 theorem rule_subclasses_disjoint :

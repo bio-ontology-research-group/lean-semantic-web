@@ -300,9 +300,12 @@ theorem membership_not_exclusive :
 
 /-! ## Checks behind the observations of the coverage file -/
 
-/-- Example 8 against Example 19 and 4.3.1.10: the unhinted representation of the assets
-container in this model contains the membership triples (the net worth resource's `o:asset`
-triples), as Examples 19 and 25 show them; Example 8, also an unhinted GET, does not. -/
+/-- Example 8 under a policy that counts membership triples as part of the container's state
+(`membersInContainer`, the default): the unhinted representation of the assets container then
+contains the membership triples (the net worth resource's `o:asset` triples), as the
+hypothetical container of Example 19 does; Example 8 does not.  Not a contradiction of the
+document (review NDW-5: Section 2 leaves the choice open); `ex8_literal` reproduces Example 8
+under the other choice. -/
 theorem ex8_unhinted_differs :
     tri nw oAsset (assets ++ "a1") ∈ repr' PexC srvNW assets ∧
     tri nw oAsset (assets ++ "a1") ∉ assetsDoc := by

@@ -384,13 +384,31 @@ def recKeyword (cs : List Char) : Option (List Char × Nat) :=
   | some r => some r
   | none => if cs.head? == some 'a' then some (['a'], 1) else none
 
+/-- 19.4 "Comments in SPARQL queries take the form of '#', outside an IRI or string, and
+continue to the end of line (marked by characters 0x0D or 0x0A) or end of file if there is no
+end of line after the comment marker. Comments are treated as white space."
+19.3 "white space is ignored between tokens". Skip white space and comments. -/
+def skipWsComments (inComment : Bool) : List Char → List Char
+  | [] => []
+  | c :: rest =>
+    if inComment then
+      if c == '\n' || c == '\r' then skipWsComments false rest else skipWsComments true rest
+    else if isWS c then skipWsComments false rest
+    else if c == '#' then skipWsComments true rest
+    else c :: rest
+
 /-- 19.8 note 7: "The tokens INSERT DATA, DELETE DATA, DELETE WHERE allow any amount of
-white space between the words." Recognises the two-word tokens. -/
+white space between the words." Recognises the two-word tokens. Since 19.4 says "Comments
+are treated as white space", a comment between the words counts as white space (completion
+pass: the first version accepted only WS characters, which rejected the W3C positive tests
+syntax-update-26 and -36). At least one white space character or comment is required. -/
 def recTwoWord (w1 w2 : List Char) (cs : List Char) : Option Nat :=
   if kwPrefix w1 cs then
     let rest := cs.drop w1.length
-    let n := spanLen isWS rest
-    if n > 0 && kwPrefix w2 (rest.drop n) then some (w1.length + n + w2.length) else none
+    let rest' := skipWsComments false rest
+    if rest'.length < rest.length && kwPrefix w2 rest' then
+      some (w1.length + (rest.length - rest'.length) + w2.length)
+    else none
   else none
 
 /-- Punctuation terminals of the grammar (quoted strings in [1]-[138] that are not
@@ -464,19 +482,6 @@ def longest (cands : List (TokKind × Nat)) : Option (TokKind × Nat) :=
   cands.foldl (fun acc c => match acc with
     | some a => if c.2 > a.2 then some c else acc
     | none => some c) none
-
-/-- 19.4 "Comments in SPARQL queries take the form of '#', outside an IRI or string, and
-continue to the end of line (marked by characters 0x0D or 0x0A) or end of file if there is no
-end of line after the comment marker. Comments are treated as white space."
-19.3 "white space is ignored between tokens". Skip white space and comments. -/
-def skipWsComments (inComment : Bool) : List Char → List Char
-  | [] => []
-  | c :: rest =>
-    if inComment then
-      if c == '\n' || c == '\r' then skipWsComments false rest else skipWsComments true rest
-    else if isWS c then skipWsComments false rest
-    else if c == '#' then skipWsComments true rest
-    else c :: rest
 
 /-- Tokenize a request string (after codepoint escape processing). Returns the tokens or
 the remaining unrecognised input. Fuel: input length + 1 (every token is non-empty). -/

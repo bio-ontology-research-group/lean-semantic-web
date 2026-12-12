@@ -12,6 +12,9 @@ import Owl2Verify.SemWeb.Full.Csvw.JsonText
 import Owl2Verify.SemWeb.Full.Csvw.Examples
 import Owl2Verify.SemWeb.Full.Csvw.MetadataExamples
 import Owl2Verify.SemWeb.Full.Csvw.TestSuite
+import Owl2Verify.SemWeb.Full.Csvw.Examples2
+import Owl2Verify.SemWeb.Full.Csvw.ForeignKeyExamples
+import Owl2Verify.SemWeb.Full.Csvw.TestSuite2
 
 /-!
   Owl2Verify.SemWeb.Full.Csvw
@@ -29,7 +32,10 @@ import Owl2Verify.SemWeb.Full.Csvw.TestSuite
   Shared definitions (strings, decimals, JSON values, RDF terms, prefixes, and the parameters
   `Params` for what is delegated to other specifications) are in `Core`; XML Schema datatypes
   in `Datatypes`.  Examples and a sample of the test suite are in `ParsingExamples`,
-  `Examples`, `MetadataExamples` and `TestSuite` (with the JSON reader `JsonText`).
+  `Examples`, `MetadataExamples` and `TestSuite` (with the JSON reader `JsonText`); the
+  completion pass (December 2026) added `Examples2` (csv2rdf §7.2 and §7.4, csv2json §6.2 and
+  §6.4, csv2rdf Appendix A), `ForeignKeyExamples` (Metadata §5.5.2) and `TestSuite2` (a
+  further sample of the test suite).
   Coverage: audit/semweb/coverage/csvw.md.
 -/
 

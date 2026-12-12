@@ -511,7 +511,7 @@ def ClassSection.print : ClassSection → Text
   | .equivalentTo l => sec (omn! "EquivalentTo:") (printAL printDesc l)
   | .disjointWith l => sec (omn! "DisjointWith:") (printAL printDesc l)
   | .disjointUnionOf a ds => sec (omn! "DisjointUnionOf:") (printAnnsOpt a ++ commaSep (ds.map printDesc))
-  | .hasKey a ps => sec (omn! "HasKey:") (printAnnsOpt a ++ Text.join [32] (ps.map KeyProp.print))
+  | .hasKey a ps => sec (omn! "HasKey:") (printAnnsOpt a ++ commaSep (ps.map KeyProp.print))
 
 def ObjectPropertySection.print : ObjectPropertySection → Text
   | .annotations l => sec (omn! "Annotations:") (printAAL l)

@@ -350,7 +350,7 @@ Class: A
   SubClassOf: d some float, d only not (D1), d value 3.5, d min 1 D2, d max 2, d exactly 1 decimal
   EquivalentTo: not (B and C)
   DisjointWith: Annotations: rdfs:comment \"dw\" B
-  HasKey: r d
+  HasKey: r, d
 ObjectProperty: r
   Characteristics: Symmetric
   SubPropertyOf: inverse s

@@ -49,6 +49,23 @@ structure Readings where
   @included as active property".  `true`: the value of `@included` in frame is the frame of
   the recursive call (test #tin01).  `false`: literal, frame itself (O16). -/
   includedSubframe : Bool := true
+  /-- §4.2 has no rule for list patterns (`{"@list": [...]}` as the value of a property in a
+  frame; Observation O12).  `true` (added in the completion pass): the property matches when
+  a list object in values has an item that matches the first element of the pattern's `@list`
+  (value matching for a value pattern, recursive node matching for any other map), the rule of
+  the reference implementation (jsonld.js `_filterSubject`) needed by tests #t0056, #t0057,
+  #t0067.  `false`: literal, such a frame value is treated by step 2.9 and never matches. -/
+  listPatterns : Bool := true
+  /-- JSON-LD 1.1 §9.6 lets value patterns constrain `@direction`; §4.3 compares only `@value`,
+  `@type` and `@language` (Observation O23).  `false` (default): §4.3 as written, which all
+  tested processors follow (review NJLDF-23).  `true`: `@direction` compared like `@language`.
+  Added in the completion pass. -/
+  directionInPatterns : Bool := false
+  /-- §4.2 step 2.1.2 (read with "@id" for "@type") makes `"@id": []` match every node, while
+  the Note says it "would never match any node object" (Observation O10).  `false` (default):
+  the Note.  `true`: the step, which jsonld.js, PyLD and Ruby follow (review NJLDF-10).  Added
+  in the completion pass. -/
+  idMatchNoneMatches : Bool := false
   deriving Repr, Inhabited
 
 /-! ## §4.3 Value Pattern Matching Algorithm -/
@@ -99,7 +116,8 @@ value object (value) as parameters.
       or match none, and
    3. l1 is in l2, or l1 is not null and l2 is wildcard, or null, or l1 is null and l2 is null
       or match none." -/
-def valuePatternMatches (reading : ValueReading) (pattern value : JObj) : Bool :=
+def valuePatternMatchesDir (reading : ValueReading) (withDirection : Bool)
+    (pattern value : JObj) : Bool :=
   -- 1.
   let v1 := (JObj.get? value "@value").getD .null
   let t1 := (JObj.get? value "@type").getD .null
@@ -112,10 +130,18 @@ def valuePatternMatches (reading : ValueReading) (pattern value : JObj) : Bool :
   let t2 := JObj.get? pattern "@type"
   let l2 := (JObj.get? pattern "@language").map lowerLangPattern
   -- 3.
+  -- (O23, switch `directionInPatterns`) d1, d2 for `@direction` (JSON-LD 1.1 §9.6)
+  let d1 := (JObj.get? value "@direction").getD .null
+  let d2 := JObj.get? pattern "@direction"
   isEmptyFrameMap pattern ||
   ((inPattern v1 v2 || (!v1.isNull && patIsWildcard v2)) &&
    componentMatches reading t1 t2 &&
-   componentMatches reading l1 l2)
+   componentMatches reading l1 l2 &&
+   (!withDirection || componentMatches reading d1 d2))
+
+/-- §4.3 Value Pattern Matching Algorithm as written (`@direction` not compared). -/
+def valuePatternMatches (reading : ValueReading) (pattern value : JObj) : Bool :=
+  valuePatternMatchesDir reading false pattern value
 
 /-! ## §4.2 Frame Matching Algorithm -/
 
@@ -198,7 +224,9 @@ def nodeMatchesF (R : Readings) : Nat → FramingState → JObj → Bool → JOb
       -- "For the values of each property from frame in node"
       let values := JObj.values node property
       -- 2.1 @id
-      if property == "@id" then return matchId frameValue values
+      if property == "@id" then
+        return (if R.idMatchNoneMatches && isMatchNone frameValue then .matches
+                else matchId frameValue values)
       -- 2.2 @type
       else if property == "@type" then return matchType frameValue values
       else
@@ -217,12 +245,29 @@ def nodeMatchesF (R : Readings) : Nat → FramingState → JObj → Bool → JOb
         -- 2.7 "property matches if values is not empty and the value of property in frame is
         -- wildcard."
         else if !values.isEmpty && isWildcard frameValue then return .matches
+        -- (O12, switch `listPatterns`) list pattern: some item of a list object in values
+        -- matches the first element of the pattern's `@list`.
+        else if R.listPatterns && pats.any isListObject then
+          let items := (values.filter isListObject).flatMap
+            (fun l => ((l.get? "@list").getD (.arr [])).asArray)
+          let found ← pats.filter isListObject |>.anyM (fun lp =>
+            match ((lp.get? "@list").getD (.arr [])).asArray with
+            | lv :: _ =>
+              if isValueObject lv then
+                pure (items.any (fun it => isValueObject it &&
+                  valuePatternMatchesDir R.valueReading R.directionInPatterns lv.asMap it.asMap))
+              else if lv.isMap then
+                (items.filterMap nodeReferenceId? |>.filter (fun s => JObj.has st.subjectMap s)).anyM
+                  (fun s => nodeMatchesF R fuel st lv.asMap requireAll (lookupNode st.subjectMap s))
+              else pure false
+            | [] => pure false)
+          return (if found then .matches else .noMatch)
         -- 2.8 value pattern: "property matching is determined using the Value matching
         -- algorithm" (some value matches some pattern).
         else if pats.any isValuePatternMap then
           return (if pats.any (fun p => isValuePatternMap p &&
                     values.any (fun v => isValueObject v &&
-                      valuePatternMatches R.valueReading p.asMap v.asMap))
+                      valuePatternMatchesDir R.valueReading R.directionInPatterns p.asMap v.asMap))
                   then .matches else .noMatch)
         else
           -- 2.9 "for any node pattern ... which is one of the values of property in frame:
@@ -260,10 +305,19 @@ The document does not say when it is filled or reset (Observation O9); it is fil
 passes steps 4.2–4.4 and reset for every match of the top-level invocation. -/
 abbrev Embeds := List (String × String)
 
+/-- §4.1.2 "Note that if parent is an array, active property MUST be null, and if it is a map, it
+MUST NOT be null."  Added in the completion pass; every invocation in `framingF` satisfies it
+(frame() step 16 and step 7.5.2.2 pass an array and null; steps 5.3, 6, 7.3.1.1 and 7.3.2 pass
+a map and a property). -/
+def parentActiveOk (parent : JValue) (activeProperty : Option String) : Bool :=
+  match parent, activeProperty with
+  | .arr _, none => true
+  | .obj _, some _ => true
+  | _, _ => false
+
 /-- §4.1.2 "The algorithm adds elements to parent either by appending the element to parent, if
 it is an array, or by appending it to an array associated with active property in parent, if
-it is a map.  Note that if parent is an array, active property MUST be null, and if it is a map,
-it MUST NOT be null." -/
+it is a map."  Outside `parentActiveOk` the parent is returned unchanged. -/
 def addToParent (parent : JValue) (activeProperty : Option String) (x : JValue) : JValue :=
   match parent, activeProperty with
   | .arr xs, _ => .arr (xs ++ [x])
@@ -298,7 +352,7 @@ def keepValue (R : Readings) (subframe item : JValue) : Bool :=
   else
     let p := subframe.asMap
     if !(JObj.has p "@value" || JObj.has p "@type" || JObj.has p "@language") then true
-    else valuePatternMatches R.valueReading p item.asMap
+    else valuePatternMatchesDir R.valueReading R.directionInPatterns p item.asMap
 
 /-- §4.1.2 step 7.4 eligibility: "For each non-keyword property and objects in frame (other than
 `@type) that is not in output".  Read as: non-keyword properties, and `@type` when its frame
@@ -398,7 +452,7 @@ def framingF (R : Readings) (isIRI : String → Bool) :
       else if st.embedded && embed == .once && known then
         return (addToParent parent activeProperty (.obj output), embeds)
       else
-        -- (O9) record the embedded node and the subject being embedded
+        -- (O9) record the embedded node; (O1) push the subject being embedded
         let embeds := embeds ++ [(g, id)]
         let inner : FramingState := { st with subjectStack := st.subjectStack ++ [(g, id)] }
         -- 5. "If graph map in state has an entry for id"
@@ -579,6 +633,37 @@ theorem combine_default :
 
 /-- An abort (steps 2.3, 2.6) fails the node even with requireAll false. -/
 theorem combine_abort : combineMatches false [.matches, .abort] = false := by decide
+
+/-- §4.3 with `@direction` (O23): as written, a pattern `"@direction": "rtl"` matches an `ltr`
+value; under the JSON-LD 1.1 §9.6 reading it does not. -/
+theorem vpm_direction_readings :
+    (valuePatternMatchesDir .strict false [("@value", .arr [.obj []]), ("@direction", .arr [.str "rtl"])]
+      [("@value", .str "x"), ("@direction", .str "ltr")],
+     valuePatternMatchesDir .strict true [("@value", .arr [.obj []]), ("@direction", .arr [.str "rtl"])]
+      [("@value", .str "x"), ("@direction", .str "ltr")],
+     valuePatternMatchesDir .strict true [("@value", .arr [.obj []]), ("@direction", .arr [.str "rtl"])]
+      [("@value", .str "x"), ("@direction", .str "rtl")]) = (true, false, true) := by decide
+
+/-- The parent/active-property pairs of §4.1.2. -/
+theorem parentActiveOk_cases :
+    (parentActiveOk (.arr []) none, parentActiveOk (.obj []) (some "p"),
+     parentActiveOk (.arr []) (some "p"), parentActiveOk (.obj []) none) =
+    (true, true, false, false) := by decide
+
+/-- A framing state with default flags and empty maps (for unit checks). -/
+def checkState : FramingState :=
+  { embed := .once, embedded := false, explicit := false, requireAll := false,
+    omitDefault := false, graphName := "@merged", graphMap := [], subjectMap := [] }
+
+/-- §4.1.1 "All other entries of a default object MUST be ignored": step 7.4.4 reads only
+`@default` of the property frame. -/
+theorem addDefault_ignores_other_entries :
+    (match addDefault checkState [] [("@id", .str "http://ex/a")]
+      ("http://ex/p", .arr [.obj [("@default", .str "d"), ("http://ex/other", .str "ignored")]]) with
+     | .ok o => JValue.obj o ==
+         .obj [("@id", .str "http://ex/a"), ("http://ex/p", .arr [.obj [("@preserve", .str "d")]])]
+     | .error _ => false) = true := by
+  decide
 
 /-- Adding to an array parent appends; adding to a map parent appends to the property array. -/
 theorem addToParent_cases :

@@ -49,10 +49,22 @@ section T
 
 variable (o : TOpts) (ps : List (Text × Text))
 
+/-- §2.2 "The 'rdf:', 'rdfs:', 'owl:', and 'xsd:' prefixes are pre-defined ... Each other
+prefix used in an ontology document must have exactly one prefix declaration in the ontology
+document": may a prefix name (with its colon) be used?  Either it is one of the four fixed
+prefixes, or it is declared exactly once. -/
+def prefixUsable (p : Text) : Bool :=
+  (lookupPrefix fixedPrefixes p).isSome || (ps.filter (·.1 == p)).length == 1
+
 /-- Row `simpleIRI localPart ↦ :localPart` and "IRIs and their parts are the same": expansion
-to a full IRI (fails on an undeclared prefix, §2.2 "Each other prefix used ... must have
-exactly one prefix declaration"). -/
-def tIRI (i : MIRI) : Option IRI := i.expand ps
+to a full IRI.  Fails when the prefix used is not usable (`prefixUsable`: undeclared, or —
+completion pass — declared more than once), so the translation checks the §2.2 condition on
+exactly the prefixes that are used. -/
+def tIRI (i : MIRI) : Option IRI :=
+  match i with
+  | .full _ => i.expand ps
+  | .abbr p _ => if prefixUsable ps (p ++ [58]) then i.expand ps else none
+  | .simple _ => if prefixUsable ps [58] then i.expand ps else none
 
 /-- Rows `Datatype integer ↦ xsd:integer`, `decimal ↦ xsd:decimal`, `float ↦ xsd:float`,
 `string ↦ xsd:string`. -/
@@ -562,6 +574,16 @@ def prefixDeclsOK (pre : List (Text × Text)) : Bool :=
     | some j => i == j
     | none => true
 
+/-- §2.2 "... are pre-defined as follows and cannot be changed": a declaration of a fixed
+prefix gives it its fixed IRI (review NOWLS-20: re-declaring it with the same IRI does not
+change it).  Completion pass: this, together with `prefixUsable` inside the translation, is the
+exact condition of §2.2; `prefixDeclsOK` is stricter (it also rejects an unused prefix declared
+twice, which the text does not forbid). -/
+def fixedPrefixesKept (pre : List (Text × Text)) : Bool :=
+  pre.all fun (p, i) => match lookupPrefix fixedPrefixes p with
+    | some j => i == j
+    | none => true
+
 section Typing
 
 /-- Entities used in a data range: datatypes. -/
@@ -688,7 +710,7 @@ structure GlobalConditions where
 /-- §2.6, combined: prefix conditions, typing constraints (from frames) and the delegated
 global restrictions, for the translated document. -/
 def globalOK (G : GlobalConditions) (imports : Sig) (d : MDocument) (O : Ontology) : Prop :=
-  prefixDeclsOK d.prefixes = true ∧ typingOK imports O.axioms = true ∧ G.restrictions O.axioms
+  fixedPrefixesKept d.prefixes = true ∧ typingOK imports O.axioms = true ∧ G.restrictions O.axioms
 
 /-! ## The comparison facets on integers (for Observation 4)
 

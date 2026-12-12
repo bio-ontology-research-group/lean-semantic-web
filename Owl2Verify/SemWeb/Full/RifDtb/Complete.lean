@@ -157,7 +157,9 @@ def rifEquality (a b : Obj) : Bool := a == b
     absolute value is less than 2^53, and e is an integer between −1074 and 971, inclusive",
     and the lexical mapping rounds with `floatingPointRound(nV, 53, −1074, 971)` (round half to
     even).  In IEEE terms: 53 significand bits, exponents −1022 .. 1023 (−1074 = −1022 − 52,
-    971 = 1023 − 52).  See Observation 36 for the overflow edge. -/
+    971 = 1023 − 52).  Overflow: the algorithm's last step returns `s × nV` only "when
+    nV < 2^cWidth × 2^eMax" and ±INF otherwise, so a number that rounds up to 2^1024 gives INF,
+    as in IEEE 754 (Observation 36, refuted on review: XSD 1.1 has no defect here). -/
 def xsdDouble : FloatFormat := FloatFormat.ieee 53 (-1022) 1023
 /-- XSD 1.1 Sec. 3.3.4: `xs:float`, |m| < 2^24, −149 ≤ e ≤ 104, `floatingPointRound(nV, 24, −149, 104)`. -/
 def xsdFloat : FloatFormat := FloatFormat.ieee 24 (-126) 127

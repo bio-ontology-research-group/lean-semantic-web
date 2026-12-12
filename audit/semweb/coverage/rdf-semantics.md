@@ -126,7 +126,7 @@ re-proved against the full model.
 | 7 | xsd:dateTime, dateTimeStamp, date, time, gYear, gMonth, gDay, gYearMonth, gMonthDay | none | parameter | seven-property date/time values and timezone arithmetic not transcribed |
 | 7 | xsd:duration, yearMonthDuration, dayTimeDuration | none | parameter | not transcribed |
 | 7 | rdf:HTML, rdf:XMLLiteral (if recognized) | none | parameter | DOM fragment values (RDF Concepts 5.3) not transcribed; recognition is optional |
-| 7 | rdf:PlainLiteral "MUST be interpreted" per [RDF-PLAIN-LITERAL] | `plainL2V`, `isLangtag` (BCP 47 langtag, RFC 5646 2.1) | full | split at the last '@'; "abc" read as an xsd:string value (O19); tag lower-cased |
+| 7 | rdf:PlainLiteral "MUST be interpreted" per [RDF-PLAIN-LITERAL] | `plainL2V`, `isLangtag` (BCP 47 langtag, RFC 5646 2.1) | full | split at the last '@'; "abc" is an XML-character string ([RDF-PLAIN-LITERAL] §2; O19, refuted as an ambiguity); tag lower-cased |
 | 7 | Other recognized IRIs: mapping "MUST be fixed" | `DatatypeTheory` as a fixed parameter | parameter | |
 | 7 | Unknown-datatype literals "SHOULD be treated like IRIs" | `DInterp.UnknownDenote` | simplified | stated as an optional property, not imposed |
 | 7 | Well-formed literals (a langString literal carries a tag) | `Literal.WF` | full | from RDF Concepts 3.3 |
@@ -386,7 +386,10 @@ RDF completeness (RS-2, RS-3); the Appendix A "tautologies" sentence (O17); two 
   (`legal_example1_accepted`); with a fresh blank node per rule application it does not. The
   second example is missed under every reading (`legal_procedure_incomplete`). Choice: keep
   the per-literal reading (O10) and record that the first example then is not a witness. New;
-  editorial (informative appendix; the incompleteness claim itself is right).
+  editorial (informative appendix; the incompleteness claim itself is right). Review (2nd round):
+  CONFIRMED-NARROW, XRDF-2 (the 2004 Recommendation's rule lg allocated "a blank node ... to the literal", the
+  per-literal reading; the 1.1 text does not say which; same example in the RDF 1.2 CRD); both Lean theorems
+  judged faithful.
 - O17 (Appendix A, tautologies). "Every RDF(S) closure, even starting with the empty graph,
   will contain all RDF(S) tautologies which can be expressed using the vocabulary of the
   original graph plus the RDF and RDFS vocabularies." `_:x rdf:type rdf:langString .` uses only
@@ -395,19 +398,23 @@ RDF completeness (RS-2, RS-3); the Appendix A "tautologies" sentence (O17); two 
   contain it, nor simply entail it (`tautologyClaim_fails`). Choice: "contain" read as "simply
   entails", the most favourable reading. Same witness as the earlier audit's RS-2 against the
   completeness statement; the earlier audit does not mention this sentence. Possible minor
-  defect (informative appendix; follows from RS-2).
+  defect (informative appendix; follows from RS-2). Review (2nd round): KNOWN, XRDF-3 (through RS-2's
+  w3c/rdf-semantics#44; RDF 1.2 adds rule rdfD1a, change log G.2); `tautologyClaim_fails` judged faithful.
 - O18 (Appendix C, lean lemma). The proof of "if E is lean and E' is a proper instance of E,
   then E does not simply entail E'" does not treat the case where the subgraph of E that is an
   instance of E' is E itself (already in the earlier audit). For finite E the gap closes by
   counting blank nodes (`surj_bnodes`, `lean_proper_instance_finite`); for infinite E it is not
-  closed here. Already known; no new defect.
+  closed here. Already known; no new defect. Review (2nd round): ALREADY AUDITED, XRDF-4.
 - O19 ([RDF-PLAIN-LITERAL] Section 3, cited by Section 7). "An rdf:PlainLiteral lexical form is
   a string of the form "abc@langTag" where "abc" is an arbitrary (possibly empty) string",
   while the string data values are those of xsd:string, which contain only XML characters.
   Choice: "abc" must be an XML character sequence, so that "abc@"^^rdf:PlainLiteral and
   "abc"^^xsd:string have the same value. Also: the lexical form is split at the last '@'
   (the specification's table maps "Family Guy@FOX@en" to < "Family Guy@FOX", "en" >). New; concerns
-  the cited specification, not RDF 1.1 Semantics; editorial.
+  the cited specification, not RDF 1.1 Semantics; editorial. Review (2nd round): refuted, XRDF-5:
+  [RDF-PLAIN-LITERAL] §2 already defines a string as a sequence of XML characters, so "arbitrary string"
+  means an XML-character string; the split at the last '@' is forced (tags contain no '@'). The Lean
+  reading (`plainL2V`) is the text's meaning, not a choice; no Lean text calls it a defect.
 
 ## Completion pass (December 2026)
 
@@ -478,3 +485,25 @@ them "without proof" and leaves the weakened conditions imprecise).
 Still parameter (8): datatype identification, L2V and language-tagged pair values of a
 general theory, other recognized IRIs fixed, and the four groups of non-transcribed datatypes.
 
+## Second correction pass (December 2026)
+
+Review report `audit/semweb/newdefects/ext-rdf.md` (XRDF-n); XRDF-2 to XRDF-5 concern this module.
+
+- Corrections:
+  - XRDF-5 (O19, refuted): "Review (2nd round): refuted" added to O19; the coverage-table note on
+    rdf:PlainLiteral no longer calls the XML-character reading a choice. The doc comment of `plainL2V`
+    already gives it as the meaning of "abc" (string data values are those of xsd:string) and calls nothing a
+    defect, so no Lean change.
+  - XRDF-2 (O16, CONFIRMED-NARROW), XRDF-3 (O17, KNOWN), XRDF-4 (O18, ALREADY AUDITED): review status added.
+    The review found the Lean statements faithful (`legal_example1_accepted`, `legal_procedure_incomplete`,
+    `tautologyClaim_fails`, `lean_proper_instance_finite`); no Lean change.
+- Reviewer claims not followed: none. (The review's side remark that NRDF-10 quotes "allocated to the
+  literal" as 1.1 text concerns the earlier report, not this file: O10 and O16 quote only the 1.1 sentence
+  "the introduced blank node can be used as a substitute for the literal".)
+- Rows moved to full: none. The 14 simplified and 4 omitted rows keep the reasons listed in the completion
+  pass (extensions changing truth conditions, IRI syntax, one merge representative, the lean lemma for
+  infinite graphs, Skolem IRIs absent from every graph, double/float/date-time/HTML/XMLLiteral datatypes,
+  a SHOULD, an informal example, rdfD1 blank-node allocation, fixpoint and complexity of the closures,
+  NP-hardness, the Appendix B bounds given "without proof").
+- Counts unchanged: 172 items; 146 full, 14 simplified, 8 parameter, 4 omitted (recounted from the table). No Lean file of this module
+  was changed in this pass, so none was recompiled.

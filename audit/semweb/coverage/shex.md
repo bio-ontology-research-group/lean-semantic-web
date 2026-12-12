@@ -540,37 +540,37 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
     ([67]), a REPEAT_RANGE ([68]) or a shape; `@` starts ATPNAME, LANGTAG or is `@`; `+`, `-`
     and `.` may start a number. Choice: longest match with the order CODE, REPEAT_RANGE, `{`;
     ATPNAME, LANGTAG, `@`; number before punctuation; `//` before `/*` before REGEXP.
-    New (gap). Possible specification defect (underspecified lexing).
+    New (gap). Possible specification defect (underspecified lexing). Review (2nd round): CONFIRMED-NARROW, XQS-16; no effect on the overlap probed (`.5`, uniform across four parsers).
 31. **Keyword case.** Keywords are printed in capitals ("BASE", "MINLENGTH") and as
     `"start"`; nothing says whether they are case-insensitive. Choice: case-insensitive for all
-    keywords except `a`, `true`, `false`. New (gap).
+    keywords except `a`, `true`, `false`. New (gap). Review (2nd round): CONFIRMED-NARROW, XQS-17; shexTest writes lower-case keywords and has the negative test `capitol-A`; no effect.
 32. **Block comments.** [98]: `"/*" ([^*] | '*' ([^/] | '\\/'))* "*/"`. A `*` directly followed
     by `*` is consumed as a pair, so `/* a **/` never closes (`t98`). Kept as written. New
-    (editorial slip).
+    (editorial slip). Review (2nd round): CONFIRMED-NARROW (terminal slip), XQS-18; shex.js, PyShExC and shex-s follow the printed terminal and reject `/* a **/`, rudof accepts it.
 33. **PN_LOCAL may end in ".".** [77] `(PN_CHARS_U | ":" | [0-9] | PLX) (PN_CHARS | "." | ":" |
     PLX)*`; Turtle and SPARQL forbid a final ".". Kept as written (`ex:a.` is one name). The
     returns clause also says "unescaping the reserved characters [rfc7159]" (the JSON RFC;
-    [173s] lists the Turtle escapes). New (editorial; possible defect).
+    [173s] lists the Turtle escapes). New (editorial; possible defect). Review (2nd round): CONFIRMED-NARROW, XQS-19; PN_LOCAL is corrected in the 2.2 draft, the RFC 7159 citation is kept; rudof follows the printed terminal, three parsers reject `ex:a.`.
 34. **REGEXP escape class.** [72] `'\\' [nrt\\|.?*+(){}$-\[\]^/]`: read as a character class,
     `$-\[` is the range from `$` to `[`, which would make `\A`..`\Z` and `\0`..`\9` legal
     escapes. Choice: `$` and `-` as separate members, the list `n r t \ | . ? * + ( ) { } $ -
-    [ ] ^ /`. New (editorial).
+    [ ] ^ /`. New (editorial). Review (2nd round): CONFIRMED-NARROW, XQS-20; the shexTest negative test `/\1/` supports the list reading used here; all four parsers agree with it.
 35. **Escapes inside CODE.** [67] allows `"\\" [%\\]` and UCHAR, but the returns clause says
     only that "the numeric escape sequences" are unescaped. Choice: `\%` and `\\` are
-    unescaped as well (otherwise `\%` could not be written). New (gap).
+    unescaped as well (otherwise `\%` could not be written). New (gap). Review (2nd round): CONFIRMED-NARROW, XQS-21; shexSpec/spec#27 (open); shexTest `1dotCodeWithEscapes1` expects `\%` and `\\` unescaped, as here.
 36. **Label of a bare reference.** [9] shapeExprDecl `shapeExprLabel shapeExpression` with
     `shapeExpression` a shapeRef (`ex:S @ex:T`) is grammatical, but a shapeExprRef is a bare
     label with no `id` member. The mapping says "shapeExprDecl returns shapeExpression"
     without saying what happens to the label. Choice: no ShExJ result (the parse fails)
-    (`p9_ref_decl`). New (gap). Possible specification defect.
+    (`p9_ref_decl`). New (gap). Possible specification defect. Review (2nd round): CONFIRMED-NORMATIVE, XQS-22; resolved in the 2.2 draft by ShapeDecl; PyShEx loses `ex:S`, shex.js and rudof keep it as a ShapeDecl.
 37. **Order of nc and shapeOrRef.** [18]-[20]: "a ShapeAnd object with shapeExprs containing
     the list of nc and a shapeOrRef" for both `nc shapeOrRef` and `shapeOrRef nc`. Choice:
-    always [nc, shapeOrRef] (`p18_atoms`). New (ambiguity).
+    always [nc, shapeOrRef] (`p18_atoms`). New (ambiguity). Review (2nd round): CONFIRMED-NARROW, XQS-23; parsers differ (shex.js rejects `shapeOrRef nc`, PyShExC gives [nc, ref] as here, rudof [ref, nc]).
 38. **No mapping for [44] bracketedTripleExpr.** The cardinality, annotations and semantic
     actions after `( ... )` have no stated destination, nor does `$label` on it. Choice: merge
     into an EachOf/OneOf/TripleConstraint that has none of them yet, else wrap in a
     one-element EachOf (which violates the `{2,}` arity of Appendix A, `p44_nested_wrap`).
-    New (gap). Possible specification defect.
+    New (gap). Possible specification defect. Review (2nd round): CONFIRMED-NORMATIVE, XQS-24; on `(ex:p . {2})?` shex.js keeps both cardinalities (as `p44_nested_wrap` does) while PyShEx, rudof and shex-s keep only `?`, so validation results differ.
 39. **[49]-[51] contradict the examples and the prose.** [50] is `exclusion ::= '.' '-' (iri |
     literal | LANGTAG) '~'?`, so `[ . - <a>~ - <b>~ ]` (Values Constraint example 3) and
     `<mailto:sales->~ - <mailto:sales-contacts>~` (example 2) are not derivable
@@ -579,57 +579,57 @@ Numbered as in the Lean doc comments. "New" means not in the earlier audit
     unused; the prose "If "~" matches with no exclusion, valueSetValue returns a Wildcard
     object" has no production. Choice: [49] `'.' exclusion+`, [50] without the dot, [51] with
     iriExclusion; the printed reading is available as `parseShExCPrinted`. New. Possible
-    specification defect (printed grammar rejects the document's own examples).
+    specification defect (printed grammar rejects the document's own examples). Review (2nd round): KNOWN, XQS-25 (shexSpec/spec#42, open; the printed [50] came from #35); all four parsers accept the example forms.
 40. **DECIMAL returns xsd:double.** [20t] "returns: literal The literal has a lexical form of
     the input string, and a datatype of xsd:double." (DOUBLE says the same.) Choice:
-    xsd:decimal for DECIMAL, as in Turtle (`p48_values`). New (editorial; possible defect).
+    xsd:decimal for DECIMAL, as in Turtle (`p48_values`). New (editorial; possible defect). Review (2nd round): CONFIRMED-NARROW (typo), XQS-26; shexTest `1val1DECIMAL` and all parsers give xsd:decimal, as here.
 41. **Cardinality to min/max.** Only "In ShExJ, "*" is represented as -1" is stated. Choice:
     `*` (0,-1), `+` (1,-1), `?` (0, no max), `{m}` (m,m), `{m,}` and `{m,*}` (m,-1), `{m,n}`
-    (m,n), as in the document's ShExJ examples. `?` yields only `min: 0`. New (gap).
+    (m,n), as in the document's ShExJ examples. `?` yields only `min: 0`. New (gap). Review (2nd round): CONFIRMED-NARROW, XQS-27; no effect: all parsers give `?` as min 0, max 1, which the `min: 0` emitted here means, since an absent max stands for 1 (5.5.2 treats "min and/or max not equal to 1" as the non-default case).
 42. **Stems and exclusions of literals.** ShExJ stems and exclusions are STRINGs, but [53],
     [54] and [50] accept any `literal`. Choice: only plain string literals are accepted,
-    others fail. New (gap).
+    others fail. New (gap). Review (2nd round): CONFIRMED-NARROW, XQS-28; all four parsers accept a typed or numeric literal stem and keep its lexical form, where this model rejects it; the text gives no mapping, so both are readings.
 43. **`@~` gives a LanguageStemRange with an empty stem and no exclusions.** [55] "LanguageStemRange
     { stem: "" }" violates Appendix A (`exclusions:[... +]`, stem a LANGTAG or Wildcard);
     `p55_at_tilde` shows the printer giving the document's `{"type":"LanguageStemRange","stem":""}` and the ShExJ reader rejecting it. Kept as stated. New (possible
-    defect).
+    defect). Review (2nd round): CONFIRMED-NARROW, XQS-29; shexTest v2.1.0 and all four parsers give `LanguageStem { stem: "" }`; `p55_at_tilde` follows the text, so the model differs from practice here.
 44. **[19] shapeAtomNoRef is unreferenced.** No other production uses it. Transcribed. New
-    (editorial).
+    (editorial). Review (2nd round): KNOWN, XQS-30 (shexSpec/spec#30, open since 2019).
 45. **Import example 1 (5.6).** The printed ShExC of schema1 lacks the IMPORT of its ShExJ, and
     schema2's `foaf:name ;` has no value expression although [45] requires one. New
-    (editorial). 
+    (editorial). Review (2nd round): CONFIRMED-NARROW (example), XQS-31.
 46. **Import examples 2 and 4 (5.6).** In example 2, `IMPORT <s2> <s3>` is one keyword with
     two IRIs (importDecl has one), the three ShExC shapes lack their closing braces and
     schema3's ShExJ has a trailing comma. In example 4, the start action is `%@<...>%` (no `@`
     in [60]), its ShExJ type is `"semAct"`, and the explanation says the import fails because
     "an included schema has a start directive" where schema2 has a startActs member (and no
     start). Checked in corrected form beside the failure of the printed form
-    (`ex_L2152_*`, `ex_L2259_*`). New (editorial).
+    (`ex_L2152_*`, `ex_L2259_*`). New (editorial). Review (2nd round): CONFIRMED-NARROW (examples), XQS-32; the IMPORT line was reported as shexSpec/spec#41 (closed).
 47. **Duplicate members (5.10.7).** The ShExJ of the last example has `min` and `max` twice in
-    one TripleConstraint. New (editorial).
+    one TripleConstraint. New (editorial). Review (2nd round): CONFIRMED-NARROW (example), XQS-33.
 48. **Stale ShExJ in the fragments of 5.5.2.** `"type": "TripleExpression"`, `"shapeExprs"`
-    for EachOf/OneOf: not in Appendix A. New (editorial).
+    for EachOf/OneOf: not in Appendix A. New (editorial). Review (2nd round): ALREADY AUDITED (NSHEX-19), XQS-34.
 49. **Two `start`s.** [1] allows `start` in every statement but Schema has one `start`.
-    Choice: reject. New (gap).
+    Choice: reject. New (gap). Review (2nd round): CONFIRMED-NARROW, XQS-35; shex.js also rejects, PyShExC and rudof keep the last `start`.
 50. **`type` in ObjectLiteral.** Appendix A `ObjectLiteral { value language? type? }` uses
     `type` for the datatype while every other object uses `type` as its tag; the ShExJ reader
-    decides by the presence of `value`. New (ambiguity).
+    decides by the presence of `value`. New (ambiguity). Review (2nd round): ALREADY AUDITED (NSHEX-19), XQS-36; also shexSpec/spec#54 (closed, note in the draft).
 51. **BASE in Appendix B.** `BASE <http://www.w3.org/ns/shex#>` with `<Schema>` resolves, by
     RFC 3986, to `http://www.w3.org/ns/Schema` (`shexr_start`), not `.../shex#Schema`; the
     schema is consistent in itself, but its shape labels are not in the vocabulary namespace.
-    New (editorial; non-normative appendix).
+    New (editorial; non-normative appendix). Review (2nd round): CONFIRMED-NARROW (informative), XQS-37; shex.js and rudof resolve as here (`.../ns/Schema`), PyShExC concatenates; shexTest later changed the source to `BASE <http://www.w3.org/ns/shex>` and `<#Schema>`.
 52. **RDF_TYPE returns the namespace.** [69] `<RDF_TYPE> ::= "a"`, "returns: IRI The iri
     http://www.w3.org/1999/02/22-rdf-syntax-ns# is returned." Read literally, `a` is the rdf
     namespace IRI, not rdf:type; the document's own examples (5.10.1 `EXTRA a { a
     [ex:Teacher] }` with ShExJ `".../22-rdf-syntax-ns#type"`, `ex_L3329`) need rdf:type.
-    Choice: rdf:type (`ShExC.predicate`). New (editorial slip).
+    Choice: rdf:type (`ShExC.predicate`). New (editorial slip). Review (2nd round): CONFIRMED-NARROW (typo), XQS-38; all parsers give rdf:type, as here.
 53. **REGEXP illustration keeps a UCHAR.** [72] says pattern is formed "by unescaping matches
     of '\\' '/' in the terminal pattern as well as the numeric escape sequences matched by
     UCHAR. The remaining escape sequences are included verbatim in pattern, e.g.
     ^\/\t\\\U0001D4B8$ would become ^/\t\\\U0001D4B8$", where `\U0001D4B8` (a UCHAR after
     the escape `\\`) is kept, contradicting the rule and String Facets example 3, whose ShExJ
     has the character itself (`"^/\\t\\\\𝒸\\?$"`, checked by `ex_L1543`).
-    Choice: the rule and example 3 (`scanRegexp`). New (editorial).
+    Choice: the rule and example 3 (`scanRegexp`). New (editorial). Review (2nd round): CONFIRMED-NARROW (illustration), XQS-39; parsers unescape the UCHAR, as here.
 
 ## Completion pass (December 2026)
 
@@ -707,3 +707,16 @@ evaluation.
 
 Not done: the shexTest suite was not sampled (memory cost per check, no Turtle parser);
 Appendix B validation does not run `isValidB` on the whole appendix schema.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-query-shapes.md`. Its items for this module are XQS-16 to XQS-39 (Observations 30 to 53): 2 CONFIRMED-NORMATIVE (36, 38), 18 CONFIRMED-NARROW, 2 KNOWN (39, 44), 2 ALREADY AUDITED (48, 50). None is refuted.
+
+Corrections: none to the Lean. The review read `p9_ref_decl`, `p18_atoms`, `p44_nested_wrap`, `p49_printed_rejects_example3`, `p55_at_tilde` and `t98` and found each a faithful statement of the parser's behaviour. Verdicts are recorded at the end of Observations 30 to 53; for Observation 41 the note now says that the `min: 0` emitted for `?` means min 0, max 1, because an absent max stands for 1.
+
+Reviewer claims not followed (the review records them as differences from practice, not as mis-transcriptions):
+- XQS-28 (Observation 42): all four parsers keep the lexical form of a typed or numeric literal stem, where this model rejects it. The text gives such a stem no mapping (ShExJ stems are STRING), so rejecting is one reading; kept.
+- XQS-29 (Observation 43): practice and shexTest give `LanguageStem` for `@~`; `p55_at_tilde` follows the printed mapping rule, which is the job of this translation; kept.
+- XQS-24 (Observation 38): the wrapping choice is the one shex.js makes; kept.
+
+Rows moved to full: none. Counts unchanged (282 items: 261 full, 5 simplified, 9 parameter, 7 omitted); the simplified and omitted rows remain for the reasons in the Completion pass (JSON-LD, SPARQL, stated claims of 5.2, appendices without formal content, and Appendix A terminals that would reject ordinary IRIs).

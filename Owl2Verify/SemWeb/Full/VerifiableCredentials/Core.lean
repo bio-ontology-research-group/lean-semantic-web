@@ -1,5 +1,6 @@
 import Owl2Verify.SemWeb.Full.VerifiableCredentials.BaseContext
 import Owl2Verify.SemWeb.Full.VerifiableCredentials.Graphs
+import Owl2Verify.SemWeb.Full.VerifiableCredentials.TermScope
 
 /-!
 # Verifiable Credentials Data Model v2.0: conformance of a JSON document (sections 1.3, 4, 5, 6)
@@ -15,19 +16,16 @@ namespace Owl2Verify.SemWeb.Full.VerifiableCredentials
 
 /-! ## Parameters -/
 
-/-- What a context URL defines: the terms it maps, and whether it sets `@vocab` (then every
-term is defined, section 6.1). -/
-structure ContextInfo where
-  terms : List String
-  vocab : Bool
+/-! `ContextInfo` (what a context URL defines) is declared in `TermScope`. -/
 
 /-- The parameters of the conformance check: everything the document delegates to other
 specifications.  The defaults are the reference instantiation `approx*` of `Basic`. -/
 structure Env where
   /-- "URL" of the URL Standard (section 2). -/
   isUrl : String → Bool := approxIsUrl
-  /-- "data: URL [RFC2397]" (section 4.13). -/
-  isDataUrl : String → Bool := approxIsDataUrl
+  /-- "data: URL [RFC2397]" (section 4.13); completion pass: the grammar of RFC 2397 (was the
+  approximation `approxIsDataUrl`). -/
+  isDataUrl : String → Bool := isDataUrlRfc2397
   /-- "valid media type as listed in the IANA Media Types registry" (section 5.3). -/
   isMediaType : String → Bool := approxIsMediaType
   /-- "well-formed Language-Tag as defined by BCP47" (section 11.1). -/
@@ -40,6 +38,17 @@ structure Env where
   contextProcessable : Json → Bool := fun _ => true
   /-- "compacted JSON-LD document" (sections 1.3 and 6.1). -/
   isCompacted : Json → Bool := fun j => j.isObj
+  /-- Section 4.3, "The value of the @context property MUST be an ordered set": whether a bare
+  JSON string counts as an ordered set of one item (the JSON-LD reading, default) or not (the
+  reading of the W3C VC JSON Schema, which requires an array).  Completion pass: both readings
+  are available (review NAP-49). -/
+  contextStringIsSet : Bool := true
+  /-- The document as a whole has been secured by a mechanism whose securing information is not
+  visible in it: an enveloping proof, or an embedded proof already removed by the verification
+  algorithm of 5.13 ("without including any securing mechanism information, such as proof").
+  Used by 4.13 ("MUST express information that is secured using a securing mechanism") for the
+  credentials of a presentation. -/
+  outerSecured : Bool := false
 
 /-- Reference instantiation: the base context, the undefined-terms context and the example
 context (an `@vocab` context) are known; every other context is unknown. -/
@@ -256,6 +265,8 @@ inductive Warn where
   | digestWeak             -- 5.3 "sha384 SHOULD be considered the minimum strength"
   | reservedPropertyUsed   -- 5.10 "SHOULD NOT use these properties without a publicly disclosed specification"
   | timeWithoutOffset      -- 5.8 "SHOULD be specified in dateTimeStamp format"
+  | examplesContext        -- 4.3 "Implementations are expected to not use this URL for any other purpose"
+  | contextOverride        -- 6.1 "Use of JSON-LD contexts that override declarations in previous contexts, such as resetting @vocab"
   deriving Repr, BEq
 
 structure Finding where
@@ -368,6 +379,7 @@ def checkContext (env : Env) (j : Json) (p : List String) : List Violation :=
     let q := p ++ ["@context"]
     match c with
     | .str _ | .arr _ =>
+      if c.isStr && !env.contextStringIsSet then [V .contextShape q] else
       let its := c.items
       let first :=
         match its with
@@ -382,11 +394,10 @@ def checkContext (env : Env) (j : Json) (p : List String) : List Violation :=
         | _ => [V .contextItemInvalid (q ++ [numStr i])])
       let dedup := its.foldl (fun (acc : List Json) x => if acc.any (Json.eqF 12 x) then acc else acc ++ [x]) []
       let dup := if dedup.length == its.length then [] else [V .contextDuplicate q]
-      let sc := scopeOf env j
-      let used := ((j.keysDeepSkip ["verifiableCredential"] 12).filter (fun k => !startsWith k "@" && !hasChar k ':')).eraseDups
-      let undef := used.filter (fun k => !(sc.known.contains k))
+      -- 5.2: the keys that the contexts in force do not define (JSON-LD scoping, `TermScope`)
+      let undef := undefinedTerms env.contextInfo j
       let lastOk := match its.getLast? with | some (.str u) => u == undefinedTermsContextUrl | _ => false
-      let und := if sc.covered || undef.isEmpty || lastOk then []
+      let und := if undef.isEmpty || lastOk then []
                  else [V .undefinedTermsContextMissing q]
       first ++ each ++ dup ++ und
     | _ => [V .contextShape q]
@@ -618,9 +629,31 @@ def checkEmbedded (env : Env) (vp : Json) (p : List String) : List Violation :=
           if (typesOf x).any isEnvCType then checkEnveloped env false x q
           else
             checkVC env x q
-            ++ (if isEmbeddedSecured x || isEmbeddedSecured vp then [] else [V .presentationCredentialNotSecured q])
+            ++ (if isEmbeddedSecured x || isEmbeddedSecured vp || env.outerSecured then [] else [V .presentationCredentialNotSecured q])
+            -- repair of the circular 4.13 rule (Observation 7, review NAP-50): a credential
+            -- without its own proof is secured only by the presentation's mechanism; the
+            -- presentation must then name its holder.  The literal rule is
+            -- `literalSelfAssertedHolderViolated` below, which can never fire.
             ++ (if isEmbeddedSecured x || vp.has "holder" then [] else [V .selfAssertedHolderMissing q])
         | _ => [V .presentationCredentialNotObject q])
+
+/-- Section 4.13, verbatim: "A verifiable credential in a verifiable presentation is considered
+self-asserted when the value of the issuer property of the verifiable credential is identical to
+the value of the holder property of the verifiable presentation." -/
+def selfAssertedIn (vp x : Json) : Bool :=
+  match x.get? "issuer", vp.get? "holder" with
+  | some a, some b => Json.eqF 8 a b
+  | _, _ => false
+
+/-- Section 4.13, verbatim: "A verifiable presentation that includes a self-asserted verifiable
+credential, which is secured only using the same mechanism as the verifiable presentation, MUST
+include a holder property."  "Secured only using the same mechanism" is read as: the credential
+carries no proof of its own.  `true` = the literal requirement is violated. -/
+def literalSelfAssertedHolderViolated (vp : Json) : Bool :=
+  (match vp.get? "verifiableCredential" with
+   | some v => v.items.any (fun x => selfAssertedIn vp x && !isEmbeddedSecured x)
+   | none => false)
+  && !(vp.has "holder")
 
 /-- All requirements that apply to a verifiable presentation object (section 4.13, 5.5). -/
 def checkVP (env : Env) (j : Json) (p : List String := []) : List Violation :=
@@ -633,8 +666,12 @@ def checkVP (env : Env) (j : Json) (p : List String := []) : List Violation :=
   ++ checkObjects env sc "termsOfUse" .termsNotObjects .termsTypeMissing j p
   ++ checkObjects env sc "refreshService" .refreshNotObjects .refreshTypeMissing j p
 
-/-- Sections 1.3 and 4.13: every requirement on a document as such.  A document is a
-credential, a presentation, or (Examples 18 and 19) an enveloped credential or presentation. -/
+/-- Sections 1.3 and 4.13: every requirement on a document as such.  "A conforming document
+MUST be either a verifiable credential with a media type of application/vc or a verifiable
+presentation with a media type of application/vp": the top-level `type` contains
+`VerifiableCredential` or `VerifiablePresentation`.  Completion pass (review NAP-51): an object of
+type `EnvelopedVerifiableCredential` / `EnvelopedVerifiablePresentation` (Example 19) is not a
+conforming document by itself; its own 4.13 requirements are `checkEnvelopedObject`. -/
 def checkDocument (env : Env) (j : Json) : List Violation :=
   if !j.isObj then [V .documentNotObject []]
   else
@@ -642,14 +679,15 @@ def checkDocument (env : Env) (j : Json) : List Violation :=
     ++ (let ts := typesOf j
         let isVC := ts.any isVCType
         let isVP := ts.any isVPType
-        let isEC := ts.any isEnvCType
-        let isEP := ts.any isEnvPType
         if !(j.has "type") then checkContext env j [] ++ [V .typeMissing ["type"]]
-        else if !(isVC || isVP || isEC || isEP) then [V .neitherCredentialNorPresentation ["type"]]
+        else if !(isVC || isVP) then [V .neitherCredentialNorPresentation ["type"]]
         else (if isVC then checkVC env j else [])
-          ++ (if isVP then checkVP env j else [])
-          ++ (if isEC then checkEnveloped env false j [] else [])
-          ++ (if isEP then checkEnveloped env true j [] else []))
+          ++ (if isVP then checkVP env j else []))
+
+/-- Section 4.13: the requirements on an `EnvelopedVerifiableCredential` or
+`EnvelopedVerifiablePresentation` object standing on its own (Example 19), chosen by its type. -/
+def checkEnvelopedObject (env : Env) (j : Json) : List Violation :=
+  checkEnveloped env ((typesOf j).any isEnvPType) j []
 
 /-- Sections 1.3 and 4.12: a conforming document is secured by at least one securing
 mechanism: an embedded proof, or an envelope verified by the mechanism (`externally`). -/
@@ -695,6 +733,17 @@ def checkWarnings (env : Env) (j : Json) : List Finding :=
         | some (.str s) => if (parseDateTime s).isSome && !matchesDateTimeStampRegex s then [⟨.timeWithoutOffset, [k]⟩] else []
         | _ => []))
   ++ (["confidenceMethod", "renderMethod"].flatMap (fun k => if j.has k then [⟨.reservedPropertyUsed, [k]⟩] else []))
+  ++ (match j.get? "@context" with
+      | some c =>
+        (if c.items.any (fun it => it.isStr && it.asStr? == some examplesContextUrl) then [⟨Warn.examplesContext, ["@context"]⟩] else [])
+        ++ (let vocabSetters := c.items.filter (fun it =>
+                match it with
+                | .obj kvs => kvs.any (fun q => q.1 == "@vocab")
+                | .str u => u == undefinedTermsContextUrl || u == examplesContextUrl
+                | _ => false)
+            if Nat.blt 1 vocabSetters.length then [⟨Warn.contextOverride, ["@context"]⟩] else [])
+      | none => [])
+  ++ ((fullUrlTerms j).map (fun t => ⟨Warn.fullUrlTerm, [t]⟩))
   ++ ((match j.get? "relatedResource" with
        | some v => (v.items.flatMap (fun x => match x.get? "digestSRI" with
            | some d => d.items.flatMap (fun e => match e with

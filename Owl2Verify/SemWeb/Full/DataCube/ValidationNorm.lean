@@ -90,7 +90,8 @@ def ex10_expands_to_ex9 : Bool :=
 #guard ex10_expands_to_ex9
 
 /-- Example 10 as it stands violates IC-3 (the DSD has no `qb:componentProperty` triples before
-Phase 1; Observation 9). -/
+Phase 1).  This is expected: the example is an abbreviated cube, and section 11 defines "well-formed
+abbreviated" for exactly this case (Observation 9, refuted as a defect by the second review). -/
 def ex10_raw : Bool := violations dm {} (ex10 ++ ex4Context) == [3]
 
 #guard ex10_raw
@@ -100,12 +101,18 @@ def ex5_6_ok : Bool := violations dm {} (normalize ex5_6) == []
 
 #guard ex5_6_ok
 
-/-- Example 8 verbatim, with the two statements about `qb:measureType` of the vocabulary file:
-violates IC-0 (the lexical form `"30-07-2010"` is not an `xsd:date`) and IC-17 (the two
-observations are at different points: Observation 6). -/
-def ex8_verbatim : Bool := violations dm {} (normalize (ex8 ++ measureTypeDecl)) == [0, 17]
+/-- Example 8 verbatim, with the two statements about `qb:measureType` of the vocabulary file,
+under the lenient reading of `HAVING`: violates IC-0 (the lexical form `"30-07-2010"` is not an
+`xsd:date`) and IC-17 (the two observations are at different points: Observation 6).  Under
+SPARQL 1.1 as written only IC-0 fires (`ex8_verbatim_strict`, Observation 11). -/
+def ex8_verbatim : Bool := violations dm lenientCfg (normalize (ex8 ++ measureTypeDecl)) == [0, 17]
 
 #guard ex8_verbatim
+
+/-- Example 8 verbatim under SPARQL 1.1 as written: only IC-0. -/
+def ex8_verbatim_strict : Bool := violations dm {} (normalize (ex8 ++ measureTypeDecl)) == [0]
+
+#guard ex8_verbatim_strict
 
 /-- Example 8 with the date corrected: well-formed. -/
 def ex8_fixed_ok : Bool := violations dm {} (normalize (ex8Fixed ++ measureTypeDecl)) == []
@@ -196,10 +203,10 @@ def appendixC_needs_sex_declaration : Bool :=
 
 #guard appendixC_needs_sex_declaration
 
-/-- Without the definition of the code list IC-19 passes vacuously (its patterns need
+/-- Without the definition of the code list IC-19 finds nothing (its patterns need
 `?list a skos:ConceptScheme`); with a code list whose concepts are not linked by `skos:inScheme`
-it fails.  The document: the check "must be applied to an RDF graph which contains the
-definition of the code list" (Observation 13). -/
+it fails.  The document states this precondition itself: the check "must be applied to an RDF
+graph which contains the definition of the code list" (Observation 13, not a defect). -/
 def appendixC_code_list : Bool :=
   violations dm {} (normalize (appendixC ++ sexDeclaration)) == [] &&
   violations dm {} (normalize (appendixC ++ sexDeclaration ++

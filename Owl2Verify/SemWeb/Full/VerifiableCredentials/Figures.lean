@@ -146,8 +146,9 @@ theorem toyMech_lawful : toyMech.Lawful := by
       | none => simp [hp] at h; subst h; show approxIsMediaType "application/vc" = true; decide
       | some p => simp [hp] at h; subst h; show approxIsMediaType "application/vc" = true; decide
 
-/-- The soundness theorem applied: a positive verification yields a conforming document. -/
-theorem toy_sound : ∃ d, (toyVerifier.verify "application/vc" [1]).document = some d ∧ checkDocument refEnv d = [] :=
+/-- The soundness theorem applied: a positive verification yields a conforming document (checked
+as in step 4, `stepEnv`; completion pass). -/
+theorem toy_sound : ∃ d, (toyVerifier.verify "application/vc" [1]).document = some d ∧ checkDocument toyVerifier.stepEnv d = [] :=
   toyVerifier.verify_sound "application/vc" [1] (by decide)
 
 /-! ## Related resource integrity (5.3) with a toy hash -/

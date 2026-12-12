@@ -19,8 +19,14 @@
   and any other pair of distinct literals is a type error, as in SPARQL 1.1 section 17.4.1.7.
   (4) Closure paths (`*`, `+`) use a breadth-first search with fuel; the fuel (twice the number
   of triples, plus one) suffices because a shortest path visits every node at most once.
-  (5) `HAVING` may see the aliases of the select clause (flag `Cfg.havingSeesAliases`); the
-  strict reading of SPARQL 1.1 section 18.2.4 is the other setting (see Observation 11).
+  (5) `HAVING` does not see the aliases of the select clause, as SPARQL 1.1 section 18.2.4.2
+  says ("expressions projected by the SELECT clause are not visible to the HAVING clause"); the
+  lenient reading of some engines (Jena, RDF4J), in which the aliases are visible, is the flag
+  `Cfg.havingSeesAliases := true` (`lenientCfg`; see Observation 11).  Before the completion pass
+  of December 2026 the lenient reading was the default.
+  (6) `MIN` follows SPARQL 1.1 section 18.5.1.5 and the `ORDER BY` ordering, in which an error
+  (an unbound value) comes first: if the expression is unbound on some solution of the group,
+  the aggregate is an error (see Observation 5).
 -/
 
 namespace Owl2Verify.SemWeb.Full.DataCube
@@ -198,9 +204,12 @@ inductive Sel where
        (groupBy : List String) (having : Option Ex)
 end
 
-/-- Evaluation configuration; see modelling note 5. -/
+/-- Evaluation configuration; see modelling note 5.  The default is SPARQL 1.1 as written. -/
 structure Cfg where
-  havingSeesAliases : Bool := true
+  havingSeesAliases : Bool := false
+
+/-- The lenient reading of `HAVING` (select aliases visible), as in Jena and RDF4J. -/
+def lenientCfg : Cfg := { havingSeesAliases := true }
 
 /-! ## Evaluation -/
 
@@ -280,6 +289,8 @@ def termMin (a b : Term) : Term :=
 def Agg.eval (rows : List Sol) : Agg → Option Term
   | .count x => some (intLit (rows.filter (fun μ => (μ.lookup x).isSome)).length)
   | .min x =>
+    -- modelling note 6: an error (unbound value) in the group makes `MIN` an error
+    if rows.any (fun μ => (μ.lookup x).isNone) then none else
     match rows.filterMap (fun μ => μ.lookup x) with
     | [] => none
     | t :: ts => some (ts.foldl termMin t)

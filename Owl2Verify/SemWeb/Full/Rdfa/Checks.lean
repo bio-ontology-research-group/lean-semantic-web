@@ -62,12 +62,41 @@ def chk_prefix_redefinition : Bool :=
     (fun m => match m.cls with | .PrefixRedefinition => true | _ => false)
 theorem chk_prefix_redefinition_holds : chk_prefix_redefinition = true := by decide +kernel
 
-/-- §3.1: a `rel` without any CURIE or term is ignored when `property` is present, so the
-`href` becomes the object of the property. -/
+/-- §3.1: a `rel` with no CURIE and no absolute IRI is ignored when `property` is present, so
+the `href` becomes the object of the property. -/
 def srcRelFilter : Str := cs% r#"<html><body><a rel="nofollow" property="http://example.org/p" href="http://example.org/o">text</a></body></html>"#
 def chk_rel_filter : Bool :=
   ask (runH srcRelFilter).output [(.any, u% "http://example.org/p", u% "http://example.org/o")]
 theorem chk_rel_filter_holds : chk_rel_filter = true := by decide +kernel
+
+/-- §3.1: "the non-CURIE and non-URI @rel and @rev values are ignored". A term of the initial
+context (`license`) is neither a CURIE nor an IRI, so it is dropped as well when `@property` is
+present; only the CURIE `ex:q` stays (review XMAP-13; the input is the reviewer's). Without
+`@property` the term `license` is used as usual (control). -/
+def srcRelFilterTerms : Str := cs% r##"<html prefix="ex: http://example.org/"><body><a about="#s" rel="license ex:q stylesheet" property="ex:p" href="http://example.org/h">t</a></body></html>"##
+def srcRelNoProperty : Str := cs% r##"<html prefix="ex: http://example.org/"><body><a about="#s" rel="license ex:q" href="http://example.org/h">t</a></body></html>"##
+def chk_rel_filter_terms : Bool :=
+  ask (runH srcRelFilterTerms).output
+    [(u% "http://example.org/doc.html#s", u% "http://example.org/q", u% "http://example.org/h"),
+     (u% "http://example.org/doc.html#s", u% "http://example.org/p", l% "t")]
+    [(.any, xhv% "license", .any), (.any, xhv% "stylesheet", .any)] &&
+  ask (runH srcRelNoProperty).output
+    [(u% "http://example.org/doc.html#s", xhv% "license", u% "http://example.org/h"),
+     (u% "http://example.org/doc.html#s", u% "http://example.org/q", u% "http://example.org/h")]
+theorem chk_rel_filter_terms_holds : chk_rel_filter_terms = true := by decide +kernel
+
+/-- §3.1 head/body rule with a hanging `@rel` on `html` (review XMAP-8; the input is the
+reviewer's). The text does not say whether the head/body branch replaces the RDFa Core step 5
+branch that sets the skip flag, or only fixes the new subject (Observation 25). The model takes
+the first reading ("first check"): `head` and `body` are not skipped, so they complete the
+incomplete triple with the blank node of step 10, and the `div` with `@about="#x"` does not
+receive it. Under the other reading (pyRdfa3) the result would be `<doc> ex:p <doc#x>`. -/
+def srcHeadBodyHanging : Str := cs% r##"<html rel="http://example.org/p"><head></head><body><div about="#x"></div></body></html>"##
+def chk_headbody_hanging_rel : Bool :=
+  ask (runH srcHeadBodyHanging).output
+    [(u% "http://example.org/doc.html", u% "http://example.org/p", v% "b")]
+    [(.any, u% "http://example.org/p", u% "http://example.org/doc.html#x")]
+theorem chk_headbody_hanging_rel_holds : chk_headbody_hanging_rel = true := by decide +kernel
 
 /-- §3.1: `base`; `lang` on the `html` element is the language of literals. -/
 def srcBaseLang : Str := cs% r#"<html lang="fr"><head><base href="http://base.example/dir/"/></head><body><p about="x" property="http://example.org/p">chat</p></body></html>"#

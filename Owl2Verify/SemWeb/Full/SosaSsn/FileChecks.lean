@@ -177,8 +177,15 @@ theorem served_om_vs_printed :
       [ca (somN "ActuationProcedure"), ca (somN "ObservationProcedure"), ca (somN "SamplingProcedure")]) = true := by
   decide +kernel
 
-/-- Consequence of the served O&M file (review NVOCB-9): every `sosa:Procedure` is one of the three
-utility classes, and no procedure is both an observation and a sampling procedure. -/
+/-- Consequence of the served O&M file UNDER THIS TRANSLATION'S READING (review NVOCB-9): every
+`sosa:Procedure` is one of the three utility classes, and no procedure is both an observation and a
+sampling procedure.  The reading: the blank node `_:b3` that the file makes equivalent to
+`sosa:Procedure` is taken as a declared class and `owl:disjointUnionOf` is read on it
+(`omFileAxioms`).  That triple pattern has no image in the OWL 2 RDF mapping (a `DisjointUnion`
+takes a named class), and it is not what OWL tools compute: OWL API 4.5.29 and 5.1.20 keep the
+pairwise disjointness (second conjunct) but drop the covering (first conjunct), so HermiT and
+Openllet accept a procedure of none of the three kinds (second correction pass, review XVOC-12).
+The theorem is a fact about the intended partition, not about the file as OWL tools parse it. -/
 theorem served_om_procedure_partition :
     Entails omFileAxioms (.subClass (ca (sosa "Procedure"))
       (.union (ca (somN "ActuationProcedure")) (.union (ca (somN "ObservationProcedure")) (ca (somN "SamplingProcedure"))))) ∧

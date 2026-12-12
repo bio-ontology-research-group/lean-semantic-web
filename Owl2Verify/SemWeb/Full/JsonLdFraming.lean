@@ -5,6 +5,7 @@ import Owl2Verify.SemWeb.Full.JsonLdFraming.Algorithm
 import Owl2Verify.SemWeb.Full.JsonLdFraming.Api
 import Owl2Verify.SemWeb.Full.JsonLdFraming.Examples
 import Owl2Verify.SemWeb.Full.JsonLdFraming.TestSuite
+import Owl2Verify.SemWeb.Full.JsonLdFraming.Completion
 
 /-!
   Owl2Verify.SemWeb.Full.JsonLdFraming
@@ -20,7 +21,9 @@ import Owl2Verify.SemWeb.Full.JsonLdFraming.TestSuite
     (JSON-LD 1.1 API §7.2–7.4, transcribed locally, as framing uses them);
   * `Algorithm`: §4.3 Value Pattern Matching, §4.2 Frame Matching, §4.1.2 Framing Algorithm;
   * `Api`: §5.1 `frame()` with expansion, context processing and compaction as parameters;
-  * `Examples`, `TestSuite`: validation.
+  * `Examples`, `TestSuite`: validation;
+  * `Completion`: checks added in the completion pass (December 2026): list patterns, a further
+    test-suite sample, the reading switches recorded after review, frame() end to end.
 
   Coverage: audit/semweb/coverage/jsonld-framing.md.
 -/

@@ -5,7 +5,8 @@ import Owl2Verify.SemWeb.Full.VerifiableCredentials.BaseContext
 
 The vocabulary as data (class, property and datatype declarations of the Turtle serialisation
 fetched from the namespace URL on 11 December 2026, which is the draft of version 2.1 of the
-vocabulary, see the coverage file), the integrity conditions the specification states about it,
+vocabulary, see the coverage file; the Recommendation's own version 2.0 is
+`v2VocabularySource`), the integrity conditions the specification states about it,
 and its comparison with the base context and with the claims of the document (B.1, B.2, B.3).
 -/
 
@@ -146,5 +147,45 @@ def vocabMentions : List String := [
   "sec:proofPurpose",
   "sec:proofValue",
   "sec:verificationMethod"]
+
+/-- Completion pass (review NAP-57, NAP-58): the vocabulary of the Recommendation itself, version
+2.0, from its source file `vocab/credentials/v2/vocabulary.yml` of the w3c/vc-data-model
+repository (fetched 11 December 2026), which generates the JSON-LD file named in B.2.  Every
+declared name with its `status` (`stable` when the file gives none) and `deprecated` flag, in
+the order of the file (classes, properties, datatype). -/
+def v2VocabularySource : List (String × String × Bool) := [
+  ("CredentialEvidence", "stable", false),
+  ("CredentialSchema", "stable", false),
+  ("CredentialStatus", "stable", false),
+  ("ConfidenceMethod", "reserved", false),
+  ("EnvelopedVerifiableCredential", "stable", false),
+  ("EnvelopedVerifiablePresentation", "stable", false),
+  ("JsonSchema", "stable", false),
+  ("JsonSchemaCredential", "stable", false),
+  ("RefreshService", "stable", false),
+  ("RenderMethod", "reserved", false),
+  ("TermsOfUse", "stable", false),
+  ("VerifiableCredential", "stable", false),
+  ("VerifiableCredentialGraph", "stable", false),
+  ("VerifiablePresentation", "stable", false),
+  ("credentialSchema", "stable", false),
+  ("credentialStatus", "stable", false),
+  ("confidenceMethod", "reserved", false),
+  ("credentialSubject", "stable", false),
+  ("digestSRI", "stable", false),
+  ("evidence", "stable", false),
+  ("expirationDate", "stable", true),
+  ("holder", "stable", false),
+  ("jsonSchema", "stable", false),
+  ("issuanceDate", "stable", true),
+  ("issuer", "stable", false),
+  ("refreshService", "stable", false),
+  ("renderMethod", "reserved", false),
+  ("relatedResource", "stable", false),
+  ("termsOfUse", "stable", false),
+  ("validFrom", "stable", false),
+  ("validUntil", "stable", false),
+  ("verifiableCredential", "stable", false),
+  ("sriString", "stable", false)]
 
 end Owl2Verify.SemWeb.Full.VerifiableCredentials

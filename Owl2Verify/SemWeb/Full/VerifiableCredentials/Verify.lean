@@ -169,9 +169,15 @@ def VerificationOutput.failure (mt : String) (e : ProblemDetails) : Verification
   { status := false, document := none, mediaType := mt, controller := none,
     controlledIdentifierDocument := none, warnings := [], errors := [e] }
 
+/-- The conformance check of step 4.  The document returned by `verifyProof` has passed the
+securing mechanism and, by 5.13, no longer shows its securing information; it is checked with
+`outerSecured := true`, so that credentials of a presentation that were secured by the
+presentation's own (removed) proof are not reported as unsecured (completion pass). -/
+def Verifier.stepEnv (v : Verifier) : Env := { v.env with outerSecured := true }
+
 /-- Steps 3 and 4 of section 7.1, applied to the `result` of the `verifyProof` call. -/
 def Verifier.finish (v : Verifier) (r : SecuringResult) : VerificationOutput :=
-  match r.verified, checkDocument v.env r.verifiedDocument with
+  match r.verified, checkDocument v.stepEnv r.verifiedDocument with
   | true, [] =>
     { status := true, document := some r.verifiedDocument, mediaType := r.mediaType,
       controller := r.controller, controlledIdentifierDocument := r.controlledIdentifierDocument,
@@ -241,7 +247,7 @@ non-conforming documents are detected."  For the verification algorithm of secti
 positive status implies that the document returned is conforming. -/
 def Verifier.Conforms (v : Verifier) : Prop :=
   ∀ mt data, (v.verify mt data).status = true →
-    ∃ d, (v.verify mt data).document = some d ∧ checkDocument v.env d = []
+    ∃ d, (v.verify mt data).document = some d ∧ checkDocument v.stepEnv d = []
 
 /-! ## Facts about the algorithm -/
 
@@ -259,11 +265,11 @@ theorem Verifier.finish_not_verified (v : Verifier) (r : SecuringResult) (h : r.
 /-- Step 4: a verified but non-conforming document gives a failure without document and with a
 MALFORMED_VALUE_ERROR. -/
 theorem Verifier.finish_nonconforming (v : Verifier) (r : SecuringResult) (h : r.verified = true)
-    (hn : checkDocument v.env r.verifiedDocument ≠ []) :
+    (hn : checkDocument v.stepEnv r.verifiedDocument ≠ []) :
     (v.finish r).status = false ∧ (v.finish r).document = none ∧
     ∃ e ∈ (v.finish r).errors, e.type = ProblemType.malformedValueError.url := by
   unfold Verifier.finish
-  cases hc : checkDocument v.env r.verifiedDocument with
+  cases hc : checkDocument v.stepEnv r.verifiedDocument with
   | nil => exact absurd hc hn
   | cons x xs =>
     simp [h, Violation.toProblem, ProblemDetails.ofType]
@@ -272,13 +278,13 @@ theorem Verifier.finish_nonconforming (v : Verifier) (r : SecuringResult) (h : r
 /-- Soundness of `finish`: a positive status means a conforming document. -/
 theorem Verifier.finish_sound (v : Verifier) (r : SecuringResult)
     (h : (v.finish r).status = true) :
-    (v.finish r).document = some r.verifiedDocument ∧ checkDocument v.env r.verifiedDocument = [] := by
+    (v.finish r).document = some r.verifiedDocument ∧ checkDocument v.stepEnv r.verifiedDocument = [] := by
   unfold Verifier.finish at *
-  cases hv : r.verified <;> cases hc : checkDocument v.env r.verifiedDocument <;> simp_all
+  cases hv : r.verified <;> cases hc : checkDocument v.stepEnv r.verifiedDocument <;> simp_all
 
 theorem Verifier.run_sound (v : Verifier) (mt : String) (m : SecuringMechanism) (d : InputData)
     (h : (v.run mt m d).status = true) :
-    ∃ doc, (v.run mt m d).document = some doc ∧ checkDocument v.env doc = [] := by
+    ∃ doc, (v.run mt m d).document = some doc ∧ checkDocument v.stepEnv doc = [] := by
   unfold Verifier.run at *
   cases hr : m.verifyProof mt d with
   | none => simp [hr, VerificationOutput.failure] at h
@@ -304,7 +310,7 @@ conforming document (the verifier "MUST produce errors when non-conforming docum
 detected"). -/
 theorem Verifier.verify_sound (v : Verifier) (mt : String) (data : List UInt8)
     (h : (v.verify mt data).status = true) :
-    ∃ d, (v.verify mt data).document = some d ∧ checkDocument v.env d = [] := by
+    ∃ d, (v.verify mt data).document = some d ∧ checkDocument v.stepEnv d = [] := by
   rcases v.verify_cases mt data with ⟨e, he⟩ | ⟨m, d, hd⟩
   · rw [he] at h; simp [VerificationOutput.failure] at h
   · rw [hd] at h ⊢; exact v.run_sound mt m d h

@@ -510,6 +510,11 @@ example : subtractDateTimesMonths 0 (dtOf "2000-10-30T11:12:00") (dtOf "1999-11-
 example : subtractDateTimesMonths 0 (dtOf "2004-04-30T00:00:00") (dtOf "2004-03-31T09:00:00") = 0 := by decide
 example : subtractDateTimesMonths 0 (dtOf "2004-04-30T00:00:00") (dtOf "2004-03-28T09:00:00") = 1 := by decide
 example : subtractDateTimesMonths 0 (dtOf "2004-03-28T09:00:00") (dtOf "2004-04-30T00:00:00") = -1 := by decide
+/-- F&O draft 10.7.3.1 (`fn:subtract-dates-yielding-yearMonthDuration`, defined as the dateTime
+  function on the dates cast to dateTimes): the draft says "10 months" for 2000-10-30 minus
+  1999-11-28; by the definition 1999-11-28 plus 11 months is 2000-10-28, not after 2000-10-30,
+  so the value is 11 months (second slip found by review XRULE-36; Observation 21). -/
+example : subtractDateTimesMonths 0 (dtOf "2000-10-30T00:00:00") (dtOf "1999-11-28T00:00:00") = 11 := by decide
 /-- F&O 10.7.2.1 (implicit timezone -5:00): 337 days, 2 hours and 12 minutes. -/
 example : Q.eq (subtractDateTimesSeconds (-300) (dtOf "2000-10-30T06:12:00") (dtOf "1999-11-28T09:00:00Z"))
     (Q.ofInt (337 * 86400 + 2 * 3600 + 12 * 60)) = true := by decide

@@ -312,6 +312,24 @@ def ic19b : GP := grp [T (V "obs") dscpPath (V "dim"),
   .filter (.notExists (grp [isA (V "v") (skos "Concept"),
     T (V "list") (.plus (I (skos "member"))) (V "v")]))]
 
+/-- SKOS Reference (W3C Recommendation 18 August 2009), statement S36: "For any resource, every
+item in the list given as the value of the skos:memberList property is also a value of the
+skos:member property."  IC-19: "If the collection uses skos:memberList then the entailment of
+skos:member values defined by S36 in [SKOS-REFERENCE] must be materialized before this check is
+applied."  The list is read with `rdfListItems`, with fuel the size of the graph (a list in the
+graph has at most that many cells). -/
+def materializeS36 (g : Graph) : Graph :=
+  g.addAll (g.flatMap (fun t =>
+    if t.2.1 == skos "memberList" then
+      (rdfListItems g (g.length + 1) t.2.2).map (fun x => (t.1, skos "member", x))
+    else []))
+
+/-- IC-19 as the document prescribes it: both queries, on the graph with the S36 entailments
+materialized. -/
+def ic19Violated (cfg : Cfg) (g : Graph) : Bool :=
+  let g' := materializeS36 g
+  ask g' ic19a cfg || ask g' ic19b cfg
+
 /-- IC-20 instantiation query: "for each binding of ?p in
 ```
 SELECT ?p WHERE { ?hierarchy a qb:HierarchicalCodeList ; qb:parentChildProperty ?p .
@@ -457,7 +475,7 @@ def violated (dm : DatatypeMap) (cfg : Cfg) (g : Graph) : Nat → Bool
   | 16 => ask g ic16 cfg
   | 17 => ask g ic17 cfg
   | 18 => ask g ic18 cfg
-  | 19 => ask g ic19a cfg || ask g ic19b cfg
+  | 19 => ic19Violated cfg g
   | 20 => (instances cfg g ic20Instantiation).any (fun p => ask g (ic20Template p) cfg)
   | 21 => (instances cfg g ic21Instantiation).any (fun p => ask g (ic21Template p) cfg)
   | _ => false

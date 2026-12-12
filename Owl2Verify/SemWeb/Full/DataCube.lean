@@ -9,6 +9,7 @@ import Owl2Verify.SemWeb.Full.DataCube.ValidationVocab
 import Owl2Verify.SemWeb.Full.DataCube.ValidationIc
 import Owl2Verify.SemWeb.Full.DataCube.ValidationNorm
 import Owl2Verify.SemWeb.Full.DataCube.ValidationObs
+import Owl2Verify.SemWeb.Full.DataCube.Completion
 
 /-!
   Owl2Verify.SemWeb.Full.DataCube
@@ -31,6 +32,10 @@ import Owl2Verify.SemWeb.Full.DataCube.ValidationObs
   * `Example`, `DocExamples`: the running example (Appendix C) and the numbered examples.
   * `Violations`: small good cubes and one minimal violating graph per constraint.
   * `ValidationVocab`, `ValidationIc`, `ValidationNorm`, `ValidationObs`: the checks.
+  * `Completion`: the completion pass of December 2026 (namespace table, conformance, attachment
+    levels, `qb:order`, the two measure approaches, Example 13, SKOS hierarchies, metadata
+    Examples 18 and 19, SKOS S36 for IC-19, the full RDFS closure of 10.1, checks for the second
+    review).
 
   Core Lean 4 only.  See audit/semweb/coverage/data-cube.md for the coverage table.
 -/

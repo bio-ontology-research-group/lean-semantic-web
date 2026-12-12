@@ -504,8 +504,13 @@ def exo := "http://example.org/ontology#"
 with the entities `&dc;`, `&rif;`, `&xs;` of its DTD expanded (so `&dc;title` is
 `http://purl.org/dc/terms/title`; the constants written `ex:RottenThing` etc. are not
 entity references and stay as printed), and with the start tag read as `<Document
-xml:base="..." dialect="FOL">` (the printed start tag closes before `dialect`; see
-Observations). `example5Gen false false` is the example as printed; the flags add the
+xml:base="..." dialect="FOL">`. That is the intended reading, not the literal one: the
+printed start tag closes after `xml:base`, so the printed text is well-formed XML in which
+` dialect="FOL">` is character content of `Document` and there is no `dialect` attribute
+(that literal reading is `example5Literal`; see Observation 20). Namespaces are not
+modelled (local names only), so the missing `xmlns` declaration of the example is not
+represented. `example5Gen false false` is the example as printed apart from the start
+tag; the flags add the
 `<id>` of the outer annotation `(* <assertions> ... *)`, which Example 5 omits, and
 render the inner annotation `(* <facts> *)` as an `<id>` (as the §4.2.2 table does)
 instead of the printed `<meta><Frame><object>facts</object></Frame></meta>`. -/
@@ -543,8 +548,21 @@ def example5Gen (outerId innerAsId : Bool) : XNode :=
        el "sentence" [mem (rifIri "Yorick") (rifIri "ex:poor")],
        el "sentence" [mem (rifIri "Hamlet") (rifIri "ex:prince")]]]])]]
 
-/-- Example 5 as printed. -/
+/-- Example 5 as printed, with the start tag read as intended (`dialect` an attribute). -/
 def example5 : XNode := example5Gen false false
+
+/-- Example 5 read literally: the start tag ends after `xml:base`, so there is no `dialect`
+attribute and the text ` dialect="FOL">` is the first child of `Document`. -/
+def example5Literal : XNode :=
+  match example5 with
+  | .elem n _ cs => .elem n [("xml:base", "http://www.shakespeare-literature.com/Hamlet/")]
+      (.text " dialect=\"FOL\">" :: cs)
+  | x => x
+
+/-- Observation 20 (corrected after review XRULE-20): the literal reading of Example 5 is
+well-formed XML but not schema-valid even without `xml:base`, because `Document` has
+element-only content and the stray text ` dialect="FOL">` is character content. -/
+theorem example5_literal_text_invalid : ValidDoc example5Literal.strip = false := by decide +kernel
 
 /-- Example 5 is valid against the schema once the undeclared `xml:base` attribute is
 removed; with it, it is not (the Document type declares only `dialect`). -/

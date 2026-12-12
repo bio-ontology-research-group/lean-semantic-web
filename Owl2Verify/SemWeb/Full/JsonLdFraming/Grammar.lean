@@ -58,9 +58,16 @@ def embedOfValue : JValue → M Embed
 
 /-- The scalar carried by a framing-keyword entry of an expanded frame.  Modelling note:
 expansion (JSON-LD 1.1 API §5.1.2 step 13.4.15) expands the value of `@embed`, `@explicit`,
-`@omitDefault`, `@requireAll` recursively, so `"@never"` arrives as `[{"@value": "@never"}]`;
-an unexpanded scalar is accepted as well.  We take the first array element and unwrap a value
-object. -/
+`@omitDefault`, `@requireAll` recursively, so a nested `"@never"` arrives as
+`[{"@value": "@never"}]`; an unexpanded scalar is accepted as well.  We take the first array
+element and unwrap a value object.
+
+Review note (second round, NJLDF-39, Observation O25): for a TOP-LEVEL frame the active
+property of that recursive expansion is null, and API §5.1.2 step 4.1 drops a free-floating
+scalar, so the API's steps as written drop top-level flags although §4.1.1 says framing
+keywords "MUST be preserved when expanding".  This module takes expanded frames as given (the
+expand method is a parameter) and assumes the flags preserved, as every tested processor
+does. -/
 def flagScalar (v : JValue) : JValue :=
   let first := match v with
     | .arr (x :: _) => x
@@ -72,7 +79,10 @@ def flagScalar (v : JValue) : JValue :=
 
 /-- A boolean framing flag (`@explicit`, `@omitDefault`, `@requireAll`) read from a frame
 entry: `true` exactly when the entry is the boolean `true` (JSON-LD 1.1 §9.3: "boolean valued
-keys"; the document gives no error code for other values). -/
+keys"; the document gives no error code for other values, Observation O7).  Modelling choice
+only: the review (NJLDF-7) found that no tested processor does this (jsonld.js, PyLD and Ruby
+treat `"true"` and `1` as true; Titanium rejects `1` as an invalid frame).  On boolean values,
+the only ones the grammar allows, every reading agrees. -/
 def boolFlag (v : JValue) : Bool :=
   match flagScalar v with
   | .bool true => true
@@ -102,6 +112,56 @@ def nodeReferenceId? (v : JValue) : Option String :=
 def isValueObject (v : JValue) : Bool :=
   match v with
   | .obj m => JObj.has m "@value"
+  | _ => false
+
+/-- §1.4 "typed value": "A typed value consists of a value, which is a string, and a type, which
+is an IRI."  In the internal representation: a value object whose `@value` is a string and whose
+`@type` is a string satisfying `isIRI` ([RFC3987], a parameter).  Added in the completion pass. -/
+def isTypedValue (isIRI : String → Bool) (v : JValue) : Bool :=
+  match v with
+  | .obj m => (match JObj.get? m "@value", JObj.get? m "@type" with
+      | some (.str _), some (.str t) => isIRI t
+      | _, _ => false)
+  | _ => false
+
+/-- §1.4 "language-tagged string": "A language-tagged string consists of a string and a non-empty
+language tag as defined by [BCP47]."  In the internal representation: a value object whose
+`@value` is a string and whose `@language` is a non-empty string satisfying `wellFormedTag`
+([BCP47] §2.2.9 well-formedness, a parameter).  Added in the completion pass. -/
+def isLanguageTaggedString (wellFormedTag : String → Bool) (v : JValue) : Bool :=
+  match v with
+  | .obj m => (match JObj.get? m "@value", JObj.get? m "@language" with
+      | some (.str _), some (.str l) => !l.isEmpty && wellFormedTag l
+      | _, _ => false)
+  | _ => false
+
+/-- §1.4 "JSON-LD value": "A JSON-LD value is a string, a number, true or false, a typed value, or
+a language-tagged string."  Added in the completion pass. -/
+def isJsonLdValue (isIRI wellFormedTag : String → Bool) (v : JValue) : Bool :=
+  v.isScalar || isTypedValue isIRI v || isLanguageTaggedString wellFormedTag v
+
+/-- §1.4 "node object": "A map is a node object if it exists outside of the JSON-LD context and:
+it does not contain the @value, @list, or @set keywords, or it is not the top-most map in the
+JSON-LD document consisting of no other entries than @graph and @context."  The position facts
+are arguments (`outsideContext`: the map is not inside a context; `topMost`: it is the top-most
+map of the document).  The "or" between the two conditions is read as "and", as in JSON-LD 1.1
+§9.2 (Observation O26; with "or", a value object that is not top-most would be a node object).
+Added in the completion pass. -/
+def isNodeObject (outsideContext topMost : Bool) (v : JValue) : Bool :=
+  match v with
+  | .obj m =>
+    outsideContext &&
+    !(JObj.has m "@value" || JObj.has m "@list" || JObj.has m "@set") &&
+    !(topMost && m.all (fun e => e.1 == "@graph" || e.1 == "@context"))
+  | _ => false
+
+/-- The §1.4 definition with "or" taken literally (Observation O26). -/
+def isNodeObjectLiteralOr (outsideContext topMost : Bool) (v : JValue) : Bool :=
+  match v with
+  | .obj m =>
+    outsideContext &&
+    (!(JObj.has m "@value" || JObj.has m "@list" || JObj.has m "@set") ||
+     !(topMost && m.all (fun e => e.1 == "@graph" || e.1 == "@context")))
   | _ => false
 
 /-- A list object: a map with an `@list` entry. -/
@@ -145,6 +205,26 @@ def isNodePattern (v : JValue) : Bool :=
 /-- §4.2 "[IRI+]: One or more strings in the form of an IRI, used for matching on @type and
 @id, which allows a match on any of the listed IRIs": the strings of a frame value. -/
 def frameIris (v : JValue) : List String := v.asArray.filterMap JValue.getStr?
+
+/-- §4.1.1 bullet 2: "Values of @default MAY include the value @null, or an array containing only
+@null, in addition to other values allowed in the grammar for values of entry keys expanding to
+IRIs. ... All other entries of a default object MUST be ignored."  The value of `@default` of a
+default object (unexpanded `"@null"`, or its expanded form `{"@value": "@null"}`, alone or in an
+array) is accepted; any other value is checked by `iriValueOk`, the JSON-LD 1.1 grammar for
+values of entries whose keys expand to IRIs (a parameter: JSON-LD 1.1 §9).  Entries other than
+`@default` are not looked at ("MUST be ignored").  Added in the completion pass. -/
+def defaultObjectOk (iriValueOk : JValue → Bool) (v : JValue) : Bool :=
+  let isNull (x : JValue) : Bool := match x with
+    | .str "@null" => true
+    | .obj [("@value", .str "@null")] => true
+    | _ => false
+  match v with
+  | .obj m => (match JObj.get? m "@default" with
+      | some d => isNull d || (match d with
+          | .arr xs => (!xs.isEmpty && xs.all isNull) || iriValueOk d
+          | _ => iriValueOk d)
+      | none => false)
+  | _ => false
 
 /-! ## §4.1.1 the frame grammar
 
@@ -254,13 +334,17 @@ def validTypeEntry (isIRI : String → Bool) (v : JValue) : Bool :=
 valid frame.  If frame is determined to be invalid, an invalid frame error has been detected
 and processing is aborted.  1. Frame MUST be a map. 2. [@id] 3. [@type]".
 
-Modelling notes (Observations O5, O6): an array with several elements is reduced to its
-first element; the empty array (what expansion makes of the empty frame `{}`) is read as the
-empty frame. -/
+Modelling notes (Observations O5, O6): "the value of the array" presupposes one element; an
+array with several elements is an invalid frame (corrected in the completion pass after review
+NJLDF-5: the working group's position in json-ld-framing#38 is that a frame has one frame
+object, and every tested processor refuses such a frame; the first version took the first
+element).  The empty array (what expansion makes of the empty frame `{}`) is read as the empty
+frame. -/
 def validateFrame (isIRI : String → Bool) (frame : JValue) : M JObj :=
   let f := match frame with
     | .arr [] => JValue.obj []
-    | .arr (x :: _) => x
+    | .arr [x] => x
+    | .arr _ => JValue.null
     | x => x
   match f with
   | .obj m =>
@@ -329,7 +413,7 @@ that §5.1 step 14 puts in it (graph name, graph map, subject map).
 
 `subjectStack` is not named by the document: it is the record of the node objects currently
 being embedded that "if a circular reference would be created by an embed" (§4.1.2 step 4.3)
-needs (Observation O9).  It is copied with the state, like the flags. -/
+needs (Observation O1; review NJLDF-1: one reasonable reading, processors differ on whether the top-level match counts).  It is copied with the state, like the flags. -/
 structure FramingState where
   /-- object embed flag -/
   embed : Embed
@@ -347,13 +431,20 @@ structure FramingState where
   graphMap : JObj
   /-- subject map: "the map of flattened subjects" (§5.1 step 14.8) -/
   subjectMap : JObj
-  /-- (graph name, id) of the nodes being embedded, outermost first (modelling, O9). -/
+  /-- (graph name, id) of the nodes being embedded, outermost first (modelling, O1). -/
   subjectStack : List (String × String) := []
   deriving Inhabited
 
 /-- The nodes of graph `g` of the graph map. -/
 def FramingState.graph (st : FramingState) (g : String) : JObj :=
   ((st.graphMap.get? g).getD (.obj [])).asMap
+
+/-! ## Appendix A: media type profile -/
+
+/-- Appendix A "IANA Considerations": the profile parameter value of `application/ld+json` "To
+specify a JSON-LD Frame" ("SHOULD be used when serving and requesting a JSON-LD frame
+document").  Added in the completion pass. -/
+def framedProfile : String := "http://www.w3.org/ns/json-ld#framed"
 
 /-! ## Structural facts -/
 
@@ -372,5 +463,54 @@ theorem matchNone_empty : isMatchNone (.arr []) = true := by decide
 theorem omitGraph_default_10 : ({ processingMode := .jsonLd10 } : JsonLdOptions).omitGraphFlag = false := by
   decide
 theorem omitGraph_default_11 : ({} : JsonLdOptions).omitGraphFlag = true := by decide
+
+/-! ### Checks added in the completion pass -/
+
+/-- §4.1.2 step 1 (NJLDF-5): a one-element array is reduced to its element; an array with two
+frames is an invalid frame. -/
+theorem validateFrame_arrays :
+    (errorOf (validateFrame (fun _ => true) (.arr [.obj []])),
+     errorOf (validateFrame (fun _ => true) (.arr [.obj [], .obj []]))) =
+    (none, some (.framing .invalidFrame)) := by decide
+
+/-- §1.4 typed value, language-tagged string, JSON-LD value (with permissive parameters). -/
+theorem jsonLdValue_cases :
+    (isTypedValue (fun _ => true) (.obj [("@value", .str "5"), ("@type", .str "http://ex/t")]),
+     isLanguageTaggedString (fun _ => true) (.obj [("@value", .str "x"), ("@language", .str "")]),
+     isJsonLdValue (fun _ => true) (fun _ => true) (.obj [("@value", .str "x"), ("@language", .str "en")]),
+     isJsonLdValue (fun _ => true) (fun _ => true) (.obj [("@id", .str "http://ex/a")])) =
+    (true, false, true, false) := by decide
+
+/-- §1.4 node object: a value object is not a node object, a top-most map with only `@graph` and
+`@context` is not one, an ordinary map is.  With "or" read literally, a nested value object
+WOULD be a node object (Observation O26). -/
+theorem nodeObject_cases :
+    (isNodeObject true false (.obj [("@value", .str "x")]),
+     isNodeObject true true (.obj [("@context", .obj []), ("@graph", .arr [])]),
+     isNodeObject true false (.obj [("http://ex/p", .arr [])]),
+     isNodeObjectLiteralOr true false (.obj [("@value", .str "x")])) =
+    (false, false, true, true) := by decide
+
+/-- §4.1.1 default objects: `@null`, `[@null]` and the expanded `[{"@value": "@null"}]` are
+accepted without the delegated grammar; other entries of the default object are ignored. -/
+theorem defaultObject_cases :
+    (defaultObjectOk (fun _ => false) (.obj [("@default", .str "@null")]),
+     defaultObjectOk (fun _ => false) (.obj [("@default", .arr [.obj [("@value", .str "@null")]]),
+       ("http://ex/ignored", .bool true)]),
+     defaultObjectOk (fun _ => false) (.obj [("@default", .str "x")]),
+     defaultObjectOk (fun _ => true) (.obj [("@default", .str "x")])) =
+    (true, true, false, true) := by decide
+
+/-- §4.1.1 frame grammar on Example 34's inner frame (flags booleans, `@type` an IRI, property
+values wildcards). -/
+theorem frameObjectOk_example34 :
+    frameObjectOk (fun _ => true) [("@type", .arr [.str "http://example.org/Book"]),
+      ("@explicit", .arr [.obj [("@value", .bool true)]]), ("http://example.org/title", .arr [.obj []])] =
+    true := by decide
+
+/-- §4.1.1: a non-boolean `@explicit` breaks the frame grammar ("boolean valued keys"). -/
+theorem frameObjectOk_explicit_string :
+    frameObjectOk (fun _ => true) [("@explicit", .arr [.obj [("@value", .str "true")]])] = false := by
+  decide
 
 end Owl2Verify.SemWeb.Full.JsonLdFraming

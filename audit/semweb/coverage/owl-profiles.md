@@ -297,14 +297,17 @@ Validation and proof declarations not listed above: `el_datatype_partition`,
   ReflexiveObjectProperty. Choice: the Profiles text (`testsuite_reflexive_rl_disagreement`: EL and
   QL true, RL false). This matches the review's side result that OWL API 3.5.7 and 4.0.2 accepted
   reflexive properties in RL (fixed in 4.5.29). Not in the earlier audit; the export of the test
-  suite carries no errata.
+  suite carries no errata. Review (2nd round): CONFIRMED-NARROW, XOWL-15 (test metadata contradicts
+  clear normative text; `testsuite_reflexive_rl_disagreement` faithful).
 - O19 (new; test suite, not the Profiles text). The test case "Plus and Minus Zero are Distinct"
   (approved) asserts `test:profile` EL for an ontology whose data property assertions use
   `"+0.0"^^xsd:float` and `"-0.0"^^xsd:float`, while 2.2.1 says xsd:float "MUST NOT be used in
   OWL 2 EL". Choice: the Profiles text (`testsuite_float_el_disagreement`: EL false, RL true). A
   scan of all 83 functional-syntax premise ontologies of the export for EL/QL-forbidden datatypes
   and RL-excluded constructs found only O18 and O19 (QL-annotated tests with
-  IrreflexiveObjectProperty: none, so the test suite does not settle O4).
+  IrreflexiveObjectProperty: none, so the test suite does not settle O4). Review (2nd round):
+  CONFIRMED-NARROW, XOWL-16 (test metadata contradicts normative text;
+  `testsuite_float_el_disagreement` faithful).
 
 ## Completion pass (December 2026)
 
@@ -356,4 +359,20 @@ Still simplified or omitted, with reasons:
   not small: Section 11 needs regularity of property hierarchies and the anonymous-individual
   forest condition; the datatype map needs value spaces of 34 datatypes including floats and
   dates); the RDF mapping and the Direct Semantics for PR1.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-owl.md` (XOWL-15 and XOWL-16 concern this file).
+
+Corrections: none needed. Both observations were confirmed as defects of the test suite's profile
+annotations, not of the Profiles text, which is how O18 and O19 already describe them; the
+reviewer found `testsuite_reflexive_rl_disagreement` and `testsuite_float_el_disagreement`
+faithful. Review lines added to O18 and O19.
+
+Reviewer claims not followed: none.
+
+Rows moved to full: none. The remaining simplified rows (the interpreter of 4.3, the complexity
+measures of Section 5) and omitted rows keep the reasons listed in the Completion pass section.
+No Lean file was changed, so nothing was recompiled. Counts unchanged: 99 items, 80 full, 2
+simplified, 6 parameter, 11 omitted.
 

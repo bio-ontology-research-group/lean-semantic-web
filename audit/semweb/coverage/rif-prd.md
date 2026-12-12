@@ -20,7 +20,7 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 
 - 122 normative items in the inventory (114 before the completion pass, 8 rows added): 104 full,
   5 simplified, 8 parameter, 5 omitted (before: 86 full, 13 simplified, 8 parameter, 7 omitted).
-- 6,116 lines of Lean in eighteen files (4,598 lines, 105 theorems before the completion pass);
+- 6,120 lines of Lean in eighteen files (4,598 lines, 105 theorems before the completion pass);
   141 theorems, all proved; axioms used:
   `propext`, `Classical.choice`, `Quot.sound` only (checked with `#print axioms` on the main
   theorems). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`.
@@ -229,7 +229,8 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
   tests (need RIF-DTB), import, rif:local and RDF/OWL combination tests. Two
   slips in the test files themselves: the presentation syntax of AssertRetract asserts
   "unkown" and writes ex:john where the XML has "unknown" and ex:John; that of AssertRetract2
-  lacks a `]`.
+  lacks a `]`. Review (2nd round): CONFIRMED-NARROW, XRULE-15 (test-file typos; the normative
+  XML is correct).
 - Earlier audit: RIF-1 reproduced (`lex_not_matched`, `lex_same_truth`: p("1") is not matched by
   p("01") operationally, while every datatype-respecting semantic structure gives both the same
   truth value). RIF-3 reproduced (`nonhalting_consumer_conforms`: a consumer that never halts is
@@ -313,12 +314,14 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
   transition (`fcFinal_terminal`), but a non-final state whose picked instance has no action
   instance (O13) has no transition either and is not final, so the PRS is not an LTTS in the
   sense of the definition. Choice: T = the halting test (as §4.2.4, §4.2.6, §7.1 use it).
+  Review (2nd round): CONFIRMED-NARROW, XRULE-8.
 - O15 (new, completion pass). §12.3 Definition (Herbrand interpretation): "the set of all the
   ground formulas which are true with respect to I ... is a subset of the corresponding Herbrand
   base", the base being "the set of all the well-formed ground atomic formulas". And() is a ground
   formula, "treated as a tautology", and not atomic, so no semantic structure is a Herbrand
   interpretation (`no_herbrand_literal`). Choice: read "ground atomic formulas"; together with the
   next sentence (domain = Herbrand domain) this is `IsHerbrand`. Editorial.
+  Review (2nd round): CONFIRMED-NARROW, XRULE-9 (editorial).
 - O16 (new, completion pass). §5.1.3: "the locator IRI provided by all the import directives in D,
   if any, identify well-formed RIF-PRD documents"; §5.1.1: two-argument directives exist "to enable
   import of other types of documents" (RDF, OWL). Read literally, a document with a two-argument
@@ -326,27 +329,34 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
   (`DocWF`), consistent with `Imported`, which also follows only one-argument directives. The
   WG's PRD test manifest (PRDTests.xml) contains positive tests whose premises import RDF graphs
   with two-argument directives (RDF_Combination_*), so the literal reading contradicts the
-  approved tests.
+  approved tests. Review (2nd round): CONFIRMED-NARROW, XRULE-10 (12 approved RDF_Combination
+  tests list dialect PRD).
 - O17 (new, completion pass). §5.1.3 well-formedness is recursive through imported documents
   and §5.1.2 "imported" is transitive, but nothing says whether a document may import itself,
   directly or through others. Choice: inductive definition (least fixed point), so such a document
-  is never well formed.
+  is never well formed. Review (2nd round): CONFIRMED-NARROW, XRULE-11.
 - O18 (new, completion pass, not checked with a schema processor). Appendix 13, `Retract`: the
   `target` content model is `xs:choice` of Atom, Frame, `TERM` and the sequence `TERM TERM`; on a
   first child `Const` (or `Var`, `External`, `List`) the particle cannot be determined without
   looking at the rest of the sequence, which the Unique Particle Attribution constraint of XML
   Schema 1.0 forbids, unless the two references to group TERM are taken as the same particle.
   Choice: the validator (`valid`) backtracks, so both readings of a target are tried
-  (`retract_targets`).
+  (`retract_targets`); this is a repaired reading, not the published schema's behaviour.
+  Review (2nd round): KNOWN, XRULE-12 (public-rif-dev, June 2013, unanswered). The review ran
+  three schema processors: libxml2 refuses to load PRD.xsd ("content model is not determinist"),
+  Xerces-J and the JDK report cos-nonambig and then reject Example 8.9's two-term target; so the
+  violation is real, and the "same particle" escape above does not save it.
 - O19 (new, completion pass, informative section). §9 EBNF: `UNITERM ::= (IRIMETA? Const) '('
   (TERM* ')'` has an unbalanced parenthesis (as in RIF-Core, NRULE-4), and `Priority ::= Const`
   while §4.1.2 says "priority is an integer". Choice: print the integer in decimal.
+  Review (2nd round): CONFIRMED-NARROW, XRULE-13 (typo, informative section).
 - O20 (new, completion pass, example). Example 7.1: the condition uses
   `pred:numeric-greater-than-or-equal(?value 2000)` without `External`, which §2.1.4 makes
   ill-formed (an instance of an external schema "can occur only as an external term or atomic
   formula"); the second pattern `?customer[shoppingCart->?shoppingCart]` is shown in the XML as
   `<Member> ... </Member>`; and the `<then><And>` element is not closed (the XML is not
   well-formed). Choice: `Checks.ruleR71` restores `External`; the check compares only the shape.
+  Review (2nd round): CONFIRMED-NARROW, XRULE-14 (example).
 
 ## Completion pass (December 2026)
 
@@ -398,3 +408,16 @@ New observations: O14 to O20. Possible specification defects among them: O16 (tw
 imports make a document ill-formed if read literally) and O18 (the Retract target content model
 may violate Unique Particle Attribution; not checked with a schema processor); O15, O19, O20 are
 editorial or concern examples; O14 and O17 are underspecification.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-rules.md` (XRULE-8 to XRULE-15 concern O14 to O20 and the two test-file slips named in the Validation section).
+
+Corrections:
+- XRULE-12 (O18): the doc comment of `Checks.retract_targets` said the one- and two-term Retract targets "are all schema-valid". That is true only of this module's backtracking validator, a repaired reading; with the published schema libxml2 cannot load PRD.xsd and Xerces-J and the JDK reject the two-term target. The doc comment now says so (statement unchanged), and O18 records the review's validator results.
+- Review notes added to O14 to O20 and to the test-file slips (KNOWN O18; CONFIRMED-NARROW O14 to O17, O19, O20, test slips).
+- No declaration renamed or removed; no theorem statement changed.
+
+Reviewer claims not followed: none. No observation of this module was refuted in this round.
+
+Rows moved to full: none. The remaining simplified rows (2.2.2 finite fact bases, 4.2.4 executable system with fuel, 8.1 namespaces and attributes, 9 presentation syntax printer only, 13 schema attributes and lexical spaces) would need a different representation of fact bases or of the XML tree type used by every parser, which is beyond this pass; omitted rows (4.2.5, 7.2, 10, 11, 14) have no formal content. Counts unchanged (122 items: full 104, simplified 5, parameter 8, omitted 5; 6,120 lines, 141 theorems).

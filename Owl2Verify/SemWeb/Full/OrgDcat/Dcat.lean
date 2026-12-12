@@ -323,8 +323,15 @@ def dcatFile : Ontology :=
 def dcatCheckOnt : Ontology := dcatFile ++ dcatDocExternal ++ dcatDocDcat
 
 /-- Datatype oracle for DCAT validation: external classes (`foaf:*`, `dcterms:*`, `vcard:*`,
-    ...) need not be explicitly typed, DCAT's own classes must. -/
-def dcatDatatypes : Datatypes := { basicDatatypes with implicitOk := fun c => !(c.startsWith "dcat:") }
+    ...) need not be explicitly typed, DCAT's own classes must.  The class `locn:Geometry` admits
+    literal members: 6.16.1 usage note "The range of this property (locn:Geometry) allows for any
+    type of geometry specification. E.g., the geometry could be encoded by a literal, as WKT"
+    (and the change log: "it can be used with either geometry literals or classes"); so a literal
+    value of `locn:geometry` satisfies the range (second correction pass, XVOC-18). -/
+def dcatDatatypes : Datatypes :=
+  { basicDatatypes with
+    implicitOk := fun c => !(c.startsWith "dcat:")
+    literalOk := fun c l => c == "locn:Geometry" && l.isLit }
 
 /-! ## Document versus file -/
 

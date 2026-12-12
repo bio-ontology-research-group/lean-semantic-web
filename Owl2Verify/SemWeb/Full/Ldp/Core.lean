@@ -111,9 +111,13 @@ def LdpClass.ofIri (s : String) : Option LdpClass :=
   [LdpClass.resource, .rdfSource, .nonRdfSource, .container, .basic, .direct, .indirect].find?
     (fun c => decide (c.iri = s))
 
-/-- The immediate superclass according to the document's prose: 4.3.1.1 (RS is a Resource),
-4.4.1.1 (NR is a Resource), 5.2.1.1 (LDPC is an RS), 5.3.1.1 and 5.4.1.1 (BC, DC are LDPCs),
-5.5.1.1 (IC is a DC). -/
+/-- The immediate "MUST also be a conforming ..." relation of the clauses: 4.3.1.1 (RS is a
+conforming Resource), 4.4.1.1 (NR), 5.2.1.1 (LDPC is a conforming RS), 5.3.1.1 and 5.4.1.1
+(BC, DC are conforming LDPCs), 5.5.1.1 (IC is a conforming DC).  This is behavioural
+conformance (which clauses a resource must follow), used for honouring requested interaction
+models (5.2.3.4); it is NOT the `rdf:type` inference the clauses allow clients to draw, which
+is `LdpClass.inferable` (for the Indirect Container only `ldp:Container`), and which the
+vocabulary's `rdfs:subClassOf` matches (`vocabulary_matches_inferences`). -/
 def LdpClass.parent : LdpClass → Option LdpClass
   | .resource => none
   | .rdfSource => some .resource
@@ -132,6 +136,31 @@ def LdpClass.isAAux : Nat → LdpClass → LdpClass → Bool
 
 /-- `a` is `b` or a subclass of `b` (prose hierarchy). -/
 def LdpClass.isA (a b : LdpClass) : Bool := LdpClass.isAAux 6 a b
+
+/-- The `rdf:type` triple LDP clients MAY infer for a resource of this class, without its
+materialisation in the representation: 4.3.1.1 (an LDP-RS: `ldp:Resource`), 5.2.1.1 (an
+LDPC: `ldp:RDFSource`), 5.3.1.1, 5.4.1.1 and 5.5.1.1 (Basic, Direct and Indirect Containers:
+`ldp:Container`).  4.4.1.1 grants no inference for an LDP-NR. -/
+def LdpClass.inferable : LdpClass → Option LdpClass
+  | .resource => none
+  | .rdfSource => some .resource
+  | .nonRdfSource => none
+  | .container => some .rdfSource
+  | .basic => some .container
+  | .direct => some .container
+  | .indirect => some .container
+
+/-! ## Section 2: Link, Client, Server (the terms) -/
+
+/-- Section 2, "Link": "A relationship between two resources when one resource
+(representation) refers to the other resource by means of a URI": the representation `g`
+(of some resource) links to the resource `b` when one of its triples names `b` as subject or
+object (an RDF representation refers to resources only through its terms). -/
+def LinksTo (g : Graph) (b : String) : Prop :=
+  ∃ t ∈ g, t.s = .iri b ∨ t.o = .iri b
+
+instance (g : Graph) (b : String) : Decidable (LinksTo g b) := by
+  unfold LinksTo; exact inferInstance
 
 /-- The interaction model of a hosted resource: the most specific LDP type it is served as
 (5.2.3.4: "the interaction model of a resource is fixed when the resource is created"). -/

@@ -66,7 +66,11 @@ def pArr : Nat → List Char → List Json → Option (Json × List Char)
     | none => none
     | some (v, r) =>
       match skipWsJ r with
-      | ',' :: r' => pArr f (skipWsJ r') (v :: acc)
+      | ',' :: r' =>
+        -- RFC 8259 §5: a value must follow the comma (no trailing comma)
+        match skipWsJ r' with
+        | ']' :: _ => none
+        | r4 => pArr f r4 (v :: acc)
       | ']' :: r' => some (.arr (v :: acc).reverse, r')
       | _ => none
 def pObj : Nat → List Char → List (String × Json) → Option (Json × List Char)
@@ -82,14 +86,20 @@ def pObj : Nat → List Char → List (String × Json) → Option (Json × List 
         | none => none
         | some (v, r'') =>
           match skipWsJ r'' with
-          | ',' :: r3 => pObj f (skipWsJ r3) ((k, v) :: acc)
+          | ',' :: r3 =>
+            -- RFC 8259 §4: a member must follow the comma (no trailing comma)
+            match skipWsJ r3 with
+            | '}' :: _ => none
+            | r4 => pObj f r4 ((k, v) :: acc)
           | '}' :: r3 => some (.obj ((k, v) :: acc).reverse, r3)
           | _ => none
       | _ => none
   | _ + 1, _, _ => none
 end
 
-/-- Parse a complete JSON text (`.null` on a syntax error). -/
+/-- Parse a complete JSON text (`.null` on a syntax error).  Completion pass (December 2026):
+    trailing commas in objects and arrays are now rejected (RFC 8259 §4, §5); the first pass
+    accepted them. -/
 def parseJson (s : String) : Json :=
   let l := chars s
   match pVal (2 * l.length + 2) l with
@@ -110,6 +120,11 @@ def jsonEquiv : Nat → Json → Json → Bool
 
 example : parseJson "{\"a\": [1, 2.5, \"x\\n\"], \"b\": null, \"c\": true}" ==
     .obj [("a", .arr [Json.int 1, .num ⟨25, -1⟩, .str "x\n"]), ("b", .null), ("c", .bool true)] := by
+  decide +kernel
+
+/-- RFC 8259: trailing commas are not JSON. -/
+example : (parseJson "{\"a\": 1,}" == .null) = true ∧ (parseJson "[1,]" == .null) = true ∧
+    (parseJson "[1, 2]" == .arr [Json.int 1, Json.int 2]) = true := by
   decide +kernel
 
 end Owl2Verify.SemWeb.Full.Csvw

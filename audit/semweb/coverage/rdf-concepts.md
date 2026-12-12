@@ -234,7 +234,9 @@ graph isomorphism to compare results; none were sampled). Checked instead:
     valid absolute IRIs (scheme `rdf`/`xsd`, rootless path) (`abbreviations_match_IRI_grammar`). The sentence is
     right in intent (the string is a different IRI, not the namespace one) but wrong as stated; the danger is
     precisely that a parser cannot reject it. Choice: transcribed the abbreviation as string rewriting and kept
-    the advice as text. New; minor and editorial (section 1 is non-normative).
+    the advice as text. New; minor and editorial (section 1 is non-normative). Review (2nd round): KNOWN,
+    XRDF-1 (raised in the review of w3c/rdf-concepts PR 194, 2025; RDF 1.2 Concepts rewords the sentence).
+    `abbreviations_match_IRI_grammar` was judged faithful.
 
 No observation is rated a new specification defect; 3 and 4 are editorial gaps in the dataset-isomorphism
 definition (4 is already an acknowledged erratum). Review (rdf-core, 10 December 2026): 1, 4, 5 already audited
@@ -298,3 +300,17 @@ What remains simplified or omitted, and why:
 
 Compile notes: the new decision checks are run with `decide +kernel` in small groups; checking many strings
 in one declaration exhausted the machine's memory.
+
+## Second correction pass (December 2026)
+
+Review report `audit/semweb/newdefects/ext-rdf.md` (XRDF-n). Only XRDF-1 concerns this module.
+
+- Corrections: none needed. XRDF-1 (Observation 12) is KNOWN; the review judged
+  `abbreviations_match_IRI_grammar` faithful. "Review (2nd round): KNOWN, XRDF-1" added to Observation 12.
+- Reviewer claims not followed: none.
+- Rows moved to full: none. The remaining simplified, parameter and omitted rows were re-checked against the
+  reasons listed in the completion pass above; each still needs another specification (IDNA/Nameprep tables,
+  NFC, XSD float/date-time value models, DOM4/HTML5/XML parsing, RDF Semantics) or is a requirement on
+  implementations without a processor model, so none was moved.
+- Counts unchanged: 64 items, full 44, simplified 4, parameter 5, omitted 11 (recounted from the table). No Lean file of this module was
+  changed in this pass, so none was recompiled.

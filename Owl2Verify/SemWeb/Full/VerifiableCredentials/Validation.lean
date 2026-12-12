@@ -40,7 +40,13 @@ theorem ex14_conforms : (checkDocument refEnv ex14).isEmpty = true := by decide
 theorem ex15_conforms : (checkDocument refEnv ex15).isEmpty = true := by decide
 theorem ex17_conforms : (checkDocument refEnv ex17).isEmpty = true := by decide
 theorem ex18_conforms : (checkDocument refEnv ex18).isEmpty = true := by decide
-theorem ex19_conforms : (checkDocument refEnv ex19).isEmpty = true := by decide
+/-- Example 19 (an `EnvelopedVerifiablePresentation` on its own) meets the requirements of 4.13
+for enveloped presentations, but it is not a conforming document: 1.3 requires a verifiable
+credential or a verifiable presentation (completion pass, review NAP-51; replaces
+`ex19_conforms`). -/
+theorem ex19_enveloped_not_a_conforming_document :
+    ((checkEnvelopedObject refEnv ex19).isEmpty
+      && (checkDocument refEnv ex19).map (·.req) == [Req.neitherCredentialNorPresentation]) = true := by decide
 theorem ex20_conforms : (checkDocument refEnv ex20).isEmpty = true := by decide
 theorem ex21_conforms : (checkDocument refEnv ex21).isEmpty = true := by decide
 theorem ex22_conforms : (checkDocument refEnv ex22).isEmpty = true := by decide
@@ -89,8 +95,10 @@ theorem ex39_lang : (checkLangString .nameInvalid "title" ex39 []).isEmpty = tru
 /-- Example 36 is a pattern with the placeholder `DIRECTION`, which is not a base direction. -/
 theorem ex36_template : ((checkLangString .nameInvalid "myProperty" ex36 []).map (·.req) == [Req.langValueDirectionInvalid]) = true := by decide
 
-/-- Example 6: language value objects as name and description of a credential. -/
-theorem ex6_warnings : (checkWarnings refEnv ex6).isEmpty = true := by decide
+/-- Example 6: language value objects as name and description of a credential give no
+language warning; the only advice is the use of the example context (4.3, added in the
+completion pass). -/
+theorem ex6_warnings : ((checkWarnings refEnv ex6).map (·.warn) == [Warn.examplesContext]) = true := by decide
 
 /-- Example 28 uses the undefined-terms context as last value (section 5.2). -/
 theorem ex28_undefined_terms_last : (match ex28.get? "@context" with

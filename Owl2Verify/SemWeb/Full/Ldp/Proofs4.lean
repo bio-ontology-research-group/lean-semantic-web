@@ -117,7 +117,7 @@ theorem delete_then_404 (P : Policy) (σ : Server) (rq : Req) (r : Res)
     (serve P (serve P σ rq).2 { method := .GET, uri := rq.uri }).1.status = 404 := by
   rcases serve_delete P σ rq r hh hm with ⟨_, h405⟩ | ⟨hs, _⟩
   · omega
-  · rw [serve_none]
+  · rw [serve_none _ _ _ _ (by simp)]
     rw [hs]
     exact deleteState_gone σ r rq.uri (by rw [← (get?_some hh).2]; exact self_mem_goneSet σ r)
 
@@ -317,18 +317,53 @@ theorem serve_putReplace (P : Policy) (σ : Server) (rq : Req) :
       · intro h1; exact Or.inr ⟨h1, by simp [ht]⟩
     · simp [hc, ht]
 
-/-- 5.2.4.2 and 4.2.4.6: a PUT never changes the set of hosted resources or `used`. -/
+/-- A creation plan for PUT uses the request URI, which was never assigned before. -/
+theorem planPut_ok (P : Policy) (σ : Server) (rq : Req) (p : Plan)
+    (h : planPut P σ rq = .ok p) : p.uri = rq.uri ∧ rq.uri ∉ σ.used := by
+  by_cases hu : rq.uri ∈ σ.used
+  · simp [planPut, hu] at h
+  · refine ⟨?_, hu⟩
+    simp only [planPut, hu, if_false] at h
+    repeat' split at h
+    all_goals first
+      | (simp at h; subst h; rfl)
+      | (simp at h)
+
+/-- The state after a creation by PUT. -/
+theorem putCreate_state (P : Policy) (σ : Server) (rq : Req) :
+    (putCreate P σ rq).2 = σ ∨
+    ∃ p, planPut P σ rq = .ok p ∧ (putCreate P σ rq).2 =
+      { σ with res := σ.res ++ [p.toRes (σ.clock + 1)], used := p.uri :: σ.used,
+               clock := σ.clock + 1 } := by
+  unfold putCreate
+  cases hp : planPut P σ rq with
+  | error n => left; rfl
+  | ok p => right; exact ⟨p, rfl, rfl⟩
+
+/-- 5.2.4.2 and 4.2.4.6: a PUT that creates uses a URI never assigned before; `used` only
+grows; a PUT to an existing resource neither adds nor removes resources. -/
 theorem serve_c5_2_4_2 (P : Policy) (σ : Server) (rq : Req) :
     c5_2_4_2 σ (serve P σ rq).2 rq := by
   intro hm
   cases hh : σ.get? rq.uri with
-  | none => rw [serve_none P σ rq hh]; exact ⟨rfl, rfl⟩
+  | none =>
+    rw [serve_none_put P σ rq hh]
+    by_cases hc : rq.method = .PUT ∧ P.supportsPut = true ∧ P.createByPut = true
+    · rw [if_pos hc]
+      rcases putCreate_state P σ rq with hs | ⟨p, hp, hs⟩
+      · rw [hs, hh]; simp
+      · rw [hs]
+        refine ⟨fun _ _ => (planPut_ok P σ rq p hp).2, fun v hv => List.mem_cons_of_mem _ hv, ?_⟩
+        simp
+    · rw [if_neg hc, hh]; simp
   | some r =>
-    rcases serve_put P σ rq r hh hm with ⟨hs, _⟩ | ⟨hs, _⟩
-    · rw [hs]; exact ⟨rfl, rfl⟩
-    · rw [hs]
-      rcases doPut_state P σ r rq with h | ⟨f, hf, h⟩
-      · rw [h]; exact ⟨rfl, rfl⟩
-      · rw [h]; exact ⟨touch_uris σ r.uri f hf, rfl⟩
+    have hsame : SameUris σ (serve P σ rq).2 ∧ (serve P σ rq).2.used = σ.used := by
+      rcases serve_put P σ rq r hh hm with ⟨hs, _⟩ | ⟨hs, _⟩
+      · rw [hs]; exact ⟨rfl, rfl⟩
+      · rw [hs]
+        rcases doPut_state P σ r rq with h | ⟨f, hf, h⟩
+        · rw [h]; exact ⟨rfl, rfl⟩
+        · rw [h]; exact ⟨touch_uris σ r.uri f hf, rfl⟩
+    refine ⟨fun h => by simp at h, fun v hv => by rw [hsame.2]; exact hv, fun _ => hsame⟩
 
 end Owl2Verify.SemWeb.Full.Ldp

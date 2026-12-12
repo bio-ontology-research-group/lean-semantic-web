@@ -312,7 +312,7 @@ Spec examples checked (theorem names in `Examples.lean`, `Examples2.lean`):
 - **O10** (§6.4.5, new, editorial). The example ontology has `_:o1 rdf:type owl:ontology .`;
   the OWL vocabulary term is `owl:Ontology` (`ex645_owl_ontology_lowercase`). With the full
   parser the graph has no ontology header, so O(G) is undefined (`ex645_no_ontology`); with
-  `owl:Ontology` it maps to the expected axioms (`ex645_corrected`).
+  `owl:Ontology` it maps to the expected axioms (`ex645_corrected`). Review (2nd round): ALREADY AUDITED (NSUE-20); the new claim that O(G) is then undefined is correct by OWL 2 Mapping 3.1.2 ("exactly one such pattern"), XQS-11.
 - **O11** (§8.3, new). The rule body requires `?HOSP [ ex:stopsNoLaterThan -> ?ENCOUNTER_STOP ]`
   but the data (7), (10) use `ex:stopsNoEarlierThan`; the least model has no
   `ex:hasHospitalization` triple even with the built-ins treated as true
@@ -325,7 +325,7 @@ Spec examples checked (theorem names in `Examples.lean`, `Examples2.lean`):
   lists zero-length pairs for ex:a, ex:b, ex:c, ex:C, ex:D, but ex:p2 and ex:p3 are also nodes of
   the data graph (`ex10_nodes`), so under SPARQL 1.1 path semantics (ex:p2, ex:p2) and (ex:p3, ex:p3)
   are also rows. Now checked with path evaluation: `ex10_zeroOrMore` has 8 rows, including
-  (ex:p2, ex:p2) and (ex:p3, ex:p3).
+  (ex:p2, ex:p2) and (ex:p3, ex:p3). Review (2nd round): ALREADY AUDITED (NSUE-22); the new claim of 8 rows confirmed, Jena, RDF4J, rdflib, Oxigraph and Comunica all return the 8 rows, XQS-12.
 - **O13** (§7.1.2 vs App. B.1, new, minor). §7.1.2 extends exactly five productions (Class,
   ObjectProperty, DataProperty, Individual, Literal) with variables; the B.1 table also introduces
   "a datatype variable" (DR) and, for AnnotationProperty, "an annotation property with name *:x"
@@ -356,14 +356,14 @@ Spec examples checked (theorem names in `Examples.lean`, `Examples2.lean`):
   just above uses "@prefix : <http://www.w3.org/2007/rif#>" and ":varname". Read literally the query
   asks for `<http://www.example.org/varname>`, which the named graph does not contain, so the answer
   is empty rather than "S", "O" (`ex8422_varname`; with the RIF namespace the printed table is
-  obtained). Choice: none needed; both readings checked. (`GRAPH <r1>` is also a relative IRI.)
+  obtained). Choice: none needed; both readings checked. (`GRAPH <r1>` is also a relative IRI.) Review (2nd round): CONFIRMED-NARROW (informative example), XQS-9.
 - **O20** (§7.4 vs Appendix B, new, minor, informative). "one can use the BGP ?x rdfs:subClassOf ?y
   to query for pairs of sub and superclasses": under Appendix B.1, CE(?x) is defined only for a
   variable declared as a class (in the BGP, since variables are not declared in O(SG)), and CP 4
   allows undeclared variables only in individual or literal positions. Without the typing triples
   "?x rdf:type owl:Class . ?y rdf:type owl:Class" the BGP is not legal (`ex74_subclass_needs_typing`;
   with them it parses, `ex713_class_vars`). Choice: follow Appendix B (the BGP needs the typing
-  triples); §7.4 is read as shorthand.
+  triples); §7.4 is read as shorthand. Review (2nd round): CONFIRMED-NARROW (informative shorthand), XQS-10; not tested (no OWL Direct Semantics SPARQL engine).
 
 ## Completion pass (December 2026)
 
@@ -409,3 +409,13 @@ Still simplified (12) or omitted (8), and why:
   RL rule set, dereferencing of RIF documents, safety; each belongs to another document.
 
 New observations: O19, O20.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-query-shapes.md`. Its items for this module are XQS-9 (O19) and XQS-10 (O20), both CONFIRMED-NARROW for informative text, and XQS-11, XQS-12, which checked the new claims added to O10 and O12 (already audited as NSUE-20, NSUE-22) and found both correct.
+
+Corrections: none needed; verdicts recorded at the end of O10, O12, O19, O20. No Lean file changed, no declaration renamed or removed.
+
+Reviewer claims not followed: none.
+
+Rows moved to full: none. Counts unchanged (151 items: 117 full, 12 simplified, 14 parameter, 8 omitted); the simplified and omitted rows remain for the reasons in the Completion pass (each needs another document: RFC 3987, XML, the XSD datatype library, RIF-in-RDF, or a non-entailment that the parameters cannot derive).

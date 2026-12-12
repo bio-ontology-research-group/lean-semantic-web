@@ -214,6 +214,10 @@ structure Resp where
   nrBody : Option String := none
   /-- the base URI used for relative-URI resolution of the request (4.2.1.5). -/
   baseUri : Option String := none
+  /-- 4.2.4.3, 4.2.4.4 (SHOULD): the response body "containing information about which
+  properties could not be persisted", as the list of offending triples (the format of the body
+  is not constrained by LDP). -/
+  problem : Graph := []
 
 /-- The server's parameters (what the document leaves to the implementation or to other
 specifications) with the properties the clauses assume. -/
@@ -248,6 +252,15 @@ structure Policy where
   /-- Add the optional triples of 6.3.2 (descriptions of the membership resource and of the
   members) to container representations. -/
   inlineMembers : Bool
+  /-- Section 2, "Minimal-container triples": "minus its membership triples (if either are
+  considered part of its state)": whether the membership triples a container maintains are
+  part of the container's state, i.e. in its representation when no `Prefer` hint is given
+  (Example 8 shows them not to be, Example 19 shows a container whose representation has
+  them; review NDW-5: the definition leaves the choice to the server). -/
+  membersInContainer : Bool := true
+  /-- 4.2.4.6: "LDP servers MAY choose to allow the creation of new resources using HTTP
+  PUT". -/
+  createByPut : Bool := false
 
 /-- A reference policy: all methods, all models, Turtle and JSON-LD on POST, URIs from the
 slug or a counter, resolution of fragments by concatenation (other references are taken as
@@ -318,6 +331,12 @@ structure Parts where
   membership : Graph
   memberInfo : Graph
   contentInfo : Graph
+  /-- the membership triples of other containers whose membership resource this container
+  is (part of its own state as a membership resource, like `o:asset` in Example 4). -/
+  ownMembership : Graph := []
+  /-- whether the unhinted representation contains the membership portion
+  (`Policy.membersInContainer`). -/
+  unhintedMembers : Bool := true
 
 /-- The portions of the representation of a container. -/
 def parts (P : Policy) (σ : Server) (r : Res) : Parts :=
@@ -337,7 +356,9 @@ def parts (P : Policy) (σ : Server) (r : Res) : Parts :=
           | some c => (r.members.filterMap c.memberOfTriple).flatMap
               (fun m => match σ.get? m with | some x => x.graph | none => [])
           | none => [])
-      else [] }
+      else []
+    ownMembership := memberTriplesFor σ r.uri
+    unhintedMembers := P.membersInContainer }
 
 /-- The triples of the chosen portions. -/
 def Parts.sel (pt : Parts) (keep : Portion → Bool) : Graph :=
@@ -349,9 +370,14 @@ def Parts.sel (pt : Parts) (keep : Portion → Bool) : Graph :=
 whether a hint was applied. `include` keeps the named portions; `omit` drops them; a request
 with both (conflicting hints, 7.2.2.3) or with hints that name no known portion is treated as
 without hints; the optional triples of 6.3.2 about the members are only added to unhinted
-representations. -/
+representations.  Without a usable hint the representation has the membership portion only
+when the server counts the membership triples as part of the container's state
+(`Parts.unhintedMembers`); otherwise it has the containment and minimal-container triples and
+the membership triples in which the container is the membership resource. -/
 def select (h : Option Hints) (pt : Parts) : Graph × Bool :=
-  let full := pt.containment ++ pt.minimal ++ pt.membership ++ pt.memberInfo ++ pt.contentInfo
+  let full := if pt.unhintedMembers then
+      pt.containment ++ pt.minimal ++ pt.membership ++ pt.memberInfo ++ pt.contentInfo
+    else pt.containment ++ pt.minimal ++ pt.ownMembership
   match h with
   | none => (full, false)
   | some h =>
@@ -576,6 +602,83 @@ def doPatch (P : Policy) (σ : Server) (r : Res) (rq : Req) : Resp × Server :=
       | none => ({ status := 422 }, σ)
       | some g => replaceRs P σ r rq g
 
+/-- 4.2.4.3: the triples of a PUT / PATCH result `tg` on `r` that change LDP-server-managed
+triples: triples of managed shape that the state does not have, and managed triples of the
+state that `tg` lacks. -/
+def offending (σ : Server) (r : Res) (tg : Graph) : Graph :=
+  tg.filter (fun t => managedShape σ r t && !decide (t ∈ managedNow σ r)) ++
+  (managedNow σ r).filter (fun t => !decide (t ∈ tg))
+
+/-- The resolved RDF content a PUT or PATCH asks to persist on `r` (`none` for other requests
+and for a PUT without RDF entity or a patch that does not apply). -/
+def putEntity (P : Policy) (σ : Server) (r : Res) (rq : Req) : Option Graph :=
+  match rq.method, rq.body with
+  | .PUT, .rdf g => some (g.map (resolveTriple P r.uri))
+  | .PATCH, _ => rq.patch (effGraph σ r)
+  | _, _ => none
+
+/-- 4.2.4.3 and 4.2.4.4 (SHOULD): the body of a 409 answer to a PUT or PATCH: the whole
+content when the server's own constraint (`Policy.acceptable`, a parameter on whole graphs)
+rejects it, and the offending server-managed triples. -/
+def problemOf (P : Policy) (σ : Server) (r : Res) (rq : Req) (rs : Resp) : Graph :=
+  if rs.status = 409 then
+    match putEntity P σ r rq with
+    | some tg => (if P.acceptable tg then [] else tg) ++ offending σ r tg
+    | none => []
+  else []
+
+/-! ## Creation by PUT (4.2.4.6, 5.2.4.2) -/
+
+/-- 4.2.4.6 (MAY), 5.2.4.2, 6.1.2: validate a PUT to a URI the server does not host, when the
+policy allows creation by PUT.  The URI is the request URI; it is refused (409) if it was ever
+assigned before (5.2.4.2: "SHOULD NOT re-use URIs"); the interaction model is chosen as on
+POST (5.2.3.4); the content is checked like a POST entity (client-supplied containment
+triples, the server's constraint, the container representation clauses).  The created
+resource has no container (containment is only created by POST to an LDPC). -/
+def planPut (P : Policy) (σ : Server) (rq : Req) : Except Nat Plan :=
+  let u := rq.uri
+  if u ∈ σ.used then .error 409
+  else
+    match rq.body with
+    | .none => .error 400
+    | .rdf g =>
+      if (rq.contentType.getD turtle) ∉ [turtle, jsonld] then .error 415
+      else
+        match resolveModel (reqTypes rq) true with
+        | none => .error 400
+        | some m =>
+          let tg := g.map (resolveTriple P u)
+          if !P.createModels m then .error 400
+          else if tg.any (containmentShape u) then .error 409
+          else if !P.acceptable tg then .error 409
+          else if !containerWf m u tg then .error 400
+          else .ok ⟨u, m, tg, "", turtle, none⟩
+    | .raw d =>
+      match rq.contentType with
+      | none => .error 415
+      | some ct =>
+        if ct ∉ P.acceptNr then .error 415
+        else
+          match resolveModel (reqTypes rq) false with
+          | none => .error 400
+          | some m => if !P.createModels m then .error 400 else .ok ⟨u, m, [], d, ct, none⟩
+
+/-- The resource a creation plan describes, with entity tag `ct` and no container. -/
+def Plan.toRes (p : Plan) (ct : Nat) : Res :=
+  { uri := p.uri, model := p.model, graph := p.graph, body := p.body, media := p.media,
+    etag := ct }
+
+/-- 4.2.4.6: creation by PUT: 201 with `Location`, the type links of the new resource, its
+entity tag, and the base URI of the created resource (4.2.1.5); the URI is recorded as used. -/
+def putCreate (P : Policy) (σ : Server) (rq : Req) : Resp × Server :=
+  match planPut P σ rq with
+  | .error n => ({ status := n }, σ)
+  | .ok p =>
+    let ct := σ.clock + 1
+    ({ status := 201, location := some p.uri, baseUri := some p.uri, etag := some ct,
+       links := p.model.typeLinks.map (fun t => (⟨t, "type", none⟩ : Link)) },
+     { σ with res := σ.res ++ [p.toRes ct], used := p.uri :: σ.used, clock := ct })
+
 /-! ## DELETE (4.2.5, 5.2.5, 5.4.3) -/
 
 /-- Closure under containment: the URIs of resources whose `parent` is in the set, `fuel`
@@ -645,7 +748,8 @@ def decorate (P : Policy) (σ' : Server) (r : Res) (rq : Req) (rs : Resp) : Resp
         (200 ≤ rs.status ∧ rs.status < 300 ∧
           (rq.method = .HEAD ∨ rq.method = .PUT ∨ rq.method = .PATCH))
       then (σ'.get? r.uri).map (·.etag) else none
-    baseUri := match rs.baseUri with | some b => some b | none => some rq.uri }
+    baseUri := match rs.baseUri with | some b => some b | none => some rq.uri
+    problem := problemOf P σ' r rq rs }
 
 /-- The outcome of a method on an existing resource, before decoration. -/
 def dispatch (P : Policy) (σ : Server) (r : Res) (rq : Req) : Resp × Server :=
@@ -661,11 +765,14 @@ def dispatch (P : Policy) (σ : Server) (r : Res) (rq : Req) : Resp × Server :=
     | .DELETE => doDelete P σ r
 
 /-- Serve a request: requests to resources the server does not host get 404 and no LDP
-headers (Section 3: "LDP does not constrain its behavior when serving other HTTP resources");
-requests to an LDPR get the outcome of the method with the headers above. -/
+headers (Section 3: "LDP does not constrain its behavior when serving other HTTP resources"),
+except a PUT when the policy allows creation by PUT (4.2.4.6); requests to an LDPR get the
+outcome of the method with the headers above. -/
 def serve (P : Policy) (σ : Server) (rq : Req) : Resp × Server :=
   match σ.get? rq.uri with
-  | none => ({ status := 404 }, σ)
+  | none =>
+    if rq.method = .PUT ∧ P.supportsPut = true ∧ P.createByPut = true then putCreate P σ rq
+    else ({ status := 404 }, σ)
   | some r =>
     let o := dispatch P σ r rq
     (decorate P o.2 r rq o.1, o.2)

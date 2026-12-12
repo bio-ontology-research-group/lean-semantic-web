@@ -19,69 +19,107 @@ status:
 |---|---|---|---|---|---|---|---|
 | RDF 1.1 Concepts and Abstract Syntax | `RdfConcepts` | 44 | 4 | 5 | 11 | 3,124 | [rdf-concepts.md](rdf-concepts.md) |
 | RDF 1.1 Semantics | `RdfSemanticsFull` | 146 | 14 | 8 | 4 | 6,703 | [rdf-semantics.md](rdf-semantics.md) |
-| RDF 1.2 Concepts and Semantics (new parts, drafts) | `Rdf12` | 94 | 8 | 9 | 9 | 4,482 | [rdf12.md](rdf12.md) |
-| N-Triples, N-Quads, Turtle, TriG | `TurtleFamily` | 64 | 1 | 1 | 3 | 4,799 | [turtle-family.md](turtle-family.md) |
+| RDF 1.2 Concepts and Semantics (new parts, drafts) | `Rdf12` | 96 | 7 | 9 | 9 | 4,675 | [rdf12.md](rdf12.md) |
+| N-Triples, N-Quads, Turtle, TriG | `TurtleFamily` | 64 | 1 | 1 | 3 | 4,824 | [turtle-family.md](turtle-family.md) |
 | RDF Dataset Canonicalization (RDFC-1.0) | `Rdfc10` | 109 | 5 | 3 | 3 | 2,829 | [rdfc10.md](rdfc10.md) |
 | Direct Mapping of Relational Data to RDF | `DirectMapping` | 81 | 13 | 2 | 1 | 2,058 | [direct-mapping.md](direct-mapping.md) |
-| R2RML | `R2rml` | 113 | 2 | 15 | 3 | 3,454 | [r2rml.md](r2rml.md) |
-| RDFa Core 1.1 | `Rdfa` | 128 | 10 | 4 | 12 | 5,821 | [rdfa.md](rdfa.md) |
+| R2RML | `R2rml` | 113 | 2 | 15 | 3 | 3,466 | [r2rml.md](r2rml.md) |
+| RDFa Core 1.1 | `Rdfa` | 128 | 10 | 4 | 12 | 5,850 | [rdfa.md](rdfa.md) |
 | JSON-LD 1.1 grammar, context processing, expansion | `JsonLdExpand` | 459 | 10 | 3 | 5 | 9,217 | [jsonld-expand.md](jsonld-expand.md) |
 | JSON-LD 1.1 compaction, flattening, RDF conversion | `JsonLdRdf` | 207 | 0 | 6 | 0 | 5,355 | [jsonld-rdf.md](jsonld-rdf.md) |
-| OWL 2 Structural Specification | `OwlStructuralFull` | 134 | 4 | 4 | 1 | 6,559 | [owl-structural.md](owl-structural.md) |
+| OWL 2 Structural Specification | `OwlStructuralFull` | 134 | 4 | 4 | 1 | 6,593 | [owl-structural.md](owl-structural.md) |
 | OWL 2 datatype maps, rdf:PlainLiteral | `OwlDatatypes` | 71 | 2 | 7 | 1 | 3,423 | [owl-datatypes.md](owl-datatypes.md) |
 | OWL 2 Direct Semantics | `OwlDirectSemantics` | 122 | 3 | 5 | 2 | 2,880 | [owl-direct-semantics.md](owl-direct-semantics.md) |
 | OWL 2 Mapping to RDF Graphs | `OwlMappingRdf` | 284 | 3 | 2 | 3 | 3,601 | [owl-mapping-rdf.md](owl-mapping-rdf.md) |
 | OWL 2 RDF-Based Semantics | `OwlRdfBasedFull` | 259 | 8 | 5 | 11 | 3,496 | [owl-rdf-based.md](owl-rdf-based.md) |
 | OWL 2 Profiles | `OwlProfilesFull` | 80 | 2 | 6 | 11 | 3,510 | [owl-profiles.md](owl-profiles.md) |
 | SPARQL 1.1 Query, section 18 (algebra) | `SparqlAlgebra` | 150 | 2 | 8 | 3 | 4,081 | [sparql-algebra.md](sparql-algebra.md) |
-| SPARQL 1.1 Query, sections 15-17, 19 | `SparqlExpressions` | 160 | 10 | 20 | 3 | 6,393 | [sparql-expressions.md](sparql-expressions.md) |
+| SPARQL 1.1 Query, sections 15-17, 19 | `SparqlExpressions` | 160 | 10 | 20 | 3 | 6,405 | [sparql-expressions.md](sparql-expressions.md) |
 | SPARQL 1.1 Update | `SparqlUpdate` | 94 | 4 | 8 | 12 | 3,896 | [sparql-update.md](sparql-update.md) |
 | SPARQL 1.1 Entailment Regimes | `SparqlEntailmentFull` | 117 | 12 | 14 | 8 | 5,406 | [sparql-entailment.md](sparql-entailment.md) |
 | SHACL (Core and SHACL-SPARQL) | `ShaclFull` | 129 | 6 | 16 | 2 | 4,433 | [shacl.md](shacl.md) |
 | ShEx 2.1 | `Shex` | 261 | 5 | 9 | 7 | 7,987 | [shex.md](shex.md) |
 | RIF-BLD and RIF-Core | `RifBldCore` | 98 | 2 | 5 | 5 | 4,454 | [rif-bld-core.md](rif-bld-core.md) |
-| RIF-PRD | `RifPrd` | 104 | 5 | 8 | 5 | 6,116 | [rif-prd.md](rif-prd.md) |
-| RIF-FLD, RIF RDF and OWL Compatibility | `RifFldSwc` | 106 | 13 | 7 | 0 | 6,081 | [rif-fld-swc.md](rif-fld-swc.md) |
-| RIF Datatypes and Built-Ins | `RifDtb` | 317 | 1 | 10 | 3 | 4,439 | [rif-dtb.md](rif-dtb.md) |
-| SWRL | `Swrl` | 162 | 17 | 13 | 6 | 4,637 | [swrl.md](swrl.md) |
+| RIF-PRD | `RifPrd` | 104 | 5 | 8 | 5 | 6,120 | [rif-prd.md](rif-prd.md) |
+| RIF-FLD, RIF RDF and OWL Compatibility | `RifFldSwc` | 106 | 13 | 7 | 0 | 6,099 | [rif-fld-swc.md](rif-fld-swc.md) |
+| RIF Datatypes and Built-Ins | `RifDtb` | 317 | 1 | 10 | 3 | 4,441 | [rif-dtb.md](rif-dtb.md) |
+| SWRL | `Swrl` | 163 | 16 | 13 | 6 | 4,657 | [swrl.md](swrl.md) |
 | SKOS Reference (with SKOS-XL) | `Skos` | 84 | 3 | 0 | 3 | 3,442 | [skos.md](skos.md) |
 | PROV-DM, PROV-CONSTRAINTS, PROV-O | `Prov` | 203 | 5 | 4 | 3 | 5,773 | [prov.md](prov.md) |
 | OWL-Time | `OwlTime` | 125 | 1 | 6 | 7 | 3,784 | [owl-time.md](owl-time.md) |
-| SOSA/SSN | `SosaSsn` | 50 | 0 | 2 | 4 | 5,405 | [sosa-ssn.md](sosa-ssn.md) |
-| ORG and DCAT 3 | `OrgDcat` | 131 | 16 | 3 | 11 | 5,067 | [org-dcat.md](org-dcat.md) |
-| RDF 1.1 XML Syntax | `RdfXml` | 79 | 3 | 5 | 6 | 2,692 | [rdf-xml.md](rdf-xml.md) |
-| RDF Schema 1.1 | `RdfSchema` | 84 | 7 | 2 | 11 | 2,045 | [rdf-schema.md](rdf-schema.md) |
-| XML Schema 1.1 Part 2: Datatypes | `XsdDatatypes` | 78 | 7 | 7 | 9 | 4,394 | [xsd-datatypes.md](xsd-datatypes.md) |
-| JSON-LD 1.1 Framing | `JsonLdFraming` | 150 | 9 | 12 | 7 | 3,052 | [jsonld-framing.md](jsonld-framing.md) |
-| OWL 2 Manchester Syntax | `OwlManchester` | 67 | 5 | 6 | 3 | 4,278 | [owl-manchester.md](owl-manchester.md) |
-| OWL 2 XML Serialization | `OwlXml` | 34 | 9 | 7 | 5 | 4,149 | [owl-xml.md](owl-xml.md) |
-| OWL 2 Conformance | `OwlConformance` | 45 | 8 | 10 | 4 | 1,938 | [owl-conformance.md](owl-conformance.md) |
-| SPARQL 1.1 Query, sections 1-14 and grammar | `SparqlQueryForms` | 83 | 11 | 8 | 5 | 6,305 | [sparql-query-forms.md](sparql-query-forms.md) |
-| SPARQL 1.1 Federated Query | `SparqlFederated` | 48 | 14 | 4 | 7 | 1,716 | [sparql-federated.md](sparql-federated.md) |
-| SPARQL 1.1 result formats (XML, JSON, CSV/TSV) | `SparqlResults` | 51 | 8 | 4 | 2 | 2,821 | [sparql-results.md](sparql-results.md) |
-| SPARQL 1.1 Protocol and Graph Store HTTP Protocol | `SparqlProtocol` | 49 | 19 | 4 | 14 | 2,686 | [sparql-protocol.md](sparql-protocol.md) |
-| SPARQL 1.1 Service Description | `SparqlServiceDescription` | 55 | 10 | 4 | 3 | 1,202 | [sparql-service-description.md](sparql-service-description.md) |
-| Linked Data Platform 1.0 | `Ldp` | 87 | 27 | 7 | 18 | 4,296 | [ldp.md](ldp.md) |
-| RDF Data Cube Vocabulary | `DataCube` | 60 | 12 | 3 | 9 | 2,808 | [data-cube.md](data-cube.md) |
-| CSV on the Web (model, metadata, csv2rdf, csv2json) | `Csvw` | 82 | 7 | 6 | 10 | 4,753 | [csvw.md](csvw.md) |
-| Web Annotation Data Model and Vocabulary | `WebAnnotation` | 91 | 15 | 4 | 9 | 3,281 | [web-annotation.md](web-annotation.md) |
-| ODRL Information Model and Vocabulary 2.2 | `Odrl` | 75 | 16 | 7 | 3 | 3,792 | [odrl.md](odrl.md) |
-| Verifiable Credentials Data Model 2.0 | `VerifiableCredentials` | 53 | 15 | 9 | 17 | 4,128 | [verifiable-credentials.md](verifiable-credentials.md) |
-| **Total** | 50 modules | 5,957 | 393 | 327 | 304 | 213,041 | |
+| SOSA/SSN | `SosaSsn` | 50 | 0 | 2 | 4 | 5,412 | [sosa-ssn.md](sosa-ssn.md) |
+| ORG and DCAT 3 | `OrgDcat` | 131 | 16 | 3 | 11 | 5,106 | [org-dcat.md](org-dcat.md) |
+| RDF 1.1 XML Syntax | `RdfXml` | 88 | 0 | 6 | 3 | 3,968 | [rdf-xml.md](rdf-xml.md) |
+| RDF Schema 1.1 | `RdfSchema` | 93 | 3 | 2 | 11 | 2,534 | [rdf-schema.md](rdf-schema.md) |
+| XML Schema 1.1 Part 2: Datatypes | `XsdDatatypes` | 93 | 3 | 7 | 8 | 5,660 | [xsd-datatypes.md](xsd-datatypes.md) |
+| JSON-LD 1.1 Framing | `JsonLdFraming` | 158 | 8 | 13 | 3 | 3,587 | [jsonld-framing.md](jsonld-framing.md) |
+| OWL 2 Manchester Syntax | `OwlManchester` | 72 | 3 | 4 | 3 | 4,910 | [owl-manchester.md](owl-manchester.md) |
+| OWL 2 XML Serialization | `OwlXml` | 37 | 8 | 7 | 5 | 4,421 | [owl-xml.md](owl-xml.md) |
+| OWL 2 Conformance | `OwlConformance` | 58 | 5 | 11 | 2 | 2,847 | [owl-conformance.md](owl-conformance.md) |
+| SPARQL 1.1 Query, sections 1-14 and grammar | `SparqlQueryForms` | 95 | 6 | 9 | 2 | 7,771 | [sparql-query-forms.md](sparql-query-forms.md) |
+| SPARQL 1.1 Federated Query | `SparqlFederated` | 58 | 12 | 4 | 7 | 2,258 | [sparql-federated.md](sparql-federated.md) |
+| SPARQL 1.1 result formats (XML, JSON, CSV/TSV) | `SparqlResults` | 65 | 1 | 4 | 0 | 4,126 | [sparql-results.md](sparql-results.md) |
+| SPARQL 1.1 Protocol and Graph Store HTTP Protocol | `SparqlProtocol` | 62 | 13 | 4 | 13 | 4,236 | [sparql-protocol.md](sparql-protocol.md) |
+| SPARQL 1.1 Service Description | `SparqlServiceDescription` | 70 | 3 | 6 | 1 | 2,167 | [sparql-service-description.md](sparql-service-description.md) |
+| Linked Data Platform 1.0 | `Ldp` | 113 | 9 | 8 | 15 | 5,565 | [ldp.md](ldp.md) |
+| RDF Data Cube Vocabulary | `DataCube` | 78 | 4 | 3 | 6 | 3,483 | [data-cube.md](data-cube.md) |
+| CSV on the Web (model, metadata, csv2rdf, csv2json) | `Csvw` | 89 | 2 | 6 | 11 | 6,698 | [csvw.md](csvw.md) |
+| Web Annotation Data Model and Vocabulary | `WebAnnotation` | 103 | 9 | 8 | 9 | 4,117 | [web-annotation.md](web-annotation.md) |
+| ODRL Information Model and Vocabulary 2.2 | `Odrl` | 90 | 12 | 9 | 9 | 4,851 | [odrl.md](odrl.md) |
+| Verifiable Credentials Data Model 2.0 | `VerifiableCredentials` | 71 | 3 | 13 | 12 | 5,239 | [verifiable-credentials.md](verifiable-credentials.md) |
+| ActivityPub | `ActivityPub` | 137 | 19 | 9 | 24 | 4,343 | [activity-pub.md](activity-pub.md) |
+| Activity Streams 2.0 and Activity Vocabulary | `ActivityStreams` | 71 | 19 | 10 | 13 | 4,535 | [activity-streams.md](activity-streams.md) |
+| DCMI Metadata Terms, DCMI Abstract Model and FOAF 0.99 | `DcTerms` | 28 | 7 | 1 | 2 | 7,109 | [dc-terms.md](dc-terms.md) |
+| Decentralized Identifiers (DIDs) v1.0 | `DidCore` | 119 | 21 | 12 | 13 | 4,478 | [did-core.md](did-core.md) |
+| OGC GeoSPARQL 1.1 | `GeoSparql` | 67 | 15 | 21 | 10 | 3,305 | [geosparql.md](geosparql.md) |
+| Gleaning Resource Descriptions from Dialects of Languages (GRDDL) | `Grddl` | 52 | 20 | 7 | 13 | 2,435 | [grddl.md](grddl.md) |
+| HTML+RDFa 1.1 - Second Edition (with RDFa Lite 1.1, XHTML+RDFa 1.1, Microdata to RDF) | `HtmlRdfa` | 95 | 17 | 10 | 19 | 3,127 | [html-rdfa.md](html-rdfa.md) |
+| URI, IRI and language tag foundations (RFC 3986, RFC 3987, BCP 47 = RFC 5646 + RFC 4647) | `IriLang` | 87 | 12 | 11 | 21 | 3,667 | [iri-lang.md](iri-lang.md) |
+| YAML-LD 1.0, Streaming JSON-LD, CBOR-LD 1.0 | `JsonLdExtras` | 108 | 22 | 10 | 17 | 4,777 | [jsonld-extras.md](jsonld-extras.md) |
+| Linked Data Notifications (with WebSub) | `Ldn` | 108 | 20 | 17 | 26 | 3,387 | [ldn.md](ldn.md) |
+| Notation3 Language, Notation3 Semantics and N3 Builtins | `N3` | 70 | 13 | 7 | 12 | 4,132 | [n3.md](n3.md) |
+| OBO Flat File Format 1.4 Syntax and Semantics | `OboFormat` | 81 | 10 | 4 | 9 | 4,695 | [obo-format.md](obo-format.md) |
+| OWL 2 RL in RIF (Second Edition) and Dublin Core to PROV Mapping | `OwlRlRif` | 122 | 11 | 2 | 5 | 3,600 | [owl-rl-rif.md](owl-rl-rif.md) |
+| POWDER (Formal Semantics, Grouping of Resources, Description Resources) | `Powder` | 87 | 22 | 10 | 10 | 3,647 | [powder.md](powder.md) |
+| PROV-N: The Provenance Notation (with PROV-SEM, PROV-Dictionary, PROV-Links) | `ProvN` | 141 | 14 | 5 | 1 | 4,692 | [prov-n.md](prov-n.md) |
+| RDF 1.1 Datasets semantics, RDF/JSON, LDP Paging | `RdfMisc` | 115 | 20 | 9 | 19 | 3,437 | [rdf-misc.md](rdf-misc.md) |
+| RDF 1.2 concrete syntaxes (N-Triples, N-Quads, Turtle, TriG, XML Syntax, Schema) | `Rdf12Syntax` | 208 | 18 | 8 | 9 | 4,448 | [rdf12-syntax.md](rdf12-syntax.md) |
+| RDF Mapping Language (RML) | `Rml` | 210 | 21 | 15 | 14 | 3,971 | [rml.md](rml.md) |
+| SHACL Advanced Features (with SHACL JavaScript Extensions) | `ShaclAf` | 145 | 8 | 11 | 1 | 3,335 | [shacl-af.md](shacl-af.md) |
+| SHACL 1.2 (Core, SPARQL-Related Features, Node Expressions, Inference Rules) | `Shacl12` | 130 | 20 | 10 | 9 | 3,724 | [shacl12.md](shacl12.md) |
+| ShapeMap Structure and Language, and SHACL Compact Syntax | `ShapeSyntax` | 130 | 4 | 4 | 9 | 2,973 | [shape-syntax.md](shape-syntax.md) |
+| Web Access Control (with the ACL ontology) and the Solid Protocol | `SolidWac` | 152 | 14 | 10 | 24 | 3,620 | [solid-wac.md](solid-wac.md) |
+| SPARQL 1.2 RL and LD Patch | `SparqlRl` | 73 | 11 | 6 | 8 | 4,406 | [sparql-rl.md](sparql-rl.md) |
+| SPARQL 1.2 (new and changed parts relative to SPARQL 1.1) | `Sparql12` | 106 | 15 | 13 | 6 | 3,657 | [sparql12.md](sparql12.md) |
+| SSSOM and OBO Graphs | `Sssom` | 104 | 17 | 5 | 12 | 4,535 | [sssom.md](sssom.md) |
+| Verifiable Credential Data Integrity 1.0 | `VcDataIntegrity` | 104 | 30 | 13 | 6 | 5,087 | [vc-data-integrity.md](vc-data-integrity.md) |
+| Bitstring Status List v1.0, DID Resolution, Securing VCs using JOSE and COSE | `VcExtras` | 107 | 33 | 16 | 15 | 3,777 | [vc-extras.md](vc-extras.md) |
+| VoID, DQV with DUV, and the vCard Ontology | `VoidDqv` | 68 | 9 | 5 | 11 | 5,728 | [void-dqv.md](void-dqv.md) |
+| Web RFCs (URI Template, JSON Canonicalization Scheme, Web Linking, Prefer, PATCH) | `WebRfcs` | 148 | 19 | 5 | 37 | 3,618 | [web-rfcs.md](web-rfcs.md) |
+| XPath and XQuery Functions and Operators 3.1 | `XpathFunctions` | 127 | 10 | 14 | 3 | 4,944 | [xpath-functions.md](xpath-functions.md) |
+| **Total** | 80 modules | 9,482 | 784 | 622 | 660 | 354,727 | |
 
-Of 6,981 inventoried items, 5,957 (85%) are full, 393 simplified, 327 parameters and 304 omitted;
+Of 11,548 inventoried items, 9,482 (82%) are full, 784 simplified, 622 parameters and 660 omitted;
 most omitted items are informative sections. The counts are taken from the status column of
-each coverage table. In December 2026 the first 32 modules had a completion pass (corrections
-from the independent review applied, omitted and simplified items closed, more validation) and
-18 specifications were added; before that the figures were 32 modules, 4,671 items, 3,700 full
-(79%) and 97,032 lines.
+each coverage table.
+
+History. The first round had 32 modules (4,671 items, 3,700 full, 97,032 lines). In December 2026
+these had a completion pass and 18 specifications were added (50 modules, 6,981 items, 5,957 full,
+213,041 lines). A further round in December 2026 applied the corrections of the second review to
+the first 32 modules, completed the 18, and added the 30 modules from `ActivityPub` to
+`XpathFunctions` in the table above (RDF 1.2 syntaxes, SPARQL 1.2, SHACL 1.2 and Advanced Features,
+N3, RML, GRDDL, POWDER, HTML+RDFa, the Solid, ActivityPub and Linked Data Notifications protocols,
+DID Core, Data Integrity and further credential documents, GeoSPARQL, OBO format, SSSOM, the URI,
+IRI and language-tag RFCs, XPath functions and others). The observations of these 30 modules
+(about 640, of which the translators rated about 130 as possible defects in normative text) have
+not been reviewed or tested yet.
 
 ## Checks
 
-- Every file of all 50 modules was recompiled from source in dependency order, module by module,
+- Every file of all 80 modules was recompiled from source in dependency order, module by module,
   with no errors (the modules do not import one another).
 - `lake env lean AuditAxiomsSemWebFull.lean` checks every theorem constant in every module
-  namespace (23,726, including those Lean generates for definitions): none depends on an axiom
+  namespace (36,356, including those Lean generates for definitions): none depends on an axiom
   other than `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `axiom`, `native_decide`,
   `partial`, `opaque` or `unsafe` occurs. Many example checks use `decide +kernel`, which is
   evaluated by the kernel and adds no axiom.

@@ -69,10 +69,15 @@ def violations : List (Req × Env × Json) := [
   (.protectedTermRedefined, refEnv,
     okBase.set "@context" (.arr [.str "https://www.w3.org/ns/credentials/v2", .obj [("name", .str u)]])),
   (.idNotUrl, refEnv, okBase.set "id" (.str "not a url")),
-  (.typeMissing, refEnv, okBase.del "type"),
+  -- without the type `VerifiableCredential` its scoped terms (`issuer`, `credentialSubject`) are
+  -- undefined (JSON-LD type-scoped context, `TermScope`); the example context (`@vocab`) keeps
+  -- the document to this one violation
+  (.typeMissing, refEnv, (okBase.del "type").set "@context"
+     (.arr [.str "https://www.w3.org/ns/credentials/v2", .str "https://www.w3.org/ns/credentials/examples/v2"])),
   (.typeInvalid, refEnv, okBase.set "type" (.arr [.str "VerifiableCredential", .str "NoSuchType"])),
   (.typeMissingVerifiableCredential, refEnv, vpWith [("holder", .str "did:example:h"),
-     ("verifiableCredential", okBaseSecured.set "type" (.arr [.str "JsonSchema"]))]),
+     ("verifiableCredential", (okBaseSecured.set "type" (.arr [.str "JsonSchema"])).set "@context"
+        (.arr [.str "https://www.w3.org/ns/credentials/v2", .str "https://www.w3.org/ns/credentials/examples/v2"]))]),
   (.nameInvalid, refEnv, okBase.set "name" (.num 5)),
   (.descriptionInvalid, refEnv, okBase.set "description" (.bool true)),
   (.langValueMissingValue, refEnv, okBase.set "name" (.obj [("@language", .str "en")])),

@@ -98,6 +98,18 @@ def Req.section (r : Req) : String := r.info.1
 /-- Strength of the requirement. -/
 def Req.strength (r : Req) : Strength := r.info.2.1
 
+/-- IM 1.2 and VOC 2 Conformance: "As well as sections marked as non-normative, all authoring
+guidelines, diagrams, examples, and notes in this specification are non-normative. Everything
+else in this specification is normative."  The requirements taken from the Notes of VOC 3.2.1
+to 3.2.3 (Agreement, Offer, Set), from VOC 4.1 (Policy subclasses of the Common Vocabulary,
+"This section is non-normative") and from VOC 4.5 (left operands of the Common Vocabulary) are
+not normative; all others come from normative IM text or normative VOC term tables. -/
+def Req.normative : Req → Bool
+  | .typeNeedsPermOrProh | .typeNeedsTarget | .assertionNeedsParty | .privacyNeedsAssigner
+  | .privacyNeedsAssignee | .privacyNeedsDuty | .requestNeedsAssignee | .ticketNoAssignee
+  | .rightOperandType | .operatorAdvice => false
+  | _ => true
+
 /-- A violated requirement with a context locating it. -/
 structure Violation where
   req : Req
@@ -468,6 +480,11 @@ instance (cfg : Config) (env : List Policy) (p : Policy) : Decidable (p.Valid cf
 /-- The list of violated MUST requirements (as `Req`). -/
 def Policy.mustViolations (cfg : Config) (env : List Policy) (p : Policy) : List Req :=
   ((p.violations cfg env).map (·.req)).filter (fun r => r.strength == .must)
+
+/-- Conformance to the normative text only (IM 1.2, VOC 2): no normative MUST requirement is
+violated; requirements from notes and non-normative sections are ignored. -/
+def Policy.normativeValidB (cfg : Config) (env : List Policy) (p : Policy) : Bool :=
+  (p.violations cfg env).all (fun v => v.req.strength != .must || !v.req.normative)
 
 /-- IM 2.7 / 2.7.1 "atomic": no shared properties and every rule (and linked rule) has exactly
 one action and at most one value per relation and function sub-property. -/

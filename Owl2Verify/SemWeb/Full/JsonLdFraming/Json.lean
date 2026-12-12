@@ -426,7 +426,71 @@ def errorOf {α : Type} : M α → Option Err
   | .error e => some e
   | .ok _ => none
 
+/-! ## JSON serialisation (§5.1 step 22, [RFC8259])
+
+§5.1 step 22: "Resolve the promise with compacted results, transforming compacted results from
+the internal representation to a JSON serialization."  The serialisation follows [RFC8259]
+§2–§7 (no insignificant whitespace): `"` and `\` are escaped, control characters U+0000–U+001F
+use the short escapes of §7 where one exists and `\u00XX` otherwise; numbers are written as
+`<mantissa>` or `<mantissa>e<exponent>` (the exact decimal of `JNum`; §6 allows the exponent
+form).  Added in the completion pass (December 2026). -/
+
+/-- A lower-case hexadecimal digit (0–15). -/
+def hexDigit (n : Nat) : Char := if n < 10 then Char.ofNat (48 + n) else Char.ofNat (87 + n)
+
+/-- [RFC8259] §7: the characters that encode one character of a string. -/
+def escapeJsonChar (c : Char) : List Char :=
+  if c == '"' then ['\\', '"']
+  else if c == '\\' then ['\\', '\\']
+  else if c.toNat == 8 then ['\\', 'b']
+  else if c.toNat == 12 then ['\\', 'f']
+  else if c.toNat == 10 then ['\\', 'n']
+  else if c.toNat == 13 then ['\\', 'r']
+  else if c.toNat == 9 then ['\\', 't']
+  else if c.toNat < 32 then ['\\', 'u', '0', '0', hexDigit (c.toNat / 16), hexDigit (c.toNat % 16)]
+  else [c]
+
+/-- [RFC8259] §7: a string as a JSON string literal. -/
+def jsonString (s : String) : String :=
+  String.ofList ('"' :: (s.toList.flatMap escapeJsonChar ++ ['"']))
+
+/-- [RFC8259] §6: a number. -/
+def jsonNumber (n : JNum) : String :=
+  intToStr n.mantissa ++ (if n.exponent == 0 then "" else "e" ++ intToStr n.exponent)
+
+mutual
+/-- §5.1 step 22: the JSON serialisation of a value of the internal representation. -/
+def JValue.serialize : JValue → String
+  | .null => "null"
+  | .bool b => if b then "true" else "false"
+  | .num n => jsonNumber n
+  | .str s => jsonString s
+  | .arr xs => "[" ++ JValue.serializeList xs ++ "]"
+  | .obj kvs => "{" ++ JValue.serializeObj kvs ++ "}"
+/-- Array elements, comma separated. -/
+def JValue.serializeList : List JValue → String
+  | [] => ""
+  | [x] => JValue.serialize x
+  | x :: xs => JValue.serialize x ++ "," ++ JValue.serializeList xs
+/-- Members, comma separated. -/
+def JValue.serializeObj : JObj → String
+  | [] => ""
+  | [(k, v)] => jsonString k ++ ":" ++ JValue.serialize v
+  | (k, v) :: rest => jsonString k ++ ":" ++ JValue.serialize v ++ "," ++ JValue.serializeObj rest
+end
+
 /-! ## Structural facts -/
+
+/-- Step 22: serialisation of a small document with an escaped quote, a number and null. -/
+theorem serialize_example :
+    (JValue.obj [("@id", .str "a\"b"), ("p", .arr [.num (JNum.ofInt 3), .null, .bool true]),
+      ("q", .num ⟨25, -1⟩)]).serialize =
+    "{\"@id\":\"a\\\"b\",\"p\":[3,null,true],\"q\":25e-1}" := by decide
+
+/-- Step 22: a control character is written as a `\u00XX` escape, a newline as `\n`. -/
+theorem serialize_control :
+    (JValue.str (String.ofList [Char.ofNat 1, Char.ofNat 10])).serialize = "\"\\u0001\\n\"" := by
+  decide
 
 theorem keywords_include_framing : framingKeywords.all isKeyword = true := by decide
 theorem framingKeywords_length : framingKeywords.length = 6 := by decide

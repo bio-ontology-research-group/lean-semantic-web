@@ -10,8 +10,8 @@ namespace Owl2Verify.SemWeb.Full.OwlConformance
 
 /-! ## Sample of test cases from the repository export
 
-Each test below is one individual of the export (13 of the 489 test cases; 8 approved, 1 extra
-credit, 4 proposed or otherwise not approved), with every property assertion and the premise/conclusion
+Each test below is one individual of the export (13 of the 489 test cases; 10 approved, 1 extra
+credit, 2 proposed), with every property assertion and the premise/conclusion
 text, transcribed by a script from `all.rdf`.  Negative property assertions (`owl:NegativePropertyAssertion`
 in the export) are the `false` entries. -/
 
@@ -387,7 +387,7 @@ theorem toy_hyp : Hyp toyWorld where
     cases c with
     | full => exact trivial
     | dl => exact ⟨(by intro h; cases h), false, rfl, trivial⟩
-    | prof p => exact ⟨false, rfl, trivial⟩
+    | prof p => exact ⟨⟨(by intro h; cases h), false, rfl, trivial⟩, false, rfl, trivial⟩
   oin_valid := by
     intro s
     cases s
@@ -404,12 +404,7 @@ theorem toy_hyp : Hyp toyWorld where
 
 theorem toy_compat : Compat toyWorld where
   nonRdfFull := fun _ _ _ => trivial
-  nonRdfProfileDL := by
-    intro p d hr h
-    cases d
-    · exact ⟨(by intro h; cases h), false, rfl, trivial⟩
-    · cases hr
-    · exact ⟨fun _ => rfl, true, rfl, trivial⟩
+  nonRdfProfileDL := compat_nonRdfProfileDL toyWorld
 
 /-- Section 3.1.2.3 on the toy instance: the consistent document `top` does not entail `Oin`. -/
 theorem toy_top_nonEntails_oin : toyWorld.nonEntailsDocs .direct .top .oin :=

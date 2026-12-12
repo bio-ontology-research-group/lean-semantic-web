@@ -28,7 +28,8 @@ def atomJson : Atom → Option Json
 /-- §5 JSON-LD to JSON: "Name-value pairs whose value is an object using the [json-ld] keyword
     @value ... are transformed to ... V"; "{ "@id": "V[url]" } are transformed to ... V[url]";
     "URLs which were the value of objects using the [json-ld] keyword @type are compacted".
-    The second rule is applied to objects whose only member is `@id` (Observation J3). -/
+    The second rule is applied to objects whose only member is `@id`: the evident reading of
+    the rule (Observation J3; the review, NDW-58, confirmed this is a reading, not a defect). -/
 def jsonldToJson : Nat → Json → Json
   | 0, v => v
   | f + 1, .arr xs => .arr (xs.map (jsonldToJson f))

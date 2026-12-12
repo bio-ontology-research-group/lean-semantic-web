@@ -35,16 +35,35 @@ structure Entity where
   isDefinedBy : List String
   deriving DecidableEq, Repr
 
-/-- The ontology header (`a owl:Ontology`) of the vocabulary file: title, description,
-label, comment, creation date, preferred prefix and namespace. -/
+/-- The ontology header (`a owl:Ontology`) of the vocabulary file, every statement of it in
+file order: title, description, label, comment, publisher, the three creators and the maker
+(blank nodes, written as their Turtle), creation date, preferred namespace and prefix, the
+five `rdfs:seeAlso` links. -/
 def ontologyHeader : List (String × String) :=
-  [("dcterms:title", "The W3C Linked Data Platform (LDP) Vocabulary"),
-   ("dcterms:description", "Vocabulary URIs defined in the Linked Data Platform (LDP) namespace."),
+  [("dcterms:description", "Vocabulary URIs defined in the Linked Data Platform (LDP) namespace."),
+   ("dcterms:title", "The W3C Linked Data Platform (LDP) Vocabulary"),
    ("rdfs:label", "W3C Linked Data Platform (LDP)"),
    ("rdfs:comment", "This ontology provides an informal representation of the concepts and terms as defined in the LDP specification.  Consult the LDP specification for normative reference."),
+   ("dcterms:publisher", "http://www.w3.org/data#W3C"),
+   ("dcterms:creator", "[foaf:name \"Steve Speicher\"]"),
+   ("dcterms:creator", "[foaf:name \"John Arwe\"]"),
+   ("dcterms:creator", "[foaf:name \"Ashok Malhotra\"]"),
+   ("foaf:maker", "[foaf:homepage <http://www.w3.org/2012/ldp>]"),
    ("dcterms:created", "2015-02-26"),
    ("vann:preferredNamespaceUri", "http://www.w3.org/ns/ldp#"),
-   ("vann:preferredNamespacePrefix", "ldp")]
+   ("vann:preferredNamespacePrefix", "ldp"),
+   ("rdfs:seeAlso", "http://www.w3.org/2012/ldp"),
+   ("rdfs:seeAlso", "http://www.w3.org/TR/ldp-ucr/"),
+   ("rdfs:seeAlso", "http://www.w3.org/TR/ldp/"),
+   ("rdfs:seeAlso", "http://www.w3.org/TR/ldp-paging/"),
+   ("rdfs:seeAlso", "http://www.w3.org/2011/09/LinkedData/")]
+
+/-- The header has 17 statements, three of them creators and five `rdfs:seeAlso`. -/
+theorem ontologyHeader_counts :
+    ontologyHeader.length = 17 ∧
+    (ontologyHeader.filter (fun p => decide (p.1 = "dcterms:creator"))).length = 3 ∧
+    (ontologyHeader.filter (fun p => decide (p.1 = "rdfs:seeAlso"))).length = 5 := by
+  decide
 
 /-- The 29 terms of the vocabulary file, in file order (generated). -/
 def vocabulary : List Entity := [
@@ -269,12 +288,25 @@ theorem hierarchy_agrees_except_indirect :
         some ((c.parent.map LdpClass.iri).toList)) = true := by
   decide
 
-/-- The one disagreement: 5.5.1.1 says an Indirect Container "MUST also be a conforming LDP
-Direct Container", but the vocabulary file declares `ldp:IndirectContainer rdfs:subClassOf
-ldp:Container` only (no subclass link to `ldp:DirectContainer`). -/
+/-- The one difference between the vocabulary and the behavioural conformance relation
+`LdpClass.parent`: 5.5.1.1 says an Indirect Container "MUST also be a conforming LDP Direct
+Container" (behaviour), and the vocabulary file declares `ldp:IndirectContainer
+rdfs:subClassOf ldp:Container` only.  This is not a defect of the document: 5.5.1.1 itself
+lets clients infer only `rdf:type ldp:Container`, and the Working Group kept the three
+container classes flat on purpose (review NDW-1); see `vocabulary_matches_inferences`. -/
 theorem hierarchy_indirect_differs :
     (Entity.find? V.IndirectContainer).map (·.subClassOf) = some [V.Container] ∧
     LdpClass.indirect.parent = some .direct := by
+  decide
+
+/-- 4.3.1.1, 5.2.1.1, 5.3.1.1, 5.4.1.1, 5.5.1.1: for every class for which a clause lets
+clients infer an `rdf:type`, the vocabulary's `rdfs:subClassOf` is exactly that inferable
+class (the Indirect Container included: `ldp:Container`). -/
+theorem vocabulary_matches_inferences :
+    ([LdpClass.resource, .rdfSource, .nonRdfSource, .container, .basic, .direct, .indirect].all
+      fun c => match c.inferable with
+        | some d => (Entity.find? c.iri).map (·.subClassOf) = some [d.iri]
+        | none => true) = true := by
   decide
 
 /-- Fig. 2 and Fig. 3 of the document (the class relationships), as the pairs
@@ -318,6 +350,38 @@ theorem property_domains :
         (Entity.find? i).map (·.domain) = some [V.Container]) = true ∧
     ([V.member, V.constrainedBy].all fun i =>
         (Entity.find? i).map (·.domain) = some [V.Resource]) = true := by
+  decide
+
+/-! ## Section 3: the status of the sections -/
+
+/-- Section 3, "The status of the sections of Linked Data Platform 1.0 (this document) is as
+follows", transcribed as printed: (number, title, normative?). -/
+def sectionStatus : List (String × String × Bool) :=
+  [("1", "Introduction", false), ("2", "Terminology", true), ("3", "Conformance", true),
+   ("4", "Linked Data Platform Resources", true), ("5", "Linked Data Platform Containers", true),
+   ("6", "Notable information from normative references", false),
+   ("7", "HTTP Header Definitions", true), ("8", "Security Considerations", false),
+   ("A", "Acknowledgements", false), ("B", "Change History", false),
+   ("C.1", "Normative references", true), ("C.2", "Non-normative references", false)]
+
+/-- The section headings of the document itself (numbers 1 to 9 and the appendices). -/
+def sectionHeadings : List (String × String) :=
+  [("1", "Introduction"), ("2", "Terminology"), ("3", "Conformance"),
+   ("4", "Linked Data Platform Resources"), ("5", "Linked Data Platform Containers"),
+   ("6", "Notable information from normative references"), ("7", "HTTP Header Definitions"),
+   ("8", "Link Relations"), ("9", "Security Considerations"), ("A", "Acknowledgements"),
+   ("B", "Change History"), ("C.1", "Normative references"), ("C.2", "Informative references")]
+
+/-- The status list and the headings disagree exactly at section 8 / 9 (Observation 13): the
+list gives "8. Security Considerations", the document's section 8 is "Link Relations", and
+section 9 has no status; the list also calls C.2 "Non-normative references", the heading
+"Informative references".  The other entries agree. -/
+theorem sectionStatus_vs_headings :
+    (sectionStatus.lookup "8").map (·.1) = some "Security Considerations" ∧
+    sectionHeadings.lookup "8" = some "Link Relations" ∧
+    sectionStatus.lookup "9" = none ∧
+    (["1", "2", "3", "4", "5", "6", "7", "A", "B", "C.1"].all fun n =>
+      (sectionStatus.lookup n).map (·.1) == sectionHeadings.lookup n) = true := by
   decide
 
 end Owl2Verify.SemWeb.Full.Ldp

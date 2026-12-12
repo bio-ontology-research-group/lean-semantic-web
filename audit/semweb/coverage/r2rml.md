@@ -19,7 +19,7 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 
 - 133 normative items in the inventory: 113 full, 2 simplified, 15 parameter, 3 omitted
   (before the December 2026 completion pass: 128 items, 104 / 6 / 11 / 7).
-- 3,454 lines of Lean in eight files; 106 theorems (no `example`s), all closed with `decide`,
+- 3,466 lines of Lean in eight files; 107 theorems (no `example`s), all closed with `decide`,
   `rfl`, `simp` or short structural proofs; axioms used: `propext`, `Classical.choice`,
   `Quot.sound` only. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`.
 - The whole pipeline is executable: an R2RML mapping graph (a list of RDF triples) is read
@@ -52,7 +52,7 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §4 | Execution environment: SQL connection (read privileges, default catalog and schema) | `SqlConnection` | parameter | privileges/authentication out of scope (spec says so) |
 | §4 | Base IRI MUST be valid IRI; SHOULD NOT contain ?/#; SHOULD end in / | `baseIRIMust`, `baseIRIShould`, `shouldWarnings` | full | IRI validity is a parameter |
 | §4 | Relative IRIs made absolute by concatenation | `termGenerationRules` (IRI branch) | full | |
-| §4 | Concatenation equals RFC 3986 §5.2 resolution under four conditions | `concatEqualsResolution`, `rfc3986Resolve`, `concat_eq_resolution_cases`, `concat_ne_resolution_colon` | full | both algorithms and the conditions transcribed; equivalence checked on 10 cases, not proved in general; fails for a colon in the first segment (O14) |
+| §4 | Concatenation equals RFC 3986 §5.2 resolution under four conditions | `concatEqualsResolution`, `rfc3986Resolve`, `concat_eq_resolution_cases`, `concat_ne_resolution_colon`, `concat_ne_resolution_dotbase` | full | both algorithms and the conditions transcribed; equivalence checked on 10 cases, not proved in general; fails for a colon in the first segment (O14) |
 | §4 | Data validator MUST report all data errors raised while generating the output | `dataValidator` | full | |
 | §4 | Processor MAY include a data validator | — | omitted | permission without formal content |
 | §4.1 | Mapping graph = RDF graph representing a mapping | `readMapping` | full | |
@@ -353,7 +353,7 @@ All in `R2rml/Examples.lean`, proved by `decide` (kernel evaluation of the whole
   relative reference under RFC 3986 §4.2 and its Appendix B parse takes `1` as a scheme, so
   §5.2 resolution gives `1:x` (`concat_ne_resolution_colon`). Choice: concatenation, as
   §11.2 prescribes; the equivalence sentence is motivation and needs a fifth condition (no
-  colon in the first segment). Not in the earlier audit or the review.
+  colon in the first segment). Not in the earlier audit or the review. Second round: the claim is false also for a base IRI with dot segments (`http://example.com/a/../` + `r/1`: concatenation keeps `a/..`, RFC 3986 removes it; `concat_ne_resolution_dotbase`), so the sentence needs two more conditions (no dot segments in the base, no colon in the relative IRI's first segment). §11.2 fixes processor behaviour, so conformant processors do not differ. Review (2nd round): CONFIRMED-NARROW, XMAP-5.
 
 ## Completion pass (December 2026)
 
@@ -404,4 +404,13 @@ Still simplified or omitted, and why:
 - §4 processor MAY include a data validator; §11 processors MAY expose additional triples:
   omitted, permissions without formal content.
 - §4.2 Turtle syntax and media type: omitted; parsing Turtle is another specification in full.
+
+## Second correction pass (December 2026)
+
+Review report `audit/semweb/newdefects/ext-map.md` (ids XMAP-*).
+- XMAP-5 (O14): CONFIRMED-NARROW. The reviewer's stronger counterexample (dot segments in the base IRI) added as theorem `concat_ne_resolution_dotbase` in `R2rml/Resolve.lean`; doc comment of `concat_ne_resolution_colon` re-worded (no longer "a fifth condition"); O14 extended and annotated. No reviewer claim was rejected.
+- XMAP-6, 7, 9 (O8, O9 correction, O10): ALREADY AUDITED in the first round; no change.
+- Side point of XMAP-5 (§11.2 "valid absolute IRI [RFC3987]" against IRIs with a fragment): outside this report's verdicts, not acted on.
+- Declarations: no rename or deletion; one theorem added. Recompiled `R2rml/Resolve.lean`, `R2rml/Completion.lean`, `R2rml.lean`.
+- Rows moved to full: none. Still simplified: §4.3 abort timing and §10.4 (no column types from the SQL connection); omitted: the two MAY permissions and §4.2 Turtle parsing; reasons as in the completion pass.
 

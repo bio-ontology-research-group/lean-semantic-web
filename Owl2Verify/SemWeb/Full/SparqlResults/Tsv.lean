@@ -9,28 +9,43 @@ import Owl2Verify.SemWeb.Full.SparqlResults.Core
 
   RDF terms are written in SPARQL/Turtle syntax: `<iri>`, `"lexical"`, `"lexical"@lang`,
   `"lexical"^^<datatype>`, `_:label`, and the abbreviated numeric forms.  Modelling notes:
-  * The writer uses double quotes only; the reader also accepts single quotes and the Turtle
-    escapes ECHAR and UCHAR (`\uXXXX`, `\UXXXXXXXX`), but not the triple-quoted forms (4:
-    "must not be used").
-  * IRIs are written between `<` and `>` WITHOUT escaping; the round-trip theorem therefore
-    assumes IRIs satisfy the IRIREF character restriction of Turtle (`TsvSafeIri`).
-  * Prefixed names, `a`, and the boolean abbreviation `true`/`false` are not produced; the
-    reader accepts `true`/`false`.
+  * The normative reference [TURTLE] is the 2008 W3C Team Submission.  The writer produces its
+    `string` form: double quotes, the escapes `\t \n \r \" \\`, and `\u00XX` for the other
+    control characters (2008 `character` excludes code points below 0x20).  The reader also
+    accepts single quotes (SPARQL syntax, 4.2) and the escapes of SPARQL/Turtle 1.1 (ECHAR, UCHAR),
+    but not the triple-quoted forms (4: "must not be used").
+  * IRIs are written between `<` and `>` WITHOUT escaping; the round-trip theorem assumes the
+    IRIREF character restriction (`TsvSafeIri`), which every RFC 3987 IRI meets (review
+    NSPF-47).
+  * Language tags: the reader checks SPARQL's LANGTAG (`[a-zA-Z]+ ('-' [a-zA-Z0-9]+)*`); the
+    2008 Turtle `language` production is lowercase-only (`isTurtle08Language`).
+  * Prefixed names cannot occur: a TSV result has no prologue to declare prefixes.  `a` is a
+    predicate keyword, not a term.  `true`/`false` are read as booleans; the writer does not
+    abbreviate booleans (4.2 asks for abbreviated forms of numbers only).
 -/
 
 namespace Owl2Verify.SemWeb.Full.SparqlResults
 
 /-! ## Characters, escapes (4, 4.2) -/
 
+/-- Upper-case hexadecimal digit (2008 Turtle `hex ::= [#x30-#x39] | [#x41-#x46]`). -/
+def hexDigitsU : List Char :=
+  ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
+def hexDigitU (k : Nat) : Char := hexDigitsU.getD k '0'
+
 /-- 4.2: "Tab, newline and carriage return characters (0x09, 0x0A, 0x0D) are encoded in strings
-as \t, \n and \r"; backslash and the quote character must be escaped as well (ECHAR). -/
+as \t, \n and \r"; backslash and the quote character must be escaped as well (ECHAR); the
+other control characters (below 0x20) are written `\u00XX`, since the 2008 Turtle `character`
+production does not admit them raw. -/
 def escChar : Char → List Char
   | '\\' => ['\\', '\\']
   | '"' => ['\\', '"']
   | '\t' => ['\\', 't']
   | '\n' => ['\\', 'n']
   | '\r' => ['\\', 'r']
-  | c => [c]
+  | c => if c.toNat < 32 then
+      ['\\', 'u', '0', '0', hexDigitU (c.toNat / 16), hexDigitU (c.toNat % 16)]
+    else [c]
 
 def tsvEscape (cs : List Char) : List Char := cs.flatMap escChar
 
@@ -171,6 +186,51 @@ def decodeUntil (close : Char) : List Char → Option (List Char × List Char)
   | '\\' :: _ => none
   | c :: r => if c = close then some ([], r) else consOpt c (decodeUntil close r)
 
+def isAlphaC (c : Char) : Bool := ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z')
+def isAlnumC (c : Char) : Bool := isAlphaC c || ('0' ≤ c && c ≤ '9')
+
+/-- State machine for language tags: `first` = still in the first subtag, `n` = characters of
+the current subtag read so far. -/
+def ltag : Bool → Nat → List Char → Bool
+  | _, n, [] => 0 < n
+  | _, n, '-' :: r => 0 < n && ltag false 0 r
+  | first, n, c :: r => (if first then isAlphaC c else isAlnumC c) && ltag first (n + 1) r
+
+/-- SPARQL 1.1 `LANGTAG ::= '@' [a-zA-Z]+ ('-' [a-zA-Z0-9]+)*` (after the `@`). -/
+def isLangtag (cs : List Char) : Bool := ltag true 0 cs
+
+def isLowerC (c : Char) : Bool := 'a' ≤ c && c ≤ 'z'
+def isLowerDigitC (c : Char) : Bool := isLowerC c || ('0' ≤ c && c ≤ '9')
+
+def ltag08 : Bool → Nat → List Char → Bool
+  | _, n, [] => 0 < n
+  | _, n, '-' :: r => 0 < n && ltag08 false 0 r
+  | first, n, c :: r => (if first then isLowerC c else isLowerDigitC c) && ltag08 first (n + 1) r
+
+/-- 2008 Turtle Team Submission `[29] language ::= [a-z]+ ('-' [a-z0-9]+ )*`. -/
+def isTurtle08Language (cs : List Char) : Bool := ltag08 true 0 cs
+
+/-- 2008 Turtle `[30] nameStartChar` (numeric ranges, no Unicode tables needed). -/
+def nameStartChar08 (c : Char) : Bool :=
+  let n := c.toNat
+  ('A' ≤ c && c ≤ 'Z') || c == '_' || ('a' ≤ c && c ≤ 'z') ||
+  (0xC0 ≤ n && n ≤ 0xD6) || (0xD8 ≤ n && n ≤ 0xF6) || (0xF8 ≤ n && n ≤ 0x2FF) ||
+  (0x370 ≤ n && n ≤ 0x37D) || (0x37F ≤ n && n ≤ 0x1FFF) || (0x200C ≤ n && n ≤ 0x200D) ||
+  (0x2070 ≤ n && n ≤ 0x218F) || (0x2C00 ≤ n && n ≤ 0x2FEF) || (0x3001 ≤ n && n ≤ 0xD7FF) ||
+  (0xF900 ≤ n && n ≤ 0xFDCF) || (0xFDF0 ≤ n && n ≤ 0xFFFD) || (0x10000 ≤ n && n ≤ 0xEFFFF)
+
+/-- 2008 Turtle `[31] nameChar`. -/
+def nameChar08 (c : Char) : Bool :=
+  let n := c.toNat
+  nameStartChar08 c || c == '-' || ('0' ≤ c && c ≤ '9') || n == 0xB7 ||
+  (0x300 ≤ n && n ≤ 0x36F) || (0x203F ≤ n && n ≤ 0x2040)
+
+/-- 2008 Turtle `[32] name ::= nameStartChar nameChar*`, the label of `[26] nodeID ::= '_:' name`.
+(The reader does not enforce it: it accepts any label without tab or line end.) -/
+def isTurtle08Name : List Char → Bool
+  | [] => false
+  | c :: r => nameStartChar08 c && r.all nameChar08
+
 /-- A bare token: `true`, `false`, or an abbreviated number. -/
 def parseBare (cs : List Char) : Option Term :=
   if cs = "true".toList then some (.lit "true" (.typed xsdBoolean))
@@ -197,7 +257,8 @@ where
     | some (lex, rest) =>
       match rest with
       | [] => some (.lit (String.ofList lex) .plain)
-      | '@' :: l => some (.lit (String.ofList lex) (.lang (String.ofList l)))
+      | '@' :: l =>
+        if isLangtag l then some (.lit (String.ofList lex) (.lang (String.ofList l))) else none
       | '^' :: '^' :: '<' :: dt =>
         match decodeUntil '>' dt with
         | some (d, []) => some (.lit (String.ofList lex) (.typed (String.ofList d)))
@@ -283,7 +344,7 @@ def TsvSafeTerm : Term → Prop
   | .iri i => TsvSafeIri i
   | .bnode b => TsvSafeText b
   | .lit _ .plain => True
-  | .lit _ (.lang l) => TsvSafeText l
+  | .lit _ (.lang l) => isLangtag l.toList = true
   | .lit _ (.typed d) => TsvSafeIri d
 
 instance (i : String) : Decidable (TsvSafeIri i) :=
@@ -297,7 +358,7 @@ instance (t : Term) : Decidable (TsvSafeTerm t) := by
   | lit s k =>
     cases k with
     | plain => exact isTrue trivial
-    | lang l => exact inferInstanceAs (Decidable (TsvSafeText l))
+    | lang l => exact inferInstanceAs (Decidable (isLangtag l.toList = true))
     | typed d => exact inferInstanceAs (Decidable (TsvSafeIri d))
 
 def Solution.TsvSafe (vars : List String) (μ : Solution) : Prop :=
@@ -325,6 +386,10 @@ theorem decodeUntil_plain (close c : Char) (r : List Char) (hc : c ≠ '\\') :
       = if c = close then some ([], r) else consOpt c (decodeUntil close r) := by
   simp [decodeUntil, hc]
 
+theorem hexChars_ctl : ∀ n, n < 32 →
+    hexChars ['0', '0', hexDigitU (n / 16), hexDigitU (n % 16)] = some (Char.ofNat n) := by
+  decide
+
 theorem decode_lex (cs rest : List Char) :
     decodeUntil '"' (tsvEscape cs ++ '"' :: rest) = some (cs, rest) := by
   induction cs with
@@ -342,10 +407,17 @@ theorem decode_lex (cs rest : List Char) :
     · subst h4; simp [escChar, decodeUntil, consOpt, ih]
     by_cases h5 : c = '\r'
     · subst h5; simp [escChar, decodeUntil, consOpt, ih]
-    have e2 : escChar c = [c] := by
-      unfold escChar; split <;> simp_all
-    rw [e2]
-    simp [decodeUntil_plain _ _ _ h1, h2, consOpt, ih]
+    by_cases h6 : c.toNat < 32
+    · have e2 : escChar c
+          = ['\\', 'u', '0', '0', hexDigitU (c.toNat / 16), hexDigitU (c.toNat % 16)] := by
+        unfold escChar; split <;> simp_all
+      rw [e2]
+      have hx := hexChars_ctl c.toNat h6
+      simp [decodeUntil, hx, consOpt, ih, Char.ofNat_toNat]
+    · have e2 : escChar c = [c] := by
+        unfold escChar; split <;> simp_all
+      rw [e2]
+      simp [decodeUntil_plain _ _ _ h1, h2, consOpt, ih]
 
 theorem decode_iri (cs rest : List Char) (h : ∀ c ∈ cs, c ≠ '>' ∧ c ≠ '\\') :
     decodeUntil '>' (cs ++ '>' :: rest) = some (cs, rest) := by
@@ -414,7 +486,8 @@ theorem termTsv_roundtrip (t : Term) (h : TsvSafeTerm t) : parseTermC (termTsvC 
     | plain =>
       simp [termTsvC, quotedLex, parseTermC, parseTermC.parseQuoted, decode_lex]
     | lang l =>
-      simp [termTsvC, quotedLex, parseTermC, parseTermC.parseQuoted, decode_lex]
+      have hl : isLangtag l.toList = true := h
+      simp [termTsvC, quotedLex, parseTermC, parseTermC.parseQuoted, decode_lex, hl]
     | typed d =>
       simp only [termTsvC]
       by_cases hc : classifyNumC s.toList = some d ∧ s.toList.all notCtl = true
@@ -427,9 +500,36 @@ theorem termTsv_roundtrip (t : Term) (h : TsvSafeTerm t) : parseTermC (termTsvC 
 
 /-! ### Field safety -/
 
+theorem hexDigitU_notCtl (k : Nat) : notCtl (hexDigitU k) = true := by
+  unfold hexDigitU
+  by_cases hk : k < 16
+  · exact (by decide : ∀ i, i < 16 → notCtl (hexDigitsU.getD i '0') = true) k hk
+  · rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by simp [hexDigitsU]; omega)]
+    decide
+
 theorem escChar_notCtl (x : Char) : ∀ c ∈ escChar x, notCtl c = true := by
   unfold escChar
-  split <;> simp_all [notCtl]
+  split
+  · simp [notCtl]
+  · simp [notCtl]
+  · simp [notCtl]
+  · simp [notCtl]
+  · simp [notCtl]
+  · rename_i ha hb hc hd he
+    split
+    · intro c hc
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
+      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl
+      · decide
+      · decide
+      · decide
+      · decide
+      · exact hexDigitU_notCtl _
+      · exact hexDigitU_notCtl _
+    · intro c hc
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
+      subst hc
+      simp_all [notCtl]
 
 theorem tsvEscape_notCtl (cs : List Char) : ∀ c ∈ tsvEscape cs, notCtl c = true := by
   intro c hc
@@ -445,6 +545,39 @@ theorem quotedLex_notCtl (cs : List Char) : ∀ c ∈ quotedLex cs, notCtl c = t
   · decide
   · exact tsvEscape_notCtl cs c hc
   · decide
+
+theorem alnum_notCtl (c : Char) (h : isAlnumC c = true) : notCtl c = true := by
+  have h1 : c ≠ '\t' := by rintro rfl; revert h; decide
+  have h2 : c ≠ '\n' := by rintro rfl; revert h; decide
+  have h3 : c ≠ '\r' := by rintro rfl; revert h; decide
+  simp [notCtl, h1, h2, h3]
+
+theorem ltag_notCtl (cs : List Char) :
+    ∀ (first : Bool) (n : Nat), ltag first n cs = true → ∀ c ∈ cs, notCtl c = true := by
+  induction cs with
+  | nil => intro _ _ _ c hc; simp at hc
+  | cons c r ih =>
+    intro first n h x hx
+    by_cases hc : c = '-'
+    · subst hc
+      simp only [ltag, Bool.and_eq_true] at h
+      rcases List.mem_cons.mp hx with rfl | hx
+      · decide
+      · exact ih _ _ h.2 x hx
+    · have e : ltag first n (c :: r)
+          = ((if first then isAlphaC c else isAlnumC c) && ltag first (n + 1) r) := by
+        rw [ltag.eq_def]
+        split <;> simp_all
+      rw [e] at h
+      simp only [Bool.and_eq_true] at h
+      obtain ⟨h1, h2⟩ := h
+      rcases List.mem_cons.mp hx with rfl | hx
+      · apply alnum_notCtl
+        cases first <;> simp_all [isAlnumC]
+      · exact ih _ _ h2 x hx
+
+theorem isLangtag_notCtl (cs : List Char) (h : isLangtag cs = true) :
+    ∀ c ∈ cs, notCtl c = true := ltag_notCtl cs true 0 h
 
 theorem termTsvC_notCtl (t : Term) (h : TsvSafeTerm t) : ∀ c ∈ termTsvC t, notCtl c = true := by
   intro c hc
@@ -470,7 +603,7 @@ theorem termTsvC_notCtl (t : Term) (h : TsvSafeTerm t) : ∀ c ∈ termTsvC t, n
       rcases hc with hc | rfl | hc
       · exact quotedLex_notCtl _ c hc
       · decide
-      · exact h c hc
+      · exact isLangtag_notCtl l.toList h c hc
     | typed d =>
       simp only [termTsvC] at hc
       by_cases hg : classifyNumC s.toList = some d ∧ s.toList.all notCtl = true
@@ -791,5 +924,25 @@ theorem tsv_roundtrip_equiv (vars : List String) (sols : SolutionSeq)
 /-- A solution listing its bindings in header order is returned exactly. -/
 theorem canon_of_ordered (vars : List String) (μ : Solution) (h : μ = Solution.canon vars μ) :
     Solution.canon vars μ = μ := h.symm
+
+/-! ## IANA tab-separated-values (section 2: the format "confirm[s] to the formal specifications
+of the relevant formats ... Tab Separated Value (TSV) [IANA-TSV]") -/
+
+/-- The IANA registration's grammar: `field ::= [character]+`, `nameline ::= name [TAB name]+
+EOL`, `record ::= field [TAB field]+ EOL`, `tsv ::= nameline record+`, with "Note that fields
+that contain tabs are not allowable" and "Each record must have the same number of fields".
+The BNF's `[TAB name]+` would demand two or more fields, but its own comment says "at least one
+field, or more"; the comment is followed here.  Checked: the text ends in EOL, there are a
+name line and at least one record, every field is nonempty, all lines have equally many
+fields. -/
+def ianaTsvCheck (cs : List Char) : Bool :=
+  match (splitOn '\n' cs).reverse with
+  | [] :: rev =>
+    let ls := rev.reverse
+    let counts := ls.map (fun l => (splitOn '\t' l).length)
+    decide (2 ≤ ls.length) &&
+      ls.all (fun l => (splitOn '\t' l).all (fun f => !f.isEmpty)) &&
+      counts.all (fun k => k == counts.headD 0)
+  | _ => false
 
 end Owl2Verify.SemWeb.Full.SparqlResults

@@ -26,6 +26,14 @@ inductive Other
   | graph (c : VarOrIri) (g : Grp)
   /-- [61] `InlineData ::= 'VALUES' DataBlock`: variables and rows (`none` is `UNDEF`) -/
   | values (vars : List Var) (rows : List (List (Option Term)))
+  /-- [67] third and later alternatives of a `GroupOrUnionGraphPattern`: `u UNION g`, where `u`
+  is the union of the alternatives before it.  SPARQL 1.1 Query 18.2.2.6 translates the
+  alternatives left to right: "A := Union(A, Transform(G))". -/
+  | unionMore (u : Other) (g : Grp)
+  /-- [53] `'{' SubSelect '}'`, reduced to `SELECT ( '*' | Var+ ) WHERE? GroupGraphPattern`
+  (`none` is `*`); DISTINCT, expressions in the select clause, solution modifiers and the
+  trailing VALUES clause of a sub-query are not part of the reduced form. -/
+  | subSelect (W : Option (List Var)) (g : Grp)
 
 /-- An element E of a GroupGraphPattern, as enumerated by the Section 3.1 loop. -/
 inductive Elem
@@ -73,6 +81,9 @@ def transformOther : Other → Pattern
   | .union a b => .union (transformLoop (.bgp []) [] a) (transformLoop (.bgp []) [] b)
   | .graph c g => .graph c (transformLoop (.bgp []) [] g)
   | .values vs rows => valuesTable vs rows
+  | .unionMore u g => .union (transformOther u) (transformLoop (.bgp []) [] g)
+  | .subSelect none g => transformLoop (.bgp []) [] g
+  | .subSelect (some W) g => .project W (transformLoop (.bgp []) [] g)
 
 /-- The loop "For each element E in the GroupGraphPattern" of Section 3.1, with the accumulators
 `G` and `FS` as arguments.  The SERVICE case is an exclusive case (see the observation in the

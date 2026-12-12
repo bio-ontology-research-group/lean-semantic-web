@@ -140,9 +140,11 @@ def endpointObjectsAreIris (g : Graph) : Bool :=
 def nameObjectsAreIris (g : Graph) : Bool :=
   g.all (fun t => t.p != .sd "name" || t.o.isIri)
 
-/-- 3.2.1 and 3.2.12: `p` is an `owl:InverseFunctionalProperty`: no two syntactically distinct
-subjects share an object.  (OWL would entail `owl:sameAs` instead of a violation; this is the
-syntactic reading, see Observations.) -/
+/-- Syntactic test: no two syntactically distinct subjects share a `p`-object.  This is NOT a
+requirement of the document: 3.2.1 and 3.2.12 only type `sd:endpoint` and `sd:defaultDataset` as
+`owl:InverseFunctionalProperty`, whose meaning is that two such subjects denote the same resource
+(`owl:sameAs`, see `ifpSameAs`), not that the description is in error (review NSPP-32).  Kept as
+a helper to detect when that identification happens; it is no longer part of `usageOK`. -/
 def inverseFunctional (g : Graph) (p : Iri) : Bool :=
   g.all (fun t1 => g.all (fun t2 => !(t1.p == p && t2.p == p && t1.o == t2.o) || t1.s == t2.s))
 
@@ -177,13 +179,81 @@ def defaultGraphLinked (cl g : Graph) : Bool :=
         && typedIn cl t.o (.sd "Graph")))
 
 /-- All usage conditions of Section 3 together ("make use of the vocabulary ... in accordance
-with the usage specified in section 3"). -/
+with the usage specified in section 3"): the IRI-object sentences of 3.2.1 and 3.2.18, the MUST
+sentences of 3.2.17, 3.3.8 and 3.3.9.  The two `owl:InverseFunctionalProperty` typings are not
+conditions on descriptions (they license `owl:sameAs`, see `ifpSameAs`); the first version of this
+module wrongly included a syntactic inverse-functionality test here (corrected after review
+NSPP-32). -/
 def usageOK (voc g : Graph) : Bool :=
   let cl := closureWith voc g
   endpointObjectsAreIris g && nameObjectsAreIris g &&
-  inverseFunctional g (.sd "endpoint") && inverseFunctional g (.sd "defaultDataset") &&
   namedGraphsHaveName g && datasetsHaveDefaultGraph voc g &&
   namedGraphsLinked cl g && defaultGraphLinked cl g
+
+/-- `owl:sameAs`. -/
+def owlSameAs : Iri := .owl "sameAs"
+
+/-- 3.2.1, 3.2.12, meaning of `type: owl:InverseFunctionalProperty`, as the OWL 2 RL rule
+`prp-ifp` (OWL 2 Profiles, Table 5): from `T(?p, rdf:type, owl:InverseFunctionalProperty)`,
+`T(?x1, ?p, ?y)`, `T(?x2, ?p, ?y)` infer `T(?x1, owl:sameAs, ?x2)`.  The inverse-functional
+properties are read from the vocabulary `voc`; the result is every such `owl:sameAs` triple
+(including the reflexive ones the rule also yields).  Further OWL equality reasoning
+(`eq-rep-*`) is delegated to OWL 2. -/
+def ifpSameAs (voc g : Graph) : Graph :=
+  let ifps := (voc.filter (fun t => t.p == rdfType && t.o == .iri (.owl "InverseFunctionalProperty"))).map (·.s)
+  g.flatMap (fun t1 => if ifps.contains (.iri t1.p) then
+    (g.filter (fun t2 => t2.p == t1.p && t2.o == t1.o)).map (fun t2 => (⟨t1.s, owlSameAs, t2.s⟩ : Triple))
+    else [])
+
+/-- The non-reflexive `owl:sameAs` consequences of the inverse-functional typings. -/
+def ifpIdentifications (voc g : Graph) : Graph :=
+  (ifpSameAs voc g).filter (fun t => t.s != t.o)
+
+/-! ### Completeness of the executable closure, relative to a fixpoint check -/
+
+/-- The rule set is closed on `c`: every rule conclusion from two members of `c` is in `c`.
+Only first premises with a schema predicate matter (`ruleOut_nonschema`). -/
+def closedUnder (c : Graph) : Bool :=
+  c.all (fun t1 => !isSchemaP t1.p || c.all (fun t2 => (ruleOut t1 t2).all (fun t => c.contains t)))
+
+/-- No rule fires on a first premise whose predicate is not a schema predicate. -/
+theorem ruleOut_nonschema {t1 t2 : Triple} (h : isSchemaP t1.p = false) : ruleOut t1 t2 = [] := by
+  unfold isSchemaP at h
+  simp only [Bool.or_eq_false_iff, beq_eq_false_iff_ne, ne_eq] at h
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+  unfold ruleOut
+  cases t1.o <;> simp [h1, h2, h3, h4]
+
+/-- Completeness: if `c` contains `g0` and is closed under the rules, every triple derivable from
+`g0` is in `c`.  Together with `closure_sound`, a closure that passes the decidable fixpoint
+check is exactly the set of derivable triples. -/
+theorem derives_in_closed {g0 c : Graph} (hsub : g0.all (fun t => c.contains t) = true)
+    (hc : closedUnder c = true) : ∀ t, Derives g0 t → t ∈ c := by
+  intro t hd
+  induction hd with
+  | base h =>
+      have := List.all_eq_true.mp hsub _ h
+      exact List.contains_iff_mem.mp this
+  | @rule t1 t2 t _ _ hr ih1 ih2 =>
+      cases hs : isSchemaP t1.p with
+      | false => rw [ruleOut_nonschema hs] at hr; cases hr
+      | true =>
+          have h1 := List.all_eq_true.mp hc _ ih1
+          simp only [hs, Bool.not_true, Bool.false_or] at h1
+          have h2 := List.all_eq_true.mp h1 _ ih2
+          have h3 := List.all_eq_true.mp h2 _ hr
+          exact List.contains_iff_mem.mp h3
+
+/-- With a closed closure, `instOf` is exact: it decides `InstanceOf`. -/
+theorem instOf_iff_of_closed {voc g : Graph}
+    (hsub : (voc ++ g).all (fun t => (closureWith voc g).contains t) = true)
+    (hc : closedUnder (closureWith voc g) = true) (x : Term) (c : Iri) :
+    instOf voc g x c = true ↔ InstanceOf (voc ++ g) x c := by
+  constructor
+  · exact instOf_sound
+  · intro h
+    unfold instOf
+    exact List.contains_iff_mem.mpr (derives_in_closed hsub hc _ h)
 
 /-- 3.2.5 "this specification does not make any conformance requirements on the compatibility of
 an advertised entailment profile with the advertised entailment regime": the vocabulary has no

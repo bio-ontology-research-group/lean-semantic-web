@@ -56,7 +56,7 @@ theorem link_before_variable_rejected :
     headFromXml (E "head" [] [E "link" [(hrefAttr, "m.rdf")] [], vr "x"]) = none := by decide
 
 theorem link_before_variable_invalid :
-    vHead sparqlNs lxAll (E "head" [] [E "link" [(hrefAttr, "m.rdf")] [], vr "x"]) = false := by
+    vHead rncFlavor sparqlNs lxAll (E "head" [] [E "link" [(hrefAttr, "m.rdf")] [], vr "x"]) = false := by
   decide
 
 /-! ### 2.3.1: the example solution -/
@@ -173,5 +173,99 @@ theorem results_before_head_rejected :
 theorem results_and_boolean_rejected :
     fromXml (.elem (sr "sparql") [] [E "head" [] [], E "results" [] [], E "boolean" [] [.text "true"]])
       = none := by decide
+
+/-! ### Section 2: the two schemas, and where they differ -/
+
+/-- output.srx is valid against both normative schemas (with the prose namespace). -/
+theorem output_valid_rnc : xmlValidRnc sparqlNs lxAll outputSrx = true := by decide
+theorem output_valid_xsd : xmlValidXsd sparqlNs lxAll outputSrx = true := by decide
+theorem output2_valid_rnc : xmlValidRnc sparqlNs lxAll output2Srx = true := by decide
+theorem output2_valid_xsd : xmlValidXsd sparqlNs lxAll output2Srx = true := by decide
+
+/-- The section 4 example: `xsi:schemaLocation` on the document element is allowed by both. -/
+def ex4 : XNode :=
+  .elem (sr "sparql") [(⟨xsiNs, "schemaLocation"⟩, "http://www.w3.org/2007/SPARQL/result.xsd")]
+    [E "head" [] [], E "boolean" [] [.text "true"]]
+
+theorem ex4_valid_rnc : xmlValidRnc sparqlNs lxAll ex4 = true := by decide
+theorem ex4_valid_xsd : xmlValidXsd sparqlNs lxAll ex4 = true := by decide
+theorem ex4_reads : fromXml ex4 = some ⟨⟨[], []⟩, .boolean true⟩ := by decide
+
+/-- `xsi:schemaLocation` on `head`: allowed by an XML Schema processor, not by result.rnc
+(which declares it on `sparql` only). -/
+def xsiOnHead : XNode :=
+  .elem (sr "sparql") []
+    [E "head" [(⟨xsiNs, "schemaLocation"⟩, "a b")] [], E "boolean" [] [.text "true"]]
+
+theorem xsiOnHead_rnc : xmlValidRnc sparqlNs lxAll xsiOnHead = false := by decide
+theorem xsiOnHead_xsd : xmlValidXsd sparqlNs lxAll xsiOnHead = true := by decide
+
+/-- `xsi:type` is not accepted by either checker. -/
+theorem xsiType_rejected :
+    xmlValid sparqlNs lxAll (.elem (sr "sparql") [(⟨xsiNs, "type"⟩, "t")]
+      [E "head" [] [], E "boolean" [] [.text "true"]]) = false := by decide
+
+/-- Whitespace inside an empty `variable` element: valid for RELAX NG, not for XML Schema. -/
+def wsInVariable : XNode :=
+  .elem (sr "sparql") [] [E "head" [] [E "variable" [(nameAttr, "x")] [.text " "]], E "results" [] []]
+
+theorem wsInVariable_rnc : xmlValidRnc sparqlNs lxAll wsInVariable = true := by decide
+theorem wsInVariable_xsd : xmlValidXsd sparqlNs lxAll wsInVariable = false := by decide
+/-- The reader accepts it (whitespace is ignorable in element-only content). -/
+theorem wsInVariable_reads : fromXml wsInVariable = some ⟨⟨["x"], []⟩, .bindings []⟩ := by decide
+
+/-- `xml:lang` outside `xs:language`: valid for RELAX NG (`text`), not for XML Schema. -/
+def badLang : XNode :=
+  .elem (sr "sparql") [] [E "head" [] [vr "x"],
+    E "results" [] [E "result" [] [bd "x" (LL "chat" "not a tag")]]]
+
+theorem badLang_rnc : xmlValidRnc sparqlNs lxAll badLang = true := by decide
+theorem badLang_xsd : xmlValidXsd sparqlNs lxAll badLang = false := by decide
+
+/-- `xs:language` checks (pattern `[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*`). -/
+theorem lang_en : isXsLanguage "en" = true := by decide
+theorem lang_en_US : isXsLanguage "en-US" = true := by decide
+theorem lang_long_subtag : isXsLanguage "de-CH-1901" = true := by decide
+theorem lang_nine : isXsLanguage "abcdefghi" = false := by decide
+theorem lang_digit_first : isXsLanguage "1en" = false := by decide
+theorem lang_trailing_dash : isXsLanguage "en-" = false := by decide
+/-- xml.xsd also admits the empty string (`xml:lang=""`). -/
+theorem lang_empty_xsd : xsdFlavor.langOk "" = true := by decide
+
+/-- A `result` with the undocumented `index` attribute (Observation 3) is valid for both. -/
+theorem index_attr_valid :
+    xmlValid sparqlNs lxAll (.elem (sr "sparql") [] [E "head" [] [vr "x"],
+      E "results" [] [E "result" [(indexAttr, "1")] [bd "x" (U "http://a")]]]) = true := by
+  decide
+
+/-! ### 2.3.2: the `xsd:boolean` lexical space (Observation 4) -/
+
+/-- `<boolean>1</boolean>` is schema-valid and the reader takes it as `true`; `" true "` too. -/
+def boolDoc (s : String) : XNode :=
+  .elem (sr "sparql") [] [E "head" [] [], E "boolean" [] [.text s]]
+
+theorem boolean_1_valid : xmlValid sparqlNs lxAll (boolDoc "1") = true := by decide
+theorem boolean_1_reads : fromXml (boolDoc "1") = some ⟨⟨[], []⟩, .boolean true⟩ := by decide
+theorem boolean_ws_reads : fromXml (boolDoc " true ") = some ⟨⟨[], []⟩, .boolean true⟩ := by
+  decide
+theorem boolean_0_reads : fromXml (boolDoc "0") = some ⟨⟨[], []⟩, .boolean false⟩ := by decide
+theorem boolean_yes_invalid : xmlValid sparqlNs lxAll (boolDoc "yes") = false := by decide
+
+/-! ### 2.2: order of the header variables -/
+
+/-- output.srx answers example.rq, whose `SELECT ?x ?hpage ?name ?mbox ?age ?blurb ?friend`
+fixes the header order. -/
+theorem output_head_order :
+    HeadOrderOk (.explicit ["x", "hpage", "name", "mbox", "age", "blurb", "friend"])
+      outputDoc.head.vars := rfl
+
+/-- With `SELECT *` any order of the in-scope variables is allowed. -/
+theorem star_any_order : HeadOrderOk (.star ["a", "b"]) ["b", "a"] := List.Perm.swap _ _ _
+
+/-- ... but not a different set of names. -/
+theorem star_needs_same_names : ¬ HeadOrderOk (.star ["a", "b"]) ["a", "c"] := by
+  intro h
+  have := h.mem_iff (a := "c")
+  simp at this
 
 end Owl2Verify.SemWeb.Full.SparqlResults

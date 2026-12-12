@@ -11,6 +11,9 @@ import Owl2Verify.SemWeb.Full.Odrl.Profile
 import Owl2Verify.SemWeb.Full.Odrl.JsonLd
 import Owl2Verify.SemWeb.Full.Odrl.Examples
 import Owl2Verify.SemWeb.Full.Odrl.Examples2
+import Owl2Verify.SemWeb.Full.Odrl.Checks2
+import Owl2Verify.SemWeb.Full.Odrl.SkosData
+import Owl2Verify.SemWeb.Full.Odrl.Xml
 
 /-!
 # ODRL Information Model 2.2 and ODRL Vocabulary and Expression 2.2
@@ -28,4 +31,8 @@ Lean translation of https://www.w3.org/TR/odrl-model/ and https://www.w3.org/TR/
 * `Odrl.Profile`: the profile mechanism (IM 3).
 * `Odrl.JsonLd`: the JSON-LD context mapping.
 * `Odrl.Examples`, `Odrl.Examples2`: the 35 numbered examples of the model.
+* `Odrl.Checks2`: checks added in the second completion pass (duty relaxation, obligated party,
+  Offers grant nothing, andSequence order, normative validity).
+* `Odrl.SkosData`: the SKOS collections of the ontology.
+* `Odrl.Xml`: the XML encoding of VOC 5.3 (non-normative) and its three examples.
 -/

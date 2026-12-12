@@ -16,6 +16,9 @@ import Owl2Verify.SemWeb.Full.WebAnnotation.ExamplesCheck4
 import Owl2Verify.SemWeb.Full.WebAnnotation.ExamplesShould
 import Owl2Verify.SemWeb.Full.WebAnnotation.VocabExamples
 import Owl2Verify.SemWeb.Full.WebAnnotation.Tests
+import Owl2Verify.SemWeb.Full.WebAnnotation.VocabExamples2
+import Owl2Verify.SemWeb.Full.WebAnnotation.OntologyComments
+import Owl2Verify.SemWeb.Full.WebAnnotation.Completion
 
 /-!
 # Web Annotation Data Model and Web Annotation Vocabulary: complete Lean translation
@@ -37,6 +40,10 @@ Parts, in order:
 * `Tables`: Appendix A, the small algorithms and relations of the model.
 * `ExampleData`, `ExamplesCheck1` to `ExamplesCheck4`: the 44 numbered examples of the model and their checks.  `VocabExamples`: examples of the vocabulary.
 * `Tests`: one violating document per clause; algorithms on the examples of the text.
+* Completion pass (December 2026): `VocabExamples2` (remaining class examples of the vocabulary),
+  `OntologyComments` (comments and header of the ontology, motivation descriptions of the model),
+  `Completion` (rooted graphs, body-target pairs, text selection with refinement, recommendations of
+  Sections 4 and 4.2, the traversal theorem, `Prefer` headers, extensions).
 
 Nothing here imports another module of `Owl2Verify.SemWeb`.
 -/

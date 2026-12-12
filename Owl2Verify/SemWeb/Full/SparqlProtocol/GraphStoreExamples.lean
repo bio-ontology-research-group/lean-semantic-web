@@ -238,14 +238,19 @@ example : (gsHandle cfgS stG (gsReq .post "/rdf-graph-store" (some "default") ct
 /-- 5.5: an empty body is answered with 204 and changes nothing. -/
 example : (gsHandle cfgS stG (gsReq .post "/rdf-graph-store" (some "default") ctTtl (.raw ""))).1.status = 204 := by
   decide +kernel
-/-- 5.5: POST to a graph that does not exist is 404 -- although the equivalent `INSERT DATA` would
-create it (Observations). -/
+/-- 5.5: the reference handler answers POST to a graph that does not exist with 404 (the lower-case
+"should respond with a 404" sentence), while the equivalent `INSERT DATA` would create it; both
+outcomes are admitted by `gsAllowed` (Observation 15). -/
 example : (gsHandle cfgS stG (gsReq .post "/rdf-graph-store" (some "graph=urn:nothing") ctTtl (.raw "DOC-A"))).1.status = 404 := by
   decide +kernel
 example : (GSOp.execSeq (postOps (.named "urn:nothing") [tA]) stG).map (·.get "urn:nothing") = some (some [tA]) := by
   decide +kernel
 /-- 5.5: POST to the Graph Store: `POST /rdf-graphs`, `201 Created` with a `Location` that is not
-the request IRI and not an existing graph. -/
+the request IRI and not an existing graph.  The request line is the one of the trace that the
+Recommendation's source keeps inside an HTML comment (not published, Observation 17); what is
+checked here is the published sentence "MUST create a new RDF graph ... and return a designated
+graph IRI ... should be specified in the Location HTTP header along with a 201 Created code and be
+different from the request IRI". -/
 def ex55 : Request := gsReq .post "/rdf-graphs" none [("Content-Type", "application/rdf+xml")] (.raw "DOC-A")
 example : (gsHandle cfgG stG ex55).1.status = 201 := by decide +kernel
 example : ((gsHandle cfgG stG ex55).1.location.bind fun n => stG.get n) = none := by decide +kernel
@@ -286,8 +291,8 @@ example : (gsHandle cfgS stG { patchReq gsUpdA with headers := ctTtl }).1.status
 
 /-- The stated equivalences and status codes are theorems `put_named_equiv`, `put_default_equiv`,
 `delete_named_equiv`, `delete_default_equiv`, `post_named_equiv`, `post_default_equiv`,
-`post_new_equiv`, `get_named_construct`, `get_default_construct`, `head_eq_get_without_body`,
-`patch_equiv`; here, one instance each against the toy configuration. -/
+`get_named_construct`, `get_default_construct`, `head_eq_get_without_body`, `patch_equiv`, and the
+new-graph property `post_store_new_graph`; here, one instance each against the toy configuration. -/
 example : ∃ st', GSOp.execSeq (putOps (.named otherG) [tA]) stG = some st' ∧ st'.same (putStore stG (.named otherG) [tA]) :=
   put_named_equiv stG otherG [tA]
 example : ∃ st', GSOp.execSeq (postOps (.named otherG) [tA]) stG = some st' ∧ st'.same (postStore stG (.named otherG) [tA]) :=

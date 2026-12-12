@@ -7,9 +7,13 @@ import Owl2Verify.SemWeb.Full.Ldp.Proofs2
 import Owl2Verify.SemWeb.Full.Ldp.Proofs3
 import Owl2Verify.SemWeb.Full.Ldp.Proofs4
 import Owl2Verify.SemWeb.Full.Ldp.Proofs5
+import Owl2Verify.SemWeb.Full.Ldp.Proofs6
 import Owl2Verify.SemWeb.Full.Ldp.Misc
+import Owl2Verify.SemWeb.Full.Ldp.Headers
+import Owl2Verify.SemWeb.Full.Ldp.Client
 import Owl2Verify.SemWeb.Full.Ldp.Examples
 import Owl2Verify.SemWeb.Full.Ldp.Examples2
+import Owl2Verify.SemWeb.Full.Ldp.Examples3
 /-!
   Owl2Verify.SemWeb.Full.Ldp
 
@@ -24,9 +28,13 @@ import Owl2Verify.SemWeb.Full.Ldp.Examples2
     containment and membership triples, content negotiation, Prefer hints, headers.
   * `Ldp.Clauses` — one `Prop` per MUST / MUST NOT (and checkable SHOULD) clause over a
     request / response / state transition.
-  * `Ldp.Proofs` .. `Ldp.Proofs5`, `Ldp.Misc` — the reference server satisfies every clause
-    (`serve_conforms`); containment and membership invariants of POST and DELETE.
-  * `Ldp.Examples`, `Ldp.Examples2` — the document's Examples 1 to 25 and further checks.
+  * `Ldp.Proofs` .. `Ldp.Proofs6`, `Ldp.Misc` — the reference server satisfies every clause
+    (`serve_conforms`); containment and membership invariants of POST and DELETE; the
+    interaction model is never changed (`serve_c5_2_3_4_fixed`).
+  * `Ldp.Headers` — the `Accept-Post` syntax of 7.1.1 (RFC 7231 media ranges, RFC 7230 lists).
+  * `Ldp.Client` — Section 2 client and server as data (exchange logs), the conforming server
+    of Section 3, the client clauses 4.2.4.5, 4.3.1.11, 5.2.3.1 on logs.
+  * `Ldp.Examples` .. `Ldp.Examples3` — the document's Examples 1 to 25 and further checks.
 
   Coverage, limits and observations: audit/semweb/coverage/ldp.md.
 -/

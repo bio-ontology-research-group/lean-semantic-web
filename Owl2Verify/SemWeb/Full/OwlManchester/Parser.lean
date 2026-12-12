@@ -15,8 +15,11 @@ Modelling notes:
 * **Choice.**  Alternatives are tried in order with backtracking and repetitions are greedy
   (`{ X }` stops before the first `X` that does not parse).  Where the grammar is ambiguous the
   choice is recorded in the Observations of the coverage file: annotation targets try `nodeID`,
-  then `literal`, then `IRI` (so `2008` is a literal), and an `Annotations:` list inside an
-  annotated list takes as many annotations as it can.
+  then `literal`, then `IRI` (so `2008` is a literal).  An `Annotations:` list inside an
+  annotated list takes as many annotations as it can; this is not a choice between parses
+  (review NOWLS-19): the annotations of an element are followed by the element without a comma,
+  so a comma after an annotation always continues the annotation list, and the greedy parser
+  finds the only parse (`nested_annotations_unique` in `Completion.lean`).
 * **Typing.**  The grammar has the same words for object and data properties; the choice
   between the object and data alternatives of `restriction`, `fact`, `HasKey:` and the misc
   property axioms needs the type of the property.  §2.6 says the typing constraints of OWL 2 DL
@@ -27,12 +30,14 @@ Modelling notes:
   is read as a data property exactly when the signature says so; otherwise as an object
   property.
 * **Two readings.**  `Reading.literal` follows the grammar exactly as printed; `Reading.intended`
-  repairs three places where the printed grammar contradicts the Quick Reference and the
-  translation tables (Observations 1-3): the `annotations` before `EquivalentTo:` (datatype),
-  `DisjointUnionOf:`, `HasKey:`, `SubPropertyChain:`, data `Characteristics:` and all `misc`
-  axioms is optional rather than required, and `HasKey:` and the annotation-property
-  `Domain:`/`Range:`/`SubPropertyOf:` are pieces inside their frames rather than subject-less
-  frames.
+  repairs the places where the printed grammar contradicts the Quick Reference, the
+  translation tables or every other list of the grammar (Observations 1-3, 9): the
+  `annotations` before `EquivalentTo:` (datatype), `DisjointUnionOf:`, `HasKey:`,
+  `SubPropertyChain:`, data `Characteristics:` and all `misc` axioms is optional rather than
+  required, `HasKey:` and the annotation-property `Domain:`/`Range:`/`SubPropertyOf:` are pieces
+  inside their frames rather than subject-less frames, and (completion pass, review NOWLS-9)
+  the `HasKey:` properties are a comma-separated list like every other list of the grammar
+  (and as the OWL API, written by the Note's editor, reads and writes them).
 -/
 
 namespace Owl2Verify.SemWeb.Full.OwlManchester
@@ -492,16 +497,21 @@ def pDatatypeFrame (ts : List Tok) : PR Frame :=
       let (s2, r4) := many annSec r3
       some (.datatype d (s1 ++ eq.toList ++ s2), r4)
 
-/-- `HasKey:` properties: `( objectPropertyExpression | dataPropertyExpression )
-{ objectPropertyExpression | dataPropertyExpression }` (no commas), sorted by typing. -/
+/-- `HasKey:` properties, sorted by typing.  Literal reading: as printed,
+`( objectPropertyExpression | dataPropertyExpression ) { objectPropertyExpression |
+dataPropertyExpression }` (juxtaposed, no commas).  Intended reading (completion pass, review
+NOWLS-9): a comma-separated list, `( objectPropertyExpression | dataPropertyExpression )List`. -/
 def pKeyProps (ts : List Tok) : PR (List KeyProp) :=
   let one (r : List Tok) : PR KeyProp :=
     (pOPE r).map fun (p, r') => match p with
       | .iri i => (if c.isDataProp i then KeyProp.data i else KeyProp.obj p, r')
       | .inv _ => (KeyProp.obj p, r')
-  match one ts with
-  | some (k, r) => let (ks, r') := many one r; some (k :: ks, r')
-  | none => none
+  match c.reading with
+  | .intended => listP one ts
+  | .literal =>
+    match one ts with
+    | some (k, r) => let (ks, r') := many one r; some (k :: ks, r')
+    | none => none
 
 /-- One piece of a `classFrame`. -/
 def pClassSection : List Tok → PR ClassSection

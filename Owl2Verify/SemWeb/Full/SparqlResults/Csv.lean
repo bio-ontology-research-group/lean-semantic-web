@@ -331,4 +331,136 @@ theorem csvRead_csvWrite (vars : List String) (sols : SolutionSeq) (hv : vars �
     obtain ⟨μ, _, rfl⟩ := hr
     simp [csvRowCells, csvTable]
 
+/-! ## RFC 4180 section 2: the ABNF (section 2 of the SPARQL document: "The SPARQL results
+formats described here confirm to the formal specifications of the relevant formats, Comma
+Separated values (CSV) [RFC4180]") -/
+
+/-- RFC 4180: `TEXTDATA = %x20-21 / %x23-2B / %x2D-7E` (printable US-ASCII without `"` and
+`,`). -/
+def rfcTextdata (c : Char) : Bool :=
+  let n := c.toNat
+  (0x20 ≤ n && n ≤ 0x21) || (0x23 ≤ n && n ≤ 0x2B) || (0x2D ≤ n && n ≤ 0x7E)
+
+/-- TEXTDATA widened to every character except `"`, `,`, CR, LF: the reading RFC 4180 section 3
+allows ("other character sets defined by IANA for the "text" tree may be used in conjunction
+with the "charset" parameter") and the SPARQL document needs (section 2 recommends UTF-8). -/
+def wideTextdata (c : Char) : Bool := !csvSpecial c
+
+/-- Inner part of `escaped = DQUOTE *(TEXTDATA / COMMA / CR / LF / 2DQUOTE) DQUOTE`. -/
+def escInner (td : Char → Bool) : List Char → Bool
+  | [] => true
+  | '"' :: '"' :: r => escInner td r
+  | '"' :: _ => false
+  | c :: r => (td c || c == ',' || c == '\r' || c == '\n') && escInner td r
+
+/-- `field = (escaped / non-escaped)`, `non-escaped = *TEXTDATA`. -/
+def fieldAbnf (td : Char → Bool) (f : List Char) : Bool :=
+  f.all td ||
+  (match f with
+   | '"' :: r =>
+     (match r.reverse with
+      | '"' :: m => escInner td m.reverse
+      | _ => false)
+   | _ => false)
+
+/-- Records joined by CRLF (no CRLF after the last). -/
+def joinCRLF : List (List Char) → List Char
+  | [] => []
+  | [x] => x
+  | x :: r => x ++ '\r' :: '\n' :: joinCRLF r
+
+/-- `file = [header CRLF] record *(CRLF record) [CRLF]`, `header = name *(COMMA name)`,
+`record = field *(COMMA field)`, `name = field` (header and record have the same shape, so a
+file is one or more comma-separated records joined by CRLF, with an optional final CRLF).  The
+rule "Each line should contain the same number of fields" is a SHOULD and is not part of the
+grammar. -/
+def Rfc4180File (td : Char → Bool) (cs : List Char) : Prop :=
+  ∃ recs : List (List (List Char)), recs ≠ [] ∧
+    (∀ r ∈ recs, r ≠ [] ∧ ∀ f ∈ r, fieldAbnf td f = true) ∧
+    (cs = joinCRLF (recs.map joinComma) ∨ cs = joinCRLF (recs.map joinComma) ++ ['\r', '\n'])
+
+/-- The written records (fields after quoting) of a table. -/
+def csvRecs (t : CsvTable) : List (List (List Char)) :=
+  (t.header :: t.rows).map (fun r => r.map (fun s => csvFieldC s.toList))
+
+theorem escInner_csvEscape (f : List Char) : escInner wideTextdata (csvEscape f) = true := by
+  induction f with
+  | nil => rfl
+  | cons c r ih =>
+    by_cases hq : c = '"'
+    · subst hq; simp [csvEscape, escInner, ih]
+    · have e : csvEscape (c :: r) = c :: csvEscape r := by simp [csvEscape, hq]
+      rw [e]
+      have : (wideTextdata c || c == ',' || c == '\r' || c == '\n') = true := by
+        by_cases h1 : c = ',' <;> by_cases h2 : c = '\r' <;> by_cases h3 : c = '\n' <;>
+          simp_all [wideTextdata, csvSpecial]
+      unfold escInner
+      split <;> simp_all
+
+theorem fieldAbnf_csvFieldC (f : List Char) : fieldAbnf wideTextdata (csvFieldC f) = true := by
+  unfold csvFieldC
+  by_cases hq : csvNeedsQuote f = true
+  · rw [if_pos hq]
+    have e : ['"'] ++ csvEscape f ++ ['"'] = '"' :: (csvEscape f ++ ['"']) := by simp
+    rw [e]
+    unfold fieldAbnf
+    simp [escInner_csvEscape]
+  · rw [if_neg hq]
+    have hq' : csvNeedsQuote f = false := by simpa using hq
+    have h := csvNeedsQuote_false hq'
+    unfold fieldAbnf
+    have : f.all wideTextdata = true := by
+      simp only [List.all_eq_true]
+      intro c hc
+      have := h c hc
+      simp [wideTextdata, csvSpecial, this.1, this.2.1, this.2.2.1, this.2.2.2]
+    simp [this]
+
+theorem flatMap_crlf (xs : List (List Char)) (h : xs ≠ []) :
+    xs.flatMap (fun x => x ++ ['\r', '\n']) = joinCRLF xs ++ ['\r', '\n'] := by
+  induction xs with
+  | nil => exact absurd rfl h
+  | cons x r ih =>
+    cases r with
+    | nil => simp [joinCRLF]
+    | cons y r' =>
+      rw [List.flatMap_cons, ih (by simp)]
+      simp [joinCRLF]
+
+/-- The printed table conforms to the RFC 4180 grammar (with TEXTDATA widened as RFC 4180
+section 3 allows), whenever the header is nonempty and every row is nonempty. -/
+theorem print_rfc4180 (t : CsvTable) (hh : t.header ≠ [])
+    (hr : ∀ r ∈ t.rows, r ≠ []) : Rfc4180File wideTextdata (t.print.toList) := by
+  refine ⟨csvRecs t, by simp [csvRecs], ?_, Or.inr ?_⟩
+  · intro r hrm
+    simp only [csvRecs, List.map_cons, List.mem_cons, List.mem_map] at hrm
+    rcases hrm with rfl | ⟨a, ha, rfl⟩
+    · refine ⟨by simpa using hh, ?_⟩
+      intro f hf
+      simp only [List.mem_map] at hf
+      obtain ⟨s, _, rfl⟩ := hf
+      exact fieldAbnf_csvFieldC _
+    · refine ⟨by simpa using hr a ha, ?_⟩
+      intro f hf
+      simp only [List.mem_map] at hf
+      obtain ⟨s, _, rfl⟩ := hf
+      exact fieldAbnf_csvFieldC _
+  · simp only [CsvTable.print, String.toList_ofList]
+    have e : csvLineC (t.header.map String.toList) ++
+        t.rows.flatMap (fun r => csvLineC (r.map String.toList))
+        = ((csvRecs t).map joinComma).flatMap (fun x => x ++ ['\r', '\n']) := by
+      simp [csvRecs, csvLineC, List.flatMap_cons, List.flatMap_map, Function.comp_def,
+        List.map_map]
+    rw [e, flatMap_crlf _ (by simp [csvRecs])]
+
+/-- The CSV serialisation conforms to RFC 4180 (TEXTDATA widened) for a nonempty header. -/
+theorem csvWrite_rfc4180 (vars : List String) (sols : SolutionSeq) (hv : vars ≠ []) :
+    Rfc4180File wideTextdata (csvWrite vars sols).toList := by
+  apply print_rfc4180
+  · simpa [csvTable] using hv
+  · intro r hr
+    simp [csvTable] at hr
+    obtain ⟨μ, _, rfl⟩ := hr
+    simpa [csvRowCells] using hv
+
 end Owl2Verify.SemWeb.Full.SparqlResults

@@ -175,7 +175,7 @@ Three most important limits, in plain words:
 | App. A | EOL is a single LF; final EOL provided | `quadNQ` | full | |
 | App. A | "Each code point can be represented by only one of UCHAR, ECHAR, or unencoded character" (IRIREF) | `termNQ` | full | native characters: Appendix A "updates and extends Canonical N-Triples", whose rule "Characters MUST NOT be represented by UCHAR" covers IRIREF (Observation 5, review NSYN-16); test 060 confirms |
 | App. A (via [N-TRIPLES] §4) | inherited Canonical N-Triples layout: "There MUST be no comments" | `quadNQ` | full | the serializer writes no comments |
-| App. B | URDNA2015: "some control characters were previously represented without escaping" (informative) | — | omitted | the text does not say which characters, so the older form cannot be transcribed |
+| App. B | URDNA2015: "some control characters were previously represented without escaping" (informative) | — | omitted | the text does not say which characters, so the older form cannot be transcribed from it (review XRDF-24, confirmed narrow: the set is recoverable only from the Working Group record, w3c/rdf-canon PR 167, which is not the specification text) |
 | App. C | URGNA2012 bullet 1: graph-name blank nodes serialized as `g` instead of `z` in Hash First Degree Quads (informative) | `Urgna2012.quadNQFirstDegree`, `Urgna2012.hashFirstDegreeQuads` | full | the reference node keeps `a` (literal reading of "instead of z") |
 | App. C | bullet 2: predicate not delimited by `<` and `>` in Hash Related Blank Node | `Urgna2012.hashRelatedBlankNodeInput` | full | |
 | App. C | bullet 3: direction `p` (related node is subject) / `r` (object) instead of position | `Urgna2012.Direction` | full | |
@@ -341,6 +341,8 @@ test 075 (SHA-384) and the map tests (`RDFC10MapTest`, JSON output).
    call is announced for e2 but its result is captioned "Result for e0". Both readings give the
    same hash, 39d609fcd8…, because e0/e1 and e2/e3 are symmetric; `example9_tie` proves the
    corrected Table 27 shape (issuer {e0: b0, e1: b1}, same N-degree hash as e2) with the stand-in.
+   Review (2nd round): CONFIRMED-NARROW (editorial), XRDF-18, for the narration swap (extends NSYN-19; still in
+   the editor's draft of 11 Dec 2026).
 9. **Generalized quads.** §3.1 "mention" includes the predicate, and §4.6.3 replaces "any
    component" that is a blank node, but §4.8.3 step 3.1 looks only at subject, object and graph
    name. For RDF 1.1 datasets (no blank predicates) the two agree; for generalized quads a blank
@@ -354,19 +356,28 @@ test 075 (SHA-384) and the map tests (`RDFC10MapTest`, JSON output).
     escaped value (a surrogate such as `\uD800`). Choice: step 1 merges EOLs separated only by
     white space and comments (as RDF 1.2 and every parser tested by the review do), and requires
     UCHAR values to be Unicode scalar values. Both are known for the Turtle family (RDF 1.1
-    erratum 24, review NSYN-1; review NSYN-7); not RDFC-1.0 defects.
+    erratum 24, review NSYN-1; review NSYN-7); not RDFC-1.0 defects. Review (2nd round): KNOWN, XRDF-20
+    (erratum 24 / NSYN-1 and NSYN-7; the review found canonicalisers diverging on comments and `"\uD800"`).
 11. **Appendix C bullet 1, the reference node in graph-name position** (completion pass,
     informative text). "if any blank node was used in the graph name position in the quad, then
     the value was serialized using the special blank node identifier, g, instead of z" leaves
     open whether the reference blank node itself, when it is the graph name, keeps `a` or becomes
-    `g`. Choice: keeps `a` ("instead of z" only replaces `z`). New, minor, informative only.
+    `g`. Choice: keeps `a` ("instead of z" only replaces `z`). New, minor, informative only. Review (2nd
+    round): CONFIRMED-NARROW, XRDF-21. The review adds that the bullet is read three ways (PyLD: every
+    graph-name blank node is `g`; Ruby rdf-normalize: no `g` at all; this translation: `g` except the reference
+    node) and that the appendix also says "Since URGNA2012 only canonicalized graphs, not datasets, there was
+    no use of the graph name position", which sits badly with a graph-name rule. The Lean
+    (`Urgna2012.quadNQFirstDegree`, `urgna_first_degree_graph`) was judged faithful as one choice; unchanged.
 12. **Appendix A against Canonical N-Triples** (completion pass). Appendix A "updates and extends
     Canonical N-Triples", which says "Characters MUST NOT be represented by UCHAR" and "Within
     STRING_LITERAL_QUOTE, only the characters U+0022, U+005C, U+000A, U+000D are encoded using
     ECHAR", while Appendix A requires ECHAR also for BS, HT, FF and UCHAR for control characters.
     Choice: Appendix A wins wherever the two conflict ("updates"); the Canonical N-Triples rules
     are kept where Appendix A says nothing (IRIREF, no comments). Test 060 agrees. New, minor
-    (a reading of "updates and extends", not a contradiction).
+    (a reading of "updates and extends", not a contradiction). Review (2nd round): refuted, XRDF-22: "updates
+    and extends" settles the precedence (the ECHAR/UCHAR rules were made deliberately, w3c/rdf-canon PR 167),
+    so Appendix A simply applies; four implementations follow it. No Lean text calls this a defect
+    (`escapeChar` transcribes Appendix A).
 
 ## Completion pass (December 2026)
 
@@ -420,3 +431,28 @@ What remains simplified or omitted, and why:
   differently.
 - parameters unchanged: hash algorithm (SHA-256/384 are FIPS 180-4, not transcribed; SHA-256 was
   used only in scratch evaluation), code point order, guard limits.
+
+## Second correction pass (December 2026)
+
+Review report `audit/semweb/newdefects/ext-rdf.md` (XRDF-n); XRDF-18, 20, 21, 22 and 24 concern this module.
+
+Corrections:
+- XRDF-22 (Observation 12, refuted): "Review (2nd round): refuted" added. The Lean (`escapeChar`, `termNQ` in
+  the Core part) transcribes Appendix A and cites "updates and extends" as the rule of precedence; no doc
+  comment calls the relation to Canonical N-Triples a defect, so no Lean change.
+- XRDF-21 (Observation 11, CONFIRMED-NARROW): the two other readings found in implementations and the
+  appendix's own sentence about graph names are added to the observation; the Lean choice is kept.
+- XRDF-24 (Appendix B row, CONFIRMED-NARROW): the note now says that the characters are recoverable only from
+  the Working Group record, not from the text; the row stays omitted.
+- Review status added to Observations 8 (CONFIRMED-NARROW, XRDF-18) and 10 (KNOWN, XRDF-20).
+
+Reviewer claims not followed: none. No Lean file of this module needed a change, so none was edited or
+recompiled.
+
+Rows moved to full: none. Remaining, with reasons: simplified (5) input blank node identifier map (Lean values
+have no unnamed blank nodes), IRI syntax per RFC 3987 and absolute IRIs in N-Quads (another specification),
+step 5.3 ties and step 5.4 permutation order (the text gives no order; Observations 2 and 3); omitted (3) the
+§3.1 "if and only if" claim (false, `rdfmodel4_reproduced`), the media type (no formal content), Appendix B
+(the text does not name the characters); parameter (3) hash algorithm, code point order, guard limits.
+
+Counts unchanged: 120 items; 109 full, 5 simplified, 3 parameter, 3 omitted.

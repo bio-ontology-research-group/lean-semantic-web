@@ -184,9 +184,9 @@ OBS-9 (the earlier audit's SE-5, refuted there as licensed by SHOULD). The opera
 
 OBS-10 (new, minor; review NSUE-10: confirmed-narrow, typo). 4.3.4: "OpLoad(GS, documentIRI) = Dataset-UNION(GS, { graph(documentIRI) } )" puts a graph where a dataset is needed. Read as the dataset with that default graph and no named graph, as in the second form "{ {}, (iri,graph(documentIRI)) }". Not in the earlier audit.
 
-OBS-11 (new, minor; found while writing the examples as text). Example 10, second operation. Quote: "WITH <http://example/bookStore> DELETE { ?book ?p ?v } WHERE { ?book dc:date ?date ; dc:type dcmitype:PhysicalObject . FILTER ( ?date < "2000-01-01T00:00:00-02:00"^^xsd:dateTime ) ?book ?p ?v }" while the data before says `<http://example/book1> a dcmitype:PhysicalObject .` (`a` is `rdf:type`, not `dc:type`). Read literally the pattern matches nothing, so the printed "Data after" (book1 gone from bookStore) does not follow. Choice: both requests are checked: with `dc:type` the store is not the printed one, with `a` it is (`Texts.lean`, `ex10Tokens`). The existing hand-built Example 10 in `Validation.lean` uses `rdf:type` in the pattern, i.e. the repaired reading. Not in the earlier audit; an informative example, no effect on the formal model.
+OBS-11 (new, minor; found while writing the examples as text). Example 10, second operation. Quote: "WITH <http://example/bookStore> DELETE { ?book ?p ?v } WHERE { ?book dc:date ?date ; dc:type dcmitype:PhysicalObject . FILTER ( ?date < "2000-01-01T00:00:00-02:00"^^xsd:dateTime ) ?book ?p ?v }" while the data before says `<http://example/book1> a dcmitype:PhysicalObject .` (`a` is `rdf:type`, not `dc:type`). Read literally the pattern matches nothing, so the printed "Data after" (book1 gone from bookStore) does not follow. Choice: both requests are checked: with `dc:type` the store is not the printed one, with `a` it is (`Texts.lean`, `ex10Tokens`). The existing hand-built Example 10 in `Validation.lean` uses `rdf:type` in the pattern, i.e. the repaired reading. Not in the earlier audit; an informative example, no effect on the formal model. Review (2nd round): CONFIRMED-NARROW (informative example), XQS-7; not in the errata; the SPARQL 1.2 Update draft now writes `a dcmitype:PhysicalObject` in the pattern.
 
-OBS-12 (new, minor). Grammar notes: "Blank node syntax is not allowed in DELETE WHERE, the DeleteClause for DELETE, nor in DELETE DATA." The note does not say whether the abbreviations that denote blank nodes without a label (`[]`, `[ :p :o ]`, collections `( :a :b )`) count as blank node syntax. Choice: they do (the parser rejects them there, because they expand to blank nodes), consistent with the stated reason in 3.1.2 ("these do not make sense for deletion"). Lean: `Texts.lean` (`.anon` in DELETE DATA rejected). Not in the earlier audit.
+OBS-12 (new, minor). Grammar notes: "Blank node syntax is not allowed in DELETE WHERE, the DeleteClause for DELETE, nor in DELETE DATA." The note does not say whether the abbreviations that denote blank nodes without a label (`[]`, `[ :p :o ]`, collections `( :a :b )`) count as blank node syntax. Choice: they do (the parser rejects them there, because they expand to blank nodes), consistent with the stated reason in 3.1.2 ("these do not make sense for deletion"). Lean: `Texts.lean` (`.anon` in DELETE DATA rejected). Not in the earlier audit. Review (2nd round): ALREADY AUDITED as NSQ-46 (confirmed, narrow; no effect), XQS-8.
 
 ## Completion pass (December 2026)
 
@@ -203,3 +203,13 @@ Still simplified, with reasons: 2.2 atomicity under concurrency (a sequential si
 Still omitted, with reasons: 1.1.1, 2 (two rows), 2.1, 2.2 (independent stores), A, B, errata-update-3: editorial, informative or registration text without formal content; 2.3 entailment and consistency (needs an entailment regime); 3.1.5 union default graph (explicitly left unspecified); 5 protocol use (other specifications); lexical terminals [139]-[170] (needs a character-level longest-match tokeniser with the Unicode ranges of PN_CHARS_BASE; the parser works on tokens).
 
 Parameters unchanged: eval', pattern constructors, `graph(documentIRI)`, TrDataset, store policy flags, and the new `Lex` (prefix expansion, relative IRI resolution, literal formation, the `rdf:` IRIs).
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-query-shapes.md`. Its items for this module are XQS-7 (OBS-11, CONFIRMED-NARROW, fixed in the SPARQL 1.2 Update draft) and XQS-8 (OBS-12, already audited as NSQ-46).
+
+Corrections: none needed; verdicts recorded at the end of OBS-11 and OBS-12. No Lean file changed, no declaration renamed or removed.
+
+Reviewer claims not followed: none.
+
+Rows moved to full: none. Counts unchanged (118 items: 94 full, 4 simplified, 8 parameter, 12 omitted); the simplified and omitted rows remain for the reasons in the Completion pass (concurrency, behaviour the text leaves "not specified", informative text, and the character-level terminals, which need the Unicode ranges of PN_CHARS_BASE).

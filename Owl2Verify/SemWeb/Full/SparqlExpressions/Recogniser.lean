@@ -84,23 +84,6 @@ def prefixCI (caseSens : Bool) : List Nat → List Char → Bool
   | _ :: _, [] => false
   | k :: ks, c :: r => (if caseSens then k == c.toNat else k == upNat c) && prefixCI caseSens ks r
 
-/-- Does the spelling (a list of words) match the start of the text (case-insensitively except `a`),
-with any positive amount of white space between the words of `INSERT DATA`, `DELETE DATA`,
-`DELETE WHERE`?  Result: the number of characters matched. -/
-def matchWords (caseSens : Bool) : List (List Nat) → List Char → Nat → Option Nat
-  | [], _, acc => some acc
-  | w :: ws, cs, acc =>
-      if prefixCI caseSens w cs then
-        match ws with
-        | [] => some (acc + w.length)
-        | _ =>
-            let rest := cs.drop w.length
-            let sp := (rest.takeWhile isWS).length
-            if sp == 0 then none else matchWords caseSens ws (rest.drop sp) (acc + w.length + sp)
-      else none
-
-def matchKw (l : Lit) (cs : List Char) : Option Nat := matchWords l.caseSens l.words cs 0
-
 /-- 19.3 and 19.4: skip white space and comments (`#` up to the end of the line, CR or LF).
 Fuel = length of the text. -/
 def skipWs : Nat → List Char → List Char
@@ -110,6 +93,27 @@ def skipWs : Nat → List Char → List Char
       if isWS c then skipWs n r
       else if c == '#' then skipWs n (r.dropWhile (fun x => x.toNat != 0xA && x.toNat != 0xD))
       else c :: r
+
+/-- Does the spelling (a list of words) match the start of the text (case-insensitively except `a`),
+with any positive amount of white space between the words of `INSERT DATA`, `DELETE DATA`,
+`DELETE WHERE`?  Result: the number of characters matched.  Comments count as white space here
+too (19.4 "Comments are treated as white space"; review XQS-6 refuted the earlier reading that
+only WS characters may stand between the words).  "Any amount" is read as one or more: the text
+also admits the reading "zero or more" (`INSERTDATA`), which some engines follow (review XQS-4,
+Observation 20); this model takes the first. -/
+def matchWords (caseSens : Bool) : List (List Nat) → List Char → Nat → Option Nat
+  | [], _, acc => some acc
+  | w :: ws, cs, acc =>
+      if prefixCI caseSens w cs then
+        match ws with
+        | [] => some (acc + w.length)
+        | _ =>
+            let rest := cs.drop w.length
+            let sp := rest.length - (skipWs (rest.length + 1) rest).length
+            if sp == 0 then none else matchWords caseSens ws (rest.drop sp) (acc + w.length + sp)
+      else none
+
+def matchKw (l : Lit) (cs : List Char) : Option Nat := matchWords l.caseSens l.words cs 0
 
 /-- The next token of the text (white space already skipped): the longest match over all keywords,
 punctuation and terminal productions; the first one wins a tie (none occurs in this grammar). -/

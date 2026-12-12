@@ -9,6 +9,9 @@ import Owl2Verify.SemWeb.Full.XsdDatatypes.Strings
 import Owl2Verify.SemWeb.Full.XsdDatatypes.Values
 import Owl2Verify.SemWeb.Full.XsdDatatypes.Facets
 import Owl2Verify.SemWeb.Full.XsdDatatypes.Builtins
+import Owl2Verify.SemWeb.Full.XsdDatatypes.Components
+import Owl2Verify.SemWeb.Full.XsdDatatypes.XmlRepresentation
+import Owl2Verify.SemWeb.Full.XsdDatatypes.Checks
 
 /-!
 # W3C XSD 1.1 Part 2: Datatypes — Lean translation
@@ -32,5 +35,12 @@ Parts, in document order:
 * `Values` — the universe of values and the single identity / equality / order (2.2);
 * `Facets` — section 4: Simple Type Definitions, Datatype Valid, every constraining facet, the
   fundamental facets;
-* `Builtins` — the 49 built-in definitions, the hierarchy, and the check against F.1.
+* `Builtins` — the 49 built-in definitions, the hierarchy, and the check against F.1;
+* `Components` — constraints added in the completion pass: 4.1.1 property constraints, union
+  cycles and transitive membership (2.4.1.3), length history (4.3.1.4), enumeration valid
+  restriction (4.3.5.5), NOTATION enumeration (3.3.19), nearest built-in and XDM dynamic types
+  (4.3.13.3), unrecognised block names (G.4.2.4);
+* `XmlRepresentation` — the XML representation of Simple Type Definitions and facets (4.1.2,
+  4.1.3, 4.3.x.2–3) and its mapping to components;
+* `Checks` — RFC 3548 Base64, the section 4 examples, and a sample of the W3C test suite.
 -/

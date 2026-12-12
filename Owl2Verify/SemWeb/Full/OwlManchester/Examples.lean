@@ -144,16 +144,24 @@ theorem chain_annotations_dropped :
             omn! "SubObjectPropertyOf(Annotation(rdfs:comment \"c\") ObjectPropertyChain(:q :r) :p)"] := by
   decide +kernel
 
-/-- `HasKey:` lists have no commas in the grammar (Observation 9). -/
+/-- `HasKey:` lists have no commas in the grammar as printed (Observation 9): the literal reading
+accepts `p q` and rejects `p, q`.  Completion pass (review NOWLS-9): the intended reading now
+takes a comma-separated list, like every other list of the grammar and like the OWL API, so it
+accepts `p, q` and rejects `p q`.  (Before the completion pass the intended reading also kept
+the juxtaposition.) -/
 theorem hasKey_no_commas :
-    (manchesterToFSS intOpts defaultLex {} (omn! "Prefix: : <http://example.org/r#> Ontology: Class: C HasKey: p q")).isSome = true ∧
-    (manchesterToFSS intOpts defaultLex {} (omn! "Prefix: : <http://example.org/r#> Ontology: Class: C HasKey: p, q")).isNone = true := by
+    (parseDocument .literal defaultLex {} (omn! "Prefix: : <http://example.org/r#> Ontology: Class: C HasKey: Annotations: rdfs:comment \"k\" p q")).isSome = true ∧
+    (parseDocument .literal defaultLex {} (omn! "Prefix: : <http://example.org/r#> Ontology: Class: C HasKey: Annotations: rdfs:comment \"k\" p, q")).isNone = true ∧
+    (manchesterToFSS intOpts defaultLex {} (omn! "Prefix: : <http://example.org/r#> Ontology: Class: C HasKey: p, q")).map Ontology.shows =
+      some [omn! "Declaration(Class(:C))", omn! "HasKey(:C (:p :q) ())"] ∧
+    (manchesterToFSS intOpts defaultLex {} (omn! "Prefix: : <http://example.org/r#> Ontology: Class: C HasKey: p q")).isNone = true := by
   decide +kernel
 
 /-! ## §3 Quick Reference -/
 
 /-- The Quick Reference as printed is not a document of the grammar (its `...` placeholders);
-it does tokenize. -/
+it does tokenize.  This is not a defect: the Note calls it "a made-up partial ontology" whose
+lists are "sometimes indicated by ',...'" (review NOWLS-18). -/
 theorem quickRef_verbatim_rejected :
     (tokenize defaultLex quickRefVerbatim).isSome = true ∧
     (parseDocument .intended defaultLex quickRefImports quickRefVerbatim).isNone = true ∧
@@ -294,15 +302,21 @@ def splitDocFrames : Option (List Frame) :=
     (omn! "Prefix: : <http://example.org/r#> Ontology: Class: A SubClassOf: B, C EquivalentTo: D Class: Z")).map
     (·.ontology.frames)
 
-/-- Stage 1 gives one frame per piece (the trivial frame stays), stage 2 one frame per list
-element, stage 3 removes the frame containing only an IRI.  (The trivial class is called `Z`:
-`E`, like `e`, `f`, `F`, `o` and the digits, is a keyword terminal and cannot be a simple IRI.) -/
+/-- Which single characters can be names.  Completion pass (review NOWLS-17): `E`, like `e`,
+`f`, `F` and the digits, is only a character of the lexical productions of §2.1, not a keyword,
+so `Class: E` parses; `o`, the chain operator of `SubPropertyChain:`, is a keyword, so
+`Class: o` does not.  (Before the completion pass this theorem, under the same name, stated
+that `Class: E` does not parse; the name is kept because reports link to it.) -/
 theorem keyword_E_not_a_name :
     (parseDocument .intended defaultLex {}
-      (omn! "Prefix: : <http://example.org/r#> Ontology: Class: E")).isNone = true := by
+      (omn! "Prefix: : <http://example.org/r#> Ontology: Class: E")).isSome = true ∧
+    (parseDocument .intended defaultLex {}
+      (omn! "Prefix: : <http://example.org/r#> Ontology: Class: o")).isNone = true := by
   decide +kernel
 
-/-- See `keyword_E_not_a_name` for the choice of `Z`. -/
+/-- Stage 1 gives one frame per piece (the trivial frame stays), stage 2 one frame per list
+element, stage 3 removes the frame containing only an IRI.  (The trivial class is called `Z`,
+a choice made when `E` was still treated as a keyword; see `keyword_E_not_a_name`.) -/
 theorem split_stages :
     splitDocFrames.map (fun fs => (fs.flatMap stage1).length) = some 3 ∧
     splitDocFrames.map (fun fs => ((fs.flatMap stage1).flatMap stage2).length) = some 4 ∧

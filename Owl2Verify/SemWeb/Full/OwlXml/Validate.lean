@@ -17,8 +17,9 @@ What the validator checks of XSD: element declaration of the root; for each elem
 attributes (declared, required, simple type of the value, the four `xml:` special attributes
 where allowed, `xsi:` attributes ignored), the content (element-only: no non-blank text, child
 element names accepted by the content model; simple content: no child elements, text valid for
-the simple type), and the `xsd:unique` constraint.  Not modelled: `xsi:type`, `xsi:nil`,
-entity/ID/IDREF checks of `xml:id`, element declarations outside the schema's namespace.
+the simple type), the `xsd:unique` constraint, and the uniqueness of `xml:id` values (`xs:ID`,
+added in the completion pass of December 2026).  Not modelled: `xsi:type`, `xsi:nil`, element
+declarations outside the schema's namespace.
 -/
 
 namespace Owl2Verify.SemWeb.Full.OwlXml
@@ -149,7 +150,28 @@ def validateElem (P : Params) : Nat → CType → XNode → List Err
             | none => []
             | some ct => validateElem P f ct k
 
-/-- Validation of a document root: the root must be a GLOBAL element declaration. -/
+/-- The values of all `xml:id` attributes in a tree, in document order, after whitespace
+collapsing (the type `xs:ID` of `xml:id` in xml.xsd is a restriction of `NCName`, which
+collapses).  Fuel = depth bound. -/
+def xmlIdsAux : Nat → XNode → List String
+  | 0, _ => []
+  | _ + 1, .text _ => []
+  | f + 1, .elem _ attrs ks =>
+      (match lookupAttr attrs (xmlAttr "id") with
+       | some v => [collapse v]
+       | none => []) ++
+      ks.toList.flatMap (xmlIdsAux f)
+
+/-- `xs:ID` uniqueness (XSD 1.1 Part 1, "Validation Rule: Validation Root Valid (ID/IDREF
+Table)": no ID value may be bound to two elements).  The schema's only `xs:ID` is `xml:id` of
+`xml:specialAttrs` (imported from xml.xsd); the schema has no `xs:IDREF`, so the IDREF half of
+the rule is vacuous.  (Completion pass, December 2026.) -/
+def xmlIdErrors (root : XNode) : List Err :=
+  let ids := xmlIdsAux (root.size + 1) root
+  if ids.eraseDups.length == ids.length then [] else err1 "duplicate-xml-id" ""
+
+/-- Validation of a document root: the root must be a GLOBAL element declaration; then the
+element tree is validated and the ID table is checked (`xmlIdErrors`). -/
 def validateDoc (P : Params) (root : XNode) : List Err :=
   match root with
   | .text _ => err1 "root-is-text" ""
@@ -160,7 +182,7 @@ def validateDoc (P : Params) (root : XNode) : List Err :=
         | some e =>
             match findType e.type with
             | none => err1 "undefined-type" e.type
-            | some ct => validateElem P (root.size + 1) ct root
+            | some ct => validateElem P (root.size + 1) ct root ++ xmlIdErrors root
 
 /-- The tree is valid against the schema of Section 3.4. -/
 def SchemaValid (P : Params) (root : XNode) : Prop := validateDoc P root = []

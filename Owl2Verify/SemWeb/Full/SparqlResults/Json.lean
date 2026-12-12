@@ -127,8 +127,12 @@ def varsFromJson (kv : List (String × Json)) : Option (Option (List String)) :=
   | some _ => none
 
 /-- Reader.  Required: `head` (object) and exactly one of `results` (object with `bindings`
-array; then `vars` required) or `boolean` (a JSON boolean; no variables).  Other members
-("Other keys ... may be present ... but are not defined by this specification") are ignored. -/
+array; then `vars` required) or `boolean` (a JSON boolean).  Other members of the top-level
+object ("Other keys ... may be present in the JSON Results Object but are not defined by this
+specification") are ignored; so are other members of `results` (3.2 says it has "a single key",
+`JsonConforms` checks that; the reader is lenient).  An ASK head may carry `vars`: section 4.1
+names only `link` but forbids nothing, so the reader keeps the names it finds (review NSPF-39;
+the first version rejected a nonempty `vars`, a choice the text does not support). -/
 def fromJson : Json → Option SrDoc
   | .obj kv =>
     match Json.get kv "head" with
@@ -144,18 +148,38 @@ def fromJson : Json → Option SrDoc
             | some sols => some ⟨⟨vars, ls⟩, .bindings sols⟩
           | _, _ => none
         | none, some (.bool b) =>
-          match vs with
-          | none => some ⟨⟨[], ls⟩, .boolean b⟩
-          | some [] => some ⟨⟨[], ls⟩, .boolean b⟩
-          | some _ => none
+          some ⟨⟨vs.getD [], ls⟩, .boolean b⟩
         | _, _ => none
       | _, _ => none
     | _ => none
   | _ => none
 
+/-- 3.2: "The value of the "results" member is an object with a single key, "bindings"." -/
+def resultsSingleKey : Json → Bool
+  | .obj kv => match Json.get kv "results" with
+    | some (.obj [("bindings", _)]) => true
+    | some _ => false
+    | none => true
+  | _ => true
+
+/-- The JSON well-formedness conditions on the abstract document: 3.2.1 "Each variable name
+that appears as a key within the "bindings" array will have appeared in the "vars" array" and
+each key once per object.  (Unlike `SrDoc.WF`, nothing is required of an ASK head: the XML rule
+"variable must not be present" has no JSON counterpart.) -/
+def SrDoc.JsonWF (d : SrDoc) : Prop :=
+  match d.body with
+  | .bindings sols => ∀ μ ∈ sols, Solution.WF d.head.vars μ
+  | .boolean _ => True
+
+theorem SrDoc.WF.jsonWF {d : SrDoc} (h : d.WF) : d.JsonWF := by
+  obtain ⟨_, h2⟩ := h
+  unfold SrDoc.JsonWF
+  exact h2
+
 /-- The JSON value conforms to the format of sections 2-4: it is read by `fromJson` as a
-well-formed document. -/
-def JsonConforms (j : Json) : Prop := ∃ d, fromJson j = some d ∧ d.WF
+well-formed document, and its `results` object has the single key `bindings`. -/
+def JsonConforms (j : Json) : Prop :=
+  ∃ d, fromJson j = some d ∧ d.JsonWF ∧ resultsSingleKey j = true
 
 /-! ## JSON text: a parameter -/
 
@@ -239,7 +263,9 @@ theorem json_text_roundtrip (C : JsonCodec) (d : SrDoc) (hd : d.BooleanHeadOk) :
   exact fromJson_toJson d hd
 
 /-- The serialiser's output conforms to the format whenever the document is well-formed. -/
-theorem toJson_conforms (d : SrDoc) (hd : d.WF) : JsonConforms (toJson d) :=
-  ⟨d, fromJson_toJson d hd.1, hd⟩
+theorem toJson_conforms (d : SrDoc) (hd : d.WF) : JsonConforms (toJson d) := by
+  refine ⟨d, fromJson_toJson d hd.1, hd.jsonWF, ?_⟩
+  obtain ⟨h, b⟩ := d
+  cases b <;> simp [toJson, resultsSingleKey, Json.get]
 
 end Owl2Verify.SemWeb.Full.SparqlResults

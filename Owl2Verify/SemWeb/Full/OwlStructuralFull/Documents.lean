@@ -149,7 +149,10 @@ theorem versioning_example :
 
 /-- §3.1 "The version IRI MAY be, but need not be, equal to the ontology IRI." If a previous
 version used the ontology IRI as its version IRI, publishing a new version cannot keep it
-accessible via its version IRI (Observation 19). -/
+accessible via its version IRI (Observation 19). The §3.3 accessibility conventions are SHOULDs,
+which `SeriesAccessible` states as hard requirements; §3.3 also says "each version in the series
+is assigned a different version IRI", so the sensible reading is that a version may use the
+ontology IRI as its version IRI only while it is current. -/
 theorem versioning_conflict :
     let my : IRI := ⟨"http://www.example.com/my"⟩
     let v1 : Ontology := ⟨some my, some my, [], [], []⟩

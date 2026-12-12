@@ -132,11 +132,22 @@ theorem serve_c4_2_1_5 (P : Policy) (σ : Server) (rq : Req) : c4_2_1_5 σ rq (s
     rw [if_pos ⟨hm, hs⟩]
     simp [decorate, hbu, hlu]
 
-/-- 4.2.1.6. -/
-theorem serve_c4_2_1_6 (P : Policy) (σ : Server) (rq : Req) : c4_2_1_6 σ rq (serve P σ rq).1 := by
+/-- 4.2.1.6, the MAY: the link on every 4xx answer to POST, PUT, PATCH. -/
+theorem serve_c4_2_1_6_all4xx (P : Policy) (σ : Server) (rq : Req) :
+    c4_2_1_6_all4xx σ rq (serve P σ rq).1 := by
   rintro ⟨r, h⟩ hm h4
   rw [serve_fst P σ rq h] at h4 ⊢
   refine ⟨⟨P.constraints, V.constrainedBy, some rq.uri⟩, ?_, rfl, rfl⟩
+  simp only [Is4xx, decorate_status] at h4
+  simp [decorate, hm, h4]
+
+/-- 4.2.1.6. -/
+theorem serve_c4_2_1_6 (P : Policy) (σ : Server) (rq : Req) : c4_2_1_6 P σ rq (serve P σ rq).1 := by
+  rintro ⟨r, h, hc⟩ h4
+  have hm : rq.method = .POST ∨ rq.method = .PUT ∨ rq.method = .PATCH := by
+    rcases hc with ⟨hm, _⟩ | ⟨hm, _⟩ | ⟨hm, _⟩ <;> simp [hm]
+  rw [serve_fst P σ rq h] at h4 ⊢
+  refine ⟨⟨P.constraints, V.constrainedBy, some rq.uri⟩, ?_, rfl, rfl, rfl⟩
   simp only [Is4xx, decorate_status] at h4
   simp [decorate, hm, h4]
 

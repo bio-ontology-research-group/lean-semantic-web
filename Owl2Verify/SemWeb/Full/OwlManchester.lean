@@ -7,6 +7,7 @@ import Owl2Verify.SemWeb.Full.OwlManchester.Global
 import Owl2Verify.SemWeb.Full.OwlManchester.Reverse
 import Owl2Verify.SemWeb.Full.OwlManchester.Documents
 import Owl2Verify.SemWeb.Full.OwlManchester.Examples
+import Owl2Verify.SemWeb.Full.OwlManchester.Completion
 
 /-!
 # OWL 2 Web Ontology Language Manchester Syntax (Second Edition): full Lean translation
@@ -18,7 +19,8 @@ Parts, in the order of the document:
 * `Structural` — the OWL 2 structural objects the Note maps to (defined locally) and a printer to
   functional-style text;
 * `Lexical` — §2 white space and comments, §2.1 terminals (with the SPARQL 2008 productions they
-  cite), keyword terminals, tokenizer;
+  cite), keyword terminals, tokenizer, and the transcribed delegated definitions (RFC 3629
+  UTF-8, RFC 4646 `langtag`, RFC 3987 `IRI`);
 * `Syntax` — §2.1-§2.5 abstract syntax, one type per nonterminal;
 * `Parser` — §2 parser (total, with fuel), literal and intended readings, typing from frames
   (§2.6) and imports (§4.2);
@@ -29,5 +31,8 @@ Parts, in the order of the document:
   Manchester printer;
 * `Documents` — §3 Quick Reference (verbatim and filled in), the OWL 2 Primer example, a
   document covering the remaining table rows;
-* `Examples` — validation theorems and §5 constants.
+* `Examples` — validation theorems and §5 constants;
+* `Completion` — the completion pass of December 2026: documents as UTF-8 octets, the
+  delegated terminals inside documents, the exact §2.2 prefix condition, and checks for the
+  corrections made after review.
 -/

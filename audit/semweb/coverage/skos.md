@@ -136,9 +136,9 @@ None left in the files. The stated consequences found in the notes (8.4, 10.4, 8
 5. S27 and S46 are not OWL 2 DL expressible; here they are checked by clash search (Examples 27, 45-47). Already in earlier audit (VOC-3). Review (NVOC-5): already audited.
 6. Section 5.6.3 refers to SKOS-XL as "Appendix A" (should be B). New. Review (NVOC-6): confirmed, narrow (typo; not in the SKOS errata).
 7. S48 and S58 placed among definitions in the REC but are integrity conditions per the 2013 erratum. Already known from errata. Review (NVOC-7): known (2013 erratum).
-8. Section 1.5: "This is illustrated, for example, by the statement in Section 7 below that skos:broader and skos:narrower are inverse properties." The statement is S25 in Section 8 (Semantic Relations); Section 7 is Documentation Properties. Choice: none needed (`ex15_narrower_entails` checks the entailment the sentence gives). New in the completion pass; not in the earlier audit nor in the errata page. Editorial.
-9. S14 says "per language tag" without saying whether "en" and "EN" are the same tag. Choice: the same tag, because the cited [RDF-CONCEPTS] (2004) 6.5 gives plain literals a tag "normalized to lowercase" and RFC 5646 2.1.1 treats ASCII case as insignificant (`Interp.iPlain_case`, `s14_tag_case_not_consistent`). Not a defect: the cited documents settle it. New.
-10. Appendix A and B.5 record the range "union of skos:Concept and skos:Collection" (S32, not an RDF triple) but not the plain-literal ranges of S12 and S51, nor the property disjointness S13/S27/S46/S58, the chains S55-S57, S14 or S36. With this, the tables agree exactly with the body (`appendixA_sound`, `appendixA_complete`, `appendixB5_sound`, `appendixB5_complete`): every fact they record is a statement, and every statement of a recorded kind is in them. Informative tables; no defect. New.
+8. Section 1.5: "This is illustrated, for example, by the statement in Section 7 below that skos:broader and skos:narrower are inverse properties." The statement is S25 in Section 8 (Semantic Relations); Section 7 is Documentation Properties. Choice: none needed (`ex15_narrower_entails` checks the entailment the sentence gives). New in the completion pass; not in the earlier audit nor in the errata page. Editorial. Review (2nd round): CONFIRMED-NARROW, XVOC-1 (editorial; the live REC has the same text).
+9. S14 says "per language tag" without saying whether "en" and "EN" are the same tag. Choice: the same tag, because the cited [RDF-CONCEPTS] (2004) 6.5 gives plain literals a tag "normalized to lowercase" and RFC 5646 2.1.1 treats ASCII case as insignificant (`Interp.iPlain_case`, `s14_tag_case_not_consistent`). The cited documents settle the intended reading, but S14 itself does not say it, and under RDF 1.1 "x"@en and "x"@EN are different terms with the same tag value (correction of the earlier "Not a defect": an ambiguity with a clearly intended reading). New. Review (2nd round): CONFIRMED-NARROW, XVOC-2 (qSKOS 2.0.4 and Skosify 2.3.0 treat `en` and `EN` as different tags; the Lean reading is the intended one and unchanged).
+10. Appendix A and B.5 record the range "union of skos:Concept and skos:Collection" (S32, not an RDF triple) but not the plain-literal ranges of S12 and S51, nor the property disjointness S13/S27/S46/S58, the chains S55-S57, S14 or S36. With this, the tables agree exactly with the body (`appendixA_sound`, `appendixA_complete`, `appendixB5_sound`, `appendixB5_complete`): every fact they record is a statement, and every statement of a recorded kind is in them. Informative tables; no defect. New. Review (2nd round): refuted, no defect claimed (XVOC-3).
 
 ## Completion pass (December 2026)
 
@@ -161,3 +161,12 @@ Still simplified or omitted, and why:
 - BCP 47 tag syntax (omitted): the RFC 5646 grammar and registry are another specification; nothing in SKOS depends on it.
 - "Direct" hierarchical links convention of 8.1 (omitted): not defined in terms of the graph.
 
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-vocab.md` (SKOS items XVOC-1 to XVOC-3).
+
+* Corrections: XVOC-2 (Observation 9): the text "Not a defect: the cited documents settle it" is replaced by "an ambiguity with a clearly intended reading", since S14 itself does not say how tags are compared and two SKOS tools take the other reading. No Lean change: the reviewer finds `s14_tag_case_not_consistent` and `s14_tag_case_same_consistent` faithful, and neither claims a defect.
+* Review notes appended: Observation 8 (CONFIRMED-NARROW, XVOC-1), 9 (CONFIRMED-NARROW, XVOC-2), 10 (refuted, XVOC-3, no defect was claimed).
+* Reviewer claims not followed: none.
+* Rows moved to full: none. Counts unchanged (90 rows: 84 full, 3 simplified, 0 parameter, 3 omitted). The remaining simplified rows (RDF/RDFS/OWL Full semantics, datatype map, Turtle examples transcribed by hand) and omitted rows (Appendix C files, BCP 47 tag syntax, the "direct links" convention) each need another specification in full or have no graph definition; none is feasible as a small core-Lean addition.
+* No Lean file of this module was changed, so none was recompiled.

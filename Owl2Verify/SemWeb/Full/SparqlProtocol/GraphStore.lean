@@ -45,11 +45,15 @@ inductive ParseResult where
 
 /-- A Graph Store HTTP service with the delegated pieces as fields.
 - `storeIri`: the IRI of the Graph Store (4.2).
-- `freshIri`: the "new IRI that is designated by the service" for POST to the store (5.5), with
-  the properties the text requires: different from the request IRI (the store IRI) and not an
-  existing graph IRI.
+- `freshIri`: the IRI of the new graph created by POST to the store (5.5: "MUST create a new RDF
+  graph ... and return a designated graph IRI associated with the new graph"), with two
+  properties: it names no existing graph (a *new* graph), and it differs from the request IRI
+  (the store IRI; "should ... be different from the request IRI", a SHOULD-level property that
+  this reference configuration always meets).
 - `parse mediaType body`: the RDF document parser for a media type.
 - `guessType filename`: guessing a media type from a file extension (5.5 multipart).
+- `guessByContent body`: 5 "the implementation has a routine that can guess the type by the
+  content of the resource" (MAY, used only when no `Content-Type` is given; default: no guess).
 - `serialisable`: media types the server can produce; `defaultFormat` is one of "RDF XML, Turtle,
   or N-Triples" (5, GET without `Accept`).
 - `parseUpdate`: the SPARQL Update parser (fragment of `GSOp`), for PATCH.
@@ -63,6 +67,7 @@ structure GSConfig where
   fresh_ne : ∀ st : GraphStore, freshIri st ≠ storeIri
   parse : String → String → ParseResult
   guessType : String → Option String
+  guessByContent : String → Option String := fun _ => none
   serialisable : List String
   defaultFormat : String
   defaultFormat_ok : defaultFormat = "application/rdf+xml" ∨ defaultFormat = "text/turtle" ∨
@@ -260,8 +265,11 @@ def gsDelete (cfg : GSConfig) (st : GraphStore) (tgt : GraphTarget) : GSResponse
 /-! ## 5.5 HTTP POST -/
 
 /-- 5.5 HTTP POST.  On graph content: merge the payload into it.  On the Graph Store: create a new
-graph with the payload, answer `201 Created` with its IRI in `Location`.  An empty body gives
-204 ("SHOULD"), a nonexistent graph 404, unparsable 400, unsupported content type 415. -/
+graph with the payload ("MUST create a new RDF graph comprised of the statements in the RDF
+payload and return a designated graph IRI"), answer `201 Created` with its IRI in `Location`
+("should").  An empty body gives 204 ("SHOULD"), a nonexistent graph 404 (the lower-case
+"should respond with a 404" reading; the relation `gsAllowed` also admits the `INSERT DATA`
+reading, see Observation 15), unparsable 400, unsupported content type 415. -/
 def gsPost (cfg : GSConfig) (st : GraphStore) (r : Request) (tgt : GraphTarget) :
     GSResponse × GraphStore :=
   match tgt with
@@ -291,14 +299,18 @@ def gsPost (cfg : GSConfig) (st : GraphStore) (r : Request) (tgt : GraphTarget) 
 /-- 5.7 HTTP PATCH: a SPARQL Update request as patch document.  "If a SPARQL 1.1 Update request is
 used as the RDF payload for a PATCH request that makes changes to more than one graph or the graph
 it modifies is not the one indicated, it would be prudent for the server to respond with a 422
-Unprocessable Entity status."  The patch must be `application/sparql-update` (else 415), parse
-(else 400), the graph must exist (404); a failed execution is 500 (Observations). -/
+Unprocessable Entity status."  The graph must exist (5.1: 404, checked first since the 404 is a
+MUST and the other codes are the model's choices), the patch must be `application/sparql-update`
+(else 415) and parse (else 400); a failed execution is 500 (Observations). -/
 def gsPatch (cfg : GSConfig) (st : GraphStore) (r : Request) (tgt : GraphTarget) :
     GSResponse × GraphStore :=
   match tgt with
   | .badRequest => ({ status := 400 }, st)
   | .graphStore => ({ status := 405 }, st)
   | t =>
+    match st.content t with
+    | none => ({ status := 404 }, st)
+    | some _ =>
     if r.mediaType != some "application/sparql-update" then ({ status := 415 }, st)
     else
       match r.bodyText with
@@ -307,10 +319,9 @@ def gsPatch (cfg : GSConfig) (st : GraphStore) (r : Request) (tgt : GraphTarget)
         match cfg.parseUpdate txt with
         | none => ({ status := 400 }, st)
         | some ops =>
-          match st.content t, t.toRef with
-          | none, _ => ({ status := 404 }, st)
-          | some _, none => ({ status := 405 }, st)
-          | some _, some ref =>
+          match t.toRef with
+          | none => ({ status := 405 }, st)
+          | some ref =>
             if !(ops.all (fun o => o.touches == ref)) then ({ status := 422 }, st)
             else
               match GSOp.execSeq ops st with
@@ -360,9 +371,6 @@ def deleteOps : GraphRef → List GSOp
 
 /-- 5.5 POST on graph content: `INSERT DATA { GRAPH <graph_uri> { .. } }` / `INSERT DATA { .. }`. -/
 def postOps (r : GraphRef) (P : Graph) : List GSOp := [.insertData r P]
-
-/-- 5.5 POST on the Graph Store: `CREATE GRAPH <new_uri>; INSERT DATA { GRAPH <new_uri> { .. } }`. -/
-def postNewOps (n : IRI) (P : Graph) : List GSOp := [.createGraph false n, .insertData (.named n) P]
 
 /-- Same observable content: same default graph and, for every IRI, the same named graph
 (identical triple lists). -/
@@ -423,18 +431,6 @@ theorem post_default_equiv (st : GraphStore) (P : Graph) :
     ∃ st', GSOp.execSeq (postOps .default P) st = some st' ∧ st'.same (postStore st .defaultGraph P) := by
   refine ⟨{ st with default := st.default ++ P }, ?_, GraphStore.same_refl _⟩
   simp [postOps, GSOp.execSeq, GSOp.exec]
-
-/-- 5.5 (Graph Store): POST creating a new graph has the same effect as
-`CREATE GRAPH <new_uri>; INSERT DATA { GRAPH <new_uri> { .. } }`, when the new IRI is fresh. -/
-theorem post_new_equiv (st : GraphStore) (n : IRI) (P : Graph) (hn : st.get n = none) :
-    ∃ st', GSOp.execSeq (postNewOps n P) st = some st' ∧ st'.same (postNewStore st n P) := by
-  have hh : st.has n = false := by simp [GraphStore.has, hn]
-  refine ⟨(st.setNamed n []).setNamed n ([] ++ P), ?_, ?_⟩
-  · have h2 : (st.setNamed n []).get n = some [] := by simp [GraphStore.get_setNamed]
-    simp [postNewOps, GSOp.execSeq, GSOp.exec, hh, h2]
-  · refine ⟨rfl, fun x => ?_⟩
-    simp only [postNewStore, GraphStore.get_setNamed]
-    by_cases e : x = n <;> simp [e]
 
 /-- 5.2: a successful GET of a named graph returns the graph the CONSTRUCT query returns. -/
 theorem get_named_construct (cfg : GSConfig) (st : GraphStore) (r : Request) (g : IRI) (G : Graph)
@@ -502,7 +498,26 @@ theorem post_store_201 (cfg : GSConfig) (st : GraphStore) (r : Request) (P : Gra
   refine ⟨cfg.freshIri st, ?_, cfg.fresh_ne st, cfg.fresh_new st⟩
   simp [gsPost, hne, hp]
 
-/-- 5.5: POST on graph content that does not exist is 404 (and the store is unchanged). -/
+/-- 5.5 (published text): POST on the Graph Store with a non-empty payload that parses creates a
+*new* graph, under an IRI that names no graph of the old store and is returned in `Location`,
+whose content is exactly the payload; nothing else changes.  (Replaces `post_new_equiv`, which
+stated the `CREATE GRAPH; INSERT DATA` equivalence of a passage that is inside an HTML comment of
+the Recommendation and so is not part of the published text.) -/
+theorem post_store_new_graph (cfg : GSConfig) (st : GraphStore) (r : Request) (P : Graph)
+    (hne : r.payload.isEmpty = false) (hp : parsePayload cfg r.payload = .ok P) :
+    ∃ n, (gsPost cfg st r .graphStore).1.location = some n ∧ st.get n = none ∧
+      (gsPost cfg st r .graphStore).2.get n = some P ∧
+      (∀ g, g ≠ n → (gsPost cfg st r .graphStore).2.get g = st.get g) ∧
+      (gsPost cfg st r .graphStore).2.default = st.default := by
+  refine ⟨cfg.freshIri st, ?_, cfg.fresh_new st, ?_, ?_, ?_⟩
+  · simp [gsPost, hne, hp]
+  · simp [gsPost, hne, hp, postNewStore, GraphStore.get_setNamed]
+  · intro g hg
+    simp [gsPost, hne, hp, postNewStore, GraphStore.get_setNamed, hg]
+  · simp [gsPost, hne, hp, postNewStore, GraphStore.setNamed]
+
+/-- 5.5: the reference handler answers POST on graph content that does not exist with 404 and leaves
+the store unchanged (one of the two readings that `gsAllowed` admits, Observation 15). -/
 theorem post_missing_404 (cfg : GSConfig) (st : GraphStore) (r : Request) (g : IRI) (hn : st.get g = none) :
     gsPost cfg st r (.named g) = ({ status := 404 }, st) := by
   simp [gsPost, GraphStore.content, hn]

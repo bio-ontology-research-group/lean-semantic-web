@@ -11,6 +11,7 @@ import Owl2Verify.SemWeb.Full.OwlXml.Examples1
 import Owl2Verify.SemWeb.Full.OwlXml.Examples2
 import Owl2Verify.SemWeb.Full.OwlXml.Examples3
 import Owl2Verify.SemWeb.Full.OwlXml.Facts
+import Owl2Verify.SemWeb.Full.OwlXml.Completion
 
 /-!
 # OWL 2 Web Ontology Language XML Serialization (Second Edition): complete Lean translation
@@ -31,4 +32,6 @@ schema file https://www.w3.org/2009/09/owl2-xml.xsd .  Namespace
 | `OwlXml/Functional.lean` | functional-style printer ("notational variant", Section 1) |
 | `OwlXml/Document.lean` | Sections 3.2-3.3, 4, 5, 6, GRDDL (parameters), media type |
 | `OwlXml/Examples{1,2,3}.lean` | validation: examples of the document, round trips, every constructor |
+| `OwlXml/Facts.lean` | small general lemmas |
+| `OwlXml/Completion.lean` | completion pass (Dec 2026): `xml:id` uniqueness, Section 5 subtype claim, second reading of 3.1, Syntax 5.7 literal forms |
 -/

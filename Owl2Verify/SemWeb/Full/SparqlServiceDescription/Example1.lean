@@ -27,16 +27,20 @@ def formatNames : List String :=
    "RIF_XML", "SPARQL_Results_XML", "SPARQL_Results_JSON", "SPARQL_Results_CSV",
    "SPARQL_Results_TSV", "Turtle", "TriG"]
 
-/-- What the published registries state (not what the SD document claims): the entailment page
-states `ent:Entailment a rdfs:Class` and `ent:Entailment rdfs:seeAlso ent:X` for each regime; the
-profile page `prof:Profile` likewise.  No page types the IRIs as `sd:EntailmentRegime`,
-`sd:EntailmentProfile`. -/
+/-- Part of what the published registries state: the entailment page states
+`ent:Entailment a rdfs:Class` and `ent:Entailment rdfs:seeAlso ent:X` for each regime; the profile
+page `prof:Profile` likewise.  (The full transcription of the three pages is `entRegistryGraph`,
+`profRegistryGraph`, `formatsRegistryGraph` in `Registries.lean`.) -/
 def registryTriples : Graph :=
   [tr (.ent "Entailment") rdfType (.rdfs "Class"), tr (.prof "Profile") rdfType (.rdfs "Class")] ++
   entailmentRegimeNames.map (fun n => tr (.ent "Entailment") (.rdfs "seeAlso") (.ent n)) ++
   owl2ProfileNames.map (fun n => tr (.prof "Profile") (.rdfs "seeAlso") (.prof n))
 
-/-- 3.4.9 as the document reads: the registry IRIs are members of the SD classes. -/
+/-- 3.4.9 as the document states it: "Unique URIs for Semantic Web Entailment Regimes (members of
+the class sd:EntailmentRegime ...)", "Unique URIs for OWL 2 Profiles (members of the class
+sd:EntailmentProfile ...)", "Unique URIs for File Formats (members of the class
+<http://www.w3.org/ns/formats/Format> ...)".  These typings are statements OF THE SERVICE
+DESCRIPTION DOCUMENT (review NSPP-28); `docVocabulary` adds them to the document's vocabulary. -/
 def section349Claims : Graph :=
   entailmentRegimeNames.map (fun n => tr (.ent n) rdfType (.sd "EntailmentRegime")) ++
   owl2ProfileNames.map (fun n => tr (.prof n) rdfType (.sd "EntailmentProfile")) ++
@@ -47,9 +51,11 @@ theorem registry_counts :
     entailmentRegimeNames.length = 7 ∧ owl2ProfileNames.length = 5 ∧ formatNames.length = 23 := by
   decide
 
-/-- The registries do not themselves assert the typing that 3.4.9 states: no triple of
-`section349Claims` for regimes or profiles is in `registryTriples` (membership in the SD class
-only follows from the range axioms when the IRI is used with the SD properties). -/
+/-- A fact about the registry pages, not a gap in the Service Description: the entailment and
+profile registries do not repeat the `sd:` typings (no triple of `section349Claims` for regimes or
+profiles is in `registryTriples`).  They need not: 3.4.9 of the Service Description itself states
+the membership (review NSPP-28 refuted the earlier reading of this as a defect), see
+`docVocabulary_types_registry_iris`. -/
 theorem registries_do_not_assert_sd_membership :
     (section349Claims.take 12).all (fun t => !(registryTriples.contains t)) = true := by decide
 
@@ -141,9 +147,9 @@ theorem example_prose :
   decide
 
 /-- 4 prose, "the graph named http://www.example/named-graph ... supports OWL2 RL entailment":
-in the graph the regime is `ent:OWL-RDF-Based` and the profile `prof:RL`; no triple mentions
-"OWL 2 RL entailment" as a regime of its own (there is none in the registry, see
-Observations). -/
+in the graph the regime is `ent:OWL-RDF-Based` and the profile `prof:RL`.  This pair is exactly
+the encoding SPARQL 1.1 Entailment Regimes 6.4.4 prescribes for OWL 2 RL (review NSPP-29); the
+prose is its informal summary.  Both IRIs are in the registries. -/
 theorem example_owl2rl_is_regime_plus_profile :
     exampleTurtle.contains ⟨.bnode "ng", .sd "entailmentRegime", .iri (.ent "OWL-RDF-Based")⟩ = true ∧
     exampleTurtle.contains ⟨.bnode "ng", .sd "supportedEntailmentProfile", .iri (.prof "RL")⟩ = true ∧

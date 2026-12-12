@@ -226,7 +226,11 @@ theorem forall_order :
     (parseRule XP 10 fa).isSome = true ∧ schemaValid doc = false := by
   decide
 
-/-- Retract with one TERM, two TERMs, and a Frame target are all schema-valid. -/
+/-- Retract with one TERM or two TERMs as target is accepted, three TERMs are not, by this
+module's validator. The validator backtracks over the `xs:choice` of the `target` content model, so
+this is the REPAIRED reading of Appendix 13 (observation O18): the published content model violates
+Unique Particle Attribution, libxml2 refuses to load the schema, and Xerces-J and the JDK validator
+reject the two-term target of Example 8.9 (review XRULE-12). -/
 theorem retract_targets :
     let doc (t : List (XNode (K ⊕ Var))) : XNode (K ⊕ Var) :=
       .elem .Document [.elem .payload [.elem .Group [.elem .sentence [.elem .Do [.elem .actions

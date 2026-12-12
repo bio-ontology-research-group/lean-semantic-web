@@ -91,9 +91,11 @@ theorem parse_counts :
 
 /-! ## Lexical productions on the examples of their sources -/
 
-/-- RFC 4646 Appendix B, "Examples of Language Tags": the language tags listed there as
-`langtag` forms are accepted. ("i-enochian" is a grandfathered tag and "x-whatever" a privateuse
-tag, neither matches the `langtag` production that §2.3 names.) -/
+/-- RFC 4646 Appendix B, "Examples of Language Tags": the 28 tags listed there that are
+`langtag` forms are accepted. The two other valid tags of that list, "i-enochian" (grandfathered)
+and "x-whatever" (private use), are rejected: §2.3 names the `langtag` production, not RFC 4646's
+`Language-Tag = langtag / privateuse / grandfathered`, so read literally an OWL 2 `languageTag`
+excludes them (Observation 21; see `languageTag_excludes_valid_tags`). -/
 theorem rfc4646_examples :
     ["de", "fr", "ja", "zh-Hant", "zh-Hans", "sr-Cyrl", "sr-Latn", "zh-Hans-CN", "sr-Latn-CS",
      "sl-rozaj", "sl-nedis", "de-CH-1901", "sl-IT-nedis", "sl-Latn-IT-nedis", "de-DE", "en-US",
@@ -120,6 +122,35 @@ theorem rfc4646_invalid :
     matchLangtag "ar-a-aaa-b-bbb-a-ccc".toList = true ∧
     noRepeatedSingleton "ar-a-aaa-b-bbb-a-ccc" = false ∧
     noRepeatedSingleton "en-a-myExt-b-another" = true := by decide
+
+/-- RFC 4646 §2.1, `privateuse = ("x"/"X") 1*("-" (1*8alphanum))`, as a whole tag. -/
+def matchPrivateuseTag (cs : List Char) : Bool :=
+  (privateuseOptR (splitSubtags cs)).any (·.isEmpty)
+
+/-- RFC 4646 §2.1, `grandfathered = 1*3ALPHA 1*2("-" (2*8alphanum))` (the ABNF production only;
+§2.2.8 further requires the tag to be registered, which is not modelled here). -/
+def matchGrandfatheredTag (cs : List Char) : Bool :=
+  match splitSubtags cs with
+  | t :: r => decide (1 ≤ t.length) && decide (t.length ≤ 3) && t.all isALPHA &&
+      decide (1 ≤ r.length) && decide (r.length ≤ 2) && r.all isAlnum28
+  | [] => false
+
+/-- RFC 4646 §2.1, `Language-Tag = langtag / privateuse / grandfathered`. Not used by the OWL
+model (§2.3 names `langtag`); stated only to compare the two (Observation 21). -/
+def matchLanguageTag (cs : List Char) : Bool :=
+  matchLangtag cs || matchPrivateuseTag cs || matchGrandfatheredTag cs
+
+/-- Observation 21 (review XOWL-17): the two valid tags of RFC 4646 Appendix B that are not
+`langtag` forms, "i-enochian" and "x-whatever", match BCP 47's `Language-Tag` but not the
+`langtag` production that §2.3 names, so an OWL 2 `languageTag` read literally excludes them.
+Every `langtag` example of Appendix B is also a `Language-Tag`. -/
+theorem languageTag_excludes_valid_tags :
+    matchLanguageTag "i-enochian".toList = true ∧ matchLangtag "i-enochian".toList = false ∧
+    matchLanguageTag "x-whatever".toList = true ∧ matchLangtag "x-whatever".toList = false ∧
+    matchLanguageTag "x".toList = false ∧
+    ["de", "zh-Hant", "sl-Latn-IT-nedis", "es-419", "de-CH-x-phonebk",
+     "zh-CN-a-myExt-x-private"].all (fun s => matchLanguageTag s.toList) = true := by
+  decide
 
 /-- RFC 3986 §1.1.2 example URIs (all IRIs), an IRI with a non-ASCII character, and two strings
 that are not absolute IRIs. -/

@@ -77,7 +77,9 @@ def noProtocolParams (ps : List (String × String)) : Bool :=
   ps.all (fun p => !(protocolParamNames.contains p.1))
 
 /-- The request's `Content-Type` header has no `charset` other than UTF-8 ("UTF-8 is the only
-valid charset here", 2.1.3). -/
+valid charset here", 2.1.3).  For `application/sparql-update` (2.2.2) the same rule comes from the
+media type registration in SPARQL 1.1 Update ("The encoding is always UTF-8"), not from the
+Protocol text. -/
 def utf8Only (r : Request) : Bool :=
   match hdr r.headers "Content-Type" with
   | none => true

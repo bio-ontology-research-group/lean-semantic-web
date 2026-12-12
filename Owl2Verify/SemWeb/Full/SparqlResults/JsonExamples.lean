@@ -145,6 +145,97 @@ theorem ex5_wf : ex5Doc.WF := by
   simp only [ex5Doc, List.mem_cons, List.not_mem_nil, or_false] at hμ
   rcases hμ with rfl | rfl <;> exact ⟨by decide, by decide⟩
 
-theorem ex5_conforms : JsonConforms ex5 := ⟨ex5Doc, ex5_reads, ex5_wf⟩
+theorem ex5_conforms : JsonConforms ex5 := ⟨ex5Doc, ex5_reads, ex5_wf.jsonWF, by decide⟩
+
+theorem ex2Select_conforms : JsonConforms ex2Select :=
+  ⟨ex2SelectDoc, ex2Select_reads, ex2Select_wf.jsonWF, by decide⟩
+theorem ex2Ask_conforms : JsonConforms ex2Ask :=
+  ⟨⟨⟨[], []⟩, .boolean true⟩, ex2Ask_reads, trivial, by decide⟩
+
+/-! ### Review corrections -/
+
+/-- Section 4.1 does not forbid `vars` in an ASK head (review NSPF-39): the reader accepts such
+a document and keeps the names. -/
+theorem ask_with_vars_reads :
+    fromJson (O [("head", O [("vars", A [S "x"])]), ("boolean", .bool true)])
+      = some ⟨⟨["x"], []⟩, .boolean true⟩ := by decide
+
+theorem ask_with_vars_conforms :
+    JsonConforms (O [("head", O [("vars", A [S "x"])]), ("boolean", .bool true)]) :=
+  ⟨⟨⟨["x"], []⟩, .boolean true⟩, ask_with_vars_reads, trivial, by decide⟩
+
+/-- Extra members of the top-level object are allowed (section 2: "Other keys ... may be
+present in the JSON Results Object") ... -/
+theorem extra_top_key_conforms :
+    JsonConforms (O [("head", O []), ("boolean", .bool true), ("x-extra", .null)]) :=
+  ⟨⟨⟨[], []⟩, .boolean true⟩, by decide, trivial, by decide⟩
+
+/-- ... but the `results` object has "a single key, "bindings"" (3.2): an extra member there is
+read (the reader is lenient, as deployed readers are) but does not conform. -/
+def extraResultsKey : Json :=
+  O [("head", O [("vars", A [S "x"])]),
+     ("results", O [("distinct", .bool false), ("bindings", A [])])]
+
+theorem extraResultsKey_reads :
+    fromJson extraResultsKey = some ⟨⟨["x"], []⟩, .bindings []⟩ := by decide
+theorem extraResultsKey_not_single : resultsSingleKey extraResultsKey = false := by decide
+
+/-! ### Test suite: W3C rdf-tests `sparql/sparql11/json-res` (hand-transcribed) -/
+
+private def tLit (v d : String) : Json :=
+  O [("datatype", S d), ("type", S "literal"), ("value", S v)]
+private def ex (s : String) : String := "http://example.org/" ++ s
+
+/-- jsonres01.srj (`SELECT * WHERE { ?s ?p ?o }`, data.ttl). -/
+def jsonres01 : Json :=
+  O [("head", O [("vars", A [S "s", S "p", S "o"])]),
+     ("results", O [("bindings", A [
+       O [("s", uriT (ex "s1")), ("p", uriT (ex "p1")), ("o", uriT (ex "s2"))],
+       O [("s", uriT (ex "s2")), ("p", uriT (ex "p2")), ("o", litT "foo")],
+       O [("s", uriT (ex "s3")), ("p", uriT (ex "p2")), ("o", litT "bar")],
+       O [("s", uriT (ex "s4")), ("p", uriT (ex "p4")), ("o", tLit "4" xsdInteger)],
+       O [("s", uriT (ex "s5")), ("p", uriT (ex "p5")), ("o", tLit "5" xsdDecimal)],
+       O [("s", uriT (ex "s6")), ("p", uriT (ex "p6")), ("o", O [("type", S "bnode"), ("value", S "b0")])]])])]
+
+/-- The solutions of jsonres01, as the query over data.ttl gives them. -/
+def jsonres01Doc : SrDoc :=
+  ⟨⟨["s", "p", "o"], []⟩, .bindings [
+    [("s", .iri (ex "s1")), ("p", .iri (ex "p1")), ("o", .iri (ex "s2"))],
+    [("s", .iri (ex "s2")), ("p", .iri (ex "p2")), ("o", .lit "foo" .plain)],
+    [("s", .iri (ex "s3")), ("p", .iri (ex "p2")), ("o", .lit "bar" .plain)],
+    [("s", .iri (ex "s4")), ("p", .iri (ex "p4")), ("o", .lit "4" (.typed xsdInteger))],
+    [("s", .iri (ex "s5")), ("p", .iri (ex "p5")), ("o", .lit "5" (.typed xsdDecimal))],
+    [("s", .iri (ex "s6")), ("p", .iri (ex "p6")), ("o", .bnode "b0")]]⟩
+
+theorem jsonres01_reads : fromJson jsonres01 = some jsonres01Doc := by decide
+
+/-- data.ttl has `:s3 :p2 "bar"^^xsd:string`; the expected result writes it as a simple literal.
+The two are the same term only under RDF 1.1 (`Term.rdf11`, Observation 6). -/
+theorem jsonres01_bar_rdf11 :
+    Term.Rdf11Eq (.lit "bar" (.typed xsdString)) (.lit "bar" .plain) := by
+  unfold Term.Rdf11Eq; decide
+
+/-- jsonres02.srj (OPTIONAL: `p2`, `o2` unbound in all but the first row); its first two of six
+solutions (the other four are those of jsonres01). -/
+def jsonres02 : Json :=
+  O [("head", O [("vars", A [S "s", S "p", S "o", S "p2", S "o2"])]),
+     ("results", O [("bindings", A [
+       O [("s", uriT (ex "s1")), ("p", uriT (ex "p1")), ("o", uriT (ex "s2")),
+          ("p2", uriT (ex "p2")), ("o2", litT "foo")],
+       O [("s", uriT (ex "s2")), ("p", uriT (ex "p2")), ("o", litT "foo")]])])]
+
+theorem jsonres02_reads :
+    fromJson jsonres02 = some ⟨⟨["s", "p", "o", "p2", "o2"], []⟩, .bindings [
+      [("s", .iri (ex "s1")), ("p", .iri (ex "p1")), ("o", .iri (ex "s2")),
+       ("p2", .iri (ex "p2")), ("o2", .lit "foo" .plain)],
+      [("s", .iri (ex "s2")), ("p", .iri (ex "p2")), ("o", .lit "foo" .plain)]]⟩ := by decide
+
+/-- jsonres03.srj and jsonres04.srj (ASK, true and false). -/
+theorem jsonres03_reads :
+    fromJson (O [("head", O []), ("boolean", .bool true)]) = some ⟨⟨[], []⟩, .boolean true⟩ := by
+  decide
+theorem jsonres04_reads :
+    fromJson (O [("head", O []), ("boolean", .bool false)]) = some ⟨⟨[], []⟩, .boolean false⟩ := by
+  decide
 
 end Owl2Verify.SemWeb.Full.SparqlResults

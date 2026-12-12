@@ -119,8 +119,9 @@ theorem S2_classes_same_extension_differ :
 /-- 2.6, 2.7 (non-normative): `rdf:HTML` and `rdf:XMLLiteral` as instances of `rdfs:Datatype`
     and subclasses of `rdfs:Literal` are NOT derivable by the rules from the axiomatic triples
     of RDF 1.1 Semantics (D = {rdf:langString, xsd:string}); the closure is certified closed
-    (`clAx_closed`).  This is a non-derivability result for the rule engine, not a proof of
-    non-entailment (a countermodel is not built here). -/
+    (`clAx_closed`).  This is a non-derivability result for the rule engine; the countermodel
+    for the instance-of-rdfs:Datatype part is `S2_6_7_HTML_XMLLiteral_not_entailed`
+    (`Completion.lean`). -/
 theorem S2_6_7_HTML_XMLLiteral_not_derived :
     tp S.HTML S.type S.Datatype ∉ clAx ∧ tp S.HTML S.subClassOf S.Literal ∉ clAx ∧
     tp S.XMLLiteral S.type S.Datatype ∉ clAx ∧ tp S.XMLLiteral S.subClassOf S.Literal ∉ clAx := by
@@ -416,7 +417,10 @@ theorem S5_3_reification (S0 R : N) :
 
 /-- 5.3.3 "S rdf:predicate P states ... that P is an instance of rdf:Property": the rules do
     NOT derive `P rdf:type rdf:Property` from `S rdf:predicate P` (the range of `rdf:predicate`
-    is `rdfs:Resource`).  Closure certified closed; non-derivability, not a countermodel. -/
+    is `rdfs:Resource`).  Closure certified closed; non-derivability.  The countermodel (proof of
+    non-entailment) is `S5_3_3_predicate_not_Property_entailed` in `Completion.lean`.  This is
+    RDF 1.1 erratum 31 (review NRDFM-1, KNOWN), fixed in RDF 1.2 Schema ("P is an instance of
+    rdfs:Resource"). -/
 theorem S5_3_3_predicate_not_Property :
     tp (.ext "P") S.type S.Property ∉
       closure 3 (mtAxioms 2 ++ [tp (.ext "S") S.predicate (.ext "P")]) ∧
@@ -426,7 +430,9 @@ theorem S5_3_3_predicate_not_Property :
 /-- 5.2.4 "L rdf:rest rdf:nil states that L is an instance of rdf:List that has one item; that
     item can be indicated using the rdf:first property" and the Note in 5.2 ("RDFS does not
     require ... that a list-like structure have a first element"): the rules derive no
-    `rdf:first` triple from `L rdf:rest rdf:nil`. -/
+    `rdf:first` triple from `L rdf:rest rdf:nil`.  "has one item" is informal intent, not a
+    defect (review NRDFM-2 refuted the observation); the countermodel for the Note is
+    `S5_2_note_first_not_required` in `Completion.lean`. -/
 theorem S5_2_4_rest_nil_no_first :
     (closure 3 (mtAxioms 2 ++ [tp (.ext "L") S.rest S.nil])).all (fun t => t.p != S.first) = true ∧
     isClosed (closure 3 (mtAxioms 2 ++ [tp (.ext "L") S.rest S.nil])) = true := by

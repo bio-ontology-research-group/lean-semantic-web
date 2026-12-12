@@ -16,8 +16,17 @@ namespace Owl2Verify.SemWeb.Full.Ldp
 section Basic
 variable (P : Policy) (σ : Server) (rq : Req)
 
-theorem serve_none (h : σ.get? rq.uri = none) : serve P σ rq = ({ status := 404 }, σ) := by
-  simp [serve, h]
+/-- An unhosted URI is answered 404 without change, except a PUT (creation by PUT, 4.2.4.6). -/
+theorem serve_none (h : σ.get? rq.uri = none) (hm : rq.method ≠ .PUT) :
+    serve P σ rq = ({ status := 404 }, σ) := by
+  simp [serve, h, hm]
+
+/-- An unhosted URI when the request is a PUT: creation by PUT if the policy allows it, 404
+otherwise. -/
+theorem serve_none_put (h : σ.get? rq.uri = none) :
+    serve P σ rq = (if rq.method = .PUT ∧ P.supportsPut = true ∧ P.createByPut = true then
+      putCreate P σ rq else ({ status := 404 }, σ)) := by
+  simp only [serve, h]
 
 theorem serve_fst {r : Res} (h : σ.get? rq.uri = some r) :
     (serve P σ rq).1 = decorate P (dispatch P σ r rq).2 r rq (dispatch P σ r rq).1 := by

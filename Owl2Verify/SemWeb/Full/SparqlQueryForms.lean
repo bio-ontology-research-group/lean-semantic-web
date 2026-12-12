@@ -10,6 +10,9 @@ import Owl2Verify.SemWeb.Full.SparqlQueryForms.ExamplesSimple
 import Owl2Verify.SemWeb.Full.SparqlQueryForms.ExamplesSyntax
 import Owl2Verify.SemWeb.Full.SparqlQueryForms.ExamplesPatterns
 import Owl2Verify.SemWeb.Full.SparqlQueryForms.ExamplesDatasets
+import Owl2Verify.SemWeb.Full.SparqlQueryForms.Update
+import Owl2Verify.SemWeb.Full.SparqlQueryForms.ExamplesTests
+import Owl2Verify.SemWeb.Full.SparqlQueryForms.LL1
 
 /-!
   Owl2Verify.SemWeb.Full.SparqlQueryForms
@@ -31,7 +34,13 @@ import Owl2Verify.SemWeb.Full.SparqlQueryForms.ExamplesDatasets
   * `Run`: property path evaluation (18.4), aggregates (18.5), evaluation (18.6), datasets
     (13.2), query forms;
   * `Rules`: prose restrictions as checks (5.1.1, 10.1, 11, 11.4, 19.5, 19.6, 19.8 notes);
-  * `Harness` and `Examples*`: the worked examples.
+  * `Harness` and `Examples*`: the worked examples;
+  * `Update` (completion pass): the UpdateUnit entry point of the grammar ([3], [29]-[52])
+    and the restrictions of 19.6 and 19.8 notes 8-10 on update requests;
+  * `ExamplesTests` (completion pass): the W3C update syntax tests (syntax-update-1, all 54)
+    and syntax-BINDscope1-8;
+  * `LL1` (completion pass): the grammar [1]-[138] as data and the check of 19.8 note 4
+    ("The SPARQL grammar is LL(1)").
 
   Coverage and observations: `audit/semweb/coverage/sparql-query-forms.md`.
 -/

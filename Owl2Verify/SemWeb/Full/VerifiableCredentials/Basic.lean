@@ -341,6 +341,55 @@ def approxIsUrl (s : String) : Bool :=
 def approxIsDataUrl (s : String) : Bool :=
   startsWith s "data:" && hasChar s ','
 
+/-- RFC 2045 `token`: 1*<any (US-ASCII) CHAR except SPACE, CTLs, or tspecials>. -/
+def isTokenChar (c : Char) : Bool :=
+  Nat.blt 32 c.toNat && Nat.blt c.toNat 127 && !("()<>@,;:\\\"/[]?=".toList.contains c)
+
+/-- RFC 2396 `uric = reserved | unreserved | escaped` (one character; `%` is checked with the two
+hexadecimal digits that follow it by `allUric`). -/
+def isUricChar (c : Char) : Bool :=
+  isAlnumC c || "-_.!~*'()".toList.contains c || ";/?:@&=+$,".toList.contains c
+
+def isHexC (c : Char) : Bool :=
+  isDig c || (Nat.ble 65 c.toNat && Nat.ble c.toNat 70) || (Nat.ble 97 c.toNat && Nat.ble c.toNat 102)
+
+/-- `*urlchar` of RFC 2397 (= `*uric` of RFC 2396, with `escaped = "%" hex hex`). -/
+def allUric : List Char → Bool
+  | [] => true
+  | '%' :: a :: b :: r => isHexC a && isHexC b && allUric r
+  | '%' :: _ => false
+  | c :: r => isUricChar c && allUric r
+
+/-- RFC 2397, section 3:
+`dataurl := "data:" [ mediatype ] [ ";base64" ] "," data`,
+`mediatype := [ type "/" subtype ] *( ";" parameter )`, `parameter := attribute "=" value`,
+`data := *urlchar`; `type`, `subtype`, `attribute`, `value` are RFC 2045 tokens.  Modelling
+note: a `value` written as an RFC 822 quoted-string is not accepted. -/
+def isDataUrlRfc2397 (s : String) : Bool :=
+  let l := s.toList
+  if !("data:".toList.isPrefixOf l) then false
+  else
+    let rest := l.drop 5
+    let header := rest.takeWhile (· != ',')
+    let after := rest.dropWhile (· != ',')
+    match after with
+    | ',' :: data =>
+      let parts := splitOnChar ';' header
+      let (mt, params) := match parts with
+        | p :: ps => (p, ps)
+        | [] => ([], [])
+      let mtOk := mt.isEmpty || (match splitOnChar '/' mt with
+        | [t, u] => !t.isEmpty && !u.isEmpty && t.all isTokenChar && u.all isTokenChar
+        | _ => false)
+      let params' := match params.getLast? with
+        | some p => if p == "base64".toList then params.dropLast else params
+        | none => params
+      let paramOk := params'.all (fun p => match splitOnChar '=' p with
+        | [a, v] => !a.isEmpty && !v.isEmpty && a.all isTokenChar && v.all isTokenChar
+        | _ => false)
+      mtOk && paramOk && allUric data
+    | _ => false
+
 /-- Approximation of "a valid media type": `type "/" subtype` with RFC 6838 restricted names;
 parameters after `;` are not inspected. -/
 def approxIsMediaType (s : String) : Bool :=

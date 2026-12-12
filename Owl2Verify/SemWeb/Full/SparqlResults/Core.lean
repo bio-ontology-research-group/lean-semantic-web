@@ -117,6 +117,53 @@ theorem mapOpt_map_id {α β : Type} (f : β → Option α) (g : α → β) (l :
   have := mapOpt_map f g l id hf
   simpa using this
 
+/-! ## Order of the header variables (XML 2.2, JSON 3.1.1) -/
+
+/-- The projection of the query the results come from: an explicit `SELECT ?v1 ... ?vn` list,
+or `SELECT *` over the in-scope variables of the pattern. -/
+inductive Projection where
+  | explicit (vars : List String)
+  | star (inScope : List String)
+  deriving DecidableEq, Repr
+
+/-- XML 2.2: "The order of the variable names in the sequence is the order of the variable
+names given to the argument of the SELECT statement in the SPARQL query.  If SELECT * is used,
+the order of the names is undefined."  JSON 3.1.1: "The order of variable names should
+correspond to the variables in the SELECT clause of the query, unless the query is of the form
+SELECT * in which case order is not significant."  For `SELECT *` the header lists the in-scope
+variables in any order (a permutation). -/
+def HeadOrderOk (p : Projection) (vars : List String) : Prop :=
+  match p with
+  | .explicit l => vars = l
+  | .star sc => vars.Perm sc
+
+/-! ## RDF 1.1 reading of the literal kinds -/
+
+def xsdString : String := "http://www.w3.org/2001/XMLSchema#string"
+
+/-- Under RDF 1.1 a simple literal (`plain`) and a literal typed `xsd:string` are the same
+term.  `Term.rdf11` maps both to one representative (`plain`); every other term is unchanged.
+The formats themselves were written for RDF 1.0 and encode the two differently. -/
+def Term.rdf11 : Term → Term
+  | .lit s (.typed d) => if d = xsdString then .lit s .plain else .lit s (.typed d)
+  | t => t
+
+/-- RDF 1.1 term equality. -/
+def Term.Rdf11Eq (a b : Term) : Prop := a.rdf11 = b.rdf11
+
+theorem Term.rdf11_idem (t : Term) : t.rdf11.rdf11 = t.rdf11 := by
+  cases t with
+  | iri => rfl
+  | bnode => rfl
+  | lit s k =>
+    cases k with
+    | plain => rfl
+    | lang => rfl
+    | typed d => by_cases h : d = xsdString <;> simp [Term.rdf11, h]
+
+/-- The solution with every term replaced by its RDF 1.1 representative. -/
+def Solution.rdf11 (μ : Solution) : Solution := μ.map (fun p => (p.1, p.2.rdf11))
+
 /-- Well-known IRIs used by the formats' examples. -/
 def xsdInteger : String := "http://www.w3.org/2001/XMLSchema#integer"
 def xsdDecimal : String := "http://www.w3.org/2001/XMLSchema#decimal"
@@ -141,5 +188,40 @@ def table11Rows : SolutionSeq :=
     [("x", .iri "http://example/x")],
     [("x", .bnode "b1"), ("literal", .lit "String-with-lang" (.lang "en"))],
     [("x", .bnode "b1"), ("literal", .lit "123" (.typed xsdInteger))] ]
+
+/-! ## Solutions of the W3C test suite `sparql11/csv-tsv-res` (hand-transcribed) -/
+
+private def exo (s : String) : String := "http://example.org/" ++ s
+
+/-- `SELECT * WHERE { ?s ?p ?o } ORDER BY ?s ?p ?o` over `csv-tsv-res/data.ttl`
+(`:s3 :p3 "bar"^^xsd:string`, `:s4 :p4 4`, `:s5 :p5 5.5`, `:s6 :p6 _:o6`; the blank node's label
+in a results document is arbitrary, `a` here). -/
+def testData1Sols (bl : String) : SolutionSeq :=
+  [ [("s", .iri (exo "s1")), ("p", .iri (exo "p1")), ("o", .iri (exo "s2"))],
+    [("s", .iri (exo "s2")), ("p", .iri (exo "p2")), ("o", .lit "foo" .plain)],
+    [("s", .iri (exo "s3")), ("p", .iri (exo "p3")), ("o", .lit "bar" (.typed xsdString))],
+    [("s", .iri (exo "s4")), ("p", .iri (exo "p4")), ("o", .lit "4" (.typed xsdInteger))],
+    [("s", .iri (exo "s5")), ("p", .iri (exo "p5")), ("o", .lit "5.5" (.typed xsdDecimal))],
+    [("s", .iri (exo "s6")), ("p", .iri (exo "p6")), ("o", .bnode bl)] ]
+
+/-- The same query over `csv-tsv-res/data2.ttl` ("some corner cases of typed literals"). -/
+def testData2Sols : SolutionSeq :=
+  [ [("s", .iri (exo "s1")), ("p", .iri (exo "p1")), ("o", .lit "1" (.typed xsdString))],
+    [("s", .iri (exo "s2")), ("p", .iri (exo "p2")), ("o", .lit "2.2" (.typed xsdDecimal))],
+    [("s", .iri (exo "s3")), ("p", .iri (exo "p3")),
+      ("o", .lit "-3" (.typed "http://www.w3.org/2001/XMLSchema#negativeInteger"))],
+    [("s", .iri (exo "s4")), ("p", .iri (exo "p4")), ("o", .lit "4,4" (.typed xsdString))],
+    [("s", .iri (exo "s5")), ("p", .iri (exo "p5")),
+      ("o", .lit "5,5" (.typed "http://example.org/myCustomDatatype"))],
+    [("s", .iri (exo "s6")), ("p", .iri (exo "p6")), ("o", .lit "1.0E6" (.typed xsdDouble))],
+    [("s", .iri (exo "s7")), ("p", .iri (exo "p7")),
+      ("o", .lit "a7" (.typed "http://www.w3.org/2001/XMLSchema#hexBinary"))] ]
+
+/-- A text given as its lines, each ended by LF.  (Test texts are stored line by line: the
+kernel decodes a long `String` literal in time quadratic in its length.) -/
+def linesLF (ls : List String) : List Char := ls.flatMap (fun l => l.toList ++ ['\n'])
+
+/-- The same with CRLF line ends. -/
+def linesCRLF (ls : List String) : List Char := ls.flatMap (fun l => l.toList ++ ['\r', '\n'])
 
 end Owl2Verify.SemWeb.Full.SparqlResults

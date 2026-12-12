@@ -71,25 +71,42 @@ theorem serve_c4_3_2_3 (P : Policy) (σ : Server) (rq : Req) : c4_3_2_3 σ rq (s
   rw [h1]
   simp [decorate_contentType, doGet, hne, negotiate, hacc, hnot, hpos]
 
-/-- 4.3.1.10 (containment and membership triples of the stored state are explicit in the
-unhinted representation). -/
-theorem serve_c4_3_1_10 (P : Policy) (σ : Server) (rq : Req) : c4_3_1_10 σ rq (serve P σ rq).1 := by
-  intro r hh hc hm hp g hg
+/-- 4.3.1.10: stored triples (containment triples included) and the membership triples in
+which the resource is the membership resource are explicit in the unhinted representation; a
+container's own membership triples too when the policy counts them as its state. -/
+theorem serve_c4_3_1_10 (P : Policy) (σ : Server) (rq : Req) :
+    c4_3_1_10 P σ rq (serve P σ rq).1 := by
+  intro r hh hrs hm hp g hg
   obtain ⟨h1, _⟩ := serve_get P σ rq r hh hm
-  have hne := ne_nr_of_isContainer hc
+  have hne := ne_nr_of_isRS hrs
   rw [h1] at hg
   simp only [decorate_graph] at hg
   unfold doGet at hg
   simp only [hne, if_false] at hg
   split at hg
   · simp at hg
-  · simp [hc, hp, select, parts] at hg
-    subst hg
-    constructor
-    · intro t ht
-      by_cases hct : containmentShape r.uri t = true <;> simp [hct, ht]
-    · intro t ht
-      simp [ht]
+  · by_cases hc : r.model.isContainer = true
+    · cases hu : P.membersInContainer
+      · simp [hc, hp, select, parts, hu] at hg
+        subst hg
+        refine ⟨?_, ?_, ?_⟩
+        · intro t ht
+          by_cases hct : containmentShape r.uri t = true <;> simp [hct, ht]
+        · intro t ht; simp [ht]
+        · intro _ h; simp at h
+      · simp [hc, hp, select, parts, hu] at hg
+        subst hg
+        refine ⟨?_, ?_, ?_⟩
+        · intro t ht
+          by_cases hct : containmentShape r.uri t = true <;> simp [hct, ht]
+        · intro t ht; simp [ht]
+        · intro _ _ t ht; simp [ht]
+    · simp [hc] at hg
+      subst hg
+      refine ⟨?_, ?_, ?_⟩
+      · intro t ht; simp [effGraph, ht]
+      · intro t ht; simp [effGraph, ht]
+      · intro h; simp [hc] at h
 
 /-- The selection for an `include` hint naming only the minimal-container portion. -/
 theorem select_minimal (pt : Parts) (h : Hints) (hr : h.retRep = true)
@@ -120,14 +137,15 @@ theorem doGet_head (P : Policy) (σ : Server) (r : Res) (rq : Req) :
   all_goals first | rfl | (exfalso; contradiction)
 
 set_option maxHeartbeats 1000000 in
-/-- 4.2.6.1 and the note of 4.2.6: HEAD answers with the headers of GET and no entity. -/
-theorem serve_c4_2_6_1 (P : Policy) (σ : Server) (rqGet rqHead : Req) :
-    c4_2_6_1 σ rqGet rqHead (serve P σ rqGet).1 (serve P σ rqHead).1 := by
+/-- The notes of 4.2.6 and 5.2.6 (RFC 7231 SHOULD): HEAD answers with the headers of GET and
+no entity.  (Before the completion pass this theorem was `serve_c4_2_6_1`.) -/
+theorem serve_head_same_headers (P : Policy) (σ : Server) (rqGet rqHead : Req) :
+    c4_2_6_sameHeaders σ rqGet rqHead (serve P σ rqGet).1 (serve P σ rqHead).1 := by
   intro hg hh
   subst hh
   cases hu : σ.get? rqGet.uri with
   | none =>
-    rw [serve_none P σ rqGet hu, serve_none P σ { rqGet with method := .HEAD } hu]
+    rw [serve_none P σ rqGet hu (by simp [hg]), serve_none P σ { rqGet with method := .HEAD } hu (by simp)]
   | some r =>
     obtain ⟨h1, _⟩ := serve_get P σ rqGet r hu hg
     obtain ⟨h2, _⟩ := serve_head P σ { rqGet with method := .HEAD } r hu rfl
@@ -138,7 +156,16 @@ theorem serve_c4_2_6_1 (P : Policy) (σ : Server) (rqGet rqHead : Req) :
     dsimp only
     simp only [Bool.false_eq_true, if_false]
     repeat' split
-    all_goals first | (exfalso; contradiction) | simp [decorate, hg]
+    all_goals first | (exfalso; contradiction) | simp [decorate, hg, problemOf]
+
+/-- 4.2.6.1: HEAD is supported on every LDPR (200 or 406, never 405). -/
+theorem serve_c4_2_6_1 (P : Policy) (σ : Server) (rq : Req) : c4_2_6_1 σ rq (serve P σ rq).1 := by
+  rintro ⟨r, h⟩ hm
+  rw [serve_fst P σ rq h]
+  simp only [decorate_status]
+  simp [dispatch, allowed, hm, doGet]
+  repeat' split
+  all_goals simp
 
 /-! ### Membership: POST and DELETE -/
 
@@ -388,7 +415,7 @@ theorem serve_post_not415 (P : Policy) (σ : Server) (rq : Req) (g : List RTripl
     (hm : rq.method = .POST) (hb : rq.body = .rdf g) (hct : (rq.contentType.getD turtle) ∈ P.acceptPost) :
     (serve P σ rq).1.status ≠ 415 := by
   cases hh : σ.get? rq.uri with
-  | none => rw [serve_none P σ rq hh]; simp
+  | none => rw [serve_none P σ rq hh (by simp [hm])]; simp
   | some r =>
     rcases serve_post_cases P σ rq r hh hm with ⟨_, h405 | ⟨n, hp, hs⟩⟩ | ⟨p, _, _, h201, _⟩
     · omega

@@ -47,6 +47,21 @@ def rdfsNS : String := "http://www.w3.org/2000/01/rdf-schema#"
 def owlNS : String := "http://www.w3.org/2002/07/owl#"
 def swrlNS : String := "http://www.w3.org/2003/11/swrl#"
 
+/-- Section 2, the namespace table ("Namespace name | Namespace"): the four prefixes the
+  document uses, with the namespace names this module defines for them. -/
+def section2Namespaces : List (String × String) :=
+  [("rdf", rdfNS), ("rdfs", rdfsNS), ("xsd", xsdNS), ("owl", owlNS)]
+
+/-- The table of Section 2, transcribed from the document. -/
+example : section2Namespaces =
+    [("rdf", "http://www.w3.org/1999/02/22-rdf-syntax-ns#"),
+     ("rdfs", "http://www.w3.org/2000/01/rdf-schema#"),
+     ("xsd", "http://www.w3.org/2001/XMLSchema#"),
+     ("owl", "http://www.w3.org/2002/07/owl#")] := by decide
+
+/-- `owl:Thing` (used by the semantics, `Core.lean`) is in the owl namespace of the table. -/
+example : owlThing = owlNS ++ "Thing" := by decide
+
 def rdfType : String := rdfNS ++ "type"
 def rdfFirst : String := rdfNS ++ "first"
 def rdfRest : String := rdfNS ++ "rest"

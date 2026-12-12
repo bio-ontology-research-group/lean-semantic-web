@@ -187,8 +187,9 @@ theorem concat_eq_resolution_cases :
     §11.2 rules prepend the base IRI and produce `http://example.com/1:x`; but `1:x` is not a
     relative reference either (RFC 3986 §4.2: the first segment of a relative-path reference
     contains no colon), and parsing it with Appendix B treats `1` as a scheme, so §5.2
-    resolution returns `1:x`.  The claimed equivalence therefore needs a fifth condition
-    (Observation O14 in the coverage file). -/
+    resolution returns `1:x`.  The equivalence sentence of §4 (explanatory; §11.2 fixes
+    processor behaviour) therefore needs a further condition (Observation O14 in the coverage
+    file; see also `concat_ne_resolution_dotbase`). -/
 theorem concat_ne_resolution_colon :
     concatEqualsResolution "http://example.com/" "1:x" = true ∧
     rfc3986Resolve "http://example.com/" "1:x" = "1:x" ∧
@@ -201,5 +202,16 @@ theorem concat_ne_resolution_when_conditions_fail :
     rfc3986Resolve "http://example.com/base" "x" = "http://example.com/x" ∧
     concatEqualsResolution "http://example.com/a/" "../x" = false ∧
     rfc3986Resolve "http://example.com/a/" "../x" = "http://example.com/x" := by decide
+
+/-- The four §4 conditions say nothing about dot segments in the base IRI (review XMAP-5).
+    Base `http://example.com/a/../` (no `?` or `#`, ends in `/`) and relative IRI `r/1` (no
+    leading `/`, no `.` or `..` segment) meet all four, yet §11.2 concatenation gives
+    `http://example.com/a/../r/1` and RFC 3986 §5.2 (merge, then remove_dot_segments) gives
+    `http://example.com/r/1`.  Processors follow §11.2 and concatenate; the §4 sentence is
+    explanatory and false here. -/
+theorem concat_ne_resolution_dotbase :
+    concatEqualsResolution "http://example.com/a/../" "r/1" = true ∧
+    rfc3986Resolve "http://example.com/a/../" "r/1" = "http://example.com/r/1" ∧
+    "http://example.com/a/../" ++ "r/1" = "http://example.com/a/../r/1" := by decide
 
 end Owl2Verify.SemWeb.Full.R2rml

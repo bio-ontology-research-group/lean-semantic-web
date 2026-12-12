@@ -370,11 +370,11 @@ All by `decide +kernel` on the executable functions unless noted; files `Example
 - O20. 4.4.5 "for each non-empty language tag that is used by at least two value nodes":
   BCP 47 tags are case-insensitive (RFC 5646 2.1.1), while RDF 1.1 compares literals
   character by character; whether "a"@en and "b"@EN use "the same language tag" is not said.
-  Choice: character-by-character comparison (unchanged from the first pass). New, minor.
+  Choice: character-by-character comparison (unchanged from the first pass). New, minor. Review (2nd round): CONFIRMED-NARROW, XQS-13; both readings have support in RDF 1.1 Concepts; all five validators tested (pySHACL, Jena, TopBraid, Corese, rdf-validate-shacl) treat tags differing only in case as the same tag, unlike the character-by-character choice kept here.
 - O21. 2.1.5 "A shape should not have more than one value for sh:message with the same
   language tag" (likewise 2.3.2.1, 3.6.2.7, 6.2.2): xsd:string values have no language tag, so
   whether two plain-string messages break the recommendation is not said. Choice: only
-  non-empty tags count. New, minor.
+  non-empty tags count. New, minor. Review (2nd round): CONFIRMED-NARROW, XQS-14; the SHACL 1.2 Core draft settles it the other way ("nor multiple values with datatype xsd:string"); the choice here stays a reading of 1.1.
 - O22. Appendix C versus Appendix B on ill-typed integers: the syntax rules only say "literals
   with datatype xsd:integer" (so "abc"^^xsd:integer passes, O18), while SHACL-SHACL uses
   `sh:datatype xsd:integer`, which by 4.1.2 rejects ill-typed literals. Appendix C says "If
@@ -383,7 +383,7 @@ All by `decide +kernel` on the executable functions unless noted; files `Example
   shapes graph is in error here, although it is the stricter and more sensible reading. Choice:
   both transcribed as written (`wellFormed` accepts, SHACL-SHACL rejects); recorded by
   `shshCases_rules` and the evaluation note in Completion.lean. New; the same gap as O18 seen
-  from the other side.
+  from the other side. Review (2nd round): CONFIRMED-NARROW, XQS-15; all four SHACL-SHACL runs reject the ill-typed literal, i.e. practice follows Appendix C against its own precedence rule.
 
 ## Axioms check
 
@@ -454,3 +454,15 @@ Still simplified or omitted, and why:
 - The 16 parameter rows stay parameters (SPARQL engine, regular expressions, datatype
   lexical spaces beyond the integer types, entailment regimes, graph loading); none is small
   enough to transcribe from its own source.
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-query-shapes.md`. Its items for this module are XQS-13 (O20), XQS-14 (O21) and XQS-15 (O22), all CONFIRMED-NARROW.
+
+Corrections: none to the Lean; verdicts recorded at the end of O20, O21, O22, including what practice and the SHACL 1.2 draft do.
+
+Reviewer claims not followed:
+- XQS-13 notes that all five validators compare language tags case-insensitively for sh:uniqueLang, unlike the character-by-character comparison kept here. The review also says both readings have support in RDF 1.1 Concepts, so this is not a mis-transcription; the 1.1 choice is kept and the practice is recorded in O20.
+- XQS-14: the SHACL 1.2 draft counts plain strings as clashing messages; this module translates SHACL 1.1, whose text does not say so, so the choice of O21 is kept.
+
+Rows moved to full: none. Counts unchanged (153 items: 129 full, 6 simplified, 16 parameter, 2 omitted); the simplified and omitted rows remain for the reasons in the Completion pass (readings the text leaves open, a SPARQL parser needed for textual $PATH substitution, a MAY, and non-normative prose).

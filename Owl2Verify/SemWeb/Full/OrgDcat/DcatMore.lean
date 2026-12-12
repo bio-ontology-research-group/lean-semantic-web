@@ -37,8 +37,10 @@ private def mkV (k : String) (s : Term) (d : String) : Violation := ‚ü®k, s, d‚ü
       `time:TemporalEntity`; `time:Instant` and `time:Interval` are sub-classes of
       `time:TemporalEntity`, `time:ProperInterval` of `time:Interval`: the saved OWL-Time file);
     * 6.16.1: the range `locn:Geometry` of `locn:geometry`, "the geometry could be encoded by a
-      literal, as WKT (geosparql:wktLiteral)": the range is the union of the class and the
-      datatype;
+      literal, as WKT (geosparql:wktLiteral)": the stated range already admits WKT literals
+      (`dcatDatatypes.literalOk`); the union of the class and the datatype written here is
+      implied by the stated range and adds nothing (kept for `dcatGeoOnt`; second correction
+      pass, XVOC-18: it is not a widening the text requires);
     * 6.4.15, 6.4.18, 15: the PROV-O axioms the notes rely on (saved PROV-O file: domain of
       `prov:qualifiedInfluence` is `unionOf(Activity, Agent, Entity)`, range `prov:Influence`;
       `prov:EntityInfluence`, `prov:AgentInfluence` sub-classes of `prov:Influence`,

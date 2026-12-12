@@ -304,23 +304,37 @@ def Rule.consequences (d : Rule) : List Rule := d.linked "odrl:consequence"
 def World.consequencesFulfilled (w : World) (store : List Constraint) (d : Rule) : Bool :=
   d.consequences.all (w.dutyDirect store)
 
-/-- IM 2.6.3 / 2.6.6, reading B ("the original obligation or duty, as well as the consequence
-Duties MUST all be fulfilled"; "all consequence Duties MUST also be fulfilled to set the final
-state of the Permission/Obligation Duty to fulfilled"): the duty is fulfilled directly, or a
-consequence has been triggered (the duty failed and has consequences), the original action has
-been exercised (constraints relaxed, IM 2.6.3 Note, by `World.relaxed`), and every consequence
-is fulfilled. -/
+/-- IM 2.6.3 / 2.6.6 duty fulfilment.  IM 2.6.3, first paragraph in full: "A Duty is
+fulfilled if all constraints are satisfied and if its action, with all refinements satisfied,
+has been exercised. If its action has not been exercised, then all consequences must also be
+fulfilled to fulfil the Duty. That is, consequences are additional Duties that must also be
+fulfilled."; later in 2.6.3: "the original obligation or duty, as well as the consequence
+Duties MUST all be fulfilled"; IM 2.6.6: "all consequence Duties MUST also be fulfilled to set
+the final state of the Permission/Obligation Duty to fulfilled".  The three passages say the
+same thing: consequences never replace the original duty, they are added to it.  So the duty is
+fulfilled directly, or a consequence has been triggered (the duty failed and has consequences),
+the original action has still been exercised (with its constraints relaxed, IM 2.6.3 Note
+"ODRL implementations SHOULD provide mechanisms to allow the original duty/obligation to be
+satisfiable post triggering a consequence", by the parameter `World.relaxed`), and every
+consequence is fulfilled.  (An earlier version also defined a "reading A" in which the
+consequences could stand in for the unexercised action; the sentence "That is, consequences are
+additional Duties that must also be fulfilled" excludes it, so it was removed.) -/
 def World.dutyFulfilled (w : World) (store : List Constraint) (d : Rule) : Bool :=
   w.dutyDirect store d
   || (!d.consequences.isEmpty && w.relaxed d && w.exercised store d
       && w.consequencesFulfilled store d)
 
-/-- IM 2.6.3 first paragraph read literally, reading A: "A Duty is fulfilled if all
-constraints are satisfied and if its action ... has been exercised. If its action has not been
-exercised, then all consequences must also be fulfilled to fulfil the Duty": constraints
-satisfied, and the action exercised or all consequences fulfilled. -/
-def World.dutyFulfilledA (w : World) (store : List Constraint) (d : Rule) : Bool :=
-  w.active store d && (w.exercised store d || (!d.consequences.isEmpty && w.consequencesFulfilled store d))
+/-- IM 2.6.3 "The Duty class also has these additional requirements: The Party obligated to
+perform the duty MUST have the ability to exercise the Duty Action. The Party obligated to
+perform the duty MUST satisfy the Duty."  Whether a party has the ability to exercise an action
+lies outside ODRL and is the parameter `canExercise`.  The obligated party `x` must be able to
+exercise every action of the duty, and the duty must be fulfilled by `x` itself: some exercise
+of the duty's action by `x` (actor `x`) discharges it, with the duty fulfilled. -/
+def World.dutyPartyRequirements (w : World) (canExercise : IRI → IRI → Bool)
+    (store : List Constraint) (d : Rule) (x : IRI) : Bool :=
+  d.core.actions.all (fun a => canExercise x a.name)
+  && w.events.any (fun ev => ev.actor == some x && w.discharges store d ev)
+  && w.dutyFulfilled store d
 
 /-- IM 2.6.5 "If a Permission has several Duties then all of the Duties MUST be agreed to be
 fulfilled": all duties of a permission fulfilled.  Since fulfilment depends only on the duty
@@ -359,8 +373,10 @@ inductive PState where
   deriving DecidableEq, Repr
 
 /-- IM 2.6.2: "all of the remedies MUST be fulfilled to set the state of the Prohibition to not
-infringed"; IM 2.6.7 "set it to the state not infringed".  A prohibition without remedies
-cannot be set back (modelling choice, see Observations). -/
+infringed"; IM 2.6.7 "set it to the state not infringed".  Fulfilling remedies is the only
+way the text gives to set an infringed prohibition back to not infringed, so a prohibition
+without remedies stays infringed (Observation 11; the second-round review rates this a gap
+the text closes, not a defect). -/
 def World.pstate (w : World) (store : List Constraint) (q : Rule) : PState :=
   if w.infringed store q && !w.remediesFulfilled store q then .infringed else .notInfringed
 
@@ -372,6 +388,22 @@ def World.ruleMet (w : World) (store : List Constraint) (r : Rule) : Bool :=
   | .duty => w.dutyFulfilled store r
   | .prohibition => w.pstate store r == .notInfringed
   | .permission => w.active store r && w.dutiesFulfilled store r
+
+/-- IM 2.1.2 "An ODRL Policy of subclass Offer represents Rules that are being offered from
+assigner Parties. An Offer ... does not grant any Rules."; VOC 3.2.2 Note "The Offer Policy MAY
+contain a Party with Assignee function, but MUST not grant any privileges to that Party";
+VOC 4.1.1 "An Assertion Policy does not grant such permissions/prohibitions but only asserts the
+parties claims".  Offers and Assertions grant nothing; every other subclass is evaluated as
+written.  (VOC 4.1.3 Request "proposes a Rule over an Asset from an assignee" does not say that
+it grants nothing, so it is not excluded here.) -/
+def PolicyType.grantsRules : PolicyType → Bool
+  | .offer | .assertion => false
+  | _ => true
+
+/-- A policy permits an exercised action when it grants rules (`PolicyType.grantsRules`) and
+one of its permissions permits it, with the policy's constraint store. -/
+def World.policyPermits (w : World) (q : Policy) (ev : Event) : Bool :=
+  q.ptype.grantsRules && q.permission.any (fun r => w.permits q.constraintStore r ev)
 
 /-! ## Conflicts and strategies (IM 2.4, 2.10) -/
 

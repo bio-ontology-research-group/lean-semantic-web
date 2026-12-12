@@ -83,7 +83,11 @@ theorem DocClass.sub_trans : ∀ a b c : DocClass, a.sub b = true → b.sub c = 
 
 /-- Section 4: "`Namespace( owl = <http://www.w3.org/2002/07/owl#> )
 Ontology(<http://example.com/inconsistentOntology> SubClassOf( owl:Thing owl:Nothing ) )`",
-modelled as functional-style data (one axiom form is all that the appendix uses). -/
+modelled as functional-style data (one axiom form is all that the appendix uses).  The field
+`namespaces` holds the printed `Namespace( owl = ... )` line.  Review NOWLS-51: that line is not
+functional-style syntax (the Recommendation grammar has only `Prefix( pn: = <...> )`, and Syntax 3.7
+forbids declaring `owl:` at all); the text as printed is checked against the document grammar in
+`Completion.lean` (`din_printed_not_fss`, `din_without_namespace_fss`). -/
 structure FSOntology where
   namespaces : List (String × String)
   ontologyIRI : String
@@ -193,7 +197,9 @@ def inconsistent (s : Semantics) (o : W.Abs s) : Prop := ¬ W.consistent s o
 
 /-- Section 2.2.1: "When using the Direct Semantics, Ont(d1) and Ont(d2) denote ontology
 structures that satisfy all of the restrictions ... when using the RDF-Based Semantics, ...
-denote RDF graphs": the inputs for which an entailment question is well posed. -/
+denote RDF graphs": the inputs for which an entailment question is well posed.  Other inputs are
+invalid, and "Error indicates that the checker encountered an error condition such as receiving an
+invalid input" (review NOWLS-41; `Checker.ErrorOnInvalid` in `Completion.lean`). -/
 def validInput : Semantics → W.Doc → Prop
   | .direct, d => ∃ o, W.canonicalParse d = some o ∧ W.restrictions o
   | .rdfBased, d => ∃ g, W.ont .rdfBased d = some g
@@ -237,11 +243,26 @@ ontology document iff the resulting instance of the OWL 2 ontology class satisfi
 of an OWL 2 EL (respectively QL, RL) ontology".  The schema condition applies to the XML
 serialization only; the functional-style syntax has no schema.  "Full" for these serializations
 is a parameter (the text only says: "conformance is a direct consequence of the relevant
-serialization specification"). -/
+serialization specification").
+
+Completion pass (review NOWLS-40): "the resulting instance" in the profile clause continues the DL
+clause of the same sentence, so an EL/QL/RL document is one whose schema-valid, successful parse
+(with the Section 3 restrictions, which the Profiles definitions also require) is in the profile.
+That anaphoric reading is the one used here; the purely literal reading, which drops the schema
+and parse conditions, is kept as `ConformsOtherLiteral`. -/
 def ConformsOther : DocClass → W.Doc → Prop
   | .full, d => W.fullNonRdf d
   | .dl, d => (W.ser d = .owlXml → W.xsdValid d) ∧ W.DLParse d
+  | .prof p, d => ((W.ser d = .owlXml → W.xsdValid d) ∧ W.DLParse d) ∧
+      ∃ o, W.canonicalParse d = some o ∧ W.inProfile p o
+
+/-- Section 2.1.1, XML paragraph, profile clause read without the anaphora ("iff the resulting
+instance ... satisfies the definition of an OWL 2 EL ... ontology", with no schema or Section 3
+condition).  This was the reading of the first translation; review NOWLS-40 reads the clause as
+continuing the DL clause (`ConformsOther`). -/
+def ConformsOtherLiteral : DocClass → W.Doc → Prop
   | .prof p, d => ∃ o, W.canonicalParse d = some o ∧ W.inProfile p o
+  | c, d => W.ConformsOther c d
 
 /-- Section 2.1.1: document `d` is an OWL 2 `c` ontology document. -/
 def Conforms (c : DocClass) (d : W.Doc) : Prop :=
@@ -253,7 +274,9 @@ end World
 
 /-- The links that the XML paragraph of Section 2.1.1 leaves implicit: a non-RDF DL document is a
 Full document, and the profile definitions presuppose a DL document (valid, with the Section 3
-restrictions).  Needed only for the class relations on non-RDF serializations. -/
+restrictions).  Needed only for the class relations on non-RDF serializations.  Since the
+completion pass `ConformsOther` reads the profile clause anaphorically (review NOWLS-40), so
+`nonRdfProfileDL` always holds (`compat_nonRdfProfileDL`); only `nonRdfFull` is a real assumption. -/
 structure Compat (W : World) : Prop where
   nonRdfFull : ∀ d, (W.ser d).isRdf = false → W.ConformsOther .dl d → W.fullNonRdf d
   nonRdfProfileDL : ∀ p d, (W.ser d).isRdf = false → W.ConformsOther (.prof p) d → W.ConformsOther .dl d
@@ -309,6 +332,19 @@ theorem conforms_other_iff {d : W.Doc} (h : (W.ser d).isRdf = false) (c : DocCla
     W.Conforms c d ↔ W.ConformsOther c d := by
   simp only [World.Conforms, h]
 
+/-- Completion pass (review NOWLS-40): under the anaphoric reading of the XML paragraph an EL/QL/RL
+document in a non-RDF serialization is a DL document, so the second field of `Compat` holds in
+every world. -/
+theorem compat_nonRdfProfileDL (W : World) : ∀ p d, (W.ser d).isRdf = false →
+    W.ConformsOther (.prof p) d → W.ConformsOther .dl d :=
+  fun _ _ _ h => h.1
+
+/-- The anaphoric reading is the literal one plus the DL conditions: every profile document under
+`ConformsOther` is one under `ConformsOtherLiteral` (the converse needs the schema and parse
+conditions, which the literal profile clause does not give). -/
+theorem conformsOther_prof_literal {W : World} {p : Profile} {d : W.Doc}
+    (h : W.ConformsOther (.prof p) d) : W.ConformsOtherLiteral (.prof p) d := h.2
+
 /-- The class relation for every serialization, given the implicit links of `Compat`. -/
 theorem conforms_mono (hc : Compat W) {c c' : DocClass} (h : c.sub c' = true) {d : W.Doc}
     (hd : W.Conforms c d) : W.Conforms c' d := by
@@ -338,7 +374,7 @@ theorem profile_doc_datatypes (hy : Hyp W) {p : Profile} {d : W.Doc} (h : W.Conf
     (dt : W.Dt) (hu : W.dtUsed d dt) : W.profileDt p dt ∧ W.owl2Dt dt := by
   have : ∃ o, W.canonicalParse d = some o ∧ W.inProfile p o := by
     cases hr : (W.ser d).isRdf
-    · exact (conforms_other_iff hr _).1 h
+    · exact ((conforms_other_iff hr _).1 h).2
     · exact ((conforms_rdf_iff hr _).1 h).2
   obtain ⟨o, ho, hp⟩ := this
   exact ⟨hy.profile_dt p o hp d ho dt hu, hy.profileDt_sub p dt (hy.profile_dt p o hp d ho dt hu)⟩
@@ -509,7 +545,12 @@ def DocClass.checkerInput : DocClass → DocClass
   | .prof .RL => .full
   | c => c
 
-/-- The same, with the RL clause read as RL documents (the evident intent). -/
+/-- The same, with the RL clause read as RL documents, like the EL and QL clauses.  The first
+translation called this "the evident intent"; review NOWLS-37 rejects that for the RDF-Based
+branch (Profiles 4.2: the RL/RDF rules "can also be used with arbitrary RDF graphs", and the Note
+below conditions its claim on "d1 and d2 are OWL 2 RL ontology documents", which presupposes wider
+input), so the literal `checkerInput` is the faithful reading.  This function is kept only as the
+identity class map used to compare classes (`mustConformant_sub`, `literal_rl_implies_dl`). -/
 def DocClass.checkerInputIntended : DocClass → DocClass := id
 
 namespace Checker

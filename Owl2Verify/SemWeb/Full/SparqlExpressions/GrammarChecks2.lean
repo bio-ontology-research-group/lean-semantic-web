@@ -120,7 +120,15 @@ theorem signed_additive_plus : accepts .Expression "?x +1 /2" = true := by decid
 /-- "INSERT DATA, DELETE DATA, DELETE WHERE allow any amount of white space between the words." -/
 theorem insert_data_ws : tokenizeRequest "INSERT \n\t  DATA" = some [.lit .INSERT_DATA] := by decide +kernel
 theorem delete_where_ws : tokenizeRequest "delete where" = some [.lit .DELETE_WHERE] := by decide +kernel
+/-- "Any amount of white space" read as one or more characters (Observation 20, review XQS-4:
+the text also admits zero, and Jena, RDF4J and Oxigraph accept `INSERTDATA`). -/
 theorem insert_data_joined : tokenizeRequest "INSERTDATA" = none := by decide +kernel
+/-- 19.4 "Comments are treated as white space": a comment may stand between the words
+(Observation 22, refuted by review XQS-6). -/
+theorem insert_data_comment : tokenizeRequest "INSERT # c\nDATA" = some [.lit .INSERT_DATA] := by decide +kernel
+theorem insert_data_comment_only : tokenizeRequest "INSERT#c\nDATA" = some [.lit .INSERT_DATA] := by decide +kernel
+theorem delete_where_comment : tokenizeRequest "DELETE #x\r WHERE" = some [.lit .DELETE_WHERE] := by decide +kernel
+theorem insert_data_comment_updates : isUpdateString "INSERT # c\n DATA { <a> <b> <c> }" = true := by decide +kernel
 theorem insert_then_data_updates : isUpdateString "INSERT DATA { <a> <b> <c> }" = true := by decide +kernel
 /-- QuadData "must not allow variables": the grammar accepts them (the restriction is a note, see
 `Update1.wf`). -/

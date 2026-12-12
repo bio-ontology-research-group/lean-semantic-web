@@ -60,13 +60,13 @@ Logged evaluation outputs across twelve reasoners live in [`w3c_ext/results/`](w
 
 ### Full specification translations
 
-`Owl2Verify/SemWeb/Full/` holds Lean translations of 50 specification groups (RDF 1.1 and 1.2,
-RDF Schema, RDF/XML, the Turtle family, RDFC-1.0, XSD datatypes, Direct Mapping, R2RML, RDFa,
-CSV on the Web, JSON-LD 1.1 with framing, the OWL 2 documents including the Manchester and XML
-syntaxes, SPARQL 1.1 Query, Update, Entailment Regimes, Federated Query, result formats, Protocol
-and Service Description, SHACL, ShEx, the RIF dialects, SWRL, SKOS, PROV, OWL-Time, SOSA/SSN,
-ORG, DCAT, Data Cube, LDP, Web Annotation, ODRL, Verifiable Credentials): about 213,000 lines.
-Of 6,981 normative items, 5,957 are translated in full; the rest are simplified, taken as
+`Owl2Verify/SemWeb/Full/` holds Lean translations of 80 specification groups (RDF 1.1 and 1.2
+with their concrete syntaxes, RDF Schema, RDF/XML, RDFC-1.0, XSD datatypes, Direct Mapping, R2RML,
+RML, RDFa, GRDDL, CSV on the Web, JSON-LD 1.1 with framing, the OWL 2 documents, SPARQL 1.1 and
+1.2, SHACL 1.0, 1.2 and Advanced Features, ShEx, the RIF dialects, SWRL, N3, SKOS, PROV, OWL-Time,
+SOSA/SSN, ORG, DCAT, Data Cube, LDP, Web Annotation, ODRL, Verifiable Credentials, Data Integrity,
+DID Core, Solid, ActivityPub, GeoSPARQL, OBO format, SSSOM and others): about 355,000 lines.
+Of 11,548 normative items, 9,482 are translated in full; the rest are simplified, taken as
 explicit parameters, or omitted, as recorded item by item in
 [`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every theorem is axiom-audited by
 `lake env lean AuditAxiomsSemWebFull.lean`.

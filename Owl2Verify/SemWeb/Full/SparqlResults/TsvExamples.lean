@@ -131,4 +131,107 @@ theorem tsv_keeps_kind :
     tsvWrite ["x"] [[("x", .iri "http://a")]] ≠ tsvWrite ["x"] [[("x", .lit "http://a" .plain)]] := by
   decide
 
+/-! ### Escapes of the other control characters (2008 Turtle `character` starts at 0x20) -/
+
+theorem t_ctl_escaped : tt (.lit "a\u0001b" .plain) = "\"a\\u0001b\"" := by decide
+theorem t_ctl_read : parseTermC "\"a\\u0001b\"".toList = some (.lit "a\u0001b" .plain) := by
+  decide
+
+/-! ### Language tags -/
+
+/-- SPARQL's LANGTAG admits upper case and digits after the first subtag. -/
+theorem lang_mixed_case : parseTermC "\"x\"@en-US".toList = some (.lit "x" (.lang "en-US")) := by
+  decide
+theorem lang_digit_first_rejected : parseTermC "\"x\"@1en".toList = none := by decide
+theorem lang_empty_rejected : parseTermC "\"x\"@".toList = none := by decide
+theorem lang_trailing_dash_rejected : parseTermC "\"x\"@en-".toList = none := by decide
+/-- The 2008 Turtle `language` production (the normative reference) is lowercase-only, so the
+tag `en-US` is not 2008 Turtle (Observation 30). -/
+theorem turtle08_lang_lower : isTurtle08Language "en-us".toList = true := by decide
+theorem turtle08_lang_upper : isTurtle08Language "en-US".toList = false := by decide
+
+/-! ### Blank node labels: 2008 Turtle `name` -/
+
+theorem label_b0 : isTurtle08Name "b0".toList = true := by decide
+theorem label_blank1 : isTurtle08Name "blank1".toList = true := by decide
+/-- A label starting with a digit is SPARQL syntax only (the 2008 note "SPARQL allows digits in
+the first character"). -/
+theorem label_digit_first : isTurtle08Name "0b".toList = false := by decide
+
+/-! ### Other Turtle term forms -/
+
+/-- Prefixed names cannot be resolved (a TSV result has no prologue) and are rejected; so is
+the keyword `a` (Observation 31). -/
+theorem prefixed_name_rejected : parseTermC "ex:a".toList = none := by decide
+theorem keyword_a_rejected : parseTermC "a".toList = none := by decide
+/-- Turtle's `boolean` is read; the writer does not abbreviate booleans (4.2 asks for the
+abbreviated forms of numbers only). -/
+theorem boolean_read : parseTermC "true".toList = some (.lit "true" (.typed xsdBoolean)) := by
+  decide
+theorem boolean_written : tt (.lit "true" (.typed xsdBoolean))
+    = "\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>" := by decide
+
+/-! ### IANA TSV (section 2) -/
+
+/-- The document's own example 4.3 is not IANA tab-separated-values: it has empty fields for
+unbound variables, which `field ::= [character]+` excludes (Observation 29). -/
+theorem tsv_example43_not_iana : ianaTsvCheck tsvExample43.toList = false := by decide
+
+/-! ### Test suite: W3C rdf-tests `sparql/sparql11/csv-tsv-res` -/
+
+/-- csvtsv01.tsv. -/
+def csvtsv01T : List Char := linesLF [
+    "?s\t?p\t?o",
+    "<http://example.org/s1>\t<http://example.org/p1>\t<http://example.org/s2>",
+    "<http://example.org/s2>\t<http://example.org/p2>\t\"foo\"",
+    "<http://example.org/s3>\t<http://example.org/p3>\t\"bar\"",
+    "<http://example.org/s4>\t<http://example.org/p4>\t4",
+    "<http://example.org/s5>\t<http://example.org/p5>\t5.5",
+    "<http://example.org/s6>\t<http://example.org/p6>\t_:b0"]
+
+/-- tsv01 is read as the query's solutions, up to the RDF 1.1 identity of `"bar"` and
+`"bar"^^xsd:string` (Observation 6). -/
+theorem tsv01_read :
+    (tsvReadC csvtsv01T).map (fun p => (p.1, p.2.map Solution.rdf11))
+      = some (["s", "p", "o"], (testData1Sols "b0").map Solution.rdf11) := by decide +kernel
+
+/-- Every field of tsv01 is bound, so this file is also IANA tab-separated-values. -/
+theorem tsv01_iana : ianaTsvCheck csvtsv01T = true := by decide +kernel
+
+/-- csvtsv03.tsv ("some corner cases of typed literals"). -/
+def csvtsv03T : List Char := linesLF [
+    "?s\t?p\t?o",
+    "<http://example.org/s1>\t<http://example.org/p1>\t\"1\"",
+    "<http://example.org/s2>\t<http://example.org/p2>\t2.2",
+    "<http://example.org/s3>\t<http://example.org/p3>\t\"-3\"^^<http://www.w3.org/2001/XMLSchema#negativeInteger>",
+    "<http://example.org/s4>\t<http://example.org/p4>\t\"4,4\"",
+    "<http://example.org/s5>\t<http://example.org/p5>\t\"5,5\"^^<http://example.org/myCustomDatatype>",
+    "<http://example.org/s6>\t<http://example.org/p6>\t1.0e6",
+    "<http://example.org/s7>\t<http://example.org/p7>\t\"a7\"^^<http://www.w3.org/2001/XMLSchema#hexBinary>"]
+
+/-- The writer's text for the data2 solutions differs from the expected file in exactly two
+lines: `"1"^^<...#string>` versus `"1"` (the same term under RDF 1.1), and `1.0E6` versus
+`1.0e6`: the expected file changes the lexical form of the double `"1.0E6"` in data2.ttl
+(Observation 32). -/
+theorem tsv03_written :
+    tsvWriteC ["s", "p", "o"] testData2Sols = linesLF [
+    "?s\t?p\t?o",
+    "<http://example.org/s1>\t<http://example.org/p1>\t\"1\"^^<http://www.w3.org/2001/XMLSchema#string>",
+    "<http://example.org/s2>\t<http://example.org/p2>\t2.2",
+    "<http://example.org/s3>\t<http://example.org/p3>\t\"-3\"^^<http://www.w3.org/2001/XMLSchema#negativeInteger>",
+    "<http://example.org/s4>\t<http://example.org/p4>\t\"4,4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+    "<http://example.org/s5>\t<http://example.org/p5>\t\"5,5\"^^<http://example.org/myCustomDatatype>",
+    "<http://example.org/s6>\t<http://example.org/p6>\t1.0E6",
+    "<http://example.org/s7>\t<http://example.org/p7>\t\"a7\"^^<http://www.w3.org/2001/XMLSchema#hexBinary>"] := by
+  decide +kernel
+
+/-- Reading tsv03 gives the data2 solutions up to RDF 1.1 identity, except for the double,
+whose lexical form `1.0e6` is not that of the data (`1.0E6`): a different RDF term. -/
+theorem tsv03_read :
+    (tsvReadC csvtsv03T).map (fun p => (p.1, p.2.map Solution.rdf11))
+      = some (["s", "p", "o"], (testData2Sols.map Solution.rdf11).map (fun μ =>
+          μ.map (fun q => if q.2 = .lit "1.0E6" (.typed xsdDouble)
+                          then (q.1, Term.lit "1.0e6" (.typed xsdDouble)) else q))) := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.SparqlResults

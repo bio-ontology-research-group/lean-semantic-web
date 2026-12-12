@@ -73,7 +73,9 @@ def nodes (G : Graph) : List Term := (G.flatMap fun (s, _, o) => [s, o]).eraseDu
 /-- 18.4 Function ALP: "ALP(x:term, path, V:set of RDF terms) = if ( x in V ) return; add x
 to V; X = eval(x,path); For n:term in X: ALP(n, path, V)". `step` is eval(x, path). Fuel
 is a bound on the recursion depth; each level adds a new element to V, and every element
-after the first is a node of G, so |nodes(G)| + 2 levels suffice (not proved). -/
+reached by `step u` is a node of G or `u` itself (already in V), so the elements along one
+chain of calls are distinct members of nodes(G) ∪ {x}, and |nodes(G)| + 2 levels suffice
+(argument, not a Lean proof). -/
 def alp (step : Term → List Term) : Nat → Term → List Term → List Term
   | 0, _, V => V
   | f + 1, x, V =>
@@ -157,6 +159,21 @@ def evalPath (G : Graph) : Nat → TV → PathA → TV → List Mu
         | .iri i => if S.contains i then none else bindEnds x y s o
         | _ => none).eraseDups
 
+/-- Fuel for `evalPath` that is enough for every call: each recursive call of `evalPath` is
+on a proper subpath, except that ZeroOrOnePath, ZeroOrMorePath and OneOrMorePath of `q`
+evaluate `inv(q)`; weighting the three modifiers 2 and `inv` 1 makes every recursive call go
+to a path of smaller weight. (Completion pass: replaces the earlier constant fuel 64.
+Sufficiency is this argument, not a Lean proof.) -/
+def PathA.weight : PathA → Nat
+  | .link _ => 1
+  | .nps _ => 1
+  | .inv p => p.weight + 1
+  | .seq p q => p.weight + q.weight + 1
+  | .alt p q => p.weight + q.weight + 1
+  | .zeroOrMore p => p.weight + 2
+  | .oneOrMore p => p.weight + 2
+  | .zeroOrOne p => p.weight + 2
+
 /-! ## 18.5.1 Set functions -/
 
 /-- Sum (18.5.1.3): op:numeric-add over the list, "0"^^xsd:integer for the empty list; an
@@ -235,7 +252,7 @@ def evalA (P : Params) (D : Dataset) (G : Graph) : Nat → Alg → Except Str (L
   | f + 1, a =>
     match a with
     | .bgp ts => .ok (evalBGP G ts)
-    | .path x p y => .ok (evalPath G 64 x p y)
+    | .path x p y => .ok (evalPath G (p.weight + 1) x p y)
     | .join x y => do return opJoin (← evalA P D G f x) (← evalA P D G f y)
     | .leftJoin x y e => do
       -- LeftJoin(Ω1, Ω2, expr) = Filter(expr, Join(Ω1, Ω2)) ∪ Diff(Ω1, Ω2, expr)

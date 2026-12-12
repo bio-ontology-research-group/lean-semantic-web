@@ -608,7 +608,9 @@ theorem safeB_sound {P : Pattern} (h : safeB P = true) : ServiceSafe P :=
 
 /-- Paper, Figure 1 rule (6) for `c ∈ I`: the endpoint's answer if `c ∈ dom(ep)`, and `{µ∅}` if
 `c ∈ I \ dom(ep)`.  It has no error outcome; it coincides with the Recommendation's `Invocation`
-with `SilentOp = true` whenever the endpoint answers successfully or does not exist. -/
+with `SilentOp = true` whenever the endpoint answers successfully or does not exist.  This is a
+difference between the paper and the Recommendation, not a defect of the Recommendation (the
+paper is not the specification; review NSPF-21). -/
 def paperService (env : Env) (c : IRI) (a : Pattern) : Option (List Mapping) :=
   match env.svc c with
   | some r => (r a).map fun l => l.map (env.importMu c)

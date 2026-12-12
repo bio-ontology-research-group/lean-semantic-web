@@ -439,6 +439,7 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
     AnnotationPropertyDomain and AnnotationPropertyRange; "rdfs:subClassOf" should be "rdfs:subPropertyOf".
     Choice: condition 4.4 stays the parameter `CPView.annPropAxiom` (annotation property axioms as found by CP),
     which follows the cited table rather than the wrong IRI. New, editorial (informative appendix).
+    Review (2nd round): CONFIRMED-NARROW, XOWL-14 (typo in an informative appendix; not in the errata).
 
 ## Completion pass (December 2026)
 
@@ -489,3 +490,13 @@ Still omitted (11), with reasons: Section 1 introduction, RFC 2119 keywords, 2.2
 owl:DataRange deprecation, 6 introduction, 9 nomenclature / deprecation, 10-12 (no formal content); 7.1
 non-entailment of G2* by G1* (needs a full countermodel); 7.3 proof steps of the Balancing Lemma (operate on CP
 outputs); 9 Issue 120 and owl:AllDifferent items (the OWL 1 conditions are not given in this document).
+
+## Second correction pass (December 2026)
+
+Review report: `audit/semweb/newdefects/ext-owl.md`. Only XOWL-14 concerns this file (CONFIRMED-NARROW, editorial):
+review line added to Observation 12. Corrections: none needed (the parameter `CPView.annPropAxiom` already follows
+Table 16, not the wrong IRI). Reviewer claims not followed: none. Rows moved to full: none; the 8 simplified and 11
+omitted rows keep the reasons listed in the Completion pass section (other specifications, universe levels,
+undefined notation in the text, or no formal content). No Lean file was changed, so nothing was recompiled. Counts
+unchanged: 283 rows, 259 full, 8 simplified, 5 parameter, 11 omitted.
+
