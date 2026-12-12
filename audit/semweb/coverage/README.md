@@ -97,9 +97,34 @@ status:
 | VoID, DQV with DUV, and the vCard Ontology | `VoidDqv` | 68 | 9 | 5 | 11 | 5,728 | [void-dqv.md](void-dqv.md) |
 | Web RFCs (URI Template, JSON Canonicalization Scheme, Web Linking, Prefer, PATCH) | `WebRfcs` | 148 | 19 | 5 | 37 | 3,618 | [web-rfcs.md](web-rfcs.md) |
 | XPath and XQuery Functions and Operators 3.1 | `XpathFunctions` | 127 | 10 | 14 | 3 | 4,944 | [xpath-functions.md](xpath-functions.md) |
-| **Total** | 80 modules | 9,482 | 784 | 622 | 660 | 354,727 | |
+| Basic Formal Ontology (BFO) 2020 | `Bfo` | 646 | 2 | 0 | 12 | 7,243 | [bfo.md](bfo.md) |
+| Content Negotiation by Profile | `ConnegProfile` | 83 | 28 | 10 | 15 | 2,533 | [conneg-profile.md](conneg-profile.md) |
+| Controlled Identifiers v1.0 | `ControlledIds` | 99 | 20 | 11 | 16 | 2,465 | [controlled-ids.md](controlled-ids.md) |
+| DCAT-AP 3.0 (DCAT Application Profile for data portals in Europe) | `DcatAp` | 67 | 15 | 9 | 19 | 3,357 | [dcat-ap.md](dcat-ap.md) |
+| Decentralized Identifiers (DIDs) v1.1, with the did:key and did:web methods | `Did11` | 123 | 29 | 20 | 28 | 3,131 | [did11.md](did11.md) |
+| Distributed Ontology, Model and Specification Language (DOL) 1.0 | `Dol` | 108 | 33 | 13 | 9 | 4,857 | [dol.md](dol.md) |
+| FHIR RDF Representation (HL7 FHIR R5) | `FhirRdf` | 81 | 17 | 7 | 17 | 2,206 | [fhir-rdf.md](fhir-rdf.md) |
+| Binary RDF Representation for Publication and Exchange (HDT) | `Hdt` | 86 | 6 | 9 | 7 | 2,294 | [hdt.md](hdt.md) |
+| Linked Data Patch Format (LD Patch) | `LdPatch` | 129 | 9 | 3 | 12 | 5,883 | [ld-patch.md](ld-patch.md) |
+| Linked Data Modeling Language (LinkML) Specification | `LinkMl` | 103 | 18 | 9 | 16 | 3,428 | [linkml.md](linkml.md) |
+| Linked Web Storage Protocol 1.0 and the LWS 1.0 Authentication Suites | `Lws` | 117 | 14 | 12 | 11 | 3,771 | [lws.md](lws.md) |
+| The Multibase Data Format | `Multibase` | 43 | 8 | 2 | 8 | 708 | [multibase.md](multibase.md) |
+| Nanopublication Guidelines and Trusty URI Specification v1 | `Nanopub` | 68 | 9 | 4 | 6 | 1,762 | [nanopub.md](nanopub.md) |
+| OBO Graphs (JSON/YAML) | `OboGraphs` | 56 | 6 | 4 | 5 | 2,327 | [obo-graphs.md](obo-graphs.md) |
+| ODRL Formal Semantics | `OdrlSemantics` | 47 | 16 | 4 | 3 | 1,580 | [odrl-semantics.md](odrl-semantics.md) |
+| Lexicon Model for Ontologies (OntoLex-lemon) | `Ontolex` | 126 | 12 | 3 | 24 | 3,182 | [ontolex.md](ontolex.md) |
+| Dublin Core to PROV Mapping (PROV-DC) | `ProvDc` | 85 | 8 | 3 | 4 | 1,392 | [prov-dc.md](prov-dc.md) |
+| RO-Crate Metadata Specification 1.2 | `RoCrate` | 134 | 17 | 9 | 8 | 4,586 | [ro-crate.md](ro-crate.md) |
+| Schema.org data model (with conformance, extension mechanism and core data types) | `SchemaOrg` | 37 | 20 | 4 | 11 | 2,515 | [schema-org.md](schema-org.md) |
+| Shape Trees Specification | `ShapeTrees` | 102 | 19 | 9 | 6 | 2,457 | [shape-trees.md](shape-trees.md) |
+| Access Control Policy (ACP), Solid-OIDC and WebID 1.0 | `SolidAuth` | 81 | 15 | 11 | 18 | 2,484 | [solid-auth.md](solid-auth.md) |
+| TREE hypermedia specification (with LDES and Triple Pattern Fragments) | `TreeLdes` | 124 | 25 | 13 | 13 | 3,232 | [tree-ldes.md](tree-ldes.md) |
+| Verifiable Credentials JSON Schema, Verifiable Credential Barcodes v1.0, Verifiable Credential Forgery Defense v1.0 | `VcSchemaBarcodes` | 95 | 17 | 13 | 11 | 4,933 | [vc-schema-barcodes.md](vc-schema-barcodes.md) |
+| VC API for Lifecycle Management (VCALM) v1.0 | `Vcalm` | 126 | 31 | 18 | 38 | 3,412 | [vcalm.md](vcalm.md) |
+| Web of Things (WoT) Thing Description 1.1 | `WotTd` | 150 | 26 | 15 | 23 | 4,569 | [wot-td.md](wot-td.md) |
+| **Total** | 105 modules | 12,398 | 1,204 | 837 | 1,000 | 435,034 | |
 
-Of 11,548 inventoried items, 9,482 (82%) are full, 784 simplified, 622 parameters and 660 omitted;
+Of 15,439 inventoried items, 12,398 (80%) are full, 1,204 simplified, 837 parameters and 1,000 omitted;
 most omitted items are informative sections. The counts are taken from the status column of
 each coverage table.
 
@@ -113,13 +138,21 @@ DID Core, Data Integrity and further credential documents, GeoSPARQL, OBO format
 IRI and language-tag RFCs, XPath functions and others). The observations of these 30 modules
 (about 640, of which the translators rated about 130 as possible defects in normative text) have
 not been reviewed or tested yet.
+A round on 12 December 2026 added 25 modules for 34 further specifications (Controlled Identifiers,
+DID 1.1 with did:key and did:web, PROV-DC, ODRL Formal Semantics, LD Patch, further credential
+drafts, Linked Web Storage, Content Negotiation by Profile, WoT Thing Description 1.1,
+OntoLex-Lemon, HDT, TREE, LDES and Triple Pattern Fragments, Shape Trees, ACP, Solid-OIDC and
+WebID, Multibase, the Schema.org data model, LinkML, OBO Graphs, FHIR RDF, nanopublications,
+RO-Crate 1.2, DCAT-AP 3.0, OMG DOL and the BFO 2020 axiomatisation; 3,891 items, 2,916 full,
+80,307 lines). Their observations have not been reviewed or tested either. ISO/IEC 24707
+(Common Logic) was not translated because the official text could not be obtained.
 
 ## Checks
 
-- Every file of all 80 modules was recompiled from source in dependency order, module by module,
+- Every file of all 105 modules was recompiled from source in dependency order, module by module,
   with no errors (the modules do not import one another).
 - `lake env lean AuditAxiomsSemWebFull.lean` checks every theorem constant in every module
-  namespace (36,356, including those Lean generates for definitions): none depends on an axiom
+  namespace (44,481, including those Lean generates for definitions): none depends on an axiom
   other than `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `axiom`, `native_decide`,
   `partial`, `opaque` or `unsafe` occurs. Many example checks use `decide +kernel`, which is
   evaluated by the kernel and adds no axiom.
