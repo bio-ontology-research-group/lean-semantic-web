@@ -1,0 +1,4 @@
+fastobo clause: name: x
+fastobo clause: def: "d" [A:1,2, B:3, C:back\\slash]
+fastobo clause: xref: D:4,5
+pronto definition xrefs: ['C:back\\\\slash', 'A:1,2', 'B:3'] | xrefs: ['D:4,5']

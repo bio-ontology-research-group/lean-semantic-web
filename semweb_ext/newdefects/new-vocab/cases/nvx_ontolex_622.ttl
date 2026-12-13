@@ -1,0 +1,11 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .
+@prefix : <http://example.org/> .
+# declarations so that the OWL API parses the triples as axioms (it reads each document on its own)
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+ontolex:sense a owl:ObjectProperty . ontolex:isSenseOf a owl:ObjectProperty . vartrans:translation a owl:ObjectProperty . vartrans:translatableAs a owl:ObjectProperty .
+ontolex:LexicalEntry a owl:Class . ontolex:LexicalSense a owl:Class .
+# Section 6.2.2 example (lexical sense translation), with the missing rdf:type triples added
+:zip_code a ontolex:LexicalEntry ; ontolex:sense :zip_code_sense .
+:postleitzahl a ontolex:LexicalEntry ; ontolex:sense :postleitzahl_sense .
+:zip_code_sense vartrans:translation :postleitzahl_sense .

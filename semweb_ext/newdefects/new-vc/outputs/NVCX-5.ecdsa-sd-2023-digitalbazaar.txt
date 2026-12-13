@@ -1,0 +1,10 @@
+derived proofValue header bytes: d95d01
+component lengths: baseSignature 64 | publicKey 35 | signatures 2 x 64 | mandatoryIndexes [1,3]
+publicKey bytes start with 8024 (0x8024 = P-256 multikey header)
+spec 3.5.8 step 4 demands "a byte array of length 36"; literal check passes: false
+NVCX-5 honest derived proof (implementation, 35-byte publicKey) -> verified = true 
+literal 3.6.7 (proof-scoped key only) on honest derived proof: false
+NVCX-8 honest proof, verificationMethod switched to issuer B -> verified = false | Invalid signature.
+claim in forged document: Mallory
+literal 3.6.7 on forged proof (signed only by attacker key): true
+NVCX-8 forged derived proof (attacker key, name=Mallory)   -> verified = false | Invalid signature.

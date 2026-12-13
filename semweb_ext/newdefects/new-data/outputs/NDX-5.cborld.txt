@@ -1,0 +1,10 @@
+== inherited terms after embedded context
+input  : {"@context":"https://example.org/ctx/base","a":"1","c":{"@context":{"d":"http://ex/d"},"d":"2","b":"3"}}
+cbor   : d9cb1d8201a300781c68747470733a2f2f6578616d706c652e6f72672f6374782f62617365186461316163a300a161646b687474703a2f2f65782f641866613318686132
+decoded: {"@context":"https://example.org/ctx/base","a":"1","c":{"@context":{"d":"http://ex/d"},"b":"3","d":"2"}}
+lossless: false
+== term set to null in embedded context
+input  : {"@context":"https://example.org/ctx/base","c":{"@context":{"a":null},"a":"1"}}
+cbor   : d9cb1d8201a200781c68747470733a2f2f6578616d706c652e6f72672f6374782f626173656163a200a16161f618646131
+decoded: {"@context":"https://example.org/ctx/base","c":{"@context":{"a":null},"a":"1"}}
+lossless: true

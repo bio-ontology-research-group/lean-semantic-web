@@ -1,0 +1,18 @@
+== reasoning (nested: yes)
+rc=0
+  "mapping_set_id": "https://example.org/sets/legacy",
+      "subject_id": "FBbt:00001234",
+      "object_id": "UBERON:0005678"
+    "mapping_set_id": {
+      "@id": "mapping_set_id"
+    "object_id": {
+    "subject_id": {
+== flowyaml (nested: no)
+rc=0
+  "mapping_set_id": "https://example.org/sets/flow",
+      "subject_id": "FBbt:00001234",
+      "object_id": "UBERON:0005678"
+    "mapping_set_id": {
+      "@id": "mapping_set_id"
+    "object_id": {
+    "subject_id": {

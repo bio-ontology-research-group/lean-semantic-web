@@ -1,0 +1,6 @@
+@prefix : <http://example.org/> .
+:a :p "line1\nline2" .
+:b :p "col1\tcol2" .
+:c :p """multi
+line with "quotes" and 	a raw tab""" .
+:d :p "plain" .

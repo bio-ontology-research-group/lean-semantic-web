@@ -1,0 +1,12 @@
+id: https://example.org/same
+name: schema_a
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Dup:
+    description: defined in a
+    attributes:
+      only_in_a: {}

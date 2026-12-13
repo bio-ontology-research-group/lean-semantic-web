@@ -1,0 +1,3 @@
+proj_dup.rq: rows(4)=['s=<http://example.org/a>', 's=<http://example.org/a>', 's=<http://example.org/a>', 's=<http://example.org/b>']
+proj_sub.rq: rows(4)=['o=<http://example.org/x>', 'o=<http://example.org/x>', 'o=<http://example.org/x>', 'o=<http://example.org/y>']
+proj_two.rq: rows(4)=['p=<http://example.org/p>', 'p=<http://example.org/p>', 'p=<http://example.org/p>', 'p=<http://example.org/q>']

@@ -1,0 +1,26 @@
+id: https://example.org/nlml42
+name: nlml42
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml42/
+  sct: http://snomed.info/id/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+enums:
+  Status:
+    permissible_values:
+      ACTIVE:
+      MEANT:
+        meaning: sct:123
+classes:
+  Thing:
+    tree_root: true
+    attributes:
+      id:
+        identifier: true
+      status:
+        range: Status
+      status2:
+        range: Status

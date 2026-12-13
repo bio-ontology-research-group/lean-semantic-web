@@ -1,0 +1,7 @@
+== n3_negative_number.n3
+exit 0
+== n3_negative_rule.n3
+@prefix : <http://example.org/> .
+
+:r :sum 3 .
+exit 0

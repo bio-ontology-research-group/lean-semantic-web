@@ -1,0 +1,3 @@
+# robot 1.9.11: convert cases/xrefesc.obo -f ofn ; lines of the result matching: IAO_0000115> <|hasDbXref> <
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "A:1,2") Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "B:3") Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "C:back\\slash") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/T_0000001> "d")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000001> "D:4,5")

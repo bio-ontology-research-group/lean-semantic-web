@@ -1,0 +1,6 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:e1)
+  entity(ex:e2)
+  wasDerivedFrom(ex:sourceId1; ex:e1, ex:e2, -, -, -, [ prov:type='prov:Primary-Source' ])
+endDocument

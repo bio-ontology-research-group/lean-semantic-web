@@ -1,0 +1,1 @@
+intersects_overlapping_polygons :: matrix=212101212  pattern FT******* -> false  pattern F**T***** -> false  pattern F***T**** -> false

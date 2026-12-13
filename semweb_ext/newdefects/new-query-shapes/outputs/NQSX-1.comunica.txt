@@ -1,0 +1,7 @@
+ebv_and_1.rq: rows(1)=["r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]
+ebv_filter_1.rq: rows(1)=["x=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"]
+ebv_filter_data.rq: rows(2)=["s=<http://example.org/a>","s=<http://example.org/b>"]
+ebv_filter_true.rq: rows(1)=["x=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"]
+ebv_if_1.rq: rows(1)=["r=\"yes\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+ebv_not_0.rq: rows(1)=["r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]
+ebv_not_1.rq: rows(1)=["r=\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]

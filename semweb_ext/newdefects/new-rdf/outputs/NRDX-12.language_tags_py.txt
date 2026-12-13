@@ -1,0 +1,8 @@
+language_tags language_tags
+zh-cmn-yue valid=False errors=["Extra extlang subtag 'yue' found."]
+zh-yue valid=False errors=["The tag zh-yue is deprecated. Use 'yue' instead."]
+zh-cmn-Hans-CN valid=True 
+en-GB-oed valid=False errors=["The tag en-gb-oed is deprecated. Use 'en-GB-oxendict' instead."]
+zh-cmn valid=False errors=["The tag zh-cmn is deprecated. Use 'cmn' instead."]
+en-xx valid=False errors=["Unknown code 'xx'"]
+de-DE-1901-1901 valid=False errors=["Duplicate variant subtag '1901' found."]

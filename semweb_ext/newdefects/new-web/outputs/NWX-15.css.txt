@@ -1,0 +1,15 @@
+# CSS 7.3.1, file.json (WAC). Create /t.ttl
+HTTP/1.1 201 Created
+# PATCH with blank node in solid:inserts (spec: MUST respond 422)
+HTTP/1.1 422 Unprocessable Entity
+{"name":"UnprocessableEntityHttpError","message":"An N3 Patch delete/insert formula can not contain blank nodes.","statusCode":422,"errorCode":"H422","details":{}}
+{"name":"UnprocessableEntityHttpError","message":"An N3 Patch delete/insert formula can not contain blank nodes.","statusCode":422,"errorCode":"H422","details":{}}# PATCH without blank node (control)
+HTTP/1.1 205 Reset Content
+# resource now
+<http://example.org/a> <http://example.org/b> <http://example.org/c>.
+<http://example.org/s> <http://example.org/p> <http://example.org/o>.
+# variable bound to a blank node of the target (dataset has _:x ex:p "1")
+HTTP/1.1 201 Created
+HTTP/1.1 205 Reset Content
+_:n3-4 <http://example.org/p> "1";
+    <http://example.org/q> "2".

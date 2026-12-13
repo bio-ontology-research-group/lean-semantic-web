@@ -1,0 +1,24 @@
+id: https://example.org/nlml32b
+name: nlml32b
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml32b/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  D:
+    tree_root: true
+    attributes:
+      p:
+        range: string
+      q:
+        range: string
+    none_of:
+      - slot_conditions:
+          p:
+            equals_string: a
+      - slot_conditions:
+          q:
+            equals_string: b

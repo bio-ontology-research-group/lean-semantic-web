@@ -1,0 +1,10 @@
+== xml_ex23_annotation.rdf
+xml_ex23_annotation.rdf OK 3
+    <http://example.org/> <http://example.org/stuff/1.0/prop> "blah"
+    <http://example.org/triple1> <http://example.org/stuff/1.0/prop> "foo"
+    <http://example.org/triple1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/> <http://example.org/stuff/1.0/prop> "blah" )>>
+== xml_annot_on_node.rdf
+xml_annot_on_node.rdf OK 0
+== xml_annot_as_property.rdf
+xml_annot_as_property.rdf OK 1
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#annotation> "v"

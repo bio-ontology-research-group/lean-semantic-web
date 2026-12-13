@@ -1,0 +1,34 @@
+# Mini schema: the primitive-type shapes copied verbatim from fhir.shex (R5, lines 5996-6118),
+# with Element reduced (id/extension dropped) and Base empty (Base.shex is not retrievable).
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+<Base> {}
+<Element> EXTENDS @<Base> CLOSED {
+    fhir:nodeRole [fhir:treeRoot]?;
+}
+<DataType> EXTENDS @<Element> CLOSED {
+}
+<PrimitiveType> EXTENDS @<DataType> CLOSED {
+}
+<integer> EXTENDS @<PrimitiveType> CLOSED {   
+
+    a [fhir:integer]?;
+
+    fhir:v xsd:int MININCLUSIVE -2147483648 MAXINCLUSIVE 2147483647?; 
+}  
+<positiveInt> EXTENDS @<integer> CLOSED {   
+
+    a [fhir:positiveInt]?;
+
+}  
+<uri> EXTENDS @<PrimitiveType> CLOSED {   
+
+    a [fhir:uri]?;
+
+    fhir:v xsd:anyURI?; 
+}  
+# test wrapper (not part of fhir.shex): one element holding the value
+<IntHolder> CLOSED { fhir:value @<integer> }
+<PosHolder> CLOSED { fhir:count @<positiveInt> }
+<UriHolder> CLOSED { fhir:system @<uri> }
+<CountHolder> CLOSED { fhir:count @<integer> }

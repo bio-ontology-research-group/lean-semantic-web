@@ -1,0 +1,2 @@
+multipolygon_area_dummy :: matrix=FF20F1FF2
+JTS area of that MULTIPOLYGON = 2.0

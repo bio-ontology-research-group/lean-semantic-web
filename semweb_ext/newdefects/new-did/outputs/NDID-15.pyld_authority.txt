@@ -1,0 +1,2 @@
+pyld base did:example:123456789abcdefghi -> ['did:example:123456789abcdefghi#key-1', 'did:example:123456789abcdefghi?service=files', 'did:/path', 'did:key-1']
+pyld base did://example:123456789abcdefghi -> ['did://example:123456789abcdefghi#key-1', 'did://example:123456789abcdefghi?service=files', 'did://example:123456789abcdefghi//path', 'did://example:123456789abcdefghi/key-1']

@@ -1,0 +1,3 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: SubAnnotationPropertyOf
+SubAnnotationPropertyOf(<http://purl.obolibrary.org/obo/t2#mysub> <http://www.geneontology.org/formats/oboInOwl#SubsetProperty>)
+SubAnnotationPropertyOf(<http://purl.obolibrary.org/obo/t2#mysyn> <http://www.geneontology.org/formats/oboInOwl#SynonymTypeProperty>)

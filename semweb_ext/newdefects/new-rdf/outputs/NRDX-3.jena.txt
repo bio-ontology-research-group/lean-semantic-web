@@ -1,0 +1,16 @@
+== t_rdf12-xml-dir-02.rdf
+<http://example.org/joe> <http://example.org/name> "bar"@en--ltr .
+exit 0
+== xml_its_dir_withversion.rdf
+<http://example.org/joe> <http://example.org/name> "bar"@en--rtl .
+exit 0
+== xml_version_on_node.rdf
+<http://example.org/s> <http://example.org/stuff/1.0/p> "v" .
+exit 0
+== xml_annot_noversion.rdf
+<http://example.org/> <http://example.org/stuff/1.0/prop> "blah" .
+<http://example.org/triple1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/> <http://example.org/stuff/1.0/prop> "blah" )>> .
+exit 0
+== t_rdf12-xml-tt-01.rdf
+<http://example.org/> <http://example.org/stuff/1.0/prop> <<( <http://example.org/stuff/1.0/s> <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/o> )>> .
+exit 0

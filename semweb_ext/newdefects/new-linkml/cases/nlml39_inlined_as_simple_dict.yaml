@@ -1,0 +1,20 @@
+id: https://example.org/nlml39
+name: nlml39
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml39/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Container:
+    attributes:
+      items:
+        range: Item
+        multivalued: true
+        inlined_as_simple_dict: true
+  Item:
+    attributes:
+      id:
+        identifier: true

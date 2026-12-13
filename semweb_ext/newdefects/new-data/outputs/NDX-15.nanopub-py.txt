@@ -1,0 +1,8 @@
+nanopub-py 2.3.0 ndx15-A-all-subject-N.trig is_valid -> True
+nanopub-py 2.3.0 ndx15-B-one-N-one-other.trig is_valid -> True
+nanopub-py 2.3.0 ndx15-C-N-only-as-object.trig is_valid -> MalformedNanopubError: The pubinfo graph should contain at least one triple that has the nanopub URI as subject: None
+nanopub-py 2.3.0
+is_valid: True
+pubinfo subject https://w3id.org/np/RAAFmbNBu7ICgCP2WAn__IUCdz79nqIVPxN2MSPpJ1y7M/sig -> ['signedBy', 'hasSignature', 'hasPublicKey', 'hasAlgorithm', 'hasSignatureTarget']
+pubinfo subject https://w3id.org/np/RAAFmbNBu7ICgCP2WAn__IUCdz79nqIVPxN2MSPpJ1y7M -> ['prov#wasAttributedTo']
+nanopub URI: https://w3id.org/np/RAAFmbNBu7ICgCP2WAn__IUCdz79nqIVPxN2MSPpJ1y7M

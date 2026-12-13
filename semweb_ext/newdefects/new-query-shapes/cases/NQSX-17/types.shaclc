@@ -1,0 +1,14 @@
+PREFIX ex: <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+shape ex:S {
+	ex:str xsd:string .
+	ex:int xsd:integer .
+	ex:dt xsd:dateTime .
+	ex:day xsd:date .
+	ex:uri xsd:anyURI .
+	ex:lang rdf:langString .
+	ex:bool xsd:boolean .
+	ex:cls ex:SomeClass .
+}

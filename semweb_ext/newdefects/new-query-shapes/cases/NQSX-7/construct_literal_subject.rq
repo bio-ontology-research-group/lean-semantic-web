@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+CONSTRUCT { ?o :q ?s } WHERE { ?s :p ?o }

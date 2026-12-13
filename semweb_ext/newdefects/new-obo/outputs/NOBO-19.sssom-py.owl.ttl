@@ -1,0 +1,38 @@
+@prefix FBbt: <http://purl.obolibrary.org/obo/FBbt_> .
+@prefix UBERON: <http://purl.obolibrary.org/obo/UBERON_> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix semapv: <https://w3id.org/semapv/vocab/> .
+@prefix sssom: <https://w3id.org/sssom/> .
+
+<https://example.org/sets/neg> a owl:Ontology ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+sssom:mapping_justification a owl:AnnotationProperty .
+
+sssom:predicate_modifier a owl:AnnotationProperty .
+
+FBbt:00001235 a owl:Class ;
+    owl:equivalentClass UBERON:0005679 .
+
+UBERON:0005678 a owl:Class ;
+    owl:equivalentClass FBbt:00001234 .
+
+FBbt:00001234 a owl:Class .
+
+UBERON:0005679 a owl:Class .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedSource UBERON:0005678 ;
+    owl:annotatedTarget FBbt:00001234 ;
+    sssom:mapping_justification semapv:ManualMappingCuration .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty owl:equivalentClass ;
+    owl:annotatedSource FBbt:00001235 ;
+    owl:annotatedTarget UBERON:0005679 ;
+    sssom:mapping_justification semapv:ManualMappingCuration ;
+    sssom:predicate_modifier sssom:NegatedPredicate .
+
+

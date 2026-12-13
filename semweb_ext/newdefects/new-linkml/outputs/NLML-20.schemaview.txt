@@ -1,0 +1,6 @@
+== nlml39_inlined_as_dict.yaml
+SchemaView: ERROR TypeError SlotDefinition.__init__() got an unexpected keyword argument 'inlined_as_dict'
+== nlml39_inlined_as_list_false.yaml
+SchemaView: loaded
+== nlml39_inlined_as_simple_dict.yaml
+SchemaView: ERROR TypeError SlotDefinition.__init__() got an unexpected keyword argument 'inlined_as_simple_dict'

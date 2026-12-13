@@ -1,0 +1,7 @@
+after merge_imports:
+ prefixes: ['linkml', 'mn', 'oth', 'schema', 'shex', 'xsd']
+ default_prefix: mn | default_range: string
+ settings: ['root_setting']
+ description: root metadata | id: https://example.org/main3
+ classes: ['FromOther2', 'Main']
+ n.range of FromOther2 attribute n (induced): string

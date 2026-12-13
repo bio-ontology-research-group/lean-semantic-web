@@ -1,0 +1,4 @@
+raw base64url decode : ["JtQRnmil_kopQmuPq94Vfg", "type", "ExampleBachelorDegree"]
+library: salt = JtQRnmil_kopQmuPq94Vfg | key = type | value = "ExampleBachelorDegree"
+library digest        : rhMUp99l11L_m5aclao8ee-vnOQqWCtrVvRJmhFHC-0
+digest printed in spec: rhMUp99l11L_m5aclao8ee-vnOQqWCtrVvRJmhFHC-0

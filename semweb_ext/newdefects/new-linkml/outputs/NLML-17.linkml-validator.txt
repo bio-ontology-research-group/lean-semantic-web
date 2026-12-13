@@ -1,0 +1,5 @@
+--- nlml35_data_empty.yaml {'opt': 'x'}
+ERROR jsonschema validation 'req' is a required property in /
+WARN recommended slots Slot 'rec' is recommended on class 'C' in /
+--- nlml35_data_reqonly.yaml {'req': 'x'}
+WARN recommended slots Slot 'rec' is recommended on class 'C' in /

@@ -1,0 +1,8 @@
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix : <http://example.org/> .
+voaf:Vocabulary a owl:Class .
+lime:linguisticCatalog a owl:ObjectProperty ; rdfs:subPropertyOf voaf:Vocabulary .   # 7.1 read literally
+:l a lime:Lexicon ; lime:linguisticCatalog :cat .

@@ -1,0 +1,23 @@
+id: https://example.org/nlml34
+name: nlml34
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml34/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Thing:
+    attributes:
+      name: {}
+      type:
+        designates_type: true
+        range: string
+  Organization:
+    is_a: Thing
+    tree_root: true
+  Business:
+    is_a: Organization
+  Person:
+    is_a: Thing

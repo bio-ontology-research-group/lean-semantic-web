@@ -1,0 +1,24 @@
+# gen-json-schema enum definitions
+Base {"description": "", "enum": ["A", "B", "C"], "title": "Base", "type": "string"}
+Conc {"description": "", "title": "Conc", "type": "string"}
+Derived {"description": "", "enum": ["D"], "title": "Derived", "type": "string"}
+Inc {"description": "", "title": "Inc", "type": "string"}
+IncMinus {"description": "", "title": "IncMinus", "type": "string"}
+Minus {"description": "", "title": "Minus", "type": "string"}
+
+# gen-pydantic enums
+class Base(str, Enum):
+    A = "A"
+    B = "B"
+    C = "C"
+
+
+class Derived(str, Enum):
+    D = "D"
+
+
+class Minus(str):
+    pass
+
+
+class Inc(str):

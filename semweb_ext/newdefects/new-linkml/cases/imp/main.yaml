@@ -1,0 +1,11 @@
+id: https://example.org/main
+name: main
+prefixes:
+  linkml: https://w3id.org/linkml/
+  loc: ./
+default_range: string
+imports:
+  - linkml:types
+  - loc:other
+classes:
+  Main: {}

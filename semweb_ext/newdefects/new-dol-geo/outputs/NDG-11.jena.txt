@@ -1,0 +1,2 @@
+NDG-11.sfDisjoint_far_polygons :: v="true"^^xsd:boolean 
+NDG-11.sfDisjoint_overlapping_polygons :: v="false"^^xsd:boolean 

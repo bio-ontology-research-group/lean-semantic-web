@@ -1,0 +1,23 @@
+turtle_bnplist_in_rt.ttl OK 6
+    <http://www.example.org/r1> <http://www.example.org/q1> <http://www.example.org/v1>
+    <http://www.example.org/r1> <http://www.example.org/q2> <http://www.example.org/v2>
+    <http://www.example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>
+    <http://www.example.org/s> <http://www.example.org/p> _:b
+    _:b <http://www.example.org/x> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>
+turtle_ex22.ttl OK 3
+    _:b <http://www.example.org/accordingTo> _:b
+    _:b <http://www.example.org/familyName> "Smith"^^<http://www.w3.org/2001/XMLSchema#string>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>
+turtle_nested_reified.ttl OK 3
+    _:b <http://www.example.org/f> <http://www.example.org/g>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>
+turtle_nested_tt.ttl OK 4
+    <http://www.example.org/r> <http://www.example.org/q> <>
+    <http://www.example.org/r> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>
+    <http://www.example.org/s2> <http://www.example.org/p2> <http://www.example.org/o2>
+    <http://www.example.org/s> <http://www.example.org/p> <>
+turtle_objreified.ttl OK 2
+    <http://www.example.org/s> <http://www.example.org/p> _:b
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <>

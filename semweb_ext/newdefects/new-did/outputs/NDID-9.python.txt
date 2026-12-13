@@ -1,0 +1,16 @@
+python 3.12.12
+'#key-1' urllib.urljoin -> #key-1
+'?service=files' urllib.urljoin -> ?service=files
+'/path' urllib.urljoin -> /path
+'key-1' urllib.urljoin -> key-1
+'../x' urllib.urljoin -> ../x
+'path/to' urllib.urljoin -> path/to
+'//auth/x' urllib.urljoin -> //auth/x
+urlparse(base): ParseResult(scheme='did', netloc='', path='example:123456789abcdefghi', params='', query='', fragment='')
+'#key-1' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'
+'?service=files' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'
+'/path' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'
+'key-1' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'
+'../x' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'
+'path/to' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'
+'//auth/x' pyld error module 'pyld.jsonld' has no attribute 'prepend_base'

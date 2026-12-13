@@ -1,0 +1,6 @@
+Reading file file://$DATA/w/filt3.dol
+*** Error:
+file://$DATA/w/filt3.dol:4.24:
+unexpected empty ontology
+expecting "%", space, "#", "Prefix:", "Namespace:", "Ontology:", "Import:", "Annotations:", "Class:", "Datatype:", "ObjectProperty:", "DataProperty:", "Individual:", "AnnotationProperty:", "EquivalentClasses:", "DisjointClasses:", "EquivalentProperties:", "DisjointProperties:", "SameIndividual:", "DifferentIndividuals:", "Rule:", "Datatype", "Class", "ObjectProperty", "DataProperty", "AnnotationProperty", "NamedIndividual", "Prefix", ":", "<", "/", digit or "?"
+for Hets usage, use: hets -h

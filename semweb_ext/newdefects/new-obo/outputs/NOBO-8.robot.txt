@@ -1,0 +1,2 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: IAO_0000115> <
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "X:1") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/T_0000001> "a definition")

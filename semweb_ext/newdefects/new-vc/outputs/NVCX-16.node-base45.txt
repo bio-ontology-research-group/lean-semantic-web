@@ -1,0 +1,8 @@
+Example 20 text length 190 | base45 payload characters 185
+RFC 9285 decode (npm base45 2.0.1): bytes = 123 | first bytes d9cb1d821864 (d9cb1d = CBOR tag 0xcb1d, the CBOR-LD tag)
+CID 3.2 decode (Example 19 code)  : bytes = 128 | first bytes 000318d25d71
+same bytes: false
+RFC re-encode equals spec text : true
+CID encode of RFC-decoded bytes equals spec text: false
+CID encode of those bytes begins: 1THHDEVR+6S4K1H5-:PZFWTF38/4M .P8V+7$/EJ
+spec text payload begins        : 0OR*W3Y33V%K PG88G3A3B60A8G1534KG$-ENXKW

@@ -1,0 +1,5 @@
+rdflib 7.6.0 owlrl 7.6.2
+RDFS_Semantics xsd:boolean rdf:type xsd:anySimpleType inferred: True
+ errors: []
+OWLRL_Semantics xsd:boolean rdf:type xsd:anySimpleType inferred: True
+ errors: []

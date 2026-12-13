@@ -1,0 +1,8 @@
+NDG-18.dimension :: v="2"^^xsd:integer 
+NDG-18.geometryN_with_index :: v="POINT(1 1)"^^http://www.opengis.net/ont/geosparql#wktLiteral 
+NDG-18.geometryN_one_arg :: EXCEPTION QueryBuildException: Function 'GeometryNFF' takes two arguments
+NDG-18.rcc8dc :: v="true"^^xsd:boolean 
+NDG-18.rcc8ec :: v="false"^^xsd:boolean 
+NDG-18.rcc8dcc :: (unbound / error)
+NDG-18.relate :: v="true"^^xsd:boolean 
+NDG-18.perimeterLength :: (unbound / error)

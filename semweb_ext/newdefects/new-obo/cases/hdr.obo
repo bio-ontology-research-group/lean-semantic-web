@@ -1,0 +1,42 @@
+format-version: 1.4
+ontology: t2
+subsetdef: mysub "My subset"
+synonymtypedef: mysyn "My synonym type" EXACT
+idspace: X http://example.org/x_
+treat-xrefs-as-relationship: MA homologous_to
+treat-xrefs-as-has-subclass: HP
+custom-header-tag: some value
+remark: a remark
+
+[Term]
+id: T:0000001
+name: a
+def: "a definition" [X:1]
+synonym: "alpha" EXACT mysyn [X:2]
+xref: HP:0000009
+property_value: http://example.org/p "hello" xsd:string
+property_value: http://example.org/q "5" xsd:integer
+relationship: md T:0000002
+relationship: part_of T:0000002
+
+[Term]
+id: T:0000002
+name: b
+xref: MA:0000007
+
+[Term]
+id: HP:0000009
+name: hp9
+
+[Typedef]
+id: md
+name: md
+is_metadata_tag: true
+is_transitive: true
+domain: T:0000001
+
+[Typedef]
+id: part_of
+name: part_of
+xref: BFO:0000050
+is_transitive: true

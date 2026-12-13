@@ -1,0 +1,12 @@
+format-version: 1.4
+ontology: t4
+
+[Term]
+id: T:0000001
+name: x
+xref: A:1\,2 "d"
+xref: B:3 ! plain
+
+[Typedef]
+id: oldrel
+is-obsolete: true

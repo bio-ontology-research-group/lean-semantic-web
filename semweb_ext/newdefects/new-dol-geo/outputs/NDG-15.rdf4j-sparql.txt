@@ -1,0 +1,2 @@
+NDG-15.sfEquals_point_point :: (unbound / error)
+NDG-15.sfEquals_polygon_polygon :: (unbound / error)

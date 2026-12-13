@@ -1,0 +1,9 @@
+# RFC 7230 (rfc-editor.org/rfc/rfc7230.txt): lines containing the word 'word'
+303:   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+776:   in forwarded messages.  In other words, they are not allowed to
+1917:   recipients MAY instead parse on whitespace-delimited word boundaries
+3312:   generate empty list elements.  In other words, a sender MUST generate
+3328:   they could be used as a denial-of-service mechanism.  In other words,
+4112:   [RFC2119]     Bradner, S., "Key words for use in RFCs to Indicate
+# lines defining a rule named word:
+0

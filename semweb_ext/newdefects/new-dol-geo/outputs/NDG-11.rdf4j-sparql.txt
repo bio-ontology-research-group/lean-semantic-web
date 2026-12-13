@@ -1,0 +1,2 @@
+NDG-11.sfDisjoint_far_polygons :: (unbound / error)
+NDG-11.sfDisjoint_overlapping_polygons :: (unbound / error)

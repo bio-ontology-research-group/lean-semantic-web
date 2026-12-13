@@ -1,0 +1,4 @@
+ver_1_1_tripleterm.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+ver_1_2.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+ver_bogus.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+ver_none_tripleterm.rq: ERROR ParseException: Expected SelectQuery, found 'BIND'  (at char 54), (line:2, col:24)

@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:MaxLen2Constraint a sh:ConstraintComponent ;
+	sh:parameter [ sh:path ex:maxLen2 ; sh:datatype xsd:integer ] ;
+	sh:validator ex:hasMaxLength .
+ex:hasMaxLength a sh:JSValidator ;
+	sh:message "Value has more than {$maxLen2} characters" ;
+	sh:jsLibrary [ sh:jsLibraryURL "hasMaxLength2.js"^^xsd:anyURI ] ;
+	sh:jsFunctionName "hasMaxLength" .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+	sh:property [ sh:path ex:name ; ex:maxLen2 3 ] .

@@ -1,0 +1,5 @@
+logic OWL serialization Manchester
+
+spec Both = Class: A Class: B end
+spec Rej = Both reject { Class: A }
+spec Sel = Both select { Class: A }

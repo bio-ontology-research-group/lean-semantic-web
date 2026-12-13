@@ -1,0 +1,8 @@
+opaque=true
+"#key-1" java.net.URI.resolve -> #key-1
+"?service=files" java.net.URI.resolve -> ?service=files
+"/path" java.net.URI.resolve -> /path
+"key-1" java.net.URI.resolve -> key-1
+"../x" java.net.URI.resolve -> ../x
+"path/to" java.net.URI.resolve -> path/to
+"//auth/x" java.net.URI.resolve -> //auth/x

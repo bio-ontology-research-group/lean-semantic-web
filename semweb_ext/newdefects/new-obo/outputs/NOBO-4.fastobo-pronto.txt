@@ -1,0 +1,3 @@
+# obo_parse.py cases/obs.obo (fastobo, pronto)
+fastobo ERROR: SyntaxError expected EOI, Comment, or TypedefClause (<stdin>, line 12)
+pronto ERROR: SyntaxError expected EOI, Comment, or TypedefClause (obs.obo, line 12)

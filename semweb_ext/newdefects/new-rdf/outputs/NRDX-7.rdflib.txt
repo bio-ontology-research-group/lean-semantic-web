@@ -1,0 +1,13 @@
+n3_at_keywords.n3 OK 1
+    (rdflib.term.URIRef('http://example.org/s'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/C'))
+n3_at_is_of.n3 OK 1
+    (rdflib.term.URIRef('http://example.org/y'), rdflib.term.URIRef('http://example.org/p'), rdflib.term.URIRef('http://example.org/x'))
+n3_at_has.n3 OK 1
+    (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://example.org/p'), rdflib.term.URIRef('http://example.org/y'))
+n3_at_true.n3 OK 1
+    (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://example.org/p'), rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean')))
+n3_bare_keywords.n3 OK 4
+    (rdflib.term.URIRef('http://example.org/s'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/C'))
+    (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://example.org/q'), rdflib.term.URIRef('http://example.org/y'))
+    (rdflib.term.URIRef('http://example.org/x'), rdflib.term.URIRef('http://example.org/r'), rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean')))
+    (rdflib.term.URIRef('http://example.org/y'), rdflib.term.URIRef('http://example.org/p'), rdflib.term.URIRef('http://example.org/x'))

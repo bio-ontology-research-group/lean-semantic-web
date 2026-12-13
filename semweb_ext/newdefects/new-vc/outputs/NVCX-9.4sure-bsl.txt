@@ -1,0 +1,11 @@
+statusSize 1: list generated at 16KB = 131072 bits = 131072 entries
+   literal 3.2 step 9: 131072 < minimumNumberOfEntries 131072 ? ok
+   implementation decode: accepted, getLength() = 131072
+statusSize 2: list generated at 16KB = 131072 bits = 65536 entries
+   literal 3.2 step 9: 65536 < minimumNumberOfEntries 131072 ? STATUS_LIST_LENGTH_ERROR
+   implementation decode: accepted, getLength() = 65536
+statusSize 3: list generated at 16KB = 131072 bits = 43690 entries
+   literal 3.2 step 9: 43690 < minimumNumberOfEntries 131072 ? STATUS_LIST_LENGTH_ERROR
+   implementation decode: accepted, getLength() = 43690
+index 43689: first bit 131067 (<131072, passes literal first-bit test: true), last bit 131069 (exists: true) -> implementation: status 0
+index 43690: first bit 131070 (<131072, passes literal first-bit test: true), last bit 131072 (exists: false) -> implementation: StatusRangeError: credentialIndex 43690 exceeds buffer bounds

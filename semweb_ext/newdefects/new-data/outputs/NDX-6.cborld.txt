@@ -1,0 +1,5 @@
+== @protected false in first context, term redefined in second
+input  : {"@context":["https://example.org/ctx/p0","https://example.org/ctx/p1"],"p":"x"}
+cbor   : d9cb1d8201a20182781a68747470733a2f2f6578616d706c652e6f72672f6374782f7030781a68747470733a2f2f6578616d706c652e6f72672f6374782f703118646178
+decoded: {"@context":["https://example.org/ctx/p0","https://example.org/ctx/p1"],"p":"x"}
+lossless: true

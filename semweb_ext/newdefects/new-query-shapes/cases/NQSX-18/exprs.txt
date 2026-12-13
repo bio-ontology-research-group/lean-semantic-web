@@ -1,0 +1,13 @@
+1 idiv 2
+-1 idiv 2
+7 idiv 2
+-7 idiv 2
+0 idiv 5
+1 idiv -2
+-1 idiv -2
+3.5e0 idiv 2
+10 idiv 3
+fn:compare(2 * 3, 0)
+fn:compare(1, 0)
+(for $N in (-2 to 2) return fn:abs($N * 2) le fn:abs(1))
+fn:abs(0 * 2) le fn:abs(1) and fn:compare(0 * 2, 0) eq fn:compare(1, 0)

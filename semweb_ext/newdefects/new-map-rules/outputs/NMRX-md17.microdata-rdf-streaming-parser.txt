@@ -1,0 +1,9 @@
+df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.org/Person
+df_0_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.org/Person
+df_0_1 http://schema.org/name A ^^http://www.w3.org/2001/XMLSchema#string
+df_0_0 http://schema.org/knows df_0_1
+df_0_2 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.org/Person
+df_0_2 http://schema.org/knows df_0_1
+df_0_2 http://schema.org/name B ^^http://www.w3.org/2001/XMLSchema#string
+df_0_1 http://schema.org/knows df_0_2
+END triples=8

@@ -1,0 +1,4 @@
+# obo_parse.py cases/chain.obo (fastobo, pronto)
+$DATA/venv/site-packages/pronto/parsers/_fastobo.py:84: NotImplementedWarning: cannot process `equivalent_to_chain: r1 r2` macro
+fastobo OK: frames= 3 header= ['format-version: 1.4', 'ontology: t3']
+pronto OK: terms= [] rels= ['r', 'r1', 'r2']

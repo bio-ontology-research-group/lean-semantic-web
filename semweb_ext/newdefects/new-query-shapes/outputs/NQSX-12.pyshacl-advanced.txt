@@ -1,0 +1,15 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "Expression evaluation generated constraint did not return true." ;
+            sh:resultPath ex:p ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:path ex:ok ] ;
+            sh:sourceConstraintComponent sh:ExpressionConstraintComponent ;
+            sh:sourceShape [ sh:expression [ sh:path ex:ok ] ;
+                    sh:path ex:p ] ;
+            sh:value ex:c ] .

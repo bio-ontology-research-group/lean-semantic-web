@@ -1,0 +1,4 @@
+PREFIX ex: <http://ex.example/>
+<http://data.example/n1> a <http://schema.example/Some/Type> ; ex:name "one" .
+<http://data.example/n2> a <http://schema.example/Some/Type> .
+<http://data.example/n3> a <http://schema.example/Other> ; ex:name "three" .

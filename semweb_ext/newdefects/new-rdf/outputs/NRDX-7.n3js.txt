@@ -1,0 +1,9 @@
+n3_at_keywords.n3 ERROR Expected entity but got @a on line 2.
+n3_at_is_of.n3 ERROR Expected entity but got @is on line 2.
+n3_at_has.n3 ERROR Expected entity but got @has on line 2.
+n3_at_true.n3 ERROR Expected entity but got @true on line 2.
+n3_bare_keywords.n3 OK 4
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/C>
+    <http://example.org/y> <http://example.org/p> <http://example.org/x>
+    <http://example.org/x> <http://example.org/q> <http://example.org/y>
+    <http://example.org/x> <http://example.org/r> "true"^^<http://www.w3.org/2001/XMLSchema#boolean>

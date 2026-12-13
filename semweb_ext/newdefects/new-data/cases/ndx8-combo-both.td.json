@@ -1,0 +1,39 @@
+{
+ "@context": "https://www.w3.org/2022/wot/td/v1.1",
+ "id": "urn:dev:ops:32473-Thing-1",
+ "title": "ComboThing",
+ "securityDefinitions": {
+  "proxy_sc": {
+   "scheme": "digest",
+   "proxy": "https://portal.example.com/"
+  },
+  "bearer_sc": {
+   "scheme": "bearer",
+   "in": "header",
+   "format": "jwt",
+   "alg": "ES256"
+  },
+  "combo_sc": {
+   "scheme": "combo",
+   "oneOf": [
+    "proxy_sc",
+    "bearer_sc"
+   ],
+   "allOf": [
+    "proxy_sc",
+    "bearer_sc"
+   ]
+  }
+ },
+ "security": "combo_sc",
+ "properties": {
+  "status": {
+   "type": "string",
+   "forms": [
+    {
+     "href": "https://mylamp.example.com/status"
+    }
+   ]
+  }
+ }
+}

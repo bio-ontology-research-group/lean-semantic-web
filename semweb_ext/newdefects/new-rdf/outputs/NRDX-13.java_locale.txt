@@ -1,0 +1,16 @@
+range=de-*-DE parsed=[de-*-de] tags=[de-DE, de-AT, en]
+   lookup  -> de_DE
+   basic   -> [de_DE]
+   extended-> [de_DE]
+range=*-CH parsed=[*-ch] tags=[de-CH, fr-CH, it-CH]
+   lookup  -> de_CH
+   basic   -> [de_CH, fr_CH, it_CH]
+   extended-> [de_CH, fr_CH, it_CH]
+range=en-*-US parsed=[en-*-us] tags=[en-US, en-Latn-US]
+   lookup  -> en_US_#Latn
+   basic   -> [en_US, en_US_#Latn]
+   extended-> [en_US, en_US_#Latn]
+range=de-DE parsed=[de-de, de-dd] tags=[de-DE, de-Latn-DE]
+   lookup  -> de_DE
+   basic   -> [de_DE]
+   extended-> [de_DE, de_DE_#Latn]

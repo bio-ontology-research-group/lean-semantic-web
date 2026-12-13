@@ -1,0 +1,13 @@
+╭──────────────────────────┬───────┬────────┬──────────────────────────────────╮
+│ Node                     │ Shape │ Status │ Summary                          │
+├──────────────────────────┼───────┼────────┼──────────────────────────────────┤
+│ <http://data.example/n1> │ ex:S  │ OK     │ Shape passed <http://data.examp… │
+├──────────────────────────┼───────┼────────┼──────────────────────────────────┤
+│ <http://data.example/n3> │ ex:S  │ FAIL   │ property ex:name: expected exac… │
+╰──────────────────────────┴───────┴────────┴──────────────────────────────────╯
+
+<http://data.example/n1>@ex:S OK
+  Shape passed <http://data.example/n1>@ex:S
+
+<http://data.example/n3>@ex:S FAIL
+  <http://data.example/n3> does not conform to ex:S: property ex:name: expected exactly 1 value, found 0 (at @ex:S~ex:name)

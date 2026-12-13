@@ -1,0 +1,8 @@
+hosts-template	ERROR	ParseException: This expression is not supported in the current option setting.
+schemes-template	COMPILES	false
+ports-template	ERROR	ParseException: This expression is not supported in the current option setting.
+querycontains-template	ERROR	ParseException: This expression is not supported in the current option setting.
+unescaped-equivalent-hosts	COMPILES	false
+doc-escape-rule-comma	COMPILES	false
+doc-escape-rule-underscore	COMPILES	false
+doc-escape-rule-tilde	COMPILES	false

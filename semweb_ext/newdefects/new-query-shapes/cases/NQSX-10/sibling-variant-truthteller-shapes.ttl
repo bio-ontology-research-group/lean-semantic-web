@@ -1,0 +1,22 @@
+# SHACL-1 second witness (truth-teller variant): no shape is its own sibling.
+# refers = { S->P, S->R, R->N, N->P, P->Q } is acyclic, so by SHACL 2017 Sec. 3.4.3 no shape
+# is recursive. Parents of P = {S, N}; sibling shapes of P (Sec. 4.7.3) = {Q, N} minus Q = {N}.
+# With data  ex:x ex:p ex:x :  x conforms to N iff x conforms to P, and
+# x conforms to P iff x conforms to Q and not to N, i.e. iff x conforms to P (two readings).
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ;
+  sh:targetNode ex:x ;
+  sh:property ex:P , ex:R .
+ex:P a sh:PropertyShape ;
+  sh:path ex:p ;
+  sh:qualifiedValueShape ex:Q ;
+  sh:qualifiedValueShapesDisjoint true ;
+  sh:qualifiedMaxCount 0 .
+ex:R a sh:PropertyShape ;
+  sh:path ex:r ;
+  sh:qualifiedValueShape ex:N ;
+  sh:qualifiedMinCount 0 .
+ex:N a sh:NodeShape ;
+  sh:property ex:P .
+ex:Q a sh:NodeShape .

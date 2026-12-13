@@ -1,0 +1,2 @@
+NDG-15.sfEquals_point_point :: v="false"^^xsd:boolean 
+NDG-15.sfEquals_polygon_polygon :: v="true"^^xsd:boolean 

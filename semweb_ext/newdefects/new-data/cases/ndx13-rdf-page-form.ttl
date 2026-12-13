@@ -1,0 +1,4 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# form given on the RDF page / required by fhir.shex: the value held by fhir:v
+<http://example.org/x/1> fhir:count [ fhir:v "2"^^xsd:int ] .

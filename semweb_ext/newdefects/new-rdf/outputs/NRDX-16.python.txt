@@ -1,0 +1,7 @@
+requests 2.34.2
+CASE combined <https://example.org/>; rel="start", <https://example.org/index>; rel="index"
+  requests.utils.parse_header_links: [{'url': 'https://example.org/', 'rel': 'start'}, {'url': 'https://example.org/index', 'rel': 'index'}]
+CASE star <https://example.org/t>; rel="x"; title="plain"; title*=UTF-8''%e2%82%ac%20rates
+  requests.utils.parse_header_links: [{'url': 'https://example.org/t', 'rel': 'x', 'title': 'plain', 'title*': "UTF-8''%e2%82%ac%20rates"}]
+CASE starOnly <https://example.org/t>; rel="x"; title*=UTF-8''%e2%82%ac%20rates
+  requests.utils.parse_header_links: [{'url': 'https://example.org/t', 'rel': 'x', 'title*': "UTF-8''%e2%82%ac%20rates"}]

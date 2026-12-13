@@ -1,0 +1,2 @@
+sfEquals(P,P) = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+sfEquals(A,A) = "true"^^<http://www.w3.org/2001/XMLSchema#boolean>

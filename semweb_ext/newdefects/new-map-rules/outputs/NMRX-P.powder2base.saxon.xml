@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><powder xmlns="http://www.w3.org/2007/05/powder#">
+ <iriset id="hosts"><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com)(\:([0-9]+))?\/</includeregex></iriset>
+ <iriset id="ports"><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)*[^\:\/\?\#\@]+\:(80)\/</includeregex></iriset>
+ <iriset id="exq"><excluderegex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&amp;)?a=1(\&amp;|$)</excluderegex><excluderegex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&amp;)?b=2(\&amp;|$)</excluderegex></iriset>
+ <iriset id="inq"><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&amp;)?a=1(\&amp;|$)</includeregex><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&amp;)?b=2(\&amp;|$)</includeregex></iriset>
+ <iriset id="pathcontains"><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*(docs)[^\?\#]*[\?\#]?</includeregex></iriset>
+</powder>

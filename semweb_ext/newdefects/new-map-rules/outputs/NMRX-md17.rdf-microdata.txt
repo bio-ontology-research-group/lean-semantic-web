@@ -1,0 +1,20 @@
+/usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1421:in `block in activate_dependencies': Could not find 'racc' (~> 1.4) among 117 total gem(s) (Gem::MissingSpecError)
+Checked in 'GEM_PATH=$DATA/newdefects/rdfa/gems:$DATA/newdefects/jsonld/gems:$DATA/newdefects/data-web/gems' at: $DATA/newdefects/rdfa/gems/specifications/nokogiri-1.19.7-x86_64-linux-gnu.gemspec, execute `gem env` for more information
+	from /usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1407:in `each'
+	from /usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1407:in `activate_dependencies'
+	from /usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1389:in `activate'
+	from /usr/lib/ruby/vendor_ruby/rubygems.rb:215:in `rescue in try_activate'
+	from /usr/lib/ruby/vendor_ruby/rubygems.rb:208:in `try_activate'
+	from <internal:/usr/lib/ruby/vendor_ruby/rubygems/core_ext/kernel_require.rb>:139:in `block in require'
+	from <internal:/usr/lib/ruby/vendor_ruby/rubygems/core_ext/kernel_require.rb>:139:in `synchronize'
+	from <internal:/usr/lib/ruby/vendor_ruby/rubygems/core_ext/kernel_require.rb>:139:in `rescue in require'
+	from <internal:/usr/lib/ruby/vendor_ruby/rubygems/core_ext/kernel_require.rb>:135:in `require'
+	from $DATA/newdefects/new-map-rules/gems/gems/rdf-microdata-3.3.0/lib/rdf/microdata/reader.rb:1:in `<top (required)>'
+	from <internal:/usr/lib/ruby/vendor_ruby/rubygems/core_ext/kernel_require.rb>:136:in `require'
+	from <internal:/usr/lib/ruby/vendor_ruby/rubygems/core_ext/kernel_require.rb>:136:in `require'
+	from md_rb.rb:4:in `<main>'
+/usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1421:in `block in activate_dependencies': Could not find 'racc' (~> 1.4) among 117 total gem(s) (Gem::MissingSpecError)
+Checked in 'GEM_PATH=$DATA/newdefects/rdfa/gems:$DATA/newdefects/jsonld/gems:$DATA/newdefects/data-web/gems' at: $DATA/newdefects/rdfa/gems/specifications/nokogiri-1.19.7-x86_64-linux-gnu.gemspec, execute `gem env` for more information
+	from /usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1407:in `each'
+	from /usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1407:in `activate_dependencies'
+	from /usr/lib/ruby/vendor_ruby/rubygems/specification.rb:1389:in `activate'

@@ -1,0 +1,13 @@
+# ldes-client 0.6.2 on node v22.24.0
+## case A: I = overview page (subject /stream, object /root; neither pattern of LDES 3.1 matches)
+2026-12-12T14:17:20.144Z {ldes-client} [Client] [31merror[39m: Did not find exactly one applicable tree:view predicate, which is required to interpret the LDES. If you are targeting a tree:view directly, use the '--url
+2026-12-12T14:17:20.146Z {ldes-client} [Client] [32minfo[39m: Client has been gracefully closed
+Error: No applicable tree:view found
+    at Client.init (file://$DATA/semweb-audit-scratch/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/client.js:193:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.start (file://$DATA/semweb-audit-scratch/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/client.js:424:21)
+## case B (control): I = /stream
+@version "1.2-messages".
+<http://example.org/m1> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z".
+@message .
+2026-12-12T14:17:20.832Z {ldes-client} [Client] [32minfo[39m: Client has been gracefully closed

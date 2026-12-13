@@ -1,0 +1,1 @@
+<http://data.example.com/image/116> <http://example.com/ns#hasThumbnail> <http://www.example.com/image/481989943> .

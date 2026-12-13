@@ -1,0 +1,19 @@
+multiformats 14.0.8
+--- base64url-no-pad: CID 3.1 algorithm vs RFC 4648 (multiformats base64url, header u stripped)
+f              CID3.1= Bm                       RFC4648= Zg                       DIFFERENT
+fo             CID3.1= GZv                      RFC4648= Zm8                      DIFFERENT
+foo            CID3.1= Zm9v                     RFC4648= Zm9v                     same
+foobar         CID3.1= Zm9vYmFy                 RFC4648= Zm9vYmFy                 same
+Hello world    CID3.1= EhlbGxvIHdvcmxk          RFC4648= SGVsbG8gd29ybGQ          DIFFERENT
+00 00 ff       CID3.1= AAD_                     RFC4648= AAD_                     same
+ed01+32 bytes  CID3.1= DtAQcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH RFC4648= 7QEHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw DIFFERENT
+--- base58btc: CID 3.1 algorithm (intended step 5) vs multiformats base58btc; literal step 5 as in the prose
+f              CID3.1= 2m                                   literalStep5= ""         multiformats= 2m same
+fo             CID3.1= 8o8                                  literalStep5= ""         multiformats= 8o8 same
+foo            CID3.1= bQbp                                 literalStep5= ""         multiformats= bQbp same
+foobar         CID3.1= t1Zv2yaZ                             literalStep5= "1Zv2yaZ"  multiformats= t1Zv2yaZ same
+Hello world    CID3.1= JxF12TrwXzT5jvT                      literalStep5= "12TrwXzT5jvT" multiformats= JxF12TrwXzT5jvT same
+00 00 ff       CID3.1= 115Q                                 literalStep5= "11"       multiformats= 115Q same
+ed01+32 bytes  CID3.1= 6Mkevh7bMWWUda468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L literalStep5= ""         multiformats= 6Mkevh7bMWWUda468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L same
+--- decode a CID-3.1 style u value with an RFC 4648 decoder
+decode error Unexpected end of data

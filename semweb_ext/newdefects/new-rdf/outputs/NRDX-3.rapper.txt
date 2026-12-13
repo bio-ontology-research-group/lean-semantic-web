@@ -1,0 +1,13 @@
+== t_rdf12-xml-dir-02.rdf
+<http://example.org/joe> <http://example.org/name> "bar" .
+== xml_its_dir_withversion.rdf
+<http://example.org/joe> <http://example.org/name> "bar" .
+== xml_version_on_node.rdf
+rapper: Warning - URI xml_version_on_node.rdf:3 - Unknown RDF namespace property attribute 'version'.
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#version> "1.2" .
+<http://example.org/s> <http://example.org/stuff/1.0/p> "v" .
+== xml_annot_noversion.rdf
+rapper: Error - URI xml_annot_noversion.rdf:4 - Literal property element 'prop' has property attributes
+== t_rdf12-xml-tt-01.rdf
+rapper: Warning - URI t_rdf12-xml-tt-01.rdf:6 - Unknown rdf:parseType value 'Triple' taken as 'Literal'
+<http://example.org/> <http://example.org/stuff/1.0/prop> "\n      <rdf:Description xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" rdf:about=\"http://example.org/stuff/1.0/s\">\n        <ex:p xmlns:ex=\"http://example.org/stuff/1.0/\" rdf:resource=\"http://example.org/stuff/1.0/o\"></ex:p>\n      </rdf:Description>\n    "^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .

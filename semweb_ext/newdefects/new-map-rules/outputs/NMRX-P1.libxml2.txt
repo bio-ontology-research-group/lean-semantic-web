@@ -1,0 +1,9 @@
+lxml 6.2.1 libxml2 2.14.6
+hosts-template SCHEMA-OK
+schemes-template SCHEMA-OK
+ports-template SCHEMA-OK
+querycontains-template SCHEMA-ERROR Element '{http://www.w3.org/2001/XMLSchema}pattern': The value '\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-
+unescaped-equivalent-hosts SCHEMA-OK
+doc-escape-rule-comma SCHEMA-OK
+doc-escape-rule-underscore SCHEMA-ERROR Element '{http://www.w3.org/2001/XMLSchema}pattern': The value 'a\_b' of the facet 'pattern' is not a valid re
+doc-escape-rule-tilde SCHEMA-OK

@@ -1,0 +1,38 @@
+== type-scoped t (non-propagating), then property-scoped non-propagating t, then property p again
+input  : {"@context":"https://example.org/ctx/np","@type":"T","p":{"p":{"x":"y"}}}
+cbor   : d9cb1d8201a300781a68747470733a2f2f6578616d706c652e6f72672f6374782f6e700218641866a11866a161786179
+decoded: {"@context":"https://example.org/ctx/np","@type":"T","p":{"p":{"x":"y"}}}
+lossless: true
+
+--- instrumented copy of lib/ActiveContext.js (a print statement added in _revertTermMap loop):
+== type-scoped t (non-propagating), then property-scoped non-propagating t, then property p again
+input  : {"@context":"https://example.org/ctx/np","@type":"T","p":{"p":{"x":"y"}}}
+REVERT-STEP term=t def.propagate=undefined
+REVERT-STEP term=t def.propagate=undefined
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=undefined
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=undefined
+cbor   : d9cb1d8201a300781a68747470733a2f2f6578616d706c652e6f72672f6374782f6e700218641866a11866a161786179
+REVERT-STEP term=t def.propagate=undefined
+REVERT-STEP term=t def.propagate=undefined
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=undefined
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=false
+REVERT-STEP term=t def.propagate=undefined
+decoded: {"@context":"https://example.org/ctx/np","@type":"T","p":{"p":{"x":"y"}}}
+lossless: true

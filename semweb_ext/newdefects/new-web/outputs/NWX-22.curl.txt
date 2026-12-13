@@ -1,0 +1,12 @@
+== curl -sIL -H 'Accept: text/turtle' http://www.w3.org/ns/dx/conneg/altr
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html; charset=UTF-8
+Location: https://www.w3.org/ns/dx/conneg/altr
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+== curl -sIL -H 'Accept: text/turtle' http://www.w3.org/ns/dx/connegp/altr
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html; charset=UTF-8
+Location: https://www.w3.org/ns/dx/connegp/altr
+HTTP/2 404 
+content-type: text/html; charset=utf-8

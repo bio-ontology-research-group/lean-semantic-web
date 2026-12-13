@@ -1,0 +1,1 @@
+<http://data.example.com/image/116> <http://example.com/ns#height> "600" _:genid31116 .

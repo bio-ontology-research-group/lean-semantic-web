@@ -1,0 +1,22 @@
+# EXTENDS removed by hand (for validators without EXTENDS support); constraints as in ndx12-mini.shex
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+<integer> CLOSED {
+    fhir:nodeRole [fhir:treeRoot]?;
+    a [fhir:integer]?;
+    fhir:v xsd:int MININCLUSIVE -2147483648 MAXINCLUSIVE 2147483647?;
+}
+<positiveInt> CLOSED {
+    fhir:nodeRole [fhir:treeRoot]?;
+    a [fhir:integer fhir:positiveInt]*;
+    fhir:v xsd:int MININCLUSIVE -2147483648 MAXINCLUSIVE 2147483647?;
+}
+<uri> CLOSED {
+    fhir:nodeRole [fhir:treeRoot]?;
+    a [fhir:uri]?;
+    fhir:v xsd:anyURI?;
+}
+<IntHolder> CLOSED { fhir:value @<integer> }
+<PosHolder> CLOSED { fhir:count @<positiveInt> }
+<UriHolder> CLOSED { fhir:system @<uri> }
+<CountHolder> CLOSED { fhir:count @<integer> }

@@ -1,0 +1,11 @@
+P-256 pub       code 0x1200 varint 8024 spec prefix 8024 ok
+P-384 pub       code 0x1201 varint 8124 spec prefix 8124 ok
+Ed25519 pub     code 0xed varint ed01 spec prefix ed01 ok
+BLS G2 pub      code 0xeb varint eb01 spec prefix eb01 ok
+SM2 pub         code 0x1206 varint 8624 spec prefix 8624 ok
+P-256 secret    code 0x1306 varint 8626 spec prefix 8626 ok
+P-384 secret    code 0x1307 varint 8726 spec prefix 8726 ok
+Ed25519 secret  code 0x1300 varint 8026 spec prefix 8026 ok
+BLS G2 secret   code 0x130a varint 8a26 spec prefix 8030 MISMATCH
+SM2 secret      code 0x1310 varint 9026 spec prefix 9026 ok
+decode 0x8030 -> 0x1800

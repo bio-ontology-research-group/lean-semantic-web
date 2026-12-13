@@ -1,0 +1,5 @@
+@prefix : <http://example.org/> .
+:Let :param -2 .
+:Let :dec -2.5 .
+:Let :dbl -2.5e3 .
+:Let :pos +3 .

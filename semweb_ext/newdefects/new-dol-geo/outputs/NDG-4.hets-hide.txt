@@ -1,0 +1,25 @@
+Reading file file://$DATA/w/hide.dol
+Analyzing file file://$DATA/w/hide.dol as library hide
+logic CASL
+Analyzing spec Both
+Analyzing spec H
+Analyzing spec V
+Writing file: ./hide_Both.th
+Writing file: ./hide_H.th
+Writing file: ./hide_V.th
+--- hide_Both.th
+logic CASL.Atom
+spec Both =
+sorts s
+pred p : s
+pred q : s
+--- hide_H.th
+logic CASL.Atom
+spec H =
+sorts s
+pred q : s
+--- hide_V.th
+logic CASL.Atom
+spec V =
+sorts s
+pred q : s

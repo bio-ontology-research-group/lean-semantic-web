@@ -1,0 +1,1 @@
+{FOCUS <http://ex.example/p> <http://data.example/o1>}@<http://ex.example/S>

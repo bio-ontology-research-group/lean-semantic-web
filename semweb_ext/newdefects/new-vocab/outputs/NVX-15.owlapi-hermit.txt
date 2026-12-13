@@ -1,0 +1,15 @@
+## literal reading (7.1 block) as RDF, OWL API profile + HermiT
+merged axioms=5 logical=3
+AX Declaration(Class(<http://purl.org/vocommons/voaf#Vocabulary>))
+AX SubObjectPropertyOf(<http://www.w3.org/ns/lemon/lime#linguisticCatalog> <http://purl.org/vocommons/voaf#Vocabulary>)
+OWL 2 DL: inProfile=false violations=2
+   - UseOfUndeclaredClass: Use of undeclared class: <http://www.w3.org/ns/lemon/lime#Lexicon> [ClassAssertion(<http://www.w3.org/ns/lemon/lime#Lexicon> <http://example.org/l>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+   - UseOfUndeclaredObjectProperty: Use of undeclared object property: <http://purl.org/vocommons/voaf#Vocabulary> [SubObjectPropertyOf(<http://www.w3.org/ns/lemon/lime#linguisticCatalog> <http://purl.org/vocommons/voaf#Vocabulary>) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=3
+OWL 2 RL: inProfile=false violations=2
+hermit: consistent=true
+## published lime.rdf (OWL 2 DL violations unrelated to linguisticCatalog omitted; axioms for linguisticCatalog listed)
+merged axioms=907 logical=132
+AX ObjectPropertyDomain(<http://www.w3.org/ns/lemon/lime#linguisticCatalog> <http://www.w3.org/ns/lemon/lime#Lexicon>)
+AX ObjectPropertyRange(<http://www.w3.org/ns/lemon/lime#linguisticCatalog> <http://purl.org/vocommons/voaf#Vocabulary>)
+hermit: consistent=true

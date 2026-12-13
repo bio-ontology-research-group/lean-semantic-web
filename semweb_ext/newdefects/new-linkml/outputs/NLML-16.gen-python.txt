@@ -1,0 +1,5 @@
+# gen-python dataclasses (linkml-runtime YAMLRoot) and yaml_loader, target Organization
+type=Business -> Business type slot: Business
+type=Organization -> Organization type slot: Organization
+type=Thing ERROR Wrong type designator value: class Organization has no subclass with ['class_name']='Thing'
+type=Person ERROR Wrong type designator value: class Organization has no subclass with ['class_name']='Person'

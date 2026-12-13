@@ -1,0 +1,2 @@
+@prefix : <http://example.org/> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:a :p "1"^^xsd:boolean . :b :p "true"^^xsd:boolean . :c :p "0"^^xsd:boolean . :d :p "false"^^xsd:boolean .

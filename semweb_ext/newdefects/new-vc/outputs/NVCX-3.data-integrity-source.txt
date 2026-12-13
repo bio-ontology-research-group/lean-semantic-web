@@ -1,0 +1,55 @@
+# data-integrity 2.5.0, lib/DataIntegrityProof.js lines 334-400 (grep of the verify path; source read, not executed)
+  async createVerifyData({document, proof, documentLoader}) {
+    // get cached document hash
+    let cachedDocHash;
+    const {_hashCache} = this;
+    if(_hashCache && _hashCache.document === document) {
+      cachedDocHash = _hashCache.hash;
+    } else {
+      this._hashCache = {
+        document,
+        // canonize and hash document
+        hash: cachedDocHash =
+          this.canonize(document, {documentLoader, base: null, safe: true})
+            .then(c14nDocument => sha256digest({string: c14nDocument}))
+      };
+    }
+
+    // await both c14n proof hash and c14n document hash
+    const [proofHash, docHash] = await Promise.all([
+      // canonize and hash proof
+      this.canonizeProof(proof, {document, documentLoader})
+        .then(c14nProofOptions => sha256digest({string: c14nProofOptions})),
+      cachedDocHash
+    ]);
+    // concatenate hash of c14n proof options and hash of c14n document
+    return util.concat(proofHash, docHash);
+  }
+
+  async canonizeProof(proof, {documentLoader, document}) {
+    // `proofValue` must not be included in the proof options
+    proof = {
+      '@context': document['@context'],
+      ...proof
+    };
+    this.ensureSuiteContext({document: proof, addSuiteContext: true});
+    delete proof.proofValue;
+    return this.canonize(proof, {
+      documentLoader,
+      safe: true,
+      base: null,
+      skipExpansion: false
+    });
+  }
+
+  /**
+
+# ecdsa-rdfc-2019-cryptosuite 1.3.0 lib/index.js: exported members
+export const cryptosuite = {
+  canonize,
+  createVerifier,
+  createVerifyData: _createVerifyData,
+  name,
+  requiredAlgorithm
+};
+

@@ -1,0 +1,15 @@
+n3_negative_number.n3 OK 4
+    <http://example.org/Let> <http://example.org/param> "-2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    <http://example.org/Let> <http://example.org/dec> "-2.5"^^<http://www.w3.org/2001/XMLSchema#decimal>
+    <http://example.org/Let> <http://example.org/dbl> "-2.5e3"^^<http://www.w3.org/2001/XMLSchema#double>
+    <http://example.org/Let> <http://example.org/pos> "+3"^^<http://www.w3.org/2001/XMLSchema#integer>
+n3_negative_rule.n3 OK 9
+    <http://example.org/Let> <http://example.org/param> "-2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    <http://example.org/Let> <http://example.org/param> <x>
+    _:n3-1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <x>
+    _:n3-1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n3-2
+    _:n3-2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "5"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:n3-2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:n3-1 <http://www.w3.org/2000/10/swap/math#sum> <y>
+    <http://example.org/r> <http://example.org/sum> <y>
+    _:n3-0 <http://www.w3.org/2000/10/swap/log#implies> _:n3-3

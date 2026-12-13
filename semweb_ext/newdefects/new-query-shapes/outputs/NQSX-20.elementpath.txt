@@ -1,0 +1,9 @@
+elementpath 5.1.4
+xs:date("2002-12-25Z") cast as xs:gMonthDay  =>  GregorianMonthDay(12, 25, tzinfo=Timezone(datetime.timedelta(0)))
+xs:date("2002-12-25") cast as xs:gMonthDay  =>  GregorianMonthDay(12, 25)
+xs:dateTime("2002-12-25T10:00:00-05:00") cast as xs:gMonthDay  =>  GregorianMonthDay(12, 25, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=68400)))
+xs:date("2002-12-25Z") cast as xs:gYearMonth  =>  GregorianYearMonth10(2002, 12, tzinfo=Timezone(datetime.timedelta(0)))
+xs:dateTime("2002-12-25T10:00:00-05:00") cast as xs:gYearMonth  =>  GregorianYearMonth10(2002, 12, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=68400)))
+xs:date("2002-12-25Z") cast as xs:gYear  =>  GregorianYear10(2002, tzinfo=Timezone(datetime.timedelta(0)))
+xs:gYearMonth(fn:concat('--', "12", '-', "25", "Z"))  =>  ERROR ElementPathValueError: 'xs:gYearMonth' constructor function at line 1, column 4: [err:FORG0001] Invalid datetime string '--12-25Z' for <class 'elementpath.datatypes.datetime
+xs:gMonthDay(fn:concat('--', "12", '-', "25", "Z"))  =>  GregorianMonthDay(12, 25, tzinfo=Timezone(datetime.timedelta(0)))

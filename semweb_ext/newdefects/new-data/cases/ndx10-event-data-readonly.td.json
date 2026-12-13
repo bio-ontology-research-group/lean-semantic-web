@@ -1,0 +1,33 @@
+{
+ "@context": "https://www.w3.org/2022/wot/td/v1.1",
+ "title": "T",
+ "securityDefinitions": {
+  "nosec_sc": {
+   "scheme": "nosec"
+  }
+ },
+ "security": "nosec_sc",
+ "properties": {
+  "status": {
+   "type": "string",
+   "forms": [
+    {
+     "href": "https://mylamp.example.com/status"
+    }
+   ]
+  }
+ },
+ "events": {
+  "ev": {
+   "data": {
+    "type": "string",
+    "readOnly": true
+   },
+   "forms": [
+    {
+     "href": "https://mylamp.example.com/ev"
+    }
+   ]
+  }
+ }
+}

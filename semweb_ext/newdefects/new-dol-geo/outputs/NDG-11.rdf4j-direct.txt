@@ -1,0 +1,2 @@
+sfDisjoint(A,F) = "true"^^<http://www.w3.org/2001/XMLSchema#boolean>
+sfDisjoint(A,B) = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>

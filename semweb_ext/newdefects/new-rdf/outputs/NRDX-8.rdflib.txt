@@ -1,0 +1,8 @@
+n3_negative_number.n3 OK 4
+    (rdflib.term.URIRef('http://example.org/Let'), rdflib.term.URIRef('http://example.org/dbl'), rdflib.term.Literal('-2500.0', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#double')))
+    (rdflib.term.URIRef('http://example.org/Let'), rdflib.term.URIRef('http://example.org/dec'), rdflib.term.Literal('-2.5', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#decimal')))
+    (rdflib.term.URIRef('http://example.org/Let'), rdflib.term.URIRef('http://example.org/param'), rdflib.term.Literal('-2', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer')))
+    (rdflib.term.URIRef('http://example.org/Let'), rdflib.term.URIRef('http://example.org/pos'), rdflib.term.Literal('3', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer')))
+n3_negative_rule.n3 OK 2
+    (rdflib.term.URIRef('http://example.org/Let'), rdflib.term.URIRef('http://example.org/param'), rdflib.term.Literal('-2', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer')))
+    (<Graph identifier=_:Formula3 (<class 'rdflib.graph.QuotedGraph'>)>, rdflib.term.URIRef('http://www.w3.org/2000/10/swap/log#implies'), <Graph identifier=_:Formula4 (<class 'rdflib.graph.QuotedGraph'>)>)

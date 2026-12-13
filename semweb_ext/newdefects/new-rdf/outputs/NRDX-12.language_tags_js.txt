@@ -1,0 +1,7 @@
+zh-cmn-yue valid=false ["Extra extlang subtag 'yue' found."]
+zh-yue valid=false ["The tag 'zh-yue' is deprecated. Use 'yue' instead."]
+zh-cmn-Hans-CN valid=true 
+en-GB-oed valid=false ["The tag 'en-gb-oed' is deprecated. Use 'en-GB-oxendict' instead."]
+zh-cmn valid=false ["The tag 'zh-cmn' is deprecated. Use 'cmn' instead."]
+en-xx valid=false ["Unknown code 'xx'"]
+de-DE-1901-1901 valid=false ["Duplicate variant subtag '1901' found."]

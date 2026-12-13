@@ -1,0 +1,9 @@
+# linkml-validate (jsonschema plugin), none_of with two operands, both false
+--- x=c
+No issues found
+--- x=a
+[ERROR] [nlml32_x_a.yaml/0] 'a' should not be valid under {'anyOf': [{'const': 'a'}, {'const': 'b'}]} in /x
+--- x=b
+[ERROR] [nlml32_x_b.yaml/0] 'b' should not be valid under {'anyOf': [{'const': 'a'}, {'const': 'b'}]} in /x
+--- class-level none_of, p=z q=z (both operands false)
+No issues found

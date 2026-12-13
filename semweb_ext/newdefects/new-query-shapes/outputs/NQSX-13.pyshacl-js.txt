@@ -1,0 +1,16 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "Value has more than 3 characters" ;
+            sh:resultPath ex:name ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent ex:MaxLen2Constraint ;
+            sh:sourceShape [ ex:maxLen2 3 ;
+                    sh:path ex:name ] ;
+            sh:value "abcdef" ] .
+

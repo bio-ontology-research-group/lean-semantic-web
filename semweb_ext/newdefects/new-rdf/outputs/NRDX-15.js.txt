@@ -1,0 +1,16 @@
+TEMPLATE http://example.com/it's/{x}
+  url-template: http://example.com/it's/a%20b
+  uri-templates: http://example.com/it's/a%20b
+  uri-template-lite: http://example.com/it's/a%20b
+TEMPLATE http://example.com/{x}'s
+  url-template: http://example.com/a%20b's
+  uri-templates: http://example.com/a%20b's
+  uri-template-lite: http://example.com/a%20b's
+TEMPLATE http://example.com/a(b)*+,;={x}
+  url-template: http://example.com/a(b)*+,;=a%20b
+  uri-templates: http://example.com/a(b)*+,;=a%20b
+  uri-template-lite: http://example.com/a(b)*+,;=a%20b
+TEMPLATE http://example.com/it"s/{x}
+  url-template: http://example.com/it%22s/a%20b
+  uri-templates: http://example.com/it"s/a%20b
+  uri-template-lite: http://example.com/it"s/a%20b

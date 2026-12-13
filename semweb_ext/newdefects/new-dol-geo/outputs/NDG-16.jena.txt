@@ -1,0 +1,5 @@
+NDG-16.length_linestring :: (unbound / error)
+NDG-16.metricLength_linestring :: (unbound / error)
+NDG-16.perimeter_linestring :: (unbound / error)
+NDG-16.metricPerimeter_linestring :: (unbound / error)
+NDG-16.hasLength_function :: (unbound / error)

@@ -1,0 +1,24 @@
+## q_created
+Encountered " <BLANK_NODE_LABEL> "_:createdEntity "" at line 9, column 4.
+Was expecting one of:
+    <IRIref> ...
+## q_issued
+Encountered " "." ". "" at line 11, column 38.
+Was expecting one of:
+    <IRIref> ...
+## q_modified
+Encountered " "." ". "" at line 11, column 56.
+Was expecting one of:
+    <IRIref> ...
+## q_accepted
+Encountered " "." ". "" at line 11, column 38.
+Was expecting one of:
+    <IRIref> ...
+## q_copyrighted
+Encountered " <BLANK_NODE_LABEL> "_:copyrightedEntity "" at line 8, column 4.
+Was expecting one of:
+    <IRIref> ...
+## q_submitted
+Encountered " "." ". "" at line 11, column 38.
+Was expecting one of:
+    <IRIref> ...

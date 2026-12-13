@@ -1,0 +1,9 @@
+== xml_ex22_parsetype_triple.rdf
+xml_ex22_parsetype_triple.rdf OK 1
+    <http://example.org/> <http://example.org/stuff/1.0/prop> "\n      <rdf:Description xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" rdf:about=\"http://example.org/stuff/1.0/s\">\n        <ex:p xmlns:ex=\"http://example.org/stuff/1.0/\" rdf:resource=\"http://example.org/stuff/1.0/o\"/>\n      </rdf:Description>\n    "^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+== t_rdf12-xml-tt-01.rdf
+t_rdf12-xml-tt-01.rdf OK 1
+    <http://example.org/> <http://example.org/stuff/1.0/prop> "\n      <rdf:Description xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" rdf:about=\"http://example.org/stuff/1.0/s\">\n        <ex:p xmlns:ex=\"http://example.org/stuff/1.0/\" rdf:resource=\"http://example.org/stuff/1.0/o\"/>\n      </rdf:Description>\n    "^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+== t_rdf12-xml-tt-02.rdf
+t_rdf12-xml-tt-02.rdf OK 1
+    <http://example.org/> <http://example.org/stuff/1.0/prop> "\n      <rdf:Description xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" rdf:about=\"http://example.org/stuff/1.0/s\">\n        <ex:p xmlns:ex=\"http://example.org/stuff/1.0/\" rdf:resource=\"http://example.org/stuff/1.0/o\"/>\n      </rdf:Description>\n    "^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .

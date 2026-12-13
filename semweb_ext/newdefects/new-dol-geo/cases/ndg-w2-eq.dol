@@ -1,0 +1,5 @@
+library eq
+logic Propositional
+spec P1 = props p . p end
+spec P2 = props p . not p end
+equivalence E : P1 <-> P2 end

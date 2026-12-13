@@ -1,0 +1,30 @@
+## rdflib q_created_punct_fixed
+prov:generatedAtTime triples: 0
+prov:wasGeneratedAtTime triples: 1
+_:N525c07470e7b4239a8a999fd68f0adfc <http://www.w3.org/ns/prov#specializationOf> <http://example.org/prov-dc-20130312> .
+_:N525c07470e7b4239a8a999fd68f0adfc <http://www.w3.org/ns/prov#qualifiedGeneration> _:Nb659b23f7a0a48bca17e592838e7772f .
+<http://example.org/prov-dc-20130312> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .
+_:N5e7e20267e7944009b7fa86284930ded <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Create> .
+_:Nb659b23f7a0a48bca17e592838e7772f <http://www.w3.org/ns/prov#activity> _:N5e7e20267e7944009b7fa86284930ded .
+_:N525c07470e7b4239a8a999fd68f0adfc <http://www.w3.org/ns/prov#wasGeneratedBy> _:N5e7e20267e7944009b7fa86284930ded .
+_:N525c07470e7b4239a8a999fd68f0adfc <http://www.w3.org/ns/prov#wasGeneratedAtTime> "2012-02-28" .
+_:Nb659b23f7a0a48bca17e592838e7772f <http://www.w3.org/ns/prov#atTime> "2012-02-28" .
+_:N525c07470e7b4239a8a999fd68f0adfc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .
+_:N5e7e20267e7944009b7fa86284930ded <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+_:Nb659b23f7a0a48bca17e592838e7772f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Generation> .
+
+## rdflib q_created_control_generatedAtTime
+prov:generatedAtTime triples: 1
+prov:wasGeneratedAtTime triples: 0
+_:Nf142b5130c314e8bbf05e3d3dd531dec <http://www.w3.org/ns/prov#atTime> "2012-02-28" .
+_:Nf142b5130c314e8bbf05e3d3dd531dec <http://www.w3.org/ns/prov#activity> _:N8459aa4860fd45b282fad85b2775c4a1 .
+<http://example.org/prov-dc-20130312> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .
+_:Ne9d590708b1f4acdaea59a2c57b6a889 <http://www.w3.org/ns/prov#specializationOf> <http://example.org/prov-dc-20130312> .
+_:Ne9d590708b1f4acdaea59a2c57b6a889 <http://www.w3.org/ns/prov#qualifiedGeneration> _:Nf142b5130c314e8bbf05e3d3dd531dec .
+_:Ne9d590708b1f4acdaea59a2c57b6a889 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .
+_:N8459aa4860fd45b282fad85b2775c4a1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Create> .
+_:Ne9d590708b1f4acdaea59a2c57b6a889 <http://www.w3.org/ns/prov#wasGeneratedBy> _:N8459aa4860fd45b282fad85b2775c4a1 .
+_:Nf142b5130c314e8bbf05e3d3dd531dec <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Generation> .
+_:N8459aa4860fd45b282fad85b2775c4a1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+_:Ne9d590708b1f4acdaea59a2c57b6a889 <http://www.w3.org/ns/prov#generatedAtTime> "2012-02-28" .
+

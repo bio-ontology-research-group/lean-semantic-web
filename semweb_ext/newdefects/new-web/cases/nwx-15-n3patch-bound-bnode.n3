@@ -1,0 +1,5 @@
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix ex: <http://example.org/>.
+_:rename a solid:InsertDeletePatch;
+  solid:where { ?v ex:p "1" . };
+  solid:inserts { ?v ex:q "2" . }.

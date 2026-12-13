@@ -1,0 +1,12 @@
+Reading file file://$DATA/w/reject.dol
+Analyzing file file://$DATA/w/reject.dol as library reject
+logic CASL
+Analyzing spec Both
+Analyzing spec Rej2
+Writing file: ./reject_Both.th
+Writing file: ./reject_Rej2.th
+logic CASL.Atom
+spec Rej2 =
+sorts s
+pred p : s
+pred q : s

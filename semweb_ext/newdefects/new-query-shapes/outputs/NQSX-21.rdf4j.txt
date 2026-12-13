@@ -1,0 +1,2 @@
+float_cast.rq: rows(1)=[fromDouble="0.10000000149011612"^^<http://www.w3.org/2001/XMLSchema#double> fromDecimal="0.10000000149011612"^^<http://www.w3.org/2001/XMLSchema#double> fromString="0.10000000149011612"^^<http://www.w3.org/2001/XMLSchema#double> same="true"^^<http://www.w3.org/2001/XMLSchema#boolean>]
+float_cast2.rq: rows(1)=[a="0.30000001192092896"^^<http://www.w3.org/2001/XMLSchema#double> b="0.30000001192092896"^^<http://www.w3.org/2001/XMLSchema#double>]

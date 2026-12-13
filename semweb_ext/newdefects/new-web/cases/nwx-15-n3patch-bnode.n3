@@ -1,0 +1,4 @@
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix ex: <http://example.org/>.
+_:rename a solid:InsertDeletePatch;
+  solid:inserts { ex:s ex:p _:b . _:b ex:q "x" . }.

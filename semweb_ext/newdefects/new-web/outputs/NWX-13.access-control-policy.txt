@@ -1,0 +1,5 @@
+allOf-only {B,C}, both match      -> true
+anyOf-only {B}                    -> true
+allOf {B} + anyOf {D unmatched}   -> false
+LITERAL 6.4 text, allOf-only {B,C} -> false
+PSEUDOCODE 6.4.2, allOf-only {B,C} -> false

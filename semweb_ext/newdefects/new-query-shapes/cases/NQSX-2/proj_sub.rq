@@ -1,0 +1,1 @@
+SELECT ?o { { SELECT ?s ?o { ?s ?p ?o } } }

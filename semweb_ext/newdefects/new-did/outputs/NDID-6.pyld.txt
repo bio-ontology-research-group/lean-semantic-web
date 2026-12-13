@@ -1,0 +1,10 @@
+pyld 3.3.0
+<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+<https://w3id.org/security#authenticationMethod>
+<https://w3id.org/security#controller>
+<https://w3id.org/security#expiration>
+<https://w3id.org/security#publicKeyMultibase>
+<https://w3id.org/security#verificationMethod>
+<https://www.w3.org/ns/activitystreams#alsoKnownAs>
+<https://www.w3.org/ns/did#service>
+<https://www.w3.org/ns/did#serviceEndpoint>

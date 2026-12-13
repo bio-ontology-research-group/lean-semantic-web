@@ -1,0 +1,6 @@
+pyshex 0.9.0 ndx12-int-xsdint.ttl IntHolder conforms=True
+pyshex 0.9.0 ndx12-int-xsdinteger.ttl IntHolder conforms=False
+pyshex 0.9.0 ndx12-pos-xsdpositiveInteger.ttl PosHolder conforms=False
+pyshex 0.9.0 ndx12-pos-xsdint.ttl PosHolder conforms=True
+pyshex 0.9.0 ndx12-uri-anyuri.ttl UriHolder conforms=True
+pyshex 0.9.0 ndx12-uri-plain.ttl UriHolder conforms=False

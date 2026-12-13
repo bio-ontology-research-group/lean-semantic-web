@@ -1,0 +1,7 @@
+Reading file file://$DATA/w2/C.dol
+Analyzing library C
+Downloading S ...
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/S.env
+no input found for: S
+hets-server: user error (Stopped due to errors)

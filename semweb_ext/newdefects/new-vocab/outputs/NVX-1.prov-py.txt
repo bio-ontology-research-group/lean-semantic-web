@@ -1,0 +1,44 @@
+prov 3.3.1
+## nvx1_primary_hyphen.provn
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+  entity(ex:e2)
+  wasDerivedFrom(ex:sourceId1; ex:e1, ex:e2, -, -, -,
+                 [prov:type='prov:Primary-Source'])
+endDocument
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    prov:qualifiedDerivation ex:sourceId1 .
+
+ex:e2 a prov:Entity .
+
+ex:sourceId1 a prov:Derivation,
+        prov:Primary-Source ;
+    prov:entity ex:e2 .
+
+
+## nvx1_primary_nohyphen.provn
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+  entity(ex:e2)
+  wasDerivedFrom(ex:sourceId1; ex:e1, ex:e2, -, -, -,
+                 [prov:type='prov:PrimarySource'])
+endDocument
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    prov:qualifiedPrimarySource ex:sourceId1 .
+
+ex:e2 a prov:Entity .
+
+ex:sourceId1 a prov:PrimarySource ;
+    prov:entity ex:e2 .
+
+

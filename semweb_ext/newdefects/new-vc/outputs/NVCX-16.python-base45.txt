@@ -1,0 +1,3 @@
+python base45 0.4.5 decode: bytes = 123 | first bytes d9cb1d821864
+re-encode equals spec text: True
+CBOR parses; tag 0xcb1d

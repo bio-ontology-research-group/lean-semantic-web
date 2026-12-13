@@ -1,0 +1,10 @@
+@prefix : <http://example.org/> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos#>.   # exactly as printed in section 2.3
+@prefix skosreal: <http://www.w3.org/2004/02/skos/core#> .
+skos:inScheme a owl:ObjectProperty .
+skosreal:inScheme a owl:ObjectProperty .
+:conceptLexicon a ontolex:ConceptSet .
+:consumption1 a ontolex:LexicalConcept ; skos:inScheme :conceptLexicon .
+:consumption2 a ontolex:LexicalConcept ; skosreal:inScheme :conceptLexicon .

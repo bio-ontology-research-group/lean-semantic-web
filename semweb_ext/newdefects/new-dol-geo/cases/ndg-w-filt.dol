@@ -1,0 +1,4 @@
+logic CASL
+
+spec Both = sort s pred p,q : s end
+spec Sel = Both select p

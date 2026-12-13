@@ -1,0 +1,6 @@
+# CSS 7.3.1 PUT root ACL with no acl:Control authorization
+HTTP/1.1 205 Reset Content
+# GET root ACL after
+HTTP/1.1 401 Unauthorized
+# PUT again to try to restore
+HTTP/1.1 401 Unauthorized

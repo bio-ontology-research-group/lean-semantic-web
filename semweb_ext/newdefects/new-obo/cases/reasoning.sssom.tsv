@@ -1,0 +1,9 @@
+#curie_map:
+#  UBERON: http://purl.obolibrary.org/obo/UBERON_
+#  FBbt: http://purl.obolibrary.org/obo/FBbt_
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+#mapping_set_id: https://example.org/sets/legacy
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification
+FBbt:00001234	skos:exactMatch	UBERON:0005678	semapv:LogicalReasoning

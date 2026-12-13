@@ -1,0 +1,3 @@
+openapi-schema-validator 0.9.0 jsonschema 4.26.0
+OAS30Validator: type as string (prose, examples) -> INVALID: 'QueryByExample' is not of type 'array'
+OAS30Validator: type as array (printed schema) -> VALID

@@ -1,0 +1,26 @@
+id: https://example.org/nlml25
+name: nlml25
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml25/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+settings:
+  float: "\\d+[\\.\\d+]"
+  unit: "\\S+"
+slots:
+  quantity:
+    structured_pattern:
+      syntax: "{float} {unit}"
+      interpolated: true
+      partial_match: false
+  raw:
+    structured_pattern:
+      syntax: "{float}x"
+      interpolated: false
+      partial_match: true
+classes:
+  C:
+    slots: [quantity, raw]

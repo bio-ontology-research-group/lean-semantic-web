@@ -1,0 +1,9 @@
+elementpath 4.8.0
+hosts-template RESULT True
+schemes-template RESULT True
+ports-template RESULT False
+querycontains-template RESULT False
+unescaped-equivalent-hosts RESULT True
+doc-escape-rule-comma RESULT False
+doc-escape-rule-underscore RESULT False
+doc-escape-rule-tilde RESULT False

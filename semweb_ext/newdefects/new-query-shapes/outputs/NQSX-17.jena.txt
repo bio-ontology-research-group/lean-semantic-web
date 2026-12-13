@@ -1,0 +1,55 @@
+PREFIX ex:  <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<urn:x-base:default>  rdf:type  <http://www.w3.org/2002/07/owl#Ontology> .
+
+ex:S    rdf:type  <http://www.w3.org/ns/shacl#NodeShape>;
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#class>
+                          ex:SomeClass;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:cls
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:boolean;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:bool
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          rdf:langString;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:lang
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:anyURI;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:uri
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:date;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:day
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:dateTime;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:dt
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:integer;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:int
+                ];
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:string;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:str
+                ] .

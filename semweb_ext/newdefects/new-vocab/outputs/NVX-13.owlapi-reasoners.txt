@@ -1,0 +1,51 @@
+## ontolex-live-20261212.rdf
+loaded ontolex-live-20261212.rdf
+loaded nvx_ontolex_conceptset.ttl
+merged axioms=524 logical=75
+hermit consistent=true
+hermit entailed type http://example.org/cs http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+hermit entailed type http://example.org/c1 http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+hermit sat(http://www.w3.org/ns/lemon/ontolex#ConceptSet)=true
+## ontolex-live-20261212.rdf
+loaded ontolex-live-20261212.rdf
+loaded nvx_ontolex_conceptset.ttl
+merged axioms=524 logical=75
+jfact consistent=true
+jfact entailed type http://example.org/cs http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+jfact entailed type http://example.org/c1 http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+jfact sat(http://www.w3.org/ns/lemon/ontolex#ConceptSet)=true
+## ontolex-github-master-20261212.owl
+loaded ontolex-github-master-20261212.owl
+loaded nvx_ontolex_conceptset.ttl
+merged axioms=524 logical=75
+hermit consistent=true
+hermit entailed type http://example.org/cs http://www.w3.org/ns/lemon/ontolex#ConceptSet = true
+hermit entailed type http://example.org/c1 http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+hermit sat(http://www.w3.org/ns/lemon/ontolex#ConceptSet)=true
+## ontolex-github-master-20261212.owl
+loaded ontolex-github-master-20261212.owl
+loaded nvx_ontolex_conceptset.ttl
+merged axioms=524 logical=75
+jfact consistent=true
+jfact entailed type http://example.org/cs http://www.w3.org/ns/lemon/ontolex#ConceptSet = true
+jfact entailed type http://example.org/c1 http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+jfact sat(http://www.w3.org/ns/lemon/ontolex#ConceptSet)=true
+## with SKOS core merged in (issue 14 setting)
+## ontolex-live-20261212.rdf + skos-core
+loaded ontolex-live-20261212.rdf
+loaded skos-core-live-20261212.rdf
+loaded nvx_ontolex_conceptset.ttl
+merged axioms=726 logical=117
+hermit consistent=true
+hermit sat(http://www.w3.org/ns/lemon/ontolex#ConceptSet)=false
+hermit sat(http://www.w3.org/ns/lemon/ontolex#LexicalConcept)=true
+hermit entailed type http://example.org/cs http://www.w3.org/ns/lemon/ontolex#ConceptSet = false
+## ontolex-github-master-20261212.owl + skos-core
+loaded ontolex-github-master-20261212.owl
+loaded skos-core-live-20261212.rdf
+loaded nvx_ontolex_conceptset.ttl
+merged axioms=726 logical=117
+hermit consistent=true
+hermit sat(http://www.w3.org/ns/lemon/ontolex#ConceptSet)=true
+hermit sat(http://www.w3.org/ns/lemon/ontolex#LexicalConcept)=true
+hermit entailed type http://example.org/cs http://www.w3.org/ns/lemon/ontolex#ConceptSet = true

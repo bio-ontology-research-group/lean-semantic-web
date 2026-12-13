@@ -1,0 +1,18 @@
+    def check_preview_html(self, context: ValidationContext) -> CheckResultValue:
+        try:
+            if not context.ro_crate.is_attached():
+                context.record_skip(self, "attached package context is unavailable", "returned")
+                return CheckResult.SKIPPED
+        except ROCrateMetadataNotFoundError:
+            logger.debug("Skipping RO-Crate Website check: metadata descriptor is not available")
+            context.record_skip(self, "metadata descriptor is not available", "exception")
+            return CheckResult.SKIPPED
+        preview_path = Path("ro-crate-preview.html")
+        if not context.ro_crate.has_file(preview_path):
+            return True
+        try:
+            content = context.ro_crate.get_file_content(preview_path, binary_mode=False)
+            if isinstance(content, bytes):
+                content = content.decode("utf-8", errors="strict")
+            if "<!doctype html" in content.lower():
+                return True

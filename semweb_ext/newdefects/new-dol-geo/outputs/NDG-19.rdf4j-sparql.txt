@@ -1,0 +1,4 @@
+NDG-19.area_multipolygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/area'
+NDG-19.metricArea_multipolygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricArea'
+NDG-19.area_polygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/area'
+NDG-19.metricArea_polygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricArea'

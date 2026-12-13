@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:alice a ex:Person ; ex:born "1990-05-17"^^xsd:date .

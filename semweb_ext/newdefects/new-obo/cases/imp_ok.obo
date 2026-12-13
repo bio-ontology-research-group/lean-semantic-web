@@ -1,0 +1,7 @@
+format-version: 1.4
+ontology: t6
+import: http://example.org/none.owl
+foo: bar
+
+[Term]
+id: T:1

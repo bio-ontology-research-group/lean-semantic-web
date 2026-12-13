@@ -1,0 +1,3 @@
+# robot 1.9.11 convert of the sssom-py output, EquivalentClasses lines
+EquivalentClasses(Annotation(sssom:mapping_justification semapv:ManualMappingCuration) <http://purl.obolibrary.org/obo/FBbt_00001234> <http://purl.obolibrary.org/obo/UBERON_0005678>)
+EquivalentClasses(Annotation(sssom:mapping_justification semapv:ManualMappingCuration) Annotation(sssom:predicate_modifier sssom:NegatedPredicate) <http://purl.obolibrary.org/obo/FBbt_00001235> <http://purl.obolibrary.org/obo/UBERON_0005679>)

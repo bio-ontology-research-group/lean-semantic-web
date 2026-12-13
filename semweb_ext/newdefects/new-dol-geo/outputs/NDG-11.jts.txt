@@ -1,0 +1,1 @@
+disjoint_far_polygons :: matrix=FF2FF1212  pattern FF**FF**** -> EXCEPTION IllegalArgumentException: Should be length 9: FF**FF****  pattern FF*FF**** -> true

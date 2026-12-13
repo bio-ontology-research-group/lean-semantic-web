@@ -1,0 +1,5 @@
+turtle_bnplist_in_rt.ttl ERROR BadSyntax at line 1 of <>: Bad syntax (expected directive or statement) at ^ in: "b''^b'VERSION "1.2"\nPREFIX : <http://www.example.org/>\n<< :a :b :c'..."
+turtle_ex22.ttl ERROR BadSyntax at line 1 of <>: Bad syntax (expected directive or statement) at ^ in: "b''^b'VERSION "1.2"\nPREFIX :    <http://www.example.org/>\nPREFIX r'..."
+turtle_nested_reified.ttl ERROR BadSyntax at line 1 of <>: Bad syntax (expected directive or statement) at ^ in: "b''^b'VERSION "1.2"\nPREFIX : <http://www.example.org/>\n<< << :a :b'..."
+turtle_nested_tt.ttl ERROR BadSyntax at line 1 of <>: Bad syntax (expected directive or statement) at ^ in: "b''^b'VERSION "1.2"\nPREFIX : <http://www.example.org/>\n:s :p <<( :'..."
+turtle_objreified.ttl ERROR BadSyntax at line 1 of <>: Bad syntax (expected directive or statement) at ^ in: "b''^b'VERSION "1.2"\nPREFIX : <http://www.example.org/>\n:s :p << :a'..."

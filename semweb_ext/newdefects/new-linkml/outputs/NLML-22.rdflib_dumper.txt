@@ -1,0 +1,28 @@
+# linkml-runtime rdflib_dumper (Turtle) and json-ld via rdflib
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/nlml42/> .
+@prefix sct: <http://snomed.info/id/> .
+ex:t1 a ex:Thing ;
+	ex:status2 sct:123 ;
+	ex:status "ACTIVE" .
+
+# JSON-LD context for status values
+{
+ "status": {
+  "@context": {
+   "text": "skos:notation",
+   "description": "skos:prefLabel",
+   "meaning": "@id"
+  },
+  "@id": "status"
+ },
+ "status2": {
+  "@context": {
+   "text": "skos:notation",
+   "description": "skos:prefLabel",
+   "meaning": "@id"
+  },
+  "@id": "status2"
+ }
+}

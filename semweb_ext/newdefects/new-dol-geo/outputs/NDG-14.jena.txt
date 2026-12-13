@@ -1,0 +1,4 @@
+NDG-14.sfWithin_equal_polygons :: v="true"^^xsd:boolean 
+NDG-14.rcc8ntpp_equal_polygons :: v="false"^^xsd:boolean 
+NDG-14.rcc8tpp_equal_polygons :: v="false"^^xsd:boolean 
+NDG-14.rcc8eq_equal_polygons :: v="true"^^xsd:boolean 

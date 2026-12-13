@@ -1,0 +1,5 @@
+imports_closure: ['a', 'b', 'linkml:types', 'main2']
+schema ids in closure: ['https://w3id.org/linkml/types', 'https://example.org/same', 'https://example.org/same', 'https://example.org/main2']
+Dup.description: defined in b | attributes: ['only_in_b']
+all_classes names: ['Dup', 'Main']
+merge_imports -> Dup attrs: ['only_in_a']

@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix ex: <http://example.org/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+
+ex:S a sh:NodeShape;
+    sh:targetClass ex:Person;
+    sh:property _:g_0.
+_:g_0 sh:path ex:born;
+    sh:class xsd:date.
+<urn:x-base:default> a <http://www.w3.org/2002/07/owl#Ontology>.
+

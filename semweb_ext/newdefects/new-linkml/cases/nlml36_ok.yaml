@@ -1,0 +1,5 @@
+id: P1
+age: 23
+relationships:
+  - type: SIBLING_OF
+    since: 2001

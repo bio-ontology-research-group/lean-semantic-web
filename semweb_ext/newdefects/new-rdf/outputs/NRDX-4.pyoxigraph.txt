@@ -1,0 +1,8 @@
+== xml_ex22_parsetype_triple.rdf
+xml_ex22_parsetype_triple.rdf OK 1
+    <http://example.org/> <http://example.org/stuff/1.0/prop> <<( <http://example.org/stuff/1.0/s> <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/o> )>>
+== t_rdf12-xml-tt-01.rdf
+t_rdf12-xml-tt-01.rdf OK 0
+== t_rdf12-xml-tt-02.rdf
+t_rdf12-xml-tt-02.rdf OK 1
+    <http://example.org/> <http://example.org/stuff/1.0/prop> <<( <http://example.org/stuff/1.0/s> <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/o> )>>

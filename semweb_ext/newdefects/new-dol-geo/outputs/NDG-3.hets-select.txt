@@ -1,0 +1,8 @@
+Reading file file://$DATA/w/filt.dol
+Analyzing file file://$DATA/w/filt.dol as library filt
+logic CASL
+Analyzing spec Both
+Analyzing spec Sel
+hets-server: analysis of select not implemented yet
+CallStack (from HasCallStack):
+  error, called at ./Static/AnalysisStructured.hs:852:10 in main:Static.AnalysisStructured

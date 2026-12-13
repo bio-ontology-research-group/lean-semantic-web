@@ -1,0 +1,12 @@
+# linkml-validate -C Organization, instance of class Organization with type=<T>
+--- type=Business
+[ERROR] [nlml34_org_Business.yaml/0] 'Business' is not one of ['Organization'] in /type
+--- type=Organization
+No issues found
+--- type=Thing
+[ERROR] [nlml34_org_Thing.yaml/0] 'Thing' is not one of ['Organization'] in /type
+--- type=Person
+[ERROR] [nlml34_org_Person.yaml/0] 'Person' is not one of ['Organization'] in /type
+
+# json schema for Organization.type
+{"enum": ["Organization"], "type": ["string", "null"]}

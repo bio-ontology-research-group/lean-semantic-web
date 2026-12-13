@@ -1,0 +1,2 @@
+equals_point_point :: matrix=0FFFFFFF2  pattern TFFFTFFFT -> false
+equals_polygon_same :: matrix=2FFF1FFF2  pattern TFFFTFFFT -> true

@@ -1,0 +1,5 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?a ?b {
+  BIND(xsd:double(xsd:float("0.3e0"^^xsd:double)) AS ?a)
+  BIND(xsd:double(xsd:float("0.3")) AS ?b)
+}

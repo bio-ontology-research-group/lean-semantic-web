@@ -1,0 +1,1 @@
+<http://example.org/a> <https://w3id.org/payswarm#name> "Alice" .

@@ -1,0 +1,2 @@
+### ndx17-detached-root-dot (--packaging-mode detached) passed: True
+### ndx17-detached-root-abs (--packaging-mode detached) passed: True

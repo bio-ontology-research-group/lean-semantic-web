@@ -1,0 +1,4 @@
+# activitypub-express 4.4.2, package/net/activity.js outboxSideEffects (source read, not executed):
+      case 'update':
+        toDo.push(apex.store.updateObject(object, actor.id, true))
+# the third argument is fullReplace = true (package/store/index.js: async updateObject (obj, actorId, fullReplace))

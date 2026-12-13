@@ -1,0 +1,2 @@
+pyshex 0.9.0 ndx13-datatypes-form.ttl CountHolder conforms=False
+pyshex 0.9.0 ndx13-rdf-page-form.ttl CountHolder conforms=True

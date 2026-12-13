@@ -1,0 +1,3 @@
+header bytes d95d01 | total 580 bytes
+components: [('bytes', 64), ('bytes', 35), ('list', 6), ('dict', 2), ('list', 4)]
+publicKey length 35 | starts with 8024 | spec 3.5.8 step 4 demands length 36

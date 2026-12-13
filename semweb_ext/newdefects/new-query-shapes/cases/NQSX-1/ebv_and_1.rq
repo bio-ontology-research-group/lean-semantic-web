@@ -1,0 +1,2 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?r { BIND(("1"^^xsd:boolean && true) AS ?r) }

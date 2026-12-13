@@ -1,0 +1,1 @@
+{FOCUS a <http://schema.example/Some/Type>}@<http://ex.example/S>

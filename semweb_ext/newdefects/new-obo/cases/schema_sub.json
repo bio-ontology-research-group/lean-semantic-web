@@ -1,0 +1,2 @@
+{"graphs":[{"id":"http://example.org/g","nodes":[{"id":"UBERON:0002102","lbl":"forelimb","type":"CLASS"},{"id":"UBERON:0002101","lbl":"limb","type":"CLASS"}],
+"edges":[{"sub":"UBERON:0002102","pred":"is_a","obj":"UBERON:0002101"}]}]}

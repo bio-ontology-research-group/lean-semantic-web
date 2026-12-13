@@ -1,0 +1,12 @@
+# grep for relation-type handling in installed tools (NWX-17, NWX-18)
+## ldes-client 0.6.2: grep (matches are only Prefix/GreaterThan etc. names, see below)
+ldes/node_modules/ldes-client/dist/lib/client.cjs
+ldes/node_modules/ldes-client/dist/lib/ldes1/strategy/types.js
+ldes/node_modules/ldes-client/dist/lib/condition/range.js
+ldes/node_modules/ldes-client/dist/lib/condition/condition.js
+exit=0 (1 = no match)
+## @comunica/actor-extract-links-tree 0.8.0: grep -rIn 'Substring|CONTAINS|SUBSTR' lib
+exit=1 (1 = no match)
+## ldes-client 0.6.2 relation handling (dist/lib/condition/range.js): switch cases seen, source read:
+case TREE.EqualToRelation / LessThanRelation / LessThanOrEqualToRelation / GreaterThanRelation / GreaterThanOrEqualToRelation / custom("InBetweenRelation")
+(no SubstringRelation, PrefixRelation or SuffixRelation case)

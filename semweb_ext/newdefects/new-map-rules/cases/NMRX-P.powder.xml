@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#">
+ <iriset id="hosts"><includehosts>example.com</includehosts></iriset>
+ <iriset id="ports"><includeports>80</includeports></iriset>
+ <iriset id="exq"><excludequerycontains>a=1&amp;b=2</excludequerycontains></iriset>
+ <iriset id="inq"><includequerycontains>a=1&amp;b=2</includequerycontains></iriset>
+ <iriset id="pathcontains"><includepathcontains>docs</includepathcontains></iriset>
+</powder>

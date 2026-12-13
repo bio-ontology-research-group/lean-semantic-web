@@ -1,0 +1,7 @@
+rfc3987 1.3.8
+doi:10.1111/                                            RFC3987 IRI: valid   authority=None
+urn:loinc.org:                                          RFC3987 IRI: valid   authority=None
+http://loinc.org/rdf/                                   RFC3987 IRI: valid   authority='loinc.org'
+http://purl.obolibrary.org/obo/HP_                      RFC3987 IRI: valid   authority='purl.obolibrary.org'
+https://example.org/terminologies/?action=search&id=    RFC3987 IRI: valid   authority='example.org'
+ftp://user@example.org:2222/loinc/                      RFC3987 IRI: valid   authority='user@example.org:2222'

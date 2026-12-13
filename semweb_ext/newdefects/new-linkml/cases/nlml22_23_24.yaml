@@ -1,0 +1,39 @@
+id: https://example.org/nlml22
+name: nlml22
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml22/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Parent:
+    slots: [v]
+  Child:
+    is_a: Parent
+    slot_usage:
+      v:
+        range: integer
+        alias: vv
+  Keyless:
+    attributes:
+      x: {}
+  Person:
+    attributes:
+      ssn:
+        identifier: true
+  Relationship:
+    attributes:
+      related_to:
+        range: Person
+      note:
+        range: Keyless
+slots:
+  v:
+    range: string
+  w:
+    range: string
+  w2:
+    is_a: w
+    range: integer

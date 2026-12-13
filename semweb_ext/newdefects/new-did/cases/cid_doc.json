@@ -1,0 +1,9 @@
+{
+  "@context": "https://www.w3.org/ns/cid/v1",
+  "id": "https://controller.example/123",
+  "alsoKnownAs": ["https://other.example/me"],
+  "service": [{"id":"https://controller.example/123#svc","type":"ExampleService","serviceEndpoint":"https://warbler.example/sal674"}],
+  "verificationMethod": [{"id":"https://controller.example/123#k","type":"Multikey","controller":"https://controller.example/123",
+     "expires":"2030-01-01T00:00:00Z","publicKeyMultibase":"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu"}],
+  "authentication": ["https://controller.example/123#k"]
+}

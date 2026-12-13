@@ -1,0 +1,2 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: SubClassOf|HP_0000009> <http://purl.obolibrary.org/obo/T_0000001
+SubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://purl.obolibrary.org/obo/T_0000002>))

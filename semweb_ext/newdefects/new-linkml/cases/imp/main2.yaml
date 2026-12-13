@@ -1,0 +1,15 @@
+id: https://example.org/main3
+name: main3
+description: root metadata
+prefixes:
+  linkml: https://w3id.org/linkml/
+  mn: https://example.org/main3/
+default_prefix: mn
+default_range: string
+settings:
+  root_setting: "x+"
+imports:
+  - linkml:types
+  - other2
+classes:
+  Main: {}

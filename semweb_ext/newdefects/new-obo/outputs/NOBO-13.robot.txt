@@ -1,0 +1,7 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: t2#md>
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#domain> <http://purl.obolibrary.org/obo/t2#md> "T:0000001")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/t2#md> "md")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#is_metadata_tag> <http://purl.obolibrary.org/obo/t2#md> "true"^^xsd:boolean)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#is_transitive> <http://purl.obolibrary.org/obo/t2#md> "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/t2#md> "md")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/t2#md> <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000002>)

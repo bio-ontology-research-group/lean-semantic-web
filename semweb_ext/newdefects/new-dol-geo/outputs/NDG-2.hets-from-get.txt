@@ -1,0 +1,14 @@
+Reading file file://$DATA/w2/B.dol
+Analyzing library B
+logic CASL
+Downloading A.dol ...
+Reading file file://$DATA/w2/A.dol
+Analyzing library A
+logic CASL
+Analyzing spec S
+... loaded A.dol
+file://$DATA/w2/B.dol:4.1-4.14:
+### Warning:
+A.dol does not match internal name A
+Analyzing spec T
+Writing file: $DATA/w2/B.pp.dol

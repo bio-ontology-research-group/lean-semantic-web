@@ -1,0 +1,22 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+<#ImageLogicalSource>
+  rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "ex1-images-two.json" ] ;
+  rml:iterator "$.Images[*]" ;
+  rml:referenceFormulation rml:JSONPath .
+<#ImageTriplesMap>
+  rml:logicalSource <#ImageLogicalSource> ;
+  rml:subjectMap [ rml:template "http://data.example.com/image/{$.ID}" ; rml:class ex:Image ] ;
+  rml:predicateObjectMap [ rml:predicate ex:height ; rml:objectMap [ rml:reference "$.Height" ] ] .
+<#AlbumTriplesMap>
+  rml:logicalSource [
+    rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "ex1-album.json" ] ;
+    rml:iterator "$.Album" ; rml:referenceFormulation rml:JSONPath ] ;
+  rml:subjectMap [ rml:template "http://data.example.com/album/{$.ID}" ; rml:class ex:Album ] ;
+  rml:predicateObjectMap [ rml:predicate ex:title ; rml:objectMap [ rml:reference "$.Title" ] ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:hasImage ;
+    rml:objectMap [
+      rml:parentTriplesMap <#ImageTriplesMap> ;
+      rml:joinCondition [ rml:child "$.Images[*].ID" ; rml:parent "$.ID" ] ] ] .

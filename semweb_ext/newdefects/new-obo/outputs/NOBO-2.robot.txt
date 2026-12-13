@@ -1,0 +1,4 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: treat-xrefs|homologous|custom-header
+Annotation(<http://www.geneontology.org/formats/oboInOwl#custom-header-tag> "some value")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-has-subclass> "HP")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-relationship> "MA homologous_to")

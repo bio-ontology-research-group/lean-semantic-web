@@ -1,0 +1,1 @@
+<http://data.example.com/author/Zo%C3%AB%20Kr%C3%BCger> <http://example.com/name> "Album 1" .

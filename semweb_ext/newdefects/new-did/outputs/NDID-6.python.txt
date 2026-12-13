@@ -1,0 +1,11 @@
+terms with an IRI in the context: 22
+not of the form #TERM or #TERMmethod: 9
+  alsoKnownAs              -> https://www.w3.org/ns/activitystreams#alsoKnownAs   (in security-vocab.ttl as sec:alsoKnownAs? False)
+  authentication           -> https://w3id.org/security#authenticationMethod   (in security-vocab.ttl as sec:authenticationMethod? False)
+  capabilityDelegation     -> https://w3id.org/security#capabilityDelegationMethod   (in security-vocab.ttl as sec:capabilityDelegationMethod? True)
+  capabilityInvocation     -> https://w3id.org/security#capabilityInvocationMethod   (in security-vocab.ttl as sec:capabilityInvocationMethod? True)
+  keyAgreement             -> https://w3id.org/security#keyAgreementMethod   (in security-vocab.ttl as sec:keyAgreementMethod? True)
+  service                  -> https://www.w3.org/ns/did#service   (in security-vocab.ttl as sec:service? False)
+  service/serviceEndpoint  -> https://www.w3.org/ns/did#serviceEndpoint   (in security-vocab.ttl as sec:serviceEndpoint? False)
+  Multikey/expires         -> https://w3id.org/security#expiration   (in security-vocab.ttl as sec:expiration? True)
+  JsonWebKey/expires       -> https://w3id.org/security#expiration   (in security-vocab.ttl as sec:expiration? True)

@@ -1,0 +1,5 @@
+generatedAtTime as subject: True
+wasGeneratedAtTime as subject: False
+hadRevision as subject: False
+wasRevisionOf as subject: True
+has_provenance as subject: False

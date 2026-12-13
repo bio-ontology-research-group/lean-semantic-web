@@ -1,0 +1,2 @@
+NDG-12.sfIntersects_overlapping_polygons :: v="true"^^xsd:boolean 
+NDG-12.sfIntersects_far_polygons :: v="false"^^xsd:boolean 

@@ -1,0 +1,3 @@
+@digitalbazaar/bls12-381-multikey 2.2.0
+secretKeyMultibase prefix bytes: 8a26 total length 34 (spec 2.2.2 text: prefix 0x8030, 96 key bytes, 98 total)
+publicKeyMultibase prefix bytes: eb01 total length 98 (spec: eb01, 96 key bytes, 98 total)

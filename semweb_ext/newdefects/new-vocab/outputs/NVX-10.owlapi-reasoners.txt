@@ -1,0 +1,22 @@
+## hermit
+merged axioms=702 logical=107
+hermit: consistent=true
+ TYPES http://example.org/g1 : [http://www.w3.org/2006/vcard/ns#Group, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/g2 : [http://www.w3.org/2006/vcard/ns#Group, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/loc1 : [http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#Location, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/p1 : [http://www.w3.org/2006/vcard/ns#Individual, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+## jfact
+merged axioms=702 logical=107
+2026-12-12 17:14:51,138 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#gYear cannot be found; literal will be replaced with rdfs:Literal
+jfact: consistent=true
+ TYPES http://example.org/g1 : [http://www.w3.org/2006/vcard/ns#Group, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/g2 : [http://www.w3.org/2006/vcard/ns#Group, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/loc1 : [http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#Location, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/p1 : [http://www.w3.org/2006/vcard/ns#Individual, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+## elk
+merged axioms=702 logical=107
+elk: consistent=true
+ TYPES http://example.org/g1 : [http://www.w3.org/2006/vcard/ns#Group, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/g2 : [http://www.w3.org/2006/vcard/ns#Group, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/loc1 : [http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#Location, http://www.w3.org/2006/vcard/ns#VCard]
+ TYPES http://example.org/p1 : [http://www.w3.org/2006/vcard/ns#Individual, http://www.w3.org/2006/vcard/ns#Kind, http://www.w3.org/2006/vcard/ns#VCard]

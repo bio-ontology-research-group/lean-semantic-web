@@ -1,0 +1,10 @@
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class xsd:date ; sh:path ex:born ]
+	Focus Node: ex:alice
+	Value Node: Literal("1990-05-17", datatype=xsd:date)
+	Result Path: ex:born
+	Message: Value does not have class xsd:date

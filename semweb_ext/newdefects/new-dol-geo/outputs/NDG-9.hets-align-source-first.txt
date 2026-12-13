@@ -1,0 +1,23 @@
+Reading file file://$DATA/w2/al2.dol
+Analyzing library al2
+logic OWL serialization Manchester
+Analyzing spec O1
+Analyzing spec O2
+Analyzing alignment AL
+Writing file: ./al2_O1.th
+Writing file: ./al2_O2.th
+Writing file: ./al2_gn_n2.th
+Writing file: ./al2_gn_n3.th
+Writing file: ./al2_gn_n4.th
+%prefix(: <file://$DATA/w2/al2.dol?>)%
+logic OWL.ELQL-ALC
+spec gn_n4 =
+Ontology:
+
+Class: <file://al2.dol?A1>
+	EquivalentTo:
+		<file://al2.dol?B2>
+
+Class: <file://al2.dol?B2>
+	EquivalentTo:
+		<file://al2.dol?A1>

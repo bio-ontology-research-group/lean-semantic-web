@@ -1,0 +1,10 @@
+== dateTime with ms
+input  : {"@context":"https://example.org/ctx/a","when":"2022-08-08T12:00:00.123Z"}
+cbor   : d9cb1d8201a200781968747470733a2f2f6578616d706c652e6f72672f6374782f611866821a62f0fac0187b
+decoded: {"@context":"https://example.org/ctx/a","when":"2022-08-08T12:00:00.123Z"}
+lossless: true
+== dateTime without ms
+input  : {"@context":"https://example.org/ctx/a","when":"2022-08-08T12:00:00Z"}
+cbor   : d9cb1d8201a200781968747470733a2f2f6578616d706c652e6f72672f6374782f6118661a62f0fac0
+decoded: {"@context":"https://example.org/ctx/a","when":"2022-08-08T12:00:00Z"}
+lossless: true

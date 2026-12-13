@@ -1,0 +1,8 @@
+[literal] endpoint without trailing slash | did:example:123/a.png -> not-fetched https://example.com/filesa.png
+[literal] endpoint with trailing slash    | did:example:123/a.png -> not-fetched https://example.com/files/a.png
+[literal] path /images, endpoint with /   | did:example:123/images/a.png -> not-fetched https://example.com/img//a.png
+[literal] path /imagesx (prefix, no slash) | did:example:123/imagesx -> not-fetched https://example.com/imgx
+[strict] endpoint without trailing slash | did:example:123/a.png -> failed DEREFERENCING_ERROR_PATH_NORMALIZATION_ERROR
+[strict] endpoint with trailing slash    | did:example:123/a.png -> not-fetched https://example.com/files/a.png
+[strict] path /images, endpoint with /   | did:example:123/images/a.png -> not-fetched https://example.com/img//a.png
+[strict] path /imagesx (prefix, no slash) | did:example:123/imagesx -> failed DEREFERENCING_ERROR_PATH_NORMALIZATION_ERROR

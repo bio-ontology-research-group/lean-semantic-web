@@ -1,0 +1,6 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: custom-header-tag"|Annotation\(<http://www.geneontology.org/formats/oboInOwl#custom|rdfs:comment "a remark|^Annotation\(
+Annotation(<http://www.geneontology.org/formats/oboInOwl#custom-header-tag> "some value")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-has-subclass> "HP")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-relationship> "MA homologous_to")
+Annotation(rdfs:comment "a remark")

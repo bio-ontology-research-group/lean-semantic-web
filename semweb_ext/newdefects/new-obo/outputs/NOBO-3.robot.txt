@@ -1,0 +1,3 @@
+# robot convert cases/imp_nocolon.obo
+INVALID ONTOLOGY FILE ERROR Could not load a valid ontology from file: imp_nocolon.obo
+For details see: http://robot.obolibrary.org/errors#invalid-ontology-file-error

@@ -1,0 +1,27 @@
+Reading file file://$DATA/w2/pfx.dol
+Analyzing library pfx
+logic OWL serialization Manchester
+Analyzing spec O
+Writing file: $DATA/w2/pfx.pp.dol
+library pfx
+
+%prefix(ex: <http://example.org/lib#>)%
+
+logic OWL serialization Manchester
+
+spec O =
+     Prefix: : <file://pfx.dol?>
+     Prefix: ex: <http://example.org/lib#>
+     Prefix: owl: <http://www.w3.org/2002/07/owl#>
+     Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+     Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+     Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+     
+     Ontology:
+     
+     Class: ex:A
+     
+     Class: ex:B
+     	SubClassOf:
+     		ex:A
+end

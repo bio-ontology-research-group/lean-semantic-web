@@ -1,0 +1,3 @@
+ndx8-combo-allof.td.json ajv 8.20.0 VALID
+ndx8-combo-both.td.json ajv 8.20.0 INVALID {"instancePath":"/securityDefinitions/combo_sc/scheme","schemaPath":"#/properties/scheme/enum","keyword":"enum","params":{"allowedValues":["
+ndx8-combo-oneof.td.json ajv 8.20.0 VALID

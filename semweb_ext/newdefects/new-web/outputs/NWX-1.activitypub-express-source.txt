@@ -1,0 +1,10 @@
+# activitypub-express 4.4.2 (npm pack, source read, not executed: needs MongoDB). File package/net/activity.js, outboxSideEffects:
+      case 'accept':
+        if (object.type.toLowerCase() === 'follow') {
+          toDo.push(
+            apex.acceptFollow(actor, object)
+# package/pub/activity.js:
+// follow accept side effects: add to followers, publish updated followers
+async function acceptFollow (actor, targetActivity) {
+  const updated = await this.store
+    .updateActivityMeta(targetActivity, 'collection', actor.followers[0])

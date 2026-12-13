@@ -1,0 +1,12 @@
+n3_at_keywords.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_document(after_line(1))
+n3_at_is_of.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_document(after_line(1))
+n3_at_has.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_document(after_line(1))
+n3_at_true.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_document(after_line(1))
+n3_bare_keywords.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s a :C.
+    :y :p :x.
+    :x :q :y.
+    :x :r true.
+    

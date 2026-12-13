@@ -1,0 +1,192 @@
+=========== sibling-liar
+##### pySHACL
+Validator encountered a Runtime Error:
+Validation path too deep!
+<NodeShape http://example.org/S> -> <PropertyConstraintComponent on <NodeShape http://example.org/S>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>>
+If you believe this is a bug in pyshacl, open an Issue on the pyshacl github page.
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+Exception in thread "main" java.lang.StackOverflowError
+	at java.base/java.util.Objects.equals(Objects.java:64)
+	at java.base/jdk.internal.util.StrongReferenceKey.equals(StrongReferenceKey.java:69)
+	at java.base/java.util.concurrent.ConcurrentHashMap.get(ConcurrentHashMap.java:940)
+	at java.base/jdk.internal.util.ReferencedKeyMap.getNoCheckStale(ReferencedKeyMap.java:215)
+	at java.base/jdk.internal.util.ReferencedKeyMap.get(ReferencedKeyMap.java:208)
+	at java.base/jdk.internal.util.ReferencedKeySet.get(ReferencedKeySet.java:173)
+	at java.base/java.lang.invoke.MethodType.makeImpl(MethodType.java:401)
+	at java.base/java.lang.invoke.MethodType.methodType(MethodType.java:382)
+	at java.base/java.lang.invoke.MethodHandleNatives.findMethodHandleType(MethodHandleNatives.java:386)
+	at org.apache.jena.shacl.validation.ValidationProc.execValidateShape(ValidationProc.java:174)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conforms(QualifiedValueShape.java:171)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conformsSiblings(QualifiedValueShape.java:162)
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  true
+] .
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b0 a sh:ValidationReport ;
+  sh:conforms true .
+=========== sibling-truthteller
+##### pySHACL
+Validator encountered a Runtime Error:
+Validation path too deep!
+<NodeShape http://example.org/S> -> <PropertyConstraintComponent on <NodeShape http://example.org/S>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>> -> <PropertyShape http://example.org/P> -> <QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>>
+If you believe this is a bug in pyshacl, open an Issue on the pyshacl github page.
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+Exception in thread "main" java.lang.BootstrapMethodError: bootstrap method initialization exception
+	at org.apache.jena.shacl.validation.ValidationProc.execValidateShape(ValidationProc.java:174)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conforms(QualifiedValueShape.java:171)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conformsSiblings(QualifiedValueShape.java:162)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.validatePropertyShape(QualifiedValueShape.java:114)
+	at org.apache.jena.shacl.validation.VLib.evalConstraint(VLib.java:213)
+	at org.apache.jena.shacl.validation.VLib.validationPropertyShape(VLib.java:153)
+	at org.apache.jena.shacl.validation.VLib.validationPropertyShapes(VLib.java:132)
+	at org.apache.jena.shacl.validation.VLib.validateShape(VLib.java:123)
+	at org.apache.jena.shacl.validation.ValidationProc.plainValidationInternal(ValidationProc.java:161)
+	at org.apache.jena.shacl.validation.ValidationProc.plainValidation(ValidationProc.java:101)
+	at org.apache.jena.shacl.validation.ValidationProc.lambda$plainValidation$1(ValidationProc.java:91)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:755e2ff3-8a7b-4d9e-a8c7-08461a52d5f2> a sh:ValidationResult ;
+  sh:focusNode ns1:x ;
+  sh:resultMessage "Fail at: <http://example.org/P> a sh:PropertyShape ;\n  sh:path <http://example.org/p> ;\n  sh:qualifiedMaxCount 0 ;\n  sh:qualifiedValueShape <http://example.org/Q> ;\n  sh:qualifiedValueShapesDisjoint true" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:QualifiedMaxCountConstraintComponent ;
+  sh:sourceShape ns1:P ;
+  sh:value ns1:x .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:755e2ff3-8a7b-4d9e-a8c7-08461a52d5f2> .
+=========== sibling-variant-liar
+##### pySHACL
+$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/constraints/core/shape_based_constraints.py:115: ShapeRecursionWarning: Warning, A Recursive Shape was detected executing a recursive validation sequence 10 levels deep. Backing out.
+<NodeShape http://example.org/S>-><PropertyConstraintComponent on <NodeShape http://example.org/S>>-><PropertyShape http://example.org/P>-><QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>>-><NodeShape http://example.org/N>-><PropertyConstraintComponent on <NodeShape http://example.org/N>>-><PropertyShape http://example.org/P>-><QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>>-><NodeShape http://example.org/N>-><PropertyConstraintComponent on <NodeShape http://example.org/N>>
+For reference, see https://www.w3.org/TR/shacl/#shapes-recursion
+  warn(ShapeRecursionWarning(_evaluation_path))
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms true .
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+Exception in thread "main" java.lang.StackOverflowError
+	at java.base/java.lang.invoke.MethodType.methodType(MethodType.java:382)
+	at java.base/java.lang.invoke.MethodHandleNatives.findMethodHandleType(MethodHandleNatives.java:386)
+	at org.apache.jena.shacl.validation.ValidationProc.execValidateShape(ValidationProc.java:174)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conforms(QualifiedValueShape.java:171)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conformsSiblings(QualifiedValueShape.java:162)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.validatePropertyShape(QualifiedValueShape.java:114)
+	at org.apache.jena.shacl.validation.VLib.evalConstraint(VLib.java:213)
+	at org.apache.jena.shacl.validation.VLib.validationPropertyShape(VLib.java:153)
+	at org.apache.jena.shacl.validation.VLib.validationPropertyShapes(VLib.java:132)
+	at org.apache.jena.shacl.validation.VLib.validateShape(VLib.java:123)
+	at org.apache.jena.shacl.validation.ValidationProc.execValidateShape(ValidationProc.java:172)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conforms(QualifiedValueShape.java:171)
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b0 a sh:ValidationReport ;
+  sh:conforms true .
+=========== sibling-variant-truthteller
+##### pySHACL
+$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/constraints/core/shape_based_constraints.py:115: ShapeRecursionWarning: Warning, A Recursive Shape was detected executing a recursive validation sequence 10 levels deep. Backing out.
+<NodeShape http://example.org/S>-><PropertyConstraintComponent on <NodeShape http://example.org/S>>-><PropertyShape http://example.org/P>-><QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>>-><NodeShape http://example.org/N>-><PropertyConstraintComponent on <NodeShape http://example.org/N>>-><PropertyShape http://example.org/P>-><QualifiedValueShapeConstraintComponent on <PropertyShape http://example.org/P>>-><NodeShape http://example.org/N>-><PropertyConstraintComponent on <NodeShape http://example.org/N>>
+For reference, see https://www.w3.org/TR/shacl/#shapes-recursion
+  warn(ShapeRecursionWarning(_evaluation_path))
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms true .
+##### Jena
+Picked up JAVA_TOOL_OPTIONS: 
+Exception in thread "main" java.lang.StackOverflowError
+	at java.base/java.lang.invoke.MemberName.checkForTypeAlias(MemberName.java:816)
+	at java.base/java.lang.invoke.MemberName$Factory.resolve(MemberName.java:966)
+	at java.base/java.lang.invoke.MemberName$Factory.resolveOrFail(MemberName.java:991)
+	at java.base/java.lang.invoke.MethodHandles$Lookup.resolveOrFail(MethodHandles.java:3758)
+	at java.base/java.lang.invoke.MethodHandles$Lookup.linkMethodHandleConstant(MethodHandles.java:4261)
+	at java.base/java.lang.invoke.MethodHandleNatives.linkMethodHandleConstant(MethodHandleNatives.java:602)
+	at org.apache.jena.shacl.validation.ValidationProc.execValidateShape(ValidationProc.java:174)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conforms(QualifiedValueShape.java:171)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.conformsSiblings(QualifiedValueShape.java:162)
+	at org.apache.jena.shacl.engine.constraint.QualifiedValueShape.validatePropertyShape(QualifiedValueShape.java:114)
+	at org.apache.jena.shacl.validation.VLib.evalConstraint(VLib.java:213)
+	at org.apache.jena.shacl.validation.VLib.validationPropertyShape(VLib.java:153)
+##### TopBraid
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  true
+] .
+##### Corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:91681360-ae7c-4e99-88ff-677f9c9dd38c> a sh:ValidationResult ;
+  sh:focusNode ns1:x ;
+  sh:resultMessage "Fail at: <http://example.org/P> a sh:PropertyShape ;\n  sh:path <http://example.org/p> ;\n  sh:qualifiedMaxCount 0 ;\n  sh:qualifiedValueShape <http://example.org/Q> ;\n  sh:qualifiedValueShapesDisjoint true" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:QualifiedMaxCountConstraintComponent ;
+  sh:sourceShape ns1:P ;
+  sh:value ns1:x .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:91681360-ae7c-4e99-88ff-677f9c9dd38c> .

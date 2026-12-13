@@ -1,0 +1,3 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines of the result matching: example.org/[pq]>
+AnnotationAssertion(<http://example.org/p> <http://purl.obolibrary.org/obo/T_0000001> "hello")
+AnnotationAssertion(<http://example.org/q> <http://purl.obolibrary.org/obo/T_0000001> "5"^^xsd:integer)

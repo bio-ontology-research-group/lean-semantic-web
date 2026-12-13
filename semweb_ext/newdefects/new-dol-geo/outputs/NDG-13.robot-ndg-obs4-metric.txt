@@ -1,0 +1,14 @@
+# robot validate-profile --profile DL (ndg-obs4-metric)
+OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+Use of undeclared data property: <http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> [DataPropertyAssertion(<http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> <http://example.org/g1> "100.0"^^xsd:double) in OntologyID(OntologyIRI(<http://example.org/onto>) VersionIRI(<null>))]
+Cannot pun between properties: <http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> [DataPropertyAssertion(<http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> <http://example.org/g1> "100.0"^^xsd:double) in OntologyID(OntologyIRI(<http://example.org/onto>) VersionIRI(<null>))]
+Cannot pun between properties: <http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> [Declaration(ObjectProperty(<http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution>)) in OntologyID(OntologyIRI(<http://example.org/onto>) VersionIRI(<null>))]
+Use of undeclared data property: <http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> [DataPropertyRange(<http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> xsd:double) in OntologyID(OntologyIRI(<http://example.org/onto>) VersionIRI(<null>))]
+Cannot pun between properties: <http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> [DataPropertyRange(<http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> xsd:double) in OntologyID(OntologyIRI(<http://example.org/onto>) VersionIRI(<null>))]
+Cannot pun between properties: <http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> [ObjectPropertyDomain(<http://www.opengis.net/ont/geosparql#hasMetricSpatialResolution> <http://www.opengis.net/ont/geosparql#Geometry>) in OntologyID(OntologyIRI(<http://example.org/onto>) VersionIRI(<null>))]
+
+PROFILE VIOLATION ERROR http://example.org/onto violates profile DL
+For details see: http://robot.obolibrary.org/validate-profile#profile-violation-error
+Use the -vvv option to show the stack trace.
+Use the --help option to see usage information.
+# robot reason --reasoner HermiT

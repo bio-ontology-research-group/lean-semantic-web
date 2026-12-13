@@ -1,0 +1,24 @@
+bls12_381-g1-pub,               key,            0xea,           draft,      BLS12-381 public key in the G1 field
+bls12_381-g2-pub,               key,            0xeb,           draft,      BLS12-381 public key in the G2 field
+bls12_381-g1g2-pub,             key,            0xee,           draft,      BLS12-381 concatenated public keys in both the G1 and G2 fields
+sm2-pub,                        key,            0x1206,         draft,      SM2 public key (compressed)
+ed25519-priv,                   key,            0x1300,         draft,      Ed25519 private key
+secp256k1-priv,                 key,            0x1301,         draft,      Secp256k1 private key
+p256-priv,                      key,            0x1306,         draft,      P-256 private key
+p384-priv,                      key,            0x1307,         draft,      P-384 private key
+bls12_381-g1-priv,              key,            0x1309,         draft,      BLS12-381 G1 private key
+bls12_381-g2-priv,              key,            0x130a,         draft,      BLS12-381 G2 private key
+bls12_381-g1g2-priv,            key,            0x130b,         draft,      BLS12-381 G1 and G2 private key
+bls12_381-g1-pub-share,         key,            0x130c,         draft,      BLS12-381 G1 public key share
+bls12_381-g2-pub-share,         key,            0x130d,         draft,      BLS12-381 G2 public key share
+bls12_381-g1-priv-share,        key,            0x130e,         draft,      BLS12-381 G1 private key share
+bls12_381-g2-priv-share,        key,            0x130f,         draft,      BLS12-381 G2 private key share
+sm2-priv,                       key,            0x1310,         draft,      SM2 private key
+poseidon-bls12_381-a2-fc1,      multihash,      0xb401,         permanent,  Poseidon using BLS12-381 and arity of 2 with Filecoin parameters
+poseidon-bls12_381-a2-fc1-sc,   multihash,      0xb402,         draft,      Poseidon using BLS12-381 and arity of 2 with Filecoin parameters - high-security variant
+bls12_381-g1-sig,               varsig,         0xd0ea,         draft,      G1 signature for BLS12-381
+bls12_381-g2-sig,               varsig,         0xd0eb,         draft,      G2 signature for BLS12-381
+bls12_381-g1-msig,              multisig,       0xd01301,       draft,      G1 signature for BLS-12381-G2 as Multisig
+bls12_381-g2-msig,              multisig,       0xd01302,       draft,      G2 signature for BLS-12381-G1 as Multisig
+bls12_381-g1-share-msig,        multisig,       0xd01304,       draft,      G1 threshold signature share for BLS-12381-G2 as Multisig
+bls12_381-g2-share-msig,        multisig,       0xd01305,       draft,      G2 threshold signature share for BLS-12381-G1 as Multisig

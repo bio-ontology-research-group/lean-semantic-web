@@ -1,0 +1,7 @@
+== NLML-13 permissible values (induced_enum)
+Base ['A', 'B', 'C']
+Derived ['D']
+Minus []
+Inc []
+IncMinus []
+Conc []

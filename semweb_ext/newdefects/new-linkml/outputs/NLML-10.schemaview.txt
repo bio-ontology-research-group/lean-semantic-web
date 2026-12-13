@@ -1,0 +1,2 @@
+== NLML-10 (ApplySlotUsage): Child.slot_usage v: range integer, alias vv
+Child induced v: range=integer alias=vv name=v

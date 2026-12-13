@@ -1,0 +1,18 @@
+id: https://example.org/nlml21
+name: nlml21
+prefixes:
+  foo: http://example.org/foo/
+  bar: http://example.org/bar/
+  linkml: https://w3id.org/linkml/
+default_prefix: foo
+default_range: string
+imports:
+  - linkml:types
+classes:
+  A:
+    class_uri: bar:A
+  B: {}
+slots:
+  s1:
+    slot_uri: bar:s1
+  s2: {}

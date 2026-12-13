@@ -1,0 +1,5 @@
+class A class_uri asserted: bar:A | get_uri expand=False: bar:A | expand=True: http://example.org/bar/A
+class B class_uri asserted: None | get_uri expand=False: foo:B | expand=True: http://example.org/foo/B
+slot s1 slot_uri asserted: bar:s1 | get_uri expand=False: bar:s1 | expand=True: http://example.org/bar/s1
+slot s2 slot_uri asserted: None | get_uri expand=False: foo:s2 | expand=True: http://example.org/foo/s2
+after merge_imports: A.class_uri = bar:A ; B.class_uri = None

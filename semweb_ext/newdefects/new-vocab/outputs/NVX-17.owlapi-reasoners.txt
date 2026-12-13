@@ -1,0 +1,16 @@
+loaded ontolex-live-20261212.rdf
+loaded nvx_ontolex_36_docprefix.ttl
+merged axioms=527 logical=77
+hermit consistent=true
+hermit entailed op http://example.org/consumption1 http://www.w3.org/2004/02/skos/core#inScheme http://example.org/conceptLexicon = false
+hermit entailed op http://example.org/consumption2 http://www.w3.org/2004/02/skos/core#inScheme http://example.org/conceptLexicon = true
+hermit entailed type http://example.org/consumption1 http://www.w3.org/2004/02/skos/core#Concept = true
+hermit entailed type http://example.org/consumption2 http://www.w3.org/2004/02/skos/core#Concept = true
+loaded ontolex-live-20261212.rdf
+loaded nvx_ontolex_36_docprefix.ttl
+merged axioms=527 logical=77
+jfact consistent=true
+jfact entailed op http://example.org/consumption1 http://www.w3.org/2004/02/skos/core#inScheme http://example.org/conceptLexicon = false
+jfact entailed op http://example.org/consumption2 http://www.w3.org/2004/02/skos/core#inScheme http://example.org/conceptLexicon = true
+jfact entailed type http://example.org/consumption1 http://www.w3.org/2004/02/skos/core#Concept = true
+jfact entailed type http://example.org/consumption2 http://www.w3.org/2004/02/skos/core#Concept = true

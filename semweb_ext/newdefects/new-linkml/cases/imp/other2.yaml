@@ -1,0 +1,15 @@
+id: https://example.org/other2
+name: other2
+prefixes:
+  linkml: https://w3id.org/linkml/
+  oth: https://example.org/other2/
+default_prefix: oth
+default_range: integer
+settings:
+  imported_setting: "abc+"
+imports:
+  - linkml:types
+classes:
+  FromOther2:
+    attributes:
+      n: {}

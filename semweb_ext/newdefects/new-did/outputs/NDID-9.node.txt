@@ -1,0 +1,8 @@
+"#key-1" WHATWG URL -> did:example:123456789abcdefghi#key-1
+"?service=files" WHATWG URL throws: ERR_INVALID_URL
+"/path" WHATWG URL throws: ERR_INVALID_URL
+"key-1" WHATWG URL throws: ERR_INVALID_URL
+"../x" WHATWG URL throws: ERR_INVALID_URL
+"path/to" WHATWG URL throws: ERR_INVALID_URL
+"//auth/x" WHATWG URL throws: ERR_INVALID_URL
+jsonld.js  ["did:example:123456789abcdefghi#key-1","did:example:123456789abcdefghi?service=files","did:/path","did:key-1","did:x","did:path/to","did://auth/x"]

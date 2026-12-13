@@ -1,0 +1,2 @@
+imports_closure: ['linkml:types', 'loc:other', 'main']
+class FromOther present: True

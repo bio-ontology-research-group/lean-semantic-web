@@ -1,0 +1,3 @@
+== NLML-12 structured pattern materialization
+quantity -> pattern: '^(?:\\d+[\\.\\d+] \\S+)$'
+raw -> pattern: '\\{float\\}x'

@@ -1,0 +1,4 @@
+NDG-14.sfWithin_equal_polygons :: (unbound / error)
+NDG-14.rcc8ntpp_equal_polygons :: (unbound / error)
+NDG-14.rcc8tpp_equal_polygons :: (unbound / error)
+NDG-14.rcc8eq_equal_polygons :: (unbound / error)

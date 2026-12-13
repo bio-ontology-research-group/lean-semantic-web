@@ -1,0 +1,3 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/x/1> fhir:system [ fhir:v "http://loinc.org" ] .

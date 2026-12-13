@@ -1,0 +1,8 @@
+xs:date("2002-12-25Z") cast as xs:gMonthDay
+xs:date("2002-12-25") cast as xs:gMonthDay
+xs:dateTime("2002-12-25T10:00:00-05:00") cast as xs:gMonthDay
+xs:date("2002-12-25Z") cast as xs:gYearMonth
+xs:dateTime("2002-12-25T10:00:00-05:00") cast as xs:gYearMonth
+xs:date("2002-12-25Z") cast as xs:gYear
+xs:gYearMonth(fn:concat('--', "12", '-', "25", "Z"))
+xs:gMonthDay(fn:concat('--', "12", '-', "25", "Z"))

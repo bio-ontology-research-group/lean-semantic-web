@@ -1,0 +1,3 @@
+<http://example.com/item/item1> <http://example.com/ns#validScore> "0" .
+<http://example.com/item/item1> <http://example.com/ns#validScore> "10" .
+<http://example.com/item/item1> <http://example.com/ns#validScore> "25" .

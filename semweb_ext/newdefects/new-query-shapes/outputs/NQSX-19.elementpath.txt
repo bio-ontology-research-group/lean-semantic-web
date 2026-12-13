@@ -1,0 +1,8 @@
+elementpath 5.1.4
+xs:date("2002-03-07") cast as xs:dateTime  =>  DateTime10(2002, 3, 7, 0, 0, 0)
+xs:date("2002-03-07Z") cast as xs:dateTime  =>  DateTime10(2002, 3, 7, 0, 0, 0, tzinfo=Timezone(datetime.timedelta(0)))
+xs:date("2002-03-07+05:00") cast as xs:dateTime  =>  DateTime10(2002, 3, 7, 0, 0, 0, tzinfo=Timezone(datetime.timedelta(seconds=18000)))
+xs:date("2002-03-07-08:00") cast as xs:dateTime  =>  DateTime10(2002, 3, 7, 0, 0, 0, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=57600)))
+xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00 ', ""))  =>  DateTime10(2002, 3, 7, 0, 0, 0)
+xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00 ', "Z"))  =>  ERROR ElementPathValueError: 'xs:dateTime' constructor function at line 1, column 4: [err:FORG0001] Invalid datetime string '2002-03-07T00:00:00 Z' for <class 'elementpath.datatyp
+xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00', "Z"))  =>  DateTime10(2002, 3, 7, 0, 0, 0, tzinfo=Timezone(datetime.timedelta(0)))

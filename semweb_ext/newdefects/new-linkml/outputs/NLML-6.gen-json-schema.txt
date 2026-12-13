@@ -1,0 +1,12 @@
+{
+    "$defs": {
+        "Dup": {
+            "additionalProperties": false,
+            "description": "defined in b",
+            "properties": {
+                "only_in_b": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+    

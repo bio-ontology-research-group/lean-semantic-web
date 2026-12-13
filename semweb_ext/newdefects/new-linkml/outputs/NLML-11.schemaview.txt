@@ -1,0 +1,3 @@
+== NLML-11 (AddMissingValues): inlined for slots of class Relationship (owner Relationship has no identifier)
+slot related_to range Person | induced.inlined: None | sv.is_inlined: False
+slot note range Keyless | induced.inlined: None | sv.is_inlined: True

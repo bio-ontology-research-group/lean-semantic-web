@@ -1,0 +1,2 @@
+PREFIX ex: <http://ex.example/>
+<http://data.example/n1> a ex:T1, ex:T2 ; ex:name "one" .

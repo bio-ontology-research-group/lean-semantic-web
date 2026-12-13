@@ -1,0 +1,8 @@
+proofs in document: 2 [
+  'https://example.edu/issuers/1#key-1',
+  'https://example.edu/issuers/2#key-1'
+]
+both proofs intact        -> verified = true | per-proof: [true,true] | keys of result: verified,results | has "status": false | has "document": false
+second proof corrupted    -> verified = true | per-proof: [true,false] | keys of result: verified,results | has "status": false | has "document": false
+first proof corrupted     -> verified = true | per-proof: [false,true] | keys of result: verified,results | has "status": false | has "document": false
+document content changed  -> verified = false | per-proof: [false,false] | keys of result: verified,results,error | has "status": false | has "document": false

@@ -1,0 +1,8 @@
+library pfx
+%prefix( ex: <http://example.org/lib#> )%
+logic OWL serialization Manchester
+ontology O =
+  Class: ex:A
+  Class: ex:B
+    SubClassOf: ex:A
+end

@@ -1,0 +1,6 @@
+OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+Use of undeclared object property: <http://example.org/t#md> [ObjectPropertyDomain(<http://example.org/t#md> <http://example.org/t#C>) in OntologyID(OntologyIRI(<http://example.org/t>) VersionIRI(<null>))]
+Cannot pun between properties: <http://example.org/t#md> [ObjectPropertyDomain(<http://example.org/t#md> <http://example.org/t#C>) in OntologyID(OntologyIRI(<http://example.org/t>) VersionIRI(<null>))]
+Use of undeclared object property: <http://example.org/t#md> [TransitiveObjectProperty(<http://example.org/t#md>) in OntologyID(OntologyIRI(<http://example.org/t>) VersionIRI(<null>))]
+Cannot pun between properties: <http://example.org/t#md> [TransitiveObjectProperty(<http://example.org/t#md>) in OntologyID(OntologyIRI(<http://example.org/t>) VersionIRI(<null>))]
+Cannot pun between properties: <http://example.org/t#md> [Declaration(AnnotationProperty(<http://example.org/t#md>)) in OntologyID(OntologyIRI(<http://example.org/t>) VersionIRI(<null>))]

@@ -1,0 +1,4 @@
+NVCX-17 Add Proof with ecdsa-xi-2023 succeeded; proof.type = DataIntegrityProof | cryptosuite = ecdsa-xi-2023
+verify, correct optical data                                 -> verified = true 
+verify, wrong optical data                                   -> verified = false | Invalid signature.
+NVCX-18 proof.type changed, cryptosuite still ecdsa-xi-2023  -> verified = false | Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).

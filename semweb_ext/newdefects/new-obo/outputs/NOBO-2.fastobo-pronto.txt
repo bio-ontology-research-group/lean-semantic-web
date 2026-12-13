@@ -1,0 +1,5 @@
+# obo_parse.py cases/hdr.obo (fastobo, pronto)
+$DATA/venv/site-packages/pronto/parsers/_fastobo.py:49: NotImplementedWarning: cannot process `treat-xrefs-as-relationship: MA homologous_to` macro
+$DATA/venv/site-packages/pronto/parsers/_fastobo.py:49: NotImplementedWarning: cannot process `treat-xrefs-as-has-subclass: HP` macro
+fastobo OK: frames= 5 header= ['format-version: 1.4', 'ontology: t2', 'subsetdef: mysub "My subset"', 'synonymtypedef: mysyn "My synonym type" EXACT', 'idspace: X http://example.org/x_', 'treat-xrefs-as-relationship: MA homologous_to']
+pronto OK: terms= ['HP:0000009', 'T:0000001', 'T:0000002'] rels= ['md', 'part_of']

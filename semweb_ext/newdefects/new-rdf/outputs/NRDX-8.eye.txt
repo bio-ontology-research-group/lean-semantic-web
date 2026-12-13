@@ -1,0 +1,14 @@
+n3_negative_number.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :Let :param -2 .
+    :Let :dec -2.5 .
+    :Let :dbl -2500.0 .
+    :Let :pos 3 .
+    
+n3_negative_rule.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :r :sum 3 .
+    :Let :param -2 .
+    

@@ -1,0 +1,7 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?fromDouble ?fromDecimal ?fromString ?same {
+  BIND(xsd:double(xsd:float("0.1e0"^^xsd:double)) AS ?fromDouble)
+  BIND(xsd:double(xsd:float(0.1)) AS ?fromDecimal)
+  BIND(xsd:double(xsd:float("0.1")) AS ?fromString)
+  BIND(xsd:float("0.1e0"^^xsd:double) = xsd:float(0.1) AS ?same)
+}

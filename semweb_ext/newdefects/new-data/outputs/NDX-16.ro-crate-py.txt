@@ -1,0 +1,2 @@
+rocrate (ro-crate-py) 0.17.0 ndx16-ref loaded; root = ./ ; written @context is str https://w3id.org/ro/crate/1.2/context
+rocrate (ro-crate-py) 0.17.0 ndx16-val loaded; root = ./ ; written @context is str https://w3id.org/ro/crate/1.2/context

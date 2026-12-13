@@ -1,0 +1,6 @@
+# activitypub-express 4.4.2, package/net/activity.js outboxSideEffects (source read, not executed):
+      case 'block':
+        toDo.push((async () => {
+          const blockedIRI = apex.utils.nameToBlockedIRI(actor.preferredUsername)
+          activity = await apex.store.updateActivityMeta(activity, 'collection', blockedIRI)
+# (no delivery filtering for Block appears in this case; delivery code not examined further)

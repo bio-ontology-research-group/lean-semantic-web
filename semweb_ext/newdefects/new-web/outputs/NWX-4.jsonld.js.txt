@@ -1,0 +1,16 @@
+## NWX-4: Update with partial object, summary set to null (ActivityPub 6.3.1)
+input    : {"@context":"https://www.w3.org/ns/activitystreams","type":"Update","actor":"https://a.example/u","object":{"id":"https://a.example/n1","summary":null,"content":"x"}}
+expanded : [{"https://www.w3.org/ns/activitystreams#actor":[{"@id":"https://a.example/u"}],"https://www.w3.org/ns/activitystreams#object":[{"https://www.w3.org/ns/activitystreams#content":[{"@value":"x"}],"@id":"https://a.example/n1"}],"@type":["https://www.w3.org/ns/activitystreams#Update"]}]
+compacted: {"@context":"https://www.w3.org/ns/activitystreams","type":"Update","actor":"https://a.example/u","object":{"id":"https://a.example/n1","content":"x"}}
+## NWX-6: AS1 terms displayName, verb, objectType, title under the AS2 context
+input    : {"@context":"https://www.w3.org/ns/activitystreams","id":"https://a.example/n2","displayName":"Alice","verb":"post","objectType":"person","title":"T","name":"ok"}
+expanded : [{"_:displayName":[{"@value":"Alice"}],"@id":"https://a.example/n2","https://www.w3.org/ns/activitystreams#name":[{"@value":"ok"}],"_:objectType":[{"@value":"person"}],"_:title":[{"@value":"T"}],"_:verb":[{"@value":"post"}]}]
+compacted: {"@context":"https://www.w3.org/ns/activitystreams","id":"https://a.example/n2","displayName":"Alice","objectType":"person","title":"T","verb":"post","name":"ok"}
+## NWX-5: empty document {}
+input    : {"@context":"https://www.w3.org/ns/activitystreams"}
+expanded : []
+compacted: {"@context":"https://www.w3.org/ns/activitystreams"}
+## NWX-5: only id
+input    : {"@context":"https://www.w3.org/ns/activitystreams","id":"http://example.org/foo"}
+expanded : []
+compacted: {"@context":"https://www.w3.org/ns/activitystreams"}

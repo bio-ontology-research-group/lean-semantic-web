@@ -1,0 +1,12 @@
+## q_created
+ERROR ParseException Expected ConstructQuery, found '_'  (at char 189), (line:9, col:4)
+## q_issued
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 252), (line:11, col:7)
+## q_modified
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 270), (line:11, col:25)
+## q_accepted
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 252), (line:11, col:7)
+## q_copyrighted
+ERROR ParseException Expected ConstructQuery, found '_'  (at char 226), (line:8, col:4)
+## q_submitted
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 251), (line:11, col:7)

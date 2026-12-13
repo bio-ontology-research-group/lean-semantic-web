@@ -1,0 +1,10 @@
+http://www.w3.org/2000/01/rdf-schema#label True
+http://www.w3.org/2000/01/rdf-schema#comment True
+http://www.w3.org/2000/01/rdf-schema#seeAlso True
+http://www.w3.org/2000/01/rdf-schema#isDefinedBy True
+http://www.w3.org/2002/07/owl#deprecated True
+http://www.w3.org/2002/07/owl#versionInfo True
+http://www.w3.org/2002/07/owl#priorVersion True
+http://www.w3.org/2002/07/owl#backwardCompatibleWith True
+http://www.w3.org/2002/07/owl#incompatibleWith True
+owlrl 7.6.2 rdflib 7.6.0

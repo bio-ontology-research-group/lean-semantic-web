@@ -1,0 +1,3 @@
+"key-456"  RFC 3986 fragment, no "#" (3.3 step 3 "the fragment identifier") -> NOT FOUND (3.3 step 8 would raise INVALID_VERIFICATION_METHOD)
+"#key-456" WHATWG URL .hash, with "#"                                     -> found https://controller.example/123#key-456
+"key-456"  URL Standard .hash minus "#"                                   -> NOT FOUND (3.3 step 8 would raise INVALID_VERIFICATION_METHOD)

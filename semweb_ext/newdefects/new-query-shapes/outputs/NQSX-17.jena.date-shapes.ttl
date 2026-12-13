@@ -1,0 +1,14 @@
+PREFIX ex:  <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<urn:x-base:default>  a  <http://www.w3.org/2002/07/owl#Ontology> .
+
+ex:S    a       <http://www.w3.org/ns/shacl#NodeShape>;
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#datatype>
+                          xsd:date;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:born
+                ];
+        <http://www.w3.org/ns/shacl#targetClass>
+                ex:Person .

@@ -1,0 +1,15 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix idlab-fn: <http://example.com/idlab/function/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+<#Score_Mapping>
+  rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "scores.json" ] ;
+     rml:iterator "$[*]" ; rml:referenceFormulation rml:JSONPath ] ;
+  rml:subjectMap [ rml:template "http://example.com/item/{id}" ] ;
+  rml:predicateObjectMap [ rml:predicate ex:validScore ;
+    rml:objectMap [ rml:reference "scores[*]" ;
+      rml:condition [ rml:functionExecution [ rml:function idlab-fn:notEqual ;
+          rml:input [ rml:parameter idlab-fn:str ; rml:inputValueMap [ rml:reference "scores[*]" ] ] ,
+                    [ rml:parameter idlab-fn:otherStr ; rml:inputValue "0" ] ] ;
+        rml:return idlab-fn:boolOut ] ] ] .

@@ -1,0 +1,4 @@
+ver_1_1_tripleterm.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+ver_1_2.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+ver_bogus.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+ver_none_tripleterm.rq: ERROR MalformedQueryException: Encountered " "(" "( "" at line 2, column 31. Was expecting one of:     <NIL> ...     <ANON> ...     "true" ...     "false" ...     <Q_IRI_REF> ...     <PNAME_NS> ...     <PNAME_LN> ...     <BLANK_NOD

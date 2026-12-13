@@ -1,0 +1,6 @@
+Reading file file://$DATA/w2/eq.dol
+*** Error:
+file://$DATA/w2/eq.dol:5.24:
+unexpected "P"
+expecting "%" or "<->"
+for Hets usage, use: hets -h

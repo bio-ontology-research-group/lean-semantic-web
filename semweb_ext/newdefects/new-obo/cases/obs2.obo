@@ -1,0 +1,6 @@
+format-version: 1.4
+ontology: t5
+
+[Typedef]
+id: oldrel
+is_obsolete: true

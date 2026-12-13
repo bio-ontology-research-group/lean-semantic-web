@@ -1,0 +1,8 @@
+== xml_ex23_annotation.rdf
+rapper: Error - URI xml_ex23_annotation.rdf:6 - Literal property element 'prop' has property attributes
+== xml_annot_on_node.rdf
+rapper: Warning - URI xml_annot_on_node.rdf:3 - Unknown RDF namespace property attribute 'annotation'.
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#annotation> "http://example.org/r1" .
+== xml_annot_as_property.rdf
+rapper: Warning - URI xml_annot_as_property.rdf:4 - rdf:annotation is an unknown RDF namespaced element.
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#annotation> "v" .

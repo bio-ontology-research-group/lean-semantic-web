@@ -1,0 +1,23 @@
+== turtle_bnplist_in_rt.ttl
+<http://www.example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://www.example.org/a> <http://www.example.org/b> <http://www.example.org/c> )>> .
+<http://www.example.org/r1> <http://www.example.org/q1> <http://www.example.org/v1> .
+<http://www.example.org/r1> <http://www.example.org/q2> <http://www.example.org/v2> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://www.example.org/a2> <http://www.example.org/b2> <http://www.example.org/c2> )>> .
+_:b2 <http://www.example.org/x> _:b1 .
+<http://www.example.org/s> <http://www.example.org/p> _:b2 .
+== turtle_ex22.ttl
+_:b1 <http://www.example.org/familyName> "Smith" .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( _:b1 <http://www.example.org/jobTitle> "Designer" )>> .
+_:b2 <http://www.example.org/accordingTo> _:b3 .
+== turtle_nested_reified.ttl
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://www.example.org/a> <http://www.example.org/b> <http://www.example.org/c> )>> .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( _:b1 <http://www.example.org/d> <http://www.example.org/e> )>> .
+_:b2 <http://www.example.org/f> <http://www.example.org/g> .
+== turtle_nested_tt.ttl
+<http://www.example.org/s> <http://www.example.org/p> <<( <http://www.example.org/d> <http://www.example.org/e> <<( <http://www.example.org/a> <http://www.example.org/b> <http://www.example.org/c> )>> )>> .
+<http://www.example.org/s2> <http://www.example.org/p2> <http://www.example.org/o2> .
+<http://www.example.org/r> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://www.example.org/s2> <http://www.example.org/p2> <http://www.example.org/o2> )>> .
+<http://www.example.org/r> <http://www.example.org/q> <<( <http://www.example.org/x> <http://www.example.org/y> <http://www.example.org/z> )>> .
+== turtle_objreified.ttl
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://www.example.org/a> <http://www.example.org/b> <http://www.example.org/c> )>> .
+<http://www.example.org/s> <http://www.example.org/p> _:b1 .

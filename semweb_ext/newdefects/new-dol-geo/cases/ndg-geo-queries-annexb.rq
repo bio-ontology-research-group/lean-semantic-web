@@ -1,0 +1,40 @@
+#### NDG-18.dimension
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:dimension("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral) AS ?v) }
+
+#### NDG-18.geometryN_with_index
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:geometryN("GEOMETRYCOLLECTION(POINT(1 1),POINT(2 2))"^^geo:wktLiteral, 1) AS ?v) }
+
+#### NDG-18.geometryN_one_arg
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:geometryN("GEOMETRYCOLLECTION(POINT(1 1),POINT(2 2))"^^geo:wktLiteral) AS ?v) }
+
+#### NDG-18.rcc8dc
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:rcc8dc("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral,"POLYGON((10 10,12 10,12 12,10 12,10 10))"^^geo:wktLiteral) AS ?v) }
+
+#### NDG-18.rcc8ec
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:rcc8ec("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral,"POLYGON((10 10,12 10,12 12,10 12,10 10))"^^geo:wktLiteral) AS ?v) }
+
+#### NDG-18.rcc8dcc
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:rcc8dcc("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral,"POLYGON((10 10,12 10,12 12,10 12,10 10))"^^geo:wktLiteral) AS ?v) }
+
+#### NDG-18.relate
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:relate("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral,"POLYGON((10 10,12 10,12 12,10 12,10 10))"^^geo:wktLiteral,"FF*FF****") AS ?v) }
+
+#### NDG-18.perimeterLength
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:perimeterLength("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral) AS ?v) }
+

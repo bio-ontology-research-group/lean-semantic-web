@@ -1,0 +1,4 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# form given on the Datatypes page: the value held by fhir:value, typed xsd:integer
+<http://example.org/x/1> fhir:count [ fhir:value "2"^^xsd:integer ] .

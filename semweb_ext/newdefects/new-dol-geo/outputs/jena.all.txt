@@ -1,0 +1,19 @@
+NDG-12.sfIntersects_overlapping_polygons :: v="true"^^xsd:boolean 
+NDG-12.sfIntersects_far_polygons :: v="false"^^xsd:boolean 
+NDG-11.sfDisjoint_far_polygons :: v="true"^^xsd:boolean 
+NDG-11.sfDisjoint_overlapping_polygons :: v="false"^^xsd:boolean 
+NDG-15.sfEquals_point_point :: v="false"^^xsd:boolean 
+NDG-15.sfEquals_polygon_polygon :: v="true"^^xsd:boolean 
+NDG-14.sfWithin_equal_polygons :: v="true"^^xsd:boolean 
+NDG-14.rcc8ntpp_equal_polygons :: v="false"^^xsd:boolean 
+NDG-14.rcc8tpp_equal_polygons :: v="false"^^xsd:boolean 
+NDG-14.rcc8eq_equal_polygons :: v="true"^^xsd:boolean 
+NDG-19.area_multipolygon :: (unbound / error)
+NDG-19.metricArea_multipolygon :: v="0.0e0"^^xsd:double 
+NDG-19.area_polygon :: (unbound / error)
+NDG-19.metricArea_polygon :: v="4.923146716438536E10"^^xsd:double 
+NDG-16.length_linestring :: (unbound / error)
+NDG-16.metricLength_linestring :: (unbound / error)
+NDG-16.perimeter_linestring :: (unbound / error)
+NDG-16.metricPerimeter_linestring :: (unbound / error)
+NDG-16.hasLength_function :: (unbound / error)

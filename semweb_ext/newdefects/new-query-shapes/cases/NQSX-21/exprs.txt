@@ -1,0 +1,8 @@
+xs:double(xs:float(0.1e0))
+xs:double(xs:float(0.1))
+xs:double(xs:float("0.1"))
+xs:float(0.1e0) eq xs:float(0.1)
+xs:double(xs:float(1.0e-1)) - xs:double(xs:float("0.1"))
+xs:double(xs:float(0.3e0))
+xs:double(xs:float("0.3"))
+xs:float(0.1e0) cast as xs:string

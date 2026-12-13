@@ -1,0 +1,5 @@
+NDG-16.length_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/length'
+NDG-16.metricLength_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricLength'
+NDG-16.perimeter_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/perimeter'
+NDG-16.metricPerimeter_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricPerimet
+NDG-16.hasLength_function :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/hasLength'

@@ -1,0 +1,5 @@
+@prefix : <http://example.org/> .
+:s a :C .
+:x is :p of :y .
+:x has :q :y .
+:x :r true .

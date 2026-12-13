@@ -1,0 +1,4 @@
+VERSION "1.2"
+PREFIX : <http://www.example.org/>
+<< :a :b :c ~ :r1 >> :q1 :v1 ; :q2 :v2 .
+:s :p [ :x << :a2 :b2 :c2 >> ] .

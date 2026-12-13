@@ -1,0 +1,21 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix eg: <http://example.org/> .
+
+<http://example.org/onto> a owl:Ontology .
+skos:definition a owl:AnnotationProperty .
+geo:Geometry a owl:Class .
+# verbatim from GeoSPARQL 1.1, 10.7.5 (the printed definition)
+geo:hasMetricSpatialResolution
+    a rdf:Property, owl:DatatypeProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:definition "The spatial resolution of a Geometry in meters."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:double ;
+.
+# usage as in GeoSPARQL 1.1, C.1.1.2.6
+eg:g1 a geo:Geometry ; geo:hasMetricSpatialResolution "100"^^xsd:double .

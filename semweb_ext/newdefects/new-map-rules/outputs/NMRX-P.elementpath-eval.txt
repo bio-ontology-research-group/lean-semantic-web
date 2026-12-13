@@ -1,0 +1,14 @@
+elementpath 4.8.0
+hosts	http://example.com/	True
+hosts	http://www.example.com/x	True
+hosts	http://evil.example.net/?r=://example.com/	True
+hosts	http://evil.example.net/x	False
+ports	http://www.example.com/	False
+ports	http://www.example.com:80/	True
+ports	http://www.example.com:8080/	False
+exq	http://x.org/p?a=1	False
+exq	http://x.org/p?b=2	False
+exq	http://x.org/p?a=1&b=2	False
+exq	http://x.org/p?c=3	True
+inq	http://x.org/p?a=1	False
+inq	http://x.org/p?a=1&b=2	True

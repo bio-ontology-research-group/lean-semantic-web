@@ -1,0 +1,8 @@
+hosts-template	\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com|example\.org)(\:([0-9]+))?\/
+schemes-template	^http\:\/\/
+ports-template	\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)*[^\:\/\?\#\@]+\:(80|8080)\/
+querycontains-template	\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&)?id=1(\&|$)
+unescaped-equivalent-hosts	://(([^/?#]*)@)?([^:/?#@]+\.)?(example\.com|example\.org)(:([0-9]+))?/
+doc-escape-rule-comma	a\,b
+doc-escape-rule-underscore	a\_b
+doc-escape-rule-tilde	a\~b

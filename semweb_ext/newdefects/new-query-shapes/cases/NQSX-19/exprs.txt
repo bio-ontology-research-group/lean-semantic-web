@@ -1,0 +1,7 @@
+xs:date("2002-03-07") cast as xs:dateTime
+xs:date("2002-03-07Z") cast as xs:dateTime
+xs:date("2002-03-07+05:00") cast as xs:dateTime
+xs:date("2002-03-07-08:00") cast as xs:dateTime
+xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00 ', ""))
+xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00 ', "Z"))
+xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00', "Z"))

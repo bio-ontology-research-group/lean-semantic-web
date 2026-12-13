@@ -1,0 +1,12 @@
+#curie_map:
+#  UBERON: http://purl.obolibrary.org/obo/UBERON_
+#  FBbt: http://purl.obolibrary.org/obo/FBbt_
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  owl: http://www.w3.org/2002/07/owl#
+#  semapv: https://w3id.org/semapv/vocab/
+#  sssom: https://w3id.org/sssom/
+#mapping_set_id: https://example.org/sets/neg
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	predicate_modifier	object_id	mapping_justification
+FBbt:00001234	owl:equivalentClass		UBERON:0005678	semapv:ManualMappingCuration
+FBbt:00001235	owl:equivalentClass	Not	UBERON:0005679	semapv:ManualMappingCuration

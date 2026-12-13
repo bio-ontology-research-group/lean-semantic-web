@@ -1,0 +1,5 @@
+df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://purl.org/vocab/frbr/core#Work
+df_0_0 http://purl.org/vocab/frbr/core#title T ^^http://www.w3.org/2001/XMLSchema#string
+df_0_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://example.org/vocab/Thing
+df_0_1 http://example.org/vocab/label L ^^http://www.w3.org/2001/XMLSchema#string
+END triples=4

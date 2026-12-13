@@ -1,0 +1,14 @@
+## hermit
+merged axioms=127 logical=40
+AX AnnotationAssertion(<http://www.w3.org/ns/dqv#expectedDataType> <http://example.org/csvCompletenessMetric> <http://www.w3.org/2001/XMLSchema#double>)
+AX AnnotationAssertion(<http://www.w3.org/ns/dqv#expectedDataType> <http://example.org/downloadURLAvailabilityMetric> <http://www.w3.org/2001/XMLSchema#boolean>)
+AX DataPropertyDomain(<http://www.w3.org/ns/dqv#expectedDataType> <http://www.w3.org/ns/dqv#Metric>)
+AX DataPropertyRange(<http://www.w3.org/ns/dqv#expectedDataType> xsd:anySimpleType)
+hermit: consistent=true
+## openllet
+merged axioms=127 logical=40
+AX AnnotationAssertion(<http://www.w3.org/ns/dqv#expectedDataType> <http://example.org/csvCompletenessMetric> <http://www.w3.org/2001/XMLSchema#double>)
+AX AnnotationAssertion(<http://www.w3.org/ns/dqv#expectedDataType> <http://example.org/downloadURLAvailabilityMetric> <http://www.w3.org/2001/XMLSchema#boolean>)
+AX DataPropertyDomain(<http://www.w3.org/ns/dqv#expectedDataType> <http://www.w3.org/ns/dqv#Metric>)
+AX DataPropertyRange(<http://www.w3.org/ns/dqv#expectedDataType> xsd:anySimpleType)
+openllet: EXCEPTION NoSuchMethodError: 'java.util.stream.Stream org.semanticweb.owlapi.model.OWLOntology.importsClosure()'

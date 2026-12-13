@@ -1,0 +1,12 @@
+import closure: ['linkml:types', 'nlml21']
+type 'string' resolved from imported linkml:types -> xsd:string | from_schema: https://w3id.org/linkml/types
+expand_curie('bar:A') = 'http://example.org/bar/A'
+expand_curie('linkml:types') = 'https://w3id.org/linkml/types'
+expand_curie('foo:B') = 'http://example.org/foo/B'
+expand_curie('http://example.org/bar/A') = 'http://example.org/bar/A'
+expand_curie('urn:isbn:123') = 'urn:isbn:123'
+expand_curie('unknown:x') = 'unknown:x'
+get_uri(A, expand=True) = http://example.org/bar/A
+namespaces.uri_for('bar:A')   = http://example.org/bar/A
+namespaces.uri_for('http://example.org/bar/A') = http://example.org/bar/A
+namespaces.curie_for('http://example.org/bar/A') = bar:A

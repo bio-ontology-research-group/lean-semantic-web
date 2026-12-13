@@ -1,0 +1,8 @@
+format-version: 1.4
+ontology: t7
+
+[Term]
+id: T:0000001
+name: x
+def: "d" [A:1\,2, B:3, C:back\\slash]
+xref: D:4,5

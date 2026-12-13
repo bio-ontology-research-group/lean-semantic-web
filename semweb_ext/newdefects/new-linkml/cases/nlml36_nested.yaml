@@ -1,0 +1,26 @@
+id: https://example.org/nlml36
+name: nlml36
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml36/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Person:
+    tree_root: true
+    attributes:
+      id:
+        identifier: true
+      age:
+        range: integer
+      relationships:
+        range: Relationship
+        multivalued: true
+        inlined_as_list: true
+  Relationship:
+    attributes:
+      type: {}
+      since:
+        range: integer

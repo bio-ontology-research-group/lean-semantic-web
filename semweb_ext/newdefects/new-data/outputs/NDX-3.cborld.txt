@@ -1,0 +1,14 @@
+== date string in dictionary
+input  : {"@context":"https://example.org/ctx/a","day":"2000-01-02"}
+cbor   : d9cb1d8202a200781968747470733a2f2f6578616d706c652e6f72672f6374782f6118644105
+decoded: {"@context":"https://example.org/ctx/a","day":"2000-01-02"}
+lossless: true
+== integer 5 in xsd:date term, dictionary maps 2000-01-02 to 5
+input  : {"@context":"https://example.org/ctx/a","day":5}
+cbor   : d9cb1d8202a200781968747470733a2f2f6578616d706c652e6f72672f6374782f6118644105
+decoded: {"@context":"https://example.org/ctx/a","day":"2000-01-02"}
+lossless: false
+== integer -1 in xsd:date term
+input  : {"@context":"https://example.org/ctx/a","day":-1}
+cbor   : d9cb1d8202a200781968747470733a2f2f6578616d706c652e6f72672f6374782f61186441ff
+ERROR  : CborldError Compressed value "255" not found

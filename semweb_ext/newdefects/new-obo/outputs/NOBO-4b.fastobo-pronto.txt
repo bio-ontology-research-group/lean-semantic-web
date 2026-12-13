@@ -1,0 +1,3 @@
+# obo_parse.py cases/obs2.obo (fastobo, pronto)
+fastobo OK: frames= 1 header= ['format-version: 1.4', 'ontology: t5']
+pronto OK: terms= [] rels= ['oldrel']

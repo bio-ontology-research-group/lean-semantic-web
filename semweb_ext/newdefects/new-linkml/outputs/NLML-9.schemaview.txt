@@ -1,0 +1,4 @@
+== NLML-9 (range): slot v range=string, slot_usage in Child range=integer
+Parent induced v.range: string
+Child  induced v.range: integer
+slot w2 is_a w: w range=string, w2 range=integer; induced w2 range: integer

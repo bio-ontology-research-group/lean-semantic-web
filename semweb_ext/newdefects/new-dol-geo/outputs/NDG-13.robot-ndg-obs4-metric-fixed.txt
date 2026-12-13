@@ -1,0 +1,4 @@
+# robot validate-profile --profile DL (ndg-obs4-metric-fixed)
+OWL 2 DL Profile Report: [Ontology and imports closure in profile]
+
+# robot reason --reasoner HermiT

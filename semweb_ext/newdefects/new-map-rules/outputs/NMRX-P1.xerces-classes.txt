@@ -1,0 +1,8 @@
+cls_slash	ERROR	ParseException: This expression is not supported in the current option setting.
+cls_qm	COMPILES	false
+cls_hash	ERROR	ParseException: This expression is not supported in the current option setting.
+cls_at	ERROR	ParseException: This expression is not supported in the current option setting.
+cls_colon	ERROR	ParseException: This expression is not supported in the current option setting.
+cls_amp	COMPILES	false
+cls_dollar	COMPILES	false
+group_opt	COMPILES	false

@@ -1,0 +1,3 @@
+slots.dup__only_in_a = Slot(uri="str(uriorcurie)", name="dup__only_in_a", curie=None,
+                   model_uri=DEFAULT_.dup__only_in_a, domain=None, range=Optional[str])
+

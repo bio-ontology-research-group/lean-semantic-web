@@ -1,0 +1,10 @@
+"Hello world" len 11 | CID  uEhlbGxvIHdvcmxk | RFC4648(node Buffer)  uSGVsbG8gd29ybGQ | multiformats base64url uSGVsbG8gd29ybGQ
+"Hello" len 5 | CID  uEhlbGxv | RFC4648(node Buffer)  uSGVsbG8 | multiformats base64url uSGVsbG8
+"Hel" len 3 | CID  uSGVs | RFC4648(node Buffer)  uSGVs | multiformats base64url uSGVs
+"H" len 1 | CID  uBI | RFC4648(node Buffer)  uSA | multiformats base64url uSA
+label chars 43
+RFC 4648 decode -> bytes 32
+multiformats decode -> bytes 32
+CID 3.2 decode -> bytes 33
+CID decode then CID encode round trip equal: true
+CID encode of RFC-decoded bytes: uNy79kKRYKPmAHoHNXEECliRVtrBI0BehX7mdFRKDCh4 vs label u3Lv2QpFgo-YAegc1cQQKWJFW2sEjQF6FfuZ0VEoMKHg

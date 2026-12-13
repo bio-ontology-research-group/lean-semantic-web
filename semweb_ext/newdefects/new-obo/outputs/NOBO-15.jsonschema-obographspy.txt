@@ -1,0 +1,2 @@
+cases/lda_in_graph.json | jsonschema: INVALID Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta | obographs-py graph-level logical definition axioms read: 1
+cases/lda_in_meta.json | jsonschema: INVALID Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta | obographs-py graph-level logical definition axioms read: 0

@@ -1,0 +1,2 @@
+# robot 1.9.11: convert cases/crlf.obo -f ofn ; lines of the result matching: SubClassOf|Class
+SubClassOf(<http://purl.obolibrary.org/obo/T_0000002> <http://purl.obolibrary.org/obo/T_0000001>)

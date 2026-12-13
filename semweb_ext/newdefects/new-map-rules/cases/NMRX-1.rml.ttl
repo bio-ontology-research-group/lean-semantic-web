@@ -1,0 +1,11 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+<#ImageTriplesMap>
+  rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "ex1-images.json" ] ;
+     rml:iterator "$.Images[*]" ; rml:referenceFormulation rml:JSONPath ] ;
+  rml:subjectMap [ rml:template "http://data.example.com/image/{$.ID}" ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:height ;
+    rml:objectMap [ rml:reference "$.Height" ] ;
+    rml:graphMap [ rml:reference "$.ID" ; rml:termType rml:BlankNode ] ] .

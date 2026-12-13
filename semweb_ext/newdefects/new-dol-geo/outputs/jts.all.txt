@@ -1,0 +1,7 @@
+equals_point_point :: matrix=0FFFFFFF2  pattern TFFFTFFFT -> false
+equals_polygon_same :: matrix=2FFF1FFF2  pattern TFFFTFFFT -> true
+intersects_overlapping_polygons :: matrix=212101212  pattern FT******* -> false  pattern F**T***** -> false  pattern F***T**** -> false
+disjoint_far_polygons :: matrix=FF2FF1212  pattern FF**FF**** -> EXCEPTION IllegalArgumentException: Should be length 9: FF**FF****  pattern FF*FF**** -> true
+within_equal_polygons :: matrix=2FFF1FFF2  pattern T*F**F*** -> true  pattern TFFTFFTTT -> false  pattern TFFTTFTTT -> false
+multipolygon_area_dummy :: matrix=FF20F1FF2
+JTS area of that MULTIPOLYGON = 2.0

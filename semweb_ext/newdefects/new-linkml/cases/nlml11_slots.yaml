@@ -1,0 +1,18 @@
+id: https://example.org/nlml11b
+name: nlml11b
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml11b/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+types:
+  Code:
+    typeof: string
+classes:
+  C:
+    slots: [s1]
+slots:
+  s1:
+    range: Code

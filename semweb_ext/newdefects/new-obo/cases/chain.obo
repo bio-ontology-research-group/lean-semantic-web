@@ -1,0 +1,13 @@
+format-version: 1.4
+ontology: t3
+
+[Typedef]
+id: r1
+is_transitive: true
+
+[Typedef]
+id: r2
+
+[Typedef]
+id: r
+equivalent_to_chain: r1 r2

@@ -1,0 +1,6 @@
+shex.js 1.0.0-alpha.33 ndx12-int-xsdint.ttl IntHolder   "ShapeTest",
+shex.js 1.0.0-alpha.33 ndx12-int-xsdinteger.ttl IntHolder   "Failure",
+shex.js 1.0.0-alpha.33 ndx12-pos-xsdpositiveInteger.ttl PosHolder   "Failure",
+shex.js 1.0.0-alpha.33 ndx12-pos-xsdint.ttl PosHolder   "ShapeTest",
+shex.js 1.0.0-alpha.33 ndx12-uri-anyuri.ttl UriHolder   "ShapeTest",
+shex.js 1.0.0-alpha.33 ndx12-uri-plain.ttl UriHolder   "Failure",

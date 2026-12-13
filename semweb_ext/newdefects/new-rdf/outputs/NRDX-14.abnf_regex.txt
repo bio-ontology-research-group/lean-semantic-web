@@ -1,0 +1,10 @@
+File-Date      x1   field-name production: matches
+Identifier     x2   field-name production: matches
+Description    x2   field-name production: matches
+Comments       x2   field-name production: matches
+Added          x2   field-name production: matches
+RFC            x2   field-name production: matches
+Authority      x2   field-name production: matches
+Contact_Email  x2   field-name production: DOES NOT MATCH
+Mailing_List   x2   field-name production: DOES NOT MATCH
+URL            x2   field-name production: matches

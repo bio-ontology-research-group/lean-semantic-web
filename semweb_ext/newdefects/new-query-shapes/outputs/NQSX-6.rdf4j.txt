@@ -1,0 +1,5 @@
+?s	?o
+<http://example.org/a>	"line1\nline2"
+<http://example.org/b>	"col1\tcol2"
+<http://example.org/c>	"multi\nline with \"quotes\" and \ta raw tab"
+<http://example.org/d>	"plain"

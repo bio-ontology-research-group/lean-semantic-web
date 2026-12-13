@@ -1,0 +1,15 @@
+== t_rdf12-xml-dir-02.rdf
+t_rdf12-xml-dir-02.rdf OK 1
+    <http://example.org/joe> <http://example.org/name> "bar"@en
+== xml_its_dir_withversion.rdf
+xml_its_dir_withversion.rdf OK 1
+    <http://example.org/joe> <http://example.org/name> "bar"@en--rtl
+== xml_version_on_node.rdf
+xml_version_on_node.rdf OK 1
+    <http://example.org/s> <http://example.org/stuff/1.0/p> "v"
+== xml_annot_noversion.rdf
+xml_annot_noversion.rdf OK 2
+    <http://example.org/> <http://example.org/stuff/1.0/prop> "blah"
+    <http://example.org/triple1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/> <http://example.org/stuff/1.0/prop> "blah" )>>
+== t_rdf12-xml-tt-01.rdf
+t_rdf12-xml-tt-01.rdf OK 0

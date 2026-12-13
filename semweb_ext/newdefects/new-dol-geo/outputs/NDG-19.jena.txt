@@ -1,0 +1,4 @@
+NDG-19.area_multipolygon :: (unbound / error)
+NDG-19.metricArea_multipolygon :: v="0.0e0"^^xsd:double 
+NDG-19.area_polygon :: (unbound / error)
+NDG-19.metricArea_polygon :: v="4.923146716438536E10"^^xsd:double 

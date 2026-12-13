@@ -1,0 +1,3 @@
+# obo_parse.py cases/imp_nocolon.obo (fastobo, pronto)
+fastobo ERROR: SyntaxError expected HeaderClause (<stdin>, line 4)
+pronto ERROR: SyntaxError expected HeaderClause (<stdin>, line 4)

@@ -1,0 +1,18 @@
+library ce
+logic OWL serialization Manchester
+ontology Whole =
+  Prefix: : <http://example.org/ce#>
+  Ontology:
+  Class: A
+  Class: B
+  Class: C
+    SubClassOf: A
+end
+ontology Module =
+  Prefix: : <http://example.org/ce#>
+  Ontology:
+  Class: A
+  Class: C
+    SubClassOf: A
+end
+cons-ext ModIsModule : Whole of Module for A, C end

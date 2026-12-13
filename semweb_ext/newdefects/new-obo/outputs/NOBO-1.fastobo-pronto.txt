@@ -1,0 +1,3 @@
+# obo_parse.py cases/crlf.obo (fastobo, pronto)
+fastobo OK: frames= 2 header= ['format-version: 1.4', 'ontology: t1']
+pronto OK: terms= ['T:0000001', 'T:0000002'] rels= []

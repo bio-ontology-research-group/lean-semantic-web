@@ -1,0 +1,6 @@
+--- ok
+No issues found
+--- bad_age
+[ERROR] [nlml36_bad_age.yaml/0] 'ABC' is not of type 'integer', 'null' in /age
+--- bad_nested
+[ERROR] [nlml36_bad_nested.yaml/0] 'ABC' is not of type 'integer', 'null' in /relationships/0/since

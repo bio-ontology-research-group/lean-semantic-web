@@ -1,0 +1,7 @@
+# sssom-py 0.4.23: sssom validate
+## cases/legacy_logical.sssom.tsv
+No attr for match_type [1 instances]
+## cases/converted_logical.sssom.tsv
+Error: Your mapping set has 1 validation error:
+  - 'semapv:LogicalMatching' does not match '^semapv:(MappingReview|ManualMappingCuration|LogicalReasoning|LexicalMatching|CompositeMatching|UnspecifiedMatching|SemanticSimilarityThresholdMatching|LexicalSimilarityThresholdMatching|MappingChaining|MappingInversion|StructuralMatching|InstanceBasedMatching|BackgroundKnowledgeBasedMatching|MachineLearningBasedMatching|EmbeddingBasedMatching|TransformerBasedMatching|GraphRepresentationLearningBasedMatching|LLMBasedMatching|AgentBasedMatching|BoundedPathMatching)$' in /mappings/0/mapping_justification
+## cases/reasoning.sssom.tsv

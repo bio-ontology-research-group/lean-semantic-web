@@ -1,0 +1,2 @@
+# robot 1.9.11: convert cases/hdr.obo -f ofn ; lines matching the metadata relationship (relationship: md T:0000002)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/t2#md> <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000002>)

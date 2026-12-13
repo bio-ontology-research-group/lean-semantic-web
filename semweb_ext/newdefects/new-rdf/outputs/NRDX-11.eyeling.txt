@@ -1,0 +1,7 @@
+== n3_replace.n3
+@prefix : <http://example.org/> .
+
+:r :out "he[l][l]o wor[l]d!" .
+:r2 :out "heLLo worLd!" .
+:r3 :out "-----" .
+exit 0

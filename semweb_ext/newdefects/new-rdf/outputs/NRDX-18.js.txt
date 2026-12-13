@@ -1,0 +1,9 @@
+CASE combined <https://example.org/>; rel="start", <https://example.org/index>; rel="index"
+  http-link-header 2.0.0: [{"uri":"https://example.org/","rel":"start"},{"uri":"https://example.org/index","rel":"index"}]
+  parse-link-header 2.0.0: {"start":{"rel":"start","url":"https://example.org/"},"index":{"rel":"index","url":"https://example.org/index"}}
+CASE star <https://example.org/t>; rel="x"; title="plain"; title*=UTF-8''%e2%82%ac%20rates
+  http-link-header 2.0.0: [{"uri":"https://example.org/t","rel":"x","title":"plain","title*":{"language":"","encoding":null,"value":"€ rates"}}]
+  parse-link-header 2.0.0: {"x":{"rel":"x","title":"plain","title*":"UTF-8''%e2%82%ac%20rates","url":"https://example.org/t"}}
+CASE starOnly <https://example.org/t>; rel="x"; title*=UTF-8''%e2%82%ac%20rates
+  http-link-header 2.0.0: [{"uri":"https://example.org/t","rel":"x","title*":{"language":"","encoding":null,"value":"€ rates"}}]
+  parse-link-header 2.0.0: {"x":{"rel":"x","title*":"UTF-8''%e2%82%ac%20rates","url":"https://example.org/t"}}

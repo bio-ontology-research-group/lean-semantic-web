@@ -1,0 +1,10 @@
+py-multibase 2.1.0 multiformats 0.3.1.post4 rdflib 7.6.0
+'z'     bytes=(empty)  as big-endian integer=0
+'z1'    bytes=00       as big-endian integer=0
+'z11'   bytes=0000     as big-endian integer=0
+'uA'    bytes=(empty)  as big-endian integer=0
+'uAA'   bytes=00       as big-endian integer=0
+'z2m'   bytes=66       as big-endian integer=102
+'uZg'   bytes=66       as big-endian integer=102
+rdflib Literal('z1',^^multibase) == Literal('uA',^^multibase): False ; ill-typed: None ; value: None
+multiformats-python base64url('f') = uZg ; py-multibase = uZg

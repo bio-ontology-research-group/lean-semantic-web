@@ -1,0 +1,17 @@
+== t_rdf12-xml-dir-02.rdf
+t_rdf12-xml-dir-02.rdf OK 1
+    <http://example.org/joe> <http://example.org/name> "bar"@en .
+== xml_its_dir_withversion.rdf
+xml_its_dir_withversion.rdf OK 1
+    <http://example.org/joe> <http://example.org/name> "bar"@en .
+== xml_version_on_node.rdf
+xml_version_on_node.rdf OK 2
+    <http://example.org/s> <http://example.org/stuff/1.0/p> "v" .
+    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#version> "1.2" .
+== xml_annot_noversion.rdf
+xml_annot_noversion.rdf OK 2
+    <http://example.org/> <http://example.org/stuff/1.0/prop> _:N950653cea0f843d2aa69b143b35e2606 .
+    _:N950653cea0f843d2aa69b143b35e2606 <http://www.w3.org/1999/02/22-rdf-syntax-ns#annotation> "http://example.org/triple1" .
+== t_rdf12-xml-tt-01.rdf
+t_rdf12-xml-tt-01.rdf OK 1
+    <http://example.org/> <http://example.org/stuff/1.0/prop> "\n      <rdf:Description xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" rdf:about=\"http://example.org/stuff/1.0/s\">\n        <ex:p xmlns:ex=\"http://example.org/stuff/1.0/\" rdf:resource=\"http://example.org/stuff/1.0/o\"/>\n      </rdf:Description>\n    "^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .

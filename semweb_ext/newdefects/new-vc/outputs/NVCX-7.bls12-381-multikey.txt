@@ -1,0 +1,5 @@
+varint(0x130a) = 8a26  (CID text says 8030)
+varint(0x1800) = 8030  (0x8030 decodes to 6144 )
+varint(0x1309) = 8926  varint(0xeb) = eb01
+library secret key: prefix 8a26 total length 34 (2 + key bytes 32 )
+library public key: prefix eb01 total length 98

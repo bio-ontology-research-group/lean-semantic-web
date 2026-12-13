@@ -1,0 +1,19 @@
+NDG-12.sfIntersects_overlapping_polygons :: (unbound / error)
+NDG-12.sfIntersects_far_polygons :: (unbound / error)
+NDG-11.sfDisjoint_far_polygons :: (unbound / error)
+NDG-11.sfDisjoint_overlapping_polygons :: (unbound / error)
+NDG-15.sfEquals_point_point :: (unbound / error)
+NDG-15.sfEquals_polygon_polygon :: (unbound / error)
+NDG-14.sfWithin_equal_polygons :: (unbound / error)
+NDG-14.rcc8ntpp_equal_polygons :: (unbound / error)
+NDG-14.rcc8tpp_equal_polygons :: (unbound / error)
+NDG-14.rcc8eq_equal_polygons :: (unbound / error)
+NDG-19.area_multipolygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/area'
+NDG-19.metricArea_multipolygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricArea'
+NDG-19.area_polygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/area'
+NDG-19.metricArea_polygon :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricArea'
+NDG-16.length_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/length'
+NDG-16.metricLength_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricLength'
+NDG-16.perimeter_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/perimeter'
+NDG-16.metricPerimeter_linestring :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/metricPerimet
+NDG-16.hasLength_function :: EXCEPTION QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Unknown function 'http://www.opengis.net/def/function/geosparql/hasLength'

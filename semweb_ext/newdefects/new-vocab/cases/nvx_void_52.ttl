@@ -1,0 +1,11 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix : <http://example.org/> .
+# Section 5.2 as printed
+:DBpedia_Geonames a void:Linkset;
+    void:target :DBpedia;
+    void:target :Geonames;
+    void:subset :DBpedia;
+    void:triples 252000 .
+# Section 4.4 as printed (container void:subset part)
+:DBpedia a void:Dataset ; void:subset :DBpedia_shortabstracts .
+:DBpedia_shortabstracts a void:Dataset .

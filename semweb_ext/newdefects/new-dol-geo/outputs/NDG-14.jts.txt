@@ -1,0 +1,1 @@
+within_equal_polygons :: matrix=2FFF1FFF2  pattern T*F**F*** -> true  pattern TFFTFFTTT -> false  pattern TFFTTFTTT -> false

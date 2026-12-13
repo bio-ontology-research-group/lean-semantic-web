@@ -1,0 +1,5 @@
+<http://example.org/RomeoAndJuliet> <http://purl.org/dc/terms/hasVersion> <http://example.org/WestSideStory>
+<http://example.org/RomeoAndJuliet> <http://www.w3.org/ns/prov#hadRevision> <http://example.org/WestSideStory>
+<http://example.org/WestSideStory> <http://purl.org/dc/terms/isVersionOf> <http://example.org/RomeoAndJuliet>
+<http://example.org/WestSideStory> <http://www.w3.org/ns/prov#wasRevisionOf> <http://example.org/RomeoAndJuliet>
+derived prov:wasRevisionOf(WestSideStory,RomeoAndJuliet): True

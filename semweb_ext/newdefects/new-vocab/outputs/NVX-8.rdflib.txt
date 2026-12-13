@@ -1,0 +1,5 @@
+rdflib 7.6.0
+container DBpedia_Geonames -> part DBpedia
+container DBpedia -> part DBpedia_shortabstracts
+datasets that have a linkset as subset (4.4 meaning): []
+linksets that contain a dataset (what 5.2 literally says): [('DBpedia_Geonames', 'DBpedia')]

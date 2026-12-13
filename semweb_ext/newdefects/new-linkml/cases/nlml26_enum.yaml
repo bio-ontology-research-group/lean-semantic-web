@@ -1,0 +1,39 @@
+id: https://example.org/nlml26
+name: nlml26
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/nlml26/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+enums:
+  Base:
+    permissible_values:
+      A:
+      B:
+      C:
+  Derived:
+    inherits: [Base]
+    permissible_values:
+      D:
+  Minus:
+    inherits: [Base]
+    minus:
+      - permissible_values:
+          B:
+  Inc:
+    include:
+      - permissible_values:
+          X:
+          Y:
+  IncMinus:
+    include:
+      - permissible_values:
+          X:
+          Y:
+    minus:
+      - permissible_values:
+          Y:
+  Conc:
+    concepts: [ex:K1]

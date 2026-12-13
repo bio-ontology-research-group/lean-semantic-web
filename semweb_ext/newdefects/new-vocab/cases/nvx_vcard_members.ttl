@@ -1,0 +1,6 @@
+@prefix v: <http://www.w3.org/2006/vcard/ns#> .
+@prefix : <http://example.org/> .
+:g1 a v:Group ; v:hasMember :g2, :loc1, :p1 .
+:g2 a v:Group ; v:hasMember :p1 .
+:loc1 a v:Location .
+:p1 a v:Individual .

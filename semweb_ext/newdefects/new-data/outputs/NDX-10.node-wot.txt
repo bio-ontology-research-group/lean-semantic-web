@@ -1,0 +1,3 @@
+property status readOnly= false writeOnly= false
+  getPropertyOpValues -> ["writeproperty","readproperty"]
+event ev data= {"type":"string","readOnly":true}

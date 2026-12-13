@@ -1,0 +1,4 @@
+ver_1_1_tripleterm.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/a>, s=<http://example.org/b>]
+ver_1_2.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/a>, s=<http://example.org/b>]
+ver_bogus.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/a>, s=<http://example.org/b>]
+ver_none_tripleterm.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/a>, s=<http://example.org/b>]
