@@ -1,0 +1,2 @@
+== cases/xmllit-ns-ex5.html
+<http://example.org/base> <http://example.org/vocab#markup> "<span xmlns:ex=\"http://example.org/vocab#\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:fb=\"http://www.facebook.com/2008/fbml\"><fb:user uid=\"12345\">The User</fb:user></span>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
