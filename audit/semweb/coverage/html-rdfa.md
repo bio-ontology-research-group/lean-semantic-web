@@ -12,19 +12,19 @@
 
 ## Summary
 
-- 141 items in the inventory: 95 full, 17 simplified, 10 parameter, 19 omitted. Omitted items are informative sections, user-agent conformance (HTML5/XHTML Modularization), the RDFa 1.0 rules, the XHTML+RDFa schemas and DTD, Microdata web-service rules, and the Microdata test suite (not reached).
-- 3,127 lines of Lean in 8 part files plus the module file (Base 444, Core 459, Html 716, Lite 240, Microdata 461, checks 777). 41 theorems: 36 kernel-evaluated checks (`decide +kernel` on Boolean checks; all the printed examples with output of the four documents) and 5 structural lemmas (pattern-copy is monotone, pattern-clean only removes, every conforming RDFa Lite document is a conforming RDFa 1.1 document). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`. `#print axioms` over all 41: 19 use `propext` only, 17 use `propext, Classical.choice, Quot.sound`, 1 uses `propext, Quot.sound`, 4 use none.
+- 141 items in the inventory: 97 full, 6 simplified, 19 parameter, 7 omitted, 12 informative. Omitted items are user-agent conformance (HTML5/XHTML Modularization), the RDFa 1.0 rules, the XHTML+RDFa content-model schemas and DTD, XHTML+RDFa serialisation rules, and the Microdata web-service rules.
+- 3,221 lines of Lean in 8 part files plus the module file (Base 444, Core 459, Html 736, Lite 270, Microdata 505, checks 777). 42 theorems: 36 kernel-evaluated checks (`decide +kernel` on Boolean checks; all the printed examples with output of the four documents) and 5 structural lemmas (pattern-copy is monotone, pattern-clean only removes, every conforming RDFa Lite document is a conforming RDFa 1.1 document). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`. `#print axioms` over all 41: 19 use `propext` only, 17 use `propext, Classical.choice, Quot.sound`, 1 uses `propext, Quot.sound`, 4 use none.
 - Limits in plain words:
   1. HTML+RDFa is a set of changes to RDFa Core, which this module may not import. The changes run on a stand-in of the RDFa Core Sequence written here (CURIE/term processing and steps 1-13); it leaves out lists (`@inlist`), blank-node predicates and RDFa Core's own processor-graph warnings. The complete RDFa Core translation is the separate `Rdfa` module.
-  2. Everything HTML5 does is a parameter or a stand-in: parsing (the DOM is a tree datatype given directly), the infoset coercion and XHTML/HTML fragment serialisation behind XML and HTML literals (stand-in serialisers), HTML5 conformance and content models, URL resolution (a simple resolver without dot-segment removal), the microsyntaxes used by Microdata value typing (approximated by restrictions on the XSD lexical forms), and the language of a node beyond `lang`/`xml:lang` plus a transport-level default.
+  2. Everything HTML5 does is a parameter or a stand-in: parsing (the DOM is a tree datatype given directly), the infoset coercion and XHTML/HTML fragment serialisation behind XML and HTML literals (stand-in serialisers), HTML5 conformance and content models, URL resolution (a simple resolver without dot-segment removal), the microsyntaxes used by Microdata value typing (fields of `Html5Syntax`, with defaults that restrict the XSD lexical forms), and the language of the document before any element (a field of `Params`).
   3. Loops run on fuel with argued, unproved bounds (property copying, the Microdata property crawl); for Microdata items that refer to each other in a cycle the algorithm as written does not terminate, and the model stops by fuel (Observation 17). Where the text is ambiguous the model makes a stated choice (28 Observations), notably: skipped elements pass `@vocab` on (as HTML+RDFa Examples 7, 8, 10 need), `rdf:HTML` is tested before the typed-literal case, XML literals declare only the namespaces they use, and Microdata step 7 strips a fragment as §3.1 says.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| HTML+RDFa 1 | Introduction | - | omitted | Informative. |
-| HTML+RDFa 2 | Conformance keywords, normative/non-normative parts | - | omitted | No formal content. |
+| HTML+RDFa 1 | Introduction | - | informative | Informative. |
+| HTML+RDFa 2 | Conformance keywords, normative/non-normative parts | - | informative | No formal content. |
 | HTML+RDFa 2.1 | Two document conformance types: HTML+RDFa and HTML+RDFa Lite | `Profile`, `Profile.attributes` | full | |
 | HTML+RDFa 2.1 | "All document conformance requirements stated as mandatory in the HTML5 specification MUST be met" | `Html5.conforming`, `documentConforms` | parameter | HTML5 conformance is another specification. |
 | HTML+RDFa 2.1 | The extensions of §4 "MUST be considered valid and conforming" | `attributeConforms`, `elementFindings`, `treeFindings`, `documentConforms`, `chk_syntax` | full | |
@@ -49,13 +49,13 @@
 | HTML+RDFa 3.1 item 8 | Steps 5 and 6: `head`/`body` without resource attribute take the parent object | `Rules.headBody`, `isHeadOrBody`, `elementStep`, `chk_headbody` | full | Observation 9. |
 | HTML+RDFa 3.1 item 9 | `@datetime` for the property value unless `@content`; `@datatype` as in RDFa Core; otherwise XSD lexical matching in the suggested order; otherwise plain literal with language | `datetimeOf`, `datetimeDatatype`, `propertyValue`, `isDuration` etc., `chk_datetime` | full | Observation 11. |
 | HTML+RDFa 3.1 item 10 | `time` without `@datetime`/`@content` acts as if `@datetime` held its text | `Rules.timeElement`, `datetimeOf`, `chk_time` | full | |
-| HTML+RDFa 3.1 item 11 | `rdf:HTML` literal: serialise the child nodes | `Rules.htmlLiteral`, `propertyValue`, `serHtmlNode`, `serHtmlList`, `chk_html_literal` | simplified | HTML5 fragment serialisation replaced by a stand-in (void elements, escaping). Observation 1. |
+| HTML+RDFa 3.1 item 11 | `rdf:HTML` literal: serialise the child nodes | `Rules.htmlLiteral`, `propertyValue`, `serHtmlNode`, `serHtmlList`, `chk_html_literal` | parameter | the HTML5 fragment serialisation is the field `Params.serializeHtml` (a stand-in is the default); the rule that `rdf:HTML` is tested first and the serialisation of the child nodes are translated. Observation 1. |
 | HTML+RDFa 3.1 item 12 | Property copying after the Sequence | `processHtml`, `propertyCopying` | full | |
 | HTML+RDFa 3.1 | `@version`: matching value selects that version's rules; otherwise the most recent RDFa 1.1 rules | `rootVersion`, `versionRuleSet`, `selectRuleSet`, `chk_ruleset` | full | Version strings chosen (Observation 10). |
 | HTML+RDFa 3.2 | Input may be corrected before processing; any mechanism building an equivalent DOM may be used | `HtmlParser`, `processSource` | parameter | Parsing is a parameter. |
-| HTML+RDFa 3.3 | Language of a node by the HTML5 mechanism | `enterLanguage`, `Document.transportLanguage`, `initCtx` | simplified | `lang`/`xml:lang` on ancestors plus a transport-level default; the HTML5 pragma (`meta http-equiv`) is not derived. Same limit as rdfa.md Obs. 34. |
-| HTML+RDFa 3.3 | RECOMMENDED: authors specify both `@lang` and `@xml:lang` with the same value | - | omitted | Authoring advice. |
-| HTML+RDFa 3.4 | XML literal: placed in a root element it MUST be well-formed XML | `fragmentWellFormed`, `nsWellFormedNode` | simplified | Tree-level checks only; the serialised string is not re-parsed. |
+| HTML+RDFa 3.3 | Language of a node by the HTML5 mechanism | `enterLanguage`, `Params.documentLanguage`, `Document.transportLanguage`, `initCtx` | parameter | `lang`/`xml:lang` on ancestors are translated; the language of the document before any element (HTML5: `Content-Language` header and the `meta` pragma) is the field `Params.documentLanguage`. Same limit as rdfa.md Obs. 34. |
+| HTML+RDFa 3.3 | RECOMMENDED: authors specify both `@lang` and `@xml:lang` with the same value | - | omitted | advice to authors (RECOMMENDED for the case that the media type is undecided while editing); no processing requirement Status omitted: a RECOMMENDED on authors is a requirement. |
+| HTML+RDFa 3.4 | XML literal: placed in a root element it MUST be well-formed XML | `fragmentWellFormed`, `nsWellFormedNode`, `Params.xmlWellFormed` | parameter | namespace well-formedness is checked on the tree; that the serialised fragment inside a single root element is well-formed XML is the field `Params.xmlWellFormed` (XML parsing is another specification), applied to every XML literal before it is generated |
 | HTML+RDFa 3.4 | Active namespaces (`@xmlns`, `@xmlns:`, `@prefix`) MUST be preserved, prefix lower-cased, placed on each top-level element without overwriting | `injectedDecls`, `xmlLiteralStandIn`, `usedPfx`, `declPfx` | simplified | Only the namespaces the fragment uses are placed (as Example 4 says, against the "All active namespaces" sentence; Observation 4). |
 | HTML+RDFa 3.4 | Transformation MUST use HTML5 "Coercing an HTML DOM into an infoset" then "Serializing XHTML Fragments" | `Params.serializeXml`, `Rules.serializeXml` | parameter | Stand-in `xmlLiteralStandIn`. |
 | HTML+RDFa 3.4 | On error the triple MUST NOT be generated | `propertyValue` (`Option`), `chk_xml_error` | full | |
@@ -66,7 +66,7 @@
 | HTML+RDFa 3.5.1 rule 1 | pattern-copy, repeated "until no new triples are added" | `copyPairs`, `patternCopyNew`, `patternCopyIter`, `copyFuel`, `patternCopy`, `patternCopy_mono` | full | Fuel bound argued, not proved. |
 | HTML+RDFa 3.5.1 rule 2 | pattern-clean | `patternCleanRemoved`, `patternClean`, `patternClean_subset` | full | Removes `?subject rdf:type rdfa:Pattern` (rdfa.md Obs. 18). |
 | HTML+RDFa 3.5.1 Note | Cease pattern-copy when no unique triples are generated (cycles) | `patternCopyIter`, `chk_cycle` | full | |
-| HTML+RDFa 3.5.1 Note | Alternate rules allowed if the end result is the same | - | omitted | Permission; no content. |
+| HTML+RDFa 3.5.1 Note | Alternate rules allowed if the end result is the same | - | informative | a note granting permission to use other rules with the same end result; no requirement |
 | HTML+RDFa 4 | Lite: `@vocab @typeof @property @resource @prefix` allowed on all elements | `liteAttributes`, `attributeConforms` | full | |
 | HTML+RDFa 4 | Full: also `@content @about @rel @rev @datatype @inlist` | `fullAttributes`, `attributeConforms` | full | |
 | HTML+RDFa 4 | `@href`, `@src` etc. only where the HTML5 content model allows | `Html5.attributeAllowed` | parameter | |
@@ -76,10 +76,10 @@
 | HTML+RDFa 4 | `meta` with `@property`: `@name`/`@http-equiv`/`@charset` not required, `@content` MUST be specified | `metaConforms` | full | |
 | HTML+RDFa 5 | Authors SHOULD NOT use `@xmlns:` | `xmlnsFindings` | full | Warning. |
 | HTML+RDFa 5.1 | `@xmlns:` mappings MUST be processed by the §5.4.1/§5.5.1 algorithms; `@prefix` by step 3 | `xmlnsDecls`, `Rules.xmlnsMappings`, `elementStep`, `chk_xmlns` | full | Section numbers in the text are wrong (Observation 12). |
-| HTML+RDFa 5.1 | Prefixes SHOULD be lower-case | - | omitted | Authoring advice (RDFa Core lower-cases anyway). |
+| HTML+RDFa 5.1 | Prefixes SHOULD be lower-case | - | omitted | advice to authors (RDFa Core lower-cases prefixes anyway) Status omitted: a SHOULD on authors is a requirement. |
 | HTML+RDFa 5.2 | `@xmlns:` attributes MUST be preserved in the DOM | `preservesXmlns` | parameter | A property of the parser. |
 | HTML+RDFa 5.2 | They MUST be considered conforming; checkers SHOULD accept, SHOULD warn (deprecated), MAY error | `isXmlnsAttr`, `attributeConforms`, `xmlnsFindings` | full | |
-| HTML+RDFa 5.2 | MUST conform to Namespaces in XML §3; otherwise MUST NOT be accepted | `xmlnsAttrConforms`, `isNCName`, `chk_xmlns` | simplified | Unicode name-character classes approximated (non-ASCII accepted). |
+| HTML+RDFa 5.2 | MUST conform to Namespaces in XML §3; otherwise MUST NOT be accepted | `xmlnsAttrConforms`, `isNCName`, `isNCNameStart`, `isNCNameChar`, `chk_xmlns` | full | `PrefixedAttName ::= xmlns: NCName` with the NCName characters transcribed from the XML 1.1 name productions, the `xml` and `xmlns` prefix rules, and the namespace names that may not be bound |
 | HTML+RDFa 5.3 | Coercion rule: namespace tuples; Example 12 | `NsTuple`, `coerceXmlns`, `chk_xmlns` | full | |
 | HTML+RDFa 5.4.1 | Step 1 ([namespace attributes] with a [prefix]) | `infosetStep1Literal`, `infosetStep1`, `chk_xmlns` | full | Literal text maps the prefix `xmlns` (Observation 3); `extractInfoset` uses the [local name]. |
 | HTML+RDFa 5.4.1 | Step 2 (unprefixed `xmlns:` local names); Example 13 | `infosetStep2`, `extractInfoset`, `chk_xmlns` | full | |
@@ -87,8 +87,8 @@
 | HTML+RDFa 5.5 | DOM Level 1: `Attr.name` starting `xmlns:` | `extractDom1` | full | |
 | HTML+RDFa 5.5.1 | DOM Level 2 steps 1-2; Example 14 | `DomAttr`, `extractDom2`, `chk_xmlns` | full | |
 | HTML+RDFa 5.5.2 | RDFa attributes with null namespace prefix | `domRdfaAttr` | full | |
-| HTML+RDFa 5.5.2 Note | `@href`/`@src` values may differ via the DOM | - | omitted | HTML5 URL rules. |
-| HTML+RDFa A | About this document | - | omitted | Informative. |
+| HTML+RDFa 5.5.2 Note | `@href`/`@src` values may differ via the DOM | - | informative | a note that `@href`/`@src` values may differ via the DOM (HTML5 URL rules); no requirement |
+| HTML+RDFa A | About this document | - | informative | Informative. |
 | RDFa Core 7.4 (used by 3.1) | CURIE, term, safe CURIE, IRI evaluation; `@prefix` parsing | `Scope`, `curie`, `evalTermOrCurieOrAbsIRI`, `evalIRIs`, `evalSafeCurieOrCurieOrIRI`, `evalIRI`, `parsePrefix`, `isTermSyntax` | simplified | Stand-in; term syntax approximated; no warnings for unresolved CURIEs/terms. |
 | RDFa Core 7.2/7.5 (used by 3.1) | Evaluation context and Sequence steps 1-13 | `Ctx`, `St`, `elementStep`, `propertyValue`, `procNode`, `procList`, `initCtx`, `runSequence` | simplified | Stand-in; no lists (steps 8, 9 `@inlist`, 14). |
 | Shared | RDF terms, triples, graphs; graph isomorphism for checks | `BNode`, `Resource`, `Literal`, `Term`, `Triple`, `Graph`, `Graph.iso` | full | |
@@ -96,15 +96,15 @@
 | Shared | IRI resolution (RFC 3986) and "absolute URL" | `simpleResolve`, `hasScheme`, `isAbsIRI`, `Params.resolve`, `Env.resolve` | parameter | Stand-in resolver (no dot-segment removal). |
 | Lite 1, 2 | Introduction; the five attributes; Examples 1-5 | `liteAttributes`, `lite4`, `lite5`, `chk_lite_examples` | full | Informative; Examples 4 and 5 checked against the identifier the text states; 1-3 print no output. |
 | Lite 2.3 | Pre-defined prefixes "such as dc, foaf, and schema" | `rdfa11Prefixes`, `chk_lite_examples` | full | |
-| Lite 3 | Conformance keywords | - | omitted | No formal content. |
+| Lite 3 | Conformance keywords | - | informative | No formal content. |
 | Lite 3.1 | MUST only require the facilities mandatory in its host language | `LiteHost.onlyMandatoryFacilities` | parameter | |
 | Lite 3.1 | MUST NOT use RDFa attributes other than the five; `@href`/`@src` when the host authorizes | `liteAttributeOk`, `liteConforming`, `chk_lite_conformance` | full | |
-| Lite 3.1 | `@rel`/`@rev` SHOULD be restricted to non-RDFa usage patterns | `relRevRdfaUsage`, `liteWarnings` | simplified | "RDFa usage" approximated as a token with a colon; the host's definition is delegated (Observation 21). |
+| Lite 3.1 | `@rel`/`@rev` SHOULD be restricted to non-RDFa usage patterns | `LiteHost.rdfaUsagePattern`, `relRevRdfaUsage`, `liteWarnings` | parameter | "non-RDFa usage patterns, as defined by the Host Language": whether a `@rel`/`@rev` value is an RDFa usage is the host field `LiteHost.rdfaUsagePattern` (default: a token with a colon; Observation 21) |
 | Lite 3.1 | RDFa attributes SHOULD be used as RDFa Core prescribes | `LiteHost.coreConformantUse`, `liteWarnings` | parameter | |
 | Lite 3.1 | XML-based languages: `xmlns` not used to declare CURIE prefixes | `curiePrefixesUsed`, `xmlnsNotForCuries`, `chk_lite_conformance` | full | |
 | Lite 3.1 | Documents using other RDFa Core attributes MUST be called conforming RDFa 1.1 documents | `Label`, `label`, `rdfa11Conforming` | simplified | RDFa Core document conformance reduced to the attribute set. |
 | Lite 3.1 | All conforming RDFa Lite documents MAY be called conforming RDFa 1.1 documents | `liteAttributeOk_core`, `lite_is_rdfa11` | full | Proved. |
-| XHTML+RDFa 1 | Introduction | - | omitted | |
+| XHTML+RDFa 1 | Introduction | - | informative | introduction |
 | XHTML+RDFa 2.1 item 1 | MUST conform to the schemas of Appendices A and B | `XhtmlSchemas.validates`, `xhtmlStrictlyConforming` | parameter | |
 | XHTML+RDFa 2.1 item 2 | Root local part `html` | `localPart`, `xhtmlRootConforms`, `chk_xhtml` | full | |
 | XHTML+RDFa 2.1 item 3 | Root start tag MUST declare the XHTML default namespace (MAY `xsi:schemaLocation`) | `xhtmlNamespace`, `xhtmlRootConforms` | full | The permission adds no constraint. |
@@ -119,11 +119,11 @@
 | XHTML+RDFa 4 | `lang` added to I18N; `xml:lang` takes precedence; both MUST be equal | `enterLanguage`, `langConsistent`, `xhtmlTreeOk`, `chk_xhtml` | full | |
 | XHTML+RDFa 5, 5.1 | Metainformation Attributes collection (attribute, datatype) | `metainformationAttributes`, `chk_xhtml` | full | The "default value is string" note for `@datatype`: Observation 23. |
 | XHTML+RDFa 5.2 | XHTML RDFa initial context | `xhtmlRdfaTerms` | full | Informative; 25 terms. |
-| XHTML+RDFa A.1 | Metainformation Attributes schema module | `metainformationAttributes` | simplified | Attribute names and types only; the XSD text is not transcribed. |
+| XHTML+RDFa A.1 | Metainformation Attributes schema module | `metaAttributesSchema`, `metaAttributesGroup`, `metaAttributesSchema_names`, `metainformationAttributes` | full | the eleven attribute declarations of `xhtml-metaAttributes-2.xsd` with their types as printed, the attribute group, and their agreement with the §5.1 collection |
 | XHTML+RDFa A.2-A.4 | Schema content model, modules, driver | - | omitted | XHTML Modularization machinery. |
 | XHTML+RDFa B | DTD modules and catalog | - | omitted | As above. |
 | XHTML+RDFa C | Deployment advice (DOCTYPE, GRDDL profile) | `doctypeRdfa11` | full | Informative. |
-| Microdata 1 | Introduction, background, use cases, issues | - | omitted | Informative. |
+| Microdata 1 | Introduction, background, use cases, issues | - | informative | Informative. |
 | Microdata 2 | Attributes `itemid`, `itemprop`, `itemref`, `itemscope`, `itemtype` | `aItemid`, `aItemprop`, `aItemref`, `aItemscope`, `aItemtype`, `itemTypes`, `propertyNames`, `isItem` | full | |
 | Microdata 2 | Prefix table (`dc`, `md`, `rdf`, `rdfa`, `xsd`) | `rdfNS`, `rdfaNS`, `xsdNS`, `dct` | full | `rdf` listed twice (Observation 26). |
 | Microdata 3 | Registry: URI prefix with key-value pairs, `properties` overrides | `PropRule`, `VocabEntry`, `Registry` | full | |
@@ -131,7 +131,7 @@
 | Microdata 3.1 | Names appended to the URI prefix, `#` added unless it ends in `/` or `#` | `generatePredicateURI` | full | |
 | Microdata 3.1 | No registry match: prefix from the first itemtype by stripping the fragment or the last path segment | `vocabFromType` | full | Observation 14. |
 | Microdata 3.1 | Examples 2-5 | `chk_md_ex2`, `chk_md_ex3_4`, `chk_md_ex5` | full | |
-| Microdata 3.1 | Example 6 (RDF/XML compatibility) | - | omitted | Illustration. |
+| Microdata 3.1 | Example 6 (RDF/XML compatibility) | - | informative | an illustration of RDF/XML compatibility |
 | Microdata 3.2 | Value typing by element | `propertyValue` | full | See §6.1 rows. |
 | Microdata 4 | Vocabulary expansion from `subPropertyOf`/`equivalentProperty` registry keys | `Registry.equivs`, `generateTriples` (step 9.6), `Registry.relationTriples` | full | Two readings (Observation 19). |
 | Microdata 4 | Examples 7-9 | `mdEx7`, `mdEx9`, `chk_md_ex7` | full | Example 9's `rdfa:usesVocabulary` not generated (Observation 18). |
@@ -139,16 +139,16 @@
 | Microdata 5 | `registry` option, else MUST load the default registry | `Env.registry`, `registryFor`, `chk_md_registry` | parameter | Loading by URL is a parameter (a registry already read). |
 | Microdata 5 | Web service: `registry` query parameter, content negotiation, MUST support N-Triples | - | omitted | HTTP and serialisation. |
 | Microdata 6 | Treatment of items per HTML Microdata: the properties of an item (crawl with memory and pending, `itemref`, sort in tree order) | `crawl`, `crawlFuel`, `propertiesOf`, `itemProperties`, `findById`, `sortPaths`, `pathLt` | full | Transcribed from HTML Microdata; fuel argued. |
-| Microdata 6.1 | absolute URL | `isAbsIRI` | simplified | Scheme test. |
+| Microdata 6.1 | absolute URL | `Html5Syntax.absoluteUrl`, `html5Default` | parameter | "absolute URL" is defined by HTML5; the field of `Html5Syntax` (a scheme test is the default) |
 | Microdata 6.1 | blank node | `BNode`, `MState.next` | full | |
-| Microdata 6.1 | canonicalized fragment | `canonFragment` | simplified | Only the characters the text names are escaped (URL Standard delegated). |
-| Microdata 6.1 | document base | `documentBase` | simplified | First `base` element and the stand-in resolver. |
+| Microdata 6.1 | canonicalized fragment | `Html5Syntax.canonicalFragment`, `canonFragment`, `html5Default` | parameter | "canonicalized fragment" is defined by the URL Standard; the field of `Html5Syntax` (the default escapes only the characters the text names; Observation 27) |
+| Microdata 6.1 | document base | `Html5Syntax.documentBaseUrl`, `documentBase` | parameter | "document base" is defined by HTML5; the field `Html5Syntax.documentBaseUrl`, or by default the first `base` element resolved by the stand-in resolver |
 | Microdata 6.1 | evaluation context: memory, current type, current vocabulary | `EvalContext`, `MState.memory` | full | Memory shared by copies (Observation 16). |
 | Microdata 6.1 | item, item properties, global identifier, property, property names, top-level item, URI reference | `isItem`, `itemProperties`, `generateTriples` step 1, `propertyNames`, `topLevelItems` | full | |
 | Microdata 6.1 | property value: item; URL property elements | `PValue`, `propertyValue`, `urlPropertyElements`, `urlAttribute`, `chk_md_values` | full | |
-| Microdata 6.1 | property value: `meter`/`data` (xsd:integer, xsd:double, simple literal) | `propertyValue`, `mdInteger`, `mdDouble`, `chk_md_values` | simplified | HTML5 "valid integer/floating-point number" approximated. |
+| Microdata 6.1 | property value: `meter`/`data` (xsd:integer, xsd:double, simple literal) | `propertyValue`, `Html5Syntax.validInteger`, `Html5Syntax.validFloat`, `mdInteger`, `mdDouble`, `chk_md_values` | parameter | "valid integer" and "valid floating-point number" are HTML5 microsyntaxes: fields of `Html5Syntax` (the defaults restrict the XSD forms); the typing rule (xsd:integer, xsd:double, simple literal) is translated |
 | Microdata 6.1 | property value: `meta` with `@content` (language-tagged or simple) | `propertyValue`, `langLit`, `chk_md_values` | full | |
-| Microdata 6.1 | property value: `time` (date, time, dateTime, gYearMonth, gYear, duration, else literal) | `propertyValue`, `mdDate`, `mdTime`, `mdDateTime`, `mdGYearMonth`, `mdGYear`, `mdDuration`, `chk_md_values` | simplified | HTML5 microsyntaxes approximated by restrictions on the XSD forms (Observation 24). |
+| Microdata 6.1 | property value: `time` (date, time, dateTime, gYearMonth, gYear, duration, else literal) | `propertyValue`, `Html5Syntax.validDate`, `validTime`, `validDateTime`, `validMonth`, `validYear`, `validDuration`, `mdDate`, `mdTime`, `mdDateTime`, `mdGYearMonth`, `mdGYear`, `mdDuration`, `chk_md_values` | parameter | the HTML5 date, time, dateTime, month, year and duration microsyntaxes are the fields of `Html5Syntax` (the defaults restrict the XSD forms; Observation 24); the order of the cases is translated |
 | Microdata 6.1 | property value: otherwise (text, language of the element) | `propertyValue`, `languageAt` | full | Language as in HTML+RDFa §3.3 (simplified there). |
 | Microdata 6.1 | vocabulary; a vocabulary URI is not a prefix of another | `Registry.noPrefixOverlap`, `chk_md_registry` | full | |
 | Microdata 6.2 | Conversion: for each top-level item, generate the triples; equivalent triples required | `toRdf` | full | |
@@ -161,7 +161,7 @@
 | Microdata 6.4 | Generate Predicate URI steps 1-4 | `generatePredicateURI` | full | |
 | Microdata A, A.1 | `itemprop-reverse`; reverse properties and reverse property names | `aItempropReverse`, `reverseProperties` | full | |
 | Microdata A.2 | Step 10: reverse triples, literal values ignored | `generateTriples` (reverse part), `chk_md_ex10` | full | |
-| Microdata B | Test suite | - | omitted | Omitted: not reached (no case of the unofficial test suite was sampled). |
+| Microdata B | Test suite | - | informative | the test suite is not part of the specification text |
 | Microdata C | Examples 12-17 | `mdEx12`-`mdEx17`, `chk_md_ex12`, `chk_md_ex14`, `chk_md_ex16` | full | |
 | Microdata D | Default registry | `defaultRegistry`, `chk_md_registry` | full | |
 

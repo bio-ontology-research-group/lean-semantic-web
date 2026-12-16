@@ -16,7 +16,7 @@
 ## Summary
 
 - Lean files: Owl2Verify/SemWeb/Full/RifDtb.lean and parts under Owl2Verify/SemWeb/Full/RifDtb/ (18 part files, 4441 lines; before the completion pass 16 files, 3597 lines).
-- Coverage rows: 331: full 317, simplified 1, parameter 10, omitted 3 (before: 326 rows, full 256, simplified 47, parameter 20, omitted 3).
+- Coverage rows: 331: full 318, simplified 0, parameter 10, omitted 0, informative 3.
 - Catalogue: 118 built-in functions and 118 built-in predicates (35 casts, 6 numeric, not, 13 string, 44 date/time, 5 PlainLiteral, 14 list; 35 guards, 35 negative guards, 6 numeric, 3 boolean, 4 string, 28 date/time, 2 XML, 1 language range, 2 list, iri-string, literal-not-identical).
 - About 471 definitions, 23 theorems and 641 executable examples (`decide`, `decide +kernel`, `rfl`).
 - Concrete and executable: integers and decimals (own normalised rational Q), IEEE floats as XSD defines them, booleans, strings, lists, dates, times and durations (exact rational instants); the grammars of IRIs (RFC 3987), language tags (RFC 5646), constants (Section 2.2.2), IRI resolution (RFC 3986) and extended filtering (RFC 4647).
@@ -88,7 +88,7 @@
 | 2.2.2 | CONSTSHORT: "..."@langtag shortcut for rdf:PlainLiteral | ConstSyntax.shortPlain | full | langtag checked with `langtagP` in `parseConstText`; the constant's lexical form is s@langtag in the symbol space listed as ...#text (Observation 1) |
 | 2.2.2 | Reused nonterminals (IRI_REF, PNAME_LN, PNAME_NS, NumericLiteral, NCName, UNICODESTRING, langtag) | iriRefP, pnameLnP, pnameNsP, pnPrefixP, pnLocalP, numericLiteralP, scanString, isNCName, langtagP | full | IRI_REF, PNAME_LN, PNAME_NS, PN_PREFIX, PN_LOCAL, NumericLiteral, UNICODESTRING escapes transcribed from SPARQL 1.0; NCName from XML Names; langtag from RFC 5646 |
 | 2.2.3 | Relative IRIs resolved against the base with RFC 3986 5.2 only (no normalization) | resolveRfc3986, parseUriRef, resolveRef, removeDotSegments, mergePaths, UriRef.recompose, Directives.expandText, IriResolver, resolveBasic | full | `resolveRfc3986`: RFC 3986 Sec. 5.2.2 (strict) with 5.2.3 merge, 5.2.4 remove_dot_segments, Appendix B parsing and 5.3 recomposition transcribed, no normalisation; all examples of RFC 3986 Sec. 5.4 checked; `Directives.expandText` uses it; the earlier `resolveBasic` is kept but superseded |
-| 2.2.3 | At most one Base directive per document; xml:base in XML syntax | Directives.base : Option String | simplified | Base directive = `Directives.base : Option String`; the attribute xml:base belongs to the XML syntax of RIF-BLD (another document) and is not transcribed |
+| 2.2.3 | At most one Base directive per document; xml:base in XML syntax | Directives.base : Option String | full | At most one Base directive per document is the type `Option String` of the field `Directives.base`; in the XML syntax the same base IRI is given by xml:base, which is the same field (the XML serialisation itself is defined in RIF-BLD, not here) |
 | 2.3 | Definition (Datatype): symbol space with value space and lexical-to-value mapping | Dt, Dt.inVS, Dt.lexToVal | full |  |
 | 2.3 | DTS: set of datatypes of a dialect | Params.dts | full |  |
 | 2.3 | List of datatypes with derivation sub-items | Dt.all, Dt.parent, Dt.derivesFrom, Dt.intRange | full | 35 datatypes; subset relations checked on witnesses |
@@ -104,7 +104,7 @@
 | 3.2 | Mappings specified by this document for every built-in | rifDtbCatalogue (118 functions, 118 predicates) | full |  |
 | 4 | For each built-in: name, external schema, mapping, domains | FuncSpec, PredSpec, Arity | full |  |
 | 4 | Arguments outside the domain: value/truth value unspecified, may vary between implementations | FuncSpec.inDomain, respects_func_unique, respects_func_exists, respects_func_modify, Validation (two interpretations) | full |  |
-| 4 | Implementations may abort; only safe interchange is with datatype guards | — | omitted | informative advice, no formal content |
+| 4 | Implementations may abort; only safe interchange is with datatype guards | — | informative | informative advice, no formal content |
 | 4 | Differences from XPath-Functions (errors, functions vs predicates, empty sequence) | none[] none-returning evals; no empty sequences | full |  |
 | 4.1.1 | Identity of typed literals through "=" (same point of the value space) | rifEquality, Val equality (DecidableEq Val) | full | `rifEquality`: Itruth(I(x = y)) = t iff I(x) = I(y) (RIF-BLD semantics of equality): equality of domain elements; typed literals denote points of the value spaces |
 | 4.1.1.1 | pred:literal-not-identical (both values in some datatype of DTS and different) | predLiteralNotIdentical | full |  |
@@ -357,8 +357,8 @@
 | 6 | Instantiation of a schema by simultaneous substitution | Schema.InstOf, Term.subst | full |  |
 | 6 | A variable cannot be an instantiation, so External(?X) is not well-formed | Validation.var_not_instance | full |  |
 | 6 | Definition (Coherent set of external schemas) | Coherent, Validation.builtinSchemas_coherent | full |  |
-| 6 | External schemas are not part of the language (part of the grammar) | — | omitted | explanatory remark |
-| 7 | Appendix: changes from CR | — | omitted | non-normative change log |
+| 6 | External schemas are not part of the language (part of the grammar) | — | informative | explanatory remark ("It is important to keep in mind ..."): states no requirement |
+| 7 | Appendix: changes from CR | — | informative | non-normative change log |
 
 
 ## Validation

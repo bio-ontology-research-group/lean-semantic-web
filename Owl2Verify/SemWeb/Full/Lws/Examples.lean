@@ -260,6 +260,42 @@ theorem head_file : c8_3_head (serve toyPol s1 qGetFile).1
 theorem get_not_modified :
     (serve toyPol s1 { qGetFile with ifNoneMatch := some 5 }).1.status = 304 := by decide +kernel
 
+/-! ### Range requests (8.3, RFC 7233) and If-Modified-Since -/
+
+/-- `Range: bytes=0-3` gives 206 with the first four octets and the complete length; the
+clauses hold (`milk` is the start of the shopping list). -/
+theorem get_range_first :
+    let (p, _) := serve toyPol s1 { qGetFile with range := some [.span 0 (some 3)] }
+    p.status == 206 && p.ranges == [(0, 3, "milk")] && p.completeLength.isSome := by
+  decide +kernel
+
+/-- `bytes=-4` (suffix), two ranges at once, an open-ended range, an unsatisfiable range (416),
+and an invalid spec (ignored, 200): each is checked against the clauses. -/
+theorem get_range_clauses :
+    serveOk toyPol anyCid s1 { qGetFile with range := some [.suffix 4] } = true ∧
+    serveOk toyPol anyCid s1 { qGetFile with range := some [.span 0 (some 1), .suffix 2] } = true ∧
+    serveOk toyPol anyCid s1 { qGetFile with range := some [.span 5 none] } = true ∧
+    serveOk toyPol anyCid s1 { qGetFile with range := some [.span 100000 none] } = true ∧
+    serveOk toyPol anyCid s1 { qGetFile with range := some [.span 5 (some 2)] } = true := by
+  decide +kernel
+
+theorem get_range_unsatisfiable :
+    (serve toyPol s1 { qGetFile with range := some [.span 100000 none] }).1.status = 416 ∧
+    (serve toyPol s1 { qGetFile with range := some [.span 5 (some 2)] }).1.status = 200 := by
+  decide +kernel
+
+/-- A server whose date comparison says "not modified" answers `If-Modified-Since` with 304,
+and not when an `If-None-Match` is present that does not match (RFC 9110 section 13.2.2). -/
+def toyPolIms : Policy := { toyPol with notModifiedSince := fun _ _ => true }
+
+def qIms : Req := { qGetFile with ifModifiedSince := some "2030-01-01T00:00:00Z" }
+
+theorem get_if_modified_since :
+    (serve toyPolIms s1 qIms).1.status = 304 ∧
+    (serve toyPolIms s1 { qIms with ifNoneMatch := some 99 }).1.status = 200 ∧
+    serveOk toyPolIms anyCid s1 qIms = true := by
+  decide +kernel
+
 /-- "Example (GET a container)" with the LWS profile media type. -/
 def qGetNotes : Req :=
   { method := .GET, target := "/alice/notes/", agent := some alice, accept := [lwsJsonLd] }

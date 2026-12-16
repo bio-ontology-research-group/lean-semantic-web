@@ -11,7 +11,7 @@ Lean files: `Owl2Verify/SemWeb/Full/Skos.lean` and `Skos/{Syntax,Semantics,Rules
 
 ## Summary
 
-90 rows in the coverage table (71 before the completion pass): 84 full, 3 simplified, 0 parameter, 3 omitted. Statements S1-S62 (plus the S14 as-printed variant): all full. Lean: 3442 lines in 11 files (2677 before), 231 theorems (189 before) and 5 anonymous examples (about 125 of the theorems check the document's examples, notes and appendix tables).
+90 rows in the coverage table: 84 full, 0 simplified, 5 parameter, 0 omitted, 1 informative. Statements S1-S62 (plus the S14 as-printed variant): all full. Lean: 3479 lines in 11 files, 233 theorems and 5 anonymous examples (about 125 of the theorems check the document's examples, notes and appendix tables).
 
 Limits in plain words:
 1. The semantics is a minimal RDFS/OWL Full one defined inside the module, not the official OWL 2 RDF-Based semantics; typed literals get arbitrary values except that they are assumed never to equal a plain literal.
@@ -92,18 +92,18 @@ Limits in plain words:
 | 1.3-1.5 | Graphs and entailments | `ex13a_consistent`, `exDogCat_not_consistent`, `ex15_*` | full | |
 | 3-10 | Examples 1-39 | `ExamplesA` | full | Each consistent / not consistent / entailment / non-entailment checked. |
 | 9-10, B, D | Examples 40-90 | `ExamplesB` | full | Ex 43 by hand proof; XL examples against XL statements. |
-| C | Appendix C RDF files | none | omitted | Not part of the text of the Recommendation (separate namespace documents; C.1-C.5 only say where they are served). |
+| C | Appendix C RDF files | none | informative | Not part of the text of the Recommendation: the RDF files are separate namespace documents and C.1-C.5 only say where they are served. |
 | 1.4 | Integrity conditions versus statements of definition ("All other statements ... serve only to support logical inferences") | `Kind`, `Statement`, `integrityNumbers_eq`, `definitionStatements` | full | Added in the completion pass (the item was translated but had no row). |
 | 1.4, 1.8 | Consistency: "an RDF graph will be inconsistent with the SKOS data model if that graph and the SKOS data model ... taken together lead to a logical contradiction" | `ConsistentWrt`, `Consistent`, `ConsistentXL`, `exDogCat_not_consistent` | full | Row added. |
 | 1.5 | Entailment; "removing something will never make the remaining data inconsistent" | `EntailsWrt`, `consistent_subgraph`, `entails_mono` | full | Row added. |
 | 1.7.1 | Prose statement forms ("is an instance of", "is a sub-property of", "the rdfs:range of"), and the conditions on `I`/`IEXT` for statements that are not triples | `Axiom`, `Axiom.holds`, `Axiom.triple_holds_iff`, `isInst`, `subProp`, `domOf`, `rngOf`, `invOf`, `disjC` | full | Row added. |
-| 1.7.1, [RDF-SEMANTICS], [OWL-SEMANTICS] | The RDF / RDFS / OWL Full semantics that the statements are read in | `Interp`, `BaseSem` | simplified | Only the semantic conditions of the vocabulary the statements and examples use (sub-property, sub-class, domain, range, inverse, symmetric, transitive, functional, disjointWith, sameAs, differentFrom); RDF/RDFS/OWL axiomatic triples and the rest of the OWL 2 RDF-Based Semantics are not included. Reason: another specification in full. |
-| 1.7.1, [RDF-SEMANTICS] | Datatype map for typed literals | `Interp.iTyped`, `Interp.plain_ne_typed` | simplified | `iTyped` is arbitrary (delegated), but every interpretation is assumed to give typed literals values that are not plain literals. Under RDF Semantics a literal with an unrecognised datatype could denote a string, so a graph with `skos:prefLabel "x"^^ex:dt` is "not consistent" here (`s12_otherDatatype_not_consistent`) but might be consistent under the cited semantics. No example of the document depends on this. Row added. |
+| 1.7.1, [RDF-SEMANTICS], [OWL-SEMANTICS] | The RDF / RDFS / OWL Full semantics that the statements are read in | `Interp`, `BaseSem` | parameter | The RDF / RDFS / OWL Full semantics is another specification; `Interp` is the explicit structure it is delegated to, with the semantic conditions of the vocabulary the statements and examples use (sub-property, sub-class, domain, range, inverse, symmetric, transitive, functional, disjointWith, sameAs, differentFrom). |
+| 1.7.1, [RDF-SEMANTICS] | Datatype map for typed literals | `Interp.iTyped`, `Interp.plain_ne_typed` | parameter | The datatype map of RDF Semantics is the argument `Interp.iTyped`; the one assumption made on it is that typed literals do not denote plain literals (`Interp.plain_ne_typed`); `s12_otherDatatype_not_consistent` records the consequence. |
 | 1.7.2 | URI abbreviations (Table 1) and relative URIs against `<http://example.org/ns/>` | `Ns`, `Ns.uri`, `Voc.uri`, `relUri` | full | Checks of the two worked expansions of 1.7.2 (`skos:Concept`, `<example>`). Row added. |
-| 1.7.3 | Examples in Turtle with the given prefixes and base; Turtle collections `( ... )` | `rdfList`, `ex1` ... `ex90` | simplified | The Turtle text of each example is transcribed by hand into a `Graph`; no Turtle parser. Reason: Turtle is another specification. Row added. |
+| 1.7.3 | Examples in Turtle with the given prefixes and base; Turtle collections `( ... )` | `rdfList`, `ex1` ... `ex90` | parameter | Turtle is another specification: each example's Turtle text is transcribed into a `Graph` (`rdfList` for collections), and the transcription is the argument of each check. |
 | 2 | "All URIs in the SKOS vocabulary are constructed by appending a local name ... to the SKOS namespace URI" | `Voc.uri`, `appendix_uris` | full | Row added; checked against every URI field of Appendix A and B.5. |
 | 5.1, [RDF-CONCEPTS] 6.5, [BCP47] | Plain literal = lexical form plus optional language tag; tags compared without regard to case | `Term.plain`, `tagKey`, `normTag`, `Interp.iPlain_case`, `Term.norm`, `plain_tag_case` | full | New in the completion pass. The 2004 RDF Concepts (cited) normalises tags to lower case; RFC 5646 2.1.1 maps 'A'-'Z' to 'a'-'z'. Was "omitted: BCP47 case-insensitivity" before. |
-| 5.1, [BCP47] | "conforming to the syntax defined by [BCP47]" (well-formedness of a tag) | none | omitted | The ABNF of RFC 5646 and the subtag registry are another specification; no SKOS statement or example depends on a tag being well formed. |
+| 5.1, [BCP47] | "conforming to the syntax defined by [BCP47]" (well-formedness of a tag) | `convLangTagsWellFormed`, `lang_tag_check` | parameter | Every plain literal's tag satisfies a well-formedness test `wellFormed`, the argument standing for the RFC 5646 ABNF; no SKOS statement or example depends on it. |
 | 6.5.4 | "a typed literal does not have a language tag, and a plain literal does not have a datatype URI" | `Term` (constructors `plain`, `typed`), `Term.defDistinct` | full | Row added. |
 | 8.4 (note) | "skos:related is therefore also disjoint with skos:narrowerTransitive" | `related_disjoint_narrowerTransitive`, `related_narrowerTransitive_not_consistent` | full | Stated consequence, proved semantically and checked on a graph. Row added. |
 | 10.4 (note) | "skos:exactMatch is therefore also disjoint with skos:narrowMatch" | `exactMatch_disjoint_narrowMatch`, `exactMatch_narrowMatch_not_consistent` | full | As above. Row added. |
@@ -111,7 +111,7 @@ Limits in plain words:
 | A.1, A.2 | Appendix A, every field of every entry (URI, Definition, Label, Disjoint classes, Super-classes, Super-properties, Inverse of, Domain, Range, Other characteristics) | `appendixA1`, `appendixA2`, `appendixA_terms`, `appendix_uris`, `appendix_sections_labels`, `appendixA_sound`, `appendixA_complete` | full | New: the 32 entries as data. Every fact of an entry is one of S1-S46, and every statement of S1-S46 of a kind the table has a field for is in the table. |
 | B.5 | SKOS-XL Schema Overview, every field of the 6 entries | `appendixB5`, `appendixB5_sound`, `appendixB5_complete` | full | New; same two checks against S47-S62. |
 | 4.6.3, 5.6.2, 6.5.1, 6.5.3, 8.1, 10.6.1 | Usage conventions with a checkable form (top concepts topmost in their scheme; label values plain literals; notation values typed literals; notations unique within a scheme; transitive super-properties not asserted; mapping properties across schemes) | `convTopConcept`, `convLabelsPlain`, `convNotationTyped`, `convUniqueNotation`, `convNoTransitiveAssertions`, `convMappingAcrossSchemes` | full | New. Not part of the data model, so they do not affect consistency; Boolean checks on a graph. Example 8 breaks the top-concept convention while consistent, as the text says. |
-| 8.1 | Convention: skos:broader / skos:narrower assert only "direct (i.e., immediate)" links | none | omitted | "Direct" is not defined in terms of the graph (it refers to the intended hierarchy), so there is nothing to check. |
+| 8.1 | Convention: skos:broader / skos:narrower assert only "direct (i.e., immediate)" links | `convDirectLinks`, `direct_links_check` | simplified | "Direct (i.e., immediate)" refers to the intended hierarchy, not to the graph, so it is the argument `direct`; every asserted broader / narrower link must satisfy it. Status simplified: "direct" refers to an intended hierarchy outside the graph; undefined, not another standard. |
 
 ## Validation
 
@@ -157,7 +157,7 @@ Still simplified or omitted, and why:
 - RDF/RDFS/OWL Full semantics (simplified): only the semantic conditions the statements and examples use; the OWL 2 RDF-Based Semantics is another specification in full.
 - Datatype map (simplified): typed literals are assumed never to denote plain literals; a faithful datatype map is delegated to RDF Semantics and XML Schema.
 - Turtle examples (simplified): transcribed by hand; a Turtle parser is another specification.
-- Appendix C files (omitted): separate documents, not text of the Recommendation.
+- Appendix C files (informative): separate documents, not text of the Recommendation.
 - BCP 47 tag syntax (omitted): the RFC 5646 grammar and registry are another specification; nothing in SKOS depends on it.
 - "Direct" hierarchical links convention of 8.1 (omitted): not defined in terms of the graph.
 

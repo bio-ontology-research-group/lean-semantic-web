@@ -5,6 +5,7 @@ import Owl2Verify.SemWeb.Full.JsonLdExpand.Context
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Expansion
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Grammar
 import Owl2Verify.SemWeb.Full.JsonLdExpand.DataModel
+import Owl2Verify.SemWeb.Full.JsonLdExpand.Warnings
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Tests
 import Owl2Verify.SemWeb.Full.JsonLdExpand.TestsMore
 import Owl2Verify.SemWeb.Full.JsonLdExpand.Suite

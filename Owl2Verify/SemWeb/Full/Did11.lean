@@ -8,6 +8,7 @@ import Owl2Verify.SemWeb.Full.Did11.Methods
 import Owl2Verify.SemWeb.Full.Did11.Examples
 import Owl2Verify.SemWeb.Full.Did11.DidKey
 import Owl2Verify.SemWeb.Full.Did11.DidWeb
+import Owl2Verify.SemWeb.Full.Did11.Gaps
 /-!
 # Decentralized Identifiers (DIDs) v1.1 (W3C Candidate Recommendation Snapshot, 5 March 2026),
 # with the did:key and did:web methods (W3C CCG drafts)

@@ -102,4 +102,21 @@ example :
       (L (get md "slots")).flatMap (slotFindings md) = [] ∧
     unresolvedRefs md = [] ∧ duplicateNames md = [] := by decide +kernel
 
+/-! ## CURIE decomposition with delegated NCName and irelative-ref -/
+
+/-- Part 4: `curie := [[prefix] ':'] reference` with `prefix := NCName` and
+`reference := irelative-ref`, both delegated (`Env.isNCNameP`, `Env.isIRelativeRef`). The
+decomposition of `linkml:types`, of `:x`, and of a string without a colon. -/
+example : splitCurie envDefault "linkml:types" = (some "linkml", "types") ∧
+    splitCurie envDefault ":x" = (some "", "x") ∧
+    splitCurie envDefault "plain" = (none, "plain") := by decide +kernel
+
+/-- With a stricter delegated reference test the same string is no longer a CURIE. -/
+example : splitCurie { envDefault with isIRelativeRef := fun r => r != "types" } "linkml:types" =
+    (none, "linkml:types") := by decide +kernel
+
+/-- A prefix rejected by the delegated NCName test makes the string no CURIE. -/
+example : splitCurie { envDefault with isNCNameP := fun _ => false } "linkml:types" =
+    (none, "linkml:types") := by decide +kernel
+
 end Owl2Verify.SemWeb.Full.LinkMl

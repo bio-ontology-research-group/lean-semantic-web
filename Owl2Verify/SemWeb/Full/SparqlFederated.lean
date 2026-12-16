@@ -7,6 +7,7 @@ import Owl2Verify.SemWeb.Full.SparqlFederated.BoundedExamples
 import Owl2Verify.SemWeb.Full.SparqlFederated.Grammar
 import Owl2Verify.SemWeb.Full.SparqlFederated.Serialize
 import Owl2Verify.SemWeb.Full.SparqlFederated.MoreExamples
+import Owl2Verify.SemWeb.Full.SparqlFederated.Gap
 
 /-!
 # SPARQL 1.1 Federated Query: complete Lean translation
@@ -28,6 +29,9 @@ W3C Recommendation 21 March 2013 (<https://www.w3.org/TR/sparql11-federated-quer
   serialisation translates back to an equivalent pattern (patterns without SERVICE and VALUES).
 * `MoreExamples`: checks added in the completion pass (1.1.2, 2.2 federation support, 2.4
   result limits).
+* `Gap`: IRI syntax as an argument (`Pattern.iris`, `Dataset.iris`, `IrisValid`), conformance of
+  query strings with the tokeniser as an argument (`ConformsString`), completeness of the
+  service-safeness checking algorithm (`safeB_iff`).
 * `Bounded`, `BoundedExamples`: SUPPLEMENT from the Buil-Aranda et al. paper (boundedness, strong
   boundedness, service-boundedness, service-safeness, Propositions 1 and 2); these are not in the
   Recommendation.

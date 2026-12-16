@@ -112,6 +112,29 @@ def fillForm (enc : String → String) (f : SearchForm) (byProp : Term → Optio
       f.template)
   else none
 
+/-- RFC 6570 URI template expansion as an argument: from variable values and a template string
+to the expanded string.  RFC 6570 is a separate standard that TREE 7 (through Hydra) and TPF
+delegate to; `expand enc` above is the subset instance used by the document examples. -/
+abbrev Expander := List (String × String) → String → String
+
+/-- `fillForm` with the RFC 6570 expansion as an argument. -/
+def fillFormWith (ex : Expander) (f : SearchForm) (byProp : Term → Option String) :
+    Option String :=
+  if f.mappings.all (fun m => !m.required || (byProp m.property).isSome) then
+    some (ex (f.mappings.filterMap fun m => (byProp m.property).map (m.var, ·)) f.template)
+  else none
+
+/-- The subset instance is a special case of the general filling. -/
+theorem fillForm_eq_with (enc : String → String) (f : SearchForm) (byProp : Term → Option String) :
+    fillForm enc f byProp = fillFormWith (fun vals t => expand enc vals t) f byProp := rfl
+
+/-- `FormSound` for any RFC 6570 expansion function. -/
+def FormSoundWith (deref : Deref) (ex : Expander) (f : SearchForm)
+    (members : List Term) (adheres : (Term → Option String) → Term → Prop)
+    (reachableMembers : String → List Term) : Prop :=
+  ∀ byProp iri, fillFormWith ex f byProp = some iri →
+    ∀ m ∈ members, adheres byProp m → m ∈ reachableMembers (deref iri).finalIri
+
 /-- 2 (search form semantics): filling then dereferencing reaches a node "from which all members
 in the collection that adhere to the described comparator can be found".  `adheres` is the
 comparator of the form's properties, `reachableMembers` the members reachable from a page. -/
@@ -120,6 +143,13 @@ def FormSound (deref : Deref) (enc : String → String) (f : SearchForm)
     (reachableMembers : String → List Term) : Prop :=
   ∀ byProp iri, fillForm enc f byProp = some iri →
     ∀ m ∈ members, adheres byProp m → m ∈ reachableMembers (deref iri).finalIri
+
+theorem FormSound_iff_with (deref : Deref) (enc : String → String) (f : SearchForm)
+    (members : List Term) (adheres : (Term → Option String) → Term → Prop)
+    (reachableMembers : String → List Term) :
+    FormSound deref enc f members adheres reachableMembers ↔
+      FormSoundWith deref (fun vals t => expand enc vals t) f members adheres reachableMembers :=
+  Iff.rfl
 
 /-! ### 7.1 Geospatial XYZ tiles -/
 

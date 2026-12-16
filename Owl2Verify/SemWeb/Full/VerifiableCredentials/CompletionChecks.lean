@@ -237,4 +237,60 @@ theorem figure1_flows :
      && Flow.all.all (fun f => (f.ends.2 == Role.verifiableDataRegistry) || f == Flow.issueCredentials || f == Flow.sendPresentation)) = true := by
   decide
 
+/-! ## Obligations of application developers and publishers (4.3, 4.4, 5.2)
+
+These sentences are addressed to people and to publishers of vocabularies, not to documents.
+They are stated as predicates on a document and on what the application or the publisher knows.
+The notions the specification leaves undefined ("understand", "machine-readable information",
+"publish human-readable documentation") are explicit arguments whose meaning the text does not
+fix, so the rows stay `simplified`. -/
+
+/-- The items of the `@context` property of a document. -/
+def contextItemsOf (doc : Json) : List Json :=
+  match doc.get? "@context" with
+  | some c => c.items
+  | none => []
+
+/-- 4.3 "Application developers MUST understand every JSON-LD context used by their application,
+at least to the extent that it affects the meaning of the terms used by their application": every
+item of the document's `@context` is understood by the application (`understands`). -/
+def ApplicationUnderstandsContexts (understands : Json → Bool) (doc : Json) : Bool :=
+  (contextItemsOf doc).all understands
+
+/-- 4.4 "It is RECOMMENDED that the URL in the id be one which, if dereferenceable, results in a
+document containing machine-readable information about the id": if the `id` dereferences
+(`deref`, by the rules of its URL scheme) to a document, the document is machine-readable about
+that id (`machineReadable`). -/
+def IdDereferencesToMachineReadable (deref : String → Option String)
+    (machineReadable : String → String → Bool) (obj : Json) : Bool :=
+  match obj.get? "id" with
+  | some (.str u) =>
+    match deref u with
+    | some d => machineReadable u d
+    | none => true
+  | _ => true
+
+/-- 5.2 "Human-readable documentation MUST be published" for the terms of the extension
+contexts: every context URL other than the base context has published documentation
+(`documented`). -/
+def ExtensionContextsDocumented (documented : String → Bool) (doc : Json) : Bool :=
+  (contextItemsOf doc).all fun it =>
+    match it with
+    | .str u => u == baseContextUrl || documented u
+    | _ => true
+
+theorem understands_nil (understands : Json → Bool) (doc : Json)
+    (h : contextItemsOf doc = []) : ApplicationUnderstandsContexts understands doc = true := by
+  simp [ApplicationUnderstandsContexts, h]
+
+theorem baseContext_needs_no_documentation (doc : Json)
+    (h : contextItemsOf doc = [.str baseContextUrl]) :
+    ExtensionContextsDocumented (fun _ => false) doc = true := by
+  simp [ExtensionContextsDocumented, h]
+
+theorem undereferenceable_id_ok (machineReadable : String → String → Bool) (u : String) :
+    IdDereferencesToMachineReadable (fun _ => none) machineReadable (Json.obj [("id", .str u)])
+      = true := by
+  simp [IdDereferencesToMachineReadable, Json.get?]
+
 end Owl2Verify.SemWeb.Full.VerifiableCredentials.CompletionChecks

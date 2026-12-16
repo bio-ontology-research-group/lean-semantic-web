@@ -15,6 +15,7 @@ import Owl2Verify.SemWeb.Full.Csvw.TestSuite
 import Owl2Verify.SemWeb.Full.Csvw.Examples2
 import Owl2Verify.SemWeb.Full.Csvw.ForeignKeyExamples
 import Owl2Verify.SemWeb.Full.Csvw.TestSuite2
+import Owl2Verify.SemWeb.Full.Csvw.Gap
 
 /-!
   Owl2Verify.SemWeb.Full.Csvw

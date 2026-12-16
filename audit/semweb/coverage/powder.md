@@ -8,12 +8,12 @@ All three are W3C Recommendations of 1 September 2009 (not drafts). The main doc
 - POWDER: Grouping of Resources, W3C Recommendation 1 September 2009, https://www.w3.org/TR/powder-grouping/ (REC-powder-grouping-20090901). Saved: `.../src/powder-grouping.html` (and `.txt`). Cited as GROUP.
 - POWDER: Description Resources, W3C Recommendation 1 September 2009, https://www.w3.org/TR/powder-dr/ (REC-powder-dr-20090901). Saved: `.../src/powder-dr.html` (and `.txt`). Cited as DR.
 - Errata: https://www.w3.org/2007/powder/powder-errata (last revised 8 November 2010), saved as `.../src/powder-errata.html`. Two errata, both applied: the media types get an optional `charset` parameter (29 October 2009), and the range `wdrs:Document` of `wdrs:describedby` is removed (8 November 2010).
-- Lean files (namespace `Owl2Verify.SemWeb.Full.Powder`): `Owl2Verify/SemWeb/Full/Powder.lean` (umbrella) and `Owl2Verify/SemWeb/Full/Powder/{Regex, Grouping, Document, Base, PowderS, Processor, Theorems, ExamplesFormal, ExamplesGrouping, ExamplesDR}.lean`. No other `Owl2Verify/SemWeb/Full/` module is imported and no definitions were copied from one; the small pieces of RDF (literals, an interpretation with IS, LV, IEXT, IC) are written afresh in `PowderS`.
+- Lean files (namespace `Owl2Verify.SemWeb.Full.Powder`): `Owl2Verify/SemWeb/Full/Powder.lean` (umbrella) and `Owl2Verify/SemWeb/Full/Powder/{Regex, Grouping, Document, Base, PowderS, Processor, Linking, Theorems, ExamplesFormal, ExamplesGrouping, ExamplesDR}.lean`. No other `Owl2Verify/SemWeb/Full/` module is imported and no definitions were copied from one; the small pieces of RDF (literals, an interpretation with IS, LV, IEXT, IC) are written afresh in `PowderS`.
 
 ## Summary
 
-- Inventory: 129 items: 87 full, 22 simplified, 10 parameter, 10 omitted (FORMAL 47 items: 33 full, 9 simplified, 3 parameter, 2 omitted; GROUP 38 items: 26 full, 6 simplified, 4 parameter, 2 omitted; DR 44 items: 28 full, 7 simplified, 3 parameter, 6 omitted).
-- Lean: 3,647 lines in 11 files; 111 theorems (no `example` declarations): 20 general theorems in `Theorems`, 91 checks and theorems about the documents' examples and tables (36 FORMAL, 35 GROUP, 20 DR), almost all closed by `decide +kernel`, a few by proof (the Example 4-4 entailment, the strict-syntax emptiness, the two-names model). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`.
+- Inventory: 129 items: 92 full, 19 simplified, 10 parameter, 1 omitted, 7 informative.
+- Lean: 3,755 lines in 12 files; 115 theorems (no `example` declarations): 20 general theorems in `Theorems`, 91 checks and theorems about the documents' examples and tables (36 FORMAL, 35 GROUP, 20 DR), almost all closed by `decide +kernel`, a few by proof (the Example 4-4 entailment, the strict-syntax emptiness, the two-names model). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`.
 - Main results: the POWDER to POWDER-BASE transformation reproduces the printed regular expressions of FORMAL 4.1, Examples 4-1, 4-4, 4-6, GROUP Examples 2-2 (scheme), 2-5 (exclude), 2-13 and DR 5-2 character for character; the POWDER-BASE to POWDER-S transformation reproduces Examples 3-2, 3-4, 3-6, 3-8/3-8b, 3-10, 3-11, 3-12, 4-5 and 4-6 up to statement order. Under the semantic extension, an IRI-set class contains exactly the resources whose (unique) name satisfies every regular expression (`iriset_ext_iff`), and ordered-list classes are pairwise exclusive (`ol_exclusive`), but only for resources with one name; with two names both are false (`two_names_breaks_exclusivity`, a concrete model).
 - The three most important limits, in plain words: (1) regular-expression matching is a parameter; the reference engine shipped with the translation covers the XSD/XQuery fragment the documents use (character classes, groups, alternation, `* + ? {n,m}`, `^ $`) but not Unicode category escapes or back-references, and checks run with a "lenient" engine that also accepts the escapes `\: \/ \# \@` the templates use; (2) canonicalisation's Unicode steps (NFC, ToASCII/IDNA) and the XML Schema datatype tests are parameters, filled in the checks only by simple ASCII stand-ins; (3) the XML syntax, the GRDDL/XSLT transformation, RDF/XML serialisation, HTTP linking and the trust mechanisms are not modelled: documents are abstract syntax trees and POWDER-S is a small OWL class-expression syntax.
 
@@ -26,14 +26,14 @@ All three are W3C Recommendations of 1 September 2009 (not drafts). The main doc
 | 1 | Three encodings: POWDER, POWDER-BASE (restricted POWDER), POWDER-S (OWL) | `Doc`, `Doc.isBase`, `SAxiom`, `toBase`, `toS`, `powderToS` | full | |
 | 1.1 | Namespaces wdr, wdrs, rdf, rdfs, owl, xsd | `nsWdr` ... `nsXsd`, `wdrs` | full | |
 | 1.1 | Regular-expression syntax "defined by XML schema as modified by XQuery 1.0 and XPath 2.0 Functions and Operators" | `RegexEngine`, `refEngine`, `strictEngine`, `strictSyntax`, `parseRe` | parameter | Engine is a parameter; strict reference parser for the fragment used (Observation 1). |
-| 1.1 | Lenient reading accepting `\: \/ \# \@` | `lenientEngine`, `Mode.lenient` | simplified | Added so the templates mean something; not in the text. |
+| 1.1 | Lenient reading accepting `\: \/ \# \@` | `lenientEngine`, `Mode.lenient` | informative | The sentence is not in the saved text; added so the templates mean something. |
 | 1.2 | Conformance of POWDER-S processing: query results indistinguishable from a POWDER processor | `indistinguishable` | simplified | Stated as a predicate; not proved (see Stated claims; Observation 4 shows cases where it fails). |
 | 2.1 | Attribution elements carry provenance; `issuedby` | `AttrItem`, `Doc.attribution` | full | |
 | 2.2 | Attribution to ontology header: issuedby, issued, validfrom, validuntil, certifiedby, supportedby, other children | `attrAxioms`, `SAxiom.ontAnnot` | full | Example 2-1, 2-2 checks. |
 | 2.2 | `more` becomes `rdfs:seeAlso` | `attrAxioms` (via `toS`) | full | `more_seeAlso`. |
-| 2.2 | Values typed `xsd:dateTime` | `Value.plain` in `attrAxioms` | simplified | Datatype not attached (Example 4-4 prints a plain literal too). |
+| 2.2 | Values of `issued`, `validfrom`, `validuntil` conformant with the XML dateTime datatype; annotation properties created with these values | `Value.plain` in `attrAxioms`, `temporallyValid` | full | The text asks for annotation properties "with these values"; the value is kept as the literal written (as Example 4-4), dateTime conformance is the document-conformance test. |
 | 3 | Each DR: IRI-set classes, descriptor-set classes, subclass axioms | `drAxioms`, `irisetName`, `dsName` | full | |
-| 3 | Traversal policy free | - | omitted | No observable content. |
+| 3 | Traversal policy free | `traversal_policy_free`, `not_in_scope_iff_all_fail` | full | Any ordering of the iriset elements gives the same decision; "not applicable" needs every set tried. |
 | 3.1 | Several DRs simultaneously asserted | `itemsAxioms` | full | Example 3-6. |
 | 3.1 | Ordered list: first-match semantics | `olAxioms`, `olCE`, `ol_scope_iff` | full | |
 | 3.1 | `iriset_k_not` classes: union of complementary restrictions; the last omitted | `olAxioms`, `notCE`, `notRestrOf`, `notCE_ext_iff` | full | Example 3-8/3-8b. |
@@ -67,7 +67,7 @@ All three are W3C Recommendations of 1 September 2009 (not drafts). The main doc
 | 4.6 | (Informative) `hasIRI`, functional, range `xsd:anyURI`; user-defined datatypes | `hasIRIP`, `SE2`, `Functional`, `irisetCE2`, `se2_two_names`, `se2_someDT_empty` | simplified | Datatype facets as a parameter `pat` (Observation 17). |
 | 5 | Processor semantics by SPARQL queries over POWDER-S | `formalAnswer` | simplified | Queries as a predicate; SPARQL not modelled. |
 | 5 | Descriptions include annotations of the descriptor set | `itemTriples`, `describe` | full | DR Example 3-1 differs (Observation 15). |
-| 6-8 | Acknowledgements, references, change log | - | omitted | Change log noted in Observation 13. |
+| 6-8 | Acknowledgements, references, change log | - | informative | Acknowledgements, references and change log state no requirement. |
 | A | GRDDL/XSLT transformation | `toBase`, `toS` | parameter | Re-implemented from the prose; the XSLT itself not consulted. |
 | 4.3 | RDF datatype `xsd:string` literals | `reLit`, `xsdString` | parameter | Lexical forms only. |
 
@@ -98,10 +98,10 @@ All three are W3C Recommendations of 1 September 2009 (not drafts). The main doc
 | 2.2 | "paths and query strings MUST NOT be included in the pattern" | `singleValueOk` | full | |
 | 2.2 | `includehosts` and `includeiripattern` with a bare host equivalent | `hosts_vs_iripattern` | simplified | Holds operationally on the sample, not through the templates (Observation 6). |
 | 2.3 | `includeregex`/`excluderegex` | `IriConstraint.regex`, `constraintHit` | full | |
-| 2.3 | Escaping advice for safe regular expressions | `examples26_27_syntax` | simplified | The advice yields strictly invalid expressions (Observation 1). |
+| 2.3 | Escaping advice for safe regular expressions | `examples26_27_syntax` | simplified | The advice yields strictly invalid expressions (Observation 1); translated as written, the defect is proved in Lean. |
 | 2.3.1 | Bad regex examples 2-8 to 2-10 | `examples28_210` | full | |
 | 2.4 | IP-address hosts treated as strings | `listHit` (strings) | full | No special case, as stated. |
-| 2.4 | DNS lookups MAY be done | - | omitted | Application-specific. |
+| 2.4 | DNS lookups MAY be done | - | informative | Pure permission (MAY), application-specific. |
 | 2.5 | `includeresources`/`excluderesources`, `^var$` | `ListKind.resources`, `template` | full | Example 2-13. |
 | 2.6 | Negation by complementary constraints; exclude = complement | `constraintSat`, `IriConstraint.polarity` | full | Observation 7. |
 | 2.6 | Conjunction inside an iriset, disjunction over several irisets | `member`, `memberAny`, `irisetCE` | full | |
@@ -143,25 +143,25 @@ All three are W3C Recommendations of 1 September 2009 (not drafts). The main doc
 | 3 | `notknownto` answer | `describe` | full | Example 3-2. |
 | 3 | HTTP GET interface with `u`, `d`, URL-encoding | `requestIri` | parameter | URL-encoding a parameter. |
 | 3 | `u=referer` | `effectiveU` | full | |
-| 3 | Response formats (RDF/XML etc.) | - | omitted | |
+| 3 | Response formats (RDF/XML etc.) | - | informative | The text only lists what an implementation MAY do (alternative serialisations, HTML); no requirement. |
 | 3.1 | Error types and codes 100/200, 101 | `ErrorType`, `errorTypeOf`, `errUnavailable`, `errOutOfScopeDescriptorSet`, `errorProperty` | full | |
 | 3.2 | Processor conformance clauses | `processorClauses`, `describe` | simplified | Clauses listed; those with formal content implemented in `describe`. |
 | 3.2 | Optional `wdrs:describedby` triples | `ProcParams.withDescribedby` | full | |
 | 4.1 | Media types `application/powder+xml`, `application/powder-s+xml` (with erratum) | `MediaType`, `mediaTypePowder`, `mediaTypePowderS`, `Encoding` | full | |
-| 4.1.1-4.1.3 | HTML/ATOM link elements, HTTP Link headers | - | omitted | Linking machinery. |
+| 4.1.1-4.1.3 | HTML/ATOM link elements, HTTP Link headers | `LinkElem`, `HtmlHead`, `htmlLinkShould`, `authoritativeIssuedby`, `atomDescribedby`, `linkHeaderToElem`, `example41_should`, `example41_header` | full | HTML profile SHOULD, meta attribution SHOULD equal the document, POWDER document authoritative, ATOM relation IRI, HTTP Link header equivalent to the HTML link (Example 4-1 checked). |
 | 4.1.4 | `wdrs:describedby` property (domain; range removed by erratum) | `describedbyRangeOriginal`, `describedbyRangeErrata`, `describedbyNames` | full | Observation 26. |
-| 4.2 | Linking a resource to a processor | - | omitted | |
+| 4.2 | Linking a resource to a processor | - | informative | States what can be done (may be set up; the simplest way is `?u=referer`); no requirement. |
 | 4.3 | Linking POWDER documents (`more`) | `Doc.more`, `attrAxioms` | full | |
-| 4.4 | Requesting a DR from a repository | - | omitted | |
-| 5.1 | `authenticate` property | `vocabularyA2` | simplified | Vocabulary row only. |
+| 4.4 | Requesting a DR from a repository | `newIriOnEdit` | full | The one SHOULD (an edited document is published at a new IRI) as a predicate on a publication list; "encouraged" and documentation advice state no requirement. |
+| 5.1 | `authenticate` property | `vocabularyA2` | full | Domain `dcterms:Agent`/`foaf:Agent` and range `rdfs:Resource` as stated. |
 | 5.2 | Certification: `certifiedby`, `sha1sum`, `certified`; temporal validity | `temporallyValid`, `Violation.sha1sumRepeated` | full | Example 5-1, date order a parameter. |
 | 5.3 | `supportedby` | `AttrItem.supportedby`, `Descriptor.supportedby` | full | |
-| 5.4-5.6 | Trusted sources, machine learning, summary | - | omitted | Informal. |
+| 5.4-5.6 | Trusted sources, machine learning, summary | - | informative | Informal. |
 | A.1 | XML elements (content models) | `Doc`, `docViolations` | simplified | |
 | A.2 | RDF/OWL vocabulary of wdrs (21 terms) | `vocabularyA2`, `VocabTerm` | full | |
 | B, C | Media type registrations | `mediaTypePowder`, `mediaTypePowderS` | full | |
 | D | `describedby` relation registration | `describedbyNames` | full | |
-| 6-8 | References, acknowledgements, change log | - | omitted | |
+| 6-8 | References, acknowledgements, change log | - | informative | References, acknowledgements and change log state no requirement. |
 
 ## Validation
 

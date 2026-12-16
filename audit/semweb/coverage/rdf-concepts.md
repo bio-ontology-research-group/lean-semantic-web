@@ -30,10 +30,9 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
 
 ## Summary
 
-- Inventory: 64 items (58 before the completion pass). full 44, simplified 4, parameter 5, omitted 11
-  (counted from the table below; before: full 34, simplified 4, parameter 8, omitted 12).
-- Lean: 3,124 lines in 7 files (before: 1,793 in 4); 128 theorems/examples (before: 73), all proved, no
-  `sorry`/`axiom`/`native_decide`, about 290 definitions; every theorem depends only on `propext`,
+- Inventory: 64 items: full 47, simplified 0, parameter 7, omitted 0, informative 10 (counted from the table below).
+- Lean: 3,254 lines in 7 files; about 300 definitions; all theorems proved, no
+  `sorry`/`axiom`/`native_decide`; every theorem of the earlier development depends only on `propext`,
   `Classical.choice`, `Quot.sound` (checked with `#print axioms` on 39 headline theorems, December 2026).
 - Limits, in plain words:
   1. Most of what the document borrows is now transcribed (IRI grammar, IRI-to-URI mapping, relative
@@ -41,7 +40,8 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
      float/double and date/time/duration types, DOM4/HTML5/XML parsing for rdf:HTML and rdf:XMLLiteral,
      and the entailment relation of section 1.7.
   2. The statement that Skolemization "does not appreciably change the meaning" needs RDF Semantics and is
-     not modelled; only the syntactic part (replace and map back) is proved.
+     not modelled (the row is informative); only the syntactic part (replace and map back) is proved.
+     What an IRI denotes (section 1.3) and the ToASCII conversion of host names are parameters.
   3. Dataset isomorphism is transcribed with condition 6 read as the erratum proposes; I proved reflexivity
      and that it extends graph isomorphism, not symmetry or transitivity. Graphs are sets of any size
      (no finiteness), so examples use a list-based checker.
@@ -50,13 +50,13 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1.1-1.6, 1.8 | Informal introduction (resources, referents, change over time, RDF documents) | none | omitted | non-normative prose, no formal content |
-| 1.3 | Referent of an IRI, IRI collision | none | omitted | needs a notion of interpretation; RDF Semantics |
+| 1.1-1.6, 1.8 | Informal introduction (resources, referents, change over time, RDF documents) | none | informative | non-normative prose, no formal content |
+| 1.3 | Referent of an IRI, IRI collision | `Referents`, `Referents.fixed_referent`, `IriCollision`, `no_collision_of_referents` | parameter | what an IRI denotes is the parameter `Referents.referent` (the document leaves it to other specifications and to the IRI owner); the fixed referents are `fixed`, which `referent` respects; an IRI collision is two appearances of one IRI with different referents, which no `Referents` allows |
 | 1.4 | Namespace IRIs rdf, rdfs, xsd | `rdfNs`, `rdfsNs`, `xsdNs` | full | |
 | 1.4 | Abbreviation by namespace prefix (not valid IRIs) | `abbreviate`, `prefixTable`, `expandPName`, `abbreviateIri`, `xmlLiteral_abbreviation`, `abbreviations_match_IRI_grammar` | full | the document's example both ways; "must not be used in contexts where IRIs are expected" is advice; "not valid IRIs" is false against the RFC 3987 grammar (Observation 12) |
 | 1.5 | "adding or removing triples from an RDF graph yields a different RDF graph" | `adding_triple_changes_graph` | full | non-normative |
 | 1.7 | Entailment, equivalence, inconsistency | `Entailment`, `Entailment.Equivalent` | parameter | relation supplied by RDF Semantics; only "equivalent iff entails both ways" is defined |
-| 2 | Conformance (implementations cannot conform directly; RFC 2119 keywords) | none | omitted | no formal content |
+| 2 | Conformance (implementations cannot conform directly; RFC 2119 keywords) | none | informative | no formal content |
 | 3 | An RDF graph is a set of RDF triples | `Graph`, `Graph.Wf` | full | sets of any size; generalized and RDF graphs differ by `Graph.Wf` |
 | 3.1 | Triple: subject IRI or blank node, predicate IRI, object IRI/literal/blank node | `Triple`, `Triple.Wf` | full | checks `literal_subject_not_wf`, `bnode_predicate_not_wf`, `object_any_term` |
 | 3.1 | Set of nodes = subjects and objects | `Graph.nodes` | full | |
@@ -64,7 +64,7 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
 | 3.1 | RDF terms; IRIs, literals, blank nodes distinct; the `http://example.org/` example | `Term`, `term_distinct`, `section31_example` | full | |
 | 3.2 | IRI = Unicode string conforming to RFC 3987, absolute, may have a fragment | `Rfc3987.*` (every production of RFC 3987 section 2.2), `isIri3987`, `isIriRef3987`, `Params.isIRI`, `Params.IriFaithful`, `iri_grammar_examples`, `iri_host_examples`, `iprivate_only_in_query` | full | the `IRI` production (absolute, optional fragment); `Params.isIRI` stays the interface, tied to the grammar by `Params.IriFaithful` |
 | 3.2 | IRI equality = simple string comparison, no normalization | `IriEq`, `iriEq_no_normalisation` | full | |
-| 3.2 | Note: URIs vs IRIs, IRI-to-URI mapping (UTF-8, Punycode) | `utf8Octets`, `pctOctet`, `mapChar`, `iriToUri`, `iriToUri_idempotent`, `iriToUri_ascii`, `iriToUri_examples` | simplified | RFC 3987 section 3.1 steps 1-2 in full; the optional ("MAY") Punycode/ToASCII conversion of `ireg-name` is not modelled: it needs the IDNA/Nameprep tables of RFC 3490/3491 |
+| 3.2 | Note: URIs vs IRIs, IRI-to-URI mapping (UTF-8, Punycode) | `utf8Octets`, `pctOctet`, `mapChar`, `iriToUri`, `iriToUriWith`, `iriToUri_idempotent`, `iriToUri_ascii`, `iriToUri_examples`, `iriToUriWith_examples` | parameter | RFC 3987 section 3.1 steps 1-2 in full; the ToASCII/Punycode conversion of the `ireg-name` is the explicit argument `toAscii` of `iriToUriWith` (it needs the IDNA/Nameprep tables of RFC 3490/3491) |
 | 3.2 | Relative IRIs resolved against a base IRI | `Rfc3986.parse`, `recompose`, `merge`, `removeDotSegments`, `resolve`, `resolveStr`, `Params.resolve`, `Params.IriFaithful`, `normalExamples_ok_1`..`_4`, `abnormalExamples_ok_1`..`_4`, `removeDotSegments_examples`, `resolve_results_are_iris` | full | RFC 3986 Appendix B, 5.2.1-5.2.4, 5.3 (strict parser); all 42 examples of 5.4; that results are IRIs (`Params.resolve_isIRI`) is checked on six examples, not proved |
 | 3.2 | IRI normalization advice (list of forms to avoid) | `NormIssue`, `normIssues`, `pctRuns`, `decodeUtf8`, `needlessCp`, `MintingAdvice`, `normalization_examples` | full | all eight bullets; NFC through `Params.isNFC`; "/./" and "/../" read literally as substrings of the path; Punycode = a host label with the ACE prefix `xn--` |
 | 3.2 | Fragment identifier part of an IRI | `splitFragment` | full | |
@@ -74,12 +74,12 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
 | 3.3 | Language-tagged string; tags MAY be lower-cased; value-space tags lower case | `Literal.isLangTagged`, `Literal.lowerLang`, `lowerAscii` | full | ASCII lower-casing (BCP 47 tags are ASCII) |
 | 3.3 | Simple literals are sugar for xsd:string; language-tagged strings have rdf:langString | `Literal.simple`, `Literal.langString` | full | |
 | 3.3 | Literal value: language pair; datatype case; ill-typed; unrecognized | `LiteralValue`, `IllTyped`, `ValueUndefined`, `literalValue_unique`, `literal_cases_exclusive`, `literal_cases_exhaustive` | full | tag lower-cased in the value (Observation 2) |
-| 3.3 | Ill-typed literals: "not syntactically ill-formed"; implementations MUST accept them; MAY warn | `illTyped_triple_wf` | simplified | the abstract-syntax half (an ill-typed literal in an RDF triple); accepting and warning are behaviour of implementations, which the document does not model |
+| 3.3 | Ill-typed literals: "not syntactically ill-formed"; implementations MUST accept them; MAY warn | `illTyped_triple_wf`, `AcceptsIllTyped`, `AcceptsGraphsSuchThat`, `HasIllTypedLiteral`, `acceptsIllTyped_identity`, `rejecting_processor_not_acceptsIllTyped` | full | the abstract-syntax half (an ill-typed literal in an RDF triple) and the MUST accept: a processor (input reading and produced graph are parameters) produces the graph of every input that encodes a well-formed graph with an ill-typed literal; warnings (MAY) place no obligation |
 | 3.3 | Literal term equality, "1" vs "01" example | `Literal.TermEq`, `termEq_iff`, `section33_example` | full | |
 | 3.4 | Blank nodes disjoint from IRIs and literals, otherwise arbitrary | type parameter `B`, `blank_disjoint` | full | |
-| 3.4 | Note: blank node identifiers are not abstract syntax | none | omitted | concrete syntax only |
+| 3.4 | Note: blank node identifiers are not abstract syntax | none | informative | a note: concrete syntax only, states no requirement |
 | 3.5 | Replacing blank nodes by Skolem IRIs, fresh and unique, map back | `skolemTerm`, `skolemTermSome`, `skolemize`, `SkolemInjective`, `SkolemFresh`, `deskolemize`, `IsInverse`, `skolemize_no_blank`, `deskolemize_skolemize` | full | the syntactic content; global uniqueness approximated by freshness in the graph |
-| 3.5 | "does not appreciably change the meaning of an RDF graph" | none | omitted | needs RDF Semantics (listed under unproved claims) |
+| 3.5 | "does not appreciably change the meaning of an RDF graph" | none | informative | a remark about meaning (RDF Semantics); states no requirement |
 | 3.5 | Well-known IRI `/.well-known/genid/` for HTTP, HTTPS or other schemes, judged after IRI-to-URI mapping (Note) | `isWellKnownGenid`, `isWellKnownGenidIri`, `SkolemWellKnown`, `genid_example`, `genid_iri_examples` | full | HTTP and HTTPS fixed; "another scheme that has been specified to use well-known IRIs" is the argument `others` (an open registry by the text's own wording) |
 | 3.6 | Graph isomorphism (bijection M on nodes, blank to blank, identity on IRIs and literals, triple condition) | `Graph.Iso` | full | |
 | 3.6 | (not stated) isomorphism is an equivalence | `Graph.iso_refl`, `iso_symm`, `iso_trans`, `iso_equivalence` | full | proved, used by the earlier audit only for refl and trans |
@@ -88,7 +88,7 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
 | 4 | Dataset: one default graph (may be empty) and named graphs (IRI or blank node name, graph) | `Dataset`, `Dataset.Wf` | full | |
 | 4 | Graph names unique | `Dataset.NamesUnique` | full | |
 | 4 | Blank nodes can be shared between graphs | `Dataset.sharesBlank`, `dataset_not_iso_shared_blank` | full | |
-| 4 | Notes: name need not denote the graph; empty named graphs; SPARQL difference; Skolemizing names | none | omitted | non-normative notes |
+| 4 | Notes: name need not denote the graph; empty named graphs; SPARQL difference; Skolemizing names | none | informative | non-normative notes |
 | 4.1 | Dataset isomorphism, conditions 1-6 | `Dataset.Iso`, `mapTriple`, `mapGraph` | full | condition 6 read as pair-set (Observation 4); nodes include graph names (Observation 5) |
 | 4.1 | (not stated) isomorphism of datasets | `Dataset.iso_refl`, `Dataset.iso_of_graph_iso`, `dataset_iso_renamed` | full | symmetry and transitivity not proved |
 | 4.2 | Consumer expecting a graph uses the default graph | `Dataset.asGraph`, `asGraph_ofGraph` | full | non-normative |
@@ -103,17 +103,17 @@ IRI items of sections 1.4, 3.2, 3.5, 6).
 | 5.1 | decimal, base64Binary, anyURI, language, NMTOKEN, Name, NCName | `dtDecimal`, `parseDecimal`, `normDec`, `dtBase64Binary`, `base64Grammar`, `b64Decode`, `dtAnyURI`, `dtLanguage`, `languagePattern`, `dtNMTOKEN`, `dtName`, `dtNCName`, `xmlName`, `xmlNmtoken`, `decimal_examples`, `base64_examples`, `name_examples`, `ncname_example`, `decimal_literals` | full | transcribed from XSD 1.1 Part 2 (3.3.3, 3.3.16, 3.3.17, 3.4.3-3.4.7), XML 1.0 fifth edition [4]-[7] and Namespaces in XML [4]; Name/NCName/NMTOKEN use the XML 1.0 fifth-edition productions (XSD leaves the XML version implementation-defined) |
 | 5.1 | float, double, date, time, dateTime, dateTimeStamp, gYear, gMonth, gDay, gYearMonth, gMonthDay, duration, yearMonthDuration, dayTimeDuration | `XsdParams.dt`, `XsdParams.agrees` | parameter | 14 types; float/double need IEEE 754 rounding of decimal numerals, the other twelve the seven-property date/time value model with time-zone normalisation and partial orders of XSD 1.1 Part 2 appendix D; too large to transcribe here |
 | 5.1 | Discouraged XSD types (QName, ENTITY, ID, IDREF, NOTATION, IDREFS, ENTITIES, NMTOKENS) | `xsdDiscouraged`, `discouraged_disjoint` | full | "SHOULD NOT": data only |
-| 5.1 | "Their use is RECOMMENDED" | none | omitted | recommendation |
+| 5.1 | "Their use is RECOMMENDED" | `IsRecommendedDatatype`, `recommended_datatypes` | full | a datatype IRI is recommended iff it is a row of the 39-row table |
 | 5.2 | rdf:HTML: IRI, lexical space, value space (DocumentFragment, isEqualNode), mapping | `htmlDatatype`, `DomParams.htmlFragment`, `DomParams.normalize`, `DomParams.isEqualNode` | parameter | non-normative; DOM4 and HTML5 parsing are parameters |
-| 5.2 | Note: additional equivalence relations (xsd:string vs single-text-node rdf:HTML) | none | omitted | "may use": optional application behaviour, non-normative |
+| 5.2 | Note: additional equivalence relations (xsd:string vs single-text-node rdf:HTML) | none | informative | a note about what applications "may use"; states no requirement |
 | 5.3 | rdf:XMLLiteral: lexical space, value space, mapping, canonical mapping | `xmlLiteralDatatype`, `DomParams.xmlWellFormed`, `xmlFragment`, `canonical`, `xmlLiteral_canonical` | parameter | non-normative; XML well-formedness and exclusive C14N are parameters, canonical-mapping laws assumed as fields |
 | 5.4 | Recognized datatype IRIs; fixed referents; xsd IRIs MUST refer to the XSD type; rdf:XMLLiteral, rdf:HTML IRIs | `RecognizedMap`, `Recognition`, `Recognition.empty`, `concreteMap`, `concreteMap_fixed` | full | |
-| 5.4 | Unrecognized IRI treated as unknown; SHOULD NOT reject | `ValueUndefined`, `unrecognized_example` | simplified | value-level only; the no-rejection advice is implementation behaviour |
-| 5.4 | Other specifications may add constraints; OWL custom datatypes | none | omitted | notes about other specifications |
-| 6 | Fragment identifiers: `<foo#bar>` denotes the secondary resource; `<#chapter1>` | `secondaryResourceIri`, `secondary_fragment_roundtrip`, `fragment_examples` | simplified | the IRI construction and the resolution of `<#chapter1>` against the document IRI; "should use fragment identifiers in a way that is consistent with" HTML, RDFa and content negotiation is about other specifications' semantics, not formal here |
+| 5.4 | Unrecognized IRI treated as unknown; SHOULD NOT reject | `ValueUndefined`, `unrecognized_example`, `DoesNotRejectUnrecognized`, `doesNotReject_identity` | full | the value is undefined (treated as an unknown thing); the SHOULD NOT reject is a property of a processor (input reading and produced graph are parameters): it produces the graph of every well-formed graph with a literal typed with an unrecognized IRI |
+| 5.4 | Other specifications may add constraints; OWL custom datatypes | none | informative | notes about other specifications |
+| 6 | Fragment identifiers: `<foo#bar>` denotes the secondary resource; `<#chapter1>` | `secondaryResourceIri`, `secondary_fragment_roundtrip`, `fragment_examples` | informative | the section states that it is non-normative; the IRI construction and the resolution of `<#chapter1>` are translated and checked anyway |
 | 7 | Generalized RDF triples, graphs, datasets | `Triple`, `Graph`, `Dataset` (unrestricted), `GeneralizedTriple`, `GeneralizedGraph`, `GeneralizedDataset` | full | non-normative |
-| 7 | Note: no tool is required to accept generalized RDF | none | omitted | statement about tools, no formal content |
-| 8, A, B | Acknowledgments, changes from RDF 1.0, references | none | omitted | non-normative, no formal content |
+| 7 | Note: no tool is required to accept generalized RDF | none | informative | a note about tools; states no requirement |
+| 8, A, B | Acknowledgments, changes from RDF 1.0, references | none | informative | non-normative, no formal content |
 
 ## Validation
 

@@ -6,11 +6,11 @@
 - Consulted only to confirm observations (not translated): the OWL file served at http://www.w3.org/ns/lemon/ontolex.ttl (RDF/XML; the same file is served for the synsem, decomp, vartrans and lime URLs), saved as `ontolex.owl`.
 - No earlier fragment module or audit report exists for this area.
 
-Lean files: `Owl2Verify/SemWeb/Full/Ontolex.lean` (umbrella, plus the consistency theorem) and `Ontolex/{Vocab,Axioms,Semantics,Modules,ExamplesCore,ExamplesSynsem,ExamplesVartransLime}.lean`, namespace `Owl2Verify.SemWeb.Full.Ontolex`.
+Lean files: `Owl2Verify/SemWeb/Full/Ontolex.lean` (umbrella, plus the consistency theorem) and `Ontolex/{Vocab,Axioms,Semantics,Modules,ExamplesCore,ExamplesSynsem,ExamplesVartransLime,Gaps}.lean`, namespace `Owl2Verify.SemWeb.Full.Ontolex`.
 
 ## Summary
 
-165 items in the inventory: 126 full, 12 simplified, 3 parameter, 24 omitted. Lean: 3,182 lines in 8 files; 120 theorems, no anonymous examples (about 60 theorems check the document's worked examples).
+165 items in the inventory: 131 full, 6 simplified, 5 parameter, 1 omitted, 22 informative. Lean: 3,374 lines in 9 files; 126 theorems, no anonymous examples (about 60 theorems check the document's worked examples).
 
 The document has no model-theoretic section; its definition blocks state OWL axioms "paraphrased in natural language" (Section 2.3). All 83 definition blocks are transcribed axiom by axiom (176 axioms) and given the OWL 2 meaning of each construct.
 
@@ -23,14 +23,14 @@ Limits in plain words:
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1, 2, 2.1 | Overview, purpose, non-goals | none | omitted | Informative prose, no formal content. |
+| 1, 2, 2.1 | Overview, purpose, non-goals | none | informative | Informative prose, no formal content. |
 | 2.2 | Five module namespaces | `Module`, `Module.ns` | full | Verbatim. |
 | 2.2 | "All modules may be imported from ... http://www.w3.org/ns/lemon/all" | `allModulesUrl` | full | |
 | 2.3 | Prefix declarations for all examples (17 prefixes) | `conventionPrefixes`, `conventionPrefixes_agree_2_2` | full | Verbatim, including the skos prefix as printed (Observation 5). |
-| 2.3 | "Axioms will be paraphrased in natural language" | `CE`, `Ax`, `Ax.sat` | simplified | Paraphrases read as OWL 2 axioms; the reading is a modelling choice. |
+| 2.3 | "Axioms will be paraphrased in natural language" | none | informative | Statement of the authors' presentation convention; the axioms themselves are translated block by block (`CE`, `Ax`, `Ax.sat`). |
 | 2.3 | "instances of the model adhere to the RDF 1.1 specification" | `Node`, `Triple`, `Graph` | parameter | RDF 1.1 itself is not re-translated; literals carry their lexical form, value spaces are a field `Interp.dt` with typing hypothesis `Interp.litsTyped`. |
 | 2.3 | Language tags adhere to BCP 47, ISO 639 code, optional ISO 3166-1 code, further subtags | `LangTagSpec`, `LangTagSpec.conforms`, `tagShapeOk`, `example_tags_shape` | parameter | BCP 47 grammar and code lists are parameters; the shape described in the text is checked. |
-| 2.3 | Prefix omission in definitions; use of LexInfo in examples | none | omitted | Editorial conventions. |
+| 2.3 | Prefix omission in definitions; use of LexInfo in examples | none | informative | Editorial conventions. |
 | 3.1 | Lexical Entry (Class): SubClassOf lexicalForm min 1 Form, canonicalForm max 1 Form, semiotics:Expression | `axLexicalEntry` | full | |
 | 3.1 | Word (Class) | `axWord` | full | |
 | 3.1 | Multiword Expression (Class) | `axMultiwordExpression` | full | |
@@ -49,20 +49,20 @@ Limits in plain words:
 | 3.3 | Denotes (Object Property): domain, range, sub-property of semiotics:denotes, InverseOf isDenotedBy, PropertyChain sense o reference | `axDenotes` | full | PropertyChain read as OWL 2 chain inclusion. |
 | 3.3 | "Properties ... for linking to ontologies have an inverse property named as "is x-ed by"" | `inversePairs`, `inversePairs_in_ontology` | full | |
 | 3.3, 3.4, 3.6 | The six inverse properties (isDenotedBy, isSenseOf, isReferenceOf, isEvokedBy, isLexicalizedSenseOf, isConceptOf) | `Term`, `Ax.inverse` axioms | full | No blocks of their own; axioms from the partners' InverseOf lines. |
-| 3.3 | The target of denotes may be a class, property, datatype property; agnostic to the ontology language | `axDenotes` (range `top`) | simplified | rdfs:Resource and owl:Thing are both the universal class `CE.top`. |
+| 3.3 | The target of denotes may be a class, property, datatype property; agnostic to the ontology language | `axDenotes` (range `top`) | informative | A permission ("may"); the range axiom is `axDenotes`. |
 | 3.4 | LexicalSense (Class): reference exactly 1, isSenseOf exactly 1 LexicalEntry, semiotics:Meaning | `axLexicalSense` | full | |
 | 3.4 | "The chain sense ∘ reference is equivalent to the property denotes" | `denotesEquivalence`, `exTroll_chain_vs_equivalence` | full | Differs from the block's chain inclusion (Observation 6). |
 | 3.4 | Sense (Object Property), InverseOf isSenseOf, inverse functional | `axSense` | full | |
 | 3.4 | Reference (Object Property), domain LexicalSense or synsem:OntoMap, functional | `axReference` | full | |
 | 3.5 | Usage (Object Property) | `axUsage` | full | |
-| 3.5 | "How exactly constraints on the usage of senses are defined is not specified by lemon" | none | omitted | Nothing to translate. |
+| 3.5 | "How exactly constraints on the usage of senses are defined is not specified by lemon" | none | informative | States that lemon specifies nothing here. |
 | 3.6 | Lexical Concept (Class) ⊑ skos:Concept | `axLexicalConcept` | full | |
 | 3.6 | Evokes (Object Property), InverseOf isEvokedBy, Property Chain sense o isLexicalizedSenseOf | `axEvokes` | full | |
-| 3.6 | "similar to how a lexical entry denotes an ontology reference" | `evokesEquivalence` | simplified | Equivalence by analogy with 3.4; the text says only "similar". |
+| 3.6 | "similar to how a lexical entry denotes an ontology reference" | `evokesEquivalence` | informative | An analogy, not a requirement; `evokesEquivalence` is kept as the reading by analogy with 3.4. |
 | 3.6 | Lexicalized Sense (Object Property) | `axLexicalizedSense` | full | |
 | 3.6 | Concept (Object Property), domain owl:Thing | `axConcept` | full | |
 | 3.6 | Concept Set (Class): ⊑ skos:ConceptScheme, void:Dataset; EquivalentClass skos:inScheme min 1 LexicalConcept | `axConceptSet`, `conceptSet_as_written`, `exConceptSet_violations` | full | As written (Observation 1). |
-| 3.6 | Gloss via skos:definition; concept linked to set via skos:inScheme | none | omitted | SKOS vocabulary, not lemon. |
+| 3.6 | Gloss via skos:definition; concept linked to set via skos:inScheme | none | informative | A permission ("can be added") and a description of how concepts are linked to a concept set; the Concept Set axioms are `axConceptSet`. |
 | 4.1 | Syntactic Frame (Class) | `axSyntacticFrame` | full | Empty block. |
 | 4.1 | Syntactic Behavior (Object Property), inverse functional | `axSynBehavior` | full | |
 | 4.1 | "Each lexical entry should have its own syntactic frame instance, generic behavior such as 'transitive' should be captured by classes" | `axSynBehavior` (InverseFunctional) | full | |
@@ -79,40 +79,40 @@ Limits in plain words:
 | 4.2 | Object of Property (Object Property) | `axObjOfProp` | full | |
 | 4.2 | Argument positions of isA / subjOfProp / objOfProp | `correspondencePosition`, `correspondencePosition_within_arity` | full | |
 | 4.2 | Marker (Object Property) | `axMarker` | full | |
-| 4.2 | "Predicates with an arity of more than two can be represented by complex senses" | `reading` (submaps) | simplified | Through the submap reading. |
+| 4.2 | "Predicates with an arity of more than two can be represented by complex senses" | `reading` (submaps) | informative | A permission ("can be represented"); the reading of complex senses is the row 4.3. |
 | 4.3 | Submap (Object Property) | `axSubmap` | full | |
 | 4.3 | Submaps "together bind the arguments": meaning of a complex mapping | `Atom`, `Reading`, `mapAtoms`, `reading`, `exLaunch_reading`, `exGive_ditransitive`, `exGive_same_meaning` | simplified | Conjunction of atoms; arguments of other frames dropped; free arguments existential; submaps one level deep (all examples). |
 | 4.3 | Optional (Datatype Property) | `axOptional` | full | |
 | 4.3 | Optional argument "existentially quantifier over" when not realised | `reading` (omitted list), `omissionAllowed`, `exLaunch_optional` | full | |
-| 4.3 | "It is generally only advised to use this property with complex senses" | none | omitted | Advice. |
+| 4.3 | "It is generally only advised to use this property with complex senses" | none | informative | Advice. |
 | 4.4 | condition (Object Property) ⊑ usage | `axCondition` | full | |
 | 4.4 | propertyDomain (Object Property) | `axPropertyDomain` | full | |
 | 4.4 | propertyRange (Object Property) | `axPropertyRange` | full | Description text (Observation 4). |
 | 4.4 | "propertyDomain or propertyRange ... do not modify ... the ontological status" | `conditions_do_not_commit` | full | |
 | 5.1 | Subterm (Object Property) | `axSubterm` | full | |
-| 5.1 | subterm "does neither indicate the specific inflected word ... nor the position" | none | omitted | Negative statement, nothing to translate. |
+| 5.1 | subterm "does neither indicate the specific inflected word ... nor the position" | none | informative | States what the property does not indicate; no requirement. |
 | 5.2 | Component (Class) | `axComponent` | full | Empty block. |
 | 5.2 | Constituent (Object Property) | `axConstituent` | full | |
 | 5.2 | Corresponds To (Object Property) | `axCorrespondsTo` | full | |
 | 5.2 | Order by rdf:_1, rdf:_2; "constituent alone is not sufficient to specify the order" | `orderedConstituents`, `exComponents_unordered`, `exComunidad_order` | full | |
-| 5.2 | Inflectional information on components | none | omitted | External (LexInfo) properties. |
+| 5.2 | Inflectional information on components | none | informative | "It may be necessary" to attach inflectional properties of an external vocabulary; no requirement. |
 | 5.3 | Phrase structure: components as tree nodes | `phraseYield`, `exPhrase_yield`, `exKnow_no_order` | simplified | Yield of leaves in rdf:_n order, fuel-bounded depth. |
 | 5.3 | Frame as target of correspondsTo, components for arguments | `exKnow_range_conflict` | full | Conflicts with the range (Observation 10). |
-| 5.3 | Phrase tags via olia:hasTag | none | omitted | External vocabulary. |
+| 5.3 | Phrase tags via olia:hasTag | none | informative | Describes the use of an external property in the example; no requirement. |
 | 6.1 | lexicalRel (Object Property) | `axLexicalRel` | full | |
 | 6.1 | senseRel (Object Property) | `axSenseRel` | full | |
-| 6.1 | "these properties should not be used directly but instead a sub-property should be introduced" | none | omitted | Advice; depends on external vocabularies. |
+| 6.1 | "these properties should not be used directly but instead a sub-property should be introduced" | none | informative | Advice; depends on external vocabularies. |
 | 6.1 | Lexico-Semantic Relation (Class): relates exactly 2 (LexicalEntry OR LexicalSense OR LexicalConcept) | `axLexicoSemanticRelation`, `entrySenseConcept` | full | |
 | 6.1 | Reification of a relationship by an individual | `reifiedPairs`, `directPairs`, `samePairs` | full | |
 | 6.1 | relates (Object Property) | `axRelates` | full | |
 | 6.1 | source (Object Property) | `axSource` | full | |
 | 6.1 | target (Object Property) | `axTarget` | full | |
 | 6.1 | Lexical Relation (Class) | `axLexicalRelation`, `exFao_no_violations`, `threeRelated_violation` | full | |
-| 6.1 | Examples of lexical relations (derivational, morphosyntactic, abbreviation) | none | omitted | Informative categories. |
+| 6.1 | Examples of lexical relations (derivational, morphosyntactic, abbreviation) | none | informative | Informative categories. |
 | 6.1 | Category (Object Property), functional | `axCategory` | full | No range is given. |
 | 6.1 | Sense Relation (Class) | `axSenseRelation` | full | |
 | 6.1 | Terminological Relation (Class) | `axTerminologicalRelation` | full | |
-| 6.1 | Categories of terminological relations (diatopic, diaphasic, ...) | none | omitted | Informative. |
+| 6.1 | Categories of terminological relations (diatopic, diaphasic, ...) | none | informative | Informative. |
 | 6.1 | conceptRel (Object Property) | `axConceptRel` | full | |
 | 6.1 | Conceptual Relation (Class) | `axConceptualRelation` | full | |
 | 6.2 | Three levels of translation equivalence | `sharedReference`, `axTranslationClass`, `axTranslatableAs` | full | |
@@ -130,21 +130,21 @@ Limits in plain words:
 | 7.1 | Entry (Object Property) | `axEntry` | full | |
 | 7.1 | Language (Datatype Property) | `axLanguage` | full | |
 | 7.1 | "all entries in the same lexicon should be in the same language and ... consistent with the language tags used on all forms" | `lexiconLanguageConsistent`, `exLexicon_language_consistent` | simplified | Primary subtag of form tags compared with the lexicon's lime:language. |
-| 7.1 | Recommendation: dct:language with Lexvo (iso639-3) or Library of Congress (iso639-1) IRIs | none | omitted | IRI patterns of external vocabularies (Observation 12). |
+| 7.1 | Recommendation: dct:language with Lexvo (iso639-3) or Library of Congress (iso639-1) IRIs | `Gaps.lexvoIri`, `Gaps.locIri`, `Gaps.DctLanguageRecommended`, `Gaps.exLexSet_language_iris` | parameter | The two IRI patterns are translated; the code lists of ISO 639-1 and ISO 639-3 are arguments. The printed example uses lexvo.org without www (Observation 20). |
 | 7.1 | Lexical Entries (Datatype Property): "number of distinct lexical entries" | `axLexicalEntries`, `countB`, `exLexicon_lexicalEntries` | full | |
 | 7.1 | Linguistic Catalog (Object Property): domain, "SubPropertyOf: voaf:Vocabulary" | `axLinguisticCatalog` | full | As written (Observation 3). |
 | 7.2 | Lexicalization Set (Class): void:Dataset, lexiconDataset max 1, referenceDataset exactly 1, partition only, lexicalizationModel exactly 1 | `axLexicalizationSet`, `exLexSet_violations` | full | Unqualified last restriction (Observation 8). |
 | 7.2 | Reference Dataset (Object Property) | `axReferenceDataset` | full | |
 | 7.2 | Lexicon Dataset (Object Property) | `axLexiconDataset` | full | |
 | 7.2 | Lexicalization Model (Object Property) ⊑ void:vocabulary | `axLexicalizationModel` | full | |
-| 7.2 | Possible values of lexicalizationModel (RDFS, SKOS, SKOS-XL, lemon) | none | omitted | Open list of IRIs. |
+| 7.2 | Possible values of lexicalizationModel (RDFS, SKOS, SKOS-XL, lemon) | none | informative | "Possible values include (but are not limited to)": an open list of examples, no requirement. |
 | 7.2 | References (Datatype Property): distinct vocabulary elements lexicalized | `axReferences`, `countA` | full | |
 | 7.2 | references "can be obviously smaller than the number of entities" | `countA_le_card` | full | Proved. |
 | 7.2 | Lexicalizations in lemon: denotes or sense o reference | `rlexOf`, `exCat_relations` | full | |
-| 7.2 | Lexicalizations in RDFS (rdfs:label) and SKOS(-XL) labels | none | omitted | Other vocabularies. |
+| 7.2 | Lexicalizations in RDFS (rdfs:label) and SKOS(-XL) labels | `Gaps.rdfsLexicalizations`, `Gaps.skosLexicalizations`, `Gaps.labelLexicalizations` | parameter | The label properties define the pairs of a lexicalization; the SKOS and SKOS-XL property nodes are arguments. |
 | 7.2 | Recommendation to ignore the owl:Ontology resource when counting entities | `countableEntities` | full | |
 | 7.2 | Lexicalizations (Datatype Property) | `axLexicalizations`, `cardinality` | full | |
-| 7.2 | "should in most cases be the same as the total number of lexical senses" | none | omitted | Heuristic, not a condition. |
+| 7.2 | "should in most cases be the same as the total number of lexical senses" | `Gaps.sensesOfLexicon`, `Gaps.LexicalizationsAsSenses`, `Gaps.lexicalizations_examples` | full | Stated as a predicate on a lexicalization set and its lexicon (the recommendation, "in most cases", is not a hard condition). |
 | 7.2 | Average Number of Lexicalizations (Datatype Property) | `axAvgNumOfLexicalizations` | full | |
 | 7.2 | Figure 6: avgNumOfLexicalizations = \|LexicalizationSet\| / \|Ontology\| | `avgNumOfLexicalizationsFormula`, `figure6_eq_averageA` | full | Read from the image. |
 | 7.2 | Percentage (Datatype Property) | `axPercentage` | full | |
@@ -175,21 +175,21 @@ Limits in plain words:
 | 7.6 | Table: lime property per relation and measure (18 cells) | `limeTable`, `limeTable_domains` | full | Each property's domain contains its row's dataset. |
 | 7.6 | Statistics of the three relations | `lexStats`, `conStats`, `linkStats` | full | |
 | 7.7 | Three entity types; four publication scenarios | `PubEntity`, `Scenario`, `Scenario.sources`, `scenarios_partition` | full | |
-| 7.7 | Concept sets as independent datasets, VoID linksets between concept sets | none | omitted | Informative. |
-| 8 | "The lemon model does not prescribe any vocabulary" for linguistic description | none | omitted | Informative. |
-| 8.1 | LexInfo definitions of partOfSpeech and noun; list of morphosyntactic properties | none | omitted | External ontology (LexInfo). |
+| 7.7 | Concept sets as independent datasets, VoID linksets between concept sets | none | informative | Informative. |
+| 8 | "The lemon model does not prescribe any vocabulary" for linguistic description | none | informative | Informative. |
+| 8.1 | LexInfo definitions of partOfSpeech and noun; list of morphosyntactic properties | `Gaps.lexinfoDefinitions`, `Gaps.morphosyntacticProperties` | full | The printed definitions of lexinfo:partOfSpeech and lexinfo:noun (numeric node codes for the external IRIs) and the list of 16 properties. |
 | 8.1 | "By default ... a property of a lexical entry also holds for all its forms" | `inheritToForms`, `exSpiaggia_inherit` | simplified | Copy unless the form has its own value; property list is a parameter. |
-| 8.1 | LexInfo axiom Noun ≡ ∃ partOfSpeech.NounPOS; recommendation to use both type and partOfSpeech | none | omitted | External ontology. |
-| 8.2 | Paradigmatic description | none | omitted | Informative. |
+| 8.1 | LexInfo axiom Noun ≡ ∃ partOfSpeech.NounPOS; recommendation to use both type and partOfSpeech | `Gaps.axNoun`, `Gaps.TypeAndPartOfSpeech`, `Gaps.geneesmiddel_both` | full | The axiom as an `Ax` and the recommendation to state both type and partOfSpeech as a check on graphs. |
+| 8.2 | Paradigmatic description | none | informative | Informative. |
 | 8.3 | LexInfo argument types | `lexinfoDecls` (for the examples only) | parameter | External ontology; only the sub-property declarations needed by 4.1 are stated. |
-| 8.4 | LexInfo axiom TransitiveFrame ≡ VerbFrame ⊓ (=1 subject ⊓ =1 directObject) | none | omitted | External ontology. |
-| 8.5 | Other properties (translation confidence via PROV) | none | omitted | Informative. |
+| 8.4 | LexInfo axiom TransitiveFrame ≡ VerbFrame ⊓ (=1 subject ⊓ =1 directObject) | `Gaps.TransitiveFrameAxiom`, `Gaps.transitiveFrameCheck` | full | The equivalence over an interpretation (class intersection is not a `CE` constructor) and its closed-world check. |
+| 8.5 | Other properties (translation confidence via PROV) | none | informative | Informative. |
 | 9.1 | Lexical net mapping (Synset, Word, Sense, Lemma) | `lexicalNetMapping91` | full | Data. |
-| 9.1 | Global WordNet example | `sense_class_undefined` | simplified | Only the undefined class is checked (Observation 15). |
-| 10.1 | Recommended linking of skos:Concept to lexical entries | `exFinancial_consequences` | simplified | Consequences of the printed pattern (Observation 16). |
-| 10.1-10.3 | SKOS-XL caveat, LMF differences, Open Annotation | none | omitted | Informative. |
+| 9.1 | Global WordNet example | `sense_class_undefined` | informative | An example (non-normative); its use of the undefined class ontolex:Sense is Observation 15. |
+| 10.1 | Recommended linking of skos:Concept to lexical entries | `Gaps.LinksByEvokes`, `Gaps.exFinancial_recommendation`, `exFinancial_consequences` | full | The recommendation to relate a skos:Concept and an entry by evokes/isEvokedBy as a predicate on graphs; the printed example does not satisfy it (Observation 16). |
+| 10.1-10.3 | SKOS-XL caveat, LMF differences, Open Annotation | none | informative | Informative. |
 
-Status counts (rows above): full 126, simplified 12, parameter 3, omitted 24 (165 rows).
+Status counts (rows above): full 131, simplified 6, parameter 5, omitted 1, informative 22 (165 rows).
 
 ## Validation
 
@@ -227,3 +227,4 @@ Status counts (rows above): full 126, simplified 12, parameter 3, omitted 24 (16
 17. 4.2: ":own_ontomap a synsem:OntoMap; synsem:subjOfProp :own_obj; synsem:objOfProp :own_subj." The map has no reference and is linked to no sense, so it says nothing about dbo:owner (`exOwn_reading_empty`). Choice: transcribed as printed. Rating: narrow (example). New.
 18. 4.3: complex senses (":launch_sense_ontomap a ontolex:LexicalSense, synsem:OntoMap; ... synsem:submap ...") carry no reference, while LexicalSense has "reference exactly 1 rdfs:Resource". Under OWL this entails an unnamed reference; under the closed-world reading it fails (`exLaunch_violations`). Choice: axiom as stated. Rating: narrow (example against schema). New.
 19. 3.1 and later: many listings give lexical entries without forms (":cat a ontolex:Word", ":troll", ":corner"), which is fine under OWL's open world but fails "lexicalForm min 1 Form" read as an integrity condition (`ex31_violations`, `exTroll_violations`). Choice: both readings available; the document's "needs to be associated with at least one form" is read as the closed-world check. Rating: none.
+20. 7.1: "Lexvo.org codes should be of the form http://www.lexvo.org/id/iso639-3/xxx", while the Japanese lexicalization set of 7.2 gives `<http://lexvo.org/id/iso639-3/jpn>` (no "www"). Choice: the recommendation is translated as written (`Gaps.DctLanguageRecommended`); `Gaps.exLexSet_language_iris` shows the printed example fails it and the version with "www" satisfies it. Rating: narrow (example against recommendation). New.

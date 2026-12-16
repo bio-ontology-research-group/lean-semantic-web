@@ -8,6 +8,7 @@ import Owl2Verify.SemWeb.Full.WebRfcs.Linking
 import Owl2Verify.SemWeb.Full.WebRfcs.LinkingExamples
 import Owl2Verify.SemWeb.Full.WebRfcs.Prefer
 import Owl2Verify.SemWeb.Full.WebRfcs.Patch
+import Owl2Verify.SemWeb.Full.WebRfcs.Gap
 /-!
   Owl2Verify.SemWeb.Full.WebRfcs
 
@@ -30,6 +31,10 @@ import Owl2Verify.SemWeb.Full.WebRfcs.Patch
     `LinkingExamples` (every example of 3.5).
   * RFC 7240 Prefer (with verified errata 4439 and 4316): `Prefer`.
   * RFC 5789 PATCH (with verified errata 3169, 5521, 7513): `Patch`.
+
+  `Gap` holds the predicates and arguments for the items that the five parts above leave
+  to the reader's side (expansion before resolution, level-limited processors, subtypes as
+  immutable strings, relation type definitions, client conditional requests and so on).
 
   Shared character classes, UTF-8 and percent-encoding are in `Common`.  No other `Owl2Verify`
   module is imported.

@@ -21,8 +21,10 @@ import Owl2Verify.SemWeb.Full.Lws.Store
   * JSON Patch [RFC6902] on linksets and on resource content, identity generation, the
     identifiers assigned after a move by a server that does not preserve them, and timestamps
     are fields of `Policy`.
-  * Range requests [RFC7233] and the `Vary` / conditional GET details beyond `If-None-Match`
-    are not modelled (see the coverage file).
+  * Range requests [RFC7233] are modelled for byte ranges (`ByteRange`, `resolveRanges`): the
+    octets of a data resource are the characters of its stored content.  Conditional GET
+    uses `If-None-Match` and `If-Modified-Since`; the date comparison of [RFC9110] is the
+    field `Policy.notModifiedSince`.
 -/
 
 namespace Owl2Verify.SemWeb.Full.Lws
@@ -57,6 +59,13 @@ inductive Body where
   | json (j : Json)
   deriving Repr
 
+/-- RFC 7233 section 2.1 `byte-range-spec` / `suffix-byte-range-spec`: `first-last`, `first-`
+and `-length`. -/
+inductive ByteRange where
+  | span (first : Nat) (last : Option Nat)
+  | suffix (len : Nat)
+  deriving DecidableEq, Repr
+
 /-- An HTTP request, as far as the document's clauses observe it. -/
 structure Req where
   method : Method
@@ -71,6 +80,10 @@ structure Req where
   links : List Link := []
   ifMatch : Option Nat := none
   ifNoneMatch : Option Nat := none
+  /-- `If-Modified-Since` ([RFC9110] section 13.1.3), as a date-time string -/
+  ifModifiedSince : Option String := none
+  /-- `Range: bytes=...` ([RFC7233] section 3.1): the list of byte range specs -/
+  range : Option (List ByteRange) := none
   /-- `Depth` (8.5 "Clients MUST use the Depth: infinity header to request for a recursive
   delete") -/
   depth : Option String := none
@@ -94,6 +107,12 @@ structure Resp where
   wwwAuthenticate : Bool := false
   vary : Bool := false
   body : Body := .none
+  /-- a 206 response: the satisfied ranges, as (first, last, octets) ([RFC7233] section 4.1:
+  one `Content-Range` or the parts of a `multipart/byteranges` body) -/
+  ranges : List (Nat × Nat × String) := []
+  /-- the complete length of the representation of a 206 or 416 response (`Content-Range:
+  bytes first-last/length`, `bytes */length`) -/
+  completeLength : Option Nat := none
   deriving Repr
 
 /-! ## Server policy: the choices and parameters of one server -/
@@ -144,6 +163,9 @@ structure Policy where
   timestamp : Nat → String
   /-- 9.1: the notification service, if any: endpoint and supported subscription types -/
   notification : Option (String × List String)
+  /-- [RFC9110] section 13.1.3: whether a resource last modified at the first date-time is
+  "not modified since" the second (the HTTP-date comparison; a parameter) -/
+  notModifiedSince : String → String → Bool := fun _ _ => false
 
 /-! ## Storage description served at the storage URI (5.1.2, 5.1.3, 5.1.4, 9.1) -/
 
@@ -309,15 +331,59 @@ def readContainer (pol : Policy) (s : Store) (q : Req) (r : Res) (page : Nat) : 
       body := if q.method == .HEAD then .none
         else .json (containerRepPage s r.uri visible.length items) }
 
+/-- [RFC7233] section 2.1: the inclusive octet interval a range spec selects in a
+representation of `len` octets; `none` when the spec is unsatisfiable (first octet beyond the
+end, or a zero-length suffix or an empty representation). -/
+def ByteRange.resolve (len : Nat) : ByteRange → Option (Nat × Nat)
+  | .span f none => if f < len then some (f, len - 1) else none
+  | .span f (some l) => if f < len then some (f, min l (len - 1)) else none
+  | .suffix n => if n = 0 || len = 0 then none else some (len - min n len, len - 1)
+
+/-- [RFC7233] section 2.1: a `first-last` spec with `last < first` is invalid and the whole
+`Range` header is ignored. -/
+def ByteRange.valid : ByteRange → Bool
+  | .span f (some l) => f ≤ l
+  | _ => true
+
+/-- The satisfiable intervals of a `Range` header value on `len` octets: `none` if the header
+is ignored (an invalid spec), `some []` if no spec is satisfiable (416), else the intervals
+([RFC7233] sections 3.1, 4.1, 4.4). -/
+def resolveRanges (len : Nat) (specs : List ByteRange) : Option (List (Nat × Nat)) :=
+  if specs.isEmpty || !specs.all ByteRange.valid then none
+  else some (specs.filterMap (ByteRange.resolve len))
+
+/-- The octets `first` to `last` of the stored content. -/
+def sliceContent (c : String) (first last : Nat) : String :=
+  String.ofList ((c.toList.drop first).take (last + 1 - first))
+
+/-- 8.3 GET / HEAD of a data resource: 200 with the content, or, for a `Range` request
+([RFC7233]), 206 with the satisfied ranges, 416 when none is satisfiable; an invalid `Range`
+header is ignored. -/
+def readData (pol : Policy) (s : Store) (q : Req) (r : Res) : Resp :=
+  let full : Resp :=
+    { status := 200, links := metaLinks pol s r, etag := some r.etag,
+      contentType := some ⟨r.format, none⟩,
+      body := if q.method == .HEAD then .none else .text r.content }
+  match (if q.method == .GET then q.range else none) with
+  | none => full
+  | some specs =>
+    match resolveRanges r.content.length specs with
+    | none => full
+    | some [] => { status := 416, etag := some r.etag, completeLength := some r.content.length }
+    | some rs =>
+      { status := 206, links := metaLinks pol s r, etag := some r.etag,
+        contentType := some ⟨r.format, none⟩, completeLength := some r.content.length,
+        ranges := rs.map (fun x => (x.1, x.2, sliceContent r.content x.1 x.2)) }
+
 /-- 8.3 GET / HEAD on a resource. -/
 def readResource (pol : Policy) (s : Store) (q : Req) (r : Res) : Resp :=
   if !pol.auth q.agent .read r.uri then deny pol q
   else if q.ifNoneMatch == some r.etag then { status := 304, etag := some r.etag }
+  else if q.ifNoneMatch.isNone && (match q.ifModifiedSince with
+      | some d => pol.notModifiedSince r.modified d
+      | none => false) then { status := 304, etag := some r.etag }
   else match r.kind with
-    | .dataResource =>
-      { status := 200, links := metaLinks pol s r, etag := some r.etag,
-        contentType := some ⟨r.format, none⟩,
-        body := if q.method == .HEAD then .none else .text r.content }
+    | .dataResource => readData pol s q r
     | .container => readContainer pol s q r 0
 
 /-! ## Create (8.2) -/

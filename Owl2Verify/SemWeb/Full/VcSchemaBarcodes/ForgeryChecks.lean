@@ -273,4 +273,45 @@ theorem false_positive_number :
 20 bits"). -/
 theorem min_entropy_number : 2 ^ 19 < 10 ^ 6 ∧ 10 ^ 6 < 2 ^ 20 := by decide
 
+
+/-! ## Deployment predicates (4.1, 7.2, 7.3, 7.6, 7.7, 7.8, 8.2) -/
+
+open Json in
+theorem separateKey_example :
+    SeparateKeyPair (.obj [("proof", .obj [("verificationMethod", .str "did:example:pq#k")])])
+      [.obj [("proof", .obj [("verificationMethod", .str "did:example:i#k")])]] := by
+  intro m hm vc hvc
+  simp [proofMethods, Json.get?, Json.oneOrMany, Json.getStr?, Json.asStr?] at hm hvc ⊢
+  subst hm; subst hvc; decide
+
+theorem sameKey_rejected :
+    ¬ SeparateKeyPair (.obj [("proof", .obj [("verificationMethod", .str "k")])])
+      [.obj [("proof", .obj [("verificationMethod", .str "k")])]] := by
+  intro h
+  have := h "k" (by decide) (Json.obj [("proof", Json.obj [("verificationMethod", Json.str "k")])])
+    (by simp)
+  exact this (by decide)
+
+theorem cborld_constrained_needed :
+    CborLdRecommended ⟨true, true, true, true, []⟩ ∧ ¬ CborLdRecommended ⟨true, false, true, true, []⟩ := by
+  refine ⟨?_, ?_⟩ <;> simp [CborLdRecommended]
+
+/-- A uniform generator over four seeds has 2 bits of min-entropy and not 3; a generator that
+returns one value with weight 10^-6 and spreads the rest over many has min-entropy about 20
+bits (`min_entropy_number`). -/
+theorem minEntropy_uniform4 :
+    MinEntropyAtLeast [("a", 1), ("b", 1), ("c", 1), ("d", 1)] 2 ∧
+    ¬ MinEntropyAtLeast [("a", 1), ("b", 1), ("c", 1), ("d", 1)] 3 := by
+  constructor
+  · intro p hp; simp at hp; rcases hp with rfl | rfl | rfl | rfl <;> decide
+  · intro h; have := h ("a", 1) (by simp); revert this; decide
+
+theorem minEntropy_skewed : ¬ MinEntropyAtLeast [("a", 999), ("b", 1)] 2 := by
+  intro h; have := h ("a", 999) (by simp); revert this; decide
+
+theorem retains_example (w : Json) : RetainsEvidence true [w] [w] := by
+  intro _ x hx; simpa using hx
+
+theorem fixedTotal_nil : FixedWitnessTotal [] := by intro a ha; simp at ha
+
 end Owl2Verify.SemWeb.Full.VcSchemaBarcodes.Forgery.Checks

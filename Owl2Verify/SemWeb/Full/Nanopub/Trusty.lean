@@ -407,4 +407,63 @@ theorem integrity_same_string (v : IRI → Bool) (sha : Sha256) (cl : Str → St
   rw [hm] at hm'; cases hm'
   simpa [moduleData, dataRA, hs] using hd
 
+/-! ## Remaining Trusty URI rows -/
+
+/-- Module RA, rule 7: "If one of the object literals has a datatype identifier and the other
+does not, the triple without a datatype identifier is first" (language-tagged literals have no
+datatype identifier, Observation 13). `none` = the rule does not apply. -/
+def rule7 : Literal → Literal → Option Ordering
+  | .typed _ _, .langTagged _ _ => some .gt
+  | .langTagged _ _, .typed _ _ => some .lt
+  | _, _ => none
+
+/-- Module RA, rule 8: "If one of the object literals has a language identifier and the other
+does not, the triple without a language identifier is first." -/
+def rule8 : Literal → Literal → Option Ordering
+  | .typed _ _, .langTagged _ _ => some .lt
+  | .langTagged _ _, .typed _ _ => some .gt
+  | _, _ => none
+
+/-- Rule 8 applies exactly when rule 7 does, and the two give opposite orders; since rule 7 is
+tried first, rule 8 never decides (Observation 13). -/
+theorem rule8_never_decides (l m : Literal) :
+    (rule8 l m).isSome = (rule7 l m).isSome ∧
+    ∀ o, rule7 l m = some o → rule8 l m = some o.swap := by
+  cases l <;> cases m <;> simp [rule7, rule8, Ordering.swap]
+
+/-- Module RA, "Blank nodes are not supported and have to be skolemized in the same way when a
+trusty URI is produced": a blank node is replaced by the URI `sk b`; the skolemisation `sk` is an
+argument (the document does not fix it, only that producer and verifier use the same one). -/
+def skolemTerm (sk : Str → IRI) : Term → Term
+  | .bnode b => .iri (sk b)
+  | t => t
+
+def skolemQuad (sk : Str → IRI) (q : Quad) : Quad :=
+  { q with s := skolemTerm sk q.s, p := skolemTerm sk q.p, o := skolemTerm sk q.o }
+
+/-- Module RA hash data of data with blank nodes, after skolemisation. -/
+def dataRASkolem (sha : Sha256) (canonLang : Str → Str) (code : Str) (sk : Str → IRI)
+    (Q : List Quad) : Option Str :=
+  dataRA sha canonLang code (Q.map (skolemQuad sk))
+
+/-- After skolemisation no blank node is left in any supported position. -/
+theorem skolem_supported (sk : Str → IRI) (q : Quad) (hs : ∀ l, q.s ≠ .lit l)
+    (hp : ∀ l, q.p ≠ .lit l) : raSupported (skolemQuad sk q) = true := by
+  rcases q with ⟨s, p, o, g⟩
+  cases s <;> cases p <;> cases o <;> simp_all [raSupported, skolemQuad, skolemTerm]
+
+/-- Guidelines §7: the key detects a change.  The hash is a parameter; its collision resistance
+(on the composite that maps a string to the data part) is the hypothesis `hcr`.  Two quad sets
+whose `s` strings differ get different data parts, so a nanopublication whose content changed
+(up to the order and repetition that `s` ignores) no longer verifies against its key. -/
+def CollisionFree (sha : Sha256) : Prop :=
+  ∀ s t : Str, hashToData (sha.hash (utf8 s)) = hashToData (sha.hash (utf8 t)) → s = t
+
+theorem integrity_detects_change (sha : Sha256) (cl : Str → Str) (code : Str)
+    (hcr : CollisionFree sha) (Q Q' : List Quad) (s s' : Str)
+    (h : raString cl code Q = some s) (h' : raString cl code Q' = some s') (hne : s ≠ s') :
+    dataRA sha cl code Q ≠ dataRA sha cl code Q' := by
+  simp only [dataRA, h, h', Option.map_some]
+  intro heq; exact hne (hcr _ _ (Option.some.inj heq))
+
 end Owl2Verify.SemWeb.Full.Nanopub

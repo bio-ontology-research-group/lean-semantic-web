@@ -122,6 +122,22 @@ def gsAllowedRaw (cfg : GSConfig) (st : GraphStore) (r : Request) (resp : GSResp
   | some r' => gsAllowed cfg st r' resp st'
   | none => resp.status == 400 && st'.sameb st
 
+/-- 5 "conditional requests that make use of headers such as If-Modified-Since ... should be
+handled appropriately by implementations of this protocol per [RFC2616]", and "Developers ...
+should refer to [RFC2616] for additional details of appropriate behavior": the behaviour RFC 2616
+prescribes for the exchange (conditional requests, caching headers, the rest of HTTP) is the
+explicit argument `rfc2616`; the rest is `gsAllowedRaw`. -/
+def gsAllowedRfc2616 (rfc2616 : Request → GSResponse → Bool) (cfg : GSConfig) (st : GraphStore)
+    (r : Request) (resp : GSResponse) (st' : GraphStore) : Bool :=
+  gsAllowedRaw cfg st r resp st' && rfc2616 r resp
+
+theorem gsAllowedRfc2616_raw (rfc2616 : Request → GSResponse → Bool) (cfg : GSConfig)
+    (st : GraphStore) (r : Request) (resp : GSResponse) (st' : GraphStore)
+    (h : gsAllowedRfc2616 rfc2616 cfg st r resp st' = true) :
+    gsAllowedRaw cfg st r resp st' = true := by
+  simp only [gsAllowedRfc2616, Bool.and_eq_true] at h
+  exact h.1
+
 /-- The reference handler on raw requests. -/
 def gsHandleRaw (cfg : GSConfig) (st : GraphStore) (r : Request) : GSResponse × GraphStore :=
   match r.decodeForm with

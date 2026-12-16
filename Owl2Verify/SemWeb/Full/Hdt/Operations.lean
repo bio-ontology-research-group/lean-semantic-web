@@ -205,4 +205,52 @@ def askHdtOrd (ord : StreamsOrder) (b : BitmapTriples) (t : IdTriple) : Bool :=
   | some r => r.found
   | none => false
 
+/-! ### 7: the response patterns for alternative representations -/
+
+/-- A triple pattern over IDs: each position bound (`some id`) or a variable (`none`). -/
+structure TPattern where
+  s : Option Nat
+  p : Option Nat
+  o : Option Nat
+  deriving DecidableEq, Repr
+
+def TPattern.matches (q : TPattern) (t : IdTriple) : Bool :=
+  q.s.all (· == t.s) && q.p.all (· == t.p) && q.o.all (· == t.o)
+
+/-- The pattern seen in the order of the streams (first, second, third), as `StreamsOrder.perm`
+does for triples. -/
+def TPattern.perm (ord : StreamsOrder) (q : TPattern) : Option Nat × Option Nat × Option Nat :=
+  match ord with
+  | .SPO => (q.s, q.p, q.o) | .SOP => (q.s, q.o, q.p) | .PSO => (q.p, q.s, q.o)
+  | .POS => (q.p, q.o, q.s) | .OPS => (q.o, q.p, q.s) | .OSP => (q.o, q.s, q.p)
+
+/-- 7: "The S-P-O Adjacency List order MUST assumed. The response patterns vary for alternative
+representations S-O-P, P-S-O, P-O-S, O-P-S and O-S-P Adj. List."  Algorithm 1 on a structure in
+order `ord` answers the patterns that are (first, second, third), (first, second, ?) and
+(first, ?, ?) in that order (for SPO: (s,p,o), (s,p,?o), (s,?p,?o)); any other pattern is not
+answered (`none`). -/
+def askHdtGen (ord : StreamsOrder) (b : BitmapTriples) (q : TPattern) : Option Bool :=
+  match q.perm ord with
+  | (some a, some c, some d) => some (match checkFind b a c d with
+      | some r => r.found | none => false)
+  | (some a, some c, none) => some (match checkFind b a c 0 with
+      | some r => !r.osp.isEmpty | none => false)
+  | (some a, none, none) => some (!(predicateList b a).isEmpty)
+  | _ => none
+
+/-- The CONSTRUCT answer of the same patterns, as ID triples in the original role order. -/
+def constructHdtGen (ord : StreamsOrder) (b : BitmapTriples) (q : TPattern) :
+    Option (List IdTriple) :=
+  match q.perm ord with
+  | (some a, some c, some d) => some (match checkFind b a c d with
+      | some r => if r.found then [ord.unperm (a, c, d)] else [] | none => [])
+  | (some a, some c, none) => some (match checkFind b a c 0 with
+      | some r => r.osp.map (fun x => ord.unperm (a, c, x)) | none => [])
+  | (some a, none, none) =>
+    let (before, ps) := locateList b.sp b.bp a
+    some ((List.range ps.length).flatMap (fun j =>
+      let p := ps.getD j 0
+      ((locateList b.so b.bo (before + j + 1)).2).map (fun o => ord.unperm (a, p, o))))
+  | _ => none
+
 end Owl2Verify.SemWeb.Full.Hdt

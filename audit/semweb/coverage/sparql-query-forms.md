@@ -23,13 +23,11 @@ and evaluation) and section 17 (operators and functions) that the worked example
 
 ## Summary
 
-- Items: 112 (full 95, simplified 6, parameter 9, omitted 2). Before the completion pass:
-  107 (full 83, simplified 11, parameter 8, omitted 5).
+- Items: 111 (full 94, simplified 5, parameter 9, omitted 0, informative 3).
 - Lean: 16 files, 7,771 lines (`Owl2Verify/SemWeb/Full/SparqlQueryForms.lean` and
-  `Owl2Verify/SemWeb/Full/SparqlQueryForms/*.lean`); before: 13 files, 6,305 lines.
+  `Owl2Verify/SemWeb/Full/SparqlQueryForms/*.lean`).
 - Checks: 331 `example`s and 5 theorems (19.8 note 4), every one proved by `decide +kernel`
-  (kernel evaluation of the executable parser, evaluator and grammar analysis); before: 247
-  examples, no theorems.
+  (kernel evaluation of the executable parser, evaluator and grammar analysis).
 - Every worked example of sections 2 to 14 that has data, query and printed result is run from
   the printed strings and matches the printed table, with three exceptions recorded under
   Observations (2.2 printed subsets, 8.3.3 MINUS prefix, 9.4 trailing dot), each of which is
@@ -53,7 +51,7 @@ and evaluation) and section 17 (operators and functions) that the worked example
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1.2.1 | Namespace prefixes assumed by examples | `conventionPrefixes` | full | rdf, rdfs, xsd, fn, sfn |
-| 1.2.2 | Data shown in Turtle | `readData`, `pDataStatements` | simplified | Turtle subset: @prefix, triples, `;` `,`, `a`, literals, `_:` labels, `[]`; no @base, no collections in data; stays simplified: Turtle is another specification; this is only the example data reader |
+| 1.2.2 | Data shown in Turtle | `readData`, `pDataStatements` | informative | a convention of the document for printing example data; `readData` and `pDataStatements` read it for the checks (Turtle subset) |
 | 1.2.3 | Result tables; unbound cells | `ResultTable`, `rowMu`, `ResultTable.mus` | full | |
 | 1.2.4 | IRI, literal, blank node, RDF term, simple literal | `IRI`, `Literal`, `Literal.WF`, `Term`, `Term.isSimple` | full | IRIs as character lists; absoluteness via `isAbsoluteIRI` |
 | 2.1-2.6 | Simple query examples | `ExamplesSimple` | full | all printed results reproduced |
@@ -61,7 +59,7 @@ and evaluation) and section 17 (operators and functions) that the worked example
 | 2.6 | CONSTRUCT result graph | `runQuery` (construct), `Graph.isoBy` | full | compared up to isomorphism |
 | 3.1 | REGEX restricts strings; "i" flag; only string literals; str() | `Params.regex`, `toyRegex`, `callBuiltin` | parameter | XPath regular expressions delegated; toy instance for examples |
 | 3.2 | Numeric comparison filter | `evalE`, `numOf`, `Q` | full | exact rationals for integer/decimal |
-| 3.3 | Other term constraints (pointer to 17) | - | omitted | defined in section 17 (SparqlExpressions); no normative content of its own here |
+| 3.3 | Other term constraints (pointer to 17) | - | informative | a pointer to section 17; no normative content of its own |
 | 4.1.1 | IRI syntax; excluded characters `<>"{}|^\`\\` and space | `notIRIChars`, `isSparqlIRIChars`, `recIRIREF` | full | |
 | 4.1.1.1 | Prefixed names; empty prefix/local part; leading digits; `\` escapes in local names | `recPNAME_LN`, `pnameParts`, `unescapeLocal`, `Prologue.expandIri` | full | |
 | 4.1.1.1 | Undeclared prefix is an error | `Prologue.expandIri` | full | |
@@ -82,7 +80,7 @@ and evaluation) and section 17 (operators and functions) that the worked example
 | 5 | Query pattern = outer GroupGraphPattern ([17] WhereClause, WHERE optional) | `pQuery`, `pGroupGraphPattern` | full | |
 | 5.1 | BGP: triples with optional filters; other patterns end it | `groupBGPs`, `mergeTriples` | full | |
 | 5.1.1 | Blank node labels scoped to a BGP; one BGP per label | `bnodeLabelsOK` | full | |
-| 5.1.2 | Extension to entailment regimes | - | omitted | simple entailment only; regimes are another document |
+| 5.1.2 | Extension to entailment regimes | - | informative | states that SPARQL can be extended to other entailment regimes under the conditions of 18.7, which are translated in the SparqlAlgebra module (`EntailmentRegime`); no requirement of its own |
 | 5.2 | Group graph patterns; same solutions with two groups | `trGGP`, `trEls` | full | |
 | 5.2.1 | `{}` matches with one empty solution | `Alg.Z`, `evalA` | full | |
 | 5.2.2 | Filter scope is the whole group | `trGGP` (filter collection) | full | three forms give the same algebra |
@@ -360,16 +358,12 @@ update parts of section 19 no normative item lacked a row.
 
 Still simplified or omitted, with reasons:
 
-- 1.2.2 example data in Turtle (simplified): Turtle is another specification; the reader
-  is only a harness for the examples.
 - 11 aggregates (simplified): value types limited by the section 17 fragment (no
   floating-point arithmetic for xsd:float/double).
 - 13.2.3 retrieval (simplified): "no assumptions" would need a nondeterministic retrieval.
 - 17 operators and functions, 18.2 translation, 18.4-18.6 evaluation (simplified): these
   sections are translated in full by the sibling modules SparqlExpressions and
   SparqlAlgebra, which this module may not import.
-- 3.3 (omitted): a pointer to section 17 with no content of its own.
-- 5.1.2 entailment regimes (omitted): defined by another document.
 
 New files: `Update.lean`, `ExamplesTests.lean`, `LL1.lean` (all under
 `Owl2Verify/SemWeb/Full/SparqlQueryForms/`). Changed: `Lexer.lean` (`recTwoWord`,

@@ -5,6 +5,7 @@ import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Example2
 import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Example3
 import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Extras
 import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Negotiation
+import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Accept
 import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Traces
 import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Behaviour
 import Owl2Verify.SemWeb.Full.SparqlServiceDescription.Registries
@@ -22,6 +23,8 @@ Umbrella module for the complete Lean translation of SPARQL 1.1 Service Descript
   properties, Sections 2 and 5 (conformance), the example service against the traces.
 * `Extras`: further checks on the published file and the document's prose.
 * `Negotiation`: Section 2 content negotiation with RFC 2616 14.1 `Accept` preferences.
+* `Accept`: the whole `Accept` field value (comma lists, quoted strings, media-type parameters,
+  precedence of more specific ranges).
 * `Traces`: the HTTP traces of Section 4, field by field, bodies verbatim.
 * `Behaviour`: behavioural meaning of 3.1, 3.2.12, 3.2.13 and the features of 3.4.4 to 3.4.8.
 * `Registries`: the three registries of 3.4.9 in full, the document's own typing of their IRIs,

@@ -9,8 +9,8 @@
 
 ## Summary
 
-- Inventory: 213 items (one row per MUST / SHOULD / MAY clause, schema table, definition or delegated mechanism; non-normative sections get one row each). Status: 126 full, 31 simplified, 18 parameter, 38 omitted. Most omitted rows are non-normative or advisory prose (introduction, threat model, privacy and security considerations, notes, figures, swimlanes, relationship and IANA sections).
-- Lean: 3412 lines in 10 files; 52 theorems and 45 `example`s. Of these 97 declarations, 65 are checks evaluated by `decide` (64 with `decide +kernel`: the document's examples, the consistency checks of `Vcalm.Findings`, a run of the reference workflow engine, small grammar checks); the other 32 are general proofs about the reference handlers and definitions. The main theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`delete_needs_only_read` on none). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`.
+- Inventory: 213 items (one row per MUST / SHOULD / MAY clause, schema table, definition or delegated mechanism; non-normative sections get one row each). Status: 128 full, 26 simplified, 18 parameter, 2 omitted, 39 informative. The informative rows are non-normative or advisory prose (introduction, threat model, privacy and security considerations, notes, figures, swimlanes, relationship and IANA sections), scope statements and pure permissions.
+- Lean: 3475 lines in 10 files; 55 theorems and 46 `example`s. Of these 101 declarations, 68 are checks evaluated by `decide` (64 with `decide +kernel`: the document's examples, the consistency checks of `Vcalm.Findings`, a run of the reference workflow engine, small grammar checks); the other 33 are general proofs about the reference handlers and definitions. The main theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`delete_needs_only_read` on none). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`.
 - How the translation is organised. Every request and response body is a `Json` value. The OpenAPI tables of the document are transcribed as values of a small schema language (`Schema`: object with members and required members, array, string, boolean, integer, constant, `data:` URL, `oneOf`, `anyOf`, empty object) with a validator. Each MUST / SHOULD clause with formal content is a `Prop` or a Boolean check; reference handlers (issuer, credential / presentation store, verifiers, challenge service, workflow creation, exchange creation, the workflow engine `participate`, current VPR, interaction URL answer, status service) are executable and proved to meet the clauses they implement. Everything the document delegates is a parameter: cryptography and proof creation / verification (`IssuerConfig.sign`, `VcEnv`, `VpEnv`), DID resolution (`VpEnv.vmController`), JSON Schema validation and the template language (`EngineEnv`), the URL Standard (`UrlEnv`), QR symbology, date-time parsing, JWE, Recognized Entities, ZCAP chain verification.
 - The three most important limits, in plain words: (1) the document gives no algorithm for running a workflow, so the workflow engine is one reading of the prose of 3.6 (when a step "runs", what happens at expiry, how `sequence` moves, whether an issue result with `result` is still delivered); its theorems are about that reading. (2) Everything cryptographic and every external format (proofs, status lists, DIDs, JSON Schema, JSONata, URLs, `data:` URLs beyond the prefix, JWE, QR codes, `dateTimeStamp`) is an opaque parameter, so nothing here says whether a credential is actually valid. (3) The Query By Example matching relation is a modelling choice built from one note ("Any field included ... is a required field", `""` = any value); the document defines no matching algorithm.
 
@@ -18,12 +18,12 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, Status | Abstract and status of the document | - | omitted | No formal content; the draft status is recorded under Documents. |
-| 1 | Introduction | - | omitted | Non-normative. |
-| 1.1 | Design goals table | - | omitted | Non-normative. |
+| Abstract, Status | Abstract and status of the document | - | informative | No formal content; the draft status is recorded under Documents. |
+| 1 | Introduction | - | informative | Non-normative. |
+| 1.1 | Design goals table | - | informative | Non-normative. |
 | 1.1 | "JSON Schema ... is used to define the acceptable inputs to the APIs" | `Schema`, `Schema.valid` | simplified | Only the JSON Schema features the tables use; fuel 32 bounds nesting. |
 | 1.2 | Roles: issuer, verifier, holder; coordinator, service, admin, storage, status service | `Role`, `Component` | full | Non-normative section, modelled as data. |
-| 1.3 | RFC 2119 keywords; non-normative parts | - | omitted | Editorial. |
+| 1.3 | RFC 2119 keywords; non-normative parts | - | informative | Editorial. |
 | 1.3 | Issuer service MUST provide 3.2.1 | `requiredEndpoints .issuerService`, `Conforms`, `table_conformance` | full | |
 | 1.3 | Verifier service MUST provide 3.3.1 and 3.3.2 | `requiredEndpoints .verifierService`, `table_conformance` | full | |
 | 1.3 | Holder service MUST provide 3.6.4 and 3.6.6 | `requiredEndpoints .holderService`, `holder_conformance_vs_table`, `holder_table_not_conforming` | full | Observation 1. |
@@ -31,22 +31,22 @@
 | 1.3 | Workflow service MUST provide "all interfaces Section 3.6" | `requiredEndpoints .workflowService`, `workflow_conformance_includes_callbacks` | full | Literal reading (Observation 7). |
 | 1.3 | Service client MUST communicate with all REQUIRED interfaces | `ClientConforms` | full | |
 | 1.3 | "All implementations MAY provide functionality beyond this specification" | `conforms_mono` | full | |
-| 1.3 | Note: secure coding practices | - | omitted | Note. |
-| 1.4 | Terminology from VC Data Model 2.0 | - | omitted | Non-normative; terms are used as the Lean names. |
-| 2 | "this is not a prescriptive architecture" | - | omitted | No formal content. |
-| 2.1 | Coordinators (issuer, verifier, holder) and their business rules | `Component.coordinator` | simplified | Business rules are out of scope of the document. |
+| 1.3 | Note: secure coding practices | - | informative | Note. |
+| 1.4 | Terminology from VC Data Model 2.0 | - | informative | Non-normative; terms are used as the Lean names. |
+| 2 | "this is not a prescriptive architecture" | - | informative | No formal content. |
+| 2.1 | Coordinators (issuer, verifier, holder) and their business rules | `Component.coordinator` | informative | Out of scope of the document; no requirement. |
 | 2.1 | "With the exception of the status service, all role-to-role communication is between coordinators" | `RoleToRoleAllowed` | full | |
-| 2.1 | Holder coordinator initiates all flows; organisational credentials out of scope | - | omitted | Descriptive. |
+| 2.1 | Holder coordinator initiates all flows; organisational credentials out of scope | - | informative | Descriptive; states no requirement (organisational credentials are out of scope). |
 | 2.2 | Services expose only HTTP endpoints to authorised coordinators | `Exposer`, `componentOverview` | simplified | Authorisation is a flag of the handlers. |
 | 2.2 | Issuer service issues VCs with access to keys | `IssuerConfig.sign` | parameter | Key management delegated. |
 | 2.2 | Verifier service checks proofs and status only | `VcEnv`, `verifyCredential` | simplified | |
 | 2.2 | Holder service creates presentations | `createPresentationHttp` | simplified | Signing is `prove`. |
 | 2.2 | Status service | `StatusService` | simplified | See appendix E rows. |
-| 2.2 | Storage service | - | omitted | No interface is defined. |
+| 2.2 | Storage service | - | informative | No interface is defined; descriptive. |
 | 2.2 | Workflow service | `Workflow`, `participate` | full | See 3.6 rows. |
-| 2.2 | Administration service ("configuration is largely out of scope") | - | omitted | |
-| 2.3 | Endpoints attached to a configured instance | `endpointUrl`, `IssuerConfig`, `OptionsConfig` | simplified | Instance configuration is a record. |
-| 2.3 | Note: a coordinator can use multiple instances | - | omitted | Note. |
+| 2.2 | Administration service ("configuration is largely out of scope") | - | informative | Configuration is stated to be out of scope; no requirement. |
+| 2.3 | Endpoints attached to a configured instance | `endpointUrl`, `IssuerConfig`, `OptionsConfig` | informative | Descriptive presumption about deployments; no requirement. |
+| 2.3 | Note: a coordinator can use multiple instances | - | informative | Note. |
 | 2.4 | Base URL MAY be host, subdomain or path | `endpointUrl` | full | |
 | 2.4 | "Each HTTP endpoint ... specifies whether or not authorization is required" | `getRecord`, `deleteRecord` (`authorized`) | simplified | The tables only list 401; which endpoints require it is not stated per endpoint. |
 | 2.4 | Use-case classes Public / Permissioned / Bound | `AuthClass` | full | Data only. |
@@ -67,7 +67,7 @@
 | 2.4 | Credential / presentation objects in API descriptions (non-normative) | `credentialS`, `presentationS`, `envelopedVcS`, `envelopedVpS` | full | |
 | 2.4 | Default maximum 10MB per VC RECOMMENDED | `SizeRecommended` | full | Observation 31. |
 | 2.4 | Large binary values linked with a hash | - | omitted | Expectation without testable form. |
-| 3 | HTTP API intro | - | omitted | |
+| 3 | HTTP API intro | - | informative | Section introduction; no requirement. |
 | 3.1 | The eight endpoint tables (29 rows) | `componentOverview`, `exposedBy` | full | |
 | 3.2 | Issuing API table | `endpointSpecs`, `definedEndpoints` | full | |
 | 3.2.1 | Note: other media types via enveloped VC | `vcOrEnvelopedS` | full | |
@@ -83,7 +83,7 @@
 | 3.2.2 | 418 MUST not be returned outside pre-arranged scenarios | `TeapotRule`, `getRecord_no_teapot` | full | |
 | 3.2.2 | Retrieval by `credentialId` when `credential.id` is unset | `Record.key`, `issueCredential` | full | |
 | 3.2.3 | DELETE responses, 202 soft delete | `deleteRecord`, `deleteRecord_codes` | full | |
-| 3.2.3 | Right to be forgotten, partial deletion pointers | - | omitted | Pointers to the threat model. |
+| 3.2.3 | Right to be forgotten, partial deletion pointers | - | informative | Pointers to other sections; no requirement. |
 | 3.3 | Verifying API table | `endpointSpecs` | full | |
 | 3.3.1 | Request schemas (VC or enveloped VC, options) | `verifyCredentialRequestS` | full | |
 | 3.3.1 | Options `returnResults`, `returnProblemDetails`, `returnCredential` | `verifyCredential`, `verifyCredentialHttp`, `verifyCredential_return` | full | |
@@ -91,7 +91,7 @@
 | 3.3.1 | `verified` true iff no errors | `verifyCredential_rule`, `warnings_keep_verified` | full | |
 | 3.3.1 | Proof, status, schema and validity checks | `VcEnv` | parameter | Data Integrity, Bitstring Status List, JSON Schema, date-time comparison. |
 | 3.3.2 | Verification process (VP proof with domain and challenge; each VC; holder matches VM) | `verifyPresentation`, `challengeCheck`, `domainCheck`, `holderCheck` | simplified | Proof checks and DID resolution are `VpEnv` parameters. |
-| 3.3.2 | Business rules outside the endpoint | - | omitted | Scope statement. |
+| 3.3.2 | Business rules outside the endpoint | - | informative | Scope statement; no requirement. |
 | 3.3.2 | Request schemas (three alternatives) | `verifyPresentationRequestS` | full | Read inclusively (`anyOf`). |
 | 3.3.2 | Options MAY be extended | (not constrained) | full | |
 | 3.3.2 | `returnPresentation`: MUST return if true, MUST NOT otherwise | `verifyPresentation_return` | full | |
@@ -101,14 +101,14 @@
 | 3.3.2 | 400 / 413 / 429 | `endpointSpecs`, `verifyPresentationHttp` | full | |
 | 3.3.3 | POST with empty body creates a challenge | `createChallenge`, `createChallenge_valid` | full | Nonce source is a parameter. |
 | 3.3.3 | SHOULD track uses as `options.challenge` | `recordChallengeUse`, `challengeUses` | full | |
-| 3.4 | Intro | - | omitted | |
+| 3.4 | Intro | - | informative | Section introduction; no requirement. |
 | 3.4.1 | `query` REQUIRED, one or more maps each with a string `type` | `vprQueries`, `vprQueryOk` | full | |
 | 3.4.1 | `domain` OPTIONAL string; holder checks it | `vprOptionalStringsOk`, `HolderChecksDomain` | full | |
 | 3.4.1 | `challenge` OPTIONAL unique string | `vprOptionalStringsOk`, `createChallenge` | simplified | Uniqueness depends on the nonce source. |
 | 3.4.1 | `acceptedEncryption`: `required` REQUIRED boolean; `jwks` REQUIRED, one or more; no private key material | `acceptedEncryptionOk`, `jwkPrivateMembers` | full | Private member names copied from RFC 7518. |
 | 3.4.1 | Holder MUST encrypt if `required` is true, MAY otherwise | `EncryptionObligation` | full | JWE key use is a parameter. |
 | 3.4.1 | Encrypted result: enveloped object, `data:application/jwt`, five segments | `encryptedEnvelopeOk`, `jweCompactShape` | full | |
-| 3.4.1 | Note: encryption in addition to TLS | - | omitted | Note. |
+| 3.4.1 | Note: encryption in addition to TLS | - | informative | Note. |
 | 3.4.2 | `credentialQuery` is a single object | `qbeShapeOk` | full | |
 | 3.4.2 | `reason`, `example` | `credentialQueryOk` | full | |
 | 3.4.2 | `acceptedIssuers` items: URL, `{id}`, `{recognizedIn}` | `acceptedIssuerItemOk`, `acceptedIssuerItems`, `issuerAccepted` | full | Observation 13. |
@@ -125,7 +125,7 @@
 | 3.4.4 | Authorization Capability Request (Issue 2: "might not be standardized") | `zcapQueryShape` | simplified | Shape of Example 12 only. |
 | 3.4.5.1 | Same `group` = AND; missing group = shared undefined group | `groupOf`, `groupsOf`, `vprSatisfied`, `vpr_all_ungrouped` | full | |
 | 3.4.5.2 | Different groups = OR | `vprSatisfied`, `vprSatisfiedB`, `group_readings_differ` | full | Observation 15. |
-| 3.5 | Presenting API table; `exchange-id` opaque to clients | - | omitted | Table contents covered by 3.5.x rows (Observation 33). |
+| 3.5 | Presenting API table; `exchange-id` opaque to clients | - | informative | Table contents are covered by the 3.5.x rows; the remark that `exchange-id` is opaque states no requirement. |
 | 3.5.1 | Derive: request / response schemas, 201 / 400 | `deriveCredentialRequestS`, `deriveCredentialResponseS`, `deriveCredentialHttp` | full | |
 | 3.5.1 | Selective disclosure by JSON pointers | `deriveCredentialHttp` (`derive`) | parameter | Pointer syntax checked (`isJsonPointer`). |
 | 3.5.2 | Note: enveloped VP for other media types | `vpOrEnvelopedS` | full | |
@@ -140,9 +140,9 @@
 | 3.6 | Coordinator creates an exchange with `expires` and variables | `createExchange` | full | |
 | 3.6 | Initiating needs no authorisation beyond the exchange URL | `participate` (no auth input) | simplified | Capability URLs are a deployment property. |
 | 3.6 | Querying exchange state needs additional authorisation | - | omitted | No GET handler with authorisation is modelled; the state document is `Exchange.toJson`. |
-| 3.6 | Transmission of the exchange URL; other protocols (OID4VCI, OID4VP, DIDComm) | - | omitted | Out of scope / delegated. |
+| 3.6 | Transmission of the exchange URL; other protocols (OID4VCI, OID4VP, DIDComm) | - | informative | Out of scope (how the URL is transmitted); the other protocols are named only. |
 | 3.6 | Message members `verifiablePresentation`, `verifiablePresentationRequest`, `redirectUrl`, `referenceId` | `exchangeRequestS`, `exchangeResponseS`, `responseOf` | full | |
-| 3.6 | Custom properties expected to trigger errors | `exchangeRequestS` | simplified | Unknown members are tolerated by the schemas. |
+| 3.6 | Custom properties expected to trigger errors | `knownExchangeMembers`, `unrecognisedMembers`, `participateStrict`, `CustomPropertiesError`, `participateStrict_customPropertiesError` | full | A service that recognises a given set of members answers 400 with unchanged state to a message with another member (Vcalm.Interact); the schemas themselves still tolerate unknown members. |
 | 3.6 | Initiation with `{}` | `participate` | full | |
 | 3.6 | Meaning of a response (empty = complete, VPR = not complete, VP = offer, redirectUrl = complete) | `responseSaysComplete`, `responseSaysIncomplete`, `response_rules_overlap` | full | Observation 23. |
 | 3.6 | Unacceptable message: 4xx with a JSON error | `participate` (`fail`) | full | |
@@ -159,22 +159,22 @@
 | 3.6.1 | `nextStep` MUST NOT be on the final step | `FinalStepRule` | simplified | "Final" is a parameter (Observation 24). |
 | 3.6.1 | `openId`: `createAuthorizationRequest` or `authorizationRequest`, not both | `openIdS`, `openIdExclusive` | full | OID4VP request generation not modelled (Observation 29). |
 | 3.6.1 | Responses 201 / 204 / 400 / 401 / 500 | `endpointSpecs`, `createWorkflow` | full | |
-| 3.6.1 | Example 17 (OID4VP authorization request) | - | omitted | Example of a delegated format. |
+| 3.6.1 | Example 17 (OID4VP authorization request) | - | informative | Example of a delegated format. |
 | 3.6.2 | GET workflow: 200 schema, 400 / 401 / 404 / 500 | `workflowConfigS`, `endpointSpecs` | simplified | Schema and codes only. |
 | 3.6.2 | Challenge bound to an exchange ceases at `expires` | `challengeValidAt` | full | |
 | 3.6.3 | Request schema; `expires` as `dateTimeStamp` | `createExchangeRequestS`, `createExchange` (`parseTime`) | full | Date-time parsing is a parameter. |
 | 3.6.3 | Responses 201 / 204 / 400 / 401 / 404 / 500 | `endpointSpecs` | full | |
 | 3.6.4 | Protocols response schema | `exchangeProtocolsS` | full | |
-| 3.6.4 | Delegation through the HTTPS domain | - | omitted | Trust-model prose. |
+| 3.6.4 | Delegation through the HTTPS domain | - | informative | Trust-model prose; no requirement. |
 | 3.6.5 | MUST return the current VPR; SHOULD NOT change state; MUST be `{}` when none | `currentVpr`, `currentVpr_empty` | full | No state change by construction. |
 | 3.6.5 | Digital Credentials: coordinator MUST provide the interaction URL; browser MUST GET `vcapi` + `/request` | `dcRequestUrl` | simplified | |
-| 3.6.5 | Signed requests / encrypted responses MAY ("in flux") | - | omitted | |
+| 3.6.5 | Signed requests / encrypted responses MAY ("in flux") | - | informative | Pure permission (MAY) on a mechanism the text says is in flux. |
 | 3.6.6 | `referenceId`: server MAY include; client SHOULD echo; SHOULD be `urn:uuid` | `ClientEchoesReference`, `ReferenceIdShould`, `isUrnUuid` | full | |
 | 3.6.6 | Request schemas (empty, VPR, VP(s), enveloped VP, `exchangeVerifiablePresentation`, `redirectUrl`, `done`) | `exchangeRequestS` | full | |
 | 3.6.6 | Client MAY send an interaction URL as `redirectUrl` | `participate` | simplified | The reference does not engage with it. |
 | 3.6.6 | `done` from client or server; omitted = false | `participate`, `responseSaysComplete` | full | |
 | 3.6.6 | Response schemas | `exchangeResponseS` | full | |
-| 3.6.6 | Client MAY follow a server `redirectUrl` interaction URL | - | omitted | Client permission. |
+| 3.6.6 | Client MAY follow a server `redirectUrl` interaction URL | - | informative | Client permission (MAY). |
 | 3.6.6 | Client VPR answered by VPs, a VPR or a 4xx | `EngineEnv.answerClientVpr` | parameter | |
 | 3.6.6 | Every accepted message advances the exchange | `participate_sequence`, `participate_ended`, `runFrom_sequence` | full | Reading of `sequence` (Observation 27). |
 | 3.6.7 | State document; `sequence` 0 and `state` pending on creation; four state values | `exchangeStateS`, `exchangeStateOk`, `XState`, `createExchange_initial`, `Exchange.toJson` | full | |
@@ -182,46 +182,46 @@
 | 3.6.8 | Callback URL SHOULD be a capability URL; `localCallbackId` at least 128 random bits | `CallbackIdOk` | parameter | Randomness is a parameter. |
 | 3.6.8 | Callback body and 200 / 400 | `callbackRequestS`, `callbackBody`, `callbackBody_valid` | full | |
 | 3.6.9 | Exchange flow (initiate, request, present, deliver) | `participate`, Examples (engine run) | simplified | Run on Example 15. |
-| 3.6.9 | Holder coordinator MAY call a discovery endpoint | - | omitted | |
+| 3.6.9 | Holder coordinator MAY call a discovery endpoint | - | informative | Pure permission (MAY). |
 | 3.6.9 | Examples 18, 19 | Examples (`ex18`, `ex19`) | full | |
-| 3.7 | Intro, notes, figures | - | omitted | |
+| 3.7 | Intro, notes, figures | - | informative | Introduction, notes and figures; no requirement. |
 | 3.7.1 | MUST follow URL Standard syntax and carry `iuv=1` | `InteractionUrlMust`, `UrlEnv`, `ex20_must` | full | URL parsing is a parameter; `refParseUrl` for examples. |
 | 3.7.1 | SHOULD be HTTPS with an interaction-specific identifier, opaque | `InteractionUrlShould` | simplified | Only the scheme is checkable. |
 | 3.7.1 | SHOULD NOT put response information in query parameters | `InteractionQueryShould` | simplified | Read as "no query parameter but `iuv`". |
-| 3.7.1 | Note: interaction URL hosted on the coordinator | `HostedOnCoordinator` | simplified | Note. |
+| 3.7.1 | Note: interaction URL hosted on the coordinator | `HostedOnCoordinator` | informative | A note, and the text declares notes non-normative. |
 | 3.7.2 | QR code MUST encode an interaction URL per ISO 18004 | `QrMust` (`decodeQr`) | parameter | |
 | 3.7.2 | Length SHOULD NOT exceed 400, MUST NOT exceed 4,296 | `QrMust`, `QrShould` | full | |
-| 3.7.2 | Notes (cross-device pickup, bounce-backs) | - | omitted | Notes. |
+| 3.7.2 | Notes (cross-device pickup, bounce-backs) | - | informative | Notes. |
 | 3.7.3 | `scheme = ("interaction:" / "web+interaction:") interaction-url` | `parseInteractionScheme`, `InteractionSchemeMust` | full | |
 | 3.7.4 | `Accept: application/json` MUST give a `protocols` map of identifier to URL | `protocolsResponseOk`, `answerInteraction`, `answerInteraction_must` | full | |
 | 3.7.4 | Other `Accept` values MUST give a text/html document | `InteractionAnswer.html`, `answerInteraction_must` | full | |
 | 3.7.4 | Table of protocols (interact, inviteRequest, vcapi, didcomm, oid4vci-1.0, oid4vp-1.0, OID4VCI, OID4VP) | `interactionProtocols`, `usesOnlyCurrent` | full | |
-| 3.7.4 | Notes: versioning, mapping to exchange URLs | - | omitted | Notes. |
+| 3.7.4 | Notes: versioning, mapping to exchange URLs | - | informative | Notes. |
 | 3.7.5 | inviteRequest POST data (`url`, `purpose`, `referenceId`) | `inviteResponseS`, `inviteResponseOk` | full | |
 | 3.7.6 | vcapi protocol initiates 3.6.6 | `vcapiRequestOk` | full | |
 | 3.8 | ProblemDetails `type` MUST be present and a URL | `ProblemDetails`, `ProblemTypeOk` | full | URL validity is a parameter. |
 | 3.8 | `title`, `detail` SHOULD | `ProblemShould` | full | |
 | 3.8 | `UNKNOWN_OPTION_PROVIDED` type | `unknownOptionProvided`, `unknownOptionProblem` | full | |
-| 3.8 | Lists of problem types in other specifications | - | omitted | Delegated. |
+| 3.8 | Lists of problem types in other specifications | - | informative | Pointer to problem-type lists of other specifications; no requirement. |
 | 3.8 | Sanitise errors; gather problems instead of raising during verification | `verifyCredential` | full | The reference gathers problems. |
 | 3.8.1 | Errors = cryptography, data model, context; warnings = status, validity | `ProblemCategory`, `ProblemCategory.isError` | full | Unclassified problems carry their own flag. |
 | 3.8.1 | `verified` MUST be false with an error, true without | `VerifiedRule`, `verifyCredential_rule` | full | |
-| A.1 | Accept-Language | - | omitted | No keyword; advice. |
-| B | Threat model | - | omitted | Non-normative. |
-| C | Privacy considerations (delegation, phoning home) | - | omitted | Advisory prose. |
+| A.1 | Accept-Language | - | informative | "Encouraged" and "advised" are not RFC 2119 keywords; advice, no requirement. |
+| B | Threat model | - | informative | Non-normative. |
+| C | Privacy considerations (delegation, phoning home) | - | informative | Advisory privacy prose; no requirement. |
 | D.1 | Proofs not understood are removed before presentation; base proofs never presented | `ProofPolicy`, `presentableProofs`, `stripForPresentation`, `presentable_safe` | full | |
 | E | Intro; "operations ... are non-normative"; privacy advice | `nonNormativeSections` | full | Used by `status_conformance_nonnormative`. |
 | E.1 | Create list: schema, MAY `indexAllocator`, 201 / 400 | `createStatusListRequestS`, `createStatusList` | full | List credential built by a parameter. |
 | E.1 | Updates MUST reuse the `indexAllocator` unless a single default is inferable | `allocatorOk`, `updateStatus_allocator` | full | |
 | E.2 | Get list: 200 / 404 | `getStatusList` | full | |
-| E.2 | Privacy-preserving retrieval flow | - | omitted | Advice. |
+| E.2 | Privacy-preserving retrieval flow | - | informative | Advice. |
 | E.3 | Update status: schema, 200 / 400 / 404 | `updateStatusRequestS`, `updateStatus` | full | |
-| E.3 | No over- or misallocation of status entries | - | omitted | Expectation on issuer software. |
+| E.3 | No over- or misallocation of status entries | - | informative | Appendix E is declared non-normative ("recommended implementation approach"); this sentence is an expectation inside it. |
 | F | Examples 30 to 33 | Examples (`ex30` .. `ex33`) | full | Long JSON Schema and ZCAP bodies shortened. |
-| G | Swimlane figures | - | omitted | Figures. |
-| H | Relationship to other specifications | - | omitted | |
-| I.1 | URI scheme registrations `interaction`, `web+interaction` | `parseInteractionScheme` | simplified | Names only. |
-| J, K | Acknowledgements, references | - | omitted | |
+| G | Swimlane figures | - | informative | Figures. |
+| H | Relationship to other specifications | - | informative | No requirement. |
+| I.1 | URI scheme registrations `interaction`, `web+interaction` | `SchemeRegistration`, `schemeRegistrations`, `schemeRegistrations_names`, `parseInteractionScheme` | full | The template fields of both registrations (name, status Provisional, users, contact, change controller, reference) as data; the names are the two prefixes the scheme parser accepts. |
+| J, K | Acknowledgements, references | - | informative | No requirement. |
 | delegated | VC Data Model 2.0 (document semantics) | `Json`, `issuerOf` | parameter | |
 | delegated | Data Integrity / securing mechanisms | `IssuerConfig.sign`, `VcEnv.proofs`, `VpEnv.vpProofs` | parameter | |
 | delegated | Bitstring Status List | `VcEnv.statuses`, `createStatusList` (`mkListCredential`) | parameter | |
@@ -230,7 +230,7 @@
 | delegated | URL Standard, RFC 2397 `data:` URLs | `UrlEnv`, `dataUrlOk`, `exUrl` | parameter | |
 | delegated | JWE / JWK (RFC 7516, 7517) | `EncryptionObligation` | parameter | |
 | delegated | XML Schema `dateTimeStamp` | `createExchange` (`parseTime`) | parameter | |
-| delegated | OID4VCI, OID4VP, DIDComm, Digital Credentials | - | omitted | Only their protocol identifiers appear. |
+| delegated | OID4VCI, OID4VP, DIDComm, Digital Credentials | - | informative | Only protocol identifiers appear; no requirement. |
 
 ## Validation
 

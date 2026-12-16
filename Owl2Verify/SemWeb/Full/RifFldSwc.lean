@@ -4,6 +4,7 @@ import Owl2Verify.SemWeb.Full.RifFldSwc.FldXml
 import Owl2Verify.SemWeb.Full.RifFldSwc.FldSemantics
 import Owl2Verify.SemWeb.Full.RifFldSwc.Swc
 import Owl2Verify.SemWeb.Full.RifFldSwc.SwcEmbed
+import Owl2Verify.SemWeb.Full.RifFldSwc.Gaps
 
 /-!
 # RIF-FLD and RIF RDF/OWL Compatibility: full Lean translation

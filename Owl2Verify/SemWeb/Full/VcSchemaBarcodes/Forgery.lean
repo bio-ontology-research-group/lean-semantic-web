@@ -720,4 +720,97 @@ def termIri (ctx : Json) (t : String) : Option String :=
 def termType (ctx : Json) (t : String) : Option String :=
   ((ctx.get? "@context").bind (fun c => c.get? t)).bind (fun v => v.getStr? "@type")
 
+
+/-! ## Deployment requirements (4.1, 7.2, 7.3, 7.6, 7.7, 7.8, 8.2)
+
+These requirements are addressed to issuers, verifiers and relying parties.  They are stated as
+predicates on the documents and on a record of how a witness list credential is published. -/
+
+/-- The `verificationMethod` values of the proof(s) of a credential (`proof` is one object or an
+array of objects). -/
+def proofMethods (vc : Json) : List String :=
+  match vc.get? "proof" with
+  | none => []
+  | some p => (p.oneOrMany).filterMap (fun q => q.getStr? "verificationMethod")
+
+/-- 4.1: "Issuers SHOULD use a separate key pair ... to sign the witness list credential": no key
+that signs the witness list credential signs one of the credentials it covers. -/
+def SeparateKeyPair (wlc : Json) (covered : List Json) : Prop :=
+  ∀ m ∈ proofMethods wlc, ∀ vc ∈ covered, m ∉ proofMethods vc
+
+/-- How a witness list credential is distributed (4.1, 7.2, 7.7, 8.2). -/
+structure Publication where
+  /-- distributed via a space-constrained medium (4.1) -/
+  spaceConstrained : Bool
+  /-- CBOR-LD encoded and transmitted as bytes (4.1) -/
+  cborld : Bool
+  /-- published over an integrity-protected channel (7.7) -/
+  integrityProtected : Bool
+  /-- served through a CDN or a content-addressed system (8.2) -/
+  viaCdnOrContentAddressed : Bool
+  /-- the parties to which the list is distributed (7.2) -/
+  recipients : List String
+
+/-- 4.1: "When WitnessListCredentials are distributed ... via a space-constrained medium ... it is
+RECOMMENDED that they are CBOR-LD encoded and transmitted as bytes". -/
+def CborLdRecommended (p : Publication) : Prop := p.spaceConstrained = true → p.cborld = true
+
+/-- 7.2: "Issuers who wish to restrict verification to a specific set of verifiers SHOULD limit
+distribution of the witness list credential accordingly". -/
+def LimitedDistribution (restrictTo : Option (List String)) (p : Publication) : Prop :=
+  match restrictTo with
+  | none => True
+  | some vs => ∀ r ∈ p.recipients, r ∈ vs
+
+/-- 7.7: "Issuers MUST publish witness list credentials over integrity-protected channels". -/
+def IntegrityProtectedPublication (p : Publication) : Prop := p.integrityProtected = true
+
+/-- 8.2: "Issuers SHOULD serve witness lists through CDNs or content-addressed systems". -/
+def ServedViaCdn (p : Publication) : Prop := p.viaCdnOrContentAddressed = true
+
+/-- 7.8: "Relying parties that require evidence of issuance to survive later repudiation SHOULD
+retain (cache or archive) the witness list credentials they relied upon, together with their
+proofs and validity periods": every list relied upon is retained, whole (so with its `proof`
+and `validFrom` / `validUntil` members). -/
+def RetainsEvidence (requiresEvidence : Bool) (relied retained : List Json) : Prop :=
+  requiresEvidence = true → ∀ w ∈ relied, w ∈ retained
+
+/-- 8.2 / 7.5: "Verifiers SHOULD cache witness list credentials": a credential fetched once for a
+validity period is not fetched again within it (`fetches` lists the times of the fetches, `from`
+and `until` the validity period). -/
+def CachesWithinValidity (fetches : List Nat) (from_ until_ : Nat) : Prop :=
+  ∀ t ∈ fetches, from_ ≤ t → t ≤ until_ → (fetches.filter (fun u => from_ ≤ u ∧ u ≤ until_)).length ≤ 1
+
+/-- 7.6: "issuers SHOULD use fixed witnessCount values, such that across all witness lists the total
+number of witnesses does not change": at every moment (a snapshot is the list of the witness
+list credentials published then) the sum of the `witnessCount` values is the same. -/
+def FixedWitnessTotal (snapshots : List (List Json)) : Prop :=
+  ∀ a ∈ snapshots, ∀ b ∈ snapshots,
+    (a.map (fun w => ((w.get? "credentialSubject").bind (fun s => s.getInt? "witnessCount")).getD 0)).sum
+    = (b.map (fun w => ((w.get? "credentialSubject").bind (fun s => s.getInt? "witnessCount")).getD 0)).sum
+
+/-- 7.3 / 3: "Seeds therefore need to carry at least 122 bits of min-entropy": a seed generator is
+given by the weights of its possible outputs; min-entropy is `−log2` of the largest probability, so
+at least `k` bits means every weight is at most `total / 2^k`. -/
+def MinEntropyAtLeast (weights : List (String × Nat)) (k : Nat) : Prop :=
+  ∀ p ∈ weights, p.2 * 2 ^ k ≤ (weights.map (·.2)).sum
+
+/-- 4.1.1 / 7.3: the seed of a list is generated with at least 122 bits of min-entropy. -/
+def SeedEntropyOk (weights : List (String × Nat)) : Prop := MinEntropyAtLeast weights 122
+
+/-- 7.4: "A minimum of 64 is RECOMMENDED for credentials of significant value" (what is
+"significant" is not defined; it is an input). -/
+def MinimumSixtyFourRecommended (significant : Bool) (wlc : Json) : Prop :=
+  significant = true →
+    match (wlc.get? "credentialSubject").bind (fun s => s.getInt? "witnessLength") with
+    | some b => 64 ≤ b
+    | none => False
+
+/-- 7.1: "Issuers SHOULD sign the witness list credential with a post-quantum signature scheme
+whenever the credentials it covers are of significant value or long validity" (`isPq` stands for
+the classification of cryptosuites, which the document does not give). -/
+def PostQuantumRecommended (isPq : String → Bool) (significantOrLong : Bool) (wlc : Json) : Prop :=
+  significantOrLong = true →
+    ∀ p ∈ (wlc.get? "proof").map Json.oneOrMany |>.getD [], isPq ((p.getStr? "cryptosuite").getD "") = true
+
 end Owl2Verify.SemWeb.Full.VcSchemaBarcodes.Forgery

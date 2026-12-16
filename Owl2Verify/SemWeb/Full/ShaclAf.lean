@@ -5,6 +5,7 @@ import Owl2Verify.SemWeb.Full.ShaclAf.Expressions
 import Owl2Verify.SemWeb.Full.ShaclAf.Rules
 import Owl2Verify.SemWeb.Full.ShaclAf.Syntax
 import Owl2Verify.SemWeb.Full.ShaclAf.Js
+import Owl2Verify.SemWeb.Full.ShaclAf.Consistency
 import Owl2Verify.SemWeb.Full.ShaclAf.ExampleEngine
 import Owl2Verify.SemWeb.Full.ShaclAf.Examples
 import Owl2Verify.SemWeb.Full.ShaclAf.ExamplesExpr
@@ -34,6 +35,7 @@ import Owl2Verify.SemWeb.Full.ShaclAf.ExamplesJs
   * `Syntax`       Appendix A, every syntax rule as a check.
   * `Js`           SHACL-JS: API, executables, libraries, constraints, components, functions,
                    rules, targets, its Appendix A; the hooks plugging it into SHACL-AF.
+  * `Consistency`   Sec. 8.2 consistent semantics of multi-type rules; SHACL-JS 3.1.2 blank node ids.
   * `ExampleEngine`, `Examples`, `ExamplesExpr`, `ExamplesRules`, `ExamplesJs`: the worked
                    examples of both documents, checked by `decide +kernel`.
 

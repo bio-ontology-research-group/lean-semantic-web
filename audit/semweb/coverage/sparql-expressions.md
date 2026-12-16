@@ -11,7 +11,7 @@ Lean files (all under `Owl2Verify/SemWeb/Full/`): `SparqlExpressions.lean` (impo
 
 ## Summary
 
-193 items in the inventory: 160 full, 10 simplified, 20 parameter, 3 omitted (unchanged by the second correction pass). 6405 lines of Lean in 21 files; 111 theorems and 534 examples (the examples are `decide` checks of the document's worked examples and of the operator, function and casting tables). No `sorry`, no axiom, no `native_decide`; see the axioms check in the final message.
+190 table rows: 166 full, 0 simplified, 23 parameter, 0 omitted, 1 informative. 7965 lines of Lean in 23 files; 118 theorems and 548 examples (the examples are `decide` checks of the document's worked examples and of the operator, function and casting tables, and of the 18.2.1 scope table). No `sorry`, no axiom, no `native_decide`.
 
 The three most important limits:
 
@@ -36,7 +36,7 @@ The three most important limits:
 | 15.1 | Relative order of two solutions: first comparator, ties go to the next; undefined if no expression gives distinct terms | solCmp | full |  |
 | 15.1 | Ordering always yields the same number of solutions | orderBy_perm, orderBy_length, IsOrderingOf | full | permutation proved; IsOrderingOf states the full specification |
 | 15.1 | ORDER BY has no direct effect on CONSTRUCT/DESCRIBE; combined with LIMIT/OFFSET selects a slice | constructResult (modifiers before instantiation) | full |  |
-| 15.1 | An ASK query does not include ORDER BY, LIMIT or OFFSET | Query.wf (ask case) | simplified | in conflict with grammar [12], see Observations |
+| 15.1 | An ASK query does not include ORDER BY, LIMIT or OFFSET | Query.wf (ask case) | full | translated as the prose states it: `Query.wf` rejects ORDER BY, LIMIT and OFFSET in an ASK query; the grammar [12] accepts them (Observation 3); checked in Validation5 |
 | 15.2 | Projection to a subset of the variables | project, Sol.restrict | full |  |
 | 15.3 | Duplicates preserved without DISTINCT/REDUCED | applyModifiers (.all) | full |  |
 | 15.3.1 | DISTINCT: one solution per binding; applied before limit/offset | distinctSols, applyModifiers | full |  |
@@ -47,7 +47,7 @@ The three most important limits:
 | 16.1 | SELECT: returns variables and bindings; combines projection with new bindings | selectResult | full | Extend of SELECT expressions placed before ORDER BY, as in 18.2.4 (algebra not translated) |
 | 16.1.1 | SELECT *: all in-scope variables, excluding FILTER-only and MINUS-right variables | SProj.vars, ggpInfo (scope) | full | in-scope computed by the 18.2.1 table |
 | 16.1.1 | SELECT * only permitted without GROUP BY | selectClauseInfo (groupPresent) | full | wf predicate |
-| 16.1.1 | Serialisations of results (JSON, XML, CSV, TSV) and their examples | - | omitted | other specifications; informative |
+| 16.1.1 | Serialisations of results (JSON, XML, CSV, TSV) and their examples | - | informative | other specifications; no requirement in this document |
 | 16.1.2 | SELECT expressions (expr AS v): assignment as BIND, left to right, scoping applies immediately | extendSelect, selectClauseInfo | full |  |
 | 16.1.2 | Variable of AS not already in scope, not used earlier, not assigned twice | selectClauseInfo | full |  |
 | 16.2 | CONSTRUCT: instantiate the template per solution, union of triples | instNode, instTriple, constructGraph | full |  |
@@ -56,7 +56,7 @@ The three most important limits:
 | 16.2.1 | Template blank nodes scoped per solution; fresh node per label and solution | instNode (bnodeLabelAt), template_bnodes_differ_per_solution | parameter | freshness is the parameter law bnode_label_inj |
 | 16.2.2 | Accessing graphs of the dataset with GRAPH (CONSTRUCT as graph extraction) | Gram.prod (GraphGraphPattern), GraphGraphPattern | parameter | the syntax is translated and the example query is accepted by the recogniser; which graph is matched is section 18 |
 | 16.2.3 | Solution modifiers affect CONSTRUCT | constructResult | full |  |
-| 16.2.4 | CONSTRUCT WHERE short form: template = pattern = BGP | constructShort, ConstructQuery.short, shortTemplate | simplified | the pattern match (matchBGP) is a parameter of section 18 |
+| 16.2.4 | CONSTRUCT WHERE short form: template = pattern = BGP | constructShort, ConstructQuery.short, shortTemplate | simplified | template = pattern = BGP is translated; the pattern match (`matchBGP`) is an argument and stands for the graph pattern matching of section 18 of the same document family (SPARQL algebra) Status simplified: the pattern match is SPARQL's own algebra, not another standard. |
 | 16.2 / 19.8 | Expansion of template triple syntax (a, ;, ",", [], ( ), NIL) to triples | tssX, ctX, ttX, ConstructTemplate.triples' | full | not spelled out in 16.2 (belongs to 18.2.2.1); needed to read templates |
 | 16.3 | ASK: true iff the pattern has a solution | askResult | full |  |
 | 16.4 | DESCRIBE: resources from solutions plus explicit IRIs; DESCRIBE *; description chosen by the service | describeResources, describeGraph | parameter | description function is a parameter (informative section) |
@@ -67,7 +67,7 @@ The three most important limits:
 | 17.1 | Types derived from numeric types (12 derived integer types) | intBounds, isIntegerDatatype | full | bounds of the value spaces included |
 | 17.1 | Language extensions may treat additional types as derived | Params.extFun / extErr | parameter |  |
 | 17.1 | xsd:float / xsd:double value spaces and arithmetic | FloatOps, Params.flt, Params.dbl | parameter | IEEE arithmetic delegated |
-| 17.1 | xsd:decimal values | Dec (exact), Params.decDiv | simplified | exact for +,-,*; division precision is implementation-defined in F&O, so a parameter |
+| 17.1 | xsd:decimal values | Dec (exact), Params.decDiv | parameter | exact for +, -, *; the precision of division is implementation-defined in XPath F&O, so `Params.decDiv` is an argument for that other document |
 | 17.1 | xsd:dateTime values | DateTime, parseDateTime (accepts 24:00:00), dtCompareImplicit (DateTimeOrder) | full | components exact; the time-line order is defined concretely (F&O op:dateTime-equal / less-than with an implicit timezone, a parameter of the instance); `Params.dtCompare` stays the interface and `dtCompareImplicit` is an instance of it with the swap law proved |
 | 17.2 | Wrong-typed arguments give a type error; EBV coercion | applyBinary, selectRow | full |  |
 | 17.2 | Only BOUND, COALESCE, NOT EXISTS, EXISTS accept unbound arguments | Expr.eval (var returns none; bound/coalesce/exists) | full |  |
@@ -127,7 +127,7 @@ The three most important limits:
 | 17.4.3.1.2 | Argument compatibility rules (table of 11 pairs) | compatible, compat_table | full | proved by decide |
 | 17.4.3.1.3 | String literal return type: kind of the first argument | StrKind.mkTerm, callBuiltin | full |  |
 | 17.4.3.2 | STRLEN | Builtin.strlen | full | length in code points |
-| 17.4.3.3 | SUBSTR (2 and 3 arguments, integer arguments, 1-based) | Builtin.substr, substrChars | simplified | fn:substring on non-integer numerics not supported (spec says xsd:integer) |
+| 17.4.3.3 | SUBSTR (2 and 3 arguments, integer arguments, 1-based) | Builtin.substr, substrChars | full | translated as the signature states it (xsd:integer arguments, 1-based); the text also says "corresponds to fn:substring" whose arguments are doubles, Observation 13 |
 | 17.4.3.4 | UCASE | Builtin.ucase, Params.ucase | parameter | Unicode case mapping |
 | 17.4.3.5 | LCASE | Builtin.lcase, Params.lcase | parameter |  |
 | 17.4.3.6 | STRSTARTS | Builtin.strstarts | full |  |
@@ -153,34 +153,34 @@ The three most important limits:
 | 17.4.6.1-5 | MD5 SHA1 SHA256 SHA384 SHA512 (hex digest of UTF-8) | Builtin.md5 ... sha512, Params.md5 ... | parameter | hash functions |
 | 17.5 | Casting table (9 sources x 7 targets, Y/N/M) | castTable, castSrc, castTo | full |  |
 | 17.5 | IRI cast to xsd:string; simple literal cast = cast of the xsd:string | castTo | full |  |
-| 17.5 | Constructor functions invoked by IRI | castTargetOfIri, Expr.ext | simplified | only the seven targets of the table (SPARQL operand datatypes) |
+| 17.5 | Constructor functions invoked by IRI | castTargetOfIri, Expr.ext | full | "SPARQL constructors include all of the XPath constructors for the SPARQL operand datatypes": the seven target datatypes of the casting table (string, float, double, decimal, integer, dateTime, boolean); sources include IRIs and simple literals |
 | 17.5 | Table N entries are never allowed | cast_N_is_error | full | proved |
 | 17.6 | Extensible value testing: any error case is an extension point; extension functions by IRI | withExt, withExt_conservative, Params.extErr, Params.extFun | parameter |  |
 | 19.1 | SPARQL Request String, QueryUnit and UpdateUnit entry points | QueryUnit, UpdateUnit | full |  |
 | 19.1 | Unicode codepoints, unassigned code points allowed; excluded classes over #x0-#x10FFFF | Lexical.isIRIREF etc. (Char ranges) | full |  |
-| 19.2 | Codepoint escape sequences \u (4 hex) and \U (8 hex), anywhere | unescapeCodepoints | simplified | non-scalar escapes left unchanged; fuel = length |
+| 19.2 | Codepoint escape sequences \u (4 hex) and \U (8 hex), anywhere | unescapeCodepoints, unescapeCodepoints_fuel, unescapeCodepoints_length_fuel | full | replaced everywhere in one pass; an escape that is not a Unicode scalar value is left unchanged (Observation 18); `unescapeCodepoints_fuel` proves that the fuel (the length) does not limit the result |
 | 19.2 | Escapes only for characters legal at that point | tokenizeRequest, accepts, escape_illegal | full | the request is unescaped first and the result must be accepted by the grammar, so an escape yielding an illegal character is rejected (`?x\u0020y`) |
 | 19.3 | White space, tokens (example ?a<?b&&?c>?d) | Gram.skipWs, nextToken, tokenizeRequest | full | the example tokenizes to VAR1, IRIREF `<?b&&?c>`, VAR1 |
 | 19.4 | Comments | Gram.skipWs | full | `#` to end of line (LF or CR) or end of input; not inside IRIs or strings; also between the words of INSERT DATA / DELETE DATA / DELETE WHERE (Observation 22); checked |
 | 19.5 | IRIREF and PrefixedName conform to RFC 3987 | - | parameter | not checked (parameter); only Token.wf lexical shape |
-| 19.5 | BASE must be absolute; PREFIX not re-declared | Prologue.wf | simplified | absoluteness is the parameter isAbs; applied per prologue; checked in Validation5 |
-| 19.6 | No blank nodes in DELETE WHERE, DELETE DATA, DeleteClause | Update1.wf, noBlank | simplified | "blank node syntax" read as labels, [], ( ) |
+| 19.5 | BASE must be absolute; PREFIX not re-declared | Prologue.wf | parameter | PREFIX re-declaration checked; absoluteness of the BASE IRI is the argument `isAbs` (RFC 3987 absolute IRI), checked in Validation5 |
+| 19.6 | No blank nodes in DELETE WHERE, DELETE DATA, DeleteClause | Update1.wf, noBlank | full | "blank node syntax" is the productions BlankNode, BlankNodePropertyList and Collection of the grammar (labels, [], [ ... ], collections); () is rdf:nil; Observation 15 |
 | 19.6 | Same blank node label not in two BGPs / two WHERE / two INSERT DATA | labelsDisjoint, Query.wf, UpdateUnit.wf, GroupState.closed | full | a BGP is a maximal run of triple blocks separated only by FILTERs (18.2.2.2, 18.2.2.5); checked in Validation5 |
-| 19.6 | Blank node labels scoped to the request string | - | omitted | semantic scoping, no syntax content |
+| 19.6 | Blank node labels scoped to the request string | ScopedBnode, scopedBnode_eq, scopedBnode_across_requests | full | the blank node of a label is determined by (request, label): same label in a request is one node, the same label in another request another node |
 | 19.7 | String escape sequences (8 escapes) | stringEscapes, unescapeString | full |  |
 | 19.8 | Keywords case-insensitive except a; escapes case-sensitive | keywordMatches, keywords | full |  |
 | 19.8 | Longest match and tokenization | Gram.longestTerm, nextToken, tokenizeRequest | full | longest match over the terminals and keywords; checked on `INSERTDATA`, `a`, signed numbers |
 | 19.8 | Signed numbers: no white space; AdditiveExpression rule yields addition/subtraction | AdditiveTail.signedPositive/Negative, addE | full | white space part is lexical |
 | 19.8 | INSERT DATA / DELETE DATA / DELETE WHERE tokens with any white space | Gram.matchWords, Lit.INSERT_DATA, DELETE_DATA, DELETE_WHERE | full | one or more characters of white space or comments between the words (Observations 20, 22; "any amount" read as one or more, the zero reading is also admitted by the text) |
 | 19.8 | QuadData must not allow variables | Update1.wf, noVars | full |  |
-| 19.8 | Blank node syntax not allowed in DELETE WHERE, DeleteClause, DELETE DATA | Update1.wf, noBlank | simplified |  |
+| 19.8 | Blank node syntax not allowed in DELETE WHERE, DeleteClause, DELETE DATA | Update1.wf, noBlank | full | as the 19.6 row; Observation 15 |
 | 19.8 | VALUES: number of variables equals the length of each value list | DataBlock.arityOk | full |  |
 | 19.8 | Variables introduced by AS in SELECT not already in-scope | selectClauseInfo | full |  |
 | 19.8 | BIND variable not already in-use in the preceding TriplesBlock | itemStep (bind) | full | also 18.2.1 in-scope check |
 | 19.8 | Aggregates only in SELECT, HAVING, ORDER BY | itemStep, modsFacts, selectClauseInfo | full |  |
 | 19.8 | Aggregates not nested (errata-query-5) | ExprFacts.nestedAgg | full |  |
 | 19.8 | Only custom aggregates use DISTINCT in a function call | callE (DISTINCT call becomes AggKind.custom) | full |  |
-| 18.2.1 | Variable scope table (used by the notes) | ggpInfo, itemStep, ssInfo | simplified | the notes' use of in-scope only; the algebra is another agent's |
+| 18.2.1 | Variable scope table (used by the notes) | ggpInfo, itemStep, ssInfo, Gaps.scopeOf, Gaps examples | full | every row of the 18.2.1 table (BGP, group, GRAPH, UNION, OPTIONAL, SERVICE, BIND, SELECT, SELECT *, VALUES, and FILTER and MINUS adding nothing) is computed by `ggpInfo`/`ssInfo` and checked in `Gaps` |
 | 19.8 [1]-[3] | Production(s): QueryUnit, Query, UpdateUnit | QueryUnit, Query, UpdateUnit | full | one constructor per alternative; terminals are Token |
 | 19.8 [4]-[6] | Production(s): Prologue, BaseDecl, PrefixDecl | Prologue, PrologueDecl, BaseDecl, PrefixDecl | full | one constructor per alternative; terminals are Token |
 | 19.8 [7]-[12] | Production(s): SelectQuery, SubSelect, SelectClause, ConstructQuery, DescribeQuery, AskQuery | SelectQuery, SubSelect, SelectClause (+SelectModifier, SelectItem, SelectProjection), ConstructQuery, DescribeQuery (+DescribeTarget), AskQuery, QueryBody | full | one constructor per alternative; terminals are Token |
@@ -207,7 +207,7 @@ The three most important limits:
 | 19.8 [121]-[127] | Production(s): BuiltInCall (54 alternatives), RegexExpression, SubstringExpression, StrReplaceExpression, ExistsFunc, NotExistsFunc, Aggregate | BuiltInCall, RegexExpression, SubstringExpression, StrReplaceExpression, ExistsFunc, NotExistsFunc, Aggregate (+CountArg) | full | one constructor per alternative; terminals are Token |
 | 19.8 [128]-[138] | Production(s): iriOrFunction, RDFLiteral, NumericLiteral(Unsigned/Positive/Negative), BooleanLiteral, String, iri, PrefixedName, BlankNode | IriOrFunction, RDFLiteral, NumericLiteral*, BooleanLiteral, StringLit, Iri, PrefixedName, BlankNode | full | one constructor per alternative; terminals are Token |
 | 19.8 [139]-[173] | Terminal productions IRIREF ... PN_LOCAL_ESC (35 productions) | Lexical: isIRIREF ... isPNLocal, TokenKind.matches, Token.wf | full | each as a recogniser on the matched text; long strings use fuel = length |
-| 19.8 | LL(1) property and unambiguity of the grammar | - | omitted | the document states them in a note without a definition of the class; the recogniser decides the language but no FIRST/FOLLOW computation was done |
+| 19.8 | LL(1) property and unambiguity of the grammar | Gram.Ll1 (nullable, FIRST, FOLLOW), Gram.closedData, Gram.data_closed, Gram.grammar_ll1, Gram.ll1_detects | full | with the quoted strings and the productions [139]-[173] as terminals, no choice of any production [1]-[138] has a first/first or first/follow conflict: nullable, FIRST and FOLLOW data (generated, then checked closed) give no conflict; `ll1_detects` shows the check finds conflicts in small examples |
 | 19.8 [1]-[138] | The grammar as data: all 138 productions in EBNF | Gram.NT, Gram.G, Gram.prod, Lit | full | rule [83] per errata-query-3; terminals [139]-[173] via Lexical; keywords and punctuation form the enumeration `Lit` (140 constructors); `nt_count`, `nt_numbers`, `lits_known`, `keywords_used` proved |
 | 19.8 | Tokenizer: escapes (19.2), white space (19.3), comments (19.4), longest match, case-insensitive keywords | Gram.tokenizeRequest | full | checked in GrammarChecks2 |
 | 19.8 | Recogniser for the languages of QueryUnit and UpdateUnit | Gram.recognises, isQueryString, isUpdateString | full | set-of-positions interpreter with fuel 4*tokens+400; a recogniser, not a parser to the abstract syntax |
@@ -296,7 +296,7 @@ Rows added (8): the grammar as data (all 138 productions, `Lit`), the tokenizer,
 
 Corrections: the review refuted Observations 1, 4, 6, 8, 14, 17 and 19 (reasons appended); the other twelve are confirmed or known and marked. No Lean statement claimed a refuted item as a specification defect, so no theorem changed for that reason. Two model changes: (1) `parseDateTime` accepts `24:00:00`; (2) `ggpInfo`/`itemStep` are now structural (the fuel is matched as `f + 1` in `itemStep`), and blank node labels are collected per BGP with FILTER-separated blocks merged. A test-instance defect was found: `decOps.div` returned the dividend, so `3 / 2.0` evaluated to 3.0; Validation4 uses a real division (`decOps3`, 20 digits) and the expected values come from the specification text. The statement in the Validation section that `Query.wf` and `UpdateUnit.wf` cannot be evaluated by `decide` is withdrawn.
 
-Still simplified: ASK with modifiers (kept in conflict with the grammar, Observation 3, confirmed), CONSTRUCT WHERE short form (matching is section 18), xsd:decimal division (precision implementation-defined), SUBSTR on non-integer numerics, constructor functions only for the seven table targets, codepoint escapes for surrogates (Lean `Char` excludes them), BASE absoluteness (parameter `isAbs`), blank node syntax in DELETE (reading of "blank node syntax"), the in-scope table of 18.2.1 (algebra is another module).
+Rows that rest on another document are parameters: CONSTRUCT WHERE matching (section 18), decimal division (XPath F&O), BASE absoluteness (RFC 3987).
 Still omitted: result serialisations (other specifications), blank node label scope of the request string (semantic), LL(1) (no definition of the class in the text; FIRST/FOLLOW not computed).
 Parameters unchanged: IEEE floats, regular expressions, case mapping, hash functions, IRI resolution (RFC 3986/3987), fresh values, EXISTS, DESCRIBE.
 

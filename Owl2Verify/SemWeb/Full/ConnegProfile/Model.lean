@@ -290,6 +290,14 @@ def ProfileId.httpShould : ProfileId → Bool
   | .uri u => isHttpUri u
   | .token _ => true
 
+/-- 7.2 "If a URI is used for profile identification, it SHOULD be an HTTP URI that dereferences to
+a description of the profile": the HTTP URI test together with the delegated dereferencing
+behaviour `derefs` (what an HTTP GET of the URI returns is RFC 9110's business; the argument says
+which URIs dereference to a profile description). -/
+def ProfileId.derefShould (derefs : URI → Prop) : ProfileId → Prop
+  | .uri u => isHttpUri u = true ∧ derefs u
+  | .token _ => True
+
 theorem TokenMap.unambiguous_resolve {m : TokenMap} (h : m.unambiguous = true) {t : Token}
     {u : URI} (hm : (t, u) ∈ m) : m.resolve t = some u := by
   unfold TokenMap.resolve

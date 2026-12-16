@@ -497,4 +497,23 @@ example :
     sys.conformsTrans cnprRegistry cnprHttp = false := by
   decide +kernel
 
+/-- 9.1 / RFC 9110 5.6.4: a `quoted-string` may contain `quoted-pair` escapes, and an unescaped
+inner quote or a dangling backslash is rejected. -/
+example : tokenAttrValueOk "\"a\\\"b\"" = true ∧ tokenAttrValueOk "\"a\"b\"" = false ∧
+    tokenAttrValueOk "\"a\\\"" = false := by
+  decide +kernel
+
+/-- A.2 Code Listing 1: the five annotated resources carry the labels of Figure 2. -/
+example : (cnprAnnotations.map (·.label)).length = 5 ∧
+    (cnprAnnotations.find? (·.uri == cnprQsa)).map (·.label) = some "QSA Functional Profile" := by
+  decide +kernel
+
+/-- A.3 Code Listing 2: the imaginary web service claims conformance to the QSA Alternate
+Keywords Functional Profile (`dcterms:conformsTo`), one of the register's four URIs. -/
+example :
+    let svc : Representation := { conformsTo := ["http://www.w3.org/ns/dx/connegp/profile/qsa-alt"] }
+    svc.conformsTrans cnprRegistry connegSpecUri = true ∧
+    cnprRegister.contains "http://www.w3.org/ns/dx/connegp/profile/qsa-alt" = true := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.ConnegProfile.Examples

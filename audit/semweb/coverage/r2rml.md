@@ -17,9 +17,9 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 
 ## Summary
 
-- 133 normative items in the inventory: 113 full, 2 simplified, 15 parameter, 3 omitted
-  (before the December 2026 completion pass: 128 items, 104 / 6 / 11 / 7).
-- 3,466 lines of Lean in eight files; 107 theorems (no `example`s), all closed with `decide`,
+- 133 inventory rows: 113 full, 1 simplified, 17 parameter, 0 omitted, 2 informative (permissions).
+  The one simplified row is the §4.3 data-error abort (whole-dataset abort; "as early as possible" is not modelled).
+- 3,555 lines of Lean in eight files; 110 theorems (no `example`s), all closed with `decide`,
   `rfl`, `simp` or short structural proofs; axioms used: `propext`, `Classical.choice`,
   `Quot.sound` only. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`.
 - The whole pipeline is executable: an R2RML mapping graph (a list of RDF triples) is read
@@ -54,7 +54,7 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §4 | Relative IRIs made absolute by concatenation | `termGenerationRules` (IRI branch) | full | |
 | §4 | Concatenation equals RFC 3986 §5.2 resolution under four conditions | `concatEqualsResolution`, `rfc3986Resolve`, `concat_eq_resolution_cases`, `concat_ne_resolution_colon`, `concat_ne_resolution_dotbase` | full | both algorithms and the conditions transcribed; equivalence checked on 10 cases, not proved in general; fails for a colon in the first segment (O14) |
 | §4 | Data validator MUST report all data errors raised while generating the output | `dataValidator` | full | |
-| §4 | Processor MAY include a data validator | — | omitted | permission without formal content |
+| §4 | Processor MAY include a data validator | `dataValidator` | informative | a permission; the validator itself is `dataValidator` |
 | §4.1 | Mapping graph = RDF graph representing a mapping | `readMapping` | full | |
 | §4.1 | R2RML vocabulary = rr: IRIs defined in the spec | `rrVocabulary`, `rrVocabulary_size` | full | 12 classes + 25 properties + 5 other terms |
 | §4.1 | SHOULD NOT include undefined rr: IRIs | `undefinedRrIRIs` | full | |
@@ -64,7 +64,7 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §4.1 | The 12 R2RML classes and their subclass statements | `RrClass`, `subClassAxioms` | full | |
 | §4.1 | Explicit typing is OPTIONAL and has no effect on processors | `readMapping` never reads rdf:type; `stripRrTyping`, `objs_stripRrTyping`, `typing_has_no_effect_2` | full | property lookups proved unaffected in general; end-to-end equality checked on the §2 mapping with eight typings; no general `readMapping` theorem |
 | §4.1 | Resource SHOULD NOT be typed with a class whose definition it does not meet | `badTypings`, `meetsClass` | full | |
-| §4.2 | Mapping document = Turtle; media type text/turtle; .ttl; processors SHOULD accept Turtle | — | omitted | Turtle parsing out of scope; graphs given as triples |
+| §4.2 | Mapping document = Turtle; media type text/turtle; .ttl; processors SHOULD accept Turtle | `mappingMediaType`, `recommendedContentType`, `mappingFileExtension`, `readMappingDocument`, `AcceptsTurtle`, `readMappingDocument_accepts` | parameter | Turtle parsing (the other standard) is the argument `parseTurtle`; the SHOULD is the predicate `AcceptsTurtle` on processors; the MAY on other syntaxes restricts nothing |
 | §4.3 | Data error definition and its two conditions (invalid IRI, ill-typed override) | `DataError`, `termGenerationRules` | full | |
 | §4.3 | Processor MUST abort operations touching a data error; MAY give partial access; SHOULD report early | `outputDataset`, `generate` (`.ds` = partial access) | simplified | whole-dataset abort; "as early as possible" not modelled |
 | §4.3 | Data errors do not make a mapping non-conforming | `checkMapping` (data-independent) | full | |
@@ -152,9 +152,9 @@ Lean: `Owl2Verify/SemWeb/Full/R2rml.lean` importing `R2rml/Core.lean`, `R2rml/Ma
 | §10.3 | Datatype-override RDF literal; ill-typed → data error | `datatypeOverrideLiteral` | full | |
 | §10.3 | Ill-typed typed literal | `XsdEnv.illTyped` | full | lexical spaces are a parameter |
 | §10.3 | Validatable datatypes include the table's (MAY more) | `XsdEnv.validatable`, `IncludesTable` | parameter | |
-| §10.4 | Mapping authors SHOULD NOT use non-string columns in string contexts (three contexts) | `stringContextIssues`, `stringContextWarnings`, `example_10_4` | simplified | the SQL connection returns no column types, so a column's type is read from its non-NULL values; an all-NULL column is never reported |
+| §10.4 | Mapping authors SHOULD NOT use non-string columns in string contexts (three contexts) | `stringContextIssuesT`, `stringContextWarningsT`, `example_10_4_typed`, `stringContextIssues`, `stringContextWarnings`, `example_10_4` | parameter | the SQL datatype of each column is the argument `colType` (from the schema; SQL standard); the row-based variant that reads types from values is kept |
 | §11 | Output dataset = generated triples of all triples maps; nothing else | `generate`, `outputDataset` | full | |
-| §11 | Processors MAY expose additional triples | — | omitted | permission without formal content |
+| §11 | Processors MAY expose additional triples | — | informative | a permission |
 | §11 | Processors MAY rename blank nodes; bijective label function | `renameDataset`, `IsBlankRenaming`, `LabelFunctionOk`, `renameDataset_noEmpty`, `example_11_renaming` | full | renaming injective per graph; used to compare test-suite outputs |
 | §11 | Identifiers matching `[a-zA-Z_][a-zA-Z_0-9-]*` are valid in all syntaxes | `isPortableBNodeLabel`, `portable_label_examples` | full | |
 | §11 | R2RML cannot generate empty named graphs | `output_no_empty_named_graph` | full | proved |

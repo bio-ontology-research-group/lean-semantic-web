@@ -33,12 +33,10 @@ There is no earlier fragment module or audit report for RML.
 
 ## Summary
 
-- 260 normative items in the inventory: 210 full, 21 simplified, 15 parameter, 14 omitted.
-  By document (full / simplified / parameter / omitted): RML-Core 148 (116 / 14 / 10 / 8),
-  RML-IO 43 (36 / 3 / 2 / 2), RML-CC 21 (19 / 1 / 0 / 1), RML-FNML 32 (27 / 2 / 2 / 1),
-  RML-star 15 (12 / 1 / 1 / 1), original RML 1 (comparison row, omitted: the original is not
-  translated, only its vocabulary mapped and one example migrated).
-- 3,971 lines of Lean in fourteen files; 101 theorems and examples, almost all closed by
+- 247 normative items in the table: 211 full, 14 simplified, 21 parameter, 1 omitted (the original
+  RML, comparison only: its vocabulary is mapped and one example migrated); 13 further rows are
+  informative.
+- 4,080 lines of Lean in fourteen files; 101 theorems and examples, almost all closed by
   `decide` / `decide +kernel` on the worked examples, plus a few structural lemmas (Cartesian
   product, empty named graphs, `rml:condition` = `rml-fn:IF`, idempotent insertion). Axioms of
   the main theorems: `propext`, `Classical.choice`, `Quot.sound` only. No `sorry`, `axiom`,
@@ -86,20 +84,20 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | Core §3.2 | Members of the classes are mapping components | `meetsClass` | full | |
 | Core §3.2 | Explicit typing OPTIONAL, no effect | `readMapping` (ignores `rdf:type` except star classes) | full | |
 | Core §3.2 | SHOULD NOT type a resource with a class whose definition it does not meet | `mistypedResources`, `meetsClass` | simplified | minimal defining properties per class |
-| Core §3.3 | Mapping document = Turtle document encoding a mapping graph | — | omitted | Turtle not parsed; graphs given directly |
+| Core §3.3 | Mapping document = Turtle document encoding a mapping graph | `encodesMappingGraph`, `readMappingDocument` | parameter | Turtle parsing is a function argument; mapping graph read from what it returns |
 | Core §3.3 | Media type text/turtle, charset SHOULD, .ttl SHOULD | `mappingMediaType`, `mappingFileExtension` | full | constants |
-| Core §3.3 | Processor SHOULD accept Turtle, MAY accept other syntaxes | — | omitted | no formal content beyond parsing |
+| Core §3.3 | Processor SHOULD accept Turtle, MAY accept other syntaxes | — | omitted | no formal content beyond parsing Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | Core §4.1 | RML processor: mapping + input → access to output dataset | `outputDataset` | full | |
 | Core §4.1 | RML mapping process | `generateAll` | full | |
-| Core §4.1 | No constraints on access method (MAY materialise) | — | omitted | permission |
+| Core §4.1 | No constraints on access method (MAY materialise) | — | informative | permission (MAY); states no requirement |
 | Core §4.1 | Execution environment: logical source, base IRI | `Env` | parameter | |
 | Core §4.1.1 | Base IRI MUST be defined per triples map or in the environment | `TriplesMap.baseIRI`, `Env.baseIRI`, `baseOf` | full | |
 | Core §4.1.1 | Base IRI MUST be a valid IRI | `baseIRIMust`, `mappingErrors` | full | IRI validity is a parameter |
 | Core §4.1.1 | SHOULD NOT contain ? or #, SHOULD end in / | `baseIRIShould` | full | |
-| Core §4.1.1 | Concatenation equals RFC 3986 resolution under four conditions | `concatEqualsResolution` | simplified | conditions transcribed, equivalence not proved (resolution not transcribed) |
+| Core §4.1.1 | Concatenation equals RFC 3986 resolution under four conditions | `concatEqualsResolution`, `ResolutionAgreesWithConcat` | parameter | RFC 3986 resolution is an argument; the four conditions are stated as when it agrees with concatenation |
 | Core §4.1.1 | Default base IRI MUST be http://example.org/ | `defaultBaseIRI`, `baseOf` | full | |
 | Core §4.2 | Data validator MUST report any data errors | `dataValidator` | full | |
-| Core §4.2 | Processor MAY include a validator | — | omitted | permission |
+| Core §4.2 | Processor MAY include a validator | — | informative | permission (MAY); states no requirement |
 | Core §4.3 | Data error: invalid IRI (term type rml:IRI) | `DataError.invalidIRI`, `iriRule` | full | also URIs |
 | Core §4.3 | Data error: ill-typed datatype-override literal | `DataError.illTyped`, `datatypeOverride` | full | |
 | Core §4.3 | MUST abort operations touching data errors; MAY give partial access; SHOULD report early | generation skips the term, error in `dataValidator` | simplified | operations on the output dataset are not modelled |
@@ -166,7 +164,7 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | Core §8.5 | Language map is an expression map; tags MUST be BCP 47 well-formed | `literalRule`, `SyntaxEnv.isLangTag` | parameter | BCP 47 syntax delegated |
 | Core §8.5 | T × L Cartesian product | `literalRule` | full | |
 | Core §8.5 | Each combination → a language-tagged string | `literalRule`, `Term.langStr` | full | |
-| Core §8.5 note | Correlated iteration out of scope (RML-LV) | — | omitted | RML-LV not in scope |
+| Core §8.5 note | Correlated iteration out of scope (RML-LV) | — | informative | note that RML-LV is out of scope; no requirement |
 | Core §8.6 | Datatypeable term map (Literal, no language map) | `termMapErrors` | full | |
 | Core §8.6 | MUST generate literals: natural or datatype-override | `literalRule` | full | |
 | Core §8.6 | Datatype map is a term map; MUST generate IRIs | `genTerms` (datatype position), `DataError.datatypeNotIRI` | full | |
@@ -182,8 +180,8 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | Core §9.2 | MUST have join conditions if logical sources not effectively equal | `mappingErrors` | full | |
 | Core §9.2 | Join condition satisfied if results are equal | `joinValuesMatch` | simplified | "equal" read as overlap (Obs. 3) |
 | Core §9.2 | All join conditions MUST be satisfied | `joinOk` | full | |
-| Core §9.2 | Effective equality of mapping components | `effEq`; `LogicalSource` equality | simplified | effective property set is a modelling choice |
-| Core §9.2 | Effective property | `isEffectiveProp` | simplified | all but `rdf:type` and `rdfs:` properties |
+| Core §9.2 | Effective equality of mapping components | `effEq`, `effEqWith`, `effEqWith_default` | parameter | set of effective properties is an argument `eff`; `effEq` instantiates it with `isEffectiveProp` |
+| Core §9.2 | Effective property | `isEffectiveProp`, `effPropsWith` | parameter | the spec defers effective properties to "this specification or other specifications"; the argument `eff` is that set |
 | Core §9.2.1 | rml:child / rml:parent shortcuts | `shortcutTable`, `expandShortcuts` | full | |
 | Core §10 | Triples placed in default graph, IRI-named or blank-node-named graphs | `Dataset`, `addTriples` | full | |
 | Core §10 | Subject maps and POMs have zero or more graph maps (rml:graphMap / rml:graph) | `SubjectMap.graphMaps`, `PredicateObjectMap.graphMaps` | full | |
@@ -200,17 +198,17 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | Core §11.2 | Ill-typed literal | `illTyped` | full | |
 | Core §11.2 | Validatable datatypes include Table 1, MAY more | `SyntaxEnv.validatable`, `table1Datatypes`, `SyntaxEnv.ValidatableOk` | full | |
 | Core §11.2 | Lexical spaces of XSD datatypes | `SyntaxEnv.inLexicalSpace` | full | as a field (values from XSD) |
-| Core §11.3 | Table 1 lexical forms (non-normative) | — | omitted | non-normative; canonical mappings are parameters |
+| Core §11.3 | Table 1 lexical forms (non-normative) | — | informative | non-normative; canonical mappings are parameters |
 | Core §12 | Output dataset contains the generated triples, MUST NOT contain others | `outputDataset` | full | |
-| Core §12 | MAY give access to additional triples | — | omitted | permission |
+| Core §12 | MAY give access to additional triples | — | informative | permission (MAY); states no requirement |
 | Core §12 | MAY rename blank nodes; clients SHOULD NOT rely on identifiers | — | full | identifiers are arbitrary strings; no client modelled |
 | Core §12 note | No empty named graphs | `outputDataset_noEmptyNamed` | full | proved |
-| Core §12 note | Bijective mapping from values to blank node identifiers | `termRules` (identifier = lexical form) | simplified | identity mapping |
+| Core §12 note | Bijective mapping from values to blank node identifiers | `termRules` (identifier = lexical form) | informative | note: the mapping function is implementation-dependent and only "may be required" |
 | Core §12.1 | Each generated triple MUST be placed into one or more graphs | `genIter` | simplified | dropped when all graph maps generate nothing (Obs. 29) |
 | Core §12.1 | Algorithm: let sm, iterations, classes, sgm | `genIter`, `itersOf` | full | |
 | Core §12.1 | Steps 1–4 (subject, subject graphs, class triples, POM triples) | `genIter` | full | per iteration |
 | Core §12.1 | Referencing object map steps (joined iteration pairs) | `genIter`, `genParentSubjects`, `joinOk` | full | grouped by child iteration |
-| Core §12.1 | MAY use alternative implementations | — | omitted | permission |
+| Core §12.1 | MAY use alternative implementations | — | informative | permission (MAY); states no requirement |
 | Core §12.1.1 | Add triples: 4 steps | `addTriples`, `addQuad`, `addTriples_empty_subject` | full | |
 | Core §12.1.1 | No duplicate triples | `Graph.insert`, `Graph.insert_idem` | full | |
 | Core §12.2 | Result: empty, RDF term, or data error | `TOut`, `DataError` | full | |
@@ -240,7 +238,7 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | IO §3.1.1 | Five reference formulations | `RefFormulation`, `readRefFormulation` | full | |
 | IO §3.1.1 | XPath namespaces (rml:namespacePrefix, rml:namespaceURL) | `RefFormulation.xpath`, `readRefFormulation` | full | |
 | IO §3.1.1 | Formulations defined in the registry | `Env.eval` | parameter | |
-| IO §3.2 | Source properties take precedence over other descriptions | — | omitted | other vocabularies (CSVW, DCAT) not modelled |
+| IO §3.2 | Source properties take precedence over other descriptions | `sourcePrecedence`, `rml_encoding_over_csvw` | parameter | values of other descriptions (CSVW, DCAT) are arguments; RML value wins |
 | IO §3.2 | Zero or one rml:encoding, default UTF-8 | `Source.encoding`, `Source.effectiveEncoding`, `sourceRepeatedProps` | full | |
 | IO §3.2 / §3.2.1 | rml:null values, union with the data model's NULL | `Source.nulls`, `isNullVal` | full | |
 | IO §3.2 | Zero or one rml:compression, default none | `Source.compression`, `Source.effectiveCompression` | full | |
@@ -248,7 +246,7 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | IO §3.2.2 | Compression formats (5, extensible) | `Compression`, `readCompression` | full | |
 | IO §3.2.3 | Encodings (2, extensible) | `Encoding`, `readEncoding` | full | |
 | IO §3.3 | rml:FilePath with roots CWD, mapping directory, literal | `Root`, `Access.filePath`, `readAccess` | full | |
-| IO §3.3 | Absolute path of a relative path | `absolutePath` | simplified | joining with "/" and dropping "./" is a modelling choice |
+| IO §3.3 | Absolute path of a relative path | `absolutePathWith`, `absolutePath`, `absolutePath_eq_with` | parameter | path resolution is an argument `resolve`; `absolutePath` instantiates it with `joinPath` |
 | IO §3.3 | Default root: current working directory | `effectiveRoot` | full | |
 | IO §4 | Logical target vocabulary | `ioVocab` | full | |
 | IO §4.1 | rml:target MUST specify the target | `LogicalTarget.target` | full | |
@@ -266,9 +264,9 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | IO §7.1–7.6 | Subject, predicate, object, graph, language, datatype map targets | `genIter` (target collection) | full | |
 | IO §7.7 | Function map targets | — | simplified | targets inside function executions not propagated |
 | IO §7.4 | Graph map with a target without named-graph serialization: mapping invalid | `supportsNamedGraphs`, `graphTargetErrors` | full | reading in Obs. 15 |
-| IO §7.4 | A named graph spread over targets must be combined | — | omitted | no formal content |
+| IO §7.4 | A named graph spread over targets must be combined | — | informative | no formal content |
 | IO §8 | Multiple targets; written only once | `exportedTo` (`nub'`) | full | |
-| IO §9 | Overriding by separate triples maps or FnO conditions | `TermMap.condition` | simplified | no extra semantics; conditions from FNML |
+| IO §9 | Overriding by separate triples maps or FnO conditions | `TermMap.condition` | informative | section 9 is advice with examples; the behaviour is the target routing of §6 |
 
 ### RML-CC
 
@@ -279,7 +277,7 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | CC §3.3 | Named collection or container | `Coll.named` | full | |
 | CC §3.4 | Well-formed vs ill-formed | `illFormedNodes` | full | |
 | CC §3.4 | RMLCCV MUST report ill-formed collections / containers | `rmlccv` | full | |
-| CC §3.4 | Processor may include an RMLCCV | — | omitted | permission |
+| CC §3.4 | Processor may include an RMLCCV | — | informative | permission (MAY); states no requirement |
 | CC §5.1.1 | GatherMap: exactly one rml:gather, one rml:gatherAs, 0/1 rml:strategy | `Gather`, `readTermMap` | full | |
 | CC §5.1.2 | rml:Strategy | `Strategy` | full | |
 | CC §5.2.1 | rml:gather: non-empty list of term maps, may nest | `GatherMember`, `termMapErrors` | full | |
@@ -331,7 +329,7 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 | FNML §5.2 | MUST support rml-fn:IF | `builtinImpl` | full | |
 | FNML §5.2 | Built-in declarations | `builtinDecls` | full | |
 | FNML §6.3 | Multi-value processing: evaluate per value | `evalFunction` (Cartesian product of inputs) | full | |
-| FNML §6.1 | Execution reuse semantics | — | omitted | editor's TODO, not specified |
+| FNML §6.1 | Execution reuse semantics | — | informative | editor's TODO; nothing is specified |
 
 ### RML-star
 
@@ -339,12 +337,12 @@ Abbreviations: Core = RML-Core, IO = RML-IO, CC = RML-CC, FNML = RML-FNML, star 
 |---|---|---|---|---|
 | star §3 | RML-star mapping; asserted / non-asserted triples maps | `Assertion`, `TriplesMap.assertion` | full | |
 | star §3 | Output dataset is an RDF-star dataset | `outputDataset` with `Term.quoted` | full | |
-| star §3 | MAY rename blank nodes | — | omitted | permission |
+| star §3 | MAY rename blank nodes | — | informative | permission (MAY); states no requirement |
 | star §3 | Access to an SQL connection or an input data source | `Env` | parameter | |
 | star §3 | Base IRI per R2RML | `baseOf`, `baseIRIShould` | full | |
 | star §3 | Vocabulary (classes incl. RML-Core ones) | `starVocab`, `coreVocab` | full | |
 | star §3.1 | Superclasses, domain/range of rml:quotedTriplesMap | `starSuperclass` | full | |
-| star §4 | Star map in subject or object maps, linked by rml:quotedTriplesMap | `Expr.quoted`, `readTermMap` | simplified | position not restricted to subject/object |
+| star §4 | Star map in subject or object maps, linked by rml:quotedTriplesMap | `Expr.quoted`, `readTermMap`, `starMapsMisplaced`, `star_position` | full | star maps in predicate or graph maps are reported; subject and object maps allowed |
 | star §4 | Quoted triples = triples of the quoted triples map (same iteration) | `genStar` | full | |
 | star §4 | Asserted maps generate asserted triples; non-asserted do not | `assertedMaps` | full | |
 | star §4 | Summary table | `starTable`, `starCell` | full | |

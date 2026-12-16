@@ -1,6 +1,7 @@
 import Owl2Verify.SemWeb.Full.DcTerms.CompareChecks
 import Owl2Verify.SemWeb.Full.DcTerms.DcChecks
 import Owl2Verify.SemWeb.Full.DcTerms.Foaf
+import Owl2Verify.SemWeb.Full.DcTerms.Gaps
 
 /-!
   Owl2Verify.SemWeb.Full.DcTerms

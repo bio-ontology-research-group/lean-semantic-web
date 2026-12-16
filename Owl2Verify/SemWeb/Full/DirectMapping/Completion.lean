@@ -590,4 +590,41 @@ theorem rules_agree_tc :
     sameGraph (renameGraph (bnodeToPos dbD022) (directGraphB pFull dbD022)) (directGraph pFull dbD022) = true := by
   decide
 
+/-! ## A.3 [33] IRI syntax -/
+
+/-- The string of an IRI. -/
+def Iri.text : Iri → String
+  | .rel s => s
+  | .abs s => s
+
+/-- A.3 [33] "IRI ::= RDF URI-reference as restricted by SPARQL": the IRI syntax (RFC 3987 and
+    the SPARQL restrictions, delegated) is the explicit argument `isIri`; every IRI of a triple
+    (subject, predicate, object, datatype of a typed literal) satisfies it. -/
+def TripleIrisOk (isIri : String → Bool) (t : Triple) : Prop :=
+  (match t.s with
+   | .iri i => isIri i.text = true
+   | .bnode _ => True) ∧
+  isIri t.p.text = true ∧
+  (match t.o with
+   | .iri i => isIri i.text = true
+   | .bnode _ => True
+   | .lit (.typed _ dt) => isIri dt.text = true
+   | .lit (.plain _ _) => True)
+
+/-- A graph all of whose IRIs satisfy the syntax `isIri`. -/
+def GraphIrisOk (isIri : String → Bool) (g : Graph) : Prop := ∀ t ∈ g, TripleIrisOk isIri t
+
+/-- A graph is well-formed for the syntax when it is iri-ok; the empty graph always is. -/
+theorem graphIrisOk_nil (isIri : String → Bool) : GraphIrisOk isIri [] := by
+  intro t ht; simp at ht
+
+theorem graphIrisOk_cons (isIri : String → Bool) (t : Triple) (g : Graph) :
+    GraphIrisOk isIri (t :: g) ↔ TripleIrisOk isIri t ∧ GraphIrisOk isIri g := by
+  constructor
+  · intro h; exact ⟨h t (by simp), fun u hu => h u (by simp [hu])⟩
+  · rintro ⟨h1, h2⟩ u hu
+    rcases List.mem_cons.1 hu with rfl | hu
+    · exact h1
+    · exact h2 u hu
+
 end Owl2Verify.SemWeb.Full.DirectMapping

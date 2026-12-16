@@ -9,6 +9,7 @@ import Owl2Verify.SemWeb.Full.XpathFunctions.RegexEngine
 import Owl2Verify.SemWeb.Full.XpathFunctions.Sequences
 import Owl2Verify.SemWeb.Full.XpathFunctions.Casting
 import Owl2Verify.SemWeb.Full.XpathFunctions.CastingExamples
+import Owl2Verify.SemWeb.Full.XpathFunctions.Gaps
 
 /-!
 # XPath and XQuery Functions and Operators 3.1 (W3C Recommendation, 21 March 2017)
@@ -30,4 +31,5 @@ Parts:
 * `Regex`: §5.6 with the regular-expression engine PARAMETER; `RegexEngine`: a test instance.
 * `Sequences`: §7 and the sequence functions of §14 in scope.
 * `Casting`, `CastingExamples`: §19.
+* `Gaps`: HTML collation, relative collation URIs, zero-argument forms, limits, atomization.
 -/

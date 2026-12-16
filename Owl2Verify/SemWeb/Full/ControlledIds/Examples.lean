@@ -318,4 +318,22 @@ theorem injection_appends :
        ("id", s "https://x.example")])).get? "@context" ==
       some (a [s "https://example.org/other", s cidContextUrl])) = true := by decide
 
+/-! ## Advice with delegated registries and hash (2.1.4, 2.3, 2.2.3) -/
+
+/-- Example 6's service type is unregistered under an empty registry and fine under a full one. -/
+theorem ex6_registry :
+    registryWarnings (fun _ => false) (fun _ => false)
+        (VerificationRelationship.defined.map (·.name)) ex6 =
+      [.serviceTypeUnregistered "https://social.example/ExampleSocialMediaService"] ∧
+    registryWarnings (fun _ => true) (fun _ => false)
+        (VerificationRelationship.defined.map (·.name)) ex6 = [] ∧
+    registryWarnings (fun _ => true) (fun _ => false) ["authentication", "myRel"]
+        (o [("myRel", a [])]) = [.relationshipUnregistered "myRel"] := by decide
+
+/-- 2.2.3 kid advice on Example 10, with a stand-in hash function (no thumbprint can match
+an empty digest, so only the fragment advice can be satisfied). -/
+theorem ex10_kid_advice :
+    (kidAdvice (fun _ => []) ex10).filter (fun w => match w with
+      | .jwkKidNotFragment _ => true | _ => false) = [] := by decide +kernel
+
 end Owl2Verify.SemWeb.Full.ControlledIds.Ex

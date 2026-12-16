@@ -1401,17 +1401,27 @@ theorem dm_table10_names_declared :
 
 /-! ## Direct semantics of the axiom kinds (OWL 2 Direct Semantics, restricted) -/
 
-/-- An interpretation: a domain, class extensions, property extensions.  `owl:Thing` is
-interpreted as the whole domain; datatypes (xsd:dateTime) are treated as classes of the domain
-(the datatype map of OWL 2 is delegated). -/
+/-- The datatypes of the file (the only one used is `xsd:dateTime`, in the ranges of the time
+properties). -/
+def datatypeNames : List Name := [.ext "xsd:dateTime"]
+
+/-- An interpretation: a domain, class extensions, property extensions, and the interpretation
+`dt` of the datatypes, i.e. their value spaces under the OWL 2 datatype map (the datatype map
+and the XML Schema value spaces are another specification: `dt` is an argument).  `owl:Thing` is
+interpreted as the whole domain. -/
 structure Interp (D : Type) where
   cls : Name → D → Prop
   prop : Name → D → D → Prop
+  dt : Name → D → Prop
+
+/-- A name read as a class or, if it is a datatype of the file, through the datatype map. -/
+def Interp.ext {D} (I : Interp D) (n : Name) (x : D) : Prop :=
+  n = owlThing ∨ (if datatypeNames.contains n then I.dt n x else I.cls n x)
 
 /-- Extension of a class expression. -/
 def CE.sem {D} (I : Interp D) : CE → D → Prop
-  | .named n, x => n = owlThing ∨ I.cls n x
-  | .union ns, x => ∃ n ∈ ns, n = owlThing ∨ I.cls n x
+  | .named n, x => I.ext n x
+  | .union ns, x => ∃ n ∈ ns, I.ext n x
   | .maxCard k p, x => ∀ ys : List D, ys.Nodup → (∀ y ∈ ys, I.prop p x y) → ys.length ≤ k
 
 /-- Chain relation `p1 o ... o pn`. -/
@@ -1443,7 +1453,7 @@ def rdfType : Name := .ext "rdf:type"
 /-- The interpretation read off a graph: `x ∈ C` iff `(x rdf:type C) ∈ G`, `(x,y) ∈ p` iff
 `(x p y) ∈ G`. -/
 def graphInterp (G : List Triple) : Interp Name :=
-  ⟨fun c x => (x, rdfType, c) ∈ G, fun p x y => (x, p, y) ∈ G⟩
+  ⟨fun c x => (x, rdfType, c) ∈ G, fun p x y => (x, p, y) ∈ G, fun c x => (x, rdfType, c) ∈ G⟩
 
 /-- One forward-chaining round for the axioms that have a deterministic consequence
 (subClassOf named, subPropertyOf, named domain/range, inverseOf, two-step chains). -/

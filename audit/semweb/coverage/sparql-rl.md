@@ -25,21 +25,21 @@ No `axiom`, `opaque`, `partial` or `sorry` is used.
 
 ## Summary
 
-* Inventory: 97 items (RL 70, LD Patch 27). Full: 73; simplified: 11; parameter: 5; omitted: 8. The omitted items are non-normative text (introductions, relation to SPARQL and to Turtle, security and privacy, acknowledgements, the empty Appendix A of RL) and the "may evaluate only the needed rules" freedom of query.
-* Lean: 4,406 lines in 20 files; 134 theorems, all checked by the kernel (evaluation checks by `decide +kernel`, the general results by ordinary proofs). No `example` blocks and no `#guard`.
-* The three most important limits: (1) the grammar is checked as a recogniser only: there is no parser from SPARQL-RL text to the abstract syntax, so all examples and tests were translated by hand (the document defines no such mapping, Observation 1); (2) SPARQL functions, the effective boolean value and MIN/MAX/SUM are parameters, with a small exact-decimal instance used in the checks; (3) only one direction of the stratification note is proved (a stratification implies the condition), the stratification algorithm is proved only to respect the dependency edges, and of the 61 evaluation tests only 6 are translated.
+* Inventory: 97 rows (RL 70, LD Patch 27). Full: 74; simplified: 8; parameter: 7; omitted: 0; informative: 8. The 8 informative rows state no requirement (introductions, relation to SPARQL and Turtle, security, acknowledgements, the empty Appendix A, the "may evaluate only the needed rules" freedom of query). The simplified rows are the open points listed below (query goal, matching decision procedure, one direction of the stratification note, rule heads that are not triples, isomorphism claim, longest-match tokenisation, LL(1)/LALR(1) claim, slice order).
+* Lean: 5,016 lines in 23 files (with the top file); 197 theorems, all checked by the kernel (evaluation checks by `decide +kernel`, the general results by ordinary proofs). No `example` blocks and no `#guard`.
+* The three most important limits: (1) the grammar is checked as a recogniser only: there is no parser from SPARQL-RL text to the abstract syntax, so all examples and tests were translated by hand (the document defines no such mapping, Observation 1); (2) SPARQL functions, the effective boolean value and MIN/MAX/SUM are parameters, with a small exact-decimal instance used in the checks; (3) only one direction of the stratification note is proved (a stratification implies the condition), the stratification algorithm is proved only to respect the dependency edges.
 * Possible new specification defects: Observation 7 (rule heads can instantiate to non-triples), Observation 8 (the goal pattern of query is undefined), Observation 15 (LD Patch says `_:b2` where its own example gives `_:b1`). All others are narrow or none.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| RL 1, 1.1, 1.2 | Introduction, terminology, document conventions | - | omitted | no formal content |
+| RL 1, 1.1, 1.2 | Introduction, terminology, document conventions | - | informative | no formal content |
 | RL 2 | Conforming SPARQL-RL document: conforms to the grammar of 7.6 | `Grammar.ConformingDocument`, `Ebnf.Conforms` | full |  |
 | RL 2 | Processor: evaluation not defined for non-conforming documents, rule sets not well-formed or without stratification | `prepare`, `prepare_requires_wf` | full | errors `RLError.notWellFormed`, `noStratification` |
 | RL 3.1-3.10 | Overview Examples 1-11 (rules, recursion, FILTER, NOT, SET/BNODE, GROUP BY/COUNT, IMPORTS, DATA, ground matching) | `Examples.example1`-`example11`, `example3_recursive`, `example6_7`, `example10_without_ground` | full | inferred data compared with the boxes of the document |
 | RL 3.5 | "rules ... that create blank nodes ... do not loop back to themselves" | `constant_head_general`, `assignment_error_rejects`, `Rule.runOnce` | full |  |
-| RL 4.1 | RDF terms, triple terms, literals with language and direction, triples, graphs | `Term`, `Literal`, `Triple`, `Triple.wf`, `Graph` | simplified | IRIs are strings without validity checks; graphs are lists read as sets |
+| RL 4.1 | RDF terms, triple terms, literals with language and direction, triples, graphs | `Term`, `Literal`, `Triple`, `Triple.wf`, `Graph`, `ConceptsParams`, `Literal.valid`, `Term.valid`, `Triple.valid`, `Graph.valid`, `concepts_examples` | parameter | the terms are those of RDF 1.2 Concepts: IRI syntax (RFC 3987), language tags (BCP 47) and lexical spaces are the arguments of `ConceptsParams`; the structural conditions on literals and triples are stated; graphs are lists read as sets |
 | RL 4.1 | Variable, triple pattern, triple template, pattern/template for a triple term, "second element is an IRI or a variable" | `Var`, `PTerm`, `TriplePattern`, `TripleTemplate`, `TriplePattern.predOK` | full |  |
 | RL 4.1 | Expression, function call, built-in functions and their arities | `Expr`, `Args`, `Op`, `BuiltIn`, `BuiltIn.arityOK`, `Expr.arityOK` | full | 53 built-ins as listed |
 | RL 4.1 | Filter, negation (with evalground flag), assignment | `RuleElement.filter`, `.neg`, `.assign`, `InnerElt` | full |  |
@@ -49,7 +49,7 @@ No `axiom`, `opaque`, `partial` or `sorry` is used.
 | RL 4.1 | Rule (id, head, body, evalground) and rule set (rules, data blocks, imports) | `Rule`, `RuleSet`, `RuleSet.dataGraph` | full |  |
 | RL 4.1 | Run-once and general rules (assignment, blank node in head, aggregation, triple term with variable in head) | `Rule.runOnce`, `Rule.general`, `Rule.general_head_noBnodes` | full |  |
 | RL 4.1 | Operations infer and query | `infer`, `query` | simplified | query: goal read as triple patterns (Observation 8) |
-| RL 4.1 | "The query operation may ... only evaluate rules that are necessary" | - | omitted | a freedom, not a requirement; `query` evaluates all rules |
+| RL 4.1 | "The query operation may ... only evaluate rules that are necessary" | - | informative | a freedom (MAY), not a requirement; `query` evaluates all rules |
 | RL 4.2.1 | inScope (definition by recursion over the rule elements) | `inScopeStep`, `inScopeAt`, `inScope`, `inScopeI`, `inScope_eq_foldl`, `inScopeStep_mono` | full |  |
 | RL 4.2.2 | inUse | `inUseStep`, `inUseFold`, `inUseAt`, `inUse`, `inUseI`, `inUse_map_toRE` | full |  |
 | RL 4.2.3 | Triple pattern blocks tpBlocks | `tpStep`, `tpBlocks`, `tpBlocksI`, `closeBlock`, `tpBlocks_map_toRE` | full |  |
@@ -68,7 +68,7 @@ No `axiom`, `opaque`, `partial` or `sorry` is used.
 | RL 4.4.2 | Stratification algorithm | `stratificationAlg`, `pass`, `loop`, `loop_edgesOK` | full | output proved to respect all edges; layering checked on examples |
 | RL 4.5 | Optional import support, partial support MUST signal an error, unresolvable import is an error | `ImportSupport`, `ImportEnv`, `no_support_rejects`, `partial_rejects`, `unresolvable_rejects` | parameter | retrieval and parsing of imported documents are the parameter `ImportEnv.read` |
 | RL 4.5, App. B | Imports algorithm: visited set, cycles, rule set merge, blank node standardisation apart | `importsAlg`, `importsLoop`, `ruleSetMerge`, `standardizeApart`, `importsAlg_resolved`, `importsLoop_skip` | full |  |
-| RL 5 | Relationship between SPARQL-RL and SPARQL | - | omitted | non-normative |
+| RL 5 | Relationship between SPARQL-RL and SPARQL | - | informative | non-normative |
 | RL 6.1 | Solution mapping, compatible, merge, solution sequence | `Solution`, `solEq`, `compatible`, `merge`, `mergeSeq` | full |  |
 | RL 6.1 | Substitution, replaceBlankNodes (fresh blank nodes) | `PTerm.subst`, `TriplePattern.subst`, `replaceBlankNodes` | full | fresh blank nodes from a counter |
 | RL 6.2 | Preparation: well-formedness, stratification, imports | `prepare`, `resolveImports` | full |  |
@@ -98,12 +98,12 @@ No `axiom`, `opaque`, `partial` or `sorry` is used.
 | RL 7.6 note 6 | "The SPARQL-RL grammar is LL(1) and LALR(1)" | - | simplified | stated, not proved (listed below) |
 | RL 7.6 | Example texts of Sections 3 and 6.7 conform to the grammar | `GrammarExamples1`-`3` | full | nine example texts |
 | RL 7.7 | Selected terminal literal strings | `Grammar.prodsTerminals` | full |  |
-| RL App. A | Translation to SPARQL (Issue 1303) | - | omitted | section empty |
+| RL App. A | Translation to SPARQL (Issue 1303) | - | informative | the section is empty (an issue note only) |
 | RL App. C | Media type, file extension, optional parameters | `mediaType`, `fileExtension`, `mediaTypeOptionalParams` | full |  |
-| RL App. D, E | Security and privacy | - | omitted | non-normative |
+| RL App. D, E | Security and privacy | - | informative | non-normative |
 | RL tests | Well-formedness tests (40 positive, 46 negative) | `TestSuite.wfGood`, `wfBad`, `wellformed_positive`, `wellformed_negative` | full | all 86 |
 | RL tests | Stratification tests (11 positive, 10 negative) | `stratGood`, `stratBad`, `stratification_positive`, `stratification_negative`, `stratification_tests_wf` | full | all 21 |
-| RL tests | Evaluation tests | `eval_group_03`, `eval_group_05`, `eval_neg_ground_01`, `eval_where_ground_01`, `eval_data_01`, `eval_negation_01` | simplified | 6 of 61 translated |
+| RL tests | Evaluation tests (66 entries of the manifest) | `TestSuite.eval_group_03`, `eval_group_05`, `eval_neg_ground_01`, `eval_where_ground_01`, `eval_data_01`, `eval_negation_01`, and 60 theorems `EvalTests.eval_*`, `EvalTests.isoEq` | full | all 66; the result graph is compared with the inference graph up to a bijection of blank nodes (searched and verified); the numeric instance writes 1/2 as 0.500000 |
 | LDP 1-2 | Introduction; Example 1-3 full example | `LdPatch.Examples.ex1`, `patch2`, `ex3`, `full_example` | full | result compared as a set, with chosen fresh blank nodes |
 | LDP 2.2 | rdf:List examples 4-18 | `example5_6` … `example17_18` | full |  |
 | LDP 3 | Conformance: conforming document, conforming server handles errors as in 4.3.8 | `Grammar.ConformingDocument`, `serve` | full |  |
@@ -122,15 +122,15 @@ No `axiom`, `opaque`, `partial` or `sorry` is used.
 | LDP 4.3.8 | Atomicity (RFC 5789) | `serve`, `serve_atomic`, `atomic_example` | full |  |
 | LDP 4.3.8 | 422 conditions (Bind, unicity, Cut twice, Cut on non-blank, DeleteExisting, AddNew, UpdateList without unique object or well-formed collection, index too large) | `Status`, `errors_422`, `node_err`, `argGraph_err` | full |  |
 | LDP 4.3.8 | 400 conditions (slice order, undeclared prefix, unbound variable) | `Patch.staticOK`, `sliceOrderOK`, `prefixesDeclared`, `varsBoundBefore`, `errors_400`, `serve_codes` | simplified | slice order for mixed signs read as allowed (Observation 13) |
-| LDP 4.3.8 | Other errors: RFC 5789 codes | `Status.code` | simplified | only 400 and 422 |
+| LDP 4.3.8 | Other errors: RFC 5789 codes | `Status.code`, `serveWith`, `serveWith_atomic`, `serveWith_codes` | parameter | the error codes of RFC 5789 section 2 are the argument `rfc5789` of `serveWith`; a failure of that kind leaves the target unchanged |
 | LDP 4.3.9 | Unambiguous blank node; Example 24 | `Unambiguous`, `example24_unambiguous`, `example24_b1_paths` | full | `_:b1` ambiguity checked only for two paths |
 | LDP 6 | Grammar productions [1]-[26] and the borrowed SPARQL/Turtle productions | `LdPatch.Grammar.prods`, `labels` | full |  |
 | LDP 6 | Example patches conform | `LdPatch.GrammarChecks.*` | full | Example 2 statement by statement |
 | LDP 6 | Keywords and white space | `LdPatch.Grammar.grammar` | full | case-sensitive, no comments (Observation 14) |
-| LDP 5 | LD Patch compared to Turtle and SPARQL | - | omitted | non-normative |
-| LDP App. B | Security considerations of the media type registration | - | omitted | no formal content |
+| LDP 5 | LD Patch compared to Turtle and SPARQL | - | informative | non-normative |
+| LDP App. B | Security considerations of the media type registration | - | informative | no formal content |
 | LDP App. B | Media type, extension, Macintosh file type | `mediaType`, `fileExtension`, `macFileType` | full |  |
-| LDP App. C-D | Acknowledgements, change log | - | omitted | not normative |
+| LDP App. C-D | Acknowledgements, change log | - | informative | not normative |
 
 ## Validation
 

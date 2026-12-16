@@ -11,6 +11,7 @@ import Owl2Verify.SemWeb.Full.OrgDcat.DcatExData
 import Owl2Verify.SemWeb.Full.OrgDcat.DcatMore
 import Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples2
 import Owl2Verify.SemWeb.Full.OrgDcat.DcatExamples3
+import Owl2Verify.SemWeb.Full.OrgDcat.Gaps
 /-!
   Owl2Verify.SemWeb.Full.OrgDcat
 

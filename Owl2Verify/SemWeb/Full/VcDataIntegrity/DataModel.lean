@@ -238,6 +238,16 @@ structure DocumentGraphs where
 def documentGraphs (doc : Json) : DocumentGraphs :=
   { data := doc.del "proof", proofGraphs := proofsOf doc }
 
+/-- The type of each proof graph (2.1.3: "a separate graph ... of type ProofGraph"). -/
+def proofGraphType : String := "ProofGraph"
+
+/-- 2.1.3: each proof graph "contains a single data integrity proof": there is one graph per
+proof, and each graph is a proof of the document.  That a JSON-LD processor turns these into
+named graphs of a dataset is the JSON-LD to RDF parameter (`ToRdf`). -/
+theorem documentGraphs_one_per_proof (doc : Json) :
+    (documentGraphs doc).proofGraphs.length = (proofsOf doc).length ∧
+    ∀ g ∈ (documentGraphs doc).proofGraphs, g ∈ proofsOf doc := ⟨rfl, fun _ h => h⟩
+
 /-! ## 2.2 Proof purposes -/
 
 /-- "The following is a list of commonly used proof purpose values." -/

@@ -1,4 +1,5 @@
 import Owl2Verify.SemWeb.Full.SparqlRl.Syntax
+import Owl2Verify.SemWeb.Full.SparqlRl.Concepts
 import Owl2Verify.SemWeb.Full.SparqlRl.WellFormed
 import Owl2Verify.SemWeb.Full.SparqlRl.Depend
 import Owl2Verify.SemWeb.Full.SparqlRl.Eval
@@ -7,6 +8,7 @@ import Owl2Verify.SemWeb.Full.SparqlRl.TestEnv
 import Owl2Verify.SemWeb.Full.SparqlRl.Examples
 import Owl2Verify.SemWeb.Full.SparqlRl.Worked
 import Owl2Verify.SemWeb.Full.SparqlRl.TestSuite
+import Owl2Verify.SemWeb.Full.SparqlRl.EvalTests
 import Owl2Verify.SemWeb.Full.SparqlRl.Ebnf
 import Owl2Verify.SemWeb.Full.SparqlRl.Grammar
 import Owl2Verify.SemWeb.Full.SparqlRl.GrammarChecks
@@ -14,6 +16,7 @@ import Owl2Verify.SemWeb.Full.SparqlRl.GrammarExamples1
 import Owl2Verify.SemWeb.Full.SparqlRl.GrammarExamples2
 import Owl2Verify.SemWeb.Full.SparqlRl.GrammarExamples3
 import Owl2Verify.SemWeb.Full.SparqlRl.LdPatch.Core
+import Owl2Verify.SemWeb.Full.SparqlRl.LdPatch.Http
 import Owl2Verify.SemWeb.Full.SparqlRl.LdPatch.Examples
 import Owl2Verify.SemWeb.Full.SparqlRl.LdPatch.Grammar
 import Owl2Verify.SemWeb.Full.SparqlRl.LdPatch.GrammarChecks

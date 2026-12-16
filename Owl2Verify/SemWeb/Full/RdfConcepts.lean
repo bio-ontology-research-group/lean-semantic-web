@@ -161,6 +161,76 @@ theorem illTyped_triple_wf (P : Params) (hi : ∀ s, P.isIRI s) :
   simp only [Option.isSome_none, Bool.false_eq_true, iff_false]
   decide
 
+/-- Sections 3.3 and 5.4: what a processor does with a document.  The concrete syntaxes belong
+    to other specifications: `reads i G` says that the input `i` encodes the graph `G`
+    (a parameter), `produce i` is the graph the processor produces, or `none` if it rejects
+    the input.  A processor accepts the inputs whose graphs satisfy `Q` when it produces
+    the graph for every input that encodes a well-formed RDF graph in `Q`. -/
+def AcceptsGraphsSuchThat {I B : Type} (P : Params) (reads : I → Graph B → Prop)
+    (produce : I → Option (Graph B)) (Q : Graph B → Prop) : Prop :=
+  ∀ i G, reads i G → G.Wf P → Q G → produce i = some G
+
+/-- A graph has a triple whose object is an ill-typed literal (with respect to `R`). -/
+def HasIllTypedLiteral {B : Type} (R : RecognizedMap) (G : Graph B) : Prop :=
+  ∃ t, G t ∧ ∃ l, t.o = Term.lit l ∧ IllTyped R l
+
+/-- A graph has a triple whose object is a literal typed with an unrecognized datatype IRI. -/
+def HasUnrecognizedLiteral {B : Type} (R : RecognizedMap) (G : Graph B) : Prop :=
+  ∃ t, G t ∧ ∃ l, t.o = Term.lit l ∧ ValueUndefined R l
+
+/-- Section 3.3: "Implementations MUST accept ill-typed literals and produce RDF graphs from
+    them."  ("MAY produce warnings" places no obligation on `produce`.) -/
+def AcceptsIllTyped {I B : Type} (P : Params) (R : RecognizedMap) (reads : I → Graph B → Prop)
+    (produce : I → Option (Graph B)) : Prop :=
+  AcceptsGraphsSuchThat P reads produce (HasIllTypedLiteral R)
+
+/-- Section 5.4: "Applications MAY give a warning message if they are unable to determine the
+    referent of an IRI used in a typed literal, but they SHOULD NOT reject such RDF as either
+    a syntactic or semantic error." -/
+def DoesNotRejectUnrecognized {I B : Type} (P : Params) (R : RecognizedMap)
+    (reads : I → Graph B → Prop) (produce : I → Option (Graph B)) : Prop :=
+  AcceptsGraphsSuchThat P reads produce (HasUnrecognizedLiteral R)
+
+/-- The processor that reads the input as the graph itself and rejects nothing accepts ill-typed
+    literals, and the document's ill-typed example is an input it handles. -/
+theorem acceptsIllTyped_identity (P : Params) (R : RecognizedMap) :
+    AcceptsIllTyped (I := Graph Nat) P R (fun i G => i = G) (fun i => some i) := by
+  intro i G h _ _
+  rw [h]
+
+theorem doesNotReject_identity (P : Params) (R : RecognizedMap) :
+    DoesNotRejectUnrecognized (I := Graph Nat) P R (fun i G => i = G) (fun i => some i) := by
+  intro i G h _ _
+  rw [h]
+
+/-- A processor that rejects the ill-typed example does not accept ill-typed literals. -/
+theorem rejecting_processor_not_acceptsIllTyped (P : Params) (hi : ∀ s, P.isIRI s) :
+    ¬ AcceptsIllTyped (I := Unit) (B := Nat) P concreteMap
+      (fun _ G => G = Graph.ofList [⟨.iri "http://example.org/s", .iri "http://example.org/p",
+        .lit ⟨"abc", XsdType.integer.iri, none⟩⟩]) (fun _ => none) := by
+  intro h
+  have hw := (illTyped_triple_wf P hi).2
+  have := h () _ rfl (by intro t ht; simp only [Graph.ofList, List.mem_singleton] at ht; subst ht; exact hw)
+    ⟨⟨.iri "http://example.org/s", .iri "http://example.org/p",
+        .lit ⟨"abc", XsdType.integer.iri, none⟩⟩, by simp [Graph.ofList],
+      ⟨"abc", XsdType.integer.iri, none⟩, rfl, illTyped_examples.1⟩
+  cases this
+
+/-! ## Section 5.1: the recommended datatypes -/
+
+/-- Section 5.1: "The XML Schema built-in types listed in the following table are the
+    RDF-compatible XSD types. Their use is RECOMMENDED": a datatype IRI is recommended iff it is
+    the IRI of a row of the table `xsdTable`. -/
+def IsRecommendedDatatype (iri : String) : Bool := XsdType.all.any (fun t => t.iri == iri)
+
+/-- The recommended datatypes are exactly the 39 table IRIs, and the discouraged types of
+    section 5.1 (`QName`, ...) are not among them. -/
+theorem recommended_datatypes :
+    XsdType.all.length = 39 ∧ IsRecommendedDatatype XsdType.integer.iri = true ∧
+    IsRecommendedDatatype "http://www.w3.org/2001/XMLSchema#QName" = false ∧
+    IsRecommendedDatatype "http://www.w3.org/2001/XMLSchema#ID" = false := by
+  and_intros <;> decide +kernel
+
 /-! ## Skolemization on a concrete instance (section 3.5) -/
 
 /-- Skolem IRIs for the two blank nodes `true`/`false`, as recognizable well-known IRIs. -/

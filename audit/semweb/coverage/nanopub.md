@@ -30,10 +30,10 @@ Saved copies and scripts: `semweb-audit-scratch/full/nanopub/` (outside the repo
 
 ## Summary
 
-- 87 items in the inventory: 68 full, 9 simplified, 4 parameter, 6 omitted.
-- Lean: 1,762 lines in 6 files (`Owl2Verify/SemWeb/Full/Nanopub.lean` and
+- 87 items in the inventory: 69 full, 2 simplified, 6 parameter, 0 omitted, 10 informative.
+- Lean: 1,821 lines in 6 files (`Owl2Verify/SemWeb/Full/Nanopub.lean` and
   `Owl2Verify/SemWeb/Full/Nanopub/{Rdf,Guidelines,Trusty,Examples,TrustyExamples}.lean`);
-  70 theorems and 15 examples, all kernel-checked (`decide +kernel` or short proofs). No `sorry`,
+  73 theorems and 15 examples, all kernel-checked (`decide +kernel` or short proofs). No `sorry`,
   `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`.
   `#print axioms` on 30 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (one uses
   none).
@@ -57,15 +57,15 @@ Saved copies and scripts: `semweb-audit-scratch/full/nanopub/` (outside the repo
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | G 1 | "A nanopublication consists of an assertion, the provenance of the assertion ... and the provenance of the whole nanopublication (called "publication info")" | `Nanopublication` | full | structure with the five URIs and three graphs |
-| G 1 | informative remarks (purpose, trust, citation, related code) | — | omitted | no formal content |
-| G 2 | Conformance (ReSpec boilerplate; RFC 2119 keywords) | — | omitted | empty in the source; MUST/SHOULD are kept apart in the Lean names (`BasicElementsMust`, `BasicElementsShould`) |
+| G 1 | informative remarks (purpose, trust, citation, related code) | — | informative | no formal content |
+| G 2 | Conformance (ReSpec boilerplate; RFC 2119 keywords) | — | informative | ReSpec boilerplate, empty in the source; MUST/SHOULD are kept apart in the Lean names (`BasicElementsMust`, `BasicElementsShould`). |
 | G 3 | "Each of the three parts ... is represented as an RDF graph" | `Graph`, `graphOf`, `inGraph` | full | |
 | G 3 | "An RDF graph is a collection of RDF triples, which comprise of subject-predicate-object tuples" | `Triple`, `Triple.WF`, `Term`, `Literal` | full | RDF 1.1 position restrictions added as `Triple.WF` |
-| G 3 | "We recommend using TriG syntax for writing nanopublications" | — | omitted | serialisation syntax (TriG spec) not modelled; examples entered as quads |
-| G 3 | assertion graph "contains such statements that form the main claim"; two examples | `assertion1`, `assertion2` | simplified | no formal constraint on content is stated; the examples are data |
+| G 3 | "We recommend using TriG syntax for writing nanopublications" | — | informative | Advice to authors on the serialisation syntax; no requirement on a nanopublication as a set of graphs. The examples are entered as quads. |
+| G 3 | assertion graph "contains such statements that form the main claim"; two examples | `assertion1`, `assertion2` | informative | The sentence states no checkable constraint on the content of the assertion graph; the two examples are data (`assertion1`, `assertion2`). |
 | G 3 | provenance graph "contains one or more RDF triples" | `ProvenanceNonEmpty` | full | |
 | G 3 | "The provenance graph of a nanopublication MUST contain a link to the assertion graph identifier" | `ProvenanceLinksAssertion` | full | "link" read as the assertion URI in any position (Observation 4) |
-| G 3 | meaning of provenance ("how this came to be", who, when, where) | — | omitted | informative, no formal content |
+| G 3 | meaning of provenance ("how this came to be", who, when, where) | — | informative | informative, no formal content |
 | G 3 | publication information graph "contains one or more RDF triples" | `PubinfoNonEmpty` | full | |
 | G 3 | "the subject of the triples in the publicationInfo graph MUST be the nanopublication URI" | `PubinfoSubjects` | full | conflicts with criterion 10 (Observation 5) |
 | G 3 | publication information "SHOULD contain attribution and timestamp" | `PubinfoAttributionTimestamp`, `PubinfoVocab`, `defaultVocab` | parameter | which predicates count is not said; default: `dct:creator`, `prov:wasAttributedTo`, `pav:createdBy`, `pav:authoredBy` / `dct:created`, `prov:generatedAtTime` |
@@ -100,21 +100,21 @@ Saved copies and scripts: `semweb-audit-scratch/full/nanopub/` (outside the repo
 | G 5 | the well-formed example in TriG | `Examples.Q1`, `Examples.np1` | full | |
 | G 6 | the SPARQL query template | `branch1`, `branch2`, `QueryResult`, `queryTemplate`, `queryTemplate_spec`, `branch2B_iff` | simplified | transcribed by hand; set semantics (limit 3) |
 | G 6 | "To extract an entire nanopublication from a triple store, the following ... can be used" | `query_extracts_all`, `queryTemplate_sub` | full | proved for every well-formed quad set (Observation 9 on shared stores) |
-| G 7 | "an identifier that can be used to check if a nanopublication has changed, thus enforcing the immutability" | `integrity_same_string` | simplified | only the direction that needs no property of SHA-256; collision resistance not modelled |
+| G 7 | "an identifier that can be used to check if a nanopublication has changed, thus enforcing the immutability" | `integrity_same_string`, `integrity_detects_change`, `CollisionFree` | parameter | Equal `s` strings give the same key (no assumption); different `s` strings give different data parts under `CollisionFree sha`, the collision resistance of the hash as an explicit hypothesis. |
 | G 7 | "Trusty URIs are the recommended way of assigning integrity keys to nanopublications" | `HasTrustyIntegrityKey` | full | [N] is a verified RA trusty URI of the quad set |
 | G 7 | the example "after generating and attaching a trusty URI" | `Examples.Q6`, `Examples.Q6_wellFormed`, `Examples.this6_potential`, `TrustyExamples.ra_guidelines6` | full | its artifact code checked against SHA-256 outside Lean |
-| G 8, 9 | Further Information, References | — | omitted | no formal content |
+| G 8, 9 | Further Information, References | — | informative | no formal content |
 | T Basics | Definition 1, Base64 characters and their values 0-63 | `base64Value`, `isBase64`, `base64Char`, `base64Value_char` | full | |
 | T Basics | Definition 2, "ends with at least 25 Base64 characters" | `HasTrustyShape` | full | |
 | T Basics | Definition 2, artifact code = characters after the last non-Base64 character | `artifactCode` | full | |
 | T Basics | Definition 2, module identifier = first two characters | `moduleId` | full | |
 | T Basics | Definition 2, data part; "identical to or contains a hash part" | `dataPart`, `hashPart` | full | for v1 modules hash part = data part |
 | T Basics | "current modules only generate URIs with exactly 45 trailing Base64 characters" | `Module.dataLength`, `hashToData_length` | full | |
-| T Basics | first character = type of content, second = version; data part may hold parameters | `Module`, `Module.id` | simplified | only the three defined modules; no parameters exist in v1 |
+| T Basics | first character = type of content, second = version; data part may hold parameters | `Module`, `Module.id` | informative | Explanation of the module identifier; "other information such as parameters and sub-types" is permitted, not required, and the three modules of version 1 have only the hash (`Module`, `Module.id`). |
 | T Basics | Definition 3, potential trusty URI | `PotentialTrusty`, `potentialB`, `potentialB_iff` | full | URI syntax is the argument `validURI` |
 | T Basics | Definition 4, verified trusty URI and verified content | `VerifiedTrusty`, `verifiedB`, `verifiedB_iff`, `Artifact`, `moduleData` | full | |
-| T Basics | appending a file extension; "easy to strip the extension" | `stripExtension` | simplified | the document gives no rule; strip a final `.ext` when the rest has trusty shape |
-| T Basics | trusty files | `IsTrustyFileName` | simplified | as above |
+| T Basics | appending a file extension; "easy to strip the extension" | `stripExtension` | informative | Convenience ("we can append"); the document gives no rule for extensions. `stripExtension` is one reading. |
+| T Basics | trusty files | `IsTrustyFileName` | informative | Terminology for files named after a trusty URI; no requirement. `IsTrustyFileName` is one reading. |
 | T Modules | "three modules available: FA, RA, and RB" | `Module`, `moduleOf` | full | |
 | T FA | SHA-256 of the file bytes; name and metadata not considered | `dataFA`, `Sha256` | parameter | SHA-256 (FIPS 180-4) is a structure field |
 | T FA | "Two zero-bits are appended ... transformed to Base64 ... The resulting 43 characters" | `hashToData`, `base64Digits`, `base64Decode` | full | |
@@ -122,7 +122,7 @@ Saved copies and scripts: `semweb-audit-scratch/full/nanopub/` (outside the repo
 | T FA | suffix "has to be ... preceded by a non-Base64 character ... This applies to all modules" | `SuffixPrecondition`, `appendCode`, `artifactCode_append` | full | |
 | T RA | RA works on RDF 1.1 content covering multiple named graphs | `Quad`, `Literal` | full | |
 | T RA | self-references and URIs made of the trusty URI plus a suffix | `preprocess`, `TrustyExamples.r2_part` | full | |
-| T RA | "Blank nodes are not supported and have to be skolemized" | `raSupported` | simplified | blank nodes make the hash undefined; skolemisation itself not modelled |
+| T RA | "Blank nodes are not supported and have to be skolemized" | `raSupported`, `skolemTerm`, `skolemQuad`, `dataRASkolem`, `skolem_supported` | parameter | Blank nodes are not hashed directly (`raSupported`); skolemisation is the argument `sk`, applied identically by producer and verifier (`dataRASkolem`), and no blank node remains in a supported position afterwards. |
 | T RA | data is a set of named graphs; triples without graph in the graph named by the empty string | `dedup`, `graphStr` | full | |
 | T RA | preprocessing: artifact code in URIs replaced by a blank character | `preprocess`, `replaceAll` | full | blank = U+0020 (Observation 12) |
 | T RA | ordering rule 1, graph URIs | `cmpQuad` | full | |
@@ -132,7 +132,7 @@ Saved copies and scripts: `semweb-audit-scratch/full/nanopub/` (outside the repo
 | T RA | ordering rule 5, both URI objects | `cmpQuad` | full | |
 | T RA | ordering rule 6, literal labels | `cmpQuad` | full | |
 | T RA | ordering rule 7, literal without datatype identifier first | `cmpQuad` | full | language-tagged literals have no datatype identifier (Observation 13) |
-| T RA | ordering rule 8, literal without language identifier first | `cmpQuad` | simplified | with the rule-7 reading it can never decide; not separately coded |
+| T RA | ordering rule 8, literal without language identifier first | `rule8`, `rule7`, `rule8_never_decides`, `cmpQuad` | full | Rule 8 is coded and proved to apply exactly when rule 7 does, with the opposite order; as rule 7 comes first it never decides (Observation 13). |
 | T RA | ordering rule 9, datatype or language identifier | `cmpQuad` | full | language tags compared after canonicalisation (Observation 15) |
 | T RA | lexicographic order on Unicode strings | `cmpStr`, `cmpStr_refl`, `cmpStr_swap`, `cmpStr_eq_iff` | full | |
 | T RA | "the triples and graphs have to be sorted first" | `sortBy`, `insertBy`, `sortBy_length`, `mem_sortBy` | full | insertion sort |
@@ -142,7 +142,7 @@ Saved copies and scripts: `semweb-audit-scratch/full/nanopub/` (outside the repo
 | T RA | literal with language tag: `@`, canonicalised language string, blank, escaped string | `objStr`, `asciiLower` | parameter | canonicalisation is the argument `canonLang`; instance: ASCII lower case |
 | T RA | SHA-256 of s in UTF-8, two zero bits, Base64 | `dataRA`, `utf8`, `utf8Char` | full | SHA-256 is the parameter of row "T FA" |
 | T RB | one graph: "all triples have the trusty URI of the given resource as their graph URI" | `moduleData` (case `.RB`) | full | |
-| T intro | version history; v1 not backward compatible with v0 for RA; future versions compatible | — | omitted | no formal content |
+| T intro | version history; v1 not backward compatible with v0 for RA; future versions compatible | — | informative | no formal content |
 
 Counts: 87 rows; full 68, simplified 9, parameter 4, omitted 6.
 

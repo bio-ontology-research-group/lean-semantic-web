@@ -356,4 +356,32 @@ def consume (parse : Bytes → Option Json) (schemaOk : Json → Bool) (isJsonLd
   if isJsonLd then (contextValidation ctx verifiedDoc knownContext false).validatedDocument
   else pure verifiedDoc
 
+/-- 1.3: "Conforming processors MUST produce errors when non-conforming documents are consumed."
+A conforming consumer rejects a document that is not a conforming secured document (some
+requirement of 2.1, 2.2, 2.3, 2.4 or 3.1 is violated, `docReqs`) before running `consume`;
+"produce an error" is the value `none`. -/
+def consumeConforming (env : DiEnv) (parse : Bytes → Option Json) (schemaOk : Json → Bool)
+    (isJsonLd : Bool) (ctx : ContextEnv) (knownContext : Json) (cs : CryptosuiteInstance)
+    (o : VerifyOptions) (mediaType : String) (bytes : Bytes) : Option Json :=
+  match parse bytes with
+  | some doc =>
+    if (docReqs env doc).isEmpty then
+      consume parse schemaOk isJsonLd ctx knownContext cs o mediaType bytes
+    else none
+  | none => none
+
+/-- 1.3: a byte sequence whose JSON document violates a requirement is rejected. -/
+theorem consumeConforming_rejects (env : DiEnv) (parse : Bytes → Option Json)
+    (schemaOk : Json → Bool) (isJsonLd : Bool) (ctx : ContextEnv) (knownContext : Json)
+    (cs : CryptosuiteInstance) (o : VerifyOptions) (mediaType : String) (bytes : Bytes) (doc : Json)
+    (hp : parse bytes = some doc) (hr : docReqs env doc ≠ []) :
+    consumeConforming env parse schemaOk isJsonLd ctx knownContext cs o mediaType bytes = none := by
+  unfold consumeConforming
+  rw [hp]
+  have : (docReqs env doc).isEmpty = false := by
+    cases h : docReqs env doc with
+    | nil => exact absurd h hr
+    | cons _ _ => rfl
+  simp [this]
+
 end Owl2Verify.SemWeb.Full.VcDataIntegrity

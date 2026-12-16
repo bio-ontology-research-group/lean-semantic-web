@@ -319,4 +319,69 @@ theorem cp_vs_utf8 :
     xs.all (fun a => xs.all (fun b => cpLe a.toList b.toList == bytesLe (utf8 a) (utf8 b))) = true := by
   decide +kernel
 
+
+/-- The UTF-8 encoding of a code point value (the body of `utf8Char`). -/
+def utf8Nat (n : Nat) : List Nat :=
+  if n < 0x80 then [n]
+  else if n < 0x800 then [0xC0 + n / 64, 0x80 + n % 64]
+  else if n < 0x10000 then [0xE0 + n / 4096, 0x80 + n / 64 % 64, 0x80 + n % 64]
+  else [0xF0 + n / 262144, 0x80 + n / 4096 % 64, 0x80 + n / 64 % 64, 0x80 + n % 64]
+
+theorem utf8Char_eq (c : Char) : utf8Char c = utf8Nat c.toNat := rfl
+
+theorem utf8Nat_lt (n m : Nat) (h : n < m) (xs ys : List Nat) :
+    bytesLe (utf8Nat n ++ xs) (utf8Nat m ++ ys) = true := by
+  unfold utf8Nat
+  by_cases a1 : n < 0x80 <;> by_cases a2 : n < 0x800 <;> by_cases a3 : n < 0x10000 <;>
+  by_cases b1 : m < 0x80 <;> by_cases b2 : m < 0x800 <;> by_cases b3 : m < 0x10000 <;>
+  simp only [a1, a2, a3, b1, b2, b3, ite_true, ite_false, List.cons_append, List.nil_append,
+    bytesLe] <;>
+  first | omega | skip
+  all_goals (repeat' (first | omega | rfl | split))
+
+theorem utf8Nat_gt (n m : Nat) (h : m < n) (xs ys : List Nat) :
+    bytesLe (utf8Nat n ++ xs) (utf8Nat m ++ ys) = false := by
+  unfold utf8Nat
+  by_cases a1 : n < 0x80 <;> by_cases a2 : n < 0x800 <;> by_cases a3 : n < 0x10000 <;>
+  by_cases b1 : m < 0x80 <;> by_cases b2 : m < 0x800 <;> by_cases b3 : m < 0x10000 <;>
+  simp only [a1, a2, a3, b1, b2, b3, ite_true, ite_false, List.cons_append, List.nil_append,
+    bytesLe] <;>
+  first | omega | skip
+  all_goals (repeat' (first | omega | rfl | split))
+
+theorem utf8Nat_ne_nil (n : Nat) (xs : List Nat) : bytesLe (utf8Nat n ++ xs) [] = false := by
+  unfold utf8Nat
+  split <;> (try split) <;> (try split) <;> simp [bytesLe]
+
+theorem bytesLe_append_left (l x y : List Nat) : bytesLe (l ++ x) (l ++ y) = bytesLe x y := by
+  induction l with
+  | nil => rfl
+  | cons a as ih => simp [bytesLe, ih]
+
+/-- 1.3 Note, in general: for every pair of strings, comparing the UTF-8 byte sequences gives the
+same result as comparing the code point sequences (`cpLe`, "Unicode code point order"). -/
+theorem cpLe_eq_bytesLe : ∀ (as bs : List Char),
+    cpLe as bs = bytesLe (as.flatMap utf8Char) (bs.flatMap utf8Char)
+  | [], bs => by simp [cpLe, bytesLe]
+  | a :: as, [] => by simp [cpLe, utf8Char_eq, utf8Nat_ne_nil]
+  | a :: as, b :: bs => by
+      simp only [List.flatMap_cons, utf8Char_eq]
+      rcases Nat.lt_trichotomy a.toNat b.toNat with h | h | h
+      · rw [utf8Nat_lt _ _ h]; simp [cpLe, h]
+      · rw [h, bytesLe_append_left]; simp [cpLe, h, cpLe_eq_bytesLe as bs]
+      · rw [utf8Nat_gt _ _ h]; simp [cpLe, Nat.not_lt.mpr (Nat.le_of_lt h), Nat.ne_of_gt h]
+
+/-- 1.3 Note: for UTF-8 strings, byte order is code point order (all strings). -/
+theorem utf8_order (a b : String) : cpLe a.toList b.toList = bytesLe (utf8 a) (utf8 b) :=
+  cpLe_eq_bytesLe a.toList b.toList
+
+
+/-- UTF-8 decoding inverts encoding on sample strings (ASCII, Latin-1, BMP, astral) and rejects an
+overlong form, a lone continuation byte and a surrogate. -/
+theorem utf8_decode_samples :
+    utf8DecodeChars (utf8 "VC1-R é€𝄞") = some "VC1-R é€𝄞".toList ∧
+    utf8DecodeChars [0xC0, 0x80] = none ∧ utf8DecodeChars [0x80] = none ∧
+    utf8DecodeChars [0xED, 0xA0, 0x80] = none := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.VcSchemaBarcodes.Barcodes.Checks

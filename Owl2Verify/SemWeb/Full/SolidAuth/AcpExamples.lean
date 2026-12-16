@@ -351,5 +351,17 @@ theorem srv_options_acr :
       specAttributes.map (fun a => ⟨V.attr, I a⟩) := by
   decide +kernel
 
+/-- A chain: `ex:tag2` is a sub-property of `ex:tag`, which is a sub-property of `acp:attribute`;
+both are attributes, and an unrelated property is not. -/
+def ctxGChain : Graph :=
+  [T (E "tag") (I rdfsSubPropertyOf) (I V.attr),
+   T (E "tag2") (I rdfsSubPropertyOf) (I (ex "tag")),
+   T (E "other") (I rdfsSubPropertyOf) (I (ex "unrelated"))]
+
+theorem declaredAttributes_chain :
+    (ex "tag") ∈ declaredAttributes ctxGChain ∧ (ex "tag2") ∈ declaredAttributes ctxGChain ∧
+    (ex "other") ∉ declaredAttributes ctxGChain := by
+  decide +kernel
+
 end AcpEx
 end Owl2Verify.SemWeb.Full.SolidAuth

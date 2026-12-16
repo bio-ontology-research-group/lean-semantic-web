@@ -41,13 +41,23 @@ theorem mem_attrValues (c : List (String × Term)) (a : String) (v : Term) :
     subst h2; subst h3; exact h1
   · intro h; exact ⟨(a, v), ⟨h, rfl⟩, rfl⟩
 
+/-- The IRIs that `g` declares `rdfs:subPropertyOf` one of the IRIs in `acc`, added to `acc`. -/
+def subPropStep (g : Graph) (acc : List String) : List String :=
+  acc ++ acc.flatMap (fun a =>
+    (subjs g rdfsSubPropertyOf (.iri a)).filterMap
+      (fun t => match t with | .iri s => some s | _ => none))
+
+/-- The IRIs reachable from `acc` by at most `n` further sub-property steps. -/
+def subPropClosure (g : Graph) : Nat -> List String -> List String
+  | 0, acc => acc
+  | n + 1, acc => subPropClosure g n (dedup (subPropStep g acc))
+
 /-- ACP 3.2 "Sub-properties of acp:attribute can be created": the attributes known in a
-graph are the eight of ACP 3.1 plus every IRI declared `rdfs:subPropertyOf acp:attribute`
-in the graph (one step; longer sub-property chains are not followed). -/
+graph are the eight of ACP 3.1 plus every IRI that the graph declares a sub-property of
+`acp:attribute`, directly or through a chain of `rdfs:subPropertyOf` statements (the closure is
+computed for as many rounds as the graph has statements, which suffices for any chain). -/
 def declaredAttributes (g : Graph) : List String :=
-  specAttributes ++
-    (subjs g rdfsSubPropertyOf (.iri V.attr)).filterMap
-      (fun t => match t with | .iri s => some s | _ => none)
+  specAttributes ++ (subPropClosure g (g.length + 1) [V.attr]).filter (fun a => a != V.attr)
 
 /-- ACP 3.1: the Context described by node `c` of a context graph: every statement
 `c a v` whose predicate `a` is an attribute. -/

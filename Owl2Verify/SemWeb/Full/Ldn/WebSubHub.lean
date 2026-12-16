@@ -565,5 +565,87 @@ theorem subscription_request_conforms (W : WEnv) (hW : W.WF) (d : Discovered) (h
   · left; rfl
   · rw [hW.form_roundTrip]; exact hpar
 
+/-! ## Security considerations that carry SHOULD (5.1.1, 8.2, 8.3) -/
+
+/-- 8.3: "a minimum of SHA-256 should be used" when the callback is not HTTPS: the hub's
+algorithm is not SHA-1 for such a subscription request. -/
+def AlgStrongEnough (r : SubRequest) : Prop :=
+  W.isHttps r.callback = false → P.alg ≠ .sha1
+
+/-- The default algorithm of a hub policy is SHA-256, so every callback gets at least SHA-256. -/
+theorem default_alg_strong (r : SubRequest) (hp : P.alg = .sha256) : AlgStrongEnough W P r := by
+  intro _; rw [hp]; intro h; cases h
+
+/-- 8.2: "the hub SHOULD use a random, single-use hub.challenge": single-use is that no two
+verification requests get the same challenge (`challenge` is injective); randomness is the
+caller's choice of `HubPolicy.challenge`. -/
+def SingleUseChallenges : Prop := Function.Injective P.challenge
+
+/-- 8.2: "10 days is a good default" for `hub.lease_seconds`: with no requested lease the hub
+grants 864000 seconds. -/
+def DefaultLeaseTenDays : Prop := P.leaseFor none = 864000
+
+theorem default_lease_ten_days (hl : P.leaseFor = fun l => l.getD 864000) :
+    DefaultLeaseTenDays P := by
+  unfold DefaultLeaseTenDays; rw [hl]; rfl
+
+/-- 5.1.1: "The callback URL SHOULD be an unguessable unique URL and SHOULD use HTTPS", "SHOULD
+be unique (not re-used for multiple hubs) and changed when subscriptions are renewed".  Over the
+history of the requests a subscriber sent (hub, request): every callback is HTTPS, unguessable
+(the predicate `unguessable` is an argument: it is a property of how the URL was generated), and
+no callback occurs twice, so none is re-used for another hub or for a renewal. -/
+def CallbacksGood (W : WEnv) (unguessable : String → Prop) (hist : List (String × SubRequest)) :
+    Prop :=
+  (∀ h ∈ hist, W.isHttps h.2.callback = true ∧ unguessable h.2.callback) ∧
+  hist.Pairwise (fun a b => a.2.callback ≠ b.2.callback)
+
+/-- 8.2: "Subscribers SHOULD impose restrictions on the hub.challenge parameter such as limiting
+its length and rejecting binary data": the challenge has at most `maxLen` characters, all in the
+`hub.challenge` alphabet (so no binary data). -/
+def ChallengeAcceptable (maxLen : Nat) (ch : String) : Bool :=
+  decide (ch.length ≤ maxLen) && validChallenge ch
+
+/-- The challenge of a verification request, if the request is a GET carrying one. -/
+def challengeOfRequest (req : Request) : Option String :=
+  match req.method with
+  | .GET => param? (W.formDecode (queryOf req.url)) "hub.challenge"
+  | _ => none
+
+/-- The subscriber's callback endpoint with the 8.2 restriction: a verification request whose
+challenge is too long or contains characters outside the alphabet is answered 404 and changes
+nothing; every other request is handled as by `subscriberHandle`. -/
+def subscriberHandleR (maxLen : Nat) (st : SubscriberState) (req : Request) :
+    Response × SubscriberState :=
+  match challengeOfRequest W req with
+  | some ch =>
+    if ChallengeAcceptable maxLen ch then subscriberHandle W st req
+    else ({ status := 404 }, st)
+  | none => subscriberHandle W st req
+
+theorem subscriberHandleR_rejects (maxLen : Nat) (st : SubscriberState) (req : Request) (ch : String)
+    (hc : challengeOfRequest W req = some ch) (hb : ChallengeAcceptable maxLen ch = false) :
+    subscriberHandleR W maxLen st req = ({ status := 404 }, st) := by
+  simp [subscriberHandleR, hc, hb]
+
+theorem subscriberHandleR_accepts (maxLen : Nat) (st : SubscriberState) (req : Request) (ch : String)
+    (hc : challengeOfRequest W req = some ch) (hb : ChallengeAcceptable maxLen ch = true) :
+    subscriberHandleR W maxLen st req = subscriberHandle W st req := by
+  simp [subscriberHandleR, hc, hb]
+
+/-- A challenge longer than `maxLen` is rejected. -/
+theorem challenge_length_rejected (maxLen : Nat) (ch : String) (h : maxLen < ch.length) :
+    ChallengeAcceptable maxLen ch = false := by
+  simp [ChallengeAcceptable]; omega
+
+/-- A challenge with a character outside the alphabet is rejected. -/
+theorem challenge_binary_rejected (maxLen : Nat) (ch : String) (c : Char) (hc : c ∈ ch.toList)
+    (hb : challengeChar c = false) : ChallengeAcceptable maxLen ch = false := by
+  have : validChallenge ch = false := by
+    unfold validChallenge
+    cases h : ch.toList.all challengeChar with
+    | false => rfl
+    | true => have := List.all_eq_true.mp h c hc; simp_all
+  simp [ChallengeAcceptable, this]
+
 end WebSub
 end Owl2Verify.SemWeb.Full.Ldn

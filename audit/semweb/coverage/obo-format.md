@@ -9,8 +9,8 @@
 ## Summary
 
 - Normative items: 104 (rows below).
-- full: 81; simplified: 10; parameter: 4; omitted: 9.
-- Lean: 15 files, 4,695 lines (`Owl2Verify/SemWeb/Full/OboFormat.lean` and `Owl2Verify/SemWeb/Full/OboFormat/*.lean`).
+- full: 81; simplified: 9; parameter: 6; omitted: 2; informative: 6 (informative rows are not counted as items).
+- Lean: 15 files, 4,715 lines (`Owl2Verify/SemWeb/Full/OboFormat.lean` and `Owl2Verify/SemWeb/Full/OboFormat/*.lean`).
 - 57 theorems and `example` checks (all closed by `decide +kernel` or short proofs); no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`.
 - Two readings throughout: `printed` (the text as written) and `repaired` (the minimal repairs listed in Observations); every example of both documents is checked under the reading(s) noted.
 - Three most important limits:
@@ -22,7 +22,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1, 1.1-1.2 | Introduction, previous translations, normative status | - | omitted | Informative history; 1.1.6 "normative" recorded in Documents. |
+| 1, 1.1-1.2 | Introduction, previous translations, normative status | - | informative | Informative history; 1.1.6 "normative" recorded in Documents. |
 | 2.1 | BNF notation: `::=`, `|`, `[ ]`, `{ }`, `-`, quotes | `Gram.R`, `eps`, `tok`, `lit`, `seq`, `alt`, `opt`, `star`, `plus`, `minus`, `accepts` | full | Recogniser on all parses (set of end positions); `minus` per start position. |
 | 2.2.0 | Alpha-Char, Digit | `isAlphaChar`, `isDigit`, `Gram.AlphaChar`, `Gram.Digit` | full | |
 | 2.2.1 | WhiteSpaceChar, ws, NewlineChar, nl, nl* | `isWhiteSpaceChar`, `isNewlineChar`, `Gram.ws`, `Gram.nl`, `Gram.nlStar` | full | U+000C included (Obs. 3). |
@@ -56,7 +56,7 @@
 | 4.4.2 | treat-xrefs-as-has-subclass | `macroRow`, `has_subclass_readings` | full | Obs. 34. |
 | 4.4.2 | Bridge ontology placement | `bridgeDoc`, `bridgeToOwl` | full | Preconditions simultaneous (Obs. 17). |
 | 4.4 (second) | Tag cardinality table, every row | `cardinalityTable`, `Card`, `Scope`, `cardinalityOk` | full | `format_version` spelling (Obs. 18). |
-| 4.4 | Recommendations in cardinality table (use intersection etc.) | - | omitted | Advice, no condition. |
+| 4.4 | Recommendations in cardinality table (use intersection etc.) | - | informative | Advice, no condition. |
 | 4 | Genus-differentia definition | `genusDifferentia` | full | |
 | 5.0 | Ontology from ontology tag | `translate`, `tOntID` | full | |
 | 5.0.1 | Ontology document row, version IRI from data-version | `translate`, `TParams.versionIRI` | parameter | IRI construction not given. |
@@ -86,7 +86,7 @@
 | 5.9.3 | Relation identifiers, xref substitution tiers | `relFormal`, `relMapOf`, `shorthandAxioms`, `spec_relation_precedence` | full | |
 | 5.10 | Post-processing: table rows, removal of "-" rows | `postProcess`, `ppAxiom`, `spec_post_processing` | simplified | Max-cardinality on transitive drops axiom (Obs. 27). |
 | 5.11 | OWL to OBO: inverse of basic rows, name selection warning, comment joining, owl:Thing removal | `owlToObo`, `axiomToClause`, `owl_to_obo`, `obo_owl_obo_round_trip` | simplified | Only basic rows inverted; rest to owl-axioms. |
-| 5.11 | Unsatisfiable classes not translatable | - | omitted | Needs a reasoner. |
+| 5.11 | Unsatisfiable classes not translatable | `owlToOboChecked`, `owlToOboChecked_unsat` | parameter | No result when a declared class is unsatisfiable; satisfiability (OWL 2 Direct Semantics) is the argument `satisfiable`. |
 | 6 | Sublanguage notion | `Sublanguages.lean` | full | |
 | 6.1.1 | DAG | `isDAG`, `dagEdges` | full | Equivalence claim (Obs. 38). |
 | 6.1.2 | Dangling clauses | `danglingRefs`, `hasDangling`, `noDangling` | full | |
@@ -104,7 +104,7 @@
 | 6.1.13 | No imports | `noImports` | full | |
 | 6.2 | OBO Basic | `oboBasic`, `oboBasicDecidable` | full | Includes 6.1.4 through the parameter. |
 | 6.3 | Conversion: declare dangling frames | `declareDangling`, `sublanguage_dangling` | full | |
-| 6.3 | Other conversions (e.g. removing axioms) | - | omitted | Described only in prose without a procedure. |
+| 6.3 | Other conversions (e.g. removing axioms) | - | informative | The text only says translation to a sublanguage is "in general lossy"; it states no requirement beyond the dangling-clause conversion (previous row). |
 | 7 | Macro idea, IAO properties | `iaoExpr`, `iaoAssert` | full | |
 | 7.1 | expand_expression_to / expand_assertion_to templates, variables ?X ?Y | `templateOf`, `subst1`, `subst2` | full | |
 | 7.2 | Expansion and replacement table | `expandCE`, `expandAxiom`, `expandMacros`, `macro_expansion` | simplified | Manchester reading is a parameter. |
@@ -114,18 +114,18 @@
 | 8.1.2 | File comments for opaque IDs | `commentText`, `file_comments` | full | |
 | 8.1.3 | Tag ordering (guide's order) | `headerOrder`, `termOrder`, `typedefOrder`, `instanceOrder`, `sortDoc` | full | Reorders owl-axioms (Obs. 39). |
 | 8.1.4 | Escaping characters | `escUnquoted`, `quoted` | simplified | No escape for `,` exists (Obs. 12). |
-| 8.2.1 | Class ID policy | `followsIdPolicy` | simplified | ID policy document not read. |
+| 8.2.1 | Class ID policy | `followsIdPolicy`, `identifier_recommendations` | parameter | Zero-padded numeric local identifier of at least 7 digits is checked; "ID-spaces must be registered and approved" is the OBO Foundry registry, the argument `registered`. |
 | 8.2.2 | Relation IDs, BFO/RO xrefs, shorthand | `relationXrefRecommended`, `identifier_recommendations` | full | |
-| 8.3 | Individuals discouraged | - | omitted | Advice. |
+| 8.3 | Individuals discouraged | - | informative | Advice. |
 | 8.4 | Imports unchanged both ways | `imports_unchanged` | full | |
 | 8.4 | Imports closure merging with tools | - | omitted | Tool advice. |
 | 8.4.1 | OBO-Edit catalog files | `parseCatalog`, `catalog_example` | full | |
-| 9 | References | - | omitted | |
+| 9 | References | - | informative | Bibliography. |
 | Guide | Escape table, tag meanings | `OC.decode`, Translate comments | full | |
 | Guide | Examples (G2 phase, metadata, treat-xrefs, genus-differentia, header lines, instance john, frames) | `ExamplesGuide.lean` | full | |
 | Guide | Serializer conventions (frame order, clause order, xref order) | `sortDoc`, `serialize`, `serializer_conventions` | full | |
 | Guide | @en language tags on labels | - | omitted | Conflicts with spec (Obs. 33). |
-| Guide | OBO 1.2 compatibility notes | - | omitted | Historic. |
+| Guide | OBO 1.2 compatibility notes | - | informative | History of 1.2 versus 1.4; the 1.4 requirements are the rows of sections 3 and 4. |
 
 ## Validation
 

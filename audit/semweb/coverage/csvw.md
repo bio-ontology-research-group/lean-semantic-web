@@ -35,8 +35,8 @@ Character decoding (the `encoding` flag) is not modelled: input is a Lean `Strin
 
 ## Summary
 
-* Inventory: 107 items (104 before the completion pass, 3 rows added). Full: 89; simplified: 2; parameter: 5; omitted: 11. The omitted items are non-normative or display text, recommendations to publishers, provenance, running transformation scripts, IANA registration text, and the informative csv2rdf Appendix A (whose metadata is not JSON, Observation R4). The two simplified items: the lexical spaces and canonical forms of XML Schema (float and double values are not rounded to binary precision) and Metadata §4 (no algorithm in the text, Observation M1).
-* Lean: 6698 lines in 18 files; 28 theorems and 80 examples checked by the kernel (`decide +kernel`, except `strings_are_unicode`, a short proof), and 75 build-time `#guard` checks (compiled evaluation, not proofs) for everything that runs metadata processing; about 600 definitions. No `sorry`, `axiom`, `native_decide`, `unsafe`, `partial`, `opaque`, `implemented_by`, `extern`. Axioms checked with `#print axioms` on 15 representative kernel-checked theorems (in a scratch file outside the repository): only `propext`, `Classical.choice`, `Quot.sound`.
+* Inventory: 107 items. Full: 90; simplified: 2; parameter: 6; omitted: 0; informative: 9. The two simplified items: the lexical spaces and canonical forms of XML Schema (float and double values are not rounded to binary precision) and Metadata §4 (no algorithm in the text, Observation M1). The parameters are the delegated standards listed below and, for Metadata §5.10.3, the transformation scripting environment.
+* Lean: 6864 lines in 19 files; 28 theorems and 80 examples checked by the kernel (`decide +kernel`, except `strings_are_unicode`, a short proof), and 75 build-time `#guard` checks (compiled evaluation, not proofs) for everything that runs metadata processing; about 600 definitions. No `sorry`, `axiom`, `native_decide`, `unsafe`, `partial`, `opaque`, `implemented_by`, `extern`. Axioms checked with `#print axioms` on 15 representative kernel-checked theorems (in a scratch file outside the repository): only `propext`, `Classical.choice`, `Quot.sound`.
 * The three most important limits: (1) everything that processes metadata (normalization, the error rules, annotation, and therefore all end-to-end runs of the worked examples and the test-suite sample) is checked only by build-time `#guard` evaluation, not by kernel proofs, because `processObject` is compiled by well-founded recursion that the kernel does not evaluate; (2) XML Schema regular expressions (format of strings, durations, other types) and UAX 35 number patterns are parameters whose sample instances do nothing, and the sample URL resolution has no dot-segment removal with URL normalization the identity; (3) float and double literals keep their exact decimal value (IEEE 754 rounding is not modelled), so a literal with more significant digits than the binary type holds gets a canonical form and an order that differ from XML Schema's.
 * Possible new specification defects (not in the errata list): P1 (the "read a quoted value" step of Model §8 never keeps the closing quote, so Example 20 fails when read literally), P3 (every row whose last field is quoted raises an error), C3 (Model Example 12 contradicts the cell-parsing steps for an empty cell with a default and a separator), J1 (csv2json Example 11 uses property names that the metadata of Example 10 does not give), M6 (Metadata Examples 41, 44, 45, 48 are not JSON); from the completion pass: R2 (the tree-ops-ext outputs of csv2rdf §7.2 and csv2json §6.2 strip the spaces of list items that Model §6.4 keeps for strings), R3 (csv2rdf §7.4 Example 22 / csv2json §6.4 Example 21 uses an undefined property "columns" in two foreign keys, so the example's metadata raises errors), M10 (a validator raises compatibility errors on the foreign-key example of Metadata §5.5.2.1). M3 is known (w3c/csvw#867, open) and also breaks the Metadata §5.5.2.2 example; M4 (NCName missing from the datatype tables) was confirmed as normative by the review. P2, P4-P8, C1, C4, C5, L1, M1, M5, M8, M9, R4 are smaller. Review (2nd round, `audit/semweb/newdefects/data-web.md`): C2, M7 and J3 were refuted as defects.
 
@@ -44,7 +44,7 @@ Character decoding (the `encoding` flag) is not modelled: input is a Lean `Strin
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Model 1-3 | Introduction, conformance, typographical conventions | - | omitted | no formal content beyond the MUST statements translated below |
+| Model 1-3 | Introduction, conformance, typographical conventions | - | informative | no formal content beyond the MUST statements translated below |
 | Model 4 | Annotations: core annotations and non-core annotations (any number, JSON-LD values) | `others` fields of `Cell`, `Column`, `Row`, `Table`, `TableGroup`, `Datatype` | full | non-core annotations are kept as normalized JSON |
 | Model 4.1 | Group of tables: id, notes, tables | `TableGroup` | full |  |
 | Model 4.2 | Table: columns, table direction, foreign keys, id, notes, rows, schema, suppress output, transformations, url | `Table` | full | the reference from a table to its group is implicit (position in `TableGroup.tables`) |
@@ -67,7 +67,7 @@ Character decoding (the `encoding` flag) is not modelled: input is a Lean `Strin
 | Model 5.4 | Embedded metadata (from the parsing algorithm) | `embeddedMetadata`, `parseTabular` | full |  |
 | Model 6.1 | Creating annotated tables, starting from a tabular data file (steps 1-3) | `processFromCsv` | full |  |
 | Model 6.1 | Starting from a metadata file: normalize, coerce into a group, for each table: dialect (3.1, 3.2 with HTTP headers), parse, embedded metadata, Content-Language (3.4), compatibility (3.5), annotate (3.6) | `processFromMetadata`, `dialectFor`, `annotateGroup` | full | step 3.6 "using the metadata" relies on the "becomes the annotation" sentences of Metadata (Observation M1) |
-| Model 6.1 | Transformations are not applied | - | omitted | no formal content |
+| Model 6.1 | Transformations are not applied | - | informative | no formal content |
 | Model 6.2 | Metadata compatibility (pointer to Metadata §5.3.3) | see Metadata 5.3.3 | full |  |
 | Model 6.3 | URL normalization | `Params.normalizeUrl` | parameter | RFC 3987 §5.3; sample is the identity |
 | Model 6.4 | Parsing cells, steps 1-9 (normalize whitespace unless string-like, strip/collapse, null, default, required, separator splitting, per-item parsing, language) | `parseCell`, `parseItems`, `parseItem`, `replaceWsL`, `collapseWsL`, `langOf` | full | null items in a list are not length-checked; `und` gives no language |
@@ -81,19 +81,19 @@ Character decoding (the `encoding` flag) is not modelled: input is a Lean `Strin
 | Model 6.4.5 | Durations: format is a regular expression | `parseWithRegex`, `Params.regexMatch` | parameter |  |
 | Model 6.4.6 | Other types: format is a regular expression | `parseWithRegex`, `Params.regexMatch` | parameter |  |
 | Model 6.4 / XSD | Lexical spaces and canonical forms of the built-in types | `lexCanon`, the `lex*` checks, `isXmlChar`, `isNameStart`, `isNameChar`, `base64Ok`, `languageOk`, `durValue`, `durCanon`, `nextDay` | simplified | completion pass: exact for the XML `Char` production, Name, NCName, NMTOKEN, QName (XML 1.0 Fifth Edition productions), language, base64Binary (grammar [27]-[38]), `24:00:00`, and the duration canonical mapping (§E.2); remaining simplification: float and double values are not rounded to IEEE 754 precision (needs binary floating point; a literal with more than about 15 significant digits gets a different canonical form) |
-| Model 6.5 | Presenting tables, bidirectional tables, labelling | - | omitted | display guidance, no formal content |
+| Model 6.5 | Presenting tables, bidirectional tables, labelling | - | informative | display guidance; no formal content |
 | Model 6.6 | Validation: unique primary keys, unique referenced row for each foreign key, cell errors | `validationErrors`, `referencedRows`, `resolveForeignKeys`, `rowKey` | full |  |
 | Model 6.6 | Validation: incompatible metadata is an error for validators | `processFromMetadata` (argument `validating`) | full |  |
 | Model 6.7 | Converting tables (pointer to csv2rdf, csv2json) | see below | full |  |
-| Model 7.1-7.4 | Best practice CSV: content type, UTF-8, CRLF, headers | - | omitted | recommendations to publishers (SHOULD), no constraint on processors |
+| Model 7.1-7.4 | Best practice CSV: content type, UTF-8, CRLF, headers | - | omitted | recommendations to publishers (SHOULD); no constraint on processors Status omitted: SHOULD on publishers is a requirement. |
 | Model 7.5 | CSV grammar (ABNF) | `g_csv`, `g_records`, `g_record`, `g_field`, `g_qchars`, `g_SCHAR`, `g_WS` | full | recogniser; checked on three inputs |
 | Model 8 | Dialect flags and their defaults | `Flags`, `TrimFlag` | full |  |
 | Model 8 | Parsing algorithm steps 1-10 (skip rows with comments, header rows with titles, skip columns, data rows, blank rows, comments, source numbers) | `parseTabular`, `dataRows`, `headerOneRow`, `skipOneRow`, `iterate` | full | non-normative section; amended where literal reading fails (Observations P1-P7), both readings available via the `literal` flag where they differ |
 | Model 8 | Reading a row, reading a quoted value, parsing a row, conditional trimming | `readRow`, `readQuoted`, `parseRow`, `condTrim` | full |  |
-| Model 8.1 | Bidirectionality in CSV files | - | omitted | display |
+| Model 8.1 | Bidirectionality in CSV files | - | informative | display guidance; no formal content |
 | Model 8.2 | Examples 13-26 (tree-ops, empty and quoted cells, embedded annotations with naive and flag-based parsing, multiple header lines) | `ParsingExamples.lean` | full |  |
 | Model App. A | IANA registration of the well-known URI suffix `csvm` | `locate`, `defaultCsvm` | full | row added in the completion pass; the suffix is the one used by §5.3 |
-| Model App. B | Existing standards (RFC 4180, Excel, Google, Data Package) | - | omitted | informative |
+| Model App. B | Existing standards (RFC 4180, Excel, Google, Data Package) | - | informative | informative |
 | Metadata 4 | Annotating tables: errors and warnings, "MUST create annotated tables based on the algorithm defined here" | `Diag`, `annotateGroup` | simplified | no algorithm is given in §4 (Observation M1); the annotation is assembled from the property definitions |
 | Metadata 5 | Metadata documents are JSON objects (table group or table description) | `processMetadata`, `topKind` | full |  |
 | Metadata 5.1.1 | Array properties: non-array is a warning and an empty array; invalid items ignored | `processObject.processProp` (array case), `itemValid` | full |  |
@@ -124,15 +124,15 @@ Character decoding (the `encoding` flag) is not modelled: input is a Lean `Strin
 | Metadata 5.9 | Dialect description properties with types and defaults; mapping to the parsing flags (header/headerRowCount, doubleQuote, quoteChar null, skipInitialSpace, trim) | `ownProps .dialect`, `dialectFlags` | full | defaults differ between the default description and the properties (Observations M2, M3) |
 | Metadata 5.9 | Encoding labels ("MUST be a defined in [encoding]") | `encodingTable`, `encodingLabels`, `getAnEncoding` | full | completion pass: the 218 labels of 40 encodings of the cited Encoding CR (20 October 2015, §5.2 table) and its "get an encoding" (ASCII whitespace trimmed, ASCII case-insensitive); reading: a value is valid when "get an encoding" succeeds |
 | Metadata 5.10 | Transformation definitions: url, scriptFormat, targetFormat (required), source, titles, @id, @type | `ownProps .transformation`, `itemValid` | full |  |
-| Metadata 5.10.3 | Processing transformations | - | omitted | running scripts is out of scope |
+| Metadata 5.10.3 | Processing transformations | `applyTransformation`, `offerableTransformations`, `TransformEnv` (`Gap.lean`) | parameter | the three MUST steps (convert to `source`, fetch the script and raise an error if missing, apply by `scriptFormat`) and the SHOULD filter; conversion to the source format, fetching and the script interpreter are explicit arguments |
 | Metadata 5.11.1 | Built-in datatypes and aliases (number, binary, datetime, any) | `Builtin.ofName` | full |  |
 | Metadata 5.11.2 | Derived datatypes: properties, string or object, errors (length/minLength/maxLength consistency, facets on wrong base types, min/max relations, minimum = minInclusive, @id not built-in) | `ownProps .datatype`, `datatypeErrors`, `processProp` (datatype case) | full |  |
 | Metadata 6 | Normalization steps 1-7 | `normCommon`, `processObject`, `processProp`, `normNatLang` | full | normalization and checking are done in one pass |
 | Metadata 6.1 | Examples 41-49 | `MetadataExamples.lean` | full | after repairing invalid JSON (Observation M6) |
-| Metadata 7 | Security considerations | - | omitted | no formal content |
+| Metadata 7 | Security considerations | - | informative | no formal content |
 | Metadata A | JSON-LD dialect restrictions | `commonValueErrors` | full |  |
 | Metadata A.1 | URL compaction | `compactUrl` | full |  |
-| Metadata C | IANA registration of `application/csvm+json` | `locate` (accepted Link types) | omitted | row added in the completion pass; registration text; the media type is used by Model §5.2 |
+| Metadata C | IANA registration of `application/csvm+json` | `csvmJsonRegistration`, `containsMagic`, `locate` (accepted Link types) | full | registration fields as data and the magic-number rule: the document contains `"@context"`, then one or more whitespace, colon or `[` characters, then `"http://www.w3.org/ns/csvw"`; checked on four documents |
 | Metadata D | JSON-LD context (prefixes and terms) | `csvwPrefixes`, `csvwTerms` | full | transcribed from csvw.jsonld |
 | csv2rdf 3-4.1 | Algorithm terms, modes (standard, minimal) | `Mode` | full |  |
 | csv2rdf 4.2 | Steps 1-3: the group node G, csvw:TableGroup, notes and non-core annotations | `csv2rdf` | full |  |
@@ -140,10 +140,10 @@ Character decoding (the `encoding` flag) is not modelled: input is a Lean `Strin
 | csv2rdf 4.2 | Step 4.6: rows, csvw:row, csvw:Row, csvw:rownum, csvw:url with #row=, csvw:title with language, row annotations | `csv2rdf` | full |  |
 | csv2rdf 4.2 | Step 4.6.8: cells (skip suppressed columns), subject from about URL or default, csvw:describes, predicate from property URL or url#name, value URL, ordered list (rdf:List), unordered values, single literal | `cellTriples`, `cellPredicate`, `rdfList` | full |  |
 | csv2rdf 4.3 | Interpreting datatypes: id first, built-in base to XSD IRI, string with language to rdf:langString | `atomLiteral`, `csv2rdfIri` | full |  |
-| csv2rdf 5 | Provenance (non-normative) | - | omitted |  |
+| csv2rdf 5 | Provenance (non-normative) | - | informative | non-normative provenance text |
 | csv2rdf 6 | JSON-LD to RDF for notes and non-core annotations (steps 1-5) | `jsonldToRdf`, `emitAnnotations` | full |  |
 | csv2rdf 7 | Examples (countries 7.1, tree-ops-ext 7.2, events 7.3, public sector roles 7.4) | `Examples.lean`, `Examples2.lean` | full | completion pass: 7.2 and 7.4 run and checked; 7.2 matches once list items keep their spaces (Observation R2), 7.4 once Example 22 uses `columnReference` (Observation R3) |
-| csv2rdf App. A | Relationship to RDB Direct Mapping (non-normative; Examples 25-29) | `appA_not_json` (`Examples2.lean`) | omitted | row added in the completion pass; informative, and its metadata (Examples 27, 29) is not JSON and uses undefined properties (Observation R4), so it is not run |
+| csv2rdf App. A | Relationship to RDB Direct Mapping (non-normative; Examples 25-29) | `appA_not_json` (`Examples2.lean`) | informative | non-normative appendix; its metadata (Examples 27, 29) is not JSON and uses undefined properties (Observation R4), so it is not run (`appA_not_json`, `Examples2.lean`) |
 | csv2json 4.2.1 | Minimal mode | `csv2jsonMinimal` | full |  |
 | csv2json 4.2.2 | Standard mode (group @id, notes, tables, @id, url, annotations, row, rownum, url, titles, row annotations, describes) | `csv2jsonStandard` | full |  |
 | csv2json 4.3 | Generating objects (subjects, @id, names from property URL compacted or decoded name, value URL, lists, single values, merging repeated names) | `generateObjects`, `mergeNames` | full |  |

@@ -345,6 +345,14 @@ theorem root_not_ontology :
     errKind (fromXml sampleParams docBase (N "Class" [A "IRI" "http://x/y"])) = "root-not-ontology" := by
   decide +kernel
 
+/-- Section 5: "Not all XML documents which are legal according to this schema correspond to
+structural correct OWL ontologies": there is a schema-valid tree that is not mapped to any
+ontology document. -/
+theorem schema_valid_not_all_ontologies :
+    ∃ t : XNode, validateDoc sampleParams t = [] ∧
+      errKind (fromXml sampleParams docBase t) = "root-not-ontology" :=
+  ⟨N "Class" [A "IRI" "http://x/y"], root_not_ontology.1, root_not_ontology.2⟩
+
 /-! ## Literals -/
 
 private def litOf (attrs : List (QName × String)) (txt : String) : Option Literal :=

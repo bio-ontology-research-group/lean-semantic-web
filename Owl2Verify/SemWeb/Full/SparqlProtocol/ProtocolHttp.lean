@@ -30,6 +30,20 @@ def Engine.AllowedHttp (e : Engine) (st : GraphStore) (r : Request) (resp : Resp
 instance (e : Engine) (st : GraphStore) (r : Request) (resp : Response) :
     Decidable (e.AllowedHttp st r resp) := inferInstanceAs (Decidable (_ = true))
 
+/-- Section 2 "All HTTP requirements for requests and responses must be followed": the HTTP
+requirements the model does not spell out (message syntax, caching, connection management,
+conditional requests, and the rest of RFC 2616) are the explicit argument `rfc2616`, a predicate
+on the exchange standing for conformance to RFC 2616; the rest is `Engine.responseOkHttp`. -/
+def Engine.responseOkRfc2616 (rfc2616 : Request → Response → Bool) (e : Engine) (st : GraphStore)
+    (r : Request) (resp : Response) : Bool :=
+  e.responseOkHttp st r resp && rfc2616 r resp
+
+theorem Engine.responseOkRfc2616_http (rfc2616 : Request → Response → Bool) (e : Engine)
+    (st : GraphStore) (r : Request) (resp : Response)
+    (h : e.responseOkRfc2616 rfc2616 st r resp = true) : e.responseOkHttp st r resp = true := by
+  simp only [Engine.responseOkRfc2616, Bool.and_eq_true] at h
+  exact h.1
+
 theorem Engine.allowedHttp_allowed (e : Engine) (st : GraphStore) (r : Request) (resp : Response)
     (h : e.AllowedHttp st r resp) : e.Allowed st r resp := by
   simp only [Engine.AllowedHttp, Engine.responseOkHttp, Bool.and_eq_true] at h

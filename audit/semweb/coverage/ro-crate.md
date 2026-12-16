@@ -20,11 +20,11 @@ imported.
 
 ## Summary
 
-- **Items:** 168 items, of which 134 full, 17 simplified, 9 parameter, 8 omitted.
-- **Lean:** 4,586 lines in 13 files (largest 495 lines); 98 theorems and 18 examples; no
+- **Items:** 168 items, of which 135 full, 14 simplified, 14 parameter, 0 omitted, 5 informative.
+- **Lean:** 4,629 lines in 13 files (largest 521 lines); 98 theorems and 18 examples; no
   `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`.
-- **Requirement table:** `requirements` in `Conformance` lists 106 checkable requirements (41
-  MUST/MUST NOT, 60 SHOULD/SHOULD NOT/RECOMMENDED/NOT RECOMMENDED, 5 informal), each a Boolean
+- **Requirement table:** `requirements` in `Conformance` lists 112 checkable requirements (42
+  MUST/MUST NOT, 65 SHOULD/SHOULD NOT/RECOMMENDED/NOT RECOMMENDED, 5 informal), each a Boolean
   check over parameters `Env` and a parsed document; `Conforms` holds when every MUST row
   passes (`conforms_iff`, proved).
 - **Three most important limits:**
@@ -35,8 +35,9 @@ imported.
      absolute IRIs as keys.
   2. Things outside JSON (HTTP retrieval, content negotiation, Signposting, ZIP and BagIt
      checksums, file-system safety of names, HTML of the RO-Crate Website) are parameters or
-     omitted; the HTML requirements of the RO-Crate Website ("valid HTML 5", "useful to
-     users", what `ro-crate-preview.html` SHOULD display) are not translated.
+     omitted; the HTML requirements of the RO-Crate Website ("valid HTML 5", what
+     `ro-crate-preview.html` SHOULD display) are answered by the caller (`Env.preview`), and
+     "useful to users" is a prose judgment.
   3. Several requirements are judgments in prose ("SHOULD be described with as much detail
      as possible", "useful to users", "SHOULD reference ... persistent identifiers", "use the
      about property for subjects") and are translated as simplified syntactic checks; RFC 3986
@@ -70,9 +71,9 @@ translated (note says why).
 | Structure / Detached | detached file name `${prefix}-ro-crate-metadata.json` | `detachedFileName`, `isDetachedMetadataFileName` | full | |
 | Structure / Website | `ro-crate-preview.html` in root; other resources in `ro-crate-preview_files/` | `websiteLocation`, `isWebsitePath` | full | |
 | Structure / Website | website files SHOULD NOT be in `hasPart` | `previewNotInHasPart` | full | |
-| Structure / Website | website MUST be valid HTML 5 | - | omitted | no HTML model (HTML is delegated; Observation 3 for the detached case) |
-| Structure / Website | website MUST be useful to users | - | omitted | prose judgment |
-| Structure / Website | preview SHOULD display root metadata as static HTML; link referenced entities | - | omitted | no HTML model |
+| Structure / Website | website MUST be valid HTML 5 | `PreviewProps.validHtml5`, `Env.preview`, requirement `website-valid-html5` | parameter | HTML is delegated: whether the website is a valid HTML 5 document is the explicit argument `Env.preview.validHtml5`, checked as a MUST row of the requirement table (Observation 3 for the detached case) |
+| Structure / Website | website MUST be useful to users | - | omitted | prose judgment Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
+| Structure / Website | preview SHOULD display root metadata as static HTML; link referenced entities | `PreviewProps`, `Env.preview`, requirements `preview-static-root-metadata`, `preview-referenced-entities`, `preview-keys-linked`, `preview-extra-resources` | parameter | HTML is delegated: each of the four SHOULD bullets (static root metadata; links, embedded entities and external links; keys linked to their definition; extra resources in `ro-crate-preview_files/`) is one field of `Env.preview`, checked as a SHOULD row |
 | Structure / Website | generating the website MUST link `sameAs` instead of the context IRI | `termLinkTarget`, `website_sameAs` | full | |
 | Structure / Self-describing | metadata SHOULD be self-contained | `selfContained` | simplified | every referenced `@id` is described or absolute |
 | Structure / Payload | file names SHOULD be file-system safe | `Env.fsSafe` | parameter | `refFsSafe` is a reference choice |
@@ -81,7 +82,7 @@ translated (note says why).
 | Metadata / Common principles 2 | entity MUST have `@type` | `allHaveType` | full | |
 | Metadata / Common principles 3 | `@type` SHOULD include a Schema.org type | `typeIncludesSchema`, `Env.isSchemaType` | parameter | the list of Schema.org types is a parameter |
 | Metadata / Common principles 4 | entity SHOULD have a `name` | `allNamed` | full | |
-| Metadata / Common principles 5 | property values follow Schema.org ranges | - | omitted | Schema.org ranges are not modelled |
+| Metadata / Common principles 5 | property values follow Schema.org ranges | `Env.propertyApplicable`, `propertiesApplicable`, requirement `properties-applicable` | parameter | the text is "properties SHOULD be applicable to the @type (or superclass) according to their definitions"; the domain relation of Schema.org (with superclasses) is the parameter `Env.propertyApplicable`; every property of an entity must be applicable to at least one of its types |
 | Metadata / Common principles 6 | references MUST use `{"@id"}` | `refsUseIdForm` | simplified | heuristic: a string value equal to a described `@id` (Observation 14) |
 | Metadata / Common principles 7 | entities SHOULD be reachable from the root | `reachableFromRoot`, `reachableIds` | full | |
 | Metadata / Differences from Schema.org | entities MUST NOT be nested | `noNestedEntities` | full | objects with `@id` and more keys are flagged |
@@ -148,7 +149,7 @@ translated (note says why).
 | Contextual / Subjects & keywords | subjects MUST use `about` | `subjectsUseAbout` | simplified | checks that `about` targets are references |
 | Contextual / Subjects & keywords | keywords as one comma-separated string | `keywordsSingleString` | simplified | informal |
 | Contextual / Thumbnails | thumbnail MUST be included | `thumbnailsIncluded` | full | |
-| Focus | mainEntity / mentions usage | `mainEntitySingleton` | simplified | informal; one main entity |
+| Focus | mainEntity / mentions usage | `mainEntitySingleton` | full | `mainEntity` is a singleton reference (at most one value, an `@id` reference); `mentions` states no constraint |
 | Provenance / Equipment | equipment SHOULD be described | `equipmentDescribed` | full | |
 | Provenance / Software | software SHOULD have version | `softwareVersioned` | full | |
 | Provenance / Recording changes | curation action MUST have object | `curationObjects`, `Env.isCuration` | full | |
@@ -187,7 +188,7 @@ translated (note says why).
 | JSON-LD / Describing entities | local ids SHOULD start with `#` | `localIdsConvention` | full | |
 | JSON-LD / Describing entities | single-element arrays SHOULD be unpacked | `singleArraysUnpacked`, `typeIsArray` | full | |
 | JSON-LD / Describing entities | order of `@graph` not significant | `jsonld_overview` | full | |
-| JSON-LD / RO-Crate JSON-LD Context | the term mappings | `roContextTerms`, `refCtx` | simplified | 129 of 2,899 keys (those used) |
+| JSON-LD / RO-Crate JSON-LD Context | the term mappings | `roContextTerms`, `refCtx` | parameter | the context file is another document: its term mappings are the explicit argument `Env.ctx`; `roContextTerms` / `refCtx` is a reference instance with the 129 terms the specification and its examples use (of 2,899 keys) |
 | JSON-LD / RO-Crate JSON-LD Context | clients SHOULD check conformsTo, not `@context` | `crateVersion` | full | |
 | JSON-LD / Extending RO-Crate | extra terms MUST be keys of `@context` | `termsDefined`, `termMapOf`, `localTerms` | simplified | compact and absolute IRIs accepted |
 | JSON-LD / Extending RO-Crate | SHOULD use the array form of `@context` | `contextArrayForm` | full | |
@@ -207,18 +208,18 @@ translated (note says why).
 | Relative URIs / Relativizing | relativize against root | `relativizeDoc`, `relativize`, `rel_relativize` | full | |
 | Relative URIs / Finding root in RDF | SPARQL query | `sparqlRoots`, `rel_sparql_255`, `sparql_multiple` | full | |
 | Relative URIs / RFC 3986 | resolution of references (Section 5.2) | `resolve`, `removeDotSegments`, `mergePaths` | full | RFC 5.4.1 examples pass |
-| Relative URIs / RFC 3986 | URI reference syntax | `validUriRef`, `uriCharsOk` | simplified | character-level check |
+| Relative URIs / RFC 3986 | URI reference syntax | `validUriRef`, `uriCharsOk` | parameter | RFC 3986 syntax is delegated to `UriOps.validRef`; the reference instance `validUriRef` is a character-level check |
 | Implementation / Combining with other packaging | BagIt: crate in `data/`, manifest complete, bagit.txt | `Bag`, `bagDeclared`, `bagManifestComplete`, `bagHasCrate`, `bagitTxtContent`, `bagRecommended`, `bagManifestOf_complete` | full | |
 | Implementation / Referencing external files | url consistent with fetch.txt RECOMMENDED | `fetchConsistent` | full | |
 | Implementation / ELN | single top folder | `elnRoot` | full | |
 | Implementation / Repository-specific identifiers | identifier PropertyValue | `rootIdentifierPropertyValue` | full | example invalid (Observation 22) |
-| Implementation / Data entities as web resources | data entities SHOULD be described with as much detail as possible | - | omitted | prose judgment |
-| Implementation / Generic tooling | tools SHOULD preserve unknown terms | - | omitted | about tool behaviour, not documents |
-| Changelog | changes from 1.1 | - | omitted | informative |
+| Implementation / Data entities as web resources | data entities SHOULD be described with as much detail as possible | - | omitted | prose judgment Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
+| Implementation / Generic tooling | tools SHOULD preserve unknown terms | - | informative | the saved text has no sentence that tools preserve unknown terms; the nearest statement ("RECOMMENDED to use JSON tooling to handle JSON syntax and escaping rules") is about the choice of tools, not about documents |
+| Changelog | changes from 1.1 | - | informative | informative |
 | Introduction | principles, running example | `intro_root`, `intro_conforms` | full | informative text, example checked |
 | Conformance | the conformance relation | `Req`, `requirements`, `Conforms`, `conforms_iff`, `requirementCounts_eq` | full | |
 | Conformance | RFC 2119 keywords | `Level` | full | |
-| Metadata / Schema.org vocabulary | Schema.org as base vocabulary | - | omitted | the vocabulary itself is not modelled |
+| Metadata / Schema.org vocabulary | Schema.org as base vocabulary | - | informative | the base-standard text ("Schema.org is the base metadata standard", standard names "should be used") is a description; the checkable parts are the rows on types, differences from Schema.org and the context |
 
 ## Validation
 

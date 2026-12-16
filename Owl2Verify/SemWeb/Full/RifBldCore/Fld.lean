@@ -124,5 +124,71 @@ example : hasArrow .p ⟨[.individual, .individual], none, .atomic⟩ = true ∧
     hasArrow .openlist ⟨[.individual], none, .individual⟩ = false ∧
     hasArrow .equal ⟨[.individual, .atomic], none, .atomic⟩ = false := by decide
 
+
+/-! ### 6.2 to 6.4: the specialisation statements; RIF-FLD's side is an argument
+
+RIF-FLD is another specification and is not transcribed.  What §6.2, §6.3 and §6.4 say about
+the relation of BLD to it is stated as a predicate on the FLD notion (an argument): the FLD
+semantic framework's entailment, its XML mapping χ[fld] and its general conformance.  The BLD
+side of each statement is translated in the rows of §3, §4.3 and §5. -/
+
+/-- §6.2 "Truth values. The set TV of truth values in RIF-BLD consists of two values, t and f".
+"Semantic multi-structures. ... a semantic multi-structure has the form (Î[ren], {I}), i.e. ...
+has only one semantic structure": a `MultiStruct` is a renaming and a single structure. -/
+theorem tv_two_values (v : TV) : v = .t ∨ v = .f := by cases v <;> simp
+
+theorem multistructure_single {P : DTB} {Lg : Lang} {K : Partition P} (M : MultiStruct P Lg K) :
+    ∃ ren I, M = ⟨ren, I⟩ := ⟨M.ren, M.I, rfl⟩
+
+/-- §6.2 "Logical entailment. ... For RIF-BLD, this set [of intended semantic structures] is
+defined as the set of all models": the entailment of the FLD framework (`fldEntails`, for the
+set of all models) is the BLD entailment, on every pair of formulas. -/
+def FldEntailmentIsBLD (P : DTB) (Lg : Lang) (K : Partition P)
+    (fldEntails : AnyFormula → AnyFormula → Prop) : Prop :=
+  ∀ φ ψ, fldEntails φ ψ ↔ RifBldCore.Entails P Lg K φ ψ
+
+/-- §6.3 "When restricted to well-formed RIF-BLD formulas, χ[fld] coincides with the BLD-to-XML
+mapping χ[bld]." `chiFld` is FLD's mapping (an argument). -/
+def FldXmlCoincides (r : Reading) (L : Lang) (chiFld : Bool → Expr → XNode) : Prop :=
+  ∀ pred φ, wfFormula r L φ = true → chiFld pred φ = chi pred φ
+
+/-- §6.4 "the general definition of conformance in RIF-FLD yields the notion of conformant
+BLD[T,E] producers and consumers": FLD's consumer and producer conformance (arguments) instantiate
+to those of §5 for the BLD[T,E] formulas. -/
+def FldConformanceIsBLD {Lp : Type} (r : Reading) (Lg : Lang) (T : String → Prop) (E : List Schema)
+    (entB : AnyFormula → AnyFormula → Prop) (entL : Lp → Lp → Prop)
+    (fldConsumer : (AnyFormula → Lp) → Prop) (fldProducer : (Lp → AnyFormula) → Prop) : Prop :=
+  (∀ μ, fldConsumer μ ↔ ConformantConsumer (IsBLDTEAny r Lg T E) entB entL μ) ∧
+  (∀ ν, fldProducer ν ↔ ConformantProducer (IsBLDTEAny r Lg T E) entB entL ν)
+
+/-- §6.4 "BLD further requires strictness, i.e., that ... T are precisely the datatypes/symbol
+spaces and E are the external schemas specified in [RIF-DTB]". -/
+def StrictTE (P : DTB) (dtbSchemas : List Schema) (T : String → Prop) (E : List Schema) : Prop :=
+  (∀ s, T s ↔ (P.required s ∨ s = rifIri ∨ s = rifLocal)) ∧ E = dtbSchemas
+
+/-- A strict BLD producer is a conformant BLD[T,E] producer for the DTB sets (`StrictProducer`). -/
+theorem strict_producer_is_conformant {Lp : Type} (r : Reading) (Lg : Lang) (P : DTB)
+    (dtbSchemas : List Schema) (entB : AnyFormula → AnyFormula → Prop) (entL : Lp → Lp → Prop)
+    (ν : Lp → AnyFormula) :
+    StrictProducer r Lg P dtbSchemas entB entL ν ↔
+      ConformantProducer (IsBLDTEAny r Lg (fun s => P.required s ∨ s = rifIri ∨ s = rifLocal)
+        dtbSchemas) entB entL ν := Iff.rfl
+
+/-! ### Core §3 and §4: the relation to RIF-PRD; PRD's side is an argument -/
+
+/-- Core §3 "RIF-Core is a syntactic subset of RIF-PRD": every well-formed Core formula is a
+formula of PRD (`prdFormula`, an argument). -/
+def CoreSubsetOfPrd (r : Reading) (L : Lang) (prdFormula : Expr → Prop) : Prop :=
+  ∀ φ, Core.wfCore r L φ = true → prdFormula φ
+
+/-- Core §4 "the semantics of RIF-Core is also identical to the semantics of RIF-PRD for that
+subset": PRD's entailment (`prdEntails`, an argument) agrees with the Core (= BLD) entailment on
+well-formed Core formulas.  The earlier audit's findings RIF-1 and RIF-2 say that PRD's
+operational semantics does not satisfy this (see the observations). -/
+def CoreSemanticsIsPrd (r : Reading) (L : Lang) (P : DTB) (K : Partition P)
+    (prdEntails : Expr → Expr → Prop) : Prop :=
+  ∀ φ ψ, Core.wfCore r L φ = true → Core.wfCore r L ψ = true →
+    (prdEntails φ ψ ↔ Core.Entails P L K (.form φ) (.form ψ))
+
 end Fld
 end Owl2Verify.SemWeb.Full.RifBldCore

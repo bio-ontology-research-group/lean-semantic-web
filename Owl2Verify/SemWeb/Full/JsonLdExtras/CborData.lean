@@ -480,6 +480,32 @@ def regRange (id : Nat) : RegRange :=
   if id ≤ 255 then .reserved else if id ≤ 65535 then .specificationRequired
   else .firstComeFirstServed
 
+/-- §5.1.1 a registration request: "must be in the form of pull requests ... must include: the
+registry entry ID requested, the use case for the registry entry, a .yml file added to the
+tables directory, with the Registry Entry ID requested as the filename"; for 256–65,535 "a mature
+specification or standard document from a recognized standards developing organization (SDO)
+must be provided alongside the request". -/
+structure RegistrationRequest where
+  id : Nat
+  useCase : String
+  viaPullRequest : Bool
+  tablesFileName : String
+  sdoDocument : Option String
+
+/-- §5.1.1 the request satisfies the stated form.  `acceptable` is the delegated judgement
+"similar criteria to how the W3C evaluates organizations and documents for allowing or
+disallowing normative reference from a W3C standard"; IDs 0–255 are reserved, so not
+requestable. -/
+def RegistrationRequest.Ok (acceptable : String → Prop) (r : RegistrationRequest) : Prop :=
+  r.viaPullRequest = true ∧ r.useCase ≠ "" ∧ r.tablesFileName = toString r.id ++ ".yml" ∧
+  regRange r.id ≠ .reserved ∧
+  (regRange r.id = .specificationRequired → ∃ d, r.sdoDocument = some d ∧ acceptable d)
+
+/-- §5.1.1 "These requests will undergo expert review before allocation" (256–65,535);
+requests for 65,536 and above "will be merged ... without additional review". -/
+def RegistrationRequest.NeedsExpertReview (r : RegistrationRequest) : Prop :=
+  regRange r.id = .specificationRequired
+
 /-- §5.1 well-formedness of an entry: "Registry Entry ID: A positive integer" (Observation 9 on
 the range 0-255). -/
 def RegistryEntry.WF (e : RegistryEntry) : Prop := e.id > 0

@@ -16,9 +16,9 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.RdfSchema`): `Owl2Verify/SemWeb/Fu
 
 ## Summary
 
-109 items in the inventory (rows below): 93 full, 3 simplified, 2 parameter, 11 omitted (before the completion pass: 104 items, 84 full, 7 simplified, 2 parameter, 11 omitted). The 11 omitted rows are informal or non-normative prose with no formal content (Section 4, container intent, the "hen house" analogy, "human readable", "no meaning on its own", "does not define a top property", the RDF Concepts datatype model); the 3 simplified rows are informal words inside formal statements ("has one item", "empty", value spaces of abstract datatypes).
+109 items in the inventory (rows below): 93 full, 3 simplified, 3 parameter, 0 omitted, 10 informative. The informative rows are informal or non-normative prose with no formal content (Section 4, container intent, the "hen house" analogy, "human readable", "no meaning on its own", "does not define a top property"); the 3 simplified rows are informal words inside formal statements ("has one item", "empty", value spaces of abstract datatypes); the 3 parameter rows delegate to other documents (see their notes).
 
-Lean: 2,534 lines in 12 files (umbrella `RdfSchema.lean` plus 11 parts), 145 theorems (39 decidable checks proved by `decide +kernel` over the vocabulary, documents and tables, 45 prose entailments in `Claims.lean`, 26 in `Semantics.lean` for the bridge, rule soundness and axioms, 2 in `Vocab.lean`, 33 in `Completion.lean`: countermodels, consistency checks, n-ary statements, rules rdfs4a/4b), one second RDFS interpretation `cmModel`, no `example`, no `sorry`, no `axiom`, no `native_decide`. Every file compiles with zero errors. The entailment, countermodel and soundness theorems depend only on `propext`, `Classical.choice`, `Quot.sound`; the `decide +kernel` checks depend on no axiom or on `propext` only.
+Lean: 2,553 lines in 12 files (umbrella `RdfSchema.lean` plus 11 parts), 146 theorems (39 decidable checks proved by `decide +kernel` over the vocabulary, documents and tables, 45 prose entailments in `Claims.lean`, 26 in `Semantics.lean` for the bridge, rule soundness and axioms, 2 in `Vocab.lean`, 33 in `Completion.lean`: countermodels, consistency checks, n-ary statements, rules rdfs4a/4b), one second RDFS interpretation `cmModel`, no `example`, no `sorry`, no `axiom`, no `native_decide`. Every file compiles with zero errors. The entailment, countermodel and soundness theorems depend only on `propext`, `Classical.choice`, `Quot.sound`; the `decide +kernel` checks depend on no axiom or on `propext` only.
 
 The three most important limits, in plain words:
 1. RDF Schema 1.1 has no semantics of its own. The model theory is the RDFS interpretation structure of the earlier fragment of RDF 1.1 Semantics (datatypes are abstract elements, language tags are lower-cased strings), imported, not re-derived.
@@ -50,14 +50,14 @@ Status: full, simplified, parameter, omitted. "Sem" = RDFS interpretation of RDF
 | 2.3 | rdfs:Literal instance of Class, subclass of Resource | `S2_3_Literal`, specStmts 2.3 | full | |
 | 2.4 | Datatype both instance and subclass of Class | `S2_4_Datatype`, specStmts 2.4 | full | |
 | 2.4 | "Each instance of rdfs:Datatype is a subclass of rdfs:Literal" | `S2_4_datatype_instances` | full | |
-| 2.4 | "All instances of rdfs:Datatype correspond to the RDF model of a datatype" | none | omitted | not formal (refers to RDF Concepts) |
+| 2.4 | "All instances of rdfs:Datatype correspond to the RDF model of a datatype" | `DatatypesCorrespond`, `datatypesCorrespond_langString` | parameter | every node typed rdfs:Datatype satisfies the argument `isRdfDatatype`, which stands for RDF Concepts |
 | 2.5 | rdf:langString instance of Datatype, subclass of Literal | `S2_5_langString`, specStmts 2.5 | full | for D = {langString, xsd:string} |
 | 2.6 | rdf:HTML instance of Datatype, subclass of Literal (non-normative) | specStmts 2.6, `S2_6_7_HTML_XMLLiteral_not_derived`, `S2_6_7_HTML_XMLLiteral_not_entailed` | full | statement transcribed; instance part not RDFS-valid (countermodel `cmModel`), subclass part not derivable (see O3) |
 | 2.7 | rdf:XMLLiteral instance of Datatype, subclass of Literal (non-normative) | specStmts 2.7, `S2_6_7_HTML_XMLLiteral_not_derived`, `S2_6_7_HTML_XMLLiteral_not_entailed` | full | as 2.6 |
 | 2.8 | rdf:Property instance of rdfs:Class | `S2_8_Property_is_Class`, specStmts 2.8 | full | |
 | 3 | subproperty: "all pairs of resources related by P are also related by P'" | `S3_subproperty_pairs` | full | |
-| 3 | "This specification does not define a top property" | none | omitted | negative statement, no formal content |
-| 3 | Note: domain/range give no class-local restrictions | none | omitted | informal |
+| 3 | "This specification does not define a top property" | none | informative | a negative statement ("does not define a top property"); no requirement |
+| 3 | Note: domain/range give no class-local restrictions | none | informative | informal |
 | 3.1 | rdfs:range is an instance of rdf:Property | specStmts 3.1, `S3_1_range_vocabulary` | full | |
 | 3.1 | "P rdfs:range C" states P is a Property, C a Class | `S3_1_range_typing` | full | |
 | 3.1 | objects of P-triples are instances of C | `S3_1_range_values` | full | |
@@ -81,17 +81,17 @@ Status: full, simplified, parameter, omitted. "Sem" = RDFS interpretation of RDF
 | 3.5 | "The rdfs:subPropertyOf property is transitive" | `S3_5_subPropertyOf_transitive` | full | |
 | 3.5 | domain and range Property | specStmts 3.5, `S3_5_subPropertyOf_typing` | full | |
 | 3.6 | rdfs:label instance of Property, domain Resource, range Literal | specStmts 3.6, `S3_6_label` | full | |
-| 3.6 | "L is a human readable label for R"; multilingual labels | none | omitted | informal |
+| 3.6 | "L is a human readable label for R"; multilingual labels | none | informative | informal |
 | 3.7 | rdfs:comment instance of Property, domain Resource, range Literal | specStmts 3.7, `S3_7_comment` | full | |
-| 3.7 | "L is a human readable description of R" | none | omitted | informal |
-| 4 | Using domain and range (non-normative) | none | omitted | "does not say whether or how an application should use it": no formal content |
-| 5.1 | containers: Bag/Seq/Alt informal intent ("intended to be unordered" etc.) | none | omitted | informal, non-normative |
+| 3.7 | "L is a human readable description of R" | none | informative | informal |
+| 4 | Using domain and range (non-normative) | none | informative | section is marked non-normative and says the specification "does not say whether or how an application should use it" |
+| 5.1 | containers: Bag/Seq/Alt informal intent ("intended to be unordered" etc.) | none | informative | informal, non-normative |
 | 5.1 | "The same resource may appear in a container more than once ... a container may be contained in itself" | `S5_1_container_repeat_and_self` | full | added: RDFS-consistency in the fragment's `rdfsModel` |
-| 5.1 | "a property of a container is not necessarily a property of all of its members" (hen house) | none | omitted | informal analogy; a non-entailment would need a model with a partial user property, not built |
+| 5.1 | "a property of a container is not necessarily a property of all of its members" (hen house) | none | informative | informal analogy; a non-entailment would need a model with a partial user property, not built |
 | 5.1 | Bag, Seq, Alt "formally no different" | `container_classes_symmetric` | full | renaming symmetry of the three graphs; the model-theoretic symmetry is not proved |
 | 5.1.1 | rdfs:Container superclass of Bag, Seq, Alt | specStmts 5.1.1, `S5_1_containers` | full | Container being an instance of Class is from Table 6.1 and the namespace document, not the 5.1.1 sentence |
 | 5.1.2-5.1.4 | Bag, Seq, Alt subclass of Container | specStmts 5.1.2-4, `S5_1_containers` | full | |
-| 5.1.4 | "The first member ... rdf:_1 ... is the default choice" | none | omitted | informal |
+| 5.1.4 | "The first member ... rdf:_1 ... is the default choice" | none | informative | informal |
 | 5.1.5 | CMP has instances rdf:_1, rdf:_2 ... | `S5_1_5_cmp_instance` | full | n ≥ 1, for every n |
 | 5.1.5 | CMP subclass of rdf:Property | specStmts 5.1.5, `S5_1_5_CMP_sub_Property` | full | |
 | 5.1.5 | "Each instance of CMP is an rdfs:subPropertyOf the rdfs:member property" | `S5_1_5_cmp_instance` | full | for the rdf:_n (the Sem condition `cmp_sub` covers all instances) |
@@ -113,11 +113,11 @@ Status: full, simplified, parameter, omitted. "Sem" = RDFS interpretation of RDF
 | 5.3.3 | rdf:predicate: same; "that P is an instance of rdf:Property" | specStmts 5.3.3, `S5_3_reification`, `S5_3_3_predicate_not_Property`, `S5_3_3_predicate_not_Property_entailed`, `S5_3_3_predicate_not_Property_allRules` | full | clause transcribed and proved NOT entailed (countermodel `cmModel`; O1, RDF 1.1 erratum 31, fixed in RDF 1.2) |
 | 5.3.4 | rdf:object | specStmts 5.3.4, `S5_3_reification` | full | |
 | 5.4.1 | rdfs:seeAlso instance of Property, domain/range Resource | specStmts 5.4.1, `S5_4_utility` | full | |
-| 5.4.1 | "O may provide additional information about S ... not required to be retrievable" | none | omitted | informal |
+| 5.4.1 | "O may provide additional information about S ... not required to be retrievable" | none | informative | informal |
 | 5.4.2 | rdfs:isDefinedBy instance of Property, domain/range Resource | specStmts 5.4.2, `S5_4_utility` | full | |
 | 5.4.2 | "rdfs:isDefinedBy is a subproperty of rdfs:seeAlso" | specStmts 5.4.2, `S5_4_2_isDefinedBy` | full | |
 | 5.4.3 | rdf:value instance of Property, domain/range Resource | specStmts 5.4.3, `S5_4_utility` | full | |
-| 5.4.3 | "rdf:value has no meaning on its own" | none | omitted | negative statement |
+| 5.4.3 | "rdf:value has no meaning on its own" | none | informative | "rdf:value has no meaning on its own": a statement without a condition |
 | 5.4.3 | Example 1 (weight with rdf:value 2.4, units) | `example1_resources` | full | blank node replaced by an IRI, literal as an arbitrary node |
 | 6.1 | Table "RDF classes", 15 rows (name, comment) | `tab61`, `tab61Triples` | full | |
 | 6.1 | each row is a class: prose vs table | `tab61_vs_prose` | full | table adds the three datatypes as classes |

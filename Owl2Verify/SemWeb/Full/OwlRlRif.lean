@@ -26,4 +26,5 @@ No definition is imported from, or copied out of, other Owl2Verify/SemWeb/Full m
 -/
 import Owl2Verify.SemWeb.Full.OwlRlRif.Evaluate2
 import Owl2Verify.SemWeb.Full.OwlRlRif.ProvDc
+import Owl2Verify.SemWeb.Full.OwlRlRif.Prefixes
 

@@ -10,8 +10,8 @@
 
 ## Summary
 
-- Inventory: 200 items (152 full, 14 simplified, 10 parameter, 24 omitted). WAC: 80 rows; ACL ontology: 23 rows (every class and property one row); Solid Protocol: 97 rows (one row per marked requirement, grouped where several identical-status requirements share one sentence). Nothing in either document is marked "omitted: not reached"; omitted rows are non-normative text, client freedoms, or obligations without formal content.
-- Lean: 3620 lines in 12 files; 165 theorems (no `example` declarations), of which 56 are `decide +kernel` checks on the executable model (worked examples, ontology data, the N3 Patch example, the WAC-Allow grammar, the reference server on a small storage) and the rest are proofs. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. Checked with `#print axioms` (scratch file): main theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`effAcl_fuel_enough` on `propext`, `Quot.sound`).
+- Inventory: 200 items (157 full, 2 simplified, 15 parameter, 0 omitted, 26 informative). WAC: 80 rows; ACL ontology: 23 rows (every class and property one row); Solid Protocol: 97 rows (one row per marked requirement, grouped where several identical-status requirements share one sentence). Informative rows are non-normative text, client freedoms ("can", MAY) and definitions of terms; the two simplified rows are the Note "Container Permissions" (recursive deletion is not offered) and the contained resource metadata (counters for sizes and times).
+- Lean: 3758 lines in 12 files; 174 theorems (no `example` declarations), of which 56 are `decide +kernel` checks on the executable model (worked examples, ontology data, the N3 Patch example, the WAC-Allow grammar, the reference server on a small storage) and the rest are proofs. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. Checked with `#print axioms` (scratch file): main theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`effAcl_fuel_enough` on `propext`, `Quot.sound`).
 - Organisation: WAC itself (Effective ACL Resource Algorithm, Authorization Conformance, evaluation with origins, access modes, WAC-Allow) is a set of executable definitions in `Wac`, `WacAllow`; the Solid Protocol is translated as clause predicates over server transitions (`Clauses`) plus one executable reference server (`Server`) that enforces WAC; `Proofs*` show the reference server meets the clauses marked "Proved" below. Central result: `serve_2xx_authorized` / `core_change_authorized` (every 2xx answer and every change of state follows a successful WAC evaluation), with `serve_wac_server_read/create/update/delete/control_operation` showing the requirements evaluated include the normative ones of WAC 5.3.1.
 - The three most important limits, in plain words: (1) HTTP, TLS, authentication, content parsing (Turtle, JSON-LD, N3), group-document dereferencing, notifications and LDN are parameters or outside the model; requests and responses are records of the fields the clauses mention. (2) Some server clauses are proved only on examples (trailing-slash uniqueness and the root ACL Control invariant are not proved to be preserved by every request; POST URI assignment, intermediate containers, 405 for unsupported methods are checked on examples), and the PATCH forms of the protected-triples clauses are implemented but not proved. (3) Where the texts leave choices open or disagree (inherited `acl:accessTo`, the target of the create requirement, origin and agent in one or two Authorizations, the WAC-Allow grammar against its error handling, blank nodes in N3 Patch insertions) one documented reading is taken (Observations).
 
@@ -19,7 +19,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| WAC 1.1 | Term "URI", "resource" | `Uri`, `Uri.str`, `Uri.wf` | simplified | A record (origin, path segments, trailing slash, auxiliary tag); RFC 3986 parsing and resolution are not modelled. |
+| WAC 1.1 | Term "URI", "resource" | `Uri`, `Uri.str`, `Uri.wf` | simplified | A record (origin, path segments, trailing slash, auxiliary tag): the URI is given in parsed form; RFC 3986 parsing and resolution are the delegated part and are not modelled. Status simplified: the delegated part is a fixed record, not an explicit argument. |
 | WAC 1.1 | Term "container resource", "root container" | `AclStore.container`, `Uri.parent`, `Uri.root`, `Uri.isContainer` | full | WAC leaves the hierarchy abstract: a field of `AclStore`; instantiated with the slash hierarchy of Solid 3.1. |
 | WAC 1.1 | Term "ACL resource" | `AclStore.aclOf`, `AclStore.aclDoc`, `Graph` | full |  |
 | WAC 1.1 | Term "Authorization" | `Authz`, `describe` | full |  |
@@ -27,13 +27,13 @@
 | WAC 1.1 | Terms "agent", "agent group", "agent class" | `Ctx.agent`, `groupMember`, `Authz.matchesAgent` | full |  |
 | WAC 1.1 | Term "origin" | `Ctx.origin` | full |  |
 | WAC 1.2 | Prefixes rdf, acl, foaf, vcard | `rdfNs`, `aclNs`, `foafNs`, `vcardNs` | full |  |
-| WAC 1.3 | Conformance key words; non-normative parts | - | omitted | No formal content. |
-| WAC 2 | HTTP Interactions (non-normative) | - | omitted |  |
+| WAC 1.3 | Conformance key words; non-normative parts | - | informative | No formal content. |
+| WAC 2 | HTTP Interactions (non-normative) | - | informative | Non-normative section. |
 | WAC 3.1 | #server-link-acl: Link rel=acl to the associated ACL resource | `wac_server_link_acl`, `serve_wac_server_link_acl` | full | Proved for the reference server (in-scope requests to subject resources). |
 | WAC 3.1 | #server-resource-acl-max: at most one ACL resource per resource | `AtMostOneAcl`, `aclOf_at_most_one`, `wac_server_resource_acl_max`, `serve_wac_server_resource_acl_max` | full | Function form of the association, and at most one `acl` link per response (proved). |
 | WAC 3.1 | #client-link-acl: clients discover the ACL resource from the Link header | `clientDiscoverAcl`, `client_discovers_acl` | full | Client side as a function on responses. |
-| WAC 3.1 | #client-acl-uri: clients MUST NOT derive the ACL URI by string operations | `clientDiscoverAcl` | simplified | Holds by construction of the client function; not a statement about arbitrary clients. |
-| WAC 3.1 | Notes "ACL Resource URI Security", "URI Origin" | - | omitted | Non-normative; the reference server keeps ACL resources on the subject's origin. |
+| WAC 3.1 | #client-acl-uri: clients MUST NOT derive the ACL URI by string operations | `wac_client_acl_uri`, `linkClient`, `linkClient_acl_uri` | full | A client is a function from the resource URI and the response to the ACL URI it uses; the requirement is that the result does not depend on the resource URI. The link-following client `clientDiscoverAcl` satisfies it. |
+| WAC 3.1 | Notes "ACL Resource URI Security", "URI Origin" | - | informative | Non-normative; the reference server keeps ACL resources on the subject's origin. |
 | WAC 3.2 | ACL resource is an RDF document holding Authorizations | `AclStore.aclDoc`, `authorizations` | full |  |
 | WAC 3.2 | #server-get-acl-turtle | `wac_server_get_acl_turtle`, `serve_wac_server_get_acl_turtle` | full | Proved (neither 405 nor 406) for in-scope requests. |
 | WAC 3.2 | #server-acl-without-representation (inheritance needs no representation) | `InheritNoRep`, `wac_server_acl_without_representation_holds` | full |  |
@@ -45,7 +45,7 @@
 | WAC 4.1 | acl:default | `Authz.default`, `evalAuths` | full | Applies to resources whose effective ACL resource is the container's (Observation 3). |
 | WAC 4.2 | acl:mode and the four modes Read, Write, Append, Control | `Mode`, `Mode.iri`, `Authz.allowedModes` | full |  |
 | WAC 4.2 | Note: acl:Access superclass not used for matching; Append subclass of Write | `Mode.ofIri`, `append_sub_write`, `modes_sub_access` | full |  |
-| WAC 4.2 | Notes "URI Ownership", "Loss of Control Mitigation" | - | omitted | Non-normative. |
+| WAC 4.2 | Notes "URI Ownership", "Loss of Control Mitigation" | - | informative | Non-normative. |
 | WAC 4.3 | acl:agent | `Authz.matchesAgent` | full |  |
 | WAC 4.3 | acl:agentClass with foaf:Agent and acl:AuthenticatedAgent | `Authz.matchesAgent` | full | Other agent classes match nobody. |
 | WAC 4.3 | acl:agentGroup, members by vcard:hasMember | `groupMember`, `Env.groupDoc` | parameter | Dereferencing the group is the parameter `Env.groupDoc`; the membership test itself is literal. |
@@ -53,20 +53,20 @@
 | WAC 5 | Servers evaluate the Authorizations of referenced resources | `authorized`, `core` | full |  |
 | WAC 5.1 | Effective ACL Resource Algorithm (steps 1-4) | `effAclAux`, `effAclAnchor`, `effAcl_own`, `effAcl_inherit` | full | Bounded loop (fuel depth + 1); `effAcl_fuel_enough` proves the fuel suffices when the root has an ACL representation. |
 | WAC 5.1 | "Returns string (the URI of an ACL Resource)" | `effectiveAcl` | full |  |
-| WAC 5.1 | Note "Effective ACL Resource Alternatives" | - | omitted | Non-normative. |
+| WAC 5.1 | Note "Effective ACL Resource Alternatives" | - | informative | Non-normative. |
 | WAC 5.2 | Authorization Conformance (four bullets) | `Authz.applicable` | full | Checked by `not_applicable`. |
 | WAC 5.3 | Evaluation stops when all requests granted; non-matching Authorizations have no effect; else denied | `needGranted`, `authorized` | full |  |
 | WAC 5.3 | Explicit (accessTo) or inherited (default) evaluation | `evalAuths` | full | Observation 3 on the reading. |
 | WAC 5.3 | Mode that is a limitation of another: either mode grants | `Mode.implies`, `Mode.implies_table`, `granted_write_appendWrite` | full |  |
 | WAC 5.3 | acl:origin only considered with an Origin header | `modeGranted` | full |  |
-| WAC 5.3.1 | General description of read / write / append / control operations | `Op` | simplified | Operations are classified by method and target state. |
+| WAC 5.3.1 | General description of read / write / append / control operations | `Op` | informative | Opening description ("Generally: ...") of the operations; the requirements follow in the next rows and are translated by `Op`. |
 | WAC 5.3.1 | #server-read-operation | `opNeeds`, `wac_server_read_operation`, `serve_wac_server_read_operation` | full | Proved. |
 | WAC 5.3.1 | #server-create-operation | `wac_server_create_operation`, `wac_server_create_operation_post`, proofs of the same names | full | Proved for PUT/PATCH (target and intermediate containers) and POST. |
 | WAC 5.3.1 | #server-update-operation | `wac_server_update_operation`, `serve_wac_server_update_operation` | full | Proved. |
 | WAC 5.3.1 | #server-delete-operation | `wac_server_delete_operation`, `serve_wac_server_delete_operation` | full | Proved. |
 | WAC 5.3.1 | #server-control-operation | `wac_server_control_operation`, `serve_wac_server_control_operation` | full | Proved (any method but OPTIONS). |
-| WAC 5.3.1 | Note "Container Permissions" | `newResources`, `reqNeeds` | simplified | Intermediate containers get the create requirements; recursive container deletion is not offered (409). |
-| WAC 5.3.1 | Note "Reinstated Resource Permissions" | `St.del` | omitted | Non-normative; the reference server deletes the ACL resource with its subject. |
+| WAC 5.3.1 | Note "Container Permissions" | `newResources`, `reqNeeds` | simplified | Intermediate containers get the create requirements (`newResources`, `reqNeeds`); recursive container deletion is not offered by the reference server (409), so the second paragraph has no object. |
+| WAC 5.3.1 | Note "Reinstated Resource Permissions" | `St.del` | informative | Non-normative; the reference server deletes the ACL resource with its subject. |
 | WAC 5.3.1 | Note table: ACL resource target needs Control only | `methodNeeds`, `reqNeeds` | full | OPTIONS needs nothing (choice). |
 | WAC 5.3.1 | Note table: GET needs Read | `methodNeeds` | full | HEAD read like GET. |
 | WAC 5.3.1 | Note table: POST needs Append or Write | `methodNeeds` | full | Target of the POST; the normative create requirement on the new member is added (Observation 4). |
@@ -82,7 +82,7 @@
 | WAC 5.3.4 | #server-wac-allow | `wac_server_wac_allow`, `serve_wac_server_wac_allow` | full | Proved. |
 | WAC 5.3.4 | #client-wac-allow | `clientPrivileges` | full |  |
 | WAC 5.3.4 | #server-cors-aceh-wac-allow | `wac_server_cors_aceh_wac_allow`, `serve_wac_server_cors_aceh_wac_allow` | full | Proved. |
-| WAC 6.1 | ABNF `wac-allow` (header line) | `wacAllowP` | simplified | The field value only; header-name framing is HTTP's. |
+| WAC 6.1 | ABNF `wac-allow` (header line) | `wacAllowP` | simplified | The field value is translated (`wacAllowP`); the header-name framing and field syntax of the line are HTTP's (RFC 9110) and are the delegated part. Status simplified: the delegated part is not an explicit argument. |
 | WAC 6.1 | ABNF `access-param` | `accessParamP` | full |  |
 | WAC 6.1 | ABNF `permission-group = 1*ALPHA` | `accessParamP` | full |  |
 | WAC 6.1 | ABNF `access-modes` | `accessModesP` | full |  |
@@ -92,13 +92,13 @@
 | WAC 6.1 | access-mode corresponds to the ontology's modes | `accessModeOf`, `Mode` | full |  |
 | WAC 6.1 | #client-wac-allow-parsing (error handling, ignore non-matching, skip unrecognised) | `clientWacAllow`, `wacAllow_bad`, `wacAllow_unrecognised` | full | Relaxed pattern for modes (Observation 5). |
 | WAC 6.2 | `acl` link relation registration | `aclLinkRelation` | full |  |
-| WAC 7 | Extensions MUST NOT contradict WAC | - | omitted | No formal content. |
-| WAC 7.1 | Authorization Extensions, acl:accessToClass (non-normative) | `Authz.accessToClass` | simplified | Read from the graph, not evaluated. |
+| WAC 7 | Extensions MUST NOT contradict WAC | - | omitted | No formal content. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
+| WAC 7.1 | Authorization Extensions, acl:accessToClass (non-normative) | `Authz.accessToClass` | informative | Non-normative extension; the property is read from the graph (`Authz.accessToClass`) but the text states no requirement. |
 | WAC 7.2 | Unrecognised modes MUST NOT stop processing; continue as if absent | `unrecognised_modes_ignored` | full | Proved. |
 | WAC 7.2 | Foreign-namespaced modes MUST NOT cause increased access | `foreign_modes_no_increase`, `foreign_mode` | full | Proved. |
-| WAC 7.3 | Permission Inheritance Extensions (non-normative) | - | omitted |  |
-| WAC 7.4 | Distinct Effective ACL Resource Extensions (non-normative) | - | omitted |  |
-| WAC 8 | Considerations, review questionnaire | - | omitted | Non-normative. |
+| WAC 7.3 | Permission Inheritance Extensions (non-normative) | - | informative | Non-normative. |
+| WAC 7.4 | Distinct Effective ACL Resource Extensions (non-normative) | - | informative | Non-normative. |
+| WAC 8 | Considerations, review questionnaire | - | informative | Non-normative. |
 | ACL ontology | Class acl:Access | `aclClasses` | full |  |
 | ACL ontology | Class acl:Append (subClassOf Access, Write) | `aclClasses` | full |  |
 | ACL ontology | Class acl:AuthenticatedAgent (subClassOf foaf:Agent) | `aclClasses` | full |  |
@@ -120,12 +120,12 @@
 | ACL ontology | Property acl:origin | `aclProps` | full |  |
 | ACL ontology | Property acl:owner | `aclProps` | full | Not used by WAC. |
 | ACL ontology | Ontology header (foaf:topic, dct:title, rdfs:comment) | `aclHeader` | full |  |
-| ACL ontology | rdfs:label language tags and rdfs:comment texts | `ClassDecl`, `PropDecl` | simplified | Labels exact with an `en` flag; comments abbreviated (usually the first sentence). |
+| ACL ontology | rdfs:label language tags and rdfs:comment texts | `ClassDecl`, `PropDecl` | full | Labels exact with an `en` flag; comments are the exact texts of the Turtle file (including line breaks and indentation), also the ontology header comment. |
 | ACL ontology | Graph of the ontology (93 statements) and subclass closure | `Ont.toGraph`, `aclOntology_graph_size`, `Ont.subClassOfPlus` | full |  |
-| Solid 1.1 | Terms storage, owner, read / write / append operation, resource metadata | `St`, `St.owners`, `Op`, `St.metadata` | simplified |  |
+| Solid 1.1 | Terms storage, owner, read / write / append operation, resource metadata | `St`, `St.owners`, `Op`, `St.metadata` | informative | Definitions of terms; they state no requirement (the requirements on storages and owners are separate rows). |
 | Solid 1.2 | Prefixes ldp, solid, pim, dcterms, stat | `ldpNs` ... `statNs` | full | Observation 13 on `stat`. |
-| Solid 1.3 | Conformance, classes of products, interoperability | - | omitted | No formal content. |
-| Solid 1.4 | Relationship to LDP (non-normative) | - | omitted |  |
+| Solid 1.3 | Conformance, classes of products, interoperability | - | informative | No formal content. |
+| Solid 1.4 | Relationship to LDP (non-normative) | - | informative | Non-normative. |
 | Solid 2.1 | #server-http, #server-caching, #server-http-11, #server-http-2 | `Req`, `Resp` | parameter | HTTP is a record model. |
 | Solid 2.1 | #server-tls-https (SHOULD) | `Req.insecure` | parameter |  |
 | Solid 2.1 | #server-tls-https-redirect | `sp_server_tls_https_redirect`, `serve_sp_server_tls_https_redirect` | full | Proved. |
@@ -133,36 +133,36 @@
 | Solid 2.1 | #server-content-type-includes | `sp_server_content_type_includes`, `serve_sp_server_content_type_includes` | full | Proved. |
 | Solid 2.1 | #server-content-type-missing: 400 | `sp_server_content_type_missing`, `serve_sp_server_content_type_missing` | full | Proved. |
 | Solid 2.2 | #client-http, #client-caching, #client-http-11, #client-http-2 | - | parameter |  |
-| Solid 2.2 | #client-authentication-different-credentials (MAY) | - | omitted | Client freedom. |
+| Solid 2.2 | #client-authentication-different-credentials (MAY) | - | informative | Client freedom (MAY); no obligation. |
 | Solid 2.2 | #client-content-type-includes | `sp_client_content_type_includes` | full | Predicate on requests. |
 | Solid 3.1 | Slash semantics: paths ending with / are containers | `Uri.isContainer`, `Uri.parent` | full |  |
 | Solid 3.1 | #server-uri-trailing-slash-distinct | `sp_server_uri_trailing_slash_distinct` | full | State predicate; the server redirects to or refuses the twin (`srv_slash_redirect`); preservation not proved. |
 | Solid 3.1 | #server-uri-redirect-differing (MAY 301) | `preStorage` | full | Except for POST (Observation 9). |
 | Solid 3.1 | #server-authorization-redirect | `sp_server_authorization_redirect`, `serve_sp_server_authorization_redirect` | full | Proved. |
-| Solid 3.2 | URI Persistence (non-normative) | - | omitted |  |
+| Solid 3.2 | URI Persistence (non-normative) | - | informative | Non-normative. |
 | Solid 4.1 | #server-storage | `sp_server_storage`, `serve_preserves_storage` | full | Preservation proved. |
-| Solid 4.1 | #server-storage-nonoverlapping | `sp_server_storage_nonoverlapping`, `serve_preserves_nonoverlapping` | simplified | Storages are origin roots with distinct origins (a sufficient condition). |
+| Solid 4.1 | #server-storage-nonoverlapping | `sp_server_storage_nonoverlapping`, `sp_server_storage_nonoverlapping_space`, `nonoverlapping_space`, `serve_preserves_nonoverlapping`, `serve_preserves_nonoverlapping_space` | full | No URI is in the URI space (origin and path prefix) of two different storages (`sp_server_storage_nonoverlapping_space`); the reference server's storages are origin roots with distinct origins (`sp_server_storage_nonoverlapping`), which implies it; both are preserved by every request. |
 | Solid 4.1 | #server-link-storage | `sp_server_link_storage`, `serve_sp_server_link_storage` | full | Proved. |
-| Solid 4.1 | #client-link-storage, #client-storage-discovery, #client-rdf-storage ("can") | - | omitted | No obligation. |
+| Solid 4.1 | #client-link-storage, #client-storage-discovery, #client-rdf-storage ("can") | - | informative | "can": permission, no obligation. |
 | Solid 4.1 | #server-storage-description (Link) | `sp_server_storage_description`, `serve_sp_server_storage_description` | full | Proved. |
 | Solid 4.1 | #server-storage-description-resource (statements, rdf:type pim:Storage) | `Policy.storageDescription` | parameter | The description resource's content is not served by the model. |
 | Solid 4.1 | #server-storage-track-owner | `sp_server_storage_track_owner`, `serve_preserves_track_owner` | full |  |
 | Solid 4.1 | #server-storage-link-owner | `sp_server_storage_link_owner`, `serve_sp_server_storage_link_owner` | full | Proved. |
 | Solid 4.2 | 1-1 correspondence of containment triples and path hierarchy | `St.containment`, `sp_containment_correspondence_holds` | full | Derived, never stored. |
-| Solid 4.2 | #server-basic-container | `sp_server_basic_container`, `serve_sp_server_basic_container` | simplified | Type link and containment only, not all of LDP. |
-| Solid 4.2 | Last-Modified from containment ("can") | - | omitted |  |
+| Solid 4.2 | #server-basic-container | `sp_server_basic_container`, `sp_server_basic_container_ldp`, `serve_sp_server_basic_container` | parameter | Behaviour of an LDP Basic Container is delegated to LDP and is the argument `ldp` of `sp_server_basic_container_ldp`; the type link is translated and proved for the reference server. |
+| Solid 4.2 | Last-Modified from containment ("can") | - | informative | "can": permission, no obligation. |
 | Solid 4.2.1 | #server-contained-resource-metadata (SHOULD) and its four properties | `St.metadata`, `srv_container_repr` | simplified | Size counted in triples / characters, times as counters. |
 | Solid 4.3 | #server-auxiliary-resources-management | `sp_server_auxiliary_resources_management`, `serve_sp_server_auxiliary_resources_management` | full | Proved. |
 | Solid 4.3 | Auxiliary resources are RDF documents; subject to 5 | `St.aux`, `actPut` | full | Non-RDF bodies to auxiliary resources get 415. |
 | Solid 4.3 | #server-link-auxiliary-type | `sp_server_link_auxiliary_type`, `serve_sp_server_link_auxiliary_type` | full | Proved. |
-| Solid 4.3 | #client-link-auxiliary-type ("can") | - | omitted |  |
+| Solid 4.3 | #client-link-auxiliary-type ("can") | - | informative | "can": permission, no obligation. |
 | Solid 4.3 | Auxiliary types table (acl, describedby) | `Aux`, `linksFor` | full |  |
 | Solid 4.3.1 | Web Access Control auxiliary type | `Uri.acl` | full |  |
 | Solid 4.3.2 | #server-description-resource-max | `Uri.descr` | full | Function. |
 | Solid 4.3.2 | #server-description-resource-authorization | `sp_server_description_resource_authorization`, `serve_sp_server_description_resource_authorization` | full | Proved. |
-| Solid 4.3.2 | #client-link-describes ("can") | `linksFor` | simplified | The server sends `describes`; the client side is not modelled. |
+| Solid 4.3.2 | #client-link-describes ("can") | `linksFor` | informative | "can" for clients: permission, no obligation; the server side (`describes` link) is translated in `linksFor`. |
 | Solid 5 | #server-method-not-allowed: 405 | `sp_server_method_not_allowed`, `srv_post_file_405`, `srv_delete_protect` | full | Predicate; checked on examples only. |
-| Solid 5.1 | Resource type heuristics ("can") | - | omitted |  |
+| Solid 5.1 | Resource type heuristics ("can") | - | informative | "can": permission, no obligation. |
 | Solid 5.1 | #server-post-uri-assignment | `sp_server_post_uri_assignment`, `srv_post_carol` | full | Checked on an example only. |
 | Solid 5.2 | #server-safe-methods | `sp_server_safe_methods`, `sp_server_safe_methods_holds` | full |  |
 | Solid 5.2 | #server-allow-methods | `sp_server_allow_methods`, `serve_sp_server_allow_methods` | full | Proved. |
@@ -175,8 +175,8 @@
 | Solid 5.3 | #server-put-patch-auxiliary-resource | `sp_server_put_patch_auxiliary_resource`, `serve_sp_server_put_patch_auxiliary_resource` | full | Proved for 2xx; the root ACL resource may be refused (Observation 10). |
 | Solid 5.3 | #server-protect-containment (409) | `sp_server_protect_containment`, `serve_sp_server_protect_containment` | full | Proved for PUT; PATCH implemented (`actPatch`), not proved. |
 | Solid 5.3 | #server-protect-contained-resource-metadata (409) | `sp_server_protect_contained_resource_metadata`, `serve_sp_server_protect_contained_resource_metadata` | full | Proved for PUT; POST, PATCH implemented, not proved. |
-| Solid 5.3 | Note Conditional Update; #server-etag (MAY) | - | omitted | ETags not modelled. |
-| Solid 5.3.1 | #server-patch-n3-accept | `actPatch`, `srv_patch` | simplified | Implemented; checked on an example. |
+| Solid 5.3 | Note Conditional Update; #server-etag (MAY) | - | informative | Advice to clients and a MAY for servers; no obligation. |
+| Solid 5.3.1 | #server-patch-n3-accept | `sp_server_patch_n3_accept`, `serve_sp_server_patch_n3_accept`, `actPatch`, `srv_patch` | full | A PATCH with a content type and an N3 body that is an N3 Patch is answered neither 405 nor 415 (stated for every target, which includes RDF documents); proved for the reference server; the document's example is checked by `srv_patch`. |
 | Solid 5.3.1 | #server-patch-n3-advertise | `sp_server_patch_n3_advertise`, `serve_sp_server_patch_n3_advertise` | full | Proved. |
 | Solid 5.3.1 | N3 Patch document format (text/n3) | `N3Doc`, `n3MediaType` | parameter | N3 parsing is a parameter. |
 | Solid 5.3.1 | #server-patch-n3-patches (one or more patch resources) | `G1` | full |  |
@@ -201,8 +201,8 @@
 | Solid 5.4 | #server-delete-remove-empty-container | `actDelete`, `srv_delete_containment` | full | Checked on an example (non-container); empty containers take the same branch. |
 | Solid 5.4 | #server-delete-protect-nonempty-container (409 and body) | `sp_server_delete_protect_nonempty_container`, `serve_sp_server_delete_protect_nonempty_container` | full | Proved. |
 | Solid 5.5 | #server-representation-turtle-jsonld | `negotiate`, `sp_server_representation_turtle_jsonld_holds` | full |  |
-| Solid 5.5 | #server-representation-write-redirect (307/308) | - | omitted | No representation URLs distinct from resource URLs in the model. |
-| Solid 5.6 | Constraints and Problem Details (non-normative) | - | omitted |  |
+| Solid 5.5 | #server-representation-write-redirect (307/308) | `sp_server_representation_write_redirect`, `serve_representation_write_redirect` | full | For a representation URL different from the resource URL (given by a map `pref`), a PUT, POST, PATCH or DELETE gets 307 or 308 with the preferred URI in Location. The reference server has no distinct representation URLs (`pref` = identity), so the clause holds vacuously for it. |
+| Solid 5.6 | Constraints and Problem Details (non-normative) | - | informative | Non-normative. |
 | Solid 6 | #server-ldn, #client-ldn | - | parameter | Delegated to LDN. |
 | Solid 7.1 | Notifications: resource server, subscription server, sender, receiver | - | parameter | Delegated to the Solid Notifications Protocol. |
 | Solid 8.1 | #server-cors (allow everything; block only by status codes) | `withCors` | full | CORS never blocks in the model. |
@@ -214,11 +214,11 @@
 | Solid 8.1 | #server-cors-accept-acah (SHOULD) | `sp_server_cors_accept_acah`, `serve_sp_server_cors_accept_acah` | full | Proved. |
 | Solid 9-10 | WebID, Solid-OIDC, WebID-TLS | `Req.agent` | parameter | Authentication outside the model. |
 | Solid 11 | #server-wac-acp | `core`, `authorized` | full | The reference server uses WAC. |
-| Solid 11 | #client-wac, #client-acp | - | omitted | Client conformance to other specifications. |
-| Solid 12.1.1 | Accept-Put syntax `#media-range` | `Resp.acceptPut` | simplified | List of media types; no parameters. |
+| Solid 11 | #client-wac, #client-acp | `sp_client_wac`, `sp_client_wac_linkClient` | parameter | Client conformance to WAC is the part of WAC addressed to clients (`wac_client_acl_uri`); conformance to ACP is another specification and is delegated. |
+| Solid 12.1.1 | Accept-Put syntax `#media-range` | `Resp.acceptPut` | simplified | The media types are strings (`Resp.acceptPut`); the grammar of a `media-range` with parameters is RFC 9110's and is the delegated part. Status simplified: media types are plain strings, not an explicit argument. |
 | Solid 12.1.1 | Accept-Put implies PUT is allowed | `sp_accept_put_implies_put`, `serve_sp_accept_put_implies_put` | full | Proved. |
-| Solid 12.1.1 | IANA registration template | - | omitted |  |
-| Solid 13 | Considerations (non-normative) | - | omitted |  |
+| Solid 12.1.1 | IANA registration template | - | informative | Registration template for the header field; no requirement on servers or clients. |
+| Solid 13 | Considerations (non-normative) | - | informative | Non-normative. |
 
 ## Validation
 

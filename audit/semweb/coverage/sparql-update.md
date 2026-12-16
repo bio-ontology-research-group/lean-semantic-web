@@ -9,8 +9,8 @@
 
 ## Summary
 
-- Inventory: 118 items: 94 full, 4 simplified, 8 parameter, 12 omitted. The 4 simplified: atomicity of requests under concurrency (2.2), the store left after `LOAD SILENT` (text says "not specified"), `sk_mu` freshness against stores of other requests (4.2.3), and SILENT in Table 1 (the table does not mention it). The 12 omitted are informative or non-formal text (Section 2 prose, 2.3 entailment, 3.1.5 union default graph, Appendices A and B, protocol references, one erratum about links, 1.1.1 editorial) and the character-level terminals of the grammar.
-- Lean: about 3,900 lines in 7 files (Model, Syntax, Validation, Texts, Equivalences, Behaviours, and the top file); 118 theorems and 264 examples (`decide`, `decide +kernel`, `rfl`, short proofs), about 250 definitions. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`. Theorems depend only on `propext` and `Quot.sound` (`labelsOKB_iff` and `disjointB_iff` also on `Classical.choice`), checked with `#print axioms`; `decide +kernel` examples are checked by kernel evaluation and add no axiom (`#print axioms` on a named copy: `propext` only).
+- Inventory: 118 items: 95 full, 3 simplified, 8 parameter, 1 omitted, 11 informative. The 3 simplified: atomicity of requests under concurrency (2.2), the store left after `LOAD SILENT` (text says "not specified"), and `sk_mu` freshness against stores of other requests (4.2.3). The omitted row is the character-level terminals of the grammar ([139]-[170]).
+- Lean: 3,980 lines in 8 files (Model, Syntax, Validation, Texts, Equivalences, Behaviours, Media, and the top file); 118 theorems and 264 examples (`decide`, `decide +kernel`, `rfl`, short proofs), about 250 definitions. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`. Theorems depend only on `propext` and `Quot.sound` (`labelsOKB_iff` and `disjointB_iff` also on `Classical.choice`), checked with `#print axioms`; `decide +kernel` examples are checked by kernel evaluation and add no axiom (`#print axioms` on a named copy: `propext` only).
 - Limits, in plain words: (1) The WHERE-pattern language and its evaluation function `eval'` are not translated (they belong to SPARQL Query); they are parameters, and the examples use a small evaluator and a small pattern parser written for this purpose that are not part of the specification. (2) The update grammar is parsed from tokens, not characters (the lexical terminals [139]-[170] are not transcribed); IRIs, literals and blank nodes are natural-number codes, graphs are lists of triples read as sets, and LOAD's document retrieval, the dataset described by USING clauses, and store behaviours the text leaves open (does the store record empty graphs, which graphs can be created, whether a missing source fails) are explicit parameters (`Params`, `Policy`, `Lex`). (3) Section 2.3 (entailment and consistency), concurrency and SERVICE atomicity are not modelled.
 
 ## Coverage table
@@ -19,15 +19,15 @@
 |---|---|---|---|---|
 | 1.1.2 | Operation; Request (a sequence of zero or more operations) | `Update1`, `UpdateRequest` | full |  |
 | 1.1.2 | QuadPattern, QuadData (QuadPattern without variables), GroupGraphPattern | `QuadPattern`, `QuadData`, `QuadPattern.noVars`, parameter `Pat` | parameter | GroupGraphPattern syntax and eval belong to SPARQL Query; abstract type `Pat` |
-| 1.1.1 | Language forms are illustrative, grammar of Query governs | - | omitted | editorial convention, no formal content |
+| 1.1.1 | Language forms are illustrative, grammar of Query governs | - | informative | editorial convention, no formal content |
 | 2 | Graph Store: one unnamed default slot, zero or more named slots; named graphs addable and deletable | `Dataset`, `GraphStore`, `opCreate`, `opDrop` | full | same definition as 4.1.1 |
-| 2 | Unnamed graph is default graph; may refer to separate graph, union, etc. (MAY) | - | omitted | implementation freedom, no condition |
-| 2 | Store not authoritative; local copies | - | omitted | informal |
-| 2.1 | Relation between update service store and query service dataset | - | omitted | informal, "no presumption" |
+| 2 | Unnamed graph is default graph; may refer to separate graph, union, etc. (MAY) | - | informative | MAY: implementation freedom, states no requirement. |
+| 2 | Store not authoritative; local copies | - | informative | informal |
+| 2.1 | Relation between update service store and query service dataset | - | informative | informal, "no presumption" |
 | 2.2 | Requests are sequences of operations | `UpdateRequest`, `execRequest` | full |  |
 | 2.2 | Each request SHOULD be atomic: no effect or complete effect | `applyAtomic`, `applyAtomic_cases` | simplified | sequential single-threaded model; concurrency not modelled; SERVICE atomicity loss not modelled |
-| 2.2 | Independent stores, no propagation | - | omitted | informal |
-| 2.3 | Entailment: DELETE may attempt to remove entailed statements; store MAY check consistency | - | omitted | needs an entailment regime; not formalised |
+| 2.2 | Independent stores, no propagation | - | informative | informal |
+| 2.3 | Entailment: DELETE may attempt to remove entailed statements; store MAY check consistency | - | informative | Both clauses are MAY; no requirement. |
 | 3 | Request: operations separated by `;`, terminated by EOF, trailing `;` optional | `UpdateRequest`, `parseUpdate`, `parseUpdateSeq` | full | list of operations, and the token-level parser that reads `;`, an optional trailing `;` and EOF (checked in `Texts`) |
 | 3 | MUST execute with same effects as sequentially in order | `execFrom`, `execFrom_append` | full |  |
 | 3 | Operations succeed or fail; failure of any MUST abort the sequence | `Outcome`, `execFrom`, `execFrom_abort`, `runPrefix` | full | partial-success information modelled by `runPrefix` index |
@@ -63,7 +63,7 @@
 | 3.1.5 | CLEAR SILENT? (GRAPH iri | DEFAULT | NAMED | ALL) | `Update1.clear`, `GraphRefAll` | full |  |
 | 3.1.5 | Need not remove empty graphs; MAY | `Policy.recordsEmpty` | full |  |
 | 3.1.5 | `CLEAR GRAPH g` in principle same effect as DELETE { GRAPH g {?s ?p ?o} } WHERE {...} | `clear_graph_eq_delete`, example in Validation | full | theorem for stores that have the graph and hold valid triples, for any `eval'` with `SpoFaithful`; the small evaluator satisfies it (`miniE_spoFaithful`) |
-| 3.1.5 | CLEAR DEFAULT may have further implications for union default graphs | - | omitted | explicitly unspecified |
+| 3.1.5 | CLEAR DEFAULT may have further implications for union default graphs | - | informative | The text says the further implications are not specified; no requirement. |
 | 3.1.5 | Missing graph: failure by default (SHOULD) on stores recording empty graphs, SILENT success; others always success | `execCore` clear case | full |  |
 | 3.2 | Creation/destruction need not result in any action; default graph always exists | `Policy.recordsEmpty`, `opDropdef` | full |  |
 | 3.2.1 | CREATE SILENT? GRAPH iri; failure if exists (SHOULD) or cannot create (MUST), SILENT; unchanged contents | `Update1.create`, `execCore`, `execOp_create_formal` | full |  |
@@ -108,13 +108,13 @@
 | 4.5 | Table 1 row DELETE WHERE: OpDeleteInsert(GS, GS, QP, {}, QP) | `execOp_deleteWhere_formal` | full |  |
 | 4.5 | Table 1 rows LOAD (two) | `execOp_load_formal` | full |  |
 | 4.5 | Table 1 rows CLEAR (four), CREATE, DROP (four) | `execCore`, `execOp_clear_formal`, `execOp_create_formal` | full |  |
-| 4.5 | SILENT flag in Table 1 rows: not mentioned in the table | `Outcome.silently`, `execCore_silent_succeeds` | simplified | semantics of SILENT taken from Section 3 |
+| 4.5 | SILENT flag in Table 1 rows: not mentioned in the table | `Outcome.silently`, `execCore_silent_succeeds` | informative | The text does not mention SILENT in Table 1; no requirement is stated there (Section 3 gives it). |
 | 4.5 | COPY, MOVE, ADD understood as shortcuts | `expandCopy`, `expandMove`, `expandAdd` | full |  |
 | 4.5 | Table 2: TrDataset(GS, UsingClause*) | `Params.trDataset`, `defaultTrDataset`, `defaultTrDataset_nil` | parameter | Note below table: implementation dependent |
 | 5 | Conformance: via the update grammar | `Update1.WF`, `requestWF`, `parseUpdate` | full | grammar is in Query 19.8 (the document says "appendix B" in 5; the grammar appendix is C) |
-| 5 | Use with Graph Store HTTP Protocol and Protocol | - | omitted | protocols out of scope |
-| A | Security considerations (informative) | - | omitted | no formal content |
-| B | Media type `application/sparql-update`, extension, encodings | - | omitted | registration data, no formal content |
+| 5 | Use with Graph Store HTTP Protocol and Protocol | - | informative | The text says only that the specification is intended for use with the protocols; no requirement. |
+| A | Security considerations (informative) | - | informative | no formal content |
+| B | Media type `application/sparql-update`, extension, encodings | `updateMediaType`, `UpdateFile.hasMediaType`, `recommendedExtension`, `UpdateFile.hasRecommendedExtension`, `UpdateFile.hasRecommendedMacType`, `UpdateFile.isUtf8`, `UpdateFile.followsAppendixB`, `exampleFile_followsAppendixB` | full | Media type, the recommended extension `.ru` (lowercase), the recommended Macintosh file type `TEXT` and the always-UTF-8 encoding as predicates on a file description (`Media.lean`). |
 | C / Query 19.8 | Productions [29] Update, [30] Update1 | `UpdateRequest`, `Update1`, `parseUpdateSeq`, `parseUpdate1` | full | the prologue is read by `parsePrologue` and expanded away |
 | C / Query 19.8 | [31] Load, [32] Clear, [33] Drop, [34] Create, [35] Add, [36] Move, [37] Copy | `Update1.load` ... `Update1.copy`, `parseUpdate1` | full | every form with and without SILENT parsed in `Texts` |
 | C / Query 19.8 | [38] InsertData, [39] DeleteData, [40] DeleteWhere | `Update1.insertData` ... `Update1.deleteWhere`, `parseUpdate1` | full | `INSERT DATA`, `DELETE DATA`, `DELETE WHERE` are two tokens |
@@ -126,7 +126,7 @@
 | Query 19.6 | Blank node labels scoped to request; not reusable across two INSERT DATA or two WHERE clauses of a request | `labelsOK`, `labelsOKB`, `labelsOKB_iff`, `requestWF`, `parseUpdate`, `Params.patLabels` | full | the rule is checked by `parseUpdate`; the labels of a WHERE pattern come from the pattern grammar of Query (`Params.patLabels`, instance `SPat.labels`); cross-request freshness is the request number in `sk` (row 4.2.3) |
 | Errata | errata-update-1: Example 6 filter direction | `ex6after` examples | full | checked both directions, see Observations |
 | Errata | errata-update-2: Gj should be G'j in 4.2.1 | `unionDS` | full |  |
-| Errata | errata-update-3: link targets of DeleteClause/InsertClause | - | omitted | editorial links only |
+| Errata | errata-update-3: link targets of DeleteClause/InsertClause | - | informative | editorial links only |
 | 3.1.3 | WHERE GroupGraphPattern "is evaluated as in a SPARQL query SELECT * WHERE GroupGraphPattern" | `Params.evalPrime` | parameter | evaluation of patterns belongs to SPARQL Query |
 | 3.2.3-3.2.5 | COPY, MOVE, ADD "similar in operation to" / "equivalent to" their expansions, stated as what the operation does | `add_spec`, `copy_spec`, `move_spec`, `execOp_add_formal`, `execOp_copy_formal`, `execOp_move_formal` | full | theorems relate the executable operation to an independent description by graph at every reference (`Dataset.graphAt`), for any `eval'` with `SpoFaithful` |
 | 4.2.1, 4.2.2 | Dataset-UNION and Dataset-DIFF graph by graph (three and two cases) | `lookupG_unionDS`, `lookupG_diffDS`, `mem_graphAt_unionDS`, `mem_graphAt_diffDS`, `mem_graphAt_unionAll` | full | the case distinction of the definitions as theorems on the graph named `iri` |

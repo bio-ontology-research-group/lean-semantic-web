@@ -11,7 +11,7 @@
 
 ## Summary
 
-- Inventory: 136 items: 102 full, 19 simplified, 9 parameter, 6 omitted. There is one row per definition, per property-table row group, per ShEx shape, per algorithm or operation step (or group of steps that one declaration covers), per vocabulary integrity condition, per worked example, and per delegated specification. The omitted rows are non-normative prose, the bibliography and terms with no formal content.
+- Inventory: 136 items: 102 full, 19 simplified, 9 parameter, 0 omitted, 6 informative. There is one row per definition, per property-table row group, per ShEx shape, per algorithm or operation step (or group of steps that one declaration covers), per vocabulary integrity condition, per worked example, and per delegated specification. The informative rows are non-normative prose, the bibliography and terms with no formal content.
 - Lean: 2,457 lines in 8 files, with 69 theorems and no `example`s. 48 theorems are `decide +kernel` checks on the document's snippets, tables, HTTP examples, and on complete runs of the operations. The other 21 are general proofs, or are derived from general proofs: what a positive validation result guarantees, the three Discover MUSTs, the Delete MUST, the two `Link` MUSTs for the reference server, the update guarantee, and the identity of the plant and unplant server sequences.
 - How the translation is organised:
   - The abstract syntax covers shape trees, references, managers, assignments, descriptions and description sets.
@@ -43,7 +43,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, 1 | Introduction prose | - | omitted | Non-normative. |
+| Abstract, 1 | Introduction prose | - | informative | Non-normative. |
 | 1 | "shape tree consistency", "a sort of type-safety of resource hierarchies" | `consistent` | simplified | The text gives no definition. Read as: managers well-formed and at their advertised URI, at most one per resource, every assignment satisfied (6.4 and 3.2), and members of containers following `st:contains` and `rdfs:label` within the same planted hierarchy. |
 | 1 | Semantics "CAN be implemented by a server-side agent, or by a client-side agent" | `handle`; `plantClient` etc. | full | Permission. Both sides are modelled. |
 | 1.1 | Support from proxy or client-side library; client operations unchanged when the server adds support | `Net`, client functions | full | Clients see only `Net`, so their behaviour does not depend on who answers. The proxy prose itself is informative. |
@@ -158,14 +158,14 @@
 | 8 | "triple", "RDF graph" (from RDF 1.1) | `Term`, `Triple`, `Graph` | full | |
 | 8 | Client-side agent | `Net`, client functions | full | |
 | 8 | Container (MAY use an LDP container) | `ResourceType.container`, `typeOfRequest` | simplified | LDP containers are recognised only through `rel="type"`. |
-| 8 | Ecosystem | - | omitted | No formal content. |
+| 8 | Ecosystem | - | informative | No formal content. |
 | 8 | Focus node | `Assignment.focusNode`, `shapeFocus`, `focusCandidates` | full | Candidates are the IRI subjects of the body. |
 | 8 | Managed container; "MAY be an Instance Root" | managed resource with `rtype = .container` | simplified | "Instance Root" is not defined anywhere (Observation 31). |
 | 8 | Non-RDF source | `ResourceType.nonRDF`, `Body.binary` | full | |
 | 8 | Resource | `Res` | full | |
 | 8 | Server-side agent: validation, maintaining managers | `handle` | full | |
 | 8 | Shape: "a schema definition allowing validation of an RDF subject" | `Env.conforms` | parameter | |
-| 8 | SKOS graph | - | omitted | The SKOS data model is not modelled beyond the three SKOS properties used. |
+| 8 | SKOS graph | - | informative | Definition of a term (a graph conforming to the SKOS Reference); the only requirement is that SKOS constructs MAY be used, which needs no check. |
 | 8 | Unmanaged resource | `DiscoverResult.unmanaged`, `treesOf` = `[]` | full | |
 | vocab | Every entry of `shapetrees.ttl` (classes, properties, domains, ranges, reserved trees) | `StTerm`, `vocabularyFile`, `declared` | full | Comments and labels are not kept. |
 | vocab | Integrity: every `st:` domain and range class is declared | `domainsRangesDeclared`, `vocab_undeclared_domain` | full | Fails (Observation 27). |
@@ -176,9 +176,9 @@
 | - | RDF syntaxes (Turtle in all examples) | graphs given already parsed | parameter | The examples are transcribed by hand. |
 | - | URI parsing: resource names, parents, fragments, minting new URIs and assignment IRIs | `Env.nameOf`, `Env.parentOf`, `Env.mintChild`, `Env.freshAssignmentId`, `PathEnv.docOf` | parameter | `Env.WF` states freshness and the manager URI round trip. |
 | - | Dereferencing shape-tree IRIs and the server's manager location | `Env.trees`, `Env.managerUriOf`, `Env.primaryOf` | parameter | |
-| - | LDP and Solid as hosting protocols | - | omitted | Only referenced. LDP has its own translation (`Ldp`). |
-| - | Bibliography, copyright | - | omitted | |
-| 1, 2, 5 | Informative notes (efficiency of providing `TST`/`FN`, "for completeness") | - | omitted | No formal content. |
+| - | LDP and Solid as hosting protocols | - | informative | Only referenced as hosting protocols; no requirement of its own. LDP has its own translation (`Ldp`). |
+| - | Bibliography, copyright | - | informative | Bibliography and copyright; no requirement. |
+| 1, 2, 5 | Informative notes (efficiency of providing `TST`/`FN`, "for completeness") | - | informative | No formal content. |
 
 ## Validation
 

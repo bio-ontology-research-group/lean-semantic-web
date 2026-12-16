@@ -12,6 +12,8 @@ import Owl2Verify.SemWeb.Full.Dol.PropEnv
 import Owl2Verify.SemWeb.Full.Dol.Examples
 import Owl2Verify.SemWeb.Full.Dol.Text
 import Owl2Verify.SemWeb.Full.Dol.Conformance
+import Owl2Verify.SemWeb.Full.Dol.Gaps
+import Owl2Verify.SemWeb.Full.Dol.TextFull
 /-!
   Owl2Verify.SemWeb.Full.Dol
 
@@ -36,4 +38,7 @@ import Owl2Verify.SemWeb.Full.Dol.Conformance
   * `Examples`    annex M.2, M.3, a minimization example, theorems for the findings
   * `Text`        concrete syntax: printer with 9.5.2 precedence, tokenizer, parser
   * `Conformance` clause 2
+  * `Gaps`        2.2.1, 2.3, 2.6, 9.6.1, 9.7, 9.8, 9.9 over arguments for other standards; 10.3 extras
+  * `TextFull`    9.3-9.6 concrete syntax of networks, mappings, alignments and separators;
+                  2.5 well-formed documents, 2.6 conformant parsers and printers
 -/

@@ -199,6 +199,15 @@ structure MediaTypeRegistration where
   baseURI : String
   intendedUsage : String
   restrictions : String
+  /-- "The syntax of the OWL XML Serialization is expressed over code points in Unicode." -/
+  encodingConsiderations : String
+  /-- "OWL XML documents are XML documents and thus may have initial strings similar to any XML document." -/
+  magicNumbers : String
+  interoperabilityConsiderations : String
+  publishedSpecification : String
+  applications : String
+  contact : List String
+  changeController : String
   deriving DecidableEq, Repr
 
 /-- Section 6: "The Internet Media Type / MIME Type for the OWL XML Serialization is
@@ -215,6 +224,13 @@ def owlXmlMediaType : MediaTypeRegistration where
   baseURI := "As in XML"
   intendedUsage := "COMMON"
   restrictions := "None"
+  encodingConsiderations := "The syntax of the OWL XML Serialization is expressed over code points in Unicode [UNICODE]."
+  magicNumbers := "OWL XML documents are XML documents and thus may have initial strings similar to any XML document."
+  interoperabilityConsiderations := "There are no known interoperability issues."
+  publishedSpecification := "This specification."
+  applications := "None at current time."
+  contact := ["Ivan Herman, ivan@w3.org", "Sandro Hawke, sandro@w3.org"]
+  changeController := "The OWL XML Serialization is the product of the W3C OWL Working Group; W3C reserves change control over this specification."
 
 /-- `type/subtype`. -/
 def MediaTypeRegistration.mime (m : MediaTypeRegistration) : String := m.typeName ++ "/" ++ m.subtypeName

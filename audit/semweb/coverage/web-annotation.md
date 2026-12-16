@@ -8,12 +8,12 @@
 - Published ontology, http://www.w3.org/ns/oa# (Turtle, 67 terms).
 - Web Annotation Protocol, W3C Recommendation, https://www.w3.org/TR/annotation-protocol/ (fetched 11 Dec 2026 in the completion pass, saved in the scratch directory `full/web-annotation/complete/protocol.html`), used only to compare its `Prefer` headers (Observation 29); not translated. LDP vocabulary http://www.w3.org/ns/ldp (Turtle, same date) checked for the `ldp:Prefer...` terms.
 - Errata: the guessed errata URL returned 404; https://www.w3.org/annotation/errata/ loads but its list is filled in by JavaScript and could not be retrieved, so no errata are applied.
-- Lean module: `Owl2Verify/SemWeb/Full/WebAnnotation.lean` and `Owl2Verify/SemWeb/Full/WebAnnotation/*.lean` (Base, Context, Graph, Check1-3, Ontology, Compare, Vocab, Tables, ExampleData, ExamplesCheck1-4, ExamplesShould, VocabExamples, Tests; added in the completion pass: VocabExamples2, OntologyComments, Completion). No import of another SemWeb module.
+- Lean module: `Owl2Verify/SemWeb/Full/WebAnnotation.lean` and `Owl2Verify/SemWeb/Full/WebAnnotation/*.lean` (Base, Context, Graph, Check1-3, Ontology, Compare, Vocab, Tables, ExampleData, ExamplesCheck1-4, ExamplesShould, VocabExamples, Tests; added in the completion pass: VocabExamples2, OntologyComments, Completion, Gaps). No import of another SemWeb module.
 
 ## Summary
 
-- Items: 129 after the completion pass (103 full, 9 simplified, 8 parameter, 9 omitted); before it 119 (91 full, 15 simplified, 4 parameter, 9 omitted).
-- Lean: about 4,110 lines in 22 files, 231 theorems (208 before), 44 model examples plus 3 proposed variants, 25 vocabulary examples encoded (22 Turtle graphs, 3 JSON documents) plus the two `Prefer` headers.
+- Items: 129 (104 full, 9 simplified, 9 parameter, 3 omitted, 4 informative).
+- Lean: about 4,200 lines in 23 files, 236 theorems, 44 model examples plus 3 proposed variants, 25 vocabulary examples encoded (22 Turtle graphs, 3 JSON documents) plus the two `Prefer` headers.
 - Limits in plain words: (1) JSON-LD is a converter for the fragment the model uses (terms, `@id`/`@vocab` coercion, lists), not a full JSON-LD processor. (2) IRIs, media types, language tags and SVG well-formedness are parameters, with a toy stand-in. (3) Selection is defined on text only (positions, quotes, RFC 5147 `char=` fragments, ranges, refinement); selection in HTML/XML documents, images, video and SVG, and retrieving a representation from a State, are not formalised or are parameters.
 
 ## Coverage table
@@ -30,7 +30,7 @@
 | 1.4 | Terminology: Class, Type, Instance | `classRole`, `rdfType` | full | |
 | 2 | Principles: Annotation is a rooted directed graph; Bodies and Targets; 0 or more Bodies, 1 or more Targets | `rows` (hasBody, hasTarget), `rootedAt`, `rootedJson` | full | Cardinalities checked in `checkJson`/`checkGraph`; rootedness is a separate check (every subject reachable from the root), `rooted_examples`. |
 | 2 | Principles: Body/Target may be a Specific Resource (segment, style, state, role); Body may be a Choice | `Role.specific`, `Role.choice`, `childCtx` | full | |
-| 2 | Principle: properties of external resources are hints, not authoritative | - | omitted | Informative, no formal content. |
+| 2 | Principle: properties of external resources are hints, not authoritative | - | informative | Informative, no formal content. |
 | 3.1 | `@context`: 1 or more values, anno.jsonld one of them, a single value as a string | `contextIssues` | full | JSON only. |
 | 3.1 | `id`: exactly 1 IRI | `rows` (Annotation, `@id`), `Params.isIri` | full | In RDF an annotation without an IRI is a blank node (0 ids). |
 | 3.1 | `type`: 1 or more, Annotation one of them; class Annotation | `extraIssues` (`type:Annotation`), `cAnnotation` | full | |
@@ -41,11 +41,11 @@
 | 3.2.1 | `processingLanguage`: MAY exactly 1, SHOULD be BCP 47; default from a single `language` | `rows`, `litRules`, `effectiveProcessingLanguage` | full | Read "MAY have exactly 1" as at most 1 (Observation 5). |
 | 3.2.1 | `textDirection`: MAY exactly 1; MUST be ltr, rtl or auto | `rows`, `directions`, `extraIssues` | full | |
 | 3.2.1 | Instances `ltr`, `rtl`, `auto` | `directions`, `ctxTerms`, `modelDirections` | full | `auto` maps to `oa:autoDirection`, which the ontology lacks (Observation 12). |
-| 3.2.1 | Note: if the external resource contradicts the annotation, the resource is authoritative | - | omitted | Operational advice. |
+| 3.2.1 | Note: if the external resource contradicts the annotation, the resource is authoritative | `authoritative`, `authoritative_resource`, `authoritative_disregards` | full | The information in force is the resource's own, completed by the annotation's information on keys the resource does not give. |
 | 3.2.2 | `type` of Body/Target: MAY have 1 or more, SHOULD be from Dataset, Image, Video, Sound, Text but MAY come from other vocabularies | `modelClasses`, `classRole` | full | Any value is allowed, so no violation exists; `Sound` is `Audio` in the context (Observation 1). |
 | 3.2.2 | Classes Dataset, Image, Video, Sound, Text | `ctxTerms`, `modelClasses` | full | Maps to `dctypes:Dataset`, `StillImage`, `MovingImage`, `Sound`, `Text`. |
 | 3.2.3 | IRI with fragment component allowed for `id` | `splitFragment` | full | |
-| 3.2.3 | Notes on fragment limitations | - | omitted | Informative. |
+| 3.2.3 | Notes on fragment limitations | - | informative | Informative. |
 | 3.2.4 | Textual Body: `id` MAY exactly 1, `type` SHOULD be TextualBody, `value` MUST be exactly 1 | `rows`, `extraIssues` (`type:TextualBody`) | full | An untyped body with `value` is read as a Textual Body missing its class. |
 | 3.2.4 | Textual Bodies are assumed to have class Text; format and language apply | `effectiveTypes`, `rows` | full | |
 | 3.2.5 | `bodyValue`: MAY exactly 1; MUST NOT together with `body` | `rows`, `extraIssues` (`bodyValue-excludes-body`) | full | |
@@ -119,7 +119,7 @@
 | B | Complete example (non-normative) | `ex41` | full | |
 | C | Index of JSON keys (non-normative) | `modelKeys`, `context_terms_not_in_model` | full | |
 | D | Sets of Bodies and Targets: Composite, List, Independents (non-normative, "Proposed Model") | `cComposite`, `cList`, `cIndependents`, `rows`, `exactTypeRoles`, `annotatedUnits`, `bodyTargetPairs` | full | `id` MAY exactly 1; "exactly 1 type class" added to `exactTypeRoles` (`neg_compositeTwoTypes_t`); Independents contribute their items as separate bodies or targets, Composite and List are one unit (`body_target_pairs`); Examples 42-44. |
-| E, F | Acknowledgments; exit criteria (non-normative) | - | omitted | |
+| E, F | Acknowledgments; exit criteria (non-normative) | - | informative | Acknowledgments and exit criteria: both sections state "This section is non-normative". |
 | 3.2.1-5.2 | The 44 numbered examples of the model | `ex1` ... `ex44`, `modelExamples`, `ex42p` ... `ex44p` | full | Each checked for MUST clauses (JSON) and agreement with the graph check; see Validation. |
 | V 1.1 | Namespaces: 11 prefixes of the vocabulary (the context has 13) | `ctxPrefixes`, `expandIri` | full | |
 | V 1.3 | Conformance: RFC 2119 keywords incl. REQUIRED, RECOMMENDED, OPTIONAL | `Sev`, `VEntry.required`, `profileIssues` | full | REQUIRED is read as MUST, RECOMMENDED as SHOULD. |
@@ -140,12 +140,12 @@
 | V 4 | Implementations MUST ignore unfamiliar properties | `droppedKeys`, `jsonAttrs` | full | |
 | V 4 | The context SHOULD be associated with the resource that most closely encapsulates the extension properties | `extensionPlacementIssues`, `extension_examples` | full | Completion pass; Examples 103-105 encoded (`vex103` ... `vex105`). |
 | V 4 | Extensions SHOULD avoid arrays of arrays | `hasNestedArray`, `extension_examples` | full | Completion pass; nested arrays are also dropped by `jsonAttrs`. |
-| V 4 | A context SHOULD be made available; servers SHOULD preserve unfamiliar properties | - | omitted | Publication and server behaviour: no formal content about a document. |
+| V 4 | A context SHOULD be made available; servers SHOULD preserve unfamiliar properties | `ContextRepo`, `ContextsAvailable`, `PreservesExtensions`, `id_preserves`, `drop_not_preserves` | simplified | Retrieving a context document (HTTP, JSON-LD) is the argument `ContextRepo.fetch`; "valid" is "fetched"; a server is any function from document to document. Status simplified: "valid" is read as "fetched" and a server as any function; the SHOULDs are not stated over another standard. |
 | V A | JSON-LD context: 13 prefixes, 100 printed terms (101 in the file) | `ctxPrefixes`, `ctxTerms`, `vocabAppendixTerms`, `appendix_a_vs_context` | full | Compared with the model's key index in `Context`. |
 | V B | Frames: annotation, collection, page | `annotationFrame`, `collectionFrame`, `pageFrame` | simplified | Embed flags only (non-normative); no framing algorithm. |
 | V C | Extending Motivations: new motivation MUST be an `oa:Motivation`, `skos:broader` SHOULD | `newMotivationIssues` | full | |
 | V D | Proposed definitions: Composite, Independents, List | `vocabEntries` (D.1-D.3), `cComposite` ... | full | Non-normative; IRI of List is wrong in the text. |
-| V E, F, G, H | Exit criteria, changes, acknowledgments, references | - | omitted | Non-normative. |
+| V E, F, G, H | Exit criteria, changes, acknowledgments, references | - | informative | Non-normative. |
 | O | Ontology: 21 classes, 2 resources (`PreferContained...`), 29 properties, 15 individuals | `ontoTriples`, `ontoLabels`, `ontoComments`, `ontoHeader` | full | Comments (white space collapsed) and header transcribed in the completion pass (`onto_comments_cover_terms`, `onto_textual_body_comment_empty`). |
 | O | Ontology against vocabulary: types, subclass, domain, range, instance-of, labels | `vocabNotInOntology`, `ontologyNotInVocab`, `labels_are_local_names`, `ontology_closed` | full | |
 | O | Ontology against context: terms with no key, keys with no term | `context_iris_not_in_ontology`, `ontology_not_in_context` | full | |

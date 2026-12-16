@@ -16,7 +16,7 @@ Earlier fragment: `Owl2Verify/SemWeb/OwlStructural.lean`, report `audit/semweb/o
 
 ## Summary
 
-Inventory: 81 items (rows of the table below): 71 full, 2 simplified, 7 parameter, 1 omitted (before the completion pass: 69 items, 50 full, 13 simplified, 5 parameter, 1 omitted). Lean: about 3,400 lines in 9 files (umbrella plus Core, Numbers, Strings, Others, Time, XsdFacets, Map, TestSuite), 98 theorems and 215 `example`s, no `sorry`/`axiom`/`native_decide`/`partial`/`opaque`; every file compiles with zero errors and zero warnings; the main theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (checked with `#print axioms` in a scratch file outside the repository).
+Inventory: 81 items (rows of the table below): 71 full, 2 simplified, 7 parameter, 0 omitted, 1 informative. Lean: about 3,400 lines in 9 files (umbrella plus Core, Numbers, Strings, Others, Time, XsdFacets, Map, TestSuite), 98 theorems and 215 `example`s, no `sorry`/`axiom`/`native_decide`/`partial`/`opaque`; every file compiles with zero errors and zero warnings; the main theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (checked with `#print axioms` in a scratch file outside the repository).
 
 The three most important limits, in plain words:
 1. The real numbers, the XSD regular-expression language, XPath 2.0 assertions, the IRI syntax, the lexical space of XML literals and the IEEE 754 rounding of float lexical forms are parameters (`RealModel`, `Params`, `FloatParams`), not constructed. Proofs about them hold for every instance; `Rat` is the only instance built (so nothing about irrational numbers or completeness is exercised).
@@ -99,7 +99,7 @@ Status: full = translated as written; simplified = translated with a stated rest
 | PL 5.3.1 | plfn:length | `plfnLength`, `plfnLengthX` | full | Completion pass: error outcome explicit. Observation 12. |
 | PL 5.3.2 | plfn:matches-language-range | `plfnMatchesLanguageRange`, `plfnMatchesLanguageRangeX` | full | Typing errors explicit in the X version (completion pass). |
 | Conf 2.2.1 | Entailment checkers: limits on datatype lexical forms; return Error for unsupported datatypes or lexical forms beyond limits | `LexicalSupport`, `ConformantSupportOf`, `MustReturnError`, `no_error_for_required_lexical_forms`, `full_support_conformant` | full | These are all the datatype clauses of the conformance document (re-read in the completion pass; the other clauses are not about datatypes). "MUST provide a means to determine any limits" is a documentation duty without formal content; the limits themselves are `LexicalSupport`. |
-| Errata | OWL erratum 7 (langRange examples) | Observation 8 | omitted | The erratum text only says the examples are wrong; no correction text to translate. |
+| Errata | OWL erratum 7 (langRange examples) | Observation 8 | informative | The erratum only reports that the langRange examples are wrong ("out of alignment with RDF-1.1"); it states no requirement and gives no corrected text. |
 | XSD 4.1.5 (added) | "Applicable Facets" table, rows for string, boolean, float, double, decimal, dateTime, hexBinary, base64Binary, anyURI; primitive of each OWL xsd: datatype | `XsdFacet`, `XsdFacet.iri`, `XsdPrimitive`, `applicableFacets`, `owlXsdPrimitive`, `normative_facets_applicable` | full | Added in the completion pass (Section 4 delegates the facet spaces to XSD). Check: every normative facet of Section 4 is applicable in XSD. |
 | XSD 4.3.11 (added) | totalDigits: facet space (positive integer) and "totalDigits Valid" | `xsdExtraSpace`, `xsdExtraMap`, `TotalDigitsValid` | full | |
 | XSD 4.3.12 (added) | fractionDigits: facet space (non-negative integer; fixed 0 on integer and its derivatives) and "fractionDigits Valid" | `xsdExtraSpace`, `xsdExtraMap`, `FractionDigitsValid`, `integerFacetConfig` | full | |
@@ -175,7 +175,7 @@ Validation added: 14 OWL 2 test-suite cases (`TestSuite.lean`), facet examples, 
 Still simplified or omitted, with reason:
 - 4.1 "MUST support at least the lexical forms listed in Section 5.4" (simplified): XSD 5.4 lists value limits, not lexical forms (Observation 4, confirmed as NOWL-20); the limits are read as the required lexical forms.
 - PL 4 syntax (simplified): the MUSTs bind serialisations of RDF graphs and SPARQL result and binding formats, other specifications not modelled here.
-- OWL erratum 7 (omitted): the erratum gives no corrected text.
+- OWL erratum 7 (informative): the erratum gives no corrected text and states no requirement.
 - Parameters kept: the real numbers, XSD regular expressions, IEEE rounding of float/double numerals (XSD admits any IEEE-conformant rounding, so a fixed algorithm would over-specify), the IRI syntax of anyURI (Observation 5), the XMLLiteral lexical space, XPath 2.0 assertions (now also in PL Table 1 and the XSD facets).
 
 ## Second correction pass (December 2026)
@@ -189,5 +189,5 @@ Corrections:
 
 Reviewer claims not followed: none.
 
-Rows moved to full: none. No Lean file was changed, so nothing was recompiled. Counts unchanged: 81 items, 71 full, 2 simplified, 7 parameter, 1 omitted. What remains simplified, parameter or omitted, and why, is listed in the Completion pass section above (regular expressions, XPath assertions, real numbers, IEEE rounding and XML literal lexical space are other specifications; OWL erratum 7 gives no corrected text).
+Counts: 81 items, 71 full, 2 simplified, 7 parameter, 0 omitted, 1 informative. What remains simplified or parameter, and why, is listed in the Completion pass section above (regular expressions, XPath assertions, real numbers, IEEE rounding and XML literal lexical space are other specifications; OWL erratum 7 gives no corrected text).
 

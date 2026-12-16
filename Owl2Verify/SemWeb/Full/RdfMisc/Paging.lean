@@ -229,6 +229,13 @@ def c6220 (recognized : List String) (measure : String → List α → Nat) (req
       | some v => v == 0 || measure h r.body ≤ hintLimit h v
       | none => true)
 
+/-- 6.2.4 (SHOULD): "LDP Paging servers SHOULD respect all of a client's LDP Paging defined
+    hints, for example the largest page size the client is interested in processing, to
+    influence the amount of data returned in representations": every hint LDP Paging defines
+    (`hintNames`) is honoured (`measure` gives the page size in the unit of the hint). -/
+def c624 (measure : String → List α → Nat) (req : Request) (r : Response α) : Bool :=
+  c6220 hintNames measure req r
+
 /-- 6.2.6 (SHOULD): "LDP Paging servers SHOULD NOT initiate paging unless the client has
     indicated it understands LDP Paging.  LDP Paging servers initiating paging SHOULD respond
     ... with status code 303 See Other and a Location response header that identifies the

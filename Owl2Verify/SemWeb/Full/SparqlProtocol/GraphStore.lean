@@ -444,6 +444,27 @@ theorem get_default_construct (cfg : GSConfig) (st : GraphStore) (r : Request) (
     gsGet cfg st r .defaultGraph = { status := 200, payload := some (constructAll st .default), format := some f } := by
   simp [gsGet, GraphStore.content, hf, constructAll]
 
+/-- 5.2: the two operations "are considered to be equivalent" / "are equivalent": a successful GET
+of the named graph `g` (resp. of the default graph) returns the result of
+`CONSTRUCT { ?s ?p ?o } WHERE { GRAPH <g> { ?s ?p ?o } }` (resp.
+`CONSTRUCT { ?s ?p ?o } WHERE { ?s ?p ?o }`) on the Graph Store as dataset.  The evaluation of
+these queries is delegated to SPARQL 1.1 Query: it is the explicit argument `evalConstruct`
+(store and graph reference to the resulting graph). -/
+def GetMatchesConstruct (cfg : GSConfig) (evalConstruct : GraphStore → GraphRef → Graph) : Prop :=
+  (∀ (st : GraphStore) (r : Request) (g : IRI) (G : Graph) (f : String),
+      st.get g = some G → chooseFormat cfg r = some f →
+      gsGet cfg st r (.named g) =
+        { status := 200, payload := some (evalConstruct st (.named g)), format := some f }) ∧
+  (∀ (st : GraphStore) (r : Request) (f : String), chooseFormat cfg r = some f →
+      gsGet cfg st r .defaultGraph =
+        { status := 200, payload := some (evalConstruct st .default), format := some f })
+
+/-- The local evaluation `constructAll` of the two queries is one such evaluator. -/
+theorem getMatchesConstruct_constructAll (cfg : GSConfig) :
+    GetMatchesConstruct cfg constructAll :=
+  ⟨fun st r g G f hg hf => get_named_construct cfg st r g G f hg hf,
+   fun st r f hf => get_default_construct cfg st r f hf⟩
+
 /-- 5.6: HEAD is GET without the message body. -/
 theorem head_eq_get_without_body (cfg : GSConfig) (st : GraphStore) (r : Request) (t : GraphTarget) :
     gsHead cfg st r t = { gsGet cfg st r t with payload := none } := rfl

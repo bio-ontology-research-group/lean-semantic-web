@@ -173,6 +173,13 @@ def semRefDef (Γ : GEnv H) (name : IRI) (r : Refinement) : Option (GEnv H × Pr
   let (R, ok) ← semRefinement P Γ r
   pure (Γ.set n (.refinement R), ok)
 
+/-- 10.3.4.5 / 10.3.4.9 `Shape(G1) = Shape(G2)`: "its shape Shape(G) is a graph with same nodes
+    and edges as G but with no labels of nodes". Nodes are identified by their names, so the two
+    shapes are equal when they have the same node names and the same edges (as sets). -/
+def Graph.sameShape (G1 G2 : Graph H) : Bool :=
+  G1.names.all G2.names.contains && G2.names.all G1.names.contains &&
+    G1.edgeNames.all G2.edgeNames.contains && G2.edgeNames.all G1.edgeNames.contains
+
 /-- 10.3.4.9 semantics of entailment types (as an OMS graph with a theorem link). -/
 def semEntailmentType (Γ : GEnv H) : EntailmentType → Option (Graph H × Prop)
   | .omsOms prem concl => do
@@ -197,8 +204,8 @@ def semEntailmentType (Γ : GEnv H) : EntailmentType → Option (Graph H × Prop
   | .networkNetwork n1 n2 => do
     let G1 ← semNetwork Γ n1
     let G2 ← semNetwork Γ n2
-    if G1.shape = G2.shape then
-      let pairs := G1.nodes.zip G2.nodes
+    if G1.sameShape G2 then
+      let pairs := G1.nodes.filterMap fun a => (G2.node? a.name).map fun b => (a, b)
       let links : List (Option (Edge H × Prop)) := pairs.map fun (a, b) =>
         if h : a.sem.sp = b.sem.sp then
           some (⟨a, b, .theorem_, none, .co ((CoMor.idm b.sem.sp).castSrc h.symm)⟩,

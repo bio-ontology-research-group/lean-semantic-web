@@ -30,14 +30,16 @@
 
 ## Summary
 
-110 items: 67 full, 15 simplified, 9 parameter, 19 omitted. None is "omitted: not reached"; the
-omitted items are prose without formal content, judgements (for example "intended to point to a
-landing page at the original data provider") and informative sections (High Value Datasets,
-JSON-LD context, identifiers, acknowledgments).
+110 items: 67 full, 12 simplified, 10 parameter, 5 omitted, 16 informative. The 5 omitted items
+are recommendations and judgements without a checkable condition (for example "intended to point to
+a landing page at the original data provider", the Organization Ontology recommendation, the
+dimension indication of Dataset Series, "SHOULD be unambiguously be transformable into RDF"); the
+informative items are definitions, explanations, examples, encouragements, High Value Datasets
+(another specification) and acknowledgments.
 
-3,357 lines of Lean in 8 files (about 1,500 of them generated data: the 35 class entries, 131
+3,376 lines of Lean in 8 files (about 1,500 of them generated data: the 35 class entries, 131
 property rows and 151 Quick Reference rows, the 14 examples, and the 726 shapes of the seven
-shape files). 52 theorems and 43 examples, all proved by `decide`, `decide +kernel`, `rfl` or
+shape files). 52 theorems and 44 examples, all proved by `decide`, `decide +kernel`, `rfl` or
 short proofs; the main theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 
 The three most important limits, in plain words:
@@ -61,7 +63,7 @@ The three most important limits, in plain words:
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, Introduction (Context, Scope, Revision history, Meeting minutes), Status, License | Background prose | - | omitted | no formal content |
+| Abstract, Introduction (Context, Scope, Revision history, Meeting minutes), Status, License | Background prose | - | informative | no formal content |
 | Notes on alignment with DCAT 3 | "the term Dataset Series will be solely used for resources that are explicitly identified by the class Dataset Series" | `seriesWarnings`, `Graph.instancesOf` | full | all checks on series use explicit `rdf:type dcat:DatasetSeries` |
 | Notes on alignment with DCAT 3 | Change list (10 items) | `alignment_changes`, `cvTable` | simplified | 8 items checked against the tables; the two "Adapted the definition" items change prose only |
 | Conformance Statement | Provider 1: description of the Catalogue with its mandatory properties | `providerIssues`, `ProviderConforms`, `mandatoryIssues` | full | "catalogue missing" when there is none |
@@ -74,7 +76,7 @@ The three most important limits, in plain words:
 | Conformance Statement | "Additional controlled vocabularies MAY be used"; recommended and optional properties "MAY be provided" | `ProviderConforms` | full | no condition, as stated |
 | Conformance Statement | Receiver: process all classes and properties of the Quick Reference and all controlled vocabularies; "Processing" = accept and transparently provide | `Receiver`, `ReceiverConforms`, `usesOnlyProfile`, `identity_receiver_conforms`, `dropping_receiver_not_conforms` | simplified | "transparently provide" read as: every triple of an accepted profile graph is passed on; what applications do is not modelled, as the text says |
 | Conformance Statement | Datasets of a Dataset Series, Checksums, Relationships, Concepts, Identifiers: mandatory properties not named by the provider requirements | `providerIssues`, `tableIssues` | simplified | provider conformance follows the text literally; the tables as constraints (`tableIssues`) cover all classes (Observation 1) |
-| Terminology | Application Profile, Dataset, Data Portal | - | omitted | definitions in prose |
+| Terminology | Application Profile, Dataset, Data Portal | - | informative | definitions of terms; no requirement |
 | Used Prefixes | 17 prefixes | `prefixes`, `expand`, `prefixes_count` | full | |
 | Overview | "Any property that is mentioned in DCAT ... but not explicitly is listed DCAT-AP is considered an optional field" | `profileView` | full | optional = no condition |
 | Overview | "Properties that are not explicitly listed ... have no conformance expectation ... DCAT-AP acts in this way as a filter" | `listedProps`, `profileView`, `view_ignores_unlisted`, `provider_ignores_unlisted`, `providerIssues_view` | full | proved: triples with unlisted predicates never change provider conformance |
@@ -96,7 +98,7 @@ The three most important limits, in plain words:
 | Main Entities | Relationship: 2 properties | `propRows` | full | cardinality `1..n` read as unbounded (Observation 4) |
 | Supporting Entities | Activity, Attribution, Checksum Algorithm, Document, Frequency, Geometry, Legal Resource, Linguistic system, Literal, Media type, Media Type, Media Type or Extent, Policy, Provenance Statement, Resource, Rights statement, Role, Standard (no properties) | `classEntries`, `duplicate_class_iri` | full | two entries share `dct:MediaType` (Observation 3) |
 | Supporting Entities | Concept (preferred label), Concept Scheme (title), Identifier (notation), Period of time (4 properties) | `propRows` | full | |
-| Main and Supporting Entities | Definitions and usage notes as text | - | omitted | prose; the usage notes with formal content are the rows below |
+| Main and Supporting Entities | Definitions and usage notes as text | - | informative | prose; the usage notes with formal content are the rows below |
 | Main and Supporting Entities | Cardinality column | `Card`, `parseCard`, `PropRow.cardinality`, `Card.sat`, `rowIssues`, `propRows_cards_parse` | full | every printed cardinality parses |
 | Main and Supporting Entities | Range column | `RangeKind`, `rangeKindOf`, `rangeOK`, `RangeReading`, `propRows_anchors_resolve` | simplified | two readings of class ranges (Observation 5); datatype ranges use the lexical parameter |
 | Main and Supporting Entities | The tables as constraints on every typed instance | `classIssues`, `tableIssues` | full | closed world, explicit typing |
@@ -109,8 +111,8 @@ The three most important limits, in plain words:
 | Catalogued Resource (usage note) | "only subclasses should be used in a data exchange" | `abstractResourceUses` | full | |
 | Data Service (conforms to) | "The standards referred here SHOULD describe the Data Service and not the data it serves" | - | omitted | judgement |
 | Data Service, Dataset (landing page) | "intended to point to a landing page at the original ... provider" | - | omitted | judgement |
-| Data Service (endpoint description), Dataset (other identifier), Distribution (access URL, checksum), Kind, Identifier, Location, Concept, Concept Scheme, Role (usage notes) | Explanations and examples | - | omitted | no constraint; "Role ... is a subclass of skos:Concept" is a statement about DCAT |
-| Legal Resource (usage note) | "the use is restricted to instances of this class that follow the (ELI) URI guidelines" | - | omitted | the ELI URI guidelines are external and give no checkable rule here |
+| Data Service (endpoint description), Dataset (other identifier), Distribution (access URL, checksum), Kind, Identifier, Location, Concept, Concept Scheme, Role (usage notes) | Explanations and examples | - | informative | explanations and examples; no requirement ("Role ... is a subclass of skos:Concept" is a statement about DCAT) |
+| Legal Resource (usage note) | "the use is restricted to instances of this class that follow the (ELI) URI guidelines" | `legalResourceIssues` | parameter | every instance of eli:LegalResource must be an IRI accepted by the argument `eli` (the ELI URI guidelines are another document); the check uses the ELI base IRI as a test instance |
 | "Can be repeated for parallel language versions" (many rows) | Repetition allowed | `Card.sat` | full | follows from the cardinalities |
 | Dataset (usage note) | Properties of a series member "must be coherent with the associated Dataset Series" | `coverageIssues` | simplified | only the coverage guidelines have formal content |
 | Dataset (type) | "A recommended controlled vocabulary data-type is foreseen" | `cvTable` (MAY row) | full | |
@@ -126,29 +128,29 @@ The three most important limits, in plain words:
 | Controlled Vocabularies | Spatial: EU NALs for places in them, else Geonames | `cvValueOK`, `Vocab.inNal` | parameter | |
 | Controlled Vocabularies | Access rights: "Use one of the following values (:PUBLIC, :RESTRICTED, :NON_PUBLIC)" | `accessRightValues`, `accessRightIssues` | simplified | concept IRI read as NAL IRI + `/` + code (Observation 8) |
 | Controlled Vocabularies | Table of vocabularies that MAY be used (1 row) | `cvTable` | full | |
-| Controlled Vocabularies | Other controlled vocabularies | - | omitted | encouragement |
-| Legal information | Licences, rights, access rights in the context of legislation; NAL licence and local equivalences; consult DCAT guidelines | - | omitted | advice; no property for the equivalence mapping is defined |
+| Controlled Vocabularies | Other controlled vocabularies | - | informative | "implementers are encouraged to publish and to use further ... vocabularies": an encouragement without SHOULD, MUST or RECOMMENDED; no checkable condition |
+| Legal information | Licences, rights, access rights in the context of legislation; NAL licence and local equivalences; consult DCAT guidelines | - | informative | advice; no property for the equivalence mapping is defined |
 | Legal information | "only express legal information at the most concrete level of sharing, i.e. Distribution or Data Service" | `legal_information_level` | full | |
 | Legal information | "DCAT-AP recommends to provide licence information" | `licence_recommended` | full | Recommended on Distribution, Optional on Data Service |
 | Agent Roles | Publisher "still mandatory" for Catalogue, "strongly recommended" for Dataset | `publisher_levels` | full | the rest of the section is history and advice |
-| Accessibility and Multilingual Aspects | Accessibility limited to format information; content negotiation; systems out of scope | - | omitted | no formal content |
+| Accessibility and Multilingual Aspects | Accessibility limited to format information; content negotiation; systems out of scope | - | informative | no formal content |
 | Accessibility and Multilingual Aspects | "For free text, e.g. in the cases of titles, descriptions and keywords, the language tag is mandatory" | `freeTextProps`, `missingLanguageTags` | simplified | free text read as the three named properties (Observation 10) |
 | Accessibility and Multilingual Aspects | Named entities: language tag optional | `missingLanguageTags` | full | no condition, as stated (only the free-text properties are checked) |
-| Accessibility and Multilingual Aspects | BCP47 tags with the RFC 6497 "t" extension and field "t0"; example "en-t-es-t0-abcd" | `subtags`, `machineTranslated` | simplified | BCP47 well-formedness delegated; the example is checked |
+| Accessibility and Multilingual Aspects | BCP47 tags with the RFC 6497 "t" extension and field "t0"; example "en-t-es-t0-abcd" | `subtags`, `machineTranslated` | informative | the text says that BCP47 "allows the use of" the t extension and explains the example tag; no requirement; `subtags` and `machineTranslated` check the example |
 | Accessibility and Multilingual Aspects | "All the occurrences of the property dct:language ... MUST have a URI as their object" | `languageNotUri` | full | |
 | Usage guide on Datasets, Distributions and Data Services | "A distribution cannot exist without its dataset"; data service an entity in its own right | `orphanDistributions` | full | the rest of the section is conceptual guidance |
-| Usage guide on Datasets, Distributions and Data Services | What to publish as a Distribution and what as a Data Service | - | omitted | guidance on intent |
+| Usage guide on Datasets, Distributions and Data Services | What to publish as a Distribution and what as a Data Service | - | informative | guidance on intent |
 | Usage guide on Dataset Series | "the use of Dataset Series is optional" | `providerIssues` | full | no condition on series |
 | Usage guide on Dataset Series | Avoid series with a single dataset; avoid series without dataset | `seriesWarnings` (guidelines 1, 2) | full | |
 | Usage guide on Dataset Series | "recommended not to associate distributions with a Dataset Series" | `seriesWarnings` (guideline 3) | full | |
 | Usage guide on Dataset Series | A Data Service serving a series: "the Dataset Series should also be considered as a DCAT-AP Dataset" | `seriesWarnings` (guideline 5) | full | mandatory Dataset properties checked on the series |
 | Usage guide on Dataset Series | Nesting (series in series, dataset in several series) "to be handled with care" | `seriesWarnings` (guideline 4) | full | reported as warnings |
 | Usage guide on Dataset Series | "apply the same metadata quality of Datasets to Dataset Series"; use next, previous, inSeries, last with series | `seriesWarnings`, `tableIssues` | simplified | quality is the Dataset Series table; the navigation properties are not required by any rule |
-| Usage guide on Dataset Series | Members interpretable without the series; retracted "Dataset Member" notion; release data in titles | - | omitted | guidance |
-| High Value Datasets | Delegated to DCAT-AP-HVD | - | omitted | another specification |
-| Support for implementation | JSON-LD context file ("not normative"); exchange format "SHOULD be unambiguously be transformable into RDF" | - | omitted | non-normative / judgement; the translation works on RDF graphs |
-| Support for implementation | Identifiers | - | omitted | guidance |
-| Validation; Validation of DCAT-AP | Usage limitations of shapes; testbed | - | omitted | informative |
+| Usage guide on Dataset Series | Members interpretable without the series; retracted "Dataset Member" notion; release data in titles | - | informative | guidance |
+| High Value Datasets | Delegated to DCAT-AP-HVD | - | informative | a pointer to DCAT-AP-HVD, another specification; no requirement in this document |
+| Support for implementation | JSON-LD context file ("not normative"); exchange format "SHOULD be unambiguously be transformable into RDF" | - | omitted | non-normative / judgement; the translation works on RDF graphs Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
+| Support for implementation | Identifiers | - | informative | guidance |
+| Validation; Validation of DCAT-AP | Usage limitations of shapes; testbed | - | informative | informative |
 | Validation of DCAT-AP | "Each constraint in this specification that could be converted into a SHACL expression has been included" | `shaclNew_cards_agree`, `shaclNew_complete`, `shaclNew_ranges_agree`, `shaclNew_doc_links`, `shapesTtl_card_diffs`, `shapesTtl_paths` | full | true for the new design (temporal datatypes aside, Observation 14); not for `shapes.ttl` (Observation 15) |
 | Validation of DCAT-AP | "Class membership constraints are not present in the first file" | `shapesTtl_class_constraints` | full | four `sh:class` inside the `sh:or` of `:DcatResource_Shape` (Observation 17) |
 | Validation of DCAT-AP | SHACL validation of the components used by the shapes | `Shape`, `shapeResults`, `validate`, `conforms`, `violations`, `focusNodes`, `isInstance`, `noConstraint_noResults` | full | SHACL 1.0 semantics for the used components; fuel 8; shapes with one IRI in several files are merged |
@@ -161,16 +163,16 @@ The three most important limits, in plain words:
 | Validation of DCAT-AP | `imports.ttl`, `mdr_imports.ttl` (owl:imports) | `importsTtlImports`, `mdrImportsTtlImports`, `imports_dcat2` | full | imported documents not fetched |
 | Example Dataset Series | Examples 1-10 (Turtle) and what the text says about them | `ex01`-`ex10` and the examples after them | full | Example 7 and 9 disagree with their text (Observations 12, 13) |
 | Example Dataset Series | Example 11 (modification date) | `ex11` | full | |
-| Example Dataset Series | Second "Example 11" (new format) | `ex11b` | simplified | two statements are not valid Turtle; read with the IRI written in angle brackets (Observation 9); numbering (Observation 2) |
+| Example Dataset Series | Second "Example 11" (new format) | `ex11b` | informative | an example of the document (examples state no requirement); `ex11b` is checked with the Turtle repair of Observation 9 |
 | Example Dataset Series | Example 12 (live counts) | `ex12`, `shaclNew_ex12` | full | |
-| Example Dataset Series | Example 13 (combined) | `ex13`, `geonames_warning_ex13` | simplified | same Turtle problem as `ex11b` (Observation 9) |
+| Example Dataset Series | Example 13 (combined) | `ex13`, `geonames_warning_ex13` | informative | an example of the document (examples state no requirement); `ex13` is checked with the Turtle repair of Observation 9 |
 | Inverse properties | DCAT-AP includes only the forward property of each DCAT inverse pair | `dcatInverseTable`, `no_inverse_listed`, `forward_listed`, `inverseUses` | full | DCAT table copied from `OrgDcat` |
 | Quick Reference | 151 rows (class, property type, property) | `quickRef`, `quickRef_count`, `levelOf` | full | generated |
 | Quick Reference | Meaning of mandatory, recommended, optional, deprecated for senders and receivers | `Level`, `Obligation`, `senderObligation`, `receiverObligation`, `senderMustProvide`, `recommendedIssues` | full | "if it is available" is a Boolean argument |
 | Quick Reference | Agreement with the property tables | `quickRef_agrees_with_tables`, `quickRef_no_deprecated` | full | Mandatory exactly when minimum cardinality ≥ 1; no property is listed as Deprecated |
 | Deprecated properties and classes | dct:hasVersion, dct:isVersionOf, owl:versionInfo replaced by dcat:hasVersion, dcat:isVersionOf, dcat:version | `deprecatedUris`, `deprecatedUses`, `newUri`, `replaceDeprecated`, `replaceDeprecated_clean`, `deprecated_replacements_listed` | full | |
 | Deprecated properties and classes | "To identify these deprecations, a SHACL shape is provided" | `deprecatedTtl`, `deprecated_shapes_silent`, `deprecated_shapes_have_no_constraints`, `status_new_codelist_warned` | full | the shapes never report (Observation 19) |
-| Acknowledgments | Contributors | - | omitted | |
+| Acknowledgments | Contributors | - | informative | list of contributors |
 
 ## Validation
 

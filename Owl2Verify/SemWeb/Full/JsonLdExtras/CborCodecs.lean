@@ -414,18 +414,24 @@ def dropMs (s : String) : String :=
 
 /-! ## §7.5.4 XSD Date codec -/
 
-/-- 7.5.4.1 Encode XSD Date.  `none` = return with nothing. -/
-def encodeXsdDate (tz : TzOffset) (v : IR) : Option IR :=
+/-- 7.5.4.1 Encode XSD Date.  `none` = return with nothing.  `parse` is the delegated
+ECMAScript `Date.parse` (milliseconds since the epoch); its behaviour outside the Date Time
+String Format is implementation-defined in ECMA-262, so it is an explicit argument. -/
+def encodeXsdDateWith (parse : String → Option Int) (v : IR) : Option IR :=
   match v with
   | .str s =>
     if hasChar 'T' s then none else
-    match parseEcmaDate tz s with
+    match parse s with
     | none => none
     | some parsed =>
       let secs := parsed / 1000
       let expected := beforeT (toISOString (secs * 1000))
       if s ≠ expected then some (.str s) else some (IR.int secs)
   | _ => none
+
+/-- 7.5.4.1 with the ECMAScript standard format and the time-zone offset `tz` for strings
+without an offset. -/
+def encodeXsdDate (tz : TzOffset) (v : IR) : Option IR := encodeXsdDateWith (parseEcmaDate tz) v
 
 /-- 7.5.4.2 Create XSD Date Decoder + 7.5.4.3 Decode XSD Date. -/
 def decodeXsdDate (v : IR) : Option IR :=
@@ -435,12 +441,12 @@ def decodeXsdDate (v : IR) : Option IR :=
 
 /-! ## §7.5.5 XSD DateTime codec -/
 
-/-- 7.5.5.1 Encode XSD DateTime. -/
-def encodeXsdDateTime (tz : TzOffset) (v : IR) : Option IR :=
+/-- 7.5.5.1 Encode XSD DateTime; `parse` is the delegated ECMAScript `Date.parse`. -/
+def encodeXsdDateTimeWith (parse : String → Option Int) (v : IR) : Option IR :=
   match v with
   | .str s =>
     if !hasChar 'T' s then none else
-    match parseEcmaDate tz s with
+    match parse s with
     | none => none
     | some parsed =>
       let secs := parsed / 1000
@@ -454,6 +460,10 @@ def encodeXsdDateTime (tz : TzOffset) (v : IR) : Option IR :=
         let expected := toISOString (secs * 1000 + ms)
         if s ≠ expected then some (.str s) else some (.arr [IR.int secs, IR.int ms])
   | _ => none
+
+/-- 7.5.5.1 with the ECMAScript standard format and offset `tz`. -/
+def encodeXsdDateTime (tz : TzOffset) (v : IR) : Option IR :=
+  encodeXsdDateTimeWith (parseEcmaDate tz) v
 
 /-- 7.5.5.2 Create XSD DateTime Decoder + 7.5.5.3 Decode XSD DateTime, literally: for the
 two-element array the algorithm "Return[s] instantMs", a number (Observation 10). -/

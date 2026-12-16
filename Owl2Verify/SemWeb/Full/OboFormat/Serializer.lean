@@ -216,10 +216,11 @@ def followsWhitespaceConventions (t : Text) : Bool :=
 /-! ## §8.2 Identifiers -/
 
 /-- §8.2.1 "the entire ID should consist of the ID space followed by ':' followed by a zero-padded
-numeric local identifer (a minimum of 7 digits is recommended)". -/
-def followsIdPolicy (raw : Text) : Bool :=
+numeric local identifer (a minimum of 7 digits is recommended)"; "all ID-spaces must be registered
+and approved" is the OBO Foundry registry, the argument `registered`. -/
+def followsIdPolicy (registered : Text → Bool) (raw : Text) : Bool :=
   match classifyId raw with
-  | .canonical _ l => l.length ≥ 7
+  | .canonical p l => registered p && l.length ≥ 7
   | _ => false
 
 /-- §8.2.2 "Every symbolic relation identifier (e.g. 'part_of') should have an xref tag to a formal

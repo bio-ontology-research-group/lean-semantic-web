@@ -175,4 +175,37 @@ theorem prohibition_legacy_only_active (p : Prohibition) (req : EvaluationReques
     (h : prohibitionActive o p req S = false) : prohibitionDeonticLegacy o p req S = none := by
   simp [prohibitionDeonticLegacy, h]
 
+
+/-! ## "ODRL Evaluator": other ontologies and expressions
+
+"The ontologies used for representing the State of the World, the Evaluation Request, and the
+Evaluation Report are only illustrative and other ontologies and expressions can be used, but in
+order to ensure interoperability between different systems, the results of the evaluation must be
+the same."  An evaluator over another representation of its inputs and outputs; it conforms when,
+after decoding its output to the report of this document, the result is the same as `evaluate`. -/
+
+structure AltEvaluator (I R : Type) where
+  encodeInput : Policy → SotW → EvaluationRequest → Option Behaviour → String → I
+  run : I → R
+  decodeOutput : R → PolicyReport
+
+def AltEvaluator.sameResults {I R : Type} (e : AltEvaluator I R) : Prop :=
+  ∀ P S req b c, e.decodeOutput (e.run (e.encodeInput P S req b c)) = evaluate o P S req b c
+
+/-- The evaluator of this translation, in its own representation, conforms. -/
+def AltEvaluator.self : AltEvaluator (Policy × SotW × EvaluationRequest × Option Behaviour × String)
+    PolicyReport where
+  encodeInput P S req b c := (P, S, req, b, c)
+  run x := evaluate o x.1 x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2
+  decodeOutput := id
+
+theorem AltEvaluator.self_sameResults : (AltEvaluator.self o).sameResults o := fun _ _ _ _ _ => rfl
+
+/-- Two conforming evaluators over different representations give the same decoded results. -/
+theorem AltEvaluator.agree {I R I' R' : Type} (e : AltEvaluator I R) (e' : AltEvaluator I' R')
+    (h : e.sameResults o) (h' : e'.sameResults o) (P S req b c) :
+    e.decodeOutput (e.run (e.encodeInput P S req b c))
+      = e'.decodeOutput (e'.run (e'.encodeInput P S req b c)) := by
+  rw [h, h']
+
 end Owl2Verify.SemWeb.Full.OdrlSemantics

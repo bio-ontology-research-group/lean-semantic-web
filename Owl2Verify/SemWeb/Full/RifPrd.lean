@@ -15,6 +15,8 @@ import Owl2Verify.SemWeb.Full.RifPrd.Presentation
 import Owl2Verify.SemWeb.Full.RifPrd.CoreXml
 import Owl2Verify.SemWeb.Full.RifPrd.Checks
 import Owl2Verify.SemWeb.Full.RifPrd.TestCases
+import Owl2Verify.SemWeb.Full.RifPrd.Attributes
+import Owl2Verify.SemWeb.Full.RifPrd.StateSets
 
 /-!
 # RIF Production Rule Dialect (Second Edition), W3C Recommendation 5 February 2013
@@ -49,4 +51,7 @@ Lean translation of the whole document (https://www.w3.org/TR/rif-prd/), namespa
 * `CoreXml` (completion pass): XML serialisation of conditions and of the RIF-Core form of §7.3.
 * `Checks` (completion pass): further validation (Examples 9.1 and 7.1, schema checks, documents).
 * `TestCases` (completion pass): a sample of the official RIF test cases for PRD.
+* `Attributes`: namespaces and attributes of the XML syntax, and the attribute declarations of
+  Appendix 13.
+* `StateSets`: §2.2.2 states of the fact base for arbitrary sets of ground atomic formulas.
 -/

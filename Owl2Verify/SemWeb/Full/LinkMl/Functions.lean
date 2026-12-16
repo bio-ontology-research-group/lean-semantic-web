@@ -23,6 +23,11 @@ namespace Owl2Verify.SemWeb.Full.LinkMl
 structure Env where
   /-- "a URI is a string that conforms to rfc3987" (delegated). -/
   isUri : String → Bool
+  /-- "prefix := NCName" of the CURIE grammar: NCName of XML Namespaces (delegated). -/
+  isNCNameP : String → Bool
+  /-- "reference := irelative-ref" of the CURIE grammar: `irelative-ref` of RFC 3987
+  (delegated). -/
+  isIRelativeRef : String → Bool
   /-- Retrieve and parse the schema at a location (Part 4 "Resolve Functions" steps 1-2:
   file system, network and YAML parsing are delegated). -/
   loader : String → Option Instance
@@ -99,6 +104,8 @@ def safeSnakeDefault (s : String) : String :=
 /-- The default parameters: simplified URI test, no loader. -/
 def envDefault : Env where
   isUri := absUriSimple
+  isNCNameP := fun s => isNCName s.toList
+  isIRelativeRef := fun s => !s.toList.any Char.isWhitespace
   loader := fun _ => none
   safeCamel := safeCamelDefault
   safeSnake := safeSnakeDefault
@@ -109,10 +116,12 @@ def envDefault : Env where
 
 /-- CURIE decomposition, `curie := [ [ prefix ] ':' ] reference`: `some (some p, r)` for
 `p:r` with `p` an NCName, `some (some "", r)` for `:r`, `some (none, s)` without a prefix part. -/
-def splitCurie (s : String) : Option String × String :=
+def splitCurie (env : Env) (s : String) : Option String × String :=
   match splitColon s.toList with
-  | some ([], r) => (some "", String.ofList r)
-  | some (p, r) => if isNCName p then (some (String.ofList p), String.ofList r)
+  | some ([], r) => if env.isIRelativeRef (String.ofList r) then (some "", String.ofList r)
+                    else (none, s)
+  | some (p, r) => if env.isNCNameP (String.ofList p) && env.isIRelativeRef (String.ofList r)
+                   then (some (String.ofList p), String.ofList r)
                    else (none, s)
   | none => (none, s)
 
@@ -125,8 +134,8 @@ def prefixMap (m : Instance) : List (String × String) :=
 
 /-- Expansion: **URI**(`<prefix>:<reference>`) = `m.prefixes[prefix].prefix_reference` +
 `<reference>`; the empty prefix uses `default_prefix` ("used for ':' identifiers"). -/
-def expandCurie (m : Instance) (s : String) : Option String :=
-  match splitCurie s with
+def expandCurie (env : Env) (m : Instance) (s : String) : Option String :=
+  match splitCurie env s with
   | (some "", r) => (strOf (get m "default_prefix")).bind fun d =>
       ((prefixMap m).lookup d).map (· ++ r)
   | (some p, r) => ((prefixMap m).lookup p).map (· ++ r)
@@ -138,12 +147,12 @@ also a syntactically valid absolute URI, is returned unexpanded (Observation 16)
 CURIE whose prefix is declared is expanded first. Anything else is returned unchanged. -/
 def toUri (env : Env) (m : Instance) (v : String) : String :=
   if env.lit "uri" then
-    if env.isUri v then v else (expandCurie m v).getD v
-  else (expandCurie m v).getD v
+    if env.isUri v then v else (expandCurie env m v).getD v
+  else (expandCurie env m v).getD v
 
 /-- A syntactic CURIE: has a colon and the part before it is empty or an NCName. -/
-def isCurieSyntax (s : String) : Bool :=
-  match splitCurie s with
+def isCurieSyntax (env : Env) (s : String) : Bool :=
+  match splitCurie env s with
   | (some _, _) => true
   | (none, _) => false
 
@@ -165,7 +174,7 @@ URI, then shorten it". With tag `uri` the CURIE test comes first, so `http://...
 matches the CURIE grammar (prefix `http`), is never contracted (Observation 16). -/
 def toCurie (env : Env) (m : Instance) (v : String) : String :=
   if env.lit "uri" then
-    if isCurieSyntax v then v else (contract m v).getD v
+    if isCurieSyntax env v then v else (contract m v).getD v
   else (contract m v).getD v
 
 /-! ## Resolve and lookup -/
@@ -207,7 +216,7 @@ def locate (env : Env) (m : Instance) (v : String) : Location :=
   | some l => .mapped l
   | none =>
     if env.lit "uri" && env.isUri v then .url v else
-    match expandCurie m v with
+    match expandCurie env m v with
     | some u => .curie u
     | none => if env.isUri v then .url v else .file (v ++ ".yaml")
 

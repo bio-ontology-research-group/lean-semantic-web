@@ -20,9 +20,9 @@ check added); nothing is imported from other `Owl2Verify/SemWeb/Full/` modules.
 
 ## Summary
 
-153 items: 104 full, 30 simplified, 13 parameter, 6 omitted.  The main document (Data Integrity 1.0) is covered completely; nothing is marked "not reached" (in the secondary documents only informative sections and some test vectors are omitted).
+153 items: 108 full, 21 simplified, 17 parameter, 0 omitted, 7 informative.  The main document (Data Integrity 1.0) is covered completely; nothing is marked "not reached" (in the secondary documents only informative sections and some test vectors are omitted).
 
-Lines of Lean: 5,087 in 21 files (the root file and 20 parts).  Theorems: 109 (checks against examples and test vectors are stated as theorems; there are no `example` blocks).
+Lines of Lean: 5,144 in 21 files (the root file and 20 parts).  Theorems: 111 (checks against examples and test vectors are stated as theorems; there are no `example` blocks).
 
 The three most important limits:
 
@@ -46,10 +46,10 @@ translated (reason given).
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| DI 1.1-1.2 | How it works, design goals | (none) | omitted | informative |
-| DI 1.3 | conforming secured document (byte sequence that is a JSON document with a conforming proof) | `ConformingSecuredDocument`, `docReqs` | simplified | bytes-to-JSON parsing is a parameter |
+| DI 1.1-1.2 | How it works, design goals | (none) | informative | informative |
+| DI 1.3 | conforming secured document (byte sequence that is a JSON document with a conforming proof) | `ConformingSecuredDocument`, `docReqs` | parameter | the conversion of the byte sequence to a JSON document is the explicit argument `parse`; every requirement of 2.1, 2.2, 2.3, 2.4 and 3.1 is checked on the result (`docReqs`) |
 | DI 1.3 | conforming cryptographic suite specification | `CryptosuiteSpecification.Conforming` | simplified | only the checkable items |
-| DI 1.3 | conforming processor: "MUST produce errors when non-conforming documents are consumed" | `docReqs`, `verifyProof` | simplified | errors are list values |
+| DI 1.3 | conforming processor: "MUST produce errors when non-conforming documents are consumed" | `consumeConforming`, `consumeConforming_rejects`, `docReqs`, `verifyProof` | full | `consumeConforming` produces an error (`none`) for every byte sequence whose JSON document violates a requirement (theorem `consumeConforming_rejects`); otherwise it runs the consumer side of 4.1 |
 | DI 1.4 | terminology (data integrity proof, verification method, controller, ...) | `CidEnv`, `DiEnv` | parameter | terms used, defined by CID |
 | DI 2.1 | proof property: "MUST be used"; "single object, or an unordered set of objects" | `DocReq.noProof`, `ProofReq.notObject`, `proofsOf` | full | |
 | DI 2.1 | id: optional, MUST be a URL | `ProofReq.idNotUrl` | parameter | URL syntax is `DiEnv.mapsToUrl` / `CidEnv.isUrl` |
@@ -67,7 +67,7 @@ translated (reason given).
 | DI 2.1 | proof value object shape ("If present, its value MUST be either a single object...") | `DocReq.proofValueShape` | full | |
 | DI 2.1.1 | proof sets | `isProofSet`, `proofsOf` | full | |
 | DI 2.1.2 | proof chains (previousProof references) | `isProofChain`, `previousProofsResolve` | full | |
-| DI 2.1.3 | proof graphs: each proof in its own named graph, separate from the default graph | `DocumentGraphs`, `documentGraphs` | simplified | graphs as JSON lists, no RDF |
+| DI 2.1.3 | proof graphs: each proof in its own named graph, separate from the default graph | `DocumentGraphs`, `documentGraphs`, `proofGraphType`, `documentGraphs_one_per_proof` | parameter | one graph per proof, each a single proof, and the data graph without `proof`; that a JSON-LD processor turns them into named graphs of type ProofGraph is the JSON-LD to RDF parameter (`ToRdf`) |
 | DI 2.2 | proof purposes: authentication, assertionMethod, keyAgreement, capabilityDelegation, capabilityInvocation | `ProofPurpose`, `proofPurposes_are_relationships` | full | |
 | DI 2.2 | "the proof purpose ... MUST match a verification relationship" (checked in verification) | `controllerMatches`, `CidEnv.dereference` | parameter | |
 | DI 2.3 | digestMultibase: single string or list of strings, Multibase-encoded Multihash | `digestMultibaseOk`, `badDigests`, `isMultibaseMultihash` | full | |
@@ -81,21 +81,21 @@ translated (reason given).
 | DI 2.4.3 | data loss detection: MUST throw DATA_LOSS_DETECTION_ERROR when data is dropped | `toRdfLossless` | parameter | JSON-LD to RDF is a parameter |
 | DI 2.4.4 | cryptosuiteString datatype (lexical space, value space, mappings) | `cryptosuiteLexical`, `cryptosuiteLexToValue`, `cryptosuiteCanonical`, `cryptosuiteString_roundtrip` | full | |
 | DI 2.4.4 | multibase datatype (defined in CID 4.3.1) | `multibaseLexical`, `multibaseLexToValue` | full | |
-| DI 2.5 | relationship to Linked Data | (none) | omitted | informative |
-| DI 2.6 | relationship to VCs: validity period and controller checks | `proofValidAt`, `controllerMatches` | simplified | advice, stated as predicates |
+| DI 2.5 | relationship to Linked Data | (none) | informative | informative |
+| DI 2.6 | relationship to VCs: validity period and controller checks | `proofValidAt`, `controllerMatches` | informative | advice ("it is important to ensure", "implementers are advised") with no MUST or SHOULD; the predicates `proofValidAt` and `controllerMatches` are kept as checks |
 | DI 3 | cryptosuite instance struct (createProof, verifyProof) | `CryptosuiteInstance` | full | |
 | DI 3 | cryptosuite verification result (verified, verifiedDocument, mediaType) | `CsVerificationResult` | full | |
 | DI 3 | requirements on a cryptosuite specification (identifier, algorithms, protected context, ...) | `CryptosuiteSpecification`, `contextProtected` | simplified | prose requirements on documents, partly as fields |
 | DI 3.1 | DataIntegrityProof: type, cryptosuite string, proofValue MUST be used | `isDataIntegrityProofShape`, `ProofReq.cryptosuiteUnknown`, `ProofReq.proofValueMissing` | full | |
 | DI 4.1 | processing model, producer side | `secureWith` | full | |
-| DI 4.1 | processing model, consumer side (transform, validate contexts, verify) | `consume` | simplified | application validation is a parameter |
+| DI 4.1 | processing model, consumer side (transform, validate contexts, verify) | `consume` | parameter | the steps are translated (`consume`); "JSON Schema or an equivalent mechanism" (step 2) is the explicit argument `schemaOk`, and parsing is `parse` |
 | DI 4.2 | Add Proof steps 1-9 | `addProofSteps1to6`, `addProof` | full | |
 | DI 4.3 | Add Proof Set/Chain steps 1-8 | `addProofSetChain`, `matchPreviousProofs` | full | |
 | DI 4.4 | Verify Proof steps 1-10, error results | `verifyProof`, `verifyProofSteps4to8`, `raiseError` | full | parsing of bytes is a parameter |
 | DI 4.5 | Verify Proof Sets and Chains steps 1-8 | `verifyProofSetsChains`, `combineStep`, `verifyProofSetsChains_status_true` | full | literal; see Observations 1 and 2 |
 | DI 4.6 | Context Validation steps 1-5 | `contextValidation`, `ContextEnv` | full | JSON-LD compaction is a parameter |
 | DI 4.7 | processing errors, ProblemDetails, type URL prefix | `DiError`, `DiError.toProblem`, `toProblem_typeOk_proofGen` | full | |
-| DI 5, 6, 7 | security, privacy, accessibility considerations | (none) | omitted | informative advice |
+| DI 5, 6, 7 | security, privacy, accessibility considerations | (none) | informative | informative advice |
 | DI A | understanding proof sets and chains (examples) | `ex6_set_ex7_chain`, `appendixA_removal` | full | checked against Examples 6 and 7 |
 | CID 2.1 | controlled identifier document: id required, URL | `CidReq.idMissing`, `CidReq.idNotUrl` | parameter | URL syntax is a parameter |
 | CID 2.1.1 | authoritative document (base identifier = canonical URL) | `isAuthoritative` | full | |
@@ -104,7 +104,7 @@ translated (reason given).
 | CID 2.1.4 | services: set of maps, id optional URL, unique ids, type, serviceEndpoint | `serviceOk`, `CidReq.serviceNotSetOfMaps` ... `serviceEndpointInvalid` | full | id optional (Observation 13) |
 | CID 2.2 | verification method map: id, type, controller, expires, revoked | `VmReq`, `vmReqs`, `isConformingVm` | full | |
 | CID 2.2 | verificationMethod: set of maps | `CidReq.vmNotSetOfMaps`, `CidReq.vmInvalid` | full | |
-| CID 2.2.1 | at most one verification material property; private key material not in public documents | `VmReq.multipleMaterial`, `CidEnv.privateJwkMembers` | simplified | JWK privacy as a parameter |
+| CID 2.2.1 | at most one verification material property; private key material not in public documents | `VmReq.multipleMaterial`, `CidEnv.privateJwkMembers` | parameter | "at most one" and the private/secret material checks are translated (`VmReq.multipleMaterial`); what a JSON Web Key is (RFC 7517) and which members are private (RFC 7518 registry) are the parameters `CidEnv.isJwk` and `CidEnv.privateJwkMembers` |
 | CID 2.2.2 | Multikey: publicKeyMultibase / secretKeyMultibase, header table | `KeyType`, `multikeyEncodePublic`, `multikeyDecodePublic`, `multikeyEncodeSecret`, `multikeyDecodeSecret`, `multikey_prefixes_disjoint` | full | BLS secret row as written (Observation 11) |
 | CID 2.2.3 | JsonWebKey: publicKeyJwk / secretKeyJwk | `VmReq.publicJwkInvalid`, `VmReq.secretJwkInvalid`, `CidEnv.isJwk` | parameter | JWK validity is a parameter |
 | CID 2.2.4 | referring to verification methods (embedded or by reference, relative URLs) | `associatedWith`, `cidReqs` | full | |
@@ -122,7 +122,7 @@ translated (reason given).
 | CID 4.2 | JSON-LD context URL and digest | `cidContextUrl`, `cidContextDigest` | full | |
 | CID 4.2.1 | context injection | `cidInjectContext` | full | |
 | CID 4.3.1 | multibase datatype | `multibaseDatatypeIri`, `multibaseLexical`, `multibaseLexToValue` | full | value space as integers (Observation 12) |
-| CID 1, 5, 6 | introduction, security and privacy considerations | (none) | omitted | informative, or not referred to by the main document |
+| CID 1, 5, 6 | introduction, security and privacy considerations | (none) | informative | informative, or not referred to by the main document |
 | EdDSA 2.1.1 | Multikey: z header, 0xed01 prefix, 32-byte key, errors for other headers | `eddsaPublicKeyBytes`, `eddsaSecretKeyBytes`, `ex7_public_key`, `ex7_secret_key` | full | |
 | EdDSA 2.2.1 | DataIntegrityProof: type, cryptosuite, 64-byte base58-btc proofValue | `eddsaProofShapeOk` | full | the proof value check is exercised through Verify Proof on Examples 17 and 39 |
 | EdDSA 3 | SHA-256, UTF-8, RDFC, JCS, Ed25519 | `EddsaEnv` | parameter | with output lengths 32 and 64 |
@@ -141,7 +141,7 @@ translated (reason given).
 | EdDSA 3.3.5 | Proof Configuration (eddsa-jcs-2022) | `eddsaJcsProofConfiguration` | full | |
 | EdDSA 3.3.6 | Proof Serialization (eddsa-jcs-2022) | `eddsaProofSerialization` | full | |
 | EdDSA 3.3.7 | Proof Verification (eddsa-jcs-2022) | `eddsaProofVerification` | simplified | as 3.2.7 |
-| EdDSA 4, 5 | security and privacy considerations | `eddsaRdfc_no_selective_disclosure` | omitted | informative; one statement of 5.1 checked |
+| EdDSA 4, 5 | security and privacy considerations | `eddsaRdfc_no_selective_disclosure` | informative | informative; one statement of 5.1 checked |
 | EdDSA A.1.1.1 | Ed25519VerificationKey2020 | `ed25519VerificationKey2020Ok` | full | |
 | EdDSA A.1.2.1 | Ed25519Signature2020 proof | `ed25519Signature2020ProofOk` | full | |
 | EdDSA A.2.1.1-A.2.1.7 | Ed25519Signature2020 algorithms | `ed2020CreateProof`, `ed2020VerifyProof`, `ed2020Transformation`, `ed2020ProofConfiguration` | simplified | as the eddsa-rdfc-2022 algorithms with the A.2 differences |
@@ -175,19 +175,19 @@ translated (reason given).
 | ECDSA 3.4.9 | toDeskolemizedNQuads | `toDeskolemizedNQuads` | full | |
 | ECDSA 3.4.10 | jsonPointerToPaths | `jsonPointerToPaths`, `pointer_paths` | full | |
 | ECDSA 3.4.11 | createInitialSelection | `createInitialSelection` | full | |
-| ECDSA 3.4.12 | selectPaths | `selectPaths`, `getAt`, `setAt`, `objMerge` | simplified | functional update; sparse arrays with an "undefined" marker |
+| ECDSA 3.4.12 | selectPaths | `selectPaths`, `getAt`, `setAt`, `objMerge`, `densify` | full | the algorithm with its mutable selection document as a functional update (the updated selection is returned); sparse arrays carry an `@undefined` marker that `densify` removes (3.4.13 step 6) |
 | ECDSA 3.4.13 | selectJsonLd | `selectJsonLd`, `densify`, `select_ex85` | full | |
 | ECDSA 3.4.14 | relabelBlankNodes | `relabelBlankNodes`, `relabel_ex76` | full | |
 | ECDSA 3.4.15 | selectCanonicalNQuads | `selectCanonicalNQuads` | full | |
 | ECDSA 3.4.16 | canonicalizeAndGroup | `canonicalizeAndGroup`, `groupOf` | full | |
 | ECDSA 3.4.17 | hashMandatoryNQuads | `hashMandatoryNQuads` | full | |
 | ECDSA 3.5.1 | serializeSignData | `serializeSignData` | full | |
-| ECDSA 3.5.2 | serializeBaseProofValue (CBOR, header d95d00) | `serializeBaseProofValue`, `Cbor.encode`, `serialize_ex82` | simplified | RFC 4648 base64url (Observation 8) |
+| ECDSA 3.5.2 | serializeBaseProofValue (CBOR, header d95d00) | `serializeBaseProofValueCid`, `serializeBaseProofValue`, `Cbor.encode`, `serialize_ex82` | full | step 4 as written is the CID 3.1 Multibase encoding (`serializeBaseProofValueCid`); the test vectors use the RFC 4648 encoding (`serializeBaseProofValue`, checked by `serialize_ex82`; Observation 8) |
 | ECDSA 3.5.3 | parseBaseProofValue | `parseBaseProofValue`, `Cbor.decode`, `parse_ex82` | full | |
 | ECDSA 3.5.4 | createDisclosureData | `createDisclosureData`, `mandatoryIndexesOf`, `filterSignatures` | full | |
 | ECDSA 3.5.5 | compressLabelMap | `compressLabelMap` | full | |
 | ECDSA 3.5.6 | decompressLabelMap | `decompressLabelMap`, `label_map_roundtrip` | full | |
-| ECDSA 3.5.7 | serializeDerivedProofValue (header d95d01) | `serializeDerivedProofValue`, `serialize_ex90` | simplified | RFC 4648 base64url (Observation 8) |
+| ECDSA 3.5.7 | serializeDerivedProofValue (header d95d01) | `serializeDerivedProofValueCid`, `serializeDerivedProofValue`, `serialize_ex90` | full | step 4 as written is the CID 3.1 Multibase encoding (`serializeDerivedProofValueCid`); the test vectors use the RFC 4648 encoding (`serializeDerivedProofValue`, checked by `serialize_ex90`; Observation 8) |
 | ECDSA 3.5.8 | parseDerivedProofValue | `parseDerivedProofValue`, `parse_ex90_literal`, `parse_ex90_35` | full | key length 36 as written, parameter (Observation 7) |
 | ECDSA 3.5.9 | createVerifyData | `createVerifyData` | simplified | proof options get the document context (Observation 21) |
 | ECDSA 3.6.1 | Create Base Proof | `createBaseProof` | simplified | no second encoding (Observation 26) |
@@ -197,7 +197,7 @@ translated (reason given).
 | ECDSA 3.6.5 | Base Proof Serialization | `baseProofSerialization` | full | proof-scoped key pair is a parameter |
 | ECDSA 3.6.6 | Add Derived Proof | `addDerivedProof` | full | |
 | ECDSA 3.6.7 | Verify Derived Proof | `verifyDerivedProof`, `verifyDerivedProof_ignores_retrieval` | simplified | takes the secured document (Observation 25); literal key use (Observation 24) |
-| ECDSA 4, 5 | security and privacy considerations | (none) | omitted | informative |
+| ECDSA 4, 5 | security and privacy considerations | (none) | informative | informative |
 | ECDSA A | test vectors A.1, A.3 (keys and sizes), A.7 | `EcdsaVectors`, `create_ex15`, `verify_ex15`, `EcdsaSdVectors` | full | A.2, A.4 to A.6, A.8 not checked; P-384 signature encoding (Example 36) not checked |
 
 ## Validation

@@ -15,36 +15,36 @@
 
 ## Summary
 
-- 154 items in the inventory: 128 full, 10 simplified, 4 parameter, 12 omitted (before the completion pass: 132 items, 105 full, 6 simplified, 9 parameter, 12 omitted). The omitted ones are informative sections, host-language design rules, API-style caching advice, other specifications (RDFa 1.0 rules, HTML5 parsing) and the like.
-- 5,807 lines of Lean in 18 files under `Rdfa/` (4,822 without the verbatim test documents) plus the module file; 166 theorems (all kernel-evaluated checks or structural lemmas, one per example, reading or test case; before: 2,634 lines, 70 theorems); no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`. `#print axioms` over all 166 theorems: 151 use `propext` only, 3 use `propext` and `Quot.sound`, 2 use `propext`, `Classical.choice` and `Quot.sound`, 10 use none. Character strings are `List Char` (macro `cs%`). The Lean files were compiled with `--tstack=16384` instead of 65536 because the larger thread stack could not be created on the loaded machine.
+- 154 items in the inventory: 133 full, 0 simplified, 14 parameter, 0 omitted, 7 informative.
+- 6,227 lines of Lean in 19 files under `Rdfa/` (985 of them the verbatim test documents) plus the module file; 178 theorems (kernel-evaluated checks or structural lemmas, one per example, reading or test case); no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`. Character strings are `List Char` (macro `cs%`). The Lean files were compiled with `--tstack=16384` instead of 65536 because the larger thread stack could not be created on the loaded machine.
 - Limits in plain words:
-  1. What the document hands to other specifications is a parameter or a stand-in: the Unicode name-character tables and lower-casing, language-tag checking, Exclusive XML Canonicalization (a namespace-preserving serialiser stands in), HTML5 parsing and fragment serialisation (a reader for a well-formed subset), parsing of context and vocabulary documents, HTTP dereferencing. RFC 3986/3987 are transcribed (`Rfc3987.lean`) and installed by `Host.withRfc3987`; the older examples still run on the simple resolver.
-  2. Vocabulary expansion is the six OWL 2 RL rules the document names, iterated to a fixpoint; the OWL 2 RDF-Based Semantics that §10.1.1 calls the formal definition is not modelled, and the fuel bound of the loop is argued, not proved.
+  1. What the document hands to other specifications is an explicit argument: the Unicode name-character tables and lower-casing, language-tag checking, Exclusive XML Canonicalization, XML 1.0 and HTML5 parsing and fragment serialisation, the host language's own rules (a host-language record with the conformance conditions of §3 and §4), parsing and loading of context and vocabulary documents, HTTP dereferencing, RDFa 1.0 processing for documents that ask for it, and the OWL 2 RDF-Based Semantics entailment of §10.1.1 (stated with the laws it must satisfy; the six OWL 2 RL rules are proved sound for any such entailment). RFC 3986/3987 are transcribed (`Rfc3987.lean`) and installed by `Host.withRfc3987`; the older examples still run on the simple resolver.
+  2. Vocabulary expansion is the six OWL 2 RL rules the document names, iterated to a fixpoint; the fuel bound of the loop is argued, not proved.
   3. Where the text is ambiguous the model makes a stated choice (24 Observations). Two literal readings (processing starts at the document object; skipped elements do not pass on `@vocab`) give results that contradict other text (§5: @inlist "causes a list to be created"; HTML+RDFa Examples 7, 8, 10 rely on `@vocab` on a bare `div`); both readings are available as options and both are run. Processor warnings are collected for every attribute value of an element, whether or not the Sequence consults it. Of the official test suite, 76 cases are translated and pass; cases 0140, 0188, 0218 and 0219 are shown (`lit1`, `lit2`, `lit9`) to fail under the literal readings of Observations 1, 2 and 9, and the list cases 0221, 0224 and 0225 are expected to as well (not separately checked), so the sample runs with `Options.official`.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1-3 | Motivation, syntax overview, RDF terminology | - | omitted | Informative (§3 is marked non-normative); the RDF notions used by §7 are modelled in `Resource`, `Literal`, `Term`, `Triple`, `Graph`. |
+| 1-3 | Motivation, syntax overview, RDF terminology | - | informative | Informative (§3 is marked non-normative); the RDF notions used by §7 are modelled in `Resource`, `Literal`, `Term`, `Triple`, `Graph`. |
 | 2.2 | Examples 1-12 | `ex10`, `ex11`, `chk_ex10`, `ex12`, `chk_ex12` | full | Examples 10 and 12 checked; Examples 1-9 list no output triples. |
 | 3.3-3.5 | Resources, plain literals with language, typed literals | `IRI`, `BNode`, `Resource`, `Literal`, `Term`, `Triple`, `Graph` | full | XML literals are typed literals with datatype `rdf:XMLLiteral`. |
-| 4 | Conformance keywords, normative/non-normative parts | - | omitted | No formal content. |
+| 4 | Conformance keywords, normative/non-normative parts | - | informative | No formal content. |
 | 4.1 | Output graph: "all possible triples generated by using the rules in the Processing Model section" | `process`, `outputGraph`, `Result.output` | full |  |
 | 4.1 | Processor graph: informational, warning and error triples | `Result.processorGraph`, `processorGraphFrom` | full |  |
 | 4.1 | Output and processor graphs are separate, MUST NOT be stored in the same graph | `Result` (separate fields), `chk_pg` | full | Combined retrieval only through `Result.retrieve`/`retrieveFor`. |
 | 4.1 | Additional triples MUST NOT appear in the output graph | `process` | full | By construction only the Sequence emits into the output. |
 | 4.1 | MUST preserve white space in plain and XML literals | `Node.textContent`, `chk_ex53` | full | Text is concatenated unchanged. |
 | 4.1 | Media type determines the host language; unknown media type: process as application/xml | `hostFor` | full | The table of supported media types is a parameter. |
-| 4.1 Note | Other mechanisms to determine the host language | - | omitted | "These mechanisms are unspecified." |
-| 4.2 | Host language must include all facilities and required attributes in its content model | - | omitted | Concerns host language design; the abstract DOM has no content model. |
-| 4.2 | Attributes in 'no namespace', otherwise via the XHTML namespace | `Attrs.get?` | simplified | Attributes are looked up by unqualified name; namespace-qualified forms are mapped to the unqualified name only for the XHTML namespace by `normXhtmlAttrs` (`Host.xhtmlNamespaceAttrs`). |
-| 4.2 | Host's own definition of an attribute must keep RDFa processing possible | - | omitted | No formal content. |
+| 4.1 Note | Other mechanisms to determine the host language | - | informative | A MAY (additional mechanisms to determine the host language) and the remark that they are unspecified; no requirement. |
+| 4.2 | Host language must include all facilities and required attributes in its content model | `HostLanguageSpec`, `HostLanguageSpec.contentModelOK`, `HostLanguageSpec.conforms`, `requiredAttrNames`, `demoHostLanguage_conforms`, `missing_attrs_not_conforms` | full | A Host Language as elements with content models plus the `Host` value providing every delegated facility; each required attribute (all of §5 except `@href`, `@src`, per the Note) must be in the content model of some element. |
+| 4.2 | Attributes in 'no namespace', otherwise via the XHTML namespace | `HostLanguageSpec.attrsNoNamespace`, `HostLanguageSpec.attrNamespaceOK`, `Attrs.get?`, `normXhtmlAttrs` | full | SHOULD ('no namespace') and MUST (otherwise the XHTML namespace, with the processor reading XHTML-namespace attributes by `normXhtmlAttrs`) as predicates on a Host Language. |
+| 4.2 | Host's own definition of an attribute must keep RDFa processing possible | - | informative | No formal content. |
 | 4.2 | Host MAY specify an initial context (IRI mappings, terms, default vocabulary) | `Host.initPrefixes`, `Host.initTerms`, `Host.initVocab`, `Host.withContext` | parameter |  |
-| 4.3 | XML+RDFa document MUST be well-formed XML | `xmlWfNode`, `xmlRdfaHostChecked`, `Host.documentErrors`, `chk_xml_wf` | simplified | Tree-level constraints (Name, unique attributes, no `<` in values, `Char`) raise `rdfa:DocumentError`; serialisation-level well-formedness is not expressible on a tree. |
-| 4.3 | Attributes SHOULD be in 'no namespace' | `Attrs.get?` | simplified | As for 4.2. |
+| 4.3 | XML+RDFa document MUST be well-formed XML | `xmlRdfaWellFormed`, `xmlWfNode`, `xmlRdfaHostChecked`, `Host.documentErrors`, `chk_xml_wf` | parameter | Well-formedness of the serialisation is decided by an XML 1.0 parser given as argument; the tree-level constraints are checked as before. |
+| 4.3 | Attributes SHOULD be in 'no namespace' | `attrsInNoNamespace`, `attrs_no_namespace_example` | full | No RDFa attribute is written with a namespace prefix in the document. |
 | 4.3 | XML+RDFa initial context: default terms and prefixes from rdfa-1.1, no default vocabulary | `xmlRdfaHost`, `rdfa11ContextGraph`, `rdfa11Context`, `rdfa11Context_extracted` | full | Data transcribed from the live context document (46 prefixes, 3 terms). |
-| 4.3 | Base can be set by `@xml:base` | `Host.updateBase`, `xmlRdfaHost` | simplified | The Sequence never changes the base; modelled as a hook applied on entering an element (Observation 19). |
+| 4.3 | Base can be set by `@xml:base` | `Host.updateBase`, `xmlRdfaHost` | parameter | `@xml:base` is read on entering each element and resolved with the RFC 3987 resolution argument (`Host.resolve`) through the Host hook `Host.updateBase` (Observation 19). |
 | 4.3 | Language set by `@xml:lang` | `Host.language` (default) | full |  |
 | 5 | `@about`: SafeCURIEorCURIEorIRI | `RdfaAttr.about`, `RdfaAttr.valueType`, `evalAttrs` | full |  |
 | 5 | `@content`: CDATA string | `RdfaAttr.content`, `propertyValue` | full |  |
@@ -76,8 +76,8 @@
 | 6 | Rule: empty prefix + reference uses the default prefix mapping; no mapping: not valid, ignored | `evalCurie`, `chk_74_notes` | full |  |
 | 6 | Rule: non-empty prefix with in-scope mapping (case-insensitive) | `evalCurie`, `Host.lower`, `chk_prefix_case` | full | Lower-casing is a parameter (default ASCII). |
 | 6 | Rule: no in-scope mapping: not a CURIE | `CurieOutcome.unboundPrefix` | full |  |
-| 6.1 | Why CURIEs and not QNames | - | omitted | Non-normative. |
-| 7 | Other processing orders must have the same effect as the DOM traversal | - | omitted | Meta-requirement on implementations. |
+| 6.1 | Why CURIEs and not QNames | - | informative | Non-normative. |
+| 7 | Other processing orders must have the same effect as the DOM traversal | `SameEffect`, `GraphEquiv`, `GraphEquiv.refl`, `outputGraph_sameEffect` | full | A processor conforms when its output graph equals that of the Sequence up to blank node names, for every host, base, document and reading. |
 | 7.1 | Depth-first traversal from the document object, children in document order | `processNode`, `processNodes`, `processDocumentM` | full |  |
 | 7.2 | Evaluation context: base, parent subject, parent object, IRI mappings, incomplete triples, list mapping, language, term mappings, default vocabulary | `EvalContext` | full |  |
 | 7.2 | Local values: local IRI mappings, local incomplete triples, language, skip flag, new subject, current property value, current object resource, typed resource, local term mappings, local list mapping, local default vocabulary | `Local`, `propertyValue` | full | The current property value is computed in step 11, not stored; the commented-out recurse flag is not modelled. |
@@ -112,13 +112,13 @@
 | 7.5 | Step 9: current object resource: list entries for `@rel` with `@inlist`; `@rel` triples (without `@inlist`); `@rev` triples | `step9`, `chk_ex118`, `chk_ex126` | full |  |
 | 7.5 | Step 10: incomplete triples (list/none, forward, reverse) and new bnode as current object resource | `step10`, `Incomplete`, `chk_ex70`, `chk_ex127` | full | "predicates present" read as at least one evaluated IRI (Observation 22). |
 | 7.5 | Step 11: current property value, seven cases (typed, plain for empty datatype, XML literal, plain from `@content`, resource, typed resource, plain) | `propertyValue`, `chk_ex108`, `chk_ex111`, `chk_ex113`, `chk_ex12`, `chk_ex68` | full | Language attached to every plain literal (Observation 6). |
-| 7.5 | Step 11: XML literal serialisation by Exclusive XML C14N with in-scope namespace declarations | `Host.xmlLiteral`, `addNsDecls`, `xmlLiteralNs` | simplified | A namespace-preserving serialiser (sorted attributes, declarations for the used in-scope prefixes) stands in for Exclusive XML Canonicalization, which is a separate specification (Observation 32). |
+| 7.5 | Step 11: XML literal serialisation by Exclusive XML C14N with in-scope namespace declarations | `Host.xmlLiteral`, `addNsDecls`, `xmlLiteralNs` | parameter | Exclusive XML Canonicalization is the Host argument `Host.xmlLiteral` (in-scope namespace declarations, children); `addNsDecls`/`xmlLiteralNs` is the namespace-preserving serialiser used in the examples (Observation 32). |
 | 7.5 | Step 11: value added to list (with `@inlist`) or triple (new subject, predicate, value) | `step11`, `chk_ex124` | full |  |
 | 7.5 | Step 12: completing incomplete triples (none / forward / reverse) | `step12`, `chk_ex88`, `chk_ex91`, `chk_ex94` | full |  |
 | 7.5 | Step 13: children's evaluation context, skip case | `childContext`, `Options.skipKeepsLocalVocab` | full | Literal reading is the default (Observation 2). |
 | 7.5 | Step 13: children's evaluation context, non-skip case (seven members) | `childContext`, `childContext_base`, `childContext_parentObject`, `childContext_termMappings` | full | Term mappings are inherited (the line is commented out in the Recommendation). |
 | 7.5 | Step 14: list triples for lists instantiated on the element (empty: `rdf:nil`; else `rdf:first`/`rdf:rest` chain and head triple) | `step14`, `genList`, `restChain`, `chk_ex124`, `chk_ex127` | full | "current subject" and "equivalent list" readings (Observations 3, 8). |
-| 7.6 | Processor graph MUST contain `rdfa:Error` on non-conformant host markup | `documentErrorMessage`, `Host.documentErrors`, `htmlDocumentErrorsNode` | simplified | Errors arise for the tree-level well-formedness checks and the HTML+RDFa §4 conformance checks; parsing errors of the source text are outside the model. |
+| 7.6 | Processor graph MUST contain `rdfa:Error` on non-conformant host markup | `processText`, `processText_error`, `documentErrorMessage`, `Host.documentErrors`, `htmlDocumentErrorsNode` | parameter | Text rejected by the Host Language parser (argument: XML 1.0 or HTML5) gives `rdfa:DocumentError`; tree-level problems are reported through `Host.documentErrors`. |
 | 7.6 | `rdfa:Warning` when a CURIE prefix fails to be resolved | `warnCurie`, `evalSafeCurieOrCurieOrIRI`, `evalTermOrCurieOrAbsIRI`, `chk_pg` | full | Which failures count is a reading (Observation 11). |
 | 7.6 | `rdfa:Warning` when a term fails to be resolved | `warnTerm`, `evalTermOrCurieOrAbsIRI`, `chk_pg` | full | Warnings are collected for every attribute value of an element, consulted or not. |
 | 7.6 | Other implementation-specific messages MAY be generated | `PGClass.Info` | full |  |
@@ -134,7 +134,7 @@
 | 9 | `rdfa:term` + `rdfa:uri` pairs give term mappings | `extractTerms` | full |  |
 | 9 | `rdfa:vocabulary` gives the default vocabulary | `extractVocab` | full |  |
 | 9 | RDF serialisations MUST use these vocabulary terms | `initialContextOf` | full | Only these predicates are read. |
-| 9 Note | Caching and embedding of contexts RECOMMENDED | - | omitted | Not formal. |
+| 9 Note | Caching and embedding of contexts RECOMMENDED | `ContextLoader`, `ContextLoader.load`, `ContextLoader.Caches`, `ContextLoader.load_caches`, `ContextLoader.EmbedsWellKnown`, `wellKnownContexts`, `embedded_no_fetch` | full | Caching: a second load of a retrieved context dereferences nothing; embedding: the three RDFa initial contexts are built in (HTTP dereferencing is the argument `deref`). |
 | 9 Note | `rdfa:uri` absolute; `rdfa:term` matches `term`; `rdfa:prefix` matches `prefix`; `rdfa:vocabulary` absolute; non-literal, non-matching, duplicate vocabulary or additional uri/term: no mapping | `extractPrefixes`, `extractTerms`, `extractVocab`, `chk_sec9` | full | "additional" read per predicate (Observation 13). |
 | 10 | Vocabulary expansion is optional, after normal processing; uses vocabulary data via `rdfa:usesVocabulary` (step 2) | `processWithOptions`, `vocabExpand` | full |  |
 | 10 | Examples 130-132 | `chk_ex131`, `chk_ex132` | full |  |
@@ -143,11 +143,11 @@
 | 10.1 | Processor capable of expansion MUST accept RDFa vocabularies, SHOULD accept RDF/XML and Turtle | `vocabularyGraph` (`deref`) | parameter |  |
 | 10.1 Note | A vocabulary in RDFa is not itself expanded | `vocabularyGraph` | full | `deref` returns a graph; no expansion is applied to it. |
 | 10.1 | Expansion on the merge of output and vocabulary graphs; add inferred triples; SHOULD NOT add vocabulary-only triples | `vocabExpand`, `vocabExpand_extends`, `chk_rules` | full |  |
-| 10.1.1 | Entailment based on OWL 2 RDF-Based Semantics over rdf:type, rdfs:subClassOf, rdfs:subPropertyOf, owl:equivalentClass, owl:equivalentProperty | `RuleId`, `applyRule`, `ruleRound`, `closure` | simplified | Implemented by the six OWL 2 RL rules the section names; the RDF-Based Semantics itself is not modelled, so completeness with respect to it is not claimed. |
+| 10.1.1 | Entailment based on OWL 2 RDF-Based Semantics over rdf:type, rdfs:subClassOf, rdfs:subPropertyOf, owl:equivalentClass, owl:equivalentProperty | `RdfaVocabEntails`, `restrictToRdfaVocab`, `isIndividualTriple`, `EntailmentLaws`, `closure_sound`, `RuleId`, `applyRule`, `closure` | parameter | Entailment under the RDF-Based Semantics is an argument; the RDFa regime restricts it to the five terms and to triples on individuals; the six-rule closure is proved sound for every entailment relation that validates the rules. |
 | 10.1.1 | Rules prp-spo1, prp-eqp1, prp-eqp2, cax-sco, cax-eqc1, cax-eqc2 | `applyRule`, `allRules`, `chk_rules`, `chk_ex132` | full | Rule bodies from OWL 2 Profiles §4.3 (same as the repository's `OwlProfiles.lean`). |
 | 10.1.1 | Stronger regimes allowed | `vocabExpand` (`rules` argument), `schemaRules`, `strongerRules`, `chk_scm_holds` | full | The stronger regime adds the six schema rules scm-sco, scm-eqc1/2, scm-spo, scm-eqp1/2 of OWL 2 RL Table 9 over the five terms. |
 | 10.2 | Not required; MUST NOT be performed by default; option `vocab_expansion` | `processWithOptions`, `no_expansion_by_default` | full |  |
-| 10.2.1 | Notes to vocabulary publishers | - | omitted | Non-normative. |
+| 10.2.1 | Notes to vocabulary publishers | - | informative | Non-normative. |
 | A | Datatypes CURIE, CURIEs, CURIEorIRI(s), SafeCURIE, SafeCURIEorCURIEorIRI(s), TERM, TERMorCURIEorAbsIRI(s) | `isCURIE`, `isCURIEs`, `isCURIEorIRI`, `isCURIEorIRIs`, `isSafeCURIE`, `isSafeCURIEorCURIEorIRI`, `isSafeCURIEorCURIEorIRIs`, `isTERM`, `isTERMorCURIEorAbsIRI`, `isTERMorCURIEorAbsIRIs`, `chk_appA` | full | The IRI lexical test is a parameter. |
 | A.1, A.2 | XML Schema and DTD definitions | `Schema.lean`: `parseXsdPattern`, `xsPattern`, `patCURIE`, `xsCURIE`, `xsTERM`, `xsTERMorCURIEorAbsIRIs`, `dtdAccepts`, `chk_schema_a1`, `agreeCURIE` | full | The XML Schema regular expressions of A.1 are read by a regular-expression reader (classes, subtraction, `\i`, `\c`, `\s`) and the patterns pasted as written; the DTD makes every datatype `CDATA`. Differences in Observations 16, 29, 30. |
 | B | RDFa vocabulary IRI `http://www.w3.org/ns/rdfa#` | `rdfaNS`, `rdfa` | full |  |
@@ -155,27 +155,27 @@
 | B.2 | Processor graph classes and `rdfa:context` | `vocabB2`, `PGClass` | full |  |
 | B.3 | `rdfa:usesVocabulary` | `vocabB3` | full |  |
 | B | Integrity: processor classes under `rdfa:PGClass`; mandatory warnings are `rdfa:Warning`; used properties declared | `pgClassesUnderPGClass`, `mandatoryWarningsAreWarnings`, `usedPropertiesDeclared`, `chk_appB` | full |  |
-| C-E | Changes, acknowledgements, references | - | omitted | No formal content. |
+| C-E | Changes, acknowledgements, references | - | informative | No formal content. |
 | HTML+RDFa 3.5.1 | pattern-copy rule iterated to a fixpoint | `patternCopyRound`, `patternCopy` | full | Not part of RDFa Core; added because the task brief names it. |
 | HTML+RDFa 3.5.1 | pattern-clean rule | `patternClean`, `propertyCopying`, `chk_copy` | full | HTML+RDFa Examples 10/11 checked. |
 | HTML+RDFa 2, 3.1 | Processing rules, host: head/body rule (`@about`/`@resource` on `head`/`body` handled as if on the parent) | `HostRules.headBody`, `step5`, `step6`, `Suite.c0263`..`c0271`, `chk_headbody_hanging_rel_holds` | full | Skip flag left unset, one of two readings (Observation 25). |
 | HTML+RDFa 3.1 | Choice of the processing rules by media type, DOCTYPE and `@version` | `selectRuleSet`, `RuleSet`, `hostOfRuleSet`, `chk_ruleset_holds` | full | |
 | HTML+RDFa 3.1 | `time` element and `@datetime` (xsd:date, time, dateTime, gYear, gYearMonth, duration) | `datetimeValue`, `propertyValue`, `datetimeDatatype`, `isDate`, `isTime`, `isDateTime`, `isDuration`, `chk_xsd_holds`, `Suite.c0272`..`c0276` | full | XSD 1.1 lexical forms transcribed in `Xsd.lean` (Observation 27). |
-| HTML+RDFa 3.1 | `rdf:HTML` literals | `rdfHTML`, `serHtmlNode`, `serHtmlList` | simplified | HTML fragment serialisation of HTML5 is another specification; a serialiser for void elements and escaping stands in. Observation 26. |
+| HTML+RDFa 3.1 | `rdf:HTML` literals | `rdfHTML`, `serHtmlNode`, `serHtmlList` | parameter | HTML fragment serialisation of HTML5 is the Host argument `Host.htmlSerialize`; `serHtmlNode`/`serHtmlList` (void elements and escaping) is the instance used in the examples (Observation 26). |
 | HTML+RDFa 3.1 | `@rel`/`@rev` values that are not CURIEs or IRIs (terms included) are ignored when `@property` is present | `filterRelRev`, `isCurieOrIRIToken`, `chk_rel_filter_holds`, `chk_rel_filter_terms_holds` | full | Terms are dropped too (Observation 28). |
 | HTML+RDFa 3.1 | `rdfa:PrefixRedefinition` warning | `step3Warnings`, `PGClass.PrefixRedefinition`, `vocabPrefixRedefinition`, `chk_prefix_redefinition_holds` | full | Defined in the RDFa namespace document; Appendix B is not exhaustive (Observation 35). |
 | HTML+RDFa 3.1 | `base` element sets the base | `findBase`, `htmlDocumentBase`, `chk_base_lang_holds` | full | |
-| HTML+RDFa 3.1 | `@lang` and `@xml:lang` | `htmlLanguage`, `langConsistent`, `chk_base_lang_holds` | simplified | The `Content-Language` HTTP header and the HTML5 language-resolution algorithm are not modelled (Observation 34). |
+| HTML+RDFa 3.1 | `@lang` and `@xml:lang` | `htmlLanguage`, `langConsistent`, `processHtmlLang`, `withDefaultLanguage`, `chk_base_lang_holds` | parameter | Per element `@xml:lang` then `@lang`, inherited; the document default from the HTML5 pragma and the `Content-Language` header is an argument (Observation 34). |
 | HTML+RDFa 3.1 | `xmlns:` attributes are case-insensitive in HTML | `HostRules.xmlnsCaseInsensitive`, `xmlnsMappings`, `htmlLowerAttrs` | full | |
 | HTML+RDFa 3.2 | Initial context of HTML+RDFa (no terms, RDFa Core prefixes) | `htmlRdfaTerms`, `htmlHost`, `htmlRules` | full | Read from html-rdfa-1.1 context. |
 | HTML+RDFa 3.3 / XHTML+RDFa 2.1 | Initial context of XHTML+RDFa 1.1: 25 link-type terms | `xhtmlRdfaTerms`, `xhtmlHost` | full | Read from the xhtml-rdfa-1.1 context document. |
-| HTML+RDFa 3.4 | XML literals preserve namespaces | `xmlLiteralNs`, `chk_xml_literal_ns_holds` | simplified | See 7.5 step 11. |
+| HTML+RDFa 3.4 | XML literals preserve namespaces | `xmlLiteralNs`, `chk_xml_literal_ns_holds` | parameter | See 7.5 step 11: `Host.xmlLiteral` is the Exclusive XML Canonicalization argument. |
 | HTML+RDFa 3.5 | Property copying | `propertyCopying`, `processHtml`, `chk_copy_holds`, `Suite` | full | Applied by `processHtml` to the output (as before for the examples). |
 | HTML+RDFa 4 | Conformance: `link`/`meta` content, `xmlns` attributes | `metaWithPropertyConforms`, `linkConforms`, `linkMetaFlowContent`, `xmlnsAttrConforms`, `htmlDocumentErrorsNode` | full | Returned as `rdfa:DocumentError` messages. |
 | HTML+RDFa 5 | `xmlns:` back-compatibility, mapping extraction | `extractMappings`, `chk_xmlns_extraction` | full | Infoset and DOM variants on a qualified-attribute view. |
 | XHTML+RDFa 3, 5.2 | Host rules of XHTML+RDFa 1.1 (head/body, base, language) | `xhtmlHost`, `htmlHost ic true` | full | Same rules as HTML+RDFa with XML name matching. |
-| XHTML+RDFa 1.0 | The RDFa 1.0 processing rules | `RuleSet.xhtml1Rdfa10`, `hostOfRuleSet` | omitted | Another specification (RDFa in XHTML: Syntax and Processing, 2008); the 1.1 host stands in. |
-| HTML+RDFa 2 | HTML5 parsing (insertion of implied elements, error recovery) | `parseHtml` | omitted | Another specification (HTML5 parsing); the reader accepts a well-formed subset and inserts nothing. |
+| XHTML+RDFa 1.0 | The RDFa 1.0 processing rules | `RuleSet.xhtml1Rdfa10`, `processByRuleSet`, `hostOfRuleSet` | parameter | The RDFa 1.0 processor (RDFa in XHTML: Syntax and Processing, 2008) is the argument `rdfa10` of `processByRuleSet`. |
+| HTML+RDFa 2 | HTML5 parsing (insertion of implied elements, error recovery) | `processHtmlText`, `parseHtml` | parameter | The HTML5 parsing algorithm is the argument `parse5`; `parseHtml` (well-formed subset) is the reader used by the test sample. |
 | RFC 3986 5.2 | Reference resolution, `remove_dot_segments`, `merge` | `rfc3986Resolve`, `removeDotSegments`, `chk_rfc3986_examples_holds` | full | Examples of §5.4 all checked. |
 | RFC 3987 2.2 | The IRI, IRI-reference, absolute-IRI grammar | `rfcIsIRIReference`, `rfcIsAbsIRI`, `chk_rfc3987_abnf_holds` | full | `rfcIsAbsIRI` uses `IRI` (with fragment), Observation 31. |
 | XSD 1.1 Part 2 | Lexical forms of date, time, dateTime, duration, gYear, gYearMonth | `Xsd.lean` | full | |

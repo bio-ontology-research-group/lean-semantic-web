@@ -4,6 +4,7 @@ import Owl2Verify.SemWeb.Full.Powder.Document
 import Owl2Verify.SemWeb.Full.Powder.Base
 import Owl2Verify.SemWeb.Full.Powder.PowderS
 import Owl2Verify.SemWeb.Full.Powder.Processor
+import Owl2Verify.SemWeb.Full.Powder.Linking
 import Owl2Verify.SemWeb.Full.Powder.Theorems
 import Owl2Verify.SemWeb.Full.Powder.ExamplesFormal
 import Owl2Verify.SemWeb.Full.Powder.ExamplesGrouping

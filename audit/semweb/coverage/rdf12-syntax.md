@@ -21,15 +21,15 @@ copies (HTML and a text dump of each) are in the scratch directory
 
 Lean files (all under `Owl2Verify/SemWeb/Full/`): `Rdf12Syntax.lean` (imports the parts) and
 `Rdf12Syntax/{Base, NTriples, TurtleSyntax, TurtleEval, TurtleLiteral, Examples, Diff, Xml,
-XmlChecks, Schema, SuiteNTriples, SuiteTurtle}.lean`. No other `Full/` module is imported. Copied
+XmlChecks, XmlEmbedded, MediaType, Schema, SuiteNTriples, SuiteTurtle}.lean`. No other `Full/` module is imported. Copied
 definitions (with attribution in the docstrings): the regular-expression engine `Re` with its
 matcher, `cps!`, the naive `simpleResolve`/`hasScheme` test parameters and the idea of the
 backtracking isomorphism check, from `Full/TurtleFamily/Base.lean`.
 
 ## Summary
 
-- 243 items in the coverage table: 208 full, 18 simplified, 8 parameter, 9 omitted.
-- About 4,450 lines of Lean in 13 files (largest 637 lines); 119 theorems, 0 `example`s.
+- 243 items in the coverage table: 210 full, 6 simplified, 18 parameter, 3 omitted, 6 informative.
+- About 4,690 lines of Lean in 15 files (largest 637 lines); 123 theorems, 0 `example`s.
   Checked document examples: N-Triples 6 of 7, N-Quads 5 of 6, Turtle 41 of 45, TriG 3 of 3,
   RDF/XML 7 linked examples in the repository and all 18 linked examples in the scratch run;
   74 test-suite cases transcribed in the repository; the whole RDF 1.2 text-syntax test suites
@@ -37,7 +37,8 @@ backtracking isomorphism check, from `Full/TurtleFamily/Base.lean`.
 - Every compiled theorem depends only on `propext`, `Classical.choice`, `Quot.sound` (or on
   none); no `sorry`, `axiom`, `native_decide`, `partial`, `unsafe`.
 - Three most important limits:
-  1. IRI resolution (RFC 3986), the generic-IRI syntax check, UTF-8 decoding, XML parsing and the
+  1. IRI resolution (RFC 3986), the generic-IRI syntax check, the version labels of later
+     specifications, XML parsing and the
      XPath serialisation of XML literals are parameters; checks use a naive resolver that is
      right only for the reference forms in the examples and tests.
   2. Turtle 7.3 is translated twice: `TurtleEval` follows the documented expansions and the test
@@ -130,14 +131,14 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | NT 3 | canonical form: no VERSION, single spaces, no comments, final EOL | NTriples.canonDoc, NTriples.canonicalize, NTriples.isCanonical | full | nt_ex5_canonical, c14n tests |
 | NT 3 | canonical literals: ECHAR for \b \t \n \f \r \" \\, UCHAR (uppercase hex) for other controls and U+007F, native otherwise; no ^^xsd:string | NTriples.canonChar, NTriples.canonTerm | full | nt_canonical_literals |
 | NT 3 | canonical language tag lower case, direction lower case | NTriples.lower, NTriples.dirText | full |  |
-| NT 3 | canonical IRIs (no rule for UCHAR in IRIREF) | NTriples.canonTerm | simplified | Obs. 6: native characters chosen |
-| NT 3 | canonical blank node labels | NTriples.canonTerm | simplified | labels of the input kept (the text has no rule; test suite agrees) |
+| NT 3 | canonical IRIs (no rule for UCHAR in IRIREF) | NTriples.canonTerm | informative | the text has no rule for IRIs in canonical form (the canonical constraints list layout, VERSION, xsd:string, HEX, LANG_DIR, STRING_LITERAL_QUOTE, EOL only); Obs. 6 records the choice made |
+| NT 3 | canonical blank node labels | NTriples.canonTerm | informative | the text has no rule for blank node labels in canonical form; the labels of the input are kept (the test suite agrees) |
 | NT 4 | conforming N-Triples document | NTriples.conforms | full |  |
 | NT 4 | conforming canonical N-Triples document | NTriples.isCanonical | full |  |
 | NT 4 | conforming N-Triples parser | NTriples.ConformingParser | full | stated as a Prop over `parse` |
 | NT 4 | language IRI http://www.w3.org/ns/formats/N-Triples | NTriples.languageIri | full |  |
-| NT 4.1 | future-proofness: parsers SHOULD accept later versions / MAY warn | NTriples.FutureProof | simplified | stated as a Prop; "warn" is not observable |
-| NT 5 | media type application/n-triples, UTF-8, `version` and `profile` parameters, text/plain only with escapes | NTriples.mediaType, NTriples.textPlainOk, NTriples.versions | simplified | input is code points; UTF-8 decoding delegated |
+| NT 4.1 | future-proofness: parsers SHOULD accept later versions / MAY warn | NTriples.FutureProof, MediaType.versionLabel | parameter | 4.2 MUST stated as a property of any future recogniser reusing the media type; the order on version labels (`posterior`) is RDF 1.2 Concepts 2.1 and an argument; the saved text has no SHOULD/MAY-warn sentence for N-Triples |
+| NT 5 | media type application/n-triples, UTF-8, `version` and `profile` parameters, text/plain only with escapes | MediaType.registered, MediaType.readNTriples, MediaType.utf8Decode, NTriples.textPlainOk | parameter | registration (application/n-triples; optional `version` and `profile` parameters), UTF-8 per RFC 3629 (translated), text/plain with US-ASCII only; the version labels of later specifications and the URI test (RFC 3986) are arguments; checks MediaType.utf8_examples, registered_examples |
 | NT 5.1 | Unicode scalar values only (no surrogates), also as UCHAR values | allScalar, unescape, escape_surrogates | full |  |
 | NT 6 | parsing: RDF term constructors for IRIREF, BLANK_NODE_LABEL, literal, tripleTerm | NTriples.evalTerm, NTriples.evalStatement | full |  |
 | NT 6.4 | non-conforming documents: result not defined | Err | full | parsers return an error value |
@@ -170,8 +171,8 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | NQ 2.x | version announcement, literals, triple terms (as N-Triples) | NTriples.parseQuads | full | shared code |
 | NQ 3 | canonical N-Quads (as N-Triples, graph label followed by one space) | NTriples.canonicalize (quads := true) | full | Obs. 5 on the white-space sentence |
 | NQ 4 | conforming document, canonical document, parser; language IRI | NTriples.conformsQuads, NTriples.languageIriQuads | full |  |
-| NQ 4.1 | future-proofness | NTriples.FutureProof | simplified | as N-Triples |
-| NQ 5 | media type application/n-quads, parameters | NTriples.mediaTypeQuads | simplified | as N-Triples |
+| NQ 4.1 | future-proofness | NTriples.FutureProof, MediaType.versionLabel | parameter | as N-Triples |
+| NQ 5 | media type application/n-quads, parameters | MediaType.registered, MediaType.readNQuads, MediaType.utf8Decode | parameter | as N-Triples (application/n-quads) |
 | NQ 6 | parsing to an RDF dataset | NTriples.parseQuads, Quad | full |  |
 | NQ 7, 8 | privacy and security considerations | - | omitted | as N-Triples |
 | NQ 9 [1] | nquadsDoc | NTriples.pDoc / pStatement (quads := true) | full |  |
@@ -199,8 +200,8 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | TTL 2.11.1 | annotation syntax: reifiers `~`, blocks `{\| \|}`, expansion | TurtleSyntax.pAnnotation, TurtleEval.evalAnn | full | ttl_annotations |
 | TTL 3 | examples (section 3) | Examples.ttl_section3 | full |  |
 | TTL 4 | conformance: document, parser, language IRI | TurtleEval.conformsTurtle, TurtleEval.turtleLanguageIri | full |  |
-| TTL 4.1 | future-proofness | TurtleEval.FutureProof | simplified | Prop over a version function |
-| TTL 5 | media type text/turtle, UTF-8, version/profile parameters | TurtleEval.turtleMediaType | simplified | decoding delegated |
+| TTL 4.1 | future-proofness | TurtleEval.FutureProof, MediaType.versionLabel | parameter | 5.2 requirement on future formats, quantified over any recogniser; the order on version labels (`greater`) is RDF 1.2 Concepts and an argument |
+| TTL 5 | media type text/turtle, UTF-8, version/profile parameters | MediaType.registered, MediaType.readTurtle, MediaType.utf8Decode | parameter | text/turtle, `version` and `profile` parameters, UTF-8 (RFC 3629, translated); version labels of later specifications and the URI test are arguments |
 | TTL 6.1 | white space, comments | TurtleSyntax.skipWsAux | full |  |
 | TTL 6.2 | Unicode scalar values only | allScalar | full |  |
 | TTL 6.3 | IRI references: absolute after resolution, UCHAR, generic syntax | TurtleEval.iriRef | parameter | `Params.resolve`, `Params.isIri` |
@@ -273,17 +274,17 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | TTL 8 [61] | PERCENT | TurtleSyntax.PERCENT | full |  |
 | TTL 8 [62] | HEX | HEX | full |  |
 | TTL 8 [63] | PN_LOCAL_ESC | TurtleSyntax.PN_LOCAL_ESC | full |  |
-| TTL App. A | embedding in HTML (non-normative) | - | omitted | non-normative; Examples 44, 45 not checked |
-| TTL App. B | media type registration | TurtleEval.turtleMediaType | simplified |  |
+| TTL App. A | embedding in HTML (non-normative) | - | informative | non-normative; Examples 44, 45 not checked |
+| TTL App. B | media type registration | TurtleEval.turtleMediaType, MediaType.registered, MediaType.readTurtle | parameter | registration form as TTL 5 |
 | TTL 9, 10 | privacy and security considerations | - | omitted |  |
 | TRIG 2 | graph statements, default graph `{}`, `GRAPH` keyword, blank node graph labels, shared blank nodes | TurtleSyntax.parseTrig, TurtleEval.evalTrigStatement | full | trig_examples, trig_shared_bnode |
 | TRIG 3 | conformance, language IRI | TurtleEval.conformsTrig, TurtleEval.trigLanguageIri | full |  |
-| TRIG 3.1 | future-proofness | TurtleEval.FutureProof | simplified |  |
+| TRIG 3.1 | future-proofness | TurtleEval.FutureProof, MediaType.versionLabel | parameter | as Turtle 5.2 |
 | TRIG 4.1-4.4 | white space, comments, IRI references, escapes (as Turtle) | shared Turtle code | full | Obs. 19 on 4.4 |
 | TRIG 4.5 | grammar notes | TurtleSyntax.candidates | full |  |
 | TRIG 5.1 | parser state (Turtle state plus curGraph) | TurtleEval.PState.curGraph | full | Obs. 19 |
 | TRIG 5.2-5.3 | term constructors and triple/quad production, graph label sets curGraph | TurtleEval.setGraph, TurtleEval.runTrig | full |  |
-| TRIG 6 | media type application/trig | TurtleEval.trigMediaType | simplified |  |
+| TRIG 6 | media type application/trig | TurtleEval.trigMediaType, MediaType.registered, MediaType.readTrig | parameter | as Turtle |
 | TRIG 4.5 [1] | trigDoc | TurtleSyntax.pTrigDoc | full |  |
 | TRIG 4.5 [2] | block | TurtleSyntax.pBlock | full |  |
 | TRIG 4.5 [3] | triplesOrGraph | TurtleSyntax.pBlock | full |  |
@@ -301,7 +302,7 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | XML 2.19 | triple terms: rdf:parseType="Triple" | Xml.propElt | simplified | Obs. 15: content read as one nodeElement |
 | XML 2.20 | annotations: rdf:annotation, rdf:annotationNodeID | Xml.finish | full | Examples 23, 24 |
 | XML 3 | conformance; 3.1 media type; version announcement required for 1.2 features | Xml.conforms | simplified | Obs. 14: version requirement not enforced (tests process 1.2 features without it) |
-| XML 3.2-3.4 | non-conformant documents, privacy, security | - | omitted |  |
+| XML 3.2-3.4 | non-conformant documents, privacy, security | - | informative | 3.2 leaves the result for non-conformant documents undefined (no requirement), 3.3 and 3.4 are non-normative and state no requirement |
 | XML 4.1 | RDF namespace and vocabulary | Xml.coreSyntaxTerms, Schema.xmlVocabulary | full | Obs. 12 |
 | XML 4.2 | identifiers: QName to IRI, rdf:ID to IRI, blank node identifiers distinct from generated ones | Xml.idIri, Xml.xlabel, Xml.xfresh | full |  |
 | XML 4.3 | resolving IRIs (XML Base, RFC 3986) | XParams.P.resolve | parameter |  |
@@ -310,7 +311,7 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | XML 5.1.3-5.1.10 | end element, attribute (IRI of non-namespaced attributes), text, IRI, triple term, blank node, literal, typed literal events | Xml.attrIri, Xml.mkLit, Term | full |  |
 | XML 5.2 | information set mapping | Xml.Node | parameter | XML parsing delegated; tree input |
 | XML 5.3 | grammar notation | - | full | read into the functions |
-| XML 6.2.1 | grammar start: doc or nodeElement | Xml.parse | simplified | embedded RDF/XML (start at nodeElementList) not provided |
+| XML 6.2.1 | grammar start: doc or nodeElement | Xml.parse, XmlEmbedded.parseEmbedded | full | standalone start (doc or nodeElement) and embedded start at nodeElementList with the base IRI taken from the container (XmlEmbedded.embedded_example); the start at Element Event RDF is Xml.parse |
 | XML 6.2.2 | coreSyntaxTerms | Xml.coreSyntaxTerms | full | Obs. 12: 6.1 version chosen |
 | XML 6.2.3 | syntaxTerms | Xml.coreSyntaxTerms | full |  |
 | XML 6.2.4 | oldTerms | Xml.oldTerms | full |  |
@@ -350,14 +351,14 @@ SCH = RDF Schema. Unqualified Lean names are in `Base`.
 | XML 6.2.38 | rdf-id | Xml.NCName | full |  |
 | XML 6.3 | reification rules | Xml.reify | full |  |
 | XML 6.4 | list expansion rules (li-counter) | Xml.propElt, Xml.natText | full |  |
-| XML 7 | serializing an RDF graph to RDF/XML | - | omitted | not reached (secondary document; only the limits on serialisable graphs are stated) |
-| XML 8, App. C | SVG, RELAX NG schema (non-normative) | - | omitted | non-normative |
+| XML 7 | serializing an RDF graph to RDF/XML | XmlEmbedded.splitIri, XmlEmbedded.serialisable, XmlEmbedded.syntaxTerms, XmlEmbedded.NoWhitespaceProcessing | parameter | the graphs that cannot be serialised, the recommended QName split and the whitespace note are translated; the XSD whitespace facets are an argument; the serialiser itself is not specified by the text |
+| XML 8, App. C | SVG, RELAX NG schema (non-normative) | - | informative | non-normative |
 | SCH 2.1 | classes rdfs:Resource, Class, Literal, Datatype, rdf:Property (statements) | Schema.schemaStatements | full |  |
 | SCH 2.2 | rdfs:range, rdfs:domain, rdf:type, rdfs:subClassOf, rdfs:subPropertyOf (statements) | Schema.schemaStatements | full | their meaning: RDF 1.2 Semantics (not translated here) |
 | SCH 2.3 | documentation properties (statements) | Schema.schemaStatements | full |  |
-| SCH 2.4 | using domain and range (informal guidance) | - | omitted | no statement |
+| SCH 2.4 | using domain and range (informal guidance) | - | informative | non-normative section, no requirement |
 | SCH 3.1-3.5 | datatypes rdf:langString, rdf:dirLangString (new), rdf:HTML, rdf:XMLLiteral, rdf:JSON (new) | Schema.schemaStatements, Schema.newIn12 | full | Obs. 13 |
-| SCH 3.6 | RDF-compatible XSD datatypes list | - | omitted | not reached (list of names, defined in RDF Concepts) |
+| SCH 3.6 | RDF-compatible XSD datatypes list | Schema.rdfCompatibleXsd | full | the 39 local names listed, in the order of the list (Schema.rdfCompatibleXsd_count) |
 | SCH 4 | collections vocabulary | Schema.schemaStatements | full |  |
 | SCH 5 | triple-term reification: rdfs:Proposition, rdf:reifies (new) | Schema.newIn12, Schema.semantics_axioms_in_schema | full | Obs. 13 |
 | SCH 6 | rdf:value | Schema.schemaStatements | full |  |

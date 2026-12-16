@@ -7,12 +7,12 @@
 * The Gregorian months ontology `https://www.w3.org/ns/time/gregorian` (`src/gregorian.ttl`), referred to in 4.1.10 and 4.4.
 * No errata page exists (`https://www.w3.org/2006/time-errata` returns 404).
 * XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012, `https://www.w3.org/TR/xmlschema11-2/`, saved as `$DATA/semweb-audit-scratch/full/owl-time/complete/src/xmlschema11-2.html` (text `xmlschema11-2.txt`); fetched in the completion pass for the datatypes OWL-Time delegates to it.
-* Lean: `Owl2Verify/SemWeb/Full/OwlTime.lean` and the parts `Owl2Verify/SemWeb/Full/OwlTime/{Syntax,Vocabulary,Semantics,Allen,AllenTheory,Composition,Calendar,Positions,Model,Examples,Checks,Appendix,Xsd,XsdChecks,Completion}.lean`. Earlier fragment: `Owl2Verify/SemWeb/Vocabularies.lean`, report `audit/semweb/vocabularies.md` (VOC-5).
+* Lean: `Owl2Verify/SemWeb/Full/OwlTime.lean` and the parts `Owl2Verify/SemWeb/Full/OwlTime/{Syntax,Vocabulary,Semantics,Allen,AllenTheory,Composition,Calendar,Positions,Model,Examples,Checks,Appendix,Xsd,XsdChecks,Completion,Gaps}.lean`. Earlier fragment: `Owl2Verify/SemWeb/Vocabularies.lean`, report `audit/semweb/vocabularies.md` (VOC-5).
 
 ## Summary
 
-* Inventory: 138 rows (134 before the completion pass, whose summary said 135 items and 114 full while its table had 134 rows and 113 full; 4 rows added). Full: 124; simplified: 1; parameter: 6; omitted: 7 (all omitted items are informative sections or annotations without formal content).
-* Lean: 3784 lines in 16 files, 187 theorems and 19 examples (the vocabulary data has 425 axioms, 354 stated in the document and 415 in the files).
+* Inventory: 139 rows: 125 full, 0 simplified, 7 parameter, 0 omitted, 7 informative.
+* Lean: 3849 lines in 17 files, 187 theorems and 19 examples (the vocabulary data has 425 axioms, 354 stated in the document and 415 in the files).
 * The three most important limits: (1) the ontology as a whole is not shown to have a model: the concrete model (rational instants and any time line) satisfies the 95 axioms about temporal entities and the Allen properties, not the calendar, duration and individual axioms; (2) temporal reference systems, time zones and non-Gregorian calendars (Hebrew, GPS) are parameters, and only the Gregorian calendar, Unix time and a geologic scale are implemented, the XML Schema date/time and duration datatypes are transcribed (completion pass), with the implicit time zone as a parameter; (3) the document states no composition table for the Allen relations, so only a sample of composition facts is proved, and the claim "the axioms do not entail the Allen definitions" is not proved.
 * Possible new specification defects found while translating: Observations 6 (IANA descriptions of `intervalIn`, `intervalOverlaps`, `intervalOverlappedBy`), 14 (`MonthOfYear` open class conflicts with `month only xsd:gMonth`), 10 (5.7 property chain is not OWL 2 DL), 2 and 3 (document omits `During ⊑ In`; file lacks three listed units).
 
@@ -20,7 +20,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Motivation and background | - | omitted | non-normative; no formal content |
+| 1 | Motivation and background | - | informative | non-normative; no formal content |
 | 2 | Namespace table (ex, geol, greg, owl, prov, rdf, rdfs, time, xsd) | `namespaceTable`, `greg_namespace_differs` | full | greg namespace in the document differs from the one in the file (Observation 13) |
 | 2 | Manchester syntax for class restrictions; Turtle for examples | `ClassExpr` | full | the restriction forms of the document (`only`, `value`, `exactly`, `max`, `or`) are constructors of `ClassExpr` |
 | 3.1 | Temporal entities: `TemporalEntity` with `Instant` and `Interval` as its only two subclasses | `Ent`, `temporalEntity_children`, `temporalEntity_cases` | full |  |
@@ -33,7 +33,7 @@
 | 3.2 | Temporal reference systems, clocks, calendars (calendar-clock, coordinate, ordinal) | `TRSKind`, `CoordTRS`, `OrdinalTRS`, `TREnv` | parameter | the document leaves TRS undefined; Gregorian and Unix instantiated, Hebrew and GPS are parameters or checked by hand |
 | 3.2 | Gregorian calendar, 24-hour clock, ISO 8601 style, leap seconds ignored | `daysFromCivil`, `isLeap`, `monthLength`, `weekdayOf`, `isoWeekOf`, `GregDTD` | full | proleptic Gregorian; leap seconds ignored as stated |
 | 3.3 | Four classes for temporal position; `hasTRS` indicates the system | `TemporalPosition`, `TemporalPosition.trs` | full |  |
-| 3.3 | "a :GeneralDateTimeDescription ... has a duration corresponding to the value of its :unitType" | `GregDTD.extentSeconds`, `GregDTD.limits`, `TREnv.calendar` | simplified | Gregorian descriptions only, at a fixed UTC offset; days are 86400 s. Stays simplified: a day of a named time zone with daylight saving is 23 or 25 hours, which needs the time-zone database (the class `TimeZone` is a stub, 4.1.17), and other calendars are parameters (`TREnv.calendar`) |
+| 3.3 | "a :GeneralDateTimeDescription ... has a duration corresponding to the value of its :unitType" | `GregDTD.extentSeconds`, `GregDTD.limits`, `GregDTD.limitsIn`, `ZoneDb`, `zone_day_lengths`, `TREnv.calendar` | parameter | Gregorian descriptions; at a fixed offset the extent is the calendar extent, in a named time zone the limits come from the time-zone database, the argument `ZoneDb.toUtc` (a spring-forward day lasts 23 hours in `zone_day_lengths`); other calendars are the argument `TREnv.calendar`. The time-zone class `TimeZone` itself stays a stub (4.1.17). |
 | 3.3 | Built-in/XSD datatypes xsd:dateTime, dateTimeStamp, date, gYear, gYearMonth | `Xsd.dateTimeRe` ... `Xsd.gDayRe`, `Xsd.dateTimeLexicalMap` ... `Xsd.gDayLexicalMap`, `Xsd.SevenProp`, `Xsd.SevenProp.span`; earlier `parseDateTimeStamp` | full | completion pass: lexical spaces (the regular expressions of XML Schema 1.1 Part 2), the Day-of-month constraint, the lexical maps to the seven-property model and `timeOnTimeline`, transcribed from XML Schema 1.1 Part 2; values without a time zone use an implicit time zone, a parameter as in XML Schema. The OWL `DatatypeMap` of `Semantics` stays a parameter |
 | 3.4 | Duration descriptions; "these must all describe the same amount of time" | `DurDesc`, `Dur`, `durationsAgree`, `ex34_durations_agree` | full |  |
 | 3.4 | Separate property sets for positions and durations (ranges differ) | `propSpecs` | full |  |
@@ -144,19 +144,19 @@
 | 6.13 | intervalOverlaps link relation type | `Iana.overlaps` | full | description omits "beginning of T1 before beginning of T2" (`iana_overlaps_weaker`) |
 | 6.14 | intervalStartedBy link relation type | `Iana.startedBy` | full | `Iana.startedBy_agrees` |
 | 6.15 | intervalStarts link relation type | `Iana.starts` | full | `Iana.starts_agrees` |
-| 7 | Security and privacy | - | omitted | no formal content |
+| 7 | Security and privacy | - | informative | no formal content |
 | A.1 | Classes (subclass relations) | `appendixA1`, `appendixA1_entailed` | full |  |
 | A.2 | Properties sorted by domain | `appendixA2`, `a2_matches_section4`, `a2_covers_all_properties` | full | three exceptions listed in `a2_exceptions` |
 | A.3 | Datatypes | `datatypeAxioms` | full |  |
-| B | Implementation report | - | omitted | informative |
+| B | Implementation report | - | informative | informative |
 | C.1 | Changes 2021: clarified `after`/`before`, three units, IANA | `propSpecs`, `unitAssertions`, `Iana` | full |  |
 | C.2 | Changes 2017: new classes/properties, deprecations (`Year`, `January`, `inXSDDateTime`, `xsdDateTime`) | `deprecatedClassAxioms`, `propRelations` | full | `Year`, `January` only in the file |
-| D | Wide review | - | omitted | informative |
-| E | Response to requirements | - | omitted | informative, no formal content |
-| F, G | Acknowledgements, references | - | omitted | informative |
+| D | Wide review | - | informative | informative |
+| E | Response to requirements | - | informative | informative, no formal content |
+| F, G | Acknowledgements, references | - | informative | informative |
 | file | Ontology file: axioms not in the document body (`before` transitive, `hasBeginning/hasEnd ⊑ hasTime`, `intervalDuring ⊑ intervalIn`, `DayOfWeek`/`TemporalEntity ⊑ owl:Thing`, unit lengths) | `propRelationsTtlOnly`, `classAxioms`, `unitLengthAssertions` | full | provenance `ttl` |
 | file | Ontology file: deprecated `time:Year`, `time:January` | `deprecatedClassAxioms`, `January_unsatisfiable` | full | `January` unsatisfiable (earlier finding VOC-5, reproduced) |
-| file | Ontology file annotations (labels in 13 languages, skos notes, header metadata) | - | omitted | annotation assertions have no model-theoretic content; only `owl:deprecated` is kept |
+| file | Ontology file annotations (labels in 13 languages, skos notes, header metadata) | - | informative | annotation assertions state no requirement and have no model-theoretic content; only `owl:deprecated` is kept |
 | file | Gregorian months ontology (`gregorian.ttl`) | `monthAssertions` | full |  |
 | 3.2, 3.3 (delegated) | XML Schema 1.1 Part 2 functions the datatypes rely on: `daysInMonth` (E.3.2), `timeOnTimeline` (E.3.4), end-of-day normalisation | `Xsd.daysInMonth`, `Xsd.timeOnTimeline`, `Xsd.nextDay`, `Xsd.unixOriginOnTimeline` | full | row added in the completion pass; transcribed from XML Schema 1.1 Part 2 |
 

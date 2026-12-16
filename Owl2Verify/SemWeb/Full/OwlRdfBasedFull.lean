@@ -27,3 +27,4 @@ import Owl2Verify.SemWeb.Full.OwlRdfBasedFull.Conditions
 import Owl2Verify.SemWeb.Full.OwlRdfBasedFull.Axiomatic
 import Owl2Verify.SemWeb.Full.OwlRdfBasedFull.Appendix
 import Owl2Verify.SemWeb.Full.OwlRdfBasedFull.Validation
+import Owl2Verify.SemWeb.Full.OwlRdfBasedFull.Notes

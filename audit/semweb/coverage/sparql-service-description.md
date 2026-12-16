@@ -11,8 +11,8 @@
 
 ## Summary
 
-- 79 items in the inventory: 70 full, 3 simplified, 5 parameter, 1 omitted (before the completion pass: 71 rows, 55 full, 10 simplified, 3 parameter, 3 omitted; the old summary line said 72 items and 4 parameter, which did not match its own table).
-- Lean: 2,167 lines in `Owl2Verify/SemWeb/Full/SparqlServiceDescription.lean` (umbrella) and `Owl2Verify/SemWeb/Full/SparqlServiceDescription/{Core,Usage,Example1,Example2,Example3,Extras,Negotiation,Traces,Behaviour,Registries}.lean`; 120 theorems and 1 example, all proved with `decide` (some `decide +kernel`), `rfl` or short proofs; no `sorry`, `axiom`, `native_decide`; the main theorems depend on at most `propext`, `Classical.choice`, `Quot.sound`.
+- 80 rows in the inventory: 71 full, 2 simplified, 6 parameter, 0 omitted, 1 informative.
+- Lean: 2,355 lines in `Owl2Verify/SemWeb/Full/SparqlServiceDescription.lean` (umbrella) and `Owl2Verify/SemWeb/Full/SparqlServiceDescription/{Core,Usage,Example1,Example2,Example3,Extras,Negotiation,Accept,Traces,Behaviour,Registries}.lean`; 123 theorems and 1 example, all proved with `decide` (some `decide +kernel`), `rfl` or short proofs; no `sorry`, `axiom`, `native_decide`; the main theorems depend on at most `propext`, `Classical.choice`, `Quot.sound`.
 - Limits, in plain words: (1) HTTP, RDF parsing, RDFa, SPARQL query/update evaluation, dereferencing and federation are parameters (an `Env` and a `ServiceBehaviour` structure), not modelled; the example service is checked only against a toy parser. (2) The meaning of domain, range, subclass and sub-property is a local copy of six RDFS rules, not the RDF Semantics model theory; the executable closure is sound in general and exact only where a decidable fixpoint check is run (the example). (3) Several prose conditions ("belonging to", "linked", "description of the default dataset", the format SHOULD) are vague and are translated with a stated reading.
 
 ## Coverage table
@@ -24,7 +24,7 @@
 | 2 | SHOULD return a description at the endpoint on GET without query string | `IsDescriptionRequest`, `ReturnsDescription` | full | status modelled as 2xx (document names none) |
 | 2 | MUST be made available in an RDF serialization | `ReturnsDescription` (media type test), `Env.isRdfMediaType` | parameter | which media types are RDF is a parameter |
 | 2 | MAY be embedded in (X)HTML by RDFa | `Env.isRdfaHostMediaType`, `Env.parse` | parameter | RDFa extraction delegated to the parser parameter |
-| 2 | SHOULD use content negotiation for other RDF representations | `NegotiatesContent`, `NegotiatesContentQ`, `qualityOf`, `parseMediaRange`, `negotiatingService_negotiatesQ` | simplified | [CONNEG] = RFC 2616 12; Accept preferences of RFC 2616 14.1 transcribed (media ranges, `*` wildcards, q-values, most-specific precedence, no header = all acceptable); still left out: media-type parameters other than q (`level=1`) and splitting the header field at commas (one list element per media range) |
+| 2 | SHOULD use content negotiation for other RDF representations | `NegotiatesContent`, `NegotiatesContentQ`, `NegotiatesContentFull`, `qualityOf`, `qualityP`, `acceptRanges`, `parseRangeP`, `applyLevel`, `splitQ`, `negotiatingService_negotiatesQ`, `negotiatingServiceFull_negotiates`, `rfc2616_precedence_full` | full | [CONNEG] = RFC 2616 12; the `Accept` field values of RFC 2616 14.1 read in full: comma-separated lists with null elements (2.1 `#rule`) and quoted strings, several fields as one list, media ranges with `*` wildcards and media-type parameters, `q` separating them from accept-extensions, case-insensitive names, "the most specific reference has precedence", no header = all acceptable. The negotiating service returns an offered type the client prefers most. Checked on all three examples of 14.1, the precedence example with all six values. |
 | 3.1 | Namespace IRI `http://www.w3.org/ns/sparql-service-description#`, prefix `sd` | `sdNamespace`, `Iri.full`, `sd_full` | full |  |
 | 3.1 | Ontology RDF encoding available by content negotiation from the namespace IRI | `NamespaceServesOntology` | parameter | the claim is a `Prop` over the Web, given as a parameter `web`; true when fetched (review NSPP-35) |
 | 3.2.1 | `sd:endpoint`: domain, range, super-property, type, meaning | `docEntries` entry `endpoint`; `fileEntries`; `struct_agreement` | full | meaning kept as the document text; compared in `comment_endpoint` |
@@ -98,7 +98,7 @@
 | 5 | bullet 1: MUST return RDF content when the endpoint URL is accessed as in section 2 | `Conformant` (status and parse) | full |  |
 | 5 | bullet 2: content MUST include a triple `?service sd:endpoint <service-endpoint-URL>` | `HasEndpointTriple` | full |  |
 | 5 | bullet 3: MUST use the vocabulary in accordance with section 3 | `usageOK` | full | all MUST and IRI-object sentences of Section 3; class membership via the RDFS rules row |
-| A | references, change log | - | omitted | no normative content |
+| A | references, change log | - | informative | No normative content. |
 
 ## Validation
 

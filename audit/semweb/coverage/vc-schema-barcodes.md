@@ -10,8 +10,8 @@
 
 ## Summary
 
-- Inventory: **136 normative items** (52 JSON Schema, 41 Barcodes, 43 Forgery Defense): **95 full, 17 simplified, 13 parameter, 11 omitted** (per document, full/simplified/parameter/omitted: 35/4/10/3, 31/8/2/0, 29/5/1/8; the Forgery omissions are deployment and key-management advice and the seed-entropy property). Non-normative sections (JSON Schema 1, 5-9, 11; Barcodes 4 and Appendix C; Forgery 1) are not counted; their checkable content (examples, test vectors) is used for validation. Barcodes Appendix B is informative but translated and counted, as the document defines a type there.
-- Lean: 4,933 lines in 11 files; 126 theorems, all proved (`decide`, `decide +kernel`, `rfl`, `simp`, `omega` and short structured proofs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` on 25 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (one uses none).
+- Inventory: **136 rows** (52 JSON Schema, 41 Barcodes, 43 Forgery Defense): **105 full, 10 simplified, 18 parameter, 1 omitted, 2 informative** (per document, full/simplified/parameter/omitted: 35/2/12/1 with 2 informative, 33/3/5/0, 37/5/1/0; the one omitted row is the JSON Schema 3.1 reserved-keyword rule, and the Forgery deployment rules are predicates on a publication record). Non-normative sections (JSON Schema 1, 5-9, 11; Barcodes 4 and Appendix C; Forgery 1) are not counted; their checkable content (examples, test vectors) is used for validation. Barcodes Appendix B is informative but translated and counted, as the document defines a type there.
+- Lean: 5,311 lines in 11 files; 146 theorems, all proved (`decide`, `decide +kernel`, `rfl`, `simp`, `omega` and short structured proofs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` on 25 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (one uses none).
 - Main results: JSON Schema: `evaluate_unsupported` / `evaluate_supported` / `evaluate_no_schema_not_processed` (4, 4.2), every JSON example parses to its Lean term (16 `exN_parse`), Success / Failure / Indeterminate reproduced for Examples 10, 11, 13, full processing of Examples 3, 8, 10, 11. Barcodes: `b45Decode_b45Encode` and `decode_encode_rfc9285` (QR round trip), `hashingXi_binds_optical`, `aamvaExtract_unprotected_irrelevant` (threat 6 made precise), and on the test vectors `dl_opticalDataBytes` / `mrz_opticalDataBytes` (the displayed SHA-256 values are reproduced from the scanned PDF417 / MRZ), `dl_payload_decodes`, `ead_qr_decodes`, `ead_qr_encodes`. Forgery Defense: `verify_generate` (for every list built by Generate, Verify returns valid for each credential at its index, for any hash with 32-byte output and b ≤ 256), with the base64url round trip `b64uDecode_b64uEncode` proved, `verify_proof_first` (7.5), and a concrete SHA-256 run.
 - The three most important limits, in plain words: (1) JSON Schema evaluation itself, the VC Data Model, URL / URI syntax, YAML, CBOR-LD, RDF canonicalization, ECDSA, base58 and the Bitstring Status List conversions are parameters; a small JSON Schema 2020-12 evaluator and a SHA-256 are supplied only as instances to check the examples, and SHA-384 (for `digestSRI`) is not implemented. (2) The ecdsa-xi-2023 algorithms are translated only as far as the Barcodes document states them: the outer Data Integrity Add / Verify Proof is reduced to attaching / reading the proof, and the signature over the test vectors cannot be checked. (3) Several steps are translated in one stated reading because the text is defective or silent (CID base-45 vs RFC 9285, the replaced proof-configuration step, the 5.1 bit offset, the outcome for a schema without `$schema`, the join separator, bit-array padding); each is in a doc comment and in Observations, and where the literal reading breaks the algorithm both readings are given.
 
@@ -21,7 +21,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1.2 | BCP 14 key words; non-normative parts | - | omitted | No formal content. |
+| 1.2 | BCP 14 key words; non-normative parts | - | informative | No formal content. |
 | 2 | Two data models: JsonSchema, JsonSchemaCredential | `SchemaKind`, `SchemaKind.typeName` | full | |
 | 2 | Implementers MAY package a schema as a VC | `SchemaKind.jsonSchemaCredential` | full | A permission; both kinds are processed. |
 | 2.1 | `credentialSchema` entries (one object or an array) | `credentialSchemas` | full | |
@@ -46,7 +46,7 @@
 | 3.1 | Reserved keywords SHOULD NOT be used in conflicting ways | `emphasisedKeywords` | omitted | Usage rule; the keyword lists of JSON Schema are not reproduced. |
 | 3.1 | Keywords emphasised by this document | `emphasisedKeywords` | full | |
 | 3.1.1 | `$id` MUST be present, a valid URI-reference | `idKeywordOk` | full | URI-reference syntax is the parameter `isUriReference`. |
-| 3.1.1 | RECOMMENDED: `$id` matches `credentialSchema.id`, dereferenceable | `idRecommended` | simplified | Dereferenceable approximated by URL syntax. |
+| 3.1.1 | RECOMMENDED: `$id` matches `credentialSchema.id`, dereferenceable | `idRecommended`, `idRecommendedDeref`, `Fetch.deref`, `ex2_id_dereferences` | parameter | Match and URL syntax checked; "dereferenceable" is the explicit argument `Fetch.deref` (HTTP retrieval, delegated). |
 | 3.1.2 | `$schema` MUST be present in each schema | `schemaKeywordOk` | full | |
 | 3.1.2 | For 2020-12 the value MUST be the 2020-12 URI | `specTable`, `evaluate` | full | |
 | 3.1.3 | `title` RECOMMENDED | `titleDescRecommended` | full | |
@@ -64,7 +64,7 @@
 | 4 | MAY support versions not marked required | `Impl.supports` | full | No constraint. |
 | 4.1 | Schemas MAY be packaged as VCs and secured (embedded / external proof) | `Fetch.securedOk` | parameter | Securing specifications delegated. |
 | 4.1 | Secured schema credentials SHOULD be validated first | `processEntry` | full | |
-| 4.1 | JsonSchema MAY carry `digestSRI` (Integrity of Related Resources) | `sriMatches`, `b64StdDecode` | simplified | One SRI hash expression, no options; hash functions are parameters. |
+| 4.1 | JsonSchema MAY carry `digestSRI` (Integrity of Related Resources) | `Fetch.integrityOk`, `sriMatches`, `b64StdDecode`, `process_ex8` | parameter | The check "using the method specified in Integrity of Related Resources" is the explicit argument `Fetch.integrityOk`; `sriMatches` (one SRI hash expression, hash functions as arguments) is an instance used for Example 8. |
 | 4.1 | RECOMMENDED: integrity check before evaluation | `processEntry` | full | Failure outcome not stated (Observation 12). |
 | 4.2 | Validation according to the associated JSON Schema version | `Impl.validator` | parameter | Reference instance `Ref2020.validate` (subset). |
 | 4.2 | Exactly three outcomes Success / Failure / Indeterminate | `Outcome`, `evaluate`, `evaluate_supported` | full | |
@@ -72,14 +72,14 @@
 | 10.1.1 | SHOULD `application/schema+json`; MAY accept it or `application/json` | `mediaTypesShould`, `mediaTypesMayAccept` | full | |
 | 10.1.1 | YAML: `application/openapi+yaml` or `application/yaml` MAY | `mediaTypesShould` | full | |
 | 10.1.2 | SHOULD `application/vc`, `vc+jwt`, `vc+sd-jwt`; MAY accept any | `mediaTypesShould`, `should_sub_accept` | full | |
-| 4 / 2 | Processing of a credential's entries (resolve, secure, integrity, evaluate) | `processEntry`, `processCredential` | omitted | Not a stated item: the composition is the translator's; how several entries' results combine is not stated, so nothing is claimed about it. |
+| 4 / 2 | Processing of a credential's entries (resolve, secure, integrity, evaluate) | `processEntry`, `processCredential` | informative | Not a stated item: the saved text states no algorithm composing the four steps or combining results of several entries; `processEntry` / `processCredential` are the translator's composition. |
 
 ### Verifiable Credential Barcodes v1.0 (WD, 30 November 2026)
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1.3 | Unicode code point order | `cpLe`, `cpSort` | full | |
-| 1.3 | Note: UTF-8 byte order gives the same order | `bytesLe`, `cp_vs_utf8` | simplified | Checked on sample strings, not proved in general. |
+| 1.3 | Note: UTF-8 byte order gives the same order | `utf8_order`, `cpLe_eq_bytesLe`, `utf8Nat_lt`, `utf8Nat_gt`, `cp_vs_utf8` | full | Proved for all strings: comparing the UTF-8 byte sequences (`bytesLe`) equals code point order (`cpLe`). |
 | 1.4 | Conforming document: MUSTs of sections 2 and 3 enforced | `obcConforming` | simplified | Data-model rules of 2.1 / A.1 / B.1 only. |
 | 1.4 | Conforming processors MUST produce errors on non-conforming documents | `Option` / `Except` results | simplified | Algorithms return errors; no catalogue of error codes exists in the text. |
 | 2.1 | MachineReadableInformation superclass; MRZ, AAMVA, ISO subclasses; others MAY be defined | `SubjectType`, `SubjectType.ofName` | full | |
@@ -93,13 +93,13 @@
 | 2.2 | TerseBitstringStatusListEntry moved to Bitstring Status List v1.1 | `IssueEnv.toTerse`, `VerifyEnv.fromTerse` | parameter | Reference instance consistent with C.2.1.3 in the checks (`terseToEntry`). |
 | 2.3 | Per-type character encoding of CBOR-LD bytes | `CharEncoding`, `charEncode`, `charDecode` | full | |
 | 3.1.1 | Encode VC to QR Code, steps 1-6 | `encodeQrWith`, `encodeQr`, `encodeQrRfc9285` | full | CBOR-LD is a parameter; step 4 as written uses CID Base Encode (Observation 13). |
-| 3.1.1 / 3.1.2 | Strings MUST be UTF-8 encoded | `utf8` | simplified | All strings involved are ASCII; the QR text is handled as characters. |
+| 3.1.1 / 3.1.2 | Strings MUST be UTF-8 encoded | `encodeQrBytes`, `decodeQrBytes`, `utf8DecodeChars`, `decodeQrBytes_encodeQrBytes`, `utf8_decode_samples` | full | The bytes given to the QR Code library are the UTF-8 encoding of the text; decoding reads UTF-8 (RFC 3629); the round trip is proved (the QR text is ASCII). |
 | 3.1.2 | Decode QR Code to VC, steps 1-5 | `decodeQrWith`, `decodeQr`, `decodeQrRfc9285`, `decode_encode_rfc9285` | full | Step 3 has no error rule; a decoding failure is an error here. |
 | 3.2.1 | Encode OpticalBarcodeCredential, steps 1-6 | `encodeOBC`, `obcSkeleton` | simplified | The credentialSubject is an input and `@context` / `type` come from the examples (Observation 23); placing the payload is the parameter `embed`. |
 | 3.2.2 | Decode OpticalBarcodeCredential, steps 1-7 | `decodeOBC`, `VerifyEnv` | full | Payload location, CBOR-LD, proof check and status steps are parameters; step 6.1 singular (Observation 22). |
 | 3.2.3 | ecdsa-xi-2023 = ecdsa-rdfc-2019 plus extra information | `addProofXi`, `verifyProofXi` | full | |
-| 3.2.3.1 | Add Proof: DI 4.1 with ecdsa-rdfc-2019 transformation, xi hashing, serialization | `addProofXi`, `transform` | simplified | Cryptosuite steps (ECDSA 3.2.1) written out; DI 4.1 reduced to attaching the proof. |
-| 3.2.3.2 | Verify Proof: DI 4.2 with xi hashing | `verifyProofXi` | simplified | ECDSA 3.2.2 steps written out; DI 4.2 reduced; proof config canonicalized before hashing (modelling choice). |
+| 3.2.3.1 | Add Proof: DI 4.1 with ecdsa-rdfc-2019 transformation, xi hashing, serialization | `addProofXiVia`, `DiAddProof`, `DiAddSuite`, `diAddProofRef`, `addProofXi` | parameter | Data Integrity 4.1 Add Proof is the explicit argument `DiAddProof`, called with the ecdsa-rdfc-2019 transformation, the 3.2.3.3 hashing and the ecdsa-rdfc-2019 serialization; `diAddProofRef` (ECDSA 3.2.1 steps) is an instance. |
+| 3.2.3.2 | Verify Proof: DI 4.2 with xi hashing | `verifyProofXiVia`, `DiVerifyProof`, `DiVerifySuite`, `diVerifyProofRef`, `verifyProofXi` | parameter | Data Integrity 4.2 Verify Proof is the explicit argument `DiVerifyProof`, called with the ecdsa-rdfc-2019 transformation, the 3.2.3.3 hashing and the ecdsa-rdfc-2019 verification; the proof configuration is canonicalized before hashing (modelling choice, in the hashing argument). |
 | 3.2.3.1-2 | ecdsa-rdfc-2019 Transformation (reused) | `transform` | full | Step 1 with "and" as written; canonicalization is a parameter. |
 | 3.2.3.1-2 | ecdsa-rdfc-2019 Proof Serialization / Proof Verification | `Crypto.sign`, `Crypto.verifySig`, `Crypto.mb58Encode/Decode` | parameter | ECDSA and base58-btc delegated. |
 | 3.2.3.3 | Hashing: ecdsa-rdfc-2019 hashing with step 3 replaced by two steps | `hashingXi`, `hashingXi_binds_optical` | full | "joining" read as concatenation; hash is a parameter. |
@@ -110,7 +110,7 @@
 | 3.2.3.5 | Proof Configuration: ecdsa-rdfc-2019 with step 4 replaced | `proofConfigXiLiteral`, `proofConfigXi`, `proofConfigXiLiteral_rejects_xi` | full | Literal and intended readings (Observations 14, 15). |
 | A | AamvaDriversLicenseScannableInformation, subclass of MRI | `aamvaType`, `SubjectType` | full | |
 | A.1 | REQUIRED protectedComponentIndex: 24 bits, 5 characters | `aamvaPciWF`, `aamvaPci` | full | |
-| A.1 | 22 mandatory fields; components = IDs in code point order | `aamvaMandatory`, `aamvaMandatory_facts` | simplified | The text gives only "['DAC', 'DAD' ... 'DDG']"; the 22 IDs are taken from Example 7 (AAMVA standard not available). |
+| A.1 | 22 mandatory fields; components = IDs in code point order | `aamvaPciWith`, `aamvaExtractWith`, `aamvaTypeWith`, `aamvaMandatory`, `ex7_ids` | parameter | The 22 element IDs of the AAMVA standard are an explicit argument (`ids`), sorted in code point order by the type; `aamvaMandatory` (from Example 7) is the instance. |
 | A.1 | Bit i ↔ field i; last two bits padding MUST be 0 | `aamvaExtract`, `aamvaPciWF` | full | |
 | A.1 | RECOMMENDED base64url; MAY Multibase header, fixed by the field header specification | `aamvaType` (`multibaseHeader` argument) | full | |
 | A.2 | Component extraction, steps 1-5 | `aamvaExtract` | full | The PDF417 file structure is delegated (`AamvaData`); a reference reader for the examples' layout is in the checks. |
@@ -129,17 +129,17 @@
 | 3 | witness list: witnesses packed, multibase encoded | `writeAll`, `encodeData` | full | |
 | 3 | witness list credential | `witnessListCredentialWF` | full | |
 | 3 | witness list entry | `witnessListEntryWF` | full | |
-| 3 / 7.3 | witness seed: at least 122 bits of min-entropy | (seed is an input) | omitted | A property of the generator, not of data. |
+| 3 / 7.3 | witness seed: at least 122 bits of min-entropy | `MinEntropyAtLeast`, `SeedEntropyOk`, `minEntropy_uniform4` | full | A seed generator is given by the weights of its outputs; min-entropy at least k means no output has weight above total / 2^k. The seed in a document is still an input; the property is stated of the generator. |
 | 3 | witness index: positive, 1-based | `verify` step 6 | full | |
 | 3 | witness length: default 128 | `defaultWitnessLength` | full | |
 | 3 | witness count | `verify`, `encodedLengthOk` | full | |
 | 3 | encoded witnesses: Multibase base64url (`u`) of the packed bits | `encodeData`, `padTo8` | full | Bits to bytes with zero padding (Observation 30). |
 | 3 | implicit / explicit / standalone mode | `verifyImplicit`, `verifyExplicit`, `verifyStandalone` | full | |
 | 4.1 | Type array MUST include WitnessListCredential | `witnessListCredentialWF` | full | |
-| 4.1 | SHOULD use a separate key pair, MAY post-quantum | - | omitted | Key management. |
-| 4.1 | RECOMMENDED CBOR-LD for distribution | - | omitted | Transport. |
+| 4.1 | SHOULD use a separate key pair, MAY post-quantum | `SeparateKeyPair`, `separateKey_example`, `sameKey_rejected` | full | Predicate on the witness list credential and the credentials it covers: no signing key (proof `verificationMethod`) is shared. The MAY for post-quantum schemes is a permission. |
+| 4.1 | RECOMMENDED CBOR-LD for distribution | `Publication`, `CborLdRecommended`, `cborld_constrained_needed` | full | Predicate on a publication record: space-constrained medium implies CBOR-LD encoded. |
 | 4.1.1 | Properties directly in the subject (type WitnessList) | `witnessListCredentialWF` | full | |
-| 4.1.1 | witnessSeed REQUIRED string; generated per 5.1; MAY UUID v4; MUST be new per issuance | `witnessListCredentialWF`, `FreshSeeds` | simplified | Freshness as distinct seeds over a history; entropy not checkable. |
+| 4.1.1 | witnessSeed REQUIRED string; generated per 5.1; MAY UUID v4; MUST be new per issuance | `witnessListCredentialWF`, `FreshSeeds`, `SeedEntropyOk` | full | Required string checked on the document; fresh over a history of issued lists; the generation requirement (122 bits of min-entropy) is `SeedEntropyOk` on the generator. |
 | 4.1.1 | witnessLength REQUIRED positive, MUST be ≥ 32, SHOULD ≥ 128, default 128 | `witnessListCredentialWF`, `witnessLengthShould` | full | Observation 29. |
 | 4.1.1 | witnessCount REQUIRED, MUST be ≥ 131072, determines the expected encoded length | `witnessListCredentialWF`, `encodedLengthOk` | full | |
 | 4.1.1 | encodedWitnesses REQUIRED; witness i at bits (i−1)b … ib−1, MSB first | `witnessListCredentialWF`, `verify`, `extract_block` | full | |
@@ -155,20 +155,20 @@
 | 6.2 | Explicit mode; MAY coexist; index need not equal status index | `verifyExplicit` | full | |
 | 6.2.1 | Verification in explicit mode, steps 1-4 | `verifyExplicit` | full | |
 | 6.3 | Standalone mode | `verifyStandalone` | full | |
-| 7.1 | SHOULD sign with a post-quantum scheme | - | omitted | Deployment advice. |
-| 7.2 | SHOULD limit distribution | - | omitted | Deployment advice. |
-| 7.3 | Seeds MUST be generated independently per list and revision | `FreshSeeds` | simplified | Independence approximated by distinctness. |
-| 7.4 | MUST NOT accept b < 32; 64 RECOMMENDED | `verifyStrict`, `witnessListCredentialWF`, `witnessLengthShould` | simplified | The 64 recommendation is not separately encoded (only the 4.1.1 SHOULD of 128). |
+| 7.1 | SHOULD sign with a post-quantum scheme | `PostQuantumRecommended` | simplified | Stated with the classification of cryptosuites (`isPq`) and "significant value or long validity" as inputs; the text defines neither, so the row stays simplified. |
+| 7.2 | SHOULD limit distribution | `LimitedDistribution` | full | Predicate: if the issuer restricts verification to a set of verifiers, every recipient is in that set. |
+| 7.3 | Seeds MUST be generated independently per list and revision | `FreshSeeds`, `SeedEntropyOk` | simplified | Independence is approximated by distinctness of seeds; probabilistic independence of generator runs is not modelled. |
+| 7.4 | MUST NOT accept b < 32; 64 RECOMMENDED | `verifyStrict`, `witnessListCredentialWF`, `witnessLengthShould`, `MinimumSixtyFourRecommended` | simplified | The MUST NOT is full (`verifyStrict`); the 64 recommendation is `MinimumSixtyFourRecommended` with "significant value" as an input, which the text leaves undefined. |
 | 7.4 | Witnesses MUST be second-preimage resistant | `Env.hash` | parameter | A cryptographic property of the parameter; not stated as a hypothesis. |
 | 7.5 | Verifiers MUST verify the proof before trusting contents; SHOULD cache | `verify_proof_first` | full | Caching not modelled. |
-| 7.6 | SHOULD fixed witnessCount; MUST regenerate the seed on update | `FreshSeeds` | simplified | |
-| 7.7 | MUST publish over integrity-protected channels; SHOULD short validity | - | omitted | Deployment. |
-| 7.8 | Relying parties SHOULD retain lists | - | omitted | Deployment. |
+| 7.6 | SHOULD fixed witnessCount; MUST regenerate the seed on update | `FixedWitnessTotal`, `FreshSeeds` | full | Fixed total of witnesses over all published lists at every moment; the seed differs in every update of a list. |
+| 7.7 | MUST publish over integrity-protected channels; SHOULD short validity | `IntegrityProtectedPublication` | simplified | The MUST is a predicate on a publication record; "short validity periods" has no stated bound, so the SHOULD is not translated and the row stays simplified. |
+| 7.8 | Relying parties SHOULD retain lists | `RetainsEvidence` | full | If the relying party requires evidence, every list relied upon is retained whole (with proof and validity members). |
 | 8.1 | Issuers MUST use at least 131072 entries | `witnessListCredentialWF`, `run_strict` | full | |
-| 8.2 | SHOULD cache, MAY private transports, SHOULD use CDNs | - | omitted | Deployment. |
+| 8.2 | SHOULD cache, MAY private transports, SHOULD use CDNs | `CachesWithinValidity`, `ServedViaCdn` | full | Cache: within a validity period one fetch; CDN or content-addressed serving as a publication field; private transports are a permission. |
 | 9 | JSON-LD context v1rc1: terms, IRIs, value types | `contextTerms`, `contextTypes`, `termIri`, `termType`, `context_terms` | full | |
 
-(The last JSON Schema row, the processing composition, is counted as omitted.)
+(The last JSON Schema row, the processing composition, is informative: the text states no such algorithm.)
 
 ## Validation
 

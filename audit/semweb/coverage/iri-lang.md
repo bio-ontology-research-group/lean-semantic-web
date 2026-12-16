@@ -17,14 +17,14 @@ Draft of 11 Dec 2026.
 
 Errata used: RFC 3986 verified 2525 (reference only) and 7590 (editorial); held/reported/rejected ones are checked where they make a testable claim (4547, 5428, 9147, 2033, 4789). RFC 3987 verified 631 (XML-notation examples: the semicolon belongs inside the quotes; the Lean `X` notation follows the corrected form) and 629 (spelling). RFC 5646: none verified; reported 5457 is implemented as a variant (`valid5457`). RFC 4647 verified 8838 (editorial section reference); reported 8287 is Observation 6.
 
-Lean: `Owl2Verify/SemWeb/Full/IriLang.lean` and the parts in `Owl2Verify/SemWeb/Full/IriLang/` (Abnf, Uri, Resolve, Normalize, Iri, LangTag, Matching, Registry, RegistryChecks), namespace `Owl2Verify.SemWeb.Full.IriLang`. No other module of the repository is imported and nothing was copied from one.
+Lean: `Owl2Verify/SemWeb/Full/IriLang.lean` and the parts in `Owl2Verify/SemWeb/Full/IriLang/` (Abnf, Uri, Resolve, Normalize, Iri, LangTag, Matching, Registry, RegistryChecks, Advice), namespace `Owl2Verify.SemWeb.Full.IriLang`. No other module of the repository is imported and nothing was copied from one.
 
 Delegated to other documents (parameters): Unicode Normalization Form C (`MapOptions.nfc`, `iriSyntaxNormalize charNorm`), IDNA ToASCII (`MapOptions.toASCII`), the Unicode bidirectional class of a character (`dir : Char → Dir`), the "look-alike/inappropriate" judgment of RFC 3987 §3.2 step 4 (`lookAlike`), per-scheme normalisation rules (`SchemeRules`), the contents of the IANA Language Subtag Registry (`Registry`) and of the Extensions Registry, the validity test of each extension (`extValid`), the canonicalisation of language ranges (`canon`), and the lookup policy for extended ranges (`ExtLookupPolicy`).
 
 ## Summary
 
-- 131 items in the inventory: 87 full, 12 simplified, 11 parameter, 21 omitted.
-- 3,667 lines of Lean in 10 files; 150 theorems and 17 `example`s (262 theorem constants including auxiliary ones, all audited).
+- 131 items in the inventory: 90 full, 8 simplified, 14 parameter, 6 omitted, 13 informative.
+- 3,903 lines of Lean in 11 files; 150 theorems and 17 `example`s (262 theorem constants including auxiliary ones, all audited).
 - Main results: `recompose (parse s) = s` for every string (§5.3 inverts Appendix B, `recompose_parse`); every normal and abnormal example of RFC 3986 §5.4 resolves to the stated target, with the exact traces of the two §5.2.4 tables; the four comparison levels of §6 form a ladder (`ladder_*`); the IRI-to-URI mapping is idempotent and the identity on ASCII (`mapStep2_idempotent`, `mapStep2_ascii_id`); under the stability rules of RFC 5646 §3.4 a valid tag stays valid (`valid_stable`); every example of RFC 4647 and of RFC 5646 Appendix A is checked.
 - Limits in plain words:
   1. NFC, IDNA, the bidi classes and the language subtag registry are inputs, not implemented; the checks use toy versions (an NFC that composes only "e" + U+0301, a bidi table for the XML notation of §4.3, a sample registry of about 90 records taken from the RFC's text with placeholder dates).
@@ -35,7 +35,7 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 3986 §1.1-1.2 | Overview, design considerations | - | omitted | Non-normative explanation; §1.1.2 examples are checked (`examples_1_1_2`). |
+| 3986 §1.1-1.2 | Overview, design considerations | - | informative | Non-normative explanation; §1.1.2 examples are checked (`examples_1_1_2`). |
 | 3986 §1.3 | ABNF notation of RFC 2234, case-insensitive quoted strings | `pLit`, `eqCI`, `Rec`, `pSeq`, `pAlt`, `pRep` | full | All remainders kept; exact matching (`accepts`). |
 | 3986 §2.1 | `pct-encoded`; hex digits case-insensitive, producers SHOULD use upper case | `«pct-encoded»`, `hexDigitU`, `pctEncodeOctet` | full | |
 | 3986 §2.2 | `reserved`, `gen-delims`, `sub-delims` | `reserved`, `«gen-delims»`, `«sub-delims»`, `isReserved` | full | |
@@ -45,7 +45,7 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 3986 §3 | `URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]`, `hier-part`, five components | `URI`, `«hier-part»`, `URIRef`, `parse` | full | Examples `example_3_foo`, `example_3_urn`. |
 | 3986 §3.1 | `scheme`, case-insensitive, canonical lower case | `scheme`, `caseNormalize` | full | Erratum 2525 (reference) noted. |
 | 3986 §3.2 | `authority`, preceded by "//"; path must be empty or start with "/" | `authority`, `parseAuthority`, `no_double_slash_without_authority` | full | |
-| 3986 §3.2.1 | `userinfo`; "user:password" deprecated | `userinfo` | simplified | The deprecation is a SHOULD NOT for applications, not checked. |
+| 3986 §3.2.1 | `userinfo`; "user:password" deprecated | `userinfo`, `Deprecated.userPassword`, `passwordOf`, `PasswordBlind`, `maskPassword_blind`, `StorageOk`, `ProducerOk`, `userPassword_examples` | full | Deprecated form = data after the first colon that is not empty; a rendering must not depend on it (proved for `maskPassword`); unencrypted storage is rejected; producers give no password data. |
 | 3986 §3.2.2 | `host`, `IP-literal`, `IPvFuture`, `IPv6address` (9 forms), `h16`, `ls32`, `IPv4address`, `dec-octet`, `reg-name`; first-match-wins | `host`, `IPv6address`, `IPv4address`, `«dec-octet»`, `«reg-name»`, `hostKind`, `host_first_match_wins` | full | IPv6 forms written out as the nine ABNF alternatives. |
 | 3986 §3.2.2 | reg-name: DNS form, UTF-8 percent-encoding, IDNA | `encodeText`, `MapOptions.toASCII` | parameter | IDNA delegated. |
 | 3986 §3.2.3 | `port`; empty port, default port normalisation | `port`, `SchemeRules.defaultPort` | full | |
@@ -56,7 +56,7 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 3986 §4.2 | `relative-ref`, `relative-part`; network-path, absolute-path, relative-path references | `«relative-ref»`, `refKind`, `ref_kinds` | full | |
 | 3986 §4.3 | `absolute-URI` | `«absolute-URI»`, `absolute_uri_examples` | full | |
 | 3986 §4.4 | Same-document reference | `isSameDocument`, `same_document_examples` | full | |
-| 3986 §4.5 | Suffix reference | - | omitted | Heuristic usage, "SHOULD be avoided"; nothing to compute. |
+| 3986 §4.5 | Suffix reference | `IsSuffixReference`, `LongTermOk`, `suffix_examples` | full | A suffix reference (authority and path only, not a URI) has relative-path syntax; long-term contexts admit none. |
 | 3986 §5.1 | Establishing a base URI (embedded, encapsulating entity, retrieval URI, application default) | `BaseLayers`, `establishBase`, `establish_base_examples` | simplified | The layers are given as optional inputs. |
 | 3986 §5.2.1 | Pre-parse base; base must be absolute (fragment ignored) | `baseOk`, `resolve` | full | |
 | 3986 §5.2.2 | Transform references, strict and non-strict parser | `transformCore`, `transform`, `http_g_example`, `nonstrict_agrees` | full | |
@@ -73,12 +73,12 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 3986 §6.2.3 | Scheme-based normalisation (default port, empty path to "/", mailto host case) | `SchemeRules`, `schemeNormalize`, `httpRules`, `mailtoRules`, `example_6_2_3_*` | parameter | Rules per scheme are inputs; http and mailto given. |
 | 3986 §6.2.4 | Protocol-based normalisation | `eqProtocol`, `example_6_2_4` | parameter | Needs retrieval; an oracle. |
 | 3986 §6.2 | The ladder: each level implies the next | `ladder_simple_syntax`, `ladder_syntax_scheme`, `ladder_scheme_protocol` | full | Plus equivalence-relation proofs. |
-| 3986 §7 | Security considerations | - | omitted | Advice. |
-| 3986 §8 | IANA considerations | - | omitted | None. |
+| 3986 §7 | Security considerations | - | informative | Advice. |
+| 3986 §8 | IANA considerations | - | informative | "No IANA actions are required by this document": states no requirement. |
 | 3986 App. A | Collected ABNF (every production) | `Uri` part | full | Each production a recogniser of the same name. |
 | 3986 App. B | Regular-expression parse | `parse`, `example_appendix_B` | full | |
-| 3986 App. C | Delimiting a URI in context | `extractDelimited`, `example_appendix_C` | simplified | Whitespace-stripping heuristic only. |
-| 3986 App. D | Changes from RFC 2396 | - | omitted | Informative. |
+| 3986 App. C | Delimiting a URI in context | `extractDelimited`, `readings`, `rmBreakHyphen`, `noWsAfterHyphen`, `wrapperOk`, `noUrlPrefix`, `whitespaceDelimited`, `userTyped`, `example_appendix_C`, `appendix_C_hyphen` | full | Quotes, angle brackets and whitespace delimit; whitespace is ignored; a hyphen before a line break gives both readings; producer rules (no whitespace after a hyphen, angle brackets for embedded whitespace, no "URL:" prefix) are predicates. |
+| 3986 App. D | Changes from RFC 2396 | - | informative | Informative. |
 | 3986 errata | 4547, 5428, 9147 checked against the text | `erratum_4547_not_algorithm`, `erratum_5428_slash`, `erratum_9147_backslash` | full | All three confirm the published text. |
 | 3987 §1 | Introduction, applicability, definitions, notation (XML notation `&#x...;`) | `X`, `xmlNotation` | full | Erratum 631 form. |
 | 3987 §2.1 | IRI ABNF: every production (`IRI`, `ihier-part`, `IRI-reference`, `absolute-IRI`, `irelative-ref`, `irelative-part`, `iauthority`, `iuserinfo`, `ihost`, `ireg-name`, `ipath*`, `isegment*`, `ipchar`, `iquery`, `ifragment`, `iunreserved`) | `Iri` part, `iri_syntax_examples`, `uris_are_iris` | full | |
@@ -90,7 +90,7 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 3987 §3.1 | Examples (red-car, Old Italic, résumé, validator) | `example_3_1_*` | full | |
 | 3987 §3.2 | Converting URIs to IRIs, steps 1-5 (decode valid UTF-8, keep reserved/inappropriate) | `uriToIri`, `uriToIriComponent`, `uriSteps345`, `example_3_2_1_*`, `example_3_2_latin1`, `uri_iri_roundtrip_examples` | full | Look-alike judgment is a parameter. |
 | 3987 §3.2 step 4 | "inappropriate" characters (bidi formatting, look-alikes, iprivate outside query) | `appropriateFor`, `isBidiFormatting` | parameter | Observation 3. |
-| 3987 §4.1 | Logical storage and visual presentation of bidi IRIs | - | omitted | Display rules; the Unicode Bidi Algorithm is not modelled. |
+| 3987 §4.1 | Logical storage and visual presentation of bidi IRIs | `BidiIriStored`, `NoBidiFormatting`, `RenderedLtr`, `ProtocolKeepsRendering`, `ltrEmbedded`, `bidi_formatting_examples` | parameter | The Unicode Bidirectional Algorithm [UNIV4], [UNI9] is the argument `uba`; storage in logical order with IRI syntax, no formatting characters, rendering equal to the LRE...PDF embedding, and no protocol override are stated. |
 | 3987 §4.2 | Bidi IRI structure: no formatting characters; per component one direction, RTL component starts and ends with RTL | `componentOk`, `bidiOk`, `no_rlo` | parameter | Bidi classes an input. |
 | 3987 §4.3 | Examples 1-10 | `bidi_examples`, `bidi_example1_needs_labels` | full | Observation 4. |
 | 3987 §5.1 | Equivalence: false negatives, use of comparison ladder | `iriEqSimple` | full | |
@@ -99,12 +99,12 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 3987 §5.3.2 | Syntax-based normalisation (case, character normalisation (NFC), percent, path) | `iriSyntaxNormalize`, `iriCaseNormalize`, `example_5_3_2*` | parameter | NFC an input. |
 | 3987 §5.3.3 | Scheme-based normalisation (incl. IDN) | `iriSchemeNormalize`, `example_5_3_3` | full | Relative to `SchemeRules`. |
 | 3987 §5.3.4 | Protocol-based normalisation | `eqProtocol` | parameter | Oracle, as in 3986. |
-| 3987 §6.1-6.3 | Use of IRIs: limitations, in protocols, in document formats | - | omitted | Advice to other specifications. |
+| 3987 §6.1-6.3 | Use of IRIs: limitations, in protocols, in document formats | - | informative | Advice to other specifications. |
 | 3987 §6.4 | Use of UTF-8 for encoding original characters (example) | `example_6_4` | full | |
 | 3987 §6.5 | Relative IRI references: resolve via mapping to URIs | `example_6_5` | simplified | Checked by example only. |
-| 3987 §7 | URI/IRI processing guidelines (informative) | - | omitted | Informative. |
-| 3987 §8 | Security considerations | - | omitted | Advice. |
-| 5646 §1 | Introduction | - | omitted | |
+| 3987 §7 | URI/IRI processing guidelines (informative) | - | informative | Informative. |
+| 3987 §8 | Security considerations | - | informative | Advice. |
+| 5646 §1 | Introduction | - | informative | Introduction; the only keywords are the RFC 2119 boilerplate. |
 | 5646 §2.1 | Language-Tag ABNF (Figure 1), every production | `«Language-Tag»`, `langtag`, `language`, `extlang`, `script`, `region`, `variant`, `extension`, `singleton`, `privateuse`, `alphanum` | full | |
 | 5646 §2.1 | `grandfathered = irregular / regular`, all 26 tags | `irregularTags`, `regularTags`, `grandfathered`, `grandfathered_examples` | full | |
 | 5646 §2.1 | Case-insensitivity of tags | `eqCI`, `wellFormed` | full | |
@@ -130,7 +130,7 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 5646 §3.1.7 | Preferred-Value; implies Deprecated; no chains | `recordOk`, `noPreferredChains` | full | |
 | 5646 §3.1.8 | Prefix: only extlang/variant, exactly one for extlang; matching by Extended Filtering; order; conflicts | `recordOk`, `prefixOk`, `prefixConflict`, `prefix_examples` | full | |
 | 5646 §3.1.9 | Suppress-Script | `suppressScriptViolation`, `guidance_examples` | full | |
-| 5646 §3.1.10 | Macrolanguage field | `Record.macrolanguage`, `recordOk` | simplified | Encompassed-language semantics not used. |
+| 5646 §3.1.10 | Macrolanguage field | `Record.macrolanguage`, `recordOk`, `macrolanguageOk`, `macrolanguage_sample` | parameter | The value is a language subtag of the registry and an ISO 639-3 macrolanguage (`iso6393Macro` is the argument); only in language and extlang records. |
 | 5646 §3.1.11 | Scope field values | `Scope`, `recordOk` | full | |
 | 5646 §3.1.12 | Comments field | `Record.comments` | full | |
 | 5646 §3.2 | Language Subtag Reviewer | - | omitted | Process. |
@@ -140,23 +140,23 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 5646 §3.6 | Possibilities for registration | - | omitted | Process. |
 | 5646 §3.7 | Extensions and the Extensions Registry (record, update rule, singleton) | `ExtRecord`, `extUpdateOk`, `extRecordOk`, `extension_update_examples` | full | Observation 9. |
 | 5646 §3.8 | Update of the registry from source standards | - | omitted | Process. |
-| 5646 §3.9 | Applicability statement | - | omitted | |
+| 5646 §3.9 | Applicability statement | - | informative | Lists limitations of the registry as a data source; no requirement. |
 | 5646 §4.1 | Choice of language tag (rules 1-7) | `suppressScriptViolation`, `hasPreferredAlternative`, `prefixOk`, `choosing_ranges_examples` | simplified | Checkable rules only; "most specific tag needed" is a judgment. |
 | 5646 §4.2 | Meaning of the language tag | `example_4_2_valid` | simplified | Semantics not formalised. |
-| 5646 §4.3 | Lists of languages | - | omitted | Advice. |
+| 5646 §4.3 | Lists of languages | - | informative | Advice. |
 | 5646 §4.4.1 | Working with limited buffer sizes (35 characters) | `figure_7` | full | |
 | 5646 §4.4.2 | Truncation | `truncStep`, `truncate`, `figure_8`, `truncate_examples` | full | Observation 8. |
 | 5646 §4.5 | Canonicalisation steps 1-3 | `orderExtensions`, `canonicalize`, `canonical_examples`, `canonical_form_examples`, `example_4_5_extensions` | full | Registry as parameter. |
 | 5646 §4.5 | Extlang form | `extlangForm`, `extlang_form_examples` | full | |
 | 5646 §4.6 | Considerations for private use subtags | `isPrivateLanguage`, `isPrivateScript`, `isPrivateRegion`, `private_use_examples` | full | |
-| 5646 §4.7 | Length of registry field values | - | omitted | Advice. |
+| 5646 §4.7 | Length of registry field values | - | informative | Advice. |
 | 5646 §4.8 | Canonicalisation of extension subtags | `validForExtension` | parameter | Per-extension rules are inputs. |
 | 5646 §5, §6, §7 | IANA, security, character set | - | omitted | Process and advice. |
 | 5646 App. A | Examples, valid and invalid | `appendixAValid`, `appendix_A_*` | full | |
 | 4647 §2.1 | Basic language range ABNF | `«language-range»`, `range_syntax` | full | |
 | 4647 §2.2 | Extended language range ABNF | `«extended-language-range»` | full | |
-| 4647 §2.3 | Language priority list | `PriorityList` | simplified | Weights assumed already sorted. |
-| 4647 §2.4 | Prefixes, wildcards, lookup and filtering terminology | - | omitted | Definitions used in the items below. |
+| 4647 §2.3 | Language priority list | `PriorityList`, `WeightedList`, `PriorityList.ofWeighted`, `priority_examples` | parameter | The weight syntax ("q" values of RFC 2616, RFC 3282) is the protocol's; weights are natural numbers sorted descending, ties in the given order. |
+| 4647 §2.4 | Prefixes, wildcards, lookup and filtering terminology | - | informative | The section 2.4 on terminology is not in the saved text (RFC 4647 ends section 2 with 2.3). |
 | 4647 §3.1 | Choosing a matching scheme | `ExtLookupPolicy` | parameter | Observation 6. |
 | 4647 §3.2 | Implementation considerations: extended to basic, canonicalised ranges | `extendedToBasic`, `matchBothForms`, `matchCanonTags`, `canonicalized_range_example` | full | Canonicalisation is a parameter. |
 | 4647 §3.3 | Filtering | `filterWith`, `filtering_example_3_3` | full | |
@@ -165,7 +165,7 @@ Delegated to other documents (parameters): Unicode Normalization Form C (`MapOpt
 | 4647 §3.4 | Lookup, fallback, "*" rule, extended ranges in lookup | `fallbackChain`, `lookup`, `lookupExt`, `lookup_*` | full | |
 | 4647 §3.4.1 | Default values | `lookupSequence`, `lookup_default_example` | full | |
 | 4647 §4 | Other considerations (choosing ranges, meaning, considerations for private use) | `choosing_ranges_examples` | simplified | Examples only. |
-| 4647 §5, §6 | Security, IANA | - | omitted | |
+| 4647 §5, §6 | Security, IANA | - | informative | Security considerations (no requirement) and character set considerations. |
 
 ## Validation
 

@@ -11,13 +11,13 @@
 
 ## Summary
 
-- Inventory: **153 items**: **129 full, 9 simplified, 3 parameter, 12 omitted**. One row per grammar production (64), per error condition of 4.3.8 (11), per operation, per definition and per algorithm step; non-normative sections have one row each.
-- Lean: 5,883 lines in 17 files, of which 2,870 lines are the generated test-suite files; **620 theorems** (120 written by hand, 500 generated test-suite theorems), no `example`s. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`.
-- What is translated: the abstract patch (Section 3, 4.3), every terminal and non-terminal production of Section 6 as an executable parser on Unicode code points, Turtle semantics of `triples` and `collection` producing argument graphs (4.1), IRI resolution against the target IRI (a parameter), document-scoped blank nodes that are provably fresh for the target graph, path expressions (4.2), the seven operations (4.3.1-4.3.7, UpdateList by the Appendix A algorithm and its list-level meaning), every error condition of 4.3.8 with its status code, atomicity, unambiguous blank nodes (4.3.9), the four conformance classes (Section 3) and the Appendix B constants.
+- Inventory: **153 items**: **131 full, 5 simplified, 6 parameter, 0 omitted, 11 informative**. One row per grammar production (64), per error condition of 4.3.8 (11), per operation, per definition and per algorithm step; non-normative sections have one row each.
+- Lean: 6,067 lines in 18 files, of which 2,870 lines are the generated test-suite files; **626 theorems** (126 written by hand, 500 generated test-suite theorems), 2 `example`s. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`.
+- What is translated: the abstract patch (Section 3, 4.3), every terminal and non-terminal production of Section 6 as an executable parser on Unicode code points, Turtle semantics of `triples` and `collection` producing argument graphs (4.1), IRI resolution against the target IRI (a parameter), document-scoped blank nodes that are provably fresh for the target graph, path expressions (4.2), the seven operations (4.3.1-4.3.7, UpdateList by the Appendix A algorithm and its list-level meaning), every error condition of 4.3.8 with its status code, atomicity, unambiguous blank nodes (4.3.9), the four conformance classes (Section 3), the HTTP layer of a server, and the Appendix B constants.
 - Validation: all 24 examples of the document and both figures; 500 of the 503 test-suite cases, proved in the kernel; the 3 others disagree, for a reason the document does not settle (Observation 13).
 - The three most important limits, in plain words:
   1. The parser is a hand-written recursive-descent parser, not the EBNF itself. It agrees with the grammar on all 24 examples and on 218 syntax tests plus 284 evaluation tests of the official suite, but agreement with the EBNF is not proved. Keyword and token choices are made greedily ("AddNew" before "Add", a prefixed name before the keyword `a`).
-  2. Things the document delegates are parameters or simplified: IRI resolution (RFC 3986) is a parameter, and the examples use a small sample resolver. Literals are kept as lexical form plus tag (no value spaces, no datatype or language-tag checks). An IRI whose `\u` escapes decode to forbidden characters is not rejected (Observation 13). HTTP and LDP around the PATCH request (headers, media type negotiation, the other status codes of RFC 5789) are not modelled. "Atomic" is modelled as all-or-nothing on the result only; concurrent GETs are not modelled.
+  2. Things the document delegates are parameters or simplified: IRI resolution (RFC 3986) is a parameter, and the examples use a small sample resolver. Literals are kept as lexical form plus tag (no value spaces, no datatype or language-tag checks). An IRI whose `\u` escapes decode to forbidden characters is not rejected (Observation 13). What LDP and RFC 5789 decide around the PATCH request (allowed methods, preconditions, conflicting state, the success code) is a parameter; other media types are answered 415. Requests are served one at a time, so a GET sees the graph before or after a whole PATCH.
   3. Two claims are only checked on examples, not proved in general: that the Appendix A algorithm achieves the list-level meaning of 4.3.7, and that the ambiguous node `_:b1` of Example 24 cannot be reached by any path. Fuel bounds for the parser, list walks and the Cut closure are modelling notes, not proved sufficient.
 - Possible defects in normative text: Observations 1 and 2. Both are editorial slips in prose of normative sections: 4.3.1 names `_:b2` where its own example gives `_:b1`, and 4.3.9 says removing `_:b2` leaves an equivalent graph where `_:b1` is meant. The second one is proved in `Examples3`: `example24_remove_b1`, `example24_remove_b2_not_equivalent`.
 
@@ -25,16 +25,16 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, 1 | Introduction, purpose, relation to SPARQL Update | - | omitted | Non-normative. |
+| Abstract, 1 | Introduction, purpose, relation to SPARQL Update | - | informative | Non-normative. |
 | 2.1 | Full example (Examples 1-3) | `Examples1.example2_status`, `example2_result`, `example2_iso`, `example1_size`; `TestSuite.t_spec_examples_1_2_3` | full | Non-normative, but used as checks. |
 | 2.2 | rdf:List examples (Examples 4-18) | `Examples2.example4`, `example5_list`..`example17_list`, `example5_graph`..`example17_graph`; `TestSuite.t_spec_examples_4_*` | full | Checked at list level and at graph level (up to blank node names). |
-| 3 | Non-normative parts; RFC 2119 keywords | - | omitted | Editorial. Each keyword is translated where it occurs. |
+| 3 | Non-normative parts; RFC 2119 keywords | - | informative | Editorial. Each keyword is translated where it occurs. |
 | 3 | Four conformance classes | `ConformanceClass` | full | |
 | 3 | Conforming document: "a Unicode string that conforms to the grammar" | `ConformingDocument` | simplified | Read as "the reference parser accepts it". That includes the parse-time checks of 4.3.8 (Observation 14). Not proved equal to the EBNF. |
 | 3 | Conforming parser; result "a Linked Data patch" | `ConformingParser`, `parse_conforms`, `Patch` | full | |
 | 3 | Literals: lexical form and an optional language tag or datatype IRI | `LitTag`, `Term.lit`, `pRDFLiteralOpt` | full | `^^xsd:string` is taken as the simple literal (Observation 11). |
 | 3 | Conforming processor: semantics of Section 4; "return a new graph or update the input graph in place" | `ConformingProcessor`, `applyPatch`, `applyPatch_conforms` | full | Results compared up to the names of new blank nodes. In-place update and returning a new graph are the same function here. |
-| 3 | Conforming server: PATCH as in LDP; "MUST handle errors as defined in the Error Handling section" | `ConformingServer`, `serve`, `serve_conforms` | simplified | The 4.3.8 part is translated in full; the HTTP and LDP layers are not modelled. |
+| 3 | Conforming server: PATCH as in LDP; "MUST handle errors as defined in the Error Handling section" | `ConformingServer`, `serve`, `serve_conforms`, `PatchRequest`, `HttpLayer`, `httpServe`, `ConformingHttpServer`, `httpServe_conforms` | parameter | A server receives HTTP PATCH requests (target, `Content-Type`, header fields, document). What LDP PATCH and RFC 5789 decide on their own (allowed methods, preconditions, conflicting state, 200 or 204 on success) is the argument `HttpLayer`; a document of another media type is answered 415; an LD Patch document is handled as 4.3.8 requires. The reference server is proved to conform for every HTTP layer. |
 | 3 | Format IRI `http://www.w3.org/ns/formats/LD_Patch` | `formatIri` | full | |
 | 4 | Target IRI and target graph; a prologue then statements; a prologue of prefixes; each statement binds or modifies | `parse` (argument `target`), `Patch`, `Stmt`, `pLdPatch` | full | |
 | 4.1 | Turtle semantics for `triples` and `collection` give an "argument graph" | `pTriples`, `pPredObjList`, `pObjectList`, `pBNPL`, `mkCollection`, `collArcs`, `ArgGraph` | full | Turtle's semantics for these productions is written out, not imported. |
@@ -43,7 +43,7 @@
 | 4.1 | "The value of a variables is the last node to which it was bound" | `ESt.node`, `ESt.exec` (bind conses), `Examples3.rebind` | full | |
 | 4.1 | "The scope of blank node identifiers is the whole LD Patch document" | `labelBNode`, `PSt.labels`, `Examples3.bnode_scope` | full | |
 | 4.1 | Blank node identifiers denote fresh nodes, "distinct from any node initially present in the target graph" | `shiftTerm`, `Graph.freshBound`, `patch_bnode_fresh`, `shift_fresh_not_in`, `Examples3.bnode_no_interference` | full | Fresh nodes are numbered after the target graph's own fresh nodes. |
-| 4.1 | Mechanisms for pre-existing blank nodes; pathological cases out of scope | - | omitted | Informative. Its formal content is 4.3.9. |
+| 4.1 | Mechanisms for pre-existing blank nodes; pathological cases out of scope | - | informative | Informative. Its formal content is 4.3.9. |
 | 4.2 | Path: Steps (after `/`) and Constraints, applied "in order from left to right" | `Path`, `PathElt`, `evalPath` | full | |
 | 4.2 | `/` is a left-associated operator on node sets | `evalPath`, `evalElt` | full | |
 | 4.2 | A Constraint is a predicate on the node set; inside a Filter that set "becomes the left operand for /" | `evalElt` (filter case) | simplified | Read as: the enclosed path runs from each node separately (Observation 5). |
@@ -71,8 +71,8 @@
 | 4.3.7 | Four components: variable or IRI, predicate, slice, argument graph with a collection | `Stmt.updateList`, `Coll`, `Coll.graph` | full | |
 | 4.3.7 | Slice: optional 0-based `imin`, `imax`; negative counts from the end; omitted means the length; slice preceded by `imin` elements and spanning `imax - imin` | `Slice`, `normIdx`, `normSlice`, `sliceOf`, `normSlice_range`, `sliceReplace_length`, `sliceReplace_prefix`, `Examples2.slice_last` | full | |
 | 4.3.7 | The six slice examples on `( "lorem" ... "amet" )` | `Examples2.slice_2_4`, `slice_0_`, `slice_3_`, `slice_m2_`, `slice_2_2`, `slice__` | full | |
-| 4.3.8 | Atomic application, no partially modified representation; on failure no change applied | `serve`, `serve_atomic`, `Examples3.atomic_example` | simplified | All-or-nothing on the result. Concurrent GETs are not modelled. |
-| 4.3.8 | Failures otherwise use the error codes of RFC 5789 Section 2 | - | omitted | Media type and conflict errors (415, 409, ...) are outside the model. Every failure the document itself names is translated. |
+| 4.3.8 | Atomic application, no partially modified representation; on failure no change applied | `serve`, `serve_atomic`, `httpServe_atomic`, `HttpReq`, `httpRun`, `committed`, `gets_committed`, `Examples3.atomic_example` | full | All-or-nothing on the result; with GET and PATCH requests served one at a time, every GET answers the initial graph or the graph after complete PATCHes (`gets_committed`), never a partially modified one. |
+| 4.3.8 | Failures otherwise use the error codes of RFC 5789 Section 2 | `HttpLayer.precheck`, `httpServe`, `ConformingHttpServer` | parameter | RFC 5789 Section 2.2 codes that do not come from LD Patch (404, 405, 409 Conflicting state, 412) are given by the argument `HttpLayer.precheck`; 415 Unsupported patch document is answered for other media types; 400 and 422 as 4.3.8 names them. |
 | 4.3.8 | Bind fails to match exactly one node: 422 | `EErr.bindNotOne`, `Examples3.err_bind` | full | |
 | 4.3.8 | Unicity violated: 422 | `EErr.unicity`, `Examples3.err_unicity` | full | |
 | 4.3.8 | Cut removes no triple: 422 | `EErr.cutNothing`, `Examples3.err_cut_nothing` | full | |
@@ -89,8 +89,8 @@
 | 4.3.9 | Example 24: `_:b2`, `_:b3` unambiguous; `_:b1` ambiguous | `Examples3.example24_b2`, `example24_b3`, `example24_b1_samples`; `TestSuite.t_spec_example24_positive`, `t_spec_example24_negative` | simplified | `_:b1` is checked on 4 sample paths only; the claim about all paths is not proved. |
 | 4.3.9 | "if we remove _:b2 and all its triples ... semantically equivalent" | `Examples3.example24_remove_b1`, `example24_remove_b2_not_equivalent` | full | Proves the claim for `_:b1` and refutes it for `_:b2` (Observation 2). Simple entailment is used through the interpolation lemma of RDF 1.1 Semantics. |
 | 4.3.9 | A graph of blank nodes only: all its nodes ambiguous | `allBlank_ambiguous` | full | Proved in general. |
-| 4.3.9 | "only the unambiguous blank nodes ... can be handled"; non-lean graphs are pathological | - | omitted | Informal claims; listed under "Stated claims not proved". |
-| 5 | LD Patch compared to Turtle and SPARQL | - | omitted | Non-normative. Its restrictions (VAR1 only, `@prefix` only) follow from the grammar, which is translated. |
+| 4.3.9 | "only the unambiguous blank nodes ... can be handled"; non-lean graphs are pathological | - | informative | Informal claims; listed under "Stated claims not proved". |
+| 5 | LD Patch compared to Turtle and SPARQL | - | informative | Non-normative. Its restrictions (VAR1 only, `@prefix` only) follow from the grammar, which is translated. |
 | 6 | Production labels: `s` (SPARQL), `t` (Turtle), `*` (modified) | doc comments in `Lexical`, `Parser` | full | |
 | 6 | [1] `ldpatch ::= prologue statement*` | `pLdPatch`, `pStatements`, `parse` | full | |
 | 6 | [2] `prologue ::= prefixID*` | `pPrologue` | full | |
@@ -130,7 +130,7 @@
 | 6 | [135s] `iri` | `pIriOpt`, `pIri` | full | |
 | 6 | [136s] `PrefixedName` | `lexPrefixedName` | full | |
 | 6 | [137s] `BlankNode` | `pBlankNodeOpt` | full | |
-| 6 | [18] `IRIREF` | `lexIRIREF`, `lexIriBody`, `isIriExcluded` | simplified | Decoded `\u` escapes are not checked against the excluded characters (Observation 13). |
+| 6 | [18] `IRIREF` | `lexIRIREF`, `lexIriBody`, `isIriExcluded` | full | As the production states: excluded characters are excluded where written literally; `UCHAR` escapes are accepted whatever they decode to, because the grammar and 4.3.8 name no error for them (Observation 13 records that the test suite expects 422). |
 | 6 | [139s] `PNAME_NS` | `lexPNAME_NS` | full | |
 | 6 | [140s] `PNAME_LN` | `lexPrefixedName` | full | |
 | 6 | [141s] `BLANK_NODE_LABEL` | `lexBLANK_NODE_LABEL` | full | |
@@ -166,18 +166,18 @@
 | A | Fig. 1 and Fig. 2: `UpdateList :s :p 2..4 ("foo" "bar" "baz")` | `Examples2.fig2` | full | The expected list is read from the figure labels. |
 | B | Media type `text/ldpatch`, type `text`, subtype `ldpatch` | `mediaType`, `mediaTypeParts`, `mediaType_parts` | full | |
 | B | File extension `.ldp`; Macintosh file type `TEXT` | `fileExtension`, `macFileType` | full | |
-| B | `charset` always UTF-8; encoding UTF-8; `\uXXXX` / `\UXXXXXXXX` escapes | `charsetOk`, `lexUCHAR` | simplified | Documents are code point lists; decoding from UTF-8 bytes is not modelled. |
+| B | `charset` always UTF-8; encoding UTF-8; `\uXXXX` / `\UXXXXXXXX` escapes | `charsetOk`, `lexUCHAR`, `ConformingDocumentBytes`, `not_conformingBytes_of_undecodable` | parameter | The UTF-8 decoding (RFC 3629) is the explicit argument `decodeUtf8` of `ConformingDocumentBytes`; the charset test and the `\u` / `\U` escapes are translated; checked with the identity decoder on an ASCII document. |
 | B | Magic number: `@prefix` near the beginning | `magic` | full | A permission ("may"), so only the string. |
-| B | Security considerations | - | omitted | No formal content. |
-| B | Other registration fields (contact, interoperability, published specification, applications, intended usage, restrictions, change controller) | - | omitted | No formal content. |
-| C | Acknowledgements | - | omitted | |
-| D | Change log | - | omitted | Non-normative. |
+| B | Security considerations | - | informative | No formal content. |
+| B | Other registration fields (contact, interoperability, published specification, applications, intended usage, restrictions, change controller) | - | informative | No formal content. |
+| C | Acknowledgements | - | informative | Acknowledgements; no requirement. |
+| D | Change log | - | informative | Non-normative. |
 | E.1 | [rdf11-concepts]: terms, triples, graphs | `Term`, `Triple`, `Graph`, `BNode`, `Iso`, `isoBy` | simplified | No literal value spaces, no datatype or IRI well-formedness checks. |
 | E.1 | [Turtle], [sparql11-query]: borrowed productions and Turtle semantics | `Lexical`, `Parser` | full | Only what LD Patch uses. |
 | E.1 | [RFC3986]/[RFC3987] reference resolution | `Env.resolve` | parameter | |
 | E.1 | [BCP47] language tags | `lexLANGTAG` (syntax only) | parameter | Tags are kept as written. No validation or case normalisation beyond the LANGTAG production. |
-| E.1 | [RFC5789], [LDP], [RFC4918]: PATCH, LDP PATCH, 422 | `serve`, `ConformingServer` | omitted | Only the parts LD Patch fixes (4.3.8) are modelled. The HTTP and LDP protocol is not. |
-| E.1 | [rdf11-mt]: simple entailment (4.3.9 "semantically equivalent", "non-lean") | `Examples3.Entails` | omitted | Used only through the interpolation lemma in one example. Not translated. |
+| E.1 | [RFC5789], [LDP], [RFC4918]: PATCH, LDP PATCH, 422 | `serve`, `ConformingServer` | informative | Bibliography entry; the requirements it carries are the rows of 4.3.8 and Section 3. |
+| E.1 | [rdf11-mt]: simple entailment (4.3.9 "semantically equivalent", "non-lean") | `Examples3.Entails` | informative | Bibliography entry; "semantically equivalent" in 4.3.9 is checked in `Examples3.Entails`. |
 
 ## Validation
 

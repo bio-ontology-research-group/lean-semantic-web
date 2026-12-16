@@ -110,8 +110,8 @@ Syntax Section 2 (lexical rules: whitespace, comments, the delimiters `= ( ) < >
 at most one such declaration per prefix name, and it MUST NOT declare a prefix name listed in
 Table 2".  Only the document header (prefix declarations up to `Ontology (`) is recognised; the
 `Ontology` body belongs to the Structural Specification.  Quoted strings are not lexed (none occur in
-the headers checked), and `prefixName` (SPARQL `PNAME_NS`, Unicode character classes) is checked
-only as "ends with the one `:` it contains". -/
+the headers checked), and `prefixName` is SPARQL `PNAME_NS` with `PN_PREFIX`, `PN_CHARS_BASE`, `PN_CHARS_U` and
+`PN_CHARS` as printed in the SPARQL 1.1 grammar. -/
 
 /-- Tokens of the functional-style syntax header. -/
 inductive FTok | delim (c : Char) | fullIRI (s : String) | word (s : String)
@@ -142,9 +142,43 @@ def lexF : Nat → List Char → Option (List FTok)
 
 def lexDoc (s : String) : Option (List FTok) := lexF (s.length + 1) s.toList
 
-/-- `prefixName` (SPARQL `PNAME_NS = PN_PREFIX? ':'`), checked as: ends with its only `:`. -/
+/-- SPARQL 1.1 production [164] `PN_CHARS_BASE`, the character ranges as printed. -/
+def pnCharsBase (c : Char) : Bool :=
+  let n := c.toNat
+  (0x41 ≤ n && n ≤ 0x5A) || (0x61 ≤ n && n ≤ 0x7A) || (0xC0 ≤ n && n ≤ 0xD6) ||
+  (0xD8 ≤ n && n ≤ 0xF6) || (0xF8 ≤ n && n ≤ 0x2FF) || (0x370 ≤ n && n ≤ 0x37D) ||
+  (0x37F ≤ n && n ≤ 0x1FFF) || (0x200C ≤ n && n ≤ 0x200D) || (0x2070 ≤ n && n ≤ 0x218F) ||
+  (0x2C00 ≤ n && n ≤ 0x2FEF) || (0x3001 ≤ n && n ≤ 0xD7FF) || (0xF900 ≤ n && n ≤ 0xFDCF) ||
+  (0xFDF0 ≤ n && n ≤ 0xFFFD) || (0x10000 ≤ n && n ≤ 0xEFFFF)
+
+/-- [165] `PN_CHARS_U ::= PN_CHARS_BASE | '_'`. -/
+def pnCharsU (c : Char) : Bool := pnCharsBase c || c == '_'
+
+/-- [167] `PN_CHARS ::= PN_CHARS_U | '-' | [0-9] | #x00B7 | [#x0300-#x036F] | [#x203F-#x2040]`. -/
+def pnChars (c : Char) : Bool :=
+  pnCharsU c || c == '-' || ('0' ≤ c && c ≤ '9') || c.toNat == 0xB7 ||
+  (0x300 ≤ c.toNat && c.toNat ≤ 0x36F) || (0x203F ≤ c.toNat && c.toNat ≤ 0x2040)
+
+/-- `(PN_CHARS | '.')* PN_CHARS` on a non-empty list: every character is `PN_CHARS` or `.` and
+the last one is `PN_CHARS`. -/
+def pnTail (cs : List Char) : Bool :=
+  cs.all (fun c => pnChars c || c == '.') && (cs.getLast?.map pnChars == some true)
+
+/-- [168] `PN_PREFIX ::= PN_CHARS_BASE ((PN_CHARS|'.')* PN_CHARS)?`. -/
+def pnPrefix : List Char → Bool
+  | [] => false
+  | c :: rest => pnCharsBase c && (rest.isEmpty || pnTail rest)
+
+/-- [140] `PNAME_NS ::= PN_PREFIX? ':'`, which is the Syntax `prefixName`. -/
 def prefixNameOk (s : String) : Bool :=
-  s.toList.getLast? == some ':' && (s.toList.filter (· == ':')).length == 1
+  match s.toList.reverse with
+  | ':' :: rpre => let pre := rpre.reverse; pre.isEmpty || pnPrefix pre
+  | _ => false
+
+theorem prefixName_examples :
+    prefixNameOk ":" = true ∧ prefixNameOk "owl:" = true ∧ prefixNameOk "a.b:" = true ∧
+    prefixNameOk "a.:" = false ∧ prefixNameOk "1a:" = false ∧ prefixNameOk "a:b:" = false ∧
+    prefixNameOk "é-1:" = true ∧ prefixNameOk "owl" = false := by decide +kernel
 
 /-- `{ prefixDeclaration }`: the declarations and the remaining tokens. -/
 def parsePrefixes : List FTok → Option (List (String × String) × List FTok)

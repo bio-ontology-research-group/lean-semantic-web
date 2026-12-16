@@ -116,4 +116,25 @@ theorem appendixE_names :
     (dqvEx_E_b.map (·.s)).all (fun m => !(dqvEx_6_10d.any fun t => t.s == m)) = true := by
   decide +kernel
 
+/-- 4.1.3 / 4.13-4.15 "generally expected to be used in statements in which subjects [objects]
+    are instances of dcat:Dataset or dcat:Distribution", strict reading: a statement is reported
+    also when its resource is untyped (`notDatasetOrDistribution` is the open-world reading that
+    judges only typed resources).  The open-world findings are among the strict ones. -/
+def notDatasetOrDistributionStrict (g : Graph) : List Triple :=
+  g.filter fun t =>
+    let r := if t.p == "dqv:computedOn" then some t.o
+      else if ["dqv:hasQualityMeasurement", "dqv:hasQualityMetadata", "dqv:hasQualityAnnotation"].contains t.p
+      then some t.s else none
+    match r with
+    | some x => !(g.isA x "dcat:Dataset" || g.isA x "dcat:Distribution")
+    | none => false
+
+theorem notDatasetOrDistribution_sub_strict (g : Graph) (t : Triple)
+    (h : t ∈ notDatasetOrDistribution g) : t ∈ notDatasetOrDistributionStrict g := by
+  unfold notDatasetOrDistribution notDatasetOrDistributionStrict at *
+  simp only [List.mem_filter] at *
+  refine ⟨h.1, ?_⟩
+  have := h.2
+  split at this <;> simp_all
+
 end Owl2Verify.SemWeb.Full.VoidDqv.Dqv

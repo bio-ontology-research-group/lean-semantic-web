@@ -16,12 +16,11 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 ## Summary
 
 - Inventory: 151 normative or formal items (rows of the coverage table).
-  Status counts: **full 117**, **simplified 12**, **parameter 14**, **omitted 8**
-  (before the completion pass: 137 rows; full 87, simplified 21, parameter 17, omitted 12).
+  Status counts: **full 119**, **simplified 8**, **parameter 18**, **omitted 2**, **informative 4**.
 - Lean: `Owl2Verify/SemWeb/Full/SparqlEntailmentFull.lean` (imports all parts) and
-  `Owl2Verify/SemWeb/Full/SparqlEntailmentFull/{Basic,Regimes,OwlDirect,OwlParse,Rif,Instances,Examples,Examples2,Examples3,Examples4}.lean`,
-  5,406 lines in total; 181 theorems; no `sorry`, `axiom`, `native_decide`,
-  `partial` or `opaque`. All 181 theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
+  `Owl2Verify/SemWeb/Full/SparqlEntailmentFull/{Basic,Regimes,OwlDirect,OwlParse,Rif,Instances,Examples,Examples2,Examples3,Examples4,Gap}.lean`,
+  5,495 lines in total; 185 theorems; no `sorry`, `axiom`, `native_decide`,
+  `partial` or `opaque`. All 185 theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 - The underlying entailment relations (RDF, RDFS, D, OWL 2 RDF-Based, OWL 2 Direct, RIF-Simple)
   are parameters (`EntailmentRelation` and the extensions `RDFEntailment`, `RDFSEntailment`,
   `DEntailment`, `OWLRDFBasedEntailment`, `OwlDirectBackground`, `RifBackground`), each carrying as
@@ -50,7 +49,7 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 | 1.1.2 | Prefixes rdf:, rdfs:, owl:, xsd: | `rdfNS`, `rdfsNS`, `owlNS`, `xsdNS` | full | |
 | 1.1.2 | Prefix rif: `<www.w3.org/2007/rif#>` | `rifNSTable`, `rifNS`, `rifNS_table_is_relative` | full | see Observation O1 |
 | 1.1.2 | ex: prefix | `exNS` | full | |
-| 1.1.3 | I, RDF-L, RDF-B, RDF-T | `IRI`, `Literal`, `BNode`, `Term` | simplified | IRIs are strings without IRI syntax checks; RDF 2004 literals |
+| 1.1.3 | I, RDF-L, RDF-B, RDF-T | `IRI`, `Literal`, `BNode`, `Term`, `Graph.irisValid`, `Graph.datatypeIrisValid`, `Graph.legal` | parameter | The syntax of IRIs (RFC 3987) is the argument `isIri` of `Graph.legal`; terms and RDF 2004 literals are translated as stated. |
 | 1.1.3 | V countable, infinite, disjoint from RDF-T | `Var`, `PTerm` | full | |
 | 1.1.3 | Triple pattern (RDF-T∪V)×(I∪V)×(RDF-T∪V) | `TriplePattern`, `TriplePattern.legal` | full | |
 | 1.1.3 | BGP = set of triple patterns | `BGP`, `BGP.vars`, `BGP.bnodes` | full | lists read as sets |
@@ -72,7 +71,7 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 | 1.4 | Illegal handling / inconsistency obligations | `Obligation`, `Response`, `Situation`, `HandlingRule`, `Conforms`, `Permitted` | full | checked: `standard_query_syntax_error`, `standard_graph_syntax_error`, `rdfs_inconsistency_may`, `direct_inconsistency_must_error`, `direct_illegal_may_refuse` |
 | 2 | Name, IRI | `rdfRegime` | full | |
 | 2 | Legal graphs: any legal RDF graph | `anyLegalRdfGraph`, `LegalRdfGraph`, `Term.legalWith`, `langTagOK`, `langTagOK_examples` | full | well-formed triples, RFC 3066 language tags (lower case); IRI syntax (RFC 3987) is the parameter `iriOK`; syntax errors are a flag in `Situation` |
-| 2 | Legal queries: any legal SPARQL query | `anyLegalQuery` | simplified | BGP-level legality only; the SPARQL grammar is another document (SPARQL 1.1 Query) |
+| 2 | Legal queries: any legal SPARQL query | `anyLegalQuery`, `anyLegalQueryWith`, `anyLegalQuery_eq_with` | parameter | The SPARQL 1.1 Query grammar is the argument `sparqlLegal` of `anyLegalQueryWith`; `anyLegalQuery` is the instance with the triple-pattern position condition. |
 | 2 | Illegal handling (MalformedQuery / QueryRequestRefused, MUST) | `standardIllegalHandling` | full | |
 | 2 | Entailment: RDF entailment | `RDFEntailment` | parameter | fields `axiomatic`, `rdf1`, `always_consistent` |
 | 2 | Inconsistency: always consistent | `noInconsistencyHandling`, `always_consistent` | full | |
@@ -97,10 +96,10 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 | 4 | Inconsistency: scoping graph defined even if inconsistent; MAY refuse/warn; SHOULD if determined | `IsScopingGraph`, `mayRefuseInconsistency` | full | |
 | 4 | rdfsV, rdfsV-Minus | `RdfsV`, `rdfsVMinus`, `rdfsVMinusStrict` | full | both readings formalised; the regime uses rdfsV ⊇ rdfV; see O5 |
 | 4 | (C1), (C2), multiplicity | shared definitions, `C2Vocab rdfsVMinus` | full | |
-| 4.1 | Inconsistency from ill-typed XML literal in range of rdf:XMLLiteral | `ex41_inconsistent` | simplified | XML well-typedness (`illTypedXML`) is a parameter: XML literal syntax is RDF Concepts / XML C14N |
+| 4.1 | Inconsistency from ill-typed XML literal in range of rdf:XMLLiteral | `ex41_inconsistent` | parameter | XML well-typedness of the literal (`illTypedXML`, RDF Concepts / XML) is an explicit field of the RDFS entailment structure; everything else is translated. |
 | 4.1 | Chained example (1)–(7) | `g41c`, `ex41_chained` | full | rdfs7, rdfs3, rdfs9 chained with `cut`; the last triple gives inconsistency (`xml_not_literal`) |
 | 4.1.1 | (C1)/(C2) guarantee finiteness without consistency check | `bindings_finite_vocab` | full | proved for any entailment relation |
-| 4.1.1 | Efficiency/streaming motivation | — | omitted | no formal content |
+| 4.1.1 | Efficiency/streaming motivation | — | informative | no formal content |
 | 5 | Datatype (lexical space, value space, L2V) | `Datatype` | full | common value type per map |
 | 5 | Datatype map (no IRI twice) | `DatatypeMap`, `.lookup`, `.valueOf` | full | |
 | 5 | Canonical mapping | `CanonicalMapping`, `.Total` | full | "where possible" totality separate |
@@ -110,12 +109,12 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 | 5.1 | Prose: "all literals in solutions must be the canonical representation" | `LiteralsCanonical`, `C2DWithProse` | full | |
 | 5.1 | Name, IRI, legal graphs/queries, illegal handling, inconsistency | `dRegime` | full | |
 | 5.1 | Entailment: D-entailment | `DEntailment` | parameter | field `same_value` + RDFS fields |
-| 5.1 | MUST provide means to determine datatype map / lexical-form limits | — | omitted | documentation obligation |
+| 5.1 | MUST provide means to determine datatype map / lexical-form limits | `SystemDatatypeInfo`, `SystemDatatypeInfo.Describes`, `describes_unlimited` | full | The means is a record of the assumed datatype map and the accepted lexical forms per datatype; `Describes` states that it matches the setup and only narrows the lexical space. |
 | 5.1 | MUST: canonical literal defined for all literals of datatypes in D | `CanonicalLiteralTotalLiteral`, `CanonicalLiteralTotal`, `canonical_literal_requirement_unsatisfiable` | full | see O7 |
 | 5.1 | Lit(SG) | `LitSG` | full | |
 | 5.1 | dV, dV-Minus | `DV`, `dVMinus` | full | |
 | 5.1 | (C2) of the D table | `C2D` | full | literal transcription; see O8 (= earlier SE-1) |
-| 5.2 | XSD canonical forms, 5.2 examples | `toyXsd`, `toyXsdInt`, `ex52_*`, `ex51_canonical_long` | simplified | toy XSD 1.1 decimal/integer only; the full XSD datatype library is another document |
+| 5.2 | XSD canonical forms, 5.2 examples | `toyXsd`, `toyXsdInt`, `ex52_*`, `ex51_canonical_long` | parameter | The XSD datatype library is the argument `CanonicalSetup` (datatype map and canonical mappings) of the D regime; the examples use the toy instance `toyXsd` (decimal and integer). |
 | 6 | Name, IRI, legal graphs/queries, illegal handling, inconsistency | `owlRdfBasedRegime` | full | |
 | 6 | Finite OWL 2 RDF-Based datatype map | `IsOwl2RdfBasedDatatypeMap` | full | corrected: every Table 3.3 datatype IRI must be in the map with its specified datatype (Definition 4.1); finiteness by list |
 | 6 | Entailment: OWL 2 RDF-Based w.r.t. owl2V and D | `OWLRDFBasedEntailment` | parameter | fields `scm_eqc2`, `different_value` |
@@ -150,7 +149,7 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 | 7.3 | Built-in entities assumed declared | `builtinDecls`, `builtinAnnotationProperties` | full | Structural Specification Table 5 in full |
 | 7.3.1 | owl:topDataProperty restriction; non-simple properties | `OwlDirectBackground.isDL` | parameter | |
 | 7.3.2 | Peter/Mary example | `ex732_LitSG`, `ex732_LitSG_int`, `g732Onto`, `ex732_ontology`, `ex732_query`, `ex732_background_O` | full | Turtle → ontology and query → DataPropertyAssertion(ex:dp ?s ?d) by the parser; (C2) part; the two entailments are Direct Semantics (parameter) |
-| 7.3.2 | SHOULD document incomplete reasoning | — | omitted | documentation |
+| 7.3.2 | SHOULD document incomplete reasoning | `ReasoningDocumentation`, `ReasoningDocumentation.Complies`, `documented_incomplete_complies` | full | A system that uses incomplete reasoning regarding literals must carry a statement saying so. |
 | 7.4 | Higher-order query illegal | `ex74_higher_order_illegal`, `ex74_higher_order_not_parsed`, `ex74_subclass_needs_typing` | full | on both parsers; see O20 |
 | 7.5 | Profile IRIs for Direct Semantics | `directProfiles` | full | |
 | 8 | RIF-RDF combinations, RIF-Simple entailment | `RifBackground.entails` | parameter | RIF-RDF Compatibility is another document |
@@ -161,17 +160,17 @@ The only erratum (errata-entailment-1) concerns an arrow in Figure 1; it has no 
 | 8.1 | G = merge of queried graph without usedWithProfile and imported graphs | `RifBackground.answerGraph`, `RifBackground.IsAnswerGraph`, `IsMerge` | full | merge as in RDF Semantics; `answerGraph` (union) is a merge for graphs without shared blank nodes |
 | 8.1 | Solution (no (C2)), multiplicity | `RifBackground.Qualifies/Solution/Multiplicity` | full | |
 | 8.1 | Class_Membership example | `ex81_treatAsRuleset`, `ex81_father`, `classMembershipRule`, `rif81`, `ex81_legal`, `ex81_solution`, `ex81_unique` | full | in the Horn-rule instance `hornRifBackground` (entailment = least model, not proved equal to RIF-Simple entailment) |
-| 8.2 | Custom rulesets | — | omitted | pointer to other documents |
+| 8.2 | Custom rulesets | — | informative | Section titled Informative; points to RRDFS and OWL 2 RL rules in other documents. |
 | 8.3 | Safety, finite answers | `RifBackground.safe` | parameter | |
 | 8.3 | Hospital example | `hospitalRule`, `ex83_no_hospitalization`, `ex83_with_stopsNoLaterThan` | simplified | built-ins not evaluated; see O11 |
 | 8.4 | rif:usedWithProfile | `rifUsedWithProfile`, `simpleProfile` | full | |
 | 8.4.1 | G' and Document(Imports…) construction | `removeUsedWithProfile`, `usedWithProfilePairs`, `treatAsRuleset`, `RifImport` | full | |
-| 8.4.1 | Remark: G' treated with the highest profile | — | omitted | RIF RDF §5.2 |
+| 8.4.1 | Remark: G' treated with the highest profile | — | informative | Remark explaining the semantics rule above it, which is translated. |
 | 8.4.2 | Dereferencing Ri to Ri' | `RifBackground.deref` | parameter | |
 | 8.4.2.2 | Named-graph example | `knowsRule`, `ex8422_answers`, `r1VarNodes`, `varnameAnswers`, `ex8422_varname` | simplified | the inverse mapping XTr of RIF-in-RDF (another document) is not implemented: only the `:Var` nodes of the encoding are modelled; see O19 |
 | 9 | Datasets, active graph, GRAPH ?g, FROM merge | `Dataset`, `GraphVarSolution`, `fromMerge`, `ex9_from_merge`, `ex9_named_graphs_simple`, `ex9_union_is_merge` | simplified | emptiness under RDFS is a non-entailment, not derivable from the RDFS parameter; proved for simple entailment |
 | 10 | Property paths with regimes | `PathE`, `evalPath`, `transClosure`, `Graph.nodes`, `ex10_nodes`, `ex10_zeroOrMore`, `ex10_seq_simple_empty`, `ex10_rdfs_tmp1`, `ex10_final_projection`, `ex101_oneOrMore_empty` | full | the four path forms used (link, seq, `*`, `+`) with SPARQL 1.1 Query evaluation; see O12 |
-| 11 | Updates | — | omitted | no formal content |
+| 11 | Updates | — | informative | no formal content |
 | App. B | Typing (repeated, incl. `$x`) | `satisfiesTyping` | full | `$x` and `?x` are the same variable |
 | App. B | Structural equivalence with variables | `SObj`, `StructEq` (mutual with `HasMatch`, `IsMatched`, `AllHaveMatch`, `AllMatched`) | full | |
 | App. B | CP 1 | `CP1` | full | fresh blank node supplied |

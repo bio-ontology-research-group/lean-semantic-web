@@ -7,8 +7,9 @@ import Owl2Verify.SemWeb.Full.Skos.ExamplesA
   application may reject such data but is not required to", 5.6.2), so they do not affect
   consistency; each is a Boolean check on an RDF graph as asserted (apply it to a closure to
   check entailed triples as well).  The convention of Section 8.1 that skos:broader and
-  skos:narrower assert only "direct (i.e., immediate)" links is not transcribed: "direct" is
-  not defined in terms of the graph.
+  skos:narrower assert only "direct (i.e., immediate)" links is a check with the notion of
+  "direct" (the intended hierarchy, which the text leaves to the application) as an argument;
+  likewise the well-formedness of a language tag (Section 5.1, [BCP47]) is an argument.
 -/
 
 set_option maxRecDepth 100000
@@ -52,6 +53,42 @@ def convUniqueNotation (g : Graph) : Bool :=
     skos:narrowerTransitive are not used to make assertions." -/
 def convNoTransitiveAssertions (g : Graph) : Bool :=
   g.all fun t => !(decide (t.p ∈ [K .broaderTransitive, K .narrowerTransitive]))
+
+/-- Section 8.1: "By convention, skos:broader and skos:narrower are only used to assert a direct
+    (i.e., immediate) hierarchical link between two SKOS concepts."  "Direct" refers to the
+    intended hierarchy, not to the graph, so it is the argument `direct c d` ("d is an immediate
+    broader concept of c"); every asserted broader link must be direct, and every narrower link
+    the converse of a direct one. -/
+def convDirectLinks (direct : Term → Term → Bool) (g : Graph) : Bool :=
+  g.all fun t =>
+    (!decide (t.p = K .broader) || direct t.s t.o) &&
+    (!decide (t.p = K .narrower) || direct t.o t.s)
+
+/-- Section 5.1: "The language tag ... conforming to the syntax defined by [BCP47]": every plain
+    literal's tag is well formed, where well-formedness (the ABNF of RFC 5646) is the argument
+    `wellFormed`. -/
+def convLangTagsWellFormed (wellFormed : String → Bool) (g : Graph) : Bool :=
+  g.all fun t => match t.o with
+    | .plain _ (some l) => wellFormed l
+    | _ => true
+
+/-- Section 8.1: with the intended hierarchy "B is directly below A", asserting A broader of C
+    when C is below B below A is not direct. -/
+theorem direct_links_check :
+    let direct : Term → Term → Bool := fun c d => c == eA && d == eB
+    convDirectLinks direct [tr eA (.skos .broader) eB] = true ∧
+    convDirectLinks direct [tr eA (.skos .broader) eAnotherConcept] = false ∧
+    convDirectLinks direct [tr eB (.skos .narrower) eA] = true := by
+  decide +kernel
+
+/-- Section 5.1: a stand-in well-formedness test (non-empty alphanumeric subtags separated by
+    hyphens) accepts `en-GB` and rejects the empty tag and `en_GB`. -/
+theorem lang_tag_check :
+    let wf : String → Bool := fun l => !l.isEmpty && l.toList.all (fun c => c.isAlphanum || c == '-')
+    convLangTagsWellFormed wf [tr eA (.skos .prefLabel) (.plain "x" (some "en-GB"))] = true ∧
+    convLangTagsWellFormed wf [tr eA (.skos .prefLabel) (.plain "x" (some "en_GB"))] = false ∧
+    convLangTagsWellFormed wf [tr eA (.skos .prefLabel) (.plain "x" none)] = true := by
+  decide +kernel
 
 /-- Section 10.6.1: "By convention, the SKOS mapping properties are only used to link concepts
     in different concept schemes." -/

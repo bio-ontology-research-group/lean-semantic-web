@@ -10,8 +10,8 @@
 
 ## Summary
 
-- Inventory: 171 normative items (47 Bitstring Status List, 78 DID Resolution, 46 JOSE/COSE): **107 full, 33 simplified, 16 parameter, 15 omitted** (per document: 33/6/3/5, 51/15/7/5, 23/12/6/5 in the order full/simplified/parameter/omitted). Non-normative sections (introductions, privacy, security and accessibility considerations, appendices, examples) are not counted; where they contain checkable content (DID Resolution 3.2, 10.7) it is translated and listed.
-- Lean: 3,777 lines in 10 files; 40 theorems and 121 `example`s, all proved (`decide`, `decide +kernel`, `rfl` or short tactic proofs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` on the 16 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (some use fewer).
+- Inventory: 171 normative items (47 Bitstring Status List, 78 DID Resolution, 46 JOSE/COSE): **113 full, 16 simplified, 27 parameter, 2 omitted, 13 informative** (per document, in that order: 33/2/7/2/3, 54/7/12/0/5, 26/7/8/0/5). Non-normative sections (introductions, privacy, security and accessibility considerations, appendices, examples) are not counted; where they contain checkable content (DID Resolution 3.2, 10.7) it is translated and listed.
+- Lean: 3,945 lines in 11 files (`Gap` holds the parameterised statements of the VC Data Model, localisation, RFC 3987, DID Core and TLS dependencies and the COSE_Sign1 reader for any unprotected header); 40 theorems and 121 `example`s, all proved (`decide`, `decide +kernel`, `rfl` or short tactic proofs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` on the 16 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (some use fewer).
 - Main results: `expansion_generation` (Bitstring Expansion undoes Bitstring Generation), `read_generated` and `validateCore_generated` (Generate then Validate reads back the status written for a credential, at any index and status size, if no later entry overlaps), `minimum_list_rejected_for_size2` (Observation 1), `resolve_contract` (every non-deactivated output of the 4.4 algorithm meets the section-4 output rules under both readings of "successful"), `deactivated_breaks_contract` (Observation 3), `determineStrategy_errors` and `strategy_errors_reported` (5.5/5.6: every 5.1.3 error is a non-ending error and reaches the caller with the DID document), `respond_conforms` (a reference HTTP responder meets 9.1 steps 5-7), `validateJwt_integrity` ("alg": "none" is never accepted), `b64uDecode_b64uEncode`, `unpack_pack`.
 - The three most important limits, in plain words: (1) Everything cryptographic or delegated to another standard is a parameter: GZIP, signatures (JWS, SD-JWT, COSE_Sign1 verification), hashing, JSON parsing, the DID Core syntax rules, XML Schema dateTime, the Accept-header grammar, a DID method's Resolve operation, and fetching URLs; the examples use base64url and Multibase for real but an identity codec and toy signatures in place of GZIP and real cryptography. (2) The VC Data Model itself is not translated here: a credential is a JSON value, and "MUST be a conforming verifiable credential" is not checked. (3) Several algorithm steps are under-specified and are translated in one stated reading (how several status bits form one value, which `statusSize` / `statusMessage(s)` step 9 and 14 use, step 10's range test, what "successful" resolution means, what happens when no resolver is configured, how DID URL path and endpoint path are joined); each is in the doc comment and in Observations.
 
@@ -22,9 +22,9 @@
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1.3 | Conforming document: follows the MUSTs of section 2 | `EntryWF`, `ListCredentialWF` | full | |
-| 1.3 | Conforming processor; "MAY choose to only support bitstring entry sizes of 1" | - | omitted | A permission with no data content; the document gives no error for an unsupported size. |
+| 1.3 | Conforming processor; "MAY choose to only support bitstring entry sizes of 1" | - | informative | A permission (MAY) that states no requirement; the document gives no error for an unsupported size. |
 | 1.3 | "MUST produce errors when non-conforming documents are consumed" | `validate`, `validate_rejects_malformed_entry` | full | For entries and list credentials (both parsed inside `validate`). |
-| 2.1 | Entry "MUST be expressed in a conforming verifiable credential" | `credentialStatusEntries` | simplified | VC Data Model conformance is not checked (not imported). |
+| 2.1 | Entry "MUST be expressed in a conforming verifiable credential" | `StatusEntriesInConformingVc`, `credentialStatusEntries` | parameter | VC Data Model conformance (`vcConforms`) is an explicit argument; the entry rules are `EntryWF`. |
 | 2.1 | `id` optional; "MUST NOT be the URL for the status list" | `parseEntry` | full | |
 | 2.1 | `type` "MUST be BitstringStatusListEntry" | `parseEntry` | full | Read as the string value (Observation 10). |
 | 2.1 | `statusPurpose` "MUST be a string" | `parseEntry` | full | |
@@ -41,11 +41,11 @@
 | 2.1 | `message` "SHOULD NOT be displayed to end users" | - | omitted | User-interface rule. |
 | 2.1 | MAY use "undefined" for a status not yet defined | (no constraint) | full | Any message string is allowed. |
 | 2.1 | `statusReference` "MUST be a URL or an array of URLs" | `parseStatusReference` | full | |
-| 2.2 | Status list credential "MUST be a conforming document" of the VC Data Model | `parseListCredential` | simplified | VC Data Model conformance not checked. |
+| 2.2 | Status list credential "MUST be a conforming document" of the VC Data Model | `ListCredentialConforming`, `parseListCredential` | parameter | VC Data Model conformance (`vcConforms`) is an explicit argument; the 2.2 rules are `ListCredentialWF`. |
 | 2.2 | Issuers of the two credentials MAY differ | (no constraint) | full | |
 | 2.2 | `id` MAY match `statusListCredential` | (no constraint) | full | Checked on Examples 1/3. |
 | 2.2 | `type` MUST include BitstringStatusListCredential | `parseListCredential` | full | |
-| 2.2 | `validFrom`, `validUntil` (VC Data Model 4.6) | `ListCredential.validFrom/validUntil` | simplified | Kept as strings; validity periods are not evaluated (the Validate algorithm does not mention them). |
+| 2.2 | `validFrom`, `validUntil` (VC Data Model 4.6) | `ListCredentialDatesOk`, `ListCredential.validFrom/validUntil` | parameter | The VC Data Model `dateTimeStamp` is an explicit argument; each present value must satisfy it. The Validate algorithm does not evaluate validity periods. |
 | 2.2 | `credentialSubject.type` "MUST be BitstringStatusList" | `parseListCredential` | full | Subject read as one object (Observation 8). |
 | 2.2 | `credentialSubject.statusPurpose` "one or more strings"; `message` needs `statusMessages` and `statusSize` | `parseListCredential` | full | |
 | 2.2 | `encodedList`: Multibase base64url of the GZIP-compressed bitstring | `EncodedListWF`, `Multibase`, `Gzip`, `mbDecodeRef` | parameter | GZIP is a parameter; Multibase is a parameter with a reference base64url instance (`mbRef`). |
@@ -54,16 +54,16 @@
 | 2.2 | `ttl` in ms; SHOULD refresh; SHOULD align caching information | `ListCredential.ttl`, `TtlAligned` | simplified | Alignment read as max-age (s) × 1000 = ttl (ms) (Observation 12). |
 | 3 | Malformed MUST-values raise MALFORMED_VALUE_ERROR | `malformed`, `parseEntry`, `parseListCredential` | full | |
 | 3.1 | Generate algorithm steps 1-5 | `generate`, `GenEnv` | full | Proof generation is the parameter `prove`; publishing is outside the model; issued credentials given as `Issued`. |
-| 3.1 | Issuers SHOULD publish cacheably and without tracking | - | omitted | Deployment advice. |
+| 3.1 | Issuers SHOULD publish cacheably and without tracking | - | omitted | Deployment advice. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | 3.2 | Validate algorithm steps 1-15 | `validate`, `validateCore` | full | Step 9: natural-number division of the bit length; step 10: whole-entry range test (Observation 2); step 14 source of messages (Observation 4); expansion failure → MALFORMED_VALUE_ERROR (Observation 7). |
 | 3.2 | Step 2: minimum 131,072 unless an ecosystem sets another | `validate` argument `minimumNumberOfEntries` | full | |
 | 3.2 | Step 4: dereference and proof verification; RETRIEVAL / VERIFICATION errors | `Env.dereference`, `Env.proofsVerify` | parameter | |
 | 3.2 | Point-in-time dereferencing: parameter `timestamp`, dateTimeStamp value, result or STATUS_RETRIEVAL_ERROR; MAY retry | `TimestampRule` | full | dateTimeStamp validity and URL-encoding are parameters; the retry permission has no constraint. |
-| 3.2 | Verifiers SHOULD cache and use proxies | - | omitted | Deployment advice. |
+| 3.2 | Verifiers SHOULD cache and use proxies | - | omitted | Deployment advice. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | 3.3 | Bitstring Generation algorithm steps 1-4 | `initialBitstring`, `setStatuses`, `generationBits`, `bitstringGeneration` | full | "The appropriate status" is an input (`Issued.status`); overlapping entries: later wins. |
 | 3.4 | Bitstring Expansion algorithm steps 1-3 | `bitstringExpansion`, `expansion_generation` | full | |
 | 3.5 | The three listed error codes | `ErrorCode`, `ErrorCode.listedIn35` | full | |
-| 3.5 | Problem Details: type URL starts with the namespace and ends with the code; title, detail, localisation SHOULDs | `ProblemTypeOk`, `ErrorCode.problem` | simplified | Title, detail and localisation not modelled. |
+| 3.5 | Problem Details: type URL starts with the namespace and ends with the code; title, detail, localisation SHOULDs | `ProblemTypeOk`, `ProblemShouldOk`, `ProblemFullOk`, `ErrorCode.problem` | parameter | Type URL (MUST) as before; title and detail (SHOULD) present and localised, with the language-negotiated localisation (RFC 9457 / HTTP Accept-Language) an explicit argument. |
 | 3.6 | SHOULD use the same securing mechanism, parameters and media type | `SameSecuring` | full | |
 | 5.1 | Namespace; term URL = namespace + TERM; MUST use these URLs | `vocabNamespace`, `termUrl`, `terms`, `UsesVocabUrls` | full | |
 | 5.1 | Media types and SHA2-256 digests of the vocabulary | `vocabularyDigests` | full | Data only; digests not recomputed. |
@@ -74,25 +74,25 @@
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1.2 | Conforming DID resolver / network-based resolver / DID URL dereferencer | `ResolverConforms`, `ResponseConforms`, `dereference` | simplified | The classes are the predicates and functions listed; no single "conforms" predicate for the dereferencer. |
-| 2 | Terms with formal content (DID resolution result, binding, local/remote binding) | `ResolutionResult`, `HttpRequest` | simplified | Other terms (client, DID URL User, verifiable resolution, UUID, ...) have no formal content. |
-| 3 | DID parameter values "MUST be a scalar value string serialized into ASCII according to section 3.1 of RFC3987" | `DidParamsWF` | simplified | RFC 3987 mapping reduced to "is ASCII". |
+| 2 | Terms with formal content (DID resolution result, binding, local/remote binding) | `ResolutionResult`, `HttpRequest` | full | The terms with formal content are translated; the remaining terms (client, DID URL User, verifiable resolution, UUID, ...) are definitions that state no requirement. |
+| 3 | DID parameter values "MUST be a scalar value string serialized into ASCII according to section 3.1 of RFC3987" | `DidParamsRfc3987`, `DidParamsWF` | parameter | Value is ASCII (`DidParamsWF`) and is the RFC 3987 section 3.1 serialisation, which is an explicit argument (`rfc3987Serialized`). |
 | 3 | Parameter table: service, serviceType, relativeRef, versionId, versionTime | `DidParam`, `DidParam.name` | full | `service` is used by 5.2; `relativeRef` is a strategy-independent parameter (`applyStrategyIndependent`); `serviceType` is not used by any algorithm of the document. |
 | 3 | versionTime value in the datetime format of 3.1 | `DidParamsWF` | full | |
-| 3 | SHOULD function the same way across methods; RECOMMENDED extension registry; applications advised not to pass unknown parameters | - | omitted | Not properties of data. |
+| 3 | SHOULD function the same way across methods; RECOMMENDED extension registry; applications advised not to pass unknown parameters | - | omitted | Advice to specification and application authors (SHOULD function the same way, RECOMMENDED registry, do not pass unknown parameters); no checkable requirement on data. Status omitted: SHOULD and RECOMMENDED on specification authors are requirements. |
 | 3.1 | Datetime: ASCII, XML datetime, UTC, no sub-second precision | `isDidDatetime` | full | XML Schema dateTime is a parameter; UTC read as `Z`. |
-| 3.2.1-3.2.3 | Query normalisation, duplicates, canonicalisation (non-normative guidance) | `hasDuplicateDidParam`, `logicallyEquivalent`, `splitDidUrl`, `parseQuery` | simplified | Percent-encoding normalisation is a parameter; no percent-decoding in the splitter. |
+| 3.2.1-3.2.3 | Query normalisation, duplicates, canonicalisation (non-normative guidance) | `hasDuplicateDidParam`, `logicallyEquivalent`, `splitDidUrl`, `parseQuery` | parameter | Percent-encoding normalisation is an explicit argument (`normalize`); duplicates and order-independent comparison are translated. |
 | 4 | Abstract `resolve(did, resolutionOptions)`; MUST implement for ≥ 1 method and be able to return a DID document | `resolve`, `ResolverConforms` | full | |
 | 4 | Inputs: `did` REQUIRED, conformant DID; options REQUIRED, MAY be empty | `InputOk` | full | |
 | 4 | `didResolutionMetadata` REQUIRED; not empty on error; error property if unsuccessful | `OutputContract` | full | |
-| 4 | `didDocument`: a DID document in a conformant representation; `id` string-equal to the DID; empty if unsuccessful | `OutputContract`, `Resolver.MethodWF` | simplified | Representation conformance is not checked. |
+| 4 | `didDocument`: a DID document in a conformant representation; `id` string-equal to the DID; empty if unsuccessful | `DidDocumentConformant`, `OutputContract`, `Resolver.MethodWF` | parameter | Conformance of the representation (DID Core) is an explicit argument; `id` equals the DID and the empty case are `OutputContract`. |
 | 4 | `didDocumentMetadata`: a metadata structure if successful, empty if unsuccessful | `OutputContract` | full | "Successful" has two readings (Observation 3). |
-| 4.1 | Option properties SHOULD be registered | - | omitted | Registry process. |
+| 4.1 | Option properties SHOULD be registered | - | omitted | Registration advice for specification authors; no requirement on data. Status omitted: a SHOULD on specification authors is a requirement. |
 | 4.1 | `accept`: Accept-header syntax MUST; resolver SHOULD use it | `optionsWF` | parameter | Accept grammar is a parameter; the SHOULD has no counterpart in the 4.4 algorithm (Observation 15). |
 | 4.1 | `versionId`, `versionTime` options | `optionsWF` | full | |
 | 4.2 | `contentType`: ASCII media type of a conformant representation; caller MUST use it | `ResolutionMetadataWF`, `CallerUsesContentType` | full | Representation list is a parameter. |
 | 4.2 | `error`: RFC 9457 object; extensions SHOULD be registered | `ResolutionMetadataWF` | full | |
-| 4.2 | `proof`: set of maps | `ResolutionMetadataWF` | simplified | Set read as an array (duplicates not excluded). |
-| 4.2 / 4.3 | Metadata properties SHOULD be registered | - | omitted | Registry process. |
+| 4.2 | `proof`: set of maps | `ProofIsSet`, `ResolutionMetadataProofSet`, `ResolutionMetadataWF` | full | Set = array of objects without duplicates. |
+| 4.2 / 4.3 | Metadata properties SHOULD be registered | - | omitted | Registration advice for specification authors; no requirement on data. Status omitted: a SHOULD on specification authors is a requirement. |
 | 4.3 | `created`: SHOULD; datetime MUST | `DocumentMetadataWF` | full | Presence (SHOULD) not required. |
 | 4.3 | `updated`: SHOULD; datetime; omitted if never updated; MAY equal created | `DocumentMetadataWF`, `UpdatedOmittedIfNeverUpdated` | full | |
 | 4.3 | `deactivated`: MUST be true when deactivated; false if present otherwise | `DocumentMetadataWF` | full | |
@@ -101,7 +101,7 @@
 | 4.3 | `nextVersionId`: MAY if not latest; ASCII string | `DocumentMetadataWF`, `NextOnlyIfNotLatest` | full | |
 | 4.3 | `equivalentId`: set of DIDs of the same method; method MUST guarantee equivalence | `DocumentMetadataWF` | simplified | "Same method" = same method name; logical equivalence not checkable. |
 | 4.3 | `canonicalId`: single DID of the same method | `DocumentMetadataWF` | simplified | As above. |
-| 4.3 | `proof`: set of maps | `DocumentMetadataWF` | simplified | As 4.2. |
+| 4.3 | `proof`: set of maps | `ProofIsSet`, `DocumentMetadataProofSet`, `DocumentMetadataWF` | full | Set = array of objects without duplicates. |
 | 4.4 | Step 1: invalid DID → INVALID_DID result | `resolve`, `errorResult` | full | `did` rule is the parameter `isDid`. |
 | 4.4 | Step 2: method not supported → METHOD_NOT_SUPPORTED | `resolve` | full | |
 | 4.4 | Step 3: options not supported → FEATURE_NOT_SUPPORTED | `resolve` | full | Support decision is `supportsOptions`. |
@@ -137,9 +137,9 @@
 | 6 | Metadata structure: map, string names, value kinds, JSON-serialisable; MAY other formats | `isMetadata`, `metaValueOk` | simplified | Numbers are integers; sets are arrays. |
 | 7 | DID resolution result; media type application/did-resolution | `ResolutionResult`, `.toJson`, `didResolutionMediaType` | full | |
 | 8 | Error types and their URLs | `ErrorType`, `.url`, `.seeSection` | full | Cross-references: Observation 14. |
-| 8 | RFC 9457 SHOULD; type MUST be a URL; title/detail SHOULD | `ErrorObjectOk`, `ErrorType.problem` | simplified | Title and detail not modelled. |
+| 8 | RFC 9457 SHOULD; type MUST be a URL; title/detail SHOULD | `ErrorObjectOk`, `ErrorObjectFullOk`, `ErrorType.problem` | parameter | Type URL (MUST) as before; title and detail (SHOULD) present and localised, localisation an explicit argument. |
 | 8 | New error types MUST define a URL, MAY refine a type here | `ExtensionError` | full | |
-| 9.1 | MUST implement GET, MAY POST; MUST use TLS; certificates for IP addresses allowed | `getRequest`, `postRequest`, `usesTls` | simplified | TLS reduced to an https URL; certificates not modelled (Observation 19). |
+| 9.1 | MUST implement GET, MAY POST; MUST use TLS; certificates for IP addresses allowed | `getRequest`, `postRequest`, `usesTls`, `HttpsBindingUsesTls` | parameter | GET and POST requests as data; TLS and its certificate rules (RFC 8446) are an explicit argument (`tlsSession`) beside the https URL check (Observation 19). |
 | 9.1 | Steps 1-2: request URL from endpoint and DID; Accept header | `getRequest`, `postRequest`, `acceptHeader` | full | No `accept` option and no result wanted: Observation 20. |
 | 9.1 | Step 3: GET: URL-encode the DID, options as query parameters | `getRequest`, `pctEncode` | full | Value serialisation of non-string options is a choice (`optionText`). |
 | 9.1 | Step 4: POST: options as JSON body | `postRequest` | full | |
@@ -148,49 +148,49 @@
 | 9.1 | Step 7: response with did-resolution content type or with the DID document | `ResponseConforms`, `respond`, `respond_conforms` | full | |
 | 10.2 | `noCache` option values; denying resolvers MUST answer FEATURE_NOT_SUPPORTED | `optionsWF`, `NoCacheRule`, `noCache_by_support` | full | Values read as strings (Observation 21). |
 | 10.4 | versionId and versionTime mutually exclusive; versionId MAY change on update | `optionsWF` | full | |
-| 10.5 | Methods SHOULD specify fork disambiguation | - | omitted | A rule for DID method specifications. |
+| 10.5 | Methods SHOULD specify fork disambiguation | - | omitted | Advice to DID method specification authors (SHOULD specify fork disambiguation); no requirement on a processor. Status omitted: a SHOULD on method authors is a requirement. |
 | 10.7 | Path traversal (non-normative guidance) | `resourceUrl`, check in `DidChecks` | full | The guidance coincides with 5.3 step 3. |
-| 10.1, 10.3, 10.6, 10.8, 11 | Considerations without data rules | - | omitted | Advice only. |
+| 10.1, 10.3, 10.6, 10.8, 11 | Considerations without data rules | - | informative | Advice only. |
 
 ### Securing Verifiable Credentials using JOSE and COSE (Recommendation, 13 October 2026)
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1.1.1 | Nine conformance classes | `ConformanceClass`, `.section` | simplified | Classes as data; their content is the predicates of 3.x. |
+| 1.1.1 | Nine conformance classes | `ConformanceClass`, `.section` | full | The nine classes as data; their content is the predicates of 3.x. |
 | 1.1.2 | Normative statements apply to the six media types | `mediaType`, `Envelope`, `Kind` | full | |
 | 1.1.2.1 | `"alg": "none"` means no integrity protection; MUST be understood | `hasIntegrity` | full | |
 | 1.1.2.1 | MUST ignore claims sets without integrity protection | `validateJwt`, `validateJwt_integrity` | full | |
 | 1.1.2.1 / 3.1.3 | Claim names `vc`, `vp` MUST NOT be present | `noVcVpClaims` | full | |
 | 1.1.2.2 | SD-JWT layout: parts separated by `~`; must end with `~` without KB-JWT; disclosures | `SdJwtParts`, `parseSdJwt`, `decodeDisclosure` | full | Disclosure content: Observation 9. |
-| 3 | Media types RECOMMENDED; most specific SHOULD; defined types MUST be used when unsure | `MostSpecific`, `defaultMediaType` | simplified | The specificity order is a parameter. |
+| 3 | Media types RECOMMENDED; most specific SHOULD; defined types MUST be used when unsure | `MostSpecific`, `defaultMediaType` | parameter | The specificity order is an explicit argument (`moreSpecific`). |
 | 3.1.1 | Issuer MUST use RFC 7515; payload is the unsecured credential | `secureJws`, `Crypto` | parameter | Signing is a parameter; compact serialisation implemented. |
 | 3.1.1 / 3.1.2 | `typ` SHOULD be vc+jwt / vp+jwt; `cty` SHOULD be vc / vp | `recommendedTyp`, `recommendedCty`, `TypCtyRecommended` | full | |
 | 3.1.1 / 3.1.2 | Verifier MUST use RFC 7515 | `validateJwt` | simplified | RFC 7519 7.2 reduced to: three parts, JSON header and payload, alg ≠ none, signature check; `crit`, nested JWTs and time claims not modelled. |
-| 3.1.1 / 3.1.2 | MAY encrypt with JWE (nested JWT) | - | omitted | Encryption not modelled (a permission). |
+| 3.1.1 / 3.1.2 | MAY encrypt with JWE (nested JWT) | - | informative | A permission (MAY encrypt with JWE) that states no requirement. |
 | 3.1.2 | Credentials in presentations MUST be Enveloped Verifiable Credentials and secured | `envelopedCredentialOk`, `presentationCredentialsOk` | simplified | Credentials only; nested Enveloped Verifiable Presentations not checked; "secured" read as a data URL of the secured media type. |
 | 3.1.2 | MUST support compact serialisation; JSON serialisation NOT RECOMMENDED | `secureJws`, `validateJwt` | full | Only compact serialisation is produced or accepted. |
-| 3.1.3 | Registered names interpreted by their registries; JOSE header is JSON; RECOMMENDED to use the registries | - | omitted | Registry semantics. |
+| 3.1.3 | Registered names interpreted by their registries; JOSE header is JSON; RECOMMENDED to use the registries | - | omitted | Registered names are interpreted by their registries and use of the registries is RECOMMENDED: advice, no requirement beyond the JSON header that `validateJwt` parses. Status omitted: a RECOMMENDED is a requirement. |
 | 3.1.3 / 3.3.3 | `iat`/`exp` concern the signature; `nbf` NOT RECOMMENDED | `noNbf` | simplified | Time semantics not modelled. |
 | 3.1.3 | SHOULD avoid conflicting iss/issuer, jti/id, sub/credentialSubject.id | `NoConflictingClaims` | full | |
 | 3.1.3 / 3.3.3 / 5.4 | Unknown header parameters and claims MUST be ignored | `IgnoresUnknownMembers` | full | Section 3.1.3 is marked non-normative (Observation 22). |
 | 3.2.1 | Issuer MUST use SD-JWT; `typ` SHOULD vc+sd-jwt; `cty` SHOULD vc | `SdJwtOps`, `TypCtyRecommended` | parameter | SD-JWT issuance is a parameter. |
 | 3.2.1 / 3.2.2 | Verifier MUST use SD-JWT | `SdJwtOps.verify` | parameter | |
 | 3.2.1 / 3.2.2 | SHOULD NOT make @context, type, credentialStatus, credentialSchema, relatedResource selectively disclosable | `mustStayDisclosed`, `NotSelectivelyDisclosed` | full | |
-| 3.2.1 / 3.2.2 | MAY encrypt with JWE | - | omitted | As above. |
+| 3.2.1 / 3.2.2 | MAY encrypt with JWE | - | informative | A permission (MAY encrypt with JWE) that states no requirement. |
 | 3.2.2 | Presentation rules (enveloped, secured with SD-JWT) | `presentationCredentialsOk` | simplified | As 3.1.2. |
-| 3.2.2 | MUST support compact `application/sd-jwt`; MAY JSON; profile RECOMMENDED | `parseSdJwt` | simplified | Compact form only. |
+| 3.2.2 | MUST support compact `application/sd-jwt`; MAY JSON; profile RECOMMENDED | `parseSdJwt` | full | Compact form (the MUST); the JSON serialisation is a permission and the profile a recommendation. |
 | 3.3 | MAY secure with COSE; SHOULD identify by content types | `mediaType` | full | |
-| 3.3.1 / 3.3.2 | Issuer MUST use COSE_Sign1; payload is the unsecured credential | `CoseSign1`, `parseCoseSign1`, `cborHead`, `cborBstr` | simplified | Structure read with an empty unprotected header only; signing is a parameter. |
+| 3.3.1 / 3.3.2 | Issuer MUST use COSE_Sign1; payload is the unsecured credential | `CoseSign1`, `parseCoseSign1`, `parseCoseSign1U`, `verifyCoseU`, `cborHead`, `cborSkip`, `cborBstr` | parameter | COSE_Sign1 read with any unprotected header map (kept as raw CBOR); signing and verification are an explicit argument. |
 | 3.3.1 / 3.3.2 | `typ` (16) SHOULD application/vc+cose / vp+cose; content type (3) SHOULD application/vc / vp | `CoseTypRecommended`, `cborHeaderMap` | full | |
 | 3.3.1 / 3.3.2 | Verifier MUST use COSE_Sign1 | `CoseOps.verify` | parameter | |
 | 3.3.1 | COSE credentials in presentations MUST be base64 data URLs (RFC 2397) | `parseDataUrl`, `envelopedCredentialOk` | full | |
-| 3.3.1 / 3.3.2 | MAY encrypt with COSE encryption | - | omitted | As above. |
+| 3.3.1 / 3.3.2 | MAY encrypt with COSE encryption | - | informative | A permission (MAY encrypt with COSE encryption) that states no requirement. |
 | 3.3.2 | Presentation rules (enveloped, secured with COSE) | `presentationCredentialsOk` | simplified | As 3.1.2. |
-| 3.3.3 | Registered COSE/CWT names; CWT claims MAY be in headers; registries RECOMMENDED | `coseHeaderNames` | simplified | Label table only. |
+| 3.3.3 | Registered COSE/CWT names; CWT claims MAY be in headers; registries RECOMMENDED | `coseHeaderNames` | full | Label table of the registered COSE/CWT names; the permission to carry CWT claims in headers and the recommendation to use registries state no further requirement. |
 | 4.1.1 | `kid` is a hint; MUST be present when the key is expressed as a DID URL | `KidRule` | full | DID URL rule is a parameter. |
 | 4.1.2 | `iss` MUST match `issuer` (string) or `issuer.id` (object) | `issuerId`, `issMatches` | full | |
 | 4.1.2 | With `kid` also present, it distinguishes the key | `discoverKey` | full | |
-| 4.1.3 | `cnf` MAY identify a proof-of-possession key; RECOMMENDED | - | omitted | RFC 7800 / RFC 8747 not modelled. |
+| 4.1.3 | `cnf` MAY identify a proof-of-possession key; RECOMMENDED | - | omitted | A permission (MAY use `cnf`) and a recommendation; no requirement on a verifier. Status omitted: the RECOMMENDED part is a requirement. |
 | 4.2 | VM type MUST be JsonWebKey; material MUST be in `publicKeyJwk` | `vmOk`, `discoverKey` | full | |
 | 4.2 | iss absent, issuer (or holder) a URL ⇒ `kid` MUST be an absolute URL to a listed VM | `KidRule42`, `discoverKey`, `isAbsoluteUrl` | full | "Absolute URL" simplified to "has a scheme". |
 | 4.2 | `kid` RECOMMENDED to include a JWK Thumbprint URI | `kidHasThumbprint` | simplified | Recognises the URN prefix in a path segment or fragment. |

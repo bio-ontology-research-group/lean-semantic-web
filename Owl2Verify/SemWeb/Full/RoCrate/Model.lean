@@ -385,6 +385,26 @@ inductive Mode where
   | nonPackaging
   deriving Inhabited
 
+/-- The properties of the RO-Crate Website (`ro-crate-preview.html`) that are about HTML, not
+about the JSON-LD document: HTML 5 validity and what the page displays ("Structure /
+Website").  They are answered by the caller (HTML is not modelled); each field is one bullet
+of the section. -/
+structure PreviewProps where
+  /-- "Be a valid HTML 5 document" (MUST). -/
+  validHtml5 : Bool := true
+  /-- "Display at least the metadata relating to the Root Data Entity as static HTML without
+  the need for scripting" (SHOULD). -/
+  staticRootMetadata : Bool := true
+  /-- "When a Data Entity or Contextual Entity is referenced by its ID: if it has a name
+  property, provide a link to its HTML version; if it does not have a name ..., show it
+  embedded in the HTML for the entity; for external URI values, provide a link" (SHOULD). -/
+  referencedEntitiesShown : Bool := true
+  /-- "For keys that resolve in the RO-Crate JSON-LD Context to a URI, indicate this" (SHOULD). -/
+  keysLinkedToDefinition : Bool := true
+  /-- "If there are additional resources necessary to render the preview ..., link to them in
+  a subdirectory ro-crate-preview_files/" (SHOULD). -/
+  extraResourcesInFilesDir : Bool := true
+
 /-- Parameters of the conformance checks: the term map of the RO-Crate JSON-LD Context, the
 identifier operations, the packaging mode, the notion of a curation action (prose: "A curation
 Action"), and the notion of a Schema.org type. -/
@@ -400,6 +420,12 @@ structure Env where
   reference: every `UpdateAction`, and every `CreateAction` with a `result`. -/
   isCuration : Entity → Bool := fun e =>
     e.hasType (cs! "UpdateAction") || (e.hasType (cs! "CreateAction") && e.has (cs! "result"))
+  /-- The RO-Crate Website, when there is one (HTML is delegated). -/
+  preview : PreviewProps := {}
+  /-- "The properties used on the entity SHOULD be applicable to the @type (or superclass)
+  according to their definitions": `propertyApplicable property type` is the Schema.org (or
+  vocabulary) domain relation with superclasses, a parameter. -/
+  propertyApplicable : Str → Str → Bool := fun _ _ => true
 
 /-- A Schema.org type: a key of the context mapped to `http://schema.org/` with an upper-case
 initial ("Type names start with uppercase letters"). -/

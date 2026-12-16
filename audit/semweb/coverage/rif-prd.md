@@ -12,18 +12,17 @@ Lean: `Owl2Verify/SemWeb/Full/RifPrd.lean` importing `RifPrd/Syntax.lean`, `Cond
 `Actions.lean`, `Rules.lean`, `Soundness.lean`, `Safeness.lean`, `ModelTheory.lean`,
 `Conformance.lean`, `Xml.lean`, `Examples.lean`, and from the completion pass `Bounded.lean`,
 `Completion.lean`, `Schema.lean`, `Presentation.lean`, `CoreXml.lean`, `Checks.lean`,
-`TestCases.lean` (namespace `Owl2Verify.SemWeb.Full.RifPrd`).
+`TestCases.lean`, and from the gap pass `Attributes.lean` and `StateSets.lean` (namespace
+`Owl2Verify.SemWeb.Full.RifPrd`).
 Earlier fragment: `Owl2Verify/SemWeb/Rif.lean`, report `audit/semweb/rif.md` (not imported, not
 edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 
 ## Summary
 
-- 122 normative items in the inventory (114 before the completion pass, 8 rows added): 104 full,
-  5 simplified, 8 parameter, 5 omitted (before: 86 full, 13 simplified, 8 parameter, 7 omitted).
-- 6,120 lines of Lean in eighteen files (4,598 lines, 105 theorems before the completion pass);
-  141 theorems, all proved; axioms used:
-  `propext`, `Classical.choice`, `Quot.sound` only (checked with `#print axioms` on the main
-  theorems). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`.
+- 122 items in the inventory: 106 full, 0 simplified, 10 parameter, 0 omitted, 6 informative.
+- 6,368 lines of Lean in twenty files (the root file and nineteen parts); 149 theorems, all
+  proved; axioms used: `propext`, `Classical.choice`, `Quot.sound` only (checked with `#print axioms`
+  on the main theorems). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`.
 - The operational semantics is given twice: as relations that follow the text (matching,
   condition satisfaction, the transition relation of actions, the production rule system with
   rif:forwardChaining, halting, final fact sets, on the normalised rule set of §4.2.2), and as an
@@ -43,9 +42,10 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
      completeness of the fuel-bounded boundedness/safeness checks are not proved.
   2. Built-ins (RIF-DTB functions and predicates, datatypes and their value spaces, binding
      patterns, act:print side effects), IRI resolution for imports, constant syntax (symbol spaces,
-     CURIEs) and XML parsing are parameters; XML attributes and namespaces are not represented;
-     only rif:forwardChaining is given a meaning (the only strategy the document defines). Fact
-     bases are finite.
+     CURIEs) and XML parsing are parameters, as are the lexical spaces of the schema's simple types;
+     only rif:forwardChaining is given a meaning (the only strategy the document defines; other
+     strategies are an argument of the transition relation). The relations and the interpreter
+     use finite fact bases (`IsStateSet` states the definition of a state for arbitrary sets).
   3. The stated equivalence of the model theory (Appendix 12) with the operational semantics is
      not proved; it is refuted for `Not(Exists ...)` (observation O2). The safeness theorems the
      text implies (safe rules have finitely many matching instances) are not proved.
@@ -80,7 +80,7 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 2.2.1 | Matching of atomic formulas (6 cases) | `AtomHolds` | full | Frames split into single slots; lists pointwise; datatype equality by value |
 | 2.2.1 | Matching of And, Or, Not, Exists | `MatchesU`, `Matches` | full | Witness domain `U` added; spec = all ground terms |
 | 2.2.1 | Built-in evaluation for External | `Builtins.evalFun`, `evalPred` | parameter | `none` = no value |
-| 2.2.2 | State of the fact base (5 conditions, no multi-slot frames) | `IsState` | simplified | Finite fact sets only |
+| 2.2.2 | State of the fact base (5 conditions, no multi-slot frames) | `IsState`, `IsStateSet`, `isState_iff_set`, `isStateSet_empty`, `isStateSet_singleSlotFrames` | full | `IsStateSet` is the definition for an arbitrary (possibly infinite) set of ground atomic formulas; `IsState` is the same for finite lists, which the executable parts use (`isState_iff_set`) |
 | 2.2.2 | Condition satisfaction | `Satisfied` | full | |
 | 2.2.2 | Executable matcher | `matchB`, `satisfiedB`, `matchB_iff`, `satisfiedB_iff` | full | Correct when `##` transitive on all ground terms (`ExecOK`) |
 | 3.1.1 | Assert | `Action.assert` | full | Positional atoms, frames, memberships |
@@ -126,13 +126,13 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 4.2.3 | System state, history, previous, facts, instance | `Entry`, `Hist`, `Hist.cur` | full | Transitional states kept |
 | 4.2.4 | Production rule system, transition relation | `PRSStep`, `Reach`, `pushStates` | full | |
 | 4.2.4 | Final states, F[R,w,c,h] | `FinalFacts` | full | |
-| 4.2.4 | Executable system | `stepE`, `runE`, `evalE`, `stepE_sound`, `runE_sound`, `evalE_sound` | simplified | Not a spec item but an extra: runs need not terminate (§4.2.4 "zero, one or more final states"), so any executable needs fuel, and values range over a finite candidate list; the relational system is full |
+| 4.2.4 | Executable system | `stepE`, `runE`, `evalE`, `stepE_sound`, `runE_sound`, `evalE_sound` | informative | not an item of the document: an executable interpreter added by this translation (it needs fuel because runs need not terminate); the relational system is the two rows above |
 | 4.2.5 | Refraction (rule R1) | `refracted`, `InR1`, `fcR1` | full | |
 | 4.2.5 | Priority (rule R2) | `InR2`, `fcR2` | full | |
 | 4.2.5 | Recency, lastPicked (rule R3) | `recency`, `lastPicked`, `InR3` | full | |
 | 4.2.5 | Tie-break (any one) | `Exec.tieBreak` | parameter | |
 | 4.2.5 | rif:forwardChaining strategy | `FCStrategy`, `fcCandidates` | full | |
-| 4.2.5 | Other strategies | none | omitted | Not defined by the document |
+| 4.2.5 | Other strategies | `PRSStep` (argument `strategy`), `DefaultHalt` | parameter | the document names one strategy and leaves other (future or non-standard) strategies to producers and consumers, including strategies that pick an ordered set of instances: the strategy is an explicit argument of the transition relation |
 | 4.2.6 | Halting test (default), FCFinal | `DefaultHalt`, `FCFinal`, `stepE_final` | full | |
 | 5.1.1 | Import directive (one/two arguments) | `Import` | full | |
 | 5.1.2 | Document | `Document` | full | |
@@ -148,10 +148,10 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 7.2 | Conformant consumer and producer | `ConformantConsumer`, `ConformantProducer` | full | |
 | 7.2 | Reject unsupported features | `RejectsUnsupported` | full | |
 | 7.2 | Admissible document | `Admissible` | full | Row added: schema-valid (`schemaValid`), parses, priorities in range, well formed (`DocWF`) |
-| 7.2 | Strict mode and processor-specific features | none | omitted | No formal content |
+| 7.2 | Strict mode and processor-specific features | none | informative | No formal content |
 | 7.3 | Core-compatibility conditions | `Rule.coreCompatible` | full | |
 | 7.3 | Core-ification steps 1-4 | `coreify`, `Rule.toCore`, `CoreRule.toXml`, `formulaX`, `atomicX`, `termX` | full | XML serialiser added; Example 7.1 checked (`example_7_1`) |
-| 8.1 | Namespaces, BNF pseudo-schemas | `Tag`, `XNode` | simplified | Element trees without namespaces and attributes (`ordered`, `type`, `xml:lang`, `xml:base`); adding them would change the tree type every parser uses; XML parsing itself is a parameter |
+| 8.1 | Namespaces, BNF pseudo-schemas | `Tag`, `XNode`, `ANode`, `rifNs`, `ANode.erase`, `attrsOk` | full | `ANode` carries the namespace and the attributes of each element; `XNode` is the same tree without them; XML parsing itself is a parameter |
 | 8.2 | Relative IRIs, xml:base | `XmlParams` | parameter | |
 | 8.3.1 | TERM: Const, Var, List, External | `parseTerm` | full | |
 | 8.3.2 | ATOMIC: Atom, Equal, Member, Subclass, Frame, External | `parseAtomic`, `parseUniterm`, `parseSlots` | full | |
@@ -163,10 +163,10 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 8.6 | Import, Document | `parseDocument` | full | |
 | 8.7.1 | Annotations (id, meta) carry no semantics | `dropMeta` | full | |
 | 8.3-8.6 | XML serialisation of conditions | `termX`, `atomicX`, `formulaX` | full | Row added; round trip checked on Example 7.1 |
-| 9 | Presentation syntax (EBNF: rule, action, condition languages) | `presTerm`, `presAtomic`, `presFormula`, `presAction`, `presActionBlock`, `presRule`, `presSentence`, `presImport`, `presDocument` | simplified | Informative. A printer, one function per production; no parser. Constants, CURIEs and IRIs printed by a parameter (defined in RIF-DTB); IRIMETA, Base, Prefix not in the abstract syntax |
+| 9 | Presentation syntax (EBNF: rule, action, condition languages) | `presTerm`, `presAtomic`, `presFormula`, `presAction`, `presActionBlock`, `presRule`, `presSentence`, `presImport`, `presDocument` | informative | the section is headed "(Informative)"; the printer `presTerm` ... `presDocument` is kept and checked against Example 9.1 (Observation O19) |
 | 9 | Example 9.1 (running example in presentation syntax) | `Checks.example_9_1_text`, `Checks.group91_wf` | full | Row added: the four rules print to the tokens of the document's text |
-| 10 | Acknowledgements | none | omitted | Not normative |
-| 11 | References | none | omitted | |
+| 10 | Acknowledgements | none | informative | Not normative |
+| 11 | References | none | informative | a list of references; states no requirement |
 | 12.1 | Semantic structure | `SemStruct` | full | |
 | 12.1 | Mapping I on terms and formulas | `SemStruct.term`, `SemStruct.atomic` | full | |
 | 12.1 | Restrictions (lists, frames bags, ##, #, =) | `SemStruct.Wf` | full | |
@@ -174,8 +174,8 @@ edited; its findings RIF-1 and RIF-3 are reproduced on the new model).
 | 12.1 | Built-in functions and predicates | `SemStruct.BuiltinsOK` | full | Relative to the built-in parameter |
 | 12.2 | Truth valuation TVal | `TVal`, `TValAll`, `TValAny` | full | |
 | 12.3 | Models, Herbrand interpretation, w[I], satisfaction | `Models`, `IsHerbrandLit`, `IsHerbrand`, `stateOf`, `SatisfiedMT` | full | Literal definition translated and shown unsatisfiable (`no_herbrand_literal`, O15); the working definition reads "ground atomic formulas" with the Herbrand domain = ground terms. The stated equivalence with §2.2 is a claim, not proved (O2) |
-| 13 | XML schema: every element declaration, named group and complex type | `Ty`, `Part`, `Ty.content`, `IRIMETA`, `TERM`, `GROUNDTERM`, `UNITERM`, `GROUNDUNITERM`, `ATOMIC`, `FORMULA`, `ACTION`, `ACTION_BLOCK`, `CLAUSE`, `RULE`, `INITIALIZATION`, `valid`, `schemaValid` | simplified | All content models transcribed and checked by a backtracking validator; attributes, simple-type lexical spaces (xs:anyURI, xs:int range) and namespaces not checked (no attributes in `XNode`; lexical spaces delegated to `XmlParams`) |
-| 14 | Change log | none | omitted | Not normative |
+| 13 | XML schema: every element declaration, named group and complex type | `Ty`, `Part`, `Ty.content`, `IRIMETA`, `TERM`, `GROUNDTERM`, `UNITERM`, `GROUNDUNITERM`, `ATOMIC`, `FORMULA`, `ACTION`, `ACTION_BLOCK`, `CLAUSE`, `RULE`, `INITIALIZATION`, `valid`, `schemaValid`, `schemaValidA`, `attrDecls`, `attrsOk`, `AttrParams`, `langOnlyPlainLiteral` | parameter | all content models transcribed and checked by a backtracking validator; the attribute declarations (`ordered`, `type`, `xml:lang`) and the RIF namespace are checked by `schemaValidA`; the lexical spaces of xs:anyURI, xs:language and xs:int (Priority) are explicit parameters (`AttrParams`, `XmlParams`); xml:base is not declared in the schema (Observation O21) |
+| 14 | Change log | none | informative | Not normative |
 
 ## Validation
 
@@ -357,6 +357,20 @@ All checks are in `RifPrd/Examples.lean` and closed by `decide` (kernel evaluati
   `<Member> ... </Member>`; and the `<then><And>` element is not closed (the XML is not
   well-formed). Choice: `Checks.ruleR71` restores `External`; the check compares only the shape.
   Review (2nd round): CONFIRMED-NARROW, XRULE-14 (example).
+
+- O21 (new, gap pass, possible defect in normative text). §8.2: "Relative IRIs are allowed in
+  RIF-PRD XML syntax, anywhere IRIs are allowed ... The attribute xml:base [XML-Base] is used to
+  make them absolute."  The XML schema of Appendix 13 (normative) declares no `xml:base` attribute
+  on any element and has no `xs:anyAttribute`, so a document that uses xml:base as §8.2 says is not
+  valid for the schema.  Choice: `schemaValidA` takes a flag `allowXmlBase`; with `false` the
+  schema is followed (`namespace_and_base` shows that the attribute is then rejected), with
+  `true` §8.2 is.  Rating: possible defect in normative text.
+- O22 (new, gap pass). §8.3.1.1: the `xml:lang` attribute "is allowed only in association with
+  constants of the type rdf:plainLiteral. A compliant implementation MUST ignore the xml:lang
+  attribute if the type of the Const is not rdf:plainLiteral": "allowed only" makes a document
+  with another type invalid, "MUST ignore" makes it acceptable; the schema declares `xml:lang`
+  on every `Const`.  Choice: both are translated (`langOnlyPlainLiteral`, `effectiveLang`), and
+  `schemaValidA` follows the schema (it does not require `langOnlyPlainLiteral`).  Rating: narrow.
 
 ## Completion pass (December 2026)
 

@@ -37,6 +37,10 @@ structure LiteHost where
   xmlBased : Bool
   /-- "All RDFa attributes SHOULD be used in a way that is conformant with [rdfa-core]". -/
   coreConformantUse : Node → Bool := fun _ => true
+  /-- "the usage of rel and rev SHOULD be restricted to non-RDFa usage patterns, as defined by the
+  Host Language": whether a `@rel`/`@rev` value is an RDFa usage pattern.  The default reads a
+  value with a CURIE or IRI token (a colon) as RDFa usage (Observation 21). -/
+  rdfaUsagePattern : Str → Bool := fun v => (tokens v).any (fun t => (splitColon t).isSome)
 
 /-- "It MUST NOT use any additional RDFa attributes other than vocab, typeof, property, resource,
 and prefix; it may also use href and src, when the Host Language authorizes the usage of those
@@ -78,7 +82,7 @@ def liteConforming (h : LiteHost) (root : Node) : Bool :=
 /-- §3.1, the SHOULD conditions, as warnings. -/
 def liteWarnings (h : LiteHost) (root : Node) : List Str :=
   ((allAttrs root).filterMap (fun (_, k, v) =>
-    if (k == hs% "rel" || k == hs% "rev") && relRevRdfaUsage v then some (hs% "RDFa usage of @" ++ k) else none)) ++
+    if (k == hs% "rel" || k == hs% "rev") && h.rdfaUsagePattern v then some (hs% "RDFa usage of @" ++ k) else none)) ++
   (if h.coreConformantUse root then [] else [hs% "RDFa attributes not used as RDFa Core prescribes"])
 
 /-- A conforming RDFa 1.1 document (the label of §3.1's last paragraph): it uses RDFa Core's
@@ -214,6 +218,32 @@ def metainformationAttributes : List (Str × Str) := [
   (hs% "rev", hs% "TERMorCURIEorAbsIRIs"),
   (hs% "typeof", hs% "TERMorCURIEorAbsIRIs"),
   (hs% "vocab", hs% "IRI")]
+
+/-- XHTML+RDFa Appendix A.1 (normative), the attribute declarations of the XML Schema module
+`xhtml-metaAttributes-2.xsd`, as printed: attribute name and type. -/
+def metaAttributesSchema : List (Str × Str) := [
+  (hs% "about", hs% "xh11d:SafeCURIEorCURIEorIRI"),
+  (hs% "content", hs% "xh11d:CDATA"),
+  (hs% "datatype", hs% "xh11d:TERMorCURIEoAbsIRI"),
+  (hs% "inlist", hs% "xh11d:CDATA"),
+  (hs% "typeof", hs% "xh11d:TERMorCURIEoAbsIRIs"),
+  (hs% "prefix", hs% "xh11d:PREFIX"),
+  (hs% "property", hs% "xh11d:TERMorCURIEoAbsIRIs"),
+  (hs% "rel", hs% "xh11d:TERMorCURIEoAbsIRIs"),
+  (hs% "resource", hs% "xh11d:SafeCURIEorCURIEorIRI"),
+  (hs% "rev", hs% "xh11d:TERMorCURIEoAbsIRIs"),
+  (hs% "vocab", hs% "xs:anyURI")]
+
+/-- The attribute group `xhtml.metaAttributes.attrib` of A.1: the same eleven attributes, untyped. -/
+def metaAttributesGroup : List Str :=
+  [hs% "about", hs% "content", hs% "datatype", hs% "inlist", hs% "typeof", hs% "prefix",
+   hs% "property", hs% "rel", hs% "resource", hs% "rev", hs% "vocab"]
+
+/-- The schema declares exactly the attributes of the §5.1 collection, and the group lists them. -/
+theorem metaAttributesSchema_names :
+    (metaAttributesSchema.map (·.1)).Perm (metainformationAttributes.map (·.1)) ∧
+    metaAttributesGroup = metaAttributesSchema.map (·.1) := by
+  decide +kernel
 
 /-- XHTML+RDFa §4: "@about, @content, @datatype, @inlist, @typeof, @prefix, @property, @rel,
 @resource, @rev, @vocab are available on all elements"; "@href is available on all elements";

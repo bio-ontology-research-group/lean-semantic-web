@@ -18,6 +18,9 @@ import Owl2Verify.SemWeb.Full.SparqlExpressions.GrammarChecks2
 import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation3
 import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation4
 import Owl2Verify.SemWeb.Full.SparqlExpressions.Validation5
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Gaps
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Ll1
+import Owl2Verify.SemWeb.Full.SparqlExpressions.Ll1Data
 /-!
 # SPARQL 1.1 Query Language, sections 15, 16, 17 and 19 (complete translation)
 

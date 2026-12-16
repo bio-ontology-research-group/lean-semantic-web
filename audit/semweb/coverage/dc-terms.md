@@ -23,8 +23,8 @@ Saved copies and the scripts used: `semweb-audit-scratch/full/dc-terms/` (outsid
 
 ## Summary
 
-39 items: 28 full, 7 simplified, 1 parameter, 3 omitted (one of them "omitted: not reached").
-7,109 lines of Lean in 18 files (`Owl2Verify/SemWeb/Full/DcTerms.lean` and
+40 items: 28 full, 6 simplified, 2 parameter, 2 omitted (one of them "omitted: not reached"), 2 informative.
+7,155 lines of Lean in 19 files (`Owl2Verify/SemWeb/Full/DcTerms.lean` and
 `Owl2Verify/SemWeb/Full/DcTerms/*.lean`; 4,832 of them are generated data tables).
 96 theorems and 3 examples.
 
@@ -60,7 +60,7 @@ Three most important limits:
 | Terms 2-8 | References between terms resolve | `dangling_refs`, `rangeIncludes_datatypes` | full | observations 2, 3 |
 | Terms 1 | Literal range rule ("formal range of literal") | `literalRanged`, `literal_ranged_list`, `violation_inconsistent` | full | in the Abstract Model reading |
 | Terms 2 | "intended to be used with non-literal values" (13 properties) | `intendedNonLiteral`, `nonLiteral_note_present`, `nonLiteralNoteFindings` | simplified | soft note: a finding, not an inconsistency; absence from other comments checked by script |
-| Terms 2 | Literal fallback ("a literal value ... may be provided") | `literalFallback`, `literal_fallback_unconstrained` | simplified | list transcribed |
+| Terms 2 | Literal fallback ("a literal value ... may be provided") | `literalFallback`, `literal_fallback_unconstrained` | informative | A permission (MAY); the list of properties and the check that no formal range forbids it are kept as data. |
 | Terms 1-2 | Literal and non-literal rules do not conflict | `literal_rules_coherent` | full | |
 | Schemas | 2020 schemas as data (terms, elements, type, dcam) | `SchemaTerms1/2`, `SchemaOther`, `schema_counts` | full | 841 triples |
 | Schemas | Current /terms/ sub-property triples | `currentTermsSubPropertyOf`, `schemaCurrent` | simplified | only the 81 triples that differ from 2020 are taken |
@@ -83,7 +83,8 @@ Three most important limits:
 | DCAM | Statements that the formal semantics are those of RDF | none | omitted | covered only through the RDFS fragment |
 | FOAF | RDF/OWL file (633 triples) and the 75 terms of the HTML tables | `FoafRdf1/2`, `FoafHtml`, `foaf_counts` | full | |
 | FOAF | Slot comparison (type, label, comment, status, domain, range, sub-class, disjoint, FP, IFP, "Properties include", "Used with", "Has Subclass"); status; flags; prose claims; example; IFP merge; disjointness | `foaf_html_vs_rdf`, `foaf_labels_agree`, `foaf_comments_agree`, `foaf_status_counts`, `foaf_flags`, `foaf_prose_in_rdf`, `danbri_depicts`, `mbox_identifies`, `person_and_organization_inconsistent`, `person_document_not_disjoint` | full | 4 comments with double spaces left to the script |
-| FOAF | Prose without formal content (social and privacy guidance, SHA1 computation, OWL DL remarks) | none | omitted | |
+| FOAF | `mbox_sha1sum`: SHA1 of a `mailto:` identifier without trailing whitespace | `IsMboxSha1sum`, `mailtoIdentifierOk`, `mboxSha1sum_unique`, `mboxSha1sum_identifies` | parameter | SHA1 (FIPS 180) is the argument `sha1`. |
+| FOAF | Prose without formal content (social and privacy guidance, remarks on generic OWL tools, code-example pointers) | none | informative | No BCP 14 keyword occurs in the FOAF text; the text gives advice and examples. |
 | ODRL | Formal Semantics (rules, constraints, duties, policy states) | none | omitted: not reached | |
 
 ## Validation
@@ -111,7 +112,7 @@ Three most important limits:
   extra spaces (checked by script only).
 - The Abstract Model's statement that its semantics coincides with RDF semantics through the
   DCMI RDF encoding.
-- FOAF: claims about OWL DL compatibility and about SHA1 sums.
+- FOAF: that `mbox_sha1sum` values identify one Person (needs SHA1 to be collision free; stated as the hypothesis `nocollide` of `mboxSha1sum_identifies`).
 
 ## Observations
 

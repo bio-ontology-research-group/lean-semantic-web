@@ -14,29 +14,29 @@ All four documents are **W3C Working Drafts** (Recommendation track, "This is a 
 
 ## Summary
 
-- Inventory: 154 items (117 full, 14 simplified, 12 parameter, 11 omitted): 134 for the core protocol (covered first and completely; every section reached) and 20 for the three authentication suites. One row per normative requirement group, term group or example.
-- Lean: 3,771 lines in 10 files (umbrella plus `Json`, `Discovery`, `Store`, `Server`, `Clauses`, `Notify`, `Authn`, `Examples`, `Examples2`); 90 theorems, no `example` declarations. Most theorems are `decide` / `decide +kernel` checks of the document's examples; six are general proofs (`moveCapabilityTruthfulB_iff`, `listingOkB_iff`, `strEq_iff`, `strIn_iff`, `statusOf_roundtrip`, `selectMedia_honors_lws`). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; the checked theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`.
-- How the translation is organised: the MUST clauses of Sections 5.1.2, 6, 7, 8 and 10 are decidable predicates over ANY server transition (state before, request, response, state after) in `Clauses` (38 clauses in `serverClauses`); `Server` is one executable reference server; `Examples` / `Examples2` run the document's HTTP examples on it and check every clause on each (`serveOk`). Data models (storage description, container representation, notification, subscription, credentials) are JSON validators.
-- The three most important limits, in plain words: (1) the reference server is shown to meet all clauses only on the document's examples (about thirty requests), not proved for every state and request; (2) everything the drafts delegate is a parameter: the LWS OAuth profile (who may do what), HTTP itself, URI syntax, JSON Patch, JSON-LD compaction, the LWS context document (still "TODO"), CID documents, JWT / SAML signatures, OpenID discovery and ID-token validation; range requests and storage quotas are not modelled; (3) sizes are character counts, entity tags are numbers, and the RDF reading of container listings (used for the 10.1.1 isomorphism rule) is inferred from the example tabs of 7.1.4, because the draft does not include the context document.
+- Inventory: 154 items (119 full, 10 simplified, 13 parameter, 2 omitted, 10 informative): 134 for the core protocol (covered first and completely; every section reached) and 20 for the three authentication suites. One row per normative requirement group, term group or example.
+- Lean: 3,903 lines in 10 files (umbrella plus `Json`, `Discovery`, `Store`, `Server`, `Clauses`, `Notify`, `Authn`, `Examples`, `Examples2`); 94 theorems, no `example` declarations. Most theorems are `decide` / `decide +kernel` checks of the document's examples; six are general proofs (`moveCapabilityTruthfulB_iff`, `listingOkB_iff`, `strEq_iff`, `strIn_iff`, `statusOf_roundtrip`, `selectMedia_honors_lws`). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; the checked theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`.
+- How the translation is organised: the MUST clauses of Sections 5.1.2, 6, 7, 8 and 10 are decidable predicates over ANY server transition (state before, request, response, state after) in `Clauses` (40 clauses in `serverClauses`); `Server` is one executable reference server; `Examples` / `Examples2` run the document's HTTP examples on it and check every clause on each (`serveOk`). Data models (storage description, container representation, notification, subscription, credentials) are JSON validators.
+- The three most important limits, in plain words: (1) the reference server is shown to meet all clauses only on the document's examples (about thirty requests), not proved for every state and request; (2) everything the drafts delegate is a parameter: the LWS OAuth profile (who may do what), HTTP itself, URI syntax, JSON Patch, JSON-LD compaction, the LWS context document (still "TODO"), CID documents, JWT / SAML signatures, OpenID discovery and ID-token validation, and the date comparison for If-Modified-Since (`Policy.notModifiedSince`); storage quotas are not modelled; (3) sizes are character counts, entity tags are numbers, and the RDF reading of container listings (used for the 10.1.1 isomorphism rule) is inferred from the example tabs of 7.1.4, because the draft does not include the context document.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| core 1 | Document conventions (non-normative) | - | omitted | Non-normative. |
+| core 1 | Document conventions (non-normative) | - | informative | Non-normative. |
 | core 2 | Introduction: private / restricted / public access by a resource manager | `Visibility`, `Visibility.allows` | full | Read as three kinds of read decision. |
 | core 2.1 | served resource, requesting agent | `Res`, `Req.agent` | full | A served resource is a resource of the store; the requesting agent is the authenticated agent of the request. |
 | core 2.2 | authentication, authorization, resource manager | `AuthZ`, `Policy.auth`, `Req.agent` | parameter | Decisions are delegated to [LWS10-OAUTH] (Section 4). |
 | core 2.3 | Conformance: LWS Server / LWS Client respect the MUSTs of Sections 4 and 8 | `ServerClauses`, `serveOk` | simplified | Server: the clauses of `Clauses` over any transition; client obligations have no formal content beyond the request shapes (`Req`). HTTP/1.1 conformance is a parameter. |
-| core 2.4 | Scope diagrams (non-normative) | - | omitted | Figure only. |
+| core 2.4 | Scope diagrams (non-normative) | - | informative | Figure and diagram description only. |
 | core 3 | agent | `Agent` | full | A URI. |
 | core 3 | auxiliary resource (primary resource, lifetime bound) | `AuxKind`, `AuxResource`, `Policy.linksetOf` | simplified | Linkset resources are derived from their primary resource (lifetime bound by construction); metadata resources are "TBD" in the draft and not modelled further. |
 | core 3 | Storage Resource, IRI `lws:StorageResource` | `Res`, `StorageResourceIri` | full | |
 | core 3 | container, data resource | `ResKind`, `Res.kind` | full | |
 | core 3 | containment | `Res.parent`, `Res.items` | full | |
 | core 3 | linkset resource | `linksetJson`, `serveLinkset` | full | RFC 9264 JSON form, one link context. |
-| core 3 | metadata resource ("conforms to the conventions described in TBD") | - | omitted | The draft defers it ("TBD"). |
-| core 3 | resource, information resource | - | omitted | Delegated to WebArch / RFC 3986; no formal content. |
+| core 3 | metadata resource ("conforms to the conventions described in TBD") | - | informative | The draft defers the definition ("TBD"); no requirement is stated. |
+| core 3 | resource, information resource | - | informative | Term definitions; they state no requirement. |
 | core 3 | storage, storage description, storage root | `Store`, `storageDescription`, `rootOk` | full | "The storage root is the only Storage Resource that does not have a parent": `rootOk`. |
 | core 3 | storage controller | `IsStorageController` | parameter | Over a "controls" relation of the authorization model. |
 | core 3 | notification, subscription, subscriber, notification suite | `Event`, `Subscription`, `NotificationSuite` | full | |
@@ -78,11 +78,11 @@ All four documents are **W3C Working Drafts** (Recommendation track, "This is a 
 | core 7.1.3 | representations MUST describe the last create/replace media type; `format` MUST; `size` SHOULD | `reprIncludesLast`, `validReprDescription`, `reprsJson` | simplified | Size = character count of the stored content; sizes of negotiated representations are not known to the model. |
 | core 7.1.4 | Example container representation (three tabs) | `example714`, `example714_valid`, `example714nt`, `example714_isomorphic`, `example714_matches_server` | full | The RDF reading follows the term mapping visible in the tabs (the context document is not in the draft). |
 | core 8 | four operations; atomic and consistent; failures without partial side effects | `serve`, `c8_atomic` | full | |
-| core 8 | SHOULD give enough error detail without leaking | - | omitted | No formal content. |
-| core 8 | 507 / 412 mappings, RFC bindings (7231, 7233, 5789, 8288, 9264) | `serve` | simplified | 412 modelled; 507 (quota) not modelled; RFCs are parameters / simplified records. |
+| core 8 | SHOULD give enough error detail without leaking | - | omitted | No formal content. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
+| core 8 | 507 / 412 mappings, RFC bindings (7231, 7233, 5789, 8288, 9264) | `serve` | informative | The sentence says the binding uses standard status codes, adds mappings "such as" 507 and 412, and "tries to adhere" to the RFCs; it states no requirement. The 412 behaviours are the rows of 8.1.1 and 8.4; the status table is 8.7. |
 | core 8.1.1 | metadata model: typed links with target, relation, attributes; representations; up link part of metadata | `Link`, `allLinks` | full | |
 | core 8.1.1 | linkset resource for each resource per RFC 9264; discovery by `rel="linkset"`; `application/linkset+json`; server-managed; atomic | `linksetJson`, `metaLinks`, `c8_1_1_linksetRead`, `c8_3_headers` | full | |
-| core 8.1.1 | discovery: storage link on relevant responses; up link; Prefer `PreferLinkRelations` MAY | `metaLinks`, `c5_1_2_storageLink`, `c6_2_up` | simplified | The Prefer link-relation filter (MAY) is not modelled. |
+| core 8.1.1 | discovery: storage link on relevant responses; up link; Prefer `PreferLinkRelations` MAY | `metaLinks`, `c5_1_2_storageLink`, `c6_2_up` | full | Storage link, `up` and the link relations on relevant responses. The `Prefer` link-relation filter is a MAY (a permission) and states no requirement. |
 | core 8.1.1 | metadata types table (System Managed / Core / User-Defined) | `systemRels`, `Res.userLinks`, `Policy.clientModifiable` | simplified | System-managed: linkset, type (and representations / modified, which are not links in the model); core: up governed by the move support; items not writable. |
 | core 8.1.1 | Allow advertises GET and PATCH; Accept-Patch JSON Patch; PUT / other formats MAY, then advertised | `serveLinkset`, `c8_1_1_linksetRead` | full | |
 | core 8.1.1 | Clients SHOULD NOT assume PUT ... MUST handle 405 / 415 gracefully | - | omitted | Client behaviour; no formal content. |
@@ -102,10 +102,10 @@ All four documents are **W3C Working Drafts** (Recommendation track, "This is a 
 | core 8.3 | read: content for data resources, listing for containers (MAY filter); outcome | `readResource`, `readContainer` | full | |
 | core 8.3 | MUST distinguish types via metadata; Link linkset / up / type; atomic reads | `c8_3_headers`, `c8_3_readNoChange` | full | |
 | core 8.3 | GET data resource: 200, Content-Type stored type, ETag | `c8_3_contentType`, `get_file_example` | full | |
-| core 8.3 | range requests MUST be supported (RFC 7233) | - | omitted | Range requests are not modelled. |
+| core 8.3 | range requests MUST be supported (RFC 7233) | `ByteRange`, `ByteRange.resolve`, `resolveRanges`, `sliceContent`, `readData`, `c8_3_range`, `get_range_first`, `get_range_clauses`, `get_range_unsatisfiable` | full | Byte ranges (`first-last`, `first-`, `-length`, several at once) answered with 206 and the satisfied ranges, 416 when none is satisfiable, 200 when the header is ignored (invalid spec), as RFC 7233 sections 2.1, 3.1, 4.1 and 4.4 state. The octets of a resource are the characters of its stored content; the multipart framing of several ranges is the list `Resp.ranges`. |
 | core 8.3 | container listing in LWS profile: ids, types, representations, sizes, modified | `c7_1_rep`, `get_container_example` | full | |
 | core 8.3 | HEAD: same headers as GET, no body | `c8_3_head`, `head_file` | full | |
-| core 8.3 | SHOULD conditional requests; 304 | `readResource` (If-None-Match), `get_not_modified` | simplified | Only entity-tag If-None-Match; date validators not modelled. |
+| core 8.3 | SHOULD conditional requests; 304 | `readResource`, `Policy.notModifiedSince`, `Req.ifModifiedSince`, `c8_3_modifiedSince`, `get_not_modified`, `get_if_modified_since` | parameter | If-None-Match (entity tags) and If-Modified-Since (date validator) give 304; the date comparison of RFC 9110 is the explicit field `Policy.notModifiedSince`. If-Match on writes is in the update and delete rows. |
 | core 8.4 | update: PUT replace / PATCH partial; concurrency constraint rejection | `update` | full | |
 | core 8.4 | PUT/PATCH on a resource change content only | `c8_4_contentOnly` | full | |
 | core 8.4 | `Prefer: set-linkset`: if supported interpret links; otherwise ignore or 501 | `setLinksetRequest`, `c8_4_setLinkset` | full | Partial update for PATCH is modelled as for PUT (the client links replace the modifiable ones). |
@@ -121,7 +121,7 @@ All four documents are **W3C Working Drafts** (Recommendation track, "This is a 
 | core 8.6 | supporting servers MUST describe MoveResource; others MUST reject with 4xx and MUST NOT describe it | `c8_6_unsupported`, `MoveCapabilityTruthful`, `storage_description_no_move` | full | |
 | core 8.6 | JSON Patch MUST be supported; SHOULD If-Match; MAY require (428) | `serveLinkset`, `Policy.requireConditional` | full | |
 | core 8.6 | destination MUST be an existing container; patch leaving no up link rejected | `c8_6_destination`, `c8_6_noUp`, `move_remove_up` | full | |
-| core 8.6 | other storages MAY be rejected | `linksetUpdate` | simplified | One storage per model: any non-local destination is not an existing container (409). |
+| core 8.6 | other storages MAY be rejected | `linksetUpdate` | informative | A pure permission (MAY reject a move to another storage). The reference server rejects it with 409 (one storage per model). |
 | core 8.6 | effect: atomic remove / add; SHOULD totalItems; MUST update both ETags | `c6_3_move`, `c8_6_etags` | full | totalItems is computed from items. |
 | core 8.6 | content and user metadata unaffected; preserve non-modifiable links; auxiliary resources stay bound | `c8_6_content`, `c8_1_1_preserve` | full | |
 | core 8.6 | MUST reject integrity violations; no move into self / descendant | `c8_6_cycle`, `c6_3_integrity`, `move_cycle_example` | full | |
@@ -155,7 +155,7 @@ All four documents are **W3C Working Drafts** (Recommendation track, "This is a 
 | core 10.1.3.3 | first page at the resource URI; MAY direct page access; 200; SHOULD totalItems across pages | `readContainer`, `pageTarget` | full | |
 | core 10.1.3.4 | paginated container example | `photos_first_page`, `photos_middle_page`, `photos_last_page` | full | Five photos instead of 150. |
 | core 11 | context URL and SHA2-256 digest ("TODO") | `lwsContextUrl`, `ContextCheck` | parameter | Digest not yet published; hash function is a parameter. |
-| core 12, 13 | Resource Identification, Portability ("left intentionally blank") | - | omitted | Empty sections. |
+| core 12, 13 | Resource Identification, Portability ("left intentionally blank") | - | informative | Both sections are empty ("this left intentionally blank"). |
 | core 14, 15 | Security and privacy considerations (non-normative; some MUST / SHOULD wording restates 8.6 and 9.3.3) | `c8_6_auth`, `deliverable`, `activityOf` (actor omitted) | simplified | Non-normative; the restated requirements are covered where they are normative. |
 | OIDC 1-3 | introduction, conformance, terminology | `CredentialIds`, `Jwt` | full | Terms delegated to OAuth / OIDC / CID / JWT. |
 | OIDC 4 | ID Token: no `none`; sub / iss / azp as identifiers; aud includes client id and target audiences | `algOk`, `oidcIds`, `oidcSerializationOk`, `oidcEx1_serialization`, `oidc_alg_none`, `oidc_aud_without_client` | full | The "additional target audiences" are an argument. |
@@ -163,20 +163,20 @@ All four documents are **W3C Working Drafts** (Recommendation track, "This is a 
 | OIDC 5 | trust relationship; without it dereference sub, valid CID doc with id = sub; service with endpoint = iss and type lws#OpenIdProvider; OIDC Discovery for the JWK; OIDC Core 3.1.3.7 | `OidcEnv`, `oidcValidate`, `oidcEx1_valid`, `oidc_wrong_service_type`, `oidc_trusted_skips_cid` | parameter | Discovery, signatures, 3.1.3.7, dereferencing and CID validity are parameters; the procedure itself is full. |
 | OIDC 5 | Example 2 | `oidcEx2` | full | |
 | OIDC 6 | token type `urn:ietf:params:oauth:token-type:id_token` | `oidcTokenType` | full | |
-| OIDC 7, 8 | security / privacy considerations (non-normative) | - | omitted | |
+| OIDC 7, 8 | security / privacy considerations (non-normative) | - | informative | Non-normative sections; they contain no BCP 14 keyword. |
 | SAML 1-3 | introduction, conformance, terminology | `SamlToken` | full | |
 | SAML 4 | signed; NameID / Issuer / Recipient as identifiers; Audience element; SHOULD include client id and targets | `samlIds`, `samlSerializationOk`, `samlEx1_serialization` | simplified | XML parsing is a parameter: the token is the record of the parsed elements. |
 | SAML 4 | Example 1 | `samlEx1` | full | |
 | SAML 5 | out-of-band trust; signature validated per SAML Core 5 | `samlValidate`, `samlEx1_valid`, `saml_unsigned_untrusted` | parameter | Trust and signature validation are parameters. |
 | SAML 6 | token type `urn:ietf:params:oauth:token-type:saml2` | `samlTokenType` | full | |
-| SAML 7, 8 | considerations (non-normative) | - | omitted | |
+| SAML 7, 8 | considerations (non-normative) | - | informative | Non-normative sections; they contain no BCP 14 keyword. |
 | CID 1-3 | introduction (HTTPS and DID subjects), conformance, terminology | `CredentialIds`, `toyUri` (accepts `did:`) | full | |
 | CID 4 | no `none`; sub / iss / client_id identifiers with the same URI; aud includes target AS; exp; iat | `selfIssuedIds`, `selfIssuedSerializationOk`, `cidEx1_serialization`, `cid_requires_exp_iat` | full | |
 | CID 4 | Example 1 | `cidEx1` | full | |
 | CID 5 | trust or dereference sub to a valid CID doc with id = sub; reject `none`; validate all claims; kid → verification method (CID 3.3); RFC 7515 5.2; current time before exp, MAY leeway | `CidEnv`, `selfIssuedValidate`, `toySelectVm`, `cidEx1_valid`, `cid_rejections` | parameter | Verification-method retrieval, signatures, dereferencing and CID validity are parameters; the procedure itself is full (Observations 11, 12). |
 | CID 5 | Example 2 | `cidEx2` | full | |
 | CID 6 | token type `urn:ietf:params:oauth:token-type:jwt` | `cidTokenType`, `token_types_distinct` | full | |
-| CID 7, 8 | considerations (non-normative) | - | omitted | |
+| CID 7, 8 | considerations (non-normative) | - | informative | Non-normative sections; they contain no BCP 14 keyword. |
 
 ## Validation
 

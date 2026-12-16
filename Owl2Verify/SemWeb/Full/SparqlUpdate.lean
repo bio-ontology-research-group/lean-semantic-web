@@ -4,6 +4,7 @@ import Owl2Verify.SemWeb.Full.SparqlUpdate.Validation
 import Owl2Verify.SemWeb.Full.SparqlUpdate.Texts
 import Owl2Verify.SemWeb.Full.SparqlUpdate.Equivalences
 import Owl2Verify.SemWeb.Full.SparqlUpdate.Behaviours
+import Owl2Verify.SemWeb.Full.SparqlUpdate.Media
 
 /-!
 # SPARQL 1.1 Update (W3C Recommendation 21 March 2013): complete Lean translation
@@ -22,6 +23,8 @@ import Owl2Verify.SemWeb.Full.SparqlUpdate.Behaviours
   creation described independently of their expansions, and proved to agree with them.
 * `Owl2Verify.SemWeb.Full.SparqlUpdate.Behaviours`: every operation with every stated behaviour
   (success, failure, SILENT, creation, store policies) and the clauses of Section 4.2.3 one by one.
+
+* `Owl2Verify.SemWeb.Full.SparqlUpdate.Media`: Appendix B (media type, extension, file type, encoding).
 
 Coverage table: `audit/semweb/coverage/sparql-update.md`.
 -/

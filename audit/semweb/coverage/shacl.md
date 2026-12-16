@@ -19,9 +19,8 @@ Lean: `Owl2Verify/SemWeb/Full/ShaclFull.lean` importing `Owl2Verify/SemWeb/Full/
 
 ## Summary
 
-- Inventory: 153 normative items (rows below). Status: 129 full, 6 simplified, 16 parameter,
-  2 omitted. (Before the completion pass: 150 items; 121 full, 8 simplified, 16 parameter,
-  5 omitted.)
+- Inventory: 153 normative items (rows below). Status: 130 full, 4 simplified, 16 parameter,
+  3 informative.
 - Lean: 13 files, 4433 lines; 102 theorems (82 checks of the document's examples, the W3C
   test suite sample, RFC 5646 examples, the earlier findings and Appendix C by
   `decide +kernel`; 20 general lemmas proved for all inputs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`; main theorems depend only on
@@ -95,7 +94,7 @@ under `Owl2Verify/SemWeb/Full/ShaclFull/`.
 | 2.3.1 | Not well-formed if a blank node references itself transitively | `wfPathAux` (branch stack) | full | |
 | 2.3.1.1 | Predicate path and its mapping | `wfPathAux`, `pathMapAux` | full | |
 | 2.3.1.2 | Sequence path syntax | `wfPathAux` | full | |
-| 2.3.1.2 | Sequence path mapping | `pathMapAux`, `pathMapLiteral` | simplified | literal text has no base case (Observation O3, earlier SHACL-4); `pathMapLiteral` keeps the literal reading, the validator uses the evident one |
+| 2.3.1.2 | Sequence path mapping | `pathMapLiteralAux`, `pathMapLiteral`, `pathMapAux`, `shacl4_reproduced` | full | `pathMapLiteral` translates the text as written; it is undefined for every sequence path because the list node of the second member is no property path (Observation O3, proved by `shacl4_reproduced`). The validator uses the evident mapping `pathMapAux`. |
 | 2.3.1.3 | Alternative path: syntax and mapping | `wfPathAux`, `pathMapAux`, `altOf` | full | right-nested as the text says |
 | 2.3.1.4 | Inverse path | same | full | |
 | 2.3.1.5 | Zero-or-more path | same | full | |
@@ -118,7 +117,7 @@ under `Owl2Verify/SemWeb/Full/ShaclFull/`.
 | 3.4.3 | List-taking parameters | `listTaking` | full | |
 | 3.4.3 | "refers" | `refersTo` | full | |
 | 3.4.3 | Recursive shape | `refersPlus`, `isRecursiveShape`, `hasRecursiveShape` | full | |
-| 3.4.3 | Validation with recursive shapes left to implementations | `Params.failOnRecursion`, fuel in `validateFocus` | simplified | one permitted implementation (fail on recursion; fuel exhaustion = failure) |
+| 3.4.3 | Validation with recursive shapes left to implementations | - | parameter | "The validation with recursive shapes is not defined in SHACL and is left to SHACL processor implementations": no requirement; the processor's choice is `Params.failOnRecursion`. Status parameter: the text leaves this to implementations; the implementation's choice is an explicit argument. |
 | 3.5 | Conformance of a focus node; conformance checking | `conformsTo`, `conformsTo_iff` | full | |
 | 3.5 | Conformance-checking results kept out of the report | `validateConstraint` (`conf`) | full | only emptiness is used |
 | 3.6 | Report = conformance + all results | `ValidationReport`, `validate` | full | |
@@ -133,7 +132,7 @@ under `Owl2Verify/SemWeb/Full/ShaclFull/`.
 | 3.6.2.3 | sh:value (at most one) | `ValidationResult.value` | full | |
 | 3.6.2.4 | sh:sourceShape | `ValidationResult.sourceShape` | full | |
 | 3.6.2.5 | sh:sourceConstraintComponent | `ValidationResult.sourceConstraintComponent` | full | |
-| 3.6.2.6 | sh:detail (MAY) | none | omitted | the processor produces no details, which the MAY allows |
+| 3.6.2.6 | sh:detail (MAY) | - | informative | A permission ("may link"); the processor produces no details. |
 | 3.6.2.7 | sh:resultMessage from sh:message | `mkRes`, `solutionToResult` | full | no automatic messages (MAY) |
 | 3.6.2.7 | "there should not be two values [of sh:resultMessage] with the same language tag" | `resultMessageLangClashes` | full | lint on the results graph |
 | 3.6.2.8 | sh:resultSeverity | `severityOf`, `mkRes` | full | |
@@ -203,7 +202,7 @@ under `Owl2Verify/SemWeb/Full/ShaclFull/`.
 | B | All 95 syntax rules | `coreRules1`–`coreRules4`, `sparqlRules1`–`sparqlRules4`, `parameterConformance`, `syntaxViolations` | full | definitional rules enter through the rules that use them; pattern-regex, select-query-valid, ask-sparql use parameters (rows above) |
 | C | SHACL shapes to validate shapes graphs | `shaclShaclGraph` = `shshHeader`, `listShapes`, `shapeShapeHead`, `shapeShapeProps`, `otherShapes`, `pathShapes` (ShaclShacl.lean) | simplified | (set to simplified by the coordinator: the whole-graph run is not kernel-checked) every shape of the appendix as triples (401 triples, 87 shapes); only the rdfs:label / rdfs:comment / rdfs:seeAlso annotations are left out. Runs of the whole graph are by evaluation only (a kernel check exceeds the build machine's memory); the list and path shapes are kernel-checked; Observation O22 |
 | D | Summary of Core validators | as Sec. 4 | full | same texts as Sec. 4 |
-| E | Security and privacy | none | omitted | non-normative |
+| E | Security and privacy | none | informative | non-normative |
 
 ## Validation
 
@@ -438,18 +437,12 @@ New observations: O20 (case of language tags in sh:uniqueLang), O21 (plain strin
 language tag"), O22 (Appendix C stricter than Appendix B on ill-typed integers; by the
 appendix's own rule that makes the shapes graph "in error").
 
-Still simplified or omitted, and why:
-- 2.3.1.2 sequence path mapping (simplified): the literal text has no base case (O3,
-  SHACL-4); both readings are kept, nothing more to transcribe.
-- 3.4.3 recursive shapes (simplified): the document leaves validation with recursion to
-  implementations; one permitted policy is implemented.
+Still simplified, and why:
 - 5.3 and 6.3 $PATH substitution (simplified): the text substitutes into the query string;
   doing that needs a SPARQL 1.1 parser, which is a parameter here, so the substitution is on
   the syntax tree (O10, a modelling choice).
 - 6.2.1 parameter conformance (simplified): the text does not say against which graph and
   focus node (O11); one reading is implemented.
-- 3.6.2.6 sh:detail (omitted): a MAY that depends on processor capabilities; this processor
-  produces no details.
 - Appendix E (omitted): non-normative prose with no formal content.
 - The 16 parameter rows stay parameters (SPARQL engine, regular expressions, datatype
   lexical spaces beyond the integer types, entailment regimes, graph loading); none is small

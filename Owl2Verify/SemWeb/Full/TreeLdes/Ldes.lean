@@ -681,6 +681,12 @@ def txCommitPoints (c : Context) (ms : List (Term × List Quad)) : List (Term ×
 LDES consumer MAY assume the payload of the upsert is in the named graph." -/
 def namedGraphPayload (d : Dataset) (m : Term) : List Quad := d.filter (·.g = some m)
 
+/-- 4.3: "A consumer MUST implement a way to find this group of triples again in case an update or
+deletion comes in": the group is found again, exactly, by the member's IRI. -/
+theorem namedGraphPayload_find (d : Dataset) (m : Term) (q : Quad) :
+    q ∈ namedGraphPayload d m ↔ q ∈ d ∧ q.g = some m := by
+  simp [namedGraphPayload, List.mem_filter]
+
 /-! ## 4.4 Retention policies -/
 
 /-- 4.4: a retention policy of the current design, or one of the legacy types ("MUST remain
@@ -768,5 +774,22 @@ def readPolicy (d : Dataset) (durOf timeOf : Term → Option Int) (p : Term) : O
     some (.design (one "startingFrom" |>.bind timeOf) (one "fullLogDuration" |>.bind durOf)
       (one "versionAmount" |>.bind intOf |>.map Int.toNat) (one "versionDuration" |>.bind durOf)
       (one "versionDeleteDuration" |>.bind durOf))
+
+/-! ### 3.3 conditional requests from the state -/
+
+/-- 3.3: "A client SHOULD support the If-None-Match request header, using the ETags stored in the
+state": the request for `u` carries the ETag the state holds for `u`, if any. -/
+def RequestUsesEtag (s : State) (q : Request) : Prop := q.ifNoneMatch = s.etags.lookup q.iri
+
+/-- The request a client with state `s` sends for `u` (Accept set, stored ETag as If-None-Match). -/
+def requestFor (s : State) (u accept : String) : Request := ⟨u, some accept, s.etags.lookup u⟩
+
+theorem requestFor_ok (s : State) (u a : String) :
+    RequestOk (requestFor s u a) ∧ RequestUsesEtag s (requestFor s u a) := ⟨by simp [RequestOk, requestFor], rfl⟩
+
+/-- 3.3: "process the 304 Not Modified response accordingly": it is classified as not modified
+and contributes no page data in a run (`unorderedRun` takes the empty dataset). -/
+theorem notModified_classified : classify false 304 = .notModified ∧ classify true 304 = .notModified := by
+  decide
 
 end Owl2Verify.SemWeb.Full.TreeLdes.Ldes

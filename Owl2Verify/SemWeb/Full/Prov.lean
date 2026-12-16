@@ -9,6 +9,7 @@ import Owl2Verify.SemWeb.Full.Prov.DmExtra
 import Owl2Verify.SemWeb.Full.Prov.ConstraintsExtra
 import Owl2Verify.SemWeb.Full.Prov.ConstraintsTests
 import Owl2Verify.SemWeb.Full.Prov.OntologyExtra
+import Owl2Verify.SemWeb.Full.Prov.Gaps
 /-!
   Owl2Verify.SemWeb.Full.Prov
 

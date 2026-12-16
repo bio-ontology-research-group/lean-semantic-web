@@ -377,14 +377,14 @@ theorem example_claim :
 
 /-- The declaration(s) carrying the formal content of each requirement. -/
 def reqFormalContent : List (Nat × String) :=
-  [ (1, "delegated: SPARQL 1.1 Query, Protocol, Results XML/JSON (not translated)"),
+  [ (1, "SparqlSupport.Req1 (the four SPARQL documents are propositions)"),
     (2, "docClasses"), (3, "docClasses"), (4, "docClasses"), (5, "docClasses"),
     (6, "docSizeProps"), (7, "docFeatureProps"),
     (8, "table2"), (9, "table3"), (10, "table4"),
     (11, "docClasses"), (12, "docClasses"), (13, "docGeometryProps"),
     (14, "parseWkt, wktValid"), (15, "wktSrs"), (16, "interpretPair"), (17, "GeomLit.denotesEmpty"),
     (18, "docSerializationTerms"), (19, "conversionSigs, ConversionLaws"),
-    (20, "gmlValid"), (21, "GeomLit.denotesEmpty"), (22, "documentation only"),
+    (20, "gmlValid"), (21, "GeomLit.denotesEmpty"), (22, "GmlImpl.Req22"),
     (23, "docSerializationTerms"), (24, "conversionSigs, ConversionLaws"),
     (25, "geoJsonValid"), (26, "GeomLit.srs"), (27, "GeomLit.denotesEmpty"),
     (28, "docSerializationTerms"), (29, "conversionSigs, ConversionLaws"),
@@ -395,10 +395,83 @@ def reqFormalContent : List (Nat × String) :=
     (40, "nonTopoSigs, req40Functions, evalCall"), (41, "nonTopoSigs, ConversionLaws.getSRID"),
     (42, "aggregateSigs, GeometryOracle.agg"), (43, "relateWith, evalCall"),
     (44, "table6, evalTopo"), (45, "table7, evalTopo"), (46, "table8, evalTopo"),
-    (47, "rdfsClosure (Rewrite)"), (48, "sfHierarchy"), (49, "gmlClassIri"),
+    (47, "EntailmentRegime.bgpSolution (Rewrite)"), (48, "sfHierarchy"), (49, "GmlHierarchyConsistent (Rewrite)"),
     (50, "ruleTable sf, ruleHolds (Rewrite)"), (51, "ruleTable eh, ruleHolds (Rewrite)"),
     (52, "ruleTable rcc8, ruleHolds (Rewrite)") ]
 
 theorem every_requirement_mapped : reqFormalContent.map (·.1) = List.range' 1 52 := by decide +kernel
+
+/-! ## Requirement 1 (SPARQL protocol) and Requirement 22 (documented GML profiles) -/
+
+/-- Requirement 1: "Implementations shall support the SPARQL Query Language for RDF SPARQL, the
+SPARQL Protocol SPARQLPROT and the SPARQL Query Results XML SPARQLRESX and JSON SPARQLRESJ
+Formats."  What each of the four supports means is defined by the four SPARQL documents, so each
+is an explicit proposition. -/
+structure SparqlSupport where
+  query : Prop
+  protocol : Prop
+  resultsXml : Prop
+  resultsJson : Prop
+
+/-- Requirement 1 holds of an implementation iff it supports all four. -/
+def SparqlSupport.Req1 (i : SparqlSupport) : Prop :=
+  i.query ∧ i.protocol ∧ i.resultsXml ∧ i.resultsJson
+
+/-- Requirement 22: "Implementations shall document supported GML profiles."  An implementation
+has a set of supported GML profiles and a set of documented ones (Abstract test A.25: "Examine the
+implementation's documentation to verify that the supported GML profiles are documented"). -/
+structure GmlImpl where
+  supportedProfiles : List String
+  documentedProfiles : List String
+
+def GmlImpl.Req22 (i : GmlImpl) : Prop := ∀ p ∈ i.supportedProfiles, p ∈ i.documentedProfiles
+
+theorem req22_no_gml : ({ supportedProfiles := [], documentedProfiles := [] } : GmlImpl).Req22 := by
+  intro p hp; cases hp
+
+theorem req22_undocumented :
+    ¬ ({ supportedProfiles := ["3.2.1"], documentedProfiles := [] } : GmlImpl).Req22 := by
+  intro h; exact absurd (h "3.2.1" (by simp)) (by simp)
+
+/-! ## 10.9.1 Function notes: errors and the output SRS -/
+
+/-- What makes an argument invalid, by 10.9.1: an invalid geometry literal value, a non-fitting
+geometry type for the function, an SRS incompatible with the one used for calculations, an invalid
+unit IRI.  All four notions are delegated (Simple Features, the SRS registry, unit vocabularies).
+"An argument of an unexpected type" is `argsTypeCheck`. -/
+structure Validity where
+  validLiteral : GeomLit → Bool
+  fitsFunction : String → GeomLit → Bool
+  srsCompatible : List GeomLit → Bool
+  validUnit : String → Bool
+
+/-- An argument list is invalid (10.9.1). -/
+def Validity.invalid {Dbl : Type} (V : Validity) (s : Sig) (args : List (Val Dbl)) : Bool :=
+  !argsTypeCheck s args ||
+  args.any (fun | .geom l => !V.validLiteral l || !V.fitsFunction s.name l | _ => false) ||
+  !V.srsCompatible (args.filterMap fun | .geom l => some l | _ => none) ||
+  (args.zip s.params).any fun (v, (n, _)) =>
+    match v with | .uri u => n == "units" && !V.validUnit u | _ => false
+
+/-- "An invocation of any of the following functions with invalid arguments produces an error":
+`evalCall` returns `none` for invalid arguments of every non-topological function of the clause
+(the oracle's answers, for the property that its computations err on them). -/
+def ErrorsOnInvalid {Dbl : Type} (O : GeometryOracle Dbl) (V : Validity) : Prop :=
+  ∀ s ∈ nonTopoSigs, ∀ args : List (Val Dbl), V.invalid s args = true → O.call s.name args = none
+
+/-- The SRS of the first geometry literal argument. -/
+def firstGeomSrs {Dbl : Type} (gmlSrs : String → Option String) (args : List (Val Dbl)) :
+    Option String :=
+  (args.findSome? fun | .geom l => some l | _ => none).bind (·.srs gmlSrs)
+
+/-- 10.9.1: "Functions returning a new geometry literal should follow the SRS defined in the
+literal format of the first geometry literal input parameter. If no geometry literal input
+parameter is present, a geometry result should be returned in the CRS84 SRS." (Same exceptions as
+for the format: `transform` converts.) -/
+def FollowsOutputSrs {Dbl : Type} (O : GeometryOracle Dbl) (gmlSrs : String → Option String) : Prop :=
+  ∀ s ∈ nonTopoSigs, s.ret = .geomLiteral → s.name ≠ "transform" →
+    ∀ args l, O.call s.name args = some (.geom l) →
+      l.srs gmlSrs = (if args.any (fun | .geom _ => true | _ => false) then firstGeomSrs gmlSrs args
+                      else some crs84)
 
 end Owl2Verify.SemWeb.Full.GeoSparql

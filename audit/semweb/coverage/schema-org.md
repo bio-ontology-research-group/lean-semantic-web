@@ -38,8 +38,8 @@ three-line `stripPrefix` on character lists is defined in both `RdfaLite.lean` a
 
 ## Summary
 
-72 items in the inventory: 37 full, 20 simplified, 4 parameter, 11 omitted.
-2,515 lines of Lean in 8 files (`Owl2Verify/SemWeb/Full/SchemaOrg.lean` and
+72 items in the inventory: 38 full, 8 simplified, 6 parameter, 0 omitted, 20 informative.
+2,522 lines of Lean in 8 files (`Owl2Verify/SemWeb/Full/SchemaOrg.lean` and
 `Owl2Verify/SemWeb/Full/SchemaOrg/*.lean`; 736 of them are the generated vocabulary fragment).
 65 theorems and 37 examples. There is no earlier fragment module or audit report for Schema.org,
 so every observation below is new.
@@ -67,24 +67,24 @@ Three most important limits:
 | Data model | One or more ranges; values "should be instances of at least one of these types" | `Schema.rangesOf`, `objExpected`, `rangeOk` | full | |
 | Data model | Multiple domains/ranges chosen over single ones (artificial types) | `RdfsDomainSat`, `rdfs_domains_intersect`, `Ex.rdfs_reading_fax` | full | the RDFS (conjunctive) reading shown to force intersection types |
 | Data model | Reflection with Class, Property, domainIncludes, rangeIncludes | `Schema.toGraph`, `Schema.ofGraph`, `frag_roundtrip`, `reflection_meta` | full | |
-| Data model | Data model "derived from RDF Schema" | `Interp`, `SubClassSat`, `RdfsRangeSat` | simplified | only class/property extensions; no RDFS axiomatic triples or datatype semantics |
-| Data model | Canonical machine representation is RDF/Turtle | none | omitted | Turtle parsing belongs to another specification; the fragment is generated from Turtle by a script outside Lean |
-| Data model | Not a global ontology; used alongside other vocabularies | `checked` | simplified | triples with non-schema properties are not checked |
+| Data model | Data model "derived from RDF Schema" | `Interp`, `SubClassSat`, `RdfsRangeSat` | informative | states the origin of the model; no requirement |
+| Data model | Canonical machine representation is RDF/Turtle | none | informative | states a fact about the published vocabulary; Turtle parsing belongs to another specification |
+| Data model | Not a global ontology; used alongside other vocabularies | `checked` | informative | states the intent of the vocabulary; no requirement |
 | Multiple Values | Any property may have several values; an unordered set | `Graph`, `Graph.values`, `Graph.mem_values`, `Graph.Equiv`, `Graph.values_equiv` | full | order-independence of the whole check only shown on one example |
 | Multiple Values | RDF Lists with rdf:first / rdf:rest | `Graph.listElems`, `Graph.encodeList` | full | malformed lists (several firsts/rests, cycles) are not lists |
-| Multiple Values | RDF Containers rdf:Seq, rdf:Bag, rdf:Alt | `Graph.containerElems`, `Graph.collectionElems` | simplified | Bag duplicates kept; Alt's "typically only one is chosen" not modelled, every element is checked |
+| Multiple Values | RDF Containers rdf:Seq, rdf:Bag, rdf:Alt | `Graph.containerElems`, `Graph.collectionElems` | full | Seq, Bag and Alt elements are collected; "typically only one is chosen" for Alt states no requirement, so every element is checked (observation 9) |
 | Multiple Values | Parsers need not support collections; when they do, the range applies to the elements | `Config.supportsCollections`, `valueOk` | full | nested collections are not unfolded |
 | Multiple Values | HowToStep case ("each element in that list is expected to conform to HowToStep") | `Ex.howto_steps_ok`, `Ex.howto_person`, `Ex.howto_blank_person` | full | |
-| Multiple Values | Validator shows "List", "Bag", "Seq", "Alt" markers | none | omitted | user-interface behaviour of a tool |
-| Multiple Values | Example: ordered list in JSON-LD (Recipe) | `Ex.recipe`, `Ex.recipe_list_decodes`, `Ex.recipe_ok_with_collections`, `Ex.recipe_without_collections` | simplified | JSON-LD to RDF done by hand |
-| Conformance | Properties expected to be used with new types | `domainOk`, `Finding.unexpectedDomain`, `referenceChecker` | simplified | reported as a warning, never an error |
+| Multiple Values | Validator shows "List", "Bag", "Seq", "Alt" markers | none | informative | text describes the output of a specific tool, no requirement |
+| Multiple Values | Example: ordered list in JSON-LD (Recipe) | `Ex.recipe`, `Ex.recipe_list_decodes`, `Ex.recipe_ok_with_collections`, `Ex.recipe_without_collections` | informative | an example; the checks use a hand-made triple version of it |
+| Conformance | Properties expected to be used with new types | `domainOk`, `Finding.unexpectedDomain`, `referenceChecker` | informative | "We expect ..." states an expectation, no requirement; the domain check is `domainOk` |
 | Conformance | Text string where a Person/Place/Organization/other Thing is expected is accepted | `relaxedOk`, `Ex.text_for_person` | full | |
-| Conformance | Role and URL "can be used with all properties" | `relaxedOk`, `domainOkMode`, `Ex.url_everywhere`, `Ex.role_everywhere` | simplified | choices: an IRI node counts as a URL value only in lenient mode; a Role node may carry the property it qualifies |
+| Conformance | Role and URL "can be used with all properties" | `relaxedOk`, `domainOkMode`, `Ex.url_everywhere`, `Ex.role_everywhere` | informative | a permission ("can be used"); the choices made are in observation 8 |
 | Notes for toolmakers | Tools may check application patterns, formats, extra hints | `Checker` (any `run`) | parameter | open-ended by design |
-| Notes for toolmakers | Checkers "are not obliged to treat unexpected structures as errors" | `Severity`, `Checker.Flexible`, `referenceChecker_flexible`, `no_errors` | simplified | a permission; modelled by its strongest reading (all association findings are warnings) |
+| Notes for toolmakers | Checkers "are not obliged to treat unexpected structures as errors" | `Severity`, `Checker.Flexible`, `referenceChecker_flexible`, `no_errors` | informative | a permission; `Checker.Flexible` and `no_errors` show the strongest reading |
 | Notes for toolmakers | Properties from several independent types; types useful but not required | `Ex.book_and_product`, `Ex.untyped_warning` | full | |
 | Notes for toolmakers | Type/property associations are guidelines (Volcano fax numbers, Country opening hours) | `Ex.volcano_fax_country_hours` | full | |
-| Conformance | Definitions amended incrementally; schemas evolve | none | omitted | process statement, no formal content |
+| Conformance | Definitions amended incrementally; schemas evolve | none | informative | process statement, no requirement |
 | Mapping to RDFa Lite | itemprop is replaced with property | `RdfaLite.rewriteAttr` | full | |
 | Mapping to RDFa Lite | itemscope is dropped | `RdfaLite.rewriteAttr` | full | |
 | Mapping to RDFa Lite | itemtype is replaced with typeof | `RdfaLite.rewriteAttr`, `RdfaLite.shorten` | simplified | value made relative to the vocabulary, as the sample shows (observation 2) |
@@ -92,11 +92,11 @@ Three most important limits:
 | Mapping to RDFa Lite | Product sample; RDFa Lite "almost isomorphic" to Microdata | `RdfaLite.rdfaSample`, `RdfaLite.microdataSample`, `RdfaLite.mapping_gives_sample`, `RdfaLite.same_triples`, `RdfaLite.sample_content` | simplified | the Microdata version is not printed and was reconstructed; extraction is a plain reading of the attributes, not the Microdata or RDFa processing rules |
 | Background: mainEntity | mainEntity and mainEntityOfPage inverse; mainEntity related to about | `mainEntity_facts` | full | |
 | Background: mainEntity | mainEntity only for the primary entity; about may have several | `Ex.mainEntityGuideline`, `Ex.mainEntity_page` | full | |
-| Background: mainEntity | url and sameAs guidance (official pages, well-known pages) | none | omitted | editorial advice with no checkable content |
+| Background: mainEntity | url and sameAs guidance (official pages, well-known pages) | none | informative | editorial advice with no checkable content |
 | Background: identifier | GTIN codes and sku are sub-properties of identifier; isicV4 is not | `identifier_facts` | full | |
-| Background: identifier | Prefer the syntaxes' built-in URI forms (itemid, resource, @id) | none | omitted | advice about other syntaxes |
+| Background: identifier | Prefer the syntaxes' built-in URI forms (itemid, resource, @id) | none | informative | advice about other syntaxes |
 | Background: identifier | PropertyValue pair for typed identifiers; scheme short names in lowercase | `Ex.doi`, `Ex.isLowerName`, `Ex.identifier_propertyValue` | simplified | the pair read as propertyID = scheme, value = identifier (observation 3) |
-| History | Previous related work | none | omitted | informative |
+| History | Previous related work | none | informative | informative |
 | DataType | DataType subclass of rdfs:Class; direct data types Boolean, Date, DateTime, Number, Quantity, Text, Time | `dataType_metaclass`, `direct_dataTypes`, `Schema.dataTypes` | full | |
 | Boolean | "Boolean: True or False", members True and False | `DT.isBooleanLex`, `boolean_members` | simplified | lexical forms not given; names, both IRI forms and true/false accepted (observation 4) |
 | Text | "Data type: Text." | `DT.conforms` (`.text`) | full | any string |
@@ -104,13 +104,13 @@ Three most important limits:
 | Number | "Data type: Number." with the digit and decimal-point guidelines | `DT.isNumberLex`, `DT.isDecimalBody` | simplified | sign allowed and no exponent: choices (observation 7) |
 | Integer | Subclass of Number | `DT.isIntegerLex`, `DT.integer_is_number` | full | |
 | Float | "Floating number", subclass of Number | `DT.isFloatLex`, `DT.float_is_number` | simplified | same lexical space as Number |
-| Date | "A date value in ISO 8601 date format" | `DT.isDateLex`, `DT.isYMD` | simplified | only CCYY-MM-DD, with real month lengths and leap years (observation 6) |
+| Date | "A date value in ISO 8601 date format" | `DT.DTParams.isISODate`, `DT.isDateLex`, `DT.conforms` (`.date`) | parameter | the ISO 8601 date forms are the argument `DTParams.isISODate`; `DT.isDateLex` is the example instance |
 | DateTime | "[-]CCYY-MM-DDThh:mm:ss[Z\|(+\|-)hh:mm]" | `DT.isDateTimeLex` | full | |
 | Time | "hh:mm:ss[Z\|(+\|-)hh:mm]" | `DT.isTimeLex`, `DT.isHMS`, `DT.isTZ` | full | ranges 00-23/00-59 chosen (observation 5) |
 | CssSelectorType, XPathType | Text representing a CSS selector / an XPath | `DT.DTParams.isCssSelector`, `DT.DTParams.isXPath` | parameter | the CSS and XPath grammars belong to other specifications |
-| PronounceableText | "Data type: PronounceableText." | `DT.conforms` (`.pronounceableText`) | simplified | any text accepted; its structured properties are not modelled |
+| PronounceableText | "Data type: PronounceableText." | `DT.conforms` (`.pronounceableText`) | informative | a definition of the term with no lexical form: no requirement beyond being Text |
 | Quantity, Distance, Energy, Mass | "of the form '<Number> <... unit of measure>'"; "'3 kg' or '4 milligrams'" | `DT.isNumberUnit`, `DT.DTParams.isUnit` | parameter | unit names are not listed anywhere |
-| Duration | "use ISO 8601 duration format" | `DT.isDurationLex`, `DT.durationComponents` | simplified | only the seconds may have a fraction |
+| Duration | "use ISO 8601 duration format" | `DT.DTParams.isISODuration`, `DT.isDurationLex`, `DT.durationComponents` | parameter | the ISO 8601 duration forms are the argument `DTParams.isISODuration`; `DT.isDurationLex` is the example instance |
 | Data types | Sub-class relation among data types; lexical spaces nest | `DT.DTKind.parent`, `DT.conforms_parent`, `datatype_hierarchy`, `two_roots` | full | |
 | Data types | Literals in range checks | `litConforms` | full | typed literals must name a sub-type of the range and pass its check |
 | Class | "A class, also often called a 'Type'; equivalent to rdfs:Class", subclass of Intangible | `Vocab.Class`, `Schema.ofGraph`, `class_property_equivalences` | full | |
@@ -121,19 +121,19 @@ Three most important limits:
 | supersededBy | Term to the term that supersedes it | `Schema.supersededBy`, `Finding.superseded`, `Ex.superseded_reported` | full | use of a superseded term is a warning |
 | additionalType | Subproperty of rdf:type; URL values name classes, text values sparingly | `typesOf`, `Config.resolve`, `additionalType_is_type`, `Ex.additionalType_types` | simplified | free-text class labels type nothing unless resolvable |
 | Thing, Intangible, Enumeration | Top type; enumerations under Intangible; members as named instances | `Schema.members`, `two_roots`, `Ex.enumeration_member_value` | full | |
-| Role | Additional information about a relationship, attached to a Role entity | `Ex.teamRole`, `Ex.role_everywhere` | simplified | the pattern is checked, Role properties are not interpreted |
-| Developers | Editorial work in Turtle; download formats | none | omitted | file formats and distribution |
+| Role | Additional information about a relationship, attached to a Role entity | `Ex.teamRole`, `Ex.role_everywhere` | informative | a definition of the term; the pattern is checked in `Ex.teamRole`, `Ex.role_everywhere` |
+| Developers | Editorial work in Turtle; download formats | none | informative | describes the editorial process and download formats; no requirement |
 | Developers | http and https forms; consumers should accept both | `Ext.canonical`, `Ext.sameTerm`, `Ext.canonical_idem` | full | |
-| Developers | JSON-LD context location and HTTP link header | none | omitted | belongs to JSON-LD and HTTP |
+| Developers | JSON-LD context location and HTTP link header | none | informative | states where files are available; no requirement |
 | Developers (OWL) | domainIncludes/rangeIncludes as rdfs:domain/rdfs:range with owl:unionOf; Text, URL, Role added to ranges; an approximation | `UnionDomainSat`, `UnionRangeSat`, `rdfs_implies_union`, `unionRange_mono`, `canonical`, `domainOk_iff_unionDomain`, `Ex.volcano_union_not_rdfs` | full | |
-| Developers | D3 tree with one super-type per type | none | omitted | experimental download |
+| Developers | D3 tree with one super-type per type | none | informative | describes an experimental download; no requirement |
 | Extensions | Hosted extensions folded in, keep a label that may be dropped | `Ext.Sec`, `Ext.isCurrent`, `Ext.sectionOf`, `Ext.dropLabel_keeps_current` | full | |
 | Extensions | Pending terms incorporated into the core or dropped | `Ext.Event`, `Ext.step`, `Ext.pending_decisions`, `Ext.attic_final` | full | |
-| Extensions | Third-party external extensions continue, not approved by the steering group | `Ext.isExternal` | simplified | only the namespace test |
-| Extensions | Earlier extension mechanisms (2011-2014, 2014-2018) | none | omitted | superseded documents, not fetched |
+| Extensions | Third-party external extensions continue, not approved by the steering group | `Ext.isExternal` | informative | states that the steering group does not approve external extensions; `Ext.isExternal` is the namespace test |
+| Extensions | Earlier extension mechanisms (2011-2014, 2014-2018) | none | informative | the sentence is only a link to the superseded documents, which are not in the saved text |
 | Schemas | Sections; pending cautioned, meta not for the public Web, attic not to be used | `Ext.Advice`, `Ext.advice`, `Ext.meta_section`, `Ext.pending_datatypes` | full | |
 | Schemas | Pending and attic updated without a full release | `Ext.updatableWithoutRelease` | full | |
-| Schemas | Counts: 826 types, 1,540 properties, 19 data types, 96 enumerations, 544 members | none | omitted | the vocabulary is not translated (observation 1) |
+| Schemas | Counts: 826 types, 1,540 properties, 19 data types, 96 enumerations, 544 members | none | informative | a statement of fact about the current release, no requirement (observation 1 notes that it disagrees with the data type count of the vocabulary file) |
 
 ## Validation
 

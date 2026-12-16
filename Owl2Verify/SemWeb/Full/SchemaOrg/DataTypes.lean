@@ -85,9 +85,9 @@ def isYMD : List Char → Bool
     | _, _, _ => false
   | _ => false
 
-/-- `schema:Date` "A date value in ISO 8601 date format."  Simplified: only the extended
-    calendar date `CCYY-MM-DD` (the form `schema:DateTime` uses); ISO 8601's reduced,
-    ordinal, week and basic forms are not accepted. -/
+/-- An example instance of the ISO 8601 date parameter (`DTParams.isISODate`), NOT the
+    specification: only the extended calendar date `CCYY-MM-DD` (the form `schema:DateTime`
+    uses); ISO 8601's reduced, ordinal, week and basic forms are not accepted. -/
 def isDateLex (cs : List Char) : Bool := isYMD cs
 
 /-- The time zone suffix `[Z|(+|-)hh:mm]` (empty allowed).  hh 00-23, mm 00-59 (choice: the
@@ -150,7 +150,8 @@ def durationComponents : List Char → List Char → Bool → Bool → Nat → B
                    else c == 'Y' || c == 'M' || c == 'D' || c == 'W'
       okNum && okDes && durationComponents cs [] afterT true n
 
-/-- `schema:Duration` lexical check (see `durationComponents`); `PnW` must stand alone. -/
+/-- An example instance of the ISO 8601 duration parameter (`DTParams.isISODuration`), NOT the
+    specification (see `durationComponents`); `PnW` must stand alone. -/
 def isDurationLex : List Char → Bool
   | 'P' :: cs =>
     (if cs.contains 'W' then cs.getLast? == some 'W' && digits (cs.dropLast) else true) &&
@@ -173,6 +174,10 @@ structure DTParams where
   isCssSelector : String → Bool
   /-- `schema:XPathType` "Text representing an XPath (typically but not necessarily version 1.0)." -/
   isXPath : String → Bool
+  /-- `schema:Date` "A date value in ISO 8601 date format." (the date forms of ISO 8601). -/
+  isISODate : String → Bool
+  /-- `schema:Duration` "use ISO 8601 duration format" (the duration forms of ISO 8601). -/
+  isISODuration : String → Bool
   /-- The unit-of-measure names allowed for a quantity kind (not listed by the vocabulary). -/
   isUnit : DTKind → String → Bool
 
@@ -193,15 +198,15 @@ def conforms (P : DTParams) : DTKind → String → Bool
   | .number, s => isNumberLex s.toList
   | .integer, s => isIntegerLex s.toList
   | .float, s => isFloatLex s.toList
-  | .date, s => isDateLex s.toList
+  | .date, s => P.isISODate s
   | .dateTime, s => isDateTimeLex s.toList
   | .time, s => isTimeLex s.toList
   | .cssSelector, s => P.isCssSelector s
   | .xpath, s => P.isXPath s
   | .pronounceableText, _ => true
-  | .quantity, s => isNumberUnit P .quantity s.toList || isDurationLex s.toList
+  | .quantity, s => isNumberUnit P .quantity s.toList || P.isISODuration s
   | .distance, s => isNumberUnit P .distance s.toList
-  | .duration, s => isDurationLex s.toList
+  | .duration, s => P.isISODuration s
   | .energy, s => isNumberUnit P .energy s.toList
   | .mass, s => isNumberUnit P .mass s.toList
 
@@ -240,6 +245,8 @@ theorem conforms_parent (P : DTParams) (k p : DTKind) (s : String)
 def exampleParams : DTParams where
   isURL s := s.startsWith "http://" || s.startsWith "https://"
   isCssSelector s := !s.isEmpty
+  isISODate s := isDateLex s.toList
+  isISODuration s := isDurationLex s.toList
   isXPath s := !s.isEmpty
   isUnit k u := match k with
     | .distance => u ∈ ["ft", "m", "km", "in"]

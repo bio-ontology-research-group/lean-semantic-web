@@ -9,6 +9,8 @@ import Owl2Verify.SemWeb.Full.ActivityPub.Witness
 import Owl2Verify.SemWeb.Full.ActivityPub.Examples
 import Owl2Verify.SemWeb.Full.ActivityPub.Network
 import Owl2Verify.SemWeb.Full.ActivityPub.Misc
+import Owl2Verify.SemWeb.Full.ActivityPub.Gaps
+import Owl2Verify.SemWeb.Full.ActivityPub.Delivery
 /-!
   Owl2Verify.SemWeb.Full.ActivityPub
 
@@ -38,6 +40,12 @@ import Owl2Verify.SemWeb.Full.ActivityPub.Misc
     `acceptLiteral_fails` shows the printed 7.5 sentence corrected by the errata cannot be met.
   * `Misc` — collection types (5.1-5.8), Public visibility (5.6), the private-by-default note
     (7.1), B.3 / B.4 / B.11, identifier checks on the examples (3.1).
+  * `Gaps` — paging with a page-size bound (5, B.9), Tombstones with timestamps (6.4, Example
+    17), the form-encoded `proxyUrl` request (4.1), bounded recursion in client addressing
+    (6.1), HTTP caching (6, 7), asynchronous delivery with retries and exponential back-off
+    (7.1, B.7), rate limiting (B.7, B.8), sanitising markup (B.10), counters on Undo (6.10).
+  * `Delivery` — every delivery POST of the reference server carries `object` / `target` as
+    its type requires (7).
 
   Coverage, limits and observations: audit/semweb/coverage/activity-pub.md.
 -/

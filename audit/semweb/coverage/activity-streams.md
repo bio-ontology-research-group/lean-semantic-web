@@ -20,9 +20,9 @@ All examples and table rows were converted mechanically from the saved HTML (scr
 ## Summary
 
 - Items in the inventory: 113 (rows of the coverage table).
-- Status counts: full 71, simplified 19, parameter 10, omitted 13.
-- Lean: 4,535 lines (4,482 in 19 part files under `Owl2Verify/SemWeb/Full/ActivityStreams/` plus
-  53 in `Owl2Verify/SemWeb/Full/ActivityStreams.lean`); 326 theorems, no `example` declarations.
+- Status counts: full 74, simplified 19, parameter 11, omitted 6, informative 3.
+- Lean: 4,654 lines (4,600 in 20 part files under `Owl2Verify/SemWeb/Full/ActivityStreams/` plus
+  54 in `Owl2Verify/SemWeb/Full/ActivityStreams.lean`); 334 theorems, no `example` declarations.
   All 32 Core examples, all 158 Vocabulary examples that are JSON, the 12 errata versions and 45
   test-suite documents are encoded and checked.
 - Nothing is imported from other modules of `Owl2Verify.SemWeb`; JSON values, the context and the
@@ -35,8 +35,9 @@ All examples and table rows were converted mechanically from the saved HTML (scr
   2. What the documents delegate or leave to judgment is a parameter: URI syntax, HTML markup
      detection, the table of extension types and properties that "overlap" with the vocabulary,
      extension types that extend Link, remote contexts, the Unicode Bidi_Class table, and the
-     dereferencing of collection pages. Implementation obligations (privacy, security, rendering,
-     support for Place properties) are omitted.
+     dereferencing of collection pages. Obligations on implementations are predicates on what an
+     implementation supports or documents (Extended and Place properties, privacy documentation);
+     security, rendering and the publisher duties of Core 9.2.1 are omitted.
   3. Several clauses are the author's reading of loose text: the "Domain" rows as restrictions on
      typed nodes (a separate severity), Core 9.1 "must include properties and types" read with Core
      4.1, the AS1 terms as MUST-level, `items`/`orderedItems` as SHOULD-level, and the fallback order
@@ -91,7 +92,7 @@ brackets.
 | Core 4.3 | five actor types | `actorTypes`, `actor_types_section32` | full | |
 | Core 4.3 | VCard SHOULD be used for Person, Group, Organization metadata | none | omitted | a recommendation about other vocabularies, with no test in a document |
 | Core 4.4 | Activity properties | `core44ActivityTerms`, `core44_46_vs_vocab` | full | |
-| Core 4.4 | passive or imperative use | none | omitted | the text says no processing model is defined |
+| Core 4.4 | passive or imperative use | none | informative | The text says implementations are "free to use" Activities passively or imperatively and that no normative processing model is defined: a permission, no requirement. |
 | Core 4.5 | IntransitiveActivity "do not have an object property" | `Code.intransitiveObject`, `intransitive_object` | full | |
 | Core 4.6 | Collection properties; `items` for unordered, `orderedItems` for ordered | `core46CollectionTerms`, `Code.itemsForm`, `items_forms` | simplified | no RFC 2119 keyword: treated as SHOULD (Observation 5) |
 | Core 4.6.1 | CollectionPage `partOf`, `next`, `prev`; OrderedCollectionPage extends both and adds `startIndex` | `core461PageTerms`, `ordered_page_two_parents`, `core44_46_vs_vocab` | full | |
@@ -112,27 +113,27 @@ brackets.
 | Core 5.1 (errata) | `"@type": "@id"` in Example 29 and in the paragraph | `ctxEx29`, `ex29_expansion` | full | |
 | Core 5.1 | compact IRIs SHOULD be avoided except for names and `type` values | `Code.compactIriValue`, `iriRefCodes` | full | |
 | Core 5.2 | re-serialization SHOULD preserve the original context; Examples 30, 31 | `compactKey`, `reserializeKeys`, `reserialize_example30` | simplified | keys only; compaction cases of JSON-LD-API 6.5 used by the example |
-| Core 6 | privacy MUSTs on implementations (document what is collected, why, with whom) | none | omitted | obligations on implementations' documentation, no formal content |
+| Core 6 | privacy MUSTs on implementations (document what is collected, why, with whom) | `PrivacyDocumentation`, `PrivacyDocumented`, `privacy_complete`, `privacy_missing_e` (Implementations) | full | The five items (a) to (e) of the MUST and the requirement that they are open, public and communicated, as a predicate on what an implementation has documented. |
 | Core 7 | security considerations | none | omitted | advisory; the one MUST ("take reasonable measures") has no formal content |
 | Core 8.1 | media type; `profile` parameter "MUST be quoted", list of URIs | `profileValue`, `profileParam`, `mediaType_checks` | parameter | URI syntax is a parameter |
 | Core 8.1 | `application/ld+json; profile=...` SHOULD be equivalent | `rulesFor` | full | |
-| Core 8.1 (errata) | fragment identifiers as in RDF syntaxes | none | omitted | delegated to RDF 1.1 Concepts |
+| Core 8.1 (errata) | fragment identifiers as in RDF syntaxes | `FragmentTreatment`, `FragmentsAsInRdf`, `fragments_refl` (Implementations) | parameter | The treatment of fragment identifiers of RDF 1.1 Concepts is the argument `rdfConcepts`; the clause says the treatment for application/activity+json is that one. |
 | Core 9 | examples, notes non-normative | (ExCheck files treat examples as checks, not as rules) | full | |
 | Core 9.1 | conforming documents: no AS1 syntax; vocabulary terms; equivalent AS types with other vocabularies; no disallowed JSON-LD features; extensions per Section 5 | `checkDoc`, `Code.as1Term`, `Code.noVocabTerm`, `usesVocabulary`, `usesOther`, `Code.extTypeWithoutCore`, `Code.contextBadValue` | simplified | "must include properties and types" read with Core 4.1 (Observation 2) |
 | Core 9.2.1 | publishers make conforming documents available, consider privacy and security | none | omitted | implementation behaviour |
 | Core 9.2.2 | consumers tolerate AS1, ignore inapplicable properties | `as1ToAs2`, `consumerView` | full | |
-| Core 9.2.2 | consumers faithfully translate into other formats | none | omitted | no formal content |
+| Core 9.2.2 | consumers faithfully translate into other formats | none | informative | no formal content |
 | Core App. B | media types `stream+json`/`json` follow AS1, `activity+json` AS2 | `Rules`, `rulesFor`, `mediaType_checks` | full | |
 | Core App. B | `id`, `objectType`, `verb`, `displayName` aliases; `title` as extension; `post` to Create/Add | `as1ToAs2`, `as1_post`, `as1_converted_no_reserved` | full | |
 | Core App. B | `upstreamDuplicates`, `downstreamDuplicates` SHOULD be avoided | `Code.as1Duplicates` | full | |
 | Core App. C | Example 32 | `coreEx32_verdict` | full | |
-| Vocab 1 | implementations MUST be able to (de)serialize the Extended properties | none | omitted | implementation capability |
+| Vocab 1 | implementations MUST be able to (de)serialize the Extended properties | `Implementation`, `extendedProps`, `CapableOfExtended`, `fullImpl_extended`, `extended_violation` (Implementations) | simplified | An implementation serializes and deserializes every Extended property; the Extended properties are read as the properties of Section 4 that no Core type of Core 4 lists. Status simplified: "Extended properties" is read by the translator; the text does not define the set. |
 | Vocab 1.1 | `xsd:dateTime` values per Core 2.3 | `checkOne` (dateTime ranges), `Code.badDateTime` | full | |
 | Vocab 2 | 8 core type rows (URI, Extends, Disjoint With, Properties) | `Cls`, `ClsInfo`, `clsInfo`, `cls_uris`, `inherits_eq_extends` (Vocab, VocabChecks) | full | |
 | Vocab 2 | IntransitiveActivity "Inherits all properties from Activity except object" | `ClsInfo.exceptProps`, `listedProps` | full | |
 | Vocab 3 | implementations "MUST avoid using extension types or properties that unduly overlap" | `Config.overlapTypes`, `Config.overlapProps` | parameter | "unduly overlap" is a judgment |
 | Vocab 3.1 | 28 activity type rows | `clsInfo`, `activity_types` | full | |
-| Vocab 3.1 | notes of the activity types (meaning of actor, object, target, origin per type) | none | omitted | prose meaning without formal content |
+| Vocab 3.1 | notes of the activity types (meaning of actor, object, target, origin per type) | none | informative | prose meaning without formal content |
 | Vocab 3.1 | Question: "MUST NOT have both" `anyOf` and `oneOf` | `Code.questionAnyAndOne` | full | |
 | Vocab 3.2 | 5 actor type rows | `clsInfo`, `actor_types_section32` | full | |
 | Vocab 3.3 | 13 object and link type rows | `clsInfo`, `link_types` | full | |
@@ -152,7 +153,7 @@ brackets.
 | Vocab 5.1 | Primary/Secondary, public/private audiences (`to`, `bto`, `cc`, `bcc`) | `audienceOf`, `audience`, `audience_examples` | full | |
 | Vocab 5.1 | intermediary MUST remove `bto`/`bcc`; SHOULD keep `to`/`cc` | `redistribute`, `redistribute_removes`, `audience_examples` | full | removal at every level |
 | Vocab 5.2 | relationships (non-normative); Examples 145-148 | `Cls.Relationship`, `vocEx145_verdict` ... | full | Example 146 see Observation 4 |
-| Vocab 5.3 | consumers supporting Place MUST support its properties | none | omitted | implementation capability |
+| Vocab 5.3 | consumers supporting Place MUST support its properties | `placeProps`, `SupportsPlaceProps`, `fullImpl_place`, `place_violation` (Implementations) | full | An implementation that supports Place supports longitude, latitude, radius, altitude and accuracy, the properties named in 5.3. |
 | Vocab 5.4 | questions (non-normative); Examples 151-154 | `vocEx151_verdict` ... | full | |
 | Vocab 5.5 | inverse activities, semantically distinct | `inversePairs`, `inverse_pairs_distinct` | full | |
 | Vocab 5.6 | microsyntaxes; publishers SHOULD use `tag` | none | omitted | no test in a document beyond the `tag`/`Mention` rows |

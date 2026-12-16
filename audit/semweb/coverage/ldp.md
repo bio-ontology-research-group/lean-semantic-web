@@ -9,8 +9,8 @@
 
 ## Summary
 
-- Inventory: 145 items (113 full, 9 simplified, 8 parameter, 15 omitted); before the completion pass 139 items (87 full, 27 simplified, 7 parameter, 18 omitted). One row per numbered clause (a clause with two separate obligations has two rows), one row per Section 2 term, and one row per group of examples.
-- Lean: 5565 lines in 17 files; 260 theorems (no `example` declarations), of which 63 are `decide +kernel` checks on the executable model (Examples 1 to 25 and checks for clauses without examples), 14 are checks of the vocabulary and document data, 3 check the `Accept-Post` grammar, and the rest are proofs. Main result: `serve_conforms` (Misc): the reference server `serve` satisfies all 51 transition clauses (`ServerClauses`) for every policy, state and request; `serve_conforming` restates it as Section 3's conforming server. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; every theorem depends at most on `propext`, `Classical.choice`, `Quot.sound`.
+- Inventory: 145 items (117 full, 7 simplified, 9 parameter, 1 omitted, 11 informative). One row per numbered clause (a clause with two separate obligations has two rows), one row per Section 2 term, and one row per group of examples.
+- Lean: 5677 lines in 18 files; 268 theorems (no `example` declarations), of which 63 are `decide +kernel` checks on the executable model (Examples 1 to 25 and checks for clauses without examples), 14 are checks of the vocabulary and document data, 3 check the `Accept-Post` grammar, and the rest are proofs. Main result: `serve_conforms` (Misc): the reference server `serve` satisfies all 51 transition clauses (`ServerClauses`) for every policy, state and request; `serve_conforming` restates it as Section 3's conforming server. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; every theorem depends at most on `propext`, `Classical.choice`, `Quot.sound`.
 - How the translation is organised: the MUST / MUST NOT clauses (and the SHOULD clauses with checkable content) are `Prop`-valued predicates about ANY server transition (state before, request, response, state after) in `Clauses`; `Server` is one executable server; `Proofs*` and `Misc` prove that this server satisfies each clause. So each clause predicate is a translation of the text, and the server shows the clauses can be met together.
 - The three most important limits, in plain words: (1) HTTP itself, Turtle and JSON-LD parsing and writing, URI resolution (and the URI grammar of RFC 3986 in the `Prefer` parameters), the patch languages and the server's own content constraints are parameters (`Policy`, `Req.patch`); requests and responses are records of the headers the clauses mention, not bytes, and content negotiation is reduced to q-values over the two RDF media types. (2) Two PUT clauses are proved only in part: 4.2.4.1 replaces the stored triples that are not server-managed (properties a server handles specially, such as `dcterms:modified`, are not modelled), and the round trip of 4.2.4.2 / the 4.2.4.3 note is checked on examples only, because in general it fails for membership triples left stale by a configuration change (Observation 8). Obligations on what a client assumes (4.3.1.7, 4.3.1.8, 4.3.1.9, 4.3.1.13) and SHOULDs about vocabulary choice have no formal content. (3) Where the document leaves behaviour open (no requested interaction model, several or no `insertedContentRelation` triples, membership triples after a configuration change, whether membership triples are part of a container's state, containers of resources created by PUT, conflicting hints) the model makes one documented choice or makes it a policy flag; Examples 14 and 16 cannot be reproduced literally because they disagree with other examples or with 5.2.1.4 (Observations 9, 10).
 
@@ -18,9 +18,9 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction (non-normative) | - | omitted | Non-normative prose; no formal content. |
+| 1 | Introduction (non-normative) | - | informative | Non-normative prose; no formal content. |
 | 2 | Link (relationship between two resources by URI) | `LinksTo`, `Link` (HTTP Link header value), `ex2_links` | full | A representation links to `b` when one of its triples names `b`; the HTTP `Link` header is its own datatype. |
-| 2 | Linked Data (Berners-Lee) | - | omitted | Definition delegated to LINKED-DATA; no formal content. |
+| 2 | Linked Data (Berners-Lee) | - | informative | Definition of a term delegated to LINKED-DATA; states no requirement. |
 | 2 | Client | `Client`, `Log`, `runLog`, `Req` | full | A client is the sequence of requests it sends; running a server on it gives the exchange log. Connections are RFC 7230 (parameter, 4.2.1.1). |
 | 2 | Server | `ServerProgram`, `serve`, `Server` (state), `runLog` | full | A transition function from state and request to response and state. Connections, roles per connection and intermediaries are RFC 7230 matters (parameter, 4.2.1.1). |
 | 2 | LDP Resource (LDPR) | `Res`, `Model`, `LdpClass.resource` | full | A hosted resource with its interaction model. |
@@ -37,7 +37,7 @@
 | 2 | LDP-server-managed triples | `managedShape`, `managedNow`, `serverManagedTriples` | full | Containment and membership triples: the only triples LDP 1.0 constrains (the same two classes the minimal-container definition subtracts); the definition excludes constraints "imposed ... by server implementation decisions", which are `Policy.acceptable`. |
 | 2.1 | Namespace `http://www.w3.org/ns/ldp#` and prefixes | `ns`, `ldp`, `V.*` | full | Prefixes other than `ldp:` are expanded in the examples. |
 | 3 | Status of sections (normative / non-normative) | `sectionStatus`, `sectionHeadings`, `sectionStatus_vs_headings` | full | Transcribed as printed and compared with the headings (Observations 13, 17). |
-| 3 | Conforming LDP client | `ConformingClientLog`, `clientPreserves` | simplified | On an exchange log: the observable MUST (4.3.1.11). The epistemic MUSTs 4.3.1.7, 4.3.1.8, 4.3.1.13 have no content on a log; HTTP client conformance is RFC 7230. |
+| 3 | Conforming LDP client | `ConformingClient`, `ConformingClientLog`, `clientPreserves`, `AssumesMultipleTypes`, `AssumesTypesChange`, `AssumesOpenPredicates`, `ProcessesIgnoredHints` | parameter | Section 3 conforming client: HTTP client conformance (RFC 7230) is the argument `httpConforming`; the LDP rules are 4.3.1.7, 4.3.1.8, 4.3.1.9, 4.3.1.13 on the client assumptions, 4.3.1.11 and the SHOULDs 4.2.4.5, 5.2.3.1 on its exchange log. |
 | 3 | Conforming LDP server (sections 4 and 5 when serving LDPRs / LDPCs; other resources unconstrained) | `ConformingServer`, `ServerClauses`, `serve_conforms`, `serve_conforming`, `runLog_conforms`, `serve` (404 branch) | full | The reference server satisfies every transition clause (51 predicates); requests to unhosted URIs get 404 and no LDP headers, except creation by PUT when the policy allows it. |
 | 4.2.1.1 | Servers MUST be HTTP/1.1 conformant | `Req`, `Resp` | parameter | Delegated to RFC 7230; only the headers the clauses mention are modelled. |
 | 4.2.1.2 | Servers MAY host a mixture of LDP-RS and LDP-NR | `Model`, `serve` | full | `srv` states in `Examples2` mix both. |
@@ -70,17 +70,17 @@
 | 4.2.8.2 | `Allow` header lists the supported methods | `c4_2_8_2`, `c4_2_8_2'`, `allowList`, `serve_c4_2_8_2` | full | 405 iff method not in Allow. |
 | 4.3.1.1 | RS MUST be a conforming LDPR; client MAY infer rdf:type ldp:Resource | `c4_3_1_1`, `Model.typeLinks`, `LdpClass.isA`, `LdpClass.inferable` | full | The inference is not materialised (as the clause allows). |
 | 4.3.1.2 | SHOULD have at least one explicit rdf:type | `c4_3_1_2` | full | Predicate on representations; the reference server does not enforce it (a SHOULD), so it is not in `ServerClauses`. |
-| 4.3.1.3 | MAY have rdf:type ldp:RDFSource | - | omitted | MAY; nothing to check. |
+| 4.3.1.3 | MAY have rdf:type ldp:RDFSource | - | informative | MAY only (a permission); nothing to check. |
 | 4.3.1.4 | MUST provide an RDF representation for LDP-RS | `c4_3_1_4`, `serve_c4_3_1_4` | full |  |
-| 4.3.1.5 | SHOULD reuse existing vocabularies | - | omitted | No formal content. |
-| 4.3.1.6 | SHOULD use standard vocabularies | - | omitted | No formal content. |
-| 4.3.1.7 | Clients MUST assume multiple rdf:type triples | `multiple_types` | simplified | Witness that the state model allows it; an obligation on what a client assumes has no content on requests or logs. |
-| 4.3.1.8 | Clients MUST assume rdf:type values change | `types_change` | simplified | Witness; epistemic, as 4.3.1.7. |
-| 4.3.1.9 | Clients SHOULD assume the predicate set is open | - | omitted | Epistemic client assumption. |
+| 4.3.1.5 | SHOULD reuse existing vocabularies | `ReusesVocabularies` | simplified | Predicate on a representation; what makes a predicate a duplicate of an existing term is the argument `duplicate`, which the text leaves undefined. |
+| 4.3.1.6 | SHOULD use standard vocabularies | `UsesStandardVocabularies` | simplified | Predicate on a representation; the set of standard vocabularies (the text names Dublin Core, RDF, RDF Schema and says "such as") and "whenever possible" are the arguments `standard` and `possible`. |
+| 4.3.1.7 | Clients MUST assume multiple rdf:type triples | `AssumesMultipleTypes`, `anyGraph_multiple`, `multiple_types` | full | The client treats as possible every state obtained by adding an rdf:type triple with another object to a possible state (the set of possible graphs of a `ClientAssumptions`). |
+| 4.3.1.8 | Clients MUST assume rdf:type values change | `AssumesTypesChange`, `anyGraph_change`, `types_change` | full | The client treats as possible every state in which an rdf:type triple of a possible state is replaced by one with another object. |
+| 4.3.1.9 | Clients SHOULD assume the predicate set is open | `AssumesOpenPredicates`, `anyGraph_open`, `small_violates_open` | full | The client treats as possible every state obtained by adding a triple with a predicate the state does not yet use; a client with a bounded set of states violates it. |
 | 4.3.1.10 | Servers MUST NOT require inferencing; LDP content explicit | `c4_3_1_10`, `serve_c4_3_1_10` | full | Corrected (NDW-5): for every LDP-RS the stored triples and the membership triples in which it is the membership resource are explicit; a container's own membership triples in its representation when the policy counts them as its state (Observation 18). |
 | 4.3.1.11 | Client MUST preserve unchanged triples on PUT | `c4_3_1_11`, `clientPreserves`, `lastGraph`, `client_clauses`, `put_roundtrip` | full | On one retrieval and on a whole exchange log; `changed` (the client's intent) is an argument. |
 | 4.3.1.12 | Clients MAY give hints | `Req.prefer`, `Hints` | full |  |
-| 4.3.1.13 | Clients MUST process responses that ignore hints | `select` (hint-ignoring branches) | omitted | Client obligation. |
+| 4.3.1.13 | Clients MUST process responses that ignore hints | `ProcessesIgnoredHints`, `anyGraph_processes` | full | For every conforming server and request, the client processes the response to the request with its Prefer header removed, which is what a hint-ignoring server sends. |
 | 4.3.2.1 | Turtle when Accept names text/turtle (ties go to Turtle) | `c4_3_2_1`, `negotiate`, `qOf`, `serve_c4_3_2_1`, `negotiation_cases` | full | Content negotiation of RFC 7231 is reduced to q-values with the most specific covering range, between the two RDF media types the server offers. |
 | 4.3.2.2 | SHOULD respond text/turtle when Accept absent | `c4_3_2_2`, `serve_c4_3_2_2` | full |  |
 | 4.3.2.3 | JSON-LD when Accept includes it, unless negotiation / Turtle | `c4_3_2_3`, `serve_c4_3_2_3` | full | Strictly higher quality than Turtle. |
@@ -97,7 +97,7 @@
 | 5.1.1 | Retrieving only minimal-container triples | `select`, `Parts.sel`, `serve_c5_2_1_5` | full |  |
 | 5.1.1 | Examples 17 and 18 | `ex18_minimal`, `ex17_parse` | full |  |
 | 5.2.1.1 | LDPC MUST be a conforming LDP-RS; MAY infer ldp:RDFSource | `c5_2_1_1`, `LdpClass.inferable` | full |  |
-| 5.2.1.2 | MAY have rdf:type ldp:Container | - | omitted | MAY. |
+| 5.2.1.2 | MAY have rdf:type ldp:Container | - | informative | MAY only (a permission); nothing to check. |
 | 5.2.1.3 | SHOULD NOT use rdf:Bag, rdf:Seq, rdf:List | `c5_2_1_3` | full | Predicate on representations; not enforced by the reference server (a SHOULD NOT about client-chosen content). |
 | 5.2.1.4 | Link rel=type for the container type on all responses | `c5_2_1_4`, `serve_c5_2_1_4` | full |  |
 | 5.2.1.4 | Valid container type URIs | `LdpClass.iri`, `Model.typeLinks` | full |  |
@@ -116,7 +116,7 @@
 | 5.2.3.6 | SHOULD use Content-Type to determine format | `c5_2_3_6`, `serve_c5_2_3_6`, `planPost` | full | A creation succeeds only with an accepted media type for the kind of entity; an absent type of an RDF entity is read as Turtle (6.2.6 allows inference). Entities arrive already parsed (Turtle / JSON-LD parsing is a parameter). |
 | 5.2.3.7 | Null relative URI denotes the created resource | `c5_2_3_7`, `serve_c5_2_3_7`, `Policy.resolve_null` | full | `resolve_null` is the assumed property of the parameter `resolve`. |
 | 5.2.3.8 | SHOULD assign URI by server rules | `Policy.mint` | parameter |  |
-| 5.2.3.9 | SHOULD allow creation without knowledge of constraints | - | omitted | No formal content. |
+| 5.2.3.9 | SHOULD allow creation without knowledge of constraints | - | omitted | No formal content. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | 5.2.3.10 | MAY use Slug as a hint | `Req.slug`, `Policy.mint`, `ex16_post_advisor` | full |  |
 | 5.2.3.11 | SHOULD NOT re-use URIs | `c5_2_3_11`, `serve_c5_2_3_11`, `Server.used`, `no_reuse` | full | A candidate in `used` is refused with 409. |
 | 5.2.3.12 | Associated LDP-RS for a created LDP-NR with describedby link (context = the NR) | `c5_2_3_12`, `serve_c5_2_3_12`, `nr_post` | full |  |
@@ -131,14 +131,14 @@
 | 5.2.8.1 | LDP-NR with associated LDP-RS: same describedby link on responses | `c5_2_8_1`, `serve_c5_2_8_1`, `nr_get_options` | full |  |
 | 5.3.1.1 | BC MUST be a conforming LDPC; client MAY infer ldp:Container | `c5_x_1_1`, `LdpClass.inferable` | full |  |
 | 5.4.1.1 | DC MUST be a conforming LDPC; client MAY infer ldp:Container | `c5_x_1_1`, `LdpClass.inferable` | full |  |
-| 5.4.1.2 | DC SHOULD use ldp:member when no obvious predicate | `V.member`, `ex18Graph` | omitted | SHOULD about vocabulary choice. |
+| 5.4.1.2 | DC SHOULD use ldp:member when no obvious predicate | `DcUsesMember`, `dcUsesMember_default`, `dcUsesMember_other`, `V.member`, `ex18Graph` | simplified | `ldp:member` is required when the argument `obvious` (the application predicate, if any) is `none`; "obvious" has no criterion in the text. |
 | 5.4.1.3 | Exactly one ldp:membershipResource triple | `c5_4_1_3`, `readConfig`, `readConfig_sound` | full | Checked at creation and on PUT / PATCH (`containerWf`). |
 | 5.4.1.4 | Exactly one hasMemberRelation or isMemberOfRelation triple | `c5_4_1_4`, `readConfig`, `readConfig_sound` | full |  |
 | 5.4.1.4.1 | Pattern 1: exactly one hasMemberRelation = membership predicate | `c5_4_1_4_1`, `readConfig_sound` | full |  |
 | 5.4.1.4.2 | Pattern 2: exactly one isMemberOfRelation = membership predicate | `c5_4_1_4_2`, `readConfig_sound` | full |  |
 | 5.4.1.5 | DC behaves as if it had insertedContentRelation MemberSubject | `c5_4_1_5`, `finishCfg`, `memberDerived_subject`, `direct_cfg_icr` | full | A DC graph may contain only that value. |
 | 5.4.2.1 | POST updates the membership triples, consistent with exposed predicates | `c5_4_2_1`, `serve_c5_4_2_1`, `Config.shape_triple`, `config_change_stale` | full | Proved for the triple added by the POST; earlier membership triples after a change of configuration keep their old shape (Observation 8). |
-| 5.4.2.1 | Membership triples MAY be modified by other means | `Res.members` | omitted | No operation other than POST / DELETE touches them. |
+| 5.4.2.1 | Membership triples MAY be modified by other means | `Res.members` | informative | MAY only (a permission); the preceding MUSTs of 5.4.2.1 are translated in their own rows. |
 | 5.4.3.1 | Delete of a created member removes the membership triple | `c5_4_3_1`, `serve_c5_4_3_1`, `deleteUpd` | full | Stated for both membership patterns (the text says "object of a membership triple", Observation 11); also done for Indirect Containers (allowed by the note of 5.2.5.1). |
 | 5.5.1.1 | IC MUST be a conforming DC; client MAY infer ldp:Container | `c5_x_1_1`, `LdpClass.parent` (behavioural conformance), `LdpClass.inferable`, `vocabulary_matches_inferences`, `hierarchy_indirect_differs` | full | Conformance is behaviour; the inferable type is `ldp:Container`, which the vocabulary file matches (Observation 1 refuted, NDW-1). |
 | 5.5.1.2 | IC: exactly one insertedContentRelation; member-derived URI is the object of the triple with predicate ICR | `c5_5_1_2`, `memberDerived`, `readConfig_sound`, `icr_several_refused` | full | More than one (or no) such triple: the creation is refused with 400, a choice where the document leaves it open (Observation 7). Only the triples of the entity are searched, whatever their subject. |
@@ -146,20 +146,20 @@
 | 5.5.2.1 | IC with ICR other than MemberSubject adds contains triple | `c5_5_2_1`, `serve_c5_5_2_1`, `ex16_contains_not_member` | full |  |
 | 6.1.1 | Membership not exclusive | `membership_not_exclusive` | full | Non-normative; checked. |
 | 6.1.2 | Servers should not re-use URIs | `c5_2_3_11` | full | Non-normative. |
-| 6.2.1 to 6.2.6 | Informative remarks on HTTP (extra formats, other update methods, 404 after DELETE, effects on other resources, PATCH formats, inferring content type) | `delete_then_404` | simplified | Non-normative; 6.2.3 proved, others no formal content. |
-| 6.3.1 to 6.3.3 | Informative remarks on RDF (subjects, extra triples about members, several types) | `Parts.memberInfo`, `Parts.contentInfo`, `multiple_types` | simplified | Non-normative; 6.3.2 as the policy `inlineMembers`. |
+| 6.2.1 to 6.2.6 | Informative remarks on HTTP (extra formats, other update methods, 404 after DELETE, effects on other resources, PATCH formats, inferring content type) | `delete_then_404` | informative | Non-normative section 6.2 with no RFC 2119 keyword (can, could, might, usually); 6.2.3 is checked by `delete_then_404`. |
+| 6.3.1 to 6.3.3 | Informative remarks on RDF (subjects, extra triples about members, several types) | `Parts.memberInfo`, `Parts.contentInfo`, `multiple_types` | informative | Non-normative section 6.3 with no RFC 2119 keyword; 6.3.2 is the policy `inlineMembers`. |
 | 7.1.1 | Accept-Post syntax (# media-range) | `MediaRange`, `parseAcceptPost`, `parseMediaRange`, `parseMParam`, `qsBody`, `isToken`, `parseAcceptPostLine`, `renderAcceptPost`, `acceptPost_example`, `acceptPost_grammar`, `acceptPost_roundtrip`, `acceptPost_written` | full | RFC 7231 media-range (without accept-params) and the RFC 7230 list rule transcribed and checked; the server's `Resp.acceptPost` holds concrete media types, which it writes in this syntax. Observation 19. |
 | 7.1.2 | Accept-Post SHOULD appear on OPTIONS; presence implies POST allowed | `c7_1_2`, `serve_c7_1_2` | full | Iff. |
-| 7.1.3 | IANA registration | - | omitted | Registration template; no formal content. |
+| 7.1.3 | IANA registration | - | informative | Registration template (header name, protocol, author); no requirement on documents or servers. |
 | 7.2.1 | Prefer return=representation: summary | `Hints` | full |  |
 | 7.2.2.1 | include parameter and `ldp-uri-list` ABNF | `parseParam`, `parseUriList`, `prefer_grammar`, `ex17_parse` | parameter | The ABNF is implemented; `URI` of RFC 3986 is the parameter `uriOk` (default `simpleUri`). |
 | 7.2.2.2 | omit parameter | `parseParam`, `ex22_parse` | parameter | As above. |
 | 7.2.2.3 | Conflicting hints: no requirement | `select`, `prefer_conflict_and_unknown` | full | Choice: treated as no hints. |
 | 7.2.2.4 | Defined URIs: containment, membership, minimal-container (and PreferEmptyContainer) | `Portion`, `Portion.ofIri`, `prefer_portions` | full |  |
 | 7.2.3 | Examples 19 to 25 | `ex19_full`, `ex21_minimal`, `ex23_omit`, `ex25_membership` | full | Under the policy `inlineMembers`. |
-| 8.1 | describedby link relation registration | `Link.rel = "describedby"` | omitted | IANA registration text; the relation name is used in 5.2.3.12 and 5.2.8.1. |
-| 9 | Security considerations (non-normative) | - | omitted |  |
-| A to C | Acknowledgements, change history, references | - | omitted |  |
+| 8.1 | describedby link relation registration | `Link.rel = "describedby"` | informative | Registration text for the IANA registry, no RFC 2119 keyword; the relation name is used in 5.2.3.12 and 5.2.8.1. |
+| 9 | Security considerations (non-normative) | - | informative | Non-normative section. |
+| A to C | Acknowledgements, change history, references | - | informative | Acknowledgements, change history and references state no requirement. |
 | Vocabulary | Ontology header (every statement: title, description, label, comment, publisher, creators, maker, created, namespace, prefix, seeAlso) | `ontologyHeader`, `ontologyHeader_counts` | full | Blank-node creators and maker written as their Turtle. |
 | Vocabulary | 29 terms (classes, properties, individuals) with label, comment, status, subClassOf, domain, range, equivalent, seeAlso, isDefinedBy | `vocabulary`, `vocabulary_length` | full | Generated mechanically from the Turtle file. |
 | Vocabulary | Comparison with the document | `documentTerms_defined`, `vocabularyOnly_length`, `kinds_of_document_terms`, `hierarchy_agrees_except_indirect`, `hierarchy_indirect_differs`, `figure_edges`, `stable_terms_cover_document`, `prefer_empty_archaic`, `prefer_portions`, `property_domains` | full | Fig. 2 and Fig. 3 are images; `figure_edges` encodes the edges as the surrounding prose describes them, not read from the images. Differences: Observations 1 to 4. |

@@ -7,12 +7,12 @@
 - Solid-OIDC, Version 0.1.0, 2022-03-28, W3C Solid Community Group ("Publication as Version 0.1.0 does not imply endorsement by the W3C Membership"); this version https://solidproject.org/TR/2022/oidc-20220328. Fetched from https://solidproject.org/TR/oidc. Saved: `.../src/oidc.html` (`oidc.txt`). Second document.
 - WebID 1.0, Web Identity and Discovery, **Draft Community Group Report, 05 March 2014**, WebID Community Group ("not a W3C Standard nor is it on the W3C Standards Track"; "internal draft document"). Fetched from https://www.w3.org/2005/Incubator/webid/spec/identity/. Saved: `.../src/webid.html` (`webid.txt`). Third document.
 - No errata pages exist for these documents. The Solid-OIDC test suite (https://solid.github.io/solid-oidc-tests/) was not used.
-- Lean files: `Owl2Verify/SemWeb/Full/SolidAuth.lean` (umbrella) and `Owl2Verify/SemWeb/Full/SolidAuth/{Rdf,Acp,AcpServer,AcpExamples,WebId,Oidc,Cross}.lean`, namespace `Owl2Verify.SemWeb.Full.SolidAuth`. The module imports no other `Owl2Verify` module; the small RDF term/graph layer is written afresh in the style of `SolidWac.Rdf` (nothing copied verbatim; `SolidWac` is neither imported nor edited). There is no earlier fragment module or audit report for ACP, Solid-OIDC or WebID, so every observation is new.
+- Lean files: `Owl2Verify/SemWeb/Full/SolidAuth.lean` (umbrella) and `Owl2Verify/SemWeb/Full/SolidAuth/{Rdf,Acp,AcpServer,AcpExamples,WebId,Oidc,Time,Cross}.lean`, namespace `Owl2Verify.SemWeb.Full.SolidAuth`. The module imports no other `Owl2Verify` module; the small RDF term/graph layer is written afresh in the style of `SolidWac.Rdf` (nothing copied verbatim; `SolidWac` is neither imported nor edited). There is no earlier fragment module or audit report for ACP, Solid-OIDC or WebID, so every observation is new.
 
 ## Summary
 
-- Inventory: 125 items (81 full, 15 simplified, 11 parameter, 18 omitted). ACP with its ontology: 63 rows; Solid-OIDC: 40 rows; WebID: 22 rows. Nothing is "omitted: not reached"; omitted rows are non-normative sections, permissions (MAY) and SHOULDs without formal content.
-- Lean: 2484 lines in 8 files; 81 theorems (no `example` declarations), of which 44 are pure `decide`/`rfl` checks of worked examples, ontology data and the reference servers, and the rest proofs (agreement of each executable definition with the proposition that transcribes its normative sentence; the pseudocode against the readings of the text; the reference servers against the server clauses). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` (scratch file outside the repository) on 22 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (some use a subset).
+- Inventory: 125 items (83 full, 13 simplified, 11 parameter, 3 omitted, 15 informative). ACP with its ontology: 63 rows; Solid-OIDC: 40 rows; WebID: 22 rows. Nothing is "omitted: not reached"; the three omitted rows are requirements without a formal model here (ACP 7.2 lifecycle SHOULD, Solid-OIDC 11.1 TLS, 11.2 SHOULDs); informative rows are non-normative sections and permissions (MAY).
+- Lean: 2556 lines in 9 files; 84 theorems and 2 `example` declarations, of which 44 are pure `decide`/`rfl` checks of worked examples, ontology data and the reference servers, and the rest proofs (agreement of each executable definition with the proposition that transcribes its normative sentence; the pseudocode against the readings of the text; the reference servers against the server clauses). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` (scratch file outside the repository) on 22 main theorems: only `propext`, `Classical.choice`, `Quot.sound` (some use a subset).
 - Central results: `matcherSat_iff`, `policySat_literal_iff`, `effectivePolicies_iff`, `mem_grantAccessModes` (ACP 6.2-6.5 executable = normative); `pseudocode_asWritten_eq_literal` / `pseudocode_fixed_eq_intended` with `ex431_literal` / `ex431_intended` (Observation 1); `ref_success_iff` (the reference ACP server grants exactly per 6.3); `refExchange_sound` (Solid-OIDC: an issued access token names a WebID whose profile lists the issuer and is bound to a valid DPoP key); `token_context_issuer_authoritative`, `jane_reads` (Solid-OIDC token feeding an ACP Context end to end).
 - The three most important limits, in plain words: (1) All cryptography and the protocols the documents build on (OAuth 2.0, OpenID Connect Core and Discovery, DPoP, JWT/JWK, UMA, TLS, VC validation) are parameters: the model checks that the right checks are called in the right places, not that they are secure. (2) HTTP, JSON-LD processing, Turtle/RDFa parsing and URI parsing/resolution are not modelled; requests and responses are records of the fields the clauses mention, and the resource hierarchy for ACP ancestors is a parameter. (3) Where the texts are inconsistent one documented reading is taken, most importantly ACP 6.4, whose literal text makes `acp:allOf`-only Policies unsatisfiable against the document's own example; both readings are provided and the literal one is the default.
 
@@ -22,9 +22,9 @@
 |---|---|---|---|---|
 | ACP 1.1 | RDF terminology (IRI, literal, blank node, graph, IRI equality, literal term equality) | `Term`, `Triple`, `Graph` | simplified | Literal datatype and language tag share one string field; equality is structural. |
 | ACP 1.2 | Namespace prefix table | `acpPrefixTable`, `acpNs` .. `owlNs` | full | |
-| ACP 1.3 | ACP terminology (non-normative) | - | omitted | Non-normative. |
-| ACP 1.4 | Example graphs (non-normative) | - | omitted | Checked anyway: `ex14_grant`, `ex14_carol`. |
-| ACP 1.5 | Data model diagram (non-normative) | - | omitted | |
+| ACP 1.3 | ACP terminology (non-normative) | - | informative | Non-normative. |
+| ACP 1.4 | Example graphs (non-normative) | - | informative | Non-normative; checked anyway (`ex14_grant`, `ex14_carol`). |
+| ACP 1.5 | Data model diagram (non-normative) | - | informative | Non-normative diagram. |
 | ACP 1.6 | Ontology: the 8 classes | `ontClasses`, `ontologyGraph` | full | Labels kept; `dc:description` texts not stored. |
 | ACP 1.6 | Ontology: the 21 properties with domain, range, sub-property, inverse axioms | `ontProps`, `OntProp.triples` | full | Records whether `a rdf:Property` is stated (Observation 9). |
 | ACP 1.6 | Ontology: the 6 named individuals and their types | `ontIndividuals`, `alwaysSatisfiedInOntology` | full | |
@@ -32,10 +32,10 @@
 | ACP 1.6 | Ontology comment: "Both the acp:resource property and its inverse acp:accessControlResource MUST be taken into account" | `acrOf`, `acrNodes`, `inverse_link_counts` | full | |
 | ACP 1.6 | Ontology comment on `acp:AccessControl`: member Access Controls included as `acp:accessControl` in the effective authorization graph | `effectiveAcr`, `effectiveAcr_policies` | simplified | Read as: ancestors' member Access Controls only (Observation 6). |
 | ACP 1.6 | Ontology comments on `acp:Policy`, `acp:Matcher` (repeat ACP 6) | see ACP 6 rows | full | Same text as the specification. |
-| ACP 2 | Conformance: normative parts, RFC 2119/8174 key words | - | omitted | No formal content. |
+| ACP 2 | Conformance: normative parts, RFC 2119/8174 key words | - | informative | No formal content. |
 | ACP 3.1 | `acp:Context`: describes instances of resource access | `Context`, `contextOf` | full | A Context is its set of attribute statements. |
 | ACP 3.1 | `acp:attribute` and its eight sub-properties (target, mode, agent, creator, owner, client, issuer, vc) | `V.attr`, `specAttributes`, `attrValues` | full | Multi-valued (Observation 11). |
-| ACP 3.2 | Context extensibility: sub-properties of `acp:attribute` | `declaredAttributes` | simplified | One `rdfs:subPropertyOf` step only. |
+| ACP 3.2 | Context extensibility: sub-properties of `acp:attribute` | `declaredAttributes`, `subPropClosure`, `declaredAttributes_chain` | full | Every IRI that the graph declares a sub-property of `acp:attribute`, directly or through a chain of `rdfs:subPropertyOf` statements, is an attribute; checked on `ex:tag` (3.2.1) and on a two-step chain. |
 | ACP 4.1 | `acp:AccessControlResource` | `Acr`, `acrNodes`, `acrOf` | full | |
 | ACP 4.1 | `acp:resource` (inverse of `acp:accessControlResource`) | `Acr.resource`, `acrOf`, `AuthStore.acrsOf` | full | |
 | ACP 4.1 | `acp:accessControl` | `Acr.accessControl` | full | |
@@ -80,10 +80,10 @@
 | ACP 7.2 | OPTIONS on an ACR: Link `rel=acp:grant` per supported mode | `OptionsGrantLinks`, `ref_optionsGrantLinks`, `srv_options_acr` | full | |
 | ACP 7.2 | OPTIONS on an ACR: Link `rel=acp:attribute` per supported attribute | `OptionsAttributeLinks`, `ref_optionsAttributeLinks` | full | |
 | ACP 7.2 | ACP engines MAY be resource servers | `RefServer` | full | The reference server is both. |
-| ACP 7.2 | ACR lifecycle SHOULD follow resource lifecycle | - | omitted | No formal content. |
-| ACP | Acknowledgements, references | - | omitted | |
+| ACP 7.2 | ACR lifecycle SHOULD follow resource lifecycle | - | omitted | No formal content. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
+| ACP | Acknowledgements, references | - | informative | Acknowledgements and references. |
 | ACP 4.3-6.5 | Example boxes (non-normative) | `AcpEx.*` | full | Every example with an outcome stated in prose is checked (see Validation). |
-| Solid-OIDC 1-4 | Introduction, out of scope, terminology (WebID, JWT, JWK, DPoP, PKCE), core concepts, basic flow (non-normative) | `Crypto`, `IsWebId` | omitted | Non-normative; the delegated notions are parameters where used. |
+| Solid-OIDC 1-4 | Introduction, out of scope, terminology (WebID, JWT, JWK, DPoP, PKCE), core concepts, basic flow (non-normative) | `Crypto`, `IsWebId` | informative | Non-normative; the delegated notions are parameters where used. |
 | Solid-OIDC 5 | Applications SHOULD use a dereferenceable Client ID | `DereferenceableClientId` | full | |
 | Solid-OIDC 5.1 | Client ID Document MUST be `application/ld+json` unless content negotiation | `ServedAsJsonLd` | full | |
 | Solid-OIDC 5.1 | MUST use the normative JSON-LD `@context` | `UsesNormativeContext`, `appDoc_ok` | full | |
@@ -102,7 +102,7 @@
 | Solid-OIDC 8 | Given client credentials or a proper Client ID Document, and a valid DPoP proof, the OP MUST return a DPoP-bound ID Token | `ClauseTokenInstantiation`, `refOp`, `refOp_instantiation` | simplified | Combined with the 8.1 claims, so stated for requests with the `webid` scope; "proper" is a parameter. |
 | Solid-OIDC 8.1 | Client MUST send a DPoP proof valid per DPoP section 5 | `Crypto.dpopValid` | parameter | |
 | Solid-OIDC 8.1 | Claims `webid`, `iss` (valid URL of the OP), `aud` (array incl. `azp` and `solid`), `azp`, `cnf` | `TokenClaimsOk`, `janeToken_claims`, `string_aud_fails` | full | URL validity and thumbprint are parameters. |
-| Solid-OIDC 8.1 | Claims `iat`, `exp` | `TokenClaimsOk` | simplified | Presence only; time semantics left to OIDC Core validation. |
+| Solid-OIDC 8.1 | Claims `iat`, `exp` | `TokenClaimsOk`, `IdToken.issuedAt`, `IdToken.expiresAt`, `IdToken.validAt`, `refOp_validAt` | full | `iat` is the time of issue and `exp` the time at which the token becomes invalid: a token is valid at `now` when `iat <= now < exp`; the reference OP's token is valid for exactly 3600 seconds. |
 | Solid-OIDC 8.1.1 | ID Token validated per OIDC Core 3.1.3.7 | `Verifier.oidcCoreValid` | parameter | |
 | Solid-OIDC 8.1.1 | Verifier MUST perform issuer discovery with the `webid` claim | `verifyIdToken`, `verified_issuer_listed` | full | |
 | Solid-OIDC 8.1.1 | Verifier MUST use OIDC Discovery for OP keys unless obtained otherwise | `Verifier.oidcCoreValid` | parameter | |
@@ -111,18 +111,18 @@
 | Solid-OIDC 9.1 | AS SHOULD implement UMA 2.0 | `AsMetadata.uma` | parameter | |
 | Solid-OIDC 9.2 | UMA AS: `#IDToken` profile MUST be supported and advertised in `uma_profiles_supported` | `ClauseUmaProfile` | simplified | Support itself is modelled only through advertisement and the exchange clause. |
 | Solid-OIDC 9.2 | UMA AS MUST be capable of exchanging a valid ID Token for an access token | `ClauseAsExchanges`, `refExchange_exchanges` | full | |
-| Solid-OIDC 9.2 | Note: clients can push claims (upgraded RPT) | - | omitted | Note. |
+| Solid-OIDC 9.2 | Note: clients can push claims (upgraded RPT) | - | informative | Note. |
 | Solid-OIDC 9.2 | AS MUST perform 9.3 DPoP Validation and 8.1.1 ID Token Validation | `ClauseAsValidates`, `refExchange_validates`, `refExchange_sound` | full | |
 | Solid-OIDC 9.3 | A DPoP proof valid per DPoP 4.3 MUST be present | `dpopValidation`, `no_proof_no_token` | parameter | Presence is modelled; validity is `Crypto.dpopValid`. |
 | Solid-OIDC 9.3 | Token MUST be validated per DPoP section 6 | `dpopValidation` | simplified | Only the `cnf.jkt` = key thumbprint binding. The "MAY perform additional verification" is not used. |
 | Solid-OIDC 10 | Conforming OP MUST include `webid` in `scopes_supported` | `AdvertisesSolidOidc`, `discovery_example` | full | |
 | Solid-OIDC 11, 11.1 | Intro; BCP 195 TLS requirements apply | - | omitted | Delegated, no formal content here. |
 | Solid-OIDC 11.1 | Tokens and Client/User credentials MUST only be transmitted over TLS | `ClauseTls` | full | Observation 16. |
-| Solid-OIDC 11.2 | AS SHOULD assign low-trust policies to anonymous clients; SHOULD expire ephemeral Client IDs | - | omitted | No formal content. |
+| Solid-OIDC 11.2 | AS SHOULD assign low-trust policies to anonymous clients; SHOULD expire ephemeral Client IDs | - | omitted | No formal content. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | Solid-OIDC 11.3 | Client secrets SHOULD NOT be stored in browser local storage | `ClauseNoLocalSecret` | full | |
-| Solid-OIDC 11.4, 12, 13 | Client trust, ID Token reuse, acknowledgments (non-normative) | - | omitted | |
+| Solid-OIDC 11.4, 12, 13 | Client trust, ID Token reuse, acknowledgments (non-normative) | - | informative | Non-normative sections. |
 | Solid-OIDC App. A | Full JSON-LD context (version, protected, prefixes, 15 term definitions) | `ctxVersion`, `ctxProtected`, `oidcNs`, `ctxTerms`, `ctx_terms_facts` | full | |
-| Solid-OIDC Conf. | Lower-case key words normative; conformant algorithms | - | omitted | No formal content (applied when reading, e.g. 8.1.1 "must"). |
+| Solid-OIDC Conf. | Lower-case key words normative; conformant algorithms | - | informative | No formal content (applied when reading, e.g. 8.1.1 "must"). |
 | WebID 1 | (non-normative) Profile MUST be available as `text/turtle`, MAY in other formats | `ClauseTurtle` | full | Same requirement as WebID 2 and 5. |
 | WebID 2 | Requesting Agent, Server, Service | `RequestingAgent`, `HttpReq`, `HttpResp` | simplified | A server is a request-to-response function. |
 | WebID 2 | WebID: URI with HTTP or HTTPS scheme denoting an Agent | `IsWebId` | simplified | Denotation not modelled (Observation 20). |
@@ -130,21 +130,21 @@
 | WebID 2 | Fragmentless WebIDs: HTTP request MUST return 303 with Location to the Profile | `Clause303`, `host_303` | full | |
 | WebID 2 | WebID Profile: RDF document uniquely describing the Agent | `Graph` | simplified | "uniquely describes" has no formal content here. |
 | WebID 2 | Server MUST provide a `text/turtle` representation | `ClauseTurtle`, `host_turtle`, `bob_host_serves` | full | |
-| WebID 2 | MAY be available in RDFa, RDF/XML on request | - | omitted | Permission. |
+| WebID 2 | MAY be available in RDFa, RDF/XML on request | - | informative | A pure permission (MAY). |
 | WebID 2.1 | Namespace `foaf` | `foafNs` | full | |
 | WebID 3 | WebID URI must dereference to a document the user controls | `ClauseControls` | parameter | "controls" is a parameter (Observation 21). |
-| WebID 3 | Note: 303 vs hash URIs | - | omitted | Note. |
-| WebID 4 | Overview (non-normative) | - | omitted | |
+| WebID 3 | Note: 303 vs hash URIs | - | informative | Note. |
+| WebID 4 | Overview (non-normative) | - | informative | Non-normative overview. |
 | WebID 5 | Servers MUST at least provide Turtle; other formats allowed if parseable | `ClauseTurtle` | full | Second half: no formal content. |
-| WebID 5.1 | Vocabulary URI definitions should be found by dereferencing | - | omitted | No formal content. |
+| WebID 5.1 | Vocabulary URI definitions should be found by dereferencing | - | informative | No formal content. |
 | WebID 5.1.1 | Personal information properties `foaf:name`, `foaf:knows`, `foaf:img` (SHOULD) | `personalInfoProps`, `example1_props` | full | Section marked non-normative but uses SHOULD. |
 | WebID 5.2 | Turtle profiles should be served as `text/turtle` (non-normative) | `ClauseTurtle` | full | |
 | WebID 5.3 | Plain-HTML profiles SHOULD link `rel=alternate` to a machine-readable format | `ClauseAlternate` | simplified | Only `text/turtle` alternates recognised. |
-| WebID 5.4, 5.5 | Privacy, security considerations (non-normative) | `example6_alice_mismatch` | omitted | Example checked (Observation 22). |
+| WebID 5.4, 5.5 | Privacy, security considerations (non-normative) | `example6_alice_mismatch` | informative | Example checked (Observation 22). |
 | WebID 6 | Fetch the profile unless a valid cached copy exists; result is a queryable graph | `fetchProfile` | full | Cache and its validity are parameters of `RequestingAgent`. |
 | WebID 6 | Requesting agent MUST parse Turtle, MAY parse RDF/XML and RDFa | `ClauseParsesTurtle`, `RequestingAgent.parse` | parameter | Parsers are parameters. |
 | WebID 6 | Note: prefer `text/turtle` by q-value; example Accept header | `prefersTurtle`, `accept_example` | full | |
-| WebID 6 | Cache-control headers for freshness | - | omitted | |
+| WebID 6 | Cache-control headers for freshness | - | informative | The text says the agent "can use" HTTP cache control headers: a permission. |
 
 ## Validation
 

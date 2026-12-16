@@ -199,7 +199,7 @@ def fetch34 : Fetch where
     else if u == "https://example.com/schemas/email.json" then some ex2J else none
   derefBytes := fun _ => none
   securedOk := fun _ => true
-  hashFor := fun _ => none
+  integrityOk := fun _ _ => false
 
 /-- Full processing (section 4) of Examples 3 and 10. -/
 theorem process_ex3_ex10 :
@@ -237,14 +237,21 @@ fails before evaluation. -/
 theorem process_ex8 :
     processCredential envT
       { fetch34 with derefBytes := fun _ => some [1, 2, 3],
-                     hashFor := fun a => if a == "sha384" then
-                       some (fun b => if b == [1, 2, 3] then ex8Digest else []) else none }
+                     integrityOk := sriMatches (fun a => if a == "sha384" then
+                       some (fun b => if b == [1, 2, 3] then ex8Digest else []) else none) }
       (Ref2020.impl cfgAssert) ex8J = [.outcome .success] ∧
     processCredential envT
       { fetch34 with derefBytes := fun _ => some [9],
-                     hashFor := fun a => if a == "sha384" then
-                       some (fun b => if b == [1, 2, 3] then ex8Digest else []) else none }
+                     integrityOk := sriMatches (fun a => if a == "sha384" then
+                       some (fun b => if b == [1, 2, 3] then ex8Digest else []) else none) }
       (Ref2020.impl cfgAssert) ex8J = [.preEvaluationError "digestSRI mismatch"] := by
+  decide +kernel
+
+/-- 3.1.1 RECOMMENDED with dereferencing: Example 2's `$id` matches Example 1's entry and
+dereferences (in `fetch34`); an `$id` that does not dereference fails. -/
+theorem ex2_id_dereferences :
+    ((credentialSchemas ex1J).all (fun e => idRecommendedDeref envT fetch34 e ex2J)) = true ∧
+    ((credentialSchemas ex1J).all (fun e => idRecommendedDeref envT { fetch34 with deref := fun _ => none } e ex2J)) = false := by
   decide +kernel
 
 /-! ## Section 5 examples (non-normative), checked against the normative rules -/

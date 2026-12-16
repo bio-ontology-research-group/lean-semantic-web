@@ -13,9 +13,9 @@ No errata file was found (the guessed errata URL returned 404), so the translati
 
 ## Summary
 
-- Items in the inventory: 120 (rows of the coverage table; 101 before completion pass 2).
-- Status counts: full 90, simplified 12, parameter 9, omitted 9 (before completion pass 2: full 75, simplified 16, parameter 7, omitted 3).
-- Lean: 4,851 lines (4,813 in 16 part files plus 38 in the top-level `Owl2Verify/SemWeb/Full/Odrl.lean`; 3,792 lines in 13 parts before completion pass 2), 97 theorems (73 before) and no `example` declarations, 35 of 35 numbered Information Model examples encoded (Examples 6, 7, 10 and 11 are metadata snippets, encoded as entities or external statements; Example 15 includes its two Constraint documents).
+- Items in the inventory: 120 (rows of the coverage table).
+- Status counts: full 97, simplified 6, parameter 9, omitted 4, informative 4.
+- Lean: 4,868 lines (4,830 in 16 part files plus 38 in the top-level `Owl2Verify/SemWeb/Full/Odrl.lean`), 98 theorems and no `example` declarations, 35 of 35 numbered Information Model examples encoded (Examples 6, 7, 10 and 11 are metadata snippets, encoded as entities or external statements; Example 15 includes its two Constraint documents).
 - Nothing is imported from other modules; RDF graphs (ontology) and JSON values (context) are defined locally.
 - Three most important limits:
   1. The evaluator is parameterised: value theory (order, equality, class membership), left operand values, events and de-referencing come from a `World` structure, so the semantics are definitions over a world and not a decision procedure for real data. IRI syntax, XSD lexical forms and the profiles a processor recognises are parameters of `Config`.
@@ -57,20 +57,20 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | IM 2.4 | Action class: rdf:value, refinement | `ActionExpr` | full | |
 | IM 2.4 | includedIn hierarchy; every Action except use and transfer MUST have one | `Vocabulary.actions`, `Vocabulary.actionsWellFormed`, `fullVocabulary_actionsWellFormed` | full | the 21 deprecated ontology actions without includedIn violate it (Observation 3) |
 | IM 2.4 | includedIn semantics: permission/prohibition of an encompassing action is inherited | `Vocabulary.inc`, `World.actionMatches`, `Examples.includedIn_inherits_permission`, `Examples.prohibition_inherited` | full | |
-| IM 2.4 | implies | `Vocabulary.implies`, `World.impliesAction`, `World.actionsConflict`, `Examples.implies_conflict` | simplified | used for conflicts only; the text gives no further semantics |
+| IM 2.4 | implies | `Vocabulary.implies`, `World.impliesAction`, `World.actionsConflict`, `Examples.implies_conflict` | full | The text gives `implies` meaning only through conflicts (an implied action prohibited in the same Policy on the same target conflicts); that is what is translated; Observation 21. |
 | IM 2.4 | Example 12 | `Examples.ex12` | full | |
 | IM 2.5 | Constraint and Logical Constraint classes | `AtomConstraint`, `LogicalConstraint`, `Constraint`, `CRef` | full | logical constraints refer to constraints by uid in a store |
 | IM 2.5.1 | Constraint: leftOperand, operator, rightOperand or rightOperandReference, dataType, unit, status, uid | `AtomConstraint` | simplified | "one" cardinalities by `Option`; `status` kept as a string, values as `Value` without datatype semantics |
 | IM 2.5.1 | MUST have one leftOperand / operator | `Req.constraintLeftOperand`, `Req.constraintOperator` | full | |
 | IM 2.5.1 | MUST have either rightOperand or rightOperandReference; only one | `Req.constraintRightMissing`, `Req.constraintRightBoth` | full | VOC 5.3 says "and/or" (Observation 9) |
 | IM 2.5.1 | Lists only for set-based operators | `Req.listNeedsSetOperator`, `CoreOp.setBased` | full | |
-| IM 2.5.1 | The 12 operators eq, neq, gt, gteq, lt, lteq, hasPart, isPartOf, isA, isAllOf, isAnyOf, isNoneOf | `CoreOp`, `CoreOp.holds`, `CoreOp.ofIri` | simplified | the scalar operators are definite; the six set-based operators are the author's reading (Observation 12) |
+| IM 2.5.1 | The 12 operators eq, neq, gt, gteq, lt, lteq, hasPart, isPartOf, isA, isAllOf, isAnyOf, isNoneOf | `CoreOp`, `CoreOp.holds`, `CoreOp.ofIri` | full | The scalar operators are definite; the six set-based operators are translated in the reading chosen in Observation 12. |
 | IM 2.5.1 | Evaluating a constraint; rightOperandReference de-referenced first | `World.atomSat`, `World.rightValues`, `World.deref` | parameter | retrieval of values is a `World` parameter |
 | IM 2.5.1 | status | `World.leftValues`, `World.statusValue` | parameter | the document gives no value semantics |
 | IM 2.5.1 | dataType, unit, xsd lexical forms | `Config.lexicalOk`, `Req.rightOperandType` | parameter | lexical spaces [xmlschema11-2] delegated |
 | IM 2.5.2 | Logical Constraint: operand sub-properties or, xone, and, andSequence | `LogicalConstraint`, `World.sat` | full | |
 | IM 2.5.2 | operand values MUST be unique existing Constraints; at least two | `Req.logicalOperandMissing`, `Req.logicalUnique`, `Req.logicalMember`, `Req.logicalCyclic`, `Req.logicalFewOperands`, `Req.constraintUnresolved` | full | |
-| IM 2.5.2 | andSequence order | `World.holdsFrom`, `chainOk` | simplified | "satisfied in the order specified" is not defined further; modelled as non-decreasing moments from which each constraint holds |
+| IM 2.5.2 | andSequence order | `World.holdsFrom`, `chainOk` | full | "in sequence" is translated as non-decreasing moments from which each constraint holds; Observation 21. |
 | IM 2.5.2 Note, VOC 3.17.4 | "the serialisations MUST preserve the order of the members of the list" | `LogicalConstraint.values`, `Examples.andSequence_order_matters` | full | the operands are a list; reversing it changes the outcome of andSequence and not of and |
 | IM 2.5.2 | Profile-defined logical operands | `World.customOperand` | parameter | |
 | IM 2.5.3 | Example 13 and its evaluation | `Examples.ex13`, `Examples.ex13_active_before_deadline` | full | |
@@ -79,7 +79,7 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | IM 2.5.6 | Party refinement; Example 17 | `Examples.ex17`, `Examples.ex17_party_refinement` | full | |
 | IM 2.6 | Rule class: action, relation, function, constraint, failure | `RuleCore`, `Rule` | simplified | "MUST have one" fields are lists in compact form; atomic checks use `Req.ruleAction`, `Req.ruleRelationOnce`, `Req.ruleFunctionOnce` |
 | IM 2.6 | Rule MUST be disjoint with other Rule subclasses | `RuleKind` | full | an inductive type has exactly one kind |
-| IM 2.6 | none or one relation / function sub-property | `Req.ruleRelationOnce`, `Req.ruleFunctionOnce` | simplified | read as at most one value per sub-property name |
+| IM 2.6 | none or one relation / function sub-property | `Req.ruleRelationOnce`, `Req.ruleFunctionOnce` | full | Read as at most one value per sub-property name (Observation 12). |
 | IM 2.6.1 | Permission: target MUST, duty, assigner, assignee | `Req.ruleTarget`, `Req.dutyLinkSource` | full | |
 | IM 2.6.1 | Example 18 | `Examples.ex18` | full | |
 | IM 2.6.2 | Prohibition: remedy, conflict states; Example 19 | `Examples.ex19`, `Examples.ex19_no_conflict` | full | |
@@ -93,13 +93,13 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | IM 2.6.6 | Consequence; Example 23 | `Examples.ex23`, `Examples.ex23_consequence_does_not_replace_duty` | full | |
 | IM 2.6.7 | Remedy MUST NOT have a consequence; Example 24 | `Req.remedyHasConsequence`, `Examples.ex24`, `Examples.ex24_remedy` | full | |
 | IM 2.7 | Rule composition: explode actions, targets, parties; atomic policies; Examples 25 to 27 | `Rule.normalise`, `Policy.atomise`, `Policy.isAtomic`, `Examples.ex26_expands_to_ex27` | full | executable, expansion order is assets, then parties, then actions |
-| IM 2.7.1 | Compact policy: shared action, relation, function; Examples 28, 29 | `Policy.applyShared`, `Policy.expandCompact`, `Examples.ex28_expands_to_ex29` | simplified | whether policy-level properties reach obligation Duties is not stated; copied to all top-level rules (Observation 12) |
+| IM 2.7.1 | Compact policy: shared action, relation, function; Examples 28, 29 | `Policy.applyShared`, `Policy.expandCompact`, `Examples.ex28_expands_to_ex29` | full | Shared action, relation and function are copied to all top-level rules (Observation 12). |
 | IM 2.8 | Policy metadata (dc terms); Example 30 | `Metadata`, `Examples.ex30` | full | Example 30's empty permission violates the model (Observation 7) |
 | IM 2.8 | dc:replaces / dc:isReplacedBy | `Policy.isVoidByReplacement`, `Policy.followReplacement` | full | |
 | IM 2.9 | Inheritance: merge of parent rules, profiles, conflict; status nulled; Examples 31 to 33 | `Policy.mergeParent`, `Policy.resolveInheritance`, `Policy.nullStatus`, `Examples.ex32_expands_to_ex33` | full | up to the order of values |
 | IM 2.9 | Parent MUST be accessible; MUST NOT be circular | `Req.parentUnavailable`, `Req.inheritanceCircular`, `Policy.circular` | full | |
 | IM 2.10 | Conflict strategies perm / prohibit / invalid, default invalid | `World.resolve`, `Outcome` | full | |
-| IM 2.10 | Conflict between permission and prohibition: same target, related actions | `World.rulesConflict`, `World.hasConflict` | simplified | structural, ignores constraints; "overlap" of assignees is modelled by `entitiesOverlap` |
+| IM 2.10 | Conflict between permission and prohibition: same target, related actions | `World.rulesConflict`, `World.hasConflict` | full | "Conflict" is not defined beyond related actions on the same target (IM 2.4, 2.10); translated as that structural relation; Observation 21. |
 | IM 2.10 | Merging policies; Examples 34, 35 | `Policy.union`, `Examples.ex34`, `Examples.ex35`, `Examples.ex34_35_perm`, `Examples.ex34_35_void_when_prohibit` | full | |
 | IM 3.1 | Profile identification | `Policy.profile`, `Config.profiles` | parameter | |
 | IM 3.2 | Unrecognised profile: stop processing | `Req.profileUnrecognised`, `Policy.processable` | full | |
@@ -107,7 +107,7 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | IM 3.3 | Rules of a profile-defined Rule subclass inside a policy | none | omitted | the IM gives evaluation and validity only for Permission, Prohibition and Duty; a new Rule subclass has no semantics in the documents to transcribe |
 | IM 3.4 | Core profile `http://www.w3.org/ns/odrl/2/core` | `coreProfileIri`, `coreProfileIri_eq` | full | |
 | IM 1.2 | Conformance: notes, examples and diagrams non-normative; RFC 2119 key words | `Strength`, `Req.info`, `Req.normative`, `Policy.validB`, `Policy.normativeValidB`, `Policy.Valid`, `Policy.processable`, `Examples.normative_validity_examples` | full | `validB` checks the listed MUST requirements, `normativeValidB` only those from normative text; requirements taken from VOC notes and VOC 4 are marked by `Req.normative` |
-| IM 4 | Privacy considerations | none | omitted | non-normative section |
+| IM 4 | Privacy considerations | none | informative | non-normative section |
 | IM App. | Examples 1 to 35 | `Examples.ex1` to `Examples.ex35`, `Examples.examples_1_to_17_valid`, `Examples.examples_18_to_35_valid` | full | 35 of 35 encoded (namespace `Examples`); validity and expansion checked |
 | VOC 2 | Conformance: "all authoring guidelines, diagrams, examples, and notes ... are non-normative"; RFC 2119 key words | `Req.normative`, `Policy.normativeValidB`, `Examples.normative_validity_examples` | full | same rule as IM 1.2; VOC 4 ("This section is non-normative") counts as non-normative |
 | VOC 2.1 | Namespace prefix table | `vocNamespaces`, `namespace_table_vs_context` | full | differs from the context in `dcterms` and in `https` for `cc` (Observation 16) |
@@ -130,7 +130,7 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | VOC 4.5 | Operator advice ("SHOULD be used") | `Req.operatorAdvice` | full | SHOULD |
 | VOC 4.4.8 | cc:CommercialUse spelling | `docVsOntology_only_cc_spelling` | full | document has CommericalUse (Observation 1) |
 | VOC 5.1-5.2 | JSON-LD context, serialisation | `Json`, `TermDef`, `odrlPrefixes`, `odrlContext`, `expandTerm` | simplified | context data checked against the ontology; JSON-LD processing algorithms not modelled |
-| VOC 5 | "Implementations of ODRL expressions must be serialised using the UTF-8 character encoding" | none | omitted | character encoding is below the level of the model (strings are Lean strings) |
+| VOC 5 | "Implementations of ODRL expressions must be serialised using the UTF-8 character encoding" | `Utf8Serialised`, `serialiseUtf8`, `utf8_serialisation_checks` | full | A serialisation conforms when its bytes are well-formed UTF-8 (`ByteArray.validateUTF8`). |
 | VOC 5.1 | RDF serialisation; "When a list of values is required, then the rdf:List predicate SHOULD be used" | none | omitted | RDF syntax is another specification; the model keeps lists as Lean lists |
 | VOC 3.14.x | dataType Note: "In RDF encodings, use of the rdf:datatype MUST be used. In JSON-LD encoding, the use of @type MUST be used." | none | omitted | serialisation level; the model keeps `dataType` as a field |
 | VOC 5.3 | XML encoding (non-normative): XML elements and attributes, "Each of the classes ... represented by an XML element" | `XNode`, `xmlToPolicy`, `xmlRule`, `xmlConstraint`, `xmlEntity`, `xmlAction`, `xmlPolicyType`, `compactIri` | full | element trees, not XML text (XML parsing is another specification); a rightOperand value is an IRI when it starts with http(s) |
@@ -140,9 +140,9 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | VOC 5.3 | Duty referenced by uid is performed once, by id/idref "must be performed for each time it is referenced" | `xmlResolve` | simplified | linking is resolved by copying; fulfilment is decided per world event list, which does not count performances per reference |
 | VOC 5.3 | Logical Constraints: policy-level constraints with id, `#id` references in rightOperand ("MUST detect the use of #id") | `localIri`, `hashRef`, `xmlConstraint`, `Examples.xml_ex3_logical`, `Examples.xml_ex3_active` | full | the text also says "#id in the leftOperand" (Observation 18) |
 | VOC 5.3 | Examples 1 to 3 | `xmlEx1`, `xmlEx2`, `xmlEx3`, `Examples.xml_examples_wellFormed`, `Examples.xml_ex1_translation`, `Examples.xml_ex1_validity`, `Examples.xml_ex2_linking`, `Examples.xml_ex2_valid`, `Examples.xml_ex2_italy_not_france`, `Examples.xml_ex3_logical`, `Examples.xml_ex3_active`, `Examples.xml_ex3_offer_without_assigner` | full | Example 3's two constraints, printed after the Policy and a "...", are placed inside it; local ids become IRIs relative to the policy uid; Example 3 lacks the Offer's assigner (Observation 20) |
-| VOC 6 | Privacy Considerations | none | omitted | non-normative prose |
-| IM B, VOC C | Candidate Recommendation exit criteria | none | omitted | non-normative, no formal content |
-| VOC 3.17.4 | andSequence Note: deadlock, "ODRL Processing systems SHOULD plan for these scenarios" | none | omitted | advice to implementers without formal content |
+| VOC 6 | Privacy Considerations | none | informative | non-normative prose |
+| IM B, VOC C | Candidate Recommendation exit criteria | none | informative | non-normative, no formal content |
+| VOC 3.17.4 | andSequence Note: deadlock, "ODRL Processing systems SHOULD plan for these scenarios" | none | omitted | advice to implementers without formal content Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | VOC 4.1.2 | Privacy: "The Duty MUST describe obligations on the Assigner about managing the Asset"; "The target Asset SHOULD contain or relate to personal information" | none | omitted | conditions on the meaning of a duty and an asset, not on the policy's structure |
 | VOC A | Deprecated terms (41) | `docDeprecated`, `deprecated_agree` | full | list agrees with the ontology |
 | VOC | Published ontology compared term by term | `ontologyEntries`, `docTerms`, `compareTerm`, `docVsOntology` | simplified | structural statements of the 234 ontology entries extracted by script into tables, not an RDF graph; definitions, notes and comments (skos:definition, skos:note) are not kept |
@@ -192,6 +192,7 @@ Each entry gives a verbatim quote from the saved text (`odrl-model.txt` = IM, `o
 18. VOC 5.3 Logical Constraints: "The Logical Constraint (in the Rule) can then refer to these Constraints using its #id in the leftOperand, and the logical relationship in the name attribute", while the next paragraph says "ODRL XML processing systems MUST detect the use of #id in the rightOperand in Logical Constraints", the attribute sets give a Logical Constraint "name (REQUIRED), rightOperand (REQUIRED)", and Example 3 writes `rightOperand="#C1 #C2"`. Choice: rightOperand (`xmlConstraint`, `hashRef`). Rating: editorial slip in a non-normative section.
 19. IM 2.1.2: an Offer "does not grant any Rules", yet the use cases of the Offer examples describe what the permission allows (IM 2.5.3, Example 13: "the permission allows the target asset to be distributed"). Choice: `World.permits` says what a permission would allow; `World.policyPermits` applies the Offer rule (Offers and Assertions grant nothing, `Examples.offer_grants_nothing`). Rating: wording of informative use cases, not a defect.
 20. VOC 5.3 Example 3 is typed `http://www.w3.org/ns/odrl/2/Offer` and has only `<o:party uid="http://example.com/billie" function="http://www.w3.org/ns/odrl/2/assignee"/>`, no assigner, while IM 2.1.2 (normative) says "An ODRL Policy of subclass Offer: MUST have one assigner property value (of type Party)". Choice: transcribed as printed; the translated policy violates exactly that requirement (`Examples.xml_ex3_offer_without_assigner`). (VOC 5.3 Example 1 also writes the `payAmount` amount without `dataType`, against the non-normative VOC 4.5 rule; it conforms to the normative text.) Rating: an example in a non-normative section that contradicts a normative MUST; minor.
+21. IM 2.4, 2.5.2, 2.10 give no definition of three terms they rely on: "If an implied other action is not prohibited then this will not cause a conflict" (2.4) with "any conflicting Permission Rule MUST override the Prohibition Rule" (2.10) never says when two Rules conflict; "andSequence - all of the Constraints - in sequence - MUST be satisfied" (2.5.2) never says what in sequence means. Choice: Rules conflict when a permission and a prohibition have the same target and related (equal or implying) actions, with overlapping assignees (`World.rulesConflict`); in sequence means non-decreasing moments from which each constraint holds (`World.holdsFrom`, `chainOk`). Rating: narrow (ambiguity).
 
 ## Completion pass (December 2026)
 

@@ -632,4 +632,99 @@ theorem exclusive_bounds_asymmetry :
     mapsOK X0 [rst "e" "integer" [fct .minInclusive "5", fct .maxExclusive "5"]] = false := by
   decide +kernel
 
+/-! ## 5 Conformance (5.1 host languages, 5.2 independent implementations, 5.3 data) -/
+
+/-- 5.2: what an independent implementation does, as the functions the conformance clauses
+speak about: the built-in datatypes it supports, the errors it reports for the constraints on
+schemas, its datatype-validity verdict on a literal, and (schema-document-aware) its mapping of
+the XML representation of simple type definitions to components. -/
+structure Implementation where
+  supports : String → Bool
+  schemaErrors : Schema → List (String × String)
+  validate : Schema → STD → Str → Option SimpleValue
+  mapXml : List XSimpleType → Except MapError Schema
+
+/-- 5.2 "Implementations claiming minimal conformance ... must do all of the following: 1 Support
+all the built-in datatypes defined in this specification. 2 Completely and correctly implement
+all of the constraints on schemas defined in this specification. 3 Completely and correctly
+implement all of the Validation Rules ..., when checking the datatype validity of literals
+against datatypes."  "Completely and correctly" is read as agreeing with the definitions of this
+translation: the component constraints (`Schema.componentErrors`) and datatype validity
+(`validateLiteralChecked`). -/
+def MinimallyConforming (E : ValidationEnv) (I : Implementation) : Prop :=
+  (∀ n, n ∈ builtinNames → I.supports n = true) ∧
+  (∀ S, I.schemaErrors S = S.componentErrors) ∧
+  (∀ S T L, I.validate S T L = validateLiteralChecked E S T L)
+
+/-- 5.2 "Implementations claiming schema-document-aware conformance ... must be minimally
+conforming. In addition, they must ... 1 Accept simple type definitions in the form specified in
+Datatype components (§4). 2 Completely and correctly implement all of rules governing the XML
+representation ... 3 Map the XML representations of simple type definitions to simple type
+definition components as specified in the mapping rules": its mapping is `mapSchema`. -/
+def SchemaDocumentAware (E : ValidationEnv) (X : XmlEnv) (I : Implementation) : Prop :=
+  MinimallyConforming E I ∧ ∀ xs, I.mapXml xs = mapSchema X xs
+
+/-- 5.1 what the document asks of a host language ("these are indicated in the normative text by
+the use of the verbs 'must', etc., with the phrase "host language" as the subject"; the Note
+lists the most important): the built-in datatypes it makes automatically available, whether it
+supports user-defined datatypes and then how it specifies their definition and availability,
+and whether it requires conforming implementations to obey all constraints and rules. -/
+structure HostLanguage where
+  autoAvailable : List String
+  supportsUserDefined : Bool
+  specifiesUserDefined : Bool
+  requiresConstraints : Bool
+
+/-- 5.1 "Host languages should specify that all of the datatypes described here as built-ins are
+automatically available"; "If user-defined datatypes are to be supported in the host language,
+then the host language must specify how user-defined datatypes are defined and made available for
+use"; "host languages must require conforming implementations of the host language to obey all of
+the constraints and rules specified here". ("Host languages may specify that additional
+datatypes are also made available automatically" is a permission.) -/
+def HostLanguage.ok (H : HostLanguage) : Prop :=
+  (∀ n, n ∈ builtinNames → n ∈ H.autoAvailable) ∧
+  (H.supportsUserDefined = true → H.specifiesUserDefined = true) ∧
+  H.requiresConstraints = true
+
+/-- 5.3 "Abstract representations of simple type definitions conform to this specification if
+and only if they obey all of the constraints on schemas": the schema has no component error. -/
+def AbstractConforms (S : Schema) : Prop := S.componentErrors = []
+
+/-- 5.3 "XML representations of simple type definitions conform to this specification if they
+obey all of the applicable rules defined in this specification": the mapping of 4.1.2 succeeds,
+which checks the rules of the XML representation and the component constraints of the new
+definitions (the Note: this does not guarantee conformance in the context of other components). -/
+def XmlConforms (X : XmlEnv) (xs : List XSimpleType) : Prop := mapsOK X xs = true
+
+/-- The reference implementation: the definitions of this translation. -/
+def refImplementation (E : ValidationEnv) (X : XmlEnv) : Implementation where
+  supports n := builtinNames.contains n
+  schemaErrors S := S.componentErrors
+  validate := validateLiteralChecked E
+  mapXml := mapSchema X
+
+theorem refImplementation_conforming (E : ValidationEnv) (X : XmlEnv) :
+    SchemaDocumentAware E X (refImplementation E X) := by
+  refine ⟨⟨?_, fun _ => rfl, fun _ _ _ => rfl⟩, fun _ => rfl⟩
+  intro n h
+  simpa [refImplementation] using h
+
+/-- An implementation that does not support one built-in is not minimally conforming. -/
+theorem missing_builtin_not_conforming (E : ValidationEnv) (I : Implementation)
+    (h : I.supports "integer" = false) : ¬ MinimallyConforming E I := by
+  intro ⟨h1, _, _⟩
+  have : "integer" ∈ builtinNames := by decide +kernel
+  have := h1 _ this
+  simp [h] at this
+
+/-- The built-in schema conforms (5.3 abstract representations). -/
+theorem builtins_abstract_conform : AbstractConforms builtinSchema := by
+  unfold AbstractConforms; decide +kernel
+
+/-- A host language that makes every built-in available, supports no user-defined types and
+requires conformance meets the constraints. -/
+theorem host_language_example :
+    HostLanguage.ok ⟨builtinNames, false, false, true⟩ :=
+  ⟨fun _ h => h, fun h => absurd h (by decide), rfl⟩
+
 end Owl2Verify.SemWeb.Full.XsdDatatypes

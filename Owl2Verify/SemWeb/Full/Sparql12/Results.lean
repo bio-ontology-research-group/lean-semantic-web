@@ -201,8 +201,47 @@ def tsvEscape (cs : List Char) : List Char :=
 
 def isDigitC (c : Char) : Bool := '0' ≤ c && c ≤ '9'
 
-/-- "The abbreviated forms for numbers (XSD integers, decimals, and doubles) SHOULD be used"
-(here: integers whose lexical form is a plain digit string). -/
+/-- Turtle INTEGER `[+-]? [0-9]+`, DECIMAL `[+-]? [0-9]* '.' [0-9]+` and DOUBLE
+`[+-]? ([0-9]+ '.' [0-9]* EXPONENT | '.' [0-9]+ EXPONENT | [0-9]+ EXPONENT)` with
+EXPONENT `[eE] [+-]? [0-9]+` (RDF 1.2 Turtle, the productions of the abbreviated numbers). -/
+def dropSign : List Char → List Char
+  | '+' :: r => r
+  | '-' :: r => r
+  | r => r
+
+def isDigits (cs : List Char) : Bool := !cs.isEmpty && cs.all isDigitC
+
+def isTurtleExponent : List Char → Bool
+  | e :: r => (e == 'e' || e == 'E') && isDigits (dropSign r)
+  | [] => false
+
+def isTurtleInteger (s : String) : Bool := isDigits (dropSign s.toList)
+
+def isTurtleDecimal (s : String) : Bool :=
+  let cs := dropSign s.toList
+  let a := cs.takeWhile isDigitC
+  match cs.drop a.length with
+  | '.' :: r => isDigits r
+  | _ => false
+
+def isTurtleDouble (s : String) : Bool :=
+  let cs := dropSign s.toList
+  let a := cs.takeWhile isDigitC
+  match cs.drop a.length with
+  | '.' :: r =>
+      let b := r.takeWhile isDigitC
+      (!a.isEmpty && isTurtleExponent (r.drop b.length)) || (a.isEmpty && !b.isEmpty && isTurtleExponent (r.drop b.length))
+  | r => !a.isEmpty && isTurtleExponent r
+
+/-- The literal is an XSD integer, decimal or double whose lexical form is that of the Turtle
+abbreviation of its datatype. -/
+def isAbbrevNumber (l : Literal) : Bool :=
+  (l.dt = xsdInteger && isTurtleInteger l.lex) || (l.dt = xsdDecimal && isTurtleDecimal l.lex) ||
+  (l.dt = xsdDouble && isTurtleDouble l.lex)
+
+/-- "The abbreviated forms for numbers (XSD integers, decimals, and doubles) SHOULD be used":
+a literal of these datatypes is written in the abbreviated form whenever its lexical form is
+that of the Turtle production. -/
 def tsvTerm : Term → List Char
   | .iri i => '<' :: i.val.toList ++ ['>']
   | .bnode b => "_:".toList ++ b.toList
@@ -213,7 +252,7 @@ def tsvTerm : Term → List Char
       | some t, none => q ++ '@' :: t.toList
       | none, _ =>
           if l.dt = xsdString then q
-          else if l.dt = xsdInteger && !l.lex.isEmpty && l.lex.toList.all isDigitC then l.lex.toList
+          else if isAbbrevNumber l then l.lex.toList
           else q ++ "^^<".toList ++ l.dt.val.toList ++ ['>']
   | .tt s p o =>
       "<<( ".toList ++ tsvTerm s ++ [' '] ++ tsvTerm p ++ [' '] ++ tsvTerm o ++ " )>>".toList
@@ -258,6 +297,18 @@ example : csvTable [⟨"x"⟩, ⟨"literal"⟩]
 example : tsvTerm (.lit (.dirLangStr "String-with-lang-dir" "en" .ltr)) =
     "\"String-with-lang-dir\"@en--ltr".toList := by decide
 example : tsvTerm (.lit (.typed "123" xsdInteger)) = "123".toList := by decide
+/-- Decimals and doubles are abbreviated too; a lexical form outside the Turtle production is
+written with the datatype. -/
+theorem tsv_numbers :
+    tsvTerm (.lit (.typed "-1.5" xsdDecimal)) = "-1.5".toList ∧
+    tsvTerm (.lit (.typed "1.5E3" xsdDouble)) = "1.5E3".toList ∧
+    tsvTerm (.lit (.typed ".5e-3" xsdDouble)) = ".5e-3".toList ∧
+    tsvTerm (.lit (.typed "12e3" xsdDouble)) = "12e3".toList ∧
+    tsvTerm (.lit (.typed "+7" xsdInteger)) = "+7".toList ∧
+    tsvTerm (.lit (.typed "1.5" xsdDouble)) =
+      "\"1.5\"^^<http://www.w3.org/2001/XMLSchema#double>".toList ∧
+    tsvTerm (.lit (.typed "5." xsdDecimal)) =
+      "\"5.\"^^<http://www.w3.org/2001/XMLSchema#decimal>".toList := by decide
 example : tsvTerm (.tt (.iri ⟨"http://example/carol"⟩) (.iri ⟨"http://example/says"⟩)
       (.lit (.str "Hello world, my name is \"Alice\"."))) =
     "<<( <http://example/carol> <http://example/says> \"Hello world, my name is \\\"Alice\\\".\" )>>".toList := by

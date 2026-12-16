@@ -10,8 +10,8 @@
 
 ## Summary
 
-- 200 items in the inventory: 123 full, 29 simplified, 20 parameter, 28 omitted (DID 1.1: 147 items, of which 95 full, 21 simplified, 13 parameter, 18 omitted; did:key: 28 items, 19 / 2 / 4 / 3; did:web: 25 items, 9 / 6 / 3 / 7).
-- 3,131 lines of Lean in 11 files; 120 theorems, no `example`.
+- 200 items in the inventory: 123 full, 28 simplified, 25 parameter, 3 omitted, 21 informative.
+- 3,204 lines of Lean in 12 files; 124 theorems, no `example`.
 - Main results: the executable DID and DID URL recognisers equal the ABNF (`isDidL_iff`, `isDidUrlL_iff`); JSON consumption inverts JSON production for every value that fits its data model type (`consume_produce`); the JSON producer and consumer meet the 6.1 requirements (`produceJson_conforming`, `consumeJson_conforming`); RFC 3986 reference resolution reproduces RFC 3986 5.4 examples and Example 6; Examples 1-15 and Figure 3 are checked; did:key meets the formal parts of 7.1 (`didKey_syntax_reqs`, so every did:key identifier is a DID, `didKey_is_did`), its algorithms decode the eight test-vector keys of the supported key types and rebuild the spec's Ed25519/X25519 document; did:web's DID-to-URL examples and a create/read/deactivate cycle are checked.
 - Limits in plain words:
   1. Much of DID 1.1 now lives in Controlled Identifiers v1.0, which is a parameter here: only the restrictions DID 1.1 adds (DID syntax for `id` and `controller`, DID URL syntax for verification method ids, the property tables) are checked, so a document accepted here may still break a CID rule.
@@ -24,8 +24,8 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1.1-1.3, 1.5 | Introduction, example, design goals, architecture, audience | - | omitted | Non-normative. |
-| 1.4 | BCP 14 keywords; non-normative parts | - | omitted | Reading convention. |
+| 1.1-1.3, 1.5 | Introduction, example, design goals, architecture, audience | - | informative | Non-normative. |
+| 1.4 | BCP 14 keywords; non-normative parts | - | informative | Reading convention. |
 | 1.4 | Conforming DID | `conformingDid`, `isDidL_iff` | full | |
 | 1.4 | Conforming DID document | `conformingDocument`, `checkDocument` | full | Relative to `Params`. |
 | 1.4 | "deterministic, bi-directional, and lossless" serialization | `consume_produce` | simplified | Lossless only for values that fit their hint and normalised datetimes (Observation 4). |
@@ -33,7 +33,7 @@
 | 1.4 | Conforming consumer | `ConformingConsumer`, `consumeJson_conforming` | full | |
 | 1.4 | Conforming DID method | `ConformingMethod` | simplified | Prose duties as checklists. |
 | 2 | DID path, DID query, DID fragment | `didUrlParts?`, `DidUrlParts` | full | Section 2 is non-normative; used for the components. |
-| 2 | Other terminology | - | omitted | Non-normative definitions. |
+| 2 | Other terminology | - | informative | Non-normative definitions. |
 | 3.1 | RFC 5234 `ALPHA`, `DIGIT`, `HEXDIG` | `isALPHA`, `isDIGIT`, `isHEXDIG` | full | |
 | 3.1 | `did` | `Did`, `isDidL`, `isDidL_iff` | full | `"did:"` read as lower case (Observation 8). |
 | 3.1 | `method-name` | `MethodName`, `methodNameB_iff` | full | |
@@ -48,7 +48,7 @@
 | 3.2 | `fragment` (RFC 3986 3.5) | `Fragment`, `query_iff` | full | Same rule as `query`. |
 | 3.2 | "All DID URLs MUST conform"; methods can restrict | `isDidUrl`, `MethodSyntaxReqs` | full | |
 | 3.2 | Semicolon reserved (note) | `usesSemicolon`, `semicolon_allowed` | full | Non-normative note. |
-| 3.2 | Query comparison and fragment interpretation notes | - | omitted | Advice. |
+| 3.2 | Query comparison and fragment interpretation notes | - | informative | Advice. |
 | 3.2.1 | Definition of a relative DID URL | `isRelativeDidUrl` | full | |
 | 3.2.1 | "MAY contain relative path components, query parameters, and fragment identifiers" | `resolveRelativeDidUrl`, `relative_path_breaks` | full | Path references give non-DID results (Observation 1). |
 | 3.2.1 | "the algorithm specified in RFC3986 Section 5 ... MUST be used" | `parseUriRef`, `transformRef`, `mergePaths`, `removeDotSegments`, `recompose`, `rfc3986_normal_examples` | full | `rds` uses fuel (input length + 1, each step consumes input). |
@@ -64,8 +64,8 @@
 | 4 | Table: boolean | `Value.boolean` | full | |
 | 4 | Table: null | `Value.null` | full | |
 | 4 | "ordering of a map or set is not important" | `sameUpToOrder`, `Value.sameUO`, `set_order_irrelevant` | full | Fuel = sizes of the values. |
-| 4.1 | Extensions RECOMMENDED in the DID Extensions repository | - | omitted | Registry. |
-| 4.1 | Other extension mechanisms SHOULD convert losslessly and map into the data model | - | omitted | Prose about mechanisms not modelled. |
+| 4.1 | Extensions RECOMMENDED in the DID Extensions repository | `ExtensionsRepository.termsRegistered` | parameter | The DID Extensions repository is an argument (`ExtensionsRepository`); the recommendation is that every extension term is listed in it. |
+| 4.1 | Other extension mechanisms SHOULD convert losslessly and map into the data model | - | omitted | Prose about mechanisms not modelled. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | 5 | A DID document is an extension of a CID 1.0 document | `Params.cidConforming` | parameter | |
 | 5 | Table: `id` (required, DID) | `checkDocumentWith` | full | |
 | 5 | Table: `controller` (DID or set of DIDs) | `checkDocumentWith` | full | |
@@ -86,7 +86,7 @@
 | 5 | Service table: `type` (string or set of strings) | `checkService` | full | |
 | 5 | Service table: `serviceEndpoint`; "Each string value MUST be a valid URL" | `serviceEndpointOk`, `service_rules` | full | URL syntax is a parameter. |
 | 5.1.1 | DID subject: `id` property, extended to DIDs | `checkDocumentWith` | full | |
-| 5.1.1 | Intermediate representations (note) | - | omitted | Note. |
+| 5.1.1 | Intermediate representations (note) | - | informative | Note. |
 | 5.1.2 | DID controller; authorization defined by the method | `checkDocumentWith`, `MethodOps.authorized` | full | |
 | 5.1.3 | Subject and controller ids cannot use query or fragment | `did_no_query_fragment`, `subject_id_no_query_fragment`, `identifier_restrictions` | full | |
 | 5.1.3 | Fragment ids expected unique | `fragmentsUnique`, `fragments_unique_check` | full | Not a MUST. |
@@ -94,13 +94,13 @@
 | 5.3 | Verification relationships per CID 2.3 | `relationshipOk`, `Params.cidConforming` | parameter | Only the shape is checked; meaning is CID's. |
 | 5.4 | Services per CID 2.1.4; ids by 3.1 or 3.2 | `checkService` | full | |
 | 6 | Production and consumption; one JSON representation | `produceJson`, `consumeJson` | full | |
-| 6.1 | Other representations must be properly specified | - | omitted | Prose. |
+| 6.1 | Other representations must be properly specified | - | informative | Prose. |
 | 6.1 | Rep: deterministic production and consumption rules for all data types | `Representation` | full | Functions are deterministic. |
 | 6.1 | Rep: unique IANA-registered media type | `RepresentationReqs.media` | parameter | |
 | 6.1 | Rep: fragment processing rules | `RepresentationReqs.fragments` | parameter | |
 | 6.1 | Rep: SHOULD lexical forms; MAY others if lossless | `RepresentationReqs.lossless`, `Codecs.Lawful` | simplified | |
 | 6.1 | Rep: MAY representation-specific entries map | `Rse` | full | |
-| 6.1 | Rep: SHOULD register | - | omitted | Registry. |
+| 6.1 | Rep: SHOULD register | `ExtensionsRepository.representationRegistered` | parameter | Predicate on the repository parameter. |
 | 6.1 | Producer: takes data model and entries map; MAY options | `produceJson` | full | |
 | 6.1 | Producer: serialises all entries with the data type rules | `rootObject`, `consume_produce` | full | |
 | 6.1 | Producer: returns the media type | `produceJson_conforming` | full | |
@@ -110,7 +110,7 @@
 | 6.1 | Consumer: detects representation-specific entries of all known representations | `consumeJson` (`knownRse`) | simplified | The list of known entries is an argument; the core knows `@context`. |
 | 6.1 | Consumer: adds all other entries to the data model | `consumeJson` | full | |
 | 6.1 | Consumer: errors on non-conforming input | `consumeJson_conforming` | full | |
-| 6.1 | Conversion between representations (note) | - | omitted | Note. |
+| 6.1 | Conversion between representations (note) | - | informative | Note. |
 | 6.2.1 | Production: map → JSON Object | `produceJ` | full | |
 | 6.2.1 | Production: list → JSON Array | `produceJ` | full | |
 | 6.2.1 | Production: set → JSON Array | `produceJ` | full | |
@@ -122,7 +122,7 @@
 | 6.2.1 | Production: null → JSON null | `produceJ` | full | |
 | 6.2.1 | "All entries ... MUST be included in the root JSON Object" | `rootObject` | full | |
 | 6.2.1 | Producer MUST specify media type `application/did` | `produceJson` | full | |
-| 6.2.1-6.2.2 | INFRA and RFC 8259 alignment advice | - | omitted | Advice. |
+| 6.2.1-6.2.2 | INFRA and RFC 8259 alignment advice | - | informative | Advice. |
 | 6.2.2 | Consumption: JSON Object → map | `consumeJ` | simplified | Repeated member names keep the last value (Observation 7). |
 | 6.2.2 | Consumption: Array, entry list or unknown → list | `consumeJ` | full | |
 | 6.2.2 | Consumption: Array, entry set → set | `consumeJ` | full | Repeated items dropped (INFRA append). |
@@ -134,27 +134,27 @@
 | 6.2.2 | Consumption: null → null | `consumeJ` | full | |
 | 6.2.2 | JSON type not matching the entry's data model type | `consumeJ` | simplified | Falls back to the "unknown" row; Section 5 catches type errors (Observation 7). |
 | 6.2.2 | Root MUST be a JSON Object for `application/did`, else error | `consumeJson`, `consume_errors` | full | |
-| 6.2.2 | JSON text (RFC 8259) | - | omitted | Representations are JSON trees; no parser or printer. |
+| 6.2.2 | JSON text (RFC 8259) | - | informative | The sentence is not in the saved text of DID 1.1 (no "JSON text" occurs); the text only advises alignment with RFC 8259 number precision. |
 | 6.2.3 | Same semantics with or without JSON-LD processing | - | omitted | JSON-LD processing not modelled. |
 | 6.2.3 | `@context` MUST be specified for JSON-LD processing | `produceJsonLd`, `jsonld_needs_context` | full | |
 | 6.2.3 | `@context` is a string or a list of strings and maps | `contextShapeOk` | full | |
 | 6.2.3 | Serialised by the JSON production rules | `produceJsonLd` | full | |
 | 6.2.3 | `@context` value: the v1.1 URL or an array starting with it | `contextJsonOk`, `example10_11_context` | full | |
-| 6.2.3 | Contexts and terms SHOULD be registered | - | omitted | Registry. |
+| 6.2.3 | Contexts and terms SHOULD be registered | `ExtensionsRepository.contextsAndTermsRegistered` | parameter | Predicate on the repository parameter. |
 | 6.2.3 | Producer SHOULD NOT produce undefined terms | `onlyDefinedTerms`, `ContextTerms` | simplified | Top-level terms only. |
 | 6.2.3 | JSON-LD producer MUST specify `application/did` | `produceJsonLd` | full | |
 | 6.2.3 | Consumers SHOULD drop undefined terms | `dropUndefinedTerms` | simplified | Top-level terms only. |
 | 6.2.4 | Base context treated as already retrieved; its SHA-256 digest | `BaseContextLoader`, `baseContextDigest` | parameter | Hash function and file content are parameters. |
-| 6.2.4 | Protecting other linked resources (best practice) | - | omitted | Advice. |
+| 6.2.4 | Protecting other linked resources (best practice) | - | informative | Advice. |
 | 6.3 | Media types SHOULD be used; one media type `application/did` | `mediaTypeDid` | full | |
 | 6.3.1 | Lower-precision media type heuristic | `looksLikeDidDocument`, `example9_json` | full | Non-normative. |
-| 7 | Introduction | - | omitted | |
+| 7 | Introduction | - | informative | Introduction of Section 7; states no requirement. |
 | 7.1 | Exactly one method name per the `method-name` rule | `MethodSyntaxReqs.name` | full | |
 | 7.1 | MUST specify how to generate the method-specific-id | `MsidUnique` (generator function) | simplified | Only that a generator exists. |
 | 7.1 | MUST define sensitivity and normalization | `MethodSpec.caseSensitive`, `normalize` | simplified | Fields; content unchecked. |
 | 7.1 | method-specific-id unique within the method | `MsidUnique` | full | |
 | 7.1 | Generated DIDs globally unique | `dids_unique` | full | Proved from uniqueness within the method. |
-| 7.1 | SHOULD register the method | `MethodSpec.registered` | simplified | Field. |
+| 7.1 | SHOULD register the method | `ExtensionsRepository.methodRegistered`, `MethodSpec.registered` | parameter | Predicate on the repository parameter (the Boolean field is kept). |
 | 7.1 | MAY define several method-specific-id formats | `MethodSpec.msidFormats` | full | |
 | 7.1 | Colons comply with the `method-specific-id` rule | `MethodSyntaxReqs.formats`, `method_did_conforms` | full | |
 | 7.1 | MAY restrict paths, queries, fragments | `MethodSyntaxReqs.path`, `query`, `fragment` | full | |
@@ -167,8 +167,8 @@
 | 7.3 | Security section MUSTs (RFC 3552, eight attacks, residual risks, integrity, authentication, unique assignment, endpoint authentication, topology, protected portions) | `SecuritySection.mustOk`, `requiredAttacks` | simplified | Checklist. |
 | 7.3 | Security section SHOULDs (other attacks, secrets labelled, signatures, P2P burdens, new auth service types) | `SecuritySection` | simplified | Checklist fields, not in `mustOk`. |
 | 7.4 | Privacy section: RFC 6973 Section 5 subsections | `PrivacySection.mustOk`, `rfc6973Topics` | simplified | Checklist. |
-| 8, 9 | Security and privacy considerations | - | omitted | Non-normative. |
-| A, B, C, D | Examples, architecture, history, acknowledgements | - | omitted | Non-normative; A.1 examples are checked (Validation). |
+| 8, 9 | Security and privacy considerations | - | informative | Non-normative. |
+| A, B, C, D | Examples, architecture, history, acknowledgements | - | informative | Non-normative; A.1 examples are checked (Validation). |
 | E.1 | `application/did` registration template | `applicationDid`, `applicationDid_name` | full | |
 | E.1 | Fragment identifiers: JSON-LD rules, CID 1.0 3.4 fragment resolution | `FragmentResolution`, `simpleFragmentResolution` | parameter | A simple instance is given. |
 
@@ -187,7 +187,7 @@
 | Document Creation | Signature verification method; `id`; `verificationMethod`; four relationships | `documentCreation`, `tv_document` | full | |
 | Document Creation | Encryption key derivation branch, `keyAgreement` | `documentCreation` | full | |
 | Document Creation | `@context` from Context Creation | `documentCreation` | full | |
-| Document Creation | "Any alternative algorithm ... equivalent result" | - | omitted | Not a definition. |
+| Document Creation | "Any alternative algorithm ... equivalent result" | - | informative | A permission ("can be used"), not a requirement. |
 | Signature Method | Decode, key length table (five rows), `invalidPublicKeyLength` | `signatureMethod`, `signatureKeyLengths`, `checkLength` | full | Unlisted codecs raise `invalidPublicKeyLength` (Observation 14). |
 | Signature Method | Proper key encoding, `invalidPublicKey` | `KeyCrypto.validPublicKey` | parameter | |
 | Signature Method | `id` = identifier # ..., `invalidDidUrl` | `signatureMethod` | simplified | Uses multibaseValue as the examples do (Observation 10). |
@@ -202,7 +202,7 @@
 | Context Creation | Default context plus table rows for objects in relationships | `contextCreation`, `contextCreationVm`, `contextTable` | simplified | Literal reading; second reading also given (Observation 11). |
 | Read | Deterministic expansion | `documentCreation` | full | |
 | Update, Deactivate | Not supported | `didKeyMethod` (no operations) | full | |
-| Privacy, Security considerations | Informative sections | - | omitted | |
+| Privacy, Security considerations | Informative sections | - | informative | Informative sections. |
 | 7.1 of DID 1.1 | did:key meets the method syntax requirements | `didKey_syntax_reqs`, `didKey_is_did` | full | |
 
 ### did:web Method (CCG draft)
@@ -223,16 +223,16 @@
 | Read 1-5 | DID → HTTPS URL | `toUrl`, `url_examples` | full | |
 | Read 6 | HTTPS GET with the security requirements | `Web.httpsGet` | parameter | |
 | Read 7 | Verify the document id matches the DID | `read`, `id_and_relative_checks` | full | |
-| Read 8 | SHOULD use DNS over HTTPS | - | omitted | Transport. |
+| Read 8 | SHOULD use DNS over HTTPS | `WebClient.dnsOverHttps`, `DnsLookup` | parameter | The client's DNS lookup is plain or an RFC 8484 lookup (argument); the SHOULD is the predicate that it is the latter. |
 | Update | Replace `did.json` | `update` | full | |
 | Deactivate | Remove `did.json` | `deactivate`, `lifecycle` | full | |
-| Security | Authentication and authorization left to implementations | - | omitted | Informative. |
-| Security | DNS security and privacy considerations | - | omitted | Advice. |
-| Security | Hashlinks MAY be used | - | omitted | Optional mechanism. |
+| Security | Authentication and authorization left to implementations | - | informative | Informative. |
+| Security | DNS security and privacy considerations | - | informative | Advice. |
+| Security | Hashlinks MAY be used | - | informative | A permission (MAY). |
 | Security | In-transit: NIST SP 800-52 MUST, SHA256 MUST, SHOULD stronger, cipher suites | `TlsConfig.mustOk` | simplified | Checklist. |
-| Security | Delete MAY be performed by registrars | - | omitted | |
-| Security | International domain names, optional paths, CORS | - | omitted | Advice. |
-| Reference implementations | Implementations and test suite | - | omitted | |
+| Security | Delete MAY be performed by registrars | - | informative | A permission (MAY). |
+| Security | International domain names, optional paths, CORS | - | informative | Advice. |
+| Reference implementations | Implementations and test suite | - | informative | Pointers to code; the sentence "should ensure that they pass the test suite" has lower-case "should" and names no conformance requirement. |
 | 7.1 of DID 1.1 | did:web as a method | `didWebMethod` | simplified | Name only; formats not packaged as `MethodSyntaxReqs`. |
 
 ## Validation

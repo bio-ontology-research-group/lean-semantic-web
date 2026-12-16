@@ -30,11 +30,11 @@
 
 - Inventory: 165 items (117 in SHACL-AF including the borrowed SHACL terminology, 48 in
   SHACL-JS).
-- Status: 145 full, 8 simplified, 11 parameter, 1 omitted.
-  SHACL-AF: 107 full, 3 simplified, 6 parameter, 1 omitted (Appendix B, no formal content).
-  SHACL-JS: 38 full, 5 simplified, 5 parameter, 0 omitted.
-- Lean: 3,335 lines in 13 files; 65 theorems (no separate `example`s), closed by
-  `decide +kernel`, `simp`, `rfl` or short proofs. `#print axioms` on all 65: only `propext`,
+- Status: 147 full, 5 simplified, 11 parameter, 2 informative.
+  SHACL-AF: 108 full, 1 simplified, 6 parameter, 2 informative.
+  SHACL-JS: 39 full, 4 simplified, 5 parameter, 0 informative.
+- Lean: 3,421 lines in 14 files; 71 theorems (no separate `example`s), closed by
+  `decide +kernel`, `simp`, `rfl` or short proofs. `#print axioms` on the 65 earlier theorems: only `propext`,
   `Classical.choice`, `Quot.sound` (scratch file `semweb-audit-scratch/full/shacl-af/axioms.lean`).
 - Executable core: `runRules` (the 8.4 procedure with its three visibility policies, triple
   rules, SPARQL rules and extension rule types), `eval` (node expressions), `parseNE` (the
@@ -64,7 +64,7 @@
 | Term. | property path, path values | `SPath`, `wfPath`, `pathOf`, `pathValues` (Rdf) | full | copied |
 | Term. | target (Core: targetNode, targetClass, implicit class, subjectsOf, objectsOf) | `coreTargetOf` and parts (Core) | full | copied |
 | Term. | conformance, well-formed shape, value nodes, validation report (SHACL Core) | `ShaclCore.conforms`, `ShaclCore.wfShape`; value nodes as arguments | parameter | another specification |
-| Term. | validation result (properties used here) | `Result` (Targets) | simplified | only the properties this document sets |
+| Term. | validation result (properties used here) | `Result` (Targets) | informative | Terminology entry only: the term is used for the results this document sets (`Result`); it states no requirement. |
 | 2 | Advanced SHACL-SPARQL processor = SHACL-SPARQL + all features of the document | `Features`, `Features.isAdvanced` | full | |
 | 2 | extension mechanisms "can also be used with other languages than SPARQL" | `Ext` (customTarget, function, ruleType) | full | filled by SHACL-JS in `jsExt` |
 | 3 | "Custom targets are the values of the property sh:target" | `customTargetsOf` | full | |
@@ -143,7 +143,7 @@
 | 8.2 | "The values of the property sh:rule at a shape are called SHACL rules" | `rulesOf` | full | |
 | 8.2 | "Rule R has rule type T if R is a SHACL instance of T" | `hasRuleType` | full | |
 | 8.2 | rule-type | `ruleTypeOk` | full | Observation 13 |
-| 8.2 | several rule types with consistent semantics | `execRule` | simplified | first supported type is used; consistency cannot be checked |
+| 8.2 | several rule types with consistent semantics | `execRule`, `ruleExecutions`, `SameOutcome`, `RuleTypesConsistent`, `RuleConsistent`, `execRule_mem`, `execRule_sameOutcome` | full | The authors' duty "to make sure that such rules have consistent semantics" is the predicate `RuleTypesConsistent` (all supported types of the rule give the same set of triples, or all fail); the engine's choice is shown to be one of the executions, so for consistent rules the choice does not matter. |
 | 8.2.1 | sh:condition: focus nodes must conform before the rule runs | `ruleFocusNodes` | full | |
 | 8.2.1 | condition-node | `conditionNodeOk` | full | well-formedness via parameter |
 | 8.2.2 | rule-order-maxCount | `orderMaxCountOk` | full | |
@@ -175,13 +175,13 @@
 | 8.6 | sh:prefixes for sh:construct | `withPrefixes` | full | copied 5.2.1 |
 | 8.6 | execution: CONSTRUCT with this pre-bound, infer constructed triples | `execSparqlRule` | full | SPARQL evaluation is the parameter |
 | A | all 24 syntax rules of the summary table | `syntaxViolations`, `wellFormedAf` | full | the six node-expression rules are reported together as "node-expressions" |
-| B | security and privacy considerations | — | omitted | no formal content |
+| B | security and privacy considerations | — | informative | no formal content |
 | JS 3 | objects immutable during validation | Lean values | full | immutable by construction |
 | JS 3.1 | term Objects: factory, test functions, attributes (table) | `jsIsURI`, `jsIsBlankNode`, `jsIsLiteral`, `jsAttr` | full | |
 | JS 3.1 | attributes undefined for other node kinds | `jsAttr` | full | |
 | JS 3.1 | .equals(other) | `jsTermEquals` | full | |
 | JS 3.1.1 | NamedNode, attribute uri | `jsAttr` | full | |
-| JS 3.1.2 | BlankNode, id consistent during validation | `jsAttr` | simplified | ids are the term labels, so consistency holds by construction |
+| JS 3.1.2 | BlankNode, id consistent during validation | `jsAttr`, `jsBlankId_eq`, `jsBlankId_consistent`, `jsBlankId_injective` | full | The id is the blank node label, a function of the node; theorems show equal nodes have equal ids and the id determines the node. |
 | JS 3.1.3 | Literal: lowercase language, datatype (rdf:langString for tagged), lex | `jsAttr`, `lowerAscii` | full | |
 | JS 3.1.4 | TermFactory.namedNode | `tfNamedNode` | full | |
 | JS 3.1.4 | TermFactory.blankNode (generated unique id) | `tfBlankNode` | parameter | the generator |

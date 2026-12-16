@@ -8,6 +8,7 @@ import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples2
 import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.OwlParse
 import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples3
 import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Examples4
+import Owl2Verify.SemWeb.Full.SparqlEntailmentFull.Gap
 
 /-!
   Owl2Verify.SemWeb.Full.SparqlEntailmentFull

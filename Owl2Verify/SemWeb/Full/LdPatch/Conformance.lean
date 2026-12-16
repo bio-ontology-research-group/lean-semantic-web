@@ -176,4 +176,28 @@ def magic : Text := txt "@prefix"
 theorem mediaType_parts : mediaTypeParts.1 ++ txt "/" ++ mediaTypeParts.2 = mediaType := by
   decide
 
+/-- Appendix B: "The encoding is always UTF-8 [UTF-8]". A document as transferred is a sequence
+of octets; the decoding of UTF-8 (RFC 3629) is the argument `decodeUtf8` (`none`: not valid
+UTF-8). The octets conform if they decode to a conforming document. -/
+def ConformingDocumentBytes (env : Env) (decodeUtf8 : List Nat → Option Text)
+    (target : Text) (octets : List Nat) : Prop :=
+  ∃ doc, decodeUtf8 octets = some doc ∧ ConformingDocument env target doc
+
+/-- Octets that do not decode are not a conforming document. -/
+theorem not_conformingBytes_of_undecodable (env : Env) (decodeUtf8 : List Nat → Option Text)
+    (target : Text) (octets : List Nat) (h : decodeUtf8 octets = none) :
+    ¬ ConformingDocumentBytes env decodeUtf8 target octets := by
+  rintro ⟨d, hd, _⟩
+  rw [h] at hd
+  cases hd
+
+/-- Check with the identity decoder (the ASCII fragment of UTF-8) on a one-statement document. -/
+example : ConformingDocumentBytes sampleEnv (fun o => some o) (cps! "http://example.org/a")
+    (cps! "Add { <#x> <#p> \"v\" } .") := by
+  have h : (parse sampleEnv (cps! "http://example.org/a")
+      (cps! "Add { <#x> <#p> \"v\" } .")).toOption.isSome = true := by decide +kernel
+  cases hp : parse sampleEnv (cps! "http://example.org/a") (cps! "Add { <#x> <#p> \"v\" } .") with
+  | error e => rw [hp] at h; simp [Except.toOption] at h
+  | ok p => exact ⟨_, rfl, p, hp⟩
+
 end Owl2Verify.SemWeb.Full.LdPatch

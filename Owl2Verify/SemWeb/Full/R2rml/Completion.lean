@@ -462,6 +462,80 @@ def stringContextWarnings (conn : SqlConnection V) (m : Mapping) : List String :
       rs.toRows.flatMap fun row => tms.flatMap fun (pos, tm) => stringContextIssues E pos tm row).eraseDups
 end StringContexts
 
+/-! ## §4.2 RDF-based Turtle syntax; media type -/
+
+/-- §4.2 "The media type for R2RML mapping documents is ... text/turtle ... the charset parameter
+on the media type SHOULD always be used: text/turtle;charset=utf-8. The file extension .ttl
+SHOULD be used." -/
+def mappingMediaType : String := "text/turtle"
+def recommendedContentType : String := "text/turtle;charset=utf-8"
+def mappingFileExtension : String := ".ttl"
+
+/-- §4.2 "An R2RML mapping document is any document written in the Turtle [TURTLE] RDF syntax
+that encodes an R2RML mapping graph."  Turtle parsing (the other standard) is the argument
+`parseTurtle`: a UTF-8 document to its RDF graph, `none` if it is not a Turtle document. -/
+def readMappingDocument (parseTurtle : String → Option Graph) (doc : String) : R Mapping :=
+  match parseTurtle doc with
+  | some g => readMapping g
+  | none => throw "§4.2 not a Turtle document"
+
+/-- §4.2 "A conforming R2RML processor SHOULD accept R2RML mapping documents in Turtle syntax":
+a processor (document to mapping) accepts Turtle if on every Turtle document it reads the graph
+the document encodes.  ("It MAY accept R2RML mapping graphs encoded in other RDF syntaxes"
+restricts nothing.) -/
+def AcceptsTurtle (parseTurtle : String → Option Graph) (processor : String → R Mapping) : Prop :=
+  ∀ doc g, parseTurtle doc = some g → processor doc = readMapping g
+
+theorem readMappingDocument_accepts (parseTurtle : String → Option Graph) :
+    AcceptsTurtle parseTurtle (readMappingDocument parseTurtle) := by
+  intro doc g h
+  simp [readMappingDocument, h]
+
+/-- A document the parser rejects is not read. -/
+theorem readMappingDocument_error (parseTurtle : String → Option Graph) (doc : String)
+    (h : parseTurtle doc = none) : (readMappingDocument parseTurtle doc) = throw "§4.2 not a Turtle document" := by
+  simp [readMappingDocument, h]
+
+section StringContextsTyped
+variable {V : Type} (E : TermEnv V)
+
+/-- §10.4 with the SQL datatype of each column as an argument `colType` (the schema of the
+logical table, from the SQL standard; `none` = not known): the three contexts of the SHOULD NOT,
+for one term map at position `pos`, independent of any row. -/
+def stringContextIssuesT (colType : String → Option SqlType) (pos : Position) (tm : TermMap) :
+    List String :=
+  let nonString (c : String) : Bool :=
+    match colType c with
+    | some t => !t.isCharacterString
+    | none => false
+  match tm.value with
+  | .constant _ => []
+  | .column c =>
+    if nonString c then
+      (if tm.hasTermType pos .IRI || tm.hasTermType pos .BlankNode
+       then ["§10.4 rr:column " ++ c ++ " (non-string) produces IRIs or blank nodes"] else []) ++
+      (if tm.language.isSome then ["§10.4 rr:column " ++ c ++ " (non-string) with rr:language"] else []) ++
+      (match tm.datatype, colType c with
+       | some dt, some t => if some dt ≠ E.vals.naturalRdfDatatypeE t
+           then ["§10.4 rr:column " ++ c ++ " (non-string) with a non-natural rr:datatype"] else []
+       | _, _ => [])
+    else []
+  | .template _ =>
+    tm.referencedColumns.filterMap fun c =>
+      if nonString c then some ("§10.4 rr:template uses non-string column " ++ c) else none
+
+/-- The §10.4 SHOULD NOT over a whole mapping, from the column types alone. -/
+def stringContextWarningsT (colType : String → Option SqlType) (m : Mapping) : List String :=
+  (m.triplesMaps.flatMap fun tmap =>
+      let sm := tmap.subjectMap
+      let tms : List (Position × TermMap) :=
+        (.subject, sm.tm) :: sm.graphMaps.map (fun g => (.graph, g)) ++
+        tmap.predicateObjectMaps.flatMap (fun pom =>
+          pom.predicateMaps.map (fun p => (.predicate, p)) ++ pom.graphMaps.map (fun g => (.graph, g)) ++
+          pom.objectMaps.filterMap (fun | .objectMap o => some (.object, o) | _ => none))
+      tms.flatMap fun (pos, tm) => stringContextIssuesT E colType pos tm).eraseDups
+end StringContextsTyped
+
 /-- §10.4 on the examples: the §2 mapping uses the INTEGER columns EMPNO and DEPTNO in
     templates (so it is not maximally portable); the R2RMLTC0001a mapping uses only a
     character column; an INTEGER column with rr:termType rr:IRI is reported. -/
@@ -475,6 +549,21 @@ theorem example_10_4 :
      | .ok m => stringContextWarnings env2 (conn2 ⟨[("\"Student\"", studentRS [[some (.str "Venus")]])]⟩) m == []
      | .error _ => false) = true ∧
     stringContextIssues env0 .subject { value := .column "DEPTNO" } deptRow =
+      ["§10.4 rr:column DEPTNO (non-string) produces IRIs or blank nodes"] := by decide
+
+/-- §10.4 from the column types alone (EMPNO and DEPTNO are INTEGER): the same two warnings as
+`example_10_4`, and none when the columns are character strings or unknown. -/
+theorem example_10_4_typed :
+    (match readMapping mapping25 with
+     | .ok m => stringContextWarningsT env0
+         (fun c => if c = "EMPNO" || c = "DEPTNO" then some .integer else some .characterVarying) m ==
+         ["§10.4 rr:template uses non-string column EMPNO",
+          "§10.4 rr:template uses non-string column DEPTNO"]
+     | .error _ => false) = true ∧
+    (match readMapping mapping25 with
+     | .ok m => stringContextWarningsT env0 (fun _ => none) m == []
+     | .error _ => false) = true ∧
+    stringContextIssuesT env0 (fun _ => some .integer) .subject { value := .column "DEPTNO" } =
       ["§10.4 rr:column DEPTNO (non-string) produces IRIs or blank nodes"] := by decide
 
 /-! ## §10.2 / §10.5 lexical transformations (informative column of the §10.2 table) -/

@@ -7,6 +7,8 @@ import Owl2Verify.SemWeb.Full.Sparql12.Results
 import Owl2Verify.SemWeb.Full.Sparql12.Update
 import Owl2Verify.SemWeb.Full.Sparql12.Entailment
 import Owl2Verify.SemWeb.Full.Sparql12.Protocol
+import Owl2Verify.SemWeb.Full.Sparql12.Functions
+import Owl2Verify.SemWeb.Full.Sparql12.GraphMgmt
 import Owl2Verify.SemWeb.Full.Sparql12.Examples
 
 /-!
@@ -27,6 +29,10 @@ import Owl2Verify.SemWeb.Full.Sparql12.Examples
                  LANGDIR, hasLANG, hasLANGDIR, STRLANGDIR, TRIPLE, SUBJECT, ...), 15.1 ordering;
   * `Algebra`    18.2 algebraic syntax and 18.5/18.6 evaluation with mu_ctx;
   * `Translate`  18.3 translation of graph patterns and SELECT;
+  * `Functions`  17.4 IRI, BNODE, UUID, STRUUID, langMATCHES, REGEX, REPLACE, ENCODE_FOR_URI,
+                 numeric, date-time and hash functions (XPath etc. as arguments);
+  * `GraphMgmt`  Update 4.3.5 / 4.4 CLEAR, CREATE, DROP, 3.2 COPY, MOVE, ADD; Query 18.4.2
+                 scoping graph;
   * `Results`, `Update`, `Entailment`, `Protocol`   the secondary documents;
   * `Examples`   the document's examples and tables as checks.
 -/

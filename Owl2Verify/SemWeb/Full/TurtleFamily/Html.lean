@@ -65,6 +65,25 @@ numbering restarts in each block). -/
 def parseHtml (P : Params) (html : Text) : Except Err (List (List Triple)) :=
   (scriptBlocks html).mapM (Turtle.parse P)
 
+/-- Appendix A with the HTML tokenisation as an explicit argument (HTML5): `blocks` returns the
+text of the `<script type="text/turtle">` data blocks of an HTML document, in order.  Every
+block is its own Turtle document with the base URI of the HTML document. -/
+def parseHtmlWith (P : Params) (blocks : Text → List Text) (html : Text) :
+    Except Err (List (List Triple)) :=
+  (blocks html).mapM (Turtle.parse P)
+
+/-- The literal-start-tag finder `scriptBlocks` is one instance of the argument. -/
+theorem parseHtml_eq_with (P : Params) (html : Text) :
+    parseHtml P html = parseHtmlWith P scriptBlocks html := rfl
+
+/-- "Turtle content should be placed in a script tag with the type attribute set to text/turtle":
+the Turtle text `t` is one of the data blocks of the document. -/
+def PlacedInScript (blocks : Text → List Text) (html t : Text) : Prop := t ∈ blocks html
+
+/-- A.2: the graphs are those of the blocks, one per block, whatever the tokenisation. -/
+theorem parseHtmlWith_blocks (P : Params) (blocks : Text → List Text) (html : Text) :
+    parseHtmlWith P blocks html = (blocks html).mapM (Turtle.parse P) := rfl
+
 /-- A.1: the sequence `]]>` does not occur (needed when the block is placed in an XHTML CDATA
 section). -/
 def xhtmlSafe (block : Text) : Bool :=

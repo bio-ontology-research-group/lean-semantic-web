@@ -10,8 +10,8 @@
 
 ## Summary
 
-- 165 items in the inventory: 119 full, 21 simplified, 12 parameter, 13 omitted.
-- 4,478 lines of Lean in 12 files; 162 theorems, no `example`.
+- 165 items in the inventory: 121 full, 18 simplified, 13 parameter, 5 omitted, 8 informative.
+- 4,484 lines of Lean in 12 files; 162 theorems, no `example`.
 - Main results: the executable DID and DID URL recognisers equal the ABNF (`isDidL_iff`, `isDidUrlL_iff`); JSON consumption inverts production for every value that fits the type hints (`consume_produce`); the reference resolver, representation resolver and dereferencer meet the Section 7 contracts for every well-formed registry (`refResolve_contract`, `refResolveRepr_contract`, `refDeref_contract`); a toy DID method meets the formal parts of Section 8 (`exampleOps_ok`); the JSON and JSON-LD producers and the media-type consumer are conforming (`produceJson_conforming`, `produceJsonLd_conforming`, `consumeByMediaType_conforming`).
 - Limits in plain words:
   1. Cryptography, JSON-LD processing, URI validity and normalisation, JWK validity, Multibase and verification method types are parameters; the defaults are approximations, so a document accepted with the defaults may still be rejected by a real implementation.
@@ -22,8 +22,8 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1.1-1.3 | Introduction, simple example, design goals, architecture overview | - | omitted | Non-normative. |
-| 1.4 | BCP 14 keywords; sections marked non-normative are not normative | - | omitted | Reading convention. |
+| 1.1-1.3 | Introduction, simple example, design goals, architecture overview | - | informative | Non-normative. |
+| 1.4 | BCP 14 keywords; sections marked non-normative are not normative | - | informative | Reading convention. |
 | 1.4 | Conforming DID: complies with Section 3 | `conformingDid`, `isDid` | full | |
 | 1.4 | Conforming DID document: complies with Sections 4 and 5 | `conformingDocument`, `checkDocument` | full | Relative to `Params`. |
 | 1.4 | "A serialization format for the conforming document is deterministic, bi-directional, and lossless" | `consume_produce`, `datetime_lossy` | simplified | Lossless only for values that fit the hints; datetimes are normalised (Observation 8). |
@@ -32,7 +32,7 @@
 | 1.4 | Conforming DID resolver | `ConformingResolver`, `exResolver_conforming` | full | |
 | 1.4 | Conforming DID URL dereferencer | `ConformingDereferencer`, `refDeref_refResolve_conforming` | full | |
 | 1.4 | Conforming DID method | `ConformingMethod` | simplified | Prose duties as booleans (see 8.3, 8.4). |
-| 2 | Terminology | - | omitted | Definitions used through the other items. |
+| 2 | Terminology | - | informative | Definitions used through the other items; no requirement of their own. |
 | 3.1 | ABNF rules `did`, `method-name`, `method-char`, `method-specific-id`, `idchar`, `pct-encoded` | `DidRule`, `MethodName`, `MethodSpecificId`, `IdChar`, `PctEncoded`, `isDidL_iff` | full | Relations, recogniser, equivalence proof. |
 | 3.1 | "All DIDs MUST conform to the DID Syntax ABNF Rules" | `isDid`, `isDid_iff` | full | `"did:"` read case-sensitively (Observation 1). |
 | 3.1 | Rule names not defined are those of RFC 3986 / RFC 5234 (ALPHA, DIGIT, HEXDIG) | `isALPHA`, `isDIGIT`, `isHEXDIG` | full | HEXDIG with lower case, as RFC 3986 uses it. |
@@ -44,10 +44,10 @@
 | 3.2 | A DID is a DID URL (did rule is a prefix of did-url) | `didRule_didUrl` | full | |
 | 3.2 | Semicolon reserved for future use (note) | `usesSemicolon` | full | Allowed by the grammar. |
 | 3.2.1 | `service`: "MUST be an ASCII string" | `paramOk`, `endpointUrl` | full | |
-| 3.2.1 | `relativeRef`: "MUST be an ASCII string and MUST use percent-encoding for certain characters" | `paramOk`, `endpointUrl` | simplified | Checks the raw value against `qfOk`; decoding not modelled (Observation 6). |
+| 3.2.1 | `relativeRef`: "MUST be an ASCII string and MUST use percent-encoding for certain characters" | `paramOk`, `endpointUrl` | full | The value must be ASCII and use percent-encoding only for characters outside the plain URI characters (checked on the raw value; Observation 6 records that "certain characters" is not named). |
 | 3.2.1 | `versionId`: "MUST be an ASCII string" | `paramOk`, `selectVersion` | full | |
 | 3.2.1 | `versionTime`: XML datetime "normalized to UTC 00:00:00 and without sub-second decimal precision" | `paramOk`, `isNormalizedDateTime`, `versionTime_rules` | full | |
-| 3.2.1 | `hl`: "MUST be an ASCII string" (non-normative parameter) | `paramOk` | simplified | Hashlink not checked (Observation 9). |
+| 3.2.1 | `hl`: "MUST be an ASCII string" (non-normative parameter) | `paramOk` | full | The value must be an ASCII string, as stated for the non-normative parameter; the hashlink content is not constrained by the text (Observation 9). |
 | 3.2.1 | Additional parameters allowed; RECOMMENDED to register | `parseParams` | full | Unknown parameters pass through; registration omitted. |
 | 3.2.1 | Processing of parameters defined in DID Resolution | `pathDeref`, `refDeref` | parameter | Reference behaviour only for `service`, `relativeRef`, `versionId`, `versionTime`. |
 | 3.2.2 | Relative DID URL: "any URL value in a DID document that does not start with did:<method-name>:<method-specific-id>" | `isRelativeDidUrl` | full | |
@@ -87,7 +87,7 @@
 | 5.2.1 | JWK "MUST NOT contain "d", or any other members of the private information class" | `Params.jwkPrivate`, `bad_vm` | full | List from the IANA registry. |
 | 5.2.1 | RECOMMENDED: `kid` as fragment, `kid` as fingerprint | - | omitted | RFC 7638 thumbprint is cryptography. |
 | 5.2.1 | `publicKeyMultibase` "MUST be a string representation of a [MULTIBASE] encoded public key" | `Params.multibaseKey` | parameter | Default: `z` + base58 (Observation 9). |
-| 5.2.1 | "MUST NOT contain multiple verification material properties for the same material" | `Violation.vmMultipleMaterial`, `bad_vm` | simplified | Any two material properties count as the same material. |
+| 5.2.1 | "MUST NOT contain multiple verification material properties for the same material" | `Violation.vmMultipleMaterial`, `bad_vm`, `Params.sameMaterial` | parameter | Two distinct material properties that express the same material (`Params.sameMaterial`, default: any two) are a violation; which properties express the same material is registry knowledge and an argument. |
 | 5.2.2 | Referring to a VM by URL; dereferencing and searching for a map with that `id` | `findVMIn`, `findVM`, `ex9_lookup` | full | Other documents through a parameter. |
 | 5.3 | Verifier checks the VM is in the appropriate relationship; VMs not associated cannot be used for it | `verifyFor`, `verifyFor_requires_relationship`, `ex15_relationships` | full | |
 | 5.3 | "If a referenced verification method is not in the latest DID Document ... invalid or revoked" | `revoked`, `revoked_not_verified`, `revocation` | full | |
@@ -107,7 +107,7 @@
 | 6 / 6.1 | Representation MUST define deterministic production and consumption rules | `produceJ`, `consumeJ` | full | Functions, hence deterministic. |
 | 6.1 | Representation "MUST be uniquely associated with an IANA-registered Media Type" | `RepresentationOk`, `didJsonRepr_ok` | parameter | Registry is a list. |
 | 6.1 | Representation "MUST define fragment processing rules ... conformant with ... Fragment" | `Representation.fragmentRule`, `RepresentationOk` | full | |
-| 6.1 | SHOULD use lexical representations; MAY use others; MAY define representation-specific entries; SHOULD register | - | omitted | Advice. |
+| 6.1 | SHOULD use lexical representations; MAY use others; MAY define representation-specific entries; SHOULD register | - | omitted | Advice. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 | 6.1 | Producer MUST take a data model and a representation-specific entries map | `produceJson`, `produceJsonLd` | full | |
 | 6.1 | Producer MUST serialize all entries of the data model and the entries map | `ConformingProducer`, `produceMap_keys` | full | |
 | 6.1 | Producer MUST return the Media Type string | `ConformingProducer` | full | |
@@ -179,12 +179,12 @@
 | 8.3 | Security Considerations MUST follow RFC 3552, document eight attack forms, residual risks, integrity, authentication, uniqueness policy, endpoint authentication, DLT topology, protected portions | `SecuritySection`, `AttackForm` | simplified | Booleans; content not checkable. |
 | 8.3 | SHOULD clauses (other attacks, labels, DLT burdens, service privacy) | - | omitted | |
 | 8.4 | Privacy Considerations MUST discuss each applicable RFC 6973 section 5 topic | `PrivacySection`, `PrivacyTopic` | simplified | Booleans. |
-| 9, 10 | Security and privacy considerations | - | omitted | Non-normative. |
-| A | Further examples (proving, encrypting) | - | omitted | Non-normative; uses Verifiable Credentials and JWE. |
+| 9, 10 | Security and privacy considerations | - | informative | Non-normative. |
+| A | Further examples (proving, encrypting) | - | informative | Non-normative; uses Verifiable Credentials and JWE. |
 | B.9 | DID subject is (or is not) the DID controller | `subjectIsController`, `ex11` | simplified | Equivalence arc of Figure 10 not expressible. |
 | B.11 | DID subject immutable for the lifetime of the document | `idImmutable`, `VdrWf.idImmutable`, `exampleUpdate_keeps_id` | full | |
-| B (other) | Architectural diagrams and discussion | - | omitted | |
-| C, D, F | Revision history, acknowledgements, references | - | omitted | |
+| B (other) | Architectural diagrams and discussion | - | informative | Architectural diagrams and discussion; no requirement. |
+| C, D, F | Revision history, acknowledgements, references | - | informative | Revision history, acknowledgements, references; no requirement. |
 | E.1 | `application/did+json`: extension `.didjson`, fragments per Fragment | `didJsonRepr`, `didJsonRepr_ok` | full | |
 | E.2 | `application/did+ld+json`: extension `.didjsonld`, fragments per JSON-LD | `didLdJsonRepr` | parameter | JSON-LD fragment rules a parameter. |
 

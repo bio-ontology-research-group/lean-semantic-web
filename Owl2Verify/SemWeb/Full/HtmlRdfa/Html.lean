@@ -305,6 +305,12 @@ structure Params where
   resolve : IRI → Str → IRI := simpleResolve
   serializeXml : Mappings → Option IRI → List Node → Option Str := xmlLiteralStandIn
   serializeHtml : List Node → Str := serHtmlList
+  /-- XML parsing (another specification): whether a string is well-formed XML; §3.4 "The XML
+  fragment, when placed inside of a single root element, MUST validate as well-formed XML". -/
+  xmlWellFormed : Str → Bool := fun _ => true
+  /-- HTML5 "The lang and xml:lang attributes": the language of the document before any element
+  (the `Content-Language` header and the `meta` pragma). -/
+  documentLanguage : Document → Option Str := fun d => d.transportLanguage
   /-- Whether skipped elements pass `@vocab` on (Observation; RDFa Core §7.5 step 13). -/
   skipPassesVocab : Bool := true
 
@@ -325,7 +331,8 @@ def htmlRules (p : Params) (xml : Bool) : Rules :=
     timeElement := true,                                             -- item 10
     htmlLiteral := true,                                             -- item 11
     skipPassesVocab := p.skipPassesVocab,
-    serializeXml := p.serializeXml,
+    serializeXml := fun m d cs => (p.serializeXml m d cs).filter fun x =>
+      p.xmlWellFormed (hs% "<root>" ++ x ++ hs% "</root>"),
     serializeHtml := p.serializeHtml }
 
 /-- XHTML+RDFa 1.1 §3 ("Additional RDFa Processing Rules"): default vocabulary undefined; the
@@ -340,7 +347,8 @@ def xhtmlRules (p : Params) : Rules :=
     xmlnsMappings := xmlnsDecls false,
     headBody := true,
     skipPassesVocab := p.skipPassesVocab,
-    serializeXml := p.serializeXml,
+    serializeXml := fun m d cs => (p.serializeXml m d cs).filter fun x =>
+      p.xmlWellFormed (hs% "<root>" ++ x ++ hs% "</root>"),
     serializeHtml := p.serializeHtml }
 
 /-- The rules of a rule set; `none` for XHTML1+RDFa 1.0, whose rules are those of "RDFa in
@@ -465,7 +473,7 @@ def processHtml (p : Params) (d : Document) : Option Result :=
   match rulesFor p rs with
   | none => none
   | some r =>
-    let out := runSequence r (documentBase r.resolve d) d.transportLanguage d.root
+    let out := runSequence r (documentBase r.resolve d) (p.documentLanguage d) d.root
     let g := if rs == .xhtml1Rdfa11 then out.graph else propertyCopying out.graph
     some { ruleSet := rs, graph := g, messages := out.messages }
 
@@ -574,10 +582,22 @@ def langConsistent (as : Attrs) : Bool :=
 
 /-! ## §5.2 Conformance of `@xmlns:` attributes (Namespaces in XML 1.1, §3) -/
 
-/-- Namespaces in XML `NCName` (an XML `Name` without colons). The Unicode name-character tables
-are delegated: every non-ASCII character is accepted. -/
-def isNCNameStart (c : Char) : Bool := isAlpha c || c == '_' || c.toNat ≥ 0x80
-def isNCNameChar (c : Char) : Bool := isNCNameStart c || isDigitC c || c == '-' || c == '.'
+/-- Namespaces in XML `NCName` (an XML `Name` without colons): `NameStartChar ::= [A-Z] | "_" | [a-z] |
+[#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF] | [#x200C-#x200D] |
+[#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] |
+[#x10000-#xEFFFF]` and `NameChar ::= NameStartChar | "-" | "." | [0-9] | #xB7 | [#x0300-#x036F] |
+[#x203F-#x2040]` (XML 1.1 Name characters without the colon, as in Namespaces in XML 1.1). -/
+def isNCNameStart (c : Char) : Bool :=
+  let n := c.toNat
+  c == '_' || (0x41 ≤ n && n ≤ 0x5A) || (0x61 ≤ n && n ≤ 0x7A) ||
+  (0xC0 ≤ n && n ≤ 0xD6) || (0xD8 ≤ n && n ≤ 0xF6) || (0xF8 ≤ n && n ≤ 0x2FF) ||
+  (0x370 ≤ n && n ≤ 0x37D) || (0x37F ≤ n && n ≤ 0x1FFF) || (0x200C ≤ n && n ≤ 0x200D) ||
+  (0x2070 ≤ n && n ≤ 0x218F) || (0x2C00 ≤ n && n ≤ 0x2FEF) || (0x3001 ≤ n && n ≤ 0xD7FF) ||
+  (0xF900 ≤ n && n ≤ 0xFDCF) || (0xFDF0 ≤ n && n ≤ 0xFFFD) || (0x10000 ≤ n && n ≤ 0xEFFFF)
+def isNCNameChar (c : Char) : Bool :=
+  let n := c.toNat
+  isNCNameStart c || c == '-' || c == '.' || (0x30 ≤ n && n ≤ 0x39) || n == 0xB7 ||
+  (0x300 ≤ n && n ≤ 0x36F) || (0x203F ≤ n && n ≤ 0x2040)
 def isNCName (s : Str) : Bool :=
   match s with
   | c :: r => isNCNameStart c && r.all isNCNameChar

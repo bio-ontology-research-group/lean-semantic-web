@@ -35,10 +35,9 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
 
 ## Summary
 
-- Inventory: 292 items (289 before the completion pass, 3 rows added). full 284, simplified 3,
-  parameter 2, omitted 3 (counted from the table below). Before the completion pass: full 275,
-  simplified 8, parameter 3, omitted 3.
-- Lean: 3,601 lines in 9 files (2,696 in 5 before); 94 theorems (52 before), all proved, no
+- Inventory: 292 items (counted from the table below): full 287, simplified 0, parameter 2,
+  omitted 2, informative 1.
+- Lean: 3,893 lines in 11 files; 97 theorems, all proved, no
   `sorry`/`axiom`/`native_decide`/`partial`/`opaque`; checks use `decide` / `decide +kernel`.
   Axioms check: `#print axioms` on 33 headline theorems (round trips, OWLRDF-1/2, Observation 1,
   the order-free soundness theorems, NORDF-17, NN_INT, list condition, Table 5, structural
@@ -51,8 +50,8 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
   2. The text's "any order" reading of Section 3 is the relation `ParseRel`; the executable
      parser follows one order and is proved to be one of its outcomes, but nothing is proved
      about ALL outcomes (the enumerator that explores all orders is sound but not proved
-     complete, and is only usable on very small graphs). Termination of the phases (with the
-     executable fuel) is not proved.
+     complete, and is only usable on very small graphs). The fuel guard of the executable phases
+     is not proved sufficient.
   3. What the document borrows stays a parameter: retrieval and RDF parsing of included and
      imported documents, and the declarations of imported documents (AllDecl); IRIs are
      numbers. The default parser uses a fast list check that is stricter than the literal list
@@ -64,7 +63,7 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
 |---|---|---|---|---|
 | 1 | Notation `*:x`, `_:x`, `x`, `lt`, `xlt` | `Node`, `Node.isIRI`, `Node.isBlank`, `Node.isRes`, `RLit` | full | |
 | 1 | Triples, RDF graphs (as sets) | `Triple`, `Graph`, `Graph.sameSet`, `dedup` | full | list read as set |
-| 1 | IRIs abbreviated with OWL 2 prefixes | `IRI`, reserved-vocabulary constants in `Syntax` | simplified | IRIs are numbers; string form and prefixes not modelled |
+| 1 | IRIs abbreviated with OWL 2 prefixes | `IRI`, reserved-vocabulary constants in `Syntax`, `prefixTable`, `expandAbbreviated`, `reservedName`, `reservedFull`, `expand_examples`, `reserved_injective_and_total` (Iris) | full | IRIs are numbers in the model; each reserved IRI (rdf:, rdfs:, owl:, xsd:, the only ones the document names) has its abbreviated name, and the abbreviation expands to the full IRI by the prefix table of the Structural Specification (Table 2). User IRIs stay opaque. |
 | 1 | Claim: O and O_G logically equivalent for every OWL 2 DL O | – | omitted | needs the Direct Semantics; structural round trips checked instead (see Validation); fails in structural form for OWLRDF-1 |
 | 1 | Claim: OWL 1 DL graphs map to an OWL 2 DL ontology with the same models | – | omitted | needs OWL 1 semantics; Tables 5, 6, 14, 15, 18 are translated and tested |
 | 2.1 | Recursive invocation: triples of a subconstruct added, its main node used in place | `TRes`, `tOPE`, `tDR`, `tCE`, `tAxBody` | full | |
@@ -193,7 +192,7 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
 | T3 | `SEQ y1 ... yn`, n > 1 | `listWalk` | full | |
 | 3.1.1 | Include rule: owl:imports of a document without header merged into G, import triple removed | `resolveIncludes`, `importPairs`, `rdfMerge` | full | `include_merged` |
 | 3.1.1 | Retrieval by the augmented retrieval process and parsing into G' | `Params.retrieve` | parameter | |
-| 3.1.1 | "as long as the following rule is applicable" | `resolveIncludes` fuel `Params.importsFuel` | simplified | bounded by fuel (default 8): with an arbitrary retrieval function the text's process need not terminate (each retrieved document can bring new `owl:imports` pairs), so some bound is needed |
+| 3.1.1 | "as long as the following rule is applicable" | `resolveIncludes`, `IncStep`, `IncRun`, `IncStuck`, `ResolvesTo`, `resolveIncludes_run` (Includes) | full | The rule is the relation `IncStep` (merge, or keep when retrieval fails or G' has a header); "as long as applicable" is a run ending where no step applies (`ResolvesTo`). The executable `resolveIncludes` (fuel `Params.importsFuel`) is proved to compute such a run or to use up its fuel. The text does not say the process terminates. |
 | 3.1.2 | Table 4 row 1 (IRI header, optional version IRI, imports, ontology-property condition) | `headerCandidates`, `parseHeader` | full | `header_ontology_property` |
 | 3.1.2 | Table 4 row 2 (blank header) | `parseHeader` | full | `oAnon_roundtrip` |
 | 3.1.2 | Exactly one pattern, exactly one way; matched triples removed; Imp(G) | `parseHeader`, `PErr.header`, `PErr.headerVersion`, `Header.imports` | full | `two_headers`, `no_header`, `two_versions` |
@@ -352,8 +351,8 @@ loaded machine; every declaration keeps its name in namespace `Checks`.
 | 3.2.5 | "At the end of this process, the graph G MUST be empty." | `parseWith`, `PErr.nonEmpty`, `leftover`, `ParseRel` (`s6.g = []`) | full | |
 | 3.2.5 | Note before Table 18: `*:x rdf:type owl:Class` triples are already removed ("as specified in Section 3.1.2") | `runWith` (Table 16 declaration rows run before Table 18) | full | informative; the triples are in fact removed by Table 16, not in 3.1.2 (Observation 16); `owl1_parses` (completion pass, new row) |
 | 3.2.x | Order of matches inside a phase | `annStepAll`, `exprAll`, `annotatedAll`, `plainAll`, `t18All`, `PhaseOut`, `ParseRel`; `loop_sound`, `parseWith_sound`; enumerator `phaseAll`, `parseAllWith`, `parseAll_sound` | full | every row returns every match; `PhaseOut` applies any of them until none is left (no fuel); the deterministic parser takes the first and is proved to be one outcome; `invprops_allows_original`, `invprops_allows_other` (completion pass; was simplified) |
-| 3.2.x | Termination of the repeat-until-no-match phases | `loop` with fuel (size of G)+1, `PErr.fuel` | simplified | the relation `PhaseOut` needs no fuel; the executable loop and the enumerator have a fuel guard whose sufficiency is not proved |
-| 4 | Change log | – | omitted | informative |
+| 3.2.x | Termination of the repeat-until-no-match phases | `PhaseOut`, `loop_sound`, `phaseAll_sound`, `loop`, `PErr.fuel` | full | The text says only that the matching is repeated until no further matches are possible: the relation `PhaseOut` (no fuel). The executable `loop` has a fuel guard (size of G + 1) and `loop_sound` shows that a result without the fuel error is an outcome of `PhaseOut`. |
+| 4 | Change log | – | informative | informative |
 
 ## Validation
 

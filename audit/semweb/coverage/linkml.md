@@ -11,27 +11,27 @@
 ## Summary
 
 - Normative items in the inventory: 146 (one row each in the coverage table).
-- full: 103; simplified: 18; parameter: 9; omitted: 16.
+- full: 103; simplified: 16; parameter: 11; omitted: 2; informative: 14.
 - Observations: 47, of which 23 are rated possible defects in normative text.
-- Lean: 8 files, 3,428 lines. The entry point is `Owl2Verify/SemWeb/Full/LinkMl.lean`; the parts are `Owl2Verify/SemWeb/Full/LinkMl/{Instances,Metamodel,Functions,Derivation,Validation,Mapping,Examples}.lean`.
+- Lean: 8 files, 3,454 lines. The entry point is `Owl2Verify/SemWeb/Full/LinkMl.lean`; the parts are `Owl2Verify/SemWeb/Full/LinkMl/{Instances,Metamodel,Functions,Derivation,Validation,Mapping,Examples}.lean`.
 - 50 theorems and 48 `example` checks. There is no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`. The main theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 - Schemas are represented as the specification represents them: as Part 2 instances of the metaclass `SchemaDefinition`. Every algorithm of Part 4, the validation procedure of Part 5 and the mappings of Part 6 are total executable functions. Closures and import loading run for a bounded number of rounds ("fuel"), which is the number of schema elements plus 2.
 - In ten places the text as written gives results that contradict its own examples or are evidently unintended. For each, the switch `Env.literal` (by tag) selects between the reading as written and the evident intent. Theorems show the specification's examples failing under the reading as written and passing under the intended one.
 - The three most important limits:
   1. No concrete syntax is read except the functional instance syntax. YAML and JSON text are not parsed: schemas are written directly as instances, and JSON values are a Lean datatype. The metamodel used for "schema validation" is built from the six normative-subset tables, not from the full `meta.yaml`, so non-normative metaslots such as `description` are not applicable there.
   2. Where the text is defective, the "intended" reading is my reading. The checks of the specification's examples (derived URIs, the DesignatedType example, `Integer^23`) pass only under it.
-  3. Delegated items are parameters with simple defaults: the RFC 3987 URI test, regular-expression matching, evaluation of `equals_expression`, ISO date and time syntax, schema retrieval and YAML loading, ontology graphs for `reachable_from`, `SafeCamel`/`SafeSnake`/`Safe`, and `CombinePattern`. The specification does not define when an instance satisfies a class expression (rules, preconditions); a simplified reading is used.
+  3. Delegated items are parameters with simple defaults: the RFC 3987 URI test, the CURIE prefix (NCName) and reference (irelative-ref) tests, regular-expression matching, evaluation of `equals_expression`, ISO date and time syntax, schema retrieval and YAML loading, ontology graphs for `reachable_from`, `SafeCamel`/`SafeSnake`/`Safe`, and `CombinePattern`. The specification does not define when an instance satisfies a class expression (rules, preconditions); a simplified reading is used.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Preamble | Abstract, notes, status, license | - | omitted | Editorial. |
+| Preamble | Abstract, notes, status, license | - | informative | Editorial. |
 | 1 Introduction | Instances are trees; atomic types or objects typed by classes; schemas are themselves instances | `Instance`, `isSchemaInstance` | full | |
-| 1 Conventions | RFC 2119 key words | - | omitted | Editorial; each MUST/SHOULD is translated where it occurs. |
-| 1 BNF | Notation table | - | omitted | Notation only. |
+| 1 Conventions | RFC 2119 key words | - | informative | Editorial; each MUST/SHOULD is translated where it occurs. |
+| 1 BNF | Notation table | - | informative | Notation table: it explains the meta-notation of the grammar and states no requirement. |
 | 1 BNF | Meta-production `<NT>List ::= [ <NT> { ',' <NT>List } ]` | `NTList`, `ntlist_allows_empty_element`, `ntlist_allows_trailing_comma`, `parseInstList`, `parseAssignList` | full | The parser follows the rule as written (Observation 1). |
-| 1 Outline | Six parts | - | omitted | Editorial. |
+| 1 Outline | Six parts | - | informative | Editorial. |
 | 2 Instances | Instance := None, InstanceOfClass, AtomicInstance, CollectionInstance; AtomicInstance := Type, Enum, Reference | `Instance` | full | |
 | 2 Names | ClassDefinitionName, TypeDefinitionName, EnumDefinitionName, SlotDefinitionName := ElementName | `String`, `isElementName` | full | |
 | 2 Names | ElementName: PN_LOCAL of SPARQL, not a keyword terminal | `pnCharsBase`, `pnCharsU`, `pnChars`, `pnLocalTail`, `pnLocal`, `keywords`, `isElementName` | full | Full Unicode ranges of SPARQL 1.0 [95]-[100]. |
@@ -55,20 +55,20 @@
 | 2 Accessor | Path interpretation, steps 1-2 | `stepPath`, `evalPath` | parameter | Which slot is the identifier of a class is a parameter `idSlot`. |
 | 2 Accessor | Four path examples | example after `evalI`, `path_height_unit`, `path_relationships`, `stepPathIndex` | full | Observations 8, 9. |
 | 2 | Functional syntax as a whole | `Instance.render`, `parse`, `parseInst`, `parseNamed` | full | |
-| 3 Basics | Schemas support parsing, validation, inference | - | omitted | Overview. |
+| 3 Basics | Schemas support parsing, validation, inference | - | informative | Overview. |
 | 3 Metamodel | Every schema is an instance of SchemaDefinition; metaclasses and metaslots | `isSchemaInstance`, `MetaClass`, `MetaClass.name` | full | |
 | 3 Metamodel | The metamodel (`meta.yaml`), the SpecificationSubset | `metamodel`, `rowSlot`, `rowRange`, `inlinedMetaslots` | simplified | Built from the six normative tables; which metaslots are inlined is taken from `meta.yaml`. |
 | 3 YAML representation | YAML is the canonical serialization | - | omitted | YAML is not parsed (limit 1). |
-| 3 Analogies | Analogies to other frameworks | - | omitted | Informative. |
+| 3 Analogies | Analogies to other frameworks | - | informative | Informative. |
 | 3 SchemaDefinition | Normative metaslots table, 14 rows | `schemaDefinitionRows`, `table_sizes`, `tables_nodup` | full | |
-| 3 SchemaDefinition | UML and the two skeleton examples | - | omitted | Informative; they consist of `...`. |
+| 3 SchemaDefinition | UML and the two skeleton examples | - | informative | Informative; they consist of `...`. |
 | 3 ClassDefinition | Normative metaslots table, 24 rows | `classDefinitionRows` | full | |
 | 3 ClassDefinition | Class definitions are instantiable | `MetaClass.instantiable` | full | |
 | 3 ClassExpressions | Triad `<D>Expression`, `Anonymous<D>Expression`, `<D>Definition` | `triad` | simplified | Names only; the meaning of expressions is in `satisfies`. |
 | 3 ClassDefinition | Class definition examples (functional syntax, YAML) | `classExample`, `class_example` | full | Elisions left out. |
 | 3 SlotDefinition | Normative metaslots table, 57 rows | `slotDefinitionRows` | full | |
 | 3 SlotDefinition | Not instantiable; every assignment must use a schema slot; a slot must have a name | `MetaClass.instantiable`, ApplicableSlot in `memberChecks` | full | |
-| 3 SlotDefinition | Slot definition example | - | omitted | Mostly `...`; the same slots occur in `completeSchemaFS`. |
+| 3 SlotDefinition | Slot definition example | - | informative | An example (mostly `...`); the same slots occur in `completeSchemaFS`. |
 | 3 EnumDefinition | Normative metaslots table, 19 rows | `enumDefinitionRows` | full | |
 | 3 EnumDefinition | Enums are instantiable by permissible values | `MetaClass.instantiable`, `pvs` | full | |
 | 3 TypeDefinition | Normative metaslots table, 20 rows | `typeDefinitionRows` | full | |
@@ -86,7 +86,7 @@
 | 4 URI and CURIE | A CURIE conforms to W3C CURIE; a URI conforms to RFC 3987 | `isCurieSyntax`, `Env.isUri`, `absUriSimple` | parameter | Default: `scheme ":" ...`. |
 | 4 URI and CURIE | **URI**(s, v) | `toUri` | full | Both readings (Observation 16). |
 | 4 URI and CURIE | **CURIE**(s, v) | `toCurie` | full | Both readings (Observation 16). |
-| 4 URI and CURIE | Decomposition `curie := [[prefix] ':'] reference`, prefix NCName, reference irelative-ref | `splitCurie`, `isNCName` | simplified | NCName approximated by the PN_CHARS classes; the reference is not checked. |
+| 4 URI and CURIE | Decomposition `curie := [[prefix] ':'] reference`, prefix NCName, reference irelative-ref | `splitCurie`, `isNCName`, `Env.isNCNameP`, `Env.isIRelativeRef` | parameter | `prefix := NCName` (XML Namespaces) and `reference := irelative-ref` (RFC 3987) are the explicit arguments `Env.isNCNameP` and `Env.isIRelativeRef`; the decomposition around the colon is translated (checks in `Examples.lean`). |
 | 4 URI and CURIE | Expansion by concatenation | `expandCurie` | full | The empty prefix uses `default_prefix`. |
 | 4 URI and CURIE | Contraction; the shortest reference is canonical | `contract` | full | Ties: first declared prefix. |
 | 4 Resolve | Resolve table for slot, class, enum and type references | `resolve`, `refColl` | full | `<D>Reference` spellings accepted too. |
@@ -116,7 +116,7 @@
 | 4 Rule | Combine import closure; **Aggregate**; duplicate names are an error | `aggregate`, `restoreMetadata`, `deriveSchema` | full | Observation 20. |
 | 4 Rule | Derived attributes | `deriveAttributes` | full | |
 | 4 Rule | Derived class and slot URIs, with example | `deriveUris`, `uriExample`, `uri_example`, `uri_example_literal` | full | Observation 21. |
-| 4 Rule | Derived permissible values ("TODO") | - | omitted | No content in the specification. |
+| 4 Rule | Derived permissible values ("TODO") | - | informative | The section holds only "TODO"; the saved text states nothing. |
 | 4 Rule | Patterns from structured patterns (interpolation, `^...$`) | `patternOf`, `interpolate`, `splitBrace`, `settingOf`, `slotPattern`, `derivePatterns` | full | Observation 25. |
 | 4 Structural conformance | Each referenced entity must be present | `unresolvedRefs`, `resolvable` | full | |
 | 4 Structural conformance | ClassDefinition rules (10 bullets) | `classFindings`, `duplicateNames`, `Finding` | simplified | The "may" bullets have no content; "consistent with the validation rules" is left to metamodel validation. |
@@ -140,9 +140,9 @@
 | 5 Class checks | Table, 5 rows | `memberChecks`, `designatedTypeFails` | full | Observation 34. |
 | 5 Class checks | `Norm` table, 4 rows | `normOne`, `norm` | full | |
 | 5 Class checks | DesignatedType example | `orgSchema`, `orgInstance`, `designated_type_example`, `designated_type_example_literal` | full | |
-| 5 Class checks | DesignatedType in inference mode (MAY) | - | omitted | Inference not modelled. |
+| 5 Class checks | DesignatedType in inference mode (MAY) | - | informative | The sentence says an inference engine "may choose" to assign values: a pure permission. |
 | 5 Enum checks | Permissible | `memberChecks` (enum case) | full | |
-| 5 | "Rules", "Uniqueness checks", "Classification Rule evaluation", "Inference of new values" | - | omitted | Empty headings. |
+| 5 | "Rules", "Uniqueness checks", "Classification Rule evaluation", "Inference of new values" | - | informative | Headings with no text below them in the saved source. |
 | 5 Boolean combinations | any_of, exactly_one_of, none_of, all_of and the stated special cases | `anyOf`, `exactlyOneOf`, `noneOf`, `allOf`, `boolean_stated`, `noneOf_two`, `noneOf_two_not_xor` | full | Observation 32. |
 | 5 Rule evaluation | Preconditions satisfied, then postconditions applied | `satisfies`, `ruleChecks` | simplified | Satisfaction of a class expression is not defined in the text. |
 | 5 TypeDefinitions | Four bullets: decimals, ints, dates/times, booleans | `conforms`, `xsdIn`, `integer_examples`, `integer_examples_literal` | full | Observation 33. |
@@ -150,8 +150,8 @@
 | 5 Metamodel refinement | Slot values outside the metamodel are invalid; annotations are tag-value pairs | `annotationsOf`, ApplicableSlot | full | |
 | 5 Annotation validation | Valid by default; `instantiates` makes all annotations validated; example | `annotationsValid`, `reviewSchema`, `reviewedPerson`, `annotation_example` | full | Observation 38. |
 | 6 Introduction | Five realizations; only 1-3 covered | `Realization`, `Realization.covered` | full | |
-| 6 Terminology, Implementations | Mapping, dumping, conversion, lossy; reference implementation | - | omitted | Definitions without formal content. |
-| 6 JSON or YAML | JSON as the canonical YAML mapping | - | omitted | No text syntax (limit 1). |
+| 6 Terminology, Implementations | Mapping, dumping, conversion, lossy; reference implementation | - | informative | Definitions of terms and a pointer to the reference implementation; no requirement (no MUST, SHOULD or MAY). |
+| 6 JSON or YAML | JSON as the canonical YAML mapping | - | informative | The note says JSON mapping "can also be used" for YAML and leaves a direct YAML mapping open: a permission. |
 | 6 JSON Overview | Inputs of serialization and parsing | `toJson`, `parseJson` | full | |
 | 6 JSON | **tr**<sub>J</sub> table, 9 rows | `trJ`, `trJA`, `trJL`, `atomJson`, `combined_json` | full | Observation 41. |
 | 6 JSON | `object`, `number`, `string` per json.org | `Json`, `Json.beq` | simplified | A datatype, not text. |
@@ -164,14 +164,14 @@
 | 6 Mapping from JSON | Deepening by a `designates_type` slot (three bullets) | `deepen` | full | |
 | 6 Mapping from JSON | Induced slot for each assignment | `attrOf`, `rangeOf` | full | |
 | 6 RDF | Two translations; both use prefixes; "semantic content ... equivalent" | `toTriples`, `toJsonLd` | full | The equivalence is not proved. |
-| 6 RDF | CURIE syntax (three productions) | `splitCurie` | simplified | As in Part 4. |
+| 6 RDF | CURIE syntax (three productions) | `splitCurie`, `Env.isNCNameP`, `Env.isIRelativeRef` | parameter | As in Part 4: the three productions are translated, with the NCName and irelative-ref tests as explicit arguments. |
 | 6 RDF | Mapping functions Literal, Node, Pred, Subj | `literalT`, `nodeT`, `predT`, Subj in `trR` | full | |
 | 6 RDF | Direct translation **Tr**<sub>R</sub>, 6 rows and the `<s p L(o)>` template | `Term`, `Triple`, `trR`, `trRA`, `trRL`, `combined_rdf` | full | Observation 42. |
 | 6 JSON-LD | Instance mapping with `@context` | `toJsonLd` | full | |
 | 6 JSON-LD | Context table, 8 rows | `CtxVal`, `slotCtx`, `contextOf`, `ctxJson` | full | Observation 43. |
 | 6 Typed Objects | Typed object table, 6 rows | `TObj`, `trO`, `trOA`, `trOL` | simplified | Collections are kept as lists, not JSON forms. |
 | 6 Typed Objects | `REF` and its example | `refName`, `ref_person` | full | |
-| 6 Typed Objects | MAY simplify atomic class names | - | omitted | Optional. |
+| 6 Typed Objects | MAY simplify atomic class names | - | informative | A pure permission (MAY). |
 
 ## Validation
 

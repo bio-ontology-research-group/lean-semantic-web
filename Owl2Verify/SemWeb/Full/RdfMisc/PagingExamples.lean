@@ -93,6 +93,11 @@ theorem ex4_ex6_ex8_conform :
       c6216 crPaged ⟨page2, some pref500⟩ ex8) = true := by
   decide +kernel
 
+/-- 6.2.4: Example 6 respects every hint LDP Paging defines (only `max-triple-count` is sent). -/
+theorem ex6_respects_hints :
+    c624 (fun _ b => b.length) ⟨page1, some pref500⟩ ex6 = true := by
+  decide +kernel
+
 /-- 4.2: "it is assured that the merged response representations are equivalent to what it
     would have received had the server provided the entire representation": the two page
     bodies hold exactly the triples of Example 2 (and 6.2.7 holds for the static traversal). -/

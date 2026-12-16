@@ -424,6 +424,60 @@ theorem datetime_checks :
     isDateTime "2011-11-16T16:00:00+01:00" = true ∧ isDateTime "2011-11-16" = false ∧
     isDateTime "tr:WD-prov-dm-20111215" = false := by decide
 
+/-- The number a list of decimal digits denotes. -/
+def digitsToNat (l : List Char) : Nat := l.foldl (fun a c => a * 10 + (c.toNat - '0'.toNat)) 0
+
+/-- Gregorian leap year (XML Schema 1.1 part 2, dateTime). -/
+def isLeapYear (y : Nat) : Bool := y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+
+/-- Number of days of month `m` of year `y`. -/
+def daysInMonth (y m : Nat) : Nat :=
+  if m == 2 then (if isLeapYear y then 29 else 28)
+  else if m == 4 || m == 6 || m == 9 || m == 11 then 30 else 31
+
+/-- §3.7.3.2 "Time instants are defined according to xsd:dateTime [XMLSCHEMA11-2]": a DATETIME
+([63]) that is also a valid `xsd:dateTime` value: month 01-12, day within the month (leap years),
+hour 00-23 with minute and second 00-59, or `24:00:00`, and a time-zone offset up to `14:00`. -/
+def isXsdDateTime (s : String) : Bool :=
+  isDateTime s &&
+  match s.toList with
+  | y1 :: y2 :: y3 :: y4 :: '-' :: m1 :: m2 :: '-' :: d1 :: d2 :: 'T' :: h1 :: h2 :: ':'
+      :: n1 :: n2 :: ':' :: s1 :: s2 :: rest =>
+    let y := digitsToNat [y1, y2, y3, y4]
+    let mo := digitsToNat [m1, m2]
+    let d := digitsToNat [d1, d2]
+    let h := digitsToNat [h1, h2]
+    let mi := digitsToNat [n1, n2]
+    let se := digitsToNat [s1, s2]
+    let fracRest := match rest with
+      | '.' :: r => r.dropWhile isDigit
+      | r => r
+    let fracZero := match rest with
+      | '.' :: r => (r.takeWhile isDigit).all (· == '0')
+      | _ => true
+    let tzOk := match fracRest with
+      | [] => true
+      | ['Z'] => true
+      | [_, t1, t2, ':', t3, t4] =>
+          let th := digitsToNat [t1, t2]
+          let tm := digitsToNat [t3, t4]
+          tm < 60 && (th < 14 || (th == 14 && tm == 0))
+      | _ => false
+    (1 ≤ mo && mo ≤ 12) && (1 ≤ d && d ≤ daysInMonth y mo) &&
+      ((h < 24 && mi < 60 && se < 60) || (h == 24 && mi == 0 && se == 0 && fracZero)) && tzOk
+  | _ => false
+
+/-- §3.7.3.2 / Example 41: calendar-valid instants are accepted; month 13, 30 February, 29 February
+of a non-leap year, hour 25, `24:30:00` and a 15-hour offset are DATETIMEs by the grammar but not
+`xsd:dateTime` values. -/
+theorem xsd_datetime_checks :
+    isXsdDateTime "2011-11-16T16:00:00" = true ∧ isXsdDateTime "2012-02-29T24:00:00" = true ∧
+    isXsdDateTime "2011-11-16T16:00:00.5+14:00" = true ∧
+    isDateTime "2011-13-16T16:00:00" = true ∧ isXsdDateTime "2011-13-16T16:00:00" = false ∧
+    isXsdDateTime "2011-02-30T16:00:00" = false ∧ isXsdDateTime "2011-02-29T16:00:00" = false ∧
+    isXsdDateTime "2011-11-16T25:00:00" = false ∧ isXsdDateTime "2011-11-16T24:30:00" = false ∧
+    isXsdDateTime "2011-11-16T16:00:00+15:00" = false := by decide
+
 /-- SPARQL [76] LANGTAG examples (`"bonjour"@fr`, Example 39). -/
 theorem langtag_checks :
     isLangTagBody "fr".toList = true ∧ isLangTagBody "en-GB".toList = true ∧

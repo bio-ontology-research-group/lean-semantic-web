@@ -41,8 +41,8 @@ addition and the time-line normalisation), re-typed in this namespace.
 
 ## Summary
 
-- 154 items: 127 full, 10 simplified, 14 parameter, 3 omitted.
-- 4,944 lines of Lean in 12 files; 82 theorems, 0 `example`s. Every example printed in an
+- 154 items: 129 full, 2 simplified, 22 parameter, 0 omitted, 1 informative.
+- 5,260 lines of Lean in 12 part files and the top file; about 95 theorems, 0 `example`s. Every example printed in an
   in-scope section is a conjunct of one of the theorems (about 650 conjuncts in all), proved by
   `decide +kernel` or `decide`.
 - The three most important limits:
@@ -50,24 +50,24 @@ addition and the time-line normalisation), re-typed in this namespace.
      the codepoint collation and the regular-expression matcher are parameters. Their examples are
      checked with simple stand-ins (exact arithmetic, ASCII case mapping, a test collation, a small
      backtracking regex engine), not with real IEEE 754, Unicode or UCA tables.
-  2. Values are unbounded. The errors an implementation raises when it runs out of range or
-     precision (FOAR0002 for integer overflow, FOCA0001, FOCA0003, FODT0001, FODT0002 except where
-     the text itself says "the result overflows") never arise.
-  3. Atomization, nodes and user-defined type names are not modelled. A cast to a user-defined
-     type gives the nearest built-in type as annotation, and the XML Name characters are
-     approximated on ASCII.
+  2. The operations of the main functions use unbounded values. The errors an implementation raises
+     when it runs out of range or precision (FOAR0002, FODT0001, FODT0002) are translated in a
+     separate layer (`Limits`) whose limits are parameters; the other functions do not apply it.
+  3. Atomization and nodes are parameters, not modelled. A cast to a user-defined type gives the
+     nearest built-in type as annotation, and casting to a union type with list members in the
+     string case is not translated.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1.7.4, Errata E2 | Function properties | (all functions) | simplified | Context passed as arguments; properties not represented |
-| Errata E1 | fn:exists example | — | omitted | fn:exists outside scope |
+| Errata E1 | fn:exists example | — | informative | the erratum corrects an incomplete example of fn:exists; it states no requirement |
 | 2 | Error codes used | `FOError`, `Res` | full | FOAR, FOCA, FOCH, FODT, FONS0005, FORG, FORX, XPTY0004, XPST0080, XPDY0002 |
 | 4.1 | Numeric types, subtype substitution | `NumV`, `AV.toNum?` | full | |
 | 4.2 | Type promotion | `NumV.promote`, `promotePair` | full | Decimal rounded once to the target |
 | 4.2 | Float/double arithmetic, rounding | `FloatModel`, `FVal.add/sub/mul/div/mod` | parameter | IEEE special values transcribed from the Notes |
-| 4.2 | Overflow/underflow for integer/decimal | `numBinary` | simplified | Unbounded values |
+| 4.2 | Overflow/underflow for integer/decimal | `Limits`, `Limits.num`, `Limits.apply`, `IntMode`, `limit_examples`, `unlimited_apply` | parameter | xs:decimal overflow raises FOAR0002 and underflow gives 0.0; xs:integer outside the representable range raises FOAR0002 or wraps (the two options of the text); what is representable is the implementation-defined `Limits`; float and double overflow and underflow are the rounding of `FloatModel` |
 | 4.2.1 | op:numeric-add | `numericAdd` | full | |
 | 4.2.2 | op:numeric-subtract | `numericSubtract` | full | |
 | 4.2.3 | op:numeric-multiply | `numericMultiply` | full | |
@@ -93,15 +93,15 @@ addition and the time-line normalisation), re-typed in this namespace.
 | 5.3.1 | Collations in general | `Collation` | parameter | |
 | 5.3.2 | Unicode codepoint collation | `codepointCompare`, `codepointCollation` | full | |
 | 5.3.3 | UCA-based collations | `blankedPrimary` (test stand-in) | parameter | Stand-in used for the examples only |
-| 5.3.4 | HTML ASCII case-insensitive collation | — | omitted | Not used by the four specifications |
-| 5.3.5 | Choosing a collation | `chooseCollation`, `StrCtx` | simplified | Relative collation URIs not resolved |
+| 5.3.4 | HTML ASCII case-insensitive collation | `htmlAsciiUri`, `htmlAsciiCollation`, `asciiFold`, `htmlCtx`, `html_collation_examples` | full | the URI is recognised; equality matches codepoint for codepoint with A-Z and a-z identified; ordering (implementation-defined in the text) is the codepoint order of the folded strings; each codepoint is a collation unit |
+| 5.3.5 | Choosing a collation | `chooseCollation`, `chooseCollationR`, `StrCtx`, `choose_collation_relative` | parameter | rules 1 and 2 exact; a relative collation URI is resolved against the static base URI with FOCH0002 when it cannot be resolved; resolution is the parameter `UriParams` |
 | 5.3.6 | fn:compare | `fnCompare` | full | |
 | 5.3.7 | fn:codepoint-equal | `codepointEqual` | full | |
 | 5.4.1 | fn:concat | `fnConcat` | full | |
 | 5.4.2 | fn:string-join | `stringJoin` | full | |
 | 5.4.3 | fn:substring | `fnSubstring` | full | Double arguments, NaN and INF examples |
-| 5.4.4 | fn:string-length | `stringLength` | simplified | Zero-argument (context item) form not modelled |
-| 5.4.5 | fn:normalize-space | `normalizeSpace` | simplified | Zero-argument form not modelled |
+| 5.4.4 | fn:string-length | `stringLength`, `stringLength0`, `Focus`, `zero_arg_examples` | parameter | the zero-argument form is fn:string-length(fn:string(.)) with XPDY0002 for an absent context item; the string value of the context item is the field `Focus.contextItemString` |
+| 5.4.5 | fn:normalize-space | `normalizeSpace`, `normalizeSpace0`, `Focus`, `zero_arg_examples` | parameter | as for fn:string-length: the context item string value is the field of `Focus` |
 | 5.4.7 | fn:upper-case | `upperCase`, `CaseMap` | parameter | ASCII stand-in for tests |
 | 5.4.8 | fn:lower-case | `lowerCase`, `CaseMap` | parameter | |
 | 5.4.9 | fn:translate | `translate` | full | |
@@ -153,7 +153,7 @@ addition and the time-line normalisation), re-typed in this namespace.
 | 8.4.8 | op:multiply-dayTimeDuration | `multiplyDayTimeDuration` | full | |
 | 8.4.9 | op:divide-dayTimeDuration | `divideDayTimeDuration` | full | See Observation 3 |
 | 8.4.10 | op:divide-dayTimeDuration-by-dayTimeDuration | `divideDayTimeDurationByDayTimeDuration` | full | Returns a decimal; see Observation 3 |
-| 9.1.1, 9.7.1 | Limits and precision | — | simplified | Unbounded values; only the stated overflows raise FODT0002 |
+| 9.1.1, 9.7.1 | Limits and precision | `Limits`, `Limits.duration`, `Limits.dateTime`, `Limits.SupportsMinimum`, `limit_examples`, `unlimited_supportsMinimum` | parameter | FODT0001 on date/time overflow, 00:00:00 on time underflow, FODT0002 on duration overflow, P0M or PT0S on duration underflow, and the minimum support (4-digit years, millisecond fractions); the digit limits are the implementation-defined fields of `Limits` |
 | 9.2 | Seven-property model, 24:00:00 | `DT7`, `lexDT` | full | |
 | 9.3.1 | fn:dateTime | `fnDateTime` | full | FORG0008 |
 | 9.4.1 | op:dateTime-equal | `dateTimeEqual` | full | Implicit timezone as argument; XSD 1.0 §3.2.7.4 |
@@ -184,7 +184,7 @@ addition and the time-line normalisation), re-typed in this namespace.
 | XSD 1.0 App. E | Adding durations to dateTimes | `addDuration`, `fQuotient3`, `modulo3` | full | |
 | XSD 1.0 3.2.7.4 | Order of dateTime values | `xsdOrder` | full | |
 | XSD 1.1 | Lexical mappings used by §19.2 | `lexBoolean`, `lexDecimal`, `lexFloating`, `lexDuration*`, `lexDT` | full | |
-| 2 / XPath 2.1 | Atomization | — | omitted | Functions take atomized sequences |
+| 2 / XPath 2.1 | Atomization | `Atomization`, `Atomization.seq`, `Atomization.apply`, `Atomization.identity_seq` | parameter | atomization is defined by XPath and the Data Model; it is the field `Atomization.atomize`, and functions apply to the atomized sequence |
 | 14.1.5 | fn:insert-before | `insertBefore` | full | |
 | 14.1.6 | fn:remove | `fnRemove` | full | |
 | 14.1.7 | fn:reverse | `fnReverse` | full | |
@@ -206,15 +206,15 @@ addition and the time-line normalisation), re-typed in this namespace.
 | 19.1.5 | Casting to xs:boolean | `castPrim` | full | |
 | 19.1.6 | Casting to base64Binary / hexBinary | `castPrim`, `lexHex`, `lexB64` | full | |
 | 19.1.7 | Casting to xs:anyURI | `castPrim`, `castFromString` | full | No lexical validation (implementation-dependent) |
-| 19.1.8 | Casting to xs:QName / xs:NOTATION | `castPrim`, `lexQName`, `QNameEnv` | simplified | Namespaces as argument; unbound prefix gives FORG0001 |
+| 19.1.8 | Casting to xs:QName / xs:NOTATION | `castPrim`, `lexQName`, `QNameEnv` | parameter | the static namespaces are the parameter `QNameEnv`; casting between QName and NOTATION keeps prefix, local name and namespace; an unbound prefix gives FORG0001 |
 | 19.1.9 | Casting to xs:ENTITY | `ownFacet` | full | |
-| 19.2 | Casting from xs:string / xs:untypedAtomic | `castFromString`, `wsNormalize`, `builtinOK` | simplified | Name characters ASCII-approximated; pattern facets via the regex parameter |
+| 19.2 | Casting from xs:string / xs:untypedAtomic | `castFromString`, `wsNormalize`, `builtinOK`, `nameStart`, `nameChar`, `name_char_examples` | parameter | whitespace normalisation, lexical mappings and facets of the built-in types; Name, NCName and NMTOKEN use the NameStartChar and NameChar productions of XML 1.0 Fifth Edition (as XSD 1.1 allows); pattern facets are matched by the regular-expression parameter |
 | 19.3.1 | Casting to derived types (four cases) | `castAs`, `AtomicTarget` | full | |
 | 19.3.2 | Derived to parent types | `castAs`, `castUnion` | full | |
 | 19.3.3 | Within a branch | `castAs` | full | Pattern on canonical representation |
 | 19.3.4 | Across the hierarchy | `castAs`, `castPrim` | full | |
 | 19.3.5 | Casting to union types | `castUnion`, `UnionTarget` | simplified | Members given flattened; list members ignored; see Observation 14 |
-| 19.3.6 | Casting to list types | `castList`, `ListTarget` | simplified | Item type atomic only |
+| 19.3.6 | Casting to list types | `castList`, `castListU`, `ListItem`, `ListTargetU`, `castListU_atomic`, `list_cast_examples`, `list_union_cast_examples` | full | the item type is atomic or a union type (cast by `castUnion`); pattern after whitespace collapse, length facets on the item count, namespace bindings for namespace-sensitive item types |
 
 ## Validation
 

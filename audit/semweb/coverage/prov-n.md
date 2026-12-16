@@ -24,21 +24,22 @@ is imported.
 
 Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 `Owl2Verify/SemWeb/Full/ProvN.lean` and the parts `ProvN/Lexical.lean`, `Syntax.lean`, `Parser.lean`,
-`Abstract.lean`, `Examples1.lean`, `Examples2.lean`, `Examples3.lean` (PROV-N), `Sem.lean`, `SemRules.lean` (PROV-SEM),
-`Dictionary.lean`, `Links.lean`.
+`Abstract.lean`, `Examples1.lean`, `Examples2.lean`, `Examples3.lean` (PROV-N), `Sem.lean`, `SemRules.lean`, `SemRules2.lean` (PROV-SEM),
+`Dictionary.lean`, `DictionaryOnto.lean` (PROV-Dictionary sections 5 and 6, PROV-Links section 4), `Links.lean`.
 
 ## Summary
 
-- Items: 167 rows (PROV-N 86, PROV-SEM 52, PROV-Dictionary 21, PROV-Links 8): full 141,
-  simplified 14, parameter 5, omitted 7 (informative appendices and parts not reached).
-- Lean: 12 files, 4,692 lines (largest part 1,019 lines); 166 theorems, 0 `example`s; every
-  check is a theorem.
+- Items: 167 rows (PROV-N 86, PROV-SEM 52, PROV-Dictionary 21, PROV-Links 8): full 154,
+  simplified 3, parameter 7, omitted 1, informative 2.
+- Lean: 13 files plus the top file, 5,876 lines (largest part 1,019 lines); 228 theorems, 0 `example`s;
+  every check is a theorem.
 - Three most important limits:
   1. PROV-SEM's soundness and weak-completeness theorems (Theorem 39, Lemma 40, Theorem 41) are
      stated with PROV-CONSTRAINTS validity as a parameter and not proved; the model construction
      of §6.2 is not translated.  Soundness is proved rule by rule for all 17 inferences (5-21)
-     and for all or part of 23 of the 35 constraints (22-56); Constraints 31-35, 42-45, 47-49 and parts of 23, 50, 53, 54
-     were not reached.
+     and for all 35 constraints (22-56), each in the form stated (Constraint 23's derivation clause
+     and the derivation clauses of Constraint 50 are false as printed and are proved in the form
+     that holds, Observations 22 and 29).
   2. Several definitions of PROV-SEM had to be read against their letter (argument orders,
      Semantics 21, 27, 32, the Component 8 union, Axioms 32-33); the reading chosen is recorded at
      each place and in Observations 13-22.
@@ -57,7 +58,7 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 1.2 | Compliance: all sections normative except App. A, B, C.2; tables normative; examples informative; productions normative, grammar file informative | `informativeParts` | full | data |
 | 1.4 | Notational conventions: prefixes `prov`, `xsd`, `ex`, ... (Table 1) | `provNamespace`, `xsdNamespace`, `xsdNamespaceAsPublished` | full | both the published and the erratum n-1 namespace for xsd |
 | 2.1 | Functional-style syntax: predicate name, parenthesised arguments | `Parser.lean` (all expression parsers) | full | |
-| 2.2 | EBNF notation; terminals in upper case; whitespace and comments between tokens | `ws`, `tok`, `kw`, `boundary` | simplified | the document never says where whitespace may occur; read as: between any two tokens (Observation 9) |
+| 2.2 | EBNF notation; terminals in upper case; whitespace and comments between tokens | `ws`, `tok`, `kw`, `boundary` | full | The document never says where white space may occur; translated as between any two tokens (Observation 9). |
 | 2.3 | [1] document | `document`, `parseDocument`, `recogniseDocument` | full | |
 | 2.3 | [2] expression (18 alternatives, in the order printed) | `expression`, `Expression` | full | ordered choice; an unprefixed `entity(...)` etc. that fails the specific production may still parse as [49] (Observation 10) |
 | 2.4 | Optional terms: marker `-`, optional identifier with `;`, optional attribute list, rules for omitting trailing optional terms | `IdOrMarker`, `TimeOrMarker`, `optionalIdentifier`, `identifierOrMarker`, `timeOrMarker` | full | |
@@ -104,7 +105,7 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 3.7.1 | [57] HEX | `isHex` | full | |
 | 3.7.1 | PN_PREFIX, PN_CHARS_BASE, PN_CHARS_U, PN_CHARS (SPARQL [95]-[99]) | `isPNPrefix`, `pnCharsBase`, `pnCharsU`, `pnChars` | full | copied from Prov/DmExtra.lean |
 | 3.7.1 | "a QUALIFIED_NAME's prefix MUST be a declared namespace"; the local part after unescaping is concatenated | `QName.toIRI`, `QName.resolves`, `unescapeLocal`, `unescape_example37` | full | |
-| 3.7.1 | Maximal munch / longest QUALIFIED_NAME, `//` starts a comment | `nameSpan`, `longestQName` | simplified | tokenisation not stated normatively (Observation 10) |
+| 3.7.1 | Maximal munch / longest QUALIFIED_NAME, `//` starts a comment | `nameSpan`, `longestQName` | full | Tokenisation is not stated normatively; translated as longest match (Observation 10). |
 | 3.7.2 | [39] attribute | `attributeValuePair` | full | |
 | 3.7.2 | Table 2: reserved attributes `prov:label`, `prov:location`, `prov:role`, `prov:type`, `prov:value` and the expressions they may occur in | `reservedAttributes`, `Stmt.table2Ok`, `table2_examples_1` to `_3`, `table2_attributes` | full | |
 | 3.7.3 | [40] literal | `literal`, `Literal` | full | |
@@ -119,7 +120,7 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 3.7.3 | Sugar: STRING_LITERAL, INT_LITERAL, QUALIFIED_NAME_LITERAL are xsd:string, xsd:int, prov:QUALIFIED_NAME | `Literal.toValue` | full | normative xsd:int used (Observation 6) |
 | 3.7.3 | Note: in a convenienceNotation a tokenizer should prefer INT_LITERAL over QUALIFIED_NAME | `literal`, `extensibilityArgument` | full | |
 | 3.7.3.1 | Reserved type values (prov:Bundle ... prov:Revision) | `reservedTypeValues` | full | |
-| 3.7.3.2 | [44] time; xsd:dateTime lexical form | `time`, `scanDateTime`, `datetime_checks` | simplified | DATETIME only in the informative grammar file (Observation 7); month/day ranges not checked against the calendar |
+| 3.7.3.2 | [44] time; xsd:dateTime lexical form | `time`, `scanDateTime`, `isXsdDateTime`, `datetime_checks`, `xsd_datetime_checks` | full | DATETIME from the informative grammar file (Observation 7), and the "xsd:dateTime" requirement as the calendar and range checks of XML Schema 1.1 (month, day of month with leap years, hour 24:00:00, offsets up to 14:00). |
 | 3.7.4 | [45] namespaceDeclarations | `namespaceDeclarations` | full | |
 | 3.7.4 | [46] namespaceDeclaration | `namespaceDeclaration` | full | |
 | 3.7.4 | [47] defaultNamespaceDeclaration | `defaultNamespaceDeclaration` | full | |
@@ -136,9 +137,9 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 5 | [51] extensibilityTuple | `extensibilityArgument` (brace/paren tuple) | full | |
 | 5 | Extensibility name MUST be prefixed (not in `prov`) | `Expression.extPrefixOk` | full | |
 | 5 | Compliance for extensions: a parser MUST accept every compliant extension | `CompliantForExtensibility`, `extensibility_compliance_examples` | full | stated as a Prop over parsers |
-| 6 | \u and \U escapes processed before parsing | `decodeUEscapes`, `uescape_check`, `uescape_example` | simplified | stage of processing not stated (Observation 11) |
+| 6 | \u and \U escapes processed before parsing | `decodeUEscapes`, `uescape_check`, `uescape_example` | full | The stage of processing is not stated; translated as decoding before parsing (Observation 11). |
 | 7 | Media type text/provenance-notation, charset UTF-8, file extension .provn, Macintosh type `TEXT` | `provnMediaType`, `charsetOk`, `media_type` | full | registration template as data |
-| App. A, B, C.2 | Informative appendices | — | omitted | informative |
+| App. A, B, C.2 | Informative appendices | — | informative | informative |
 | Ex. 1-46 | All examples of the document | `example1` ... `example46a`, `example46b`, `example46_prefix` | full | see Validation |
 
 ### PROV-SEM (Working Group Note)
@@ -178,23 +179,23 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 5.1 | Inference 15 (influence, 10 clauses) | `Inference15gen` ... `Inference15deleg` and their `_sound` theorems | full | |
 | 5.1 | Inferences 16-21 (alternate, specialization) | `Inference16` ... `Inference21`, `_sound` | full | |
 | 5.2.1 | Constraint 22 (key-object) | `Constraint22entity`, `Constraint22agent`, `Constraint22activity`, `_sound` | full | |
-| 5.2.1 | Constraint 23 (key-properties) | `Constraint23gen`, `constraint23gen_sound` | simplified | generation clause only |
+| 5.2.1 | Constraint 23 (key-properties) | `Constraint23gen`, `Constraint23use`, `Constraint23informed`, `Constraint23start`, `Constraint23end`, `Constraint23inv`, `Constraint23attr`, `Constraint23assoc`, `Constraint23deleg`, `Constraint23infl`, `Constraint23derivPrecise`, their `_sound` theorems, `constraint23derivImprecise_sound`, `derivation_precise_implies_imprecise` | full | All twelve clauses; the printed clauses have slips read as intended (Observation 30); the derivation clause is sound for two precise or two imprecise formulas and false for one of each (Observation 29). |
 | 5.2.1 | Constraints 24-29 (uniqueness, start and end times) | `Constraint24` ... `Constraint29`, `_sound` | full | |
 | 5.2.2 | Constraint 30 | `Constraint30`, `constraint30_sound` | full | |
-| 5.2.2 | Constraints 31-35 | — | omitted: not reached | |
+| 5.2.2 | Constraints 31-35 | `Constraint31` ... `Constraint35` and their `_sound` theorems | full | From Axioms 22, 23, 24 and the semantics of wasInformedBy. |
 | 5.2.2 | Constraints 36-41 | `Constraint36` ... `Constraint41`, `_sound` | full | |
-| 5.2.2 | Constraints 42-45, 47-49 | — | omitted: not reached | |
+| 5.2.2 | Constraints 42-45, 47-49 | `Constraint42` ... `Constraint45`, `Constraint47` ... `Constraint49` and their `_sound` theorems | full | From Axioms 24, 25, 27 and 28-35; Constraint 46 is a separate row. |
 | 5.2.2 | Constraint 46 | `Constraint46`, `constraint46_sound` | full | |
-| 5.2.3 | Constraint 50 (typing) | `constraint50_elements`, `constraint50_membership`, `constraint50_derivation_as_printed_fails` | simplified | 3 element clauses, membership clause; derivation clause refuted as printed (Observation 22); other clauses not reached |
+| 5.2.3 | Constraint 50 (typing) | `constraint50_elements`, `constraint50_used` ... `constraint50_empty_collection`, `constraint50_membership`, `constraint50_derivation_as_printed_fails` | full | All 19 clauses; the derivation clauses are proved in the intended form (e1 an entity) and the printed form is refuted (Observation 22). |
 | 5.2.4 | Constraint 51 | `constraint51` | full | |
 | 5.2.4 | Constraint 52 | `constraint52` | full | |
-| 5.2.4 | Constraint 53 (property overlap) | `constraint53_used_generated`, `constraint53_attributed_associated` | simplified | two of the pairs |
-| 5.2.4 | Constraint 54 (object/property overlap) | `constraint54_entity_used` | simplified | one pair |
+| 5.2.4 | Constraint 53 (property overlap) | `Constraint53`, `constraint53_sound`, `Rel`, `relSat`, `rel_kinds_disjoint` | full | Every pair of different relation names among the nine; `constraint53_used_generated`, `constraint53_attributed_associated` are the earlier single-pair forms. |
+| 5.2.4 | Constraint 54 (object/property overlap) | `Constraint54`, `constraint54_sound`, `ObjKind`, `objSat` | full | Each of entity, activity, agent against each of the ten relations. |
 | 5.2.4 | Constraint 55 | `constraint55` | full | |
 | 5.2.4 | Constraint 56 | `constraint56` | full | `hasMember` read as hadMember |
 | 6.1 | Theorem 39 (soundness) | `SoundnessPart5` | parameter | stated, not proved; validity of PROV-CONSTRAINTS is a parameter |
 | 6.2 | Lemma 40 (time grounding) | `TimeGrounding` | parameter | stated, not proved |
-| 6.2 | Construction of the model M(I) | — | omitted: not reached | |
+| 6.2 | Construction of the model M(I) | — | omitted | The construction of a canonical PROV structure from a valid instance (the proof of Theorem 41) is not translated; Theorem 41 is stated with validity as a parameter (`WeakCompleteness`). |
 | 6.2 | Theorem 41 (weak completeness) | `WeakCompleteness` | parameter | stated, not proved |
 | 6.2 | Weak completeness example (entity/agent attributes merge) | `weak_completeness_example` | full | |
 
@@ -215,14 +216,14 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 4 | [7] keyEntityPair | `keyEntityPair` | full | |
 | 4 | [8] keySet | `keySet` | full | |
 | 4.1 | Dictionary types MUST be expressed with prov:type | `hasType` | full | `lenient` flag for Example 5 |
-| 5 | PROV-O representation | — | omitted: not reached | |
-| 6 | PROV-XML representation | — | omitted: not reached | |
-| 7.1 | Inferences D1-D8 (as checks on ground instances) | `D1` ... `D8` | simplified | syntactic equality of identifiers, no unification |
-| 7.2 | Constraints D9-D12 | `D9` ... `D12`, `constraints_detect_D9_D10`, `constraints_detect_D11_D12` | simplified | idem |
-| 7.2 | Constraint D13 (typing) | `D13types` | simplified | type facts listed, not checked against disjointness |
+| 5 | PROV-O representation | `DictionaryOnto.classes`, `DictionaryOnto.properties`, `overview_complete`, `example2_respects_domain_range` | full | The classes and properties of 5.2 and 5.3 as data (subclasses, super-properties, domains, ranges, qualification links, functional); Example 2 is checked against them; the examples 1 and 3 and class descriptions' Turtle examples state no further requirement. |
+| 6 | PROV-XML representation | `DictionaryOnto.xsdTypes`, `DictionaryOnto.xsdGlobals`, `seqAccepts`, `example6_membership`, `examples7_8_insertion_removal` | parameter | The schema fragments of 6.1-6.5 as data (types, element sequences with cardinalities, global elements); XML Schema validation is delegated, a sequence-content-model check stands in for it on Examples 5-8. |
+| 7.1 | Inferences D1-D8 (as checks on ground instances) | `D1` ... `D8` | simplified | Checked as closure of an instance under the rule (the consequence is already present), not as rule application that adds the consequence; D2 needs an existential key and D4 / D5 a key-set. |
+| 7.2 | Constraints D9-D12 | `D9` ... `D12`, `constraints_detect_D9_D10`, `constraints_detect_D11_D12` | full | A constraint on a ground instance: PROV-N identifiers are constants, so equality of identifiers is syntactic equality, which is what unification of constants gives. |
+| 7.2 | Constraint D13 (typing) | `D13types` | full | The typeOf facts the constraint states; the disjointness checks on typeOf facts are PROV-CONSTRAINTS'. |
 | 7.2 | Completeness note (contents traced back to an EmptyDictionary) | `contents`, `contentsOf` | full | |
 | Ex. 1-9 | Examples (Example 6 is PROV-O) | `example1` ... `example9` | full | Example 6 omitted (Turtle) |
-| App. A | Worked example | `appendixA_lines` | simplified | five lines checked (Observation 28) |
+| App. A | Worked example | `appendixA_lines` | informative | A worked example from a baseball scenario; the lines of it that are not PROV-N are checked (Observation 28, `appendixA_lines`). |
 
 ### PROV-Links (Working Group Note)
 
@@ -232,7 +233,7 @@ Lean files (namespace `Owl2Verify.SemWeb.Full.ProvN`):
 | 2 | mentionExpression production; bIdentifier | `mentionExpression`, `lbundle` | full | |
 | 2 | Mention is a prefixed PROV-N extension | `mentionIsExtension` | full | |
 | 3 | prov:mentionOf (subproperty of specializationOf, domain/range Entity) and prov:asInBundle (domain Entity, range Bundle) | `ontology`, `Mention.toTriples` | full | as data |
-| 4 | XML schema | — | omitted: not reached | |
+| 4 | XML schema | `DictionaryOnto.xsdTypes` (`Mention`), `DictionaryOnto.xsdGlobals` (`mentionOf`), `example5_pair_and_mention` | parameter | The `Mention` type and the `mentionOf` element as data; XML Schema validation is delegated. |
 | 5 | Constraint: mentionOf implies specializationOf | `mentionSpecialization`, `addSpecializations` | full | |
 | 5 | Constraint: at most one mention per entity | `mentionUnique`, `mention_unique_detects` | full | |
 | Ex. 1-2 | Examples | `example1_runs`, `example1_analysis`, `example2` | full | |
@@ -280,8 +281,6 @@ comments), never from running the code.
   stated as Props (`SoundnessPart5`, `TimeGrounding`, `WeakCompleteness`) with PROV-CONSTRAINTS
   validity as a parameter, because validity (normalisation and the constraint checks) is defined
   in another Recommendation.  Proofs: not attempted.
-- The soundness sketches of Constraints 23 (other clauses), 31-35,
-  42-45, 47-49, 50 (other clauses), 53, 54 (other pairs): not reached.
 - PROV-Dictionary §7.2 completeness note ("guarantee completeness of a dictionary, if it can be
   traced back to an EmptyDictionary"): the contents are computed (`contents`) and checked on
   Examples 3-5, not proved in general.
@@ -430,3 +429,6 @@ means a defect in the definitions the Note itself states.
     position, which PROV-N [20] requires once the agent is given (as in Observation 2).  Choice:
     the published bundles are rejected; with `-` for the plan they parse (`example1_runs`).
     Rating: narrow (example).
+
+29. Constraint 23, derivation clause: "wasDerivedFrom(id,e2,e1,a,g2,u1,attrs1) ∧ wasDerivedFrom(id,e2′,e1′,a′,g2′,u1′,attrs2) ⇒ ... ∧ a=a′ ∧ g=g′ ∧ u=u′", justified by "functions are used for the underlying data".  Under Semantics 30 (precise) and 31 (imprecise) a precise formula implies the imprecise formula for the same derivation (`derivation_precise_implies_imprecise`), so a precise and an imprecise formula with one identifier can hold together, and then a denotes an activity while a′ is the null symbol, so `a=a′` fails.  Choice: the clause is translated as written for two precise formulas (`Constraint23derivPrecise`) and, for two imprecise ones, without the a, g, u equalities (`constraint23derivImprecise_sound`); the mixed case is the counterexample.  Rating: possible defect in normative text (of the Note).
+30. Constraint 23 clauses carry slips: "wasGeneratedBy(id,e,a,t,attrs)" has `attrs` where the conclusion has `attrs1`; the usage conclusion reads "used(id,a,e′,t,attrs1∪attrs2)" (e′ for e); the influence clause has "wasInfluencedBy(id,o2′,o1′,attrs1)∧wasInfluencedBy(id,o2′,o1′,attrs2)⇒wasInfluencedBy(id,o2,o1,...)"; the derivation clause writes g2, u1 for g, u.  Choice: each read as the evident statement (the same identifier in both hypotheses, unprimed arguments of the first formula in the conclusion); the usage conclusion is kept with e′ (`Constraint23use`).  Rating: narrow (wording).

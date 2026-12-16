@@ -20,6 +20,9 @@ Namespace `Owl2Verify.SemWeb.Full.Rdfa`. Parts:
 - `Rdfa/Parse.lean`, `Rdfa/SuiteDocs.lean`, `Rdfa/Suite.lean`, `Rdfa/SuiteResults1-5.lean`,
   `Rdfa/Checks.lean`: HTML reader, ASK matcher and a
   hand-translated sample of the official RDFa test suite.
+- `Rdfa/Gaps.lean`: §4.2/§4.3 host language and document requirements, §7 other processing
+  orders, §7.6 parser errors, §9 context caching, §10.1.1 entailment over the RDF-Based Semantics
+  as an argument, HTML5 language, parsing and RDFa 1.0 rules as arguments.
 
 Coverage table: `audit/semweb/coverage/rdfa.md`.
 -/
@@ -41,3 +44,4 @@ import Owl2Verify.SemWeb.Full.Rdfa.SuiteResults3
 import Owl2Verify.SemWeb.Full.Rdfa.SuiteResults4
 import Owl2Verify.SemWeb.Full.Rdfa.SuiteResults5
 import Owl2Verify.SemWeb.Full.Rdfa.Checks
+import Owl2Verify.SemWeb.Full.Rdfa.Gaps

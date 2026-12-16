@@ -252,8 +252,10 @@ theorem serializer_reorders_owl_axioms :
 
 /-- §8.2.1 ID policy; §8.2.2 the `has_part` Typedef example has the recommended BFO xref. -/
 theorem identifier_recommendations :
-    followsIdPolicy (obo! "GO:0005634") = true ∧ followsIdPolicy (obo! "GO:123") = false ∧
-    followsIdPolicy (obo! "part_of") = false ∧
+    followsIdPolicy (fun p => p == obo! "GO") (obo! "GO:0005634") = true ∧
+    followsIdPolicy (fun p => p == obo! "GO") (obo! "GO:123") = false ∧
+    followsIdPolicy (fun p => p == obo! "GO") (obo! "XX:0005634") = false ∧
+    followsIdPolicy (fun p => p == obo! "GO") (obo! "part_of") = false ∧
     ((parse (obo! "\n[Typedef]\nid: has_part\nname: has_part\nxref: BFO:0000051\n")).map
       fun d => d.frames.map relationXrefRecommended) = some [true] ∧
     ((parse (obo! "\n[Typedef]\nid: part_of\n")).map fun d => d.frames.map relationXrefRecommended) = some [false] := by

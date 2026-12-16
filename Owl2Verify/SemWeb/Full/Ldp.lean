@@ -13,6 +13,7 @@ import Owl2Verify.SemWeb.Full.Ldp.Headers
 import Owl2Verify.SemWeb.Full.Ldp.Client
 import Owl2Verify.SemWeb.Full.Ldp.Examples
 import Owl2Verify.SemWeb.Full.Ldp.Examples2
+import Owl2Verify.SemWeb.Full.Ldp.Gaps
 import Owl2Verify.SemWeb.Full.Ldp.Examples3
 /-!
   Owl2Verify.SemWeb.Full.Ldp

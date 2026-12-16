@@ -11,9 +11,9 @@
 
 ## Summary
 
-- 126 normative items: 104 full, 13 simplified, 7 parameter, 0 omitted (first pass: 110 items, 81 full, 17 simplified, 7 parameter, 5 omitted).
-- 6,099 lines of Lean (FldSyntax 1,184; FldEbnf 1,240; FldXml 650; FldSemantics 1,103; Swc 1,103; SwcEmbed 801; top file 18). First pass: 3,404.
-- 102 theorems (first pass 53; 101 before the second correction pass), 0 `example`s; all checked with `#print axioms` (only `propext`, `Classical.choice`, `Quot.sound`).
+- 124 rows: 107 full, 9 simplified, 8 parameter, 0 omitted, 0 informative.
+- 6,148 lines of Lean (FldSyntax 1,184; FldEbnf 1,240; FldXml 650; FldSemantics 1,103; Swc 1,103; SwcEmbed 801; Gaps 48; top file 19).
+- 104 theorems, 0 `example`s; all checked with `#print axioms` (only `propext`, `Classical.choice`, `Quot.sound`).
 - Three most important limits:
   1. The RIF side of the RDF and OWL combinations is a view (`RifSide`, `DlSide`) with the judgements "is a model of R" and "TVal(φ)=t" as fields; which views come from RIF-BLD multi-structures is a parameter. `RifSide.ofFld` builds the view of an FLD multi-structure but no theorem ties the two.
   2. RDF, RDFS, D, OWL 2 RDF-Based and OWL 2 Direct semantics are parameters, so the RDF/OWL-side entailments are only as strong as the hypotheses supplied (the Direct examples assume IR and LV disjoint etc.).
@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | FLD 2.1 | Dialect syntax as specialisation of FLD (fix signatures, connectives, quantifiers, aggregates, symbol spaces, term kinds) | `Fld.DialectSyntax`, `Fld.InLanguage` | simplified | a dialect is a record of choices plus a membership predicate; the prose list of what may be specialised is not checked item by item |
 | FLD 2.2 | Alphabet: constants, variables, argument names, connectives, quantifiers, aggregate functions, auxiliary symbols, extension points | `Fld.Alphabet`, `Connective`, `Quantifier`, `AggrFunc`, `AggrSym`, `LogSym` | full | extension points as types `NewConn`, `NewQuant`, `NewAggr`, `NewTermKind` |
-| FLD 2.2 | "Const, Var, ArgNames ... countably infinite, pairwise disjoint" | `Alphabet.CountablyInfinite` | simplified | countability stated as injections from `Nat`; disjointness by construction (separate types) |
+| FLD 2.2 | "Const, Var, ArgNames ... countably infinite, pairwise disjoint" | `Alphabet.CountablyInfinite`, `Fld.Symbol`, `symbols_pairwise_disjoint` (Gaps) | full | Countably infinite is an injection from `Nat` and one into `Nat` for each of the three sets (equivalent to a bijection by Cantor-Schröder-Bernstein); pairwise disjointness is stated for the kind-tagged symbols. |
 | FLD 2.2 | Quantifier variables: `Exists ?V1 ... ?Vn`, `Forall ...` and new quantifiers with variables | `Quantifier.WF`, `Quantifier.boundVars`, `newQuantVars` | full | |
 | FLD 2.3 | Symbol spaces: identifier, lexical space, constants `"lit"^^space`, `rif:iri`, `rif:local` | `Fld.SymbolSpaces`, `RConst`, `RS` helpers | simplified | lexical spaces and IRI syntax (RFC 3987) are parameters (`lexical`, `isAbsIRI`) |
 | FLD 2.3 | Shortcuts for constants, Base and Prefix expansion | `Directive.base`, `Directive.prefix`, `prefix_names`, `Ebnf.Const.expand`, `Ebnf.Env`, `ex3_shortcuts` | full | completion pass: shortcuts (`<iri>`, `pfx:local`, `_local`, numerals, strings) expanded to `"lit"^^space`; resolution of a relative IRI against Base (RFC 3986) is the parameter `resolve` |
@@ -58,7 +58,7 @@
 | FLD 3.3 | Examples `1.2 = 1.20`, `"abc" ≠ "abcd"` | `decimal_tautology`, `string_inequality` (toy datatypes) | full | |
 | FLD 3.4 | Semantic structure components IC, IV, IF, INF, Ilist, Itail, Iframe, Isub, Iisa, I=, Iexternal, Iconnective, Itruth, new-term mappings | `Interp` | full | |
 | FLD 3.4 | Ilist injective, disjoint from other values; Itail conditions | `StructConds.ilist_inj`, `ilist_disj`, `itail` | full | |
-| FLD 3.4 | INF and Iframe defined on bags (order of arguments irrelevant) | `StructConds.INF_bag`, `Iframe_bag`, `named_order_tautology`, `frame_duplicate` | simplified | bags as lists closed under permutation |
+| FLD 3.4 | INF and Iframe defined on bags (order of arguments irrelevant) | `StructConds.INF_bag`, `Iframe_bag`, `named_order_tautology`, `frame_duplicate` | full | Bags are lists with the condition that INF and Iframe give the same value on permutations of their argument (a bag is a list up to permutation). |
 | FLD 3.4 | Signature-respecting interpretation (all bullets for constants, variables, positional, named, frames, isa, sub, eq) | `StructConds.sig_*` | full | |
 | FLD 3.4 | Datatype constants denote their values | `StructConds.datatype`, `fld_value_invariant` | full | |
 | FLD 3.4 | Built-in externals interpreted as prescribed (RIF-DTB) | `StructConds.builtins` | parameter | |
@@ -75,7 +75,7 @@
 | FLD 3.6 | New connectives/quantifiers via Iconnective | `Interp.Iconnective` | parameter | meaning fixed by the dialect |
 | FLD 3.6 | Model of a formula | `Interp.Models`, `IsSemStruct` | full | |
 | FLD 3.7 | Imports closure, linked documents, local constants | `DocUniverse`, `Imported`, `Linked`, `isLocalConst` | full | retrieval of documents is a parameter |
-| FLD 3.7 | Renaming of local constants (`Îren`) | `IsRenaming`, `MultiStruct.ren_ok` | simplified | injectivity and apartness not required by the text (see Observations) |
+| FLD 3.7 | Renaming of local constants (`Îren`) | `IsRenaming`, `MultiStruct.ren_ok` | full | Translated as written: a function on documents that renames some rif:local constants consistently into rif:local constants (`Document.mapConst`); injectivity and apartness are not in the text (Observation 6). |
 | FLD 3.7 | Semantic multi-structure (Îset, adorned structures, common IC except locals) | `MultiStruct`, `MultiStruct.OK` | full | |
 | FLD 3.7 | Remote term value `IÎ(φ@r)` | `evF` (remote case), `remote_ignores_outer_vars` | full | indeterminate value parameter `Iindet` |
 | FLD 3.7 | TVal of groups and documents (import closure) | `tvGroup`, `tvItems`, `tvDoc`, `MultiStruct.Models` | full | |
@@ -111,7 +111,7 @@
 | SWC 3.2.3 | Entailment of graphs and of condition formulas for Simple, RDF, RDFS, D | `EntailsGraph`, `EntailsCond` | full | |
 | SWC 4.1 | DL-frame, DL-class membership, DL-subclass formulas | `isDLFrame`, `isDLMem`, `isDLSub`, `dl_frame_example`, `dl_frame_negative` | full | |
 | SWC 4.1 | DL-condition, DL-document formula | `isDLCondition`, `isDLDocument` | full | RIF-BLD syntax of R assumed |
-| SWC 4.1 | RIF-OWL DL-combination `<R, O>` | `DLCombination`, `OWLOntology` | simplified | ontologies abstract |
+| SWC 4.1 | RIF-OWL DL-combination `<R, O>` | `DLCombination`, `DLCombinationP`, `OWLOntology` | parameter | The OWL 2 ontologies and the OWL 2 DL restrictions on them (OWL 2 Structural Specification) are the arguments `Ont` and `isDLOntology` of `DLCombinationP`; `DLCombination` is the instance with placeholder ontologies. |
 | SWC 4.1.1 | DL-safe variable, DL-safe and weakly DL-safe rules and combinations | `varDLSafe`, `ruleDLSafe`, `ruleWeaklyDLSafe`, `combDLSafe`, `combWeaklyDLSafe`, `dl_safe_example` | full | occurrence in O is a parameter `inO` |
 | SWC 4.1.2 | OWL 2 datatype with facets; OWL 2 datatype map without rdfs:Literal | `OWLDatatype`, `IsOWL2DatatypeMap`, `owl2DatatypeIRIs`, `IsOWL2DatatypeMapStd`, `owl2Datatypes_count` | full | completion pass: the 33 datatype IRIs of OWL 2 Structural Specification §4 transcribed; value spaces and facets belong to the cited specifications |
 | SWC 4.2.1 | OWL 2 RDF-Based interpretation | `Regimes.IsOWLRDFBased` | parameter | |

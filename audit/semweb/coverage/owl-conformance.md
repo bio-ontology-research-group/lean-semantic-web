@@ -18,9 +18,8 @@ properties the document assumes of them are fields of `Hyp` (and `Compat`).
 
 ## Summary
 
-- Inventory: 76 items (rows below). Full: 58; simplified: 5; parameter: 11; omitted: 2.
-  (Before the completion pass of December 2026: 67 items; 45 / 8 / 10 / 4.)
-- Lean: 2,830 lines in 5 files (+ 17-line top file); 121 theorems and examples (all proved; no
+- Inventory: 76 items (rows below). Full: 59; simplified: 3; parameter: 12; omitted: 0; informative: 2.
+- Lean: 2,881 lines in 5 files and the 17-line top file; 121 theorems and examples (all proved; no
   `sorry`, `axiom`, `native_decide`, `partial`, `opaque`; `#print axioms` on 43 main theorems shows
   only `propext`, `Classical.choice`, `Quot.sound`).
 - Three most important limits, in plain words:
@@ -46,12 +45,12 @@ properties the document assumes of them are fields of `Hyp` (and `Compat`).
 | 2.1.1 | OWL 2 Full ontology document (RDF/XML) | `ConformsRdf .full` | parameter | "any RDF/XML document" = `isRdfDoc` |
 | 2.1.1 | OWL 2 DL ontology document | `ConformsRdf .dl`, `DLParse` | parameter | canonical parsing and Section 3 restrictions are parameters |
 | 2.1.1 | EL / QL / RL ontology document | `ConformsRdf (.prof p)` | parameter | profile definitions are a parameter |
-| 2.1.1 | Other serializations: "direct consequence" | `ConformsRdf` (Turtle), `ConformsOther` (functional), `fullNonRdf` | simplified | Full-ness for non-RDF serializations stays a parameter: the text only says it is "a direct consequence of the relevant serialization specification", with nothing to transcribe |
+| 2.1.1 | Other serializations: "direct consequence" | `ConformsRdf` (Turtle), `ConformsOther` (functional), `fullNonRdf` | parameter | the text only says full-ness of a non-RDF serialization is "a direct consequence of the relevant serialization specification"; that delegated predicate is the explicit field `World.fullNonRdf`, everything else (Turtle, functional syntax, the relations between the classes) is translated |
 | 2.1.1 | XML document is DL iff schema-valid, parses, restrictions; EL/QL/RL iff profile | `ConformsOther`, `ConformsOtherLiteral`, `conformsOther_prof_literal` | full | schema validity `xsdValid` is a parameter; corrected in the completion pass: the profile clause is read anaphorically ("the resulting instance" of the DL clause, review NOWLS-40), the literal reading is kept as `ConformsOtherLiteral` |
 | 2.1.1 | Note 1: conformance is syntactic; either semantics applies | `World.ont` defined for both semantics | full | |
 | 2.1.1 | Note 2: profile datatype subsets, semantics unchanged | `profile_doc_datatypes`, `Hyp.profileDt_sub`, `Hyp.profile_dt`, `profile_doc_no_unsupported` | parameter | |
 | 2.1.1 | Relations: EL, QL, RL ⊆ DL ⊆ Full | `el_dl_rdf`, `ql_dl_rdf`, `rl_dl_rdf`, `dl_full_rdf`, `prof_full_rdf`, `conformsRdf_mono`, `conforms_mono`, `compat_nonRdfProfileDL` | full | non-RDF EL/QL/RL ⊆ DL now holds in every world; DL ⊆ Full for non-RDF still needs `Compat.nonRdfFull` (Full is a parameter there) |
-| 2.1.1 | Datatype map conformance | `World.owl2Dt`, `profileDt`, `Checker.supportsDt` | omitted | nothing to translate: the 2012 document no longer contains any datatype-map conformance clause (change log 5.3 says they were removed as redundant); only the datatype note is modelled |
+| 2.1.1 | Datatype map conformance | `World.owl2Dt`, `profileDt`, `Checker.supportsDt` | informative | the 2012 document no longer contains any datatype-map conformance clause (change log 5.3 says they were removed as redundant), so the row states no requirement; the datatype note is modelled separately |
 | 2.2 | Tool parameters: documents accepted, semantics applied | `Tool.docClass`, `Tool.sem` | full | the text announces three parameters, lists two |
 | 2.2 | Ont(d), direct, RDF/XML | `World.ont .direct` | parameter | `canonicalParse` |
 | 2.2 | Ont(d), RDF-Based, RDF/XML | `World.ont .rdfBased` | parameter | `rdfGraph` |
@@ -112,8 +111,8 @@ properties the document assumes of them are fields of `Hyp` (and `Compat`).
 | 3.5.2 | Changes to test types (removed types and where their tests went) | `WebOntTestType`, `WebOntTestType.toOwl2`, `webont_type_changes` | full | the four kept WebOnt types are inferred (3.5.2 names only new and removed types) |
 | 3.5.3 | "Status of each test no longer includes OBSOLETED" | `Status.name`, `no_obsoleted_status` | full | |
 | 4 | Inconsistent ontology Oin | `inconsistentOntologyFS`, `Hyp.oin_inconsistent`, `oin_conforms`, `oin_valid` | parameter | the data records the printed text, including the `Namespace` line; its inconsistency is a hypothesis |
-| 4 | d_in "in the functional-style syntax" | `dinPrinted`, `lexF`, `parsePrefixes`, `headerPrefixes`, `fssHeaderOk`, `fssPrefixRulesOk`, `din_printed_not_fss`, `din_without_namespace_fss`, `din_prefix_owl_breaks_table2` | simplified | added in the completion pass (review NOWLS-51); only the document header of Syntax 3.7 is recognised (the `Ontology` body is the Structural Specification), quoted strings are not lexed, `prefixName` is approximated because SPARQL `PN_PREFIX` needs Unicode character classes |
-| 5, 6, 7 | Change log, acknowledgements, references | none | omitted | informative |
+| 4 | d_in "in the functional-style syntax" | `dinPrinted`, `lexF`, `parsePrefixes`, `headerPrefixes`, `fssHeaderOk`, `fssPrefixRulesOk`, `din_printed_not_fss`, `din_without_namespace_fss`, `din_prefix_owl_breaks_table2` | full | the document header of Syntax 3.7 (prefix declarations up to `Ontology(`) is recognised, the lexical rules of Syntax 2 (whitespace, comments, delimiters, full IRIs) are translated, and `prefixName` is SPARQL `PNAME_NS` with `PN_PREFIX`, `PN_CHARS_BASE`, `PN_CHARS_U`, `PN_CHARS` transcribed from the SPARQL 1.1 grammar (`prefixNameOk`, `prefixName_examples`); the `Ontology` body (where quoted strings occur) belongs to the Structural Specification and is not part of this item |
+| 5, 6, 7 | Change log, acknowledgements, references | none | informative | informative |
 
 ## Validation
 
@@ -316,7 +315,7 @@ Still simplified, with reason:
 - Section 4 as functional-style text: only the document header is recognised; the `Ontology` body is
   the Structural Specification, and SPARQL `PN_PREFIX` needs Unicode character classes.
 
-Still omitted, with reason:
+Informative:
 - 2.1.1 datatype-map conformance: the clause no longer exists in the 2012 document (change log 5.3).
 - Sections 5, 6, 7: change log, acknowledgements, references (informative; the two repository URLs
   are taken into 3.3).

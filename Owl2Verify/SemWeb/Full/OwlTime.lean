@@ -13,6 +13,7 @@ import Owl2Verify.SemWeb.Full.OwlTime.Appendix
 import Owl2Verify.SemWeb.Full.OwlTime.Xsd
 import Owl2Verify.SemWeb.Full.OwlTime.XsdChecks
 import Owl2Verify.SemWeb.Full.OwlTime.Completion
+import Owl2Verify.SemWeb.Full.OwlTime.Gaps
 /-!
 # Time Ontology in OWL (W3C Candidate Recommendation Draft, 15 November 2022): full Lean translation
 

@@ -16,8 +16,8 @@ All saved files are in the directory above. Lean sources: `Owl2Verify/SemWeb/Ful
 ## Summary
 
 - Inventory: the table of contents lists 94 terms (SOSA/SSN observation, actuation, sampling, feature, result, procedure, platform modules; the System Capabilities module; the Sample Relations module). The table below has 56 rows, one per section or group of terms; terms are grouped, so counts are per row.
-- Status of the 56 rows: 50 full, 0 simplified, 2 parameter, 4 omitted (before the completion pass: 54 rows, 37 full, 7 simplified, 2 parameter, 8 omitted).
-- Lean: 5405 lines in 15 files (the top-level file included); 123 theorems (6 in the syntax file, 10 in the engine, 22 and 14 in the two check files, 22 and 11 on the examples, 11 in the consistency file, 27 on the served files); the five alignment files are transcribed triple by triple from the served Turtle; 16 example data sets from the earlier pass plus Examples 1, 2, 3, 11, 13, 15, 18, 20, 22, 24 and the corrected Example 23.
+- Status of the 56 rows: 50 full, 0 simplified, 2 parameter, 0 omitted, 4 informative.
+- Lean: 5412 lines in 15 files (the top-level file included); 123 theorems (6 in the syntax file, 10 in the engine, 22 and 14 in the two check files, 22 and 11 on the examples, 11 in the consistency file, 27 on the served files); the five alignment files are transcribed triple by triple from the served Turtle; 16 example data sets from the earlier pass plus Examples 1, 2, 3, 11, 13, 15, 18, 20, 22, 24 and the corrected Example 23.
 - The three most important limits:
   1. The engine types the examples with forward chaining over rules whose left side is a named class; it is proved sound, not complete, so "no violation" means "none found by the rules" (one check, property-not-of-feature, is proved complete).
   2. External ontologies (DUL, OBOE, PROV-O, O&M, ISO sampling, SKOS, OWL-Time) and datatypes are parameters: only the terms the files use are assumed declared. Consistency is proved in Lean for every module and served alignment file, but with the external ontologies as bare names (their own axioms are not included).
@@ -25,7 +25,7 @@ All saved files are in the directory above. Lean sources: `Owl2Verify/SemWeb/Ful
 
 ## Coverage table
 
-Status: full, simplified, parameter, omitted. "Core.lean" etc. are in `Owl2Verify/SemWeb/Full/SosaSsn/`. Counts in the Summary are per term.
+Status: full, simplified, parameter, omitted, informative. "Core.lean" etc. are in `Owl2Verify/SemWeb/Full/SosaSsn/`. Counts in the Summary are per term.
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ Status: full, simplified, parameter, omitted. "Core.lean" etc. are in `Owl2Verif
 | 6.5 | PROV-O alignment | `provRows`, `prov_invokedBy_undeclared`; `provFileAxioms` (served), `served_prov_vs_printed`, `served_prov_closed` | full | `sosa:invokedBy` is a stale printed row; not in the served file |
 | 6.x | External ontologies DUL, OBOE, PROV-O, ISO sampling, SKOS, OWL-Time, old SSN | `externalOntos`, `timeAxioms` | parameter | Only terms the rows use are assumed declared |
 | 6.x | Datatypes and lexical-to-value map (`xsd:dateTime` and others) | `Interp.DV`, `dtype`, `lit` | parameter | |
-| 7.1, 7.2 | Location and forecasts (prose, notes) | none | omitted | Advice that points to other vocabularies; no formal content |
+| 7.1, 7.2 | Location and forecasts (prose, notes) | none | informative | Advice that points to other vocabularies; no formal content |
 | 7.3 | Quantity values: Examples 1, 2, 3; "a sosa:Result would be a qudt:QuantityValue / om:Measure or om:Point" | `ex1`, `ex2`, `ex3`, `quantityBridge`, `ex1_ex2_checks`, `ex3_clean` | full | The "would be" sentence as an optional bridging parameter |
 | 7.4 | Examples 4 and 5 (generic vs specific properties); merge forces equalities | `ex4`, `ex5`, `ex4_ex5_merged_equalities` | full | Text claim reproduced |
 | 7.5 | Examples 6 and 7 (generic vs specific systems) | `ex6`, `ex7`, `ex6_ex7_merged_equalities` | full | |
@@ -81,10 +81,10 @@ Status: full, simplified, parameter, omitted. "Core.lean" etc. are in `Owl2Verif
 | App. B.9 | Examples 21 and 22 DHT22 description | `ex21`, `ex21_clean`, `ex22`, `ex18_ex20_ex22_known` | full | schema.org values are dropped under the same rule as QUDT and geo triples in every example (only SOSA/SSN triples are typed); Example 22 was omitted |
 | App. B.10 | Examples 23 and 24 DHT22 deployment; errata entry 2 | `ex23`, `ex23_four_informal_violations`, `ex23fixed`, `ex23_errata2`, `ex24`, `ex24_unknown_hasProperty` | full | Example 24 was omitted |
 | App. B.11 | Example 25 IP68 | `ex25`, `ex25_unknown_observes`, `ex25_property_gap` | full | Was simplified only because Example 24 was missing |
-| App. B.12 | O&M examples | none | omitted | The examples are a separate RDF file linked from the text, not part of the document |
-| Figures 1 to 23 | Diagrams | none | omitted | Pictures of the axioms already transcribed; errata 4 concerns two of them |
+| App. B.12 | O&M examples | none | informative | The examples are a separate RDF file linked from the text; they state no requirement. |
+| Figures 1 to 23 | Diagrams | none | informative | Pictures of axioms that are transcribed; no requirement of their own (erratum 4 corrects two figures and says "the normative definitions of these classes and properties are correct"). |
 | App. C/D | Errata 2, 5, 6, 7, 9 (content-bearing corrections) | `ex23fixed`, `fixErrata59`, `served_ssnx_vs_printed`, `served_dul_errata7` | full | Applied and checked |
-| App. C/D | Errata 1, 3, 4, 8, 10; change history | none | omitted | Turtle punctuation, spelling, figures, a QUDT property name (QUDT triples are not transcribed) and a broken link; the change history is narrative |
+| App. C/D | Errata 1, 3, 4, 8, 10; change history | none | informative | Errata 1, 3, 4, 8 and 10 are editorial (Turtle punctuation in an example, spelling, figures, a QUDT property name in examples, a link) and the errata page states that no substantive erratum is known; the normative errata 6, 7 and 9 are translated in other rows; the change history is narrative. |
 
 ## Validation
 

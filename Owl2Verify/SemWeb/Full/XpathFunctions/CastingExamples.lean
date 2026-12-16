@@ -234,4 +234,13 @@ theorem list_cast_examples :
     castList testCast (AV.ofInt 1) coords = .err .XPTY0004 := by
   decide +kernel
 
+/-- §19.3.6 with a union item type: a list of integers or dates ("7 2026-12-11" gives an integer and a
+date; "x" is in neither lexical space). -/
+theorem list_union_cast_examples :
+    let L : ListTargetU := { item := .union { members := [bt .integer, bt .date] } }
+    castListU testCast (sv "7 2026-12-11") L = .ok [AV.ofInt 7, ⟨.date, .dt (dA "2026-12-11")⟩] ∧
+    castListU testCast (sv "7 x") L = .err .FORG0001 ∧
+    castListU testCast (AV.ofInt 1) L = .err .XPTY0004 := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.XpathFunctions

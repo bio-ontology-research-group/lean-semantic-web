@@ -8,8 +8,8 @@
 
 ## Summary
 
-- Inventory: 136 items, one row each below: **83 full, 28 simplified, 10 parameter, 15 omitted**. One row per definition, MUST / SHOULD / MAY clause (a sentence with two duties and one declaration has one row), table, code listing, group of examples, and delegated specification. Most omitted rows are non-normative sections and notes, or prose without formal content.
-- Lean: 2533 lines in 5 files; 60 theorems and 30 `example`s. The document's examples are checked by `decide +kernel` in the 30 `example`s and 5 theorems of file `Examples`, plus `cnpr_hierarchy` and `token_scope_per_resource`; the other 53 theorems are general proofs (or, for `ex6_redirect_ok` and `qsa_not_qsaAlt'`, short proofs about one instance).
+- Inventory: 136 items, one row each below: **88 full, 15 simplified, 15 parameter, 0 omitted, 18 informative**. One row per definition, MUST / SHOULD / MAY clause (a sentence with two duties and one declaration has one row), table, code listing, group of examples, and delegated specification.
+- Lean: 2613 lines in 5 files; 60 theorems and 30 `example`s. The document's examples are checked by `decide +kernel` in the 30 `example`s and 5 theorems of file `Examples`, plus `cnpr_hierarchy` and `token_scope_per_resource`; the other 53 theorems are general proofs (or, for `ex6_redirect_ok` and `qsa_not_qsaAlt'`, short proofs about one instance).
 - Main results: `select_followsOrder`, `select_usesDefault`, `select_exact_first` (the 7.3.2 best-match order and default fallback, for any registry and any representations), `refServer_followsOrder`, `refServer_indicates` (a reference abstract server meets 7.3 / 7.3.2), `TokenMap.unambiguous_resolve` (7.2), `negotiate_profile_dominates`, `negotiate_ignores_profiles` (8.2), `tokenMapOfLinks_tokenLinks`, `HttpServer.tokensIndicated_of_present` (8.2.1.2), `httpFP_implementsAll` (the HTTP profile implements both Abstract Model functions), `parseProfileList_enc` and `qsaFP_implements` (round trip: every abstract request with well-formed identifiers is expressible as a QSA request and read back), `lookupKey_extra`, `qsaToAbstract_extra` (R.2.1.d), `qsa_to_qsaAlt` and `qsa_not_qsaAlt'` (the claimed QSA / QSA-alt relation holds only with key announcement), `FunctionalProfile.Extends.implementsAll` (7), `Examples.ex10_mapping` (Figure 3 mapping reproduces Example 10's Turtle), `Examples.dims_not_independent` (7.1 vs 8.2). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`; every checked theorem depends at most on `propext`, `Classical.choice`, `Quot.sound`.
 - The three most important limits, in plain words: (1) HTTP itself is a parameter model: requests and responses are records, the `Link` header is a list of already-parsed link values (the examples' headers were transcribed by hand), media-type negotiation is exact matching only, and body formats (HTML, JSON) are parameters; the `Accept-Profile` and QSA parsers are reference implementations without quoted strings or percent-decoding. (2) Several duties are vague in the text and are translated in one stated reading: the "best match" order with several preferences (client order first, then exact before narrower), the scope of a token, what "deliverable" means for list profiles, and how a server "indicates" a narrower profile on redirect; see Observations. (3) The document's conformance notions for real servers ("SHOULD demonstrate conformance by a published mapping", dereferenceable profile URIs, the test suite) cannot be checked statically; the server duties are stated as propositions over any server and are proved only for reference servers and small instances.
 
@@ -17,21 +17,21 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, Status, Overview | Front matter | - | omitted | No formal content. |
-| 1 | Introduction (non-normative) | - | omitted | Its DCAT / GeoDCAT-AP scenario is used as a check (`Examples.select ... geoDcatAp`). |
-| 2 | Normative sections; BCP 14 keywords | - | omitted | Editorial; each keyword is translated where it occurs. |
-| 2 | Note: profiles' own conformance out of scope | - | omitted | Nothing to translate. |
+| Abstract, Status, Overview | Front matter | - | informative | No formal content. |
+| 1 | Introduction (non-normative) | - | informative | Introduction; its DCAT / GeoDCAT-AP scenario is used as a check (`Examples.select ... geoDcatAp`). |
+| 2 | Normative sections; BCP 14 keywords | - | informative | Editorial; each keyword is translated where it occurs. |
+| 2 | Note: profiles' own conformance out of scope | - | informative | States no requirement: conformance of the profiles themselves is out of scope. |
 | 3 | specification | `Specification`, `Registry`, `Registry.lookup` | full | `profileOf` holds the `prof:isProfileOf` links. |
-| 3 | data specification | `SpecKind.data` | simplified | A sort label; "content and structure of data" is not modelled. |
-| 3 | functional specification | `SpecKind.functional` | simplified | A sort label; "behaviour of an application" is not modelled. |
+| 3 | data specification | `SpecKind.data` | informative | A definition that states no requirement; `SpecKind.data` is the sort label used by the hierarchy rows. |
+| 3 | functional specification | `SpecKind.functional` | informative | A definition that states no requirement; `SpecKind.functional` is the sort label used by the hierarchy rows. |
 | 3 | profile | `Specification.isProfile`, `Registry.parents` | full | |
 | 3 | profile "of the same sort" | `Registry.kindsCoherent` | full | `general` targets impose no sort. |
 | 3 | data profile | `Registry.isDataProfile` | full | |
 | 3 | functional profile | `Registry.isFunctionalProfile` | full | |
-| 3 | client, server | `Server`, `HttpServer`, `QsaSystem` | simplified | Abstract structures; RFC 9110 connection semantics not modelled. |
+| 3 | client, server | `Server`, `HttpServer`, `QsaSystem` | parameter | `Server`, `HttpServer`, `QsaSystem` are abstract structures; connection semantics of clients and servers are RFC 9110's and are the parameters of the HTTP model. |
 | 3 | resource (RFC 3986) | `URI` | parameter | URIs are strings; RFC 3986 syntax delegated. |
-| 3 | representation | `Representation` | simplified | Only the data-model fields (id, format, conformsTo, per-profile default); no content. |
-| 3 | metadata | - | omitted | No formal content beyond RFC 3986. |
+| 3 | representation | `Representation` | parameter | `Representation` carries the data-model fields (id, format, conformsTo, per-profile default); the content of a representation and its media-type semantics are delegated (RFC 9110, media types). |
+| 3 | metadata | - | informative | No formal content beyond RFC 3986. |
 | 3 | request, response | `Request`, `Response` | full | Abstract forms of 7.3. |
 | 3 | token | `Token`, `TokenMap` | full | |
 | 4 | Namespace table (10 prefixes) | `namespaces`, `expand`, `namespaces_prefixes_distinct` | full | `rdf` added for A.4. |
@@ -39,17 +39,17 @@
 | 7 | FPs MAY extend; MUST NOT invalidate | `FunctionalProfile.Extends`, `FunctionalProfile.Extends.implementsAll` | simplified | "Invalidate" read as losing an implementation link. |
 | 7 | Data model "MUST be used by all Functional Profiles" | `FunctionalProfile.alternates` | simplified | Each FP gives a reading of responses into `AltrDescription`. |
 | 7 | SHOULD demonstrate conformance by a published mapping | `linksToAltr` (HTTP), `QsaSystem.altrOf` (QSA) | simplified | The mapping exists for both FPs; publication not modelled. |
-| 7.1 | Client / server roles, may be reversed | - | omitted | No formal content. |
+| 7.1 | Client / server roles, may be reversed | - | informative | No formal content. |
 | 7.1 | Aspects "will not affect each other" | `IndependentDimensions`, `Examples.dims_not_independent` | full | Observation 2. |
 | 7.2 | Resource MUST be identified by a URI | `Request` (field `resource : URI`) | full | By construction. |
 | 7.2 | Profile MUST be identified by URI or token | `ProfileId`, `ProfileId.identified`, `ProfileId.resolve` | full | |
-| 7.2 | URI SHOULD be HTTP and dereference | `isHttpUri`, `ProfileId.httpShould` | simplified | Scheme test only; dereferencing not modelled. |
+| 7.2 | URI SHOULD be HTTP and dereference | `isHttpUri`, `ProfileId.httpShould`, `ProfileId.derefShould` | parameter | HTTP scheme test translated; what an HTTP URI dereferences to is a delegated argument (`derefs` of `ProfileId.derefShould`). |
 | 7.2 | Other URIs (URNs) MAY be used | (no constraint) | full | |
 | 7.2 | Token MUST unambiguously identify the profile | `TokenMap.unambiguous`, `TokenMap.unambiguous_resolve` | full | Observation 1 (scope). |
 | 7.2 | Server MUST declare the token context | `Server.tokens` | simplified | The declaration is a mapping per resource (9.1); how it is published is per FP. |
 | 7.3 | Two request types; client MUST be able to make both | `Request.listProfiles`, `Request.getByProfile` | full | |
 | 7.3 | Server MUST respond with the respective responses | `Server.RespondsInKind` | full | Redirect counted as a get response (7.3.2). |
-| 7.3.1 | List known before or after a request | - | omitted | No formal content. |
+| 7.3.1 | List known before or after a request | - | informative | No formal content. |
 | 7.3.1 | List request independent or part of another FP's request | `listIsRequest`, `httpImplements` | simplified | In HTTP a plain GET implements both a list and a default get. |
 | 7.3.1 | Listed profiles identified by URI or mappable token | `Server.ListIdentified` | full | |
 | 7.3.1 | MUST NOT list undeliverable profiles | `Server.Deliverable`, `Server.ListsOnlyDeliverable` | full | "Deliverable" reading in the doc comment. |
@@ -61,17 +61,17 @@
 | 7.3.2 | HEAD: same as GET, body MUST be empty, late headers MAY be omitted | `HttpServer.HeadLikeGet`, `HttpServer.ConformsMust` (empty body) | simplified | Any header may be omitted (which ones are "determined only while generating the content" is not identifiable); Observation 6. |
 | 7.3.2 | Redirect MUST indicate the selected profile | `Server.RedirectIndicatesChoice`, `Examples.ex6_redirect_ok` | full | |
 | 7.3.2 | Redirect SHOULD indicate a narrower profile (if known) | `Server.RedirectIndicatesNarrower` | parameter | What the server "knows" of the target is an argument. |
-| 7.3.2 | Note on httpRange-14 | - | omitted | Informative note. |
+| 7.3.2 | Note on httpRange-14 | - | informative | Informative note. |
 | 7.3.2 | SHOULD indicate each independent profile | `indicatesIndependent`, `Server.IndicatesIndependent`, `indicatesIndependent_self`, `refServer_indicates` | full | |
 | 7.3.2 | Examples 5, 6, 7 and the GeoDCAT-AP / StatDCAT-AP response | `Examples` (sections 7.3.2) | full | |
 | 7.4 | Data model MUST be used to describe representations | `AltrDescription`, `AltrDescription.allReps`, `AltrDescription.profiles`, `AltrDescription.default_mem` | full | |
 | 7.4 | MAY be presented in other modelling systems | `AltrDescription.toGraph`, `linksToAltr` | full | A permission; RDF and Link renderings given. |
-| 7.4 | Figure 1 (model diagram) | `altrOntology` | simplified | Taken from its OWL form (A.4.1). |
+| 7.4 | Figure 1 (model diagram) | `altrOntology` | informative | A diagram of the model; its content is translated from the OWL form (A.4.1) and 7.4 rows. |
 | 7.5 | MAY implement several FPs; precedence QSA over HTTP | `precedence`, `precedence_qsa`, `precedence_http` | full | |
-| 7.5 | Precedence for other FPs "will need to be established" | - | omitted | No mechanism specified (Issue 505). |
+| 7.5 | Precedence for other FPs "will need to be established" | - | informative | The text says precedence "will need to be established" and gives no requirement (Issue 505). |
 | 8.1 | `cnpr` namespace, Figure 2 (four profiles), register of 4 | `cnprNs`, `cnprHttp`, `cnprQsa`, `cnprQsaAlt`, `cnprRrd`, `cnprRegister`, `cnpr_register_four` | full | |
-| 8.1 | Other FPs MAY be defined; conformance to a conforming FP suffices | `FunctionalProfile.ImplementsAll` | simplified | |
-| 8.1 | `cnpr:rrd` Resource Representation Description | `cnprRrd`; content via `R_1_2_a`, `Server.IndicatesIndependent` | simplified | The profile has no own clauses beyond 7.3.2. |
+| 8.1 | Other FPs MAY be defined; conformance to a conforming FP suffices | `FunctionalProfile.ImplementsAll`, `FunctionalProfile.Extends.implementsAll` | full | Conformance to this specification is conformance of any functional profile that implements every abstract request; further profiles are further `FunctionalProfile` values. |
+| 8.1 | `cnpr:rrd` Resource Representation Description | `cnprRrd`, `cnprAnnotations`; content via `R_1_2_a`, `Server.IndicatesIndependent` | full | The profile is declared (URI, label, comment, scope note) and its stated content, that a server indicates the profiles a GetResource response conforms to, is `Server.IndicatesIndependent` / `R_1_2_a`; the text gives it no further clauses. |
 | 8.2 | `Accept-Profile` defined by the IETF draft | `parseAcceptProfile`, `parseProfileElem` | parameter | [PROF-IETF] grammar delegated; a reference parser is used. |
 | 8.2 | POST/PUT out of scope; `Link rel=profile` in POST/PUT | `requestContentProfiles` | full | |
 | 8.2 | SHOULD treat unlisted-profile representations as non-interpretable; profile dominates | `profileScore`, `mediaScore`, `negRank`, `negotiate`, `negotiate_profile_dominates`, `HttpServer.ProfileDominates` | full | Media matching itself simplified (exact type). |
@@ -98,13 +98,13 @@
 | 8.2 | HTTP FP conformance (MUST / SHOULD bundles) | `HttpServer.ConformsMust`, `HttpServer.ConformsShould` | full | |
 | 8.3.1 | QSA FP functionally equivalent; not exclusive | `qsaFP`, `qsaExpressible`, `qsaEncode`, `qsaFP_implements` | full | For identifiers that can be written into a value (Observation 18). |
 | 8.3.1 | Two QSA forms | `QsaKeys`, `stdKeys` | full | |
-| 8.3.1 | Note: conformance indication not required | - | omitted | Note. |
+| 8.3.1 | Note: conformance indication not required | - | informative | Note. |
 | 8.3.1.1 | QSA syntax `?`, `&`, `=` | `splitAll`, `parsePairs`, `QsaRequest`, `QsaRequest.ofUri`, `lookupKey` | simplified | No percent-decoding at this level; fragment not split. |
 | 8.3.1.1 | R.2.1.a / R.3.1.a token MUST be appended as QSA | `QsaSystem.R_x_1_a`, `qsaToAbstract` | full | |
 | 8.3.1.1 | R.2.1.c / R.3.1.c token MUST be mappable | `QsaSystem.R_x_1_c` | full | Via Link or body (body mapping a parameter). |
 | 8.3.1.1 | R.2.1.d / R.3.1.d extra QSA MUST NOT change profile negotiation | `lookupKey_extra`, `qsaToAbstract_extra`, `QsaSystem.R_x_1_d` | full | |
 | 8.3.1.1 | Examples 14, 15 | `Examples.ex15Req` and its example | full | |
-| 8.3.1.1 | Note on URL length | - | omitted | Informative. |
+| 8.3.1.1 | Note on URL length | - | informative | Informative. |
 | 8.3.1.2 | QSA FP is a profile of QSA-alt | `qsa_to_qsaAlt`, `fixedKeySystem`, `qsa_not_qsaAlt`, `qsa_not_qsaAlt'` | full | Observation 3. |
 | 8.3.1.2 | R.2.2.a `_profile` MUST | `QsaSystem.R_2_2_a` | full | |
 | 8.3.1.2 | R.2.2.b `_mediatype` SHOULD | `QsaSystem.R_2_2_b` | full | |
@@ -115,12 +115,12 @@
 | 8.3.2 | R.2.3.c / R.3.3.d Link header SHOULD | `QsaSystem.R_x_3_c` | full | |
 | 8.3.2 | R.2.3.d / R.3.3.e body MAY | `QsaSystem.bodyAltr`, `QsaSystem.altrOf` | parameter | Body formats not fixed by the document. |
 | 8.3.2 | R.2.3.e / R.3.3.f MAY negotiate the body's Media Type | `qsaMediaPrefs` | full | A permission. |
-| 8.3.2 | Example 16 | `Examples` (Example 16) | simplified | Link header and request checked; the JSON body is not parsed. |
+| 8.3.2 | Example 16 | `Examples` (Example 16) | parameter | Link header and request are checked; the JSON body is a delegated format (JSON) and is not parsed. |
 | 8.3.2.1 | R.2.4.a / R.3.4.a MUST communicate data-model information | `QsaSystem.R_x_4_a` | full | |
 | 8.3.2.1 | R.2.4.b,c / R.3.4.b,c by Link or body | `QsaSystem.altrOf` | parameter | Body reading is `bodyAltr`. |
-| 8.3.2.1 | Example 17 | `Examples.ex17Rows` and its example | simplified | HTML table transcribed as rows. |
+| 8.3.2.1 | Example 17 | `Examples.ex17Rows` and its example | parameter | The HTML table is transcribed as rows; HTML is delegated. |
 | 8.3.2.2 | R.2.2.c / R.3.2.e IANA Media Type tokens SHOULD | `QsaSystem.R_x_2_iana` | parameter | IANA registry an argument. |
-| 8.3.2.2 | Note (media type URIs); no central profile register | - | omitted | Informative. |
+| 8.3.2.2 | Note (media type URIs); no central profile register | - | informative | Informative. |
 | 8.3.2.2 | Profiles MUST be identified by URI; tokens MAY; MUST provide token discovery | `QsaSystem.R_x_1_c` | full | |
 | 8.3.2.2 | QSA SHOULD follow 8.2.1.2 for tokens | `tokenMapOfLinks` in `QsaSystem.R_x_1_c` | simplified | Link or body accepted. |
 | 8.3.2.3 | R.2.1.b / R.3.1.b resource URL SHOULD NOT be a QSA value; Example 18 | `QsaSystem.R_x_1_b`, Example 18 check | simplified | Test: no other pair has an http(s) URI value. |
@@ -139,19 +139,19 @@
 | 8.3.4 | SHOULD indicate an `altr`-conformant representation; Example 20 | `altrModelUri`, `QsaSystem.AnnouncesAltrRep`, Example 20 check | full | Observation 11. |
 | 9.1 | `token` attribute: client MAY use instead of `anchor` URI | `tokenOfLink`, `tokenMapOfLinks` | full | |
 | 9.1 | Token scope per resource by default | `Server.tokens`, `token_scope_per_resource` | full | |
-| 9.1 | ABNF `token / quoted-string` | `isTchar`, `isTokenL`, `tokenAttrValueOk` | simplified | `quoted-pair` escapes not handled (Observation 10). |
+| 9.1 | ABNF `token / quoted-string` | `isTchar`, `isTokenL`, `isQdtext`, `isQuotedPairChar`, `quotedInnerOk`, `isQuotedString`, `tokenAttrValueOk` | full | RFC 9110 `token / quoted-string` including `qdtext` and `quoted-pair` escapes (checked by an `example` in `Examples`); Observation 10. |
 | 9.1 | Example 21 | Examples 11/21 check | full | |
-| 10 | Test suite | - | omitted | JMeter suite for live servers; no static cases (see Documents). |
-| 11-14 | Implementations, Acknowledgements, Changes, Security and Privacy | - | omitted | Non-normative. |
+| 10 | Test suite | - | informative | Names a JMeter suite for live servers; states no requirement and has no static cases. |
+| 11-14 | Implementations, Acknowledgements, Changes, Security and Privacy | - | informative | Non-normative. |
 | A.1 | Itemized requirements R.1.1.a to R.3.4.c | `R_1_1_a` ... `R_1_2_d`, `QsaSystem.R_*` (rows above) | full | Each ID mapped in the rows above; Observation 15. |
-| A.2 | Code Listing 1 (spec and four profiles in PROF) | `connegSpecUri`, `cnprRegistry`, `cnpr_hierarchy` | simplified | Labels and comments omitted; Observation 12. |
+| A.2 | Code Listing 1 (spec and four profiles in PROF) | `connegSpecUri`, `cnprRegistry`, `cnprAnnotations`, `cnprAnnotations_registry`, `cnpr_hierarchy` | full | Specification and four profiles with their `prof:isProfileOf` links, labels, comments and scope notes as written; Observation 12. |
 | A.2 | Why QSA profiles QSA-alt | `qsa_to_qsaAlt`, `qsa_not_qsaAlt'` | full | |
-| A.3 | Conformance claims with `dcterms:conformsTo` | A.3 check in `Examples` | simplified | Via the hierarchy; Code Listing 2 not translated. |
+| A.3 | Conformance claims with `dcterms:conformsTo` | A.3 checks in `Examples` (hierarchy; Code Listing 2 claim) | full | Claims through the hierarchy and the Code Listing 2 conformance claim of `cnpr:qsa-alt` are checked; the DCAT title, description and endpoint properties of the listing state no requirement. |
 | A.4.1 | Code Listing 3 (OWL ontology) | `OntDecl`, `altrOntology`, `OntDecl.triples`, `rdfsStep`, `rdfsClose` | simplified | Declarations, domains, ranges, sub-properties; annotations omitted; Observation 7. |
 | A.4.2 | Code Listing 4 (Media Type extension) | `altrExtension`, `Representation.isProfilesDefault`, `AltrDescription.profilesDefaultUnique` | simplified | Observation 8. |
 | A.4.2 | Example 22 | `Examples.ex22` and its example | full | Intended content transcribed. |
 | A.4.3 | Examples 23, 24 | `Examples.ex23`, `Examples.ex23Graph`, `Examples.ex23_render`, `Examples.ex23_resource_is_representation`, Example 24 check | full | |
-| A.5 | DCAT distributions (Code Listing 5) | - | omitted | Informative; open DCAT issue. |
+| A.5 | DCAT distributions (Code Listing 5) | - | informative | Informative; open DCAT issue. |
 | B.1 | Delegated specifications: RFC 3986, RFC 8288, RFC 9110, [PROF-IETF], DCTERMS, OWL 2, DCAT 3 | `URI`, `LinkValue`, `HttpRequest`, `HttpResponse`, `Method`, `parseAcceptProfile`, `OntDecl` | parameter | Only the parts the document uses; RDF/OWL semantics reduced to the RDFS rules used. |
 
 ## Validation

@@ -207,6 +207,35 @@ def c8_3_contentType (s : Store) (q : Req) (p : Resp) : Bool :=
         match p.body with | .text t => strEq t r.content | _ => false)
   | none => true
 
+/-- 8.3 "Servers MUST support range requests per [RFC7233] for partial retrieval": on a GET
+with a `Range` header on a data resource that is answered as a read, the response is a 206
+with the satisfied ranges and the complete length, a 416 with the complete length when no range
+is satisfiable, and a 200 only if the header is ignored (an invalid range spec, [RFC7233] section
+2.1).  The octets are the characters of the stored content. -/
+def c8_3_range (s : Store) (q : Req) (p : Resp) : Bool :=
+  match s.find? q.target, q.range with
+  | some r, some specs =>
+    !(q.method == .GET && r.kind == .dataResource &&
+        (p.status == 200 || p.status == 206 || p.status == 416)) ||
+      (match resolveRanges r.content.length specs with
+       | none => p.status == 200
+       | some [] => p.status == 416 && p.completeLength == some r.content.length
+       | some rs => p.status == 206 && p.completeLength == some r.content.length &&
+           p.ranges == rs.map (fun x => (x.1, x.2, sliceContent r.content x.1 x.2)))
+  | _, _ => true
+
+/-- 8.3 "Servers SHOULD support conditional requests as defined in [RFC9110], including ...
+date-based validators (like If-Modified-Since headers). If the resource or container listing
+has not changed, respond with 304 Not Modified": a permitted read with `If-Modified-Since`, no
+`If-None-Match`, and a resource not modified since, is answered with 304 (with
+`Policy.notModifiedSince` for the date comparison). -/
+def c8_3_modifiedSince (pol : Policy) (s : Store) (q : Req) (p : Resp) : Bool :=
+  match s.find? q.target, q.ifModifiedSince with
+  | some r, some d =>
+    !(q.isRead && q.ifNoneMatch.isNone && pol.auth q.agent .read r.uri &&
+        pol.notModifiedSince r.modified d) || p.status == 304
+  | _, _ => true
+
 /-- 8.3: "The LWS server MUST support HEAD ... returning the same headers as GET ... but without
 a body": a clause over the responses to the same request as GET and as HEAD in the same
 state. -/
@@ -504,7 +533,8 @@ def serverClauses (pol : Policy) (cidValid : Json → Bool) (s : Store) (q : Req
   c5_1_2_description pol.uri cidValid s q p && c6_2_up s q p && c6_3_integrity s s' &&
   c6_3_creation s q p s' && c6_3_deletion s q p s' && c8_5_nonEmpty pol s q p &&
   c6_3_move pol s q p s' && c6_5_listing pol s q p && c7_1_rep pol s q p &&
-  c8_3_headers pol s q p && c8_3_contentType s q p && c8_1_1_linksetRead pol s q p &&
+  c8_3_headers pol s q p && c8_3_contentType s q p && c8_3_range s q p &&
+  c8_3_modifiedSince pol s q p && c8_1_1_linksetRead pol s q p &&
   c8_1_1_put405 pol s q p && c8_1_1_patchSupported q p && c8_1_1_preserve pol s q p s' &&
   c8_4_linkset412 pol s q p && c8_1_1_lifecycle pol s q p s' && c8_2_created pol s q p s' &&
   c8_2_serverManaged s q p s' && c8_2_notFound pol s q p && c8_4_contentOnly s q s' &&

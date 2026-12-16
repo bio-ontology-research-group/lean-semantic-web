@@ -47,6 +47,39 @@ def cnprRegistry : Registry :=
     ⟨cnprQsaAlt, .functional, [connegSpecUri]⟩,
     ⟨cnprRrd, .functional, [connegSpecUri]⟩ ]
 
+/-- A.2 Code Listing 1: the annotations of one described resource (`rdfs:label`,
+`rdfs:comment`, `skos:scopeNote`). -/
+structure Annotation where
+  uri : URI
+  label : String
+  comment : Option String
+  scopeNote : Option String
+  deriving DecidableEq, Repr
+
+/-- A.2 Code Listing 1: the labels, comments and scope notes of the specification and its four
+profiles, as written there (the section numbers in the comments are those of the listing, see
+Observation 12). -/
+def cnprAnnotations : List Annotation :=
+  [ { uri := connegSpecUri, label := "Content Negotiation by Profile",
+      comment := some "W3C Recommendation (a standard) for Content Negotiation by Profile",
+      scopeNote := none },
+    { uri := cnprHttp, label := "HTTP Headers Functional Profile",
+      comment := some "For conformance with the functional profile of Content Negotiation by Profile presented in § 7.2 Hypertext Transfer Protocol Headers.",
+      scopeNote := some "To be used if a resource conforms to the HTTP Headers functional profile" },
+    { uri := cnprQsa, label := "QSA Functional Profile",
+      comment := some "For conformance with the functional profile of Content Negotiation by Profile presented in § 7.3 URL Query String Arguments.",
+      scopeNote := some "To be used if a resource conforms to the QSA Functional Profile using the Query String Arguments _profile and _mediatype as per the recommendations in § 7.3 URL Query String Arguments." },
+    { uri := cnprQsaAlt, label := "QSA Alternate Keywords Functional Profile",
+      comment := some "For conformance with the functional profile of Content Negotiation by Profile presented in § 7.3 URL Query String Arguments.",
+      scopeNote := some "To be used if a resource conforms to the QSA Functional Profile but uses alternate keywords for the Query String Arguments _profile and _mediatype, as allowed by the recommendations in § 7.3 URL Query String Arguments." },
+    { uri := cnprRrd, label := "Resource Representation Description Profile",
+      comment := some "For conformance with Content Negotiation by Profile § 6.3.2 get resource by profile.",
+      scopeNote := some "To be used if a resource representation is able to indicate which profile(s) it conforms to, in its appropriate functional profile, as per the abstract specification in § 6.3.2 get resource by profile." } ]
+
+/-- The annotated resources are exactly the resources of the registry. -/
+theorem cnprAnnotations_registry :
+    cnprAnnotations.map (·.uri) = cnprRegistry.map (·.id) := by decide +kernel
+
 /-- 8.1 "The /profile/ path segment indicates a register of profile objects which currently
 contains just the 4 instances above from Figure 2." -/
 def cnprRegister : List URI := [cnprHttp, cnprQsa, cnprQsaAlt, cnprRrd]
@@ -431,17 +464,37 @@ theorem HttpServer.tokensIndicated_of_present (s : HttpServer) (h : s.TokenLinks
   rw [List.mem_filterMap]
   exact ⟨tokenLink p.1 p.2, h req p hp, by simp [tokenOfLink, tokenLink, LinkValue.param]⟩
 
+/-- RFC 9110 5.6.4 `qdtext = HTAB / SP / %x21 / %x23-5B / %x5D-7E / obs-text`. -/
+def isQdtext (c : Char) : Bool :=
+  c.toNat == 9 || c.toNat == 32 || c.toNat == 0x21 || (0x23 ≤ c.toNat && c.toNat ≤ 0x5B) ||
+  (0x5D ≤ c.toNat && c.toNat ≤ 0x7E) || (0x80 ≤ c.toNat && c.toNat ≤ 0xFF)
+
+/-- RFC 9110 5.6.4 the characters allowed after `\` in a `quoted-pair`:
+`HTAB / SP / VCHAR / obs-text`. -/
+def isQuotedPairChar (c : Char) : Bool :=
+  c.toNat == 9 || c.toNat == 32 || (0x21 ≤ c.toNat && c.toNat ≤ 0x7E) ||
+  (0x80 ≤ c.toNat && c.toNat ≤ 0xFF)
+
+/-- RFC 9110 5.6.4 `*( qdtext / quoted-pair )` (the inside of a quoted string). -/
+def quotedInnerOk : List Char → Bool
+  | [] => true
+  | '\\' :: c :: rest => isQuotedPairChar c && quotedInnerOk rest
+  | c :: rest => isQdtext c && quotedInnerOk rest
+termination_by l => l.length
+
+/-- RFC 9110 5.6.4 `quoted-string = DQUOTE *( qdtext / quoted-pair ) DQUOTE`. -/
+def isQuotedString (l : List Char) : Bool :=
+  match l with
+  | '"' :: rest => match rest.reverse with
+    | '"' :: innerRev => quotedInnerOk innerRev.reverse
+    | _ => false
+  | _ => false
+
 /-- 9.1 "The ABNF for the profile attribute's value is token / quoted-string" (RFC 9110 5.6;
-read as the `token` attribute's value, Observation 10).  `quoted-string` is checked for its
-delimiters and the absence of unescaped inner quotes only (simplified). -/
+read as the `token` attribute's value, Observation 10), with the full `quoted-string` syntax
+including `quoted-pair` escapes. -/
 def tokenAttrValueOk (raw : String) : Bool :=
-  let l := raw.toList
-  isTokenL l ||
-    (match l with
-     | '"' :: rest => match rest.reverse with
-       | '"' :: inner => !(memC '"' inner)
-       | _ => false
-     | _ => false)
+  isTokenL raw.toList || isQuotedString raw.toList
 
 /-- 9.1 "the use of the token as an alternative to the profile URI is per default limited to the
 current resource (i. e. the resource identified by the current request URI)": a token resolves

@@ -5,6 +5,7 @@ import Owl2Verify.SemWeb.Full.LdPatch.Parser
 import Owl2Verify.SemWeb.Full.LdPatch.Exec
 import Owl2Verify.SemWeb.Full.LdPatch.Theorems
 import Owl2Verify.SemWeb.Full.LdPatch.Conformance
+import Owl2Verify.SemWeb.Full.LdPatch.Http
 import Owl2Verify.SemWeb.Full.LdPatch.Examples1
 import Owl2Verify.SemWeb.Full.LdPatch.Examples2
 import Owl2Verify.SemWeb.Full.LdPatch.Examples3
@@ -32,6 +33,8 @@ Namespace `Owl2Verify.SemWeb.Full.LdPatch`. Coverage: `audit/semweb/coverage/ld-
 * `Theorems`: atomicity, status codes, effects of each operation, freshness of patch blank
   nodes, Cut, slices, and the 4.3.9 claim about graphs of blank nodes only.
 * `Conformance`: the four conformance classes of Section 3, Appendix B constants.
+* `Http`: the HTTP layer of a conforming server (LDP PATCH and RFC 5789 decisions as an
+  argument, 415 for other media types) and atomicity against concurrent GETs.
 * `Examples1`-`3`: every example of the document (Examples 1-24, the slice list of 4.3.7,
   Fig. 1-2), each error condition of 4.3.8, terminal tests.
 * `TestSuiteBase`, `TestSuite1`-`5`: the official test suite, 500 of its 503 tests as theorems

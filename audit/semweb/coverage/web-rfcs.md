@@ -9,12 +9,12 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 - RFC 8288 "Web Linking", IETF Standards Track, October 2017, https://www.rfc-editor.org/rfc/rfc8288.txt (saved `rfc8288.txt`). Errata: verified 5878 (B.2 steps 15 - 16 act on `target_attributes`) and 5319 (`LOALPHA = %x61-7A`), both applied; held for document update 9381 (B.2 step 18, discard the comma between link-values), translated as an option; reported 9091 (relation types compared ASCII case-insensitively), 5168, 5169 (editorial), not applied but used in Observation 12; rejected 9024.
 - RFC 7240 "Prefer Header for HTTP", IETF Standards Track, June 2014 (updated by RFC 8144, not translated), https://www.rfc-editor.org/rfc/rfc7240.txt (saved `rfc7240.txt`). Verified errata 4439 (new `preference` grammar) and 4316 (`delay-seconds`), applied (the printed grammar is kept too); reported 4625, 4955, 5282 noted; rejected 4317.
 - RFC 5789 "PATCH Method for HTTP", IETF Standards Track, March 2010, https://www.rfc-editor.org/rfc/rfc5789.txt (saved `rfc5789.txt`). Verified errata 3169 (415 for media types without PATCH semantics), 5521 (2.1 response without Content-Location), 7513 (editorial link), applied; rejected 3419.
-- Lean: `Owl2Verify/SemWeb/Full/WebRfcs.lean` (umbrella) and `Owl2Verify/SemWeb/Full/WebRfcs/{Common, UriTemplate, UriTemplateExamples, JcsNumber, Jcs, JcsExamples, Linking, LinkingExamples, Prefer, Patch}.lean`, namespace `Owl2Verify.SemWeb.Full.WebRfcs` (sub-namespaces `UriTemplate`, `Jcs`, `Linking`, `Prefer`, `Patch`). No other `Owl2Verify` module is imported. The RFC 3986 / 3987 character classes that RFC 6570 imports (`unreserved`, `reserved`, `gen-delims`, `sub-delims`, `pct-encoded`, `ucschar`, `iprivate`) are copied into `Common` from the RFC 6570 text (section 1.5), not imported from the IRI module. There is no earlier fragment module or audit report for these documents, so every observation below is new to this audit (several are already known as RFC errata, as stated).
+- Lean: `Owl2Verify/SemWeb/Full/WebRfcs.lean` (umbrella) and `Owl2Verify/SemWeb/Full/WebRfcs/{Common, UriTemplate, UriTemplateExamples, JcsNumber, Jcs, JcsExamples, Linking, LinkingExamples, Prefer, Patch, Gap}.lean` (names written `Gap.x` are in the sub-namespace `Gap`), namespace `Owl2Verify.SemWeb.Full.WebRfcs` (sub-namespaces `UriTemplate`, `Jcs`, `Linking`, `Prefer`, `Patch`). No other `Owl2Verify` module is imported. The RFC 3986 / 3987 character classes that RFC 6570 imports (`unreserved`, `reserved`, `gen-delims`, `sub-delims`, `pct-encoded`, `ucschar`, `iprivate`) are copied into `Common` from the RFC 6570 text (section 1.5), not imported from the IRI module. There is no earlier fragment module or audit report for these documents, so every observation below is new to this audit (several are already known as RFC errata, as stated).
 
 ## Summary
 
-- Inventory: 209 items, one table row each (RFC 6570: 65, RFC 8785: 46, RFC 8288: 51, RFC 7240: 26, RFC 5789: 21). Status: 148 full, 19 simplified, 5 parameter, 37 omitted (per document: 6570 56/3/1/5, 8785 30/5/0/11, 8288 31/4/4/12, 7240 17/4/0/5, 5789 14/3/0/4, in the order full/simplified/parameter/omitted). Most omitted rows are introductions, IANA and security sections, registration procedures and guidance without formal content; none of the five documents' grammars, algorithms or examples is omitted. RFC 7240 and RFC 5789 were reached and are covered.
-- Lean: 3,618 lines in 11 files; 101 theorems and 6 `example`s. 78 theorems are `decide` checks (almost all `decide +kernel`) on the documents' own examples and test vectors; the other 23 are general proofs (operator characters, the Appendix A table against the 3.2.1 separator table, soundness of the number search, the UTF-16 order being irreflexive / asymmetric / transitive, sort length, the link-sharing rule of RFC 8288 3.3, the anchor rule, "unknown preferences are ignored", PATCH atomicity, entity headers ignored, 415 and 412 behaviour).
+- Inventory: 209 items, one table row each (RFC 6570: 65, RFC 8785: 46, RFC 8288: 51, RFC 7240: 26, RFC 5789: 21). Status: 162 full, 6 simplified, 10 parameter, 4 omitted, 27 informative. The rows still `simplified` or `omitted` need a notion the text leaves undefined ("natural place", "higher precision", "ecosystem", "honoured", "enough information", "adequate precautions") or RFC 7230 2.5; none of the five documents' grammars, algorithms or examples is omitted.
+- Lean: 4102 lines in 12 files (the umbrella and the 11 files of `WebRfcs/`; `Gap.lean` holds the predicates and arguments of the items that are statements about senders, clients or implementations); 120 theorems. Most are `decide` checks (almost all `decide +kernel`) on the documents' own examples and test vectors; the others are general proofs (operator characters, the Appendix A table against the 3.2.1 separator table, soundness of the number search, the UTF-16 order, the link-sharing rule of RFC 8288 3.3, the anchor rule, "unknown preferences are ignored", the server's reading invariant under parameter order, PATCH atomicity, entity headers ignored, 415 and 412 behaviour, a signature made as in RFC 8785 Appendix F verifies, a pure subtype reviver changes nothing).
 - Checks against the documents: every example of RFC 6570 sections 1.1, 1.2 (all four Level tables), 2.4.1, 2.4.2 and 3.2.1 - 3.2.9 (about 190 template / expansion pairs), each against both the normative expansion of Section 3 and the Appendix A algorithm; every row of RFC 8785 Appendix B (26 rows, including NaN and Infinity), the 3.2.2 sample through `JSON.stringify`, its canonical form (3.2.3) and its exact UTF-8 bytes (3.2.4), the 3.2.3 sorting test, Appendices C, D and E; every example of RFC 8288 3.5 against both the normative reading and Appendix B; the RFC 7240 examples of 2, 2.1, 3 and 4; the RFC 5789 examples of 2.1, 3.1 and 3.2.
 - The three most important limits, in plain words: (1) Numbers in JCS are exact: a binary64 value is its bit pattern, decoded to a fraction, and ECMAScript's "Number value for" and NumberToString are computed with whole-number arithmetic, so nothing about floating point is assumed; but the claim that the shortest-digits search finds the least number of digits is proved only for its "the decimal rounds back to the value" half, not for minimality (the 26 Appendix B rows agree). (2) Everything RFC 8288 delegates is a parameter: URI and URI-reference syntax, relative resolution (RFC 3986 5.2), RFC 8187 decoding, language tags, media queries and media types; the reference instance used by the examples has a simplified resolver (no dot-segment removal) and character-set-only URI checks. (3) The HTTP documents (Prefer, PATCH) are translated as header grammars, a server's reading of preferences, and a single-step PATCH server over an abstract resource store; time, caches, proxies and connections are reduced to Boolean checks on header lists, and the patch format is a parameter (a toy format is used for the examples).
 
@@ -26,15 +26,15 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 |---|---|---|---|---|
 | 1.1 | Terms: expression, expansion, template processor | `Expression`, `expand`, `appendixA` | full | |
 | 1.1 | Overview example `foo{?query,number}` (three variable sets) | `ex_1_1`, `ex_1_1_levels` | full | |
-| 1.1 | Expanded before resolution; IRI templates transformed by RFC 3987 3.2 | - | omitted | Resolution and IRI conversion are outside expansion (RFC 3986 / 3987). |
+| 1.1 | Expanded before resolution; IRI templates transformed by RFC 3987 3.2 | `Gap.expandThenResolve`, `Gap.expandToIri`, `Gap.expandThenResolve_id`, `Gap.expand_then_resolve_example` | parameter | Expansion comes first, then resolution (RFC 3986 5.2) and the IRI step (RFC 3987 3.2) are arguments; the example resolves against a base with the reference resolver. |
 | 1.2 | Levels 1 - 4 | `Expression.level`, `templateLevel`, `levels` | full | |
 | 1.2 | Level 1 examples | `ex_1_2_level1` | full | |
 | 1.2 | Level 2 examples | `ex_1_2_level2` | full | |
 | 1.2 | Level 3 examples | `ex_1_2_level3` | full | |
 | 1.2 | Level 4 examples | `ex_1_2_level4a/b/c` | full | |
-| 1.3 | Design considerations | - | omitted | Informative restatement of Section 3. |
-| 1.4 | Limitations, variable matching | - | omitted | Informative; no matching algorithm is defined. |
-| 1.5 | RFC 2119 keywords | - | omitted | Editorial. |
+| 1.3 | Design considerations | - | informative | Informative restatement of Section 3. |
+| 1.4 | Limitations, variable matching | - | informative | Informative; no matching algorithm is defined. |
+| 1.5 | RFC 2119 keywords | - | informative | Editorial. |
 | 1.5 | Imported ABNF: ALPHA, DIGIT, HEXDIG | `isALPHA`, `isDIGIT`, `isHEXDIG` | full | HEXDIG case-insensitive as stated. |
 | 1.5 | Imported ABNF: pct-encoded, unreserved, reserved, gen-delims, sub-delims | `startsPct`, `isUnreserved`, `isReserved`, `isGenDelim`, `isSubDelim` | full | Copied, not imported. |
 | 1.5 | Imported ABNF: ucschar, iprivate | `isUcschar`, `isIprivate` | full | |
@@ -42,7 +42,7 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 1.6 | User-provided values SHOULD be NFC | `normalizeVars`, `expandNFC` | parameter | NFC tables not in core Lean. |
 | 1.6 | MUST encode as UTF-8 then pct-encode | `utf8Encode`, `pctEncodeChar` | full | |
 | 2 | `URI-Template = *( literals / expression )` | `parseTemplateF`, `parseTemplate`, `isURITemplate` | full | |
-| 2 | Lower-level processor MAY exclude higher rules; RECOMMENDED full parser | `appendixA` with `impl`, `implLevel2`, `level2_processor` | simplified | Level restriction modelled through the set of implemented operators. |
+| 2 | Lower-level processor MAY exclude higher rules; RECOMMENDED full parser | `Gap.LevelLimitedProcessor`, `Gap.LevelLimitedProcessor.recommended`, `Gap.LevelLimitedProcessor.unsupported`, `Gap.level2_identifies_unsupported`; `appendixA` with `implLevel2`, `level2_processor` | full | The MAY (a limited processor may exclude higher rules) is permitted by `implLevel2`; the RECOMMENDED is a predicate: the parser equals the full Level 4 parser, and a well-formed template of a higher level is flagged as unsupported, a malformed one is not. |
 | 2.1 | Literals copied or pct-encoded (intent) | `expandLiteral` | full | |
 | 2.1 | `literals` production (with erratum 6937) | `isLiteralChar`, `isLiteralCharOrig`, `literal_erratum_ascii`, `erratum_6937` | full | Both versions; the corrected one is used. |
 | 2.2 | Optional operator, default simple expansion | `parseExpression`, `expandExpr` | full | |
@@ -58,10 +58,10 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 2.4 | `modifier-level4` | `Modifier`, `parseModifier` | full | |
 | 2.4.1 | `prefix`, `max-length` (< 10000, no leading 0) | `parseMaxLength`, `takeDigits`, `grammar_checks` | full | |
 | 2.4.1 | Prefix counts characters; whole value if longer | `expandValue` (`List.take`) | full | |
-| 2.4.1 | Prefix not applicable to composite values | `expandValue` | simplified | Ignored (Observation 3). |
+| 2.4.1 | Prefix not applicable to composite values | `expandValue`, `Gap.modifierApplicable`, `Gap.prefix_inapplicable_ignored` | full | Where the prefix is not applicable (composite values) the expansion equals that without the modifier; the text states only inapplicability (Observation 3). |
 | 2.4.1 | Examples (`var`, `semi`) | `ex_2_4_1` | full | |
 | 2.4.2 | `explode`; composite expanded member by member | `expandValue` | full | |
-| 2.4.2 | Structures as associative arrays with "." hierarchy | - | simplified | Only flat associative arrays; nested structures are not a value form. |
+| 2.4.2 | Structures as associative arrays with "." hierarchy | `Gap.Struct`, `Gap.Struct.flatten`, `Gap.structValue`, `Gap.struct_hierarchy` | full | A structure is an associative array whose names are `outer.inner` for substructure fields; only defined fields are expanded. |
 | 2.4.2 | Only defined fields present | `expandValue` (`filterMap`) | full | |
 | 2.4.2 | Examples (`year`, `dom`, `/mapper{?address*}`) | `ex_2_4_2` | full | |
 | 3 | Scan, copy literals, replace expressions; values formed before expansion (MUST) | `expandParts`, `expand` | full | The variables are one argument, fixed for the run. |
@@ -86,7 +86,7 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 3.2.7 | Path-style parameters and examples | `expandPathParams`, `ex_3_2_7` | full | |
 | 3.2.8 | Form-style query and examples | `expandQuery`, `formPair`, `ex_3_2_8` | full | |
 | 3.2.9 | Form-style continuation and examples | `expandQueryCont`, `ex_3_2_9` | full | |
-| 4 | Security considerations | - | omitted | No formal content. |
+| 4 | Security considerations | - | informative | No formal content. |
 | App. A | Value table (first, sep, named, ifemp, allow) | `OpRow`, `opRow`, `opRow_sep` | full | |
 | App. A | Left-to-right algorithm with error states | `appendixA`, `appALoop`, `appAExpr`, `appAVarspecs`, `appAValue` | full | Error positions recorded; `{var:}` and `{var:0}` treated as varspec errors (the appendix is silent). Differs from 3.2.1 in two places (Observations 4, 5) and accepts empty varspecs (Observation 6). |
 
@@ -94,16 +94,16 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction, design rationale | - | omitted | Informative. |
-| 2 | Terminology (BCP 14) | - | omitted | Editorial. |
-| 3 | Appendix F is the RECOMMENDED way to add JCS to tools | - | omitted | Deployment guidance. |
+| 1 | Introduction, design rationale | - | informative | Informative. |
+| 2 | Terminology (BCP 14) | - | informative | Editorial. |
+| 3 | Appendix F is the RECOMMENDED way to add JCS to tools | `Gap.SignatureScheme`, `Gap.signObject`, `Gap.verifyObject`, `Gap.sign_verify` | parameter | Appendix F is read as: canonicalise the serialised data, sign, store the signature as a designated property; verify by removing it, canonicalising and verifying. The signature algorithm and key are the argument `SignatureScheme`; `sign_verify` proves that a signature made this way verifies. |
 | 3.1 | Data created by parsing or programmatically | `JValue`, `parseJson` | full | |
 | 3.1 | Objects MUST NOT have duplicate property names | `noDupNames`, `IJson`, `JcsError.duplicateProperty`, `errors_and_escapes` | full | |
 | 3.1 | Strings MUST be expressible as Unicode | `validUnicode`, `utf16Decode` | full | |
 | 3.1 | Numbers MUST be expressible as binary64 | `JValue.number` (bit pattern), `numberOfDecimal`, `appendix_D` | full | Overflow to Infinity makes `IJson` false. |
 | 3.1 | Big numbers RECOMMENDED as strings (App. D) | - | omitted | Application guidance; App. D overflow checked. |
-| 3.1 | Parsed strings MUST NOT be altered; Unicode preserved "as is", no normalisation | `parseStringBody`, `serializeString` | simplified | Holds for the reference parser and serialiser; not a property over arbitrary parsers. |
-| 3.2 / App. A | Sample ECMAScript canonicalizer | `serialize`, `serializeList`, `serializeProps` | simplified | Same structure; the `toJSON` hook is not modelled. |
+| 3.1 | Parsed strings MUST NOT be altered; Unicode preserved "as is", no normalisation | `Gap.PreservesStrings`, `Gap.strings_not_normalised`, `Gap.PureSubtypes`; `parseStringBody`, `serializeString` | full | The MUST is a predicate over any parser and serialiser pair: a string without characters needing an escape comes back unchanged, with no normalisation. The reference pair is checked on a precomposed and a decomposed e-acute (they stay distinct); the predicate is not proved for the reference pair for all strings. |
+| 3.2 / App. A | Sample ECMAScript canonicalizer | `serialize`, `serializeList`, `serializeProps` | informative | Sample ECMAScript code (Appendix A); the document states no requirement of its own for it. `serialize` follows the same steps. |
 | 3.2.1 | No whitespace between tokens (MUST NOT) | `joinComma`, `nested` | full | |
 | 3.2.2 | Sample and its `JSON.stringify` output | `sample322`, `sample_3_2_2_stringify`, `stringifyString` | full | |
 | 3.2.2.1 | Literals null, true, false | `serializeLiteral`, `serialize` | full | |
@@ -119,51 +119,51 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 3.2.2.3 | ECMA-262 6.1.6 "the Number value for x" | `numberValueFor`, `numberValueForSigned`, `roundHalfEven` | full | Round to nearest, ties to even, 2^1024 as Infinity. |
 | 3.2.2.3 | IEEE 754 binary64 encoding | `decode`, `Num64`, `ratOf` | full | |
 | 3.2.2.3 | NaN / Infinity MUST be an error | `JcsError.nanOrInfinity`, `nan_infinity` | full | |
-| 3.2.2.3 | V8 / Ryu as references | - | omitted | Informative. |
+| 3.2.2.3 | V8 / Ryu as references | - | informative | Informative. |
 | 3.2.3 | Canonical sample | `sample_3_2_3_canonical` | full | |
 | 3.2.3 | Sort recursively; scan arrays, keep array order | `serialize` | full | |
 | 3.2.3 | Sort on raw (unescaped) names | `serializeProps` (sorts on the name units) | full | |
 | 3.2.3 | UTF-16 code units, unsigned, lexicographic rule | `precedes`, `precedes_irrefl`, `precedes_asymm`, `precedes_trans`, `insertProp`, `sortProps`, `sortProps_length` | full | |
 | 3.2.3 | "In plain English" order | `sort_plain` | full | |
 | 3.2.3 | Sorting test data and expected order | `sortTest`, `sort_test` | full | |
-| 3.2.3 | Note on UTF-8 / UTF-32 sorting | - | omitted | Informative. |
+| 3.2.3 | Note on UTF-8 / UTF-32 sorting | - | informative | Informative. |
 | 3.2.4 | UTF-8 encoding (MUST) and byte listing | `canonicalize`, `utf8EncodeList`, `bytes324`, `sample_3_2_4_bytes` | full | |
-| 4 | IANA | - | omitted | None. |
-| 5 | Sanity checks on input | - | omitted | No formal content. |
-| 5 | MUST parse + I-JSON check, ecosystem check, signature check; abort on failure | `verifyReceived` | simplified | Ecosystem and signature checks are parameters. |
+| 4 | IANA | - | informative | "This document has no IANA actions." |
+| 5 | Sanity checks on input | - | informative | No formal content. |
+| 5 | MUST parse + I-JSON check, ecosystem check, signature check; abort on failure | `verifyReceived`, `Gap.verifyReceivedWith` | simplified | The three steps and the abort are translated; "the conventions defined by the ecosystem" is left undefined by the text and is an argument, the signature check is an argument. |
 | 5 / erratum 7920 | Parser SHOULD reject -0 | `parseValue` (`rejectNegZero`), `erratum_7920` | full | |
 | App. B | Table 1, all 26 rows | `appendixB`, `appendix_B`, `jcsNumber` | full | |
-| App. B | Note (1) SHOULD keep integers within ±(2^53 - 1) | - | omitted | Application guidance. |
+| App. B | Note (1) SHOULD keep integers within ±(2^53 - 1) | `Gap.safeInteger`, `Gap.safeInteger_rows` | full | The SHOULD is a predicate on a bit pattern: an integer value has absolute value at most 2^53 - 1. Table 1's own integer row 2^53 ("Max pos int (1)") is outside it (Observation 18). |
 | App. B | Notes (2) - (4) | `appendix_B`, `appendix_B_note4` | full | |
 | App. C | Wire format; property order of the address record | `appendix_C`, `canonical_idempotent_samples` | full | |
 | App. D | Numbers without a natural place MUST be wrapped as strings | `appendix_D` | omitted | Application obligation; only the overflow of `1.4e+9999` is checked. |
-| App. E | Subtypes MUST be treated as immutable strings; canonical output | `appendix_E` | simplified | No subtype layer in the model; strings are never re-serialised from other types. |
-| App. F - I | Implementation guidelines, implementations, other efforts, portal | - | omitted | Informative. |
-| (RFC 8259) | JSON text parsing (delegated) | `parseJson`, `parseValue`, `parseElements`, `parseMembers`, `parseStringBody`, `parseNumberText` | simplified | Reference parser for the examples (no byte-order mark, no depth limit beyond fuel). |
+| App. E | Subtypes MUST be treated as immutable strings; canonical output | `Gap.reviveTop`, `Gap.PureSubtypes`, `Gap.pure_reviver_unchanged`, `Gap.subtype_impure_differs`; `appendix_E` | full | A conversion applied while parsing is a reviver; a pure one leaves every string unchanged (proved: the object is unchanged). The on-the-fly BigInt reading turns "055" into "55" and is shown not pure; the canonical output of the pure reading is the Appendix E string. |
+| App. F - I | Implementation guidelines, implementations, other efforts, portal | - | informative | Informative. |
+| (RFC 8259) | JSON text parsing (delegated) | `Gap.verifyReceivedWith`, `Gap.verifyReceived_eq`; reference instance `parseJson`, `parseValue`, `parseElements`, `parseMembers`, `parseStringBody`, `parseNumberText` | parameter | RFC 8259 text parsing is the argument `parse` of the verification sequence; `parseJson` is the reference instance (no byte-order mark, no depth limit beyond fuel). The canonicaliser itself works on parsed values. |
 
 ### RFC 8288 Web Linking
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction | - | omitted | |
+| 1 | Introduction | - | informative | Introduction. |
 | 1.1 | Imported RFC 7230 rules: token, quoted-string, SP, BWS, OWS, RWS, DIGIT; LOALPHA (erratum 5319) | `isTchar`, `isToken`, `parseQuotedBody`, `isQdtext`, `isObsText`, `skipOWS`, `isLOALPHA` | full | |
 | 1.1 | URI, URI-Reference (RFC 3986) | `Delegates.isURI`, `Delegates.isUriReference` | parameter | Reference: character-set checks only. |
 | 1.1 | type-name/subtype-name, media-query-list, Language-Tag | `Delegates.isMediaType`, `isMediaQueryList`, `isLanguageTag` | parameter | |
 | 1.2 | Conformance and error handling per RFC 7230 2.5 | - | omitted | Delegated, no formal content here. |
 | 2 | Link = context, relation type, target, attributes | `Link` | full | Anonymous context = `none`. |
-| 2 | Contexts / targets are IRIs; conversion to URIs | `Link.target : List Char` | simplified | IRI-to-URI conversion (RFC 3987 3.1) not modelled. |
+| 2 | Contexts / targets are IRIs; conversion to URIs | `Gap.Link.serialisedTarget` | parameter | The IRI to URI conversion (RFC 3987 3.1) is an argument used when the serialisation does not support IRIs. |
 | 2 | Cardinality unrestricted; ordering not significant | `sameLinks` | full | |
-| 2 | Serialisations and applications | - | omitted | Descriptive. |
-| 2.1 | Relation types SHOULD NOT infer semantics from other links | - | omitted | Not checkable. |
+| 2 | Serialisations and applications | - | informative | Descriptive: what serialisations and applications are. |
+| 2.1 | Relation types SHOULD NOT infer semantics from other links | `Gap.NoCrossLinkSemantics` | full | An interpretation of a link in a set of links depends on that link only, except for the exception relation the argument names (alternate with stylesheet in HTML). |
 | 2.1.1 | Registered names conform to `reg-rel-type`; compared case-insensitively | `RelationType`, `isRegRelType`, `RelationType.eqv` | full | Observation 12. |
-| 2.1.1 | MUST NOT constrain media types; SHOULD be appropriately specific | - | omitted | Registry policy. |
-| 2.1.1 | URI-prefixed registered names NOT RECOMMENDED / MUST NOT in serialisations | - | omitted | Application policy. |
-| 2.1.1.1 - 2.1.1.2 | Registration procedure | - | omitted | IANA process. |
-| 2.1.2 | Extension relation types are URIs; SHOULD NOT dereference; SHOULD be controlled | `classifyRelType` | simplified | Behavioural SHOULDs omitted. |
+| 2.1.1 | MUST NOT constrain media types; SHOULD be appropriately specific | `Gap.RelTypeDefinition`, `Gap.RelTypeDefinition.conforms`, `isRegRelType` | simplified | The name rule and the MUST NOT on constraining media types are translated; "appropriate to the specificity" is a judgement the text leaves undefined. |
+| 2.1.1 | URI-prefixed registered names NOT RECOMMENDED / MUST NOT in serialisations | `Gap.prefixedRegistered`, `Gap.RecommendedRelationUse`, `Gap.SerialisationUse`, `Gap.prefixed_example` | full | NOT RECOMMENDED: a prefixed registered name; MUST NOT: such a name in a serialisation that does not accommodate it. The application-defined base URI is an argument. |
+| 2.1.1.1 - 2.1.1.2 | Registration procedure | - | informative | The registry address and how requests are made ("can be made"); a procedure of IANA, no requirement. |
+| 2.1.2 | Extension relation types are URIs; SHOULD NOT dereference; SHOULD be controlled | `classifyRelType`, `RelationType.eqv` | simplified | Syntax and case-insensitive comparison are translated; "clients SHOULD NOT automatically access" is client behaviour over time and "under the control of the person or party defining it" is a social notion. |
 | 2.1.2 | Compared as strings, case-insensitively; lower case SHOULD | `RelationType.eqv`, `reg_ext_distinct` | full | |
 | 2.2 | Target attributes are key/value pairs | `Link.attrs` | full | |
 | 2.2 | Names SHOULD be tokens without `% ' *`; MUST compare case-insensitively | `recommendedAttrName`, `attrNameEq` | full | |
-| 2.2 | Attribute definitions SHOULD specify value serialisation and multiplicity | - | omitted | Guidance to spec writers. |
+| 2.2 | Attribute definitions SHOULD specify value serialisation and multiplicity | `Gap.AttributeDefinition`, `Gap.AttributeDefinition.wellSpecified`, `Gap.attribute_definition_example` | full | A definition states the value serialisation and the meaning of multiple occurrences, and its name follows `recommendedAttrName`. |
 | 3 | `Link = #link-value`, `link-value`, `link-param` | `parseLinkField`, `parseListTail`, `parseLinkValue`, `parseParams`, `parseLinkParam`, `grammar` | full | Exact parser; recipient form of `#rule` (empty elements). |
 | 3 | Both token and quoted-string MUST be parsed; equivalent | `ParamValue`, `ParamValue.value`, `token_quoted_equiv` | full | |
 | 3 | Established link-params | `firstParam`, `targetAttrs` | full | |
@@ -173,7 +173,7 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 3.2 | Anonymous context | `Link.context = none` | full | |
 | 3.3 | rel MUST be present, not more than once; later ignored | `relTypesOf`, `keepFirsts`, `no_rel_no_link`, `cardinality`, `senderOk` | full | |
 | 3.3 | Several relation types give several links sharing context, target, attributes | `links_share`, `links_count`, `ex_two_rels` | full | |
-| 3.3 | `rev` (reverse direction, deprecated) | `revLinks`, `rev_reading` | simplified | Also kept as attribute (Observation 8). |
+| 3.3 | `rev` (reverse direction, deprecated) | `revLinks`, `rev_reading` | full | `rev` is the reverse reading; it is also kept as a target attribute because B.2 step 14 does so (Observation 8). |
 | 3.3 | `relation-type`, `reg-rel-type`, `ext-rel-type` ABNF; `*( 1*SP relation-type )` | `classifyRelType`, `isRegRelType`, `splitSP` | full | `URI` delegated. |
 | 3.3 | Extension types absolute URIs, quoted when not tokens (MUST) | `senderOk`, `classifyRelType` | full | |
 | 3.4 | Target attributes serialised as parameters | `targetAttrs` | full | |
@@ -184,15 +184,15 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 3.4.1 | type: at most one; type-name "/" subtype-name | `keepFirsts`, `senderOk`, `cardinality` | full | |
 | 3.4.2 | Extension attributes; `*` forms the same attribute (SHOULD), fallback (MAY) | `applyStarForms`, `star_forms` | full | |
 | 3.5 | Examples (six fields) | `ex_previous`, `ex_extension`, `ex_anchor`, `ex_title_star`, `ex_two_rels`, `ex_combined`, `appB_examples` | full | |
-| 4 | IANA | - | omitted | |
-| 5 | Security considerations | - | omitted | No formal content. |
-| 6 | Internationalisation: anchor and relation types are URIs | - | simplified | No IRI conversion; registered names lower case by grammar. |
-| App. A | HTML and Atom serialisations | - | omitted | Informative. |
+| 4 | IANA | - | informative | IANA registrations (header field, registries); no requirement on documents or implementations. |
+| 5 | Security considerations | - | informative | No formal content. |
+| 6 | Internationalisation: anchor and relation types are URIs | `Gap.IriConversionOk`, `Gap.Link.serialisedTarget`; `isRegRelType` | parameter | The conversion of IRIs to URIs is an argument constrained to yield a URI-Reference; relation types are URIs by `classifyRelType`; registered names are lower case by the grammar. |
+| App. A | HTML and Atom serialisations | - | informative | Informative. |
 | App. B.1 | Header set to links | `b1` | full | |
 | App. B.2 | Link field value (errata 5878; 9381 optional) | `b2`, `b2Attrs`, `b2Star`, `appB_combined_field` | full | Observations 7, 13. |
 | App. B.3 | Parameters | `b3`, `spanName`, `spanUnquoted` | full | Undecodable `*` value kept as is. |
 | App. B.4 | Quoted string | `b4`, `b4Body` | full | |
-| App. C | Changes from RFC 5988 | - | omitted | Informative. |
+| App. C | Changes from RFC 5988 | - | informative | Informative. |
 | (RFC 8187) | `ext-value` decoding | `Delegates.decodeExtValue`, `refDecodeExtValue`, `pctDecode` | parameter | Reference: UTF-8 and ISO-8859-1. |
 | (RFC 3986 5.2) | Relative resolution | `Delegates.resolve`, `refResolve` | parameter | Reference is simplified (no dot segments). |
 | - | Rendering a link-value | `renderLinkValue`, `renderLinkField`, `render_parse` | full | Added for round-trip checks. |
@@ -201,50 +201,50 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction | - | omitted | |
+| 1 | Introduction | - | informative | Introduction. |
 | 1.1 | Imported rules token, word, OWS, BWS, #rule; delay-seconds (erratum 4316) | `parseWord`, `skipOWS`, `parseDelaySeconds` | full | `word = token / quoted-string` (Observation 15). |
 | 2 | `Prefer`, `preference`, `parameter` as printed | `parseTokenWord`, `parsePreference false`, `parsePrefer false` | full | |
 | 2 | Grammar of erratum 4439 | `parsePrefParam`, `parsePreference true`, `erratum_4439` | full | |
 | 2 | Unknown preferences MUST be ignored, no error | `understand`, `unknown_ignored` | full | |
 | 2 | Empty values equal no value | `Preference.normalize`, `ex_equivalent_forms` | full | |
-| 2 | Parameter meaning per preference; parameter order not significant | `Preference.params` | simplified | Order kept; no equivalence modulo order defined. |
+| 2 | Parameter meaning per preference; parameter order not significant | `Gap.Preference.equiv`, `Gap.EquivLists`, `Gap.understand_param_order` | full | Parameters equal up to order; the server's reading is proved invariant under such equivalence. |
 | 2 | Names case-insensitive, values case-sensitive | `Preference.normalize`, `understand`, `case_and_first` | full | |
 | 2 | End to end; proxy MUST forward unless Connection lists Prefer | `proxyForwardsOk`, `vary_and_proxy` | full | |
-| 2 | Proxies may honour preferences; tokens MAY define intermediary rules | - | omitted | No formal content. |
+| 2 | Proxies may honour preferences; tokens MAY define intermediary rules | - | informative | No formal content. |
 | 2 | Several fields = one comma-joined field | `preferencesOf`, `joinFields`, `ex_multiple_fields` | full | |
 | 2 | SHOULD NOT repeat; first instance counts; later SHOULD be ignored | `firstOccurrences`, `case_and_first` | full | |
-| 2 | SHOULD NOT be used for content negotiation | - | omitted | Not checkable. |
+| 2 | SHOULD NOT be used for content negotiation | `Gap.NoContentNegotiation` | full | The chosen media type does not depend on the preferences. |
 | 2 | Vary MUST list Prefer, or MAY be `*` | `varyOk`, `vary_and_proxy` | full | |
-| 2 | Prefer vs Expect | - | omitted | Informative. |
+| 2 | Prefer vs Expect | - | informative | Informative. |
 | 2.1 | Examples 1 - 3 | `ex_2_1_1`, `ex_2_1_2`, `ex_2_1_3` | full | Observation 11. |
 | 3 | `Preference-Applied`, `applied-pref`; MAY indicate honoured preferences | `parseAppliedList`, `appliedOk` | simplified | "Honoured" read as "occurs in the request". |
 | 3 | Example | `ex_sections_3_4` | full | |
 | 4.1 | respond-async | `understand`, `ex_sections_3_4` | full | |
-| 4.2 | return=representation / minimal; minimal response at server's discretion | `ReturnPref`, `understand` | simplified | The response the server then chooses is not modelled. |
+| 4.2 | return=representation / minimal; minimal response at server's discretion | `ReturnPref`, `understand`, `Gap.ResponseKind`, `Gap.ResponseAllowed`, `Gap.return_pref_server_discretion` | full | Parsing of return=representation and return=minimal; the choice of the response is solely at the server's discretion, so no response kind is excluded. |
 | 4.2 / 4.4 | Mutually exclusive values "can be treated as though neither were specified" | `understandExclusive`, `mutual_exclusion` | full | Observation 10. |
 | 4.3 | wait = delta-seconds | `parseDelaySeconds`, `understand` | full | |
 | 4.4 | handling=strict / lenient | `HandlingPref`, `understand` | full | |
-| 5, 5.1 | Registration template and expert review | `registry_names_ok` | simplified | Only the token and uniqueness rules, on the initial contents. |
+| 5, 5.1 | Registration template and expert review | `registry_names_ok`, `Gap.RegistrationRequest`, `Gap.expertChecks`, `Gap.expert_example` | simplified | The template and the expert's checks on token names, uniqueness and token values are translated; "appropriate to the specificity", "do not constrain ... behavior" and "proper and complete" security discussion are judgements the text leaves undefined. |
 | 5.2 | Initial registry | `initialRegistry` | full | |
-| 6 | Security considerations | - | omitted | |
+| 6 | Security considerations | - | informative | Security considerations: cost of complying with a preference; "A server can ignore an expressed preference" is a permission. |
 
 ### RFC 5789 PATCH
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction | - | omitted | |
+| 1 | Introduction | - | informative | Introduction. |
 | 2 | PATCH applies a patch document identified by a media type; MAY create a resource | `PatchFormat`, `serve` | full | The format decides via `apply` on `none`. |
-| 2 | PUT versus PATCH | - | omitted | Explanatory. |
-| 2 | Side effects MAY occur on other resources | `serve` | simplified | The reference server has none; not constrained. |
+| 2 | PUT versus PATCH | - | informative | Explanatory comparison of PUT and PATCH. |
+| 2 | Side effects MAY occur on other resources | - | informative | "MAY have side effects on other resources": a pure permission; the reference server's lack of side effects is its own choice. |
 | 2 | Neither safe nor idempotent | `Method.safe`, `Method.idempotent`, `patch_not_safe_not_idempotent` | full | |
-| 2 | Clients SHOULD use conditional requests | `preconditionFails`, `serve_stale_412` | simplified | Server side only. |
+| 2 | Clients SHOULD use conditional requests | `Gap.ClientConditional`, `preconditionFails`, `serve_stale_412` | full | For a patch format that needs a known base-point (argument), the client request carries If-Match or If-Unmodified-Since; the server side rejects a stale If-Match. |
 | 2 | Atomic application; MUST NOT apply any change on failure | `serve_atomic` | full | |
 | 2 | Cached entries SHOULD be treated as stale | `invalidate` | full | |
 | 2 | Cacheable only with freshness and matching Content-Location | `patchResponseCacheable`, `ex_caching` | full | |
 | 2 | Cached PATCH response only for GET / HEAD (MUST NOT for others) | `mayServeFromPatchCache` | full | |
 | 2 | Entity headers MUST NOT be applied to the resource; SHOULD NOT be stored | `serve_ignores_entity_headers` | full | |
 | 2 | Servers MUST ensure the document is appropriate for the resource | `PatchFormat.appropriateFor`, `serve` | full | |
-| 2 | POST should be considered for unpredictable changes | - | omitted | Client guidance. |
+| 2 | POST should be considered for unpredictable changes | - | informative | Advice that POST be considered (lower case "should", not a requirement keyword). |
 | 2 / erratum 3169 | Semantics from media type; 415 SHOULD; generic types SHOULD NOT get PATCH semantics | `PatchFormat.definesPatch`, `serve_415` | full | |
 | 2.1 | Example (with erratum 5521) | `toyFormat`, `st0`, `ex_2_1` | full | Toy patch format. |
 | 2.2 | Status codes 400, 415 + Accept-Patch, 422, 404, 409, 412 | `errorStatus`, `serve`, `ex_2_1` | full | |
@@ -252,7 +252,7 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 | 3 | PATCH MAY appear in Allow without Accept-Patch | `patchAllowed` | full | |
 | 3.1 | Accept-Patch SHOULD be in OPTIONS; implies PATCH allowed; `1#media-type` | `optionsResponseOk`, `patchAllowed`, `parseAcceptPatch`, `parseMediaType`, `MediaType` | full | |
 | 3.1, 3.2 | Examples | `ex_3` | full | |
-| 4, 5 | IANA; security (MUST guard against excessive resource use) | - | omitted | No formal content. |
+| 4, 5 | IANA; security (MUST guard against excessive resource use) | - | omitted | No formal content. Status omitted: a SHOULD, RECOMMENDED or MUST is a requirement. |
 
 ## Validation
 
@@ -291,3 +291,4 @@ All saved under `$DATA/semweb-audit-scratch/full/web-rfcs/src/` (`$DATA` = `<dat
 15. RFC 7240 1.1: "includes, by reference, the "token", "word", "OWS", and "BWS" rules ... as defined within Sections 3.2.1 and 3.2.4 of [RFC7230]". RFC 7230 defines no `word`. Choice: `word = token / quoted-string` (RFC 2616) for the printed grammar, and the grammar of verified erratum 4439, which avoids `word`; both are translated (`erratum_4439`). Rating: possible defect in normative text (already fixed by verified erratum 4439).
 16. RFC 8785 3.2.2.3 and ECMA-262 7.1.12.1 step 2: "If m is +0 or -0, return the String "0"". -0 and +0 canonicalise alike, so two different inputs give the same canonical form. Choice: verified erratum 7920's parser option `rejectNegZero` (`erratum_7920`). Rating: none (resolved by verified erratum 7920).
 17. RFC 8288 B.2 steps 15 - 16 as printed act on `link_parameters`, whose modified value is never used afterwards, so the `*` handling has no effect on the links returned. Choice: verified erratum 5878 (act on `target_attributes`). Rating: possible defect in (non-normative) Appendix B (already fixed by verified erratum 5878).
+18. RFC 8785 Appendix B note (1): "values that are to be interpreted as true integers SHOULD be in the range -9007199254740991 to 9007199254740991", against Table 1's own rows `4340000000000000` = 9007199254740992 and `c340000000000000` = -9007199254740992, labelled "Max pos int (1)" and "Max neg int (1)" with the same note. The table's own examples are outside the range its note recommends. Choice: the range as stated (`safeInteger`); `safeInteger_rows` shows 2^53 - 1 inside and +-2^53 outside. Rating: narrow (the note is a SHOULD and says that number use "does not affect the JCS algorithm").

@@ -9,21 +9,21 @@
 ## Summary
 
 - Normative items: 163 (rows of the table below).
-- full: 108; simplified: 33; parameter: 13; omitted: 9.
-- Lean: 15 files, 4,857 lines (`Owl2Verify/SemWeb/Full/Dol.lean` and `Owl2Verify/SemWeb/Full/Dol/*.lean`, largest part 655 lines).
-- 76 theorems, no separate `example` blocks; no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`. All 76 theorems use at most `propext`, `Classical.choice`, `Quot.sound`.
-- Approach: the semantics of clause 10 is a set of partial functions (`Option`) over an arbitrary heterogeneous logical environment (`HetLogicEnv`, institutions as Lean structures with all laws), with the logic-specific functions of 10.3 (`semBasic`, `makeMorphism`, `sameName`, `relativize`, `theoryOfCorrespondences`, module extraction, colimits, ...) as parameters (`HetParams`) carrying the properties the text requires. Definedness conditions ("the semantics is only defined if ...") are returned as a separate `Prop`. Propositional logic (Definition 3) is built as an inclusive institution with every law proved, and is used for the annex M checks.
+- full: 134; simplified: 3; parameter: 20; omitted: 2; informative: 4.
+- Lean: 17 files, 6,158 lines (`Owl2Verify/SemWeb/Full/Dol.lean` and `Owl2Verify/SemWeb/Full/Dol/*.lean`, largest part 716 lines).
+- 102 theorems, no separate `example` blocks; no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`. The theorems use at most `propext`, `Classical.choice`, `Quot.sound`.
+- Approach: the semantics of clause 10 is a set of partial functions (`Option`) over an arbitrary heterogeneous logical environment (`HetLogicEnv`, institutions as Lean structures with all laws), with the logic-specific functions of 10.3 (`semBasic`, `makeMorphism`, `sameName`, `relativize`, `theoryOfCorrespondences`, module extraction, colimits, ...) as parameters (`HetParams`) carrying the properties the text requires. Definedness conditions ("the semantics is only defined if ...") are returned as a separate `Prop`. What the document hands to other standards (RFC 3987 IRIs, XML names, the Unicode letter classes, the XMI mapping, RFC 5147 fragments) enters as explicit arguments. Propositional logic (Definition 3) is built as an inclusive institution with every law proved, and is used for the annex M checks.
 - Three most important limits:
-  1. Only propositional logic is instantiated. OWL 2, Common Logic, RDF and the other logics of the annexes (Definition 4 onwards, annexes C-J) are not translated; all logic-specific operations (module extraction, colimits, alignment bridge theories, relativization) are parameters, so constructs that rely on them (extract, combine, alignments) are translated but not exercised on a real logic.
+  1. Only propositional logic is instantiated, over a fixed finite universe of symbols. Common Logic (Definition 4), OWL 2, RDF and the other logics of the annexes are not translated; all logic-specific operations (module extraction, colimits, alignment bridge theories, relativization) are parameters, so constructs that rely on them (extract, combine, alignments) are translated but not exercised on a real logic.
   2. The annex M checks are made at the level of the propositional institution (valuations, truth tables) on the axioms as printed; the full semantic functions of clause 10 are not run on the parsed annex documents (the kernel cannot evaluate them in reasonable time).
-  3. The text serialisation covers the OMS sublanguage, OMS definitions, qualifications, imports and prefix maps; network definitions, mappings and alignments are not parsed or printed, the XMI/XML/RDF serialisations and the metamodel (9.2, 9.9) are not translated, and an unbraced basic OMS is delimited by a choice of this translation (the grammar leaves it to the language).
+  3. The whole textual syntax is printed and parsed, but where the grammar is ambiguous (Observations 17, 21 and 32) the parser returns one reading by a stated choice; the MOF metamodel (9.2) is not translated, the XMI mapping is an argument, the ten reasoning levels of 2.6 are not separate predicates, and whether every translation between logics is explicit (2.5) is not checked.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1, 3, 5-8 | Scope, normative references, symbols, additional information, use cases, design overview | - | omitted | Not normative definitions; use cases are informative. |
-| 2.1 | General | - | omitted | Introductory. |
+| 1, 3, 5-8 | Scope, normative references, symbols, additional information, use cases, design overview | - | informative | Not normative definitions; use cases are informative. |
+| 2.1 | General | - | informative | Introductory. |
 | 2.2 | OMS language conformance, conditions 1-3 | `OMSLanguageConformance`, `.Conforms` | parameter | SMOF/EBNF specification, NativeDocument declaration, existence of a serialization are assertions. |
 | 2.2 | Logical language aspect: each profile an institution, mapping from abstract syntax | `LogicalAspect` | full | |
 | 2.2 | Structuring language aspect mapped "in a semantics-preserving way" | `OMSLanguageConformance.structuringPreserved` | parameter | |
@@ -31,18 +31,18 @@
 | 2.2 | IRI conformance levels (full IRI, no mandatory IRIs) | `IRIConformance`, `.rank` | full | |
 | 2.2 | Machine-processable description required | `OMSLanguageConformance.description` | parameter | |
 | 2.2.1 | Logic translation is an institution morphism or comorphism | `LogicTranslation` | full | |
-| 2.2.1 | Language translation: Figure 2.1 commutes | `LangTransCommutes` | simplified | Stated for comorphism-based translations only. |
-| 2.2.1 | Translations preserve structuring semantics; should preserve comments | - | omitted | Comments are not modelled in translations. |
+| 2.2.1 | Language translation: Figure 2.1 commutes | `LangTransCommutes`, `LangTransCommutesMor`, `LangTransConforms` | full | Comorphism and morphism cases; for a morphism the sentences are compared backwards along α (Observation 25). |
+| 2.2.1 | Translations preserve structuring semantics; should preserve comments | `PreservesStructuring`, `PreservesComments`, `preservesComments_copy`, `preservesComments_drop` | full | Structuring semantics preserved up to the logic translation's effect on structured semantics; every comment of a source sentence or symbol attached to at least one of the target items translating it. |
 | 2.3 | XMI, XML, RDF, Text, Standoff conformance conditions | `SerializationLevel`, `SerializationClaims.holds` | parameter | The individual conditions concern schemas and media types. See Observation 20. |
-| 2.3 | CURIE conformance levels | `CurieConformance`, `NonPrefixedOnly` | simplified | Redefinable separator characters not modelled here (they are in `Separators`). |
+| 2.3 | CURIE conformance levels | `PrefixedCurieDecl`, `PrefixedCurieConforms`, `NonPrefixedOnlyP`, `prefixed_curie_sep`, `CurieConformance` | parameter | Declared separator character and optional no-prefix CURIEs; the CURIE grammar over NR11 and NR15 as arguments (`Rfc3987`, `XmlNames`). Observation 26. |
 | 2.4 | HTTP IRI for each language/logic/serialization | `isHttpIRI`, `propLogic_iri_http` | full | |
 | 2.4 | Dereferenceable description, registration (annex A) | `DescriptionClaims` | parameter | |
-| 2.5 | Document well-formed according to the grammar | `parseLibrary`, `OMS.wf`, `OMSDefinition.wf` | simplified | Only the parsed sublanguage. |
+| 2.5 | Document well-formed according to the grammar | `DocumentConformsText`, `parseLibraryFull`, `pItemsFull`, `DOLLibrary.wfDefs`, `OMS.wf`, `OMSDefinition.wf`, `libEx_parses` | full | The whole grammar of clause 9 (all definitions, separators, path exclusions) plus the abstract-syntax restrictions; where the grammar is ambiguous the parser takes the choices of Observations 17 and 32. |
 | 2.5 | Logic of each OMS explicit | `Document.logicExplicit`, `engine_logic_explicit` | simplified | "Any translation employed between two logics" explicit: not checked. |
-| 2.6 | Conformant parser and printer | `PrintParseRoundTrip`, `parseOMS`, `OMS.print`, `roundtrip_mixed`, `roundtrip_andRight` | simplified | Round trip shown on examples; XMI abstract syntax not produced. |
-| 2.6 | Static analyzer (simple, full) | `AnalyzerCapability`, `semDocument` | simplified | |
+| 2.6 | Conformant parser and printer | `XMIMapping`, `ConformantParser`, `ConformantPrinter`, `parseLibraryFull`, `DOLLibrary.print`, `parseLibraryFull_conformant`, `PrintParseRoundTrip` | parameter | "DOL abstract syntax means an XMI document that conforms to the DOL metamodel": the XMI mapping (OMG XMI over the MOF metamodel) is the argument `XMIMapping`; both notions are stated for the whole textual syntax, and `parseLibraryFull` is conformant for the abstract syntax itself. |
+| 2.6 | Static analyzer (simple, full) | `SimpleAnalyzer`, `FullAnalyzer`, `OMS.usesNetwork`, `semOMS_fullAnalyzer`, `FullAnalyzer.simple` | full | An analyzer agrees with the logic and signature computed by `semOMS`, on all OMS (full) or on OMS without networks (simple). |
 | 2.6 | Reasoning capabilities (ten levels) | `ReasoningCapability`, `FullReasoner`, `DocDefined` | simplified | Only "full DOL reasoning" is a formal predicate. |
-| 2.6 | Strip DOL annotations; expand CURIEs on request | `expandAll` | simplified | Stripping not modelled. |
+| 2.6 | Strip DOL annotations; expand CURIEs on request | `stripText`, `stripXml`, `TextComments`, `XNode`, `inject_strip`, `strip_keeps_comment`, `expandAll` | parameter | Identifier comments (text serializations, comment syntax of the OMS language as argument) and `owl:sameAs`/`dol:id` fields (XML serializations, NR4) are removed; CURIE expansion as before. |
 | 4.3 | Model-conservative extension | `ModelConservative` | full | |
 | 4.3 | Consequence-conservative extension | `ConsequenceConservative`, `modelConservative_consequenceConservative` | full | |
 | 4.3 | Monomorphic extension | `Monomorphic`, `monomorphic_modelConservative` | full | |
@@ -54,36 +54,36 @@
 | 9.3.1 | Document, DOLLibrary, NativeDocument, LibraryItem, LibraryImport, Definition | `Document`, `DOLLibrary`, `NativeDocument`, `LibraryItem`, `Definition` | full | |
 | 9.3.1 | Qualifications (language, logic, serialization) | `Qualification` | full | |
 | 9.3.1 | PrefixMap, PrefixBinding, Separators | `PrefixMap`, `PrefixBinding`, `Separators` | full | |
-| 9.3.2 | Concrete syntax of documents | `parseLibrary`, `pItems`, `pBindings`, `parse_engine_fragment` | simplified | Among definitions only OMS definitions are parsed; `separators` in prefix bindings not parsed. |
+| 9.3.2 | Concrete syntax of documents | `parseLibraryFull`, `pItemsFull`, `pBindingsFull`, `DOLLibrary.print`, `LibraryItem.print`, `PrefixBinding.print`, `libEx_parses` | full | All library items (imports, qualifications, OMS, network and mapping definitions) and `separators` in prefix bindings are printed and parsed. |
 | 9.4.1 | Network, NetworkElement, ExcludedElement, NetworkDefinition | `Network`, `NetworkElement`, `ExcludedElement`, `NetworkDefinition` | full | |
-| 9.4.2 | Concrete syntax of networks | `Network.print`, `pNetElems` | simplified | Parsed only after `combine`; path exclusions not parsed. |
+| 9.4.2 | Concrete syntax of networks | `Network.print`, `NetworkDefinition.print`, `pNetwork`, `pExcluded`, `pNetworkDef`, `libEx_network` | full | Network definitions with conservativity, `Id :` elements and path exclusions `IRI -> IRI`, printed and parsed. |
 | 9.5.1 | OMS alternatives (closure, translation, reduction, extraction, approximation, filtering, union, extension, qualified, combination, group) | `OMS` | full | Group OMS is the inner OMS. |
 | 9.5.1 | BasicOMS, ClosableOMS, ExtendingOMS, RelativeClosureOMS, ClosureType, RemovalKind | `BasicOMS`, `ClosableOMS`, `ExtendingOMS`, `ClosureType`, `RemovalKind` | full | `closed-world` is `minimize` (annex K). |
 | 9.5.1 | Conservativity strengths; mapping of concrete annotations to abstract values | `ConservativityStrength`, `ConsAnnot`, `.toAbstract`, `.isConservative`, `.isStrength` | full | |
-| 9.5.1 | Restrictions: OMS references not closable in extensions, symbol mapped at most once, confidence in [0,1] | `ExtendingOMS.okInExtension`, `symbolMapNoDouble`, `Correspondence.confOk`, `OMS.wf` | simplified | Collected as Boolean checks; not enforced by the types. |
+| 9.5.1 | Restrictions: OMS references not closable in extensions, symbol mapped at most once, confidence in [0,1] | `ExtendingOMS.okInExtension`, `symbolMapNoDouble`, `Correspondence.confOk`, `OMS.wf` | full | The restrictions of 9.5.1 as well-formedness predicates on the abstract syntax, as the text states them (conditions on syntax trees, not types). |
 | 9.5.1 | OMSDefinition, OMS keywords | `OMSDefinition`, `OMSKeyword` | full | |
-| 9.5.2 | OMS concrete grammar | `pOMS`, `pExtending`, `pClosable`, `OMS.print` | simplified | Unbraced basic OMS delimited by `end`/`then` (Observation 21); `{...}` read as group first (Observation 22). |
+| 9.5.2 | OMS concrete grammar | `pOMS`, `pExtending`, `pClosable`, `OMS.print` | full | `BasicOMS ::= <language and serialization specific>` leaves the end of an unbraced basic OMS open: it runs to `end`/`then` (Observation 21); `{...}` read as group first (Observation 22). |
 | 9.5.2 | Precedence list and associativity; mixing same-level operators is a parse error | `OMS.level`, `OMS.wrapL`, `OMS.wrapR`, `pOMS.pPostRest`, `parse_and_then`, `parse_mixed_error`, `parse_hide_hide`, `print_mixed` | full | |
 | 9.5.2 | Conservativity keywords | `ConsAnnot.keyword`, `consOfWord` | full | |
-| 9.5.2 | Approximation `keep` forms | `pOMS.pOne` | simplified | `keep LogicRef` alone cannot be told from `keep Symbol` (Observation 23). |
+| 9.5.2 | Approximation `keep` forms | `pOMS.pOne` | full | `keep LogicRef` alone cannot be told from `keep Symbol`; read as interface signature (Observation 23). |
 | 9.6.1 | InterpretationDefinition, InterpretationKeyword, Refinement (all forms) | `InterpretationDefinition`, `InterpKeyword`, `Refinement` | full | |
 | 9.6.1 | EntailmentType, EquivalenceType, ConsExtDefinition | `EntailmentType`, `EquivalenceType`, `ConsExtDefinition` | full | |
 | 9.6.1 | Alignments: cardinality, semantics, correspondences, relations, confidence | `AlignmentDefinition`, `AlignmentCardinality`, `AlignmentSemantics`, `Correspondence`, `Relation`, `StdRelation`, `Confidence` | full | Confidence as a decimal `num / 10^scale`. |
 | 9.6.1 | MappingDefinition | `MappingDefinition` | full | |
-| 9.6.1 | Interpretation symbol map covers all source symbols; mapping twice is an error | `InterpretationDefinition.wf`, `symbolMapNoDouble` | simplified | Coverage of all symbols is left to `makeMorphism2` (a total morphism). |
-| 9.6.2 | Concrete syntax of mappings and alignments | - | omitted | Not printed or parsed. |
-| 9.7.1 | IRIs (NR11), absolute IRIs | `IRI`, `isAbsoluteIRI` | simplified | Only the scheme part is checked. |
+| 9.6.1 | Interpretation symbol map covers all source symbols; mapping twice is an error | `InterpretationDefinition.wf`, `symbolMapNoDouble`, `SymbolMapCovers`, `InterpretationDefinition.mapOK` | full | Coverage: every symbol of the source signature is the source of a map item; mapping twice is rejected. |
+| 9.6.2 | Concrete syntax of mappings and alignments | `MappingDefinition.print`, `pMappingDef`, `pRefinement`, `pCorrs`, `Correspondence.print`, `alignEx_print`, `alignEx_roundtrip`, `interpEx_roundtrip`, `refEx_roundtrip`, `entEx_roundtrip`, `equivEx_roundtrip`, `consExtEx_roundtrip` | full | Interpretations, refinements, entailments, equivalences, conservative extensions and alignments (cardinalities, relations, confidences, blocks, identifiers, assumptions), printed and parsed; ambiguities resolved as in Observations 17 and 32; round trips on examples of each kind. |
+| 9.7.1 | IRIs (NR11), absolute IRIs | `Rfc3987`, `isIRIText`, `IRI.wellFormedP`, `IRI`, `isAbsoluteIRI` | parameter | Full IRIs must match the `IRI` production of NR11, an explicit argument (`Rfc3987.isIRI`); relative IRIs are not admitted. `isAbsoluteIRI` remains the scheme check used by the parser. |
 | 9.7.2 | CURIE grammar, prefix maps, later bindings win, default separators | `expandCurie`, `PrefixMap.lookup`, `PrefixMap.separators`, `PrefixMap.wellFormed`, `curie_example`, `prefix_later_wins` | full | |
 | 9.7.2 | CURIEs without prefix, default prefix | `curie_noPrefix_default`, `GEnv.resolve` | full | |
 | 9.7.2 | Mereology example prefixes | `mereologyPrefixes` | full | |
 | 9.7.3 | Algorithm mapping identifiers in basic OMS to IRIs (as printed) | `iriOfIdLiteral`, `iriOfIdLiteral_ignores_library` | full | Observation 1. |
-| 9.7.3 | Same algorithm as intended (error only when no prefix map binds) | `iriOfId`, `iriOfId_example`, `iriOfId_noPrefix` | simplified | Our repair of the printed algorithm. |
-| 9.7.4 | Concrete syntax of IRIs and CURIEs | `wordIRI`, `IRI.print` | simplified | First `:` splits prefix and reference; full IRI syntax not checked. |
-| 9.8 | Letters, digits, Id, NCName | `isLetter`, `isLetterOrDigit`, `isId`, `isNCName`, `isReferenceChar` | simplified | ASCII-range approximation of the Unicode classes. |
+| 9.7.3 | Same algorithm as intended (error only when no prefix map binds) | `iriOfId`, `iriOfId_example`, `iriOfId_noPrefix` | full | The printed algorithm (`iriOfIdLiteral`) and the intended one (`iriOfId`) are both translated; Observation 1 proves the difference. |
+| 9.7.4 | Concrete syntax of IRIs and CURIEs | `isReference`, `isRefWithoutComma`, `curieReadings`, `isCURIE`, `isIRIText`, `curie_two_readings`, `curie_keyword`, `wordIRI` | parameter | The grammar of 9.7.4 over NR11 (`ipath-*`, `iquery`, `ifragment`) and NR15 (`NCName`) as arguments, with the keyword restriction for no-prefix CURIEs; the parser's `wordIRI` splits at the first `:`, one of the readings the grammar allows (Observation 28). |
+| 9.8 | Letters, digits, Id, NCName | `UcsClasses`, `UcsClasses.isId`, `UcsClasses.isLetterOrDigit`, `XmlNames`, `isNCNameP`, `isLetter`, `isNCName` | parameter | `Letter`/`LetterOrDigit` from the character standard NR17 and `NCName` from NR15 as arguments; the ASCII versions remain for the parser (Observation 27). |
 | 9.8.1.1 | Keywords table, lowercase | `keywords`, `isKeyword`, `keywords_lowercase` | full | Observation 18. |
 | 9.8.1.2 | Key signs table, Basic Latin substitutes, not identifiers | `keySigns`, `keySignsLatin`, `isKeySign`, `keyword_not_curie` | full | |
-| 9.9 | Integration of serializations of conforming languages | - | omitted | not reached. |
-| 10.1 | General | - | omitted | Introductory. |
+| 9.9 | Integration of serializations of conforming languages | `XNode.injectedId`, `XNode.idFields`, `TextComments.idComment`, `TextComments.idOf`, `injectText`, `standoffSchemeOK`, `FragmentScheme`, `rfc5147Line`, `standoff_example` | parameter | XML: the three identifier fields and both syntax errors; text: the `%(I)%` comment after (or before) the element; standoff: NR12 or NR13 by serialization. NR11, the XML serialization and the comment syntax of the OMS language are arguments. |
+| 10.1 | General | - | informative | Introductory. |
 | 10.2 | Definition 1 satisfaction system | `SatSystem` | full | |
 | 10.2 | Definition 2 institution (signature category, sentence functor, realization functor, satisfaction condition) | `Institution` | full | Realization categories with identities, composition and laws. |
 | 10.2 | Definition 3 propositional logic | `PL`, `PForm` | simplified | Signatures are subsets of a fixed finite universe; morphisms normalised to the identity outside the source; realization morphisms are pointwise implications (the text does not define them). All laws and the satisfaction condition are proved. |
@@ -103,7 +103,7 @@
 | 10.3 | Definition 13 weakly inclusive institution: intersections, unions, sentence inclusions injective | `Inclusive.inter`, `.union`, `.senIncl_inj` | full | |
 | 10.3 | Definition 14 inclusive category with symbols | `Inclusive.Sym`, `.syms`, `.symMap`, `.symMap_faithful` | full | |
 | 10.3 | Signature differences | `Inclusive.diff`, `.diff_sub`, `.diff_disj`, `.diff_greatest` | full | |
-| 10.3 | Decidability of signature equality and inclusion | `Inclusive.decSig`, `.decIncl` | simplified | Assumed so that the semantic functions compute; not required by the text. |
+| 10.3 | Decidability of signature equality and inclusion | `Inclusive.decSig`, `.decIncl`, `InclusiveCore`, `InclusiveCore.toInclusive`, `Inclusive.toCore`, `Inclusive.dec_unique` | full | The text's requirements without decidability are `InclusiveCore`; decidability is supplied classically, so every such institution is an `Inclusive` one and the extra fields carry no information. |
 | 10.3 | semBasic, with Σ ⊆ Σ' | `HetParams.semBasic`, `BasicRes` | parameter | |
 | 10.3 | makeMorphism_I | `HetParams.makeMorphism`, `makeMorphism2` | parameter | With the properties of 10.3.3.14. |
 | 10.3 | sameName_I | `HetParams.sameName` | parameter | Observation 19. |
@@ -118,10 +118,10 @@
 | 10.3.1 | Semantics of documents | `semDocument`, `DocDefined` | full | |
 | 10.3.1.1 | Libraries | `semDocument` | full | |
 | 10.3.1.2 | Lists of library items | `semDocument` | full | |
-| 10.3.1.3 | Library items, library import via dereferencing | `semDocument`, `HetParams.fetch`, `semDefinition` | simplified | Import depth bounded by fuel. |
+| 10.3.1.3 | Library items, library import via dereferencing | `semDocument`, `HetParams.fetch`, `semDefinition`, `semDocument_succ`, `semDocument_mono`, `DocDefined` | full | Import depth is quantified in `DocDefined`; more depth never changes a defined result, so only infinite import chains (which have no semantics) are excluded. |
 | 10.3.1.4 | List of qualifications | `semQuals` | full | |
 | 10.3.1.5 | Qualifications | `semQual`, `GEnv.langOf`, `logicOf`, `serOf` | full | |
-| 10.3.2 | insert, removeElement, removePaths, addImports | `netInsert`, `removeElement`, `removePaths`, `addImports`, `reachFrom` | simplified | Lookup by bare and postfixed IRI (Observation 16). |
+| 10.3.2 | insert, removeElement, removePaths, addImports | `netInsert`, `removeElement`, `removePaths`, `addImports`, `reachFrom` | full | Lookup by bare and postfixed IRI, where the text stores OMS definitions under the postfixed IRI (Observation 16). |
 | 10.3.2.1 | Network definitions with conservativity | `semNetDef`, `netConsOK` | full | |
 | 10.3.2.2 | Networks | `semNetwork` | full | |
 | 10.3.2.3 | Sets of network elements | `semNetElements` | full | |
@@ -129,30 +129,30 @@
 | 10.3.2.5 | Sets of excluded elements | `semNetwork` | full | |
 | 10.3.2.6 | Excluded elements | `semExcluded` | full | |
 | 10.3.3.1 | Basic OMS | `semBasicG` | full | |
-| 10.3.3.2 | Basic OMS in a local environment | `semBasicL` | simplified | Printed M' = {M ∈ M ...} mixes signatures; read as M\|Σ ∈ M. |
-| 10.3.3.3 | Closable OMS / references | `semRefG`, `semClosableG` | simplified | Edge "inclusion of Σ in Σ'" from the referenced node is ill-typed as printed (Observation 14). |
+| 10.3.3.2 | Basic OMS in a local environment | `semBasicL` | full | Printed M' = {M ∈ M ...} mixes Σ- and Σ'-realizations; read as M\|Σ ∈ M (Observation 29). |Σ ∈ M. |
+| 10.3.3.3 | Closable OMS / references | `semRefG`, `semClosableG` | full | Edge "inclusion of Σ in Σ'" from the referenced node is ill-typed as printed; identity link from the stored node (Observation 14). |
 | 10.3.3.4 | Closable OMS in a local environment | `semRefL`, `semClosableL` | full | |
 | 10.3.3.5 | ExtendingOMS, relative closures | `semExtendingG`, `closureSel` | full | |
 | 10.3.3.6 | ExtendingOMS in a local environment | `semExtendingL` | full | |
 | 10.3.3.7 | ClosureOMS (Σclosure, Σvar, Σfixed) | `semOMS` (closure), `minimize_p`, `minimize_not_pq` | full | |
-| 10.3.3.7 | TranslationOMS | `semOMS` (translation) | simplified | Domain checked against Inst(O.oms), not Γ.logic; printed result "(Σ'', ...)" typo (Observation 13). |
+| 10.3.3.7 | TranslationOMS | `semOMS` (translation) | full | Domain checked against Inst(O.oms), not Γ.logic; printed result "(Σ'', ...)" typo (Observation 13). |
 | 10.3.3.7 | ReductionOMS | `semOMS` (reduction) | full | Observation 4. |
 | 10.3.3.7 | ExtractionOMS | `semOMS` (extraction) | full | |
-| 10.3.3.7 | ApproximationOMS | `semOMS` (approximation) | simplified | Edge label direction and "∩ Sen(Sig(O.oms))" read as Sen(Φ(Σ)) (Observation 12). |
+| 10.3.3.7 | ApproximationOMS | `semOMS` (approximation) | full | Edge label direction and "∩ Sen(Sig(O.oms))" read as Sen(Φ(Σ)) (Observation 12). |
 | 10.3.3.7 | FilteringOMS | `semOMS` (filtering) | full | Observation 3. |
 | 10.3.3.7 | UnionOMS with conservativity | `semOMS` (union) | full | |
 | 10.3.3.7 | ExtensionOMS | `semOMS` (extension) | full | No node or link of its own (Observation 8). |
-| 10.3.3.7 | QualifiedOMS | `semOMS` (qualified) | simplified | Context restored per prose; formula returns the inner environment (Observation 15). |
+| 10.3.3.7 | QualifiedOMS | `semOMS` (qualified) | full | Prose and formula disagree; context restored per prose (Observation 15). |
 | 10.3.3.7 | CombinationOMS (colimit) | `semOMS` (combination), `HetParams.colimit`, `colimTh` | parameter | Colimit chosen by the environment. |
 | 10.3.3.8 | CircClosure | `semOMS` (closure) | full | |
 | 10.3.3.9 | CircVar | `semOMS` (closure) | full | |
 | 10.3.3.10 | OMS translations | `semOMS` (translation) | full | |
 | 10.3.3.11 | OMS language translations (named, default) | `semLangTrans`, `semLangTransSeq`, `castComor` | full | |
-| 10.3.3.12 | Reductions (remove: logic reduction and symbols; keep) | `semLogicRed`, `semLogicRedSeq`, `semOMS` | simplified | `along` translations taken as institution morphisms by name. |
+| 10.3.3.12 | Reductions (remove: logic reduction and symbols; keep) | `semLogicRed`, `semLogicRedSeq`, `semOMS` | full | The reduction's language translation has type Morphism here; named translations are looked up as institution morphisms (Observation 30). |
 | 10.3.3.13 | Sets of symbols (smallest sub-signature) | `semSymbolSet`, `IsSmallestSubsig`, `HetParams.subsigOf` | full | |
 | 10.3.3.14 | Symbol maps (conditions 1-4) | `semSymbolMapItems`, `SymbolMapProps`, `SymbolMapFinal` | full | |
 | 10.3.3.15 | Extractions (smallest depleting module) | `IsDepletingModule`, `IsSmallestDepletingModule`, `HetParams.depletingModule` | parameter | Properties stated; computation by the environment. |
-| 10.3.3.16 | Approximations | `semOMS` (approximation) | simplified | See 10.3.3.7. |
+| 10.3.3.16 | Approximations | `semOMS` (approximation) | full | See 10.3.3.7 (Observation 12). |
 | 10.3.3.17 | Filtering | `semOMS` (filtering), `Inclusive.diff_of_incl` | full | |
 | 10.3.3.18 | Extension with conservativity conditions | `consOK`, `ext_strengths_vacuous` | full | Observation 8. |
 | 10.3.3.19 | Interface signatures | `semInterface` | full | |
@@ -166,14 +166,14 @@
 | 10.3.4.2 | Interpretation definitions (condition on reducts, conservativity) | `semInterpDef`, `interpConsOK`, `semRefMapOMS` | full | |
 | 10.3.4.3 | Refinement definitions | `semRefDef` | full | |
 | 10.3.4.4 | Interpretation types | `semInterpType` | full | |
-| 10.3.4.5 | Refinements (RefinementOMS, RefinementNetwork, simple refinements, correctness) | `semRefinement`, `RefSem`, `NetMor`, `NetMor.Restricts`, `NetMor.compose` | simplified | Index mismatch in the printed composition; `interpreted ... by` has no semantics and is treated like `refined` (Observation 17). |
+| 10.3.4.5 | Refinements (RefinementOMS, RefinementNetwork, simple refinements, correctness) | `semRefinement`, `RefSem`, `NetMor`, `NetMor.Restricts`, `NetMor.compose` | full | Index mismatch in the printed composition; `interpreted ... by` has no semantics and is treated like `refined` (Observation 17). |
 | 10.3.4.6 | Sets of refinements | `refSetMor`, `semRefinement.semRefinements` | full | |
 | 10.3.4.7 | Refinement maps | `semRefMapOMS`, `refSetMor` | full | |
 | 10.3.4.8 | Entailment definitions | `semEntailDef` | full | |
-| 10.3.4.9 | Entailment types (OMS-OMS, network-OMS, network-network) | `semEntailmentType` | simplified | Network-network: nodes paired by position in `Shape`. |
+| 10.3.4.9 | Entailment types (OMS-OMS, network-OMS, network-network) | `semEntailmentType`, `Graph.sameShape` | full | Network-network: Shape(G1) = Shape(G2) as equal node names and edges (shapes are the unlabelled graphs, nodes identified by name); nodes paired by name. |
 | 10.3.4.10 | Equivalence definitions | `semEquivDef` | full | |
-| 10.3.4.11 | OMS equivalences | `semOMSEquiv`, `UniqueExt`, `equivalence_p_notp` | simplified | Missing mediating OMS read as the empty extension; mediating OMS must be an ExtendingOMS (Observation 5). |
-| 10.3.4.12 | Network equivalences | `semNetEquiv` | simplified | Missing mediating network read as the union. |
+| 10.3.4.11 | OMS equivalences | `semOMSEquiv`, `UniqueExt`, `equivalence_p_notp` | full | Condition 3 as printed (Observation 5); a missing mediating OMS, which the text gives no meaning, is read as the empty extension. |
+| 10.3.4.12 | Network equivalences | `semNetEquiv` | full | A missing mediating network, which the text gives no meaning, is read as the union (Observation 31). |
 | 10.3.4.13 | Conservative extension definitions (as printed) | `semConsExtDef`, `ConsExtSigCond`, `consExt_same_sig` | full | Observation 6. |
 | 10.3.4.14 | Alignment definitions with defaults | `semAlignDef` | full | |
 | 10.3.4.15 | Alignment types | `semAlignDef` | full | |
@@ -184,7 +184,7 @@
 | Annex K | Abstract syntax EBNF | `Syntax` | full | Used as the source of the abstract syntax. |
 | Annex M.2 | Propositional examples (Consistent, Inconsistent, SingleRealization, Ent) | `m2_read_*`, `m2_consistent`, `m2_inconsistent`, `m2_single`, `m2_ent` | full | Checked in the PL institution; informative annex. |
 | Annex M.3 | Engine diagnosis: "only repair3 is a valid interpretation" | `myRepair`, `m3_repair3_valid`, `m3_repair1_invalid`, `m3_repair2_invalid`, `m3_repair3_cons`, `m3_read_diag` | full | Checked in the PL institution; informative annex. |
-| Annex C, D, E and other annexes | Conformance of OWL 2, Common Logic, RDF; further logics and translations | - | omitted | not reached. |
+| Annex C, D, E and other annexes | Conformance of OWL 2, Common Logic, RDF; further logics and translations | - | informative | Annexes C-J are marked (informative) in the document; their few "must" quote other specifications or describe the encoded languages. |
 
 ## Validation
 
@@ -231,3 +231,11 @@
 22. 9.5.2: `ClosableOMS ::= '{' BasicOMS '}'` and `GroupOMS ::= '{' OMS '}'` both match `{ A }`. Choice: group OMS first, braced basic OMS otherwise. Rating: narrow.
 23. 9.5.2: `Approximation ::= 'keep' InterfaceSignature [...] | 'keep' LogicRef`: both are IRIs. Choice: interface signature. Rating: narrow.
 24. 10.3: "Each language is required to have a default logic and serialization", but 10.3.3.10/12 also use "the default language and serialization for logic logic0", which is not required. Choice: added to `HetLogicEnv` (`logicDefaultLang`, `logicDefaultSer`). Rating: narrow.
+25. 2.2.1, Figure 2.1: "following both possible paths from L1 to I2 leads to the same result" with the bottom arrow an "institution (co)morphism" from I1 to I2. An institution morphism maps signatures from I1 to I2 but sentences from I2 back to I1, so for a morphism there is no path from L1's sentences to I2's sentences through I1. Choice: for a morphism the translated signature is Φ of the source signature and a target sentence belongs to the translated theory exactly when its α-image belongs to the source theory (`LangTransCommutesMor`, `LangTransConforms`). Rating: narrow.
+26. 2.3, prefixed CURIE conformance: "A serialization that conforms with respect to prefixed CURIE is not required to support CURIEs with no prefix: its declaration of DOL-conformance may forbid the use of prefixed CURIEs." Forbidding prefixed CURIEs contradicts the level's name and the preceding clause; "no-prefix CURIEs" is evidently meant (forbidding prefixed CURIEs is the "Non-prefixed names only" level, which 9.7.3 treats separately). Choice: the declaration may forbid no-prefix CURIEs (`PrefixedCurieDecl.noPrefixAllowed`). Rating: possible defect in normative text.
+27. 9.4.2 / 9.8: `Id ::= Letter LetterOrDigit*`, but `Letter` and `LetterOrDigit` are defined nowhere in the document (they occur only in this production). Choice: the letter and digit classes of NR17, the character standard named in 9.8 (`UcsClasses`). Rating: narrow.
+28. 9.7.4: `MaybeEmptyCURIE ::= [Prefix] RefWithoutComma` with `Prefix ::= NCName ':'`, and `Path` includes `ipath-rootless` of NR11, whose segments admit `:`. So `ex:A` is both the prefixed CURIE (`ex`, `A`) and the no-prefix CURIE with reference `ex:A`; the grammar does not say which abstract syntax it denotes. Choice: the membership predicate accepts both readings (`curieReadings`, `curie_two_readings`); the parser takes the prefixed reading at the first `:` (`wordIRI`), as 9.7.3 does. Rating: possible defect in normative text.
+29. 10.3.3.2, basic OMS in a local environment: "M' = {M ∈ M | M |= ∆'}" where M is a class of Σ-realizations and ∆' are Σ'-sentences with Σ ⊆ Σ'. Choice: M' = {M ∈ Real(Σ') | M|Σ ∈ M, M |= ∆'} (`semBasicL`). Rating: possible defect in normative text.
+30. 10.3.3.12, reductions: "ρ = sem(O.reduction.omsLanguageTranslation) : Γ.logic → logic0" with result type "(Morphism, SignatureMorphism)", while 10.3.3.10 gives the same nonterminal `OMSLanguageTranslation` a comorphism as semantics. Choice: in a reduction, named translations are looked up as institution morphisms and default ones as default projections (`semLogicRed`). Rating: narrow.
+31. 10.3.4.12, network equivalences: the grammar makes the mediating network optional (`Network '<->' Network ['=' Network]`), but the semantics uses "n3 = t.mediatingNetwork" without saying what a missing one means (the same gap as for OMS equivalences, Observation 5). Choice: the union of the two networks (`semNetEquiv`). Rating: narrow.
+32. 9.6.2, refinement maps: "RefMap ::= 'via' ( OMSRefinementMap | NetworkRefinementMap )" with "OMSRefinementMap ::= LanguageTranslation [SymbolMap] | [LanguageTranslation] SymbolMap" and "NetworkRefinementMap ::= Refinement ( ',' Refinement )*": since a `GeneralSymbolMapItem` may be a bare `Symbol` and a `Refinement` may be a bare `GroupOMS` reference, `A refined via p, q to B` is both an OMS refinement with symbol map `p, q` and a network refinement through `p` and `q`; also `Refinement 'refined' [RefMap] 'to' Refinement` leaves the grouping of `A refined to B refined to C` open. Choice: a map containing `translation` or `|->` is an OMS refinement map, otherwise a network refinement map; refinements group to the left (`pRefRest`, `pRefinement`, `refmap_two_readings`, `refEx_roundtrip`). Rating: possible defect in normative text.

@@ -10,19 +10,19 @@
 
 ## Summary
 
-- 61 items in the inventory: 43 full, 8 simplified, 2 parameter, 8 omitted.
-- 708 lines of Lean in 1 file; 34 theorems, no `example`.
+- 61 items in the inventory: 46 full, 7 simplified, 2 parameter, 1 omitted, 5 informative.
+- 864 lines of Lean in 1 file; 37 theorems, no `example`.
 - Main results: all four Appendix B test values and the section 2.1 example are reproduced by the encoder and decoded back (`testB1` to `testB4`, `testB123_decode_draft`, `example21`); every value produced by `encode` has its algorithm recovered from its first byte (`identifies`, the draft's stated purpose); all RFC 4648 section 10 vectors and the base58 draft vectors pass.
 - Limits in plain words:
   1. Round trip (decoding what was encoded gives the data back) is checked on sample inputs for every implemented algorithm, not proved for all inputs.
   2. The draft names Base58 only as "Base58 bitcoin"; the alphabet comes from a separate expired draft and the algorithm is the usual whole-number base conversion, not a literal transcription of that draft's (not executable as written) steps.
-  3. Rows that exist only in the csv table: z-base-32 and Base58 Flickr alphabets are parameters (no saved document gives them); base45, proquint and base256emoji are not implemented; the methods for base2, base8, base10 and base36 are inferred from one-word descriptions.
+  3. Rows that exist only in the csv table: z-base-32 and Base58 Flickr alphabets are parameters (no saved document gives them); base45 (RFC 9285) and proquint (arXiv 0901.4016) are implemented from their saved texts, base256emoji is not (its alphabet is in no saved document); the methods for base2, base8, base10 and base36 are inferred from one-word descriptions.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Draft 1 | Introduction ("Given data 'd' encoded into text 's', what base is it encoded with?") | `decode`, `identifies` | omitted | Informative; its question is answered by `decode`. |
+| Draft 1 | Introduction ("Given data 'd' encoded into text 's', what base is it encoded with?") | `decode`, `identifies` | informative | Informative; its question is answered by `decode`. |
 | Draft 2 | Format "base-encoding-character base-encoded-data" | `encode`, `encodeString`, `decode`, `decodeString` | full | Byte-level value; text is ASCII. |
 | Draft 2 | "a single character value that is always the first byte of the data" | `encode`, `encode_head` | full | Observation 2. |
 | Draft 2 | "The possible values for this field are provided in The Multibase Algorithm Registry" | `lookup`, `draftRegistry` | full | |
@@ -30,7 +30,7 @@
 | Draft 3 / RFC 3.1 | "Implementations MUST NOT add line feeds" | `encodeBits`, `rfc4648_rejections` | full | Line feed rejected on decoding as non-alphabet. |
 | RFC 3.2 | Padding: "MUST include appropriate pad characters ... unless the specification ... states otherwise" | `BitSpec.pad`, `padCount`, `encodeBits`, `decodeBits` | full | Draft rows state padding per row. |
 | RFC 3.3 | "MUST reject the encoded data if it contains characters outside the base alphabet" | `alphabetIndex`, `decodeBits`, `decodeInt` | full | |
-| RFC 3.4 | Choosing the alphabet | - | omitted | Informative advice. |
+| RFC 3.4 | Choosing the alphabet | - | informative | Informative advice. |
 | RFC 3.5 | Pad bits "MUST be set to zero by conforming encoders"; decoders "MAY" reject | `encodeBits`, `decodeBits`, `rfc4648_rejections` | full | Decoder rejects (Observation 12). |
 | RFC 4 | Base 64 alphabet (Table 1) | `base64Alphabet` | full | |
 | RFC 4 | Base 64 encoding process, zero-bit fill, padding cases (1)-(3) | `encodeBits`, `base64Pad`, `rfc4648_base64`, `rfc4648_illustration` | full | |
@@ -38,14 +38,14 @@
 | RFC 6 | Base 32 alphabet (Table 3), MSB-first bit order, process, padding cases (1)-(5) | `base32Alphabet`, `byteBits`, `encodeBits`, `base32Spec`, `rfc4648_base32` | full | |
 | RFC 7 | Extended Hex alphabet (Table 4) | `base32hexAlphabet`, `base32hexSpec`, `rfc4648_base32hex` | full | |
 | RFC 8 | Base 16 alphabet (Table 5), case-insensitive, no padding | `base16Alphabet`, `base16Spec`, `rfc4648_base16` | full | |
-| RFC 4-8 | Decoding direction | `decodeBits`, `rfc4648_decode` | simplified | RFC describes only encoding; decoder is its inverse with the checks of 3.2, 3.3, 3.5 and a length check. |
-| Draft App. A | Security considerations ("TBD") | - | omitted | No content. |
+| RFC 4-8 | Decoding direction | `decodeBits`, `rfc4648_decode` | informative | The sentence is not in the saved RFC (it describes only encoding); the decoder is this translation's inverse, with the checks of 3.2, 3.3, 3.5 and a length check. |
+| Draft App. A | Security considerations ("TBD") | - | informative | The section reads "TBD"; no requirement. |
 | Draft App. B | Input "Multibase is awesome! \o/" | `testInput` | full | |
 | Draft B.1 | Hexadecimal upper-case value | `testB1`, `testB123_decode_draft` | full | |
 | Draft B.2 | Base-32 upper-case, no padding value | `testB2`, `testB123_decode_draft` | full | |
 | Draft B.3 | Base-58 Bitcoin value | `testB3`, `testB123_decode_draft` | full | |
 | Draft B.4 | Base-64 with padding and MIME-encoding value | `testB4`, `testB4_not_in_draft` | full | Prefix `M` is not in Table 1 (Observation 1). |
-| Draft App. C | Acknowledgements (empty list) | - | omitted | No content. |
+| Draft App. C | Acknowledgements (empty list) | - | informative | No requirement. |
 | Draft D.1 | Row identity, 0x00, "encoder and decoder keeps data unmodified" | `Algorithm.identity`, `encode`, `decode`, `identity_roundtrip` | full | |
 | Draft D.1 | Row base16, `f`, Hexadecimal (lowercase) | `Algorithm.base16`, `base16Spec false` | full | |
 | Draft D.1 | Row base16upper, `F`, Hexadecimal (uppercase) | `Algorithm.base16upper`, `base16Spec true` | full | |
@@ -56,7 +56,7 @@
 | Draft D.1 | Row base64url, `u`, RFC4648 no padding | `Algorithm.base64url`, `base64urlNoPad` | full | URL alphabet from the name (Observation 5). |
 | Draft D.1 | Row base64urlpad, `U`, RFC4648 with padding | `Algorithm.base64urlpad`, `base64urlPad` | full | |
 | Draft D.1 | Status column ("default") | `Status.default`, `Entry.status` | full | Term undefined (Observation 13). |
-| Draft D.1 | Registry to be created at IANA URI | - | omitted | Administrative. |
+| Draft D.1 | Registry to be created at IANA URI | `draftRegistry`, `lookup`, `draftRegistry_distinct` | full | The initial entries of the registry are `draftRegistry` (Table 1); creating the registry at the IANA URI is administrative. |
 | Draft D.1 | NOTE: csv is the most up to date table | `csvRegistry`, `extendedRegistry`, `draft_rows_in_csv` | full | Draft rows all appear in the csv with status final. |
 | csv | U+0000 NUL, none, reserved | `csvRegistry` | full | Data; conflicts with the draft's identity row (Observation 6). |
 | csv | `0` base2, Binary, experimental | `base2Spec` | simplified | Method inferred (Observation 9). |
@@ -72,10 +72,10 @@
 | csv | `h` base32z, z-base-32 | `ExtAlphabets.zbase32` | parameter | Alphabet in no saved document. |
 | csv | `k` base36, [0-9a-z] case-insensitive | `base36Spec false` | simplified | Whole-number method inferred. |
 | csv | `K` base36upper | `base36Spec true` | simplified | Upper-case alphabet inferred (Observation 10). |
-| csv | `R` base45, RFC 9285 | - | omitted | Another specification. |
+| csv | `R` base45, RFC 9285 | `Algorithm.base45`, `encodeBase45`, `decodeBase45`, `base45Alphabet`, `rfc9285_examples`, `base45_proquint_multibase` | full | RFC 9285 sections 4 and 6 (saved as `rfc9285.txt`): Table 1 alphabet, two bytes to three characters, one byte to two, rejection of characters outside Table 1 and of triplets above 65535; examples 1-4 checked. |
 | csv | `Z` base58flickr | `ExtAlphabets.flickr` | parameter | Alphabet in no saved document. |
 | csv | `M` base64pad, RFC4648 with padding - MIME encoding | `base64Pad`, `testB4` | full | No line feeds (Observation 8). |
-| csv | `p` proquint | - | omitted | Another specification. |
+| csv | `p` proquint | `Algorithm.proquint`, `encodeProquint`, `decodeProquint`, `proquint_examples`, `base45_proquint_multibase` | full | arXiv 0901.4016 "Conclusion and Specification" (saved as `proquint-0901.4016.txt`): 16-bit words con-vo-con-vo-con, dashes between words, the twelve printed examples checked; the text gives no encoding of an odd number of bytes (none here) and the optional `0q-` prefix is not produced. |
 | csv | `Q` none, reserved | `csvRegistry` | full | Data. |
 | csv | `/` none, reserved | `csvRegistry` | full | Data. |
 | csv | U+1F680 base256emoji | `csvRegistry` (data only) | omitted | Emoji alphabet not given; multi-byte prefix. |

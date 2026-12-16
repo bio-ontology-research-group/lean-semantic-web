@@ -7,6 +7,7 @@ import Owl2Verify.SemWeb.Full.VcExtras.DidHttp
 import Owl2Verify.SemWeb.Full.VcExtras.DidChecks
 import Owl2Verify.SemWeb.Full.VcExtras.JoseCose
 import Owl2Verify.SemWeb.Full.VcExtras.JoseChecks
+import Owl2Verify.SemWeb.Full.VcExtras.Gap
 /-!
   Owl2Verify.SemWeb.Full.VcExtras
 

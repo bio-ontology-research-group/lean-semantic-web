@@ -9,9 +9,9 @@
 
 ## Summary
 
-- Inventory: 175 items (TREE 66: 43 full, 10 simplified, 7 parameter, 6 omitted; LDES 70: 53 full, 9 simplified, 4 parameter, 4 omitted; TPF 39: 28 full, 6 simplified, 2 parameter, 3 omitted). Together: **124 full, 25 simplified, 13 parameter, 13 omitted**. Rows are one per definition, MUST/SHOULD/MAY clause (two clauses of one sentence share a row when one declaration covers both), algorithm, vocabulary term group, and example group. The omitted rows are non-normative parts (abstracts, introductions, notes, status, conventions, figures, the TPF HTML form), optional extensions the documents do not define (LDES source selection and profiles, other Linked Data Fragments), and the TREE Profile Algorithm and shape-topologies report, which TREE names but does not contain.
-- Lean: 3,232 lines in 9 files; 100 theorems, no `example`s. 67 theorems are checks of the documents' examples (and a few constructed cases) by `decide` / `decide +kernel`; 33 are general proofs (traversal never fetches a page twice, initialization ends on the root, pruning soundness under each reading of TREE 6, AND-combination, LDES ambiguous-view error, ordered-mode requirement, HTTP abort table, member freshness, lower-bound and emission safety, shape conjunction, sort length, chunking, the reference TPF fragment's data and estimate, tile children validity). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. Checked main theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`.
-- The three most important limits, in plain words: (1) Everything the documents hand to other specifications is a parameter or a small subset: HTTP (dereferencing with redirects, content negotiation, RDF syntaxes) is one function; SPARQL operator ordering, Unicode normalisation, GeoSPARQL `sfContains`, XSD date-time and duration reading, the XPath comparison for sequence paths and the SHACL validator are parameters, with reference versions only for integers, strings, IRIs and a date-time table; RFC 6570 is covered only for `{var}` and `{?a,b,c}`. (2) Several clauses have two readings and one is chosen (most importantly, TREE 6 says both "each term MUST satisfy" and "at least one value"; both are translated and shown to differ, and pruning is proved for each); retention-policy combination and the date-time period rule are chosen readings. (3) The ordered LDES run and TREE traversal completeness are executable and checked on examples, but their overall correctness (every member emitted once, in order; all members found when nothing is pruned) is not proved in general; loops use fuel whose sufficiency is a stated modelling note.
+- Inventory: 175 items: **127 full, 17 simplified, 14 parameter, 0 omitted, 17 informative**. Rows are one per definition, MUST/SHOULD/MAY clause (two clauses of one sentence share a row when one declaration covers both), algorithm, vocabulary term group, and example group. The informative rows are non-normative parts (abstracts, introductions, notes, status, conventions, figures, terminology, permissions with no content, the TPF HTML form), and the TREE Profile Algorithm and shape-topologies report, which TREE names but does not contain.
+- Lean: 3,311 lines in 9 files; 107 theorems, no `example`s. 67 theorems are checks of the documents' examples (and a few constructed cases) by `decide` / `decide +kernel`; 33 are general proofs (traversal never fetches a page twice, initialization ends on the root, pruning soundness under each reading of TREE 6, AND-combination, LDES ambiguous-view error, ordered-mode requirement, HTTP abort table, member freshness, lower-bound and emission safety, shape conjunction, sort length, chunking, the reference TPF fragment's data and estimate, tile children validity). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. Checked main theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`.
+- The three most important limits, in plain words: (1) Everything the documents hand to other specifications is a parameter or a small subset: HTTP (dereferencing with redirects, content negotiation, RDF syntaxes) is one function; SPARQL operator ordering, Unicode normalisation, GeoSPARQL `sfContains`, XSD date-time and duration reading, the XPath comparison for sequence paths and the SHACL validator are parameters, with reference versions only for integers, strings, IRIs and a date-time table; RFC 6570 expansion is an argument (`Expander`) of the form-filling functions, with a subset instance for `{var}` and `{?a,b,c}`. (2) Several clauses have two readings and one is chosen (most importantly, TREE 6 says both "each term MUST satisfy" and "at least one value"; both are translated and shown to differ, and pruning is proved for each); retention-policy combination and the date-time period rule are chosen readings. (3) The ordered LDES run and TREE traversal completeness are executable and checked on examples, but their overall correctness (every member emitted once, in order; all members found when nothing is pruned) is not proved in general; loops use fuel whose sufficiency is a stated modelling note.
 
 ## Coverage table
 
@@ -19,8 +19,8 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, Status | Abstract, status | - | omitted | Non-normative. |
-| 1 | Overview figure | - | omitted | Image only. |
+| Abstract, Status | Abstract, status | - | informative | Non-normative. |
+| 1 | Overview figure | - | informative | Image only; states no requirement. |
 | 1 | `tree:Collection` properties `tree:member`, `tree:view`, `tree:shape` | `memberFocus`, `initTree`, `shapeExactlyOne` | full | |
 | 1 | `tree:shape` "(exactly one)" | `shapeExactlyOne` | full | Conflicts with LDES 4.2 (Observation 10). |
 | 1 | `tree:Node` properties `tree:relation`, `tree:search` | `relationsOf`, `Search.searchForms` | full | |
@@ -37,13 +37,13 @@
 | 3 | MUST be initiated by collection IRI or root node URL; MUST start by dereferencing | `initTree` | full | HTTP is `Deref`. |
 | 3 | Step 1: exactly one `<collectionIRI> tree:view ?o`; if page ≠ node, dereference root and restart | `initTree`, `init_from_collection` | simplified | `<collectionIRI>` read as the start IRI; restarts bounded by fuel (Observation 2). |
 | 3 | Step 2: final IRI MUST be the object of a `tree:view` triple | `initTree`, `initTree_view`, `node1_init`, `init_from_root`, `init_unknown` | full | First collection taken if several (Observation 2). |
-| 3 | "More advanced discovery mechanisms ... are out of scope"; Note on the Discovery report | - | omitted | Out of scope by the text. |
+| 3 | "More advanced discovery mechanisms ... are out of scope"; Note on the Discovery report | - | informative | Out of scope by the text; no requirement. |
 | 4 | Item 1: quads with the member as subject, recursively through blank nodes ([CBD]) | `roundQuads`, `cbdFuel`, `inBandQuads` | full | Default graph (Observation 20); fuel `d.length + 1`. |
 | 4 | Item 1 exception: closed shape excludes quads | `ExtractEnv.shapeExcludes` | parameter | Shape topologies report not part of the document. |
 | 4 | Item 2: no quads found → dereference the member | `extractMember` | full | |
 | 4 | Item 3: nested entities through `tree:shape` | `ExtractEnv.shapeExtra` | parameter | |
 | 4 | Item 4: triples in the named graph of the member | `roundQuads` | full | |
-| 4 | "The full algorithm is specified in the shape topologies report"; MAY implement the Profile Algorithm | - | omitted | Delegated to documents not fetched. |
+| 4 | "The full algorithm is specified in the shape topologies report"; MAY implement the Profile Algorithm | - | informative | Names a separate report and a MAY; no requirement in this document. |
 | 5 | MUST extract all relations (`<> tree:relation ?R`) | `relationsOf` | full | |
 | 5 | MUST follow `?R tree:node ?object` unless the branch can be pruned | `traverse` | full | `prune` is the client's decision. |
 | 5 | MAY read `tree:remainingItems`, an integer | `remainingItems`, `RemainingItemsCorrect`, `node1_remaining` | full | |
@@ -65,12 +65,12 @@
 | 6.1 | Unicode canonical equivalence; code point order | `Cmp.norm`, `cmpChars` | parameter | Normalisation is a parameter; order is full. |
 | 6.1 | IRI comparisons as simple literal comparisons | `refOrder` | full | |
 | 6.1 | dateTime without timezone as a period (-14:00 / +14:00) | `toPeriod`, `comparePeriod`, `prune_sat` | simplified | Bounds read as UTC ±14 h; period order is a choice (Observation 6). |
-| 6.1 | Note: providing timezones recommended | - | omitted | Informative note. |
+| 6.1 | Note: providing timezones recommended | - | informative | Informative note. |
 | 6.2 | GeospatiallyContainsRelation follows `geof:sfContains` | `sat` (`.geoContains`), `Cmp.geoContains` | parameter | Argument order chosen (Observation 7). |
 | 6.2 | MUST consider the relation when it overlaps the region of interest | `MustConsiderGeo`, `PruneRespectsGeo` | full | Overlap test is a parameter. |
 | 6.2 | `tree:path` MUST refer to a WKT literal | `GeoPathWkt` | full | |
 | 7 | Search forms via Hydra IRI templates linked with `tree:search` | `SearchForm`, `Mapping`, `readMapping`, `searchForms` | full | |
-| 7 | IRI template expansion (RFC 6570) | `TPart`, `parseTemplate`, `expand` | simplified | Only `{v}` and `{?a,b}`; percent-encoding a parameter. |
+| 7 | IRI template expansion (RFC 6570) | `Expander`, `fillFormWith`, `FormSoundWith`, `fillForm_eq_with`, `TPart`, `parseTemplate`, `expand` | parameter | RFC 6570 expansion is the explicit argument `ex : Expander` of `fillFormWith` and `FormSoundWith`; `expand` (only `{v}` and `{?a,b}`, percent-encoding a parameter) is the instance the examples use. |
 | 7.1 | XYZ tile properties `tree:longitudeTile`, `tree:latitudeTile`, `tree:zoom` | `longitudeTile`, `latitudeTile`, `zoom`, `tiles_fill`, `tiles_required` | full | |
 | 7.1 | "All properties expect positive integers" | `PositiveParams`, `tiles_zero` | full | Conflicts with zoom 0 (Observation 8). |
 | 7.1 | Quad tree: zoom = depth; 1 tile at zoom 0, 4 at zoom 1 | `tilesAtZoom`, `ValidTile`, `tileChildren`, `tileChildren_valid`, `tiles_counts` | full | |
@@ -84,19 +84,19 @@
 | 8.1.4, 8.2.10–11 | ConditionalImport, `tree:import`, `tree:conditionalImport` | `specClasses`, `specProps` | simplified | Vocabulary only; the import behaviour has no further definition in the text. |
 | 8.2.1–8.2.16 | Properties with domain and range | `specProps`, `domainRangeViolations`, `overview2_domain_range` | full | Read as constraints (Observation 9). |
 | 8 | Comparison with the published vocabulary file | `vocabFileProps`, `vocabDiffs`, `vocab_diffs` | full | Observation 9. |
-| Conformance | RFC 2119 conventions, examples and notes informative | - | omitted | Editorial. |
+| Conformance | RFC 2119 conventions, examples and notes informative | - | informative | Editorial. |
 
 ### Linked Data Event Streams
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, 1 | Abstract, introduction, figure | - | omitted | Non-normative. |
+| Abstract, 1 | Abstract, introduction, figure | - | informative | Non-normative. |
 | 2 | LDES: members that cannot be updated or removed; append-only | `AppendOnly` | full | |
-| 2 | Client, server, consumer, producer terminology | `Event`, `firstRun` | simplified | Roles implicit in the functions. |
+| 2 | Client, server, consumer, producer terminology | `Event`, `firstRun` | informative | Terminology; the requirements on clients are separate rows. |
 | 2 | Root node / subsequent node; synchronization run | `initRun`, `unorderedRun` | full | |
 | 2 | Immutable node: re-fetching gives no new members | `ImmutableNode` | full | |
 | 2 | Chronological order, version order | `ChronoOk`, `versionKey` | full | |
-| 2 | View; multiple views | `initRun` | simplified | One view per run; selection out of scope. |
+| 2 | View; multiple views | `initRun` | informative | States that views exist; the requirement on initialization is the 3.1 row. |
 | 2 | Retention policy on the root node | `Context.retentionPolicies` | full | |
 | 2 | Note: `tree:member` object can only be an IRI | `memberObjectsAreIris`, `obs_member_iris` | full | |
 | 2 | Examples (observations, address records) | `obs_init`, `obs_init_redirect`, `addr_member` | full | |
@@ -109,12 +109,12 @@
 | 3 | No state yet → MUST perform an initialization run | `firstRun` | full | |
 | 3.1 | MUST dereference I; `?s tree:view <>` once → root and stream; multiple → MUST error | `initRun`, `initRun_ambiguous`, `init_two_views` | full | |
 | 3.1 | Else `I tree:view ?o` once → I stream, ?o root, MUST dereference ?o; else SHOULD error | `initRun`, `init_overview` | full | |
-| 3.1 | MAY extend dereferencing with source selection | - | omitted | Unspecified extension. |
+| 3.1 | MAY extend dereferencing with source selection | - | informative | Permission with no content. |
 | 3.1 | MUST initiate state with context from the root | `State.init`, `extractContext` | full | |
 | 3.1 | MUST process the root like any node | `firstRun` | full | |
 | 3.1 | Subsequent runs MUST consult the state | `nextRun`, `obs_second_run` | full | |
 | 3.2 | MUST emit a member only once | `emitNew`, `emitNew_fresh`, `obs_second_run` | full | |
-| 3.2 | Notes: dropping members of immutable pages; last timestamp as bookmark | `State.bookmark` | simplified | Field only; safety not proved. |
+| 3.2 | Notes: dropping members of immutable pages; last timestamp as bookmark | `State.bookmark` | informative | Notes and a MAY (bookmark), no requirement; the state field `State.bookmark` is kept. |
 | 3.2 | SHOULD check immutability: `ldes:immutable true`, Cache-Control, MAY relation upper bound | `isImmutable`, `directives`, `ctx_example`, `cache_control_immutable` | full | Item 3 passed in as a flag. |
 | 3.2 | SHOULD not fetch an immutable node more than once | `State.immutableSeen`, `unorderedRun` | full | |
 | 3.2 | MUST be able to resume; SHOULD keep a frontier; MAY use bookmark | `State.frontier`, `nextRun` | full | |
@@ -126,14 +126,14 @@
 | 3.3 | Accept header MUST be set | `Request`, `RequestOk` | full | |
 | 3.3 | SHOULD inspect Cache-Control | `isImmutable` | full | |
 | 3.3 | MUST follow redirects | `Deref` | parameter | |
-| 3.3 | SHOULD support If-None-Match and 304 | `classify` (`.notModified`), `Request.ifNoneMatch` | simplified | 304 handled as "nothing new"; the request side is a record. |
+| 3.3 | SHOULD support If-None-Match and 304 | `RequestUsesEtag`, `requestFor`, `requestFor_ok`, `etag_request`, `classify`, `notModified_classified`, `Request.ifNoneMatch` | full | The request for a page carries the stored ETag as If-None-Match (`requestFor`); a 304 is classified as not modified and adds no page data to a run. |
 | 3.3 | MUST retry with back-off on 408, 425, 429, 500, 502, 503, 504 | `retryCodes`, `classify`, `BackoffOk`, `fetchWithRetry`, `retry_example`, `classify_table` | full | Retry bound is a modelling choice. |
 | 3.3 | MAY handle 401 with authorization | `classify` (`authSupported`) | full | Observation 15. |
 | 3.3 | MUST process 410 as an empty page | `effectiveData`, `gone_empty` | full | |
 | 3.3 | MUST abort on any other 4xx or 5xx | `classify_abort`, `unorderedRun` | full | |
 | 3.4 | Unordered: SHOULD emit as soon as extracted | `emitNew`, `unorderedRun` | full | |
 | 3.4 | Ordered: MUST ensure no other member can precede; extra conditions MUST be checked | `canEmit`, `canEmit_safe`, `orderedRun`, `ordered_run_example` | full | Overall run correctness not proved. |
-| 3.4 | MAY support specialised content types and profiles | - | omitted | Optional, unspecified. |
+| 3.4 | MAY support specialised content types and profiles | - | informative | Permission with no content. |
 | 3.4 | Member extraction: `<ES> tree:member ?m`, star pattern in default graph, named graph m, recursion on blank nodes, no blank node twice | `members`, `memberQuads`, `memberQuads_sub`, `m1_extracted` | full | |
 | 3.4 | Ordered without profile MUST order members by timestamp/sequence path | `memberKey`, `sortBy`, `length_sortBy` | full | |
 | 3.5.1 | Unordered: relations via `<> tree:relation ?r`, `?r tree:node ?n`, each distinct n dereferenced | `unorderedRun` | full | |
@@ -152,20 +152,20 @@
 | 4.3 | Version properties (versionOf, create/update/delete objects, paths default `rdf:type`) | `extractContext`, `versionAction`, `versionOf`, `versions_example` | full | Delete tested before create and update. |
 | 4.3 | MUST use versionTimestampPath / versionSequencePath to select the latest | `versionKey`, `latestVersion`, `versions_example` | full | |
 | 4.3 | Transactions: path, finalized path, finalized object (default true) | `transactionId`, `finalizesTransaction`, `txCommitPoints`, `transactions_example` | full | |
-| 4.3 | MAY assume payload in named graph; MUST be able to find the group again | `namedGraphPayload`, `addr_member` | simplified | Lookup function only. |
+| 4.3 | MAY assume payload in named graph; MUST be able to find the group again | `namedGraphPayload`, `namedGraphPayload_find`, `addr_member` | full | The payload is the quads whose graph is the member IRI; `namedGraphPayload_find` proves the group is found again exactly by that IRI. |
 | 4.4 | No policy → all members available; policy → none outside it | `available`, `available_nil` | full | Several policies combined by AND (Observation 13). |
 | 4.4 | Policy entity without statements → keeps nothing | `retainedBy`, `empty_policy_keeps_nothing`, `ctx_example` | full | |
 | 4.4 | Policy on root or through `tree:viewDescription`; MUST look both ways | `extractContext`, `ctx_example` | full | |
 | 4.4 | `ldes:startingFrom`, `fullLogDuration`, `versionAmount`, `versionDuration`, `versionDeleteDuration` | `Policy.design`, `retainedBy`, `readPolicy`, `retention_example` | simplified | Combination is a chosen reading (Observation 13); durations via a parameter. |
 | 4.4 | MUST use a safe clock buffer; timestamps vs current time minus durations | `retainedBy` (`buf`) | simplified | Buffer shrinks windows (Observation 14). |
 | 4.4 | Legacy DurationAgoPolicy, LatestVersionSubset (amount default 1), PointInTimePolicy MUST remain supported | `Policy`, `retainedBy`, `readPolicy`, `legacy_policies` | full | |
-| 4.4 | Retention overview figure | - | omitted | Image. |
+| 4.4 | Retention overview figure | - | informative | Image only; states no requirement. |
 
 ### Triple Pattern Fragments
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, SotD, Introduction | Abstract, status, introduction, conventions | - | omitted | Non-normative. |
+| Abstract, SotD, Introduction | Abstract, status, introduction, conventions | - | informative | Non-normative. |
 | Overview | Clients ask for a triple pattern; servers answer with a fragment; no protocol details | `Server.serve` | full | |
 | Definition / data | MUST contain all matching triples; MAY other dataset triples | `matching`, `DataOk`, `refFragment_data` | full | |
 | Definition / metadata | MUST contain a `void:triples` estimate; MAY more metadata | `estimate`, `EstimateOk` | full | |
@@ -176,7 +176,7 @@
 | Definition | SHOULD be paged | `chunk` | full | |
 | Definition | MUST support at least one RDF representation; MUST indicate the MIME type | `Server.isRdf`, `ServerOk` | parameter | MIME types are strings. |
 | Definition | Single-graph syntaxes: same graph; multi-graph: data default, metadata and controls non-default | `Serialization`, `SerializationOk`, `serialization_examples` | full | |
-| Data | Matching triples; SHOULD consistent order | `matching` | simplified | Order is list order. |
+| Data | Matching triples; SHOULD consistent order | `matching`, `StrictTotalOn`, `DataConsistentOrder`, `f0_ordered` | full | Matches are all listed (`DataOk`); the data is in one fixed strict total order `lt` for every fragment (`DataConsistentOrder`). |
 | Data | MUST NOT contain blank nodes; skolemization RECOMMENDED | `noBnode`, `DataNoBnodes`, `refFragment_noBnodes` | full | Skolemization assumed of the input. |
 | Data | Multi-graph: data in default graph | `SerializationOk` | full | |
 | Metadata | Triple (fragment IRI, `void:triples`, integer) in each fragment and page | `estimate`, `PageOk` | full | |
@@ -188,9 +188,9 @@
 | Controls | MUST be a Hydra form with the snippet's structure; attached to the dataset; fragment listed as `void:subset` | `readControl`, `ControlsOk`, `snippet_control`, `snippet_subset` | full | |
 | Controls | Snippet's IRIs and parameter names MUST be adjusted per server | `Control` | full | Template and names are data. |
 | Controls | Clients MUST NOT need prior knowledge; MUST interpret controls; MUST NOT deconstruct IRIs | `ClientUsesControls` | simplified | Client as a function of fragment and selector. |
-| Controls | Equivalent HTML form | - | omitted | Example in HTML; no formal content beyond the Hydra form. |
+| Controls | Equivalent HTML form | - | informative | Example in HTML; no formal content beyond the Hydra form. |
 | Controls | Parameter strings: IRI, text literal, language literal (lower case), typed literal, variable (empty or `?word`) | `encodeParam`, `decodeParam`, `isWord`, `encodings`, `decodings`, `encoding_roundtrip_quote` | full | Inverse property checked on examples only. |
-| Controls | Editor's issue notes (Hydra issue 30; `{ ?s ?p ?s }`) | `PTerm.matches` | simplified | Repeated variables not joined (Observation 16). |
+| Controls | Editor's issue notes (Hydra issue 30; `{ ?s ?p ?s }`) | `PTerm.matches` | informative | Editor's note, no requirement; the translation chose independent variables (Observation 16, `PTerm.matches`). |
 | Controls | Multi-graph: controls in non-default graph, SHOULD be related | `SerializationOk`, `GraphRelated` | full | |
 | Paging | Page data MUST be a subset; SHOULD chunk by size n; SHOULD one page per triple; MAY other triples | `PageOk`, `chunk`, `chunk_flatten`, `chunk_example` | full | |
 | Paging | MUST link page to fragment with `hydra:view`; SHOULD all metadata; MUST `void:triples` | `PageOk` | full | Subject chosen as the fragment (Observation 17). |
@@ -199,7 +199,7 @@
 | Paging | Empty page; MAY page numbers; clients MUST NOT deconstruct page IRIs | `Fragment.empty`, `ClientUsesControls` | simplified | As the client row. |
 | Servers | MUST offer all fragments of the dataset; ≥1 RDF representation | `ServerOk` | full | |
 | Servers | Canonical IRI; all representations through it; SHOULD NOT own IRIs; consistent representations MUST | `Server.iriOf`, `Server.reps`, `ServerOk` | full | "SHOULD NOT own IRI" implicit (one IRI per fragment). |
-| Servers | MAY offer other Linked Data Fragments | - | omitted | Permission with no content. |
+| Servers | MAY offer other Linked Data Fragments | - | informative | Permission with no content. |
 | HTTP | IRI templates are server-chosen (examples) | `Search.expand`, `http_templates` | full | |
 | HTTP | Content negotiation on the canonical IRI | `Server.reps` | parameter | |
 | HTTP | CORS `Access-Control-Allow-Origin: *` (should) | `CorsOk` | full | |

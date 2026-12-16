@@ -386,4 +386,12 @@ theorem cache_control_immutable :
     isImmutable ⟨rootIri, 200, [("cache-control", "max-age=60")], []⟩ false = false := by
   decide +kernel
 
+/-- 3.3: a state holding the ETag of a page sends it as If-None-Match; a page without a stored ETag
+sends none. -/
+theorem etag_request :
+    let s := { State.init verCtx with etags := [("http://example.org/p", "\"v1\"")] }
+    (requestFor s "http://example.org/p" "text/turtle").ifNoneMatch = some "\"v1\"" ∧
+    (requestFor s "http://example.org/q" "text/turtle").ifNoneMatch = none := by
+  intros; exact ⟨rfl, rfl⟩
+
 end Owl2Verify.SemWeb.Full.TreeLdes.LdesExamples

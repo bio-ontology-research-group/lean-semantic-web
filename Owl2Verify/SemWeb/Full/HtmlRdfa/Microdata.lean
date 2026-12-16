@@ -200,6 +200,29 @@ def mdDouble (s : Str) : Bool :=
   let m := match s with | '-' :: r => r | r => r
   isDouble s && startsDigit m && !s.contains 'I' && !s.contains 'N'
 
+/-- What Microdata to RDF takes from HTML5 and the URL Standard: "absolute URL" (§6.1, "defined in
+[HTML5]"), the "canonicalized fragment" ("defined in [URL]"), the HTML5 microsyntaxes of the
+`meter`, `data` and `time` values ("a valid integer", "a valid floating-point number", "a valid date
+string", ...), and the document base ("defined in [HTML5]"). -/
+structure Html5Syntax where
+  /-- "absolute URL" -/
+  absoluteUrl : Str → Bool
+  /-- "canonicalized fragment" of a name -/
+  canonicalFragment : Str → Str
+  /-- "a valid integer" with "the lexical form of xsd:integer" -/
+  validInteger : Str → Bool
+  /-- "a valid floating-point number" with "the lexical form of xsd:double" -/
+  validFloat : Str → Bool
+  validDate : Str → Bool
+  validTime : Str → Bool
+  validDateTime : Str → Bool
+  validMonth : Str → Bool
+  validYear : Str → Bool
+  validDuration : Str → Bool
+  /-- "document base" of a document; `none` uses the first `base` element and the environment's
+  resolver. -/
+  documentBaseUrl : Option (Document → IRI)
+
 /-- The value of a property: an item (to be converted) or an RDF term. -/
 inductive PValue where
   | item (p : Path)
@@ -214,7 +237,7 @@ def langLit (lang : Option Str) (v : Str) : Term :=
 def typedLit (v : Str) (t : String) : Term := .lit (.typed v (xsdName t.toList))
 
 /-- §6.1 "property value", case by case. -/
-def propertyValue (resolve : IRI → Str → IRI) (base : IRI) (dfltLang : Option Str)
+def propertyValue (H : Html5Syntax) (resolve : IRI → Str → IRI) (base : IRI) (dfltLang : Option Str)
     (root : Node) (p : Path) : PValue :=
   let name := nameAt root p
   let lang := languageAt dfltLang root p
@@ -226,18 +249,18 @@ def propertyValue (resolve : IRI → Str → IRI) (base : IRI) (dfltLang : Optio
       | none => [])))
   else if name == hs% "meter" || name == hs% "data" then
     let v := (attrAt root p (hs% "value")).getD []
-    .term (if mdInteger v then typedLit v "integer" else if mdDouble v then typedLit v "double"
+    .term (if H.validInteger v then typedLit v "integer" else if H.validFloat v then typedLit v "double"
       else .lit (.plain v none))
   else if name == hs% "meta" && hasAttr root p (hs% "content") then
     .term (langLit lang ((attrAt root p (hs% "content")).getD []))
   else if name == hs% "time" then
     let v := match attrAt root p (hs% "datetime") with | some d => d | none => text
-    .term (if mdDate v then typedLit v "date"
-      else if mdTime v then typedLit v "time"
-      else if mdDateTime v then typedLit v "dateTime"
-      else if mdGYearMonth v then typedLit v "gYearMonth"
-      else if mdGYear v then typedLit v "gYear"
-      else if mdDuration v then typedLit v "duration"
+    .term (if H.validDate v then typedLit v "date"
+      else if H.validTime v then typedLit v "time"
+      else if H.validDateTime v then typedLit v "dateTime"
+      else if H.validMonth v then typedLit v "gYearMonth"
+      else if H.validYear v then typedLit v "gYear"
+      else if H.validDuration v then typedLit v "duration"
       else langLit lang v)
   else .term (langLit lang text)
 
@@ -327,13 +350,13 @@ def canonFragment (s : Str) : Str :=
   s.flatMap (fun c => if c.toNat < 0x20 then ['%', hexDigit (c.toNat / 16), hexDigit (c.toNat % 16)] else [c])
 
 /-- §6.4 Generate Predicate URI. -/
-def generatePredicateURI (base : IRI) (ctx : EvalContext) (name : Str) : IRI :=
+def generatePredicateURI (H : Html5Syntax) (base : IRI) (ctx : EvalContext) (name : Str) : IRI :=
   -- 1. "If name is an absolute URL, return name as a URI reference."
-  if isAbsIRI name then name
+  if H.absoluteUrl name then name
   else match ctx.currentType with
     -- 2. "If current type from context is null ... Return the URI reference that is the document
     --    base with its fragment set to the canonicalized fragment value of name."
-    | none => stripFragment base ++ ['#'] ++ canonFragment name
+    | none => stripFragment base ++ ['#'] ++ H.canonicalFragment name
     | some _ =>
       -- 3. "Set expandedURI to the URI reference constructed by appending the canonicalized
       --    fragment value of name to current vocabulary, separated by a U+0023 NUMBER SIGN
@@ -341,7 +364,7 @@ def generatePredicateURI (base : IRI) (ctx : EvalContext) (name : Str) : IRI :=
       let v := ctx.currentVocabulary.getD []
       let sep := match v.getLast? with | some '#' => [] | some '/' => [] | _ => ['#']
       -- 4. "Return expandedURI."
-      v ++ sep ++ canonFragment name
+      v ++ sep ++ H.canonicalFragment name
 
 /-- §6.3 step 7, as written: "construct vocab by removing everything following the last SOLIDUS
 U+002F ("/") or NUMBER SIGN U+0023 ("#") from the path component of type" (the fragment is not
@@ -360,6 +383,22 @@ def vocabFromType (t : IRI) : IRI :=
 
 /-! ## §6.2, §6.3 and A.2: the conversion -/
 
+/-- The stand-ins used for the examples: the scheme test for absolute URLs, the percent escaping of
+the characters the text names, and the HTML5 microsyntaxes approximated by restrictions of the XSD
+lexical forms (see the Observations). -/
+def html5Default : Html5Syntax where
+  absoluteUrl := isAbsIRI
+  canonicalFragment := canonFragment
+  validInteger := mdInteger
+  validFloat := mdDouble
+  validDate := mdDate
+  validTime := mdTime
+  validDateTime := mdDateTime
+  validMonth := mdGYearMonth
+  validYear := mdGYear
+  validDuration := mdDuration
+  documentBaseUrl := none
+
 structure Env where
   registry : Registry := defaultRegistry
   resolve : IRI → Str → IRI := simpleResolve
@@ -367,6 +406,8 @@ structure Env where
   vocabOf : IRI → IRI := vocabFromType
   /-- Appendix A: whether `itemprop-reverse` is processed. -/
   reverse : Bool := true
+  /-- The notions taken from HTML5 and the URL Standard. -/
+  html5 : Html5Syntax := html5Default
 
 /-- The state: "memory" (items to subjects), the blank-node counter, the triples. -/
 structure MState where
@@ -395,13 +436,13 @@ def generateTriples (env : Env) (base : IRI) (dfltLang : Option Str) (root : Nod
         match attrAt root item aItemid with
         | some id =>
           let g := env.resolve base id
-          if isAbsIRI g then (.iri g, st) else (.bnode (.gen st.next), { st with next := st.next + 1 })
+          if env.html5.absoluteUrl g then (.iri g, st) else (.bnode (.gen st.next), { st with next := st.next + 1 })
         | none => (.bnode (.gen st.next), { st with next := st.next + 1 })
     -- 2. "Add a mapping from item to subject in memory"
     let st := if st.memory.any (fun e => e.1 == item) then st else { st with memory := st.memory ++ [(item, subject)] }
     -- 3. rdf:type for each absolute type
     let types := itemTypes root item
-    let st := types.foldl (fun st t => if isAbsIRI t then st.emit ⟨subject, rdfType, .res (.iri t)⟩ else st) st
+    let st := types.foldl (fun st t => if env.html5.absoluteUrl t then st.emit ⟨subject, rdfType, .res (.iri t)⟩ else st) st
     -- 4, 5. type: the first itemtype, otherwise the current type
     let type : Option IRI := match types.head? with | some t => some t | none => ctx.currentType
     -- 6, 7. vocab: a registry prefix, otherwise derived from type
@@ -416,9 +457,9 @@ def generateTriples (env : Env) (base : IRI) (dfltLang : Option Str) (root : Nod
     let pctx : EvalContext := { ctx with currentType := type }
     let st := (itemProperties root item).foldl (fun st el =>
       (propertyNames aItemprop root el).foldl (fun st name =>
-        let predicate := generatePredicateURI base pctx name
+        let predicate := generatePredicateURI env.html5 base pctx name
         let (value, st) : Term × MState :=
-          match propertyValue env.resolve base dfltLang root el with
+          match propertyValue env.html5 env.resolve base dfltLang root el with
           | .item p => let (s, st) := generateTriples env base dfltLang root fuel pctx p st; (.res s, st)
           | .term t => (t, st)
         let st := st.emit ⟨subject, predicate, value⟩
@@ -427,8 +468,8 @@ def generateTriples (env : Env) (base : IRI) (dfltLang : Option Str) (root : Nod
     let st := if !env.reverse then st else
       (reverseProperties root item).foldl (fun st el =>
         (propertyNames aItempropReverse root el).foldl (fun st name =>
-          let predicate := generatePredicateURI base pctx name
-          match propertyValue env.resolve base dfltLang root el with
+          let predicate := generatePredicateURI env.html5 base pctx name
+          match propertyValue env.html5 env.resolve base dfltLang root el with
           | .item p =>
             let (s, st) := generateTriples env base dfltLang root fuel pctx p st
             st.emit ⟨s, predicate, .res subject⟩
@@ -442,6 +483,9 @@ def generateTriples (env : Env) (base : IRI) (dfltLang : Option Str) (root : Nod
 triples for that item using the evaluation context." The document base is the address or the
 `base` element (HTML5 "Resolving URLs"; the stand-in looks for the first `base` element). -/
 def documentBase (env : Env) (d : Document) : IRI :=
+  match env.html5.documentBaseUrl with
+  | some f => f d
+  | none =>
   match (elementPaths [] d.root).find? (fun p => nameAt d.root p == hs% "base" && hasAttr d.root p (hs% "href")) with
   | some p => env.resolve d.address ((attrAt d.root p (hs% "href")).getD [])
   | none => d.address

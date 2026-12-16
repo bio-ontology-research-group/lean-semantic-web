@@ -12,15 +12,13 @@
   not edited; its `rdfbased_lv_not_disjoint` is reused in `proofsketch_step1_domains_overlap`).
 
 Lean module: `Owl2Verify.SemWeb.Full.OwlRdfBasedFull` (top file `Owl2Verify/SemWeb/Full/OwlRdfBasedFull.lean`,
-parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` under
+parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation`, `Notes` under
 `Owl2Verify/SemWeb/Full/OwlRdfBasedFull/`).
 
 ## Summary
 
-- 283 items: 259 full, 8 simplified, 5 parameter, 11 omitted (before the completion pass of December 2026:
-  267 items, 240 / 12 / 5 / 10).
-- 3,496 Lean lines (7 files), 73 theorems and examples (before: 3,105 lines, 57); no sorry, axioms only propext,
-  Classical.choice, Quot.sound.
+- 283 items: 260 full, 7 simplified, 6 parameter, 1 omitted, 9 informative.
+- 3,528 Lean lines (8 files); 70 theorems; no sorry, axioms only propext, Classical.choice, Quot.sound.
 - Every row of Tables 3.1-3.4, 4.1, 5.1-5.15, 6.1-6.5 and 8.1-8.6 is a separate Lean field or list entry.
   Tables 5.2 and 5.3 are data (31 + 33 and 55 + 9 rows) read by one interpreter; the check
   `table32_covered_by_52_53` proves every IRI of Table 3.2 has exactly one row there.
@@ -42,18 +40,18 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction (informative): overview, parts hierarchy Figure 1 | — | omitted | informative; the parts hierarchy is formalised through Tables 4.1 / 5.1 |
-| 1 | RFC 2119 keywords | — | omitted | no formal content |
+| 1 | Introduction (informative): overview, parts hierarchy Figure 1 | — | informative | informative; the parts hierarchy is formalised through Tables 4.1 / 5.1 |
+| 1 | RFC 2119 keywords | — | informative | no formal content |
 | 2.1 | RDF graph = set of RDF triples ("OWL 2 Full ontology") | `Graph`, `Graph.ofList` | full | sets as predicates (graphs may be infinite) |
 | 2.1 | IRIs (RFC 3987) instead of URI references | `IRI`, `IRI.name` | simplified | reserved vocabularies enumerated, other IRIs are `ex n`; IRI syntax not modelled |
 | 2.1 | Triple restriction of RDF Concepts 6.1 (subject IRI/blank, predicate IRI) | `Triple.isStandard`, `Graph.isStandard` | full |  |
 | 2.1 | Generalized RDF triples MAY be used | `Triple` (generalized), `Term`, `Literal` | full | all positions take any term |
 | 2.1 | Terminology: OWL 2 Full, OWL 2 Full ontology | `Graph` | full |  |
-| 2.2 | Content of ontologies (informative) | — | omitted | informative, refers to Structural Specification |
+| 2.2 | Content of ontologies (informative) | — | informative | informative, refers to Structural Specification |
 | 3.1 | Table 3.1 Standard Prefixes (4 rows) | `Pfx`, `standardPrefixes`, `table3_prefixes_standard` | full |  |
 | 3.2 | Table 3.2 OWL 2 RDF-Based Vocabulary (77 IRIs) | `OwlV`, `OwlV.all`, `table3_sizes`, `owlV_all_complete` | full |  |
 | 3.2 | owl:onProperties optional ("Implementations are not required to support") | `Table56.someValuesFrom_n`, `allValuesFrom_n`, `Table84` rows | full | the rows are included unconditionally (Definition 4.2 lists them); optionality is an implementation remark |
-| 3.2 | owl:DataRange deprecated; rdfs:Datatype SHOULD be used | — | omitted | usage recommendation, no formal content |
+| 3.2 | owl:DataRange deprecated; rdfs:Datatype SHOULD be used | `AvoidsDataRange`, `avoidsDataRange_examples` | full | the SHOULD stated as a predicate on graphs: owl:DataRange occurs in no triple; checked on a declaration with rdfs:Datatype and one with owl:DataRange |
 | 3.3 | Table 3.3 Datatypes (33 IRIs) | `DtName`, `DtName.all` | full |  |
 | 3.3 | Datatypes are those of Structural Specification Section 4 (and rdf:XMLLiteral, RDF Semantics 3.1) | `DatatypeSpec.spec` | parameter | LS/VS/L2V/FS/F2V delegated |
 | 3.4 | Table 3.4 Facets (9 IRIs) | `FacetName`, `FacetName.all` | full |  |
@@ -263,7 +261,7 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 5.15 | Table 5.15 row … if-then-exists | `Table515.npa_value_ex` | full |  |
 | 5.15 | Note: the owl:targetValue form coerces the target into a data value | `npa_targetValue_coerced` | full | proved |
 | 5 | All of Section 5 | `Sec5` | full |  |
-| 6 | Introduction: no normative axiomatic triples (informative) | — | omitted | no formal content |
+| 6 | Introduction: no normative axiomatic triples (informative) | — | informative | no formal content |
 | 6.1 | Examples (1)–(5) and their restatement as conditions | `sec61Examples`, `sec61Examples_are_axioms`, `sec61_restated` | full | proved |
 | 6.2 | Correspondence of Table 5.2 / 5.1 / datatype conditions to axiomatic triples | `classOf`, `SetRef.le`, `memsOf`, `derivable`, `classOf_sound`, `derivable_sound` | full | soundness proved; text says "owl:subClassOf" (Observation 5) |
 | 6.3 | Correspondence of Table 5.3 / facet conditions to axiomatic triples; exceptions top properties | `derivable`, `derivable_sound` | full |  |
@@ -280,11 +278,11 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 7.1 | G1 OWL 2 RDF-Based entails G2 | `ex71_G1_entails_G2` | full | proved for every datatype map |
 | 7.2 | Technical note: corresponding datatype map F(D) | `DirectDatatypeMap`, `translateDM`, `translateDM_table33` | full | ⋅FS indexed by datatype (Observation 8) |
 | 7.2 | Theorem 7.1 (Correspondence Theorem) | `Theorem71` | parameter | stated claim over delegated parameters; not proved |
-| 7.3 | Definition (Balanced) | `Balanced`, `HeaderCond`, `LitOcc`, `SubGraph`, `CPView` | simplified | CP outputs (entity types, encodings of constructs) are parameters: they belong to the canonical parsing of the Mapping to RDF Graphs, which this module may not import |
+| 7.3 | Definition (Balanced) | `Balanced`, `HeaderCond`, `LitOcc`, `SubGraph`, `CPView` | parameter | the outputs of the canonical parsing process of the Mapping to RDF Graphs (entity types, encodings of constructs) are the explicit structure `CPView`; every condition of the definition is translated |
 | 7.3 | Condition 2.1: entity types and their vocabulary class IRIs (Mapping Table 7) | `EntityType`, `EntityType.vocabClass`, `CPView.typing` | full | the entity types found by CP stay a parameter (`CPView.entityType`) |
 | 7.3 | Balancing Lemma, valid inputs | `ValidInput` | full |  |
 | 7.3 | Balancing Lemma | `BalancingLemma` | simplified | stated claim, not proved; "an algorithm exists that terminates" is a total function `alg` on graph pairs (output independent of D); computability is not expressed because graphs are predicates |
-| 7.3 | Proof of the Balancing Lemma (steps 1–11, A–D) | — | omitted | informative proof sketch over delegated CP |
+| 7.3 | Proof of the Balancing Lemma (steps 1–11, A–D) | — | informative | informative proof sketch over delegated CP |
 | 7.3 | Proof of the theorem from the lemma (relationships 1–3) | `BalancedEntailment`, `theorem71_of_parts` | full | the composition step is proved; relationship 4 stays a stated claim |
 | 7.3 | Step 1: construction of J (ΔI := IR, ΔD := LV) | `proofsketch_step1_domains_overlap` | simplified | only the domain clash is formalised (earlier audit's slip) |
 | 7.3 | Step 2 example calculation | `step2_example` | full | proved |
@@ -318,13 +316,13 @@ parts `Vocab`, `Interp`, `Conditions`, `Axiomatic`, `Appendix`, `Validation` und
 | 9 | Generalized Graph Syntax [EXT]: IRIs, generalized triples; OWL 1 graphs still legal | `Triple`, `Graph.isStandard` | full | standard graphs are a special case of `Graph` |
 | 9 | Facets for Datatypes [EXT] | Section 4.1 / 4.2 rows (`Datatype.FS`, `FacetConds`) | full |  |
 | 9 | Correspondence Theorem and Comprehension Conditions [DEV]: comprehension + Section 5 inconsistent (Issue 119) | `no_owl2_interp_with_comprehension` | full | proved |
-| 9 | Flawed Semantics of Language Constructs with Argument Lists [DEV] (Issue 120) | — | omitted | the OWL 1 conditions are not quoted in this document (would need the OWL 1 RDF-Compatible Semantics); the revised conditions are Tables 5.4 / 5.5 |
-| 9 | Incomplete Semantics of owl:AllDifferent [EXT] | — | omitted | the missing OWL 1 condition is not named in the text; the current conditions are Table 5.10 |
+| 9 | Flawed Semantics of Language Constructs with Argument Lists [DEV] (Issue 120) | — | informative | history of the change from OWL 1 (the OWL 1 conditions are not in this text); the revised conditions are Tables 5.4 / 5.5 |
+| 9 | Incomplete Semantics of owl:AllDifferent [EXT] | — | informative | history of the change from OWL 1; the added condition is Table 5.10 |
 | 9 | Aligned Semantics of owl:DataRange and rdfs:Datatype [EXT] | `dataRange_equiv_datatype` | full | proved |
 | 9 | Ontology Properties as Annotation Properties [EXT] | `ontology_props_are_annotation_props` | full | proved for owl:backwardCompatibleWith, owl:incompatibleWith, owl:priorVersion |
 | 9 | Nonempty Data Value Enumerations [DEV]: prevents owl:Nothing becoming a datatype | `Owl1OneOfDt`, `owl1_oneOf_dt_makes_nothing_datatype` | full | proved: the OWL 1 form of the row makes I(owl:Nothing) ∈ IDC in every interpretation |
-| 9 | Terminological clarifications, modified abbreviations, tuple notation [NOM]; deprecated owl:DataRange [DPR] | — | omitted | no formal content |
-| 10–12 | Change log, acknowledgments, references | — | omitted | no formal content |
+| 9 | Terminological clarifications, modified abbreviations, tuple notation [NOM]; deprecated owl:DataRange [DPR] | — | informative | no formal content |
+| 10–12 | Change log, acknowledgments, references | — | informative | no formal content |
 
 ## Validation
 

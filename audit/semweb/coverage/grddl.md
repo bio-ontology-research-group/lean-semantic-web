@@ -6,22 +6,22 @@
 - GRDDL Test Cases, W3C Recommendation 11 September 2007, http://www.w3.org/TR/2007/REC-grddl-tests-20070911/ (fetched from https://www.w3.org/TR/grddl-tests/; editor Chimezie Ogbuji). Saved: `.../src/grddl-tests.html` (text copy `grddl-tests.txt`).
 - Errata page linked from the Recommendation, https://www.w3.org/2001/sw/grddl-wg/grddl-errata (revision 1.2, 3 November 2007). Saved: `.../src/errata.html`. One entry: misspelled and duplicated words; no formal content, nothing to change in the model.
 - Test material used by the checks (inputs, expected outputs, namespace and profile documents, stylesheets), fetched from `https://www.w3.org/2001/sw/grddl-wg/td/`. Saved under `.../src/tests/` (30 files). These are today's served copies; Observation 8 notes where they differ from the 2007 outputs.
-- Lean files: `Owl2Verify/SemWeb/Full/Grddl.lean` (umbrella) and `Owl2Verify/SemWeb/Full/Grddl/{Basic,Discovery,Rules,Agent,TestKit,Props,SpecExamples,Tests}.lean`, namespace `Owl2Verify.SemWeb.Full.Grddl`. The module imports no other `Owl2Verify` module: RDF terms and graphs, merge, and a small XPath data model are defined locally. There is no earlier fragment module or audit report for GRDDL, so every observation below is new.
+- Lean files: `Owl2Verify/SemWeb/Full/Grddl.lean` (umbrella) and `Owl2Verify/SemWeb/Full/Grddl/{Basic,Discovery,Rules,Agent,Complete,TestKit,Props,SpecExamples,Tests}.lean`, namespace `Owl2Verify.SemWeb.Full.Grddl`. The module imports no other `Owl2Verify` module: RDF terms and graphs, merge, and a small XPath data model are defined locally. There is no earlier fragment module or audit report for GRDDL, so every observation below is new.
 
 ## Summary
 
-- Inventory: 92 items, of which 52 full, 20 simplified, 7 parameter, 13 omitted. One row per normative assertion (the document marks 11 with an `assertion` class and an id), one row per other definition, piece of advice with checkable content, vocabulary term and appendix rule, plus rows for the test-case document.
-- Lean: 2435 lines in 9 files; 94 theorems (no `example` declarations), of which 50 are `decide` / `decide +kernel` checks (document examples, test cases, vocabulary data) and the rest proofs. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; every theorem depends at most on `propext`, `Classical.choice`, `Quot.sound`.
+- Inventory: 92 items, of which 57 full, 16 simplified, 7 parameter, 1 omitted, 11 informative. One row per normative assertion (the document marks 11 with an `assertion` class and an id), one row per other definition, piece of advice with checkable content, vocabulary term and appendix rule, plus rows for the test-case document.
+- Lean: 2687 lines in 10 files; 94 theorems (no `example` declarations), of which 50 are `decide` / `decide +kernel` checks (document examples, test cases, vocabulary data) and the rest proofs. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; every theorem depends at most on `propext`, `Classical.choice`, `Quot.sound`.
 - How the translation is organised: the discovery rules of Sections 2 and 4 are executable functions over the XPath model (`Discovery`); "GRDDL transformation of N" and "GRDDL result of IR" are one mutual inductive definition with one constructor per rule (`Rules.IsTx`, `Rules.IsResult`); the agent of Section 7 is a total function with bounded recursion through namespace and profile documents, proved sound against those rules (`agentResults_sound`, `agentMerged_sound`). Monotonicity (`IsResult.mono`): retrieving more representations, or running a less restricted XSLT processor, never loses a result; so a sandbox (Section 8) only removes results (`secure_results_sound`).
-- The three most important limits, in plain words: (1) everything the document hands to other specifications is a parameter: fetching documents over HTTP with content negotiation, the RDF/XML parser, the XSLT processor, other transformation mechanisms, IRI resolution. The checks use small stand-ins for these (`TestKit`), so they test discovery, base IRIs and merging, not XSLT or RDF/XML. (2) Recursion through namespace and profile documents is cut off after a fixed number of levels, and only soundness of the agent is proved; nothing proves the agent finds every result. (3) Of the 76 test cases, 29 are checked, most with their inputs cut down to the GRDDL markup. The rest (microformats, RDFa, embedded-RDF library tests, XInclude, deep recursion, language negotiation) need a real XSLT processor or are not reached. The security considerations are reduced to an on/off table of operations plus step and memory limits.
+- The three most important limits, in plain words: (1) everything the document hands to other specifications is a parameter: fetching documents over HTTP with content negotiation, the RDF/XML parser, the XSLT processor, other transformation mechanisms, IRI resolution. The checks use small stand-ins for these (`TestKit`), so they test discovery, base IRIs and merging, not XSLT or RDF/XML. (2) Recursion through namespace and profile documents is cut off after a fixed number of levels; the agent is proved sound, and complete up to merge at some finite depth (`isResult_iff_reach`). (3) Of the 76 test cases, 29 are checked, most with their inputs cut down to the GRDDL markup. The rest (microformats, RDFa, embedded-RDF library tests, XInclude, deep recursion, language negotiation) need a real XSLT processor or are not reached. The security considerations are reduced to an on/off table of operations plus step and memory limits.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Data and documents, resource descriptions (motivation) | - | omitted | Non-normative prose and examples. |
+| 1 | Data and documents, resource descriptions (motivation) | - | informative | Non-normative prose and examples. |
 | 1 | IRIs: "formal rules use the relevant terms precisely" | `IRI` | full | IRIs and IRI references are strings; the distinction is kept in the resolver's argument order. |
-| 1 | Faithful renditions (author's and namespace/profile creator's statement) | - | omitted | A statement of intent by authors; no formal content. |
+| 1 | Faithful renditions (author's and namespace/profile creator's statement) | - | informative | States what the author or namespace creator asserts by naming a transformation; no MUST/SHOULD and no checkable condition. |
 | 2 | General form: root element carries `grddl:transformation`, value an IRI reference or list | `grddlTransformationAttr`, `attrTransformations` | full |  |
 | 2 | `#rule_GRDDL_transformation` (XPath `/*/@*[...]`, tokens, absolute form w.r.t. base IRI of E) | `attrTransformations`, `IsTx.attr` | full | Resolution is the `Resolver` parameter. |
 | 2 | `#stok` space-separated tokens (#x9, #xA, #xD, #x20) | `isWs`, `tokensAux`, `spaceTokens`, `spaceTokens_spec` | full | Non-empty and whitespace-free proved; maximality is by construction (not stated as a theorem). |
@@ -30,7 +30,7 @@
 | 2 | Transformation property: "a function from XPath document nodes to RDF/XML documents, and hence to RDF graphs" | `TPId`, `tpApply` | full |  |
 | 2 | `#rule_result` | `IsResult.result` | full |  |
 | 2 | `#rule_merge` (merge of [RDF-MT]) | `merge`, `mergeAll`, `IsResult.merge`, `isResult_mergeAll`, `merge_ground` | full | Blank nodes standardised apart by shifting. |
-| 2 | Mechanical rules (informative SPARQL patterns, Mechanical Rules appendix) | - | omitted | Informative; read to settle Observations 1 to 3. The linked appendix document was not fetched. |
+| 2 | Mechanical rules (informative SPARQL patterns, Mechanical Rules appendix) | - | informative | Informative; read to settle Observations 1 to 3. The linked appendix document was not fetched. |
 | 2 | Example `titleauthor.html` and `glean_title.xsl` | `SpecExamples.sec2_titleauthor_*` | full | The `getAuthor.xsl` output is not given by the document, so the merged result is not checked. |
 | 3 | Namespace document: "Any resource available for retrieval from a namespace URI" | `Web.reps` | parameter | Retrieval (including dropping a fragment, Observation 10) is part of the parameter. |
 | 3 | Associating a transformation with a dialect via `grddl:namespaceTransformation` in a GRDDL result of the namespace document | `IsTx.nstx` | full |  |
@@ -52,30 +52,30 @@
 | 5 | Profile documents: mark the profile transformation with a link of type `profileTransformation` | `relHrefs`, `TestKit.gleanProfile` | simplified | Descriptive; the normative rule is in terms of GRDDL results. The `glean-profile` library transformation is a stand-in. |
 | 5 | `#rule_profiletrans` | `IsTx.profiletrans`, `profileTransformationP` | full |  |
 | 6 | Transformation property is a function that "need not be total" | `tpApply : ... → Option Graph`, `tp_functional` | full |  |
-| 6 | Preferred formats (XSLT 1, XSLT 2, XQuery, other languages) | - | omitted | Advice to developers; no formal content. |
+| 6 | Preferred formats (XSLT 1, XSLT 2, XQuery, other languages) | - | informative | Advice to developers; no formal content. |
 | 6 | `#rule_txprop` | `tpApply` (`xsltRep`), `rule_txprop` | full | XSLT is the `Web.xslt` parameter. |
 | 6 | XSLT 1.0 processing ([XSLT1]) | `Web.xslt` | parameter |  |
 | 6 | Other, unspecified mechanisms (e.g. `text/rdf+n3` output, non-XSLT transforms) | `Web.other`, `TPId.other` | parameter |  |
 | 6 | XPath data model not fully determined; silence on XInclude, validation, signatures, decryption | `Web.reps` (several data models per resource) | parameter | XInclude tests not reached. |
-| 6 | Author advice: namespace declarations, entity references, standalone validity | - | omitted | Advice with no effect on the rules. |
-| 6 | XProc mention | - | omitted | Informative. |
+| 6 | Author advice: namespace declarations, entity references, standalone validity | - | informative | Advice with no effect on the rules. |
+| 6 | XProc mention | - | informative | Informative. |
 | 7 | Definition: "A GRDDL-aware agent is a software module that computes GRDDL results of information resources" | `GrddlAwareAgent`, `GrddlAwareAgent.Sound`, `agent_isSound` | full | Correctness read as soundness. |
 | 7 | Agent step 1: find transformations via the attribute | `agentTxsWith` (`useAttr`), `agentTxsWith_direct` | full |  |
 | 7 | Agent step 1: via HTML links when the GRDDL profile is present | `agentTxsWith` (`useTlrel`), `agentTxsWith_direct` | full |  |
-| 7 | Agent step 1: via any available namespace document | `agentTxsWith` (`useNs`) | simplified | Depth bounded by fuel. |
-| 7 | Agent step 1: via any XHTML profiles | `agentTxsWith` (`useProfiles`) | simplified | Depth bounded by fuel. |
+| 7 | Agent step 1: via any available namespace document | `agentTxsWith` (`useNs`), `Complete.IsTx.complete`, `isResult_iff_reach` | full | Recursion depth is the fuel `n`; completeness is proved: every transformation and result of the rules is found at some depth (up to merge), and everything found is sound. |
+| 7 | Agent step 1: via any XHTML profiles | `agentTxsWith` (`useProfiles`), `Complete.IsTx.complete`, `isResult_iff_reach` | full | As for namespace documents: finite fuel suffices for every derivation of `#rule_profiletrans`. |
 | 7 | Agent step 2: selectively apply transformations (capabilities, security policy, user) | `Policy.select`, `agentResultsWith` | full | Selection is an arbitrary predicate. |
 | 7 | Agent step 3: merge the results | `agentMerged`, `agentMerged_sound` | full |  |
 | 7 | "Subject to security considerations below and local policy as expressed in its configuration" | `Policy`, `Web.secure` | simplified | Configuration is the switches in `Policy`. |
-| 7 | Recursive discovery; "Loops ... should be detected in order to avoid infinite recursion" | `agentResults` (fuel), `Policy.loopCheck`, `Policy.follow` | simplified | Fuel = number of namespace/profile levels; loop check = do not revisit a document under computation (Observation 11). |
+| 7 | Recursive discovery; "Loops ... should be detected in order to avoid infinite recursion" | `agentResults`, `Policy.loopCheck`, `Policy.follow`, `Complete.agentResults_vis`, `isResult_iff_reach` | full | Discovery is recursive (completeness at some finite depth); the loop check (default on) does not revisit a document under computation, and switching it off changes only which results appear (Observation 11). |
 | 7 | Example: protocol trace for `po-doc.xml` | `SpecExamples.sec7_po_*` | simplified | Discovery chain and result checked; HTTP headers, `Accept`, conditional GET and `304` are not modelled (the cached XML Schema document is a fixed representation). |
-| 8 | Do not pass transformations to off-the-shelf interpreters | - | omitted | General warning. |
-| 8 | Dangerous URL operations: disable, or run with untrusted privileges, outside the reach of the language, with no way to re-enable | `Sandbox`, `Sandbox.Safe`, `Privilege` | simplified | "No way to re-enable" is not modelled. |
+| 8 | Do not pass transformations to off-the-shelf interpreters | `Web.Guarded`, `Web.secure_guarded`, `Web.Guarded.sound` | full | A guarded agent runs only the sandboxed XSLT processor for a safe sandbox; what it computes is a result of the unguarded Web. |
+| 8 | Dangerous URL operations: disable, or run with untrusted privileges, outside the reach of the language, with no way to re-enable | `Sandbox`, `Sandbox.Safe`, `Privilege`, `Complete.sandboxed_only_enabled` | full | The set of enabled operations is the sandbox's, fixed outside the transformation: a run happens only when every operation it uses is enabled (`sandboxed_only_enabled`), so it cannot re-enable one. |
 | 8 | List of dangerous XSLT operations; `xsl:include` / `xsl:import` processed beforehand | `XsltOp`, `XsltOp.Dangerous`, `Sandbox.includesPreprocessed` | full |  |
 | 8 | Facilities for running other programming languages; vendor extensions | `XsltOp.foreignCode`, `XsltOp.extension`, `Sandbox.Safe` | simplified | Protection read as "disabled". |
 | 8 | Abort after a reasonable time; limit resource use | `Sandbox.stepLimit`, `memoryLimit`, `XsltCost`, `sandboxed`, `sandboxed_timeout` | simplified | The cost of a run is a parameter. |
 | 8 | Security restrictions and the results (implicit: a restricted agent still computes GRDDL results) | `Web.secure_extends`, `secure_results_sound` | full |  |
-| 8 | Interpreter bugs | - | omitted | No advice with formal content. |
+| 8 | Interpreter bugs | - | informative | "No specific action is advised": the sentence states no requirement. |
 | 9 | `data-view` is a metadata profile; `transformation` is the one link relation | `dataViewProfile`, `VTerm.isLinkRelation` | full |  |
 | 9 | `transformation` (domain RootNode, range Transformation) | `VTerm.transformation`, `vocab_ranges`, `vocab_iris` | full |  |
 | 9 | `namespaceTransformation` (range Transformation) | `VTerm.namespaceTransformation` | full |  |
@@ -93,16 +93,16 @@
 | 10 | [RDFC04], [RDF-MT] graphs and merge | `Term`, `Triple`, `Graph`, `merge`, `Iso` | full | Literals: plain with language tag, typed. |
 | 10 | [XPATH] data model | `Node`, `Doc`, `Attr`, `QName` | simplified | Elements, attributes, text; no comments, processing instructions or namespace nodes (no rule reads them). |
 | 10 | [HTML4], [XHTML] | `isXhtml`, `Doc.IsXhtml`, `Doc.htmlBaseHref` | simplified | Only the elements and attributes the rules mention. |
-| App. A | Styling (`xml-stylesheet`) versus data extraction | - | omitted | Informative; GRDDL ignores `xml-stylesheet`. |
+| App. A | Styling (`xml-stylesheet`) versus data extraction | - | informative | Informative; GRDDL ignores `xml-stylesheet`. |
 | App. B | Base IRI layering RFC 3986 5.1.1 to 5.1.4 | `DocEntity`, `DocEntity.base`, `Doc.contentBase`, `Doc.rootBase` | full |  |
 | App. B | Redirects: "the last URI used ... is the base URI" | `DocEntity.base` (`getLast?`), `Props.base_redirect`, `test_xmlbase4` | full |  |
 | App. B | XHTML family: `base` element per 5.1.1 | `Doc.contentBase`, `test_htmlbase1`, `test_htmlbase3` | full |  |
 | App. B | Other XML: `xml:base` on the root sets the document base; on a descendant only it does not | `Doc.rootBase`, `Props.base_root_xmlbase`, `Props.base_descendant_xmlbase_ignored` | full |  |
 | App. B | Processing pipeline: the given IRI I is the base when nothing else applies (5.1.4) | `DocEntity.appDefault`, `Props.base_default` | full |  |
 | App. B | Agents may treat an application-default base as an error | `DocEntity.baseStrict` | full | The agent itself uses `base` (non-strict); `baseStrict` is offered but not wired into `Web`. |
-| App. B | Responsibilities of document authors (include a base; results for every URI of a redirected profile / namespace document) | - | omitted | Advice to authors. |
+| App. B | Responsibilities of document authors (include a base; results for every URI of a redirected profile / namespace document) | - | informative | Advice to authors. |
 | App. B | Responsibilities of transformation authors (relative output, `xml:base` handling, GRDDL library module) | - | omitted | Transformation behaviour is the `Web.xslt` parameter. |
-| Tests | Manifest, test driver, EARL reporting, protocol tracing, transform library | - | omitted | Tooling. |
+| Tests | Manifest, test driver, EARL reporting, protocol tracing, transform library | - | informative | Describes test tooling; the requirements on agents are the rows for the test cases and the local-policy rows. |
 | Tests | Local policies and conformance: agent applies all transformations, supports XSLT 1.0 | `Policy` default `{}` | simplified | The checks use the permissive default policy. |
 | Tests | Faithful infosets: output at least one of the alternative results (`xinclude` / `noxinclude`) | `Web.reps` (several data models) | simplified | Supported by the model; the XInclude tests are not reached. |
 | Tests | Multiple representations: the maximal result is the merge of all results | `test_multipleRepresentations`, `multi_extends`, `IsResult.mono` | full | Inputs reduced to the GRDDL markup. |
@@ -110,7 +110,7 @@
 | Tests | Normative and primer test cases (68) | `Tests.*`, `SpecExamples.sec2_*` | simplified | 24 checked (list under Validation); the other 44 omitted: not reached (they need a real XSLT processor or larger inputs). |
 | Tests | Informative tests `atomttl1`, `unknown-media-type`, `error1` | `test_unknown_media_type` | simplified | Only `unknown-media-type` checked (Observation 9). |
 | Tests | Security tests `security1..4`, `security6` | `securityTestOps`, `security_tests_refused`, `security_tests_dangerous` | simplified | Each test reduced to the operations it uses. |
-| Tests | Appendix A test coverage (rule to test mapping) | - | omitted | Index of tests; no formal content. |
+| Tests | Appendix A test coverage (rule to test mapping) | - | informative | Index mapping rules to tests; states no requirement. |
 
 ## Validation
 
@@ -123,10 +123,9 @@ Structural facts (`Rules`, `Agent`, `Props`): soundness of the agent at every de
 ## Stated claims not proved
 
 - `#stok` "maximal": the scanner produces maximal runs by construction, but only "non-empty" and "free of the four whitespace characters" are proved.
-- Completeness of the agent (Section 7 "Find each transformation"): not proved that with enough recursion depth the agent finds every GRDDL transformation and every result up to merge. Only soundness is proved.
 - "Each Transformation has at least one transformationProperty that is a TransformationProperty": holds in the model only because every IRI has the `other` property, which may be defined nowhere.
 - Faithful rendition (Sections 1 and 6), and that XSLT "has some good safety characteristics": not formal.
-- Section 8: that the listed measures make execution safe, and "no method exists for re-enabling full-function versions of these operators": not modelled.
+- Section 8: that the listed measures make execution safe: not modelled.
 - Test-case document: that the normative tests not checked here give their expected outputs under the model (44 normative and primer tests not reached).
 
 ## Observations

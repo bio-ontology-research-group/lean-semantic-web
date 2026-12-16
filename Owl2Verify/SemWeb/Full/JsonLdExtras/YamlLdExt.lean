@@ -241,10 +241,10 @@ including whitespace characters" (the content is passed unchanged).  Selection
 (JSON-LD 1.1 API §9.4.1, simplified: no fragment identifier): without `extractAllScripts`,
 the first YAML-LD script; with it, all of them, results gathered into an array (an array
 result is spliced in, as the API does for JSON-LD scripts). -/
-def loadHtml {V : Type} (Y : YamlSyntax) (B : Builder V) (null : V) (arr : List V → V)
-    (unArr : V → Option (List V)) (extractAll : Bool) (scripts : List Script) :
-    Except LoadErr V :=
-  let sel := scripts.filter (fun s => s.type = mediaType)
+def loadHtmlWith {V : Type} (Y : YamlSyntax) (B : Builder V) (null : V) (arr : List V → V)
+    (unArr : V → Option (List V)) (select : Bool → List Script → List Script)
+    (extractAll : Bool) (scripts : List Script) : Except LoadErr V :=
+  let sel := select extractAll scripts
   if extractAll then
     let step : Script → Except LoadErr (List V) → Except LoadErr (List V) := fun s acc =>
       match loadChars Y B null s.content.toList, acc with
@@ -258,6 +258,18 @@ def loadHtml {V : Type} (Y : YamlSyntax) (B : Builder V) (null : V) (arr : List 
     match sel with
     | s :: _ => loadChars Y B null s.content.toList
     | [] => .error .loadingDocumentFailed
+
+/-- The default selection used by `loadHtml`: the YAML-LD scripts, in document order. -/
+def selectScripts (_extractAll : Bool) (scripts : List Script) : List Script :=
+  scripts.filter (fun s => s.type = mediaType)
+
+/-- §9 with the selection of scripts "as defined by [JSON-LD11-API]" (including fragment
+identifiers) given as the argument `select`, which stands for that specification; `loadHtml`
+instantiates it with the plain filter by media type. -/
+def loadHtml {V : Type} (Y : YamlSyntax) (B : Builder V) (null : V) (arr : List V → V)
+    (unArr : V → Option (List V)) (extractAll : Bool) (scripts : List Script) :
+    Except LoadErr V :=
+  loadHtmlWith Y B null arr unArr selectScripts extractAll scripts
 
 /-! ## §A.1 Media type registration: the `profile` parameter -/
 
@@ -321,5 +333,45 @@ structure TestCase where
 def SuiteConformant {Impl : Type} (passes : Impl → TestCase → Prop) (suites : List TestCase)
     (impl : Impl) : Prop :=
   ∀ t ∈ suites, t.processingMode10 = false → passes impl t
+
+/-! ## Extended-profile note: directives on output -/
+
+/-- A `%YAML` directive line `%YAML major.minor`, as `(major, minor)`. -/
+def yamlDirectiveVersion? (d : String) : Option (Nat × Nat) :=
+  let cs := d.toList
+  if cs.take 6 = "%YAML ".toList then
+    let rest := (cs.drop 6).filter (fun c => !isWs c)
+    let a := rest.takeWhile Char.isDigit
+    let r2 := rest.drop a.length
+    match r2 with
+    | '.' :: r3 =>
+      let b := r3.takeWhile Char.isDigit
+      if a ≠ [] ∧ b ≠ [] ∧ r3.drop b.length = [] then
+        some (a.foldl (fun n c => n * 10 + (c.toNat - 48)) 0, b.foldl (fun n c => n * 10 + (c.toNat - 48)) 0)
+      else none
+    | _ => none
+  else none
+
+/-- Note, serialization: "processors MAY use YAML directives, including TAG directives, and
+Document markers ... if the processingMode API parameter is `yaml-ld-extended`, the document
+SHOULD use the `%YAML` directive with version set to at least `1.2`.  ... the document MAY use a
+`%TAG` directive".  The SHOULD as a predicate on a presentation document (the MAY about `%TAG`
+and directives in the basic profile restricts nothing). -/
+def DirectivesRecommendedB (p : Profile) (d : PDoc) : Bool :=
+  p != .extended || d.directives.any (fun x => match yamlDirectiveVersion? x with
+    | some (a, b) => decide (a > 1 ∨ (a = 1 ∧ b ≥ 2))
+    | none => false)
+
+/-- The SHOULD as a proposition. -/
+def DirectivesRecommended (p : Profile) (d : PDoc) : Prop := DirectivesRecommendedB p d = true
+
+/-- Checks of `DirectivesRecommended`. -/
+theorem directives_recommended :
+    DirectivesRecommendedB .extended ⟨["%YAML 1.2", "%TAG !xsd! http://www.w3.org/2001/XMLSchema%23"], default⟩ = true ∧
+    DirectivesRecommendedB .extended ⟨["%YAML 1.1"], default⟩ = false ∧
+    DirectivesRecommendedB .extended ⟨[], default⟩ = false ∧
+    DirectivesRecommendedB .extended ⟨["%YAML 2.0"], default⟩ = true ∧
+    DirectivesRecommendedB .basic ⟨[], default⟩ = true := by
+  decide +kernel
 
 end Owl2Verify.SemWeb.Full.JsonLdExtras.YamlLd

@@ -11,8 +11,8 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 
 ## Summary
 
-- Inventory: 163 items: 115 full, 20 simplified, 9 parameter, 19 omitted (datasets note 70 items: 48 full, 9 simplified, 3 parameter, 10 omitted; RDF/JSON 35 items: 27 full, 4 simplified, 2 parameter, 2 omitted; LDP Paging 58 items: 40 full, 7 simplified, 4 parameter, 7 omitted). One row per definition, clause, algorithm step or group of examples.
-- Lean: 3,437 lines in 9 files; 159 theorems (no `example` declarations), of which about 43 are pure `decide` / `decide +kernel` checks of the documents' examples and the rest are proofs. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; the 32 main theorems checked with `#print axioms` depend at most on `propext`, `Classical.choice`, `Quot.sound`.
+- Inventory: 163 rows: 116 full, 11 simplified, 17 parameter, 0 omitted, 19 informative (datasets note: 48 full, 4 simplified, 8 parameter, 10 informative; RDF/JSON: 27 full, 2 simplified, 4 parameter, 2 informative; LDP Paging: 41 full, 5 simplified, 5 parameter, 7 informative). One row per definition, clause, algorithm step or group of examples.
+- Lean: 3,470 lines in 9 files; 161 theorems (no `example` declarations), of which about 43 are pure `decide` / `decide +kernel` checks of the documents' examples and the rest are proofs. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`; the 32 main theorems checked with `#print axioms` depend at most on `propext`, `Classical.choice`, `Quot.sound`.
 - Main results. Datasets: every candidate semantics of Section 3 (3.1, 3.2 both versions, 3.3 and its variant, 3.4 and its three variants, 3.5 with its three relations, 3.6) is a satisfaction relation over its own dataset-interpretations, the Section 3 commonality (same behaviour as graph entailment on datasets without named graphs) is proved for each (for 3.3 under a stated extensibility condition), the "merge" equivalence of 3.2.1 is proved, and Examples 1-24 get the verdict the note states (with counter-models for the non-entailments). RDF/JSON: `parse_serialize` proves that for every RDF graph RDF/JSON can write, the Section 4 serializer produces a document that passes every Section 3 constraint and parses back to the same set of triples; Examples 1-13 parse to the N-Triples the note gives. LDP Paging: all MUST/SHOULD clauses with formal content are decidable checks on an exchange; a reference server and client are proved to satisfy completeness (6.2.7), page size (6.2.20) and order across pages (6.2.9), and 5.1.6, and are checked on the customer-relations example end to end.
 - The three most important limits, in plain words: (1) the datasets note's semantics are all parametrised by an abstract entailment regime; the RDFS examples (8, 13, 15-17, 22-24) are checked against a small fragment of RDFS with `xsd:integer` and `xsd:string`, not against full RDFS, and the general "SPARQL-ASK-compatible" claims of 3.8 are checked only on Examples 22-24. (2) JSON is a datatype, not text: JSON text syntax, IRI syntax (a parameter) and Turtle are not parsed, and the RDF/JSON parser follows choices made where the note is silent (value required, no extra keys, lang plus datatype). (3) LDP Paging is checked on a record model of HTTP; the reference server recognises only `max-triple-count`, its link clauses (6.2.8, 6.2.12-6.2.16) are verified by computation on the examples rather than proved for every configuration, and `ORDER BY`, byte sizes and the LDP base protocol are parameters or not modelled.
 
@@ -23,8 +23,8 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 1 | Dataset = default graph + named graphs (IRI or blank node, graph) | `Dataset`, `NamedGraph`, `Dataset.WF`, `isGraphName` | full | WF adds unique names (RDF 1.1 Concepts). |
-| 1 | List of possible denotations of graph names | - | omitted | Informal list; the formalised ones are 3.3-3.5. |
-| 1 | List of possible meanings of named-graph triples | - | omitted | Informal list; formalised in 3.1-3.7. |
+| 1 | List of possible denotations of graph names | - | informative | Informal list; the formalised ones are 3.3-3.5. |
+| 1 | List of possible meanings of named-graph triples | - | informative | Informal list; formalised in 3.1-3.7. |
 | 2.1 | A set of graphs read as union or merge | `Dataset.union`, `mergeGraphs` | full | |
 | 2.2 | Carroll et al.: graph IRI denotes the pair | `pairSem` | full | Same as 3.3. |
 | 2.3 | ASK without variables = entailment by default graph | `askAnswer` | simplified | Taken as the definition of the ASK answer; SPARQL evaluation not modelled. |
@@ -39,7 +39,7 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | 3.1 | "arbitrary modifications of the named graphs ... logically equivalent" | `noMeaning_ng_irrelevant` | full | |
 | 3.1.1 | Formalization | `noMeaningSem` | full | |
 | 3.1.2 | Examples 1-5 (1 ⊭ 2, 1 ⊨ 3, 4 ⊨ 5) | `ex1_not_ex2`, `ex1_ex3`, `ex4_ex5` | full | 1 ⊭ 2 for simple entailment (counter-model). |
-| 3.1.3 | Properties (prose) | - | omitted | No further formal content. |
+| 3.1.3 | Properties (prose) | - | informative | Commentary on the semantics of 3.1 (convenience, disadvantage); no requirement. |
 | 3.2 | Informal: all triples true together | `mergeSem`, `unionSem` | full | |
 | 3.2.1 | Formalization, first version | `mergeSem` | full | I(ng) read as I(graph of ng) (Observation 4). |
 | 3.2.1 | "equivalent to ... H is the merge" | `graphs_true_iff_merge`, `mergeSem_iff`, `mergeGraphs` | full | Proved as an iff. |
@@ -47,31 +47,31 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | 3.2.2 | Alternative presentation with A from blank(D) | `unionAltSat`, `union_alt`, `Dataset.blanks` | full | A total; only blank(D) matters. |
 | 3.2 | union implies merge (sharing blank nodes is stronger) | `union_implies_merge` | full | |
 | 3.2.3 | Examples 6-7 (entailment) | `ex6_ex7_union`, `ex6_ex7_merge` | full | Every regime. |
-| 3.2.3 | Example 8 (RDFS-dataset-inconsistent) | `ex8_merge_inconsistent`, `ex8_union_inconsistent` | simplified | For `rdfsIntRegime`, an RDFS fragment. |
-| 3.2.4 | Properties, OWLIM, crawlers | - | omitted | Prose; the contradiction point is Example 8. |
-| 3.3 | Intuition (quoting) | - | omitted | Prose. |
+| 3.2.3 | Example 8 (RDFS-dataset-inconsistent) | `ex8_merge_inconsistent`, `ex8_union_inconsistent` | simplified | The entailment regime E is the explicit argument `Regime` of every semantics (RDFS entailment of RDF 1.1 Semantics is delegated); the verdict is checked for the instance `rdfsIntRegime`, an RDFS fragment. Status simplified: the verdict is checked only for an RDFS fragment, not for full RDFS entailment. |
+| 3.2.4 | Properties, OWLIM, crawlers | - | informative | Prose; the contradiction point is Example 8. |
+| 3.3 | Intuition (quoting) | - | informative | Prose. |
 | 3.3.1 | `[I+A]` mapping | `den`, `Interp.Assign` | full | |
 | 3.3.1 | Pair as an element of IR | `PairInterp.quote`, `quote_inj`, `quote_set`, `quote_ir`, `quote_not_lv` | simplified | Encoding of "I(n) = (n,g)" (Observation 3). |
 | 3.3.1 | Bullet 1: I(n,g) iff I(n) = (n,g) (IRI name) | `PairInterp.ngTrue`, `pairSem_ng_iri` | full | |
 | 3.3.1 | Bullet 2: I(D) true iff ∃A ... [I+A](n) = (n,g) | `pairSem` | full | |
 | 3.3.2 | Example 9 ⊨ 10 | `ex9_ex10` | full | Every regime. |
 | 3.3.2 | Example 9 ⊭ 11, 9 ⊭ 12 | `ex9_not_ex11`, `ex9_not_ex12`, `ex9Model` | full | Simple entailment; counter-model. |
-| 3.3.2 | Example 13 RDFS-dataset-inconsistent | `ex13_inconsistent` | simplified | `rdfsIntRegime`. |
+| 3.3.2 | Example 13 RDFS-dataset-inconsistent | `ex13_inconsistent` | simplified | As Example 8: regime is the argument; verdict checked for `rdfsIntRegime`. Status simplified: the verdict is checked only for an RDFS fragment, not for full RDFS entailment. |
 | 3.3.2 | Example 14 (metadata) | `ex14` | full | Data only; the note states no verdict. |
 | 3.3.3 | "can only entail itself or ... structurally equivalent if the graph name is a blank node" | `pair_blank_name_vacuous`, `empty_entails_blank_pair` | full | Formal definition contradicts the claim (Observation 1). |
 | 3.3.3 | Denotation of graph names "strictly fixed" | `pair_iri_fixed` | full | |
 | 3.3.3 | Variant: graph name denotes the RDF graph | `GraphInterp`, `graphNameSem` | full | |
 | 3.3.3 | Variant: names of the same graph interchangeable | `graphName_interchangeable` | full | |
-| 3.4 | Intuition (contexts) | - | omitted | Prose. |
+| 3.4 | Intuition (contexts) | - | informative | Prose. |
 | 3.4.1 | "[I+A](n) is an RDF graph" | `CtxInterp.graphOf` | simplified | Which resources are graphs is extra structure (Observation 6). |
 | 3.4.1 | Bullet 1: [I+A](ng) true if [I+A](n) is a graph E-entailing G | `CtxInterp.ngTrue` | full | |
 | 3.4.1 | Bullets 2-3: I(D) | `ctxSem` | full | "if" read as "iff" ("false otherwise"). |
-| 3.4.2 | Example 15 ⊨ 16 | `ex15_ex16`, `rdfsInt_sc'` | simplified | `rdfsIntRegime`. |
-| 3.4.2 | Example 15 ⊭ 17 | `ex15_not_ex17`, `g15b_not_google` | simplified | `rdfsIntRegime`, counter-model. |
+| 3.4.2 | Example 15 ⊨ 16 | `ex15_ex16`, `rdfsInt_sc'` | simplified | As Example 8. Status simplified: the verdict is checked only for an RDFS fragment, not for full RDFS entailment. |
+| 3.4.2 | Example 15 ⊭ 17 | `ex15_not_ex17`, `g15b_not_google` | simplified | As Example 8; counter-model for the fragment. Status simplified: the verdict is checked only for an RDFS fragment, not for full RDFS entailment. |
 | 3.4.2 | Example 18 consistent | `ex18_consistent` | full | Simple entailment. |
 | 3.4.3 | Truth preserved under equivalent replacement | `ctx_replace_equiv` | full | |
 | 3.4.3 | Inferences can be added | `ctx_add_inferences` | full | Under `p.2 ⊨ p.2 ++ inf p` (needed with blank nodes). |
-| 3.4.3 | Sindice | - | omitted | Prose. |
+| 3.4.3 | Sindice | - | informative | Prose. |
 | 3.4.4 | Variant 1: default graph universal | `ctxUniversalSem` | full | |
 | 3.4.4 | Variant 2: name denotes a resource associated with a graph | `CtxAssocInterp`, `ctxAssocSem` | full | Formally the same shape as 3.4.1. |
 | 3.4.4 | Variant 3: one E-interpretation per named graph | `CtxMultiInterp`, `ctxMultiSem`, `ctxMulti_consistent` | full | |
@@ -84,22 +84,22 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | 3.5.3 | Different entailments depending on the state of the Web | `web_dependence` | full | Simple entailment. |
 | 3.6.1 | Quad-interpretation (IR,IP,IEXT,IS,IL,LV) | `QuadInterp`, `toInterp`, `Interp.toQuad` | full | |
 | 3.6 | Quads from named graphs; truth of quads | `Quad`, `Dataset.quads`, `quadTrue`, `quadSem` | full | Simple version only. |
-| 3.6.1 | Extension to arbitrary regimes; does Example 19 RDFS-entail 20? | `ex19_not_ex20_simple` | omitted | Left open by the note; only the simple verdict (no) is proved. |
-| 3.6.2 | Temporal / fuzzy / annotated RDF | - | omitted | References only. |
-| 3.7 | Quoted graphs via a literal | `quotedGraph`, `ex21`, `ex21_quotes` | simplified | Turtle parser and the datatype IRI are parameters. |
+| 3.6.1 | Extension to arbitrary regimes; does Example 19 RDFS-entail 20? | `ex19_not_ex20_simple` | informative | A question the note leaves open, no requirement; only the simple verdict (no) is proved, `ex19_not_ex20_simple`. |
+| 3.6.2 | Temporal / fuzzy / annotated RDF | - | informative | References to other proposals; no requirement. |
+| 3.7 | Quoted graphs via a literal | `quotedGraph`, `ex21`, `ex21_quotes` | parameter | The datatype IRI and the parser of the quoting syntax (Turtle in Example 21, delegated) are the arguments `dt` and `parse` of `quotedGraph`. |
 | 3.8 | ASK answer; dataset of an ASK query | `AskQuery`, `askAnswer`, `AskQuery.toDataset` | simplified | As 2.3. |
 | 3.8 | SPARQL-ASK-compatible | `SparqlAskCompatible` | full | |
 | 3.8 | Examples 22-24 | `ask23`, `ask24`, `ctx_ex22_q23`, `ctx_ex22_not_q24` | full | `rdfsIntRegime`. |
 | 3.8 | Pair semantics not compatible | `pair_ex22_not_q23`, `pair_not_ask_compatible` | full | For 3.3 with `rdfsIntRegime`. |
-| 4 | Declaring the semantics (voiD, service description, Example 25) | - | omitted | No formal content; the note says nothing was retained. |
+| 4 | Declaring the semantics (voiD, service description, Example 25) | - | informative | No formal content; the note says nothing was retained. |
 
 ### RDF 1.1 JSON Alternate Serialization (RDF/JSON)
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction | - | omitted | No formal content. |
-| 2 | Conformance, RFC 2119 | - | omitted | No formal content. |
-| (refs) | JSON values (RFC 4627) | `JVal`, `JVal.beq` | simplified | A datatype; JSON text is not parsed. |
+| 1 | Introduction | - | informative | No formal content. |
+| 2 | Conformance, RFC 2119 | - | informative | No formal content. |
+| (refs) | JSON values (RFC 4627) | `JVal`, `JVal.beq`, `parseText`, `serializeText`, `parseText_serializeText` | parameter | JSON values are the datatype the translation works on; the JSON text grammar of RFC 4627 is the explicit argument `jsonParse` / `jsonPrint` of `parseText` / `serializeText`. |
 | (refs) | RDF abstract syntax (RDF 1.1 Concepts) | `JTerm`, `JTriple`, `JGraph`, `WFGraph`, `validSubj`, `validObj` | full | Literals carry a datatype; language-tagged ones `rdf:langString`. |
 | (refs) | IRI syntax | `IriCheck` | parameter | Assumed: no IRI starts with `_:`. |
 | 3 | Root object is a single JSON object | `wfDoc` | full | Section 3 is marked non-normative (Observation 13). |
@@ -113,7 +113,7 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | 3 | `value`: URI, lexical form or blank node label | `validValueObj`, `termOf` | simplified | Read as required (Observation 17); bnode value `_:label` (Observation 18). |
 | 3 | `lang` optional, must not be empty | `langOk`, `empty_lang_rejected` | full | |
 | 3 | `datatype` optional | `datatypeOk` | full | With `lang`, only `rdf:langString` (Observation 16). |
-| 3 | Blank node subjects follow Turtle nodeID | `nodeIDOk`, `isBNLabel`, `pnCharsBase`, `pnCharsU`, `pnChars`, `bad_label_rejected` | simplified | Turtle 1.1 BLANK_NODE_LABEL (Observation 15). |
+| 3 | Blank node subjects follow Turtle nodeID | `nodeIDOk`, `IriCheck.nodeID`, `isBNLabel`, `pnCharsBase`, `pnCharsU`, `pnChars`, `bad_label_rejected` | parameter | The Turtle `nodeID` production is the explicit field `IriCheck.nodeID`; the default is Turtle 1.1 BLANK_NODE_LABEL (Observation 15). |
 | 3 | `lang`/`datatype` should only be used with literal | `valueShould`, `wfShould`, `lang_on_uri_should` | full | SHOULD-level check. |
 | 3 | Keywords case-sensitive and lowercase | `valueKeys`, `validValueObj`, `uppercase_rejected` | full | No other keys allowed (Observation 17). |
 | 3-4 | Parser (JSON value to graph) | `parse`, `keyToSubj`, `termOf`, `parse_isSome` | full | Total; `none` exactly on non-documents. The note has no parsing algorithm. |
@@ -137,8 +137,8 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction | - | omitted | Non-normative. |
-| 2.1 | Terms re-used from LDP | - | omitted | Non-normative; LDP itself is not modelled. |
+| 1 | Introduction | - | informative | Non-normative. |
+| 2.1 | Terms re-used from LDP | - | informative | Non-normative; LDP itself is not modelled. |
 | 2.2 | Paged resource | `PagedResource` | full | One instant; changes are lists of snapshots. |
 | 2.2 | Page sequence P1..Pn; combining pages | `PagedResource.pages`, `PagedResource.combined` | full | |
 | 2.2 | In-sequence page resource | `PagedResource.inSeq` | full | |
@@ -161,11 +161,11 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | 5.2 | Hint parameters max-triple-count / max-member-count / max-kbyte-count | `hintNames`, `Prefer.hint`, `parseDec`, `unquote` | full | Quoted string or token. |
 | 5.2 | Presence of a parameter, not the preference alone, signals paging | `Prefer.signalsPaging`, `bare_prefer_no_paging` | full | |
 | 5.2.1 | Clients should handle server-initiated paging | `clientGet` | full | 200 with `ldp:Page` type link starts a traversal. |
-| 6.1 | Paging considerations | - | omitted | Non-normative; its guarantee is 6.2.7. |
+| 6.1 | Paging considerations | - | informative | Non-normative; its guarantee is 6.2.7. |
 | 6.2.1 | SHOULD allow retrieving large LDP-RSs in pages | `serve` | simplified | No formal content beyond the reference server. |
-| 6.2.2 | MAY page any resource | `PagedResource` (generic item type) | omitted | Permission; no constraint. |
-| 6.2.3 | MAY vary paging over time | - | omitted | Permission; no constraint. |
-| 6.2.4 | SHOULD respect hints | `c6220` | simplified | Same check as 6.2.20 for the recognised hints. |
+| 6.2.2 | MAY page any resource | `PagedResource` (generic item type) | informative | A permission (MAY); no constraint. |
+| 6.2.3 | MAY vary paging over time | - | informative | A permission (MAY); no constraint. |
+| 6.2.4 | SHOULD respect hints | `c624`, `c6220`, `ex6_respects_hints` | full | Every hint LDP Paging defines (`hintNames`) is honoured, page size measured by the delegated `measure`. |
 | 6.2.5 | MAY ignore zero hints | `c6220`, `pageSize` | full | |
 | 6.2.6 | SHOULD NOT initiate paging unless the client signals; 303 to first page | `c626should`, `crServer_no_hint` | full | |
 | 6.2.7 | All state present throughout the traversal is on some page | `c627`, `c627b`, `c627b_iff`, `serve_c627_static`, `serve_combined` | full | Server proved for an unchanged state only. |
@@ -191,10 +191,10 @@ All three are W3C Working Group Notes (not Recommendations); each was translated
 | 7.3.3 | Order as SPARQL ORDER BY | `sortLe` (argument `cmp`) | parameter | ORDER BY comparison is a parameter. |
 | 7.3.4 | MUST pageSortPredicate per criterion | `readCriterion`, `Criterion.predicate` | full | |
 | 7.3.5 | MUST pageSortOrder per criterion; Ascending / Descending | `readCriterion`, `isAscending` | full | Other values read as descending in `sortLe` (no meaning assigned). |
-| 7.3.6 | MAY collation; MUST omit when not applicable; codepoint default | `c736`, `Criterion.collation` | simplified | Whether values are collated is a parameter `usesCollation`. |
-| 8 | Security considerations | - | omitted | Non-normative. |
+| 7.3.6 | MAY collation; MUST omit when not applicable; codepoint default | `c736`, `Criterion.collation`, `sortLe` | parameter | Whether a collation applies is decided by SPARQL ORDER BY ([sparql11-query]) and is the explicit argument `usesCollation`; the codepoint default is `sortLe` with `none`. |
+| 8 | Security considerations | - | informative | Non-normative. |
 | A | Stateless paging; Examples 16-17 | `ex16`, `ex17`, `ex16_ex17` | full | Observation 23. |
-| C | Change history | - | omitted | Non-normative. |
+| C | Change history | - | informative | Non-normative. |
 
 ## Validation
 

@@ -2,6 +2,7 @@ import Owl2Verify.SemWeb.Full.FhirRdf.Basics
 import Owl2Verify.SemWeb.Full.FhirRdf.Model
 import Owl2Verify.SemWeb.Full.FhirRdf.Serialize
 import Owl2Verify.SemWeb.Full.FhirRdf.Examples
+import Owl2Verify.SemWeb.Full.FhirRdf.Gaps
 /-!
   Owl2Verify.SemWeb.Full.FhirRdf
 
@@ -19,6 +20,9 @@ import Owl2Verify.SemWeb.Full.FhirRdf.Examples
     rule, a schema-driven reader, and general theorems (`serialize_literal_only_v`,
     `serialize_subjects`, `serialize_treeRoot_only_root`, `serialize_has_treeRoot`,
     `focal_serialize`).
+  * `FhirRdf.Gaps` — a Turtle writer with literal escaping, the places of inline resources and
+    of modifier extensions, the Datatypes SHOULD on strings, uri/url/canonical/markdown with the
+    delegated standards as arguments, the pre-R5 RDF form of a value, the stem SHOULDs.
   * `FhirRdf.Examples` — every worked example of the page and of Appendix 1 and 2, with round
     trips, and the checks behind the observations.
 

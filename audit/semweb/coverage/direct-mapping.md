@@ -10,8 +10,8 @@
 
 ## Summary
 
-- 97 items in the inventory: 81 full, 13 simplified, 2 parameter, 1 omitted (before the completion pass: 92 items, 74 full, 13 simplified, 4 parameter, 1 omitted).
-- 2,058 lines of Lean (Core 1,446, Completion 593, top file 19); 73 theorems and 8 `example`s (most theorems check a worked example, a test case or a rule on a concrete database by `decide`); no `sorry`, `axiom`, `native_decide`; `#print axioms` on all 73 theorems gives only `propext`, `Classical.choice`, `Quot.sound` (or fewer).
+- 92 rows in the table: 76 full, 12 simplified, 3 parameter, 0 omitted, 1 informative.
+- 2,095 lines of Lean (Core 1,446, Completion 630, top file 19); 75 theorems and 8 `example`s (most theorems check a worked example, a test case or a rule on a concrete database by `decide`); no `sorry`, `axiom`, `native_decide`; `#print axioms` on all 73 theorems gives only `propext`, `Classical.choice`, `Quot.sound` (or fewer).
 - Limits in plain words:
   1. The conversion of SQL values to RDF literals (natural literal and canonical lexical form, R2RML 10.2, which needs the XSD canonical mappings) and SQL `=` remain parameters; the checks run on sample instances (lexical forms kept as given, or integer-valued numbers canonicalised), so nothing is said about other datatypes. Percent-encoding and IRI resolution are now transcribed in full.
   2. Appendix B is a derivability relation plus an evaluator; their agreement with Section 3 and with Appendix A (as published) is checked on nine concrete databases and, for Appendix A with its restrictions removed, proved in general; the general equality of B and Section 3 is not proved.
@@ -21,7 +21,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction (no formal content) | - | omitted | Informative prose only; nothing to translate. |
+| 1 | Introduction (no formal content) | - | informative | Informative prose only; nothing to translate. |
 | 2 | Direct graph is built from relative IRIs resolved against a base IRI | `resolveIri`, `resolveGraph`, `Params.resolve`, `resolve3986`, `parseUriRef`, `transformRef`, `mergePaths`, `removeDotSegments`, `recompose`, `pFull` | full | Completion pass: RFC 3986 5.2 (Appendix B parse, 5.2.2 strict, 5.2.3, 5.2.4, 5.3) transcribed, as RFC 3987 6.5 directs; all 42 examples of RFC 3986 5.4 checked. `Params.resolve` stays a field; `pFull` uses `resolve3986`. |
 | 2 | "Foreign keys ... establish a reference from any row in a table to exactly one row"; 2.1 prose: subject, predicate "composed from the foreign key column names, the referenced table, and the referenced column names", "reference row identifiers must coincide with the subject", no triples for NULL | `reference_object_is_row_subject`, `fk_same_columns_same_predicate`, `literalTriple_null` | full | Added in the completion pass. Coincidence proved for every database; the predicate prose contradicts Section 3 (Observation 15); "exactly one row" is not proved (Stated claims). |
 | 2.1 | Example: Addresses/People, direct graph (11 triples) | `addresses`, `people21`, `db21`, `exp21`, `ex21_direct_graph` | full | Checked by `decide`. |
@@ -83,7 +83,7 @@
 | A.3 [30] | Literal ::= PlainLiteral \| TypedLiteral | `Literal` | full |  |
 | A.3 [31] | PlainLiteral (with optional language tag) | `Literal.plain` | full |  |
 | A.3 [32] | TypedLiteral ::= (lexicalForm, IRI) | `Literal.typed` | full |  |
-| A.3 [33] | IRI ::= RDF URI-reference as restricted by SPARQL | `Iri` | simplified | A relative or absolute string; no syntax check. |
+| A.3 [33] | IRI ::= RDF URI-reference as restricted by SPARQL | `Iri`, `Iri.text`, `TripleIrisOk`, `GraphIrisOk` | parameter | The IRI syntax (RFC 3987 with the SPARQL restrictions, delegated) is the explicit argument `isIri` of `GraphIrisOk`: every IRI of every triple satisfies it. `Iri` itself is a relative or absolute string. |
 | A.3 [34] | lexicalForm ::= a Unicode String | `String` | full |  |
 | A.4 [35] | ue : String -> String (percent-encoding) | `Params.ue`, `ueIriSafe` | full | See Section 3 row 'percent-encode'. |
 | A.4 [36] | canon(r, c) (lexical form of the canonical literal) | `canon`, `canonCell` | full | On top of the parameter `Params.canonical`. |
@@ -202,7 +202,7 @@ Still simplified or parameter, with reasons:
 - A.2.2 [18] lexicals: as printed it is ill-typed; one reading chosen (Observation 2).
 - A.2.2 [21] table: not a function as printed (Observation 3).
 - A.2.2 [23] dereference: returns a list of matching rows; uniqueness for well-formed databases not proved.
-- A.3 [33] IRI: no syntax check; the RFC 3987 IRI grammar with the SPARQL restrictions is another specification in full.
+- A.3 [33] IRI: the syntax is the argument `isIri` of `GraphIrisOk`; `Iri` itself is a string.
 - B generateRowIRI: needs the schema for column datatypes (Observation 8), a gap in the text.
 - B.2.2: repaired variable clash (Observation 6), a defect in the text.
 - Parameters: the natural RDF literal and the canonical lexical form (R2RML 10.2 needs the XSD canonical mappings of every SQL datatype, including floating point), and SQL `=`.

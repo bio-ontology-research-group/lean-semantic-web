@@ -8,6 +8,7 @@ import Owl2Verify.SemWeb.Full.OwlManchester.Reverse
 import Owl2Verify.SemWeb.Full.OwlManchester.Documents
 import Owl2Verify.SemWeb.Full.OwlManchester.Examples
 import Owl2Verify.SemWeb.Full.OwlManchester.Completion
+import Owl2Verify.SemWeb.Full.OwlManchester.Gaps
 
 /-!
 # OWL 2 Web Ontology Language Manchester Syntax (Second Edition): full Lean translation
@@ -34,5 +35,7 @@ Parts, in the order of the document:
 * `Examples` — validation theorems and §5 constants;
 * `Completion` — the completion pass of December 2026: documents as UTF-8 octets, the
   delegated terminals inside documents, the exact §2.2 prefix condition, and checks for the
-  corrections made after review.
+  corrections made after review;
+* `Gaps` — §2 "white space is required ... if its removal could cause ambiguity" as a predicate
+  over all readings, and §4.3 step 1 as written (trivial frames for every named entity).
 -/

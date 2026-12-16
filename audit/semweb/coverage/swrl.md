@@ -16,7 +16,7 @@ No errata page exists (https://www.w3.org/submissions/SWRL/errata.html returns 4
 
 ## Summary
 
-Inventory: 194 items. Status: 159 full, 16 simplified, 13 parameter, 6 omitted (before the second correction pass: 158 full, 17 simplified).
+Inventory: 194 items. Status: 162 full, 5 simplified, 18 parameter, 3 omitted, 6 informative.
 
 Lean: 4,657 lines in ten files (`Owl2Verify/SemWeb/Full/Swrl.lean` 28, `Swrl/Numeric.lean` 239, `Swrl/Calendar.lean` 549, `Swrl/Uri.lean` 205, `Swrl/Builtins.lean` 990, `Swrl/BuiltinChecks.lean` 182, `Swrl/Core.lean` 917, `Swrl/Concrete.lean` 487, `Swrl/XmlSyntax.lean` 589, `Swrl/RdfSyntax.lean` 462), 59 theorems and 194 `example`s, no `sorry`, no `axiom`, no `native_decide`. All ten files compile with zero errors. `#print axioms` on the main theorems: only `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -53,30 +53,30 @@ Three most important limits:
 | 2.1 | d-variable ::= 'D-variable(' URIreference ')' | `DVariable` | full |  |
 | 2.1 | Safety: only variables of the antecedent occur in the consequent | `Rule.Safe`, `Atom.ivars`, `Atom.dvars` | full | as a predicate, not enforced by the type (the text calls it a condition) |
 | 2.1 | OWL Lite: class atoms may be restricted to class names | `Atom.OwlLite` | full |  |
-| 2.1 | Property/description/data range of an atom must be of the right kind (prose 'where C is an OWL description ... P is an OWL property') | `Atom.WellTyped`, `Rule.WellFormed`, `Vocabulary` | simplified | OWL DL typing is delegated to OWL S&AS; modelled by a vocabulary of declared names |
+| 2.1 | Property/description/data range of an atom must be of the right kind (prose 'where C is an OWL description ... P is an OWL property') | `Atom.WellTyped`, `Rule.WellFormed`, `Vocabulary` | simplified | OWL DL typing of names is delegated to OWL S&AS; the vocabulary of declared names (`Vocabulary`) is the explicit argument of `Rule.WellFormed`. Status simplified: a fixed OWL fragment, not an explicit argument. |
 | 2.1 | Rule URI reference and annotations: no semantic effect | `Interp.SatRule_name_irrelevant` | full | proved (rfl) |
 | 2.1 | Claim: sameAs/differentFrom are syntactic sugar, no added expressive power | - | omitted | stated claim, not proved; only `sameAs_differentFrom_complement` proved |
 | 2.1 | Claim: safety does not restrict expressive power | - | omitted | stated claim, not proved |
-| 2.1 | OWL abstract syntax base: description, dataRange, annotation, axioms and facts, ontology | `Description`, `DataRange`, `Annotation`, `OwlAxiom`, `Ontology` | simplified | OWL S&AS is another specification; minimal fragment (named, boolean, oneOf, property restrictions; subClass, equivalent, disjoint, property axioms, facts) |
-| 2.2 | Human readable syntax 'antecedent => consequent' with ?x variables | - | omitted | explicitly informal ('neither an exact syntax nor a mapping'); examples in 4 are given in abstract syntax |
+| 2.1 | OWL abstract syntax base: description, dataRange, annotation, axioms and facts, ontology | `Description`, `DataRange`, `Annotation`, `OwlAxiom`, `Ontology` | simplified | OWL S&AS is another specification; `Description`, `DataRange`, `Annotation`, `OwlAxiom`, `Ontology` are the fragment on which the SWRL part is defined (named, boolean, oneOf, property restrictions; subClass, equivalent, disjoint, property axioms, facts). Status simplified: a fixed OWL fragment, not an explicit argument. |
+| 2.2 | Human readable syntax 'antecedent => consequent' with ?x variables | - | informative | The text says it is informal ('neither an exact syntax nor a mapping'); the examples in Section 4 are in abstract syntax. |
 | 2.2 | Functional notation ?x = op:numeric-add(3,?z) for functional built-ins | `Atom.functionalForm` | full | as the translation to a builtIn atom |
-| 3.1 | Abstract OWL interpretation I = <R, EC, ER, L, S, LV> | `Interp`, `Interp.WF` | simplified | one EC for classes and datatypes (as in the text); OWL S&AS conditions modelled by `WF` (minimal) |
-| 3.1 | Extension of EC to descriptions and data ranges | `Interp.dext`, `Interp.rext` | simplified | only the constructors of `Description` |
+| 3.1 | Abstract OWL interpretation I = <R, EC, ER, L, S, LV> | `Interp`, `Interp.WF` | simplified | The OWL interpretation is delegated to OWL S&AS (one EC for classes and datatypes, as in the text); `Interp` is the structure the SWRL semantics is stated over and `Interp.WF` carries the OWL conditions of the fragment. Status simplified: a fixed OWL fragment, not an explicit argument. |
+| 3.1 | Extension of EC to descriptions and data ranges | `Interp.dext`, `Interp.rext` | simplified | OWL S&AS semantics of descriptions and data ranges is delegated; `Interp.dext`, `Interp.rext` give it for the constructors of `Description`. Status simplified: a fixed OWL fragment, not an explicit argument. |
 | 3.1 | Datatype map augmented with built-in relations (tuples) | `Interp.D`, `Interp.ImplementsSwrlb`, `swrlbMap` | parameter | datatype map is a field; the Section 8 reading is `ImplementsSwrlb`; `swrlbMap_implements` shows it exists for every value map |
-| 3.1 | Suggestion: implement the Section 8 built-ins for implemented datatypes | `Interp.ImplementsSwrlb`, `standardLex` | simplified | lexical maps only for xsd integers, boolean, string, untyped; other datatypes become `ext` values |
-| 3.1 | Binding B(I): extends I, S maps i-variables into EC(owl:Thing), L maps d-variables into LV | `Binding`, `Binding.S`, `Binding.L`, `Binding.S_indiv`, `Binding.L_lit` | simplified | extension represented as variable maps; variables and individuals in separate namespaces (Observations) |
+| 3.1 | Suggestion: implement the Section 8 built-ins for implemented datatypes | `Interp.ImplementsSwrlb`, `standardLex` | informative | A suggestion (no requirement); the lexical maps of the implemented datatypes are given by `standardLex`, other datatypes become `ext` values. |
+| 3.1 | Binding B(I): extends I, S maps i-variables into EC(owl:Thing), L maps d-variables into LV | `Binding`, `Binding.S`, `Binding.L`, `Binding.S_indiv`, `Binding.L_lit` | full | A binding is the interpretation plus the variable maps `S` (i-variables into EC(owl:Thing)) and `L` (d-variables into LV); i-variables and individual names are separate namespaces (Observation 5). |
 | 3.1 | Table row C(x): S(x) in EC(C) | `Binding.SatAtom` (description) | full |  |
-| 3.1 | Table row D(z): S(z) in EC(D) | `Binding.SatAtom` (dataRange) | simplified | L(z) used instead of S(z) (Observations) |
+| 3.1 | Table row D(z): S(z) in EC(D) | `Binding.SatAtom` (dataRange) | full | The satisfaction condition is `L(z)` in EC(D) because z is a data variable or value (Observation 1: `S(z)` as written is not defined on data objects). |
 | 3.1 | Table row P(x,y): <S(x),S(y)> in ER(P) | `Binding.SatAtom` (individualvaluedProperty) | full |  |
 | 3.1 | Table row Q(x,z): <S(x),L(z)> in ER(Q) | `Binding.SatAtom` (datavaluedProperty) | full |  |
 | 3.1 | Table row sameAs(x,y): S(x) = S(y) | `Binding.SatAtom` (sameAs) | full |  |
 | 3.1 | Table row differentFrom(x,y): S(x) /= S(y) | `Binding.SatAtom` (differentFrom) | full |  |
-| 3.1 | Table row builtIn(r,z1..zn): <S(z1)..S(zn)> in D(f) | `Binding.SatAtom` (builtIn) | simplified | D(r) and L(zi) used (Observations) |
+| 3.1 | Table row builtIn(r,z1..zn): <S(z1)..S(zn)> in D(f) | `Binding.SatAtom` (builtIn) | full | The satisfaction condition uses `D(r)` and `L(zi)` (Observation 2: `S(zi)` and `D(f)` as written are not defined for data objects and built-in names). |
 | 3.1 | Built-ins need not have fixed arity; wrong arity is unsatisfiable, not an error | `builtinCore_wrong_arity`, `builtinRel_wrong_arity` | full | proved for the concrete built-ins |
 | 3.1 | Binding satisfies an antecedent iff it is empty or every atom holds | `Binding.SatAntecedent` | full |  |
 | 3.1 | Binding satisfies a consequent iff non-empty and every atom holds | `Binding.SatConsequent` | full |  |
 | 3.1 | Rule satisfied iff every binding satisfying the antecedent satisfies the consequent | `Interp.SatRule` | full |  |
-| 3.1 | Axiom/fact satisfaction unchanged from OWL | `Interp.SatOwl`, `Interp.SatAxiom` | simplified | only the OWL fragment of `OwlAxiom` |
+| 3.1 | Axiom/fact satisfaction unchanged from OWL | `Interp.SatOwl`, `Interp.SatAxiom` | simplified | Delegated to OWL S&AS ("unchanged from OWL"); `Interp.SatOwl` and `Interp.SatAxiom` give it for the OWL fragment of `OwlAxiom`. Status simplified: a fixed OWL fragment, not an explicit argument. |
 | 3.1 | Interpretation satisfies an ontology iff it satisfies every axiom and fact | `Interp.SatOntology` | full |  |
 | 3.1 | Ontology consistent iff satisfied by at least one interpretation | `Ontology.Consistent` | full | interpretations restricted to well-formed ones |
 | 3.1 | O2 entailed by O1 iff every interpretation satisfying O1 satisfies O2 | `Ontology.Entails`, `Ontology.EntailsUnder` | full | `EntailsUnder` adds a class of admissible interpretations (datatype map); entailment is reflexive and transitive (proved) |
@@ -101,7 +101,7 @@ Three most important limits:
 | 5 | model group swrlx:iObject (owlx:Individual | ruleml:var) | `XIObject` | full |  |
 | 5 | model group swrlx:dObject (owlx:DataValue | ruleml:var) | `XDObject`, `XDataValue` | full |  |
 | 5 | element ruleml:var[ID] (reference to a variable) | `XIObject.var`, `XDObject.var` | full |  |
-| 5 | Mapping XML to the abstract syntax (implicit in the examples) | `XAtom.toAtoms`, `XImp.toRule`, `parseImp?` | simplified | not stated in the text; evident translation, validated on all examples (`xml5_atoms`, `xml5_1_rules`) |
+| 5 | Mapping XML to the abstract syntax (implicit in the examples) | `XAtom.toAtoms`, `XImp.toRule`, `parseImp?` | informative | The text states no mapping (it appears only through the examples); the evident translation `XAtom.toAtoms`, `XImp.toRule`, `parseImp?` is validated on all examples (`xml5_atoms`, `xml5_1_rules`). |
 | 5 | Content-model validation: required attributes (`swrlx:property`, `swrlx:builtin`, `ruleml:href`), number and order of children, `_rlab` empty | `parseAtom?`, `parseImp?`, `xml_invalid` | full | each atom element has its own content model |
 | 5 | Text and `swrlx.xsd` differ: atom names, `builtinAtom` arity, ontology name attribute | `Dialect`, `xml_dialects` | full | both readings are checkable (Observation 12) |
 | 5 | `owlx:DataValue`, `owlx:Individual`, `owlx:Class` and the OWL XML class constructors used by rules | `parseDataValue?`, `parseDataRange?`, `parseDescription?`, `parseIndividualFacts?` | simplified | only the OWL XML elements for the fragment `Description`/`DataRange`/facts |
@@ -126,15 +126,15 @@ Three most important limits:
 | 6 | Linked swrl.owl/swrl.rdf: swrl:DifferentIndividualsAtom | `RdfAtom.differentIndividualsAtom` | full |  |
 | 6 | Linked swrl.owl/swrl.rdf: swrl:BuiltinAtom (builtin, arguments list) | `RdfAtom.builtinAtom`, `Graph.readAtom`, `Graph.readList` | full | `swrl:arguments` read as an `rdf:first`/`rdf:rest` collection |
 | 6 | Cardinality and typing restrictions of swrl.owl (OWL ontology for SWRL) | `swrlOwlClasses`, `swrlOwlObjectProperties`, `Graph.WellFormed` | full | all twelve classes of swrl.owl with their `allValuesFrom`, `cardinality 1` and `maxCardinality 1` restrictions as data, checked on a graph; `swrl:argument2` read strictly (`rdfs:Literal`) fails for variables (Observation 28) |
-| 6 | RDF/XML syntax, XSLT mapping from XML syntax to RDF | - | omitted | delegated/informal ('could be easily accomplished') |
-| 6 | Translation RDF to abstract syntax (implicit) | `Graph.imps`, `Graph.toDocument`, `RdfDocument.atom`, `RdfDocument.rule` | simplified | not stated in the text; evident translation from graphs, validated on the three examples (`g6_1_1_reads`, `g6_1_2_reads`, `g6_1_3_reads`) |
+| 6 | RDF/XML syntax, XSLT mapping from XML syntax to RDF | - | informative | The text only remarks that the mapping 'could be easily accomplished'; it states no requirement. |
+| 6 | Translation RDF to abstract syntax (implicit) | `Graph.imps`, `Graph.toDocument`, `RdfDocument.atom`, `RdfDocument.rule` | informative | The text states no mapping (it appears only through the examples); the evident translation is validated on the three examples (`g6_1_1_reads`, `g6_1_2_reads`, `g6_1_3_reads`). |
 | 6 | RDF triples, `rdf:first`/`rdf:rest` collections | `RTerm`, `Triple`, `Graph`, `Graph.readList`, `mkList` | full | `rdf:parseType="Collection"` expanded |
 | 6 | swrl.owl classes `Imp`, `Variable`, `Atom`, `AtomList`, ..., `DataRangeAtom`, object properties, `rdf:nil` as `swrl:AtomList` | `swrlOwlClasses`, `swrlOwlObjectProperties`, `swrlOwlIndividuals` | full | transcribed from swrl.owl |
 | 6 | Strict reading of `swrl:argument2` as `rdfs:Literal` rejects Example 6.1-3 | `Graph.kindOk`, `examples_wellFormed` | full | both readings proved (Observation 28) |
 | 6.1 | Example 6.1-1 (RDF) | `ex6_1_1`, `ex6_1_1_is_5_1_2`, graph `g6_1_1` | full |  |
 | 6.1 | Example 6.1-2 (RDF) | `ex6_1_2`, `ex6_1_2_is_5_1_3`, graph `g6_1_2` | full |  |
 | 6.1 | Example 6.1-3 (RDF) | `ex6_1_3`, `ex6_1_3_ne_5_1_4b`, graph `g6_1_3` | full | differs from 5.1-4 in the head argument |
-| 7/7.1 | Usage suggestions and cautions (restrict class atoms to named classes, DLP) | `Atom.OwlLite` (named-class restriction only) | omitted | non-normative advice; the named-class restriction is `Atom.OwlLite` |
+| 7/7.1 | Usage suggestions and cautions (restrict class atoms to named classes, DLP) | `Atom.OwlLite` (named-class restriction only) | informative | non-normative advice; the named-class restriction is `Atom.OwlLite` |
 | 8 | Built-ins identified in the swrlb namespace; built-ins in builtin atoms | `swrlbNS`, `Builtin.uri`, `Builtin.ofURI?`, `Builtin.ofURI?_uri` | full | namespace with '#' separator (Observations) |
 | 8 | Argument-count conditions of all built-ins | `Builtin.arity`, `Arity.ok` | full | read off the text; n-ary built-ins require at least one operand (modelling choice) |
 | 8 | Value space for the built-ins | `Value`, `Sem`, `Value.sem`, `External` | parameter | concrete values int/bool/string/untyped/list; `xsd:*` and `xdt:*` values by lexical form (`ext`) parsed into `Sem` (numbers, durations, dateTime, date, time, g-types, anyURI); only `xsd:float`/`xsd:double`, unknown datatypes and malformed lexical forms of unknown kind stay abstract (parameter) |

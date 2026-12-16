@@ -393,8 +393,18 @@ structure Fetch where
   /-- "validated according to the rules set out in the aforementioned securing
   specifications" (Securing Verifiable Credentials, delegated). -/
   securedOk : Json → Bool
-  /-- SRI hash functions. -/
-  hashFor : String → Option (Bytes → Bytes)
+  /-- "the method specified in Integrity of Related Resources" (VC Data Model 2.0, delegated):
+  whether the `digestSRI` value matches the bytes of the resource.  `sriMatches` is a
+  one-expression instance used to check the examples. -/
+  integrityOk : String → Bytes → Bool
+
+/-- 3.1.1 with dereferencing made explicit: the `$id` matches the entry's `id`, is a URL, and
+dereferencing it (HTTP, delegated: `Fetch.deref`) gives a resource. -/
+def idRecommendedDeref (env : Env) (f : Fetch) (entry s : Json) : Bool :=
+  idRecommended env entry s &&
+  match s.getStr? "$id" with
+  | some a => (f.deref a).isSome
+  | none => false
 
 /-- Result of processing one `credentialSchema` entry. -/
 inductive EntryResult where
@@ -423,7 +433,7 @@ def processEntry (env : Env) (f : Fetch) (impl : Impl) (credential e : Json) : E
           let integ : Bool := match e.getStr? "digestSRI" with
             | none => true
             | some sri => match f.derefBytes u with
-              | some b => sriMatches f.hashFor sri b
+              | some b => f.integrityOk sri b
               | none => false
           if !integ then .preEvaluationError "digestSRI mismatch"
           else .outcome (evaluate impl s credential)

@@ -23,6 +23,7 @@ import Owl2Verify.SemWeb.Full.Bfo.OwlEntailClasses
 import Owl2Verify.SemWeb.Full.Bfo.Checks
 import Owl2Verify.SemWeb.Full.Bfo.OwlSummary
 import Owl2Verify.SemWeb.Full.Bfo.Profile
+import Owl2Verify.SemWeb.Full.Bfo.RelationsTable
 
 /-!
 # Basic Formal Ontology (BFO) 2020: full Lean translation
@@ -48,5 +49,6 @@ Namespace `Owl2Verify.SemWeb.Full.Bfo`. Parts:
 * `Bfo.Bridge`, `Bfo.OwlEntailProps`, `Bfo.OwlEntailClasses`, `Bfo.OwlSummary`: the stated relation
   between the versions; 191 of the 192 OWL axioms are proved to follow from the first-order theory;
 * `Bfo.Checks`, `Bfo.Profile`: validation (README hierarchy, [xtf-1], stated consequences, the
-  reverse-versus-inverse explanation of the profile documentation).
+  reverse-versus-inverse explanation of the profile documentation);
+* `Bfo.RelationsTable`: the relations table of the profile documentation as data, with checks.
 -/

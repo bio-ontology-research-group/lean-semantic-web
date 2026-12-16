@@ -87,6 +87,68 @@ theorem rdfsClosure_superset (n : Nat) (g : Graph) (t : Triple) (h : t ∈ g) : 
   | zero => exact h
   | succ n ih => exact ih _ (addNew_superset _ _ _ h)
 
+/-- Requirement 47: "Basic graph pattern matching shall use the semantics defined by the RDFS
+Entailment Regime SPARQLENT."  That regime is another specification, so it is an explicit argument:
+a function from a graph to the graph of its entailments, which contains the graph. -/
+structure EntailmentRegime where
+  entail : Graph → Graph
+  extensive : ∀ g t, t ∈ g → t ∈ entail g
+
+/-- A pattern term: a variable or a constant. -/
+inductive PTerm where
+  | var (x : String)
+  | const (t : RTerm)
+  deriving DecidableEq, Repr
+
+/-- A solution mapping. -/
+abbrev Solution := List (String × RTerm)
+
+def PTerm.inst (μ : Solution) : PTerm → Option RTerm
+  | .const t => some t
+  | .var x => (μ.find? (·.1 == x)).map (·.2)
+
+/-- μ is a solution of the basic graph pattern `bgp` on `g` under the regime: every triple pattern,
+instantiated by μ, is in the entailed graph (the entailment regime replaces graph matching by
+matching on the entailments). -/
+def EntailmentRegime.bgpSolution (R : EntailmentRegime) (g : Graph) (bgp : List (PTerm × PTerm × PTerm))
+    (μ : Solution) : Prop :=
+  ∀ tp ∈ bgp, ∃ s p o, tp.1.inst μ = some s ∧ tp.2.1.inst μ = some p ∧ tp.2.2.inst μ = some o ∧
+    (s, p, o) ∈ R.entail g
+
+/-- Solutions under any regime include the plain solutions. -/
+theorem EntailmentRegime.plain_solution (R : EntailmentRegime) (g : Graph)
+    (bgp : List (PTerm × PTerm × PTerm)) (μ : Solution)
+    (h : ∀ tp ∈ bgp, ∃ s p o, tp.1.inst μ = some s ∧ tp.2.1.inst μ = some p ∧
+      tp.2.2.inst μ = some o ∧ (s, p, o) ∈ g) : R.bgpSolution g bgp μ := by
+  intro tp htp
+  obtain ⟨s, p, o, h1, h2, h3, h4⟩ := h tp htp
+  exact ⟨s, p, o, h1, h2, h3, R.extensive g _ h4⟩
+
+/-- The sound part of RDFS entailment above (`rdfsClosure` with a fixed number of rounds) is one
+instance of the argument. -/
+def rdfsPartRegime (n : Nat) : EntailmentRegime where
+  entail := rdfsClosure n
+  extensive := fun g t h => rdfsClosure_superset n g t h
+
+/-- Requirement 49: "Implementations shall support graph patterns involving terms from an RDFS/OWL
+class hierarchy of geometry types consistent with the GML schema that implements GM_Object using
+the specified version of GML OGC07-036."  The GML schema's subtype relation (for the specified
+GML version) is delegated; the hierarchy, a list of `(class, superclass)` pairs over the
+`gml:` namespace (12.4.1: `gmlClassIri`), is consistent when each of its pairs is a subtype
+pair of the schema. -/
+def GmlHierarchyConsistent (gmlSubtype : String → String → Prop) (h : List (String × String)) : Prop :=
+  ∀ p ∈ h, gmlSubtype p.1 p.2
+
+/-- The hierarchy as `rdfs:subClassOf` triples, usable in graph patterns. -/
+def gmlHierarchyGraph (h : List (String × String)) : Graph :=
+  h.map fun (c, d) => (I (gmlClassIri c), subClassOfP, I (gmlClassIri d))
+
+/-- Under the RDFS part regime a subclass pair of the hierarchy is entailed (and so is usable in a
+graph pattern). -/
+theorem gmlHierarchy_in_regime (R : EntailmentRegime) (h : List (String × String)) (p : String × String)
+    (hp : p ∈ h) : (I (gmlClassIri p.1), subClassOfP, I (gmlClassIri p.2)) ∈ R.entail (gmlHierarchyGraph h) :=
+  R.extensive _ _ (List.mem_map.2 ⟨p, hp, rfl⟩)
+
 /-! ## Clause 13: the rule template and Tables 9-11 -/
 
 /-- Tables 9, 10, 11: (rule, ogc:relation, ogc:function), verbatim. -/

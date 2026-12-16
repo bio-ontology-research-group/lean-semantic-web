@@ -182,6 +182,23 @@ def owlToObo (o : Ontology) : O2OResult :=
     rest.map fun ax => ⟨obo! "owl-axioms", [.str ax.show], []⟩
   ⟨⟨hdr, frames⟩, warns⟩
 
+/-- §5.11 "all classes in an OBO Document are assumed to satisfiable ... An ontology with
+unsatisfiable classes is not translateable": no result unless every declared class is satisfiable.
+Satisfiability is the OWL 2 Direct Semantics notion, the argument `satisfiable`. -/
+def owlToOboChecked (satisfiable : Ontology → IRI → Bool) (o : Ontology) : Option O2OResult :=
+  if (o.axioms.filterMap fun ax => match ax with | .declClass i => some i | _ => none).all
+      (satisfiable o) then some (owlToObo o) else none
+
+theorem owlToOboChecked_unsat (satisfiable : Ontology → IRI → Bool) (o : Ontology) (i : IRI)
+    (hd : Axiom.declClass i ∈ o.axioms) (hu : satisfiable o i = false) :
+    owlToOboChecked satisfiable o = none := by
+  unfold owlToOboChecked
+  have : (o.axioms.filterMap fun ax => match ax with | .declClass i => some i | _ => none).all
+      (satisfiable o) = false := by
+    simp only [List.all_eq_false, List.mem_filterMap]
+    exact ⟨i, ⟨Axiom.declClass i, hd, rfl⟩, by simpa using hu⟩
+  simp [this]
+
 /-! ## §6.1 Sublanguage characteristics -/
 
 /-- The term identifiers (§6.1.1 "V be a set of nodes corresponding to all Term frames"). -/

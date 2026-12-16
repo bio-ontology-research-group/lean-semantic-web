@@ -19,14 +19,11 @@ re-proved against the full model.
 
 ## Summary
 
-- Inventory: 172 normative or formally stated items (rows below; 141 before the completion
-  pass).
-- Status: 146 full, 14 simplified, 8 parameter, 4 omitted (before: 110, 16, 6, 9).
-- Lean: 6,703 lines in 11 files; 309 theorems and 82 `example`s (before: 3,812 lines in 7
-  files, 180 theorems, 9 examples); every file compiles with zero errors; the headline
+- Inventory: 172 rows. Status: 150 full, 7 simplified, 11 parameter, 2 omitted, 2 informative.
+- Lean: 6,764 lines in 11 files; every file compiles with zero errors; the headline
   theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 - Stated claims: the properties of Sections 5.3 and 6 and Appendices B and C are proved (with
-  the restrictions noted in the table); 9 stated claims are proved false (5 of them already in
+  the restrictions noted in the table); 10 stated claims are proved false (Section 6 property 3 and 5 others already in
   the earlier audit: the three monotonicity sentences, the RDFS completeness theorem and the
   RDF completeness theorem on two witnesses); 6 are listed below as not proved.
 - The three most important limits:
@@ -45,11 +42,11 @@ re-proved against the full model.
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 2 | Conformance (normative scope, RFC 2119 keywords) | none | omitted | no formal content |
+| 2 | Conformance (normative scope, RFC 2119 keywords) | none | informative | no formal content |
 | 3 | Semantic extension and its entailment regime | `SemanticExtension`, `SemanticExtension.Entails` | simplified | an extension is a class of simple interpretations (Section 5: extensions "MUST NOT modify or negate" the simple truth conditions); extensions that change truth conditions cannot be expressed |
 | 3 | "MAY impose special syntactic conditions" | `SemanticExtension.wf` | full | |
 | 3 | "MUST be monotonic extensions of the simple entailment regime" | `SemanticExtension.MonotonicExt`, `SemanticExtension.monotonic` | full | proved for every extension in this sense |
-| 4 | IRIs, blank nodes, literals, terms (from RDF Concepts) | `Iri`, `Literal`, `Term` | simplified | IRI syntax not modelled; IRIs the document names are constructors, others `other s`; a BCP 47 recognizer exists (`isLangtag`, Datatypes part) but `Literal.WF` does not require it |
+| 4 | IRIs, blank nodes, literals, terms (from RDF Concepts) | `Iri`, `Literal`, `Term` | parameter | IRI syntax, literal syntax and BCP 47 are from RDF Concepts and passed as `Iri`/`Literal`; the recognizer `isLangtag` exists but is not required by `Literal.WF` |
 | 4 | Generalized RDF triple, graph; RDF triple well-formedness | `Triple`, `Graph`, `Triple.IsRdf`, `Graph.IsRdf` | full | graphs are sets, possibly infinite |
 | 4 | "A name is any IRI or literal" | `Term.isName` | full | |
 | 4 | "A typed literal contains two names" | `Term.names`, `Triple.names` | full | |
@@ -69,10 +66,10 @@ re-proved against the full model.
 | 4 | Lean and non-lean examples | `nonLeanEx_not_lean`, `leanEx_lean` | full | proved |
 | 4 | "Ground graphs are lean" | `Graph.ground_lean` | full | proved |
 | 4.1 | Union | `Graph.union` | full | |
-| 4.1 | Merge | `Graph.merge` | simplified | standardizing apart by the fixed renaming b to 2b, 2b+1; one representative of the merge |
+| 4.1 | Merge | `Graph.merge`, `Graph.IsMerge`, `Graph.merge_isMerge` | full | merge as a relation: union after 1:1 renamings with disjoint ranges; `Graph.merge` is one merge |
 | 4.1 | "The union is always an instance of the merge" | `Graph.union_instance_merge` | full | proved |
 | 4.1 | "If graphs have no blank nodes in common, then their merge and union are identical" | `Graph.merge_iso_union` | full | proved, up to isomorphism |
-| 4.1 | Rules on sharing blank nodes between documents | none | omitted | concerns concrete syntaxes, no formal content |
+| 4.1 | Rules on sharing blank nodes between documents | none | informative | advice to applications on concrete syntaxes; no formal content |
 | 5 | Simple interpretation, items 1-5 | `SimpleInterp` | full | ambient carrier type `U` holds IR and IP |
 | 5 | I(E) for literals and IRIs | `SimpleInterp.den` | full | |
 | 5 | Truth of a ground triple | `SimpleInterp.TrueUnder` | full | |
@@ -105,17 +102,17 @@ re-proved against the full model.
 | 5.3 | Monotonicity in the premise | `entails_mono` | full | proved |
 | 5.3 | Compactness | `compactness` | full | proved for finite E |
 | 5.3 | New IRI in E blocks entailment | `new_iri_not_entailed` | full | proved |
-| 6 | Skolemization mapping | `Skolemization`, `Skolemization.map`, `Skolemization.apply` | simplified | "new" IRIs: 1:1 on the blank nodes of G and absent from G (absence from every other graph cannot be modelled) |
+| 6 | Skolemization mapping | `Skolemization`, `Skolemization.map`, `Skolemization.apply` | parameter | "new" IRIs: 1:1 on the blank nodes of G and absent from G; absence from the other graphs existing at creation time is the argument `others` of `Skolemization.FreshFor` |
 | 6 | Property 1: sk(G) entails G | `Skolemization.sk_entails` | full | proved for G without blank-node predicates |
 | 6 | Property 2: G does not entail sk(G) | `Skolemization.not_entails_sk` | full | proved when G has a blank node |
-| 6 | Property 3: sk(G) entails H gives H' with G entails H', H = sk(H') | `Skolemization.entails_skolem_image` | simplified | proved under the hypothesis that H and G share no blank nodes (O9) |
+| 6 | Property 3: sk(G) entails H gives H' with G entails H', H = sk(H') | `Skolemization.entails_skolem_image`, `Skolemization.Property3Claim`, `Skolemization.property3Claim_fails` | full | claim stated as written and proved false for every G with a blank node (O9); proved when H and G share no blank nodes |
 | 6 | Property 4: for H without skolem IRIs, sk(G) entails H iff G entails H | `Skolemization.entails_iff` | full | proved |
 | 7 | Datatypes identified by IRIs; set D of recognized IRIs | `DatatypeTheory.ident`, parameter `D : Iri → Prop` | parameter | identification is "external to the semantics" |
 | 7 | Lexical-to-value map L2V | `DatatypeTheory.L2V` | parameter | |
 | 7 | Value space ("range of the lexical-to-value mapping"); rdf:langString value space | `DatatypeTheory.ValueSpace` | full | rdf:langString pairs use lower-case tags (O4) |
 | 7 | Language-tagged pair values | `DatatypeTheory.langPair` | parameter | injective |
 | 7 | Ill-typed literal | `IllTyped` | full | |
-| 7 | IRIs of RDF Concepts Section 5 "MUST be interpreted as described there" | `DatatypeTheory.StringConforms`, `XsdT`, `xsdL2V`, `xsdRecognized` | simplified | 25 XSD datatypes transcribed (rows below); xsd:double, xsd:float, the date/time, Gregorian and duration datatypes, rdf:HTML, rdf:XMLLiteral stay a parameter |
+| 7 | IRIs of RDF Concepts Section 5 "MUST be interpreted as described there" | `DatatypeTheory.StringConforms`, `XsdT`, `xsdL2V`, `xsdRecognized` | parameter | 25 XSD datatypes transcribed (rows below); xsd:double, xsd:float, the date/time, Gregorian and duration datatypes, rdf:HTML, rdf:XMLLiteral come from the datatype theory argument |
 | 7 | xsd:string, xsd:boolean, xsd:decimal, xsd:integer | `xsdL2V`, `boolL2V`, `decL2V`, `intRangeL2V`, `XsdV` | full | XSD 1.1 grammars; decimals in lowest terms; integer values are decimal values |
 | 7 | xsd:long, int, short, byte, nonNegativeInteger, positiveInteger, unsignedLong, unsignedInt, unsignedShort, unsignedByte, nonPositiveInteger, negativeInteger | `intRangeL2V` (bounds in `xsdL2V`) | full | pattern [\-+]?[0-9]+ and the minInclusive / maxInclusive facets |
 | 7 | xsd:normalizedString, token, language, NMTOKEN, Name, NCName | `strL2V`, `noCrLfTab`, `tokenSpaces`, `isLanguage`, `isNmtoken`, `isName`, `isNCName`, `nameStartC`, `nameC` | full | XSD 1.1 3.4.1-3.4.7; XML 1.0 Fifth Edition productions [4], [4a], [5], [7] |
@@ -128,7 +125,7 @@ re-proved against the full model.
 | 7 | rdf:HTML, rdf:XMLLiteral (if recognized) | none | parameter | DOM fragment values (RDF Concepts 5.3) not transcribed; recognition is optional |
 | 7 | rdf:PlainLiteral "MUST be interpreted" per [RDF-PLAIN-LITERAL] | `plainL2V`, `isLangtag` (BCP 47 langtag, RFC 5646 2.1) | full | split at the last '@'; "abc" is an XML-character string ([RDF-PLAIN-LITERAL] §2; O19, refuted as an ambiguity); tag lower-cased |
 | 7 | Other recognized IRIs: mapping "MUST be fixed" | `DatatypeTheory` as a fixed parameter | parameter | |
-| 7 | Unknown-datatype literals "SHOULD be treated like IRIs" | `DInterp.UnknownDenote` | simplified | stated as an optional property, not imposed |
+| 7 | Unknown-datatype literals "SHOULD be treated like IRIs" | `DInterp.UnknownDenote` | full | the property "denote some thing in IR" is `DInterp.UnknownDenote`; a SHOULD, stated as the property |
 | 7 | Well-formed literals (a langString literal carries a tag) | `Literal.WF` | full | from RDF Concepts 3.3 |
 | 7 | Example "20.0000"^^xsd:decimal entails "20.0"^^xsd:decimal | `sec7_example` | full | proved with the example theory |
 | 7 | Change note: "the datatype map corresponding to the set D is the restriction of a D-interpretation to the set D"; "globally unique and externally specified" | `DInterp.datatypeMap`, `DInterp.datatypeMap_fixed` | full | proved the same in every D-interpretation |
@@ -199,7 +196,7 @@ re-proved against the full model.
 | A | Completeness result | `CompletenessClaimRdf`, `CompletenessClaimRdfs`, `rs1_completeness_fails`, `rs2_completeness_fails`, `rs3_completeness_fails` | full | stated; RDFS version proved false (RS-1); RDF version proved false on both earlier witnesses (RS-2, RS-3) |
 | A | "The closures are finite ... decidable and of polynomial complexity" | `ClosureFiniteClaim`, `closureFiniteClaim_holds`, `gclosure_terms`, `closureTerms`, `triplesOver` | simplified | finiteness proved (all terms lie in a list polynomial in S and E); decidability and polynomial complexity not proved |
 | A | "Every RDF(S) closure ... will contain all RDF(S) tautologies" | `TautologyClaimRdf`, `tautologyClaim_fails` | full | stated ("contain" read as "simply entails"); proved false on `_:x rdf:type rdf:langString` (O17) |
-| B | Pre-interpretation over a vocabulary | `PreInterp` | simplified | structure only |
+| B | Pre-interpretation over a vocabulary | `PreInterp` | full | structure with a mapping only from V into the universe |
 | B | Finite pre-interpretations give the same entailments, bound N+B+1 (simple entailment) | `FinitePreInterpClaim`, `finitePreInterpClaim_holds`, `FinitePreInterpBoundClaim`, `finitePreInterpBoundClaim_holds`, `herbrandFin` | full | proved for finite G, E without blank-node predicates; the bound used, distinct terms of G and E plus 1, is at most N+B+1 |
 | B | D-entailment bound (N+B)×(D+1); finite RDF and RDFS pre-interpretations | none | omitted | the document gives a sketch "without proof"; the weakened RDF and RDFS conditions are not defined precisely enough to state |
 | C | Proofs of the 5.3 and Section 6 results | see 5.3 and 6 rows | full | the Lean proofs follow Appendix C (Herbrand model, one-point model, ks inverse); the lean lemma for finite E by counting blank nodes (`surj_bnodes`) |

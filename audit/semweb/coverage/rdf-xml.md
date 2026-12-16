@@ -49,9 +49,9 @@ No other `SemWeb` module is imported; IRIs, literals, triples and graphs are def
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction | – | omitted | no formal content |
+| 1 | Introduction | – | informative | no formal content |
 | 2.1–2.17 | informal description and Examples 1–20 | `Examples.lean`: `example01` … `example20`, `example*_graph` | full | used as validation (all 20); section 2 yields to 6 and 7 in conflicts (its own rule) |
-| 3 | RFC 2119 keywords | – | omitted | no formal content |
+| 3 | RFC 2119 keywords | – | informative | no formal content |
 | 3 | "string" = Unicode character string | `String` (Lean strings are sequences of Unicode scalar values) | full | |
 | 4 | media type, extension, Mac file type | `mediaType`, `fileExtension`, `macFileType` | full | constants only |
 | 5.1 | RDF namespace IRI | `rdfNS` | full | |
@@ -144,7 +144,7 @@ No other `SemWeb` module is imported; IRIs, literals, triples and graphs are def
 | 7.4 | list expansion rules | `listExpand` | full | `listExpand_examples` |
 | 8 | graphs that cannot be serialised (QName split, reserved names, rdf:HTML) | `qnameSplitWith`, `serializableWith`; literal reading `qnameSplitXml`, `serializableXml`; NCName-start reading `qnameSplit`, `serializable` (`qnameSplit_eq_with`) | full | "Letter" = XML 1.0 Appendix B [84] Letter ::= BaseChar \| Ideographic, transcribed (`xmlBaseCharRanges`, 202 ranges; `xmlIdeographicRanges`); `qnameSplitXml_examples`. The document gives no serialiser, only these conditions |
 | 8 | implementation note: XSD-typed literals "SHOULD be written in a form that does not require whitespace processing" | `needsNoWhitespaceProcessing`, `xsdWhitespaceWarnings` | full | informative; read as "unchanged by the datatype's whiteSpace facet" (preserve for xsd:string, replace for xsd:normalizedString, collapse otherwise); `xsd_whitespace_examples` |
-| 9, A, B | SVG, acknowledgements, changes | – | omitted | non-normative |
+| 9, A, B | SVG, acknowledgements, changes | – | informative | non-normative |
 | C.1 | RELAX NG compact schema (informative), every definition | `Rng.rdfElement`, `Rng.nodeElement`, `Rng.nodeElementList`, `Rng.propertyEltList`, `Rng.propertyElt`, `Rng.oneNodeElement`, `Rng.*Attrs`, `Rng.idAttr` … `Rng.parseOther`, `Rng.isNmtoken`, `Rng.valid` | full | transcribed definition by definition as a validator with the RELAX NG semantics the schema relies on (not a general RELAX NG engine); `schema_accepts_examples`, `schema_agrees_on_errors`, `schema_vs_grammar` (RDFXML-16) |
 
 ## Validation

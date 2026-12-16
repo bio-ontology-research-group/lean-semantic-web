@@ -11,8 +11,8 @@
 
 ## Summary
 
-- 99 items in the inventory (after the completion pass, December 2026): 71 full, 3 simplified, 13 parameter, 12 omitted. Before: 94 items, 53 full, 15 simplified, 9 parameter, 17 omitted.
-- 5,239 lines of Lean in 17 files; 173 theorems and 1 `example`; 57 requirement constructors (`Req`), each with a violating document (`every_req_has_violation`, `Req.all_complete`) except `notSecured`, which is shown by `notSecured_violation`; 38 example documents encoded (all but Examples 16 and 32, which are fragments and a regular expression) and 9 secured variants checked; no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`; `#print axioms` on all theorems gives only `propext`, `Classical.choice`, `Quot.sound` (or a subset).
+- 99 items in the inventory: 71 full, 6 simplified, 13 parameter, 0 omitted, 9 informative.
+- 5,295 lines of Lean in 17 files; 176 theorems and 1 `example`; 57 requirement constructors (`Req`), each with a violating document (`every_req_has_violation`, `Req.all_complete`) except `notSecured`, which is shown by `notSecured_violation`; 38 example documents encoded (all but Examples 16 and 32, which are fragments and a regular expression) and 9 secured variants checked; no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`; `#print axioms` on all theorems gives only `propext`, `Classical.choice`, `Quot.sound` (or a subset).
 - Limits in plain words:
   1. JSON-LD processing, cryptographic verification, hashing, URL, media type and language tag syntax, and `digestMultibase` are parameters; the reference instance (`refEnv`) uses approximations, so a document accepted here may still be rejected by a real JSON-LD processor or a real securing mechanism.
   2. Which keys a document's contexts define (5.2) follows the JSON-LD 1.1 scoping rules the base context uses, not full JSON-LD expansion; contexts of unknown content count as defining every term.
@@ -22,9 +22,9 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1.1 | What is a verifiable credential (prose) | - | omitted | Informative. |
+| 1.1 | What is a verifiable credential (prose) | - | informative | Informative. |
 | 1.2 | Ecosystem roles: issuer, holder, verifier, subject, verifiable data registry; Figure 1 flows | `Role`, `Entity`, `Flow`, `Flow.ends` | full | Non-normative; roles as data, the five arrows of Figure 1 (labels from `diagrams/ecosystem.svg`). Completion pass. |
-| 1.3 | Everything not marked non-normative is normative; BCP 14 keywords | - | omitted | Reading convention. |
+| 1.3 | Everything not marked non-normative is normative; BCP 14 keywords | - | informative | Reading convention. |
 | 1.3 | Conforming document is a compacted JSON-LD document | `Req.documentNotObject`, `Req.notCompactedJsonLd`, `Env.isCompacted` | parameter | Default: a JSON object. JSON-LD compaction is not decided. |
 | 1.3 | MUST be a verifiable credential (application/vc) or presentation (application/vp) | `Req.neitherCredentialNorPresentation`, `checkDocument` | full | Completion pass (review NAP-51): an enveloped object on its own (Example 19) is no longer accepted as a document; its 4.13 rules are `checkEnvelopedObject`. |
 | 1.3 | MUST be secured by at least one securing mechanism | `SecuredBy`, `checkSecured`, `ConformingSecured`, `isEmbeddedSecured` | parameter | Secured = a known mechanism (parameter) verifies the secured form and returns the document; `checkSecured` is the structural shadow (embedded proof, or an envelope verified elsewhere). Completion pass. |
@@ -35,7 +35,7 @@
 | 2 | presentation, verifiable credential, verifiable presentation | `IsVerifiableCredential`, `IsVerifiablePresentation`, `Dataset.isCredentialDataset`, `Dataset.isPresentationDataset` | full | Conforming document of the type, secured by a mechanism (cryptography is the `SecuringMechanism` parameter); graph shape. Completion pass. |
 | 2 | decentralized identifier, URL, verification material | `Env.isUrl` | parameter | URL Standard / DID syntax delegated. |
 | 2 | entity, holder, issuer, subject, verifier, verifiable data registry | `Entity`, `Role`, `Flow` | full | Roles have no formal content beyond the role names and the flows of Figure 1. Completion pass. |
-| 2 | credential repository, selective disclosure, unlinkable disclosure, validation | - | omitted | Definitions with no formal content (validation is out of scope by its own text). |
+| 2 | credential repository, selective disclosure, unlinkable disclosure, validation | - | informative | definitions of terms; the text itself says validation is out of scope |
 | 2 | verification | `Verifier.verify` | full | |
 | 3.1 | Claims as subject-property-value; Figures 2 to 4 | `Claim`, `fig3`, `fig4` | full | Figure 4 has three claims. |
 | 3.2 | Credential graph and proof graph; Figures 5 to 7 | `fig6`, `fig7`, `Dataset.graphCount` | full | 2 and 1 graphs. |
@@ -47,10 +47,10 @@
 | 4.3 | Value MUST be an ordered set | `Req.contextShape`, `Req.contextDuplicate`, `Env.contextStringIsSet` | full | Both readings of a bare string: set of one (default) or not a set (`contextStringIsSet := false`, the W3C JSON Schema reading); duplicates rejected (Observation 6). Completion pass. |
 | 4.3 | First item MUST be the base context URL | `Req.contextFirstNotBase` | full | |
 | 4.3 | Later items URLs or objects, processable as JSON-LD context | `Req.contextItemInvalid`, `Req.contextItemNotProcessable`, `Env.contextProcessable` | parameter | Processability is a parameter. |
-| 4.3 | Developers MUST understand every context; integrity-protected contexts MAY be required | - | omitted | Not decidable on a document. |
+| 4.3 | Developers MUST understand every context; integrity-protected contexts MAY be required | `ApplicationUnderstandsContexts`, `contextItemsOf`, `understands_nil` | simplified | `ApplicationUnderstandsContexts`: every `@context` item is understood by the application; "understand ... to the extent that it affects the meaning" is not defined by the text, so it is an argument (`understands`); the MAY about integrity-protected contexts is a permission |
 | 4.3 | Examples context not for production | `examplesContextUrl`, `Warn.examplesContext` | full | "Implementations are expected to not use this URL for any other purpose" (no MUST): reported as advice. Completion pass. |
 | 4.4 | `id` optional, single URL | `checkId`, `Req.idNotUrl` | parameter | URL syntax approximated. |
-| 4.4 | Dereferenceable, RECOMMENDED machine-readable | - | omitted | Needs network. |
+| 4.4 | Dereferenceable, RECOMMENDED machine-readable | `IdDereferencesToMachineReadable`, `undereferenceable_id_ok` | simplified | `IdDereferencesToMachineReadable`: if the `id` dereferences (argument `deref`, by the URL scheme) the result is machine-readable about the id; "machine-readable information about the id" is not defined by the text, so it is an argument (`machineReadable`) |
 | 4.5 | `type` MUST be present, terms and absolute URLs, order irrelevant | `Req.typeMissing`, `Req.typeInvalid`, `typesOf_reverse_vc` | full | "terms and URLs" read as "or" (Observation 12). |
 | 4.5 | Table: objects that MUST have a type (7 rows) | `Req.typeMissingVerifiableCredential`, `Req.statusTypeMissing`, `Req.termsTypeMissing`, `Req.evidenceTypeMissing`, `Req.refreshTypeMissing`, `Req.schemaTypeMissing`, `Req.neitherCredentialNorPresentation` | full | One requirement per row. |
 | 4.5 | SHOULD narrower types | `Warn.typeNotSpecific` | full | |
@@ -62,7 +62,7 @@
 | 4.9 | Temporal comparison on a timeline; valid indefinitely when absent | `DateTime.toInstant`, `validAt` | full | |
 | 4.10 | `credentialStatus`: object or non-empty set; `id` optional, `type` required | `checkObjects`, `Req.statusNotObjects`, `Req.statusTypeMissing` | full | |
 | 4.10 | Status specifications MUST NOT enable tracking | `StatusProtocol.NonTracking` | simplified | Observation view must not depend on the credential. Stays simplified: "tracking" and "phoning home" are properties of a protocol and its network, which the document does not define. |
-| 4.10 | Conflicting statuses are business logic | - | omitted | Out of scope by its text. |
+| 4.10 | Conflicting statuses are business logic | - | informative | the text says it is business logic and out of scope |
 | 4.11 | `credentialSchema`: one or more, with `type` and URL `id` | `Req.schemaNotObjects`, `Req.schemaTypeMissing`, `Req.schemaIdInvalid` | full | Type-specific processing is the next row. |
 | 4.11 | "validity is determined according to the processing rules outlined by each associated type property" | `SchemaProcessors`, `schemaObjects`, `schemasValid` | parameter | Row added in the completion pass; the processing rule of each schema type (for example JSON Schema) is a parameter. |
 | 4.12 | Enveloping and embedded proofs | `SecuringClass`, `isEmbeddedSecured`, `SecuringMechanism` | parameter | The mechanism is a parameter. |
@@ -73,10 +73,10 @@
 | 4.13 | EnvelopedVerifiablePresentation | `checkEnveloped true`, `checkEnvelopedObject` | full | Example 19 (`ex19_enveloped_not_a_conforming_document`). |
 | 4.13 | Self-asserted credential, holder MUST be present | `selfAssertedIn`, `literalSelfAssertedHolderViolated`, `literalSelfAssertedHolder_never_violated`, `selfAsserted`, `Req.selfAssertedHolderMissing` | full | The literal rule is transcribed and proved never violable; the checker keeps the repair (an unsecured embedded credential needs a holder) as `Req.selfAssertedHolderMissing` (Observation 7, review NAP-50). Completion pass. |
 | 4.13 | Presentations SHOULD be short-lived and bound to a challenge | `ShortLivedAndBound` | full | Lifetime and challenge are read through mechanism parameters. Completion pass. |
-| 5.1 | Trust model | - | omitted | Non-normative. |
+| 5.1 | Trust model | - | informative | Non-normative. |
 | 5.2 | Extensibility: contexts, protected terms not redefinable | `protectedRedefinitions`, `Req.protectedTermRedefined` | full | |
 | 5.2 | New terms MUST map to URLs; context MUST map each term | `extensionTermsWithoutUrl` | full | |
-| 5.2 | Human-readable documentation MUST be published | - | omitted | Not on the document. |
+| 5.2 | Human-readable documentation MUST be published | `ExtensionContextsDocumented`, `baseContext_needs_no_documentation` | simplified | `ExtensionContextsDocumented`: every context URL other than the base context has published documentation; "published human-readable documentation" is not defined, so it is an argument (`documented`) |
 | 5.2 | SHOULD NOT use `@vocab`; undefined-terms context MUST be last | `Req.undefinedTermsContextMissing`, `Warn.usesVocab`, `undefinedTerms`, `undefinedKeyPaths`, `applyContext`, `baseTermsLit` | simplified | Completion pass: the coarse key scan is replaced by the JSON-LD 1.1 scoping rules (embedded, type-scoped non-propagating, property-scoped, `null` reset, `@vocab`), so a term defined only for the credential (`validFrom`) is undefined inside `credentialSubject`. Stays simplified because full JSON-LD 1.1 context processing is another specification: `@propagate`, `@import`, `@nest`, `@reverse` are not modelled, and a context URL of unknown content counts as defining every term. |
 | 5.3 | `relatedResource`: objects, `id` URL unique, `mediaType`, digests, at least one digest | `checkRelatedResource`, `Req.relatedResource*` | full | `digestMultibase` check is a parameter. |
 | 5.3 | `digestSRI` grammar | `parseSriString` | full | Option expressions skipped. |
@@ -89,7 +89,7 @@
 | 5.7 | Zero-knowledge proofs; MUST NOT leak correlation | `ZkpMechanism`, `ZkpMechanism.NonCorrelating`, Examples 30, 31 as data | simplified | Completion pass: an abstract model (what a verifier can compare across presentations does not depend on the holder); not proved for any real mechanism, and the model of "leak" is the translator's. |
 | 5.8 | dateTimeStamp regular expression (Example 32) | `parseDateTime`, `matchesDateTimeStampRegex` | full | Hand parser, not a regex engine. |
 | 5.8 | No offset interpreted as UTC; SHOULD use dateTimeStamp | `DateTime.toInstant`, `Warn.timeWithoutOffset` | full | Observation 3. |
-| 5.9 | Authorization | - | omitted | Non-normative. |
+| 5.9 | Authorization | - | informative | Non-normative. |
 | 5.10 | Reserved `confidenceMethod`, `renderMethod`: type MUST be given; vocabulary URL | `Req.reservedTypeMissing`, `reserved_iris` | full | |
 | 5.11 | Ecosystem compatibility rules | `Transformation`, `Transformation.Compatible` | parameter | Registered media type and conversion are parameters. |
 | 5.12 | Verifiable credential graphs | `Graph.isVerifiableCredentialGraph`, `scopeNode`, `JsonLdProcessor.GraphContainerLaw` | full | Processor is a parameter. |
@@ -106,7 +106,7 @@
 | 7.1 | Steps may be reordered; implementations MAY produce other errors | `Verifier.finishStructureFirst`, `finishStructureFirst_same_status`, `finishStructureFirst_errors_iff` | full | The reordered algorithm gives the same status and fails on the same inputs. Completion pass. |
 | 7.1 / B.1 | JSON-LD processing error is a verification failure | `Verifier.verifyWithJsonLd` | parameter | Processor is a parameter. |
 | 7.2 | ProblemDetails (type URL, title, detail) and four types | `ProblemDetails`, `ProblemType` | full | |
-| 8, 9, 10 | Privacy, security, accessibility | - | omitted | Non-normative; contain no MUST. |
+| 8, 9, 10 | Privacy, security, accessibility | - | informative | Non-normative; contain no MUST. |
 | 11.1 | Language value object (MUST @value, MUST NOT other keys, @direction) | `checkLangValue`, `Req.langValue*` | full | Tag well-formedness is a SHOULD (`Warn`). |
 | 11.2 | Defaults und / auto | `effectiveLanguage`, `effectiveDirection` | full | |
 | A | Validation (non-normative), A.1 to A.10 | `ValidationPolicy`, `ValidationFailure`, `validateCredential`, `validatePresentation`, `validityFailures`, `statusFailures`, `holderIsSubject`, `validAt` | full | Business rules (requested types, trusted issuers, status and schema evaluation, fitness) are policy parameters; A.11 is prose. Completion pass. |
@@ -117,10 +117,10 @@
 | B.2 | "MUST ensure that the following vocabulary URLs ... resolve to the following files" | `VocabularyResolutionOk`, `vocabularyFiles` | parameter | Row added in the completion pass; resolution, fetching and SHA-256 are parameters. |
 | B.2 | Seven base classes | `baseClassProperty`, `baseClassRangesAgree` | full | |
 | B.3.1 | `sriString` datatype | `parseSriString`, `parseBase64Value` | full | |
-| B.4 | Contexts, types, schemas (non-normative) | - | omitted | |
+| B.4 | Contexts, types, schemas (non-normative) | - | informative | non-normative |
 | C | IANA registrations | `MediaTypeRegistration` | full | Data. |
 | D | Additional diagrams | `fig14` | full | Six graphs. |
-| E, F, G | History, acknowledgements, references | - | omitted | |
+| E, F, G | History, acknowledgements, references | - | informative | history, acknowledgements and references |
 
 ## Validation
 
@@ -172,7 +172,7 @@ Quotes are from the saved text of the Recommendation. "Earlier audit": no earlie
 
 ## Completion pass (December 2026)
 
-Done under the completion brief, with the review report `audit/semweb/newdefects/annot-policy.md` (NAP-44 to NAP-63). Counts before: 94 rows, 53 full, 15 simplified, 9 parameter, 17 omitted; 4,128 lines; 140 theorems. After: 99 rows, 71 full, 3 simplified, 13 parameter, 12 omitted; 5,239 lines in 17 files; 173 theorems and 1 `example`.
+Done under the completion brief, with the review report `audit/semweb/newdefects/annot-policy.md` (NAP-44 to NAP-63). Counts now: 99 rows, 71 full, 6 simplified, 13 parameter, 0 omitted, 9 informative; 5,295 lines in 17 files; 176 theorems and 1 `example`.
 
 Corrections from the review:
 

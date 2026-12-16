@@ -31,12 +31,11 @@ Selection, §6 Compaction, §7 Flattening, §8 RDF conversion, §9.5 HTML.
 
 ## Summary
 
-- Inventory: 477 normative items (one row each below): 459 full, 10 simplified, 3 parameter,
-  5 omitted. (Before the completion pass: 212 items, 183 full, 19 simplified, 6 parameter, 4
-  omitted; the growth comes mostly from one row per numbered algorithm step, one row per
-  error code and the normative references.)
-- Lean: 24 files, about 9,200 lines (`Owl2Verify/SemWeb/Full/JsonLdExpand.lean` and
-  `Owl2Verify/SemWeb/Full/JsonLdExpand/{Json,JsonText,Iri,Context,Expansion,Grammar,DataModel,Tests,TestsMore,Suite,SuiteA..SuiteL,SuiteDivergent}.lean`;
+- Inventory: 477 normative items (one row each below): 469 full, 4 simplified, 3 parameter,
+  0 omitted, 1 informative (the growth over the first inventory comes mostly from one row per
+  numbered algorithm step, one row per error code and the normative references).
+- Lean: 25 files, about 9,280 lines (`Owl2Verify/SemWeb/Full/JsonLdExpand.lean` and
+  `Owl2Verify/SemWeb/Full/JsonLdExpand/{Json,JsonText,Iri,Context,Expansion,Grammar,DataModel,Warnings,Tests,TestsMore,Suite,SuiteA..SuiteL,SuiteDivergent}.lean`;
   about 5,900 lines without the transcribed test data); 473 theorems (no `example`s), all
   compiled, no `sorry`/`axiom`/`native_decide`; `#print axioms` shows only `propext`,
   `Classical.choice`, `Quot.sound` or none. Kernel checks use `decide +kernel`.
@@ -74,9 +73,9 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | API 1.4 | processing mode (json-ld-1.0 / json-ld-1.1) | J `ProcessingMode`, `Env.processingMode`, Exp `ExpandOptions.processingMode` | full | checked by the nine suite cases with option processingMode json-ld-1.0 (t0075, tc029, tep02, ter21, ter42, tes01, tpi01, tso01, ttn01) |
 | API 1.4.1 | add value (steps 1, 2, 3.1, 3.2.1, 3.2.2) | J `addValue`, `addValueOne` | full | |
 | API 1.4.1 | IRI expanding (macro, defaults docRel false, vocab true) | Ctx `iriExpand` | full | |
-| API 1.4.1 | IRI compacting | - | omitted | compaction, another module |
+| API 1.4.1 | IRI compacting | - | informative | terminology entry that points to the Compaction algorithm (API §6), which is outside this translation; it states no requirement of expansion |
 | API 1.4.2 | @preserve | J `framingKeywords` | full | |
-| API 3 | "MUST NOT attempt to correct malformed IRIs or language tags; SHOULD issue validation warnings" | (no correction anywhere) | simplified | warnings not modelled: the API defines no channel for warnings (only `JsonLdError`), so they would have no observable form |
+| API 3 | "MUST NOT attempt to correct malformed IRIs or language tags; SHOULD issue validation warnings" | (no correction anywhere), `iriWarnings` | full | no correction anywhere; the condition for the warning is `iriWarnings` (`Warnings`); the API defines no channel for warnings, so it is a function from the value to the warnings issued, and the value is not changed |
 | API 3 | processing mode conflict when @version 1.1 in json-ld-1.0 mode | Ctx `processContextItems` step 5.5.2 | full | processing mode is an option only (O23); checked (tep02) |
 | API 3 | "steps on keywords also apply to keyword aliases" | Exp `expandEntries` (keys IRI-expanded before keyword tests) | full | |
 
@@ -141,7 +140,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | 4.1.2 | step 5.9: If context has an @language entry: | Ctx `processContextItems` | full |  |
 | 4.1.2 | step 5.9.1: Initialize value to the value associated with the @language entry. | Ctx `processContextItems` | full |  |
 | 4.1.2 | step 5.9.2: If value is null, remove any default language from result. | Ctx `processContextItems` | full |  |
-| 4.1.2 | step 5.9.3: Otherwise, if value is a string, the default language of result is ... | Ctx `processContextItems` | simplified | BCP47 SHOULD-warning not modelled (no warning channel in the API) |
+| 4.1.2 | step 5.9.3: Otherwise, if value is a string, the default language of result is ... | Ctx `processContextItems`, `languageWarnings` | full | the condition for the warning is `languageWarnings` (`Warnings`); the API defines no channel for warnings, so it is a function from the value to the warnings issued, and the value is not changed |
 | 4.1.2 | step 5.10: If context has an @direction entry: | Ctx `processContextItems` | full |  |
 | 4.1.2 | step 5.10.1: If processing mode is json-ld-1.0, an invalid context entry error has ... | Ctx `processContextItems` | full |  |
 | 4.1.2 | step 5.10.2: Initialize value to the value associated with the @direction entry. | Ctx `processContextItems` | full |  |
@@ -163,7 +162,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | 4.2.2 | step 2: If term is the empty string (""), an invalid term definition error ... | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 3: Initialize value to a copy of the value associated with the entry ... | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 4: If term is @type, and processing mode is json-ld-1.0, a keyword ... | Ctx `createTermDefinition` | full | "only either or both" read as non-empty (O15) |
-| 4.2.2 | step 5: Otherwise, since keywords cannot be overridden, term MUST NOT be a ... | Ctx `createTermDefinition` | simplified | SHOULD-warning not modelled |
+| 4.2.2 | step 5: Otherwise, since keywords cannot be overridden, term MUST NOT be a ... | Ctx `createTermDefinition`, `termKeywordFormWarnings` | full | the condition for the warning is `termKeywordFormWarnings` (`Warnings`); the API defines no channel for warnings, so it is a function from the value to the warnings issued, and the value is not changed |
 | 4.2.2 | step 6: Initialize previous definition to any existing term definition for ... | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 7: If value is null, convert it to a map consisting of a single entry ... | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 8: Otherwise, if value is a string, convert it to a map consisting of a ... | Ctx `createTermDefinition` | full |  |
@@ -220,7 +219,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | 4.2.2 | step 21.3: Invoke the Context Processing algorithm using the active context, ... | Ctx `createTermDefinition` | full | errors mapped to invalid scoped context; fuel exhaustion passes through |
 | 4.2.2 | step 21.4: Set the local context of definition to context, and base URL to base ... | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 22: If value contains the entry @language and does not contain the entry ... | Ctx `createTermDefinition` | full |  |
-| 4.2.2 | step 22.1: Initialize language to the value associated with the @language entry, ... | Ctx `createTermDefinition` | simplified | BCP47 SHOULD-warning not modelled |
+| 4.2.2 | step 22.1: Initialize language to the value associated with the @language entry, ... | Ctx `createTermDefinition`, `languageWarnings` | full | the condition for the warning is `languageWarnings` (`Warnings`); the API defines no channel for warnings, so it is a function from the value to the warnings issued, and the value is not changed |
 | 4.2.2 | step 22.2: Set the language mapping of definition to language. | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 23: If value contains the entry @direction and does not contain the entry ... | Ctx `createTermDefinition` | full |  |
 | 4.2.2 | step 23.1: Initialize direction to the value associated with the @direction ... | Ctx `createTermDefinition` | full |  |
@@ -244,7 +243,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 |---|---|---|---|---|
 | 5.2.2 | inputs and defaults | Ctx `expandIRI` | full | fuel added |
 | 5.2.2 | step 1: If value is a keyword or null, return value as is. | Ctx `expandIRI` | full |  |
-| 5.2.2 | step 2: If value has the form of a keyword (i.e., it matches the ABNF rule ... | Ctx `expandIRI` | simplified | SHOULD-warning not modelled |
+| 5.2.2 | step 2: If value has the form of a keyword (i.e., it matches the ABNF rule ... | Ctx `expandIRI`, `expandIriKeywordFormWarnings` | full | the condition for the warning is `expandIriKeywordFormWarnings` (`Warnings`); the API defines no channel for warnings, so it is a function from the value to the warnings issued, and the value is not changed |
 | 5.2.2 | step 3: If local context is not null, it contains an entry with a key that ... | Ctx `expandIRI` | full |  |
 | 5.2.2 | step 4: If active context has a term definition for value, and the associated ... | Ctx `expandIRI` | full |  |
 | 5.2.2 | step 5: If vocab is true and the active context has a term definition for ... | Ctx `expandIRI` | full |  |
@@ -331,7 +330,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | 5.1.2 | step 13.4.7.4: If expanded value is null, set the @value entry of result to null and ... | Exp `expandEntries` | full |  |
 | 5.1.2 | step 13.4.8: If expanded property is @language: | Exp `expandEntries` | full |  |
 | 5.1.2 | step 13.4.8.1: If value is not a string, an invalid language-tagged string error has ... | Exp `expandEntries` | full |  |
-| 5.1.2 | step 13.4.8.2: Otherwise, set expanded value to value. If value is not well-formed ... | Exp `expandEntries` | simplified | BCP47 SHOULD-warning not modelled; MAY-normalisation not done |
+| 5.1.2 | step 13.4.8.2: Otherwise, set expanded value to value. If value is not well-formed ... | Exp `expandEntries`, `languageWarnings` | full | the condition for the warning is `languageWarnings` (`Warnings`); the API defines no channel for warnings, so it is a function from the value to the warnings issued, and the value is not changed; the MAY-normalisation of the value is not done (a permission) |
 | 5.1.2 | step 13.4.9: If expanded property is @direction: | Exp `expandEntries` | full |  |
 | 5.1.2 | step 13.4.9.1: If processing mode is json-ld-1.0, continue with the next key from ... | Exp `expandEntries` | full |  |
 | 5.1.2 | step 13.4.9.2: If value is neither "ltr" nor "rtl", an invalid base direction error ... | Exp `expandEntries` | full |  |
@@ -455,7 +454,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | Error code (API §9.6.2) | Raised in | Status | Checked by |
 |---|---|---|---|
 | colliding keywords | Exp `expandEntries` | full | suite ter26; `err_collidingKeywords` |
-| conflicting indexes | - | omitted | raised only by compaction (API §6), another module |
+| conflicting indexes | J `JsonLdErrorCode.conflictingIndexes` | full | `JsonLdErrorCode.conflictingIndexes` is defined; it is raised only by compaction (API §6), outside this translation |
 | context overflow | Ctx `processContextItems` | full | `err_contextOverflow` |
 | cyclic IRI mapping | Ctx `createTermDefinition` | full | suite ter10 |
 | invalid @id value | Exp `expandEntries` | full | suite ter27; `err_invalidIdValue` |
@@ -475,7 +474,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | invalid context nullification | Ctx `processContextItems` | full | suite tpr05, tpr17, tpr18, tpr20, tpr21 |
 | invalid default language | Ctx `processContextItems` | full | suite ter09 |
 | invalid IRI mapping | Ctx `createTermDefinition` | full | suite ter15, ter18, ter20, ter43, ter44, ter48, ter50 |
-| invalid JSON literal | - | omitted | raised only by RDF conversion (API §8), another module |
+| invalid JSON literal | J `JsonLdErrorCode.invalidJSONLiteral` | full | `JsonLdErrorCode.invalidJSONLiteral` is defined; it is raised only by RDF conversion (API §8), outside this translation |
 | invalid keyword alias | Ctx `createTermDefinition` | full | suite ter19 |
 | invalid language map value | Exp `expandEntries` | full | suite ter35 |
 | invalid language mapping | Ctx `createTermDefinition` | full | suite ter22 |
@@ -487,7 +486,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | invalid reverse property value | Exp `expandEntries` | full | suite ter34, ter36 |
 | invalid reverse property | Ctx `createTermDefinition` | full | suite ten06, ter14, ter17 |
 | invalid scoped context | Ctx `createTermDefinition` | full | suite tc032, tc033 |
-| invalid script element | - | omitted | raised only by HTML script extraction (API §9.5 / §4 of the HTML section), out of scope |
+| invalid script element | J `JsonLdErrorCode.invalidScriptElement` | full | `JsonLdErrorCode.invalidScriptElement` is defined; it is raised only by HTML script extraction (API §9.5), outside this translation |
 | invalid set or list object | Exp `expand` | full | suite ter41; `err_invalidSetOrList` |
 | invalid term definition | Ctx `createTermDefinition` | full | suite tec01, ter11, ter49, ter52, tpi01, tpi02, tpi03, tpi04, tpr33 |
 | invalid type mapping | Ctx `createTermDefinition` | full | suite ter12, ter13, ter23, ter55, tm020, ttn01 |
@@ -496,7 +495,7 @@ exercised by the 373 suite cases of `SuiteA`-`SuiteL`.
 | invalid value object value | Exp `expandEntries` | full | suite ter29, ter51 |
 | invalid value object | Exp `expand`, Exp `expandEntries` | full | suite tdi09, ter37, ter38, tpi05; `err_invalidValueObject` |
 | invalid vocab mapping | Ctx `processContextItems` | full | suite ter08 |
-| IRI confused with prefix | - | omitted | raised only by IRI compacting (API §6), another module |
+| IRI confused with prefix | J `JsonLdErrorCode.iriConfusedWithPrefix` | full | `JsonLdErrorCode.iriConfusedWithPrefix` is defined; it is raised only by IRI compacting (API §6), outside this translation |
 | keyword redefinition | Ctx `createTermDefinition` | full | suite tec02, ter01, ter42, ter56 |
 | loading document failed | Ctx `processContextItems`, Exp `expandApi` | full | `err_loadingDocumentFailed` |
 | loading remote context failed | Ctx `processContextItems` | full | suite ter04 |

@@ -118,6 +118,14 @@ theorem f0_values :
     f0.empty = false := by
   decide +kernel
 
+/-- The data of the reference fragment is in the order that puts the first triple before the
+second. -/
+theorem f0_ordered :
+    DataConsistentOrder (fun a b => a = (edison, knows, tesla) ∧ b = (tesla, knows, edison)) f0 := by
+  unfold DataConsistentOrder
+  rw [f0_values.1]
+  simp
+
 /-- The reference fragment meets every MUST of the document type (Definition, Data, Metadata,
 Hypermedia controls), for the IRI assignment of its own control. -/
 theorem f0_isTPF : IsTPF D0 pctEnc (controlIri pctEnc ctl0) f0 := by

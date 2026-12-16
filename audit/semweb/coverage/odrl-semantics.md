@@ -14,8 +14,8 @@
 ## Summary
 
 - Items in the inventory: 70 rows.
-- Status counts: full 47, simplified 16, parameter 4, omitted 3.
-- Lean: 1,580 lines in 5 files (`Owl2Verify/SemWeb/Full/OdrlSemantics.lean` and 4 parts under `Owl2Verify/SemWeb/Full/OdrlSemantics/`: Model 436, Semantics 424, Properties 178, Examples 522); 40 theorems (23 general, 17 on examples), no `example` declarations.
+- Status counts: full 52, simplified 11, parameter 4, omitted 0, informative 3.
+- Lean: 1,613 lines in 5 files (`Owl2Verify/SemWeb/Full/OdrlSemantics.lean` and 4 parts under `Owl2Verify/SemWeb/Full/OdrlSemantics/`: Model 436, Semantics 424, Properties 211, Examples 522); 42 theorems (25 general, 17 on examples), no `example` declarations.
 - All six worked examples of the document (A1, B1, C1, C2, A2, E42) and all eleven test-suite cases (A11, A12, A21, A22, B11, B12, C11, C12, C21, C22, C23) are checked by `decide +kernel`.
 - Three most important limits:
   1. Whether an action belongs to the class regulated by a rule, collection membership, the satisfaction of constraints and refinements, and the instant of the evaluated action are parameters (`Oracle`); the document delegates them to the Information Model and to "real-world information". A concrete oracle (dates as numbers, decimals scaled by 100, operator semantics on numbers and strings) is used only for the examples.
@@ -29,9 +29,9 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | Abstract, Introduction | The evaluator computes over "a set of policies, a request and a certain state of the world" | `evaluate` [S] | full | one policy per call, as in "ODRL Evaluator" |
-| Introduction | Objective: which rules are active; whether an action is permitted; which Prohibitions and Obligations are violated or fulfilled | `permissionActive`, `prohibitionActive`, `obligationActive`, `permittedBy`, `prohibitionDeonticLegacy`, `obligationDeontic` [S] | simplified | violation is defined only in text "TO BE DELETED" (Observation 10) |
-| Introduction | Access-control and monitoring scenarios | - | omitted | descriptive; "The following semantics of permissions is independent of the scenario" |
-| Introduction | "This document does not contradict these documents, and its interpretation is subordinate to theirs" | - | omitted | relation to the Information Model, translated in module `Odrl`; not checked |
+| Introduction | Objective: which rules are active; whether an action is permitted; which Prohibitions and Obligations are violated or fulfilled | `permissionActive`, `prohibitionActive`, `obligationActive`, `permittedBy`, `prohibitionDeonticLegacy`, `obligationDeontic` [S] | full | Active rules, permitted actions, and the deontic states of Prohibitions and Obligations; violation exists only in the text marked "TO BE DELETED", translated as `prohibitionDeonticLegacy` and `obligationDeonticLegacy` (Observation 10). |
+| Introduction | Access-control and monitoring scenarios | `requestActionReport`, `performedActionReport`, `permittedBy`, `evaluate` [S] | full | Request scenario: only the answer (permitted or denied); monitoring scenario: performed actions in the state of the world give fulfilled or violated states. |
+| Introduction | "This document does not contradict these documents, and its interpretation is subordinate to theirs" | - | informative | States how the document relates to the Information Model; no requirement on a translated object. |
 | Document Conventions | Namespace prefix table (13 rows) | `prefixes`, `expand` [M] | full | `odrl-fs` is "to be defined" (Observation 13) |
 | Terminology | Condition | `DutyRole.condition`, `DutyRole.ofProperty` [M] | full | |
 | Terminology | Consequence | `DutyRole.consequence` [M] | full | |
@@ -42,7 +42,7 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | (policy model) | Rules, actions, targets, assignees, constraints as read by the evaluator | `Constraint`, `Operator`, `Value`, `ActionSpec`, `EntitySpec`, `DutyBody`, `Duty`, `Permission`, `Prohibition`, `Policy` [M] | simplified | local model of what the document refers to; logical constraints and the rest of the Information Model are not modelled |
 | ODRL Evaluator | Inputs: a Policy, a State of the World, an Evaluation Request, optional Behaviour | `evaluate` [S] | full | |
 | ODRL Evaluator | Output: an Evaluation Report | `evaluate`, `PolicyReport` [S, M] | full | |
-| ODRL Evaluator | "other ontologies and expressions can be used, but ... the results of the evaluation must be the same" | - | omitted | an interoperability requirement on implementations; one representation is modelled |
+| ODRL Evaluator | "other ontologies and expressions can be used, but ... the results of the evaluation must be the same" | `AltEvaluator`, `AltEvaluator.sameResults`, `AltEvaluator.self_sameResults`, `AltEvaluator.agree` [P] | full | An evaluator over another representation conforms when its decoded output equals `evaluate`; conforming evaluators agree. |
 | State of the World | SotW: "knowledge representing real-world information" | `SotW`, `SotW.performed`, `SotW.facts` [M] | simplified | performed actions, payments and plain facts only |
 | State of the World | context | `ContextItem` [M] | simplified | |
 | State of the World | Payment | `Payment`, `Payment.toAction` [M] | simplified | fields from the test suite's payments-ontology data |
@@ -54,7 +54,7 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | Behaviour | "the behaviour input can have three values" | `Behaviour` | simplified | only two values are listed (Observation 1) |
 | Evaluation Report | Action a complies with a Permission (is permitted by it) in state S | `permittedBy`, `permissionControl` [S] | full | |
 | Evaluation Report | Action a complies with a Prohibition (is not prohibited by it) | `prohibitedBy`, `prohibitionControl` [S] | full | |
-| Evaluation Report | Action a fulfils an Obligation (fulfilling action) | `obligationFulfilledBy`, `fulfillingAction` [S] | simplified | see the obligation rows |
+| Evaluation Report | Action a fulfils an Obligation (fulfilling action) | `obligationFulfilledBy`, `fulfillingAction` [S] | full | Defined by `obligationFulfilledBy` as in the obligation rows. |
 | Evaluation Report | "Pending to be written": policy result and conflict (perm, prohibit, invalid (default)) | `ConflictStrategy`, `Policy.conflict`, `PolicyResult`, `policyResult` [M, S] | simplified | the translation's reading (Observation 2) |
 | Evaluation Report | PolicyReport: created, policy, evaluationRequest, sotw, behaviour, result, ruleReport | `PolicyReport` [M], `evaluate` [S], `report_per_rule` [P] | full | result as in the row above |
 | Evaluation Report | RuleReport: rule, constraintReport, activationState (inactive or active), actionReport | `RuleReport`, `ActivationState` [M] | full | |
@@ -84,19 +84,19 @@ Status: full = translated as stated; simplified = translated with a stated reduc
 | Semantics of Condition (Duty) | fulfilled-by (5): parties of a2 exactly the assignee and its refinements | `exactlyMatches` [S] | simplified | as above |
 | Semantics of Condition (Duty) | fulfilled-by (6): all action refinements satisfied by a2 | `conditionFulfilledBy`, `Oracle.refinementSatBy` [S] | full | |
 | Semantics of Condition (Duty) | "An active Condition that is not fulfilled is not-set" | `conditionDeontic`, `fulfillingAction` [S] | full | inactive case not stated (Observation 7) |
-| Semantics of Condition (Duty) | "A Condition (Duty) may include a odrl:consequence" | `Duty.consequence` [M] | simplified | stored one level deep; no semantics given |
+| Semantics of Condition (Duty) | "A Condition (Duty) may include a odrl:consequence" | `Duty.consequence` [M] | informative | A permission (MAY) with no semantics given; the field `Duty.consequence` stores it. |
 | Evaluation of Constraints | Example A1 (constrained permission), cases A1-1, A1-2 | `policyA1`, `a1_table`, `a1_suite`, `a1_behaviour` [E] | full | |
 | Evaluation of Refinements | Example B1 (refined action), cases B1-1, B1-2 | `policyB1`, `b1_table`, `b1_always_active` [E] | full | |
 | Evaluation of Conditions (Duties) | Example C1 (conditioned permission), cases C1-1, C1-2, and its explanation | `policyC1`, `c1_table`, `c1_payment_after_play`, `c1_other_payer` [E] | full | a2 "true, true, true" cell differs (Observation 5) |
 | Evaluation of Conditions (Duties) | Example C2 (condition with constraints), cases C2-1, C2-2, C2-3 | `policyC2`, `c2_days`, `c2_table`, `c2_suite` [E] | full | two table cells differ (Observations 5, 6) |
 | Semantics of Prohibitions | prohibited-by: active; class; target; assignee when specified; refinements "satisfied by the action a" | `prohibitedBy`, `matchesRule`, `prohibitedBy_active` [S, P] | full | refinements read as for permissions (Observation 9) |
 | Semantics of Prohibitions | Prohibition active iff all Constraints satisfied by a | `prohibitionActive`, `prohibition_unconstrained_active` [S, P] | full | |
-| Semantics of Prohibitions | "A Prohibition may include a odrl:remedy" | `Prohibition.remedy` [M] | simplified | stored; no semantics given |
+| Semantics of Prohibitions | "A Prohibition may include a odrl:remedy" | `Prohibition.remedy` [M] | informative | A permission (MAY) with no semantics given; the field `Prohibition.remedy` stores it. |
 | Semantics of Prohibitions (TO BE DELETED) | active iff Constraints satisfied; violation when the regulated action is performed; not-set / violated | `prohibitionRegulates`, `prohibitionDeonticLegacy`, `prohibition_legacy_only_active` [S, P] | full | translated although marked for deletion |
 | Evaluation of a prohibition with constraints | Example A2, cases A2-1, A2-2 | `policyA2`, `a2_table`, `a2_policy`, `a2_legacy` [E] | full | |
 | Sematics of Obligations | "An obligation, in order to be evaluated, MUST have one assignee property value of type Party" | `obligationEvaluable`, `obligation_needs_assignee` [S, P] | full | |
 | Sematics of Obligations (TO BE DELETED) | active iff constraints satisfied; fulfilled / violated ("can no longer be performed") / not-set | `obligationActive`, `obligationDeonticLegacy` [S] | parameter | "can no longer be performed" is the argument `stillPerformable` |
-| Sematics of Obligations | Obligation evaluation (E42: "always active. If the obliged action is performed then the obligation is fulfilled"); "may include an odrl:consequence" | `obligationFulfilledBy`, `obligationDeontic`, `obligation_unconstrained_active`, `Duty.consequence` [S, P, M] | simplified | from the example and the deleted text (Observation 11) |
+| Sematics of Obligations | Obligation evaluation (E42: "always active. If the obliged action is performed then the obligation is fulfilled"); "may include an odrl:consequence" | `obligationFulfilledBy`, `obligationDeontic`, `obligation_unconstrained_active`, `Duty.consequence` [S, P, M] | full | Live text: must have one assignee (`obligationEvaluable`); Example E42 (always active, fulfilled by the obliged action); text "TO BE DELETED" as `obligationDeonticLegacy`; "may include a consequence" is stored in `Duty.consequence` (Observation 11). |
 | Evaluation of an obligation without constraints | Example E42, cases E42-1, E42-2 | `policy42`, `e42_table`, `e42_legacy` [E] | full | |
 
 References and acknowledgements carry no formal content and have no rows.

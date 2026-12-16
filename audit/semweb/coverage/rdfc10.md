@@ -22,8 +22,8 @@ and RDF 1.1 N-Triples §4 (Canonical N-Triples), saved for the Turtle-family tra
 
 ## Summary
 
-- Inventory (after the December 2026 completion pass): 120 items (one table row each). Full: 109.
-  Simplified: 5. Parameter: 3. Omitted: 3. (Before: 105 items; 92 / 6 / 3 / 4.)
+- Inventory: 120 items (one table row each). Full: 109.
+  Simplified: 5. Parameter: 3. Omitted: 1. Informative: 2.
 - Lean: 2,829 lines in 7 files (before: 1,492 in one; about 330 of the new lines are test files
   stored as code points); 76 theorems and 23 examples (before: 40 and 3), all proved (`decide`,
   `decide +kernel`, `rfl`, `omega`, short inductions); no `sorry`, no axioms beyond
@@ -165,7 +165,7 @@ Three most important limits, in plain words:
 | §4.8.3 | step 6: return issuer and hash of data to hash | `hashNDegreeQuads` | full | |
 | §5 | serialized canonical form: canonical n-quads lines, sorted in code point order, concatenated | `serializedCanonicalForm` | full | |
 | §5 | blank nodes MUST use the canonical labels of the issued identifiers map | `canonicalLabel` | full | |
-| §5 | media type application/n-quads | — | omitted | no formal content beyond naming the format |
+| §5 | media type application/n-quads | — | informative | no formal content beyond naming the format |
 | App. A | "White space MUST NOT be used except after subject, predicate, object, and graphLabel, each … a single space" | `quadNQ` | full | |
 | App. A | xsd:string literals without datatype IRI | `termNQ` | full | |
 | App. A | HEX only digits and uppercase A-F | `hexUpper`, `uchar4` | full | |
@@ -175,7 +175,7 @@ Three most important limits, in plain words:
 | App. A | EOL is a single LF; final EOL provided | `quadNQ` | full | |
 | App. A | "Each code point can be represented by only one of UCHAR, ECHAR, or unencoded character" (IRIREF) | `termNQ` | full | native characters: Appendix A "updates and extends Canonical N-Triples", whose rule "Characters MUST NOT be represented by UCHAR" covers IRIREF (Observation 5, review NSYN-16); test 060 confirms |
 | App. A (via [N-TRIPLES] §4) | inherited Canonical N-Triples layout: "There MUST be no comments" | `quadNQ` | full | the serializer writes no comments |
-| App. B | URDNA2015: "some control characters were previously represented without escaping" (informative) | — | omitted | the text does not say which characters, so the older form cannot be transcribed from it (review XRDF-24, confirmed narrow: the set is recoverable only from the Working Group record, w3c/rdf-canon PR 167, which is not the specification text) |
+| App. B | URDNA2015: "some control characters were previously represented without escaping" (informative) | — | informative | The text marks the change as informative and does not say which characters, so it states no requirement (review XRDF-24; the set is recoverable only from the Working Group record, w3c/rdf-canon PR 167). |
 | App. C | URGNA2012 bullet 1: graph-name blank nodes serialized as `g` instead of `z` in Hash First Degree Quads (informative) | `Urgna2012.quadNQFirstDegree`, `Urgna2012.hashFirstDegreeQuads` | full | the reference node keeps `a` (literal reading of "instead of z") |
 | App. C | bullet 2: predicate not delimited by `<` and `>` in Hash Related Blank Node | `Urgna2012.hashRelatedBlankNodeInput` | full | |
 | App. C | bullet 3: direction `p` (related node is subject) / `r` (object) instead of position | `Urgna2012.Direction` | full | |

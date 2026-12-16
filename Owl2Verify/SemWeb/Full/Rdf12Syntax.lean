@@ -10,6 +10,8 @@ import Owl2Verify.SemWeb.Full.Rdf12Syntax.XmlChecks
 import Owl2Verify.SemWeb.Full.Rdf12Syntax.Schema
 import Owl2Verify.SemWeb.Full.Rdf12Syntax.SuiteNTriples
 import Owl2Verify.SemWeb.Full.Rdf12Syntax.SuiteTurtle
+import Owl2Verify.SemWeb.Full.Rdf12Syntax.MediaType
+import Owl2Verify.SemWeb.Full.Rdf12Syntax.XmlEmbedded
 
 /-!
 # RDF 1.2 concrete syntaxes

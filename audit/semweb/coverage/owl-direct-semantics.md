@@ -157,8 +157,8 @@ Namespace `Owl2Verify.SemWeb.Full.OwlDirectSemantics`.
 | 2.5 | Restriction for ontology equivalence, both ways | `EquivalenceDecidabilityRestriction` | parameter | Same parameter. |
 | 3 | Theorem DS1 (informative) | `ExtendsMap`, `datatypesMentioned`, `datatypesDefined`, `TheoremDS1` | parameter | OWL 2 DL membership is a parameter `isDL`. The statement is refuted: `TheoremDS1_false`. |
 | 3 | Proof of DS1 | `Interpretation.ofExtension`, `ofExtension_LT`, `ofExtension_FA` | simplified | The first step of the (⇐) direction ("each interpretation I w.r.t. D' and V is also an interpretation w.r.t. D and V") is formalised, with ⋅LT and ⋅FA agreeing on V_LT and V_FA. The other steps (negation normal form, unfolding datatype definitions, the construction of I' for (⇒)) are not: the theorem they prove is false as stated, and each step is a metatheorem over all of Table 4. |
-| 3 | Bullet-list consequences of DS1 (informative prose) | none | omitted | Informative prose; no formal content beyond DS1. |
-| 4-6 | Change log, acknowledgements, references | none | omitted | No formal content (the 4.1 entry on keys describes the NAMED set, which is the row of 2.2). |
+| 3 | Bullet-list consequences of DS1 (informative prose) | none | informative | Informative prose; no formal content beyond DS1. |
+| 4-6 | Change log, acknowledgements, references | none | informative | No formal content (the 4.1 entry on keys describes the NAMED set, which is the row of 2.2). |
 
 ## Validation
 

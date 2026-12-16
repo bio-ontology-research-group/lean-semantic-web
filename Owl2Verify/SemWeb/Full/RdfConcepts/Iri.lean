@@ -731,6 +731,66 @@ theorem genid_iri_examples :
     isWellKnownGenidIri [] "http://example.com/genid/x" = false ∧
     isWellKnownGenidIri [] "ftp://example.com/.well-known/genid/x" = false := by and_intros <;> decide +kernel
 
+/-! ## Section 3.2 note: Punycode in the IRI to URI mapping -/
+
+/-- RFC 3987 section 3.1 as the Note of section 3.2 cites it ("UTF-8 encoding of non-ASCII
+    characters, %-encoding of octets not allowed in URIs, and Punycode-encoding of domain
+    names"): step 1 converts the `ireg-name` of the authority with `toAscii` (the ToASCII
+    operation of RFC 3490 with Nameprep and Punycode, a parameter: it needs the IDNA tables),
+    step 2 is `iriToUri`.  A host that is an IP-literal or an IPv4 address is not an `ireg-name`
+    and is left alone. -/
+def iriToUriWith (toAscii : List Char → List Char) (s : String) : String :=
+  let r := Rfc3986.parse s.toList
+  let r' := match r.authority with
+    | none => r
+    | some a =>
+      let afterAt := (a.reverse.takeWhile (· ≠ '@')).reverse
+      let pre := a.take (a.length - afterAt.length)
+      let host := hostOf a
+      let rest := afterAt.drop host.length
+      if accepts Rfc3987.iregName (String.ofList host) && !accepts Rfc3987.IPv4address (String.ofList host)
+      then { r with authority := some (pre ++ toAscii host ++ rest) }
+      else r
+  iriToUri (String.ofList (Rfc3986.recompose r'))
+
+/-- The mapping with the identity as `toAscii` agrees with `iriToUri` (checked on examples),
+    and a conversion of the host is applied to the `ireg-name` only. -/
+theorem iriToUriWith_examples :
+    iriToUriWith id "http://例え.jp/a/é" = iriToUri "http://例え.jp/a/é" ∧
+    iriToUriWith (fun h => "xn--".toList ++ h) "http://user@example.com:80/p" = "http://user@xn--example.com:80/p" ∧
+    iriToUriWith (fun h => "xn--".toList ++ h) "http://192.0.2.1/p" = "http://192.0.2.1/p" ∧
+    iriToUriWith (fun h => "xn--".toList ++ h) "urn:isbn:1" = "urn:isbn:1" := by
+  and_intros <;> decide +kernel
+
+/-! ## Section 1.3: the referent of an IRI -/
+
+/-- Section 1.3: "For some IRIs with particular meanings, such as those identifying XSD
+    datatypes, the referent is fixed by this specification. For all other IRIs, what exactly is
+    denoted by any given IRI is not defined by this specification."  What an IRI denotes is the
+    parameter `referent` (a function of the IRI alone, since "IRIs have global scope"); the part
+    fixed by the specification is `fixed`, which `referent` must respect. -/
+structure Referents (R : Type) where
+  referent : String → R
+  fixed : String → Option R
+  respects_fixed : ∀ i r, fixed i = some r → referent i = r
+
+/-- Section 1.3: "two different appearances of an IRI denote the same resource. Violating this
+    principle constitutes an IRI collision": an assignment of resources to the appearances of
+    IRIs (an index into a list of the IRI of each appearance) in which two appearances of one IRI
+    denote different resources. -/
+def IriCollision {R : Type} (iriAt : Nat → String) (denotes : Nat → R) : Prop :=
+  ∃ i j, iriAt i = iriAt j ∧ denotes i ≠ denotes j
+
+/-- Under any `Referents`, reading each appearance's resource off its IRI gives no collision. -/
+theorem no_collision_of_referents {R : Type} (A : Referents R) (iriAt : Nat → String) :
+    ¬ IriCollision iriAt (fun n => A.referent (iriAt n)) := by
+  rintro ⟨i, j, h, hne⟩
+  exact hne (congrArg A.referent h)
+
+/-- A fixed referent is the referent (e.g. an XSD datatype IRI). -/
+theorem Referents.fixed_referent {R : Type} (A : Referents R) {i : String} {r : R}
+    (h : A.fixed i = some r) : A.referent i = r := A.respects_fixed i r h
+
 /-! ## Section 6: fragment identifiers -/
 
 /-- Section 6: in a representation of `<foo>`, the fragment `bar` identifies the resource

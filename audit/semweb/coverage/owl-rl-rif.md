@@ -13,9 +13,9 @@
 
 ## Summary
 
-- Lean files: Owl2Verify/SemWeb/Full/OwlRlRif.lean and 9 parts under Owl2Verify/SemWeb/Full/OwlRlRif/ (Basic, Profiles, Rif, RuleSet, Templates, Compare, Evaluate, Evaluate2, ProvDc), 3600 lines in all; the largest part has 755 lines.
-- Coverage rows: 140: full 122, simplified 11, parameter 2, omitted 5.
-- 66 theorems and 18 examples; all evaluation checks by `decide +kernel`.
+- Lean files: Owl2Verify/SemWeb/Full/OwlRlRif.lean and 10 parts under Owl2Verify/SemWeb/Full/OwlRlRif/ (Basic, Profiles, Rif, Prefixes, RuleSet, Templates, Compare, Evaluate, Evaluate2, ProvDc), 3768 lines in all; the largest part has 755 lines.
+- Coverage rows: 140: full 123, simplified 10, parameter 2, omitted 0, informative 5.
+- 70 theorems and 18 examples; all evaluation checks by `decide +kernel`.
 - Comparison result: of the 78 OWL 2 RL/RDF rows, 60 are triple-pattern rules; for these the Appendix 7 clauses are exactly (up to renaming of variables) the Section 4.1/4.2 translation, which is proved correct. Of the other 18, 9 agree on every test graph, and 9 differ (prp-ap, eq-diff2, eq-diff3, prp-adp, cax-adc, dt-type2 on subject-only literals, dt-eq, dt-diff, dt-not-type on ill-typed literals). The template algorithm of Appendix 8 differs further on eq-diff3, prp-adp, cax-adc and prp-key.
 - Three most important limits: (1) Theorem 1 and the Section 8 "same entailments" claim are not proved; agreement for list and datatype rows is checked on small graphs only; (2) value spaces of the 32 datatypes are a parameter, with a small concrete instance (integer family, strings); (3) the template rows for triple-pattern rules are checked for well-formedness and safety on one ontology and for behaviour on five rows, not proved equal to Appendix 7 in general; the full Appendix 7 rule set could not be run as a whole (kernel evaluation too slow), so comparisons are row by row.
 - No sorry, axiom, native_decide, unsafe, partial, opaque, implemented_by or extern.
@@ -28,7 +28,7 @@
 | 2 | Four (non-disjoint) categories: triple pattern, list, inconsistency, datatype rules | Compare.PRule.isSimple, Compare.nonSimpleRows | full | 60 simple rows, 18 others (lists, guards) |
 | 2 | Inconsistency rules derive a predicate in the RIF namespace (rif:error) | Rif.PName.error, Rif.RModel (¬ P error []) | full |  |
 | 3 | Theorem 1 (O1 entails O2 iff RIF-RDF combination of R(O1) and RDF(O1) entails RDF(O2)) | Rif.REntails, Profiles.PEntails | simplified | entailment notions defined; theorem not proved (see Stated claims); the edge cases of Observations 7, 11, 16, 17 lie outside or inside its hypotheses as noted |
-| 4 | Prefix definitions rdf, rdfs, owl, xsd, rif, func, pred, dc | Basic.V, Basic.Dt, Rif.BPred, Rif.BFun | simplified | vocabulary as enumerations; IRIs not spelled out; dc unused |
+| 4 | Prefix definitions rdf, rdfs, owl, xsd, rif, func, pred, dc | `prefixDefs`, `expandCurie`, `V.iri`, `Dt.iri`, `BPred.iri`, `BFun.iri`, `vocab_iris_nodup`, `dt_iris_nodup`, `expand_examples` | full | The eight prefix definitions of the document, with the full IRI of every vocabulary constant, datatype and built-in used (`dc` is declared but no constant uses it). |
 | 4.1 | Triple pattern rules translated with Frame formulae | Compare.tr41, Pat.toAtom | full |  |
 | 4.1 | Correctness of the translation (implicit claim: 'trivial') | Compare.tr41_correct | full | proved for every range-restricted triple-pattern rule |
 | 4.2 | Inconsistency rules translated with rif:error() | Compare.tr41_correct_false | full |  |
@@ -38,7 +38,7 @@
 | 4.3.1 | eq-diff3 | RuleSet.r_eq_diff3, Evaluate.cmp_eq_diff3 | full | Observation 7 |
 | 4.3.1 | prp-adp | RuleSet.r_prp_adp, Evaluate.cmp_prp_adp | full | Observation 7 |
 | 4.3.1 | cax-adc | RuleSet.r_cax_adc, Evaluate.cmp_cax_adc | full | Observation 7 |
-| 4.3.1 | Note: a _pairFromList predicate would be unsafe | — | omitted | no definition of _pairFromList given; not reached |
+| 4.3.1 | Note: a _pairFromList predicate would be unsafe | — | informative | Note that says such a predicate would be unsafe; no definition or requirement. |
 | 4.3.2 | prp-spo2 with _checkChain (recursive and base clauses) | RuleSet.r_prp_spo2, r_checkChain_rec, r_checkChain_base, Evaluate.cmp_prp_spo2 | full | Observation 4 |
 | 4.3.2 | A terminating fact _checkChain(?last rdf:nil ?last) would be unsafe | RuleSet.sec432_terminatingFact, terminatingFact_unsafe | full |  |
 | 4.3.2 | _needCheckChain variant (safe) | RuleSet.sec432_needCheckChain | full | safeness checked |
@@ -117,8 +117,8 @@
 | 8.2 | Pattern/template: cax-dw | Templates.t_cax_dw | full |  |
 | 8.2 | Pattern/template: cls-com | Templates.t_cls_com | full |  |
 | 8.2 | Worked example (eg:p symmetric, eg:q ...) and its output | Templates.symExample_output | full |  |
-| 9 | Appendix: rule set in RIF XML syntax | — | omitted | not reached (XML serialisation of Appendix 7) |
-| 10 | Change log | — | omitted | informative |
+| 9 | Appendix: rule set in RIF XML syntax | — | informative | The same rule set as Appendix 7 in another syntax (XML serialisation); no further requirement. |
+| 10 | Change log | — | informative | informative |
 | Profiles 4.3 | Table 3 LIST[...] expansion with fresh variables | Profiles.listExpansion | full |  |
 | Profiles 4.3 | Instantiation 'for each 1 ≤ i ≤ n', 'for each 1 ≤ i < j ≤ n' | Profiles.Inst, PRule.inst, PRule.instances | full |  |
 | Profiles 4.3 | Table 4 (9 rows: equality) | Profiles.table4 | full |  |
@@ -160,10 +160,10 @@
 | PROV-DC 3.3.3.1 | dct:replaces | ProvDc.q_replaces, example1_replaces | full | Observation 23 |
 | PROV-DC 3.3.3.1 | dct:isReplacedBy 'would produce a similar mapping' | ProvDc.q_isReplacedBy | simplified | derived from the sentence (Observation 27) |
 | PROV-DC 3.4 | Clean-up query (creator and created in one activity) | ProvDc.q_cleanupCreatorCreated, cleanup_example | full | Observation 23 |
-| PROV-DC 3.4 | Other clean-up suggestions (prose) | — | omitted | prose recommendations without queries |
+| PROV-DC 3.4 | Other clean-up suggestions (prose) | — | informative | prose recommendations without queries |
 | PROV-DC 3.5 | Table 9 excluded properties (34) | ProvDc.table9, table9_categories_agree, mapped_excluded_disjoint | full |  |
 | PROV-DC 3.5 | Table 10 excluded classes (10) | ProvDc.table10, table3_accounted | full |  |
-| PROV-DC 3.6 | Mapping from PROV to DC (prose) | — | omitted | not reached (prose only, no rules) |
+| PROV-DC 3.6 | Mapping from PROV to DC (prose) | — | informative | The text says the mapping from PROV to DC is not part of the note. |
 
 ## Validation
 

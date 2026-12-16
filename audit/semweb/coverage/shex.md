@@ -18,12 +18,11 @@
 ## Summary
 
 - Inventory: 282 items (174 outside the ShExC grammar, 108 ShExC productions and terminals).
-- Status: 261 full, 5 simplified, 9 parameter, 7 omitted (before the December 2026 completion
-  pass: 147 / 5 / 9 / 121). The omitted rows are the JSON-LD interpretation and RDF forms of
-  ShExJ documents (another specification), two stated claims of 5.2, and the IANA and
-  security appendices (no formal content).
-- Lean: 7,987 lines in 37 files (the aggregator and 36 parts); 197 theorems and 92 `example`s,
-  all closed by `decide +kernel`, `simp`, `rfl` or short proofs. Axioms of all 197 theorems:
+- Status: 261 full, 2 simplified, 13 parameter, 1 omitted, 5 informative. The omitted row is a stated
+  claim of 5.2 (existence and uniqueness of completeTyping, not proved); the JSON-LD
+  interpretation and RDF forms of ShExJ documents are parameters (`ShExJ.JsonLdProcessor`).
+- Lean: 8,071 lines in 37 files (the aggregator and 36 parts); 203 theorems and 92 `example`s,
+  all closed by `decide +kernel`, `simp`, `rfl` or short proofs. Axioms of the theorems:
   `propext`, `Classical.choice`, `Quot.sound` only (checked with `#print axioms`).
 - The executable validator: `isValidB` / `validate` (Validation.lean) computes
   completeTyping stratum by stratum as a greatest fixed point and uses `matchesShapeB`, a
@@ -45,14 +44,14 @@
   3. Kernel evaluation of the ShExC and ShExJ parsers costs one to six gigabytes of memory per
      check, so the parsers are checked on the document's examples one by one (and Appendix B
      declaration by declaration), not on the official test suite; ShExJ's JSON-LD reading
-     (the @context, the RDF form) is not modelled.
+     (the @context, the RDF form) is the parameter `ShExJ.JsonLdProcessor`, not modelled.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 2 | "RDF terms are represented as JSON-LD nodes": IRI, blank node, literal (xsd:string / language-tagged / datatyped) | `Term`, `Term.str`, `Term.langStr`, `Term.typed`, `ObjectValue.toTerm`; JSON form `ShExJ.decObjectValue`, `ShExJ.encObjectValue`, `ShExJ.decLabel` | full | abstract terms, and their JSON string / `{"value": ...}` object encoding in the ShExJ reader and printer (checked by the `ex_L*` agreement theorems, e.g. `ex_L1690`, `ex_L3195`) |
-| 2.1 | JSON grammar meta-notation (typeName { member* }, arrays, choice, `? + * {m,}`) | inductive types of Syntax.lean | simplified | realised by Lean types; `+`/`{2,}` arities checked by `ShapeExpr.arityOk` |
+| 2.1 | JSON grammar meta-notation (typeName { member* }, arrays, choice, `? + * {m,}`) | inductive types of Syntax.lean | informative | Notation convention for the grammar (how `typeName { member* }`, arrays and `? + *` are read); no requirement. The grammar itself is translated (Appendix A rows). |
 | 2.2 | shapeExprLabel = IRIREF \| BNODE; tripleExprLabel = IRI \| BNODE | `Label` | full | |
 | 2.2 | shapeExprRef / tripleExprRef alternatives | `ShapeExpr.ref`, `TripleExpr.ref` | full | |
 | 2.2 | "An object with a circular reference must be referenced by an id" | inductive (finite) trees | full | cycles only through labels |
@@ -71,9 +70,9 @@
 | 3 | predicates(G, n) | `predicates` | full | |
 | 3 | namespaces foaf, rdf, rdfs, shex, xsd | `ShExCChecks.docNamespaces`, `xsdNs`, `rdf_type`, `rdf_langString`; `docNamespaces_consistent` | full | the five bindings of the table, checked against the built-in IRIs |
 | 4 | ShExC document conformance (grammar of Sec. 6 yielding valid ShExJ) | `ShExC.parseShExC`, `ShExC.parseShExCWith`, `ShExJ.Schema.toShExJ`; `ShExCExamples*`, `ShExCChecks` | full | text to abstract syntax; the ShExJ text of the result is printed by `toShExJ` |
-| 4 | ShExJ document conformance (valid JSON-LD, conforms to Appendix A) | `ShExJ.parseJson`, `ShExJ.parseShExJ`, `decodeSchema` | simplified | JSON text and Appendix A are checked strictly; the JSON-LD part (expansion with the context) is not modelled, see the @context row |
-| 4 | interpreting JSON as JSON-LD (JSON-LD 4.8) | — | omitted | delegated to JSON-LD |
-| 4 | other RDF documents graph-isomorphic to a ShExJ document | — | omitted | RDF serialisation of schemas not modelled |
+| 4 | ShExJ document conformance (valid JSON-LD, conforms to Appendix A) | `ShExJ.ShExJDocument`, `ShExJ.JsonLdProcessor`, `ShExJ.decodeSchema`, `ShExJ.withShexContext`, `ShExJ.context_absent_as_present`, `ShExJ.other_context_rejected` | parameter | Valid JSON-LD is the explicit argument `JsonLdProcessor.valid` (JSON-LD 1.0); conformance to Appendix A is `decodeSchema` (strict). |
+| 4 | interpreting JSON as JSON-LD (JSON-LD 4.8) | `ShExJ.interpretedAsShExJ`, `ShExJ.JsonLdProcessor.interpret` | parameter | JSON-LD 4.8 is the explicit argument `JsonLdProcessor.interpret`; the result must be a ShExJ document. |
+| 4 | other RDF documents graph-isomorphic to a ShExJ document | `ShExJ.RdfDocumentComplies`, `ShExJ.GraphIso`, `ShExJ.GraphIso.refl`, `ShExJ.JsonLdProcessor.toRdf`, `ShExJ.rdfDocumentComplies_example` | parameter | Graph isomorphism (RDF 1.1 Concepts 3.6) by a blank-node bijection is defined; the RDF interpretation of a ShExJ document is the explicit argument `JsonLdProcessor.toRdf` (JSON-LD expansion and conversion). |
 | 5.1 | Schema { startActs, start, imports, shapes } | `Schema` | full | `[X+]?` as `List X` (empty = absent) |
 | 5.1 | "shapes is a mapping from shape label to shape expression" | `Schema.labelsUnique`, `shapeExprWithId` | full | |
 | 5.2 | isValid(G, Sch, ism): every (n, sl) in ism satisfies the expression identified by sl with completeTyping | `isValid` (declarative), `isValidB` | full | declarative typing given by any list with the members of completeTyping |
@@ -87,7 +86,7 @@
 | 5.2 | completeTypingOn(i, G, Sch), 2 ≤ i ≤ k | `completeTypingOn` (case i+2) | full | |
 | 5.2 | completeTyping(G, Sch) = completeTypingOn(k, G, Sch) | `completeTyping`, `completeTypingB` | full | |
 | 5.2 | Note: completeTyping independent of the stratification | example in `Sec5106` | full | checked on one example only; general claim not proved |
-| 5.2 | "it is sufficient to compute only a portion of completeTyping" | — | omitted | algorithmic remark; the validator computes the whole typing |
+| 5.2 | "it is sufficient to compute only a portion of completeTyping" | - | informative | A remark about algorithms ("it is sufficient"); no requirement. The validator computes the whole typing. |
 | 5.3 | four kinds of objects combined with And, Or, Not | `ShapeExpr` | full | |
 | 5.3.1 | shapeExpr alternatives | `ShapeExpr` | full | |
 | 5.3.1 | ShapeOr { id? shapeExprs:[shapeExpr{2,}] } | `ShapeExpr.shapeOr`, `ShapeExpr.arityOk` | full | |
@@ -202,8 +201,8 @@
 | 5.9.1 | informative: annotations do not affect conformance | `Sec59` example | full | holds by construction (no rule reads annotations); general invariance theorem not stated |
 | 5.10 | validation examples 5.10.1–5.10.7 | `Sec5101` … `Sec5107` | full | all verdicts reproduced; trace errors noted (Observation 18) |
 | 6 | ShExC prose: semantic actions before the first declaration are startActs, after it belong to the previous declaration | `ShExC.startActions`, `statement`, `buildSchema`; `p1_startActs` | full | |
-| A | ShExJ @context http://www.w3.org/ns/shex.jsonld (MAY include; MUST act as if present) | `ShExJ.shexContext`, `decodeSchema` | simplified | the context value is accepted and ignored, as if present; JSON-LD expansion is not modelled |
-| A | ShExJ as serialisation of an RDF graph in the ShEx vocabulary; processors MAY interpret it so | — | omitted | RDF form not modelled |
+| A | ShExJ @context http://www.w3.org/ns/shex.jsonld (MAY include; MUST act as if present) | `ShExJ.shexContext`, `ShExJ.withShexContext`, `ShExJ.decodeSchema`, `ShExJ.context_absent_as_present`, `ShExJ.other_context_rejected` | parameter | A missing top-level @context is read as present (`withShexContext`); any other context value is rejected by the strict decoder. JSON-LD expansion with the context is the explicit argument `JsonLdProcessor.toRdf`. |
+| A | ShExJ as serialisation of an RDF graph in the ShEx vocabulary; processors MAY interpret it so | `ShExJ.RdfDocumentComplies` | informative | Processors MAY interpret a ShExJ document as an RDF graph (a permission); the graph reading is `JsonLdProcessor.toRdf`, used in the 4 row on RDF documents. |
 | A | "In ShExJ, the unbounded cardinality constraint is -1" | `TripleExpr.maxC`, `cardP`, `cardB` | full | |
 | A | complete ShExJ grammar (repeats Sec. 5) | Syntax.lean types | full | differences in `+` marks noted (Observation 19) |
 | A | terminal IRIREF | `Terminal.isIRIREF` | full | Observation 14 |
@@ -223,8 +222,8 @@
 | A | component EXPONENT | `Terminal.isEXPONENT` | full | |
 | A | terminals used in the abstract syntax are not enforced by `Schema.wf` | — | simplified | recognizers exist but are not wired into `Schema.wf` |
 | B | ShEx Shape (ShEx schema of ShEx schemas) | `ShExR.shexrText`, `shexrPieces`, `shexrShapes`, `shexrSchemaT`, `shexrSchema`; `shexr_header`, `shexr_piece1` … `shexr_piece37`, `shexr_parses`, `shexr_requirements`, `shexr_start`, `g1_typing_correct`, `g1_closed`, `g_badtype`, `g2_typing_correct`, `g2_badkind` | full | transcribed verbatim (38 pieces); each declaration parsed by the ShExC parser in the kernel; the parse of the whole text in one piece is too large for the kernel and was confirmed only by evaluation; validation by exhibited correct typings, not by `isValidB` (memory); see Observation 51 |
-| C | IANA Considerations (media type registration) | — | omitted | no formal content |
-| D | Security Considerations | — | omitted | informative, no formal content |
+| C | IANA Considerations (media type registration) | — | informative | no formal content |
+| D | Security Considerations | — | informative | informative, no formal content |
 | 6 | ShExC [1] shexDoc and its ShExJ mapping | `ShExC.shexDoc`, `buildSchema`; `p1_empty`, `p1_startActs` | full | see Observations 30-51 |
 | 6 | ShExC [2] directive and its ShExJ mapping | `ShExC.directive` | full | transcribed, with its mapping |
 | 6 | ShExC [3] baseDecl and its ShExJ mapping | `ShExC.baseDecl`; `p3_base` | full | transcribed, with its mapping |

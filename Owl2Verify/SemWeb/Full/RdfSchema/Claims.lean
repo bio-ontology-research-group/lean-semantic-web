@@ -87,6 +87,25 @@ theorem S2_4_datatype_instances (d : N) :
   · exact r13 I h1
   · exact r9 I ⟨ipSc I, (I.axRdfs (V.Datatype, V.subClassOf, V.Class) (by decide)).2⟩ h1
 
+/-- 2.4 "All instances of rdfs:Datatype correspond to the RDF model of a datatype described in
+    the RDF Concepts and Abstract Syntax specification."  What is an RDF datatype is defined by
+    RDF Concepts, so the test is an argument `isRdfDatatype`: every node a graph types as
+    rdfs:Datatype must satisfy it. -/
+def DatatypesCorrespond (isRdfDatatype : N → Prop) (G : List Tp) : Prop :=
+  ∀ d, tp d S.type S.Datatype ∈ G → isRdfDatatype d
+
+/-- The graph that types rdf:langString as a datatype satisfies the condition for the test "is
+    rdf:langString", and not for the test that rejects everything. -/
+theorem datatypesCorrespond_langString :
+    DatatypesCorrespond (fun d => d = S.langString) [tp S.langString S.type S.Datatype] ∧
+    ¬ DatatypesCorrespond (fun _ => False) [tp S.langString S.type S.Datatype] := by
+  constructor
+  · intro d hd
+    simp only [List.mem_cons, List.not_mem_nil, or_false, tp, Tp.mk.injEq] at hd
+    exact hd.1
+  · intro h
+    exact h S.langString (by simp)
+
 /-- 2.5 "rdf:langString is an instance of rdfs:Datatype and a subclass of rdfs:Literal." (in
     every RDFS interpretation recognizing D = {rdf:langString, xsd:string}). -/
 theorem S2_5_langString :

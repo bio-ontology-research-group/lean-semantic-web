@@ -49,6 +49,10 @@ structure Params where
   are publicKeyJwk or publicKeyMultibase" (5.2.1); `publicKeyBase58` is in the registry and
   used by Examples 21 and 32 -/
   materialProps : List String := ["publicKeyJwk", "publicKeyMultibase", "publicKeyBase58"]
+  /-- "multiple verification material properties for the same material" (5.2.1): whether two
+  distinct material properties express the same material (registry knowledge; by default any two
+  do, as `publicKeyJwk` and `publicKeyMultibase` both express the public key) -/
+  sameMaterial : String → String → Bool := fun _ _ => true
   /-- "specific verification material properties that are determined by the value of type"
   (5.2): which material properties a type admits -/
   materialFor : String → List String := fun _ =>
@@ -189,7 +193,9 @@ def checkVM (did : String) (v : Value) : List Violation :=
       | none => [.vmControllerMissing]
       | some (.string s) => if isDid s then [] else [.vmControllerNotDid]
       | some _ => [.vmControllerNotDid]) ++
-    (if (P.materialProps.filter v.has).length ≤ 1 then [] else [.vmMultipleMaterial]) ++
+    (let ps := P.materialProps.filter v.has
+     if ps.any (fun a => ps.any (fun b => a != b && P.sameMaterial a b)) then [.vmMultipleMaterial]
+     else []) ++
     (match v.get? "publicKeyJwk" with
       | none => []
       | some j => checkJwk P j) ++

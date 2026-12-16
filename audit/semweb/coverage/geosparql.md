@@ -10,15 +10,15 @@ Lean files: `Owl2Verify/SemWeb/Full/GeoSparql.lean` and `Owl2Verify/SemWeb/Full/
 
 ## Summary
 
-113 items: 67 full, 15 simplified, 21 parameter, 10 omitted (Requirements 1-52 each one row; the rest are tables, ontology sections, function groups, annexes and the two comparison documents).
+113 items: 70 full, 5 simplified, 30 parameter, 0 omitted, 8 informative (Requirements 1-52 each one row; the rest are tables, ontology sections, function groups, annexes and the two comparison documents).
 
-Lines of Lean: 3,305 (9 files, largest 586). Theorems: 133; examples: 0. All checks are `decide`, `decide +kernel`, `rfl` or short structured proofs; no `native_decide`.
+Lines of Lean: 3,440 (8 part files and the top file, largest 586). Theorems: 137; examples: 0. All checks are `decide`, `decide +kernel`, `rfl` or short structured proofs; no `native_decide`.
 
 Three most important limits:
 
 1. Geometry is never computed. The DE-9IM matrix of two geometries and every non-topological function (area, buffer, union, distance, ...) come from an oracle; only the pattern tables, the matching rules and stated laws (transpose, signatures, output format, empty input) are formal.
 2. The WKT, GML, GeoJSON, KML and DGGS geometry bodies are not parsed: only the stated ABNF around them (the optional or required SRS IRI and its separator) is exact; validity of the body is a parameter.
-3. RDFS entailment is six RDFS rules run for a fixed number of rounds (no axiomatic triples, no datatype rules), and the requirement statements, Annex A test methods and the 10.7 prose conditions are transcribed or stated as predicates but not proved of real data.
+3. The RDFS entailment regime and the GML schema hierarchy are explicit arguments (the six-rule closure run for a fixed number of rounds is one instance of the regime), and the requirement statements, Annex A test methods and the 10.7 prose conditions are transcribed or stated as predicates but not proved of real data.
 
 ## Coverage table
 
@@ -28,9 +28,9 @@ Three most important limits:
 | 2 / Fig. 1 | Requirements class dependency graph | `ClaimsClosed` (parameter `deps`) | parameter | Figure 1 is an image (Obs. 27) |
 | 6.2 | Namespace table | `namespaces`, `nsLookup`, `expand`, `geo_prefix`, `geof_prefix` | full |  |
 | 6.3 | Placeholder IRIs | `placeholderPrefixes`, `placeholder_eg_not_in_table` | full | Obs. 1 |
-| 6.4, 7.1-7.3 | RDF serializations, RDF/SPARQL background, standard structure | — | omitted | informative background |
+| 6.4, 7.1-7.3 | RDF serializations, RDF/SPARQL background, standard structure | — | informative | informative background |
 | Table 1 | Conformance classes, their parameters and tests | `confClasses`, `conf_tests_partition`, `tests_in_their_class` | full |  |
-| Req 1 | SPARQL Protocol | — | omitted | delegates to SPARQL 1.1 Query/Protocol/Results; not translated |
+| Req 1 | SPARQL Protocol | `SparqlSupport`, `SparqlSupport.Req1` | parameter | the four SPARQL documents (query language, protocol, results XML and JSON) define what support means; each is an explicit proposition of the structure and Req 1 is their conjunction |
 | Req 2 | Spatial Object Class | `docClasses`, `Term.axioms` | full |  |
 | Req 3 | Feature Class | `docClasses`, `feature_geometry_disjoint` | full |  |
 | Req 4 | Spatial Object Collection Class | `docClasses`, `featureCollection_members` | full |  |
@@ -43,7 +43,7 @@ Three most important limits:
 | Req 11 | Geometry Class | `docClasses` | full |  |
 | Req 12 | Geometry Collection Class | `docClasses` | full | test A.12 dangling, Obs. 24 |
 | Req 13 | Geometry Properties | `docGeometryProps`, `DimensionConsistent`, `IsEmptyConsistent`, `IsSimpleConsistent`, `SameResolution` | full | prose conditions of 10.7 as predicates |
-| Req 14 | WKT Literal | `parseWkt`, `wktValid`, `LexicalParams` | simplified | IRI prefix ABNF exact; WKT geometry grammar delegated (Obs. 13) |
+| Req 14 | WKT Literal | `parseWkt`, `wktValid`, `LexicalParams` | parameter | IRI prefix ABNF exact; the WKT geometry grammar (ISO 13249) and absolute IRIs (RFC 3987) are the fields `LexicalParams.wktGeometry` and `absoluteIri` (Obs. 13) |
 | Req 15 | WKT Literal Default SRS | `wktSrs`, `wkt_examples_srs` | full |  |
 | Req 16 | WKT Literal Axis Order | `interpretPair`, `wktPointLonLat`, `wkt_examples_same_point` | parameter | axis order of a CRS is a parameter |
 | Req 17 | Empty WKT Literal | `GeomLit.denotesEmpty`, `empty_literals_valid` | full |  |
@@ -51,7 +51,7 @@ Three most important limits:
 | Req 19 | asWKT Function | `conversionSigs`, `ConversionLaws` | parameter | conversion by oracle |
 | Req 20 | GML Literal | `gmlValid` | parameter | GML schema validity delegated |
 | Req 21 | Empty GML Literal | `GeomLit.denotesEmpty` | full |  |
-| Req 22 | GML Profile | — | omitted | documentation requirement, nothing to formalise |
+| Req 22 | GML Profile | `GmlImpl`, `GmlImpl.Req22`, `req22_no_gml`, `req22_undocumented` | full | "shall document supported GML profiles": every supported profile of an implementation is in its documented profiles (Abstract test A.25 examines that documentation) |
 | Req 23 | asGML Property | `docSerializationTerms` | full | Obs. 5 (untyped in ttl) |
 | Req 24 | asGML Function | `conversionSigs`, `ConversionLaws` | parameter |  |
 | Req 25 | GeoJSON Literal | `geoJsonValid` | parameter | RFC 7946 validity delegated |
@@ -64,7 +64,7 @@ Three most important limits:
 | Req 32 | Empty KML Literal | `GeomLit.denotesEmpty` | full |  |
 | Req 33 | asKML Property | `docSerializationTerms` | full |  |
 | Req 34 | asKML Function | `conversionSigs`, `ConversionLaws` | parameter |  |
-| Req 35 | DGGS Literal | `parseDggs`, `dggsValid` | simplified | IRI prefix exact; DGGS data delegated (Obs. 14) |
+| Req 35 | DGGS Literal | `parseDggs`, `dggsValid` | parameter | IRI prefix exact; DGGS data and absolute IRIs are the fields `LexicalParams.dggsData` and `absoluteIri` (Obs. 14) |
 | Req 36 | Empty DGGS Literal | `GeomLit.denotesEmpty` | full |  |
 | Req 37 | asDGGS Property | `docSerializationTerms` | full |  |
 | Req 38 | asDGGS Function | `conversionSigs` | parameter |  |
@@ -76,9 +76,9 @@ Three most important limits:
 | Req 44 | Simple Features Query Functions | `table6`, `evalTopo` | parameter | Obs. 2, 3 |
 | Req 45 | Egenhofer Query Functions | `table7`, `evalTopo` | parameter |  |
 | Req 46 | RCC8 Query Functions | `table8`, `evalTopo` | parameter |  |
-| Req 47 | Basic Graph Pattern (RDFS entailment) | `rdfsClosure`, `closure_has_default_geometry` | simplified | rules rdfs2,3,5,7,9,11 with fuel; no axiomatic triples |
+| Req 47 | Basic Graph Pattern (RDFS entailment) | `EntailmentRegime`, `EntailmentRegime.bgpSolution`, `EntailmentRegime.plain_solution`, `rdfsPartRegime`, `rdfsClosure`, `closure_has_default_geometry` | parameter | the RDFS entailment regime (another specification) is the field `EntailmentRegime.entail`; basic graph pattern solutions are matches on the entailed graph; the six-rule closure with fuel is one instance |
 | Req 48 | WKT Geometry Types | `sfHierarchy`, `sfClassIri`, `sf_classes_are_geometries` | full |  |
-| Req 49 | GML Geometry Types | `gmlClassIri` | simplified | IRI scheme only; GML schema hierarchy not transcribed (Obs. 25) |
+| Req 49 | GML Geometry Types | `GmlHierarchyConsistent`, `gmlHierarchyGraph`, `gmlHierarchy_in_regime`, `gmlClassIri` | parameter | the GML schema subtype relation (OGC 07-036) is an explicit argument; a hierarchy is consistent when each pair is a schema subtype pair, and its pairs are usable in graph patterns under any entailment regime (Obs. 25) |
 | Req 50 | SF Query Transformation Rules | `ruleTable`, `ruleHolds`, `transformation_correct` | full |  |
 | Req 51 | Egenhofer Query Transformation Rules | `ruleTable`, `ruleHolds` | full |  |
 | Req 52 | RCC8 Query Transformation Rules | `ruleTable`, `ruleHolds` | full |  |
@@ -95,14 +95,14 @@ Three most important limits:
 | Table 2-4 column | "Applies To Geometry Types" | `Reading`, `holdsAll`, `holdsTyped` | simplified | two readings, Obs. 9 |
 | Table 5 | Equivalences on closed regions | `table5`, `table5_with_table2`, `table5_with_table6`, `table5_rcc8_vs_eh`, `rcc8_jepd_on_regions` | full | Obs. 6, 7 |
 | 9.x | Converse and symmetric relations | `converse_pairs_transpose`, `symmetric_relations_transpose_invariant` | full |  |
-| 10.1-10.5 | Rationale, SFA-CA, units, reference systems, parameters | — | omitted | informative / no formal content |
+| 10.1-10.5 | Rationale, SFA-CA, units, reference systems, parameters | — | informative | informative / no formal content |
 | 10.6 | Geometry, GeometryCollection classes | `docClasses` | full |  |
 | 10.7 | Geometry properties (dimension ... isSimple, hasSerialization) | `docGeometryProps`, `typing_clashes`, `doc_metric_resolution_unusable` | full | Obs. 4 |
-| 10.7 prose | dimension bounds, isEmpty/isSimple agreement, same resolution | `DimensionConsistent`, `IsEmptyConsistent`, `IsSimpleConsistent`, `SameResolution` | simplified | stated as predicates, not proved of data |
+| 10.7 prose | dimension bounds, isEmpty/isSimple agreement, same resolution | `DimensionConsistent`, `IsEmptyConsistent`, `IsSimpleConsistent`, `SameResolution` | full | the conditions of 10.7 are constraints on RDF data; they are translated as predicates over a graph (`DimensionConsistent`, `IsEmptyConsistent`, `IsSimpleConsistent`, `SameResolution`), the form in which a requirement on data is stated |
 | 10.8 | Serialization properties and datatypes (5) | `docSerializationTerms`, `serializationProps_eq`, `GeomDT` | full |  |
 | 10.8.1 | WKT ABNF, examples | `iriAndWhitespace`, `wkt_example2_parts`, `wkt_needs_separator`, `wkt_newline_separator` | full | Obs. 13 |
-| 10.8.5 | DGGS ABNF, example | `parseDggs`, `dggs_example`, `dggs_requires_iri` | simplified | Obs. 14 |
-| 10.9.1 | Function conventions (errors, output format, SRS) | `argsTypeCheck`, `type_error`, `FollowsOutputFormat`, `wkt_default_vacuous`, `EmptyLaw` | simplified | Obs. 21 |
+| 10.8.5 | DGGS ABNF, example | `parseDggs`, `dggs_example`, `dggs_requires_iri` | parameter | DGGS ABNF and the example exact; the DGGS data is the field `LexicalParams.dggsData` (Obs. 14) |
+| 10.9.1 | Function conventions (errors, output format, SRS) | `argsTypeCheck`, `type_error`, `Validity`, `Validity.invalid`, `ErrorsOnInvalid`, `FollowsOutputFormat`, `FollowsOutputSrs`, `wkt_default_vacuous`, `EmptyLaw` | parameter | errors for the five kinds of invalid argument (the type check is exact; validity of a literal, fit of a geometry type, SRS compatibility and unit IRIs are the fields of `Validity`), output format and output SRS of new geometry literals, with the WKT/CRS84 defaults; Obs. 21 |
 | 10.9.2-10.9.38 | Non-topological function signatures (38) | `nonTopoSigs`, `allSigs_names_nodup` | full |  |
 | 10.9.x | Function meanings (area, buffer, ...) | `GeometryOracle.call`, `AreaZeroLaw`, `multipolygon_area_zero` | parameter | Obs. 16, 22 |
 | 10.10 | Aggregate function signatures (6) | `aggregateSigs` | full |  |
@@ -113,28 +113,28 @@ Three most important limits:
 | Table 7 | Egenhofer query functions | `table7`, `table3_vs_table7` | full |  |
 | Table 8 | RCC8 query functions | `table8`, `table4_vs_table8` | full |  |
 | 11.3-11.5 | Function evaluation | `evalTopo`, `evalCall`, `symmetric_functions` | parameter | matrix from oracle |
-| 12.2 | RDFS entailment | `rdfsClosure`, `rdfsClosure_superset` | simplified | see Req 47 |
+| 12.2 | RDFS entailment | `rdfsClosure`, `rdfsClosure_superset` | parameter | see Req 47 |
 | 12.3 | SF class hierarchy (18 edges) | `sfHierarchy`, `sf_polygon_example` | full |  |
-| 12.4 | GML class hierarchy | `gmlClassIri`, `no_link_geometry_collections` | simplified | Obs. 25 |
+| 12.4 | GML class hierarchy | `gmlClassIri`, `no_link_geometry_collections` | parameter | see Req 49; Obs. 25 |
 | 13.2 | RIF rule template (four branches) | `Branch`, `branchPairs`, `ruleHolds`, `rule_one_step` | full |  |
 | Tables 9-11 | Rule tables | `ruleTable`, `ruleTables_consistent` | full |  |
 | 13.x | Query transformation | `transformedHolds`, `transformation_correct` | full |  |
-| 13.5 | Special considerations | `topoExternal`, `unboundPredicate`, `withRulesThenRdfs`, `relations_not_serialization` | simplified |  |
+| 13.5 | Special considerations | `topoExternal`, `unboundPredicate`, `withRulesThenRdfs`, `relations_not_serialization` | full | both alternatives of the unbound-predicate case (`invokeRules` true or false) and both behaviours for rules together with RDFS entailment (`withRulesThenRdfs` or not) are translated |
 | Annex A | 55 abstract tests (identifiers, requirement links) | `abstractTests`, `test_ids_mirror_requirements`, `dangling_test_requirements`, `untested_requirements` | simplified | test methods not executed (Obs. 24) |
 | Annex B.1 | Function summary table | `tableB1`, `clauses_vs_B1`, `B1_unknown_and_duplicate` | full | Obs. 20 |
 | Annex B.2 | Non-topological functions in 1.0 / 1.1 | `tableB2`, `B2_checks` | full | Obs. 19 |
-| Annex C.1 | RDF modelling examples | — | omitted | omitted: not reached (Obs. 23 noted only) |
+| Annex C.1 | RDF modelling examples | — | informative | Annex C is informative; the RDF modelling examples state no requirement (Obs. 23 notes their prefix error) |
 | Annex C.2.1 | Example data | `exGraph`, `verbatim_literals`, `verbatim_literal_A` | full | matrices by hand, `exMatrices` |
 | Annex C.2.2.1 | sfContains query | `query_C221` | full |  |
 | Annex C.2.2.2 | sfWithin with bounding box | `query_C222` | full |  |
 | Annex C.2.2.3 | sfTouches with union | `query_C223` | full | union from oracle |
 | Annex C.2.2.4 | Three closest | `query_C224` | simplified | answer set, not order (Obs. 26) |
-| Annex C.2.2.5 | Min/max coordinates | — | omitted | needs coordinate parsing |
+| Annex C.2.2.5 | Min/max coordinates | — | informative | Annex C is informative; an example query |
 | Annex C.2.3.1 | Rule application sfOverlaps | `query_C231_allRows`, `query_C231_typed`, `query_C231_without_rdfs`, `intersects_rule_defect` | full | Obs. 8, 9 |
-| Annex D | SHACL shapes (informative) | — | omitted | informative |
-| Annex E | Alignments (informative) | — | omitted | informative |
-| Annex F | CQL mapping (informative) | — | omitted | informative |
-| Annex G | Revision history | — | omitted | informative |
+| Annex D | SHACL shapes (informative) | — | informative | informative |
+| Annex E | Alignments (informative) | — | informative | informative |
+| Annex F | CQL mapping (informative) | — | informative | informative |
+| Annex G | Revision history | — | informative | informative |
 | geo.ttl | Released ontology vs document | `ttlTerms`, `doc_vs_ttl`, `ttl_vs_tables`, `ttl_equivalences_sound`, `ttlModelCheck_sound`, `ttl_metric_resolution_usable` | full | Obs. 5, 12 |
 | GeoSPARQL 1.0 | Tables 2/6 and B.2 compared with 11-052r4 | `table2v10`, `table6v10`, `v11_changes`, `table5_with_table2v10`, `v10NonTopoFunctions` | simplified | only the DE-9IM tables and function list compared |
 

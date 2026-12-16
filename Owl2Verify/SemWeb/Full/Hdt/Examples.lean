@@ -386,4 +386,22 @@ theorem chunks_example :
                       ([("$dictionarySequence", "1")], ['a', 'b'])] = some ['a', 'b', 'c', 'd'] := by
   decide
 
+/-- 7: on Example 1's triples, in each of the six orders, every pattern of the answered shapes
+agrees with the meaning of the pattern (`askHdtGen` = ASK, `constructHdtGen` = the matching
+triples), and the other shapes are not answered. -/
+theorem patterns_all_orders :
+    [StreamsOrder.SPO, .SOP, .PSO, .POS, .OPS, .OSP].all (fun ord =>
+      let b := encodeBitmap ord (ord.nFirst 3 4 6) ex4Plain
+      let opt (n : Nat) : List (Option Nat) := none :: (List.range n).map (fun i => some (i + 1))
+      (opt 3).all fun s => (opt 4).all fun p => (opt 6).all fun o =>
+        let q : TPattern := ⟨s, p, o⟩
+        match q.perm ord with
+        | (some _, _, _) => (match q.perm ord with
+            | (some _, none, some _) => askHdtGen ord b q == none
+            | _ => askHdtGen ord b q == some (ex4Plain.any q.matches) &&
+                   ((constructHdtGen ord b q).map (fun l => l.all q.matches && (ex4Plain.filter q.matches).all l.contains)
+                     == some true))
+        | _ => askHdtGen ord b q == none) = true := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.Hdt.Examples

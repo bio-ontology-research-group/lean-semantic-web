@@ -32,17 +32,15 @@ added. No normative definition, condition, axiom or pattern changed. RDF 1.2 Con
 Lean files (namespace `Owl2Verify.SemWeb.Full.Rdf12`): `Owl2Verify/SemWeb/Full/Rdf12.lean` (imports the parts),
 `Rdf12/Concepts.lean`, `Rdf12/Semantics.lean`, and, from the completion pass, `Rdf12/Versions.lean` (Concepts
 1.10, 2, 2.1, 7, Appendix C), `Rdf12/BasicEncoding.lean` (Interoperability note), `Rdf12/Interpolation.lean`
-(Semantics 5.3, 6, Appendix B), `Rdf12/Patterns.lean` (Semantics 7-10 consequences and examples, Appendix A). The
+(Semantics 5.3, 6, Appendix B), `Rdf12/Patterns.lean` (Semantics 7-10 consequences and examples, Appendix A), `Rdf12/Datatypes.lean` (Concepts 5.1, 5.2 as conditions), `Rdf12/Skolem.lean` (Semantics 6, property 3). The
 earlier fragment `Owl2Verify/SemWeb/RdfSemantics.lean` is not imported; its headline finding RS-5 is re-proved
 against this model (`rs5a`).
 
 ## Summary
 
-* 121 inventory items: 96 full, 7 simplified, 9 parameter, 9 omitted (before the second correction pass: 120
-  items, 94 / 8 / 9 / 9; before the completion pass: 95 items, 59 full, 16 simplified, 8 parameter, 12 omitted). Six of the omitted items are non-normative prose without formal
-  content; three are stated properties not reached (lean graphs, Skolemization 3 and 4) or complexity claims.
-* 4,675 lines of Lean (Concepts 824, Semantics 1,699, Versions 445, BasicEncoding 260, Interpolation 611,
-  Patterns 830, top file 6); 248 theorems and 42 `example`s (before the second correction pass: 4,482 lines,
+* 121 inventory items: 97 full, 5 simplified, 10 parameter, 3 omitted, 6 informative. Two of the omitted items are a stated property not reached (lean graphs) and a complexity claim; the third (Skolemization properties 3 and 4) has property 3 refuted as written (Observation 18).
+* 4,862 lines of Lean (Concepts 824, Semantics 1,699, Versions 514, BasicEncoding 260, Interpolation 611,
+  Patterns 830, Datatypes 64, Skolem 52, top file 8); 248 theorems and 42 `example`s (before the second correction pass: 4,482 lines,
   235 theorems), all proved; no `sorry`, no `axiom`, no
   `native_decide`. The only axioms used are `propext`, `Classical.choice`, `Quot.sound` (checked with
   `#print axioms` on 42 main results, scratch file `$DATA/semweb-audit-scratch/full/rdf12/complete/ax.lean`).
@@ -63,7 +61,7 @@ against this model (`rs5a`).
 | Concepts 1.5 | reified triple is not thereby asserted | `reifying_not_asserting` | full | Proved with a countermodel. |
 | Concepts 1.8 | entailment, equivalence, inconsistency | `SimpleEntails`, `SimpleEquiv`, `Inconsistent` | full | Defined once, in the semantics (5.2). |
 | Concepts 1.10 | version announcement (media-type parameter, in-line, must agree; only 1.2 data encouraged to announce) | `VersionAnnouncement`, `VersionAnnouncement.Consistent`, `Graph.UsesRdf12Features`, `Announced`, `Announced.Mismatch`, `Announced.FollowsAdvice`, `inlineVersion`, `DocItem` | full | Completion pass: was simplified. A document is a sequence of in-line announcements and triples; HTTP itself is not modelled (only the header value). |
-| Concepts 1.10, C | the `version` parameter of a media type | `mediaTypeVersion`, `splitChars`, `trimOWS`, `unquote` | simplified | New row. RFC 9110 media-type grammar read in a simplified form (no backslash escapes in quoted strings); the full HTTP grammar is another specification. Examples of 1.10 and C checked. |
+| Concepts 1.10, C | the `version` parameter of a media type | `mediaTypeVersion`, `parseMediaType`, `parseParams`, `parseParamValue`, `parseQuoted`, `isTchar`, `isQdtext`, `isQuotedPairChar` | full | The RFC 9110 8.3.1 media-type grammar is transcribed (token characters, OWS, empty parameters, quoted-strings with quoted-pair escapes); the first `version` parameter is read, names case-insensitive. Examples of 1.10 and C checked, also an escaped value and two ill-formed types. |
 | Concepts 2 | Full and Basic conformance (graphs) | `ConformanceLevel`, `Graph.MeetsLevel`, `Triple.OnlyBasic` | full | The draft says "Full / Basic" (Observation 1). |
 | Concepts 2 | Full and Basic conformance (datasets) | `Dataset.MeetsLevel`, `Dataset.basic_to_full`, `Dataset.meetsLevel_default` | full | New row. |
 | Concepts 2.1 | version labels "1.2", "1.2-basic", "1.1" and their syntax column; 1.1 valid as 1.2-basic valid as 1.2 | `VersionLabel`, `VersionLabel.ofText`, `Graph.ConformsTo`, `Graph.ValidAs`, `Literal.WellFormed11`, `Graph.validAs_v12basic_v12`, `Graph.validAs_v11_v12basic`, `v11_not_v12basic` | full | Completion pass: was simplified. Literal well-formedness of each version now included; "1.1 valid as 1.2-basic" holds except for `rdf:dirLangString`-typed 1.1 literals (Observation 14). |
@@ -82,7 +80,7 @@ against this model (`rs5a`).
 | Concepts 3.2 | ground terms, triples, graphs | `Term.Ground`, `Triple.Ground`, `Graph.Ground` | full | |
 | Concepts 3.3 | IRI syntax (RFC 3987), resolved, not relative | `IriSyntax`, `Iri.Valid` | parameter | Grammar and resolution are delegated; fields are the two productions. |
 | Concepts 3.3 | IRI equality (code-point sequence, no normalisation) | `Iri.eq`, `Iri.eq_iff` | full | |
-| Concepts 3.3.1 | RDF reference IRIs | -- | omitted | Non-normative advice; its content is RFC 3986 resolution and scheme rules (other specifications). |
+| Concepts 3.3.1 | RDF reference IRIs | -- | informative | Non-normative advice; its content is RFC 3986 resolution and scheme rules (other specifications). |
 | Concepts 3.4 | literal components (lexical form, datatype, tag, base direction) | `Literal`, `BaseDir` | full | |
 | Concepts 3.4 | tag present iff langString/dirLangString; direction present iff dirLangString; tag non-empty and BCP47 well-formed | `Literal.WellFormed`, `LangSyntax` | parameter | BCP47 well-formedness is a parameter field; the rest is full. |
 | Concepts 3.4 | language-tagged string, directional language-tagged string | `Literal.IsLangTagged`, `Literal.IsDirLangTagged` | full | |
@@ -91,7 +89,7 @@ against this model (`rs5a`).
 | Concepts 3.4.1 | `"chat"@fr` and `"chat"@FR` are the same term in 1.2 | example after `Literal.eqv_trans` | full | Checked by `decide`. |
 | Concepts 3.4.2 | literal value (pair, 3-tuple, L2V, ill-typed, unhandled) | `LitValue`, `ValueStatus`, `Literal.value`, `Literal.value_eqv`, `Literal.IllTyped` | full | Completion pass: was simplified. Tag in the value is now lower-cased (review NRDF-19), so term-equal literals have equal values. Handled datatypes are the implementation's choice (argument `handled`), as the text says. |
 | Concepts 3.4.2 | `"1"^^xsd:integer` and `"01"^^xsd:integer`: same value, different terms | `natVal?` examples | full | Toy integer datatype. |
-| Concepts 3.4.3 | initial text direction | -- | omitted | Non-normative; its content is the Unicode bidirectional algorithm. |
+| Concepts 3.4.3 | initial text direction | -- | informative | Non-normative; its content is the Unicode bidirectional algorithm. |
 | Concepts 3.5 | blank nodes disjoint from IRIs and literals; equality | `BNode`, `BNode.eq` | full | |
 | Concepts 3.6 | triple terms, triple-term equality = triple equality | `Term.tt`, `Triple.toTerm`, `TripleTerm.eqv_iff_triple_eqv` | full | |
 | Concepts 3.7 | isomorphic RDF-term mapping | `IsoTermMap` | full | Acts on `Term`, required bijective on RDF terms. |
@@ -103,9 +101,9 @@ against this model (`rs5a`).
 | Concepts 5 | datatype: lexical space, value space, L2V | `Datatype`, `Datatype.LexicalSpace`, `Datatype.ValueSpace` | full | |
 | Concepts 5 | rdf:langString / rdf:dirLangString value spaces | `LitValue.InLangStringSpace`, `LitValue.InDirLangStringSpace`, `DInterp.ValueSpace` | full | |
 | Concepts 5 | xsd:boolean worked example | `xsdBooleanDatatype` + examples | full | |
-| Concepts 5.1 | XSD types allowed in RDF (table) | `rdfCompatibleXsdNames` | simplified | Names only; the datatypes themselves are XSD 1.1 Part 2 (another specification, with decimal arithmetic and IEEE floating point). |
-| Concepts 5.2 | datatype IRIs, the three additional datatypes | `additionalDatatypeIris`, `DtEnv.identifies` | parameter | "MUST refer to the XSD type" is a property of the environment, not checked. |
-| Concepts 6 | fragment identifiers | -- | omitted | Non-normative, no formal content (RFC 3986 semantics). |
+| Concepts 5.1 | XSD types allowed in RDF (table) | `rdfCompatibleXsdNames`, `unsuitableXsdNames`, `Graph.UsesCompatibleXsd`, `Graph.AvoidsUnsuitableXsd`, `DtEnv.FloatConsistent`, `compatible_disjoint_unsuitable` | parameter | The table of 39 names, the RECOMMENDED use, the SHOULD NOT list of unsuitable types and the float/double mapping condition are stated; the datatypes themselves and `doubleLexicalMap` (XSD 1.1 Part 2) are arguments (`xsdType`, `doubleLexicalMap`, `floatLexicalMap`). |
+| Concepts 5.2 | datatype IRIs, the three additional datatypes | `additionalDatatypeIris`, `DtEnv.identifies`, `DtEnv.Faithful`, `DtEnv.TolerantOfUnknown` | parameter | "MUST refer to the RDF-compatible XSD type" is `DtEnv.Faithful` (with the three Appendix A datatypes), "SHOULD NOT reject a literal with an unknown datatype" is `DtEnv.TolerantOfUnknown`; the XSD types are arguments. |
+| Concepts 6 | fragment identifiers | -- | informative | Non-normative, no formal content (RFC 3986 semantics). |
 | Concepts 7.1 | symmetric RDF triples, graphs, datasets | `Triple.IsSymmetric`, `Graph.IsSymmetric`, `Dataset.IsSymmetric`, `Triple.IsRdf.isSymmetric`, `Dataset.IsRdf.isSymmetric` | full | Completion pass: was simplified (datasets added). |
 | Concepts 7.2 | generalized RDF triples, graphs, datasets | `Term`/`Triple`/`Dataset` (unrestricted), `Triple.IsGeneralized`, `Dataset.IsGeneralized`, `Dataset.isGeneralized` | full | Completion pass: was simplified. The base types are the generalized syntax; graph names are arbitrary terms. |
 | Concepts A.1 | rdf:HTML datatype | `DomDatatype.html` | parameter | DOM, HTML parsing, `normalize` are parameter fields. |
@@ -116,9 +114,9 @@ against this model (`rs5a`).
 | Concepts C.1 | rewrite directional strings to i18n-namespace datatypes (JSON-LD 1.1) | `Literal.toI18n` | parameter | New row. The i18n datatype IRI construction belongs to JSON-LD 1.1; it is the argument `i18n`. |
 | Concepts C.1 | rewrite triple terms by basic encoding | see RDF 1.2 Interoperability rows | full | |
 | Concepts C.2 | no stated version: assume the maximum supported | `assumedVersion` | full | Completion pass: was omitted. |
-| Concepts D, E, F | privacy, security, internationalization | -- | omitted | Non-normative prose. |
+| Concepts D, E, F | privacy, security, internationalization | -- | informative | Non-normative prose. |
 | Concepts G | IRI grammar (ABNF of RFC 3987) | `IriSyntax` | parameter | Not transcribed; delegated to RFC 3987. |
-| Concepts I | changes between 1.1 and 1.2 | -- | omitted | Non-normative; its items are covered by the rows above. |
+| Concepts I | changes between 1.1 and 1.2 | -- | informative | Non-normative; its items are covered by the rows above. |
 | Interop 3 | the two transformations: information preserving, idempotent, universal | `basicEncode_basic`, `basicDecode_noPF`, `interop_example_decode`, `nested_roundtrip` | simplified | New row. Idempotence on Basic input and on graphs without `rdf:PropositionForm` proved; information preservation checked on examples only (no general round-trip proof). |
 | Interop 3.1 | basic encoding (the former "unstar" mapping): fresh blank node + four `rdf:PropositionForm` triples per triple term; error on hybrid input | `basicEncode`, `pfTriples`, `rdfPropositionForm`, `rdfPFSubject`, `rdfPFPredicate`, `rdfPFObject`, `encode_rejects_hybrid` | full | New row. Concepts 2.1 points here for encoding "1.2" as "1.2-basic". |
 | Interop 3.1.1 | Examples 1-3 | `interopEx2`, `interopEx3`, `interop_example` | full | New row. |
@@ -145,7 +143,7 @@ against this model (`rs5a`).
 | Semantics 5.3 | compactness; unknown-IRI property | `compactness`, `Graph.Finite`, `unknown_iri_not_entailed` | full | Completion pass: was omitted. |
 | Semantics 5.3 | "If E is a lean graph and E' is a proper instance of E, then E does not simply entail E'" | -- | omitted | Not reached (needs properness of composed instance mappings and finiteness of E). |
 | Semantics 6 | Skolemization properties 1 and 2 | `skolem_entails`, `not_entails_skolem`, `Graph.skolem_eq_image` | full | New split of the old row. Property 1 for graphs without blank nodes in predicate position, property 2 for a blank node whose Skolem IRI is fresh. |
-| Semantics 6 | Skolemization properties 3 and 4 | -- | omitted | Not reached (needs the inverse map `ks`). |
+| Semantics 6 | Skolemization properties 3 and 4 | -- | omitted | Not reached (needs the inverse map `ks`). Property 3 as written is false for an H with a blank node (Observation 18, `skolem_property3_fails`). |
 | Semantics 7 | parameter D, L2V, recognized datatypes, ill-typed | `DtEnv`, `DtEnv.str_lex` | parameter | XML 1.1 `Char`, BCP47 and the datatypes are fields. |
 | Semantics 7.1 | D-interpretation (langString, dirLangString, other IRIs) | `DInterp` (`d_lang`, `d_dir`, `d_other`, `emb_inj`, `emb_ne_lsVal`, `emb_ne_dlsVal`, `lsVal_ne_dlsVal`), `DInterp.IL_other`, `DInterp.valueSpace_other` | full | Values, datatypes, pairs and 3-tuples embedded in the domain by extra fields; completion pass adds that distinct values are distinct elements. |
 | Semantics 7.1 | ill-typed literal makes graph D-unsatisfiable | `illTyped_unsat` | full | Completion pass: was simplified. |
@@ -178,7 +176,7 @@ against this model (`rs5a`).
 | Semantics A | finiteness of closures, polynomial generation, NP-completeness | -- | omitted | Complexity claims need a cost model; not formalised. |
 | Semantics B | proofs of the 5.3 properties | `entails_empty`, `entails_subgraph`, `instance_entails`, `every_graph_satisfiable`, `appB_model_fails`, `appBInterp2`, `appB_model_new_satisfies`, `herbInterp`, `herb_satisfies`, `interpolation_only_if`, `unknown_iri_not_entailed` | simplified | Satisfiability model (both drafts), Herbrand model and the interpolation proofs translated and proved; the lean-graph and Skolem 3/4 proofs not reached. |
 | Semantics C | well-foundedness of `IT` | `SimpleInterp.WellFoundedIT`, `not_wellFoundedIT_of_selfref` | simplified | Definition and the example are full; claim (b) "entailments do not change" is a metatheorem over all interpretations, not proved. |
-| Semantics D-I | privacy, security, acknowledgments, changes, index, references | -- | omitted | Non-normative. |
+| Semantics D-I | privacy, security, acknowledgments, changes, index, references | -- | informative | Non-normative. |
 
 ## Validation
 
@@ -329,6 +327,8 @@ model does not parse; the examples above are taken from the specifications thems
     rdf:propositionFormObject _:b1 .`), which input not produced by basic encoding can contain. Choices: the 3.3
     wording (`basicDecode`); a cycle is an error (`decodeOne`). New; a draft note, not a defect of the two
     specifications. Review (2nd round): KNOWN, XRDF-12 (the note itself says "Issue 2: Write this algorithm").
+
+18. Semantics 6 (non-normative), third property: "For any graph H, if sk(G) simply entails H then there is a graph H' such that G entails H' and H=sk(H')." With the skolemisation of Concepts Appendix B (every blank node replaced by an IRI) a skolemised graph has no blank node, so the property fails for every H that has one: with `G = {_:0 ex:p ex:c}` and `H = {_:1 ex:p ex:c}`, sk(G) entails H and no H' has sk(H') = H. The proof in Appendix B ("and H=sk(ks(H))") also needs H to share no blank node with G, which the statement does not say. Choice: translated as written; the counterexample is proved, the property is not proved under a standardised-apart premise. Lean: `skolem_property3_fails`, `Term.skolem_ne_bnode`. Rating: narrow (non-normative section, missing premise).
 
 ## Completion pass (December 2026)
 

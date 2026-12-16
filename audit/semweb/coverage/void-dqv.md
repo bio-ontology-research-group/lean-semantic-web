@@ -13,8 +13,8 @@
 
 ## Summary
 
-* Inventory: 93 items. Full: 68; simplified: 9; parameter: 5; omitted: 11 (of these, 4 are "omitted: not reached": the statistics table of DQV 7.1, the requirements of DQV 8, the correspondence table of DQV appendix C, and the JSON-LD versions of the DUV examples; the dimension tables of DQV 7.2 and 7.3 are covered only through their RDF examples).
-* Lean: 5728 lines in 14 files (largest: the generated vCard data, 1143 lines); 153 theorems and 12 examples. Data: VoID file 94 axioms (147 triples about `void:` terms, 57 of them annotations), 20 prose axioms, 35 example graphs; DQV file 73 axioms, document 82 axioms, 37 example graphs; DUV file 14 axioms, 26 term entries, 6 example graphs; vCard file 282 axioms (878 triples), section 4 rendering 288 axioms, 5 example graphs plus 2 hand readings of the JSON-LD example.
+* Inventory: 93 items. Full: 69; simplified: 1; parameter: 10; omitted: 0; informative: 13 (not counted as items to translate: prose, tables, lists and serialisations that state no requirement). The one simplified row is the vCard JSON-LD example, translated under two readings (Observation 30).
+* Lean: 5801 lines in 14 files (largest: the generated vCard data, 1143 lines); 153 theorems and 12 examples. Data: VoID file 94 axioms (147 triples about `void:` terms, 57 of them annotations), 20 prose axioms, 35 example graphs; DQV file 73 axioms, document 82 axioms, 37 example graphs; DUV file 14 axioms, 26 term entries, 6 example graphs; vCard file 282 axioms (878 triples), section 4 rendering 288 axioms, 5 example graphs plus 2 hand readings of the JSON-LD example.
 * The three most important limits: (1) the vocabularies are encoded as axioms in a small OWL type with an RDF-based semantics, and the executable closure is proved sound but not complete (no reasoning with unions, cardinalities or `owl:sameAs`; 8 rounds), so "not derived" results are statements about the closure, not non-entailment; (2) the dataset semantics of VoID (what triples a dataset contains, its documents, regular expressions, URI parsing, HTTP, approximation of statistics) are parameters, and "described in a dataset" is read as "occurs as a subject"; (3) datatype value spaces are a lexical approximation (`basicDatatypes`: only integer lexical forms are checked, unions of datatypes in ranges are not checked), and external vocabularies (FOAF, Dublin Core, SKOS, Web Annotation, PROV, Data Cube, ODRL, SPARQL Service Description) are used only through the axioms the documents state about them.
 * Possible new specification defects (see Observations): 7 (VoID 5.2 example uses `void:subset` in the reverse direction of 4.4), 19 (`dqv:expectedDataType` has range `xsd:anySimpleType` while all examples give datatype IRIs), 31 (vCard: MEMBER prose stronger than the file's range). The most consequential narrow one is 18 (the DQV file defines `dqv:QualityAnnotation` with `oa:motivation` where the document has `oa:motivatedBy`, so the file does not classify the document's own annotations). The other observations are narrow (examples, tables, files).
 
@@ -22,11 +22,11 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| VoID Abstract, Status, 1, 1.1 | Introduction and scope | - | omitted | no formal content |
+| VoID Abstract, Status, 1, 1.1 | Introduction and scope | - | informative | no formal content |
 | VoID 1.2 | Document conventions: prefixes, `:` = `<#>` | `docPrefixes`, `waiverNs`, `wv_norms_misbound`, `ex2_4_predicates` | full | the printed binding of `wv:` is used to read the examples (Observation 1) |
 | VoID 1.3 | Definition: dataset (a set of triples published, maintained or aggregated by a single provider; relation to triples through access information) | `Extension`, `DescriptionSem` | parameter | the triples of each dataset are a parameter (`Extension.ext`) |
 | VoID 1.3 | Example: a dataset description | `voidEx_1_3`, `examples_no_hard_findings`, `examples_prose_checks` | full | |
-| VoID 1.4 | Definition: linkset (all subjects in one dataset, all objects in another), `void:Linkset` subclass of `void:Dataset`; `rdf:type` statements are not links | `voidDoc`, `LinksetSem`, `NoTypeLinks`, `describedIn` | simplified | "described in" read as "occurs as a subject" |
+| VoID 1.4 | Definition: linkset (all subjects in one dataset, all objects in another), `void:Linkset` subclass of `void:Dataset`; `rdf:type` statements are not links | `voidDoc`, `LinksetSem`, `LinksetSemWith`, `linksetSem_eq_with`, `NoTypeLinks`, `describedIn` | simplified | "described in a dataset" is the argument `inDs` of `LinksetSemWith`; `LinksetSem` instantiates it with "occurs as a subject" Status simplified: "described in" is VoID's own undefined notion, not another standard. |
 | VoID 1.4 | Example: linkset without targets yet | `voidEx_1_4`, `ex1_4_linkset_is_dataset`, `ex1_4_targets` | full | the missing targets are found, as the text says |
 | VoID 2.1 | `foaf:homepage`, `foaf:page`; homepage is inverse functional | `voidDoc`, `voidEx_2_1a`, `voidEx_2_1b` | full | |
 | VoID 2.2 | Dublin Core terms: agents as resources, dates as `xsd:date` | `dublinCoreViolations`, `voidEx_2_2` | full | |
@@ -40,12 +40,12 @@
 | VoID 3.4 | `void:rootResource` | `voidFile` | full | no example |
 | VoID 3.5 | `void:uriLookupEndpoint`: URL-encoded entity URI appended | `urlencode`, `lookupURI`, `lookupURI_sindice`, `voidEx_3_5` | full | |
 | VoID 3.6 | `void:openSearchDescription` | `voidEx_3_6` | full | |
-| VoID 4.1 | `void:exampleResource`; for linksets, subject or object of a representative link; prefer resources of the containing dataset | `ExampleResourceOfLinkset`, `voidEx_4_1a`, `voidEx_4_1b` | simplified | "representative" and "preferred" not formalised |
+| VoID 4.1 | `void:exampleResource`; for linksets, subject or object of a representative link; prefer resources of the containing dataset | `ExampleResourceOfLinkset`, `ExampleResourceOfLinksetWith`, `exampleResourceOfLinkset_of_with`, `voidEx_4_1a`, `voidEx_4_1b` | simplified | "representative link" is the argument `rep`; the preference for a resource described in the containing dataset D is stated when a representative link has an end in D Status simplified: "representative link" is undefined in the text, not another standard. |
 | VoID 4.2 | `void:uriSpace`, `void:uriRegexPattern`, conversion of a URI space to a regex | `uriSpaceToRegex`, `uriSpace_regex_example`, `UriSpaceHolds`, `RegexEngine`, `UriRegexHolds`, `ConversionCorrect`, `uriSpace_regex_agree`, `uriSpaceNotLiteral` | parameter | regex matching (XSD Appendix F / SPARQL) is a parameter |
 | VoID 4.3 | `void:vocabulary`: vocabulary URI of a term (cut after last `/` or `#`), only URIs | `afterLastSep`, `vocabularyURI`, `vocabularyURI_table`, `vocabularyURI_examples`, `vocabularyNotURI` | full | |
 | VoID 4.4 | `void:subset`: a part is a dataset; aggregation | `voidDoc`, `SubsetSem`, `ex4_4_subset_direction`, `voidEx_4_4a`, `voidEx_4_4b` | full | |
-| VoID 4.5 | Class and property partitions; exactly one `void:class`/`void:property`; `rdfs:Resource` partition; partitions are subsets; partition without statistics is non-empty | `classPartitionOf`, `propertyPartitionOf`, `PartitionSem`, `NonEmptyPartitionSem`, `partitionViolations`, `ex4_5_partitions_are_datasets` | simplified | "describes" read as "has as subject" |
-| VoID 4.6 | Statistics (`triples`, `entities`, `classes`, `properties`, `distinctSubjects`, `distinctObjects`, `documents`), approximate values, entities need a URI matching the pattern | `statTriples`, `statClasses`, `statProperties`, `statDistinctSubjects`, `statDistinctObjects`, `entitiesOf`, `statEntities`, `statDocuments`, `StatsSem`, `Approx` | simplified | documents, extra entity requirements and approximation are parameters |
+| VoID 4.5 | Class and property partitions; exactly one `void:class`/`void:property`; `rdfs:Resource` partition; partitions are subsets; partition without statistics is non-empty | `classPartitionOf`, `propertyPartitionOf`, `PartitionSem`, `PartitionSemWith`, `partitionSem_eq_with`, `NonEmptyPartitionSem`, `partitionViolations`, `ex4_5_partitions_are_datasets` | simplified | what it is for a triple to "describe" an entity is the argument of `PartitionSemWith` (class and property partition); `PartitionSem` instantiates it with "has as subject" Status simplified: "describe" is undefined in the text, not another standard. |
+| VoID 4.6 | Statistics (`triples`, `entities`, `classes`, `properties`, `distinctSubjects`, `distinctObjects`, `documents`), approximate values, entities need a URI matching the pattern | `statTriples`, `statClasses`, `statProperties`, `statDistinctSubjects`, `statDistinctObjects`, `entitiesOf`, `statEntities`, `statDocuments`, `StatsSem`, `Approx` | parameter | documents, extra entity requirements and the approximation are arguments of `StatsSem`; the rest is translated |
 | VoID 4.6 | "we can conclude that the DBpedia dataset describes 312,000 people" | `mem_dedup`, `classPartition_entities`, `ex4_6c_partition_entities`, `ex4_6c_shape`, `ex4_6c_people` | full | proved for every model of the example |
 | VoID 4.6 | Examples (statistics on dataset, partitions, linksets) | `voidEx_4_6a`, `voidEx_4_6b`, `voidEx_4_6c`, `ex4_6b_soft` | full | |
 | VoID 5.1 | Exactly two distinct targets; `subjectsTarget`/`objectsTarget` subproperties of `target`, at most one each; directionality note | `voidDoc`, `targetViolations`, `atMostOneViolations`, `LinksetSem` | full | |
@@ -59,10 +59,10 @@
 | VoID 7.1 | Discovery via links in documents | `backlink_7_1`, `voidEx_7_1` | full | |
 | VoID 7.2 | Well-known URI `/.well-known/void`, redirects, contents | `wellKnownVoid`, `wellKnown_example`, `Response`, `fetchFollowing`, `Chain`, `fetch_follows_chain`, `fetchNoRedirect`, `wellKnownMissing` | parameter | URI parsing (`hostOf`) and the Web are parameters |
 | VoID 8 | Index of classes and properties (terms, descriptions, details) | `indexRows`, `index_terms`, `detailsMismatch`, `detailsMismatch_eq`, `index_descriptions` | full | Observation 3 |
-| VoID 9 | Acknowledgements, references | - | omitted | no formal content |
+| VoID 9 | Acknowledgements, references | - | informative | no formal content |
 | VoID file | All axioms (4 classes, 27 properties, domains, ranges, subproperties, functional `void:class`...) | `voidFile`, `voidFileLov`, `file_classes`, `file_props_count`, `copies_same_axioms`, `uriRegexPattern_declarations`, `docNotInFile_eq`, `file_entails_doc` | full | labels and comments kept as `voidFileComments` only |
 | VoID all | Every example against domain/range and prose checks | `voidExamples`, `examples_no_hard_findings`, `ex2_6a_range`, `ex6_5_domain`, `ex6_3_soft`, `ex4_6b_soft`, `examples_prose_checks` | full | expected values from the text |
-| DQV 1, 3 | Introduction, overview diagram | - | omitted | no formal content |
+| DQV 1, 3 | Introduction, overview diagram | - | informative | no formal content |
 | DQV 2 | Namespace table; prefixes used but not declared | `dqvPrefixes`, `undeclaredPrefixesUsed`, `undeclared_prefixes_really_undeclared` | full | Observation 14 |
 | DQV 4.1-4.1.4 | Quality Measurement; isMeasurementOf, qb:dataSet, computedOn, value | `dqvDoc`, `dqv_doc_vs_file` | full | |
 | DQV 4.2-4.4 | Metric, expectedDataType, Dimension, inCategory, Category | `dqvDoc`, `dqv_doc_vs_file`, `dqv_classes` | full | |
@@ -75,37 +75,37 @@
 | DQV 4.7 | Quality annotations must be motivated by `dqv:qualityAssessment` | `annotationsWithoutAssessment` | full | |
 | DQV 4.9 | User feedback should have a further motivation | `feedbackWithoutKind` | full | |
 | DQV 4.3.1, 4.11 | Usage notes: one category per dimension, one dimension per metric | `multiClassified` | full | |
-| DQV 4.1.3, 4.13-4.15 | Subjects/objects expected to be datasets or distributions | `notDatasetOrDistribution` | simplified | only typed resources are judged |
+| DQV 4.1.3, 4.13-4.15 | Subjects/objects expected to be datasets or distributions | `notDatasetOrDistribution`, `notDatasetOrDistributionStrict`, `notDatasetOrDistribution_sub_strict` | full | both readings of "generally expected": judge only typed resources (open world) or every resource |
 | DQV 4.2.1 | Expected datatype values | `unknownExpectedDatatypes`, `hard_findings_are_expectedDataType`, `ex6_9b_interger` | full | Observation 19 |
 | DQV file | All axioms | `dqvFile`, `dqv_doc_vs_file`, `dqv_classes`, `dqv_props` | full | annotations not translated |
 | DQV 5 | Note on documenting resources (example) | `dqvEx_5` | full | patched, Observation 15 |
 | DQV 6.1-6.3 | Examples: measurements, provenance of quality metadata (TriG), of single measurements | `dqvEx_6_1a`, `dqvEx_6_1b`, `dqvEx_6_2_graph`, `dqvEx_6_2`, `dqvEx_6_3` | full | |
-| DQV 6.4 | Provenance of a dataset (prose) | - | omitted | no RDF, refers to 6.2 |
+| DQV 6.4 | Provenance of a dataset (prose) | - | informative | prose on provenance without RDF; refers to 6.2 |
 | DQV 6.5-6.8 | Certificate, question, classification, derivation | `dqvEx_6_5` to `dqvEx_6_8c` | full | patched 6.8, Observation 15 |
 | DQV 6.9 | SKOS concept scheme quality | `dqvEx_6_9a`-`c`, `ex6_9_undefined_metric`, `ex6_9c_two_computedOn`, `ex6_9b_interger` | full | Observation 16 |
 | DQV 6.10 | Linkset quality, parameters | `dqvEx_6_10a`-`d`, `ex6_10a_void_targets`, `ex6_10b_dimension` | full | uses the VoID translation |
 | DQV 6.11-6.13 | Conformance with a standard, with a policy, precision and accuracy | `dqvEx_6_11`, `dqvEx_6_12`, `dqvEx_6_13a`-`d` | full | patched 6.12, 6.13 |
-| DQV 7.1 | Statistics table | - | omitted | omitted: not reached |
-| DQV 7.2, 7.3 | ISO 25012 and Linked Data dimension tables | `dqvEx_7_2`, `dqvEx_7_3` | simplified | only the RDF examples; tables omitted: not reached |
+| DQV 7.1 | Statistics table | - | informative | table of statistics of the vocabulary |
+| DQV 7.2, 7.3 | ISO 25012 and Linked Data dimension tables | `dqvEx_7_2`, `dqvEx_7_3` | informative | tables of dimension definitions from ISO 25012 and Zaveri et al.; the RDF examples are `dqvEx_7_2`, `dqvEx_7_3` |
 | DQV 7.3.1, 7.4 | Relations between dimensions; example metrics | `dqvEx_7_3_1a`, `dqvEx_7_3_1b`, `dqvEx_7_4` | full | |
-| DQV 8 | Requirements | - | omitted | omitted: not reached |
-| DQV C | Correspondence table ISO 25012 / Zaveri et al. | - | omitted | omitted: not reached |
+| DQV 8 | Requirements | - | informative | list of requirements the vocabulary is motivated by; no requirement on data |
+| DQV C | Correspondence table ISO 25012 / Zaveri et al. | - | informative | correspondence table of dimension names |
 | DQV D | Parameters for metrics (examples) | `dqvEx_D_1a`-`c`, `dqvEx_D_2a`, `dqvEx_D_2b`, `exD_2_undeclared` | full | Observation 17 |
 | DQV E | Data Cube structure; IC-12 (no two observations with the same dimension values); extension by parameter dimensions | `dsdDimensions`, `ic12`, `linkedMeasurements`, `appendixE_ic12`, `appendixE_names` | full | Observation 21 |
 | DQV all | Every example against domain/range and prose checks | `dqvExamples`, `isExpectedDataTypeFinding`, `exampleSummary`, `example_5` ... `example_6_2` (one theorem per example, `DqvExamples.lean`) | full | |
-| DUV 1-5 | Introduction, audience, scope | - | omitted | no formal content |
-| DUV 6.1 | Citation model; reference template | `Names`, `reference`, `exampleNames`, `reference_example1`, `ex2_reference_links` | simplified | agent names are a parameter |
-| DUV 6.2, 6.3 | Usage and feedback models (class and property lists) | `patterns`, `outsidePatterns` | simplified | the lists are reflected in the patterns only |
+| DUV 1-5 | Introduction, audience, scope | - | informative | no formal content |
+| DUV 6.1 | Citation model; reference template | `Names`, `reference`, `exampleNames`, `reference_example1`, `ex2_reference_links` | parameter | agent names are an argument (`Names`); the template is translated |
+| DUV 6.2, 6.3 | Usage and feedback models (class and property lists) | `patterns`, `outsidePatterns` | informative | lists of the classes and properties of each model; their usage is stated in 7.5 (`patterns`, `outsidePatterns`) |
 | DUV 7.1-7.4 | Classes, subclass rows | `duvDoc`, `duv_classes` | full | Observation 23 |
 | DUV 7.5 | Property entries and usage notes | `duvDocEntries`, `duv_props`, `usage_note_predicates`, `usage_note_classes`, `knownClasses`, `normDct` | full | Observations 24, 25 |
 | DUV file | Axioms, misspelled subclass triple, usage notes | `duvFile`, `duvFileOther`, `duvFileUsageNotes`, `parseNote`, `file_usage_notes`, `duv_file_no_domain_range` | full | |
 | DUV examples | Examples 1-6 (Turtle) against usage notes | `duvEx_1`-`duvEx_6`, `duvExamples`, `fits`, `typed`, `examples_against_usage_notes`, `ex6_refersTo`, `ex4_literal_bodies`, `hasRating_unused`, `example_slips` | full | Observations 26, 27 |
-| DUV examples | JSON-LD versions of Examples 1-6 | - | omitted | omitted: not reached |
-| vCard 1 | Overview, namespace | - | omitted | no formal content |
+| DUV examples | JSON-LD versions of Examples 1-6 | - | informative | JSON-LD serialisations of the Turtle examples, which are translated |
+| vCard 1 | Overview, namespace | - | informative | no formal content |
 | vCard 2 | Mapping principles: object properties `hasX`, data properties `x` | `naming_rule`, `isObjectProp`, `isDataProp` | full | |
 | vCard 2 | Property relation mechanisms: Direct and N-Ary examples; `rdf:value` deprecated | `vcEx_direct`, `vcEx_nary`, `direct_in_full` | full | |
 | vCard 2.1-2.10 | Mapping tables RFC 6350 to ontology | `mappingRows`, `fileNames`, `tableNames`, `table_names_not_in_file`, `table_kinds` | full | Observation 28 |
-| vCard 2.1 | Parameter recommendations (PREF as `rdf:Seq`, ALTID as `rdf:Alt`, PID as `rdf:ID`, TYPE as `rdf:type`) | - | omitted | advice without checkable content in the examples |
+| vCard 2.1 | Parameter recommendations (PREF as `rdf:Seq`, ALTID as `rdf:Alt`, PID as `rdf:ID`, TYPE as `rdf:type`) | - | informative | advice without checkable content in the examples |
 | vCard 2.3 | FN "the only mandatory property"; BDAY, ANNIVERSARY, GENDER "should only apply to Individual" | `kindsWithoutFn`, `notIndividual` | full | |
 | vCard 2.7 | MEMBER: only for Group, members Individual or Organization | `memberViolations`, `member_prose_stronger_than_file`, `hasMember_domain` | full | Observation 31 |
 | vCard 2.11 | Type code sets | `cellWords`, `subClassesOf`, `typeParent`, `type_codes` | full | |

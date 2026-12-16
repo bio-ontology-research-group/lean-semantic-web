@@ -17,8 +17,8 @@ Lean files: `Owl2Verify/SemWeb/Full/TurtleFamily.lean` (aggregator and cross-che
 
 ## Summary
 
-- 69 rows below (several cover a group of grammar productions): 64 full, 1 simplified, 1 parameter, 3 omitted (security considerations, acknowledgements and change logs: prose without formal content).
-- 4824 lines of Lean in ten files; 161 theorems (kernel evaluation or short proofs), covering every example of the four documents (4 + 3 + 29 + 3, with the printed errors checked as such), all 42 examples of RFC 3986 section 5.4, the four examples of RFC 3629 section 7, and a transcribed sample of 80 W3C test cases.
+- 69 rows below (several cover a group of grammar productions): 64 full, 0 simplified, 2 parameter, 0 omitted, 3 informative (security considerations, acknowledgements, change logs and references: prose without formal content).
+- 4843 lines of Lean in ten files; 163 theorems (kernel evaluation or short proofs), covering every example of the four documents (4 + 3 + 29 + 3, with the printed errors checked as such), all 42 examples of RFC 3986 section 5.4, the four examples of RFC 3629 section 7, and a transcribed sample of 80 W3C test cases.
 - The whole W3C RDF 1.1 test suites were run through the Lean parsers (scratch harness, see Validation): N-Triples 68 of 70, N-Quads 85 of 87, Turtle 300 of 313, TriG 343 of 356 pass. Every failure is a case where the printed 1.1 text and the test suite disagree (erratum 30, Observation TTL-5); every evaluation test passes.
 - Only the axioms propext, Classical.choice and Quot.sound occur. No sorry, native_decide, unsafe, partial, opaque.
 - Three most important limits:
@@ -83,7 +83,7 @@ Status: full, simplified, parameter, omitted. "NT/NQ/TTL/TG" in a declaration co
 | TTL App. B | media type registration (incl. magic numbers, extension, Mac type) | Turtle.registration | full | data; "near the beginning" of the magic numbers is not made precise |
 | TTL 4 | Turtle compared to SPARQL (non-normative): case of keywords, `TrUe`, directives anywhere | Turtle.keyword_case, prefix_remap, a_only_verb | full | checks |
 | TTL 2-3, 7.4 | examples 1-27 | Turtle.ex1..ex27 | full | 24 and 26 fail as printed (errata 21, 4) |
-| TTL App. A | Turtle in HTML script elements, examples 28, 29 | Turtle.ex28, ex29, Html.scriptBlocks, parseHtml | simplified | non-normative; script elements found by the literal start tag only (HTML5 tokenisation is another specification) |
+| TTL App. A | Turtle in HTML script elements, examples 28, 29 | Turtle.ex28, ex29, Html.parseHtmlWith, Html.PlacedInScript, Html.parseHtml_eq_with, Html.scriptBlocks, Html.xhtmlSafe, Html.ex28_html, ex29_html | parameter | Non-normative appendix; the HTML tokenisation that finds the script data blocks is an explicit argument `blocks` of `parseHtmlWith` (HTML5); `scriptBlocks` (literal start tag only) is one instance. Block-wise parsing, base URI, prefix scoping, "placed in a script tag" and the `]]>` escape are translated. |
 | TTL App. A.1, A.2 | XHTML CDATA and "]]>" escaping; each data block its own document, prefixes scoped to the block, base of the HTML document | Html.xhtmlSafe, prefix_scoped_to_block, html_base, cdata_escape_typo | full | TTL-9 |
 | TG 4.5 | [1g] trigDoc, [2g] block, [3g] triplesOrGraph, [4g] triples2, [5g] wrappedGraph, [6g] triplesBlock | TriG.Item, Block, WrappedGraph, TriplesOrGraph, Triples2, TriplesBlock | full | |
 | TG 4.5 | [7g] labelOrSubject, "GRAPH" keyword form | TriG.LabelOrSubject, pBlock | full | |
@@ -98,9 +98,9 @@ Status: full, simplified, parameter, omitted. "NT/NQ/TTL/TG" in a declaration co
 | TG App. A | differences from previous TriG (non-normative): no `=`, no `.` after a graph | trig_appendixA_forms | full | checks |
 | TG 2 | examples 1-3 | TriG.ex1..ex3 | full | Example 3 as printed is not TriG, TG-1 |
 | All | Unicode classes beyond ASCII | grammar's explicit ranges, no external table | full | no parameter needed |
-| NT/NQ/TTL/TG App. B | security considerations (prose) | none | omitted | no formal content |
-| TTL App. C, D; NT/NQ App. A; TG App. C | acknowledgements, change logs | none | omitted | non-normative prose |
-| All | references sections | none | omitted | bibliography |
+| NT/NQ/TTL/TG App. B | security considerations (prose) | none | informative | no formal content |
+| TTL App. C, D; NT/NQ App. A; TG App. C | acknowledgements, change logs | none | informative | non-normative prose |
+| All | references sections | none | informative | Bibliography; no requirement. |
 
 ## Validation
 

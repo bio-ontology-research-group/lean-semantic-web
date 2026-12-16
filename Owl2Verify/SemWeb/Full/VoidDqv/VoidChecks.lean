@@ -431,4 +431,56 @@ theorem ex4_6c_people (R : RegexEngine) (extra : String → Bool) (E : Extension
   · rintro ⟨t, ht, hm⟩; exact ⟨t, (hext t).1 ht, hm⟩
   · rintro ⟨t, ht, hm⟩; exact ⟨t, (hext t).2 ht, hm⟩
 
+/-! ### Parameters of the semantics: "described in", "describes", "representative link" -/
+
+/-- 1.4 / 5.1 / 5.3 with "described in a dataset" as an argument (`inDs triples x`: the resource
+    `x` is described in the dataset with triples `triples`): the VoID text does not define it;
+    `LinksetSem` is the instance `describedIn` (occurs as a subject). -/
+def LinksetSemWith (inDs : Graph → Term → Prop) (E : Extension) (d : Graph) : Prop :=
+  (∀ t ∈ d, t.p = "void:subjectsTarget" → ∀ x ∈ E.ext t.s, inDs (E.ext t.o) x.s) ∧
+  (∀ t ∈ d, t.p = "void:objectsTarget" → ∀ x ∈ E.ext t.s, inDs (E.ext t.o) x.o) ∧
+  (∀ t ∈ d, t.p = "void:linkPredicate" → ∀ x ∈ E.ext t.s, t.o = .iri x.p) ∧
+  (∀ l, (d.instances "void:Linkset").contains l →
+     ∀ a b, (Graph.dedup (d.objs l "void:target")) = [a, b] →
+       (∀ x ∈ E.ext l, inDs (E.ext a) x.s ∧ inDs (E.ext b) x.o) ∨
+       (∀ x ∈ E.ext l, inDs (E.ext b) x.s ∧ inDs (E.ext a) x.o))
+
+theorem linksetSem_eq_with (E : Extension) (d : Graph) :
+    LinksetSem E d = LinksetSemWith describedIn E d := rfl
+
+/-- 4.5 with the class and property partition of a dataset as arguments (they say what it is for a
+    triple to "describe" an entity); `PartitionSem` is the instance `classPartitionOf`,
+    `propertyPartitionOf`. -/
+def PartitionSemWith (cp pp : Graph → IRI → Graph) (E : Extension) (d : Graph) : Prop :=
+  (∀ t ∈ d, t.p = "void:classPartition" → ∀ c, ⟨t.o, "void:class", .iri c⟩ ∈ d →
+     ∀ x, x ∈ E.ext t.o ↔ x ∈ cp (E.ext t.s) c) ∧
+  (∀ t ∈ d, t.p = "void:propertyPartition" → ∀ p, ⟨t.o, "void:property", .iri p⟩ ∈ d →
+     ∀ x, x ∈ E.ext t.o ↔ x ∈ pp (E.ext t.s) p)
+
+theorem partitionSem_eq_with (E : Extension) (d : Graph) :
+    PartitionSem E d = PartitionSemWith classPartitionOf propertyPartitionOf E d := rfl
+
+/-- 4.1: "Example resources can also be given for linksets. The resource should be either the
+    subject or the object of a representative link from the set" (`rep`: which links are
+    representative, an argument), and "If the linkset is a void:subset of another dataset D ...
+    then a resource described in D should be preferred as the example for the linkset": when some
+    representative link has an end described in `D` (`D void:subset linkset`, the direction of
+    4.4), the example resource is an end of a representative link described in `D`. -/
+def ExampleResourceOfLinksetWith (rep : Triple → Prop) (inDs : Graph → Term → Prop)
+    (E : Extension) (d : Graph) : Prop :=
+  ∀ t ∈ d, t.p = "void:exampleResource" → (d.isA t.s "void:Linkset") = true →
+    (∃ x ∈ E.ext t.s, rep x ∧ (x.s = t.o ∨ x.o = t.o)) ∧
+    ∀ D, (⟨D, "void:subset", t.s⟩ : Triple) ∈ d →
+      (∃ x ∈ E.ext t.s, rep x ∧ (inDs (E.ext D) x.s ∨ inDs (E.ext D) x.o)) →
+      inDs (E.ext D) t.o
+
+/-- Without a notion of representative link (all links) the weak reading `ExampleResourceOfLinkset`
+    is implied. -/
+theorem exampleResourceOfLinkset_of_with (inDs : Graph → Term → Prop) (E : Extension) (d : Graph)
+    (h : ExampleResourceOfLinksetWith (fun _ => True) inDs E d) :
+    ExampleResourceOfLinkset E d := by
+  intro t ht hp hl
+  obtain ⟨x, hx, _, hxo⟩ := (h t ht hp hl).1
+  exact ⟨x, hx, hxo⟩
+
 end Owl2Verify.SemWeb.Full.VoidDqv.Void

@@ -6,14 +6,14 @@
 - Errata: the document says "Errata exists." and links https://w3c.github.io/cid/errata.html (saved as `src/errata.html`). That page fills its list from GitHub issues by script; the saved HTML holds no errata text, and none was used.
 - Context file https://www.w3.org/ns/cid/v1 (`src/cid-v1-context.jsonld`): its SHA-256 is `ea216ecc...43de85`, the digest stated in 4.2. Its term definitions are the data `cidContextTerms`.
 - Vocabulary https://w3id.org/security as Turtle (`src/security-vocab.ttl`): its SHA-256 (`e446e484...6a9f70`) differs from the digest stated in 4.1 (Observation 23). It is used only for that observation.
-- Delegated (parameters): the URL Standard (`Params.isUrl`, `isAbsoluteUrl`, `splitFragment`, `resolve`), RFC 3986 URIs (`isUri`), RFC 7517 JWK validity (`isJwk`), the JOSE registries' private members (`privateJwkMembers`), verification method types from other specifications (`vmTypes`), further Multibase headers (`otherBases`), whether a document is public (`isPublic`), SHA-2 and SHA-3 (`HashFns`), HTTP dereferencing and content negotiation, SHA-256 of served files (`Web`), the JSON-LD document loader (`DocumentLoader`), and the media type's fragment rules plus dereferencing in 3.3 (`Dereferencer`). The defaults in `defaultParams` are approximations, written out.
+- Delegated (parameters): the URL Standard (`Params.isUrl`, `isAbsoluteUrl`, `splitFragment`, `resolve`), RFC 3986 URIs (`isUri`), RFC 7517 JWK validity (`isJwk`), the JOSE registries' private members (`privateJwkMembers`), verification method types from other specifications (`vmTypes`), further Multibase headers (`otherBases`), whether a document is public (`isPublic`), SHA-2 and SHA-3 (`HashFns`), HTTP dereferencing and content negotiation, SHA-256 of served files (`Web`), the JSON-LD document loader (`DocumentLoader`), the media type's fragment rules plus dereferencing in 3.3 (`Dereferencer`), the registries for service types and relationship properties (`serviceTypeRegistered`, `propertyRegistered` of `registryWarnings`), and SHA-256 for the JWK thumbprint (`sha256` of `kidAdvice`). The defaults in `defaultParams` are approximations, written out.
 - Lean: `Owl2Verify/SemWeb/Full/ControlledIds.lean` and its parts in `Owl2Verify/SemWeb/Full/ControlledIds/` (Multibase, Json, DataModel, Algorithms, Vocab, ExampleData, Examples), namespace `Owl2Verify.SemWeb.Full.ControlledIds`. No other repository module is imported. The XSD date-time parser in `Json` (`parseYear`, `parseTzRequired`, `takeDigits`, `daysInMonth`, `daysFromCivil`, the body of `parseDateTimeStamp`) is copied and adapted from `Owl2Verify/SemWeb/Full/DidCore/DataModel.lean`, with the timezone made compulsory for `dateTimeStamp`.
 - No earlier fragment module or audit report exists for this specification (`audit/semweb/` has none), so every observation below is new.
 
 ## Summary
 
-- 146 items in the inventory: 99 full, 20 simplified, 11 parameter, 16 omitted.
-- 2,465 lines of Lean in 8 files; 73 theorems, no `example`.
+- 146 items in the inventory: 100 full, 14 simplified, 14 parameter, 4 omitted, 14 informative.
+- 2,607 lines of Lean in 8 files; 77 theorems, no `example`.
 - Main results:
   - every Multikey value in the examples decodes, with the document's own 3.2 algorithm, to the key type its example names, with the prefix and length the 2.2.2 table gives;
   - the 17 example documents and 11 example verification methods conform (Example 11 only when the document is not public);
@@ -28,16 +28,16 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1, 1.1, 1.2 | Introduction, use cases, requirements | - | omitted | Non-normative. |
-| 1.3 | BCP 14 keywords; notes and examples non-normative | - | omitted | Reading convention. |
+| 1, 1.1, 1.2 | Introduction, use cases, requirements | - | informative | Non-normative. |
+| 1.3 | BCP 14 keywords; notes and examples non-normative | - | informative | Reading convention. |
 | 1.3 | Conforming controlled identifier document (Sections 2 and 4) | `conformingCid`, `checkDocument` | full | Relative to `Params`. Section 4 puts no requirement on documents. |
 | 1.3 | Conforming verification method (2.2 and 4) | `conformingVm`, `checkVm` | full | |
 | 1.3 | Conforming document: either of the two | `conformingDocument` | full | |
 | 1.3 | Conforming processor; "MUST produce errors when non-conforming documents are consumed" | `Processor`, `ConformingProcessor`, `refProcessor_conforming`, `refProcessor_accepts` | full | |
-| 1.4 | Terminology | - | omitted | Definitions used through the other items. |
+| 1.4 | Terminology | - | informative | Definitions of terms; they state no requirement. |
 | 2 | "SHOULD contain verification relationships" | `Warning.noVerificationRelationship`, `documentWarnings` | full | As a warning. |
-| 2 | Note: `id`, `type`, `controller` in maps of different types | `checkVm`, `checkService` | omitted | Note; each map has its own check. |
-| 2.1 | Property table (informative) | - | omitted | Informative (Observation 14). |
+| 2 | Note: `id`, `type`, `controller` in maps of different types | `checkVm`, `checkService` | informative | Note; each map has its own check. |
+| 2.1 | Property table (informative) | - | informative | Informative (Observation 14). |
 | 2.1.1 | id "MUST be a string that conforms to the rules in the URL Standard" | `checkDocumentWith`, `Violation.idNotUrl` | full | URL syntax is `Params.isUrl`. |
 | 2.1.1 | URL Standard syntax | `Params.isUrl`, `defaultIsUrl` | parameter | Default: scheme or relative start, no spaces. |
 | 2.1.1 | "MUST contain an id value in the topmost map" | `Violation.missingId`, `no_id_rejected` | full | |
@@ -53,14 +53,14 @@
 | 2.1.2 | Absent controller: "control ... determined entirely by its storage location" | `controllerPropertyOk_absent` | simplified | |
 | 2.1.3 | alsoKnownAs OPTIONAL; "a set where each item ... is a URI conforming to [RFC3986]" | `checkAlsoKnownAs` | full | URI syntax is `Params.isUri`. |
 | 2.1.3 | RFC 3986 URI syntax | `Params.isUri` | parameter | Default is the absolute-URL approximation. |
-| 2.1.3 | The subject is also identified by the other identifiers; reciprocity note | `reciprocated` | simplified | No semantics of subjects; the non-normative reciprocity test is written out. |
+| 2.1.3 | The subject is also identified by the other identifiers; reciprocity note | - | informative | The property rule is the row above; the sentence and the reciprocity note state no requirement (no BCP 14 keyword). `reciprocated` writes the note out for illustration. |
 | 2.1.4 | service OPTIONAL; "a set of services, where each service is described by a map" | `checkServices`, `Violation.serviceNotSet` | full | |
 | 2.1.4 | "Each service map MUST contain id, type, and serviceEndpoint" vs "The id property is OPTIONAL" | `checkService` (`strictId`), `ex6_service_id_readings` | full | Both readings (Observation 1). |
-| 2.1.4 | Service extensions MAY add properties and MAY restrict them | `checkService` | simplified | Extra properties allowed; extension restrictions not modelled. |
+| 2.1.4 | Service extensions MAY add properties and MAY restrict them | - | informative | A pure permission (MAY). |
 | 2.1.4 | id: "MUST be a URL conforming to URL Standard" | `Violation.serviceIdNotUrl` | full | |
 | 2.1.4 | "MUST NOT include multiple service entries with the same id" | `Violation.duplicateServiceId`, `duplicate_service_rejected` | full | |
 | 2.1.4 | type REQUIRED, "a string or a set of strings" | `Violation.serviceMissingType`, `serviceTypeBad` | full | |
-| 2.1.4 | type SHOULD be registered | - | omitted | Registry. |
+| 2.1.4 | type SHOULD be registered | `registryWarnings`, `AdviceWarning.serviceTypeUnregistered`, `serviceTypes`, `ex6_registry` | parameter | SHOULD as a warning; the registry (Verifiable Credential Extensions) is the explicit argument `serviceTypeRegistered`. |
 | 2.1.4 | serviceEndpoint REQUIRED; string, map, or set of one or more strings or maps; strings are URLs | `serviceEndpointOk` | full | |
 | 2.2 | verificationMethod OPTIONAL; "a set of verification methods" as maps | `checkVerificationMethods` | full | |
 | 2.2 | The map "MUST include the id, type, controller, and specific verification material properties" | `checkVm`, `Violation.vmNoMaterial` | full | At least one material property of the type (Observation 13). |
@@ -93,17 +93,17 @@
 | 2.2.3 | type "MUST be a string that is set to JsonWebKey" | `checkVm` | full | |
 | 2.2.3 | publicKeyJwk OPTIONAL; "a map representing a JSON Web Key that conforms to [RFC7517]" | `checkJwkMaterial`, `Params.isJwk` | parameter | Default: `kty` present, `crv` for EC. |
 | 2.2.3 | "MUST NOT include any members of the private information class, such as d" | `Violation.jwkPrivateMember`, `private_member_rejected` | full | Relative to `privateJwkMembers` (default `d`). |
-| 2.2.3 | RECOMMENDED: kid as fragment identifier; kid = RFC 7638 thumbprint (SHA-256) | `vmWarnings` | simplified | Fragment part as the kid-in-id warning; thumbprint not computed. |
+| 2.2.3 | RECOMMENDED: kid as fragment identifier; kid = RFC 7638 thumbprint (SHA-256) | `kidAdvice`, `AdviceWarning.jwkKidNotFragment`, `AdviceWarning.jwkKidNotThumbprint`, `jwkThumbprint`, `thumbprintInput`, `b64urlNoPad`, `b64url_rfc4648_vectors`, `thumbprintInput_shape` | parameter | Both RECOMMENDED statements as warnings. The thumbprint is RFC 7638 (required members in order, no whitespace, SHA-256, RFC 4648 base64url without padding); the hash function is the explicit argument `sha256`. |
 | 2.2.3 | alg "SHOULD be included" | `Warning.jwkNoAlg`, `jwk_warnings` | full | |
 | 2.2.3 | crv REQUIRED (JWA 6.2.1.1) | `defaultIsJwk` | parameter | Delegated to JWA; default checks presence for EC. |
-| 2.2.3 | kid "SHOULD match, or be included in, the id ... as part of the path, query, or fragment" | `Warning.jwkKidNotInId` | simplified | Read as: occurs anywhere in the id. |
+| 2.2.3 | kid "SHOULD match, or be included in, the id ... as part of the path, query, or fragment" | `vmWarnings`, `Warning.jwkKidNotInId`, `urlPathQueryFragment`, `isInfixL` | full | Warns unless the kid occurs in the id after its scheme and authority, that is in the path, query or fragment. |
 | 2.2.3 | secretKeyJwk OPTIONAL, RFC 7517 map; "MUST NOT be used if the data structure containing it is public" | `checkJwkMaterial`, `ex11_secret` | full | `Params.isPublic`. |
 | 2.2.3 | publicKeyJwk MUST NOT contain properties marked Private or Secret in the JOSE registries | `Params.privateJwkMembers` | parameter | Registry delegated. |
 | 2.2.4 | Embedded (map) or referenced (URL string) methods; a reference is resolved by dereferencing and searching for the matching id | `relationshipEntryOk`, `retrieveVm`, `fragmentResolution` | full | |
 | 2.3 | A verifier checks that the method is referred to by the right relationship property | `associatedWith`, `usableFor` | full | |
 | 2.3 | Methods not associated with a relationship cannot be used for it | `usableFor`, `ex20_authenticates` | full | |
 | 2.3 | A referenced method not in the latest document "is considered invalid or revoked" | `retrieveVm` (steps 4, 8) | simplified | Through retrieval from the current store. |
-| 2.3 | MAY include these or other relationship properties; SHOULD register them | `VerificationRelationship.other`, `checkDocumentWith` | simplified | Other names allowed; registration not modelled. |
+| 2.3 | MAY include these or other relationship properties; SHOULD register them | `registryWarnings`, `AdviceWarning.relationshipUnregistered`, `VerificationRelationship.other`, `checkDocumentWith`, `ex6_registry` | parameter | Other names allowed (MAY); the SHOULD for registered names is a warning with the registry (DID Document Property Extensions) as the explicit argument `propertyRegistered`. |
 | 2.3.1 | authentication OPTIONAL; a set of one or more methods, embedded or referenced | `checkRelationship` | full | |
 | 2.3.1 | Authentication only on behalf of the base identifier | `authenticatesFor`, `ex20_authenticates` | full | |
 | 2.3.2 | assertionMethod OPTIONAL; a set of one or more methods | `checkRelationship` | full | |
@@ -117,11 +117,11 @@
 | 2.4 | Encoding "MUST apply the algorithm in Section 3.1 ... ensuring to prepend the associated Multibase header" | `multibaseEncode`, `mk123_roundtrip` | full | |
 | 2.4 | Decoding "MUST apply the algorithm in Section 3.2 ... to the string following the first character" | `multibaseDecode` | full | |
 | 2.5 | Multihash table: sha2-256 0x12/32, sha2-384 0x20/48, sha3-256 0x16/32, sha3-384 0x15/48 | `MultihashAlg` | full | |
-| 2.5 | "Other Multihash encoding values MAY be used" | `multihashDecode` | simplified | Unknown headers are rejected. |
+| 2.5 | "Other Multihash encoding values MAY be used" | - | informative | A pure permission (MAY); interoperability is explicitly not guaranteed. |
 | 2.5 | Encoding: varint header, varint length, digest | `multihashEncode`, `varint` | full | varint written out (the document uses it without defining it). |
 | 2.5 | Decoding: remove header, remove length, digest MUST match both lengths | `multihashDecode`, `multihash_roundtrip_sha2_256` | full | |
 | 2.5 | Hash functions [RFC6234], [SHA3] | `HashFns` | parameter | |
-| 3 | Alternative algorithms MAY be used if outputs are the same | - | omitted | Statement about implementations. |
+| 3 | Alternative algorithms MAY be used if outputs are the same | - | informative | A pure permission (MAY). |
 | 3.1 | Inputs bytes, targetBase, baseAlphabet; integer arithmetic | `baseEncode` | full | |
 | 3.1 | Steps 1-2: initialise; count leading zero bytes | `leadingCount` | full | |
 | 3.1 | Step 3: size from log(256)/log(targetBase) | `encodeSize`, `leastExpAbove` | simplified | Exact integer form of floor(n log 256 / log b) + 1 (Observation 5). |
@@ -152,7 +152,7 @@
 | 3.4 | Steps 1-3: documentFragment, canonicalDocumentUrl, fullyQualifiedFragment | `fragmentResolution` | full | Literal concatenation. |
 | 3.4 | Step 4: recursive search for a map whose id is either value | `findFragment` | full | Document order, a map before its contents (Observation 22). |
 | 3.4 | Step 5: return | `fragmentResolution`, `ex20_fragment_forms` | full | |
-| 3.4 | Note: several fragments with the same id, behaviour not defined | `findFragment` | omitted | Undefined by the document; the first match is returned. |
+| 3.4 | Note: several fragments with the same id, behaviour not defined | - | informative | The note says the behaviour is not defined and the situation is to be avoided; it states no requirement. `findFragment` returns the first match (Observation 22). |
 | 3.5 | SHOULD use [RFC9457] over HTTP | `ProblemDetails` | simplified | Only the members this document constrains. |
 | 3.5 | type "MUST be a URL that starts with ... https://w3id.org/security# and ends with" the error name | `problemTypeOk`, `toProblem_ok`, `problem_type` | full | Observation 19. |
 | 3.5 | title and detail SHOULD be given | `ProblemDetails` | simplified | Fields only. |
@@ -170,10 +170,10 @@
 | 4.3.1 | Value space "all integer numbers" | `multibaseLexicalToValue` | simplified | Observation 17. |
 | 4.3.1 | Lexical-to-value mapping by base-decoding | `multibaseLexicalToValue`, `bytesToNat`, `multibase_value_collisions` | simplified | Byte array read big-endian (not stated). |
 | 4.3.1 | Canonical mapping "consists of using the lexical-to-value mapping" | - | omitted | Not definable as written (Observation 18). |
-| 5, 6 | Security and privacy considerations | - | omitted | Non-normative. |
-| 7 | Accessibility considerations | - | omitted | No formal content (advice on display). |
-| A | IANA registration of application/cid | - | omitted | Non-normative; its fragment rules are 3.4. |
-| B, C, D, E | Examples, revision history, acknowledgements, references | `ExampleData`, `Examples` | omitted | Non-normative; the examples are used for validation. |
+| 5, 6 | Security and privacy considerations | - | informative | Non-normative. |
+| 7 | Accessibility considerations | - | informative | No formal content (advice on display). |
+| A | IANA registration of application/cid | - | informative | Non-normative; its fragment rules are 3.4. |
+| B, C, D, E | Examples, revision history, acknowledgements, references | `ExampleData`, `Examples` | informative | Non-normative; the examples are used for validation. |
 
 ## Validation
 

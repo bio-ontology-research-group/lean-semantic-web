@@ -27,7 +27,7 @@ the parts `ProvDc/Vocab.lean`, `ProvDc/Direct.lean`, `ProvDc/Complex.lean`, `Pro
 
 ## Summary
 
-100 items in the inventory: 85 full, 8 simplified, 3 parameter, 4 omitted.
+100 items in the inventory: 86 full, 4 simplified, 3 parameter, 0 omitted, 7 informative.
 1,392 lines of Lean in 5 files (largest part 466 lines). 64 theorems, 0 examples (all checks are
 stated as theorems).
 
@@ -105,7 +105,7 @@ The three most important limits, in plain words:
 | 3.1 | Table 8 "Inverse property of ..." (inverse PROV properties) | `provOInverses`, `InvSat` | parameter | inverse pairs are a parameter; the default is the `owl:inverseOf` pairs of prov-o-inverses |
 | 3.1 | Direction of Tables 4-8 (DC to PROV, PROV to DC) | `tables_direction` | full | |
 | 3.1 | Example 1: "prov:generatedAtTime at two different times" | `example1_two_generation_times`, `example1_two_generation_times_entailed` | full | |
-| 3.1 | Rationale column of Tables 4-8 | — | omitted | prose |
+| 3.1 | Rationale column of Tables 4-8 | — | informative | prose |
 | 3.2 | prov:Publish subClassOf prov:Activity | `refinements` | full | |
 | 3.2 | prov:Contribute subClassOf prov:Activity | `refinements` | full | |
 | 3.2 | prov:Create subClassOf prov:Activity, prov:Contribute | `refinements` | full | two statements |
@@ -135,22 +135,22 @@ The three most important limits, in plain words:
 | 3.3.2.6 | dct:dateCopyrighted query | `qDateCopyrighted` | full | Observation 8 |
 | 3.3.2.7 | dct:dateSubmitted query | `qDateSubmitted` | full | Observations 7, 8 |
 | 3.3.3.1 | dct:replaces query | `qReplaces`, `example1_replaces` | full | Observation 7 |
-| 3.3.3.1 | "dct:isReplacedBy would produce a similar mapping, inverting the roles" | `qIsReplacedBy` | simplified | derived from the sentence (Observation 5) |
-| 3.4 | Renaming blank nodes to identifiers / conflating nodes | `renameNode` | simplified | node replacement only; naming policy left to implementers as the Note says |
+| 3.3.3.1 | "dct:isReplacedBy would produce a similar mapping, inverting the roles" | `qIsReplacedBy` | full | the sentence is translated as printed: the replaces mapping with the roles of document and document2 swapped, triggered by dct:isReplacedBy (Observation 5) |
+| 3.4 | Renaming blank nodes to identifiers / conflating nodes | `renameNode` | informative | "Blank nodes could be renamed ... by the implementer": a permission; `renameNode` is kept as an illustration |
 | 3.4 | Suggestion 1: pairs of properties referring to the same activity | `sameActivityPairs`, `same_activity_pairs_classes` | full | Observation 9 |
 | 3.4 | Suggestion 1: the dct:creator + dct:created query (Figure 3) | `qCreatorCreated`, `cleanup1_example1`, `cleanup1_single_creator` | full | Observations 7, 10 |
-| 3.4 | Suggestion 2: order activities, share the blank node between output and next input (Figure 4) | `conflateInOrder`, `figure4_ordering` | simplified | the order is supplied as input ("if known") |
+| 3.4 | Suggestion 2: order activities, share the blank node between output and next input (Figure 4) | `conflateInOrder`, `figure4_ordering` | informative | "Another solution is to sort ... if known": a suggestion in a section that says providing conflation rules is not in scope; `conflateInOrder` and `figure4_ordering` are kept as an illustration |
 | 3.5 | Table 9: 34 excluded properties with category | `table9`, `table9_length`, `table9_categories_agree`, `mapped_excluded_disjoint`, `properties_accounted` | full | rationale column omitted |
 | 3.5 | Table 10: 10 excluded classes | `table10`, `classes_accounted` | full | rationale column omitted |
-| 3.5 | Rule: a class that is the range of a descriptive property is left out | — | omitted | needs DCMI ranges; prose rationale |
-| 3.6 | "If the refinements ... are used, then the inverse of the complex mapping patterns can be applied" | `Construct.inverse`, `inverse_creator_roundtrip`, `inverse_publisher_roundtrip` | simplified | the inverse is our reading: template becomes pattern |
-| 3.6 | "if the refinements are not used then only a few DC statements can be inferred" | — | omitted | prose claim, no rules |
+| 3.5 | Rule: a class that is the range of a descriptive property is left out | — | informative | describes why terms were left out of the mapping ("it has been left out"); the resulting lists (Tables 9 and 10) are translated in the full rows above |
+| 3.6 | "If the refinements ... are used, then the inverse of the complex mapping patterns can be applied" | `Construct.inverse`, `inverse_creator_roundtrip`, `inverse_publisher_roundtrip` | informative | "the inverse of the complex mapping patterns can be applied": a statement of possibility ("can"), Section 3.6 says the mapping from PROV to DC is not part of the note; `Construct.inverse` is kept as an illustration |
+| 3.6 | "if the refinements are not used then only a few DC statements can be inferred" | — | informative | prose claim, no rules |
 | Mapping file | prov-dc-directmappings.ttl, 32 axioms as printed | `directMappingsTtl`, `tables_minus_file`, `file_minus_tables`, `location_chain_file`, `references_dateCopyrighted_file` | full | header metadata not transcribed |
 | Mapping file | prov-dc-refinements.ttl, 15 axioms | `refinementsTtl`, `refinements_file_agrees` | full | header metadata not transcribed |
-| Mapping files | Ontology headers (label, versionInfo, versionIRI, seeAlso, frbr links) | — | omitted | metadata without formal content for the mapping |
+| Mapping files | Ontology headers (label, versionInfo, versionIRI, seeAlso, frbr links) | — | informative | ontology header metadata of the saved mapping files; not part of the note text |
 | B | Changes since second public working draft (7 items) | `appendixB` | full | informative; checked as consistency |
 
-Counts: 100 rows; full 85, simplified 8, parameter 3, omitted 4.
+Counts: 100 rows; full 86, simplified 4, parameter 3, omitted 0, informative 7.
 
 ## Validation
 

@@ -21,7 +21,7 @@ Value Patterns) was read from the copies saved by the expansion translation
 ## Summary
 
 - Inventory: 182 normative items (one row each below): 158 full, 8 simplified, 13 parameter,
-  3 omitted (before the completion pass of December 2026: 178 items, 150 / 9 / 12 / 7). "full" for a step whose text had to be read one way rather than another means
+  1 omitted, 2 informative. "full" for a step whose text had to be read one way rather than another means
   the step is translated completely under the reading recorded in Observations.
 - Lean: 9 files, about 3,590 lines, namespace `Owl2Verify.SemWeb.Full.JsonLdFraming`
   (`Owl2Verify/SemWeb/Full/JsonLdFraming.lean` and
@@ -69,7 +69,7 @@ J = `Json.lean`, G = `Grammar.lean`, N = `NodeMap.lean`, A = `Algorithm.lean`, P
 | 1.4 | keyword | J `isKeyword` | full | JSON-LD 1.1 keywords, framing keywords, `@preserve` |
 | 1.4 | processing mode | G `ProcessingMode` | full | |
 | 1.4 | JSON-LD value, typed value, language-tagged string | G `isJsonLdValue`, `isTypedValue`, `isLanguageTaggedString` | full | on value objects; [RFC3987] and [BCP47] well-formedness are parameters; `jsonLdValue_cases`. Completion pass |
-| 1.4 | literal, dataset, datatype IRI, default graph, graph name, named graph, node, object, property, RDF graph, resource, subject, triple, list, Linked Data, base IRI, blank node | - | omitted | RDF-level terms imported from RDF 1.1 Concepts and other documents; framing works on the JSON-LD internal representation and never uses them |
+| 1.4 | literal, dataset, datatype IRI, default graph, graph name, named graph, node, object, property, RDF graph, resource, subject, triple, list, Linked Data, base IRI, blank node | - | informative | Definitions of RDF-level terms imported from other documents; framing works on the JSON-LD internal representation and states no requirement on them. |
 | 1.4.1 | active property | argument `activeProperty` of A `framingF` | full | |
 | 1.4.1 | explicit inclusion flag | G `FramingState.explicit` | full | |
 | 1.4.1 | framing state | G `FramingState` | full | plus `subjectStack` (O9) |
@@ -226,7 +226,7 @@ J = `Json.lean`, G = `Grammar.lean`, N = `NodeMap.lean`, A = `Algorithm.lean`, P
 | 5.1 | step 14.7 graph map by Node Map Generation | P `frameResults`, N `nodeMapGeneration` | full | |
 | 5.1 | step 14.7.1 @merged entry by Merge Node Maps | P `frameResults`, N `mergeNodeMaps` | full | |
 | 5.1 | step 14.8 subject map | P `frameResults` | full | |
-| 5.1 | step 14.9 (empty step) | - | omitted | the step has no text (O22) |
+| 5.1 | step 14.9 (empty step) | - | informative | The step has no text (O22), so it states no requirement. |
 | 5.1 | step 15 results empty array | P `frameResults` | full | |
 | 5.1 | step 16 invoke Framing | P `frameResults` | full | |
 | 5.1 | step 17 prune blank node identifiers used once (not in 1.0 mode) | P `pruneBlankNodes`, `countOccurrences`, `pruneIds` | full | |

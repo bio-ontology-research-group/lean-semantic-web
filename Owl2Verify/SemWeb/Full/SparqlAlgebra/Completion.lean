@@ -343,4 +343,21 @@ example : runQ (ds Gsq11) qsq11 =
     some [[(v "L", str "Ice Cream")], [(v "L", str "Ice Cream")], [(v "L", str "Pasta")],
           [(v "L", str "Pizza")], [(v "L", str "Soft Drink")], [(v "L", str "Wine")]] := by decide +kernel
 
+/-! ## 18.1.1 IRI syntax -/
+
+/-- 18.1.1 "Let I be the set of all IRIs": the IRI syntax (RFC 3987, delegated) is the explicit
+argument `isIri`; a term is an IRI of the set I when it is an IRI term whose string satisfies it,
+and a literal's datatype IRI is in I. -/
+def termIriOk (isIri : String → Bool) : Term → Prop
+  | .iri i => isIri i = true
+  | .lit l => ∀ d, l.dt = some d → isIri d = true
+  | .bnode _ => True
+
+/-- A graph all of whose terms have IRIs in the set I. -/
+def graphIriOk (isIri : String → Bool) (G : Graph) : Prop :=
+  ∀ t ∈ G, termIriOk isIri t.1 ∧ termIriOk isIri t.2.1 ∧ termIriOk isIri t.2.2
+
+theorem graphIriOk_nil (isIri : String → Bool) : graphIriOk isIri [] := by
+  intro t ht; simp at ht
+
 end Owl2Verify.SemWeb.Full.SparqlAlgebra.Completion

@@ -16,20 +16,22 @@ Lean module: `Owl2Verify/SemWeb/Full/OwlProfilesFull.lean`, which imports the pa
 ## Summary
 
 - Inventory: 99 normative items (table rows; the 78 rules of Tables 4-9 are grouped into one row
-  per table, and each rule is its own entry of `rlRules`). Full: 80; simplified: 2;
-  parameter: 6; omitted: 11. (Before the completion pass of December 2026: 93 items, 73 / 5 /
-  6 / 9.)
-- Lean: 3,510 lines in 9 files; 102 theorems and examples (all proved, no `sorry`, no axioms
+  per table, and each rule is its own entry of `rlRules`). Full: 80; simplified: 1;
+  parameter: 7; omitted: 4; informative: 7.
+- Lean: 3,591 lines in 10 files; 104 theorems and examples (all proved, no `sorry`, no axioms
   beyond `propext`, `Classical.choice`, `Quot.sound`).
 - Most important limits, in plain words:
   1. Theorem PR1 is stated but not proved: the Direct Semantics, the mapping to RDF graphs and the
      datatype map it relies on belong to other documents and enter as parameters (and the
      earlier audit shows the theorem is false as written).
   2. The global restrictions of Section 11 of the Structural Specification, required by every
-     profile, are a parameter; so is the expansion of imports into the "axiom closure".
-  3. The rule interpreter is proved sound but not complete (no finite interpreter can be: the
-     datatype rules of Table 8 have one instance per literal); the datatype map of Table 8 is a
-     parameter, and ontologies are checked as syntax trees, not read from functional-syntax text.
+     profile, are a parameter; so are the expansion of imports into the "axiom closure" and the
+     lexical productions of the Structural Specification that the profile grammars reuse.
+  3. The complexity claims (polynomial time, AC0, LOGSPACE) and the four complexity measures of
+     Section 5 are not formal statements: core Lean has no machine model or complexity classes.
+     The claim that value spaces of the EL and QL datatypes intersect in empty or infinite sets
+     needs the value spaces of the datatype map in full. The rule interpreter is proved sound but
+     not complete (the datatype rules of Table 8 have one instance per literal).
 
 ## Coverage table
 
@@ -41,7 +43,7 @@ formalised (reason given).
 |---|---|---|---|---|
 | 1 | Profiles defined by restricting the functional-style grammar | `inEL`, `inQL`, `inRL` | full | Bool-valued, hence decidable |
 | 1 | "none of the profiles is a subset of another" | `Validation.profiles_not_nested` | full | proved by four witnesses |
-| 1 | RFC 2119 keywords | (none) | omitted | no formal content |
+| 1 | RFC 2119 keywords | (none) | informative | no formal content |
 | (Struct. Spec. 5-10) | Full OWL 2 abstract syntax the profiles restrict | `Literal`, `Individual`, `ObjectPropertyExpression`, `DataRange`, `ClassExpression`, `Entity`, `Axiom`, `Ontology` | full | all constructors; IRIs as strings; annotations in the rows below (completion pass: was simplified) |
 | (Struct. Spec. 3, 10.1, 13.1) | Annotations: `Annotation` (nested), `axiomAnnotations`, `ontologyAnnotations`, annotated ontology | `Annotation`, `AnnotatedAxiom`, `AnnotatedOntology`, `AnnotatedOntology.strip` | full | added in completion pass |
 | 6.1-6.3 | Profile membership of annotated ontologies (annotation productions taken unchanged from Struct. Spec. 13.1) | `inELA`, `inQLA`, `inRLA`, `profiles_ignore_annotations` | full | added in completion pass; test cases `test_suite_annotations` |
@@ -119,25 +121,25 @@ formalised (reason given).
 | 4.3 | Table 8 (dt-type1, dt-type2, dt-eq, dt-diff, dt-not-type) | `table8`, `Guard`, `Guard.check` | parameter | value spaces and data values come from the `DatatypeMap` parameter; ill-typed literals: Observation O10 |
 | 4.3 | Table 9 (scm-cls, scm-sco, scm-eqc1, scm-eqc2, scm-op, scm-dp, scm-spo, scm-eqp1, scm-eqp2, scm-dom1, scm-dom2, scm-rng1, scm-rng2, scm-hv, scm-svf1, scm-svf2, scm-avf1, scm-avf2, scm-int, scm-uni) | `table9` | full | 20 rules |
 | 4.3 | R = all rules; 78 rules with unique names | `rlRules`, `rlRules_counts`, `rlRules_names_unique` | full | |
-| 4.3 | Forward-chaining use of the rules (executable interpreter) | `checkItem`, `enumBody`, `fire`, `step`, `closure`, `runRL` | simplified | the document defines no algorithm, only the rules; the interpreter is proved sound, not complete. Kept simplified because completeness is impossible for any finite interpreter: Table 8's fact rules have one instance per literal (infinitely many) and cyclic lists match LIST[...] for every n (Observation O11); fuel: list depth |G|+1, round bound |
+| 4.3 | Forward-chaining use of the rules (executable interpreter) | `checkItem`, `enumBody`, `fire`, `step`, `closure`, `runRL` | informative | The saved text defines no algorithm and states no requirement on implementations (4.3: the rules "provide a useful starting point for practical implementation"); the interpreter (`checkItem`, `enumBody`, `fire`, `step`, `closure`, `runRL`) is an addition of this translation, proved sound; completeness is impossible for any finite interpreter (Observation O11). |G|+1, round bound |
 | 4.3 | "OWL 2 RL/RDF rules include most, but not all of the entailment rules of RDFS" | `rdfsRules`, `Rule.sameUpTo`, `rdfs_rules_in_RL`, `rdfs_rules_not_in_RL` | full | added in completion pass; the 14 RDFS rules of RDF Semantics (2004) 7.3 transcribed; rdfs2, 3, 5, 7, 9, 11 equal RL rules up to variable names, the other 8 use vocabulary no RL rule mentions |
-| 4.3 | Axiomatic triples of RDF/RDFS/OWL not included; implementations MAY add them | (none) | omitted | permission only, no formal content |
+| 4.3 | Axiomatic triples of RDF/RDFS/OWL not included; implementations MAY add them | (none) | informative | the first part states what the rules contain; the rest is a MAY; no requirement |
 | 4.3 | "The set of rules ... is not minimal" | `Validation.rules_not_minimal_example`, `cax_eqc_implied`, `prp_eqp_implied`, `implied_rule_names` | full | completion pass: proved in every interpretation of T that scm-eqc1 + cax-sco imply cax-eqc1 and cax-eqc2, and scm-eqp1 + prp-spo1 imply prp-eqp1 and prp-eqp2 (was simplified: one run) |
 | 4.3 | Theorem PR1, condition 1 (no IRI used for more than one type of entity) | `EntityKind`, `sigCE`, `sigAxiom`, `signature`, `noPunning` | full | |
 | 4.3 | Theorem PR1, condition 2 (no SubAnnotationPropertyOf, AnnotationPropertyDomain, AnnotationPropertyRange in O1) | `noAnnotationPropertyAxioms` | full | |
 | 4.3 | Theorem PR1, condition 3 (O2 consists of the four assertion forms on named individuals) | `pr1Assertion`, `pr1Assertions` | full | |
 | 4.3 | RDF(O), FO(·), Direct Semantics entailment | `PR1Params.RDF`, `FOEntails`, `PR1Params.DirectEntails` | parameter | FO entailment over Herbrand interpretations of T, blank nodes as constants (exact for Horn rules with ground goals) |
 | 4.3 | Theorem PR1 statement | `TheoremPR1` | full | stated as a Prop, not proved (false as written: PROF-1, PROF-2) |
-| 4.3 | Proof sketch (normalisation, DLP derivation trees) | (none) | omitted | informal argument; Observation O12 |
+| 4.3 | Proof sketch (normalisation, DLP derivation trees) | (none) | informative | informal argument; Observation O12 |
 | 5 | Four complexity measures | `complexityMeasures` | simplified | definitions recorded as text; a formal version needs a machine model and complexity classes, which core Lean does not have |
-| 5 | Meaning of table entries and complexity classes | (none) | omitted | textbook definitions, no formal content specific to the document |
+| 5 | Meaning of table entries and complexity classes | (none) | informative | A "brief sketch" of textbook complexity classes and of how to read Table 10 ("For an introduction to computational complexity, please refer to a textbook"); it states no requirement. The claims of Table 10 are the row below. |
 | 5 | Table 10, 12 rows | `table10`, `table10_rows` | full | recorded verbatim as stated claims, none proved |
 | 6.1 | Complete EL grammar (all productions) | `elCE`, `elDataRange`, `elAxiom`, `elOPE`, `isNamed` | full | as 2.2; Declaration, Entity and annotation productions from Struct. Spec. 13.1, as the appendix says (Observation O15, refuted by review) |
-| 6.1-6.3 | Lexical productions (`lexicalForm := quotedString`, `stringLiteralWithLanguage := quotedString languageTag`, `Class := IRI`, ...) and reading ontologies from functional-syntax text | `Literal`, `IRI` (abstract only) | omitted | concrete-syntax parsing belongs to Struct. Spec. 13 (another document); the profile grammars are checked on abstract syntax trees |
+| 6.1-6.3 | Lexical productions (`lexicalForm := quotedString`, `stringLiteralWithLanguage := quotedString languageTag`, `Class := IRI`, ...) and reading ontologies from functional-syntax text | `FSLexical`, `FSLexical.literal`, `textInProfile`, `literal_productions`, `unreadable_in_no_profile`, `Literal`, `IRI` | parameter | `quotedString`, `languageTag`, `IRI` (Struct. Spec. 13, 2.3) and the functional-syntax reader are arguments; the `Literal` productions are composed from them, and a document is in a profile when the reader yields an ontology the profile grammar accepts. |
 | 6.2 | Complete QL grammar | `qlSub`, `qlSuper`, `qlDataRange`, `qlAxiomG` | full | `DataSomeValuesFrom` with one property (Observation O5) |
 | 6.3 | Complete RL grammar | `rlSub`, `rlSuper`, `rlEquiv`, `rlDataRange`, `rlAxiom` | full | Observations O1, O2 |
-| 7-9 | Change log, acknowledgements, references | (none) | omitted | informative |
-| 1 | "An ontology in any profile can be written into an ontology document by using any of the syntaxes of OWL 2" | (none) | omitted | no formal content (added in completion pass) |
+| 7-9 | Change log, acknowledgements, references | (none) | informative | informative |
+| 1 | "An ontology in any profile can be written into an ontology document by using any of the syntaxes of OWL 2" | (none) | informative | no formal content (added in completion pass) |
 
 Validation and proof declarations not listed above: `el_datatype_partition`,
 `rl_datatype_partition`, `profile_datatypes_in_map` (Syntax); `ClassExpression.beq_sound`,

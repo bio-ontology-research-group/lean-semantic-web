@@ -13,10 +13,10 @@
 
 ## Summary
 
-* Inventory: 660 rows. Full: 646; simplified: 2; parameter: 0; omitted: 12. The rows are: 7 for the signature and file conventions; 328 distinct axioms of the thirteen core CLIF modules (342 occurrences: 14 labels appear in two modules and get one row); 37 definitions of the temporalized-relations profile; 36 class and 40 property declarations, 192 logical axioms, the semantics and 2 header/annotation rows for `bfo-core.ofn`; 17 rows for the README statements, documentation files and artefacts not translated.
-* Lean: 7243 lines in 26 files, 285 theorems, 0 examples, 365 axiom definitions.
+* Inventory: 660 rows. Full: 647; simplified: 1; parameter: 0; omitted: 3; informative: 9. The rows are: 7 for the signature and file conventions; 328 distinct axioms of the thirteen core CLIF modules (342 occurrences: 14 labels appear in two modules and get one row); 37 definitions of the temporalized-relations profile; 36 class and 40 property declarations, 192 logical axioms, the semantics and 2 header/annotation rows for `bfo-core.ofn`; 17 rows for the README statements, documentation files and artefacts not translated.
+* Lean: 7349 lines in 27 files, 289 theorems, 0 examples, 365 axiom definitions.
 * Main results: every axiom of the thirteen modules and the profile is a Lean definition (`ax_<label>`), collected in `BFO2020` / `BFO2020T`; 191 of the 192 OWL axioms of `bfo-core.ofn` are proved to hold in the OWL interpretation induced by any first-order model (`bfo_core_owl_entailed`), under the reading stated in the repository (`rdf-type` per [fyy-1], OWL properties as the `-at-some-time` relations); the README class hierarchy agrees with both versions.
-* The three most important limits: (1) consistency of the whole theory is not shown: `model.cl` (the repository's satisfying model) is not checked, and the degenerate model only shows that each module except existence-instantiation is satisfiable alone; (2) "valid just in case provable" is taken as semantic consequence, one direction only, and the OWL axiom `ObjectPropertyDomain(exists at, entity)` is not derived; (3) the Prover9 files, the PDFs, the OWL profiles and the natural-language definitions are not translated or compared.
+* The three most important limits: (1) consistency of the whole theory is not shown: `model.cl` (the repository's satisfying model) is not checked, and the degenerate model only shows that each module except existence-instantiation is satisfiable alone; (2) "valid just in case provable" is taken as semantic consequence, one direction only, and the OWL axiom `ObjectPropertyDomain(exists at, entity)` is not derived; (3) the OWL profile files (temporalized-relations OWL version, atemporal profile) are not translated; the Prover9 files, the PDFs and the natural-language definitions are copies or prose without further requirement.
 * Possible specification defects found while translating: Observation 3 (the OWL domain axiom for `exists at` has no derivation we could find); the others are narrow.
 
 ## Coverage table
@@ -395,7 +395,7 @@
 | common-logic/temporalized-relations.cl | [ogh-1] spatially-projects-onto at all times | `ax_ogh_1` | full |  |
 | common-logic/temporalized-relations.cl | [jiz-1] proper-continuant-part-of at all times | `ax_jiz_1` | full |  |
 | common-logic/temporalized-relations.cl | [mxe-1] has-proper-continuant-part at all times | `ax_mxe_1` | full |  |
-| owl/bfo-core.ofn | Ontology header, IRIs, prefixes | - | omitted | no logical content |
+| owl/bfo-core.ofn | Ontology header, IRIs, prefixes | - | informative | No logical content (ontology IRI, prefixes). |
 | owl/bfo-core.ofn | Class declaration BFO_0000001 (entity) | `OClass.entity` | full |  |
 | owl/bfo-core.ofn | Class declaration BFO_0000002 (continuant) | `OClass.continuant` | full |  |
 | owl/bfo-core.ofn | Class declaration BFO_0000003 (occurrent) | `OClass.occurrent` | full |  |
@@ -472,7 +472,7 @@
 | owl/bfo-core.ofn | ObjectProperty declaration BFO_0000222 (has first instant) | `OProp.hasFirstInstant` | full |  |
 | owl/bfo-core.ofn | ObjectProperty declaration BFO_0000223 (last instant of) | `OProp.lastInstantOf` | full |  |
 | owl/bfo-core.ofn | ObjectProperty declaration BFO_0000224 (has last instant) | `OProp.hasLastInstant` | full |  |
-| owl/bfo-core.ofn | Annotation assertions (labels, definitions, elucidations, examples, scope notes; 11 annotation properties) | - | omitted | natural-language annotations, no logical content |
+| owl/bfo-core.ofn | Annotation assertions (labels, definitions, elucidations, examples, scope notes; 11 annotation properties) | - | informative | Natural-language annotations; they state no logical requirement. |
 | OWL 2 Direct Semantics (constructors used) | Union, intersection, complement, universal restriction; the nine axiom kinds | `CE.sem`, `OAxiom.sat`, `OInterp.models` | full | restricted to the constructors in the file |
 | owl/bfo-core.ofn | #0 InverseObjectProperties(has_realization realizes) | `bfoCoreAxioms` entry 0 | full | entailed by the first-order theory: `owl_0` |
 | owl/bfo-core.ofn | #1 ObjectPropertyDomain(has_realization realizable_entity) | `bfoCoreAxioms` entry 1 | full | entailed by the first-order theory: `owl_1` |
@@ -672,17 +672,17 @@
 | common-logic/temporalized-relations.cl [fyy-1] | Reading of `rdf:type` for OWL classes | `owlCls`, `rdfTypeOf`, `rdfType_iff` | full | class `entity` has no universal; read as the predicate `entity` (Observation 4) |
 | README.md (Mermaid hierarchy) | The BFO class hierarchy (35 edges) | `readmeParent`, `readme_edges`, `readme_top`, `owl_atomic_subs_eq_readme` | full | agrees with the 33 subclass axioms + [vgn-1] and with the 35 named SubClassOf axioms of bfo-core.ofn |
 | 21838-2/README.md | model/model.cl "demonstrates consistency of the BFO common logic implementation by being a satisfying interpretation" | - | omitted | 2,901-line finite model with about 105 elements; checking 4- and 5-variable axioms over it by kernel evaluation is far beyond the budget. Replaced by the weaker check `emptyModel_*` (each module except existence-instantiation is satisfiable on its own) |
-| 21838-2/prover9/*.prover9 | The same sub-theories in Prover9 syntax | - | omitted | same theory in another syntax; not compared with the CLIF files |
-| documentation/axiomatization-pds/*.pdf | The same sub-theories typeset | - | omitted | not read; README says they correspond to the CLIF files |
-| owl/bfo-core.owl, bfo-core.ttl | Other serialisations of bfo-core | - | omitted | functional syntax file used; not compared |
+| 21838-2/prover9/*.prover9 | The same sub-theories in Prover9 syntax | - | informative | The same theory in another syntax; the README states the correspondence, no further requirement. |
+| documentation/axiomatization-pds/*.pdf | The same sub-theories typeset | - | informative | Typeset copy of the CLIF files; the README says they correspond to the CLIF files. |
+| owl/bfo-core.owl, bfo-core.ttl | Other serialisations of bfo-core | - | informative | The same ontology in other serialisations; the functional-syntax file is translated. |
 | owl/profiles/temporal extensions/.../bfo-temporalized-relations.ofn | OWL version submitted with ISO/IEC 21838-2 (bfo-2020.owl, with -at-all-times and -at-some-times relations) | - | omitted | not reached; its first-order counterpart (the profile definitions) is translated |
 | owl/profiles/atemporal | OWL profile without some/all-times relations | - | omitted | not reached; experimental profile |
 | .../documentation/reverse-vs-inverse.txt | At-all-times relations: has-participant-at-all-times is the reverse, not the inverse, of participates-in-at-all-times | `reverse_not_inverse`, `riModel_someTime_inverse` | full |  |
-| .../documentation/bfo-2020-relations-table.csv | Table of relations with inverse, at-all-times, at-some-time and reverse names | `Interp`, `TInterp`, `owlProp` | simplified | the names are used in the signature and the bridge; the table is not transcribed as data |
-| .../documentation/bfo-2020-terms.csv | Terms, definitions and elucidations in natural language | - | omitted | natural language |
-| owl/profiles/temporal extensions/README.md | Rationale and scope of temporal extensions | - | omitted | informative |
-| common-logic/contributions/allen-relation-definitions.cl, contrib/change/change.cl | Extensions | - | omitted | README: "not part of the BFO common logic distribution" |
-| release notes, FAQ, SPARQL checks | Change history and quality-control queries | - | omitted | informative / tooling |
+| .../documentation/bfo-2020-relations-table.csv | Table of relations with inverse, at-all-times, at-some-time and reverse names | `relationsHeader`, `relationsTable`, `relationsTable_length`, `relationsTable_names_nodup`, `relationsTable_inverse_involutive`, `relationsTable_times` | full | The table is transcribed as data (45 rows, six columns, exact strings); checks: names distinct, inverse of an inverse is the relation, 18 relations have at-all-times and at-some-time versions named by appending the phrase. |
+| .../documentation/bfo-2020-terms.csv | Terms, definitions and elucidations in natural language | - | informative | Terms, definitions and elucidations in natural language; no logical content. |
+| owl/profiles/temporal extensions/README.md | Rationale and scope of temporal extensions | - | informative | informative |
+| common-logic/contributions/allen-relation-definitions.cl, contrib/change/change.cl | Extensions | - | informative | README: "not part of the BFO common logic distribution". |
+| release notes, FAQ, SPARQL checks | Change history and quality-control queries | - | informative | informative / tooling |
 
 ## Validation
 

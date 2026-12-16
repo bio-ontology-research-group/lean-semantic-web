@@ -9,21 +9,21 @@
 
 ## Summary
 
-- Normative items: 138 (SSSOM 117, OBO Graphs 21).
-- full: 104; simplified: 17; parameter: 5; omitted: 12.
-- Lean: 16 files, 4,535 lines (`Owl2Verify/SemWeb/Full/Sssom.lean` and `Owl2Verify/SemWeb/Full/Sssom/*.lean`).
-- 95 theorems and 51 `example` checks; no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`.
+- Rows: 137, of which 9 are informative and 128 normative.
+- full: 109; simplified: 12; parameter: 7; omitted: 0; informative: 9.
+- Lean: 18 files, 5,066 lines (`Owl2Verify/SemWeb/Full/Sssom.lean` and `Owl2Verify/SemWeb/Full/Sssom/*.lean`).
+- 103 theorems and 61 `example` checks; no `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by` or `extern`.
 - Main results: every published SSSOM example and hashing test vector is reproduced (`hash_example`, `hash_tv1`-`hash_tv5`; `foodon_canonical`: the FOODON example is read and written back character for character; `rdf_example`: the RDF example graph); `condense_then_propagate`; `splitPipes_joinPipes` (list escaping round-trips); `chainStep_sound`; `doc_tables_agree` (published class pages = schema); OBO Graphs `edge_roundtrip` and all five transcribed examples.
 - Three most important limits:
   1. YAML is not parsed in general: a reference parser for the block/flow subset the examples use (`refYaml`, a parameter `YamlParser`), and the list of forbidden YAML features is checked on a few syntactic marks only.
   2. The OWL meaning of mappings covers only what the OWL/RDF page states (annotation assertion, `SubClassOf(S, P some O)`, property assertion, `EquivalentClasses`, `SubClassOf`) over a small OWL fragment; SKOS predicates have no formal semantics, and whether a predicate is an annotation or object property, and an entity a class or individual, is a parameter.
-  3. SSSOM/JSON is "currently unspecified" (only a JSON value type is given), RDF `xsd:double` values and extension slots are not read back from RDF, and the guidance pages (mapping predicates, justifications, confidence, record identifiers) are not translated beyond `record_id` uniqueness.
+  3. SSSOM/JSON is "currently unspecified" (only a JSON value type is given); NCName and URI syntax are checked in ASCII-level approximations (not by the XML Namespaces and RFC 3986 grammars); "support" of SSSOM/TSV is read as reading and round-trip writing, proved for the reference implementation on the FOODON example only; the guidance pages (mapping predicates, justifications, record identifiers) are not translated beyond `record_id` uniqueness and the confidence defaults.
 
 ## Coverage table
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| spec-intro | Three normative sections; BCP 14 key words | - | omitted | Editorial; each keyword is translated where it occurs. |
+| spec-intro | Three normative sections; BCP 14 key words | - | informative | Editorial; each keyword is translated where it occurs. |
 | spec-intro, IRI prefixes | Prefix table used in the text | `schemaPrefixes`, `builtinPrefixes`, `schemaIri` | full | |
 | spec-model, Overview | Classes `MappingSet`, `Mapping`, `MappingRegistry`, `MappingSetReference`, `ExtensionDefinition`, `Prefix` | `Cls`, `Cls.slots`, `MappingSet`, `Rec`, `Registry`, `ExtDef` | full | Records are slot/value lists typed by `Slot`. |
 | schema | Every slot: name, range, multivalued, required, recommended, slot_uri, bounds, key, inlined | `Slot`, `Slot.range`, `multivalued`, `required`, `recommended`, `slotUri`, `bounds`, `isKey`, `inlined` | full | 79 slots incl. `slot_name`, `property`, `type_hint`. |
@@ -38,7 +38,7 @@
 | schema | `unique_keys` of `record_id`; "every record ... unique, non-empty value" | `recordIdsOk` | full | |
 | schema | `added_in` annotations | `Slot.addedIn`, `EntityType.addedIn`, `Cardinality.addedIn`, `added_in_1_1` | full | |
 | schema | Slot `examples:` values | `schemaExamples`, `exampleFits`, `schema_examples_fit` | full | 94 values; 4 do not fit (Observation 4). |
-| schema | Descriptions of slots (informal meaning) | - | omitted | Prose without checkable content. |
+| schema | Descriptions of slots (informal meaning) | - | informative | Prose without checkable content. |
 | schema / dev class pages | Slots tables (cardinality, recommended, range) of the six classes | `docTable`, `doc_tables_agree` | full | Agree with the schema (key slot read as required). |
 | spec-model, Overview | "mandatory slots" of a mapping | `mandatory_slots`, `MappingOk` | full | Literal mappings use labels instead of ids. |
 | spec-model, Identifiers | Identifiers are IRIs, CURIEs expand through `curie_map` | `expandCurie`, `effectivePrefixes`, `curiesResolvableIn` | full | |
@@ -57,7 +57,7 @@
 | spec-model, Defined extensions | `slot_name` (NCName, not a standard slot), `property`, `type_hint`; uniqueness | `ExtDef`, `extDefNameOk`, `extDefsUnique`, `extDefsOk`, `ext_defs_validated` | full | |
 | spec-model, Defined extensions | Defaults: property `http://sssom.invalid/` + name, type `xsd:string` | `invalidPrefix`, `extProperty`, `extTypeHint`, `implicitDef` | full | |
 | spec-model, Undefined extensions | MAY support; implicit definition | `ReadOpts.undefinedExt`, `undefined_extension_kept` | full | |
-| spec-model, Extension values | General restrictions; typed restrictions per `type_hint` | `extValuesOk`, `typeHintCheck`, `extAtom` | simplified | Integer, double/float, boolean, date, URI; other XSD types as strings. |
+| spec-model, Extension values | General restrictions; typed restrictions per `type_hint` | `extValuesOk`, `typeHintCheck`, `typeHintLexOk`, `parseDouble`, `dateTimeLexOk`, `extAtom` | full | At most one value per extension slot; values are atoms (never lists or maps). The MAY checks of the type-hint table on the value as written: integer, floating number (decimal with optional exponent), `true`/`false`, ISO 8601 date, ISO 8601 date and time with time zone; other hints impose nothing (recognising more types is a MAY). Checked on valid and invalid values of each hint. |
 | spec-model, Versioning rules | Minor/major compatibility; SHOULD accept older minor | `Version.le`, `shouldAccept`, `compliantAlso` | full | |
 | spec-model, sssom_version | Reading (A) MAY reject unknown, (B) absent means 1.0 | `declaredVersion` | full | |
 | spec-model, sssom_version | Writing (A) lowest version defining all slots used; (B) MAY omit | `requiredVersion`, `versionDeclOk`, `derived_example`, `tv2_version` | full | |
@@ -65,8 +65,8 @@
 | spec-model, Model changes 1.1 | Six changes | `model_changes_1_1` | full | |
 | spec-model, Model changes 1.1 | 1.0 sets: SHOULD accept strings in `see_also`, relative URIs | `atomFitsV` | full | |
 | MappingRegistry | Registry and references | `Registry`, `registryOk` | full | |
-| confidence (schema) | Missing confidence default | `confidenceOrDefault` | simplified | Guidance page not translated. |
-| spec-formats | Formats list | - | omitted | Index page. |
+| confidence (schema) | Missing confidence default | `confidenceOrDefault`, `ConfidenceDefaults`, `confidenceOrDefault_defaults` | full | The confidence guide's defaults: a missing `confidence` (of positive and negated mappings), `mapping_set_confidence` or `registry_confidence` is 1.0; checked on a positive record, a `Not` record, a reference, and a stated value. |
+| spec-formats | Formats list | `Implementation`, `SupportsTsv`, `refImpl`, `foodon_roundtrip` | simplified | "Implementations MUST support the SSSOM/TSV format": "support" is not defined; read as reading every file as the format specifies (`readTsvL`) and writing every set read as a file that reads back to the same set. The reference implementation's round trip is proved on the FOODON example only. |
 | TSV, Structure | Metadata block then mappings block | `splitBlocks`, `readEmbeddedL` | full | |
 | TSV, Metadata block | `#` prefix; optional spaces, same number on every line | `metaSpacingOk`, `stripMeta` | simplified | Read as "at least k spaces" (Observation 9). |
 | TSV, Metadata block | YAML content; only declared slots of `MappingSet` | `metaFromYaml`, `YamlParser`, `refYaml` | parameter | Reference parser for the subset used. |
@@ -88,7 +88,7 @@
 | TSV, Canonical | Condense before writing | `writeCanonicalL` | full | |
 | TSV, Examples | FOODON example (embedded and external) | `foodon_reads`, `foodon_valid`, `foodon_canonical` | full | Tabs restored (Observation 10). |
 | TSV, Invalid examples | Two illegal blocks | `illegal1_rejected`, `illegal2_rejected` | full | |
-| JSON | "currently unspecified" | `Json` | omitted | Only the value type. |
+| JSON | "currently unspecified" | `Json` | informative | The text states no requirement ("The JSON serialisation format is currently unspecified"); `Json` is only the value type. |
 | RDF, RDF formats | Any RDF concrete syntax | `Term`, `Triple` | parameter | Graphs as triple lists; syntax not modelled. |
 | RDF, Slots | Predicate is `slot_uri` or `sssom:` + name | `slotPredicate`, `predicates_injective` | full | |
 | RDF, Values | EntityReference, NonRelativeURI as IRIs; date; double | `valueTerm`, `doubleLex` | full | |
@@ -100,13 +100,13 @@
 | RDF, Mapping object | `owl:Axiom`; `record_id` or blank node | `mappingNode` | full | |
 | RDF, MappingSet object | Named by `mapping_set_id`; `sssom:mappings`; no `curie_map` triples | `setNode`, `toRdf` | full | |
 | RDF, ExtensionDefinition | Blank node, `sssom:ExtensionDefinition` | `extDefTriples` | full | |
-| RDF, Identifiers | For convertible files MUST declare all CURIE-map prefixes, SHOULD write CURIEs | `toRdf` | simplified | Triples hold expanded IRIs; prefix declarations of the concrete syntax are not modelled. |
+| RDF, Identifiers | For convertible files MUST declare all CURIE-map prefixes, SHOULD write CURIEs | `RdfDoc`, `toRdfDoc`, `RdfDeclaresCurieMap`, `toRdfDoc_declares`, `termText`, `RdfWritesCuries`, `termText_curies` | full | An RDF document is prefix declarations plus the graph; for convertible files the writer declares every CURIE-map prefix, and every IRI a declared prefix covers is written as that CURIE. Checked on the RDF example (`FOODON:00002473`, `KF_FOOD:F001`, expanding back). |
 | RDF, Extension definitions | MAY be omitted for RDF-only use; SHOULD be included for convertible files | `toRdf` | full | Always included. |
-| RDF, Propagation | Either form allowed; SHOULD use the propagated form for generic RDF applications | `toRdf`, `rdf_example` | simplified | The writer emits the form it is given; the example is checked on the propagated set. |
+| RDF, Propagation | Either form allowed; SHOULD use the propagated form for generic RDF applications | `toRdfFor`, `RdfGenericPropagated`, `toRdfFor_generic`; `toRdf`, `rdf_example` | full | The writer for generic RDF applications writes the propagated form; checked: the condensed example set written for generic use gives the page's graph. |
 | RDF, Direct triples | MAY inject; SHOULD NOT for literal, negated, NoTermFound | `directTripleAllowed`, `directTriples` | full | |
 | RDF, Direct triples | Readers MUST NOT use them | `fromRdf`, `rdf_reader_ignores_direct` | full | |
 | RDF, Compatibility | anyURI literals, string enums, blank-node set MAY be accepted | `RdfReadOpts`, `atomOfTerm`, `findSet` | full | |
-| RDF, Reading | Building records from a graph | `fromRdf`, `rdf_example_read` | simplified | No doubles or extension slots read back. |
+| RDF, Reading | Building records from a graph | `fromRdf`, `fromRdfFull`, `atomOfTermFull`, `readSlotsFull`, `readExtDefs`, `readExt`, `extAtomOfTerm`, `fromRdfDoc`, `rdf_example_read` | full | The full reader also reads `xsd:double` literals (with exponents), the extension definitions and the extension values of the set and of each mapping, and the CURIE map from the prefix declarations. Checked: the page's graph gives confidences 0.95 and 1.0 and `ext_fooable` true / false; TSV to RDF and back keeps confidences and extension values. |
 | RDF, Examples | TSV set and Turtle graph | `rdfExampleTsv`, `rdfExampleGraph`, `rdf_example` | full | One missing type triple (Observation 12). |
 | OWL/RDF | Annotation property: `AnnotationAssertion(meta, P, S, O)` | `owlAxiom`, `owl_example_annotation` | full | |
 | OWL/RDF | Object property, classes: `SubClassOf(meta, S, P some O)` | `owlAxiomCore`, `owl_example_some` | full | |
@@ -115,7 +115,7 @@
 | OWL/RDF | Which case applies | `Kinds`, `predKindOf`, `entKindOf` | parameter | Text does not say (Observation 11). |
 | OWL/RDF | Metadata as axiom annotations, one per list value; set metadata as ontology annotations | `metaAnns`, `ontologyAnns` | full | |
 | OWL/RDF | OWL semantics of the generated axioms | `Interp`, `Ax.sat` | simplified | Fragment of the Direct Semantics. |
-| spec-support | SHOULD support Mapping Sameness Identifier | - | omitted | External proposed standard. |
+| spec-support | SHOULD support Mapping Sameness Identifier | `MsiStandard`, `Implementation.msi`, `OffersMsi`, `offersMsi_of` | parameter | The Mapping Sameness Identifier of a record (a proposed external standard) is an argument; the SHOULD is the predicate that the implementation offers a function giving exactly that identifier. |
 | Hashing, Step 0 | Propagate condensed slots | `tsvHashes` (via `readTsvL`) | full | |
 | Hashing, Step 1 | Canonical S-expression: slots, order, exclusions, netstrings | `recordSexp`, `slotSexp`, `netstring`, `sexp_example` | full | |
 | Hashing, Step 1 | Multi-valued values sorted; extension slots | `slotSexp`, `extSexp`, `hashExtAtom` | full | Observation 8. |
@@ -135,19 +135,19 @@
 | Inference, Negative example | Chaining with a negated mapping | `negChain`, `inference_negative` | simplified | Not a stated rule (Observation 14). |
 | Inference, Examples | The record tables | `derivedTsv`, `derived_example` | full | Second table lacks `mapping_set_id` (Observation 16). |
 | record-identifiers | Uniqueness scope | `recordIdsOk` | full | |
-| record-identifiers | Generation methods (guidance) | - | omitted | No normative keywords. |
-| mapping-predicates | Guide to choosing predicates | - | omitted | No normative keywords. |
-| mapping-justifications | Guide to justifications | - | omitted | No normative keywords. |
-| confidence-model | Guide to confidence | - | omitted | No normative keywords. |
-| index | Overview and introductory example | - | omitted | Same example as TSV Examples. |
+| record-identifiers | Generation methods (guidance) | - | informative | No normative keywords. |
+| mapping-predicates | Guide to choosing predicates | - | informative | No normative keywords. |
+| mapping-justifications | Guide to justifications | - | informative | No normative keywords. |
+| confidence-model | Guide to confidence | - | informative | No normative keywords. |
+| index | Overview and introductory example | - | informative | Introduction; its example table is the TSV example translated in `TsvExamples`. |
 | OBO, JSON | JSON values | `J` | full | Numbers kept as text. |
 | OBO, schema | `obographs-schema.json` | `ST`, `metaST`, `docST`, `valid` | full | Keywords used: type, properties, items, enum. |
-| OBO, schema | Subschemas agree with the main schema | - | omitted | Compared outside Lean: same content. |
+| OBO, schema | Subschemas agree with the main schema | - | informative | The saved README says only that the schema is derived from the object model and which properties Basic OBO Graphs uses; no requirement. The subschemas were compared outside Lean (same content). |
 | OBO, schema | No required properties; others allowed | `nothing_required` | full | |
 | OBO, README | GraphDocument, graphs | `GraphDocument`, `Graph`, `decDoc` | full | |
 | OBO, README | Nodes: id, lbl, type, propertyType, meta | `Node`, `NodeType`, `PropType` | full | |
 | OBO, README | Edges sub/pred/obj | `Edge`, `decEdge` | full | |
-| OBO, README | Meta: definition, subsets, xrefs, synonyms, comments, basicPropertyValues, version, deprecated | `Meta`, `PV`, `decMeta` | simplified | Nested `meta` of property values not kept. |
+| OBO, README | Meta: definition, subsets, xrefs, synonyms, comments, basicPropertyValues, version, deprecated | `Meta`, `PV`, `decMeta`, `PVN`, `MetaN`, `decPVN`, `decMetaN`, `decMetaFull`, `decMetaN_forget` | full | Nested `meta` of property values (definition, xrefs, synonyms, basicPropertyValues) is kept by `decMetaN`, which agrees with `decMeta` once nesting is forgotten (`decMetaN_forget`); checked on a synonym with its own comment and xref. |
 | OBO, README | equivalentNodesSets | `EquivalentNodesSet`, `equivalent_nodes_example` | full | |
 | OBO, README | logicalDefinitionAxioms | `LogicalDefinitionAxiom`, `logical_definition_example` | full | |
 | OBO, schema | domainRangeAxioms, propertyChainAxioms | `DomainRangeAxiom`, `PropertyChainAxiom`, `abox_example` | full | |
@@ -159,7 +159,7 @@
 | OBO, owlmapping | Universal restrictions not in edges; `allValuesFromEdges` | `only_not_an_edge`, `onlyEdgeOf` | simplified | Placed as in the schema (Observation 18). |
 | OBO, owlmapping | Logical definitions | `ldaOf`, `logical_definition_edges` | full | Placement: Observation 17. |
 | OBO, owlmapping | Property chains; domain and range | `chainOf`, `domainOf`, `rangeOf` | full | Grouped per property. |
-| OBO, owlmapping | Meta corresponds to annotations / reification; synonyms from OBO scopes | `Meta` | omitted | OBO scope table is in another specification. |
+| OBO, owlmapping | Meta corresponds to annotations / reification; synonyms from OBO scopes | `OboVocab`, `synonymOfObo`, `Ann`, `metaAnns`, `nodeMetaAxioms`, `axiomMetaAxioms` | parameter | Each element of a `meta` object becomes an OWL annotation (xrefs and nested meta as annotations on it); meta of documents, graphs and nodes as annotation assertions, of edges and axioms as axiom annotations (reification). The annotation properties and the SCOPE-to-predicate table of the OBO format specification (5.8) are an argument; checked on the README synonym example (EXACT gives `hasExactSynonym`). |
 | OBO, examples | basic, logicalDefinitionTest, equivNodeSetTest, abox, obsoletion; README example | `examples_valid`, `readme_subj`, `basic_edges`, `abox_example`, `obsoletion_example` | full | nucleus.json and tree.json not transcribed. |
 
 ## Validation
@@ -167,6 +167,7 @@
 - Every published SSSOM example used as a check, with the expected values taken from the text: the hashing example and five test vectors (exact hexadecimal hashes and, where printed, S-expressions); the FOODON TSV example (read, embedded = external, valid, canonical form identical to the published text); the two invalid examples; the RDF example (the writer gives the published triples plus one); the four OWL/RDF examples; T1-EX; the inference page's chaining, inversion and negative examples; the Uberon cardinality tables; the seven `NonRelativeURI` examples; the 94 slot examples of the schema; the six published class tables.
 - OBO Graphs: five example files transcribed term by term (by a script from the JSON) and checked against the schema, decoder and OWL mapping; the README inline example.
 - Every theorem is proved by `decide +kernel` or by tactic proofs; `#print axioms` on 33 main theorems (scratch file outside the repository) shows only `propext`, `Classical.choice`, `Quot.sound`.
+- Added checks: the RDF page's graph read back with doubles and extension values, and the TSV example written to RDF and read back; the example's identifiers written as CURIEs with declared prefixes; the condensed example written for generic RDF applications; the confidence guide's defaults; the type-hint table on valid and invalid values; the README-owlmapping synonym example; a synonym with nested `meta`.
 - Not checked: nucleus.json and tree.json (size); the 1.0 edition beyond the differences listed in spec-model.
 
 ## Stated claims not proved
@@ -174,6 +175,7 @@
 - "a set compliant with a minor version X.Y is also compliant with any minor version X.Y+n": stated as `compliantAlso` for 1.0/1.1 only.
 - RCE-N3, RCE-N4 ("hold true" for properties): no property semantics; RCE-N1, RCE-N2 are proved.
 - Hashing rationale: the identifier is stable under re-serialisation; only the vectors are checked.
+- That the canonical writer's output reads back to the same set for every set (SSSOM/TSV support); proved on the FOODON example only (`foodon_roundtrip`).
 - OBO Graphs: "intended to satisfy 99% of bioinformatics use cases" and the README's comparisons are not formalised.
 
 ## Observations

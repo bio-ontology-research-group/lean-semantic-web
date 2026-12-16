@@ -154,4 +154,10 @@ def ex34DG : Graph := [a (ex "ArizonaAddress1") (ex "Address"), tr (ex "ArizonaA
     (textual definition of sh:in, 6.10.9.3). -/
 example : okIs ((validateGraph PD ex34SG ex34DG).map (·.2.map (·.focus))) [ex "BadAddress"] = true := by decide +kernel
 
+/-- SPARQL 3.3.2: `{?lang}` and `{$lang}` in a message are replaced by the bound value (the
+    message of the document's ex:LanguageConstraintComponentUsingSELECT); unbound names stay. -/
+example : substMessage [("lang", strLit "de")]
+    (strLit "Values are literals with language \"{?lang}\" / {$lang} / {?other}")
+    = strLit "Values are literals with language \"de\" / de / {?other}" := by decide +kernel
+
 end Owl2Verify.SemWeb.Full.Shacl12.Facts

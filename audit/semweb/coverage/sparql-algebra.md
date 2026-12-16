@@ -12,8 +12,8 @@
 
 ## Summary
 
-- Inventory: 163 items: 150 full, 2 simplified, 8 parameter, 3 omitted (omitted = informative remarks of 18.3.2 and 18.7.1 and condition 4 of 18.7, a "should" without formal content). Before the completion pass: 145 items, 130 full, 6 simplified, 6 parameter, 3 omitted.
-- Lean: 4,081 lines in 11 files; 41 theorems and 144 examples (`rfl`, `decide`, `decide +kernel`, short proofs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`. The theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (checked with `#print axioms`).
+- Inventory: 163 rows: 150 full, 1 simplified, 9 parameter, 1 omitted, 2 informative (the omitted row is condition 4 of 18.7, a "should" about preventing trivial infinite solution multisets, which the finite multiset model cannot state).
+- Lean: 4,098 lines in 11 files; 42 theorems and 144 examples (`rfl`, `decide`, `decide +kernel`, short proofs). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`. The theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (checked with `#print axioms`).
 - Limits, in plain words: (1) Expression evaluation (section 17 operators, effective boolean value, numeric addition and division, CONCAT, the ORDER BY ordering of 15.1) is a parameter; the examples use a small stand-in instance (integers, booleans, simple literals), not the real section 17. (2) The places where Section 18 allows several answers (ToList order, ORDER BY ties, REDUCED, SAMPLE, GROUP_CONCAT order) are fixed by one oracle that makes the same choice for equal inputs; the general agreement of the fast BGP matcher with the definition, the ALP fuel bound and the sortedness of the default ORDER BY are checked on examples or argued, not proved. (3) The input is the token-level syntax tree after parsing (the section 19 grammar is not part of Section 18); relative IRI resolution (RFC 3986), SERVICE invocation over the network and the query forms of section 16 are outside the model, and evaluation is fuel-bounded (every stated result shows the fuel did not run out).
 
 ## Coverage table
@@ -21,7 +21,7 @@
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
 | 18 | Outcome defined by steps: string → abstract syntax → algebra → evaluation on a dataset | `Query`, `translate`, `evalAbstract` | full | parsing (section 19) is not part of Section 18; input is the abstract syntax tree |
-| 18.1.1 | IRIs (set I) | `IRI` | simplified | IRIs are strings; RFC 3987 syntax not checked |
+| 18.1.1 | IRIs (set I) | `IRI`, `termIriOk`, `graphIriOk` | parameter | The IRI syntax (RFC 3987, delegated) is the explicit argument `isIri` of `termIriOk` / `graphIriOk`; `IRI` itself is a string. |
 | 18.1.1 | RDF literals (RDF-L) | `Literal`, `Literal.WF` | full | RDF 1.0 literals: lexical form, optional datatype or language tag |
 | 18.1.1 | Blank nodes (RDF-B) | `Term.bnode` | full | identified by numbers so fresh ones can be made |
 | 18.1.1 | RDF-T = I ∪ RDF-L ∪ RDF-B | `Term` | full |  |
@@ -103,7 +103,7 @@
 | 18.3.1 | card = number of distinct instance mappings σ | `BGPCard`, `evalBGP` | full | σ counted on the blank nodes of the BGP (see Observations) |
 | 18.3.1 | Empty BGP gives Ω0 | `evalBGP_empty` | full |  |
 | 18.3.2 | Scoping graph: graph-equivalent to AG, no shared blank nodes with DS or BGP; same for all solutions | `IsScopingGraph`, `Dataset.shiftB`, `shiftB_isScoping`, `evalAbstractScoped` | full |  |
-| 18.3.2 | Subgraph-match criterion, redundancy remarks | - | omitted | informative |
+| 18.3.2 | Subgraph-match criterion, redundancy remarks | - | informative | informative |
 | 18.4 | eval(Path(X, PP, Y)), Var(x1..xn), x:term / x:var / x:path, active graph implicit | `evalPath`, `TV.vars` | full |  |
 | 18.4 | Predicate property path (BGP {X iri Y}; 4 special cases) | `evalPath` (`.link`) | full | the 4 cases follow from the BGP rule; each is checked in `Completion` |
 | 18.4 | Inverse property path | `evalPath` (`.inv`) | full |  |
@@ -177,7 +177,7 @@
 | 18.7 | Condition 3 (SG E-entails SG ∪ μ1(BGP1) ∪ ...) | `EntailmentRegime.Cond3` | full |  |
 | 18.7 | Condition 4 (should prevent trivial infinite solution multisets) | - | omitted | recommendation without formal content |
 | 18.7.1 | Note (b): simplified condition 3 without blank node bindings | `EntailmentRegime.Cond3NoBNodes` | full |  |
-| 18.7.1 | Notes (a), (c), (d), (e) | - | omitted | informative |
+| 18.7.1 | Notes (a), (c), (d), (e) | - | informative | informative |
 | 18.7.1 | Simple entailment satisfies condition 3 (the proof sketch) | `SimplyEntails`, `simplyEntailsB`, `simpleScoping`, `Sol3`, `sumSigma`, `simple_cond3` | full | proved from the sketch's own starting point (an instance mapping σi with Pi(BGPi) ⊆ SG for each μi); simple entailment via the interpolation lemma. Was simplified (checked on one example) |
 | — | SERVICE Invocation: "executing query SELECT * WHERE Q against the service endpoint ... according to the SPARQL protocol" (Federated Query 3.2) | `Ctx.service` | parameter | remote execution and the SPARQL protocol |
 | — | Section 17 operators, EBV, op:numeric-add/divide, CONCAT, 15.1 ordering | `ExprSem` | parameter | small concrete instance `semEx` in `Examples` |

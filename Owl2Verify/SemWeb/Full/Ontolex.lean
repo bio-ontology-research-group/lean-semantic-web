@@ -5,6 +5,7 @@ import Owl2Verify.SemWeb.Full.Ontolex.Modules
 import Owl2Verify.SemWeb.Full.Ontolex.ExamplesCore
 import Owl2Verify.SemWeb.Full.Ontolex.ExamplesSynsem
 import Owl2Verify.SemWeb.Full.Ontolex.ExamplesVartransLime
+import Owl2Verify.SemWeb.Full.Ontolex.Gaps
 
 /-!
   Owl2Verify.SemWeb.Full.Ontolex

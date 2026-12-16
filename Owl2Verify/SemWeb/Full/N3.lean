@@ -7,6 +7,8 @@ import Owl2Verify.SemWeb.Full.N3.Builtins
 import Owl2Verify.SemWeb.Full.N3.Reasoning
 import Owl2Verify.SemWeb.Full.N3.ReasoningChecks
 import Owl2Verify.SemWeb.Full.N3.BuiltinChecks
+import Owl2Verify.SemWeb.Full.N3.Embedding
+import Owl2Verify.SemWeb.Full.N3.Casting
 
 /-!
 # Notation3 (W3C N3 Community Group reports): Lean translation
@@ -27,6 +29,10 @@ Parts:
 * `N3/Reasoning.lean` — forward chaining as the Language report describes it, scoped builtins.
 * `N3/ReasoningChecks.lean`, `N3/BuiltinChecks.lean` — the rule examples of both reports that
   need builtins or scoped negation (split off to keep memory use low).
+
+* `N3/Embedding.lean` — the Language report's appendices on embedding N3 in HTML and the media
+  type registration.
+* `N3/Casting.lean` — the Builtins report's 2.2.2 datatype casting, with XPath casting as a parameter.
 
 Coverage: `audit/semweb/coverage/n3.md`.
 -/

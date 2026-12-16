@@ -7,6 +7,7 @@ import Owl2Verify.SemWeb.Full.IriLang.LangTag
 import Owl2Verify.SemWeb.Full.IriLang.Matching
 import Owl2Verify.SemWeb.Full.IriLang.Registry
 import Owl2Verify.SemWeb.Full.IriLang.RegistryChecks
+import Owl2Verify.SemWeb.Full.IriLang.Advice
 
 /-!
   Owl2Verify.SemWeb.Full.IriLang

@@ -53,24 +53,93 @@ def unquote (l : List Char) : List Char :=
   | '"' :: rest => if rest.getLast? = some '"' then rest.dropLast else l
   | _ => l
 
-/-- The value of the `version` parameter of a media type such as `text/turtle; version=1.2`
-(Concepts 1.10 and Appendix C).  Parameter names are matched ASCII case-insensitively.  MODELLING:
-a simplified reading of the RFC 9110 media-type grammar (`type/subtype *( OWS ";" OWS name "="
-value )`, value a token or a quoted-string without backslash escapes); the full HTTP grammar is
-delegated to RFC 9110 and not transcribed. -/
-def mediaTypeVersion (mt : String) : Option String :=
-  let params := (splitChars ';' mt.toList).drop 1
-  let found := params.findSome? fun p =>
-    match splitChars '=' (trimOWS p) with
-    | [n, v] => if lowerChars (trimOWS n) = "version".toList then some (unquote (trimOWS v)) else none
+/-- RFC 9110 5.6.2 `tchar`: "!" / "#" / "$" / "%" / "&" / "'" / "*" / "+" / "-" / "." / "^" / "_"
+/ "`" / "|" / "~" / DIGIT / ALPHA. -/
+def isTchar (c : Char) : Bool :=
+  ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z') ||
+  "!#$%&'*+-.^_`|~".toList.contains c
+
+/-- RFC 9110 5.6.4 `qdtext`: HTAB / SP / %x21 / %x23-5B / %x5D-7E / obs-text (%x80-FF). -/
+def isQdtext (c : Char) : Bool :=
+  c = '\t' || c = ' ' || c.toNat = 0x21 || (0x23 ≤ c.toNat && c.toNat ≤ 0x5B) ||
+  (0x5D ≤ c.toNat && c.toNat ≤ 0x7E) || (0x80 ≤ c.toNat && c.toNat ≤ 0xFF)
+
+/-- RFC 9110 5.6.4 `quoted-pair = "\" ( HTAB / SP / VCHAR / obs-text )`: the escaped character. -/
+def isQuotedPairChar (c : Char) : Bool :=
+  c = '\t' || c = ' ' || (0x21 ≤ c.toNat && c.toNat ≤ 0x7E) || (0x80 ≤ c.toNat && c.toNat ≤ 0xFF)
+
+/-- `OWS = *( SP / HTAB )` skipped. -/
+def skipOWS (l : List Char) : List Char := l.dropWhile (fun c => c = ' ' || c = '\t')
+
+/-- RFC 9110 5.6.4 `quoted-string = DQUOTE *( qdtext / quoted-pair ) DQUOTE`, after the opening
+quote: the unescaped content and the rest after the closing quote. -/
+def parseQuoted : List Char → Option (List Char × List Char)
+  | [] => none
+  | '"' :: r => some ([], r)
+  | '\\' :: c :: r =>
+    if isQuotedPairChar c then (parseQuoted r).map (fun p => (c :: p.1, p.2)) else none
+  | c :: r => if isQdtext c then (parseQuoted r).map (fun p => (c :: p.1, p.2)) else none
+
+/-- RFC 9110 5.6.6 `parameter-value = ( token / quoted-string )`: the value and the rest. -/
+def parseParamValue : List Char → Option (List Char × List Char)
+  | '"' :: r => parseQuoted r
+  | l => let v := l.takeWhile isTchar
+         if v.isEmpty then none else some (v, l.dropWhile isTchar)
+
+/-- RFC 9110 8.3.1 `parameters = *( OWS ";" OWS [ parameter ] )`, `parameter = parameter-name "="
+parameter-value`, `parameter-name = token`: the list of (name, unescaped value); `none` when the
+text is not in the grammar.  Fuel: each step consumes at least one character. -/
+def parseParams : Nat → List Char → Option (List (List Char × List Char))
+  | 0, l => if (skipOWS l).isEmpty then some [] else none
+  | n + 1, l =>
+    match skipOWS l with
+    | [] => some []
+    | ';' :: r =>
+      let r := skipOWS r
+      match r with
+      | [] => some []
+      | ';' :: _ => parseParams n r
+      | _ =>
+        let name := r.takeWhile isTchar
+        match r.dropWhile isTchar with
+        | '=' :: r2 =>
+          if name.isEmpty then none else
+          match parseParamValue r2 with
+          | some (v, rest) => (parseParams n rest).map (fun ps => (name, v) :: ps)
+          | none => none
+        | _ => none
     | _ => none
-  found.map String.ofList
+
+/-- RFC 9110 8.3.1 `media-type = type "/" subtype parameters`, `type = token`, `subtype = token`:
+type, subtype and the parameters. -/
+def parseMediaType (mt : String) : Option (List Char × List Char × List (List Char × List Char)) :=
+  let l := mt.toList
+  let ty := l.takeWhile isTchar
+  match l.dropWhile isTchar with
+  | '/' :: r =>
+    let sub := r.takeWhile isTchar
+    if ty.isEmpty || sub.isEmpty then none
+    else (parseParams (r.length + 1) (r.dropWhile isTchar)).map (fun ps => (ty, sub, ps))
+  | _ => none
+
+/-- The value of the `version` parameter of a media type such as `text/turtle; version=1.2`
+(Concepts 1.10 and Appendix C).  The media-type grammar of RFC 9110 8.3.1 (token characters,
+OWS, quoted-strings with backslash escapes) is transcribed; parameter names are matched ASCII
+case-insensitively; the first `version` parameter is taken. -/
+def mediaTypeVersion (mt : String) : Option String :=
+  (parseMediaType mt).bind fun (_, _, ps) =>
+    (ps.find? fun p => lowerChars p.1 = "version".toList).map (fun p => String.ofList p.2)
 
 /-- Concepts 1.10 example: `Content-Type: text/turtle; version=1.2`. -/
 example : mediaTypeVersion "text/turtle; version=1.2" = some "1.2" := by decide +kernel
 example : mediaTypeVersion "text/turtle;VERSION=\"1.2-basic\"" = some "1.2-basic" := by decide +kernel
 /-- Appendix C: `Accept: text/turtle` carries no version. -/
 example : mediaTypeVersion "text/turtle" = none := by decide +kernel
+/-- Quoted-pair escapes and an ill-formed media type (no subtype, unterminated quote). -/
+example : mediaTypeVersion "text/turtle; version=\"1\\.2\"" = some "1.2" := by decide +kernel
+example : mediaTypeVersion "text/turtle; charset=utf-8; version=1.2;" = some "1.2" := by decide +kernel
+example : mediaTypeVersion "text; version=1.2" = none := by decide +kernel
+example : mediaTypeVersion "text/turtle; version=\"1.2" = none := by decide +kernel
 
 /-! ## 1.10 Version announcement in a document -/
 

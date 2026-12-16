@@ -10,8 +10,8 @@
 
 ## Summary
 
-- 111 items in the inventory: 93 full, 3 simplified, 7 parameter, 8 omitted (before the completion pass: 101 items, 78 full, 7 simplified, 7 parameter, 9 omitted).
-- 5,660 lines of Lean in 15 files; 117 theorems and 59 `example`s, all closed by `decide +kernel`, by construction, or (one soundness lemma) by a short `simp` proof; no `sorry`, `axiom`, `native_decide`, `unsafe`, `partial`, `opaque`, `implemented_by`. `#print axioms` on all 117 theorems: 113 use `propext`, `Classical.choice`, `Quot.sound`; 4 use fewer.
+- 111 items in the inventory: 94 full, 2 simplified, 7 parameter, 2 omitted, 6 informative.
+- 5,755 lines of Lean in 15 files; 121 theorems and 59 `example`s, all closed by `decide +kernel`, by construction, or (one soundness lemma) by a short `simp` proof; no `sorry`, `axiom`, `native_decide`, `unsafe`, `partial`, `opaque`, `implemented_by`. `#print axioms` on all 117 theorems: 113 use `propext`, `Classical.choice`, `Quot.sound`; 4 use fewer.
 - Limits in plain words:
   1. The Unicode database (categories, blocks, name characters, the XML `Char` production), namespace bindings for QName, the declared notations and the XPath 2.0 evaluator for assertions are parameters; every example uses an ASCII-only stand-in, so nothing is checked for non-ASCII text.
   2. General claims are checked on samples, not proved: that the regex matcher agrees with the set semantics, that canonical mappings invert the lexical mappings for every value, that the dateTime and duration orders are partial orders, and that four reference dateTimes suffice for the duration order.
@@ -21,7 +21,7 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1 | Introduction, purpose, requirements, terminology | - | omitted | No formal content. |
+| 1 | Introduction, purpose, requirements, terminology | - | informative | No formal content. |
 | 1.3 | Dependencies on XML / Namespaces / Unicode versions | `UnicodeParams`, `NamespaceContext` | parameter | Which XML version's `Char` is used is a parameter. |
 | 2.1 | Datatype: value space, lexical space, lexical mapping, canonical mapping | `Datatype`, `Datatype.ofFunctions` | full | Lexical mapping is a relation; `lexicalMappingIsFunction`, `lexicalMappingOnto` state the properties. |
 | 2.2.1 | Identity | `identical`, `SimpleValue.identical` | full | Structural equality; one-item list identical to its item. |
@@ -101,15 +101,15 @@
 | 4.3 | {fixed} on facets | `Facet.fixed`, `Facet.unfix`, `restrictionErrors` | full | |
 | 4.3 | XML representations of facet components (4.3.x.2) and Enumeration value (4.3.5.3) | `XFacet`, `mapFacets`, `mapFixed`, `mapNat` | full | Values validated against the base type (bounds, enumeration) or the built-in named in the summary (nonNegativeInteger, positiveInteger, boolean); `representation_constraints`. |
 | B (comment) / Part 1 §3.16.2 | At most one facet element of each kind per `<restriction>`, except enumeration, pattern, assertion | `mapFacets` | full | The normative rule is in Part 1; Part 2 has only a DTD comment (Observation 25). Test suite d4_3_16si02. |
-| 5.1-5.3 | Conformance classes (minimal, schema document aware, host language) | - | omitted | Statements about processors. |
+| 5.1-5.3 | Conformance classes (minimal, schema document aware, host language) | `Implementation`, `MinimallyConforming`, `SchemaDocumentAware`, `HostLanguage`, `HostLanguage.ok`, `AbstractConforms`, `XmlConforms`, `refImplementation_conforming`, `missing_builtin_not_conforming`, `builtins_abstract_conform`, `host_language_example` | full | Minimal conformance (built-ins supported, constraints on schemas, validation rules) and schema-document-aware conformance (the 4.1.2 mapping) are predicates on an implementation given as functions; "completely and correctly" is read as agreeing with `Schema.componentErrors`, `validateLiteralChecked` and `mapSchema`. Host-language requirements (5.1) and conformance of abstract and XML representations (5.3) are predicates. The reference implementation satisfies them. |
 | 5.4 | Partial implementation: minimal limits | `minimalDecimalSupported`, `minimalYearSupported`, `minimalSecondSupported`, `minimalDurationSupported` | full | As data; the processor obligations are not modelled. |
 | A | Schema for schema documents | - | omitted | XML document. |
-| B | DTD for datatype definitions | - | omitted | XML document. |
-| C.1-C.2 | Illustrative XML representations of the built-ins | `ordinaryBuiltins` | simplified | Used as the source of the facet sets of 3.4; the XML itself is not represented. |
-| D.1 | ISO 8601 conventions, exact lexical mappings | - | omitted | Informative relation to ISO 8601. |
+| B | DTD for datatype definitions | - | informative | Non-normative appendix (DTD for datatype definitions). |
+| C.1-C.2 | Illustrative XML representations of the built-ins | `ordinaryBuiltins` | informative | Illustrative, non-normative XML representations; the built-in definitions themselves are translated from the normative text (3.4) and `ordinaryBuiltins` gives their facet sets. |
+| D.1 | ISO 8601 conventions, exact lexical mappings | - | informative | Informative relation to ISO 8601. |
 | D.2.1 | The seven-property model, value constraints | `DT7`, `DT7.propertiesInRange`, `daysInMonth` | full | |
 | D.2.2 | Lexical mappings (fragment productions [56]-[63]) | `yearFrag` … `timezoneFrag` | full | [56] read through its unbalanced parentheses (Observation 14). |
-| D.3 | Deviations from ISO 8601 | - | omitted | Informative. |
+| D.3 | Deviations from ISO 8601 | - | informative | Informative. |
 | E.1 | Generic number-related functions and the decimal / float mappings | all of `Numerals`, `floatingPointRound`, `roundE`, `floatApprox`, `fpLexicalMap`, `fpCanonicalMap` | full | Several typos fixed, the literal versions kept where they differ (Observations 2-5). |
 | E.2 | Duration-related functions (fragment maps, canonical fragment maps) | `duYearFragmentMap` … `dayTimeDurationCanonicalMap` | full | Typos (Observation 6, 7). |
 | E.3.1 | normalizeMonth, normalizeDay, normalizeMinute, normalizeSecond, daysInMonth, newDateTime | `normalizeMonth`, `normalizeDayLoop`, `normalizeDay`, `normalizeMinute`, `normalizeSecond`, `newDateTime` | full | Loop of normalizeDay has fuel |day|+2. |
@@ -131,7 +131,7 @@
 | G.4.2.5 | Multi-character escapes [97]-[98], wildcard | `multiEscMem`, `CharClass.mem` | full | |
 | G | Executable matcher | `Re`, `Re.deriv`, `Re.matches`, `RegExp.toRe` | full | Agreement with `LRe` not proved (Stated claims). |
 | H | Implementation-defined and implementation-dependent features | `UnicodeParams`, `ValidationEnv` | parameter | The listed choices appear as parameters. |
-| I-K | Changes, glossary, references, acknowledgements | - | omitted | No formal content. |
+| I-K | Changes, glossary, references, acknowledgements | - | informative | No formal content. |
 
 ## Validation
 

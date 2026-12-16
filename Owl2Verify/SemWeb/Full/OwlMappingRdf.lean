@@ -16,6 +16,8 @@
   * `Checks`  : the document's worked examples, round trips over every row of Table 1, OWL 1 DL
                 compatibility graphs, error cases, the earlier audit's findings OWLRDF-1/2, and
                 the observations listed in `audit/semweb/coverage/owl-mapping-rdf.md`.
+  * `Iris`     : string form of the reserved IRIs and the Table 2 prefixes (Section 1).
+  * `Includes` : the rule of 3.1.1 as a relation, "as long as applicable" as a run.
   * `Completion` : checks added in the completion pass (December 2026): NN_INT value mapping,
                 the literal list condition, Table 5 order, `ParseRel` (NORDF-17), structural
                 equivalence, RDF syntax ontology documents.
@@ -28,3 +30,5 @@ import Owl2Verify.SemWeb.Full.OwlMappingRdf.Checks
 import Owl2Verify.SemWeb.Full.OwlMappingRdf.ChecksRT
 import Owl2Verify.SemWeb.Full.OwlMappingRdf.ChecksObs
 import Owl2Verify.SemWeb.Full.OwlMappingRdf.Completion
+import Owl2Verify.SemWeb.Full.OwlMappingRdf.Iris
+import Owl2Verify.SemWeb.Full.OwlMappingRdf.Includes

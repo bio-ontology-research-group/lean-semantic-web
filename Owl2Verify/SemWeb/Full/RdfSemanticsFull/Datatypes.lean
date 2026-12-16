@@ -575,4 +575,65 @@ theorem plain_badtag_unsat :
     (xsd_illTyped _ (by decide) (by decide) (by decide) _ (by decide))
     ⟨_, List.mem_singleton.2 rfl, Or.inr (Or.inr (Or.inl rfl))⟩
 
+/-! ## Section 4.1: the merge as a relation; Section 6: freshness against other graphs -/
+
+/-- Section 4.1: "merging, takes the union after forcing any shared blank nodes, which occur in
+    more than one graph, to be distinct in each graph. The resulting graph is called the merge."
+    `M` is a merge of `G` and `H` when it is the union of images of `G` and `H` under blank-node
+    renamings `f`, `g` that are 1:1 and whose ranges do not meet.  Any such choice of fresh
+    names is a merge; `Graph.merge` is one. -/
+def Graph.IsMerge (G H M : Graph) : Prop :=
+  ∃ f g : Nat → Nat, (∀ a b, f a = f b → a = b) ∧ (∀ a b, g a = g b → a = b) ∧
+    (∀ a b, f a ≠ g b) ∧
+    M = (G.inst (renameB f)).union (H.inst (renameB g))
+
+theorem Graph.merge_isMerge (G H : Graph) : Graph.IsMerge G H (G.merge H) :=
+  ⟨fun b => 2 * b, fun b => 2 * b + 1, fun a b h => by simp only at h; omega,
+    fun a b h => by simp only at h; omega, fun a b h => by simp only at h; omega, rfl⟩
+
+/-- Section 6: "new" IRIs are "guaranteed to not occur in any other RDF graph (at the time of
+    creation)".  The set `others` of graphs existing at that time is an argument. -/
+def Skolemization.FreshFor {G : Graph} (k : Skolemization G) (others : Graph → Prop) : Prop :=
+  ∀ H, others H → ∀ b, G.bnodes b → ¬ H.hasIri (k.sk b)
+
+/-- Section 6, property 3 as stated. -/
+def Skolemization.Property3Claim {G : Graph} (k : Skolemization G) : Prop :=
+  ∀ H, SimpleEntails (k.apply G) H → ∃ H', SimpleEntails G H' ∧ H = k.apply H'
+
+/-- Section 6, property 3 read literally ("For any graph H, if sk(G) simply entails H then there
+    is a graph H' such that G entails H' and H=sk(H')") fails when H shares a blank node of G:
+    sk(H') never contains a blank node of G, yet H = G does. -/
+theorem Skolemization.entails_skolem_image_literal_fails {G : Graph} (k : Skolemization G)
+    (hG : G.NoBNodePred) (hb : ∃ b, G.bnodes b) :
+    ∃ H, SimpleEntails (k.apply G) H ∧ ¬ ∃ H', SimpleEntails G H' ∧ H = k.apply H' := by
+  refine ⟨G, k.sk_entails hG, ?_⟩
+  rintro ⟨H', _, hH⟩
+  obtain ⟨b, t, ht, hbt⟩ := hb
+  have hGb : G.bnodes b := ⟨t, ht, hbt⟩
+  have key : ∀ x : Term, x.inst k.map = .bnode b → False := by
+    intro x hx
+    cases x with
+    | bnode c =>
+      simp only [Term.inst, Skolemization.map] at hx
+      by_cases hc : G.bnodes c
+      · simp [hc] at hx
+      · simp [hc] at hx; subst hx; exact hc hGb
+    | iri i => simp [Term.inst] at hx
+    | lit l => simp [Term.inst] at hx
+  have h2 : (k.apply H') t := by
+    have : k.apply H' t := by rw [← hH]; exact ht
+    exact this
+  obtain ⟨u, _, rfl⟩ := h2
+  rcases hbt with h | h | h
+  · exact key u.s h
+  · exact key u.p h
+  · exact key u.o h
+
+/-- The literal property 3 is false for every skolemization of a graph with a blank node. -/
+theorem Skolemization.property3Claim_fails {G : Graph} (k : Skolemization G)
+    (hG : G.NoBNodePred) (hb : ∃ b, G.bnodes b) : ¬ k.Property3Claim := by
+  intro h
+  obtain ⟨H, hH, hn⟩ := k.entails_skolem_image_literal_fails hG hb
+  exact hn (h H hH)
+
 end Owl2Verify.SemWeb.Full.RdfSemanticsFull

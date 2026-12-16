@@ -6,6 +6,7 @@ import Owl2Verify.SemWeb.Full.ShapeSyntax.ShaclcSyntax
 import Owl2Verify.SemWeb.Full.ShapeSyntax.ShaclcTranslate
 import Owl2Verify.SemWeb.Full.ShapeSyntax.ShaclcExamples
 import Owl2Verify.SemWeb.Full.ShapeSyntax.ShaclcChecks
+import Owl2Verify.SemWeb.Full.ShapeSyntax.Gap
 
 /-!
   Owl2Verify.SemWeb.Full.ShapeSyntax
@@ -20,7 +21,9 @@ import Owl2Verify.SemWeb.Full.ShapeSyntax.ShaclcChecks
     - `ShapeSyntax.ShapeMapGrammar` — Sec. 2, 5, 6: the complete grammar and terminals, a
       total parser (2017 grammar and the editor's-draft grammar as a `Dialect`), and the JSON
       form of Example 1;
-    - `ShapeSyntax.ShapeMapExamples` — Examples 1 to 3 and checks of Sec. 3 and 4.
+    - `ShapeSyntax.ShapeMapExamples` — Examples 1 to 3 and checks of Sec. 3 and 4;
+    - `ShapeSyntax.Gap` — `appInfo` as a JSON-LD structure (argument) and the proof that the
+      printed Sec. 4 rule for the object of P is inconsistent.
   * SHACL Compact Syntax (SHACL Community Group draft, 9 January 2018,
     https://w3c.github.io/shacl/shacl-compact-syntax/):
     - `ShapeSyntax.ShaclcSyntax` — the ANTLR grammar: lexer rules, parser rules as abstract

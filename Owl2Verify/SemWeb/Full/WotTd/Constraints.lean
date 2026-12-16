@@ -200,17 +200,39 @@ def opsWellKnown (td : Json) : Bool :=
 
 /-- 5.3.1.6 "It is recommended that the values within instances and model of the VersionInfo
 Class follow the semantic versioning pattern, where a sequence of three numbers separated by a
-dot" (SEMVER pre-release and build suffixes not modelled). -/
+dot" (read with the grammar of [SEMVER] 2.0.0: no leading zeros, optional pre-release `-...` and build
+`+...` suffixes). -/
 def isSemver (s : String) : Bool :=
-  match splitCharL '.' s.toList with
-  | [a, b, c] => allDigitsL a && allDigitsL b && allDigitsL c
-  | _ => false
+  let isAlnumDash (c : Char) : Bool := isDigitC c || ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z') || c == '-'
+  -- SemVer 2.0.0 `<numeric identifier>`: "0" or a digit string without leading zero
+  let numId (l : List Char) : Bool := allDigitsL l && (l == ['0'] || l.head? != some '0')
+  -- SemVer 2.0.0 pre-release identifier: numeric identifier, or alphanumerics with a non-digit
+  let preId (l : List Char) : Bool :=
+    !l.isEmpty && l.all isAlnumDash && (if l.all isDigitC then numId l else true)
+  let buildId (l : List Char) : Bool := !l.isEmpty && l.all isAlnumDash
+  let cs := s.toList
+  let (rest, build) := match cs.splitAt (cs.findIdx (· == '+')) with
+    | (a, []) => (a, none)
+    | (a, _ :: b) => (a, some b)
+  let (core, pre) := match rest.splitAt (rest.findIdx (· == '-')) with
+    | (a, []) => (a, none)
+    | (a, _ :: b) => (a, some b)
+  (match splitCharL '.' core with
+    | [a, b, c] => numId a && numId b && numId c
+    | _ => false) &&
+  (pre.all fun p => (splitCharL '.' p).all preId) &&
+  (build.all fun b => (splitCharL '.' b).all buildId)
 
 /-- The recommendation of 5.3.1.6 on a TD's `version`. -/
 def versionSemverOk (td : Json) : Bool :=
   match td.get? "version" with
   | some v => (v.strAt? "instance").all isSemver && (v.strAt? "model").all isSemver
   | none => true
+
+example : isSemver "1.0.0" = true ∧ isSemver "1.0.0-alpha.1+build.5" = true ∧
+    isSemver "1.0.0+20130313144700" = true ∧ isSemver "1.0" = false ∧ isSemver "01.0.0" = false ∧
+    isSemver "1.0.0-01" = false ∧ isSemver "1.0.0-" = false ∧ isSemver "1.0.0-a..b" = false ∧
+    isSemver "1.0.0-x-y-z.--" = true ∧ isSemver "1.2.3.4" = false := by decide +kernel
 
 /-! ## 5.3.1.7 MultiLanguage and 6.3.2 Human-Readable Metadata -/
 
@@ -265,6 +287,20 @@ def titleTitlesCorrespond (td : Json) : Bool :=
 present"; whether negotiation took place is a parameter. -/
 def negotiatedLanguageOk (negotiated : Bool) (td : Json) : Bool :=
   !negotiated || (ctxLanguage td).isSome
+
+/-- 6.3.2 "When the default language has been negotiated successfully, TD documents SHOULD include
+the appropriate matching values for the members title and description in preference to
+MultiLanguage objects in titles and descriptions members": after a successful negotiation the
+document has a plain string `title` and uses no `titles` / `descriptions` MultiLanguage object. -/
+def negotiatedPrefersPlain (negotiated : Bool) (td : Json) : Bool :=
+  !negotiated || ((match td.get? "title" with | some (.str _) => true | _ => false) &&
+    (multiLanguageObjects td).isEmpty)
+
+example : negotiatedPrefersPlain true (.obj [("title", .str "Lampe")]) = true ∧
+    negotiatedPrefersPlain true (.obj [("title", .str "Lampe"),
+      ("titles", .obj [("de", .str "Lampe")])]) = false ∧
+    negotiatedPrefersPlain false (.obj [("titles", .obj [("de", .str "Lampe")])]) = true := by
+  decide +kernel
 
 /-! ## 5.3.2 Data schemas (structural conditions) -/
 

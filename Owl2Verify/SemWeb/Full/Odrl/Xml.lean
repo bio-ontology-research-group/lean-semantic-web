@@ -578,4 +578,21 @@ theorem xml_ex3_offer_without_assigner :
     (xmlToPolicy xmlEx3).mustViolations exCfg [] = [Req.offerAssigner] := by
   decide +kernel
 
+/-- VOC 5 "Implementations of ODRL expressions must be serialised using the UTF-8 character
+encoding": a serialisation is the byte sequence of a document, and it conforms exactly when it is
+well-formed UTF-8 (the delegated Unicode encoding is `ByteArray.validateUTF8`). -/
+def Utf8Serialised (bytes : ByteArray) : Prop := ByteArray.validateUTF8 bytes = true
+
+/-- The UTF-8 serialisation of a document text (an ODRL expression written as JSON-LD, RDF or
+XML text) conforms. -/
+def serialiseUtf8 (document : String) : ByteArray := document.toUTF8
+
+/-- A text with non-ASCII characters (the context's `odrl:` document, `é`) serialises to UTF-8
+that conforms; a lone byte `0xFF` does not. -/
+theorem utf8_serialisation_checks :
+    Utf8Serialised (serialiseUtf8 "{\"@context\": \"http://www.w3.org/ns/odrl.jsonld\", \"uid\": \"caf\u00e9\"}")
+    ∧ ¬ Utf8Serialised (ByteArray.mk #[0xFF]) := by
+  unfold Utf8Serialised serialiseUtf8
+  constructor <;> decide +kernel
+
 end Owl2Verify.SemWeb.Full.Odrl.Examples

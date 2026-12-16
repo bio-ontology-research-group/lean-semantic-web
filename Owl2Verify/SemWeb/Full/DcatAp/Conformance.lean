@@ -575,4 +575,23 @@ theorem cv_pairs_in_tables :
       if (rowsOf a).any (·.prop == r.prop) then none else some (r.prop, a)) =
       [("dcat:theme", "Catalogue")] := by decide +kernel
 
+/-- Legal Resource usage note: "In this data specification the use is restricted to instances of
+    this class that follow the (ELI) URI guidelines."  The guidelines are another document (the
+    European Legislation Identifier), so the test is an argument `eli`; an instance of
+    `eli:LegalResource` that is not an IRI accepted by `eli` is reported. -/
+def legalResourceIssues (eli : IRI → Bool) (g : Graph) : List Term :=
+  (g.instancesOf "http://data.europa.eu/eli/ontology#LegalResource").filter fun n =>
+    match n with
+    | .iri u => !eli u
+    | _ => true
+
+/-- With the test "starts with the ELI base `http://data.europa.eu/eli/`" an instance of a
+    legal resource under that base is accepted, a blank node and an IRI elsewhere are not. -/
+example :
+    let g : Graph := [⟨.iri "http://data.europa.eu/eli/dir/2019/1024/oj", rdfType, .iri "http://data.europa.eu/eli/ontology#LegalResource"⟩,
+                      ⟨.iri "http://example.org/law", rdfType, .iri "http://data.europa.eu/eli/ontology#LegalResource"⟩,
+                      ⟨.bnode "b", rdfType, .iri "http://data.europa.eu/eli/ontology#LegalResource"⟩]
+    legalResourceIssues (fun u => u.startsWith "http://data.europa.eu/eli/") g =
+      [.iri "http://example.org/law", .bnode "b"] := by decide +kernel
+
 end Owl2Verify.SemWeb.Full.DcatAp

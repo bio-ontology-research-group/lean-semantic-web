@@ -59,6 +59,15 @@ def requirements : List Req := [
   ⟨"attached-root-id", "Structure / Attached", .must, attachedRootId⟩,
   ⟨"website-location", "Structure / Website", .must, websiteLocation⟩,
   ⟨"preview-not-in-hasPart", "Structure / Website", .shouldNot, fun _ d => previewNotInHasPart d⟩,
+  ⟨"website-valid-html5", "Structure / Website", .must, fun env _ => env.preview.validHtml5⟩,
+  ⟨"preview-static-root-metadata", "Structure / Website", .should,
+    fun env _ => env.preview.staticRootMetadata⟩,
+  ⟨"preview-referenced-entities", "Structure / Website", .should,
+    fun env _ => env.preview.referencedEntitiesShown⟩,
+  ⟨"preview-keys-linked", "Structure / Website", .should,
+    fun env _ => env.preview.keysLinkedToDefinition⟩,
+  ⟨"preview-extra-resources", "Structure / Website", .should,
+    fun env _ => env.preview.extraResourcesInFilesDir⟩,
   ⟨"self-contained", "Structure / Self-describing", .should, fun _ d => selfContained d⟩,
   ⟨"detached-file-name", "Structure / Types", .should, detachedFileName⟩,
   ⟨"detached-root-absolute", "Structure / Detached", .should, detachedRootAbsolute⟩,
@@ -67,6 +76,7 @@ def requirements : List Req := [
   ⟨"entity-has-id", "Metadata / Common principles 1", .must, fun _ d => allHaveId d⟩,
   ⟨"entity-has-type", "Metadata / Common principles 2", .must, fun _ d => allHaveType d⟩,
   ⟨"type-includes-schema", "Metadata / Common principles 3", .should, typeIncludesSchema⟩,
+  ⟨"properties-applicable", "Metadata / Common principles 5", .should, propertiesApplicable⟩,
   ⟨"entity-named", "Metadata / Common principles 4", .should, fun _ d => allNamed d⟩,
   ⟨"refs-use-id-form", "Metadata / Common principles 6", .must, fun _ d => refsUseIdForm d⟩,
   ⟨"reachable-from-root", "Metadata / Common principles 7", .should, fun _ d => reachableFromRoot d⟩,
@@ -223,9 +233,9 @@ def requirementCounts : Nat × Nat × Nat :=
   ((requirements.filter (·.level.isMust)).length, (requirements.filter (·.level.isShould)).length,
    (requirements.filter (·.level == .informal)).length)
 
-/-- The table has 106 rows: 41 absolute requirements, 60 recommendations and 5 informal ones
+/-- The table has 112 rows: 42 absolute requirements, 65 recommendations and 5 informal ones
 (a count of this translation's table, not a figure of the specification). -/
-theorem requirementCounts_eq : requirementCounts = (41, 60, 5) ∧ requirements.length = 106 := by
+theorem requirementCounts_eq : requirementCounts = (42, 65, 5) ∧ requirements.length = 112 := by
   decide
 
 /-- Conformance means each MUST check holds. -/

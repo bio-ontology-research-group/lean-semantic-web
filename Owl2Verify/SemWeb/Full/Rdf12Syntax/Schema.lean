@@ -290,4 +290,22 @@ theorem registry_vs_xml_vocabulary :
        cps! "datatype", cps! "li", cps! "nodeID", cps! "parseType", cps! "resource", cps! "version"] := by
   decide +kernel
 
+/-- Schema 3.6: the local names (in `http://www.w3.org/2001/XMLSchema#`) of the RDF-compatible
+XSD datatypes, in the order of the list (core types, IEEE floating point, time and date,
+recurring and partial dates, duration, limited-range integers, binary data, miscellaneous). -/
+def rdfCompatibleXsd : List Text :=
+  [cps! "string", cps! "boolean", cps! "decimal", cps! "integer",
+   cps! "double", cps! "float", cps! "date", cps! "time",
+   cps! "dateTime", cps! "dateTimeStamp", cps! "gYear", cps! "gMonth",
+   cps! "gDay", cps! "gYearMonth", cps! "gMonthDay", cps! "duration",
+   cps! "yearMonthDuration", cps! "dayTimeDuration", cps! "byte", cps! "short",
+   cps! "int", cps! "long", cps! "unsignedByte", cps! "unsignedShort",
+   cps! "unsignedInt", cps! "unsignedLong", cps! "positiveInteger", cps! "nonNegativeInteger",
+   cps! "negativeInteger", cps! "nonPositiveInteger", cps! "hexBinary", cps! "base64Binary",
+   cps! "anyURI", cps! "language", cps! "normalizedString", cps! "token",
+   cps! "NMTOKEN", cps! "Name", cps! "NCName"]
+
+theorem rdfCompatibleXsd_count : rdfCompatibleXsd.length = 39 ∧ rdfCompatibleXsd.Nodup := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.Rdf12Syntax.Schema

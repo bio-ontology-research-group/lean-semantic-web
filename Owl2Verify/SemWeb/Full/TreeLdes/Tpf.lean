@@ -97,6 +97,16 @@ not formalised.) -/
 def EstimateExactSmall (D : List Triple) (pageSize : Nat) (f : Fragment) : Prop :=
   (matching D f.sel).length < pageSize → estimate f = some (matching D f.sel).length
 
+/-- Data: "These triples SHOULD be ordered in some consistent way, such that Triple Pattern
+Fragments can be paged consistently."  `lt` is the ordering the server fixes for all fragments of
+the dataset (a strict total order on triples); the data of a fragment is listed in that order, so
+every fragment and every page of it follows the same sequence. -/
+def StrictTotalOn (lt : Triple → Triple → Prop) : Prop :=
+  (∀ a, ¬ lt a a) ∧ (∀ a b c, lt a b → lt b c → lt a c) ∧ (∀ a b, a ≠ b → lt a b ∨ lt b a)
+
+def DataConsistentOrder (lt : Triple → Triple → Prop) (f : Fragment) : Prop :=
+  List.Pairwise lt f.data
+
 /-- Metadata: "it is RECOMMENDED to add a triple with the same subject and object and the
 hydra:totalItems predicate". -/
 def HasTotalItems (f : Fragment) : Prop :=

@@ -116,17 +116,21 @@ def startsBN (s : String) : Bool :=
   | '_' :: ':' :: _ => true
   | _ => false
 
-/-- Section 3: "Blank node subjects are named using a string conforming to the nodeID
-    production in Turtle. For example: _:A1" (read as Turtle 1.1 BLANK_NODE_LABEL). -/
-def nodeIDOk (s : String) : Bool :=
-  match s.toList with
-  | '_' :: ':' :: cs => isBNLabel cs
-  | _ => false
-
-/-- IRI syntax, a parameter.  Assumed: no IRI starts with `_:`. -/
+/-- IRI syntax (RFC 3987) and the Turtle `nodeID` production, both parameters.  Assumed: no IRI
+    starts with `_:`.  `nodeID` is "the nodeID production in Turtle" (Section 3; Turtle 1.1 has
+    BLANK_NODE_LABEL, see Observations), applied to the label after `_:`; the default is
+    `isBNLabel`, the BLANK_NODE_LABEL grammar. -/
 structure IriCheck where
   ok : String → Bool
   noBN : ∀ u, ok u = true → startsBN u = false
+  nodeID : List Char → Bool := isBNLabel
+
+/-- Section 3: "Blank node subjects are named using a string conforming to the nodeID
+    production in Turtle. For example: _:A1". -/
+def nodeIDOk (ic : IriCheck) (s : String) : Bool :=
+  match s.toList with
+  | '_' :: ':' :: cs => ic.nodeID cs
+  | _ => false
 
 /-! ## Section 3: structure of an RDF/JSON document -/
 
@@ -158,7 +162,7 @@ def validValueObj (ic : IriCheck) : JVal → Bool
     keysNodup kvs && kvs.all (fun kv => valueKeys.contains kv.1) &&
     (match kvs.lookup "type", kvs.lookup "value" with
      | some (.str "uri"), some (.str v) => ic.ok v
-     | some (.str "bnode"), some (.str v) => nodeIDOk v
+     | some (.str "bnode"), some (.str v) => nodeIDOk ic v
      | some (.str "literal"), some (.str _) => langOk kvs && datatypeOk ic kvs
      | _, _ => false)
   | _ => false
@@ -175,7 +179,7 @@ def validSubjectObj (ic : IriCheck) : JVal → Bool
 
 /-- A root key: a subject IRI, or `_:` followed by a blank node label. -/
 def subjKeyOk (ic : IriCheck) (k : String) : Bool :=
-  if startsBN k then nodeIDOk k else ic.ok k
+  if startsBN k then nodeIDOk ic k else ic.ok k
 
 /-- Section 3: "A conforming RDF/JSON document consists of a single JSON object called the
     root object.  Each unique subject in the set of triples is represented as a key in the
@@ -338,14 +342,14 @@ def serialize (g : JGraph) : JVal :=
 /-- A subject is an IRI or a blank node with a Turtle label. -/
 def validSubj (ic : IriCheck) : JTerm → Prop
   | .iri u => ic.ok u = true
-  | .bnode l => isBNLabel l.toList = true
+  | .bnode l => ic.nodeID l.toList = true
   | .lit _ _ _ => False
 
 /-- An object term: IRI, labelled blank node, or literal (non-empty language tag with
     datatype `rdf:langString`, or a datatype IRI). -/
 def validObj (ic : IriCheck) : JTerm → Prop
   | .iri u => ic.ok u = true
-  | .bnode l => isBNLabel l.toList = true
+  | .bnode l => ic.nodeID l.toList = true
   | .lit _ dt lang =>
     match lang with
     | some L => L ≠ "" ∧ dt = rdfLangString
@@ -436,7 +440,7 @@ theorem convert_serialize_mem (ic : IriCheck) (g : JGraph) (hg : WFGraph ic g) (
 theorem startsBN_bn (l : String) : startsBN ("_:" ++ l) = true := by
   unfold startsBN; rw [toList_bn]; rfl
 
-theorem nodeIDOk_bn (l : String) : nodeIDOk ("_:" ++ l) = isBNLabel l.toList := by
+theorem nodeIDOk_bn (ic : IriCheck) (l : String) : nodeIDOk ic ("_:" ++ l) = ic.nodeID l.toList := by
   unfold nodeIDOk; rw [toList_bn]; rfl
 
 theorem subjKey_inj (ic : IriCheck) (s s' : JTerm) (h : validSubj ic s) (h' : validSubj ic s')
@@ -452,7 +456,7 @@ theorem subjKeyOk_subjKey (ic : IriCheck) (s : JTerm) (h : validSubj ic s) :
     simp only [subjKeyOk, subjKey, ic.noBN u h]
     exact h
   | bnode l =>
-    simp only [subjKeyOk, subjKey, startsBN_bn, nodeIDOk_bn, ↓reduceIte]
+    simp only [subjKeyOk, subjKey, startsBN_bn, nodeIDOk_bn ic, ↓reduceIte]
     exact h
   | lit _ _ _ => exact h.elim
 
@@ -466,7 +470,7 @@ theorem validValueObj_valueObj (ic : IriCheck) (o : JTerm) (h : validObj ic o) :
   | bnode l =>
     simp only [validValueObj, valueObj, valueKvs]
     simp only [validObj] at h
-    simp [keysNodup, valueKeys, List.lookup, nodeIDOk_bn, h]
+    simp [keysNodup, valueKeys, List.lookup, nodeIDOk_bn ic, h]
   | lit lex dt lang =>
     cases lang with
     | some L =>
@@ -520,6 +524,23 @@ theorem parse_serialize (ic : IriCheck) (g : JGraph) (hg : WFGraph ic g) :
     ∃ g', parse ic (serialize g) = some g' ∧ ∀ t, t ∈ g' ↔ t ∈ g :=
   ⟨convert (serialize g), by simp [parse, wfDoc_serialize ic g hg],
     convert_serialize_mem ic g hg⟩
+
+/-- An RDF/JSON document is a JSON text (RFC 4627): reading it first needs the JSON text
+    grammar, the explicit argument `jsonParse` (delegated to RFC 4627; `none` on a text that is
+    not JSON). -/
+def parseText (ic : IriCheck) (jsonParse : String → Option JVal) (text : String) : Option JGraph :=
+  (jsonParse text).bind (parse ic)
+
+/-- Writing: the JSON text printer `jsonPrint` (RFC 4627, delegated) applied to the serialization. -/
+def serializeText (jsonPrint : JVal → String) (g : JGraph) : String := jsonPrint (serialize g)
+
+/-- The text round trip, for a JSON parser that inverts the printer. -/
+theorem parseText_serializeText (ic : IriCheck) (jsonParse : String → Option JVal)
+    (jsonPrint : JVal → String) (hrt : ∀ j, jsonParse (jsonPrint j) = some j)
+    (g : JGraph) (hg : WFGraph ic g) :
+    ∃ g', parseText ic jsonParse (serializeText jsonPrint g) = some g' ∧ ∀ t, t ∈ g' ↔ t ∈ g := by
+  obtain ⟨g', h1, h2⟩ := parse_serialize ic g hg
+  exact ⟨g', by simp [parseText, serializeText, hrt, h1], h2⟩
 
 /-! ## Appendix A -/
 

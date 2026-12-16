@@ -13,7 +13,7 @@
 
 ## Summary
 
-- Inventory: 71 items: 56 full, 6 simplified, 4 parameter, 5 omitted. One row per schema object type, per mapping rule, per normative statement of the README, plus rows for the non-normative sections (omitted).
+- Inventory: 71 items: 56 full, 6 simplified, 4 parameter, 0 omitted, 5 informative rows (not counted). One row per schema object type, per mapping rule, per normative statement of the README, plus rows for the non-normative sections (omitted).
 - Lean: 2327 lines in 6 files (largest 592 lines); 75 theorems, no `example`s. 35 theorems check the documents' examples and the example files (`OboGraphs.Examples`): 34 by `decide` / `decide +kernel`, one (`uberon_same_models`) by applying the main theorem; 6 more are `decide` checks on the schema (`OboGraphs.Json`); the other 34 are general proofs (`OboGraphs.Proofs`, `OboGraphs.Model`, `CE.semAll_iff`).
 - How it is organised. The JSON level is a JSON value type plus the JSON Schema fragment the schema files use (`type`, `id`, `properties`, `items`, `enum`, `$ref`), with a validator; the three schema files are transcribed as data and the transcription was checked by rendering it back to JSON and comparing with the files (equal for all three). The object model has one Lean type per schema object; `decodeDocument` accepts exactly the schema-valid JSON values. The OWL mapping is one function per rule of the mapping document, assembled by `fromOwl` into a graph plus the list of untranslated axioms. In the other direction `Graph.axioms` reads a graph as OWL axioms. Main results: `fromOwl_sound` (every model of an ontology is a model of its graph's reading), `fromOwl_complete` (every model of the graph's reading satisfies every translated axiom), `fromOwl_same_models`, `fromOwl_partition` (every axiom is translated or listed as untranslated), `synonym_routes_agree` (the OBO-syntax route and the OWL route give the same synonym entry). All hold for any annotation vocabulary and configuration, provided the node types fit the ontology (`tyFits`, a decidable check). The main theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 - The three most important limits, in plain words: (1) YAML reading, JSON-LD context processing (expanding compact identifiers) and the OBO annotation vocabulary are parameters; only a toy context expansion and the OBO vocabulary are given as instances. (2) The OWL side is a small fragment with exactly the constructs the mapping names; all other class expressions and axioms are opaque catch-all constructors (`CE.other`, `Axiom.other`) that the mapping leaves untranslated. Annotations are strings (literal and IRI values not distinguished), with only one level of annotations on annotations. (3) The texts leave several choices open, and each one is fixed in a stated way: the edge member name (schema `sub`, not the README's `subj`), where logical definitions and all-values-from edges go, the representative of an equivalence set, which context wins, and which strings are identifiers. Meta nesting is bounded by fuel (8 levels when decoding, 40 schema steps when validating).
@@ -26,7 +26,7 @@
 | README intro, Overview | The YAML form | `YamlReader`, `decodeYamlDocument` | parameter | YAML parsing is delegated: a reader from text to `Json`. |
 | README intro | Core example `forelimb SubClassOf limb` | `readmeCore`, `readmeCore_valid`, `readmeCore_subj_lost` | full | Shows Observation 1. |
 | README intro | "Additional optional fields allow increased expressivity" | every field `Option` / list; `empty_document_valid` | full | |
-| README Motivation | Why not obo-format or OWL | - | omitted | Non-normative. |
+| README Motivation | Why not obo-format or OWL | - | informative | Non-normative. |
 | README Overview | Two levels, basic and expressive | `Graph.isBasic` | full | |
 | README Basic OBO Graphs | Property-labelled graph; form `{"graphs":[{"nodes":[..],"edges":[..]}]}` | `GraphDocument`, `Graph`, `Node`, `Edge` | full | |
 | README Basic OBO Graphs | Uberon example (four nodes, two part-of and two is_a edges) | `readmeUberon`, `readmeUberon_decodes`, `readmeUberon_basic`, `readmeUberon_roundtrip`, `uberon_fromOwl` | full | Decoded with `sub` (Observation 1). |
@@ -42,9 +42,9 @@
 | README Expressive OBO Graphs | equivalenceSet: "a direct equivalence axiom between" named classes | `ensOf`, `ensAxiom`, `ens_rule`, `ens_fromOwl` | simplified | No mapping rule is given; the rule taken is "equivalence of two or more named classes". The representative is the `Config.representative` choice (Observation 7). |
 | README Expressive OBO Graphs | logicalDefinitionAxiom for genus-differentia definitions | `ldaOf` (see mapping rows) | full | |
 | README Comparison with BBOP-Graphs | "in obographs a GraphDocument is a holder for multiple graphs" | `GraphDocument.graphs` | full | |
-| README Comparison with BBOP-Graphs | "meta objects are underspecified in bbop-graphs" | - | omitted | Comparison only. |
+| README Comparison with BBOP-Graphs | "meta objects are underspecified in bbop-graphs" | - | informative | Comparison only; states no requirement. |
 | README Comparison with SciGraph | "anything outside the BOG pattern is mapped to a custom object" | expressive members of `Graph` | full | |
-| README Running the converter ... Javascript | Converter, Maven, Gradle, development, release, JavaScript | - | omitted | Non-normative tooling. |
+| README Running the converter ... Javascript | Converter, Maven, Gradle, development, release, JavaScript | - | informative | Non-normative tooling. |
 | schema/README | "The JSON schema is currently automatically derived from the object model" | `OboGraphs.Model` types mirror the schema | full | Derivation itself (Java) not checked. |
 | schema/README | "For Basic OBO Graphs, all properties under "graphs" can be ignored, except for: nodes, edges" | `Graph.toBasic`, `toBasic_isBasic`, `toBasic_idem`, `toBasic_nodes`, `toBasic_edges`, `ld_toBasic` | full | |
 | schema files | Meaning of the JSON Schema keywords used (`type`, `id`, `properties`, `items`, `enum`, `$ref`; no `required`, no `additionalProperties`) | `Schema`, `Schema.valid`, `Schema.ids`, `resolveRef`, `extra_members_allowed`, `node_type_enum` | full | No `$schema` is declared; the keywords used mean the same in drafts 3 and 4. An unresolvable `$ref` fails (choice; does not occur). |
@@ -64,7 +64,7 @@
 | subschemas | obographs-graph-schema.json (Graph with inline Meta) | `graphSubschema`, `graphSubschema_defines_refs` | full | |
 | subschemas | obographs-meta-schema.json (Meta) | `metaSubschema` | full | |
 | schema files | Recursive Meta (`meta` inside property values, `$ref` Meta) | `decodeMeta`, `encodeMeta`, `metaFuel`, `schemaFuel` | simplified | Fuel bounds the depth: 8 Meta levels when decoding, 40 schema steps when validating. |
-| Mapping, intro | Reference implementation FromOwl | - | omitted | Implementation, not text; read only to fix the placement choices in Observations 3 and 7. |
+| Mapping, intro | Reference implementation FromOwl | - | informative | Names an implementation; states no requirement on documents. Read only to fix the placement choices in Observations 3 and 7. |
 | Mapping, URIs and Context objects | "Every identifier in an OBO Graph is iterpreted as a URI ... compacted URIs ... JSON-LD context object" | `CurieEnv`, `Graph.expandIds` | parameter | Which members are identifiers is a choice (Observation 5). |
 | Mapping, URIs and Context objects | "Context objects may be at the level of the graph document or an individual graph" | `effectiveContext`, `GraphDocument.expandIds`, `Graph.context` | simplified | The graph's own context wins; how the two combine is not said (Observation 4). |
 | Mapping, Nodes | "All nodes go in a nodes array object, placed immediately under the graph object" | `Graph.nodes` | full | |
@@ -82,7 +82,7 @@
 | Mapping, Property Chain Axioms | `P SubPropertyChain: P1 o P2` ⟹ `predicateId: P, chainPredicateIds: [P1, P2]` | `chainOf`, `chainAxiom`, `chain_rule`, `abox_chains` | full | Any chain length, named properties. |
 | Mapping, Domain and Range Axioms | `P Domain: D Range: R` ⟹ `predicateId: P, domainClassIds: [D], rangeClassIds: [R]` | `domainOf`, `rangeOf`, `domFor`, `ranFor`, `domainRangeAxiomsOf`, `drAxioms`, `dr_sound`, `dr_complete`, `abox_domains`, `domain_range_grouped` | full | One object per property. |
 | Mapping, ABox | `I Facts: P J` ⟹ `I P J` | `edgeOf`, `abox_edges` | full | |
-| Mapping, ABox | "TODO: Negative ObjectPropertyAssertions" | `Axiom.negativeObjectPropertyAssertion` (always untranslated) | omitted | The text gives no rule. |
+| Mapping, ABox | "TODO: Negative ObjectPropertyAssertions" | `Axiom.negativeObjectPropertyAssertion` (always untranslated) | informative | The text is a TODO and gives no rule, so it states no requirement. |
 | Mapping, ABox | `I Types: C` ⟹ `I type C` | `edgeOf`, `abox_edges` | full | |
 | Mapping, ABox | `I Types: P some D` ⟹ `I P D` ("STATUS: UNIMPLEMETED") | `edgeOf`, `Config.unimplementedRules`, `patterns` | full | As for value restrictions. |
 | Mapping, Meta objects | Meta at five levels: GraphDocument, Graph, Node, Edge, Axiom | `metaObj` fields of all five | full | `fromOwl` has no OWL source for document-level Meta and leaves it empty. |

@@ -11,8 +11,8 @@
 
 ## Summary
 
-- Inventory: 157 items (YAML-LD with the extended-profile note 57, Streaming JSON-LD 38, CBOR-LD 62): 108 full, 22 simplified, 10 parameter, 17 omitted. Omitted rows are non-normative sections (introductions, considerations, acknowledgements, administrative registration text) and a few MAY-level options of the streaming serializer and of the YAML-LD API note. All three documents were reached and covered.
-- Lean: 4,777 lines in 12 files; 101 theorems, no `example`s. 67 are `decide +kernel` / `decide` / `rfl` checks of examples and test cases in the three check files (YAML-LD 29, Streaming 18, CBOR-LD 20; many bundle several cases), the other 34 are general proofs and small lemmas (`roundTrip`, `roundTripStream` and their 19 lemmas, `readNat_showNat`, `defaultGraph_streamingForm`, `tagPrefix_head`, `comment_whitespace`, ...). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`; the main theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`.
+- Inventory: 157 rows (YAML-LD with the extended-profile note, Streaming JSON-LD, CBOR-LD): 110 full, 14 simplified, 14 parameter, 2 omitted, 17 informative. The two omitted rows are the JSON-LD API output-as-YAML updates of the note and the Streaming conformance clause (both need the JSON-LD algorithms). All three documents were reached and covered.
+- Lean: 4,883 lines in 12 files; 101 theorems, no `example`s. 67 are `decide +kernel` / `decide` / `rfl` checks of examples and test cases in the three check files (YAML-LD 29, Streaming 18, CBOR-LD 20; many bundle several cases), the other 34 are general proofs and small lemmas (`roundTrip`, `roundTripStream` and their 19 lemmas, `readNat_showNat`, `defaultGraph_streamingForm`, `tagPrefix_head`, `comment_whitespace`, ...). No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`; the main theorems depend at most on `propext`, `Classical.choice`, `Quot.sound`.
 - How it is organised. YAML-LD follows the YAML processing stages: bytes (UTF-8 decoded here) → presentation (character-level grammar a parameter; comments in the presentation tree and stripped) → serialization tree `SNode` (anchors, aliases, explicit tags, plain/quoted scalars) → representation graph `RGraph` (indices, so sharing and cycles are representable; `compose`) → internal representation (`constructG`, plus an equivalent one-pass loader `loadDoc` on the tree; both are checked to agree on every example). Dump goes back to the serialization tree. Streaming JSON-LD is a set of decidable checks on JSON objects that keep entry order, a streaming deserializer as an entry-by-entry machine with a buffer, the five quad-ordering recommendations as checks, and two serializers. CBOR-LD has a CBOR data-item type with byte encoding/decoding, the extended internal representation, exact binary-float decoding, and every algorithm of §7 as a total function in the `Except` monad, run end to end on a sample document (`roundTrip_semantic`).
 - The three most important limits, in plain words: (1) Parsing YAML text itself is not modelled: the examples are given as the trees a YAML 1.2 parser would produce, written by hand; likewise JSON-LD processing proper (expansion, contexts for streaming, toRdf) is outside the module, so the test suites' expected expanded outputs are compared at the level of the value that expansion starts from, and streaming IRI expansion is a parameter. (2) Floating point is not modelled as IEEE doubles: numbers are exact decimals; CBOR floats are decoded exactly and encoded exactly when possible, with rounding a parameter; the ECMAScript date parser is implemented only for the standard Date Time String Format. (3) Where the text cannot be run as written, a stated reading is used (CBOR-LD Revert Term Map loop, missing guards for absent scoped contexts, the xsd:dateTime decoder), each recorded under Observations; the general claim that the streaming deserializer raises the key-order error for every bad document, and that the graph-based and one-pass YAML loaders always agree, are checked on examples, not proved.
 
@@ -22,18 +22,18 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, Status, 1.1, 1.3 | Introductory text, namespace prefixes | - | omitted | Non-normative. |
+| Abstract, Status, 1.1, 1.3 | Introductory text, namespace prefixes | - | informative | Non-normative. |
 | 1 | Example 1 (introductory document) and its JSON-LD form (Example 2) | `ex1`, `ex2`, `example1_2`, `example2_roundTrip` | full | Folded scalar written already folded (presentation is the parser's job). |
 | 1.2 | "YAML-LD stream": zero or more documents, one per file/body | `streamProcess`, `loadBytes` | full | |
 | 1.2 | "YAML-LD document": converts to a valid JSON-LD document | `BasicProfileDoc` | parameter | "valid JSON-LD document" is the parameter `isJsonLd`. |
 | 1.2 | Imported YAML terms (representation graph, node, scalar, sequence, mapping, anchor, tag, alias) | `SNode`, `PNode`, `RNode`, `RGraph` | full | |
 | 2 | Basic profile: transformable to JSON-LD and back without loss | `BasicProfileDoc`, `roundTrip` | full | "semantic information" read as the internal representation (Observation 4). |
-| 2 | `profile-error` "does not satisfy Conformance" | `profileCheck`, `LoadErr.profileError` | simplified | Depends on the `isJsonLd` parameter. |
-| 2.1 | "YAML-LD supports JSON-LD 1.1 and later" | - | omitted | No JSON-LD processing in this module. |
+| 2 | `profile-error` "does not satisfy Conformance" | `profileCheck`, `LoadErr.profileError` | parameter | Conformance is "valid JSON-LD document", the parameter `isJsonLd` (JSON-LD 1.1); the check itself is translated. |
+| 2.1 | "YAML-LD supports JSON-LD 1.1 and later" | - | informative | States no requirement (a statement of the base versions). |
 | 2.1 | MUST use a YAML 1.2 implementation | `YamlSyntax` (parameter), `norway`, `coreTable` | parameter | The grammar is a parameter; the 1.2-vs-1.1 difference that matters (tag resolution) is translated. |
-| 2.1 | MAY use `%YAML` directive | `PDoc.directives` | simplified | Directives carried, no semantics. |
+| 2.1 | MAY use `%YAML` directive | `PDoc.directives` | informative | A permission; directives are carried in `PDoc.directives`. |
 | 2.2 | MUST pass the YAML-LD, JSON-LD API, Framing suites except `json-ld-1.0` cases | `SuiteConformant`, `TestCase` | parameter | Suites and the pass relation are parameters. |
-| 3, 3.1 | JSON vs YAML comparison table | - | omitted | Non-normative; its YAML-LD column is enforced by §4. |
+| 3, 3.1 | JSON vs YAML comparison table | - | informative | Non-normative; its YAML-LD column is enforced by §4. |
 | 3.2 | Goal: JSON-LD → YAML → JSON-LD without loss | `roundTrip`, `roundTripStream` | full | Proved for every value with map/array/null top level. |
 | 4 | Load direction through the YAML stages | `loadBytes`, `loadDoc`, `loadDocG` | full | |
 | 4 | Dump "producing a conforming YAML-LD stream from a JSON-compatible internal representation" | `dumpNode`, `dumpStream` | full | Numbers carry `!!int` / `!!float` Core Schema tags. |
@@ -56,18 +56,18 @@
 | 4.4.2 | Mapping keys MUST be `str` scalars, else `mapping-key-error` (Example 6) | `constructAt`, `loadEntries`, `keyNodeTag`, `example6`, `test_mapping_keys`, `test_quoted_key` | full | Duplicate keys: Observation 22. |
 | 4.4.3 | JSON literals (non-normative; Examples 7-8) | `example7_8` | full | |
 | 5 | `YamlLdErrorCode` | `LoadErr`, `LoadErr.code` | full | Plus JSON-LD's `loading document failed`. |
-| 6, 7 | Security, privacy | - | omitted | Non-normative. |
+| 6, 7 | Security, privacy | - | informative | Non-normative. |
 | 8 | YAML 1.1 "Norway problem" | `norway` | full | |
 | 9 | Script content MUST be preserved as-is | `loadHtml` (content passed unchanged), `example9` | full | |
-| 9 | `extractAllScripts`; each selected script MUST follow Stream Processing | `loadHtml`, `html_tests` | simplified | Script selection without fragment identifiers. |
+| 9 | `extractAllScripts`; each selected script MUST follow Stream Processing | `loadHtmlWith`, `loadHtml`, `selectScripts`, `html_tests` | parameter | The script selection "as defined by [JSON-LD11-API]" (with fragment identifiers) is the argument `select`; the loading of each selected script is translated. |
 | A.1 | Media type `application/ld+yaml`, extensions `.yaml`, `.yamlld` | `mediaType`, `fileExtensions` | full | |
 | A.1 | `profile`: list of space-separated URIs | `profileUris` | full | |
 | A.1 | Profile value MUST be quoted if it contains special characters such as whitespace | `profileParamOk`, `test_profile_param` | simplified | Whitespace only; the full special-character set is RFC 9110's. |
 | A.1 | Server SHOULD honour recognised profiles, MUST ignore unrecognised ones | `ServerProfileChoice.Must`, `.Should` | full | |
 | A.1 | `http://www.w3.org/ns/json-ld#extended` | `extendedProfileIri` | full | |
-| A.1 | URIs vs IRIs (RFC 3987 §3) | - | omitted | Delegated conversion, not used elsewhere. |
-| A.1 | Remaining registration template | - | omitted | Administrative. |
-| B, C, D | Comments rationale, acknowledgements, references | - | omitted | Non-normative. |
+| A.1 | URIs vs IRIs (RFC 3987 §3) | - | informative | "It might therefore be necessary to convert": no requirement. |
+| A.1 | Remaining registration template | - | informative | Template fields (encoding, security, contact) state no requirement beyond those already listed. |
+| B, C, D | Comments rationale, acknowledgements, references | - | informative | Non-normative. |
 | Note | Extended internal representation (literals, language-tagged strings) | `XJson` | full | |
 | Note | Converting a stream / document / sequence / mapping | `loadNode`, `loadDoc` with `extBuilder` | full | Same steps as the basic profile. |
 | Note | Converting a scalar: `tag:yaml.org,2002:` → Core Schema; `i18n#` without `_` → language string; else RDF literal | `extScalar`, `test_i18n`, `test_other1_extended` | full | Non-core `yaml.org` tags: error (choice). |
@@ -77,16 +77,16 @@
 | Note | Extended → internal representation (boolean, numeric types, other literals) | `XJson.toBasic`, `numericXsd` | full | Choices for unparsable lexical forms. |
 | Note | `processingMode` `yaml-ld-extended` | `Profile`, `loadDocProfile` | full | |
 | Note | `fromRdf` / `toRdf` updates | `fromRdfExtended`, `toRdfExtended`, `test_fromRdf` | simplified | Only the changed step; the JSON-LD algorithms around it are not here. |
-| Note | `%YAML` / `%TAG` directives on output (SHOULD / MAY) | - | omitted | Presentation detail. |
+| Note | `%YAML` / `%TAG` directives on output (SHOULD / MAY) | `DirectivesRecommended`, `DirectivesRecommendedB`, `yamlDirectiveVersion?`, `directives_recommended` | full | The SHOULD (extended mode: a `%YAML` directive of version at least 1.2) is a predicate on a presentation document; the MAY on `%TAG` and directives restricts nothing. |
 | Note | API: compact/expand/flatten/frame/fromRdf output as YAML | - | omitted | JSON-LD API algorithms are not in this module. |
 
 ### Streaming JSON-LD
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, 1 | Introduction | - | omitted | No formal content. |
+| Abstract, 1 | Introduction | - | informative | No formal content. |
 | 2 | Conforming Streaming RDF Deserializer / Serializer (JSON-LD conformance minus exceptions) | - | omitted | Needs full JSON-LD toRdf / fromRdf. |
-| 2 | Implementations may differ if results are indistinguishable | - | omitted | No formal content beyond the algorithms. |
+| 2 | Implementations may differ if results are indistinguishable | - | informative | No formal content beyond the algorithms. |
 | 3.1 | Key order conveys no meaning (Examples 1-2) | `examples1_2_stream` | full | Same triples; buffer 0 vs 3. |
 | 3.2 | Keys of each JSON node MUST be ordered @context, @type, other | `KeyClass`, `classify`, `keysOrdered`, `requiredOk`, `RequiredOrder` | full | "JSON node" reading: Observation 3. |
 | 3.2 | Each key optional; present ones in order | `keysOrdered` | full | |
@@ -107,9 +107,9 @@
 | 4.2 | Rec. 5 object with same-term subject | `rec5` | full | |
 | 4.2 note | Sorting by graph, subject, predicate, object gives 1-3 | `sortQuads`, `examples12_13` | simplified | Checked on an example, not proved. |
 | 4.2 | "streaming RDF dataset form" = at least one recommendation | `StreamingRdfForm`, `defaultGraph_rec1`, `defaultGraph_streamingForm` | full | Observation 5. |
-| 4.3 | Examples 16-25 | `examples16_17`, `examples20_21`, `example22`, `example24` | simplified | 18/19 are 12/14; 23 and 25 need the merges not implemented (Observation 8). |
-| 5 | Processors MAY stream such documents | - | omitted | No formal content. |
-| 5.1 | Character-by-character reading MAY | `streamNode` | simplified | Entry by entry over a parsed ordered tree. |
+| 4.3 | Examples 16-25 | `examples16_17`, `examples20_21`, `example22`, `example24` | informative | Examples; checks are given for 16-17, 20-22 and 24; 18/19 repeat 12/14 and 23/25 are inconsistent (Observation 8). |
+| 5 | Processors MAY stream such documents | - | informative | No formal content. |
+| 5.1 | Character-by-character reading MAY | `streamNode` | informative | A permission; the machine reads entry by entry. |
 | 5.1 | MUST assume required order; error "invalid streaming key order" | `ThrowsOnBadOrder`, `StreamErr`, `streamNode`, `examples_stream_errors`, `test_se_deserializer` | full | The clause is a `Prop` over any deserializer; the reference one is checked on all nine tests, not proved in general. |
 | 5.1 | @context first; inherits from parents | `Expander` | parameter | Context processing delegated. |
 | 5.1 | @type: type-scoped contexts; rdf:type triples buffered until the subject is known | `streamNode` (`emit`, buffer) | simplified | Type-scoped contexts inside the expander parameter. |
@@ -120,14 +120,14 @@
 | 5.2 | SHOULD NOT assume the dataset follows the form in full | total serializers | full | |
 | 5.2 | Base case: one node/graph object per quad | `serializeBase` | full | |
 | 5.2 | Optimisations depending on neighbouring triples | `serializeGrouped`, `runs` | simplified | Graph, subject, predicate grouping; not rec 4/5 merges. |
-| 5.2 | Compaction with a context MAY | - | omitted | Optional. |
-| 5.2 | Alternative @list emission MAY; duplicates MAY | serializers (no de-duplication) | simplified | Duplicates allowed; no @list method. |
+| 5.2 | Compaction with a context MAY | - | informative | A permission. |
+| 5.2 | Alternative @list emission MAY; duplicates MAY | serializers (no de-duplication) | informative | Permissions only. |
 
 ### CBOR-LD 1.0
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| 1, 1.1-1.3, 2 | Introduction, design goals, basic concept | - | omitted | Non-normative. |
+| 1, 1.1-1.3, 2 | Introduction, design goals, basic concept | - | informative | Non-normative. |
 | 3 | Semantic compression steps 1-4 (non-normative summary) | `compressed_form`, `roundTrip_semantic` | full | Realised by §7. |
 | 4 | A processing model: semantic compression + codecs bound to types | `ProcessingModel`, `effectiveModel` | full | §4 is marked non-normative (Observation 20). |
 | 4 | Registry dictionaries are not part of the processing model | `RegistryEntry.typeTables` separate | full | |
@@ -141,9 +141,9 @@
 | 5.1 | Registry entry: id, use case, typeTables, processingModel, provisional | `RegistryEntry`, `TypeTables`, `RegistryEntry.WF`, `RegistryWF`, `findEntry` | full | |
 | 5.1 | "callerProvidedTable" | `TypeTables.callerProvidedTable`, `Env.callerTable` | parameter | |
 | 5.1.1 | Ranges 0-255 / 256-65535 / 65536+ | `regRange`, `ranges` | full | Observation 9. |
-| 5.1.1 | Registration procedure | - | omitted | Administrative. |
+| 5.1.1 | Registration procedure: pull request with ID, use case and `.yml` file named by the ID; SDO document for 256-65,535; expert review there, none from 65,536 | `RegistrationRequest`, `RegistrationRequest.Ok`, `RegistrationRequest.NeedsExpertReview`, `registration_requests` | simplified | The form of a request is a predicate with the SDO acceptance judgement as an argument; "reasonable and conformant" and the review itself are not defined by the text and are not modelled. |
 | 6 | Extended internal representation (byte sequences, any keys) | `IR`, `IR.ofJson`, `IR.toJson` | full | |
-| 6.1 | Parse rules for major types 0-5, 7 and the error | `parseItem`, `floatOf`, `parse_items`, `rfc8949_floats` | simplified | Integers kept exact (the 2^53 precision loss is not modelled). |
+| 6.1 | Parse rules for major types 0-5, 7 and the error | `parseItem`, `floatOf`, `parse_items`, `rfc8949_floats` | full | Integers 0 and 1 are parsed to the exact equivalent number; the loss of precision for |n| ≥ 2^53 is a "may" remark of the text. |
 | 6.1 note | Tags not parsed into the representation | `parseItem` (`tag` → error) | full | |
 | 6.2 | Serialize rules (null/bool, safe integers shortest, strings, bytes, arrays, maps) | `serializeIR`, `head`, `serialize_numbers` | full | |
 | 6.2 | Non-safe numbers as floats, shortest exact preferred | `exactFloat`, `floatBits`, `RoundDouble` | parameter | Exact encodings computed; rounding of non-dyadic numbers is a parameter. |
@@ -183,12 +183,12 @@
 | 7.5.3.6 | UUID URN codec (RFC 4122) | `encodeUuid`, `decodeUuid`, `parseUuid`, `formatUuid` | full | Observation 12. |
 | 7.5.3.7 | Data URL codec (greedy regex, base64 round-trip check) | `encodeDataUrl`, `decodeDataUrl`, `splitLastBase64`, `b64encode`, `b64decode` | full | |
 | 7.5.3.8 | Base58 DID URL codec | `encodeDid`, `b58Token`, `decodeDid`, `b58encode`, `b58decode` | full | |
-| 7.5.4 | XSD Date codec | `encodeXsdDate`, `decodeXsdDate`, `parseEcmaDate`, `toISOString`, `xsd_date` | simplified | ECMAScript standard format only (implementation-defined forms rejected). |
-| 7.5.5 | XSD DateTime codec | `encodeXsdDateTime`, `decodeXsdDateTime`, `decodeXsdDateTimeIntended`, `xsd_datetime` | simplified | As 7.5.4; decoder literal (Observation 10). |
+| 7.5.4 | XSD Date codec | `encodeXsdDateWith`, `encodeXsdDate`, `decodeXsdDate`, `parseEcmaDate`, `toISOString`, `xsd_date`, `date_parse_parameter` | parameter | ECMAScript `Date.parse` is the argument `parse` (implementation-defined beyond the standard format, ECMA-262); `parseEcmaDate` instantiates it for the Date Time String Format. |
+| 7.5.5 | XSD DateTime codec | `encodeXsdDateTimeWith`, `encodeXsdDateTime`, `decodeXsdDateTime`, `decodeXsdDateTimeIntended`, `xsd_datetime` | parameter | As 7.5.4; decoder literal (Observation 10). |
 | 7.5.6 | Multibase codec (z, u, M) | `encodeMultibase`, `decodeMultibase`, `multibase` | full | Undecodable payload: no compression (choice). |
 | 7.6.1 | Get CBOR Tag Structure | `tagPrefix`, `tagPrefix_head`, `tag_structure` | full | |
 | 7.6.2 | Get Registry Entry ID | `getRegistryEntryId`, `tag_structure` | full | |
-| 8, 9, 10 | Security, privacy, IANA | `cborLdTag` | omitted | Non-normative; the tag value is used. |
+| 8, 9, 10 | Security, privacy, IANA | `cborLdTag` | informative | Non-normative; the tag value is used. |
 
 ## Validation
 

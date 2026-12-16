@@ -7,7 +7,9 @@ import Owl2Verify.SemWeb.Full.ProvN.Examples2
 import Owl2Verify.SemWeb.Full.ProvN.Examples3
 import Owl2Verify.SemWeb.Full.ProvN.Sem
 import Owl2Verify.SemWeb.Full.ProvN.SemRules
+import Owl2Verify.SemWeb.Full.ProvN.SemRules2
 import Owl2Verify.SemWeb.Full.ProvN.Dictionary
+import Owl2Verify.SemWeb.Full.ProvN.DictionaryOnto
 import Owl2Verify.SemWeb.Full.ProvN.Links
 
 /-!

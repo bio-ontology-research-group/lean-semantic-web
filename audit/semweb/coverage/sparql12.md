@@ -80,13 +80,11 @@ parameter (2.2, 2.3), HTTP QUERY method.
 
 ## Summary
 
-* 144 inventory items: 106 full, 15 simplified, 13 parameter, 10 omitted (of the omitted, 4 are "omitted: not
-  reached" in the secondary documents: Update grammar/media type, XML schemas, Entailment regimes 3-7, Protocol
-  responses and security; the others are material unchanged from SPARQL 1.1 or informative).
-* 3,657 lines of Lean (Terms 473, Syntax 500, Expr 495, Algebra 582, Translate 333, Results 303, Update 174,
-  Entailment 174, Protocol 127, Examples 464, top file 32); 22 theorems and 127 `example`s, all proved; no
-  `sorry`, `axiom` or `native_decide`. `#print axioms` on all 22 theorems shows only `propext`,
-  `Classical.choice`, `Quot.sound`.
+* 148 inventory rows: 113 full, 14 simplified, 19 parameter, 1 omitted (concrete-syntax productions: no parser), 1 informative. The
+  secondary documents (Update, results formats, Entailment, Protocol) are covered in their changed parts, and the built-in
+  functions of Query 17.4 that were unchanged from SPARQL 1.1 are translated in `Functions` with the XPath, hash and IRI
+  standards as arguments.
+* 4,308 lines of Lean (Terms 473, Syntax 500, Expr 495, Algebra 582, Translate 333, Functions 368, GraphMgmt 226, Results 354, Update 174, Entailment 174, Protocol 127, Examples 464, top file 38); the checks are `example`s and theorems, all proved; no `sorry`, `axiom` or `native_decide`.
 * Three most important limits: (1) XSD datatypes, numeric arithmetic and comparison, Unicode case mapping,
   regular expressions, hashing and date functions are parameters or omitted, so expression checks use a toy
   XSD instance; (2) there is no concrete-syntax parser: queries are given as abstract syntax (after
@@ -112,7 +110,7 @@ parameter (2.2, 2.3), HTTP QUERY method.
 | Q 18.4.1 | BGP solution (definition) | `IsBgpSolution` | full | |
 | Q 18.4.1 | BGP matching as computation | `evalBGP`, `TriplePattern.matchT` | full | |
 | Q 18.4.1 | multiplicity 1 | `evalBGP_mult_le_one` | full | proved |
-| Q 18.4.2 | treatment of blank nodes | `evalBGP` (blank nodes of data returned as terms) | simplified | prose; no separate definition |
+| Q 18.4.2 | treatment of blank nodes: scoping graph, one for all solutions | `scopingGraph`, `ScopingRenaming`, `evalBGPScoped`, `scoping_example` | full | the scoping graph is the active graph with blank nodes uniformly renamed to new ones (label replacement `f` as argument, with the condition that it is injective and avoids the labels of DS); BGP evaluation over it |
 | Q 4.3, 4.3.1 | reified triple syntax and expansion | `SNode.reified`, `exNode`, `expand` | full | spec examples checked |
 | Q 4.3.2 | annotation syntax, fresh blank node per block, `~` reifier | `Ann`, `exPL`, `exBlock`, `freshBnode` | full | all 4.3.2 examples checked |
 | Q 4.3 | triple term `<<( )>>` in patterns and expressions | `SNode.tripleTerm`, `SNode.isExprTripleTerm` | full | |
@@ -194,22 +192,30 @@ parameter (2.2, 2.3), HTTP QUERY method.
 | Q 17.4.2.10 | hasLANG | `fHasLang` | full | table checked |
 | Q 17.4.2.11 | hasLANGDIR | `fHasLangDir` | full | table checked |
 | Q 17.4.2.12 | DATATYPE | `fDatatype` | full | |
-| Q 17.4.2.13-14, 17.4.2.18-19 | IRI, BNODE, UUID, STRUUID | none | omitted | unchanged from 1.1 |
+| Q 17.4.2.13-14, 17.4.2.18-19 | IRI, BNODE, UUID, STRUUID | `fIri`, `BnodeCall`, `BnodeCallsOk`, `UuidCallsOk`, `isUuidText`, `fStrUuid`, `iri_examples`, `bnode_example`, `uuid_examples` | parameter | IRI resolution against the base IRI (RFC 3986/3987) is the argument `FnOps.resolve`; BNODE freshness and UUID distinctness and non-nil are predicates on the sequence of calls; the functions are standalone definitions, not cases of `applyFn` |
 | Q 17.4.2.15 | STRDT | `fStrdt` | full | Obs. 10 |
 | Q 17.4.2.16 | STRLANG | `fStrlang`, `Literal.langWf` | full | table checked |
 | Q 17.4.2.17 | STRLANGDIR | `fStrlangdir` | full | 7-row table checked |
 | Q 17.4.3 | string literal kinds, argument compatibility | `StrKind`, `strKind`, `argCompatible` | full | 9-row table checked; Obs. 1 |
-| Q 17.4.3.1-4 | STRLEN, SUBSTR, UCASE, LCASE | `fStrlen`, `fSubstr`, `fUcase`, `fLcase` | simplified | case mapping ASCII only |
+| Q 17.4.3.1-2 | STRLEN, SUBSTR | `fStrlen`, `fSubstr` | simplified | SUBSTR takes natural-number start and length; the rounding of fn:substring for non-integer numeric arguments is not modelled |
+| Q 17.4.3.3-4 | UCASE, LCASE | `fCaseWith`, `fUcase`, `fLcase`, `fUcase_eq`, `case_parameter` | parameter | Unicode case mapping (fn:upper-case, fn:lower-case) is the argument; `fUcase` and `fLcase` are the ASCII instances |
 | Q 17.4.3.5-9 | STRSTARTS, STRENDS, CONTAINS, STRBEFORE, STRAFTER | `fContains`, `fStrbefore`, `fStrafter`, `splitFirst` | full | STRBEFORE/STRAFTER tables checked |
 | Q 17.4.3.10 | CONCAT | `fConcat` | full | table checked |
-| Q 17.4.3.11-14 | LANGMATCHES, REGEX, REPLACE, ENCODE_FOR_URI | none | omitted | unchanged from 1.1 apart from argument kinds |
-| Q 17.4.4, 17.4.5, 17.4.7 | numeric, date/time, hash functions | `Fn`, `ExtFns` | omitted | unchanged from 1.1 |
+| Q 17.4.3.11 | langMATCHES | `fLangMatches`, `basicFilter`, `langmatches_examples` | full | RFC 4647 basic filtering, empty arguments, `*`; the three-title example checked |
+| Q 17.4.3.12-13 | REGEX, REPLACE | `fRegex`, `fReplace`, `FnOps.matches_`, `FnOps.replace_`, `regex_replace_examples` | parameter | fn:matches and fn:replace (XPath regular expressions) are arguments; REPLACE keeps the kind of its first argument (Obs. 31) |
+| Q 17.4.3.14 | ENCODE_FOR_URI | `fEncodeForUri`, `encodeForUri`, `utf8Bytes`, `encode_for_uri_examples` | full | percent-encoding of the UTF-8 bytes except the unreserved characters; the four examples checked |
+| Q 17.4.4.1-4 | ABS, ROUND, CEIL, FLOOR | `fNumeric`, `FnOps.numFn` | parameter | the XPath functions fn:abs, fn:round, fn:ceiling, fn:floor are the argument; non-numeric arguments are errors |
+| Q 17.4.4.5 | RAND | `RandOk` | simplified | range [0,1) and datatype xsd:double only; "approximately equal probability" (SHOULD) is not defined by the text |
+| Q 17.4.5.1 | NOW | `NowOk` | full | all calls of one execution return the same xsd:dateTime |
+| Q 17.4.5.2-8 | YEAR, MONTH, DAY, HOURS, MINUTES, SECONDS, TIMEZONE | `fDt`, `DtField`, `FnOps.dtFn`, `FnOps.hasTimezone`, `tz_examples` | parameter | the XPath component functions are the argument; TIMEZONE without timezone is an error |
+| Q 17.4.5.9 | TZ | `fTz`, `tzOfLex`, `tz_examples` | full | timezone part of the lexical form; empty if none |
+| Q 17.4.7 | MD5, SHA1, SHA256, SHA384, SHA512 | `fHash`, `HashAlg`, `FnOps.hash`, `HashLowerHex`, `hash_examples` | parameter | the hash algorithms are the argument; the SHOULD on lower-case hex digits is the predicate `HashLowerHex` |
 | Q 17.4.6.1-5 | TRIPLE, SUBJECT, PREDICATE, OBJECT, isTRIPLE | `fTriple`, `fSubject`, `fPredicate`, `fObject`, `fIsTriple`, `triple_components` | full | proved |
 | Q 17.5, 17.6 | XPath constructors, extensible value testing | `ExtFns`, `Expr.ext` | parameter | |
 | Q 15.1 | ORDER BY order incl. triple terms | `kindRank`, `orderLt`, `cpLt` | full | text ordering checked |
 | Q 2.3.1 | matching literals with base direction | `Term.same`, `evalBGP` | full | |
 | Q 20.1, 21 | conformance and media type `version` parameter | `Protocol` (`queryDocVersion`) | simplified | Obs. 12, 13, 27 |
-| Q Appendix A | changes list | none | omitted | informative |
+| Q Appendix A | changes list | none | informative | informative |
 | U 4.1 | graph store | `GraphStore` | full | |
 | U 4.2.1-2 | Dataset-UNION, Dataset-DIFF | `dsUnion`, `dsDiff` | full | |
 | U 4.2.3 | Dataset(QuadPattern, mu, DS, GS), valid RDF 1.2 triples, sk | `QuadT`, `skTerm`, `datasetOf` | full | |
@@ -217,7 +223,7 @@ parameter (2.2, 2.3), HTTP QUERY method.
 | U 3.1.1-3.1.2, 4.3.1-2 | INSERT DATA, DELETE DATA with triple terms (Example 6) | `opInsertData`, `opDeleteData` | full | Example 6 checked; Obs. 28 |
 | U 3.1.3, 4.3.3 | DELETE/INSERT (Example 8) | `opDeleteInsert` | full | Example 8 expansion checked |
 | U 3.1.4, 4.3.4 | LOAD of a dataset, dataset-merge, INTO GRAPH error | `Retrieve`, `datasetMerge`, `opLoad` | parameter | retrieval and parsing a parameter |
-| U 3.2, 4.3.5, 4.4 | CLEAR, CREATE, DROP, COPY, MOVE, ADD | none | omitted | unchanged from 1.1 |
+| U 3.2, 4.3.5, 4.4 | CLEAR, CREATE, DROP, COPY, MOVE, ADD | `opClear`, `opCleardef`, `opClearnamed`, `opClearall`, `opCreate`, `opDrop`, `opDropdef`, `opDropnamed`, `opDropall`, `doCreate`, `doDrop`, `doClear`, `opCopy`, `opMove`, `opAdd`, `doCopyLike`, `clear_drop_variants`, `create_cases`, `drop_failure`, `copy_move_add` | full | formal definitions of 4.3.5 and 4.4 and the shortcuts and SILENT/failure rules of 3.2 (store that records empty graphs is an argument) |
 | U 19 grammar, media type | update grammar changes, `version` parameter | none | omitted: not reached | |
 | J 1.1, 3.1.3 | version announcement in head | `selectJson` | full | Obs. 14 |
 | J 3.2.2 | encoding of RDF terms incl. its:dir and triple | `Json`, `termJson`, `jsonTerm` | full | examples checked; Obs. 29 |
@@ -229,7 +235,7 @@ parameter (2.2, 2.3), HTTP QUERY method.
 | C 3.1 | CSV header and rows | `csvTable` | full | |
 | C 3.2 | CSV term serialisation incl. triple terms, recursive quoting | `csvTerm`, `quoteCsv`, `csvField` | full | 3.3/3.4 rows checked |
 | C 4.1 | TSV header and rows | `tsvTable` | full | |
-| C 4.2 | TSV term serialisation incl. `@tag--dir`, triple terms | `tsvTerm`, `tsvEscape` | simplified | abbreviated numbers only for plain integers; Obs. 23 |
+| C 4.2 | TSV term serialisation incl. `@tag--dir`, triple terms | `tsvTerm`, `tsvEscape`, `isAbbrevNumber`, `isTurtleInteger`, `isTurtleDecimal`, `isTurtleDouble`, `tsv_numbers` | full | integers, decimals and doubles in the Turtle abbreviated form when the lexical form matches the Turtle production; Obs. 23 |
 | E 1.1.3 | RDF-TT, RDF-T | `inRDFT` | full | |
 | E 1.1.3 | triple pattern set | `isEntTriplePattern` | full | Obs. 17 |
 | E 1.1.3 | pattern instance mapping P = mu(sigma(x)) | `PNode.applyP`, `TriplePattern.applyP` | full | |
@@ -437,3 +443,4 @@ and "For any basic graph pattern BGP and pattern instance mapping P, P(BGP) is w
 Query 18.6.3 (which 1.3 says it repeats "for clarity") now states the conditions for BGPs free of blank
 nodes, with solution mappings and without renamed copies. Choice: Query 18.6.3 form (`Regime.Conditions`).
 Rating: narrow.
+31. SPARQL 1.2 Query 17.4.3.13 REPLACE: the signature gives the result as "string literal" and the text says it "corresponds to the XPath fn:replace function", which returns xsd:string; it does not say whether a language tag or base direction of the first argument is kept (as for SUBSTR, UCASE, STRBEFORE) or dropped (as for ENCODE_FOR_URI). Choice: the kind of the first argument is kept (`fReplace`, `regex_replace_examples`). Rating: narrow.

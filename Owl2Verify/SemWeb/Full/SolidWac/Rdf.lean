@@ -152,7 +152,7 @@ structure ClassDecl where
   /-- `rdfs:label` lexical form; `labelEn` records the `@en` tag. -/
   label : String
   labelEn : Bool
-  /-- `rdfs:comment`, first sentence (abbreviated; see the coverage file). -/
+  /-- `rdfs:comment`, exact text of the file. -/
   comment : Option String
   subClassOf : List String
   seeAlso : List String
@@ -180,28 +180,28 @@ structure Ont where
 /-- The eight classes of the ACL ontology, in file order. -/
 def aclClasses : List ClassDecl := [
   ⟨V.Access, "access", true, some "Any kind of access to a resource. Don't use this, use R W and RW", [], []⟩,
-  ⟨V.Append, "append", true, some "Append accesses are specific write access which only add information, and do not remove information.", [V.Access, V.Write], []⟩,
-  ⟨V.AuthenticatedAgent, "Anyone authenticated", false, some "A class of agents who have been authenticated.", [V.foafAgent], []⟩,
-  ⟨V.Authorization, "authorization", false, some "An element of access control, allowing agent to agents access of some kind to resources or classes of resources", [], []⟩,
+  ⟨V.Append, "append", true, some "Append accesses are specific write access which only add information, and do not remove information.\n    For text files, for example, append access allows bytes to be added onto the end of the file.\n    For RDF graphs, Append access allows adds triples to the graph but does not remove any.\n    Append access is useful for dropbox functionality.\n    Dropbox can be used for link notification, which the information added is a notification\n    that a some link has been made elsewhere relevant to the given resource.\n    ", [V.Access, V.Write], []⟩,
+  ⟨V.AuthenticatedAgent, "Anyone authenticated", false, some "A class of agents who have been authenticated.\nIn other words, anyone can access this resource, but not anonymously.\nThe social expectation is that the authentication process will provide an\nidentify and a name, or pseudonym.\n(A new ID should not be minted for every access: the intent is that the user\nis able to continue to use the ID for continues interactions with peers,\nand for example to develop a reputation)\n", [V.foafAgent], []⟩,
+  ⟨V.Authorization, "authorization", false, some "An element of access control,\n    allowing agent to agents access of some kind to resources or classes of resources", [], []⟩,
   ⟨V.Control, "control", true, some "Allows read/write access to the ACL for the resource(s)", [V.Access], []⟩,
-  ⟨V.Origin, "Origin", false, some "An Origin is basically a web site (Note WITHOUT the trailing slash after the domain name and port in its URI) and is the basis for controlling access to data by web apps in the Same Origin Model of web security.", [], ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin"]⟩,
+  ⟨V.Origin, "Origin", false, some "An Origin is basically a web site\n        (Note WITHOUT the trailing slash after the domain name and port in its URI)\n        and is the basis for controlling access to data by web apps\n        in the Same Origin Model of web security.\n        All scripts from the same origin are given the same right.", [], ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin"]⟩,
   ⟨V.Read, "read", true, some "The class of read operations", [V.Access], []⟩,
   ⟨V.Write, "write", true, none, [V.Access], []⟩ ]
 
 /-- The twelve properties of the ACL ontology, in file order. -/
 def aclProps : List PropDecl := [
-  ⟨V.accessControl, "access control", false, "The Access Control file for this information resource.", some V.genInformationResource, some V.genInformationResource, [V.rdfsSeeAlso], ["https://solidproject.org/TR/wac#acl-link-relation"]⟩,
+  ⟨V.accessControl, "access control", false, "The Access Control file for this information resource.\n        This may of course be a virtual resource implemented by the access control system.\n        Note that HTTP header `Link: <foo.acl>; rel=\"acl\"` can also be used for this.", some V.genInformationResource, some V.genInformationResource, [V.rdfsSeeAlso], ["https://solidproject.org/TR/wac#acl-link-relation"]⟩,
   ⟨V.accessTo, "to", false, "The information resource to which access is being granted.", some V.Authorization, some V.genInformationResource, [], []⟩,
   ⟨V.accessToClass, "to all in", false, "A class of information resources to which access is being granted.", some V.Authorization, some V.rdfsClass, [], []⟩,
   ⟨V.agent, "agent", false, "A person or social entity to being given the right", some V.Authorization, some V.foafAgent, [], []⟩,
   ⟨V.agentClass, "agent class", false, "A class of persons or social entities to being given the right", some V.Authorization, some V.rdfsClass, [], []⟩,
-  ⟨V.agentGroup, "agent group", false, "A group of persons or social entities to being given the right. The right is given to any entity which is a vcard:member of the group, as defined by the document received when the Group is dereferenced.", some V.Authorization, some V.vcardGroup, [], []⟩,
-  ⟨V.aclDefault, "default access for things in this", false, "If a resource has no ACL file (it is 404), then access to the resource is given by the ACL of the immediately containing directory, or failing that (404) the ACL of the recursively next containing directory which has an ACL file. Within that ACL file, any Authorization which has that directory as its acl:default applies to the resource. (The highest directory must have an ACL file.)", some V.Authorization, none, [], []⟩,
-  ⟨V.defaultForNew, "default access for new things in the object", false, "THIS IS OBSOLETE AS OF 2017-08-01.   See 'default'.", some V.Authorization, none, [], []⟩,
-  ⟨V.delegates, "delegates", true, "Delegates a person or another agent to act on behalf of the agent.", none, some V.foafAgent, [], []⟩,
+  ⟨V.agentGroup, "agent group", false, "A group of persons or social entities to being given the right.\n          The right is given to any entity which is a vcard:member of the group,\n          as defined by the document received when the Group is dereferenced.", some V.Authorization, some V.vcardGroup, [], []⟩,
+  ⟨V.aclDefault, "default access for things in this", false, "If a resource has no ACL file (it is 404),\n        then access to the resource is given by the ACL of the immediately\n        containing directory, or failing that (404) the ACL of the recursively next\n        containing directory which has an ACL file.\n        Within that ACL file,\n        any Authorization which has that directory as its acl:default applies to the\n        resource. (The highest directory must have an ACL file.)\n", some V.Authorization, none, [], []⟩,
+  ⟨V.defaultForNew, "default access for new things in the object", false, "THIS IS OBSOLETE AS OF 2017-08-01.   See 'default'.\n        Was: A directory for which this authorization is used for new files in the directory.", some V.Authorization, none, [], []⟩,
+  ⟨V.delegates, "delegates", true, "Delegates a person or another agent to act on behalf of the agent.\n    For example, Alice delegates Bob to act on behalf of Alice for ACL purposes.", none, some V.foafAgent, [], []⟩,
   ⟨V.mode, "access mode", false, "A mode of access such as read or write.", some V.Authorization, some V.rdfsClass, [], []⟩,
-  ⟨V.origin, "origin", false, "A web application, identified by its Origin, such as <https://scripts.example.com>, being given the right. ... Then, BOTH the user AND the origin must have the required access.", some V.Authorization, some V.Origin, [], ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin"]⟩,
-  ⟨V.owner, "owner", true, "The person or other agent which owns this.", none, some V.foafAgent, [], []⟩ ]
+  ⟨V.origin, "origin", false, "A web application, identified by its Origin, such as\n        <https://scripts.example.com>, being given the right.\n        When a user of the web application at a certain origin accesses the server,\n        then the browser sets the Origin: header to warn that a possibly untrusted webapp\n        is being used.\n        Then, BOTH the user AND the origin must have the required access.", some V.Authorization, some V.Origin, [], ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin"]⟩,
+  ⟨V.owner, "owner", true, "The person or other agent which owns this.\n    For example, the owner of a file in a filesystem.\n    There is a sense of \"right to control\".   Typically defaults to the agent who created\n    something, but can be changed.", none, some V.foafAgent, [], []⟩ ]
 
 /-- The ontology IRI (`<>` in the file). -/
 def aclOntIri : String := "http://www.w3.org/ns/auth/acl"
@@ -211,7 +211,7 @@ def aclHeader : Graph := [
   ⟨.iri "https://solidproject.org/TR/wac", .iri V.foafTopic, .iri aclOntIri⟩,
   ⟨.iri "https://www.w3.org/wiki/WebAccessControl", .iri V.foafTopic, .iri aclOntIri⟩,
   ⟨.iri aclOntIri, .iri V.dctTitle, .lit "Basic Access Control ontology"⟩,
-  ⟨.iri aclOntIri, .iri V.rdfsComment, .lit "Defines the class Authorization and its essential properties, and also some classes of access such as read and write. "⟩ ]
+  ⟨.iri aclOntIri, .iri V.rdfsComment, .lit "Defines the class Authorization and its essential properties,\n    and also some classes of access such as read and write. "⟩ ]
 
 /-- The ACL ontology. -/
 def aclOntology : Ont := ⟨aclClasses, aclProps, aclHeader⟩

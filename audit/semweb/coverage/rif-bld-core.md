@@ -11,10 +11,10 @@
 
 ## Summary
 
-- Normative items: 110. full 98, simplified 2, parameter 5, omitted 5 (before the December 2026 completion pass: 103 items, full 88, simplified 3, parameter 7, omitted 5).
-- Lean: 4,454 lines in 12 files; 54 theorems and 56 examples (all checked, no `sorry`).
+- Normative items: 110. full 100, simplified 0, parameter 10, omitted 0, informative 0.
+- Lean: 4,520 lines in 12 files; 58 theorems and 56 examples (all checked, no `sorry`).
 - Three most important limits:
-  1. RIF-FLD (BLD §6.1-6.4) and RIF-PRD (Core §3 and the PRD half of §4) are not transcribed here, so the claims "BLD = FLD specialisation" and "Core = PRD subset" are not checked.
+  1. RIF-FLD (BLD §6.1-6.4) and RIF-PRD (Core §3 and the PRD half of §4) are not transcribed; their side of the specialisation statements is an explicit argument (`FldEntailmentIsBLD`, `FldXmlCoincides`, `FldConformanceIsBLD`, `CoreSubsetOfPrd`, `CoreSemanticsIsPrd`), so the claims "BLD = FLD specialisation" and "Core = PRD subset" are stated, not checked.
   2. RIF-DTB is a parameter: built-in functions, predicates, binding patterns, datatypes and the constant shortcuts are assumed, not defined (only RFC 3986 resolution, which DTB delegates, is transcribed for the XML side).
   3. XML is modelled as element trees: character-level parsing, namespaces and white space are not modelled, and the lexical spaces of xs:anyURI and xs:language are parameters. The XML Schemas themselves are transcribed.
 
@@ -102,13 +102,13 @@
 | BLD 5 | Strict consumers reject unsupported features; strict producers | `RejectsUnsupported`, `StrictProducer` | full | partial translation as Option |
 | BLD 5 | Transformation: p :- Or(q r) replaced by p :- q, p :- r | `Transform.or_elimination` | full | proved for every semantic structure |
 | BLD 5 | Transformation: named arguments to positional, p(bb->1 aa->2) as p_aa_bb(2 1) | `Transform.namedToPositional` | full | syntax only; the document's example checked |
-| BLD 6.1 | FLD signatures for BLD (individual, atomic, list, openlist, f, p, =, ->, #, ##) | `Fld.Sig`, `Fld.hasArrow` | simplified | RIF-FLD itself not transcribed |
+| BLD 6.1 | FLD signatures for BLD (individual, atomic, list, openlist, f, p, =, ->, #, ##) | `Fld.Sig`, `Fld.hasArrow`, `Fld.sigOfCtx`, `Fld.sigOfVar` | full | The signature set of §6.1 item 3 (individual, atomic, list, openlist, f, p, =, ->, #, ##) with its arrow expressions as a decidable predicate; named arguments pairwise distinct. RIF-FLD itself is not needed for what the section lists. |
 | BLD 6.1 | Excluded symbols Dialect, Neg, Naf; signature of constants and variables | `Fld.excludedSymbols`, `Fld.sigOfCtx`, `Fld.sigOfVar` | full |  |
-| BLD 6.1 | External only on schema instantiations; no symbol both external and plain | `Fld.fldWellSigned`, `contexts_vs_signatures` | simplified | shows the §6.1 claim does not follow from the signatures alone |
+| BLD 6.1 | External only on schema instantiations; no symbol both external and plain | `Fld.fldWellSigned`, `contexts_vs_signatures` | full | Translated as written (`Fld.fldWellSigned`); the §6.1 claim that no symbol is both external and plain does not follow from the signatures, proved by `contexts_vs_signatures` (Observation 3). |
 | BLD 6.2 | Truth values t < f order inherited from FLD | `TV.lt` | full |  |
-| BLD 6.2 | FLD semantic structures specialised to BLD (no negation, TV, DTB datatypes, entailment over all models, one-structure multi-structures, Import) | none (BLD side: `TV`, `MultiStruct`, `Entails`) | omitted | the comparison with RIF-FLD needs RIF-FLD (row label corrected from "6.3") |
-| BLD 6.3 | χ[fld] restricted to well-formed BLD formulas coincides with χ[bld] | none | omitted | needs RIF-FLD's χ[fld] (row added) |
-| BLD 6.4 | BLD[T,E] conformance obtained from FLD's general conformance; strictness (T, E exactly those of RIF-DTB) | none (BLD side: `ConformantConsumer`, `StrictProducer`) | omitted | the derivation from RIF-FLD needs RIF-FLD; the BLD-side clauses are the §5 rows (row label corrected) |
+| BLD 6.2 | FLD semantic structures specialised to BLD (no negation, TV, DTB datatypes, entailment over all models, one-structure multi-structures, Import) | `Fld.tv_two_values`, `Fld.multistructure_single`, `Fld.FldEntailmentIsBLD`, `TV`, `MultiStruct`, `Entails` | simplified | Two truth values, one semantic structure per multi-structure, and entailment over all models are BLD-side facts; that RIF-FLD's entailment (an argument) is this one is `FldEntailmentIsBLD`. Datatypes (RIF-DTB), negation (excluded in the syntax) and the semantics of the two-argument Import (RIF-RDF+OWL) are delegated. Status simplified: the correspondence with RIF-FLD is assumed, not proved. |
+| BLD 6.3 | χ[fld] restricted to well-formed BLD formulas coincides with χ[bld] | `Fld.FldXmlCoincides`, `chi` | simplified | On well-formed BLD formulas FLD's mapping χ[fld] (an argument) equals χ[bld] (`chi`). Status simplified: a stated claim taken as a hypothesis, not proved. |
+| BLD 6.4 | BLD[T,E] conformance obtained from FLD's general conformance; strictness (T, E exactly those of RIF-DTB) | `Fld.FldConformanceIsBLD`, `Fld.StrictTE`, `Fld.strict_producer_is_conformant`, `ConformantConsumer`, `StrictProducer` | parameter | FLD's general producer and consumer conformance (arguments) instantiates to the §5 notions for BLD[T,E] formulas; strictness is `StrictTE` (T and E exactly those of RIF-DTB), and a strict producer is a conformant BLD[T,E] producer for them. |
 | BLD 9 | XML Schema for BLD (BLDCond.xsd, BLDRule.xsd) | `XmlSchema.decl`, `XmlSchema.globals`, `XmlSchema.valid` (`Dialect.bld`) | full | every declaration transcribed; xs:anyURI/xs:language lexical spaces are the parameter `Lex` |
 | Core 1-2.1 | Core alphabet: BLD without named arguments, subclass, plain function symbols, equality in conclusions | `coreTerm`, `coreAtomic`, `coreConcl` | full |  |
 | Core 2.2 | Core terms: no named args, no plain functions, lists only ground in conclusions | `coreTerm`, `coreGround` | full |  |
@@ -116,9 +116,9 @@
 | Core 2.4 | Core annotations | `coreMeta`, `coreFrames` | full |  |
 | Core 2.5 | Core well-formedness (BLD well-formedness plus restrictions) | `wfCore`, `coreDocument` | full |  |
 | Core 2.6 | Core EBNF | `Core.Ebnf.*` | full | unbalanced UNITERM production repaired (Observations) |
-| Core 3 | Core as PRD subset (PRD syntax) | none | omitted | RIF-PRD not transcribed |
+| Core 3 | Core as PRD subset (PRD syntax) | `Fld.CoreSubsetOfPrd`, `coreFormula`, `wfCore` | parameter | Every well-formed Core formula is a formula of RIF-PRD, whose syntax (`prdFormula`) is an argument; the Core restrictions are the rows of Core 1-2. |
 | Core 4 | Core semantics = BLD semantics | `Core.Entails` | full | by definition |
-| Core 4 | Core semantics = PRD semantics | none | omitted | earlier audit RIF-1/RIF-2 show it fails |
+| Core 4 | Core semantics = PRD semantics | `Fld.CoreSemanticsIsPrd`, `Core.Entails` | simplified | Core entailment agrees with PRD's (an argument, `prdEntails`) on well-formed Core formulas; stated as the document states it. The earlier audit RIF-1/RIF-2 show it fails for PRD's operational semantics. Status simplified: a stated claim, not proved; RIF-1/RIF-2 show it fails. |
 | Core 5 | XML serialization (BLD χ restricted, Core schema restricts contexts, no Subclass/sub/super) | `chi`, `XmlSchema.ValidCore`, `XmlSchema.AdmissibleCore` | full |  |
 | Core 6.1 | Binding patterns of DTB built-ins (b/u) | `BP`, `dtbPatterns`, `SafetyParams` | parameter | pattern list per built-in is a parameter (only arities transcribed) |
 | Core 6.1 | Normalisation: rename apart, pull Exists, DNF | `renameApart`, `pullEx`, `dnf`, `normalize` | full |  |

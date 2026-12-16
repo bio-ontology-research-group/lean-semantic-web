@@ -16,8 +16,8 @@ Modelling notes.
   and its other facets as a predicate on values. The result annotation of a cast to a user type is
   the nearest built-in type (user type names are not modelled).
 * The facets of the built-in derived types are checked; the XML `Name` / `NCName` / `NMTOKEN`
-  character classes are approximated on ASCII (all non-ASCII characters are taken as name
-  characters).
+  character classes are the `NameStartChar` and `NameChar` productions of XML 1.0 (Fifth Edition),
+  which XSD 1.1 allows for these types.
 * Values are unbounded, so FOCA0001, FOCA0003, FODT0001, FODT0002 (overflow of an
   implementation's limits) do not arise; decimal precision is the parameter `DecimalModel`.
 * xs:QName / xs:NOTATION from strings needs the static namespaces: a parameter `QNameEnv`; an
@@ -90,10 +90,29 @@ theorem cast_table_shape :
 
 /-! ## Facets of the built-in derived types -/
 
-/-- ASCII approximation of the XML NameStartChar production. -/
-def nameStart (c : Char) : Bool := c.isAlpha || c == '_' || c == ':' || c.toNat > 127
-/-- ASCII approximation of the XML NameChar production. -/
-def nameChar (c : Char) : Bool := nameStart c || c.isDigit || c == '-' || c == '.'
+/-- XML 1.0 (Fifth Edition) `NameStartChar ::= ":" | [A-Z] | "_" | [a-z] | [#xC0-#xD6] | [#xD8-#xF6] |
+[#xF8-#x2FF] | [#x370-#x37D] | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] |
+[#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFFF]`. -/
+def nameStart (c : Char) : Bool :=
+  let n := c.toNat
+  c == ':' || c == '_' || (0x41 ≤ n && n ≤ 0x5A) || (0x61 ≤ n && n ≤ 0x7A) ||
+  (0xC0 ≤ n && n ≤ 0xD6) || (0xD8 ≤ n && n ≤ 0xF6) || (0xF8 ≤ n && n ≤ 0x2FF) ||
+  (0x370 ≤ n && n ≤ 0x37D) || (0x37F ≤ n && n ≤ 0x1FFF) || (0x200C ≤ n && n ≤ 0x200D) ||
+  (0x2070 ≤ n && n ≤ 0x218F) || (0x2C00 ≤ n && n ≤ 0x2FEF) || (0x3001 ≤ n && n ≤ 0xD7FF) ||
+  (0xF900 ≤ n && n ≤ 0xFDCF) || (0xFDF0 ≤ n && n ≤ 0xFFFD) || (0x10000 ≤ n && n ≤ 0xEFFFF)
+
+/-- XML 1.0 (Fifth Edition) `NameChar ::= NameStartChar | "-" | "." | [0-9] | #xB7 | [#x0300-#x036F] |
+[#x203F-#x2040]`. -/
+def nameChar (c : Char) : Bool :=
+  let n := c.toNat
+  nameStart c || c == '-' || c == '.' || (0x30 ≤ n && n ≤ 0x39) || n == 0xB7 ||
+  (0x300 ≤ n && n ≤ 0x36F) || (0x203F ≤ n && n ≤ 0x2040)
+
+theorem name_char_examples :
+    nameStart 'a' = true ∧ nameStart '1' = false ∧ nameChar '1' = true ∧ nameChar '-' = true ∧
+    nameStart '\u00D7' = false ∧ nameStart '\u00E9' = true ∧ nameChar '\u00B7' = true ∧
+    nameStart '\u00B7' = false ∧ nameStart ' ' = false := by
+  decide +kernel
 
 /-- The XSD language pattern "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*". -/
 def isLanguage (s : Str) : Bool :=
@@ -505,6 +524,44 @@ def castList (C : CastParams) (a : AV) (L : ListTarget) : Res (List AV) :=
       let vs := rs.filterMap Res.toOption
       if L.lengthOK vs.length then .ok vs else .err .FORG0001
   | _ => .err .FORG0001
+
+/-- The item type of a list type: an atomic type or a union type. -/
+inductive ListItem where
+  | atomic (t : AtomicTarget)
+  | union (u : UnionTarget)
+
+/-- A list type whose item type is atomic or a union (§19.3.6 "or if the item type of L is a union
+type, an instance of one of the atomic types in its transitive membership"). -/
+structure ListTargetU where
+  item : ListItem
+  pattern : Option (Str → Bool) := none
+  lengthOK : Nat → Bool := fun _ => true
+
+/-- §19.3.6 for list types with an atomic or union item type: as `castList`, each token is cast
+to the item type (for a union item type by `castUnion`).  Namespace-sensitive item types use the
+static namespaces `C.ns`, as for xs:QName. -/
+def castListU (C : CastParams) (a : AV) (L : ListTargetU) : Res (List AV) :=
+  if ¬ isStringSource a then .err .XPTY0004 else
+  match a.val with
+  | .str s =>
+    let s := wsCollapse s
+    if (L.pattern.map (· s)).getD true = false then .err .FORG0001 else
+    let toks := if s.isEmpty then [] else s.splitOn ' '
+    let one (t : Str) : Res AV :=
+      match L.item with
+      | .atomic m => castAs C ⟨.string, .str t⟩ m
+      | .union u => castUnion C ⟨.string, .str t⟩ u
+    let rs := toks.map one
+    if rs.any Res.isErr then .err .FORG0001
+    else
+      let vs := rs.filterMap Res.toOption
+      if L.lengthOK vs.length then .ok vs else .err .FORG0001
+  | _ => .err .FORG0001
+
+/-- A list with an atomic item type is the special case. -/
+theorem castListU_atomic (C : CastParams) (a : AV) (L : ListTarget) :
+    castListU C a { item := .atomic L.item, pattern := L.pattern, lengthOK := L.lengthOK } = castList C a L := by
+  simp [castListU, castList]
 
 /-- §19 "If the type name allows the empty sequence and the expression to be cast is the empty
 sequence, the empty sequence is returned. If the type name does not allow the empty sequence and

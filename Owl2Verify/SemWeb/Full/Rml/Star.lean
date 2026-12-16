@@ -40,6 +40,16 @@ def isQuoted (M : Mapping) (n : String) : Bool :=
       p.objectMaps.filterMap fun | .term o => some o | .ref .. => none).flatten).any
       fun tm => match tm.expr with | .quoted q _ => q = n | _ => false
 
+/-- star §4 "It can be used within Subject or Object Maps": star maps in predicate maps or graph
+    maps are reported (names of the triples maps containing them). -/
+def starMapsMisplaced (M : Mapping) : List String :=
+  M.triplesMaps.filterMap fun t =>
+    let isStar (tm : TermMap) : Bool := match tm.expr with | .quoted .. => true | _ => false
+    let others : List TermMap :=
+      t.subjectMap.graphMaps ++
+      (t.predicateObjectMaps.map fun p => p.predicateMaps ++ p.graphMaps).flatten
+    if others.any isStar then some t.name else none
+
 /-- The cell of the §4 table a triples map realises. -/
 def starCell (M : Mapping) (t : TriplesMap) : Bool × Bool :=
   (t.assertion ≠ .nonAsserted, isQuoted M t.name)
@@ -191,6 +201,21 @@ theorem core_output_plain :
     let env := mkEnv [("ex:ConfidenceSource", confidence)]
     (outputDataset env { triplesMaps := [typeTM "t" .plain "ex:ConfidenceSource"] } {}).dflt.all
       (fun t => t.s.isPlainRdf && t.o.isPlainRdf) = true := by
+  decide +kernel
+
+end Owl2Verify.SemWeb.Full.Rml.StarExamples
+
+namespace Owl2Verify.SemWeb.Full.Rml.StarExamples
+
+open Owl2Verify.SemWeb.Full.Rml
+
+/-- star §4: a star map in a predicate map is misplaced; in a subject map it is not. -/
+theorem star_position :
+    starMapsMisplaced { triplesMaps := [
+      { name := "a", subjectMap := { tm := .ofExpr (.quoted "b" []) } },
+      { name := "c", subjectMap := { tm := .ofExpr (.constant (.iri "http://x/s")) },
+        predicateObjectMaps := [{ predicateMaps := [.ofExpr (.quoted "b" [])],
+                                  objectMaps := [] }] }] } = ["c"] := by
   decide +kernel
 
 end Owl2Verify.SemWeb.Full.Rml.StarExamples

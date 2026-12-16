@@ -2,6 +2,7 @@ import Owl2Verify.SemWeb.Full.Grddl.Basic
 import Owl2Verify.SemWeb.Full.Grddl.Discovery
 import Owl2Verify.SemWeb.Full.Grddl.Rules
 import Owl2Verify.SemWeb.Full.Grddl.Agent
+import Owl2Verify.SemWeb.Full.Grddl.Complete
 import Owl2Verify.SemWeb.Full.Grddl.TestKit
 import Owl2Verify.SemWeb.Full.Grddl.Props
 import Owl2Verify.SemWeb.Full.Grddl.SpecExamples
@@ -27,6 +28,8 @@ import Owl2Verify.SemWeb.Full.Grddl.Tests
   * `Grddl.Agent` — the GRDDL-aware agent of Section 7 (fuel-bounded recursion, loop
     detection, policy), proved sound (`agentResults_sound`, `agentMerged_sound`); the cache
     advice of Section 3; Section 8 as a sandbox, proved to only remove results.
+  * `Grddl.Complete` — completeness of the agent up to merge (`isResult_iff_reach`), and the
+    Section 8 guard (`Web.Guarded`, `sandboxed_only_enabled`).
   * `Grddl.TestKit` — stand-ins for the parameters used by the checks (not translations).
   * `Grddl.Props` — structural facts and base-IRI appendix checks.
   * `Grddl.SpecExamples`, `Grddl.Tests` — the document's examples and a sample of the test

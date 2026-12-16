@@ -13,8 +13,8 @@ Lean files: `Owl2Verify/SemWeb/Full/Hdt.lean` (umbrella) and `Owl2Verify/SemWeb/
 
 ## Summary
 
-- Inventory: 108 items (one row each in the table). Status: 86 full, 6 simplified, 9 parameter, 7 omitted.
-- Lean: 2,294 lines in 6 files (`Hdt.lean` 32, `Control.lean` 637, `Dictionary.lean` 561, `Triples.lean` 467, `Operations.lean` 208, `Examples.lean` 389); 82 theorems (44 of them checks on the document's examples in `Examples.lean`, 38 in the definition files, of which 23 are general proofs and 15 small `decide`/`rfl` checks) and no `example`s. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` on the main theorems: at most `propext`, `Classical.choice`, `Quot.sound`.
+- Inventory: 108 items (one row each in the table). Status: 86 full, 2 simplified, 12 parameter, 1 omitted, 6 informative.
+- Lean: 2,360 lines in 6 files (`Hdt.lean` 32, `Control.lean` 637, `Dictionary.lean` 561, `Triples.lean` 467, `Operations.lean` 252, `Examples.lean` 407); 83 theorems (45 of them checks on the document's examples in `Examples.lean`, 38 in the definition files, of which 23 are general proofs and 15 small `decide`/`rfl` checks) and no `example`s. No `sorry`, `axiom`, `native_decide`, `partial`, `opaque`, `unsafe`, `implemented_by`, `extern`. `#print axioms` on the main theorems: at most `propext`, `Classical.choice`, `Quot.sound`.
 - General proofs: `bitsToNat_natToBits` (fixed-width fields read back modulo 2^w), `versionNibbles_value` / `versionNibbles_wf` (the version encoder is decoded correctly and well formed), `unescape_escape` (string escapes round trip), `decodePlain_encodePlain` (Plain Triples round trip for IDs that fit their fields), `fromBitmap_toBitmap` (Bitmap Triples lose nothing against Compact Triples), `decodeBitmap_eq`, `encodeCompact_adjacency` (compact streams are the adjacency lists without subjects), `binarySearch_sound`, `unperm_perm`, `Component.ofBits_bits`, precedence lemmas of 3.2.4.
 - The three most important limits, in plain words:
   1. Algorithm 1 (Section 6) cannot be run as printed: its index arithmetic is off by two, and the printed version finds none of the seven triples of the document's own example. The translation keeps the printed version (`checkFindLiteral`) and adds the version that the prose explanation describes (`checkFind`); Section 7 is built on the latter.
@@ -25,15 +25,15 @@ Lean files: `Owl2Verify/SemWeb/Full/Hdt.lean` (umbrella) and `Owl2Verify/SemWeb/
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, 1 | Aims of the format; component overview | - | omitted | Non-normative prose; the components are translated in 3.x. |
-| 1 | RFC 2119 keywords | - | omitted | Editorial; each keyword is translated where it occurs. |
+| Abstract, 1 | Aims of the format; component overview | - | informative | Non-normative prose; the components are translated in 3.x. |
+| 1 | RFC 2119 keywords | - | informative | Editorial; each keyword is translated where it occurs. |
 | 2 | HDT processor: software or hardware that encodes and/or decodes | `Processor`, `Processor.WF` | full | Parametric in the RDF data and core data types. |
 | 2 | HDT encoder, HDT decoder (the two roles) | `ProcessorRole`, `Processor.roles` | full | |
 | 2 | HDT core data: Dictionary and Triples, in one or several files or streams | `CoreData`, `HdtStream` | full | |
-| 2 | Core data MUST be self-contained | `CoreData.SelfContained` | simplified | Presence of a Dictionary and a Triples part is checked; "enough information" is a parameter predicate. |
+| 2 | Core data MUST be self-contained | `CoreData.SelfContained` | simplified | presence of a Dictionary and a Triples part is checked; "enough information" is a parameter predicate Status simplified: "enough information" is undefined in the text, not another standard. |
 | 2 | Each file/stream headed by control information and followed by the body (full or part of Dictionary, Triples, or both) | `HdtStream`, `BodyPart`, `HdtStream.WF` | full | |
 | 2 | The optional Header is outside the core data | `HdtDocument` | full | |
-| 2 (Fig. 2) | Decoder SHOULD provide full document, querying, management operations | `AccessPossibility`, `hdtDecode`, `askHdt`, `constructHdt` | simplified | Full document and the Section 7 queries are executable; "management operations" only named. |
+| 2 (Fig. 2) | Decoder SHOULD provide full document, querying, management operations | `AccessPossibility`, `hdtDecode`, `askHdt`, `constructHdt` | simplified | full document and the Section 7 queries are executable; "management operations" are not specified by the text and stay a name Status simplified: "management operations" are unspecified, not delegated. |
 | 3 | Syntax of HDT = dictionary codification + triples encoding | `Encoded`, `hdtEncode`, `hdtDecode` | full | |
 | 3 | Header SHOULD follow a standard vocabulary; VoID extension strongly RECOMMENDED | `Header` | parameter | VoID and its HDT extension are other documents. |
 | 3 | Examples 1 and 2 (images) | `Examples.ex1`, `Examples.ex2Layout`, `Examples.ex6` | full | Values read off the images. |
@@ -69,13 +69,13 @@ Lean files: `Owl2Verify/SemWeb/Full/Hdt.lean` (umbrella) and `Owl2Verify/SemWeb/
 | 3.3.1 | URIs may use prefixes defined in user meta-data or Header | `parsePrefixed`, `prefixesOf`, `Examples.prefix_example` | full | |
 | 3.3.1 | Blank nodes with `_:` | `render`, `parseEntry` | full | |
 | 3.3.1 | Literals in double quotes; `"""` form for line breaks | `renderLex`, `splitQuoted`, `parseLiteral`, `Examples.long_literal` | full | Language tags and `^^` added (Observation 8). |
-| 3.3.1 | Numbers and booleans written directly as xsd:integer, double, decimal, boolean | `bareDatatype`, `isIntegerLex`, `isDecimalLex`, `isDoubleLex`, `isBooleanLex` | simplified | Lexical forms taken from N3/Turtle; the text names only the datatypes. |
+| 3.3.1 | Numbers and booleans written directly as xsd:integer, double, decimal, boolean | `bareDatatype`, `isIntegerLex`, `isDecimalLex`, `isDoubleLex`, `isBooleanLex` | parameter | the lexical forms of numbers and booleans are those of N3/Turtle (delegated); the check functions are the instance used |
 | 3.3.1 | Comments not allowed | `parseEntry` | full | No comment syntax is accepted. |
 | 3.3.1 | Predefined prefixes `a`, `=`, `=>`, `<=` (inverse direction) | `predefinedPrefix`, `parseEntry`, `ofIdTriples`, `Examples.entry_examples` | full | All four rows; `<=` turns the triple round on decoding. |
 | 3.3.1 | String escapes (9 rows) | `unescape`, `escape`, `escapeChar`, `unescape_escape`, `Examples.escape_examples` | full | All nine rows; planes 1-16 enforced for `\U`. |
 | 3.3.2 | `hdt#dictionaryPlain` MUST be assumed when nothing else is specified | `dictionaryPlain`, `defaultCodification` | full | |
 | 3.3.2 | Subsets SO in [1,\|SOG\|], S-SO in [\|SOG\|+1,\|SG\|], O-SO in [\|SOG\|+1,\|OG\|], P in [1,\|PG\|] | `Layout`, `Layout.WF`, `Layout.check`, `Layout.subjectId`, `objectId`, `predicateId`, `subjectTerm`, `objectTerm`, `predicateTerm`, `Layout.firstAppearance` | full | Order inside a subset is a parameter of the layout. |
-| 3.3.2 | Subject-object ratio of [HDT-ISWC2010]; JOIN locality | - | omitted | Informative. |
+| 3.3.2 | Subject-object ratio of [HDT-ISWC2010]; JOIN locality | - | informative | Informative. |
 | 3.3.2 | Physical dictionary: strings of (1)..(4) in order, `\2` after each string and each vocabulary | `Layout.serialise`, `splitSep`, `groupVocabularies`, `parseDictionaryRaw`, `parseDictionaryFlags`, `parseDictionary`, `Layout.SepFree` | full | `\2` read as code 2 (Observation 10). |
 | 3.3.2 | Example 3 | `Examples.ex3_serialise`, `ex3_as_printed_differs`, `ex3_parse`, `ex3_printed_parse` | full | Example omits "Label3"@en (Observation 2). |
 | 3.3.2 | `$dictionaryEncoding` (default utf8) | `DictConfig.encoding`, `default_encoding` | parameter | The model is at character level; byte encoding not modelled. |
@@ -96,7 +96,7 @@ Lean files: `Owl2Verify/SemWeb/Full/Hdt.lean` (umbrella) and `Owl2Verify/SemWeb/
 | 3.4.1 | `$$triplesSequence`; chunks MUST be read as a continuous order | `reassembleTriples` | full | |
 | 3.4.2 | `hdt#triplesCompact`: sorting by subject, predicate and object adjacency lists | `triplesCompact`, `encodeCompact` | full | |
 | 3.4.2 | S-P-O adjacency list | `adjacencyLists`, `encodeCompact_adjacency`, `Examples.ex5_adjacency` | full | |
-| 3.4.2 | Turtle/N3 abbreviation remark | - | omitted | Informative. |
+| 3.4.2 | Turtle/N3 abbreviation remark | - | informative | Informative. |
 | 3.4.2 | Construction: subject grouping, subject omitted, predicate and object streams with 0 separators | `encodeCompact`, `decodeCompact`, `splitZero`, `compactWF` | full | Lists sorted (Observation 14). |
 | 3.4.2 | Example 5 (image) | `Examples.ex5_streams`, `ex5_wf`, `ex5_decode` | full | |
 | 3.4.2 | `$$streamsOrder` table (6 rows); SPO MUST be default | `StreamsOrder`, `StreamsOrder.ofString`, `ofOptions`, `perm`, `unperm`, `unperm_perm`, `nFirst` | full | |
@@ -119,7 +119,7 @@ Lean files: `Owl2Verify/SemWeb/Full/Hdt.lean` (umbrella) and `Owl2Verify/SemWeb/
 | 5 | Header SHOULD be in an RDF syntax; normative format RDF/XML | `headerMediaType` | parameter | RDF/XML is another specification. |
 | 5 | Dictionary encoding and media type MAY be specified; utf8 and plain/text by default | `section5DictionaryDefaults`, `section5_vs_3_2_4` | full | Disagrees with 3.2.4 (Observation 7). |
 | 5 | Triples media type MAY be specified | `effectiveFormat` | full | |
-| 6 | On-demand loading through rank/select | - | omitted | Informative. |
+| 6 | On-demand loading through rank/select | - | informative | Informative. |
 | 6 | rank_a(S,i) over S[1,i] | `rank` | full | |
 | 6 | select_a(S,i): i-th occurrence | `select` | full | `select a S 0 = 0` chosen (Observation 1). |
 | 6 | n + o(n) bits, constant time [Compact-PAT] | - | omitted | Stated claim, not proved. |
@@ -128,10 +128,10 @@ Lean files: `Owl2Verify/SemWeb/Full/Hdt.lean` (umbrella) and `Owl2Verify/SemWeb/
 | 6 | `retrieve`, `binary_search` (used, not defined) | `retrieve`, `binarySearch`, `binarySearch_sound` | full | |
 | 6 | Also finds the triples (s,p,z) | `CheckFindResult.osp` | full | |
 | 6 | SPO MUST be assumed; MUST be modified for the other five orders | `checkFindOrd`, `Examples.algorithm1_orders`, `orders_roundtrip` | full | By permuting the query triple. |
-| 7 | Subject-object JOINs profit from common naming | - | omitted | Informative. |
+| 7 | Subject-object JOINs profit from common naming | - | informative | Informative. |
 | 7 | ASK for (s,p,o), (s,?p,?o), (s,p,?o) by Algorithm 1 | `Pattern`, `askSpec`, `askHdt`, `Examples.ask_agrees` | full | SPARQL meaning only for these three patterns. |
 | 7 | CONSTRUCT for the same patterns; result is an HDT graph | `constructSpec`, `constructHdt`, `Examples.construct_agrees` | full | Result as ID triples, re-encodable with `encodeBitmap`. |
-| 7 | SPO MUST be assumed; patterns vary for other orders | `askHdtOrd` | simplified | Only the fully bound pattern for the other orders. |
+| 7 | SPO MUST be assumed; patterns vary for other orders | `askHdtOrd`, `TPattern`, `TPattern.perm`, `askHdtGen`, `constructHdtGen`, `patterns_all_orders` | full | for each of the six orders the answered patterns are the permuted (s,p,o), (s,p,?o), (s,?p,?o); checked against the meaning of the patterns on Example 1 in all six orders |
 | 3.2.4, 3.3.2, 3.4 | Options of one stream and of chunks read together (precedence and sequence) | `effectiveValue`, `reassembleChunks`, `reassembleTriples` | simplified | Splitting is modelled at the level of whole chunks; how chunk boundaries fall is not specified. |
 
 ## Validation

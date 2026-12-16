@@ -55,12 +55,12 @@ default prefixes from sh:ShapesGraph.  Node Expressions and Inference Rules are 
 
 ## Summary
 
-- Items: 169 rows (normative items, or groups of syntax rules).
-- Status: full 130, simplified 20, parameter 10, omitted 9.
-- Lean: 3,724 lines in 13 files (Owl2Verify/SemWeb/Full/Shacl12.lean and
+- Items: 169 rows (normative items, or groups of syntax rules); 159 are normative and 10 are informative.
+- Status: full 133, simplified 13, parameter 13, omitted 0, informative 10.
+- Lean: 3,767 lines in 13 files (Owl2Verify/SemWeb/Full/Shacl12.lean and
   Owl2Verify/SemWeb/Full/Shacl12/{Rdf, Syntax, NodeExpr, Validate, Sparql, Rules, WellFormed,
-  Report, ExamplesCore, ExamplesExpr, ExamplesRules, Facts}.lean); largest file 802 lines.
-- Checks: 8 theorems and 68 `example`s (all by `decide`, `decide +kernel`, `rfl` or `simp`).
+  Report, ExamplesCore, ExamplesExpr, ExamplesRules, Facts}.lean); largest file 839 lines.
+- Checks: 8 theorems and 69 `example`s (all by `decide`, `decide +kernel`, `rfl` or `simp`).
 - Three most important limits:
   1. Recursion is unfolded to a bounded depth (|shapes graph| + 2); beyond that the result is a
      failure. For non-recursive shapes graphs this bound is enough except for the
@@ -111,7 +111,7 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | Core 3.3.1 | property paths (all forms) | Syn.Path, parsePath, isWfPath | full | sequence base case per SHACL-4 |
 | Core 3.3.1 | path mapping | Syn.pathValues | full | |
 | Core 3.3.1 | SPARQL path syntax | Syn.Path.toSparql | full | |
-| Core 3.3.2 | non-validating property shape characteristics | WF.nonValidatingIssues | simplified | informative checks only |
+| Core 3.3.2 | non-validating property shape characteristics | WF.nonValidatingIssues | informative | Core 6.11 (the section that holds these characteristics) states "This section is non-normative"; the checks in WF.nonValidatingIssues are kept as extra |
 | Core 6.1 | shapes graph, owl:imports closure, owl:versionIRI resolution | Syn.Store, importClosure, seriesIRI, importedGraph | full | |
 | Core 6.1 | OWL 2 Structural Spec 3.4 import closure constraints | Syn.importClosureOK | simplified | version-series uniqueness only |
 | Core 6.2 | data graph, sh:DataGraph; owl:imports not followed | Rep.linkedDataGraph | full | |
@@ -122,10 +122,10 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | Core 6.7 | validation of focus node / data graph / shapes graph | Val.validateFocus, validateShape, validateGraph | full | |
 | Core 6.7.1 | failures | Rdf.Outcome | full | Except String |
 | Core 6.7.3 | refers (incl. targetWhere, condition, new shape params) | Syn.refers, isRecursiveShape | full | Observation 3 |
-| Core 6.7.3 | recursion undefined, may fail | Val.Params.failOnRecursion, opsAt | simplified | bounded depth |
+| Core 6.7.3 | recursion undefined, may fail | Val.Params.failOnRecursion, opsAt | parameter | the text defines "refers" and "recursive shape" (translated) and leaves validation with recursion undefined ("may ... produce a failure"); Val.Params.failOnRecursion and the bounded unfolding are one allowed behaviour (Observation 3) Status parameter: the text leaves this to implementations; the implementation's choice is an explicit argument. |
 | Core 6.8 | conformance with disallowed set, failure | Val.conformsOf, conformsTo | full | |
 | Core 6.8 | same set for nested checks | Val.stepOps | full | |
-| Core 6.8.1 | sh:conformsToShapesGraph | — | omitted | declarative property (Profiling doc); no semantics |
+| Core 6.8.1 | sh:conformsToShapesGraph | — | informative | a MAY for data graphs to declare the property, with domain and range; the semantics are in SHACL 1.2 Profiling, not in the saved texts |
 | Core 6.9 | validation report | Rep.validationReport, mkReport | simplified | record |
 | Core 6.9.1.1 | sh:conforms | Rep.mkReport | full | |
 | Core 6.9.1.2 | conformance-disallow set, default, listed when non-default | Rep.mkReport, Facts | full | Example 29 |
@@ -135,7 +135,7 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | Core 6.9.1.6 | sh:assignment | Rep.mkReport | full | |
 | Core 6.9.2 | validation result, mandatory properties | Val.Result | full | |
 | Core 6.9.2.2 | sh:resultPath deep copy | Val.Result.path | simplified | path node, Rdf.deepCopyTriples unused |
-| Core 6.9.2.6 | sh:detail | — | omitted | MAY |
+| Core 6.9.2.6 | sh:detail | — | informative | MAY ("may link"); a processor-capability option |
 | Core 6.9.2.7 | sh:resultMessage, reified precedence | Val.resultMessages | full | |
 | Core 6.9.2.8 | sh:resultSeverity rules in order | Val.resultSeverity, Facts.severity_* | full | theorems |
 | Core 6.9.3 | sh:ShapeAssignment | Rep.Report.assignments | full | |
@@ -144,7 +144,7 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | Core 6.9.4.1 | value nodes of node shapes | Val.valueNodesWith | full | |
 | Core 6.9.4.2 | value nodes of property shapes with sh:values, sh:defaultValue | Val.valueNodesWith | full | NE Example 5, 24 |
 | Core 6.10.1.1 | sh:class (IRI or list) | Val.runConstraint | full | |
-| Core 6.10.1.2 | sh:datatype (IRI or list), ill-typed literals | Val.runConstraint, illTypedBuiltin | simplified | integer/decimal/boolean built in; parameter otherwise |
+| Core 6.10.1.2 | sh:datatype (IRI or list), ill-typed literals | Val.runConstraint, illTypedBuiltin | parameter | ill-typed literals: the lexical spaces of the XSD datatypes are the explicit arguments Params.supportedDatatypes and Params.illTypedExt; integer/decimal/boolean (illTypedBuiltin) are only the default instance |
 | Core 6.10.1.3 | sh:nodeKind (IRI or list, sh:TripleTerm) | Val.nodeKindMatches | full | theorem tripleTerm_kind |
 | Core 6.10.2.1-2 | sh:minCount, sh:maxCount | Val.runConstraint | full | |
 | Core 6.10.3 | value range components | Val.runConstraint | parameter | SPARQL `<`, `<=` |
@@ -172,7 +172,7 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | Core 6.10.9.3 | sh:in | Val.runConstraint | full | |
 | Core 6.10.9.4 | sh:rootClass | Val.runConstraint | full | |
 | Core 6.10.9.5 | sh:uniqueValuesFor | Val.runConstraint | full | targets of S |
-| Core 6.11 | sh:name/sh:description (changed meaning), intent, agentInstruction, codeIdentifier, codeType, unit, order, group | WF.nonValidatingIssues, codeIdentifierOK | simplified | informative; checks only |
+| Core 6.11 | sh:name/sh:description (changed meaning), intent, agentInstruction, codeIdentifier, codeType, unit, order, group | WF.nonValidatingIssues, codeIdentifierOK | informative | Core 6.11 states "This section is non-normative" and its properties are ignored by validation; WF.nonValidatingIssues and codeIdentifierOK check the stated shapes of the values as extra |
 | Core 6.12 | shape rules: targets, severity, message, deactivated (+reifier counts), condition | WF.coreShapeRules | full | |
 | Core 6.12 | path rules, values/defaultValue rules | WF.coreShapeRules | full | |
 | Core 6.12 | class, datatype, nodeKind (incl. nodeKind-in) | WF.coreShapeRules | full | |
@@ -186,16 +186,16 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | Core 6.12 | SHOULD rules xone-/in-minListLength | WF.recommendations | full | not ill-formed |
 | SPARQL 1.2 | prefix declarations, sh:prefixes path with version IRIs, default hosts | Syn.prefixDeclsOf, prefixedQuery | full | |
 | SPARQL 1.2 | prefix clash failure | Syn.prefixesClash | full | |
-| SPARQL 3.2 | syntax of SPARQL-based constraints | WF.sparqlViolations | simplified | query validity is a parameter |
+| SPARQL 3.2 | syntax of SPARQL-based constraints | WF.sparqlViolations | parameter | SPARQL query parsing and the validity of the query forms are the explicit argument SparqlSyntax (SPARQL 1.2); all other syntax rules of 3.2 are translated |
 | SPARQL 3.3 | validation with SPARQL constraints, deactivation, failure variable | Val.runConstraint (SPARQLConstraintComponent) | parameter | SELECT engine |
 | SPARQL 3.3 | sh:severity on SPARQL constraint | Val.runConstraint | full | Observation 5 |
 | SPARQL 3.3 | $PATH substitution | Val.Params.substPATH | parameter | |
 | SPARQL 3.3.1 | pre-bound $this | Val.runConstraint | full | |
 | SPARQL 3.3.2 | mapping of solution bindings to result properties | Val.resultFromSolution | full | Observation 10 |
-| SPARQL 3.3.2 | {?var} substitution in messages | — | omitted | SHOULD |
+| SPARQL 3.3.2 | {?var} substitution in messages | Val.substMessage, Val.substBlocks, Val.resultFromSolution, Facts example | full | {?varName} and {$varName} blocks of message literals are replaced by the lexical form (literals), IRI or "_:"-label of the binding, parameters included for components; unbound names are kept; datatype, language and direction are kept |
 | SPARQL 4.2 | SPARQL-based constraint components | Val.sparqlComponentsOf | full | |
 | SPARQL 4.2.1 | parameter declarations, names, conformance of shapes to parameters | Sp.componentParamsOK, paramName, WF Parameter-conformance | full | |
-| SPARQL 4.2.2 | label templates | WF labelTemplate-datatype | simplified | rendering is informative |
+| SPARQL 4.2.2 | label templates | WF labelTemplate-datatype | full | the normative content is the datatype of label templates (checked in WF); "The remainder of this section is non-normative" covers the rendering |
 | SPARQL 4.2.3 | validator selection, ignore if none | Val.runConstraint | full | |
 | SPARQL 4.2.3.1-2 | SELECT / ASK validators | Val.runConstraint | parameter | engines |
 | SPARQL 4.3 | parameter pre-binding, ASK solutions | Val.runConstraint | full | |
@@ -207,7 +207,7 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | SPARQL A | potentially pre-bound variables, restrictions (MINUS, VALUES, AS, SERVICE) | Sp.potentiallyPrebound, prebindingOK | full | query summary is a parameter |
 | SPARQL A | Values Insertion Replace(X, μ) | Sp.replaceAlg, evalPrebound, Facts.replace_tables | simplified | small algebra |
 | SPARQL B | syntax rules | WF.sparqlViolations | full | parse checks via parameter |
-| SPARQL C | potential SPARQL definitions of Core validators | — | omitted | informative |
+| SPARQL C | potential SPARQL definitions of Core validators | — | informative | informative |
 | NE 1.3 | conformance classes (lib / SPARQL / Dynamic) | Val.Params.lib, sparqlOn, dynamic | full | |
 | NE 3.1 | constant expressions (IRI, literal, triple term) | NE.evalExpr | full | |
 | NE 3.2.1 | named parameter functions, matching rules | NE.namedTable, tableMatch, classify | full | |
@@ -217,7 +217,7 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | NE 4.1 | empty, var, list, path values, exists, if | NE.evalExpr | full | NE Examples 5, 12 |
 | NE 4.2 | distinct, intersection, concat, remove, filterShape, limit, offset, orderBy | NE.evalExpr | full | orderBy uses Params.orderLt; Examples 11-13 |
 | NE 4.3 | flatMap, findFirst, matchAll | NE.evalExpr | full | Example 17 |
-| NE 4.4 | count, min, max, sum | NE.evalExpr | simplified | min/max/sum via parameters; Example 20 |
+| NE 4.4 | count, min, max, sum | NE.evalExpr | parameter | count is built in; min, max and sum are the explicit arguments Params.aggMin, aggMax and aggSum (SPARQL aggregates over XSD value spaces); Example 20 is checked |
 | NE 4.5 | instancesOf, nodesMatching, conformsToShape | NE.evalExpr | full | Example 24 |
 | NE 5 | SPARQL functions as node expressions (names, errors, unbound) | NE.sparqlFunctionNames, evalExpr | parameter | function semantics |
 | NE 6.1 | custom named parameter functions | NE.customNamedFns, customNamedFnOK | full | |
@@ -240,16 +240,16 @@ Sp = Sparql.lean, Ru = Rules.lean, WF = WellFormed.lean, Rep = Report.lean.
 | IR 6 | rule entailment, evaluation graph, unsupported regime failure | Ru.entailedRules, evaluationGraph | full | |
 | IR 7 | temporary triples | Ru.temporaryTriples, deleteWithAnnotations | full | |
 | IR 8 | general execution algorithm, max iteration failure | Ru.executeRuleSet, iterateFix | full | RuleParams.maxIterations |
-| IR 9 | sh:sourceRule tracking | — | omitted | MAY option |
+| IR 9 | sh:sourceRule tracking | — | informative | a MAY option ("An implementation MAY"); not a requirement |
 | IR 10 | custom rule processors: failure if unsupported (rules and included sets) | Ru.executeRuleSet, evaluationGraph | simplified | custom algorithms not modelled |
 | IR 11.1 | SPARQL rules, urn:graph:base | Ru.executeRule | parameter | CONSTRUCT engine |
 | IR 11.2 | triple rules, ill-formed triples skipped | Ru.executeRule, wellFormedTriple | full | |
 | IR 12 | SPARQL rule templates, missing parameter failure | Ru.executeRule | simplified | CONSTRUCT engine |
 | IR A | syntax rules | WF.rulesViolations | full | |
-| SPARQL 1.2 RL | (document behind /TR/shacl12-rules/) | — | omitted | not a SHACL document |
-| SHACL 1.2 Profiling | referenced by Core 6.3, 6.8.1, 6.9 | — | omitted | not named in the task |
-| SHACL 1.2 UI, Compact Syntax | other 1.2 documents | — | omitted | not named in the task |
-| Core 2 / NE 2 / IR 2 | getting-started sections | — | omitted | informative |
+| SPARQL 1.2 RL | (document behind /TR/shacl12-rules/) | — | informative | a separate document (SPARQL 1.2 RL) that is not part of SHACL 1.2; no SHACL requirement |
+| SHACL 1.2 Profiling | referenced by Core 6.3, 6.8.1, 6.9 | — | omitted | SHACL 1.2 Profiling is not among the saved texts and is not translated; Core only refers to it Status omitted: SHACL 1.2 Profiling is a normative SHACL 1.2 document that is not translated. |
+| SHACL 1.2 UI, Compact Syntax | other 1.2 documents | — | omitted | SHACL 1.2 UI and Compact Syntax are not among the saved texts and are not translated Status omitted: SHACL 1.2 UI and Compact Syntax are SHACL 1.2 documents that are not translated. |
+| Core 2 / NE 2 / IR 2 | getting-started sections | — | informative | informative |
 
 ## Validation
 

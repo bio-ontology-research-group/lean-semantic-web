@@ -10,6 +10,7 @@ import Owl2Verify.SemWeb.Full.DataCube.ValidationIc
 import Owl2Verify.SemWeb.Full.DataCube.ValidationNorm
 import Owl2Verify.SemWeb.Full.DataCube.ValidationObs
 import Owl2Verify.SemWeb.Full.DataCube.Completion
+import Owl2Verify.SemWeb.Full.DataCube.Closure
 
 /-!
   Owl2Verify.SemWeb.Full.DataCube
@@ -36,6 +37,10 @@ import Owl2Verify.SemWeb.Full.DataCube.Completion
     levels, `qb:order`, the two measure approaches, Example 13, SKOS hierarchies, metadata
     Examples 18 and 19, SKOS S36 for IC-19, the full RDFS closure of 10.1, checks for the second
     review).
+  * `Closure`: rule rdf2 with the XML well-typedness as a parameter, the OWL consequences of
+    `owl:equivalentClass`, `owl:equivalentProperty` and `owl:unionOf`, the full closure of 10.1
+    with them, and the conformance clause on terms of other vocabularies with the judgement as a
+    parameter.
 
   Core Lean 4 only.  See audit/semweb/coverage/data-cube.md for the coverage table.
 -/

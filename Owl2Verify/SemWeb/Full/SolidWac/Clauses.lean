@@ -409,4 +409,61 @@ def sp_server_cors_accept_acah (rq : Req) (rs : Resp) : Prop :=
 an implicit indication that PUT is allowed on the resource identified by the target URI." -/
 def sp_accept_put_implies_put (rs : Resp) : Prop := rs.acceptPut ≠ [] → Method.PUT ∈ rs.allow
 
+/-! ## Further clauses -/
+
+/-- WAC 3.1 #client-acl-uri: "Clients MUST NOT derive the URI of the ACL resource through string
+operations on the URI of the resource."  A client is a function from the resource URI and the
+response it received to the ACL URI it uses; it does not derive the URI from the resource URI
+when its answer is the same for every resource URI (it can depend on the response only). -/
+def wac_client_acl_uri (c : Uri → Resp → Option String) : Prop :=
+  ∀ (u u' : Uri) (rs : Resp), c u rs = c u' rs
+
+/-- A client that discovers the ACL resource with `clientDiscoverAcl` (the target of the `acl`
+link of the response). -/
+def linkClient : Uri → Resp → Option String := fun _ rs => clientDiscoverAcl rs
+
+/-- 4.1 #server-storage-nonoverlapping, in terms of URI space: a URI is in the space of a storage
+`r` when it has the origin of `r` and the path of `r` is a prefix of its path. -/
+def InStorageSpace (r u : Uri) : Prop := u.origin = r.origin ∧ r.segs <+: u.segs
+
+/-- 4.1 #server-storage-nonoverlapping: "When a server supports multiple storages, the URIs MUST
+be allocated to non-overlapping space": no URI is in the space of two different storages. -/
+def sp_server_storage_nonoverlapping_space (st : St) : Prop :=
+  ∀ r ∈ st.storages, ∀ s ∈ st.storages, r ≠ s → ∀ u, ¬ (InStorageSpace r u ∧ InStorageSpace s u)
+
+/-- 5.5 #server-representation-write-redirect: "When a PUT, POST, PATCH or DELETE method request
+targets a representation URL that is different than the resource URL, the server MUST respond
+with a 307 or 308 status code and Location header field specifying the preferred URI
+reference."  The map `pref` sends a URL to the preferred URI of its resource when it is the
+URL of a representation (the document leaves the association of representations with resources
+to the server). -/
+def sp_server_representation_write_redirect (pref : Uri → Option Uri) (st : St) (rq : Req)
+    (rs : Resp) : Prop :=
+  InScope st rq →
+  (rq.method = .PUT ∨ rq.method = .POST ∨ rq.method = .PATCH ∨ rq.method = .DELETE) →
+  ∀ u, pref rq.uri = some u → u ≠ rq.uri →
+    (rs.status = 307 ∨ rs.status = 308) ∧ rs.location = some u.str
+
+/-- 5.3.1 #server-patch-n3-accept: "Servers MUST accept a PATCH request with an N3 Patch body
+when the target of the request is an RDF document": a PATCH request with a content type and an
+N3 body that is an N3 Patch (`parsePatch` succeeds) is answered neither 405 (method not
+supported) nor 415 (media type not supported).  The clause is stated for every target, which
+includes RDF documents. -/
+def sp_server_patch_n3_accept (st : St) (rq : Req) (rs : Resp) : Prop :=
+  InScope st rq → rq.method = .PATCH → rq.contentType.isSome = true →
+  (∃ d, rq.body = some (.n3 d) ∧ (parsePatch d).isSome = true) →
+  rs.status ≠ 405 ∧ rs.status ≠ 415
+
+/-- 4.2 #server-basic-container: "The representation and behaviour of containers in Solid
+corresponds to LDP Basic Container and MUST be supported by server."  The behaviour of an LDP
+Basic Container is the delegated argument `ldp`; the translated part is the type link. -/
+def sp_server_basic_container_ldp (ldp : St → Req → Resp → Prop) (st : St) (rq : Req)
+    (rs : Resp) : Prop :=
+  sp_server_basic_container st rq rs ∧ (InScope st rq → rq.uri.isContainer = true → ldp st rq rs)
+
+/-- 11 #client-wac: a client conforms to Web Access Control (the part of WAC addressed to
+clients: discovery of the ACL resource from the link, never from the URI).  Conformance to ACP
+is the other alternative of the document and is not translated. -/
+def sp_client_wac (c : Uri → Resp → Option String) : Prop := wac_client_acl_uri c
+
 end Owl2Verify.SemWeb.Full.SolidWac

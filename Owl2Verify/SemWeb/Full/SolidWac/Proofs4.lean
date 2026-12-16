@@ -246,4 +246,85 @@ theorem serve_wac_server_get_acl_turtle (hs : InScope st rq) :
     rcases hm with hm | hm <;> simp only [hm, ha] <;> (cases st.auxGet? rq.uri) <;> simp [hmm, Resp.mk0]
   · simp only [Resp.mk0]; rcases denyStatus_vals pol rq with h | h | h <;> simp [h]
 
+theorem linkClient_acl_uri : wac_client_acl_uri linkClient := fun _ _ _ => rfl
+
+theorem nodup_map_inj {α β : Type} (f : α → β) :
+    ∀ (l : List α), (l.map f).Nodup → ∀ x ∈ l, ∀ y ∈ l, f x = f y → x = y
+  | [], _, x, hx, _, _, _ => by cases hx
+  | a :: l, h, x, hx, y, hy, hxy => by
+    rw [List.map_cons, List.nodup_cons] at h
+    rcases List.mem_cons.mp hx with rfl | hx' <;> rcases List.mem_cons.mp hy with rfl | hy'
+    · rfl
+    · exact absurd (hxy ▸ List.mem_map_of_mem hy') h.1
+    · exact absurd (hxy ▸ List.mem_map_of_mem hx') h.1
+    · exact nodup_map_inj f l h.2 x hx' y hy' hxy
+
+/-- The old origin-root formulation implies the URI-space formulation. -/
+theorem nonoverlapping_space (h : sp_server_storage_nonoverlapping st) :
+    sp_server_storage_nonoverlapping_space st := by
+  intro r hr s hs hne u ⟨⟨ho1, hp1⟩, ⟨ho2, hp2⟩⟩
+  apply hne
+  exact nodup_map_inj _ _ h.2 r hr s hs (ho1.symm.trans ho2)
+
+theorem serve_preserves_nonoverlapping_space (h : sp_server_storage_nonoverlapping_space st) :
+    sp_server_storage_nonoverlapping_space (serve pol st rq).2 := by
+  unfold sp_server_storage_nonoverlapping_space; rw [(serve_storages pol st rq).1]; exact h
+
+/-- The reference server has no representation URL distinct from the resource URL. -/
+theorem serve_representation_write_redirect :
+    sp_server_representation_write_redirect (fun u => some u) st rq rs := by
+  intro _ _ u hu hne
+  exact absurd (Option.some.inj hu).symm hne
+
+theorem sp_client_wac_linkClient : sp_client_wac linkClient := linkClient_acl_uri
+
+theorem applyPatch_status (t : Option Graph) (p : Patch) (s : Nat) (h : applyPatch t p = .err s) :
+    s = 409 ∨ s = 422 := by
+  unfold applyPatch at h
+  dsimp only at h
+  split at h
+  · split at h
+    · split at h
+      · cases h; simp
+      · cases h
+    · cases h; simp
+  · cases h; simp
+
+theorem actPatch_status (st : St) (rq : Req) (p : Patch) (hpo : patchOf rq = some p) :
+    (actPatch st rq).1.status ≠ 405 ∧ (actPatch st rq).1.status ≠ 415 := by
+  have key : ∀ t p s, applyPatch t p = .err s → s ≠ 405 ∧ s ≠ 415 := by
+    intro t p s h; have := applyPatch_status t p s h; omega
+  unfold actPatch
+  rw [hpo]
+  dsimp only
+  repeat' split
+  all_goals first | (simp [Resp.mk0]; done) | skip
+  all_goals (rename_i s hh; simp only [Resp.mk0]; exact key _ _ _ hh)
+
+theorem serve_sp_server_patch_n3_accept (pol : Policy) (st : St) (rq : Req) :
+    sp_server_patch_n3_accept st rq (serve pol st rq).1 := by
+  intro hs hm hc ⟨d, hb, hp⟩
+  obtain ⟨p, hpp⟩ := Option.isSome_iff_exists.mp hp
+  obtain ⟨r, hr⟩ := Option.isSome_iff_exists.mp hs.2
+  rw [serve_fst, decorate_status]
+  have hpo : patchOf rq = some p := by simp [patchOf, hm, hb, hpp]
+  have hc' : rq.contentType.isNone = false := by cases h : rq.contentType <;> simp_all
+  have hact := actPatch_status st rq p hpo
+  have hpre : ∀ r', pre pol st rq = some r' → r'.status ≠ 405 ∧ r'.status ≠ 415 := by
+    intro r' h
+    unfold pre preStorage prePatch at h
+    simp [hs.1, hm, hb, hpp, hr, hc'] at h
+    obtain ⟨-, h⟩ := h
+    split at h
+    · cases h; simp [Resp.mk0]
+    · cases h; simp only [Resp.mk0, denyStatus]; split <;> (try split) <;> simp
+  unfold core
+  cases hp : pre pol st rq with
+  | some r' => exact hpre r' hp
+  | none =>
+    simp only []
+    split
+    · unfold act; simp only [hm]; exact hact
+    · simp only [Resp.mk0, denyStatus]; split <;> (try split) <;> simp
+
 end Owl2Verify.SemWeb.Full.SolidWac

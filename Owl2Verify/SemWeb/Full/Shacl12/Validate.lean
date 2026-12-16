@@ -348,11 +348,48 @@ def annotationsFor (SG : Graph) (q : Term) (μ : Solution) : List (Term × Term)
       | none => (values SG ra (sh "annotationValue")).map (fun v => (prop, v))
     | _ => [])
 
+/-- The string representation of a term used in message templates: the lexical form of a literal,
+    the IRI, `_:` and the label of a blank node; a triple term has none (the block stays). -/
+def termString : Term → Option String
+  | .lit l => some l.lex
+  | .iri u => some u
+  | .bnode b => some ("_:" ++ b)
+  | .triple .. => none
+
+/-- Characters of a variable name inside `{?varName}` / `{$varName}`. -/
+def isVarChar (c : Char) : Bool := c.isAlphanum || c == '_'
+
+/-- SHACL-SPARQL 3.3.2: "These message literals may include the names of any SELECT result
+    variables via {?varName} or {$varName} ... These blocks SHOULD be replaced with suitable
+    string representations of the values of said variables."  A block whose variable is unbound
+    (or bound to a triple term) is kept. -/
+def substBlocks (μ : Solution) : Nat → List Char → List Char
+  | 0, cs => cs
+  | fuel + 1, '{' :: m :: rest =>
+    if m == '?' || m == '$' then
+      let name := rest.takeWhile isVarChar
+      let after := rest.dropWhile isVarChar
+      match after with
+      | '}' :: tl =>
+        match (μ.get (String.ofList name)).bind termString with
+        | some r => r.toList ++ substBlocks μ fuel tl
+        | none => '{' :: m :: name ++ '}' :: substBlocks μ fuel tl
+      | _ => '{' :: substBlocks μ fuel (m :: rest)
+    else '{' :: substBlocks μ fuel (m :: rest)
+  | fuel + 1, c :: rest => c :: substBlocks μ fuel rest
+  | _, [] => []
+
+/-- A message literal with its `{?var}` / `{$var}` blocks replaced (datatype, language and base
+    direction are kept); other terms are unchanged. -/
+def substMessage (μ : Solution) : Term → Term
+  | .lit l => .lit { l with lex := String.ofList (substBlocks μ (l.lex.length + 1) l.lex.toList) }
+  | t => t
+
 /-- SHACL-SPARQL 3.3.2 "Mapping of Solution Bindings to Result Properties", top to bottom.
     `msgs` = the second and third message sources; `fallbackMsgs` = the default mechanism. -/
 def resultFromSolution (SG : Graph) (s f : Term) (pathT : Option Term) (valueNode : Option Term)
     (comp : Term) (sev : Term) (msgs fallbackMsgs : List Term) (sc : Option Term) (annQ : Term)
-    (μ : Solution) : Result :=
+    (μ : Solution) (pre : Solution := []) : Result :=
   { focus := (μ.get "this").getD f,
     path := (match μ.get "path" with
       | some (.iri u) => some (.iri u)
@@ -360,8 +397,8 @@ def resultFromSolution (SG : Graph) (s f : Term) (pathT : Option Term) (valueNod
     value := (match μ.get "value" with | some v => some v | none => valueNode),
     source := s, comp := comp, severity := sev,
     messages := (match μ.get "message" with
-      | some m => [m]
-      | none => if msgs.isEmpty then fallbackMsgs else msgs),
+      | some m => [substMessage (μ ++ pre) m]
+      | none => (if msgs.isEmpty then fallbackMsgs else msgs).map (substMessage (μ ++ pre))),
     sourceConstraint := sc,
     annotations := annotationsFor SG annQ μ }
 
@@ -683,7 +720,7 @@ def runConstraint (P : Params) (SG DG : Graph) (o : Ops) (env : ExprEnv) (s f : 
         | some sols =>
           if sols.any (fun μ => μ.get "failure" = some trueT) then .error "SPARQL-based component reported failure"
           else pure (sols.map (fun μ => resultFromSolution SG s f pathT (if isProp then none else some f) comp sev
-            (values SG vdr (sh "message") ++ compMsgs) msgs none vdr μ))
+            (values SG vdr (sh "message") ++ compMsgs) msgs none vdr μ pre))
     | none =>
       match askV with
       | none => okL []   -- 4.2.3 "If no suitable validator can be found, a SHACL-SPARQL processor ignores the constraint."
@@ -697,7 +734,7 @@ def runConstraint (P : Params) (SG DG : Graph) (o : Ops) (env : ExprEnv) (s f : 
             | some false => pure [[("this", f), ("value", v)]]
             | none => .error "ASK query failure") vns
           pure (sols.flatten.map (fun μ => resultFromSolution SG s f pathT none comp sev
-            (values SG vdr (sh "message") ++ compMsgs) msgs none vdr μ))
+            (values SG vdr (sh "message") ++ compMsgs) msgs none vdr μ pre))
 
 /-- Parameter values of a constraint for focus node `f`: static list expansion, or (Dynamic
     SHACL, NE 8) evaluation as node expressions: "For a parameter that takes a SHACL list as its

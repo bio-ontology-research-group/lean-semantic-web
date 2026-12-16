@@ -708,6 +708,90 @@ def encodeSchema (s : Schema) : Json :=
 /-- A schema as ShExJ text. -/
 def Schema.toShExJ (s : Schema) : String := (encodeSchema s).render
 
+
+/-! ## JSON-LD processing (Sec. 4, Appendix A): the delegated part -/
+
+/-- The JSON-LD 1.0 [JSON-LD] processing that Sec. 4 delegates: `valid` says whether a JSON
+value is a valid JSON-LD document; `interpret` is "Interpreting JSON as JSON-LD" (JSON-LD
+Section 4.8) turning a plain JSON document into a JSON-LD document; `toRdf` is the RDF
+interpretation of a JSON-LD document (expansion with the `@context`, then the RDF conversion). -/
+structure JsonLdProcessor where
+  valid : Json → Bool
+  interpret : Json → Json
+  toRdf : Json → Graph
+
+/-- Appendix A "In the absense of a top-level @context, ShEx Processors MUST act as if a
+@context property is present with the value http://www.w3.org/ns/shex.jsonld": the document with
+that context added when it has none. -/
+def withShexContext (j : Json) : Json :=
+  match j with
+  | .obj ms =>
+    if ms.any (fun m => m.1 == "@context") then j
+    else .obj (("@context", .str shexContext) :: ms)
+  | _ => j
+
+/-- Sec. 4 "A ShExJ document complies with this specification if it is a valid JSON-LD document
+[JSON-LD], and conforms to the ShExJ syntax, as described in § A": the JSON-LD validity is
+`JsonLdProcessor.valid`, the syntax is `decodeSchema` (strict, Appendix A). -/
+def ShExJDocument (jl : JsonLdProcessor) (j : Json) : Bool :=
+  jl.valid (withShexContext j) && (decodeSchema j).isSome
+
+/-- Sec. 4 "JSON documents can be interpreted as ShExJ by following the normative statements in
+Section 4.8 Interpreting JSON as JSON-LD in [JSON-LD]". -/
+def interpretedAsShExJ (jl : JsonLdProcessor) (j : Json) : Bool :=
+  ShExJDocument jl (jl.interpret j)
+
+/-- RDF 1.1 Concepts 3.6: renaming of blank nodes in a term. -/
+def _root_.Owl2Verify.SemWeb.Full.Shex.Term.renameB (f : String → String) : Term → Term
+  | .bnode b => .bnode (f b)
+  | t => t
+
+def _root_.Owl2Verify.SemWeb.Full.Shex.Triple.renameB (f : String → String) (t : Triple) : Triple :=
+  ⟨t.s.renameB f, t.p, t.o.renameB f⟩
+
+/-- RDF 1.1 Concepts section 3.6 "Graph Comparison": graphs are isomorphic when a bijection
+between their blank nodes (here `f` with inverse `f'`) maps the triples of each onto the triples
+of the other. -/
+def GraphIso (g h : Graph) : Prop :=
+  ∃ f f' : String → String, (∀ b, f' (f b) = b) ∧ (∀ b, f (f' b) = b) ∧
+    (∀ t, t ∈ g → t.renameB f ∈ h) ∧ (∀ u, u ∈ h → u.renameB f' ∈ g)
+
+theorem _root_.Owl2Verify.SemWeb.Full.Shex.Term.renameB_id (t : Term) : t.renameB id = t := by cases t <;> rfl
+
+theorem _root_.Owl2Verify.SemWeb.Full.Shex.Triple.renameB_id (t : Triple) : t.renameB id = t := by
+  cases t; simp [Triple.renameB, Term.renameB_id]
+
+theorem GraphIso.refl (g : Graph) : GraphIso g g :=
+  ⟨id, id, fun _ => rfl, fun _ => rfl,
+    fun t h => by rw [Triple.renameB_id]; exact h,
+    fun t h => by rw [Triple.renameB_id]; exact h⟩
+
+/-- Sec. 4 "Other RDF documents comply with this specification, if they are graph isomorphic
+[rdf11-concepts] to the RDF interpretation of some ShExJ document". -/
+def RdfDocumentComplies (jl : JsonLdProcessor) (g : Graph) : Prop :=
+  ∃ j, ShExJDocument jl j = true ∧ GraphIso g (jl.toRdf (withShexContext j))
+
+/-- A ShExJ document that omits the `@context` is read as the document with it. -/
+theorem context_absent_as_present :
+    (decodeSchema (withShexContext (.obj [("type", .str "Schema")]))).isSome =
+      (decodeSchema (.obj [("type", .str "Schema")])).isSome := by
+  decide +kernel
+
+/-- A document whose `@context` has another value is not a ShExJ document of Appendix A. -/
+theorem other_context_rejected :
+    (decodeSchema (.obj [("@context", .str "http://example.org/other"),
+      ("type", .str "Schema")])).isSome = false := by
+  decide +kernel
+
+/-- Any RDF graph complies when the processor reads the minimal ShExJ document as that graph. -/
+theorem rdfDocumentComplies_example (jl : JsonLdProcessor) (g : Graph)
+    (h1 : jl.valid (withShexContext (.obj [("type", .str "Schema")])) = true)
+    (h2 : jl.toRdf (withShexContext (.obj [("type", .str "Schema")])) = g) :
+    RdfDocumentComplies jl g := by
+  refine ⟨.obj [("type", .str "Schema")], ?_, ?_⟩
+  · simp [ShExJDocument, h1]; decide +kernel
+  · rw [h2]; exact GraphIso.refl g
+
 end ShExJ
 
 end Owl2Verify.SemWeb.Full.Shex

@@ -21,7 +21,7 @@ Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl
 
 ## Summary
 
-- 143 items in the inventory: 134 full, 4 simplified, 4 parameter, 1 omitted (before the completion pass of December 2026: 137 items, 113 full, 15 simplified, 6 parameter, 3 omitted). "Full" for the meaning-related rows of Sections 6 to 10 means full against the prose reading of Limit 1.
+- 143 items in the inventory: 134 full, 0 simplified, 4 parameter, 1 omitted, 4 informative. The four informative rows are the prose meanings of Sections 6 to 9, which the document itself calls informative (the Direct Semantics is normative); their translation (Limit 1) is kept as a check. The omitted row is the decidability and rolling-up claims of Section 11.
 - 6,593 lines of Lean in twelve files; 127 theorems and examples (44 in the parts, 83 in the validation files `Examples`, `Examples11`, `ExamplesComplete`, `Metamodel`, `Documents`); no `sorry`, `axiom`, `native_decide`, `unsafe`, `partial`, `opaque`, `implemented_by`, `extern`. `#print axioms` on 54 main results shows only `propext`, `Classical.choice`, `Quot.sound`.
 - The three most important limits:
   1. The meaning of each construct (Sections 6 to 10) is taken from the document's prose sentences, which the document itself calls informal (the normative semantics is the Direct Semantics). Data values, the datatype map, facets and literal values are parameters of the interpretation.
@@ -87,7 +87,7 @@ Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl
 | 5.8.2 | Declaration consistency: each IRI used with a type is declared | `consistentDeclarations` | full | The a:Petre / a:Peter example checked. Takes the axiom set as argument; §5.8.2 applies it to the axiom closure of O (`consistentDeclarations dm (axiomClosure store fuel O)`), the same set as the typing constraints (Observation 10). |
 | 5.9 | Metamodeling (punning), informative | `typing_examples` | full | Informative; shown allowed by the typing constraints. |
 | 6.1 | Object property expressions; ObjectInverseOf of a named property only | `ObjectPropertyExpression` | full | Double inverse rejected by the parser (`parse_no_double_inverse`). |
-| 6.1.1 | Meaning of ObjectInverseOf | `Interp.ope`, `Interp.ope_INV`, `inverse_assertion` | simplified | Prose meaning (Limit 1). |
+| 6.1.1 | Meaning of ObjectInverseOf | `Interp.ope`, `Interp.ope_INV`, `inverse_assertion` | informative | Section 1 of the document: "the informal descriptions of the semantics of OWL 2 constructs in this document are informative; the Direct Semantics and the RDF-Based Semantics are precisely specified in separate documents". The Lean translation of the prose is kept as a check. |
 | 6.2 | Data property expressions are data properties | `DataPropertyExpression` | full | |
 | 7 | Data ranges and their arity; the arity of every data range of the document is 1 | `DataRange`, `DataRange.arity`, `DataRange.arity_eq_one` | full | Proved for every grammatical data range. |
 | 7.1 | DataIntersectionOf: at least two, same arity | `DataRange.DataIntersectionOf`, `DataRange.grammarOK`, `DataRange.sameArityOK` | full | |
@@ -96,7 +96,7 @@ Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl
 | 7.4 | DataOneOf: at least one literal | `DataRange.DataOneOf`, `DataRange.grammarOK` | full | |
 | 7.5 | DatatypeRestriction: datatype, at least one facet-value pair | `DataRange.DatatypeRestriction`, `DataRange.grammarOK` | full | |
 | 7.5 | Facets MUST be in the facet space of the datatype | `DataRange.facetsOK` | parameter | Uses `DatatypeMapParam.inFacetSpace`. |
-| 7.1-7.5 | Meaning of data ranges | `DataRange.sem` | simplified | Prose meaning; complement relative to tuples of matching arity. |
+| 7.1-7.5 | Meaning of data ranges | `DataRange.sem` | informative | Section 1 of the document: "the informal descriptions of the semantics of OWL 2 constructs in this document are informative; the Direct Semantics and the RDF-Based Semantics are precisely specified in separate documents". The Lean translation of the prose is kept as a check (complement relative to tuples of matching arity). |
 | 8.1.1 | ObjectIntersectionOf (at least two) | `ClassExpression.ObjectIntersectionOf`, `ClassExpression.grammarOK` | full | |
 | 8.1.2 | ObjectUnionOf (at least two) | `ClassExpression.ObjectUnionOf`, `ClassExpression.grammarOK` | full | |
 | 8.1.3 | ObjectComplementOf | `ClassExpression.ObjectComplementOf` | full | |
@@ -115,7 +115,7 @@ Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl
 | 8.5.1 | DataMinCardinality; missing DR is rdfs:Literal | `ClassExpression.DataMinCardinality`, `DataRange.semOpt` | full | |
 | 8.5.2 | DataMaxCardinality | `ClassExpression.DataMaxCardinality` | full | |
 | 8.5.3 | DataExactCardinality | `ClassExpression.DataExactCardinality` | full | |
-| 8 | Meaning of class expressions | `ClassExpression.sem` | simplified | Prose meaning (Limit 1). |
+| 8 | Meaning of class expressions | `ClassExpression.sem` | informative | Section 1 of the document: "the informal descriptions of the semantics of OWL 2 constructs in this document are informative; the Direct Semantics and the RDF-Based Semantics are precisely specified in separate documents". The Lean translation of the prose is kept as a check. |
 | 9 | Axioms: the full set of axiom kinds, each with axiom annotations | `Axiom` (37 constructors), `Axiom.category`, `Axiom.annotations` | full | |
 | 9 | "Axiom annotations have no effect on the semantics of axioms" | `Axiom.withAnnotations`, `Axiom.sat_withAnnotations` | full | |
 | 9.1.1 | SubClassOf | `Axiom.SubClassOf`, `Axiom.sat` | full | |
@@ -144,7 +144,7 @@ Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl
 | 9.4 | DatatypeDefinition; arity 1; defined datatype not in the datatype map, not in restrictions or literals | `Axiom.DatatypeDefinition`, `Axiom.datatypeDefinitionOK` | full | The SSN example checked with two violations (`datatypeDefinition_examples`). |
 | 9.5 | HasKey; m or n larger than zero; named individuals only | `Axiom.HasKey`, `Axiom.hasKeyOK`, `Interp.named` | full | |
 | 9.6 | Assertions: SameIndividual, DifferentIndividuals (at least two), ClassAssertion, (Negative)ObjectPropertyAssertion, (Negative)DataPropertyAssertion | `Axiom` constructors, `Axiom.grammarOK`, `Axiom.sat` | full | |
-| 9 | Meaning of axioms | `Axiom.sat`, `EntailsProse` | simplified | Prose meaning (Limit 1). |
+| 9 | Meaning of axioms | `Axiom.sat`, `EntailsProse` | informative | Section 1 of the document: "the informal descriptions of the semantics of OWL 2 constructs in this document are informative; the Direct Semantics and the RDF-Based Semantics are precisely specified in separate documents". The Lean translation of the prose is kept as a check. |
 | 10 | Annotations: annotation property, value (anonymous individual, IRI, literal), nested annotations | `Annotation`, `AnnotationValue` | full | |
 | 10.1 | Annotations of ontologies, axioms and annotations | `Ontology.ontologyAnnotations`, `Axiom.annotations`, `Annotation.subAnnotations` | full | |
 | 10.2.1 | AnnotationAssertion (subject IRI or anonymous individual) | `Axiom.AnnotationAssertion`, `AnnotationSubject` | full | |

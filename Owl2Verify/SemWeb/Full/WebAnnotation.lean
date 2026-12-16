@@ -19,6 +19,7 @@ import Owl2Verify.SemWeb.Full.WebAnnotation.Tests
 import Owl2Verify.SemWeb.Full.WebAnnotation.VocabExamples2
 import Owl2Verify.SemWeb.Full.WebAnnotation.OntologyComments
 import Owl2Verify.SemWeb.Full.WebAnnotation.Completion
+import Owl2Verify.SemWeb.Full.WebAnnotation.Gaps
 
 /-!
 # Web Annotation Data Model and Web Annotation Vocabulary: complete Lean translation

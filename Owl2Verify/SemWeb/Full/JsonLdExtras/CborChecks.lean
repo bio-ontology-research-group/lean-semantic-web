@@ -77,6 +77,24 @@ theorem ranges :
     regRange 65535 = .specificationRequired ∧ regRange 65536 = .firstComeFirstServed := by
   decide
 
+/-- §5.1.1 registration requests: a range 256–65,535 request needs an acceptable SDO document,
+a range 65,536+ request does not, a reserved ID cannot be requested, and the file is named by the
+ID. -/
+theorem registration_requests :
+    RegistrationRequest.Ok (fun _ => True) ⟨300, "u", true, "300.yml", some "RFC 1"⟩ ∧
+    ¬ RegistrationRequest.Ok (fun _ => True) ⟨300, "u", true, "300.yml", none⟩ ∧
+    RegistrationRequest.Ok (fun _ => False) ⟨70000, "u", true, "70000.yml", none⟩ ∧
+    ¬ RegistrationRequest.Ok (fun _ => True) ⟨10, "u", true, "10.yml", some "x"⟩ ∧
+    ¬ RegistrationRequest.Ok (fun _ => True) ⟨70000, "u", true, "7.yml", none⟩ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [RegistrationRequest.Ok, regRange] <;> decide
+
+/-- §7.5.4.1 / §7.5.5.1 with an explicit `Date.parse`: the delegated parser is an argument. -/
+theorem date_parse_parameter :
+    (match encodeXsdDateWith (fun _ => some 86400000) (.str "x") with
+     | some (.str "x") => true | _ => false) = true ∧
+    (encodeXsdDateTimeWith (fun _ => none) (.str "xTx")).isNone = true := by
+  decide +kernel
+
 /-- §4.2.2-§4.2.3 Examples 1-2: the default model; semantic compression off with one codec. -/
 theorem processing_models :
     effectiveModel none = (true, defaultCodecs) ∧

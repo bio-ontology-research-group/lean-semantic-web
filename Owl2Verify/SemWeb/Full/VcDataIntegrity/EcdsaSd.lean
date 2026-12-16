@@ -378,6 +378,16 @@ def serializeBaseProofValue (baseSignature publicKey hmacKey : Bytes) (signature
     (mandatoryPointers : List String) : String :=
   String.ofList (serializeBaseProofValueChars baseSignature publicKey hmacKey signatures mandatoryPointers)
 
+/-- 3.5.2 serializeBaseProofValue with step 4 as written: "the Multibase base64url-no-pad-encoding
+of proofValue as described in the Multibase section of Controlled Identifiers", that is the CID
+3.1 Base Encode with the `u` header (`multibaseEncode .u`).  `serializeBaseProofValue` is the
+same algorithm with the RFC 4648 encoding of the test vectors (Observation 8). -/
+def serializeBaseProofValueCid (baseSignature publicKey hmacKey : Bytes) (signatures : List Bytes)
+    (mandatoryPointers : List String) : String :=
+  let components := Cbor.arr [.bytes baseSignature, .bytes publicKey, .bytes hmacKey,
+    .arr (signatures.map .bytes), .arr (mandatoryPointers.map (fun p => .text (Cbor.utf8 p)))]
+  multibaseEncode .u (baseProofHeader ++ Cbor.encode components)
+
 /-- The parsed base proof of 3.5.3. -/
 structure BaseProof where
   baseSignature : Bytes
@@ -437,6 +447,15 @@ def serializeDerivedProofValueChars (baseSignature publicKey : Bytes) (signature
 def serializeDerivedProofValue (baseSignature publicKey : Bytes) (signatures : List Bytes)
     (labelMap : List (String × String)) (mandatoryIndexes : List Nat) : Except DiError String :=
   String.ofList <$> serializeDerivedProofValueChars baseSignature publicKey signatures labelMap mandatoryIndexes
+
+/-- 3.5.7 serializeDerivedProofValue with the encoding as written (CID 3.1, as
+`serializeBaseProofValueCid`). -/
+def serializeDerivedProofValueCid (baseSignature publicKey : Bytes) (signatures : List Bytes)
+    (labelMap : List (String × String)) (mandatoryIndexes : List Nat) : Except DiError String := do
+  let some compressedLabelMap := compressLabelMap labelMap | .error .PROOF_GENERATION_ERROR
+  let components := Cbor.arr [.bytes baseSignature, .bytes publicKey, .arr (signatures.map .bytes),
+    .map (compressedLabelMap.map (fun e => (.uint e.1, .bytes e.2))), .arr (mandatoryIndexes.map .uint)]
+  pure (multibaseEncode .u (disclosureProofHeader ++ Cbor.encode components))
 
 /-- A CBOR map of integers to byte strings. -/
 def cborIntBytesMap : Cbor → Option (List (Nat × Bytes))

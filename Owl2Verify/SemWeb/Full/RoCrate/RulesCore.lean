@@ -201,6 +201,13 @@ entity." (accuracy is not checkable; at least one Schema.org type) -/
 def typeIncludesSchema (env : Env) (d : Doc) : Bool :=
   allB (fun (e : Entity) => anyB env.isSchemaType e.types) d.graph
 
+/-- "5. The properties used on the entity SHOULD be applicable to the @type (or superclass)
+according to their definitions."  Every property of an entity is applicable to at least one of
+its types; the domain relation (with superclasses) is the parameter `Env.propertyApplicable`. -/
+def propertiesApplicable (env : Env) (d : Doc) : Bool :=
+  allB (fun (e : Entity) =>
+    allB (fun k => anyB (fun t => env.propertyApplicable k t) e.types) e.propKeys) d.graph
+
 /-- "4. The entity SHOULD have a human-readable name, in particular if its @id does not go to a
 human-readable Web page." (read strictly: every entity) -/
 def allNamed (d : Doc) : Bool := allB (fun (e : Entity) => e.has (cs! "name")) d.graph

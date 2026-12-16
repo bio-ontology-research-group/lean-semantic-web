@@ -256,4 +256,67 @@ theorem updateStatus_allocator (st : StatusService) (req : Json) (lid : String) 
           left; rw [hok]
     · simp at h
 
+/-! ## 3.6 custom properties; I.1 URI scheme registrations -/
+
+/-- 3.6: the members of an exchange message the protocol defines. -/
+def knownExchangeMembers : List String :=
+  ["verifiablePresentationRequest", "verifiablePresentation", "exchangeVerifiablePresentation",
+   "redirectUrl", "done", "referenceId"]
+
+/-- The members of a message body that an implementation does not recognise. -/
+def unrecognisedMembers (recognised : List String) (msg : Json) : List String :=
+  match msg with
+  | .obj kvs => (kvs.map (fun kv => kv.1)).filter (fun k => !recognised.contains k)
+  | _ => []
+
+/-- 3.6: "Custom properties and values might also be included, but are expected to trigger errors
+in implementations that do not recognize them."  A service that recognises exactly `recognised`
+answers 400 to a message with any other member and otherwise behaves as `participate`. -/
+def participateStrict (recognised : List String) (env : EngineEnv) (w : Workflow) (now : Nat)
+    (x : Exchange) (msg : Json) : PostResult :=
+  if (unrecognisedMembers recognised msg).isEmpty then participate env w now x msg
+  else ⟨400, problemJson "UNRECOGNISED_PROPERTY", x, []⟩
+
+/-- The expectation of 3.6, as a property of a handler: a message with an unrecognised member
+is answered with an error (status 400) and the exchange state is unchanged. -/
+def CustomPropertiesError (recognised : List String) (h : Json → PostResult) (x : Exchange) : Prop :=
+  ∀ msg, (unrecognisedMembers recognised msg).isEmpty = false →
+    (h msg).code = 400 ∧ (h msg).exchange = x
+
+theorem participateStrict_customPropertiesError (recognised : List String) (env : EngineEnv)
+    (w : Workflow) (now : Nat) (x : Exchange) :
+    CustomPropertiesError recognised (participateStrict recognised env w now x) x := by
+  intro msg h
+  simp [participateStrict, h]
+
+example : (unrecognisedMembers knownExchangeMembers
+    (.obj [("done", .bool true), ("x-custom", .num 1)])) = ["x-custom"] := by decide +kernel
+
+/-- I.1 "URI Scheme Registration": the template fields of the two registrations. -/
+structure SchemeRegistration where
+  schemeName : String
+  status : String
+  usedBy : String
+  contact : String
+  changeController : String
+  references : List String
+
+def schemeRegistrations : List SchemeRegistration :=
+  [ { schemeName := "interaction", status := "Provisional"
+      usedBy := "VCALM v1.0, Section 3.7 Initiating Interactions"
+      contact := "W3C Verifiable Credentials Working Group"
+      changeController := "W3C Verifiable Credentials Working Group"
+      references := ["VCALM v1.0"] }
+  , { schemeName := "web+interaction", status := "Provisional"
+      usedBy := "VCALM v1.0, Section 3.7 Initiating Interactions"
+      contact := "W3C Verifiable Credentials Working Group"
+      changeController := "W3C Verifiable Credentials Working Group"
+      references := ["VCALM v1.0"] } ]
+
+theorem schemeRegistrations_names :
+    schemeRegistrations.map (·.schemeName) = ["interaction", "web+interaction"] := by decide +kernel
+
+theorem schemeRegistrations_provisional : schemeRegistrations.all (·.status == "Provisional") = true := by
+  decide +kernel
+
 end Owl2Verify.SemWeb.Full.Vcalm

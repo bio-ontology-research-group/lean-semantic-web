@@ -21,13 +21,13 @@
 
 ## Summary
 
-- Normative items in the inventory: 214 (one row per item below; each Class table counts as one
+- Normative items in the inventory: 195 (one row per item below; each Class table counts as one
   item, its rows are all translated).
-- full: 150; simplified: 26; parameter: 15; omitted: 23.
-- Lean: 15 files, 4,569 lines (`Owl2Verify/SemWeb/Full/WotTd.lean` and
+- full: 152; simplified: 24; parameter: 15; omitted: 4; informative: 19 (informative rows state no requirement and are not counted as items).
+- Lean: 15 files, 4,605 lines (`Owl2Verify/SemWeb/Full/WotTd.lean` and
   `Owl2Verify/SemWeb/Full/WotTd/*.lean`), of which about 850 lines are the examples transcribed
   mechanically as data.
-- 30 named theorems and 74 `example` checks; no `sorry`, `axiom`, `native_decide`, `partial`,
+- 30 named theorems and 76 `example` checks; no `sorry`, `axiom`, `native_decide`, `partial`,
   `opaque`, `unsafe`, `implemented_by` or `extern`. Main results: `ex1_minimalValid`,
   `ex15_ex16_equivalent` and `ex17_ex18_equivalent` (the AND / OR laws of 5.3.3.4 / 6.3.4 for
   every Consumer), `satisfied_mono`, `ex51_expansion`, `ex57_merge_patch`,
@@ -49,8 +49,8 @@
 
 | Section | Item | Lean declaration | Status | Note |
 |---|---|---|---|---|
-| Abstract, Status, 1, 1.1, 1.2, 3 | Introduction, terminology (non-normative) | - | omitted | Non-normative; Examples 1-3 are translated and checked. |
-| 2 | RFC 2119 / BCP 14 keywords | - | omitted | Editorial; each keyword is translated where it occurs. |
+| Abstract, Status, 1, 1.1, 1.2, 3 | Introduction, terminology (non-normative) | - | informative | Non-normative; Examples 1-3 are translated and checked. |
+| 2 | RFC 2119 / BCP 14 keywords | - | informative | Editorial; each keyword is translated where it occurs. |
 | 2 | "A Thing Description instance complies with this specification if it follows the normative statements in 5 ... and 6" | `minimalValid`, `recommendationsMet` | simplified | MUST-level checks on the TD alone; SHOULDs separate. |
 | 4 | TD 1.1 IRI `https://www.w3.org/2022/wot/td/v1.1` | `td11Context` | full | |
 | 4 | Table 1 Namespaces used in TDs | `tdNamespaces` | full | |
@@ -89,13 +89,13 @@
 | 5.3.1.2 | Subclasses Property / Action / Event | `supers` fields | full | |
 | 5.3.1.3 | Table 5 PropertyAffordance; subclass of InteractionAffordance and DataSchema | `propertyAffordanceClass` | full | |
 | 5.3.1.3 | Form `op` in a Property MUST be among read/write/observe/unobserve | `AffKind.allowedOps`, `affOpsOk` | full | |
-| 5.3.1.3, 5.3.1.5 | Notes (good practice, observation mechanism) | - | omitted | Non-normative notes. |
+| 5.3.1.3, 5.3.1.5 | Notes (good practice, observation mechanism) | - | informative | Non-normative notes. |
 | 5.3.1.4 | Table 6 ActionAffordance | `actionAffordanceClass` | full | |
 | 5.3.1.4 | Form `op` in an Action MUST be invoke / query / cancel | `affOpsOk` | full | |
 | 5.3.1.5 | Table 7 EventAffordance | `eventAffordanceClass` | full | |
 | 5.3.1.5 | Form `op` in an Event MUST be subscribe / unsubscribe | `affOpsOk` | full | |
 | 5.3.1.6 | Table 8 VersionInfo | `versionInfoClass` | full | |
-| 5.3.1.6 | Semantic versioning recommended | `isSemver`, `versionSemverOk` | simplified | Three dot-separated numbers; SEMVER pre-release / build not modelled. |
+| 5.3.1.6 | Semantic versioning recommended | `isSemver`, `versionSemverOk` | full | Three numbers separated by dots, read with the SemVer 2.0.0 grammar (no leading zeros, pre-release and build suffixes); examples checked. |
 | 5.3.1.7 | MultiLanguage: names BCP 47 tags MUST, values strings MUST | `multiLanguageOk` | full | BCP 47 is a parameter. |
 | 5.3.2 | Data schema = subset of JSON Schema; draft 7 processor can consume it | `validate`, `valid` | simplified | Subset semantics written out; JSON Schema itself not translated. |
 | 5.3.2 | Additional JSON Schema terms ignored unless extended | `validate` (unknown terms ignored) | full | |
@@ -116,7 +116,7 @@
 | 5.3.2.7 | `pattern` in the ECMA-262 dialect | `SchemaParams.patternMatch` | parameter | |
 | 5.3.2.7 | contentEncoding (RFC 2045 / 4648), contentMediaType (RFC 2046) | table rows | simplified | Values not interpreted. |
 | 5.3.2.8 | NullSchema: only `null` | `nullSchemaClass`, `typeMatches` | full | |
-| 5.3.3 | Secure transport (TLS / DTLS) needed | - | omitted | Points to 10 and the Architecture. |
+| 5.3.3 | Secure transport (TLS / DTLS) needed | - | informative | States that security schemes need secure transport and points to section 10 and the Architecture; no requirement of its own. |
 | 5.3.3.1 | `scheme` value MUST be in the TD vocabulary or an extension | `schemesDefined` | full | Extension scheme names are a parameter. |
 | 5.3.3.1 | No keys / passwords MUST be stored in the TD | `noSecrets` | parameter | What is sensitive is a parameter. |
 | 5.3.3.1 | A scheme is satisfied when all its requirements are met | `satisfied` | full | Non-combo requirements are a parameter (`atomic`). |
@@ -126,7 +126,7 @@
 | 5.3.3.1 | uri SHOULD only if query not applicable | `uriOnlyIfNoQuery` | parameter | Applicability of query is outside the TD. |
 | 5.3.3.1 | uri: URIs MUST be templates including the variable | `uriSchemeTemplatesOk`, `templateVars` | full | |
 | 5.3.3.1 | auto: `name` SHOULD NOT be set | `autoNoName` | full | |
-| 5.3.3.1 | Several parameters: repeat definitions and combine with combo | - | omitted | Advice. |
+| 5.3.3.1 | Several parameters: repeat definitions and combine with combo | - | informative | Advice. |
 | 5.3.3.1 | Security URI variable names MUST be distinct from other URI variables | `securityUriVarsDistinct` | full | |
 | 5.3.3.1 | Table 16 SecurityScheme; subclasses by `scheme` value | `securitySchemeClass`, `schemeSubclasses` | full | |
 | 5.3.3.2 | NoSecurityScheme: nothing required | `satisfied` (nosec case) | full | |
@@ -139,7 +139,7 @@
 | 5.3.3.6 | Table 19 DigestSecurityScheme | `securitySubclasses` | full | |
 | 5.3.3.7 | Table 20 APIKeySecurityScheme | `securitySubclasses` | full | |
 | 5.3.3.8 | Table 21 BearerSecurityScheme; formats jwt / jws / cwt / jwe; other formats MAY via extensions | `securitySubclasses` | simplified | Token formats not interpreted. |
-| 5.3.3.8 | bearer implied by oauth2 | - | omitted | Advice. |
+| 5.3.3.8 | bearer implied by oauth2 | - | informative | Advice. |
 | 5.3.3.9 | Table 22 PSKSecurityScheme | `securitySubclasses` | full | |
 | 5.3.3.10 | Table 23 OAuth2SecurityScheme | `securitySubclasses` | full | |
 | 5.3.3.10 | code flow: authorization and token MUST; client flow: token MUST, authorization MUST NOT | `oauth2FlowsOk` | full | |
@@ -149,9 +149,9 @@
 | 5.3.4.1 | `hreflang` a BCP 47 tag | `hreflangOk` | full | BCP 47 is a parameter. |
 | 5.3.4.1 | Table 25 best practice relation types and occurrences | `bestPracticeRelations`, `relOccurrencesOk`, `relCount` | full | |
 | 5.3.4.2 | Table 26 Form | `formClass`, `formOpTypeColumn` | full | |
-| 5.3.4.2 | contentCoding values (IANA registry) | - | omitted | Registry reference only. |
+| 5.3.4.2 | contentCoding values (IANA registry) | - | informative | "Possible values ... can be found, e.g., in the IANA HTTP content coding registry": no requirement. |
 | 5.3.4.2 | Operation types MUST be restricted to Table 27 | `opTypes`, `opsWellKnown` | full | |
-| 5.3.4.2 | Consumer may choose any working form and keep using it | - | omitted | Non-binding behaviour ("may", "expected"). |
+| 5.3.4.2 | Consumer may choose any working form and keep using it | - | informative | Permission ("may choose"); no requirement. |
 | 5.3.4.2.1 | Table 28 op values to data schemas (non-normative) | `opDataSchemas`, `readView`, `writeView` | full | Informative table translated. |
 | 5.3.4.2.2 | No `response`: response content type = form content type (MUST be assumed) | `responseContentType`, `formContentType` | full | |
 | 5.3.4.2.2 | `response` MUST be present when the response content type differs | `ResponsesDeclared` | full | Thing behaviour abstract. |
@@ -183,7 +183,7 @@
 | 6.3.2 | MultiLanguage objects SHOULD share the language set | `multiLanguageSameSet` | full | |
 | 6.3.2 | title / description MAY be default text; SHOULD have titles / descriptions counterparts | `titleTitlesCorrespond` | full | |
 | 6.3.2 | Negotiated language: `@language` MUST be present | `negotiatedLanguageOk` | full | Whether negotiation happened is a parameter. |
-| 6.3.2 | Negotiated TDs SHOULD prefer title / description; Things MAY not support negotiation; HTML not for direction | - | omitted | Content choice without formal content (HTML covered by 10.5). |
+| 6.3.2 | Negotiated TDs SHOULD prefer title / description; Things MAY not support negotiation; HTML not for direction | `negotiatedPrefersPlain` | full | After a successful negotiation the TD has a plain string `title` and no `titles` / `descriptions` MultiLanguage objects (the SHOULD); whether negotiation happened is an argument. "Things MAY not support negotiation" is a permission; HTML for direction is covered by 10.5. |
 | 6.3.3 | VersionInfo pairs serialized as members | `Obj.toJson`, `versionInfoClass` | full | |
 | 6.3.4 | Map of SecurityScheme serialized; names strings, values objects; subclass terms as members | `rootShapeOk`, table check | full | |
 | 6.3.4 | At least one definition MUST be activated at the Thing level; names defined | `securityActivated` | full | |
@@ -197,7 +197,7 @@
 | 6.3.9 | Form pairs serialized; MAY add prefixed protocol terms | `formClass` (extra terms unconstrained) | full | |
 | 6.3.9.1 | Template variables MUST be collected in uriVariables (Thing or affordance) | `templateVarsDeclared` | full | Literal and security-aware readings (Observation 9). |
 | 6.3.9.1 | uriVariables values serialized via DataSchema | `thingClass`, `interactionAffordanceClass` | full | |
-| 6.3.9.1 | uriVariables mainly for properties / events; avoid in new designs | - | omitted | Advice. |
+| 6.3.9.1 | uriVariables mainly for properties / events; avoid in new designs | - | informative | Advice. |
 | 6.3.9.2 | contentType = media type with `;` parameters | `contentTypeUsesSchema` | simplified | Media type grammar not modelled; parameters split at `;`. |
 | 6.3.9.3 | `response` MUST be an object with contentType | `responsesOk` | full | |
 | 6.3.9.4 | additionalResponses; success false = error | `outputContentType` | full | |
@@ -205,14 +205,14 @@
 | 6.3.9.6 | Top-level forms; writeall / writemultiple: writable properties; readall / readmultiple: readable | `metaPropertySchema`, `readView`, `writeView` | simplified | Expectations stated informally; views given. |
 | 6.3.10 | Where data schemas apply; pairs serialized; properties object; enum / required / oneOf arrays; items object or array of objects | table check (`TExpr`) | full | |
 | 6.3.10 | readOnly / writeOnly usage | `readView`, `writeView`, `ex42_views` | full | |
-| 6.3.10 | unit: recommended from well-known vocabularies | - | omitted | Advice. |
+| 6.3.10 | unit: recommended from well-known vocabularies | - | informative | Advice. |
 | 6.4 | Media type application/td+json, CoAP Content-Format 432 | `tdMediaType`, `tdCoapContentFormat` | full | |
 | 6.5.1 | Minimal Validation | `minimalValid` | full | All MUST-level TD-only checks of this translation. |
 | 6.5.2 | Basic Validation (contexts, SHACL) | `basicValid` | parameter | Semantic check is a parameter. |
 | 6.5.3 | Full Validation incl. behavioural assertions | `FullValid` | simplified | Behavioural parts over abstract structures. |
 | 7 | Context extension `@context` Array (non-normative) | `ctxArrayElemsOk`, `ctxPrefixes` | full | |
 | 7.1 | Semantic annotation with `@type`; extra members allowed | `typeRow`; table check ignores extension terms | full | |
-| 7.2 | Protocol bindings via extensions | - | omitted | Pointer to 8.3. |
+| 7.2 | Protocol bindings via extensions | - | informative | Pointer to 8.3; states no requirement. |
 | 7.3 | Additional security schemes MUST be Subclasses of SecurityScheme | `schemesDefined` (`extSchemes`), Example 49 check | full | In a section marked non-normative (Observation 26). |
 | 8.1 | Required mechanism MUST be specified; unrequired MUST NOT; else TD invalid | `SecurityAccurate`, `specifiedMechanisms` | full | |
 | 8.2 | Consumer MUST generate data per the schemas; MUST NOT generate undescribed data | `ConsumerGeneratesDescribed`, `describedOnly` | full | |
@@ -226,7 +226,7 @@
 | 8.3.1 | HTTP vocabulary prefix `htv` | `htvNamespace` | full | |
 | 8.3.1 | No method: Table 32 Default Value MUST be assumed | `httpDefaultMethod`, `formHttpMethod`, `isHttpHref` | full | |
 | 8.3.1 | htv:methodName not permitted with several op values; processor expands op values | `noMethodWithMultipleOps`, `expandForm`, `expandHttpForms`, `ex51_expansion` | full | |
-| 8.3.2 | Other bindings | - | omitted | Pointer to Binding Templates. |
+| 8.3.2 | Other bindings | - | informative | Says other bindings are intended to be standardized elsewhere and integrated by context extension; no requirement. |
 | 9.1 | A TD instantiated from a TM SHOULD be valid per the TM | `ValidForModel` | full | |
 | 9.1 | TM validation without mandatory terms; types still apply unless placeholder | `tmTypeValid`, `InstParams.ignoreMandatory`, `InstParams.anyTypeStr` | full | |
 | 9.2 | TM `@type` MUST contain tm:ThingModel; `@context` MUST as in a TD | `isThingModel`, `tmDeclOk` | full | |
@@ -236,11 +236,11 @@
 | 9.3.2 | SHOULD NOT overwrite affordance names; SHOULD NOT invalidate instance values | `affordanceNamesKept`, `NoWidening` | simplified | The name rule read as disjoint names (Observation 15). |
 | 9.3.2 | tm:ref SHOULD reuse; pattern URI # JSON Pointer MUST; empty URI = same document | `splitRef`, `tmRefOk`, `tmRefsOk`, `resolveRefs` | full | |
 | 9.3.2 | Referenced definition and its dependencies MUST be assumed | `resolveRefs` | simplified | Context-extension dependencies are not carried into `@context`. |
-| 9.3.2 | Note: percent-encoding of tm:ref | - | omitted | Note. |
+| 9.3.2 | Note: percent-encoding of tm:ref | - | informative | Note. |
 | 9.3.2 | Overwrite with the same name MUST; JSON Merge Patch MUST; null removes | `mergePatch`, `mergePatchO`, `ex57_merge_patch` | full | |
 | 9.3.2 | Transitive extension; infinite loops MUST NOT | `resolveDoc`, `extendsCycleFree` | full | Fuel cuts any loop. |
 | 9.3.3 | Composition: tm:submodel links MUST; instanceName MAY | `submodels` | full | |
-| 9.3.3 | Default strategy: one TD per model with collection / item links | - | omitted | Recommendation of a strategy, no formal content beyond `relCount`. |
+| 9.3.3 | Default strategy: one TD per model with collection / item links | - | informative | "The default recommendation" is a way to generate TDs that "can be reflected" by collection / item links; permission, no keyword. |
 | 9.3.3 | Single TD MUST avoid name collisions | `noNameCollision`, `composeSingle` | full | |
 | 9.3.4 | tm:optional MUST be used; top-level array; JSON Pointers; resolve to whole affordances | `tmOptionalOk`, `tmOptionalPointers` | full | |
 | 9.3.5 | Placeholder MAY; MUST be substituted | `substJ`, `substString`, `noPlaceholders` | full | |
@@ -249,20 +249,20 @@
 | 9.4 | TM MUST allow a valid TD (no inconsistencies) | `TmConsistent` | full | |
 | 9.4 | Steps 1-6 to a Partial TD (resolve, drop tm:extends links, drop tm:ThingModel, required / optional interactions, placeholders) | `tmToPartialTd`, `removeAffordance` | full | |
 | 9.4 | Final step: complete communication / security metadata MUST | `deriveTd` (`complete`) | parameter | The completion is the generator's. |
-| 9.4 | id placeholder recommended; avoid metadata in id | - | omitted | Advice (checked on Example 65). |
+| 9.4 | id placeholder recommended; avoid metadata in id | - | informative | Advice (checked on Example 65). |
 | 9.4 | rel "type" at most once MUST | `relTypeAtMostOnce` | full | |
 | 10.1 | TDs SHOULD come through mutually authenticated channels; MAY provider-only for persons | `tdChannelOk`, `Deployment` | parameter | |
-| 10.2 | Context interception mitigations | - | omitted | Lower-case advice; see 11.1. |
+| 10.2 | Context interception mitigations | - | informative | Mitigation advice in lower case ("should first attempt HTTP over TLS"); no normative keyword. The SHOULD of 10.1 is in the deployment row. |
 | 10.3, 10.7, 11.1-11.3 | Tokens SHOULD; memory limits SHOULD; vetted contexts SHOULD / no remote contexts SHOULD NOT; mutable ids SHOULD; authorized access SHOULD | `deploymentRecommendations` | simplified | Deployment facts are fields of `Deployment`. |
 | 10.4 | auto scheme MAY be used against scanning | `autoSchemeName` | full | |
 | 10.5 | HTML markup SHOULD NOT be used for internationalization | `noHtmlMarkup` | simplified | Tag-like `<` detection. |
 | 10.6 | JSON-LD serialization MUST NOT be passed through eval() | - | omitted | Implementation property, no model of code execution. |
 | 11.4, 11.5 | id SHOULD NOT contain metadata; ids SHOULD be distributed (UUID), SHOULD NOT be centrally assigned | `idRecommendations` | simplified | Metadata test a parameter; UUID read as `urn:uuid:`. |
-| 11.6 | PII policy advice | - | omitted | No keyword, advice. |
+| 11.6 | PII policy advice | - | informative | "strongly suggested" policy advice for deployers without a normative keyword; no requirement on TDs. |
 | 12.1, 12.2 | Media type registrations td+json, tm+json | `tdReg`, `tmReg`, `tmMediaType` | full | |
 | 12.3 | CoAP Content-Formats 432 (TD), 433 (TM) | `tdCoapContentFormat`, `tmCoapContentFormat` | full | 12.3 says "- (tbd)" for the TM (Observation 23). |
-| A, B, C, D, E, F, G | Appendices | Examples 68-70 checked; `contentTypeCase`, `outputContentType` (C); Appendix D subclass check | simplified | Non-normative; JSON Schema (B) and JSON-LD context (D) not translated. |
-| Errata | 5 editorial errata | - | omitted | None changes the Recommendation's text. |
+| A, B, C, D, E, F, G | Appendices | Examples 68-70 checked; `contentTypeCase`, `outputContentType` (C); Appendix D subclass check | informative | Appendices are non-normative; examples 68-70 and the Appendix D subclass check are still checked. |
+| Errata | 5 editorial errata | - | informative | The errata are editorial and change no requirement. |
 
 ## Validation
 

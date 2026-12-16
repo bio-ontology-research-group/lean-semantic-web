@@ -270,6 +270,106 @@ def base36Spec (upper : Bool) : IntSpec :=
   ⟨36, if upper then "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".toList
        else "0123456789abcdefghijklmnopqrstuvwxyz".toList, true⟩
 
+/-! ## 3b. Base45 (RFC 9285) and proquint (arXiv 0901.4016)
+
+The csv rows `R` (base45, "Base45 RFC9285") and `p` (proquint, "Proquint
+(https://arxiv.org/html/0901.4016)") name these two documents; they are translated from the saved
+texts `src/rfc9285.txt` and `src/proquint-0901.4016.txt`. -/
+
+/-- RFC 9285 Table 1, values 0 to 44. -/
+def base45Alphabet : List Char := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:".toList
+
+/-- RFC 9285 section 4: two bytes `[a, b]` are the number `n = a * 256 + b = c + d * 45 +
+e * 45 * 45`, written `c d e` (least significant first); a single byte `a = c + 45 * d` is
+written `c d`. -/
+def encodeBase45 : Bytes → List Char
+  | a :: b :: rest =>
+    let n := a * 256 + b
+    [base45Alphabet.getD (n % 45) ' ', base45Alphabet.getD (n / 45 % 45) ' ',
+     base45Alphabet.getD (n / 2025) ' '] ++ encodeBase45 rest
+  | [a] => [base45Alphabet.getD (a % 45) ' ', base45Alphabet.getD (a / 45) ' ']
+  | [] => []
+termination_by bs => bs.length
+
+/-- The inverse: groups of three characters (the last group may have two); RFC 9285 section 6:
+reject characters outside Table 1 and triplets that decode to more than 65535 (and, likewise, a
+pair that decodes to more than 255). -/
+def decodeBase45 : List Char → Option Bytes
+  | c :: d :: e :: rest => do
+    let c ← alphabetIndex base45Alphabet c
+    let d ← alphabetIndex base45Alphabet d
+    let e ← alphabetIndex base45Alphabet e
+    let n := c + d * 45 + e * 2025
+    if n > 65535 then none
+    else do
+      let r ← decodeBase45 rest
+      pure (n / 256 :: n % 256 :: r)
+  | [c, d] => do
+    let c ← alphabetIndex base45Alphabet c
+    let d ← alphabetIndex base45Alphabet d
+    let n := c + d * 45
+    if n > 255 then none else pure [n]
+  | [] => pure []
+  | [_] => none
+termination_by cs => cs.length
+
+/-- Proquint consonants (4 bits) and vowels (2 bits). -/
+def proquintConsonants : List Char := "bdfghjklmnprstvz".toList
+def proquintVowels : List Char := "aiou".toList
+
+/-- Words separated by `-`. -/
+def joinDashes : List (List Char) → List Char
+  | [] => []
+  | [w] => w
+  | w :: ws => w ++ '-' :: joinDashes ws
+
+/-- One 16-bit word as five letters con-vo-con-vo-con. -/
+def proquintWord (n : Nat) : List Char :=
+  [proquintConsonants.getD (n / 4096 % 16) ' ', proquintVowels.getD (n / 1024 % 4) ' ',
+   proquintConsonants.getD (n / 64 % 16) ' ', proquintVowels.getD (n / 16 % 4) ' ',
+   proquintConsonants.getD (n % 16) ' ']
+
+/-- The words of a byte string: 16 bits (two bytes) each; the text defines no encoding of an odd
+number of bytes (`none`). -/
+def proquintWords (bs : Bytes) : Option (List Nat) :=
+  go bs.length bs
+where
+  go : Nat → Bytes → Option (List Nat)
+    | _, [] => pure []
+    | 0, _ => none
+    | _, [_] => none
+    | f + 1, a :: b :: rest => do
+      let r ← go f rest
+      pure ((a * 256 + b) :: r)
+
+/-- "Separate proquints using dashes". -/
+def encodeProquint (bs : Bytes) : Option (List Char) := do
+  let ws ← proquintWords bs
+  pure (joinDashes (ws.map proquintWord))
+
+/-- The value of a five-letter proquint. -/
+def proquintValue : List Char → Option Nat
+  | [c0, v0, c1, v1, c2] => do
+    let a ← alphabetIndex proquintConsonants c0
+    let b ← alphabetIndex proquintVowels v0
+    let c ← alphabetIndex proquintConsonants c1
+    let d ← alphabetIndex proquintVowels v1
+    let e ← alphabetIndex proquintConsonants c2
+    pure (a * 4096 + b * 1024 + c * 64 + d * 16 + e)
+  | _ => none
+
+def splitDashes (cs : List Char) : List (List Char) :=
+  cs.foldr (fun c acc => if c = '-' then [] :: acc else
+    match acc with
+    | [] => [[c]]
+    | w :: ws => (c :: w) :: ws) [[]]
+
+def decodeProquint (cs : List Char) : Option Bytes :=
+  if cs.isEmpty then pure []
+  else do
+    let ws ← (splitDashes cs).mapM proquintValue
+    pure (ws.flatMap fun n => [n / 256, n % 256])
+
 /-! ## 4. Methods, algorithms, registries -/
 
 /-- PARAMETER: alphabets that no saved document gives (csv `h` "z-base-32 (used by
@@ -294,11 +394,15 @@ inductive Method where
   | bits (s : BitSpec)
   /-- Radix conversion. -/
   | int (s : IntSpec)
+  /-- RFC 9285. -/
+  | base45
+  /-- arXiv 0901.4016. -/
+  | proquint
   deriving DecidableEq, Repr
 
 /-- The algorithms implemented: the nine rows of the draft's Table 1 first, then the csv rows
-whose encoding is determined (or parameterised).  csv rows `base45`, `proquint`,
-`base256emoji` and the reserved rows are registry data only (`csvRegistry`). -/
+whose encoding is determined (or parameterised).  The csv row `base256emoji` and the reserved
+rows are registry data only (`csvRegistry`). -/
 inductive Algorithm where
   -- draft Appendix D.1 Table 1
   | identity | base16 | base16upper | base32 | base32upper | base58btc | base64 | base64url
@@ -306,6 +410,7 @@ inductive Algorithm where
   -- multibase.csv only
   | base2 | base8 | base10 | base32hex | base32hexupper | base32hexpad | base32hexpadupper
   | base32pad | base32padupper | base32z | base36 | base36upper | base58flickr | base64pad
+  | base45 | proquint
   deriving DecidableEq, Repr
 
 /-- All implemented algorithms. -/
@@ -313,7 +418,7 @@ def Algorithm.all : List Algorithm :=
   [.identity, .base16, .base16upper, .base32, .base32upper, .base58btc, .base64, .base64url,
    .base64urlpad, .base2, .base8, .base10, .base32hex, .base32hexupper, .base32hexpad,
    .base32hexpadupper, .base32pad, .base32padupper, .base32z, .base36, .base36upper,
-   .base58flickr, .base64pad]
+   .base58flickr, .base64pad, .base45, .proquint]
 
 /-- The method of each algorithm (`none`: needs an alphabet the caller did not supply).
 Draft Table 1 "Specification" column, read through RFC 4648:
@@ -344,6 +449,8 @@ def Algorithm.method (e : ExtAlphabets) : Algorithm → Option Method
   | .base36upper => some (.int (base36Spec true))
   | .base58flickr => e.flickr.map (fun a => .int ⟨58, a, false⟩)
   | .base64pad => some (.bits base64Pad)
+  | .base45 => some .base45
+  | .proquint => some .proquint
 
 /-- Draft Table 1 "Status" column (all rows "default"); csv "status" column values. -/
 inductive Status where
@@ -373,8 +480,8 @@ def draftRegistry : List Entry :=
   , ⟨'U', "base64urlpad", .default, some .base64urlpad⟩ ]
 
 /-- The `multibase.csv` table (all 30 rows, in file order).  The csv's NUL row is
-"none ... reserved", unlike the draft's identity row (Observation 6).  `base45` (RFC 9285),
-`proquint`, `base256emoji` (a four-byte UTF-8 prefix U+1F680) are not implemented. -/
+"none ... reserved", unlike the draft's identity row (Observation 6).  `base256emoji` (a four-byte UTF-8 prefix U+1F680, alphabet in no saved document) is not
+implemented. -/
 def csvRegistry : List Entry :=
   [ ⟨Char.ofNat 0, "none", .reserved, none⟩
   , ⟨'0', "base2", .experimental, some .base2⟩
@@ -394,14 +501,14 @@ def csvRegistry : List Entry :=
   , ⟨'h', "base32z", .draft, some .base32z⟩
   , ⟨'k', "base36", .draft, some .base36⟩
   , ⟨'K', "base36upper", .draft, some .base36upper⟩
-  , ⟨'R', "base45", .draft, none⟩
+  , ⟨'R', "base45", .draft, some .base45⟩
   , ⟨'z', "base58btc", .final, some .base58btc⟩
   , ⟨'Z', "base58flickr", .experimental, some .base58flickr⟩
   , ⟨'m', "base64", .final, some .base64⟩
   , ⟨'M', "base64pad", .experimental, some .base64pad⟩
   , ⟨'u', "base64url", .final, some .base64url⟩
   , ⟨'U', "base64urlpad", .final, some .base64urlpad⟩
-  , ⟨'p', "proquint", .experimental, none⟩
+  , ⟨'p', "proquint", .experimental, some .proquint⟩
   , ⟨'Q', "none", .reserved, none⟩
   , ⟨'/', "none", .reserved, none⟩
   , ⟨Char.ofNat 0x1F680, "base256emoji", .experimental, none⟩ ]
@@ -430,12 +537,16 @@ def Method.encodeText : Method → Bytes → Option (List Char)
   | .identity, _ => none
   | .bits s, bs => some (encodeBits s bs)
   | .int s, bs => some (encodeInt s bs)
+  | .base45, bs => some (encodeBase45 bs)
+  | .proquint, bs => encodeProquint bs
 
 /-- Base-decode with a method. -/
 def Method.decodeText : Method → List Char → Option Bytes
   | .identity, _ => none
   | .bits s, cs => decodeBits s cs
   | .int s, cs => decodeInt s cs
+  | .base45, cs => decodeBase45 cs
+  | .proquint, cs => decodeProquint cs
 
 /-- Section 2: "A multibase-encoded value follows a simple format: base-encoding-character
 base-encoded-data.  The encoding algorithm is a single character value that is always the
@@ -561,6 +672,16 @@ theorem encode_head (e : ExtAlphabets) (a : Algorithm) (d v : Bytes)
     | int s =>
       simp [hm, Method.encodeText] at h
       subst h; rfl
+    | base45 =>
+      simp [hm, Method.encodeText] at h
+      subst h; rfl
+    | proquint =>
+      simp only [hm, Method.encodeText, bind, Option.bind] at h
+      cases ht : encodeProquint d with
+      | none => simp [ht] at h
+      | some txt =>
+        simp [ht] at h
+        subst h; rfl
 
 /-- Headline theorem (Abstract: "deterministically identify the base-encoding for a
 particular string of data"): from any value produced by `encode`, registry lookup on the
@@ -693,7 +814,7 @@ theorem identity_roundtrip :
 /-- Round trip of every implemented algorithm whose alphabet is known, on the Appendix B
 input and on an input with leading zero bytes (draft registry rows and csv rows). -/
 theorem roundtrip_samples :
-    (Algorithm.all.filter (fun a => a != .base32z && a != .base58flickr)).all (fun a =>
+    (Algorithm.all.filter (fun a => a != .base32z && a != .base58flickr && a != .proquint)).all (fun a =>
       ([testInput, [0, 0, 1, 255, 0], [], [0]].all (fun d =>
         ((encode .none a d).bind (decode extendedRegistry .none)) == some (a, d)))) = true := by
   decide +kernel
@@ -702,6 +823,41 @@ theorem roundtrip_samples :
 theorem ext_unavailable :
     encode .none .base32z testInput = none ∧ encode .none .base58flickr testInput = none := by
   decide
+
+
+/-- RFC 9285 section 4.3 and 4.4 examples, and the section 6 rejections ("FGW" is 65535, "GGW"
+would be 65536, a lone character cannot be decoded, a character outside Table 1). -/
+theorem rfc9285_examples :
+    String.ofList (encodeBase45 (asciiBytes "AB")) = "BB8" ∧
+    String.ofList (encodeBase45 (asciiBytes "Hello!!")) = "%69 VD92EX0" ∧
+    String.ofList (encodeBase45 (asciiBytes "base-45")) = "UJCLQE7W581" ∧
+    decodeBase45 "QED8WEX0".toList = some (asciiBytes "ietf!") ∧
+    decodeBase45 "FGW".toList = some [255, 255] ∧
+    decodeBase45 "GGW".toList = none ∧ decodeBase45 "A".toList = none ∧
+    decodeBase45 "a00".toList = none := by
+  decide +kernel
+
+/-- The twelve dotted quads of arXiv 0901.4016 ("Conclusion and Specification") and their
+proquints; an odd number of bytes has no encoding in the text. -/
+theorem proquint_examples :
+    (([[127,0,0,1], [63,84,220,193], [63,118,7,35], [140,98,193,141], [64,255,6,200],
+       [128,30,52,45], [147,67,119,2], [212,58,253,68], [216,35,68,215], [216,68,232,21],
+       [198,81,129,136], [12,110,110,204]].map fun b => (encodeProquint b).map String.ofList) =
+      ["lusab-babad", "gutih-tugad", "gutuk-bisog", "mudof-sakat", "haguz-biram", "mabiv-gibot",
+       "natag-lisaf", "tibup-zujah", "tobog-higil", "todah-vobij", "sinid-makam",
+       "budov-kuras"].map some) ∧
+    decodeProquint "lusab-babad".toList = some [127, 0, 0, 1] ∧
+    encodeProquint [1] = none ∧ decodeProquint "lusa".toList = none := by
+  decide +kernel
+
+theorem base45_proquint_multibase :
+    encodeString .none .base45 (asciiBytes "AB") = some "RBB8" ∧
+    encodeString .none .proquint [127, 0, 0, 1] = some "plusab-babad" ∧
+    ((encode .none .base45 testInput).bind (decode extendedRegistry .none)) =
+      some (.base45, testInput) ∧
+    ((encode .none .proquint [127, 0, 0, 1, 5, 6]).bind (decode extendedRegistry .none)) =
+      some (.proquint, [127, 0, 0, 1, 5, 6]) := by
+  decide +kernel
 
 end Checks
 

@@ -362,3 +362,87 @@ theorem undeclared_target :
   decide +kernel
 
 end Owl2Verify.SemWeb.Full.Rml.IoExamples
+
+/-! ## Delegated parts: Turtle, RFC 3986 resolution, effective properties, other source descriptions -/
+
+namespace Owl2Verify.SemWeb.Full.Rml
+
+/-- RML-Core §3.3 "An RML mapping document is any document written in the Turtle [TURTLE] RDF
+    syntax that encodes an RML mapping graph."  The Turtle grammar is delegated: `parse` is the
+    Turtle parser (an argument); the document encodes the mapping graph `g` when it parses to it. -/
+def encodesMappingGraph (parse : String → Option Graph) (doc : String) (g : Graph) : Prop :=
+  parse doc = some g
+
+/-- The mapping read from a mapping document, given a Turtle parser. -/
+def readMappingDocument (parse : String → Option Graph) (doc : String) : Option Mapping :=
+  (parse doc).map (readMapping ·)
+
+/-- RML-Core §4.1.1 note: the RFC 3986 relative resolution algorithm is delegated (`resolve`);
+    "Both algorithms are equivalent if all of the following are true" (the four conditions
+    `concatEqualsResolution`): a resolution function agrees with concatenation exactly under
+    them.  This is the statement of the note about the delegated algorithm. -/
+def ResolutionAgreesWithConcat (resolve : String → String → String) : Prop :=
+  ∀ b rel, concatEqualsResolution b rel = true → resolve b rel = b ++ rel
+
+/-- RML-IO §3.3 absolute path with the path-resolution algorithm ("a string describing an
+    absolute path against which relative paths are resolved, similar to the Base URI in
+    RFC3986") as an argument `resolve root path`. -/
+def absolutePathWith (resolve : String → String → String) (cwd mappingDir : String) :
+    Access → Option String
+  | .filePath r p =>
+    let root := match effectiveRoot r with
+      | .currentWorkingDirectory => cwd
+      | .mappingDirectory => mappingDir
+      | .absolute a => a
+    if strStartsWith p "/" then some p else some (resolve root p)
+  | .other .. => none
+
+/-- The joining used by `absolutePath`. -/
+def joinPath (root p : String) : String :=
+  (if strEndsWith root "/" then root else root ++ "/") ++ String.ofList (stripDotSlash p.toList)
+
+theorem absolutePath_eq_with (cwd md : String) (a : Access) :
+    absolutePath cwd md a = absolutePathWith joinPath cwd md a := by
+  cases a <;> rfl
+
+/-- RML-Core §9.2 effective equality with the set of effective properties as an argument:
+    "An effective property of a mapping component is a property that has an effect on the mapping
+    process ... defined by this specification or other specifications that extend this
+    specification." -/
+def effPropsWith (eff : Term → Bool) (g : Graph) (n : Term) : List Term :=
+  nub' (g.filterMap fun t => if t.s = n ∧ eff t.p then some t.p else none)
+
+def effEqWith (eff : Term → Bool) (g : Graph) : Nat → Term → Term → Bool
+  | 0, a, b => a == b
+  | n + 1, a, b =>
+    a == b ||
+    (let pa := effPropsWith eff g a
+     let pb := effPropsWith eff g b
+     !pa.isEmpty &&
+     pa.all (fun p => pb.contains p) && pb.all (fun p => pa.contains p) &&
+     pa.all fun p =>
+       let va := objsT g a p
+       let vb := objsT g b p
+       va.length == vb.length &&
+       va.all (fun x => vb.any (effEqWith eff g n x)) && vb.all (fun y => va.any (effEqWith eff g n · y)))
+
+theorem effEqWith_default (g : Graph) (n : Nat) :
+    effEqWith isEffectiveProp g n = effEq g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    funext a b
+    simp only [effEqWith, effEq, effPropsWith, effProps, ih]
+
+/-- RML-IO §3.2 "The properties of a Source take precedence over the properties of other source
+    descriptions, for example: rml:encoding takes precedence over csvw:encoding if both are
+    specified."  The value of a property given by the RML Source (`rmlValue`) wins over the value
+    from the other description (`other`, CSVW, DCAT, ... delegated). -/
+def sourcePrecedence {α : Type} (rmlValue other : Option α) : Option α := rmlValue.or other
+
+theorem rml_encoding_over_csvw :
+    sourcePrecedence (some Encoding.utf8) (some Encoding.utf16) = some Encoding.utf8 ∧
+    sourcePrecedence (none : Option Encoding) (some Encoding.utf16) = some Encoding.utf16 := by
+  decide
+
+end Owl2Verify.SemWeb.Full.Rml

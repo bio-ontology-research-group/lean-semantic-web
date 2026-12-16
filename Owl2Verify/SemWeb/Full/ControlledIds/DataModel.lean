@@ -387,7 +387,7 @@ inductive Warning where
   | jwkNoAlg (vm : String)
   /-- 2.2.3 "if present, the kid value SHOULD match, or be included in, the id property of
   the encapsulating JsonWebKey object, as part of the path, query, or fragment of the
-  URL" (read as: occurs in the id after the scheme). -/
+  URL" (the `kid` occurs in the id after its scheme and authority). -/
   | jwkKidNotInId (vm : String)
   deriving DecidableEq, Repr
 
@@ -397,6 +397,18 @@ def isInfixL (needle hay : List Char) : Bool :=
   | [] => needle.isEmpty
   | _ :: r => needle.isPrefixOf hay || isInfixL needle r
 
+/-- The part of a URL after its scheme and authority, that is its path, query and fragment:
+drop `scheme://`, then everything up to the first `/`, `?` or `#`.  A string without `://`
+is taken as having no authority (all of it is path, query and fragment). -/
+def urlPathQueryFragment (u : List Char) : List Char :=
+  let rec afterScheme : List Char → Option (List Char)
+    | ':' :: '/' :: '/' :: r => some r
+    | _ :: r => afterScheme r
+    | [] => none
+  match afterScheme u with
+  | none => u
+  | some r => r.dropWhile (fun c => c != '/' && c != '?' && c != '#')
+
 /-- Warnings of one verification method. -/
 def vmWarnings (vm : Value) : List Warning :=
   let vmId := (vm.getStr? "id").getD ""
@@ -404,7 +416,7 @@ def vmWarnings (vm : Value) : List Warning :=
   | some "JsonWebKey", some jwk =>
     (if jwk.has "alg" then [] else [.jwkNoAlg vmId]) ++
     (match jwk.getStr? "kid" with
-     | some k => if isInfixL k.toList vmId.toList then [] else [.jwkKidNotInId vmId]
+     | some k => if isInfixL k.toList (urlPathQueryFragment vmId.toList) then [] else [.jwkKidNotInId vmId]
      | none => [])
   | _, _ => []
 
@@ -421,5 +433,117 @@ def documentWarnings (doc : Value) : List Warning :=
   (if VerificationRelationship.defined.any (fun r => doc.has r.name) then []
    else [.noVerificationRelationship]) ++
   (allVmMaps doc).flatMap vmWarnings
+
+/-! ## SHOULD-level advice with delegated registries and RFC 7638 -/
+
+/-- Further SHOULD / RECOMMENDED statements, whose checks need another document. -/
+inductive AdviceWarning where
+  /-- 2.1.4 "the service type and its associated properties SHOULD be registered in the
+  Verifiable Credential Extensions". -/
+  | serviceTypeUnregistered (ty : String)
+  /-- 2.3 "any such properties used SHOULD be registered in the list of DID Document Property
+  Extensions". -/
+  | relationshipUnregistered (name : String)
+  /-- 2.2.3 "RECOMMENDED that verification methods that use JWKs ... use the value of kid as
+  their fragment identifier". -/
+  | jwkKidNotFragment (vm : String)
+  /-- 2.2.3 "RECOMMENDED that JWK kid values are set to the JWK Thumbprint [RFC7638] using
+  the SHA-256 hash function of the public key". -/
+  | jwkKidNotThumbprint (vm : String)
+  deriving DecidableEq, Repr
+
+/-- 2.1.4: the service types (strings) of a document's `service` set. -/
+def serviceTypes (doc : Value) : List String :=
+  match doc.get? "service" with
+  | some (.arr xs) => xs.flatMap (fun s => match s.get? "type" with
+      | some (.str t) => [t]
+      | some (.arr ts) => ts.filterMap (fun t => match t with | .str x => some x | _ => none)
+      | _ => [])
+  | _ => []
+
+/-- 2.1.4 and 2.3: the unregistered service types of a document, and the unregistered
+verification relationship properties among `rels`.  `serviceTypeRegistered` stands for the
+Verifiable Credential Extensions [VC-EXTENSIONS], `propertyRegistered` for the DID Document
+Property Extensions [DID-EXTENSIONS-PROPERTIES]. -/
+def registryWarnings (serviceTypeRegistered propertyRegistered : String → Bool)
+    (rels : List String) (doc : Value) : List AdviceWarning :=
+  ((serviceTypes doc).filter (fun t => !serviceTypeRegistered t)).map .serviceTypeUnregistered ++
+  ((rels.filter (fun r => doc.has r)).filter (fun r =>
+      !(VerificationRelationship.defined.map (·.name)).contains r && !propertyRegistered r)).map
+    .relationshipUnregistered
+
+/-- The text after the first `#` of an id (the fragment); none without `#`. -/
+def idFragment (id : String) : Option String :=
+  match id.toList.dropWhile (fun c => c != '#') with
+  | [] => none
+  | _ :: r => some (String.ofList r)
+
+/-- RFC 4648 section 5, base64url without padding (the encoding RFC 7638 uses; not the
+big-number conversion of 3.1, see Observation 4). -/
+def b64urlAlphabet : List Char :=
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".toList
+
+def b64urlNoPad : List Nat → List Char
+  | a :: b :: c :: r =>
+    let n := a * 65536 + b * 256 + c
+    [b64urlAlphabet[n / 262144 % 64]!, b64urlAlphabet[n / 4096 % 64]!,
+     b64urlAlphabet[n / 64 % 64]!, b64urlAlphabet[n % 64]!] ++ b64urlNoPad r
+  | [a, b] =>
+    let n := a * 65536 + b * 256
+    [b64urlAlphabet[n / 262144 % 64]!, b64urlAlphabet[n / 4096 % 64]!,
+     b64urlAlphabet[n / 64 % 64]!]
+  | [a] =>
+    let n := a * 65536
+    [b64urlAlphabet[n / 262144 % 64]!, b64urlAlphabet[n / 4096 % 64]!]
+  | [] => []
+
+theorem b64url_rfc4648_vectors :
+    String.ofList (b64urlNoPad ("f".toList.map Char.toNat)) = "Zg" ∧
+    String.ofList (b64urlNoPad ("fo".toList.map Char.toNat)) = "Zm8" ∧
+    String.ofList (b64urlNoPad ("foo".toList.map Char.toNat)) = "Zm9v" ∧
+    String.ofList (b64urlNoPad ("foobar".toList.map Char.toNat)) = "Zm9vYmFy" := by decide
+
+/-- JSON string with the escapes of RFC 8259 section 7 for `"` and `\`. -/
+def jsonQuote (s : String) : String :=
+  "\"" ++ String.ofList (s.toList.flatMap (fun c =>
+    if c == '"' then ['\\', '"'] else if c == '\\' then ['\\', '\\'] else [c])) ++ "\""
+
+/-- RFC 7638 section 3.2: the required members of a public JWK by `kty`, in lexicographic
+order (`EC`: crv, kty, x, y; `RSA`: e, kty, n; `OKP`: crv, kty, x). -/
+def thumbprintMembers : String → Option (List String)
+  | "EC" => some ["crv", "kty", "x", "y"]
+  | "RSA" => some ["e", "kty", "n"]
+  | "OKP" => some ["crv", "kty", "x"]
+  | _ => none
+
+/-- RFC 7638 section 3: the UTF-8 octets of the JSON object holding only the required
+members, in lexicographic order, with no whitespace. -/
+def thumbprintInput (jwk : Value) : Option (List Nat) := do
+  let kty ← jwk.getStr? "kty"
+  let ms ← thumbprintMembers kty
+  let parts ← ms.mapM (fun m => (jwk.getStr? m).map (fun v => jsonQuote m ++ ":" ++ jsonQuote v))
+  pure (("{" ++ ",".intercalate parts ++ "}").toUTF8.data.toList.map (·.toNat))
+
+/-- The JWK Thumbprint with SHA-256 (`sha256` is the delegated hash function of [RFC6234]),
+as the base64url string. -/
+def jwkThumbprint (sha256 : List Nat → List Nat) (jwk : Value) : Option String :=
+  (thumbprintInput jwk).map (fun b => String.ofList (b64urlNoPad (sha256 b)))
+
+/-- The two RECOMMENDED statements of 2.2.3 about `kid`, for one verification method. -/
+def kidAdvice (sha256 : List Nat → List Nat) (vm : Value) : List AdviceWarning :=
+  let vmId := (vm.getStr? "id").getD ""
+  match vm.getStr? "type", vm.get? "publicKeyJwk" with
+  | some "JsonWebKey", some jwk =>
+    match jwk.getStr? "kid" with
+    | none => []
+    | some k =>
+      (if idFragment vmId == some k then [] else [.jwkKidNotFragment vmId]) ++
+      (if jwkThumbprint sha256 jwk == some k then [] else [.jwkKidNotThumbprint vmId])
+  | _, _ => []
+
+theorem thumbprintInput_shape :
+    ((thumbprintInput (.obj [("kty", .str "OKP"), ("kid", .str "k"), ("x", .str "AB"),
+        ("crv", .str "Ed25519")])).map (fun b => String.ofList (b.map (fun n => Char.ofNat n))))
+      = some "{\"crv\":\"Ed25519\",\"kty\":\"OKP\",\"x\":\"AB\"}" := by decide +kernel
 
 end Owl2Verify.SemWeb.Full.ControlledIds
