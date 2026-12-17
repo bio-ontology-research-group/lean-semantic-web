@@ -1,10 +1,20 @@
-# Owl2Verify
+# Lean Semantic Web
+
+Author: Robert Hoehndorf, Bio-Ontology Research Group, King Abdullah University of Science and Technology (KAUST).
+
+Lean 4 translations of 104 Semantic Web specifications (RDF, OWL 2, SPARQL, SHACL, ShEx, JSON-LD, RIF, SKOS, PROV, Verifiable Credentials, DID, Solid, ActivityPub, GeoSPARQL, OBO and others), used to find places where the texts are contradictory, ambiguous or wrong, and tests of the defects on open-source implementations. Of 14,615 normative items, 94% are translated as written (with delegated parts such as Unicode tables taken as input); about 13,000 theorems are machine-checked, all free of `sorry` and of axioms beyond Lean's standard three. The results, with the specification passages, test inputs and links into the Lean code, are published at <https://bio2vec.net/lean-semantic-web/>.
+
+The translation and the testing were done with substantial help from AI coding agents; confirmed defects were reviewed against the specification text.
+
+The repository grew out of `Owl2Verify`, a library for the OWL 2 DL logic layer, which is described in the next sections.
+
+## The OWL 2 DL layer (Owl2Verify)
 
 Standalone, zero-dependency **Lean 4** library (`v4.36.0`) and extended conformance regression suite (`W3C-DL-Ext`) for verifying the **OWL 2 DL** logic layer: specification regularity rules, published calculus repairs, and independent reasoner certification.
 
 Developed in the Bio-Ontology Research Group (KAUST), `Owl2Verify` accompanies our audit of the Semantic Web logic layer and complements the core calculus formalisations in [**Kobayashi-MaRust (KM)**](https://github.com/bio-ontology-research-group/kobayashi-marust) ([arXiv:2612.07506](https://arxiv.org/abs/2612.07506)).
 
-## Modules (`2,610` lines, `53` kernel-checked theorems)
+### Modules (`2,610` lines, `53` kernel-checked theorems)
 
 | Module | Lines | Audited Theorems | Scope |
 |---|---:|---:|---|
@@ -54,7 +64,7 @@ rev = "main"
 
 Logged evaluation outputs across twelve reasoners live in [`w3c_ext/results/`](w3c_ext/results/), alongside portable harnesses ([`RunW3CExtOwlApi.java`](w3c_ext/RunW3CExtOwlApi.java), [`run_w3c_ext_native.py`](w3c_ext/run_w3c_ext_native.py)) and the suite generator ([`generate_w3c_ext.py`](w3c_ext/generate_w3c_ext.py)).
 
-## Semantic Web extension (branch `semweb-audit`)
+## Semantic Web extension
 
 [`Owl2Verify/SemWeb/`](Owl2Verify/SemWeb/) extends the audit beyond OWL 2 DL to ten further areas: RDF 1.1 Semantics, the RDF data model with Direct Mapping and RDFC-1.0, OWL 2 Mapping to RDF and RDF-Based Semantics, OWL 2 Profiles, the remaining OWL 2 structural restrictions and datatypes, SPARQL 1.1 Query, SPARQL 1.1 Entailment Regimes and Update, SHACL, RIF, and W3C vocabularies (SKOS, PROV, OWL-Time). The findings, their independent reviews, and what was refuted are summarised in [`audit/semweb/README.md`](audit/semweb/README.md); test inputs are in [`semweb_ext/cases/`](semweb_ext/cases/). Every theorem of these modules is checked for forbidden axioms by `lake env lean AuditAxiomsSemWeb.lean`.
 
@@ -65,9 +75,10 @@ with their concrete syntaxes, RDF Schema, RDF/XML, RDFC-1.0, XSD datatypes, Dire
 RML, RDFa, GRDDL, CSV on the Web, JSON-LD 1.1 with framing, the OWL 2 documents, SPARQL 1.1 and
 1.2, SHACL 1.0, 1.2 and Advanced Features, ShEx, the RIF dialects, SWRL, N3, SKOS, PROV, OWL-Time,
 SOSA/SSN, ORG, DCAT, Data Cube, LDP, Web Annotation, ODRL, Verifiable Credentials, Data Integrity,
-DID Core, Solid, ActivityPub, GeoSPARQL, OBO format, SSSOM and others): about 435,000 lines.
-Of 15,439 normative items, 12,398 are translated in full; the rest are simplified, taken as
-explicit parameters, or omitted, as recorded item by item in
+DID Core, Solid, ActivityPub, GeoSPARQL, OBO format, SSSOM and others): about 450,000 lines.
+Of 14,615 normative items, 12,665 are translated in full and 1,054 take a delegated part
+(another standard or an implementation-defined choice) as a parameter; 755 are simplified and
+141 omitted, as recorded item by item in
 [`audit/semweb/coverage/`](audit/semweb/coverage/README.md). Every theorem is axiom-audited by
 `lake env lean AuditAxiomsSemWebFull.lean`.
 
