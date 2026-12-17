@@ -4,35 +4,43 @@ Lean 4 translations of 104 Semantic Web specifications (RDF, OWL 2, SPARQL, SHAC
 
 The translation and the testing were done with substantial help from AI coding agents; confirmed defects were reviewed against the specification text.
 
-## Quick Start
+## Contents
 
-### Build and verify axioms
+| Where | What |
+|---|---|
+| [`Owl2Verify/SemWeb/Full/`](Owl2Verify/SemWeb/Full/) | One Lean module per specification group (105 modules, about 450,000 lines) |
+| [`audit/semweb/coverage/`](audit/semweb/coverage/README.md) | For each specification, every normative item and how it is translated: in full, as a parameter for a delegated part, simplified, or omitted |
+| [`audit/semweb/newdefects/`](audit/semweb/newdefects/README.md) | The defects: the passage, why it is wrong, the Lean theorem that shows it, and the test results |
+| [`semweb_ext/`](semweb_ext/) | Test inputs and recorded outputs of the open-source implementations |
+| [`Owl2Verify/SemWeb/`](Owl2Verify/SemWeb/), [`Owl2Verify/*.lean`](Owl2Verify/) | Deeper treatments of the logic layer: OWL 2 DL regularity, profiles, RDF-Based Semantics, SPARQL entailment, RIF, SHACL |
+| [`w3c_ext/`](w3c_ext/) | An extended OWL 2 DL conformance suite with results for twelve reasoners |
 
-Requires [`elan`](https://github.com/leanprover/elan) (which automatically installs the pinned toolchain in [`lean-toolchain`](lean-toolchain), `leanprover/lean4:v4.36.0`):
+## Build and check
+
+Requires [`elan`](https://github.com/leanprover/elan), which installs the pinned toolchain in [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.36.0`). There are no other dependencies.
 
 ```bash
 lake build
-lake env lean AuditAxioms.lean
+lake env lean AuditAxiomsSemWebFull.lean   # every theorem of the specification translations
+lake env lean AuditAxiomsSemWeb.lean       # the logic-layer modules
+lake env lean AuditAxioms.lean             # the OWL 2 DL modules
 ```
 
-On thread-constrained hosts:
+Each audit fails if any theorem depends on `sorry` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The full build is large; on hosts with little memory, use
 
 ```bash
 LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 lake build -- -j 1
-LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 lake env lean -j 1 AuditAxioms.lean
 ```
 
-### Use as a Lake dependency
-
-Add to another Lean 4 project's `lakefile.toml`:
+To use the library from another Lean 4 project, add to its `lakefile.toml`:
 
 ```toml
 [[require]]
 name = "Owl2Verify"
-git = "https://github.com/bio-ontology-research-group/owl2verify"
+git = "https://github.com/bio-ontology-research-group/lean-semantic-web"
 rev = "main"
 ```
 
 ## License
 
-BSD 3-Clause License — see [`LICENSE`](LICENSE).
+BSD 3-Clause License, see [`LICENSE`](LICENSE).
