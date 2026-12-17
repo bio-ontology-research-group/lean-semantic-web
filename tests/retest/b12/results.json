@@ -1,0 +1,309 @@
+{
+ "POWDER-O24": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "IRI pattern value without scheme, parsed with the FORMAL 4.2.2 expression",
+   "text": "includeiripattern: localhost:8080\nregex: (([^:/\\?\\.]+):)?(//)?([^:/\\?#@]+)(:([0-9]+))?",
+   "file": "cases/POWDER.powder.xml, cases/o24.py"
+  },
+  "impls": [
+   {
+    "tool": "Python re",
+    "version": "3.12.12",
+    "behaviour": "Reads localhost:8080 as scheme localhost and host 8080; example.com:8080 is read correctly.",
+    "output": "localhost:8080 -> scheme='localhost' host='8080' port=None\nhttp://localhost:8080 -> scheme='http' host='localhost' port='8080'\nexample.com:8080 -> scheme=None host='example.com' port='8080'",
+    "cluster": "A"
+   },
+   {
+    "tool": "Java regex",
+    "version": "OpenJDK 21.0.11",
+    "behaviour": "Same split: scheme localhost, host 8080.",
+    "output": "localhost:8080 -> scheme=localhost host=8080 port=null\nhttp://localhost:8080 -> scheme=http host=localhost port=8080\nexample.com:8080 -> scheme=null host=example.com port=8080",
+    "cluster": "A"
+   },
+   {
+    "tool": "JavaScript RegExp",
+    "version": "Node 20.19.2",
+    "behaviour": "Same split: scheme localhost, host 8080.",
+    "output": "localhost:8080 -> scheme=localhost host=8080 port=undefined\nhttp://localhost:8080 -> scheme=http host=localhost port=8080\nexample.com:8080 -> scheme=undefined host=example.com port=8080",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE (XQuery analyze-string)",
+    "version": "12.5",
+    "behaviour": "Same split: scheme localhost, host 8080.",
+    "output": "localhost:8080 -> scheme=localhost host=8080 port= http://localhost:8080 -> scheme=http host=localhost port=8080 example.com:8080 -> scheme= host=example.com port=8080 http://example.com:8080 -> schem",
+    "cluster": "A"
+   },
+   {
+    "tool": "POWDER reference stylesheet (powder2powderS stage 1) on Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Turns includeiripattern localhost:8080 into the broken expression with scheme localhost and host 8080 (and an unbalanced bracket).",
+    "output": " <iriset id=\"lh\"><includeregex>^localhost:\\/\\/([^:/\\?#@]+\\.)*)8080:</includeregex></iriset>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every regex engine, and the W3C reference stylesheet, reads the pattern localhost:8080 as scheme localhost with host 8080, exactly as the formal expression says, so a host-plus-port pattern without a scheme cannot be written."
+ },
+ "POWDER-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Regex the reference stylesheet produces for includehosts example.com, tried on look-alike hosts",
+   "text": "includehosts: example.com\nregex: ://(([^/\\?#]*)@)?([^:/\\?#@]+\\.)?(example\\.com)(:([0-9]+))?/\ntry: http://badexample.com/ , http://www.example.com/",
+   "file": "cases/pw.tsv, cases/pw.urls"
+  },
+  "impls": [
+   {
+    "tool": "Python re",
+    "version": "3.12.12",
+    "behaviour": "badexample.com is not matched; www.example.com is.",
+    "output": "http://www.example.com/\thosts(example.com)=match\tiripattern(example.com)=match\nhttp://badexample.com/\thosts(example.com)=no\tiripattern(example.com)=no",
+    "cluster": "A"
+   },
+   {
+    "tool": "Java regex",
+    "version": "OpenJDK 21.0.11",
+    "behaviour": "Same: badexample.com is not matched.",
+    "output": "http://www.example.com/\thosts(example.com)=match\tiripattern(example.com)=match\nhttp://badexample.com/\thosts(example.com)=no\tiripattern(example.com)=no",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE (fn:matches)",
+    "version": "12.5",
+    "behaviour": "Same: badexample.com is not matched.",
+    "output": "http://www.example.com/\thosts(example.com)=match\tiripattern(example.com)=match\nhttp://badexample.com/\thosts(example.com)=no\tiripattern(example.com)=no",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The regular expression that the formal part prescribes for hosts matches whole dot-separated host parts, so badexample.com is rejected even though the grouping text says the host component only has to end with the listed string."
+ },
+ "POWDER-O6": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Regex for includeiripattern example.com, compared with the one for includehosts example.com",
+   "text": "includeiripattern: example.com  ->  ^[A-Za-z]+://([^:/\\?#@]+\\.)*example.com(:[0-9]+)?\nincludehosts: example.com  ->  ://(([^/\\?#]*)@)?([^:/\\?#@]+\\.)?(example\\.com)(:([0-9]+))?/\ntry: http://example.com.evil.net/",
+   "file": "cases/pw.tsv, cases/pw.urls"
+  },
+  "impls": [
+   {
+    "tool": "Python re",
+    "version": "3.12.12",
+    "behaviour": "The iripattern expression matches example.com.evil.net, the hosts expression does not, so the two are not equivalent.",
+    "output": "http://example.com.evil.net/\thosts(example.com)=no\tiripattern(example.com)=match",
+    "cluster": "A"
+   },
+   {
+    "tool": "Java regex",
+    "version": "OpenJDK 21.0.11",
+    "behaviour": "Same: iripattern matches the look-alike host.",
+    "output": "http://example.com.evil.net/\thosts(example.com)=no\tiripattern(example.com)=match",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE (fn:matches)",
+    "version": "12.5",
+    "behaviour": "Same: iripattern matches the look-alike host.",
+    "output": "http://example.com.evil.net/\thosts(example.com)=no\tiripattern(example.com)=match",
+    "cluster": "A"
+   },
+   {
+    "tool": "POWDER reference stylesheet (stage 1) on Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Emits the iripattern expression with a stray closing bracket, which XPath rejects as a regular expression.",
+    "output": " <iriset id=\"patex\"><includeregex>^[A-Za-z]+:\\/\\/([^:/\\?#@]+\\.)*)example.com(\\:[0-9]+)?</includeregex></iriset>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The expression the formal part gives for includeiripattern has no boundary after the host, so example.com.evil.net is accepted, and the stylesheet's output for it is not even a valid regular expression; hosts and iripattern are therefore not equivalent as the grouping text claims."
+ },
+ "RML-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Mapping with rml:serialization (JSON-LD) on the logical target, on the target, or both",
+   "text": "@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix q: <http://semweb.datasciencelab.be/ns/rml-ns#> .\n@base <http://example.com/mapping/> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"data.json\" ] ; rml:iterator \"$.items[*]\" ; rml:referenceFormulation rml:JSONPath ] ;\n rml:subjectMap [ rml:template \"http://example.com/s/{$.name}\" ; rml:logicalTarget <#LT> ] ;\n rml:predicateObjectMap [ rml:predicate ex:p ; rml:objectMap [ rml:reference \"$.name\" ] ] .\n<#LT> a rml:LogicalTarget ;  rml:target <#T> .\n<#T> a rml:Target, rml:FilePath ; rml:serialization <http://www.w3.org/ns/formats/JSON-LD> ; rml:path \"out-target.rdf\" .",
+   "file": "cases/RML-O14-target.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "CARML (carml-app-rdf4j jar)",
+    "version": "1.5.0 (CARML 1.0.0), Java 25",
+    "behaviour": "Writes JSON-LD whether the serialization is on the logical target, on the target or on both.",
+    "output": "# serialization (JSON-LD) placed on: target ; default would be N-Quads\n## target file out-target.rdf (CARML):\n[\n    {\n        \"@id\": \"http://example.com/s/x\",\n        \"http://example.com/ns#p\": [",
+    "cluster": "A"
+   },
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Uses the serialization only when it sits on the logical target; on the target alone it is ignored and N-Quads is written.",
+    "output": "# serialization (JSON-LD) placed on: target ; default would be N-Quads\n## target file out-target.rdf (RMLMapper):\n<http://example.com/s/x> <http://example.com/ns#p> \"x\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "CARML accepts rml:serialization on either node, while RMLMapper follows the property table and reads it only from the logical target.",
+  "summary": "With the serialization format written on the Target (as the text of 4.2 says) RMLMapper ignores it and writes N-Quads, while CARML honours it; both honour it on the LogicalTarget (as the table and examples say)."
+ },
+ "RML-O28": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Object map with two lexical forms and a language map with two tags",
+   "text": "@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix q: <http://semweb.datasciencelab.be/ns/rml-ns#> .\n@base <http://example.com/mapping/> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"data.json\" ] ; rml:iterator \"$.items[*]\" ; rml:referenceFormulation rml:JSONPath ] ;\n rml:subjectMap [ rml:constant <http://example.com/s> ] ;\n rml:predicateObjectMap [ rml:predicate ex:p ; rml:objectMap [ rml:reference \"$.tag[*]\" ; rml:languageMap [ rml:reference \"$.lang[*]\" ] ] ] .",
+   "file": "cases/RML-O28.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "CARML (carml-app-rdf4j jar)",
+    "version": "1.5.0 (CARML 1.0.0), Java 25",
+    "behaviour": "Builds the Cartesian product of values and tags: four language-tagged literals.",
+    "output": "<http://example.com/s> <http://example.com/ns#p> \"t2\"@de .\n<http://example.com/s> <http://example.com/ns#p> \"t2\"@en .\n<http://example.com/s> <http://example.com/ns#p> \"t1\"@de .\n<http://example.com/s> <http://example.com/ns#p> \"t1\"@en .",
+    "cluster": "A"
+   },
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Uses only the first language tag for every value: two literals.",
+    "output": "<http://example.com/s> <http://example.com/ns#p> \"t1\"@en .\n<http://example.com/s> <http://example.com/ns#p> \"t2\"@en .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "CARML follows the product rule of section 8.5, RMLMapper follows the single-tag wording of section 12.2.",
+  "summary": "With two values and two language tags, CARML produces all four combinations while RMLMapper produces only two, using the first tag, so the two readings of the text lead to different graphs."
+ },
+ "RML-O33": {
+  "effect": "untestable",
+  "reason": "Neither RML engine tried (RMLMapper 8.1.0, CARML 1.5.0) implements the rml-fn:isNull function of the current function text, so the passage cannot be reached.",
+  "input": {
+   "label": "Condition rml-fn:isNull on a null, an empty, a missing and an ordinary value",
+   "text": "@prefix rml: <http://w3id.org/rml/> .\n@prefix rml-fn: <http://w3id.org/rml/fn/> .\n@prefix ex: <http://example.com/ns#> .\n@base <http://example.com/mapping/> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"data.json\" ] ; rml:iterator \"$.items[*]\" ; rml:referenceFormulation rml:JSONPath ] ;\n rml:subjectMap [ rml:constant <http://example.com/s> ] ;\n rml:predicateObjectMap [ rml:predicate ex:isNull_nul ; rml:objectMap [ rml:constant \"isNull-true\" ; rml:condition [ rml:functionExecution [ rml:function rml-fn:isNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference \"$.nul\" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;\n rml:predicateObjectMap [ rml:predicate ex:isNull_empty ; rml:objectMap [ rml:constant \"isNull-true\" ; rml:condition [ rml:functionExecution [ rml:function rml-fn:isNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference \"$.empty\" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;\n rml:predicateObjectMap [ rml:predicate ex:isNull_missing ; rml:objectMap [ rml:constant \"isNull-true\" ; rml:condition [ rml:functionExecution [ rml:function rml-fn:isNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference \"$.missing\" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;\n rml:predicateObjectMap [ rml:predicate ex:isNull_name ; rml:objectMap [ rml:constant \"isNull-true\" ; rml:condition [ rml:functionExecution [ rml:function rml-fn:isNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference \"$.name\" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;\n rml:predicateObjectMap [ rml:predicate ex:isNotNull_name ; rml:objectMap [ rml:constant \"isNotNull-true\" ; rml:condition [ rml:functionExecution [ rml:function rml-fn:isNotNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference \"$.name\" ] ] ] ; rml:return rml-fn:boolOut ] ] ] .",
+   "file": "cases/RML-O33.rml.ttl"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Dropping nulls at term generation does not stop nulls from reaching functions in the one engine that runs isNull; the rml-fn:isNull of the new FNML text is not implemented in either engine tried, and RMLMapper treats an empty string as not null, unlike the text."
+ },
+ "RML-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Subject map that is a reference giving two values",
+   "text": "@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix q: <http://semweb.datasciencelab.be/ns/rml-ns#> .\n@base <http://example.com/mapping/> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"data.json\" ] ; rml:iterator \"$.items[*]\" ; rml:referenceFormulation rml:JSONPath ] ;\n rml:subjectMap [ rml:reference \"$.id[*]\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:name ; rml:objectMap [ rml:reference \"$.name\" ] ] .",
+   "file": "cases/RML-O5.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Generates one subject per value; the same predicate-object triple is repeated for each subject.",
+    "output": "<http://example.com/mapping/a> <http://example.com/ns#name> \"x\" .\n<http://example.com/mapping/b> <http://example.com/ns#name> \"x\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "CARML (carml-app-rdf4j jar)",
+    "version": "1.5.0 (CARML 1.0.0), Java 25",
+    "behaviour": "Same: one subject per value.",
+    "output": "<http://example.org/b> <http://example.com/ns#name> \"x\" .\n<http://example.org/a> <http://example.com/ns#name> \"x\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines give a multi-valued subject map several subjects for one iteration (the triples are repeated per subject), which contradicts the sentence that all triples of one iteration share one subject but is what the term-map section says."
+ },
+ "RML-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Template using the same multi-valued reference twice",
+   "text": "@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix q: <http://semweb.datasciencelab.be/ns/rml-ns#> .\n@base <http://example.com/mapping/> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"data.json\" ] ; rml:iterator \"$.items[*]\" ; rml:referenceFormulation rml:JSONPath ] ;\n rml:subjectMap [ rml:constant <http://example.com/s> ] ;\n rml:predicateObjectMap [ rml:predicate ex:p ; rml:objectMap [ rml:template \"{$.a[*]}-{$.a[*]}\" ; rml:termType rml:Literal ] ] .",
+   "file": "cases/RML-O6a.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "CARML (carml-app-rdf4j jar)",
+    "version": "1.5.0 (CARML 1.0.0), Java 25",
+    "behaviour": "Product over the distinct references: both occurrences get the same value, giving 1-1 and 2-2.",
+    "output": "<http://example.com/s> <http://example.com/ns#p> \"2-2\" .\n<http://example.com/s> <http://example.com/ns#p> \"1-1\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Treats each occurrence on its own: all four combinations, including 1-2 and 2-1.",
+    "output": "<http://example.com/s> <http://example.com/ns#p> \"1-1\" .\n<http://example.com/s> <http://example.com/ns#p> \"1-2\" .\n<http://example.com/s> <http://example.com/ns#p> \"2-1\" .\n<http://example.com/s> <http://example.com/ns#p> \"2-2\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "CARML ranges over the set of reference expressions, RMLMapper over every occurrence in the template.",
+  "summary": "A template with the same two-valued reference twice yields 2 strings in CARML but 4 in RMLMapper, so the unclear index rule is resolved differently."
+ },
+ "RML-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Object map with an IRI containing a space, with term type rml:UnsafeIRI",
+   "text": "@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@base <http://example.com/mapping/> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"data.json\" ] ; rml:iterator \"$.items[*]\" ; rml:referenceFormulation rml:JSONPath ] ;\n rml:subjectMap [ rml:template \"http://example.com/s/{$.name}\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:p ; rml:objectMap [ rml:template \"http://example.com/ö {$.name}\" ; rml:termType rml:UnsafeIRI ] ] .",
+   "file": "cases/RML-O8-UnsafeIRI.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "CARML (carml-app-rdf4j jar)",
+    "version": "1.5.0 (CARML 1.0.0), Java 25",
+    "behaviour": "Accepts rml:UnsafeIRI and writes the IRI unchanged; rml:UnsafeURI makes the mapping fail to load.",
+    "output": "UnsafeIRI: <http://example.com/s/x> <http://example.com/ns#p> <http://example.com/ö x> .\nUnsafeURI: io.carml.rdfmapper.impl.CarmlMapperException: cannot create an instance of enum type [io.carml.model.TermType]. you should probably place an instance of the enum type in the MappingCache prior to mapping.",
+    "cluster": "A"
+   },
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Does not know rml:UnsafeIRI or rml:UnsafeURI (nor rml:URI) and makes a blank node instead; plain rml:IRI with a space silently produces no triple.",
+    "output": "UnsafeIRI: # term type rml:UnsafeIRI on an object map, value http://example.com/ö x (contains a space)\n<http://example.com/s/x> <http://example.com/ns#p> _:http3a2f2fexample2ecom2ff620x .\nUnsafeURI: # term type rml:UnsafeURI on an object map, value http://example.com/ö x (contains a space)\n<http://example.com/s/x> <http://example.com/ns#p> _:http3a2f2fexample2ecom2ff620x .\nIRI: (no triple)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "CARML supports UnsafeIRI (not UnsafeURI), RMLMapper supports neither and falls back to a blank node.",
+  "summary": "The unsafe term types left out of the list of allowed term types are handled differently: CARML supports UnsafeIRI but rejects UnsafeURI, RMLMapper turns both into blank nodes."
+ },
+ "SSSOM-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SSSOM/TSV metadata with string values that look like numbers, booleans, null, a date",
+   "text": "#curie_map:\n#  EX: http://example.org/\n#  EY: http://example.org/y/\n#mapping_set_id: http://example.org/set\n#mapping_set_version: \"1.1\"\n#mapping_set_description: \"true\"\n#license: http://creativecommons.org/licenses/by/4.0/\n#comment: \"null\"\n#creator_label:\n#  - \"2026-01-01\"\n#  - \"no\"\n#  - \"a: b\"\n#  - \"0x1F\"\n#  - \"1e3\"\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\nEX:a\tskos:exactMatch\tEY:b\tsemapv:ManualMappingCuration",
+   "file": "cases/sssom/in13.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-java (sssom-cli)",
+    "version": "1.13.2",
+    "behaviour": "Writes strings such as 1.1, true, null, 2026-01-01 in plain style, which a YAML reader reads back as a number, boolean, null, date; only a string with a colon gets double quotes. Two-space indentation, slots in schema order.",
+    "output": "#mapping_set_version: 1.1\n#mapping_set_description: true\n#  - 2026-01-01\n#  - \"a: b\"\n#comment: null",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Quotes such strings, but with single quotes (not the double quotes the text requires), sorts the slots alphabetically and also lists the built-in prefixes.",
+    "output": "# comment: 'null'\n# mapping_set_description: 'true'\n# mapping_set_version: '1.1'",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "sssom-java uses plain style whenever the syntax allows, so string types are lost; sssom-py keeps them by single-quoting.",
+  "summary": "Writing every possible scalar in plain style turns strings like 1.1 and 'no' into numbers and booleans: sssom-java does so (re-reading its output with sssom-py gave 'no' as false and '0x1F' as 31), while sssom-py single-quotes them, which the text does not allow."
+ }
+}

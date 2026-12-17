@@ -1,0 +1,10 @@
+           ^^^^^^^^^^^^^^^^^^
+owlrl 7.6.2 rdflib 7.6.0
+== unknown.ttl | triples added: 244 | datatype error messages: 0
+== illtyped.ttl | triples added: 249 | datatype error messages: 1
+    (rdflib.term.BNode('Nb964635ee0294288a98833f7200f59d5'), rdflib.term.URIRef('http://www.daml.org/2002/03/agents/agent-ont#error'), rdflib.term.Literal("Lexical value of the literal 'abc' does not match its datatype (http://www.w3.org/2001/XMLSchema#integer)"))
+== unknown_range.ttl | triples added: 255 | datatype error messages: 0
+owlrl 7.6.2 rdflib 7.6.0
+== control_range.ttl | triples added: 261 | datatype error messages: 2
+    (rdflib.term.BNode('N4cef2ef81f844eecbac873c5340616dc'), rdflib.term.URIRef('http://www.daml.org/2002/03/agents/agent-ont#error'), rdflib.term.Literal('Disjoint classes http://www.w3.org/2001/XMLSchema#decimal and http://www.w3.org/2001/XMLSchema#string have a common individual abc'))
+    (rdflib.term.BNode('N387ba4cf380a45309edbc7e69ffc4439'), rdflib.term.URIRef('http://www.daml.org/2002/03/agents/agent-ont#error'), rdflib.term.Literal('Disjoint classes http://www.w3.org/2001/XMLSchema#decimal and http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral have a common individual abc'))

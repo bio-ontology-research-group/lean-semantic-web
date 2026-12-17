@@ -1,0 +1,21 @@
+=== same2.owl (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe
+=== same1.owl (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe
+=== same0.owl (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe
+=== diff1.owl (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe
+=== diff0.owl (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe
+=== same1.ofn (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe
+=== same2.ofn (OWL API 4.5.29 + HermiT)
+Error: Could not find or load main class SProbe
+Caused by: java.lang.ClassNotFoundException: SProbe

@@ -1,0 +1,23 @@
+input: "a"@EN
+input: "a"@en
+input: "a"@de-DE
+input: "a"@de-de
+input: "a"@Fr
+input: "a"@de
+--- digest string (sorted, duplicates removed) ---
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+@de a\n
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+@de-de a\n
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+@en a\n
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+@fr a\n

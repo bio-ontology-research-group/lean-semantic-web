@@ -1,0 +1,8 @@
+O9.overlaps_LA :: v="false"^^xsd:boolean 
+O9.overlaps_AL :: v="false"^^xsd:boolean 
+O9.overlaps_AA :: v="true"^^xsd:boolean 
+O9.crosses_AA :: v="false"^^xsd:boolean 
+O9.crosses_LA :: v="true"^^xsd:boolean 
+O9.crosses_AL :: v="false"^^xsd:boolean 
+O9.overlaps_PA_inside :: v="false"^^xsd:boolean 
+O9.touches_LA_boundary :: v="true"^^xsd:boolean 

@@ -1,0 +1,6 @@
+<http://example.org/base> <http://example.org/v#p1> "spaces around about" .
+<http://example.org/B> <http://example.org/v#p2> "spaces around property" .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <  http://example.org/voc#  > .
+<http://example.org/E> <  http://example.org/voc#  p3> "spaces around vocab" .
+<http://example.org/F> <http://example.org/v#p4> "42" .
+<http://example.org/G> <http://example.org/v#p5> "  padded  " .

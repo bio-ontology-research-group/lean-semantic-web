@@ -1,0 +1,8 @@
+## Fuseki 6.3.0: GET /ds/sparql, Accept text/turtle (service description), after loading default graph and named graph <http://example.org/g1>
+Service Description: /ds/sparql
+
+## Fuseki GET /ds (combined endpoint)
+<http://example.org/b> <http://example.org/p> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/a> <http://example.org/p> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/a> <http://example.org/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/x> <http://example.org/p> "in g1" <http://example.org/g1> .

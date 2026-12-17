@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html prefix="ex: http://example.org/v#">
+<head><title>t</title></head>
+<body about="http://example.org/A">
+<p property="http://example.org/v#abs">absolute IRI as property, no mapping for http</p>
+<p rel="ex:r" resource="http://example.org/B">absolute IRI as resource</p>
+<div prefix="http: http://example.org/H#" about="http://example.org/C">
+<p property="http://example.org/v#abs2">absolute IRI as property, prefix http mapped</p>
+<p rel="ex:r" resource="http://example.org/D">absolute IRI as resource, prefix http mapped</p>
+<p rel="ex:r" href="http://example.org/E">absolute IRI as href, prefix http mapped</p>
+<p rel="ex:r" resource="[http://example.org/F]">safe CURIE, prefix http mapped</p>
+</div>
+</body>
+</html>

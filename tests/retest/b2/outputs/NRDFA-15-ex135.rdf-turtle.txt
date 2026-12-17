@@ -1,0 +1,11 @@
+ERROR [line 11]     Expected objectList: {:production=>:predicateObjectList, :token=>"."}: 
+FATAL [line 11]     recovery:   _predicateObjectList_5: []
+FATAL [line 11]     recovery:   predicateObjectList: ";"
+FATAL [line 11]     recovery:   triples: ["."]
+FATAL [line 11]     recovery:   statement: ["."]
+ERROR [line 13]     Expected objectList: {:production=>:predicateObjectList, :token=>"."}: 
+FATAL [line 13]     recovery:   _predicateObjectList_5: []
+FATAL [line 13]     recovery:   predicateObjectList: ";"
+FATAL [line 13]     recovery:   triples: ["."]
+FATAL [line 13]     recovery:   statement: ["."]
+ERROR RDF::ReaderError: Errors found during processing

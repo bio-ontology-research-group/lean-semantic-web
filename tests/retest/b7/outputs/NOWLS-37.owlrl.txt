@@ -1,0 +1,3 @@
+# owlrl 7.6.2: is 'ex:A rdfs:subClassOf ex:D' derived (entailed under Direct Semantics: yes)
+errors: []
+ex:A rdfs:subClassOf ex:D: False

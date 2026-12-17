@@ -1,0 +1,6 @@
+# Jena arq 6.3.0
+gMonth|--05 => cast,literal: ["--05" "--05"^^<http://www.w3.org/2001/XMLSchema#gMonth>]
+gMonth|--05Z => cast,literal: ["--05Z" "--05Z"^^<http://www.w3.org/2001/XMLSchema#gMonth>]
+gMonth|--05+00:00 => cast,literal: ["--05+00:00" "--05+00:00"^^<http://www.w3.org/2001/XMLSchema#gMonth>]
+gMonth|--12-05:00 => cast,literal: ["--12-05:00" "--12-05:00"^^<http://www.w3.org/2001/XMLSchema#gMonth>]
+gMonth|--13 => cast,literal: [ "--13"^^<http://www.w3.org/2001/XMLSchema#gMonth>]

@@ -1,0 +1,3 @@
+# literal transcription of the printed algorithm (Python 3.12.12), not a product
+scientificCanonicalMap(123.4567) => ERROR NameError: name 'i' is not defined
+decimalPtCanonicalMap(123.4567) => ERROR NameError: name 'i' is not defined

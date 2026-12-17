@@ -1,0 +1,5 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix ex: <http://example.org/> .
+ex:ds a dcat:Dataset ; dct:spatial <https://www.geonames.org/390903> .
+<https://www.geonames.org/390903> a dct:Location .

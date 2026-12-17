@@ -1,0 +1,10 @@
+# file reading: individual p typed as both ObservationProcedure and SamplingProcedure
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=false
+# table reading: individual p typed as both ObservationProcedure and SamplingProcedure
+ReasonerFactory HermiT 1.4.1.513: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false
+ReasonerFactory HermiT 1.4.1.432: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false
+JFactFactory JFact 1.2.1: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false

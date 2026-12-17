@@ -1,0 +1,5 @@
+# jfact via OWL API 4.5.29 (ROBOT 1.9.11 jar), cases/o6_axioms.ttl
+loaded cases/o6_axioms.ttl
+merged axioms=8 logical=3
+jfact entailed op http://example.org/WestSideStory http://www.w3.org/ns/prov#wasRevisionOf http://example.org/RomeoAndJuliet = true
+jfact entailed op http://example.org/RomeoAndJuliet http://www.w3.org/ns/prov#hadRevision http://example.org/WestSideStory = true

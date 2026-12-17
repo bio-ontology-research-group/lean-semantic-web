@@ -1,0 +1,20 @@
+## rdflib
+rdflib 7.2.1
+G-generalized.nt ERROR ParserError Invalid line: _:b <http://example.org/c> .
+## pyoxigraph
+pyoxigraph 0.5.14
+G-generalized.nt ERROR SyntaxError Parser error at line 1 between columns 24 and 27: The predicate of a triple must be an IRI (line 1)
+## N3.js 2.13.12 (N-Triples)
+G-generalized.nt ERROR Disallowed blank node as predicate on line 1.
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+G-generalized.nt ERROR RDFParseException Expected '<', found: _ [line 1, column 95]
+## Jena riot 6.3.0
+G-generalized.nt
+    08:45:57 ERROR riot            :: [line: 1, col: 24] Expected IRI: Got: [BNODE:b]
+## Jena riot 5.2.0
+G-generalized.nt
+    08:45:58 ERROR riot            :: [line: 1, col: 24] Expected IRI: Got: [BNODE:b]
+## rapper 2.0.16 (ntriples)
+G-generalized.nt
+    rapper: Error - URI G-generalized.nt:1 column 23 - Saw '_', expected predict term <URIref>

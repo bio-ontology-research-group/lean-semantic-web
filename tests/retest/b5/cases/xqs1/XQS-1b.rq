@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+# control without a projection: what the service returns, distinct per ?s ?o
+SELECT ?s ?o { SERVICE <http://127.0.0.1:38551/ds/sparql> { ?s :p ?o } }

@@ -1,0 +1,6 @@
+{"op": "expand", "input": "in.jsonld", "base": "http://example.org/doc",
+ "docs": {"http://example.org/main/ctx.json": "main-ctx.json",
+          "http://example.org/other/actx.json": "other-actx.json",
+          "http://example.org/main/sub.json": "main-sub.json",
+          "http://example.org/other/sub.json": "other-sub.json",
+          "http://example.org/sub.json": "docbase-sub.json"}}

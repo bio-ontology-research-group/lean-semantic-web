@@ -1,0 +1,4 @@
+implicit tz +05:00 xs:date("2000-10-30") - xs:date("1999-11-28Z") -> P336DT19H
+implicit tz +05:00 xs:date("2000-10-30") - xs:date("1999-11-28") -> P337D
+implicit tz Z xs:date("2000-10-30") - xs:date("1999-11-28Z") -> P337D
+implicit tz Z xs:date("2000-10-30") - xs:date("1999-11-28") -> P337D

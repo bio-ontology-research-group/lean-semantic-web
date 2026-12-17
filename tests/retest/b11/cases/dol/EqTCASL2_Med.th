@@ -1,0 +1,3 @@
+%prefix(: <file://$DATA/semweb-audit-scratch/retest/b11/cases/dol/EqTCASL2.dol?>)%
+logic CASL.Eq
+spec Med = sorts s

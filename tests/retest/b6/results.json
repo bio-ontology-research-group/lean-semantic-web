@@ -1,0 +1,1057 @@
+{
+ "XRDF-2": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "S and the conclusion E of the first Appendix A example",
+   "text": "S:  ex:a ex:p \"string\"^^xsd:string .\n    ex:b ex:q \"string\"^^xsd:string .\nE:  ex:a ex:p ?b . ex:b ex:q ?b . ?b rdf:type xsd:string .   (?b stands for the blank node _:b)",
+   "file": "cases/XRDF-2/S.ttl, cases/XRDF-2/E-ask.rq"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RDFS closure) via rdflib",
+    "version": "owlrl 7.6.2, rdflib 7.6.0",
+    "behaviour": "Adds a typing triple for the literal itself, so the literal is the one shared node and E matches.",
+    "output": "== owlrl RDFS_Semantics (axiomatic_triples=True)\nASK True\n\"string\"^^<http://www.w3.org/2001/XMLSchema#string> rdf:type xsd:string | subject is a Literal",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena RDFS reasoner, level full",
+    "version": "Jena 6.3.0",
+    "behaviour": "Derives no typing of the literal, so E is not found.",
+    "output": "ASK false",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib plain query, no reasoning",
+    "version": "rdflib 7.6.0",
+    "behaviour": "Plain matching, E not found.",
+    "output": "ASK False",
+    "cluster": "B"
+   },
+   {
+    "tool": "pyoxigraph plain query, no reasoning",
+    "version": "pyoxigraph 0.5.14",
+    "behaviour": "Plain matching, E not found.",
+    "output": "ASK False\n",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "owlrl types the literal itself (one node per literal, so E is found), Jena and plain engines add nothing (E not found); no tool allocates a fresh blank node per rule application.",
+  "summary": "No tool implements the Appendix A procedure with rdfD1 as a rule, but asking for the example conclusion over the premise gave different answers: owlrl found it by typing the literal itself, Jena's RDFS reasoner and plain matching did not."
+ },
+ "XRDF-10": {
+  "effect": "untestable",
+  "reason": "The difference comes from the RDF 1.2 range axiom of rdf:reifies (and rdfs:Proposition), and no open-source RDFS reasoner implements the RDF 1.2 RDFS axioms: Jena 6.3.0 (which parses RDF 1.2), RDF4J 5.1.4 and owlrl 7.6.2 were run or searched, and an npm search found only OWL 2 RL and N3 reasoners.",
+  "input": {
+   "label": "valid RDF 1.1 data that uses rdf:reifies",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://ex.org/> .\nex:a rdf:reifies ex:b .\n# asked: is ex:b a rdfs:Proposition? is rdf:reifies rdfs:range rdfs:Proposition?",
+   "file": "cases/XRDF-10/data-1.1-with-reifies.ttl, cases/XRDF-10/ask.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena RDFS reasoner, level full",
+    "version": "Jena 5.2.0",
+    "behaviour": "RDF 1.1 behaviour: neither the range axiom nor the typing is derived.",
+    "output": "| \"1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)\"           | false   |\n| \"3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)\" | false   |",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena RDFS reasoner, level full",
+    "version": "Jena 6.3.0",
+    "behaviour": "Same as 5.2.0: no RDF 1.2 range axiom is applied.",
+    "output": "| \"1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)\"           | false   |\n| \"3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)\" | false   |",
+    "cluster": "A"
+   },
+   {
+    "tool": "owlrl RDFS closure via rdflib",
+    "version": "owlrl 7.6.2, rdflib 7.6.0",
+    "behaviour": "Same: no range axiom, no typing.",
+    "output": "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom) | false\n2 rdf:reifies a rdf:Property (RDF 1.2 axiom) | true\n3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom) | false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every reasoner available gave the RDF 1.1 answer for data using rdf:reifies and none applies the RDF 1.2 range axiom, so the claimed difference between the two versions cannot be shown on running software."
+ },
+ "XRDF-12": {
+  "effect": "untestable",
+  "reason": "The basic decoding algorithm is still unwritten in the draft (marked as an open issue) and no implementation of RDF 1.2 Interoperability encoding or decoding exists in the installed Jena 6.3.0 and RDF4J 5.1.4 jars, in pyoxigraph, rdflib or owlrl (class-name and string search saved), nor did an npm search for RDF 1.2 packages turn one up.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software implements the decoding that the draft says is still to be written, so the dangling 'same blank node' and the cyclic cases cannot be run."
+ },
+ "XRDF-15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "N-Quads with a typed literal in a named graph",
+   "text": "<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .\n<http://example.org/s> <http://example.org/p> \"hi\"@en .",
+   "file": "cases/XRDF-15.nq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib Dataset",
+    "version": "rdflib 7.2.1",
+    "behaviour": "Returns a dataset: the first statement keeps its graph name.",
+    "output": "XRDF-15.nq OK 2 type=Dataset\n<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> | graph http://example.org/g1",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Returns quads, graph name kept.",
+    "output": "<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1>",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Returns quads, graph name kept.",
+    "output": "<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> | graph http://example.org/g1",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Returns quads, graph name kept.",
+    "output": "<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "5.2.0",
+    "behaviour": "Returns quads, graph name kept.",
+    "output": "<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Reads the file as a graph: prints triples only and drops the graph name.",
+    "output": "<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<http://example.org/s> <http://example.org/p> \"hi\"@en .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Most parsers hand back a dataset with graph names, rapper hands back only triples and discards the graph name, as the wording 'serialized RDF graph' would suggest.",
+  "summary": "All tools return the datatype IRI of a typed literal without trouble; but four of five N-Quads parsers return a dataset while rapper returns only a graph and silently drops the graph name (RDF4J's N-Quads parser was not available in the installed jars)."
+ },
+ "XRDF-16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Turtle strings written with the printed escape, the intended escape and the plain characters",
+   "text": "@prefix : <http://example.org/> .\n:s :printedEscape \"]T>\" .\n:s :intendedEscape \"]]>\" .\n:s :directChars \"]]>\" .",
+   "file": "cases/XRDF-16.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Decodes the printed escape to the three characters ]T>.",
+    "output": "<http://example.org/s> <http://example.org/printedEscape> \"]T>\" | graph urn:x-rdflib:default",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: ]T>.",
+    "output": "<http://example.org/s> <http://example.org/directChars> \"]]>\"\n<http://example.org/s> <http://example.org/intendedEscape> \"]]>\"\n<http://example.org/s> <http://example.org/printedEscape> \"]T>\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Same: ]T>.",
+    "output": "<http://example.org/s> <http://example.org/directChars> \"]]>\"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)\n<http://example.org/s> <http://example.org/intendedEscape> \"]]>\"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)\n<http://example.org/s> <http://example.org/printedEscape> \"]T>\"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Same: ]T>.",
+    "output": "<http://example.org/s> <http://example.org/directChars> \"]]>\"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)\n<http://example.org/s> <http://example.org/intendedEscape> \"]]>\"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)\n<http://example.org/s> <http://example.org/printedEscape> \"]T>\"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Same: ]T>.",
+    "output": "<http://example.org/s> <http://example.org/printedEscape> \"]T>\" .\n<http://example.org/s> <http://example.org/intendedEscape> \"]]>\" .\n<http://example.org/s> <http://example.org/directChars> \"]]>\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Same: ]T>.",
+    "output": "<http://example.org/s> <http://example.org/printedEscape> \"]T>\" .\n<http://example.org/s> <http://example.org/intendedEscape> \"]]>\" .\n<http://example.org/s> <http://example.org/directChars> \"]]>\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every parser decodes the printed escape \\u005d\\u0054\\u003e to the text ]T>, and only the corrected escape \\u005D\\u005D\\u003E gives ]]>, so the typo has a visible effect."
+ },
+ "XRDF-17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the same Turtle file served over HTTP as text/turtle without a charset parameter (ASCII, and a second file with the non-ASCII word café)",
+   "text": "@prefix : <http://example.org/> .\n:s :p \"plain ascii\" .\n# header sent: Content-Type: text/turtle   (no charset)",
+   "file": "cases/XRDF-17/ascii.ttl, nonascii.ttl, scripts/ctserver.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib (HTTP parse)",
+    "version": "7.2.1",
+    "behaviour": "Accepts the file without any charset and reads it, ASCII and UTF-8 alike.",
+    "output": "rdflib 7.2.1\nhttp://127.0.0.1/nocharset/ascii.ttl OK [('http://example.org/s', 'http://example.org/p', 'plain ascii')]\nrdflib 7.2.1\nhttp://127.0.0.1/nocharset/nonascii.ttl OK [('http://example.org/s', 'http://example.org/p', 'café')]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot (HTTP)",
+    "version": "6.3.0",
+    "behaviour": "Accepts without charset, reads UTF-8 correctly.",
+    "output": "<http://example.org/s> <http://example.org/p> \"plain ascii\" .\n<http://example.org/s> <http://example.org/p> \"café\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot (HTTP)",
+    "version": "5.2.0",
+    "behaviour": "Accepts without charset.",
+    "output": "<http://example.org/s> <http://example.org/p> \"plain ascii\" .\n<http://example.org/s> <http://example.org/p> \"café\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper (HTTP)",
+    "version": "2.0.16",
+    "behaviour": "Accepts without charset and reads the non-ASCII word correctly (prints it escaped).",
+    "output": "<http://example.org/s> <http://example.org/p> \"plain ascii\" .\n<http://example.org/s> <http://example.org/p> \"caf\\u00E9\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All four readers accept Turtle sent as text/turtle without a charset parameter, for ASCII and for non-ASCII content, so none enforces the 'always required' sentence and none needs the 'only for non-ASCII' one."
+ },
+ "XRDF-24": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "N-Quads line with one raw control character U+0001 inside a literal (also tested: U+0007, U+0008, U+000C, U+001B, U+001F, U+007F)",
+   "text": "<http://ex.org/s> <http://ex.org/p> \"a\u0001b\" .",
+   "file": "cases/XRDF-24/raw_*.nq"
+  },
+  "impls": [
+   {
+    "tool": "pyoxigraph RDFC-1.0",
+    "version": "0.5.14",
+    "behaviour": "Writes the control character escaped as \\u0001 (and \\b, \\f for those two).",
+    "output": "<http://ex.org/s> <http://ex.org/p> \"a\\u0001b\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-canonize RDFC-1.0",
+    "version": "5.0.0",
+    "behaviour": "Escaped as \\u0001.",
+    "output": "<http://ex.org/s> <http://ex.org/p> \"a\\u0001b\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby rdf-normalize RDFC-1.0",
+    "version": "0.7.0",
+    "behaviour": "Escaped as \\u0001.",
+    "output": "<http://ex.org/s> <http://ex.org/p> \"a\\u0001b\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium RDFC",
+    "version": "4.1.1",
+    "behaviour": "Escaped as \\u0001.",
+    "output": "<http://ex.org/s> <http://ex.org/p> \"a\\u0001b\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD URDNA2015",
+    "version": "3.3.0",
+    "behaviour": "Writes the control character raw, without escaping (the older style); for the raw form feed and U+0085 it refuses the input.",
+    "output": "<http://ex.org/s> <http://ex.org/p> \"a\u0001b\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Four canonicalisers escape every control character, PyLD leaves them raw, which is the older form the note describes without naming the characters.",
+  "summary": "Raw control characters come out escaped in four RDFC-1.0 implementations but unescaped in PyLD, so the note's change is observable, although the text names no characters (it was checked for U+0001, 0007, 0008, 001B, 001F and 007F)."
+ },
+ "NRDF-3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "H is an instance of the generalized graph G (blank node in predicate position)",
+   "text": "H:  ex:a ex:p ex:c .\nG:  ex:a _:b ex:c .      (not expressible as data; asked as the pattern  ASK { ex:a ?b ex:c })",
+   "file": "cases/NRDF-3/H.ttl, G-ask.rq, G-generalized.nt"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Says H entails G: the predicate variable matches the property ex:p.",
+    "output": "rdflib 7.2.1 ASK True",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same, true.",
+    "output": "pyoxigraph 0.5.14 ASK <QueryBoolean true>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J MemoryStore",
+    "version": "5.1.4",
+    "behaviour": "Same, true.",
+    "output": "ASK true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Same, yes.",
+    "output": "yes",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "5.2.0",
+    "behaviour": "Same, yes.",
+    "output": "Ask => Yes",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Taken as a graph pattern, every engine says an instance entails the graph with the blank node in predicate position (a blank node there ranges over all properties); and every parser refuses such generalized data outright, so the model-theoretic gap in the text is never reached."
+ },
+ "NRDF-20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "H is an instance of the generalized graph G (blank node in predicate position)",
+   "text": "H:  ex:a ex:p ex:c .\nG:  ex:a _:b ex:c .      (not expressible as data; asked as the pattern  ASK { ex:a ?b ex:c })",
+   "file": "cases/NRDF-3/H.ttl, G-ask.rq, G-generalized.nt"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Says H entails G: the predicate variable matches the property ex:p.",
+    "output": "rdflib 7.2.1 ASK True",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same, true.",
+    "output": "pyoxigraph 0.5.14 ASK <QueryBoolean true>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J MemoryStore",
+    "version": "5.1.4",
+    "behaviour": "Same, true.",
+    "output": "ASK true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Same, yes.",
+    "output": "yes",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "5.2.0",
+    "behaviour": "Same, yes.",
+    "output": "Ask => Yes",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Taken as a graph pattern, every engine says an instance entails the graph with the blank node in predicate position (a blank node there ranges over all properties); and every parser refuses such generalized data outright, so the model-theoretic gap in the text is never reached. Same test as for the RDF 1.1 text."
+ },
+ "NRDF-17": {
+  "effect": "untestable",
+  "reason": "The question is whether rdfs:Proposition has other members than the propositions, which only shows in an RDFS entailment regime with triple terms; no open-source reasoner implements the RDF 1.2 RDFS axioms (Jena 6.3.0 parses triple terms but its RDFS reasoner never derives rdfs:Proposition; no class or string for it in Jena 6.3.0, RDF4J 5.1.4, pyoxigraph, rdflib).",
+  "input": {
+   "label": "a triple term as object of rdf:reifies",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://example.org/> .\nex:r rdf:reifies <<( ex:a ex:b ex:c )>> .\n# asked: does anything have rdf:type rdfs:Proposition?",
+   "file": "cases/NRDF-17/data.ttl, ask.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena RDFS reasoner, level full",
+    "version": "6.3.0",
+    "behaviour": "Derives no member of rdfs:Proposition even for a genuine proposition.",
+    "output": "| row                                     | present |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one reasoner that reads RDF 1.2 triple terms never types a proposition as rdfs:Proposition, so neither the one-way condition nor the 'exactly' sentence can be checked on software."
+ },
+ "NRDF-21": {
+  "effect": "untestable",
+  "reason": "The passage defines satisfaction in a model (a set of asserted facts compared with the facts of an interpretation); no software evaluates interpretations of this kind, and reasoners and stores decide entailment by rules or graph matching, so no input can show the difference between the two definitions of 'satisfies'.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Nothing implements the model-theoretic satisfaction definition used here, so the possible disagreement with the main definition cannot be run."
+ },
+ "NRDF-22": {
+  "effect": "untestable",
+  "reason": "A triple term in subject position only occurs in generalized or symmetric RDF, and the parsers that read RDF 1.2 triple terms (Jena 6.3.0, pyoxigraph 0.5.14, N3.js 2.13.12) reject it, while no tool implements the pattern rules that rely on 'appears' for generalized graphs.",
+  "input": {
+   "label": "Turtle 1.2 with a triple term as subject (and, for contrast, as object)",
+   "text": "@prefix ex: <http://example.org/> .\n<<( ex:a ex:b ex:c )>> ex:p ex:o .",
+   "file": "cases/NRDF-22/subject-triple-term.ttl, object-triple-term.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepts a triple term as object, rejects it as subject.",
+    "output": "08:47:09 ERROR riot            :: [line: 2, col: 34] Unrecognized (expected an RDF Term): [DOT]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Rejects a triple term as subject.",
+    "output": "ERROR SyntaxError Parser error at line 2 between columns 1 and 4: <<( is not a valid subject or graph name (line 2)",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects a triple term as subject.",
+    "output": "subject-triple-term.ttl ERROR Disallowed triple term as subject on line 2.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every parser that supports triple terms refuses them as subjects, so the case where 'appears' fails to look inside a subject triple term cannot arise in running software."
+ },
+ "NSYN-2": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "TriG Example 3 as printed (first comment broken over two lines)",
+   "text": "# This document contains a same data as the\nprevious example.\n\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n...",
+   "file": "cases/NSYN-2.printed.trig, NSYN-2.fixed.trig"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Rejects the printed example, accepts it once the comment is on one line.",
+    "output": "NSYN-2.printed.trig ERROR BadSyntax at line 2 of <>: Bad syntax (expected directive or statement) at ^ in: \"b'# This document contains a same data as the\\n'^b'previous example.\\n\\n@prefix rdf: <http://www.w3.org/1999/02/2'...\"\nNSYN-2.fixed.trig OK 7 type=Dataset",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Rejects the printed example, accepts the repaired one.",
+    "output": "NSYN-2.printed.trig ERROR SyntaxError Parser error at line 2 between columns 1 and 9: previous is not a valid subject or graph name (line 2)\nNSYN-2.fixed.trig OK 7",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects the printed example, accepts the repaired one.",
+    "output": "NSYN-2.printed.trig ERROR Unexpected \"previous\" on line 2.\nNSYN-2.fixed.trig OK 7",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Rejects the printed example, accepts the repaired one.",
+    "output": "NSYN-2.printed.trig ERROR RDFParseException Expected ':', found ' ' [line 2]\nNSYN-2.fixed.trig OK 7",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejects the printed example (the word 'previous' is not allowed there) and reads the repaired one.",
+    "output": "08:42:45 ERROR riot            :: [line: 2, col: 1 ] Keyword 'previous' not allowed here\n<http://example.org/bob> <http://purl.org/dc/terms/publisher> \"Bob\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "5.2.0",
+    "behaviour": "Same as 6.3.0.",
+    "output": "08:42:47 ERROR riot            :: [line: 2, col: 1 ] Keyword 'previous' not allowed here\n<http://example.org/bob> <http://purl.org/dc/terms/publisher> \"Bob\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Six parsers all reject Example 3 as printed because its second comment line is not a comment, and accept it once the comment is joined (rapper 2.0.16 could not read TriG with the GRAPH keyword even after the repair, so it was left out)."
+ },
+ "NSYN-4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Turtle blank node labels that share prefixes (a, a.b, ab, 1x)",
+   "text": "@prefix : <http://example.org/> .\n_:a.b :p _:a.b .\n_:a :p _:a.b .\n_:ab :q _:a .\n_:1x :r _:ab .",
+   "file": "cases/NSYN-4/labels.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Keeps the whole label as the key: four different nodes, a.b is used consistently.",
+    "output": "_:1x <http://example.org/r> _:ab\n_:a <http://example.org/p> _:a.b\n_:a.b <http://example.org/p> _:a.b\n_:ab <http://example.org/q> _:a",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Same.",
+    "output": "_:b0_1x <http://example.org/r> _:b0_ab | graph (default)\n_:b0_a <http://example.org/p> _:b0_a.b | graph (default)\n_:b0_a.b <http://example.org/p> _:b0_a.b | graph (default)\n_:b0_ab <http://example.org/q> _:b0_a | graph (default)",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Same (labels get a prefix).",
+    "output": "labels.ttl OK 4\n_:genid-4bcd151e8f024c60a475731547ccdb1c2-1x <http://example.org/r> _:genid-4bcd151e8f024c60a475731547ccdb1c2-ab | graph (default)\n_:genid-4bcd151e8f024c60a475731547ccdb1c2-a <http://example.org/p> _:genid-4bcd151e8f024c60a475731547ccdb1c2-a.b | graph (default)\n_:genid-4bcd151e8f024c60a475731547ccdb1c2-a.b <http://example.org/p> _:genid-4bcd151e8f024c60a475731547ccdb1c2-a.b | graph (default)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Same: labels kept whole.",
+    "output": "_:a.b <http://example.org/p> _:a.b .\n_:a <http://example.org/p> _:a.b .\n_:ab <http://example.org/q> _:a .\n_:1x <http://example.org/r> _:ab .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All parsers use the whole label as the key for a blank node, so labels such as a, a.b and ab stay distinct, which is the sensible reading the text does not state correctly."
+ },
+ "NSYN-8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Turtle Example 9, the subject IRI as printed with &amp;",
+   "text": "<http://伝言.example/?user=أكرم&amp;channel=R%26D> a :subject8 .",
+   "file": "cases/NSYN-8.printed.ttl, NSYN-8.fixed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Keeps the five characters &amp; in the IRI as printed.",
+    "output": "<http://伝言.example/?user=أكرم&amp;channel=R%26D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://another.example/subject8> | graph urn:x-rdflib:default",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same.",
+    "output": "<http://伝言.example/?user=أكرم&amp;channel=R%26D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://another.example/subject8>",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Same.",
+    "output": "<http://伝言.example/?user=أكرم&amp;channel=R%26D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://another.example/subject8> | graph (default)",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Same.",
+    "output": "<http://伝言.example/?user=أكرم&amp;channel=R%26D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://another.example/subject8> | graph (default)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Same.",
+    "output": "<http://伝言.example/?user=أكرم&amp;channel=R%26D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://another.example/subject8> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Same (shown escaped).",
+    "output": "<http://\\u4F1D\\u8A00.example/?user=\\u0623\\u0643\\u0631\\u0645&amp;channel=R%26D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://another.example/subject8> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every parser keeps the literal characters &amp; in the IRI of Example 9 as printed and gives a plain & only for the repaired text, so the printed example does not denote the IRI it is meant to."
+ },
+ "NSYN-10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Turtle Example 24 and 26 as printed (no @prefix for the empty prefix), and the source of Example 25",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n    _:b0  rdf:first  1 ;\n          rdf:rest   _:b1 .\n    ...\n    _:b0  :p         \"w\" .\n\nsource of Example 26:\nPREFIX : <http://example.org/stuff/1.0/>\n(1 [:p :q] ( 2 ) ) :p2 :q2 .",
+   "file": "cases/NSYN-10.*"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Rejects both printed examples (prefix not bound); the repaired Example 26 has 9 triples, the source in Example 25 gives 10.",
+    "output": "NSYN-10.ex24.printed.ttl ERROR BadSyntax at line 8 of <>: Bad syntax (Prefix \":\" not bound) at ^ in: \"...b'  rdf:first  3E1 ;\\n          rdf:rest   rdf:nil .\\n    _:b0  '^b':p         \"w\" . \\n'\"\nNSYN-10.ex26.printed.ttl ERROR BadSyntax at line 5 of <>: Bad syntax (Prefix \":\" not bound) at ^ in: \"...b'    rdf:rest   _:b1 .\\n    _:b1  rdf:first  _:b2 .\\n    _:b2  '^b':p         :q .\\n    _:b1  rdf:rest   _:b3 .\\n    _:b3  rdf:fi'...\"\nNSYN-10.ex26.fixed.ttl OK 9 type=Dataset\nNSYN-10.ex25.source.ttl OK 10 type=Dataset",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: prefix error; 9 versus 10 triples.",
+    "output": "NSYN-10.ex24.printed.ttl ERROR SyntaxError Parser error at line 8 between columns 11 and 13: The prefix : has not been declared (line 8)\nNSYN-10.ex26.printed.ttl ERROR SyntaxError Parser error at line 5 between columns 11 and 13: The prefix : has not been declared (line 5)\nNSYN-10.ex26.fixed.ttl OK 9\nNSYN-10.ex25.source.ttl OK 10",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Same.",
+    "output": "NSYN-10.ex24.printed.ttl ERROR Undefined prefix \":\" on line 8.\nNSYN-10.ex26.printed.ttl ERROR Undefined prefix \":\" on line 5.\nNSYN-10.ex26.fixed.ttl OK 9\nNSYN-10.ex25.source.ttl OK 10",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Same.",
+    "output": "NSYN-10.ex24.printed.ttl ERROR RDFParseException Default namespace used but not defined [line 8]\nNSYN-10.ex26.printed.ttl ERROR RDFParseException Default namespace used but not defined [line 5]\nNSYN-10.ex26.fixed.ttl OK 9\nNSYN-10.ex25.source.ttl OK 10",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejects both printed examples.",
+    "output": "08:42:54 ERROR riot            :: [line: 8, col: 11] Undefined prefix:\n08:42:54 ERROR riot            :: [line: 5, col: 11] Undefined prefix:",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Rejects both printed examples.",
+    "output": "rapper: Error -  - The namespace prefix in \":p\" was not declared.\nrapper: Error -  - The namespace prefix in \":p\" was not declared.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All parsers reject the printed Examples 24 and 26 for the undeclared prefix, and the repaired Example 26 has nine triples where the source in Example 25 gives ten, the missing one being the triple with :p2 :q2."
+ },
+ "NJLD-9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "JSON-LD with a value object, a list object and a set object as nested maps",
+   "text": "{\n  \"@context\": {\"@vocab\": \"http://example.org/\"},\n  \"@id\": \"http://example.org/s\",\n  \"p\": {\"@value\": \"x\"},\n  \"q\": {\"@list\": [1, 2]},\n  \"r\": {\"@set\": [\"a\"]}\n}",
+   "file": "cases/NJLD-9a/in.jsonld, cases/NJLD-9b/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js toRDF",
+    "version": "9.0.0",
+    "behaviour": "Treats the nested maps as value, list and set, not as node objects: a literal, a list and a plain value.",
+    "output": "<http://example.org/s> <http://example.org/p> \"x\" .\n<http://example.org/s> <http://example.org/q> _:b0 .\n<http://example.org/s> <http://example.org/r> \"a\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD to_rdf",
+    "version": "3.3.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"x\" .\n<http://example.org/s> <http://example.org/q> _:b0 .\n<http://example.org/s> <http://example.org/r> \"a\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"x\" .\n<http://example.org/s> <http://example.org/q> _:b0 .\n<http://example.org/s> <http://example.org/r> \"a\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"x\" .\n<http://example.org/s> <http://example.org/q> _:b0 .\n<http://example.org/s> <http://example.org/r> \"a\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"x\"  .\n<http://example.org/s> <http://example.org/q> _:N448bf4abffcb464ca6b705288142a874  .\n<http://example.org/s> <http://example.org/r> \"a\"  .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five processors treat a nested map with @value, @list or @set as a value, list or set and never as a node object, and the top-level map with only @graph and @context is not made a node; this is the 'and' reading of the syntax section, not the literal 'or' of the terminology entry."
+ },
+ "NJLD-22": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "document with two types whose scoped contexts load 'sub.json'; the first type redefines the second type's term from another base URL",
+   "text": "{\"@context\": \"http://example.org/main/ctx.json\", \"@type\": [\"A\", \"B\"], \"x\": \"val\"}\n# main/ctx.json: A has scoped context other/actx.json; B has scoped context \"sub.json\"\n# other/actx.json: redefines B with scoped context \"sub.json\"\n# main/sub.json defines x as fromMain#x, other/sub.json as fromOther#x",
+   "file": "cases/NJLD-22/"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Resolves the relative scoped context against the base of the term definition in the type-scoped context (main/).",
+    "output": "\"http://example.org/fromMain#x\": [",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same: main/sub.json.",
+    "output": "\"http://example.org/fromMain#x\": [",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same: main/sub.json.",
+    "output": "\"http://example.org/fromMain#x\": [",
+    "cluster": "A"
+   },
+   {
+    "tool": "Rust json-ld",
+    "version": "0.23.0",
+    "behaviour": "Same: main/sub.json.",
+    "output": "[{\"@type\":[\"http://example.org/v#A\",\"http://example.org/v#B\"],\"http://example.org/fromMain#x\":[{\"@value\":\"val\"}]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Takes the base URL from the term definition in the active context after the first type (other/), as the step says.",
+    "output": "\"http://example.org/fromOther#x\": [",
+    "cluster": "B"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "2.0.0",
+    "behaviour": "Same as 1.7.0: other/sub.json.",
+    "output": "[{\"@type\": [\"http://example.org/v#A\", \"http://example.org/v#B\"], \"http://example.org/fromOther#x\": [{\"@value\": \"val\"}]}]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Titanium resolves the scoped context against the term definition in the active context (as the text says), the other four against the term definition in the type-scoped context.",
+  "summary": "With two types where the first type's scoped context redefines the second type's term from another base URL, the processors split: Titanium (both versions) loads the other base's file, jsonld.js, PyLD, Ruby and Rust the original one; with a single type all six agree."
+ },
+ "NJLD-23": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "document with two @nest terms used at several depths",
+   "text": "{\"@context\": {\"@vocab\": \"http://example.org/\", \"n1\": \"@nest\", \"n2\": \"@nest\"},\n \"n1\": {\"n2\": {\"p\": \"inner\"}, \"p\": \"mid\"},\n \"n2\": {\"p\": \"outer-n2\"},\n \"p\": \"top\"}",
+   "file": "cases/NJLD-23a, 23b, 23c"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "All four values are kept, each once; deep nests work.",
+    "output": "\"@value\": \"top\"\n\"@value\": \"mid\"\n\"@value\": \"inner\"\n\"@value\": \"outer-n2\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same set of values.",
+    "output": "\"@value\": \"top\"\n\"@value\": \"mid\"\n\"@value\": \"inner\"\n\"@value\": \"outer-n2\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same set of values.",
+    "output": "\"@value\": \"top\"\n\"@value\": \"mid\"\n\"@value\": \"inner\"\n\"@value\": \"outer-n2\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Rust json-ld",
+    "version": "0.23.0",
+    "behaviour": "Same set of values (listed in another order, which is not significant).",
+    "output": "[{\"http://example.org/p\":[{\"@value\":\"inner\"},{\"@value\":\"mid\"},{\"@value\":\"outer-n2\"},{\"@value\":\"top\"}]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same set of values.",
+    "output": "\"@value\": \"top\"\n\"@value\": \"mid\"\n\"@value\": \"inner\"\n\"@value\": \"outer-n2\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "2.0.0",
+    "behaviour": "Same set of values.",
+    "output": "[{\"http://example.org/p\": [{\"@value\": \"top\"}, {\"@value\": \"mid\"}, {\"@value\": \"inner\"}, {\"@value\": \"outer-n2\"}]}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "On three inputs with nested @nest terms at up to three depths all six processors return exactly the same set of values, none dropped or duplicated, so the unclear sharing of the nest collection has no effect that could be found."
+ },
+ "NJLD-32": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a node inside a new named graph (graph name used for the first time)",
+   "text": "{\n  \"@context\": {\"@vocab\": \"http://example.org/\"},\n  \"@id\": \"http://example.org/g\",\n  \"@graph\": [{\"@id\": \"http://example.org/s\", \"p\": \"v\"}]\n}",
+   "file": "cases/NJLD-32a, 32b"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js toRDF",
+    "version": "9.0.0",
+    "behaviour": "Creates the graph entry on first use and outputs the quad in the named graph.",
+    "output": "<http://example.org/s> <http://example.org/p> \"v\" <http://example.org/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"v\" <http://example.org/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"v\" <http://example.org/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"v\" <http://example.org/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/s> <http://example.org/p> \"v\" <http://example.org/g> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All processors create the missing node-map entry for a new graph name and produce the right quad (flatten also agrees), silently repairing the step that never says to create it."
+ },
+ "NJLD-33": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "one node with two properties whose values are blank nodes, written in non-alphabetical order",
+   "text": "{\n  \"@id\": \"http://example.org/s\",\n  \"http://example.org/z\": {\"http://example.org/n\": \"z-node\"},\n  \"http://example.org/a\": {\"http://example.org/n\": \"a-node\"}\n}",
+   "file": "cases/NJLD-33/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js toRDF",
+    "version": "9.0.0",
+    "behaviour": "Numbers the blank node of property a first (b0), then z (b1).",
+    "output": "<http://example.org/s> <http://example.org/a> _:b0 .\n<http://example.org/s> <http://example.org/z> _:b1 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same: a gets b0.",
+    "output": "<http://example.org/s> <http://example.org/a> _:b0 .\n<http://example.org/s> <http://example.org/z> _:b1 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same: a gets b0.",
+    "output": "<http://example.org/s> <http://example.org/a> _:b0 .\n<http://example.org/s> <http://example.org/z> _:b1 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Numbers z first (b0) and a second (b1).",
+    "output": "<http://example.org/s> <http://example.org/a> _:b1 .\n<http://example.org/s> <http://example.org/z> _:b0 .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Three processors number blank nodes in alphabetical order of the properties, Ruby in the order the properties were written.",
+  "summary": "Because 'ordered by property' names no order, the blank node labels differ: jsonld.js, PyLD and Titanium number the 'a' property first, Ruby numbers 'z' first (rdflib uses random labels and was left out)."
+ },
+ "NJLD-37": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "RDF with a compound literal (blank node with rdf:value, rdf:language, rdf:direction) converted back with rdfDirection compound-literal",
+   "text": "<http://example.org/s> <http://example.org/p> _:b0 .\n_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> \"hello\" .\n_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#language> \"en\" .\n_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> \"rtl\" .",
+   "file": "cases/NJLD-37a, 37b"
+  },
+  "impls": [
+   {
+    "tool": "PyLD from_rdf",
+    "version": "3.3.0",
+    "behaviour": "Builds one value object with the plain string, language and direction.",
+    "output": "\"@value\": \"hello\",\n\"@language\": \"en\",\n\"@direction\": \"rtl\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same.",
+    "output": "\"@value\": \"hello\",\n\"@language\": \"en\",\n\"@direction\": \"rtl\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same.",
+    "output": "\"@value\": \"hello\",\n\"@language\": \"en\",\n\"@direction\": \"rtl\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The three processors that implement compound-literal conversion all read the string out of the rdf:value entry sensibly although the step's wording is imprecise (jsonld.js 9.0.0 rejects the option and rdflib ignores it, so both were left out)."
+ },
+ "NJLDF-33": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "a term T defined only in the scoped context of property p, used as @type at node level and inside p",
+   "text": "{\"@context\": {\"@vocab\": \"http://example.org/\",\n              \"p\": {\"@id\": \"http://example.org/p\", \"@context\": {\"T\": \"http://example.org/scoped#T\"}}},\n \"@id\": \"http://example.org/s\",\n \"@type\": \"T\",\n \"p\": {\"@id\": \"http://example.org/n\", \"@type\": \"T\"}}",
+   "file": "cases/NJLDF-33/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "T counts as a defined term only where the context is active: at top level it falls back to the vocabulary, inside p it is the scoped term.",
+    "output": "\"http://example.org/T\"\n\"http://example.org/scoped#T\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same.",
+    "output": "\"http://example.org/T\"\n\"http://example.org/scoped#T\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same.",
+    "output": "\"http://example.org/T\"\n\"http://example.org/scoped#T\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "2.0.0",
+    "behaviour": "Same.",
+    "output": "[{\"@id\": \"http://example.org/s\", \"@type\": [\"http://example.org/T\"], \"http://example.org/p\": [{\"@id\": \"http://example.org/n\", \"@type\": [\"http://example.org/scoped#T\"]}]}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All six processors read 'a term defined in the active context' in the same way as the algorithms, at each point using only the context that is active there, so the undefined phrase causes no visible difference."
+ },
+ "NJLDF-34": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "an id map whose entries have @id values that are not (and that are) equivalent to the map key, plus a type map and a property-based index map with string values",
+   "text": "{\"@context\": {\"@vocab\": \"http://example.org/\", \"im\": {\"@container\": \"@id\"}},\n \"@id\": \"http://example.org/s\",\n \"im\": {\"http://example.org/a\": {\"@id\": \"http://example.org/b\", \"p\": \"differs\"},\n        \"c\": {\"@id\": \"c\", \"p\": \"same-key-same-id\"},\n        \"http://example.org/d\": {\"@id\": \"d\", \"p\": \"equivalent-after-expansion\"}}}",
+   "file": "cases/NJLDF-34a-d"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts a value whose @id differs from its key (keeps the value's @id b), and turns strings in type maps and index maps into node references.",
+    "output": "\"@id\": \"http://example.org/b\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same.",
+    "output": "\"@id\": \"http://example.org/b\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Same.",
+    "output": "\"@id\": \"http://example.org/b\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "Rust json-ld",
+    "version": "0.23.0",
+    "behaviour": "Same.",
+    "output": "[{\"@id\":\"http://example.org/s\",\"http://example.org/im\":[{\"@id\":\"http://example.org/b\",\"http://example.org/p\":[{\"@value\":\"differs\"}]},{\"@id\":\"http://example.org/c\",\"http://example.org/p\":[{\"@value\":\"same-key-same-id\"}]},{\"@id\":\"http://example.org/d\",\"http://example.org/p\":[{\"@value\":\"equivalent-after-expansion\"}]}]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same.",
+    "output": "\"@id\": \"http://example.org/b\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "2.0.0",
+    "behaviour": "Same.",
+    "output": "[{\"@id\": \"http://example.org/s\", \"http://example.org/im\": [{\"@id\": \"http://example.org/b\", \"http://example.org/p\": [{\"@value\": \"differs\"}]}, {\"@id\": \"http://example.org/c\", \"http://example.org/p\": [{\"@value\": \"same-key-same-id\"}]}, {\"@id\": \"http://example.org/d\", \"http://example.org/p\": [{\"@value\": \"equivalent-after-expansion\"}]}]}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No processor checks that an id-map value's @id is equivalent to the key (all keep the value's own @id), and all treat strings in type maps and property-based index maps as node references; the undefined phrases are filled in the same way everywhere."
+ }
+}

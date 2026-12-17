@@ -1,0 +1,16 @@
+   Compiling w3c-vc-barcodes v0.1.0 ($DATA/semweb-audit-scratch/retest/b15/dl/spruce/spruceid-w3c-vc-barcodes-1a51f90)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.22s
+     Running tests/b15b.rs ($DATA/semweb-audit-scratch/retest/b15/cargotarget/debug/deps/b15b-8f4d54075ad49cc6)
+
+running 1 test
+O23 | default Skolemize, blank node _:b0 -> <urn:bnid:b0>
+O23 | urn_scheme = "custom-scheme", blank node _:b0 -> <urn:custom-scheme:b0>
+O23 |     deskolemized with urn_scheme = "custom-scheme" -> Blank("_:b0")
+O23 |     deskolemized with urn_scheme = "custom-scheme:" -> Iri("urn:custom-scheme:b0")
+O23 | urn_scheme = "custom-scheme:", blank node _:b0 -> <urn:custom-scheme::b0>
+O23 |     deskolemized with urn_scheme = "custom-scheme" -> Blank("_::b0")
+O23 |     deskolemized with urn_scheme = "custom-scheme:" -> Iri("urn:custom-scheme::b0")
+test o23_urn_scheme ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

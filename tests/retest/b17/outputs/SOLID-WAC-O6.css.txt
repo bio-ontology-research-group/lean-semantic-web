@@ -1,0 +1,12 @@
+PUT acl r: HTTP 201
+PUT acl s: HTTP 201
+PUT acl t: HTTP 201
+GET /r.ttl Origin=none -> HTTP 200
+GET /r.ttl Origin=https://trusted.example -> HTTP 200
+GET /r.ttl Origin=https://evil.example -> HTTP 200
+GET /s.ttl Origin=none -> HTTP 200
+GET /s.ttl Origin=https://trusted.example -> HTTP 200
+GET /s.ttl Origin=https://evil.example -> HTTP 200
+GET /t.ttl Origin=none -> HTTP 200
+GET /t.ttl Origin=https://trusted.example -> HTTP 200
+GET /t.ttl Origin=https://evil.example -> HTTP 200

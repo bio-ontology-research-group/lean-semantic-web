@@ -1,0 +1,7 @@
+# elementpath 5.1.4
+gDay|---15 => ---15
+gDay|---15Z => ---15Z
+gDay|---15+00:00 => ---15Z
+gDay|---31 => ---31
+gDay|---32 => ERROR ElementPathValueError 'xs:gDay' constructor function at line 1, column 11: [err:FORG0001] day is out of range for month
+gDay|---05-05:00 => ---05-05:00

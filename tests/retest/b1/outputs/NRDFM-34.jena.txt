@@ -1,0 +1,7 @@
+# Jena arq 6.3.0
+gDay|---15 => cast,literal: ["---15" "---15"^^<http://www.w3.org/2001/XMLSchema#gDay>]
+gDay|---15Z => cast,literal: ["---15Z" "---15Z"^^<http://www.w3.org/2001/XMLSchema#gDay>]
+gDay|---15+00:00 => cast,literal: ["---15+00:00" "---15+00:00"^^<http://www.w3.org/2001/XMLSchema#gDay>]
+gDay|---31 => cast,literal: ["---31" "---31"^^<http://www.w3.org/2001/XMLSchema#gDay>]
+gDay|---32 => cast,literal: [ "---32"^^<http://www.w3.org/2001/XMLSchema#gDay>]
+gDay|---05-05:00 => cast,literal: ["---05-05:00" "---05-05:00"^^<http://www.w3.org/2001/XMLSchema#gDay>]

@@ -1,0 +1,8 @@
+# serialization (JSON-LD) placed on: target ; default would be N-Quads
+## target file out-target.rdf (CARML):
+[
+    {
+        "@id": "http://example.com/s/x",
+        "http://example.com/ns#p": [
+            {
+                "@value": "x"

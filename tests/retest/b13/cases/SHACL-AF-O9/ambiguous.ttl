@@ -1,0 +1,23 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# data
+ex:n ex:friend ex:a , ex:b .
+ex:a a ex:Good ; ex:name "A" .
+ex:b ex:name "B" .
+
+ex:GoodShape a sh:NodeShape ; sh:property [ sh:path ex:name ; sh:hasValue "A" ] .
+
+# Node expression that satisfies both 6.3 (filter shape: filterShape + nodes) and 6.5 (path: sh:path + nodes).
+#   read as filter shape (6.3): the friends that are good = { ex:a }
+#   read as path expression (6.5): the ex:name of every friend = { "A", "B" }
+ex:E1 ex:expr [ sh:filterShape ex:GoodShape ;
+                sh:nodes [ sh:path ex:friend ] ;
+                sh:path ex:name ] .
+
+# control: the same two parts without the extra sh:path (unambiguous filter shape expression)
+ex:E2 ex:expr [ sh:filterShape ex:GoodShape ;
+                sh:nodes [ sh:path ex:friend ] ] .
+# control: path expression with nodes only (unambiguous path expression)
+ex:E3 ex:expr [ sh:nodes [ sh:path ex:friend ] ; sh:path ex:name ] .

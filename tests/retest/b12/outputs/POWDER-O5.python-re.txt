@@ -1,0 +1,5 @@
+http://example.com/	hosts(example.com)=match	iripattern(example.com)=match
+http://www.example.com/	hosts(example.com)=match	iripattern(example.com)=match
+http://badexample.com/	hosts(example.com)=no	iripattern(example.com)=no
+http://example.com.evil.net/	hosts(example.com)=no	iripattern(example.com)=match
+http://evil.net/?x=://example.com/	hosts(example.com)=match	iripattern(example.com)=no

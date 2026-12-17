@@ -1,0 +1,8 @@
+a_basic_control.rq: OK rows=1 [[s=http://example.org/s]]
+b_triple_term_literal.rq: OK rows=1 [[r=http://example.org/r]]
+c_TRIPLE_function.rq: OK rows=1 [[t=<<(http://example.org/s http://example.org/p http://example.org/o)>>]]
+d_isTRIPLE_SUBJECT_functions.rq: OK rows=1 [[x=<<(http://example.org/s http://example.org/p http://example.org/o)>>;sub=http://example.org/s]]
+e_reified_in_object_position.rq: OK rows=0 []
+f_tripleterm_in_subject_of_pattern.rq: OK rows=0 []
+g_version11_with_TRIPLE.rq: OK rows=1 [[t=<<(http://example.org/s http://example.org/p http://example.org/o)>>]]
+h_no_version_TRIPLE.rq: OK rows=1 [[t=<<(http://example.org/s http://example.org/p http://example.org/o)>>]]

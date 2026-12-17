@@ -1,0 +1,30 @@
+=== robot reason --reasoner hermit unknown.ttl
+exit 0
+=== robot reason --reasoner hermit illtyped.ttl
+exit 0
+=== robot reason --reasoner hermit unknown_range.ttl
+exit 0
+=== robot reason --reasoner jfact unknown.ttl
+exit 0
+=== robot reason --reasoner jfact illtyped.ttl
+exit 0
+=== robot reason --reasoner jfact unknown_range.ttl
+2026-12-12 09:00:26,398 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://example.org/myType cannot be found; literal will be replaced with rdfs:Literal
+For input string: "abc"
+For input string: "abc"
+2026-12-12 09:00:26,470 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit 1
+=== robot reason --reasoner elk unknown.ttl
+exit 0
+=== robot reason --reasoner elk illtyped.ttl
+exit 0
+=== robot reason --reasoner elk unknown_range.ttl
+exit 0
+=== robot reason --reasoner hermit control_range.ttl (known datatype xsd:string, range xsd:integer)
+2026-12-12 09:00:43,443 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit 1
+=== robot reason --reasoner jfact control_range.ttl (known datatype xsd:string, range xsd:integer)
+2026-12-12 09:00:44,568 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit 1
+=== robot reason --reasoner elk control_range.ttl (known datatype xsd:string, range xsd:integer)
+exit 0

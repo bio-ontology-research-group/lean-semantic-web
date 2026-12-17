@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> .
+UpdateList <http://example.org/s> ex:p 2868..42 ( "X" ) .

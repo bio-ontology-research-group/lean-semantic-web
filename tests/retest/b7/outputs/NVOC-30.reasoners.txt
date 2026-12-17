@@ -1,0 +1,10 @@
+# NVOC-30-control
+ReasonerFactory HermiT 1.4.1.513: consistent=true entails(intervalIn)=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(intervalIn)=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true entails(intervalIn)=true
+JFactFactory JFact 1.2.1: consistent=true entails(intervalIn)=true
+# NVOC-30-data
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=false

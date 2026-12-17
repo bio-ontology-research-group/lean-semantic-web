@@ -1,0 +1,2 @@
+hdt-java 3.0.10 file starts: b'$HDT\x01<http://purl.org/HDT/hdt#HDTv1>\x00\x00v5'
+hdt-rs 0.8.0 file starts: b'$HDT\x01<http://purl.org/HDT/hdt#HDTv1>\x00Software=hdt_rs;\x00R"'

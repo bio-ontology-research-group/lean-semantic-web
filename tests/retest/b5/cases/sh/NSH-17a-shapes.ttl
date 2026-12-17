@@ -1,0 +1,8 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+# control: SPARQL-based constraint; the solution binds ?failure to true
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:sparql [ sh:message "sparql-based: result" ; sh:prefixes ex: ;
+    sh:select "SELECT $this ?failure WHERE { $this ex:q ?o . BIND(true AS ?failure) }" ] .

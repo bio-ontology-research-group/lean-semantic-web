@@ -1,0 +1,5 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:a ex:p 1 .
+# Section 3.3: sh:shapesGraph triples belong in the data graph -- here a literal there
+ex:a sh:shapesGraph "not an IRI either" .

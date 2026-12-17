@@ -1,0 +1,26 @@
+## pySHACL -m (built-in SHACL-SHACL meta validation of the shapes graph)
+SHACL File does not validate against the SHACL Shapes SHACL (MetaSHACL) file.
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in NodeKindConstraintComponent (http://www.w3.org/ns/shacl#NodeKindConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: shsh:ShapesGraphShape
+	Focus Node: Literal("not an IRI")
+	Value Node: Literal("not an IRI")
+	Message: Value is not of Node Kind sh:IRI
+
+Validator encountered a Runtime Error:
+## Jena: Appendix C SHACL-SHACL as shapes, the NSH-15 shapes graph as data
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX shsh: <http://www.w3.org/ns/shacl-shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  "not an IRI";
+                 sh:resultMessage              "NodeKind[IRI] : Expected IRI for \"not an IRI\"";
+                 sh:resultSeverity             sh:Violation;

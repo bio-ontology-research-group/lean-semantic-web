@@ -1,0 +1,5 @@
+%prefix(: <file://$DATA/semweb-audit-scratch/retest/b11/cases/dol/B-none.dol?>
+        log: <http://example.org/log#>
+        ser: <http://example.org/ser#>)%
+logic CASL.Eq
+spec T = sorts s, t

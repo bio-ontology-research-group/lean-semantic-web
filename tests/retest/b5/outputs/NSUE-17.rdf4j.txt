@@ -1,0 +1,11 @@
+Picked up JAVA_TOOL_OPTIONS: 
+RDF4J 5.3.2
+input 'abc'                  integer   -> EXCEPTION IllegalArgumentExceptionWithoutStackTrace: Not a legal integer: abc
+input '06'                   integer   -> isValidValue=true normalize='6'
+input '+5'                   integer   -> isValidValue=true normalize='5'
+input '06'                   int       -> isValidValue=true normalize='6'
+input '6'                    int       -> isValidValue=true normalize='6'
+input '1e1'                  double    -> isValidValue=true normalize='1.0E1'
+input 'yes'                  boolean   -> EXCEPTION IllegalArgumentExceptionWithoutStackTrace: Not a legal boolean value: yes
+input '2000-11-31T05:36:00'  dateTime  -> EXCEPTION IllegalArgumentException: invalid dateTime value: 2000-11-31T05:36:00
+input '2000-12-26T05:36:00'  dateTime  -> isValidValue=true normalize='2000-12-26T05:36:00'

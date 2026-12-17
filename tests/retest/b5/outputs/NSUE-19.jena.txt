@@ -1,0 +1,6 @@
+Picked up JAVA_TOOL_OPTIONS: 
+Jena 6.3.0
+input '6'                    int       -> canonical '6' (value 6)
+input '06'                   int       -> canonical '6' (value 6)
+input '6'                    integer   -> canonical '6' (value 6)
+input '6'                    decimal   -> canonical '6' (value 6)

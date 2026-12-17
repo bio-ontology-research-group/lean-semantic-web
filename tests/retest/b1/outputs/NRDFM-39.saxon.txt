@@ -1,0 +1,23 @@
+Warning at char 16 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid date "012345-01-01" (When
+  year exceeds 4 digits, leading zeroes are not allowed)
+Warning at char 16 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid date "00123-01-01" (When
+  year exceeds 4 digits, leading zeroes are not allowed)
+Warning at char 16 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid date "123-01-01" (Year is
+  less than four digits)
+Warning at char 17 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid date "00001-01-01" (When
+  year exceeds 4 digits, leading zeroes are not allowed)
+# SaxonC-HE 13.1 from Saxonica
+date|0000-01-01 => 0000-01-01
+date|-0001-01-01 => -0001-01-01
+date|0123-01-01 => 0123-01-01
+date|12345-01-01 => 12345-01-01
+date|012345-01-01 => ERROR  Invalid date "012345-01-01" (When year exceeds 4 digits, leading zeroes are not allowed)
+date|00123-01-01 => ERROR  Invalid date "00123-01-01" (When year exceeds 4 digits, leading zeroes are not allowed)
+date|123-01-01 => ERROR  Invalid date "123-01-01" (Year is less than four digits)
+gYear|0000 => 0000
+gYear|-12345 => -12345
+gYear|00001 => ERROR  Invalid date "00001-01-01" (When year exceeds 4 digits, leading zeroes are not allowed)

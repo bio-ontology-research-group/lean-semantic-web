@@ -1,0 +1,8 @@
+# elementpath 5.1.4
+dateTime|2000-01-01T12:00:05.500 => 2000-01-01T12:00:05.5
+dateTime|2000-01-01T12:00:59.9 => 2000-01-01T12:00:59.9
+dateTime|2000-01-01T12:00:60 => ERROR ElementPathValueError 'xs:dateTime' constructor function at line 1, column 11: [err:FORG0001] second must be in 0..59
+dateTime|2000-01-01T12:00:65 => ERROR ElementPathValueError 'xs:dateTime' constructor function at line 1, column 11: [err:FORG0001] second must be in 0..59
+dateTime|2000-01-01T12:00:69.9 => ERROR ElementPathValueError 'xs:dateTime' constructor function at line 1, column 11: [err:FORG0001] second must be in 0..59
+time|12:00:61 => ERROR ElementPathValueError 'xs:time' constructor function at line 1, column 11: [err:FORG0001] second must be in 0..59
+date|2000-01-01+00:00 => 2000-01-01Z

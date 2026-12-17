@@ -1,0 +1,3 @@
+# pyshacl 0.40.2: -s html_shacl_deprecateduris.ttl data o19_data.ttl
+Validation Report
+Conforms: True

@@ -1,0 +1,10 @@
+derived proof verifies with the implementation: true
+createVerifyData fields: baseSignature, proofHash, publicKey, signatures, nonMandatory, mandatoryHash
+implementation proofHash type/length: Uint8Array 32 bytes = f90641f384c4364c4f0346f54e45584856a30b3fd9fa7ac1d7d3a6269f778eb2
+--- step 1 read literally: canonicalize the proof options (no hash, no @context)
+canonicalize(proof options WITHOUT @context) -> ""
+canonicalize(proof options WITH document @context) -> "_:c14n0 <http://purl.org/dc/terms/created> \"2026-12-16T20:03:11Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/securit
+implementation proofHash == SHA-256(canonicalization WITH @context): true
+implementation proofHash == SHA-256(canonicalization WITHOUT @context): false
+--- step 8: hashMandatory
+mandatoryHash length 32 bytes = 0b84c49512669f227b564a005a1fe6c542f577a181a72b3747018cb045d8be84

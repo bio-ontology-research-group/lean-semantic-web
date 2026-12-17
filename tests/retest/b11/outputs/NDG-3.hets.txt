@@ -1,0 +1,28 @@
+=== Frejsym.dol
+Analyzing spec Both
+Analyzing spec Rej
+Writing file: $W/cases/dol/Frejsym.pp.dol
+Writing file: ./Frejsym_Both.th
+Writing file: ./Frejsym_Rej.th
+exit=0
+=== Frejbasic.dol
+Analyzing spec Both
+Analyzing spec Rej
+hets-server: filtering a basic spec not implemented yet
+CallStack (from HasCallStack):
+  error, called at ./Static/AnalysisStructured.hs:853:28 in main:Static.AnalysisStructured
+exit=1
+=== Fselbasic.dol
+Analyzing spec Both
+Analyzing spec Sel
+hets-server: filtering a basic spec not implemented yet
+CallStack (from HasCallStack):
+  error, called at ./Static/AnalysisStructured.hs:853:28 in main:Static.AnalysisStructured
+exit=1
+=== Fselsym.dol
+Analyzing spec Both
+Analyzing spec Sel
+hets-server: analysis of select not implemented yet
+CallStack (from HasCallStack):
+  error, called at ./Static/AnalysisStructured.hs:852:10 in main:Static.AnalysisStructured
+exit=1

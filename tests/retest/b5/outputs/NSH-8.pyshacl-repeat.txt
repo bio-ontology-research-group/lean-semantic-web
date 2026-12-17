@@ -1,0 +1,12 @@
+NSH-8a run 1:  sh:conforms false ; sh:resultMessage "validator V1 reported a violation" ; 
+NSH-8a run 2:  sh:conforms true . 
+NSH-8a run 3:  sh:conforms true . 
+NSH-8a run 4:  sh:conforms true . 
+NSH-8a run 5:  sh:conforms false ; sh:resultMessage "validator V1 reported a violation" ; 
+NSH-8a run 6:  sh:conforms true . 
+NSH-8b run 1:  sh:conforms false ; sh:resultMessage "validator V2 reported a violation" ; 
+NSH-8b run 2:  sh:conforms false ; sh:resultMessage "validator V2 reported a violation" ; 
+NSH-8b run 3:  sh:conforms true . 
+NSH-8b run 4:  sh:conforms true . 
+NSH-8b run 5:  sh:conforms true . 
+NSH-8b run 6:  sh:conforms true . 

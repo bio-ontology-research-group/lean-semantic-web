@@ -1,0 +1,219 @@
+{
+ "SHAPE-TREES-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "container shape tree with no st:contains, asked to validate three kinds of contained resource",
+   "text": "<#Empty> a st:ShapeTree ; st:expectsType st:Container .   # no st:contains\n<#ReservedLike> a st:ShapeTree ; st:expectsType st:Container ; st:contains <#File> .   # control\n<#File> a st:ShapeTree ; st:expectsType st:Resource .\nValidate Contained Resource(ST=<#Empty>, R = RDF file / non-RDF file / sub-container)",
+   "file": "cases/java/Driver.java (argument O10)"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (GitHub main, built with JDK 21)",
+    "behaviour": "Returns a valid result for every kind of child, and fills 'matching shape tree' with the parent tree itself, since no child tree exists. It also ignores a target tree supplied by the caller.",
+    "output": "validateContainedResource -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null\nsame, resource is a NON_RDF file -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null\nsame, a sub-container -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null\nTST given (File) but ST has empty contains -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one implementation returns 'valid' and names the parent tree itself as the matching tree when the parent has no st:contains, a repair the text does not state; Only one implementation of these algorithms exists (the shapetrees-java reference code); the JavaScript shape tree libraries on GitHub were not tried because the earlier audit found they implement a different, older design."
+ },
+ "SHAPE-TREES-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "container tree listing several resource trees that all match the same new file",
+   "text": "<#P> a st:Container tree ; st:contains <#A>, <#B>   (both match any RDF file)\nvariant 2 adds <#L> with rdfs:label \"a.ttl\"\nValidate Contained Resource(ST=<#P>, R=a.ttl)",
+   "file": "cases/java/Driver.java (argument O3)"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (GitHub main, built with JDK 21)",
+    "behaviour": "Picks exactly one matching tree: the one with the most constraints (shape and label) first; between equally strict trees the winner depends on the internal order of the RDF library, not on the order written in the document (the two orderings of the same list gave different winners).",
+    "output": "variant 0 contains order [http://ex/t#B, http://ex/t#A]\n  -> valid=true validating=http://ex/t#P matching=http://ex/t#B focus=null\nvariant 1 contains order [http://ex/t#A, http://ex/t#B]\n  -> valid=true validating=http://ex/t#P matching=http://ex/t#A focus=null\nvariant 2 contains order [http://ex/t#L, http://ex/t#B, http://ex/t#A]\n  -> valid=true validating=http://ex/t#P matching=http://ex/t#L focus=null",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The text does not say how several matching trees become one result; the implementation silently adds a strictness ranking and an arbitrary tie-break (document order does not decide). Only one implementation of these algorithms exists (the shapetrees-java reference code); the JavaScript shape tree libraries on GitHub were not tried because the earlier audit found they implement a different, older design."
+ },
+ "SHAPE-TREES-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "resource tree with st:shape requiring ex:p, tested with zero, one and two conforming nodes",
+   "text": "<http://ex/shex/S> { ex:p . }\nresource A: <a> ex:q 1 .   (no node conforms)\nresource B: <a> ex:p 1 .   (one node conforms)\nresource C: <a> ex:p 1 . <b> ex:p 2 .   (two nodes conform)",
+   "file": "cases/java/Driver.java (argument O18)"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (GitHub main, built with JDK 21)",
+    "behaviour": "Fails the resource with no conforming node (as 6.4 step 3 says) and accepts the resource with two conforming nodes (taking the first), so it follows neither the literal 'at most one' of section 2 nor a strict reading of it.",
+    "output": "no node has ex:p (zero conforming nodes) -> valid=false validating=http://ex/t#R matching=null focus=null msg=Failed to validate: http://ex/shex/S: org.apache.jena.shex.ShexReport@625abb97\none node has ex:p (one conforming node) -> valid=true validating=http://ex/t#R matching=http://ex/t#R focus=http://ex/a\ntwo nodes have ex:p (two conforming nodes) -> valid=true validating=http://ex/t#R matching=http://ex/t#R focus=http://ex/a",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "With no focus node given, the implementation requires at least one conforming node and ignores the 'at most one' limit, matching 6.4 but not the literal wording of section 2. Only one implementation of these algorithms exists (the shapetrees-java reference code); the JavaScript shape tree libraries on GitHub were not tried because the earlier audit found they implement a different, older design."
+ },
+ "SHAPE-TREES-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "plant a tree at /data/ with a manager that already carries the root assignment",
+   "text": "<http://ex/data/.shapetree> a st:Manager ; st:hasAssignment <http://ex/data/.shapetree#a1> .\n<http://ex/data/.shapetree#a1> a st:Assignment ; st:assigns <http://ex/t#Root> ; st:manages <http://ex/data/> ; st:hasRootAssignment <http://ex/data/.shapetree#a1> .",
+   "file": "cases/java/Driver2.java (argument plant-unplant)"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (GitHub main, built with JDK 21)",
+    "behaviour": "At the plant root it keeps the assignment the client sent and does not create a second one; the root manager ends with exactly one assignment, and the children get new assignments that point to it as their root.",
+    "output": "plant result: valid=true message=Assignment successful.\n  manager http://ex/data/.shapetree :\n      assignment http://ex/data/.shapetree#a1 assigns http://ex/t#Root\n  manager http://ex/data/.shapetree :",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation does not create the duplicate root assignment that 'a new shape tree assignment' would suggest; it reuses the one sent. Only one implementation of these algorithms exists (the shapetrees-java reference code); the JavaScript shape tree libraries on GitHub were not tried because the earlier audit found they implement a different, older design. (A side finding: after planting, the library writes child managers using the Java graph's debug text, which is not valid Turtle and cannot be read back.)"
+ },
+ "SHAPE-TREES-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "remove the manager of a non-root container in a planted hierarchy",
+   "text": "planted: /data/ (root assignment a1) with /data/sub/ (assignment s1, root a1)\nDELETE /data/sub/.shapetree   (unplant at a non-root resource)",
+   "file": "cases/java/Driver2.java (argument plant-unplant)"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (GitHub main, built with JDK 21)",
+    "behaviour": "Refuses the unplant with status 422 and names the root assignment that must be unplanted instead, so it performs the check the description promises although the listed steps do not contain it. Its own test suite also has a test for this.",
+    "output": "unplant at non-root (DELETE sub manager): ShapeTreeException status=422 Cannot remove non-root assignment: http://ex/data/sub/.shapetree#s1. Must unplant root assignment at: http://ex/data/.shapetree#a1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation does what the description says (non-root unplant fails at once) even though the steps omit the check. Only one implementation of these algorithms exists (the shapetrees-java reference code); the JavaScript shape tree libraries on GitHub were not tried because the earlier audit found they implement a different, older design."
+ },
+ "SHAPE-TREES-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "container with two assignments, each of whose trees has st:contains",
+   "text": "/data/ manager: assignment a1 -> tree X (st:contains T1, needs ex:p); assignment a2 -> tree Y (st:contains T2, needs ex:q)\ncreate n.ttl with ex:p only / ex:q only / both / neither",
+   "file": "cases/java/Driver2.java (argument create)"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (GitHub main, built with JDK 21)",
+    "behaviour": "Does not pick one 'CASN': it checks the new resource against every assignment that has st:contains and accepts only if all of them accept, so a file that fits one tree but not the other is refused.",
+    "output": "new file with ex:p only (matches T1 of X, not T2 of Y) -> overall valid=false [assignment a2: false]\nnew file with ex:q only (matches T2 of Y, not T1 of X) -> overall valid=false [assignment a1: false] [assignment a2: true]\nnew file with ex:p and ex:q (matches both) -> overall valid=true [assignment a1: true] [assignment a2: true]\nnew file with neither -> overall valid=false [assignment a2: false]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "With two containing assignments the implementation requires the new resource to satisfy all of them, a rule the single-CASN wording does not state. Only one implementation of these algorithms exists (the shapetrees-java reference code); the JavaScript shape tree libraries on GitHub were not tried because the earlier audit found they implement a different, older design."
+ },
+ "SHAPE-TREES-O25": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "description with two skos:narrower links, checked against the spec's DescriptionShape",
+   "text": "ex:parent a st:Description ; st:inDescriptionSet ex:set ; st:describes ex:Tree0 ;\n  skos:prefLabel \"Parent\" ; skos:narrower ex:childA , ex:childB .\n(control: the same with only ex:childA)",
+   "file": "cases/SHAPE-TREES-O25.ttl, cases/shapetrees-schema.shex"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (shex-validate)",
+    "version": "@shexjs/cli 1.0.0-alpha.33",
+    "behaviour": "Rejects the description with two narrower links and accepts the one with a single link.",
+    "output": "== SHAPE-TREES-O25\nFailure [('ExcessTripleViolation', None)]\n== SHAPE-TREES-O25-one\nShapeTest []",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyShEx",
+    "version": "0.9.0",
+    "behaviour": "Rejects the two-link description and accepts the one-link description.",
+    "output": "pyshex 0.9.0 SHAPE-TREES-O25.ttl conforms=False   Testing ex:parent against shape https://w3id.org/shapetrees#DescriptionShape     Triples:       ex:parent skos:narrower ex:childA .       ex:parent \npyshex 0.9.0 SHAPE-TREES-O25-one.ttl conforms=True ",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Rejects the two-link description with 'expected at most 1 value, found 2'.",
+    "output": "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\nex:parent@st:DescriptionShape FAIL",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three ShEx validators reject a description with two skos:narrower links, so the published schema literally forbids the poly-hierarchy that the surrounding text describes."
+ },
+ "WOT-TD-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Examples 62 and 63 of the Thing Description spec run through the Thing Model resolvers",
+   "text": "Example 62 lamp model: \"tm:optional\": [\"/events/overheating\"]\nExample 63: links tm:extends -> Example 62; events.overheating = {\"tm:ref\": \"...lampThingModel#/events/overheating\"}   (meant to make the event mandatory)",
+   "file": "cases/WOT-TD-O18/ex63.tm.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers)",
+    "version": "0.9.0",
+    "behaviour": "Builds the partial TD for Example 63 with the inherited tm:optional list unchanged, so the overheating event stays optional.",
+    "output": "ex63.tm.jsonld -> title: \"Lamp Thing Model (All Mandatory)\" | tm:optional: [\"/events/overheating\"] | events: overheating | links: [{\"rel\":\"type\",\"href\":\"./LampThingModel(AllMandatory).tm.jsonld\",\"type\":\"application/tm+json\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "@thingweb/thing-model (same project, separate package)",
+    "version": "1.0.5",
+    "behaviour": "Same result: tm:optional is inherited from the extended model and nothing makes the event mandatory.",
+    "output": "ex63.tm.jsonld -> title: \"Lamp Thing Model (All Mandatory)\" | tm:optional: [\"/events/overheating\"] | events: overheating | links: [{\"rel\":\"type\",\"href\":\"./LampThingModel(AllMandatory).tm.jsonld\",\"type\":\"application/tm+json\"}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both resolvers copy tm:optional from the extended model, so Example 63 does not make the event mandatory as its text says; the two packages come from the same project, so this is not fully independent."
+ },
+ "CONTROLLED-IDS-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "BLS12-381 secret key as a Multikey, generated by a library and built by the literal spec row",
+   "text": "spec row: prefix 0x8030, then \"96-byte compressed public key data\", 98 bytes in total\nlibrary: generate a BBS key pair, export secretKeyMultibase, decode the base58 value, then import a literal-spec value",
+   "file": "cases/bls-o3.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/bls12-381-multikey",
+    "version": "2.2.0",
+    "behaviour": "Writes a 34-byte secret key (two prefix bytes plus 32 key bytes), not 98 bytes, and rejects a value built literally from the spec row (header 0x8030 plus 96 bytes).",
+    "output": "generated secret key: prefix 8a26 total 34 bytes, key data 32 bytes\ngenerated public key: prefix eb01 total 98 bytes, key data 96 bytes\nspec-literal secret key (0x8030 + 96 public-key bytes, 98 bytes) -> rejected: Unsupported secret multikey header.\ngenerated secret key (2-byte prefix + 32 bytes) -> accepted, has signer: true",
+    "cluster": "A"
+   },
+   {
+    "tool": "python multiformats (multicodec table)",
+    "version": "0.3.1.post4",
+    "behaviour": "The registered secret key code for BLS12-381 G2 is 0x130a, which as a varint is 8a26 and not 8030.",
+    "output": "multicodec bls12_381-g2-priv code 0x130a varint bytes 8a26\nmulticodec bls12_381-g2-pub code 0xeb varint bytes eb01\nspec secret-key row prefix 0x8030 decodes as varint to 0x1800",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A BLS12-381 library writes a 32-byte secret key behind the prefix 8a26 and rejects a value built literally from the row (0x8030 plus 96 bytes), so the library silently repairs the text."
+ }
+}

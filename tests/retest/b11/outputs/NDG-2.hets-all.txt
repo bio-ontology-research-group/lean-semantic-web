@@ -1,0 +1,51 @@
+=== B-same
+=== B-conflict
+Reading file file://$W/cases/dol/B-conflict.dol
+Analyzing library B-conflict
+logic CASL
+Downloading A.dol ...
+Reading file file://$W/cases/dol/A.dol
+Analyzing library A
+logic CASL
+Analyzing spec S
+... loaded A.dol
+file://$W/cases/dol/B-conflict.dol:4.1-4.14:
+### Warning:
+A.dol does not match internal name A
+Analyzing spec T
+Writing file: $W/cases/dol/B-conflict.pp.dol
+Writing file: ./B-conflict_S.th
+Writing file: ./B-conflict_T.th
+=== B-none
+Reading file file://$W/cases/dol/B-none.dol
+Analyzing library B-none
+logic CASL
+Downloading A.dol ...
+Reading file file://$W/cases/dol/A.dol
+Analyzing library A
+logic CASL
+Analyzing spec S
+... loaded A.dol
+file://$W/cases/dol/B-none.dol:3.1-3.14:
+### Warning:
+A.dol does not match internal name A
+Analyzing spec T
+Writing file: $W/cases/dol/B-none.pp.dol
+Writing file: ./B-none_S.th
+Writing file: ./B-none_T.th
+=== C-qual
+Reading file file://$W/cases/dol/C-qual.dol
+Analyzing library C-qual
+Downloading A.dol?S ...
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/A.dol?S.env
+no input found for: A.dol?S
+hets-server: user error (Stopped due to errors)
+=== C-conflict
+Reading file file://$W/cases/dol/C-conflict.dol
+Analyzing library C-conflict
+Downloading S ...
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/S.env
+no input found for: S
+hets-server: user error (Stopped due to errors)

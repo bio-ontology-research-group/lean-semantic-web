@@ -1,0 +1,8 @@
+decimal|123.4567
+decimal|0.125
+decimal|00012.5000
+decimal|-0.0625
+xp|xs:decimal('123.4567') * 10000
+xp|xs:decimal('0.125') * 8
+xp|xs:decimal('0.0625') * 16
+xp|(xs:decimal('0.1') + xs:decimal('0.2')) eq xs:decimal('0.3')

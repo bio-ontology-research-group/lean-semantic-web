@@ -1,0 +1,6 @@
+# xmlschema 4.3.2 (xmlschema11)
+43-date SCHEMA OK; <e>2000-01-01</e> -> invalid ; <e>2000-01-01Z</e> -> valid
+43-gDay SCHEMA OK; <e>---15</e> -> invalid ; <e>---15Z</e> -> valid
+43-gYear SCHEMA OK; <e>2000</e> -> invalid ; <e>2000+01:00</e> -> valid
+43-prohibited SCHEMA OK; <e>2000-01-01</e> -> valid ; <e>2000-01-01Z</e> -> invalid
+43-time SCHEMA OK; <e>12:00:00</e> -> invalid ; <e>12:00:00Z</e> -> valid

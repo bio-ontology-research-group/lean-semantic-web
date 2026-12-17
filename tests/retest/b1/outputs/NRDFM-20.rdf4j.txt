@@ -1,0 +1,8 @@
+_:2d092a01f5a14472b5fe3cecbe45da991 http://www.w3.org/1999/02/22-rdf-syntax-ns#first http://example.org/banana
+_:2d092a01f5a14472b5fe3cecbe45da991 http://www.w3.org/1999/02/22-rdf-syntax-ns#rest _:2d092a01f5a14472b5fe3cecbe45da992
+_:2d092a01f5a14472b5fe3cecbe45da992 http://www.w3.org/1999/02/22-rdf-syntax-ns#first _:genid-95c66066d7ed4f1cad2e03f60ab2bc882-b1
+_:2d092a01f5a14472b5fe3cecbe45da992 http://www.w3.org/1999/02/22-rdf-syntax-ns#rest _:2d092a01f5a14472b5fe3cecbe45da993
+_:2d092a01f5a14472b5fe3cecbe45da993 http://www.w3.org/1999/02/22-rdf-syntax-ns#first http://example.org/pear
+_:2d092a01f5a14472b5fe3cecbe45da993 http://www.w3.org/1999/02/22-rdf-syntax-ns#rest http://www.w3.org/1999/02/22-rdf-syntax-ns#nil
+http://example.org/basket http://example.org/stuff/1.0/hasFruit _:2d092a01f5a14472b5fe3cecbe45da991
+http://example.org/pear http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://example.org/stuff/1.0/Fruit

@@ -1,0 +1,12 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "component: result" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent ex:C ;
+            sh:sourceShape ex:S ;
+            sh:value ex:a ] .

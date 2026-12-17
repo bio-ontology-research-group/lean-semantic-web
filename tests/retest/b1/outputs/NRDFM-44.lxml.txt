@@ -1,0 +1,4 @@
+# lxml 6.2.1 libxml2 (2, 14, 6) (XSD 1.0 only)
+44a SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}maxInclusive': [facet 'maxInclusive'] The value '20' is greater than the maximum value allowed ('
+44b SCHEMA OK; <e>10</e> -> valid ; <e>11</e> -> invalid
+44c SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}maxExclusive': [facet 'maxInclusive'] The value '11' is greater than the maximum value allowed ('

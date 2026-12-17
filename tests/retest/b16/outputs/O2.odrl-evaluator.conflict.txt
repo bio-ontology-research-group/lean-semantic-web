@@ -1,0 +1,23 @@
+# odrl-evaluator 0.6.0 simple engine; policy cases/odrl/o2_conflict.ttl; request: alice read doc
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:114b0401-1b26-4f03-9ddd-c55bfcf2b2e7> a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2025-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:pol;
+    report:policyRequest <urn:uuid:1c60a14a-24f3-468a-91a2-bcf68d503fb6>;
+    report:ruleReport <urn:uuid:b1cf5e68-f5f2-4c44-90b6-c200276d3229>.
+<urn:uuid:b1cf5e68-f5f2-4c44-90b6-c200276d3229> a report:PermissionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:perm;
+    report:ruleRequest <urn:uuid:2b1279dc-600f-40a8-92d3-3b3cc3c08cc0>;
+    report:premiseReport <urn:uuid:bbb4bcca-aae5-4c08-bca4-6475eb89a6e5>, <urn:uuid:b6639a8d-96a8-4044-8955-92e9afa6c574>, <urn:uuid:15274f9f-284c-4b90-938b-03567d6c229e>;
+    report:activationState report:Active.
+<urn:uuid:bbb4bcca-aae5-4c08-bca4-6475eb89a6e5> a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:b6639a8d-96a8-4044-8955-92e9afa6c574> a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:15274f9f-284c-4b90-938b-03567d6c229e> a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+

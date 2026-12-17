@@ -1,0 +1,7 @@
+# rdflib 7.2.1
+dateTime|2000-01-01T13:20:30.5 => value='2000-01-01 13:20:30.500000'  normalized-lexical='2000-01-01T13:20:30.500000'
+dateTime|2000-01-01T24:00:00 => value=None  normalized-lexical='2000-01-01T24:00:00'
+dateTime|2000-01-01T09:05:07 => value='2000-01-01 09:05:07'  normalized-lexical='2000-01-01T09:05:07'
+dateTime|2000-01-01T13:20:30.500Z => value='2000-01-01 13:20:30.500000+00:00'  normalized-lexical='2000-01-01T13:20:30.500000+00:00'
+time|13:20:30.5 => value='13:20:30.500000'  normalized-lexical='13:20:30.500000'
+time|24:00:00 => value=None  normalized-lexical='24:00:00'

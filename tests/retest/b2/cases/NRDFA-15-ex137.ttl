@@ -1,0 +1,29 @@
+@prefix dc:      <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdfa:    <http://www.w3.org/ns/rdfa#> .
+rdfa:PGClass a rdfs:Class, owl:Class;
+dc:description "The top level class of the hierarchy." .
+rdfa:Error dcterms:description "The class for all error conditions.";
+rdfs:subClassOf rdfa:PGClass .
+rdfa:Warning dcterms:description "The class for all warnings.";
+rdfs:subClassOf rdfa:PGClass .
+rdfa:Info dcterms:description "The class for all informations.";
+rdfs:subClassOf rdfa:PGClass .
+rdfa:DocumentError dc:description "An error condition to be used when the document
+fails to be fully processed as a result of non-conformant host language markup.";
+rdfs:subClassOf rdfa:Error .
+rdfa:VocabReferenceError dc:description "A warning to be used
+when the value of a @vocab attribute cannot be dereferenced, hence the vocabulary expansion
+cannot be completed.";
+rdfs:subClassOf rdfa:Warning .
+rdfa:UnresolvedTerm dc:description "A warning to be used when a Term fails to be resolved.";
+rdfs:subClassOf rdfa:Warning .
+rdfa:UnresolvedCURIE dc:description "A warning to be used when a CURIE prefix
+fails to be resolved.";
+rdfs:subClassOf rdfa:Warning .
+rdfa:context a owl:ObjectProperty, rdf:Property;
+dc:description "Provides extra context for the error, e.g., http response,
+an XPointer/XPath information, or simply the IRI that created the error.";
+rdfs:domain rdfa:PGClass .

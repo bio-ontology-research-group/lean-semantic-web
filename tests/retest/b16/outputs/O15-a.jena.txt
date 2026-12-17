@@ -1,0 +1,35 @@
+# Jena shacl 6.3.0: --shapes html_shacl_shapes.ttl --data o15_data.ttl
+PREFIX :       <https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#>
+PREFIX adms:   <http://www.w3.org/ns/adms#>
+PREFIX cc:     <http://creativecommons.org/ns#>
+PREFIX dcat:   <http://www.w3.org/ns/dcat#>
+PREFIX dcatap: <http://data.europa.eu/r5r/>
+PREFIX dct:    <http://purl.org/dc/terms/>
+PREFIX ex:     <http://example.org/>
+PREFIX foaf:   <http://xmlns.com/foaf/0.1/>
+PREFIX lcon:   <http://www.w3.org/ns/locn#>
+PREFIX odrl:   <http://www.w3.org/ns/odrl/2/>
+PREFIX org:    <http://www.w3.org/ns/org#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sh:     <http://www.w3.org/ns/shacl#>
+PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
+PREFIX spdx:   <http://spdx.org/rdf/terms#>
+PREFIX time:   <http://www.w3.org/2006/time#>
+PREFIX vcard:  <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:rec;
+                 sh:resultMessage              "maxCount[1]: Invalid cardinality: expected max 1: Got count = 2";
+                 sh:resultPath                 dct:conformsTo;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MaxCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ]
+] .

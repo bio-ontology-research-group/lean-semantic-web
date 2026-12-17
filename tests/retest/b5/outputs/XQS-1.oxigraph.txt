@@ -1,0 +1,6 @@
+XQS-1a.rq: rows(3)=['s=<http://example.org/a>', 's=<http://example.org/a>', 's=<http://example.org/b>']
+XQS-1b.rq: rows(3)=['s=<http://example.org/a> o="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o="2"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o="3"^^<http://www.w3.org/2001/XMLSchema#integer>']
+XQS-1c.rq: ERROR ConnectionRefusedError: Connection refused (os error 111)
+XQS-1d.rq: ERROR ConnectionRefusedError: Connection refused (os error 111)
+XQS-1e.rq: rows(1)=['o=UNBOUND o2=UNBOUND s=UNBOUND']
+XQS-1f.rq: rows(6)=['s=<http://example.org/a> o="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o="1"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o="2"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o="2"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o="3"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o="3"^^<http://www.w3.org/2001/XMLSchema#integer>']

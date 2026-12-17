@@ -1,0 +1,10 @@
+## hdt-java 3.0.10 on spec-literal header
+Exception in thread "main" org.rdfhdt.hdt.exceptions.IllegalFormatException: The type of the ControlInformation is unknown for this implementation
+	at org.rdfhdt.hdt.options.ControlInformation.load(ControlInformation.java:114)
+	at org.rdfhdt.hdt.hdt.impl.HDTImpl.mapFromHDT(HDTImpl.java:205)
+	at org.rdfhdt.hdt.hdt.HDTManagerImpl.doMapIndexedHDT(HDTManagerImpl.java:102)
+## hdt-rs 0.8.0 on spec-literal header
+
+thread 'main' (417858) panicked at src/main.rs:5:85:
+read: Header(ControlInfo(Error(InvalidControlType(15))))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

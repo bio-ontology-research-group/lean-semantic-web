@@ -1,0 +1,8 @@
+RDF4J overlaps_LA sfOverlaps = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 1010F0212 overlaps=false crosses=true
+RDF4J overlaps_AL sfOverlaps = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 1020F1102 overlaps=false crosses=true
+RDF4J overlaps_AA sfOverlaps = "true"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 212101212 overlaps=true crosses=false
+RDF4J crosses_AA sfCrosses = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 212101212 overlaps=true crosses=false
+RDF4J crosses_LA sfCrosses = "true"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 1010F0212 overlaps=false crosses=true
+RDF4J crosses_AL sfCrosses = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 1020F1102 overlaps=false crosses=true
+RDF4J overlaps_PA_inside sfOverlaps = "false"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 0FFFFF212 overlaps=false crosses=false
+RDF4J touches_LA_boundary sfTouches = "true"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = FF1F00212 overlaps=false crosses=false

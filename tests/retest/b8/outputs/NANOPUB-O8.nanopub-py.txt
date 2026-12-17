@@ -1,0 +1,4 @@
+nanopub-py 2.3.0 base-ok.trig is_valid -> True
+nanopub-py 2.3.0 other-subject-in-head.trig is_valid -> True
+nanopub-py 2.3.0 same-subject-in-pubinfo.trig is_valid -> True
+nanopub-py 2.3.0 type-quad-in-assertion.trig is_valid -> True

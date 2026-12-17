@@ -1,0 +1,6 @@
+%prefix(: <file://$DATA/semweb-audit-scratch/retest/b11/cases/dol/Eq4.dol?>)%
+logic Propositional.HornClause
+spec P2 =
+prop q
+
+. q %(Ax_0)%

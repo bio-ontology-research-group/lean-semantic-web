@@ -1,0 +1,10 @@
+== expansion off
+<http://example.org/x> <http://127.0.0.1:46959/v#subp> "v" .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://127.0.0.1:46959/v#> .
+<http://example.org/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://127.0.0.1:46959/v#Sub> .
+== expansion on
+<http://example.org/x> <http://127.0.0.1:46959/v#subp> "v" .
+<http://example.org/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://127.0.0.1:46959/v#Super> .
+<http://example.org/x> <http://127.0.0.1:46959/v#superp> "v" .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://127.0.0.1:46959/v#> .
+<http://example.org/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://127.0.0.1:46959/v#Sub> .

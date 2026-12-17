@@ -1,0 +1,6 @@
+owlrl 7.6.2 with the served DCAT file
+types derived for budget : ['Dataset', 'DatasetSeries', 'Resource']
+types derived for m2 : ['Dataset', 'Resource']
+ex:budget xhv:first ex:budget-2018: True
+ex:m2 xhv:first ex:m1: True
+inconsistency errors: 0

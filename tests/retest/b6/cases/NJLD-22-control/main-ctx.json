@@ -1,0 +1,5 @@
+{"@context": {
+  "@vocab": "http://example.org/v#",
+  "A": {"@id": "http://example.org/v#A", "@context": "http://example.org/other/actx.json"},
+  "B": {"@id": "http://example.org/v#B", "@context": "sub.json"}
+}}

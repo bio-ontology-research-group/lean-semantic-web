@@ -1,0 +1,1 @@
+cases/NRDFA-15-ex137.ttl ERROR BadSyntax at line 8 of <>: Bad syntax (Prefix "dcterms:" not bound) at ^ in: "...b'iption "The top level class of the hierarchy." .\nrdfa:Error '^b'dcterms:description "The class for all error conditions.";\nr'..."

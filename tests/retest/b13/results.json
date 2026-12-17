@@ -1,0 +1,268 @@
+{
+ "SSSOM-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "mappings whose similarity_score is an exact tie, built through the API",
+   "text": "similarity_score values: 0.0625, -0.0625, 0.3125, -0.3125, 0.1875, -0.1875 (each is an exact tie at the third decimal)\nbuilt with Mapping.builder() because the SSSOM-Java reader rejects negative scores (see below)",
+   "file": "cases/SSSOM-O6.ties.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "SSSOM-Java (org.incenp sssom-core/cli)",
+    "version": "1.13.2",
+    "behaviour": "Both the TSV writer and the record hash round a negative tie away from zero: -0.0625 is written as -0.063 and the hash equals the reference hash of the string -0.063, not that of -0.062 which the 'rounding up' wording of the TSV page would give. The reader refuses negative scores at all, so a file cannot contain such a value.",
+    "output": "similarity_score=-0.0625 hash=5C3ADBA6273E561B\nhttp://example.org/s1\tskos:exactMatch\thttp://example.org/o1\tsemapv:LexicalMatching\t-0.063\ninput -0.0625 string -0.063 hash 5C3ADBA6273E561B\ninput -0.0625 string -0.062 hash 35B86F5A1FBEA78C\nERROR org.incenp.obofoundry.sssom.SSSOMFormatException: Out-of-range value for 'similarity_score'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only implementation with both a canonical writer and a hash function (SSSOM-Java 1.13.2) rounds negative ties away from zero in both places, i.e. it follows the hashing page and not the 'rounding up' wording of the TSV page, and its reader rejects negative scores so the conflict cannot arise in files; the Python implementation (sssom-py 0.4.23) has no hash function and its command did not start within two minutes here, so it was not compared."
+ },
+ "SSSOM-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "one mapping with a non-ASCII label, and the hashing page's own test vectors",
+   "text": "#curie_map:\n#  aa: http://zzz.example.org/\n#  bb: http://aaa.example.org/\n#  semapv: https://w3id.org/semapv/vocab/\n#  skos: http://www.w3.org/2004/02/skos/core#\n#  ex: http://example.org/\n#mapping_set_id: https://example.org/sets/sort-test\n#license: https://creativecommons.org/licenses/by/4.0/\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\tsubject_label\nex:s\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\tcafé",
+   "file": "cases/t_lab.tsv"
+  },
+  "impls": [
+   {
+    "tool": "SSSOM-Java (MappingHasher, hash type STANDARD)",
+    "version": "1.13.2",
+    "behaviour": "Reproduces test vectors 1 to 3 exactly, but not vectors 4 and 5 (it leaves extension slots out of the hash). The length in front of a value counts characters, not octets, and the FNV hash is computed over signed bytes, so a value with an accented letter gets a hash that matches neither an octet-length reading nor the plain FNV-1a of the UTF-8 bytes. Multi-valued entity references are sorted after expansion to IRIs. The printed hash is the byte-reversed FNV-1a value, which the text never says.",
+    "output": "== cases/t_lab_ascii.tsv\nhash=2A72AEEC1368D9EE\nhash=3DD99E8BD6BE2F97\n'café' length 4 chars unsigned 3DEBED05CEC75D80\n'café' length 4 chars signed-bytes 3DD99E8BD6BE2F97\n'café' length 5 octets unsigned E876610B40259A5D\nhash=3C696C516DD896A7\n(spec vector 4 expects 66BD0A57A976A109)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Where the text leaves the unit of the netstring length open, SSSOM-Java counts characters (and also hashes signed bytes), so any non-ASCII value gives a hash that differs from an octet-based reading; spec vectors 1 to 3 pass and vectors 4 and 5 (extension slots, the xsd:float case) are not produced because the library ignores extensions; no second implementation of the hash exists (sssom-py has none)."
+ },
+ "SHACL-AF-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SHACL function with two parameters of equal sh:order (declared b first), called f(\"X\",\"Y\")",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:f a sh:SPARQLFunction ;\n  sh:parameter [ sh:path ex:b ; sh:order 1 ] , [ sh:path ex:a ; sh:order 1 ] ;\n  sh:select \"\"\"SELECT (CONCAT(STR($a),\"|\",STR($b)) AS ?r) WHERE { }\"\"\" .\nex:S a sh:NodeShape ; sh:targetClass ex:Thing ;\n  sh:sparql [ a sh:SPARQLConstraint ;\n    sh:message \"f(X,Y) = {?value}\" ;\n    sh:select \"\"\"PREFIX ex: <http://example.org/>\nSELECT $this ?value WHERE { BIND(ex:f(\"X\",\"Y\") AS ?value) }\"\"\" ] .",
+   "file": "cases/SHACL-AF-O7/t1_tie_order-shapes.ttl (also t2..t5, t4_partial-shapes.ttl)"
+  },
+  "impls": [
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "On a tie of sh:order it puts the parameter with the smaller local name first (a before b, so a gets X). A parameter without sh:order counts as order 0 and so comes before one with order 1, as the text says. Local names compare by code point (Z before a, p10 before p2).",
+    "output": "sh:resultMessage              \"f(X,Y) = X|Y\";  [tie, b declared first]\nsh:resultMessage              \"f(X,Y) = a=Y|z=X\";  [a has sh:order 1, z has none]\nsh:resultMessage              \"f(X,Y) = p10=X|p2=Y\";  [no order, p2 and p10]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL (-a, advanced mode)",
+    "version": "0.40.2",
+    "behaviour": "On a tie of sh:order it keeps the order in which the parameters happen to be declared (b first, so b gets X). It ignores the default order 0 for a parameter without sh:order (a, order 1, comes before z, no order). With no sh:order at all it sorts by local name like TopBraid.",
+    "output": "sh:resultMessage \"f(X,Y) = Y|X\" ;  [tie, b declared first]\nsh:resultMessage \"f(X,Y) = a=X|z=Y\" ;  [a has sh:order 1, z has none]\nsh:resultMessage \"f(X,Y) = p10=X|p2=Y\" ;  [no order, p2 and p10]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "On equal sh:order TopBraid orders by local name while pySHACL keeps declaration order, and for a parameter lacking sh:order pySHACL does not apply the default 0 that the text gives.",
+  "summary": "Function parameters with equal sh:order are ordered by local name in TopBraid SHACL 1.5.0 but by declaration order in pySHACL 0.40.2, so the same call binds its arguments to different parameters; pySHACL also ignores the stated default order 0; Corese 4.6.2 and Jena 6.3.0 do not run SHACL functions and were left out."
+ },
+ "SHACL-AF-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "rule whose object is one blank node with sh:filterShape, sh:nodes and sh:path",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n\nex:n ex:friend ex:a , ex:b .\nex:a a ex:Good ; ex:name \"A\" .\nex:b ex:name \"B\" .\n\nex:GoodShape a sh:NodeShape ; sh:class ex:Good .\n\nex:S a sh:NodeShape ; sh:targetNode ex:n ;\n  sh:rule\n   # r1: filterShape + nodes + path in one blank node (matches both 6.3 and 6.5)\n   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out1 ;\n     sh:object [ sh:filterShape ex:GoodShape ; sh:nodes [ sh:path ex:friend ] ; sh:path ex:name ] ]  .",
+   "file": "cases/SHACL-AF-O9/rule_r1only.ttl (and rule.ttl with two control rules)"
+  },
+  "impls": [
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Reads the node as a path expression over the nodes given by sh:nodes and ignores sh:filterShape: it returns both names A and B, although only ex:a is a good friend. The control rule with filterShape and nodes alone does filter and returns only ex:a.",
+    "output": "        <http://example.org/out1>  \"A\" , \"B\" .   [the node with all three keys]\n        <http://example.org/out2>  <http://example.org/a>;   [control: filterShape + nodes only]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL (advanced mode)",
+    "version": "0.40.2",
+    "behaviour": "Also treats the node as a path expression, but it takes the path from the focus node and ignores sh:nodes, so the rule produces no triple at all. The control rule with filterShape and nodes alone crashes the engine (an internal error unrelated to the question).",
+    "output": "pyshacl 0.40.2 rdflib 7.6.0   [no out1 triple printed]\nAttributeError: 'RdfLibDataGraph' object has no attribute 'sparql_mode'   [control rule with filterShape]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Neither engine returns the filter-shape reading {ex:a}; TopBraid returns the path reading over sh:nodes ({A, B}) and pySHACL the path reading from the focus node (empty).",
+  "summary": "A blank node that fits both the filter-shape and the path rule is read as a path expression by both engines, but TopBraid SHACL 1.5.0 takes its input from sh:nodes (names A and B) while pySHACL 0.40.2 ignores sh:nodes (no result), and neither applies the filter."
+ },
+ "SPARQL-RL-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "LD Patch UpdateList with out-of-order and negative slices, on lists of 5 and of 2 items",
+   "text": "@prefix ex: <http://example.org/> .\nUpdateList ex:s ex:list 2868..42 ( \"X\" ) .\n--- p2: slice 2..-1 ; p3: -1..2 ; p4: -1..-3 (same wrapper)\n@prefix ex: <http://example.org/> .\nex:s ex:list ( \"a\" \"b\" \"c\" \"d\" \"e\" ) .\n@prefix ex: <http://example.org/> .\nex:s ex:list ( \"a\" \"b\" ) .",
+   "file": "cases/SPARQL-RL-O13/p*.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ruby-rdf ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "The patch 2868..42 is accepted by the parser; the 'out of order' error comes only when the patch is executed, and a syntax error or undeclared prefix is rejected at parse time as expected. For negative indexes the same slice 2..-1 works on a five-item list and fails on a two-item list, so the order check cannot be done at parse time.",
+    "output": "p1_wrong_order.ldpatch on data.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 2868..42}\np2_neg_ok.ldpatch on data.ttl: parse OK; execute OK; list now: [\"a\", \"b\", \"X\", \"e\"]\np2_neg_ok.ldpatch on data_short.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 2..1}\np7_control_undeclared_prefix.ldpatch on data.ttl: LD::Patch::ParseError: ERROR [line: 1] undefined prefix \"ex\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one runnable LD Patch implementation (Ruby ld-patch 3.3.1) does the check when the patch is applied rather than when it is parsed, which is the only way it can work for negative indexes (2..-1 is fine on a five-item list and an error on a two-item list), so it does not do what the text literally says for 2868..42; the Python implementation is Python 2 code and could not be run."
+ },
+ "SPARQL12-O15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SPARQL results XML with a version child element in head",
+   "text": "<?xml version=\"1.0\"?>\n<sparql xmlns=\"http://www.w3.org/2005/sparql-results#\">\n  <head>\n    <version>1.2</version>\n    <variable name=\"x\"/>\n  </head>\n  <results>\n    <result><binding name=\"x\"><literal>hello</literal></binding></result>\n  </results>\n</sparql>",
+   "file": "cases/SPARQL12-O15/c2_child_version.srx (and c0..c6)"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Rejects the document: the version child element is unknown. The version attribute is accepted.",
+    "output": "c1_attr_version.srx: OK vars=[x] rows=1\nc2_child_version.srx: ERROR ResultSetException: Unknown XML element: version\nc3_attr_and_child.srx: ERROR ResultSetException: Unknown XML element: version",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Rejects the document: it expects only variable or link elements in head.",
+    "output": "c1_attr_version.srx: OK vars=['x'] rows=1\nc2_child_version.srx: ERROR SyntaxError: Expecting <variable> or <link> tag, found <version>\nc3_attr_and_child.srx: ERROR SyntaxError: Expecting <variable> or <link> tag, found <version>",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Accepts the document and ignores the version child element.",
+    "output": "c1_attr_version.srx: OK vars=[x] rows=1\nc2_child_version.srx: OK vars=[x] rows=1\nc3_attr_and_child.srx: OK vars=[x] rows=1",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Accepts the document and ignores the version child element.",
+    "output": "c1_attr_version.srx: OK vars=['x'] rows=1\nc2_child_version.srx: OK vars=['x'] rows=1\nc3_attr_and_child.srx: OK vars=['x'] rows=1",
+    "cluster": "B"
+   },
+   {
+    "tool": "sparqlxml-parse (npm, used by Comunica)",
+    "version": "3.3.0",
+    "behaviour": "Accepts the version child element and ignores it; it is the only parser that reads the version attribute (it rejects version 9.9).",
+    "output": "c2_child_version.srx: OK rows=1\nc3_attr_and_child.srx: OK rows=1\nc4_unknown_attr_value.srx: ERROR Detected unsupported version: 9.9",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Jena and pyoxigraph reject a results document that announces the version with a child element, as the note in section 1.1 allows, while RDF4J, rdflib and sparqlxml-parse accept it and ignore it.",
+  "summary": "A SPARQL XML results document with the version as a child element of head, which the note in the introduction allows but the structure section never defines, is rejected by Jena 6.3.0 and pyoxigraph 0.5.14 and silently accepted (and ignored) by RDF4J 5.3.2, rdflib 7.2.1 and sparqlxml-parse 3.3.0."
+ },
+ "SPARQL12-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "graph where ex:a, ex:b, ex:c occur only inside a triple term",
+   "text": "PREFIX ex: <http://example.org/>\n# ex:a, ex:b, ex:c occur only inside the triple term, never as subject, predicate or object of an asserted triple\nex:s ex:p <<( ex:a ex:b ex:c )>> .\n--- q1: SELECT ?x WHERE { ?x rdf:type rdfs:Resource }\n--- q2: SELECT ?x WHERE { ?s ex:p <<( ?x ex:b ex:c )>> }",
+   "file": "cases/SPARQL12-O18/data.ttl, q1_resources.rq, q2_inside_pattern.rq, q3_plain.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena (RDFS inference model)",
+    "version": "6.3.0",
+    "behaviour": "A term that occurs only inside a triple term is never returned as a node of the graph: it is found only by a pattern that looks inside the triple term (q2). The Jena RDFS rules do not give data terms a Resource type at all, so q1 is empty and says little.",
+    "output": "q1_resources.rq [rdfs]: {  }   (only tokens containing example.org)\nq2_inside_pattern.rq [rdfs]: { http://example.org/a }   (only tokens containing example.org)\nq3_plain.rq [rdfs]: { http://example.org/p http://example.org/s <<( http://example.org/a http://example.org/b http://example.org/c )>> }   (only tokens containing example.org)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J (RDFS inferencer)",
+    "version": "6.1.0",
+    "behaviour": "The RDFS closure types ex:s as a resource but gives no type to ex:a, ex:b or ex:c, so they do not 'occur in SG' for the entailment regime; they are reachable only with a pattern inside the triple term.",
+    "output": "q1_resources.rq [rdfs]: { http://example.org/s }  (only tokens containing example.org)\nq2_inside_pattern.rq [rdfs]: { http://example.org/a }  (only tokens containing example.org)\nq3_plain.rq [rdfs]: { http://example.org/p http://example.org/s <<(http://example.org/a http://example.org/b http://example.org/c)>> }  (only tokens containing example.org)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines treat terms that occur only inside a triple term as not occurring in the graph for the RDFS regime (they are found only by a pattern that looks inside the triple term); the text leaves this open, so the shared choice is only an implementation decision, and Jena's RDFS rules are too weak to be a strong witness."
+ },
+ "SPARQL12-O9": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "VERSION \"1.2-basic\" query that uses TRIPLE()",
+   "text": "VERSION \"1.2-basic\"\nPREFIX ex: <http://example.org/>\nSELECT ?t WHERE { ?s ex:p ?o . BIND(TRIPLE(?s, ex:p, ?o) AS ?t) }\n--- also isTRIPLE/SUBJECT, a triple term literal, and the same with VERSION \"1.1\" and without VERSION",
+   "file": "cases/SPARQL12-O9/*.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Runs every query, whatever the version label; the label is not checked.",
+    "output": "c_TRIPLE_function.rq: rows(1)=[t=<null>]\ng_version11_with_TRIPLE.rq: rows(1)=[t=<null>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Runs every query, whatever the version label.",
+    "output": "c_TRIPLE_function.rq: OK rows=1 [{'?t': '<http://example.org/s> <http://example.org/p> <http://example.org/o>'}]\ng_version11_with_TRIPLE.rq: OK rows=1 [{'?t': '<http://example.org/s> <http://example.org/p> <http://example.org/o>'}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica (query-sparql-rdfjs-lite)",
+    "version": "5.5.1",
+    "behaviour": "Runs every query, whatever the version label.",
+    "output": "c_TRIPLE_function.rq: rows(1)=[\"t=<>\"]\ng_version11_with_TRIPLE.rq: rows(1)=[\"t=<>\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "6.1.0",
+    "behaviour": "Runs every query, whatever the version label.",
+    "output": "c_TRIPLE_function.rq: OK rows=1 [[t=<<(http://example.org/s http://example.org/p http://example.org/o)>>]]\ng_version11_with_TRIPLE.rq: OK rows=1 [[t=<<(http://example.org/s http://example.org/p http://example.org/o)>>]]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of Jena 6.3.0, pyoxigraph 0.5.14, Comunica 5.5.1 or RDF4J 6.1.0 checks the VERSION label against the query: TRIPLE() and the other triple-term functions run under 1.2-basic and even under 1.1, so whether they count as triple terms has no observable effect today."
+ },
+ "HDT-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "HDT file whose triples control information carries the options in the printed property:value; form, or has extra text after them",
+   "text": "original (written by hdt-java): order=1;\nv1: order:1;          (the scheme printed in the text)\nv2: order=1;$END       (the terminator the text requires)\nv3: order=1;$END=x;    (user property named $END)\nv4: order=1;note=a;b;  v5: order=1;note=a=b;  v6: order=1;note=http://x.org/;",
+   "file": "cases/HDT-O12/v*.hdt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Writes and reads options as key=value; with a zero byte as end, not as property:value; and with no $END. The file with the printed colon form is refused (the order option is not found); the $END forms, a value with a semicolon, an equals sign or a colon are all read without complaint, the extra text being ignored.",
+    "output": "v0_original.hdt: OK triples=7 total=7 header-props-ok\nv1_colon_scheme.hdt: ERROR IllegalArgumentException: Cannot swap Unknown Orders\nv2_end_terminator.hdt: OK triples=7 total=7 header-props-ok\nv3_user_prop_named_END.hdt: OK triples=7 total=7 header-props-ok\nv4_value_with_semicolon.hdt: OK triples=7 total=7 header-props-ok",
+    "cluster": "A"
+   },
+   {
+    "tool": "hdt (Rust crate)",
+    "version": "0.8.0",
+    "behaviour": "Same: the colon form is refused, the key=value; forms with $END or odd values are read.",
+    "output": "v0_original.hdt: OK triples=7\nv1_colon_scheme.hdt: ERROR failed to read HDT triples section\nv2_end_terminator.hdt: OK triples=7\nv3_user_prop_named_END.hdt: OK triples=7\nv4_value_with_semicolon.hdt: OK triples=7",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both HDT libraries (hdt-java 3.0.10 and the Rust hdt 0.8.0) use key=value; delimited by a zero byte, not the printed property:value; scheme and not a $END terminator, and they refuse a file written in the printed colon form; the escape questions for ':' ';' and $END do not arise because values are read leniently."
+ }
+}

@@ -1,0 +1,13 @@
+=== Jena 6.3.0: infer --rdfs=vocab-cube.ttl data.ttl; then SELECT ?c WHERE { ?c rdfs:subClassOf qb:Attachable }
+-----
+| c |
+=====
+-----
+=== Jena RDFS: SELECT ?x WHERE { ?x a qb:Attachable }
+----------------------------
+| x                        |
+============================
+| <http://example.org/ds>  |
+| <http://example.org/obs> |
+| <http://example.org/sl>  |
+----------------------------

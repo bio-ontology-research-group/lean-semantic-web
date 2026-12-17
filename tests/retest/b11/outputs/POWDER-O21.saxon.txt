@@ -1,0 +1,25 @@
+=== valid
+      <wdrs:issuedby rdf:resource="http://example.org/company.rdf#me"/>
+      <wdrs:issued>2007-12-23T00:00:00</wdrs:issued>
+      <wdrs:validFrom>2008-01-01T00:00:00</wdrs:validFrom>
+      <wdrs:validUntil>2008-12-31T23:59:59</wdrs:validUntil>
+=== dateonly
+      <wdrs:issuedby rdf:resource="http://example.org/company.rdf#me"/>
+      <wdrs:issued>2007-12-23</wdrs:issued>
+      <wdrs:validFrom>2008-01-01</wdrs:validFrom>
+      <wdrs:validUntil>2008-12-31</wdrs:validUntil>
+=== text
+      <wdrs:issuedby rdf:resource="http://example.org/company.rdf#me"/>
+      <wdrs:issued>yesterday</wdrs:issued>
+      <wdrs:validFrom>next week</wdrs:validFrom>
+      <wdrs:validUntil>never</wdrs:validUntil>
+=== impossible
+      <wdrs:issuedby rdf:resource="http://example.org/company.rdf#me"/>
+      <wdrs:issued>2007-13-45T99:99:99</wdrs:issued>
+      <wdrs:validFrom>2008-02-30T00:00:00</wdrs:validFrom>
+      <wdrs:validUntil>31 December 2008</wdrs:validUntil>
+=== empty
+      <wdrs:issuedby rdf:resource="http://example.org/company.rdf#me"/>
+      <wdrs:issued/>
+      <wdrs:validFrom/>
+      <wdrs:validUntil/>

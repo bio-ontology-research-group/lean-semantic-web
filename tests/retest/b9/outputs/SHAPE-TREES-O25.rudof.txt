@@ -1,0 +1,18 @@
+== SHAPE-TREES-O25
+╭───────────┬─────────────────────┬────────┬───────────────────────────────────╮
+│ Node      │ Shape               │ Status │ Summary                           │
+├───────────┼─────────────────────┼────────┼───────────────────────────────────┤
+│ ex:parent │ st:DescriptionShape │ FAIL   │ property skos:narrower: expected… │
+╰───────────┴─────────────────────┴────────┴───────────────────────────────────╯
+
+ex:parent@st:DescriptionShape FAIL
+  ex:parent does not conform to st:DescriptionShape: property skos:narrower: expected at most 1 value, found 2 (at @st:DescriptionShape~skos:narrower)
+== SHAPE-TREES-O25-one
+╭───────────┬─────────────────────┬────────┬───────────────────────────────────╮
+│ Node      │ Shape               │ Status │ Summary                           │
+├───────────┼─────────────────────┼────────┼───────────────────────────────────┤
+│ ex:parent │ st:DescriptionShape │ OK     │ Shape passed ex:parent@st:Descri… │
+╰───────────┴─────────────────────┴────────┴───────────────────────────────────╯
+
+ex:parent@st:DescriptionShape OK
+  Shape passed ex:parent@st:DescriptionShape

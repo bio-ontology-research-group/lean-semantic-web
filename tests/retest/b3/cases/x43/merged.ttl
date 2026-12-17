@@ -1,0 +1,247 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ruleml: <http://www.w3.org/2003/11/swrl#> .
+
+<http://example.org/ex613> a owl:Ontology ;
+    rdfs:comment "SWRL Example 6.1-3" ;
+    owl:imports <http://www.daml.org/2001/06/map/map-ont#>,
+        <http://www.daml.org/2001/10/html/airport-ont#>,
+        <http://www.w3.org/2003/11/swrl> ;
+    owl:versionInfo "$Id: example6.1-3.owl,v 1.1 2004/05/21 18:46:39 vivien Exp $" .
+
+<http://example.org/ex613#name> a ruleml:Variable .
+
+ruleml:BuiltinAtom a owl:Class ;
+    rdfs:comment "consists of a builtin and a List of arguments" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ruleml:Builtin ;
+            owl:onProperty ruleml:builtin ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:builtin ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:List ;
+            owl:onProperty ruleml:arguments ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:arguments ],
+        ruleml:Atom .
+
+ruleml:DataRangeAtom a owl:Class ;
+    rdfs:comment "consists of a dataRange and argument1" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:dataRange ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:DataRange ;
+            owl:onProperty ruleml:dataRange ],
+        ruleml:Atom .
+
+ruleml:DifferentIndividualsAtom a owl:Class ;
+    rdfs:comment "consists of argument1 (owl:Thing) and argument2 (owl:Thing)" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument2 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument2 ],
+        ruleml:Atom .
+
+ruleml:SameIndividualAtom a owl:Class ;
+    rdfs:comment "consists of argument1 (owl:Thing) and argument2 (owl:Thing)" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument2 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument2 ],
+        ruleml:Atom .
+
+<http://example.org/ex613#lat> a ruleml:Variable .
+
+<http://example.org/ex613#latitude> a owl:DatatypeProperty .
+
+<http://example.org/ex613#layer> a owl:Item .
+
+<http://example.org/ex613#lon> a ruleml:Variable .
+
+<http://example.org/ex613#longitude> a owl:DatatypeProperty .
+
+<http://www.daml.org/2001/06/map/map-ont#Location> a owl:Class .
+
+<http://www.daml.org/2001/06/map/map-ont#Point> a owl:Class .
+
+<http://www.w3.org/2003/11/swrl> a owl:Ontology ;
+    rdfs:comment "OWL definition of the RDF Concrete Syntax for the Semantic Web Rule Language" ;
+    owl:versionInfo "$Id: swrl.owl,v 1.1 2004/05/21 18:46:39 vivien Exp $" .
+
+ruleml:Builtin a owl:Class .
+
+ruleml:Imp a owl:Class ;
+    rdfs:comment "implication (rule)" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ruleml:AtomList ;
+            owl:onProperty ruleml:body ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty ruleml:body ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty ruleml:head ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom ruleml:AtomList ;
+            owl:onProperty ruleml:head ] .
+
+ruleml:IndividualPropertyAtom a owl:Class ;
+    rdfs:comment "consists of a propertyPredicate (owl:ObjectProperty), argument1 (owl:Thing), and argument2 (owl:Thing)" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument2 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument2 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:ObjectProperty ;
+            owl:onProperty ruleml:propertyPredicate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:propertyPredicate ],
+        ruleml:Atom .
+
+ruleml:ClassAtom a owl:Class ;
+    rdfs:comment "consists of a classPredicate and argument1" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:classPredicate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdfs:Class ;
+            owl:onProperty ruleml:classPredicate ],
+        ruleml:Atom .
+
+ruleml:DatavaluedPropertyAtom a owl:Class ;
+    rdfs:comment "consists of a propertyPredicate (owl:DatatypeProperty), argument1 (owl:Thing), and argument2 (rdfs:Literal)" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom rdfs:Literal ;
+            owl:onProperty ruleml:argument2 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument2 ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:DatatypeProperty ;
+            owl:onProperty ruleml:propertyPredicate ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:argument1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty ruleml:propertyPredicate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Thing ;
+            owl:onProperty ruleml:argument1 ],
+        ruleml:Atom .
+
+ruleml:arguments a owl:ObjectProperty .
+
+ruleml:body a owl:ObjectProperty ;
+    rdfs:comment "rule body (antecedent):  List of Atom" .
+
+ruleml:builtin a owl:ObjectProperty .
+
+ruleml:classPredicate a owl:ObjectProperty .
+
+ruleml:dataRange a owl:ObjectProperty .
+
+ruleml:head a owl:ObjectProperty ;
+    rdfs:comment "rule head (consequent):  List of Atom" .
+
+<http://example.org/ex613#airport> a ruleml:Variable .
+
+<http://example.org/ex613#loc> a ruleml:Variable .
+
+ruleml:AtomList a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty rdf:first ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom ruleml:AtomList ;
+            owl:onProperty rdf:rest ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom ruleml:Atom ;
+            owl:onProperty rdf:first ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty rdf:rest ],
+        rdf:List .
+
+ruleml:propertyPredicate a owl:ObjectProperty .
+
+() a ruleml:AtomList .
+
+ruleml:Variable a owl:Class ;
+    rdfs:comment "indicate that a URI is being used as a variable" .
+
+ruleml:Atom a owl:Class ;
+    rdfs:comment "common superclass" .
+
+ruleml:argument2 a rdf:Property ;
+    rdfs:comment "can be a Literal or Resource" .
+
+ruleml:argument1 a owl:ObjectProperty .
+
+[] a ruleml:Imp ;
+    ruleml:body ( [ a ruleml:ClassAtom ;
+                ruleml:argument1 <http://example.org/ex613#airport> ;
+                ruleml:classPredicate <http://www.daml.org/2001/10/html/airport-ont#Airport> ] [ a ruleml:IndividualPropertyAtom ;
+                ruleml:argument1 <http://example.org/ex613#airport> ;
+                ruleml:argument2 <http://example.org/ex613#loc> ;
+                ruleml:propertyPredicate <http://example.org/ex613#location> ] [ a ruleml:DatavaluedPropertyAtom ;
+                ruleml:argument1 <http://example.org/ex613#loc> ;
+                ruleml:argument2 <http://example.org/ex613#lat> ;
+                ruleml:propertyPredicate <http://example.org/ex613#latitude> ] [ a ruleml:DatavaluedPropertyAtom ;
+                ruleml:argument1 <http://example.org/ex613#loc> ;
+                ruleml:argument2 <http://example.org/ex613#lon> ;
+                ruleml:propertyPredicate <http://example.org/ex613#longitude> ] ) ;
+    ruleml:head ( [ a ruleml:ClassAtom ;
+                ruleml:argument1 <http://example.org/ex613#airport> ;
+                ruleml:classPredicate [ a owl:Restriction ;
+                        owl:onProperty <http://example.org/ex613#sameLocation> ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( <http://www.daml.org/2001/06/map/map-ont#Location> [ a owl:Restriction ;
+                                            owl:onProperty <http://www.daml.org/2001/06/map/map-ont#isLocationOf> ;
+                                            owl:someValuesFrom [ a owl:Class ;
+                                                    owl:intersectionOf ( <http://www.daml.org/2001/06/map/map-ont#Point> [ a owl:Restriction ;
+                                                                owl:onProperty <http://www.daml.org/2001/06/map/map-ont#isObjectOf> ;
+                                                                owl:someValuesFrom [ a owl:Class ;
+                                                                        owl:oneOf ( <http://example.org/ex613#layer> ) ] ] ) ] ] ) ] ] ] ) .
+

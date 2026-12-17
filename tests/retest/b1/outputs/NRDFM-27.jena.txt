@@ -1,0 +1,5 @@
+# Jena arq 6.3.0
+decimal|123.4567 => cast,literal: ["123.4567" 123.4567]
+decimal|0.125 => cast,literal: ["0.125" 0.125]
+decimal|00012.5000 => cast,literal: ["00012.5000" 00012.5000]
+decimal|-0.0625 => cast,literal: ["-0.0625" -0.0625]

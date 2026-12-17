@@ -1,0 +1,14 @@
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#int, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/new-data/venv-np/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'a'
+input: rdflib.term.Literal('a', lang='en') lang= en
+input: rdflib.term.Literal('a', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#int')) lang= None
+input: rdflib.term.Literal('a') lang= None
+input: rdflib.term.Literal('a', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#string')) lang= None
+--- normalised string ---
+@en a\n
+^http://www.w3.org/2001/XMLSchema#int a\n
+^http://www.w3.org/2001/XMLSchema#string a\n

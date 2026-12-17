@@ -1,0 +1,12 @@
+p1_wrong_order.ldpatch on data.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 2868..42}
+p2_neg_ok.ldpatch on data.ttl: parse OK; execute OK; list now: ["a", "b", "X", "e"]
+p3_neg_first.ldpatch on data.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 4..2}
+p4_neg_both_wrong.ldpatch on data.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 4..2}
+p5_plain_ok.ldpatch on data.ttl: parse OK; execute OK; list now: ["a", "X", "c", "d", "e"]
+p6_equal.ldpatch on data.ttl: parse OK; execute OK; list now: ["a", "b", "X", "c", "d", "e"]
+p7_control_undeclared_prefix.ldpatch on data.ttl: LD::Patch::ParseError: ERROR [line: 1] undefined prefix "ex"
+p8_control_syntax_error.ldpatch on data.ttl: LD::Patch::ParseError: ERROR [line: 2] Unexpected end of input, production = ")"
+p1_wrong_order.ldpatch on data_short.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 2868..42}
+p2_neg_ok.ldpatch on data_short.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 2..1}
+p3_neg_first.ldpatch on data_short.ttl: parse OK; execute OK; list now: ["a", "X"]
+p4_neg_both_wrong.ldpatch on data_short.ttl: parse OK; LD::Patch::Error: UpdateList slice indexes out of order 1..-1}

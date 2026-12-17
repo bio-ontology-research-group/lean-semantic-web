@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/o">
+  <Prefix name="ex" IRI="http://example.org/ns#"/>
+  <Declaration><Class abbreviatedIRI="ex:A"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="ex:p"/></Declaration>
+  <TransitiveObjectProperty><ObjectProperty abbreviatedIRI="ex:p"/></TransitiveObjectProperty>
+  <SubClassOf>
+    <Class abbreviatedIRI="ex:A"/>
+    <ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI="ex:p"/></ObjectMaxCardinality>
+  </SubClassOf>
+</Ontology>

@@ -1,0 +1,54 @@
+=== create membership resource
+HTTP/1.1 201 Created
+Location: http://localhost:8686/m18866
+=== create IndirectContainer (membership: hasMemberRelation ex:member, insertedContentRelation foaf:primaryTopic)
+HTTP/1.1 201 Created
+Location: http://localhost:8686/ic18866/
+=== POST A: body has NO foaf:primaryTopic triple
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:46:51 GMT
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Location: http://localhost:8686/ic18866/a
+Content-Length: 0
+
+=== POST B: body has TWO foaf:primaryTopic triples
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:46:56 GMT
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Location: http://localhost:8686/ic18866/b
+Content-Length: 0
+
+=== POST C (control): exactly ONE foaf:primaryTopic triple
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:47:01 GMT
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Location: http://localhost:8686/ic18866/c
+Content-Length: 0
+
+=== GET membership resource
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/m18866>
+        ex:label   "membership resource" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:member  ex:t1 ;
+        ex:member  ex:t2 ;
+        ex:member  ex:t3 .
+=== GET indirect container
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/ic18866/>
+        ldp:insertedContentRelation  foaf:primaryTopic ;
+        ldp:hasMemberRelation        ex:member ;
+        ldp:membershipResource       <http://localhost:8686/m18866> ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:IndirectContainer ;
+        ldp:contains                 <http://localhost:8686/ic18866/a> ;
+        ldp:contains                 <http://localhost:8686/ic18866/b> ;
+        ldp:contains                 <http://localhost:8686/ic18866/c> .

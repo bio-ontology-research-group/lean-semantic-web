@@ -1,0 +1,10 @@
+PREFIX ex: <http://example.org/>
+# the query of the specification with $this := ex:a, $PATH := ex:p; $lessThan is NOT a parameter of sh:lessThanOrEquals, so it stays an unbound variable
+SELECT ?this ?value
+WHERE {
+	BIND (ex:a AS ?this)
+	?this ex:p ?value .
+	?this ?lessThan ?otherValue .
+	BIND (?value <= ?otherValue AS ?result) .
+	FILTER (!bound(?result) || !(?result)) .
+}

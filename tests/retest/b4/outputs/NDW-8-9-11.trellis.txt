@@ -1,0 +1,140 @@
+######## NDW-8
+HTTP/1.1 201 Created
+Location: http://localhost:8686/m32176
+container: http://localhost:8686/dc32176/
+== POST member a
+HTTP/1.1 201 Created
+Location: http://localhost:8686/dc32176/a
+== GET membership resource (before configuration change)
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/m32176>
+        ex:label  "mem" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:p1     <http://localhost:8686/dc32176/a> .
+== change hasMemberRelation ex:p1 -> ex:p2 on the container (GET etag, then PUT)
+etag: W/"02047f14d853c7d7051a1645ef8f7d2675e0b8a315680cc33bc62ea613b25a16"
+HTTP/1.1 204 No Content
+== GET membership resource (right after change)
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/m32176>
+        ex:label  "mem" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:p2     <http://localhost:8686/dc32176/a> .
+== POST member b
+HTTP/1.1 201 Created
+Location: http://localhost:8686/dc32176/b
+== GET membership resource (after adding b)
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/m32176>
+        ex:label  "mem" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:p2     <http://localhost:8686/dc32176/a> ;
+        ex:p2     <http://localhost:8686/dc32176/b> .
+
+######## NDW-9
+== POST to DirectContainer (full response headers)
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:53:48 GMT
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Location: http://localhost:8686/dc32176/d1
+Content-Length: 0
+
+== POST to IndirectContainer http://localhost:8686/ic32176/ (full response headers)
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:53:56 GMT
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Location: http://localhost:8686/ic32176/george
+Content-Length: 0
+
+== GET of the IndirectContainer itself (headers)
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 05:54:00 GMT
+Last-Modified: Sat, 12 Dec 2026 05:53:58 GMT
+Content-Type: text/turtle
+Link: <http://www.w3.org/ns/ldp#IndirectContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://localhost:8686/ic32176/>; rel="original timegate"
+Link: <http://localhost:8686/ic32176/?ext=timemap>; rel="timemap"; from="Sat, 12 Dec 2026 05:53:53 GMT"; until="Sat, 12 Dec 2026 05:53:53 GMT"; type="application/link-format"
+Link: <http://localhost:8686/ic32176/?version=1797054833>; rel="first last memento"; datetime="Sat, 12 Dec 2026 05:53:53 GMT"
+Link: <http://localhost:8686/ic32176/>; rel="self"
+Accept-Post: text/turtle,application/ld+json,application/n-triples,*/*
+Accept-Patch: application/sparql-update
+Vary: Accept,Accept-Datetime,Prefer
+ETag: W/"4359662d8533bc8d77879de246476fdb44e5822370f0b16a2b9ab121413d51cc"
+Allow: GET,HEAD,OPTIONS,PATCH,PUT,DELETE,POST
+Cache-Control: no-transform, must-revalidate, max-age=86400
+Content-Length: 0
+
+== OPTIONS on IndirectContainer
+HTTP/1.1 204 No Content
+Allow: GET,HEAD,OPTIONS,PATCH,PUT,DELETE,POST
+
+######## NDW-11
+container (isMemberOfRelation pattern): http://localhost:8686/mdc32176/
+child: http://localhost:8686/mdc32176/kid
+== GET child (membership triple has the child as subject)
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/mdc32176/kid>
+        ex:label     "kid" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:memberOf  <http://localhost:8686/m32176> .
+== GET membership resource
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/m32176>
+        ex:label   "mem" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:member  ex:george ;
+        ex:p2      <http://localhost:8686/dc32176/a> ;
+        ex:p2      <http://localhost:8686/dc32176/b> ;
+        ex:p2      <http://localhost:8686/dc32176/d1> .
+== DELETE child
+HTTP/1.1 204 No Content
+== GET child after delete
+HTTP/1.1 410 Gone
+== GET membership resource after delete
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/m32176>
+        ex:label   "mem" ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:RDFSource ;
+        ex:member  ex:george ;
+        ex:p2      <http://localhost:8686/dc32176/a> ;
+        ex:p2      <http://localhost:8686/dc32176/b> ;
+        ex:p2      <http://localhost:8686/dc32176/d1> .
+== GET container after delete
+@prefix ldp:   <http://www.w3.org/ns/ldp#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+<http://localhost:8686/mdc32176/>
+        ldp:membershipResource  <http://localhost:8686/m32176> ;
+        ldp:isMemberOfRelation  ex:memberOf ;
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  ldp:DirectContainer .
+
+######## NDW-11 control: hasMemberRelation pattern, DELETE of member
+== membership resource with member (p3 triple expected)
+        ex:p3      <http://localhost:8686/dcc32176/kid2> .
+HTTP/1.1 204 No Content
+== membership resource after DELETE (p3 triple expected gone)
+(no p3 triple)

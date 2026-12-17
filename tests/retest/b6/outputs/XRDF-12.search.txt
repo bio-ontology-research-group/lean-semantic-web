@@ -1,0 +1,7 @@
+## search of installed jars (Jena 6.3.0, RDF4J 5.1.4) for classes implementing RDF 1.2 interop encoding/decoding or RDF 1.2 RDFS axioms
+(end of class-name search; nothing listed above means no hit)
+## strings in Jena 6.3.0 jena-core / jena-arq jars mentioning rdfs:Proposition
+jena-core-6.3.0.jar: count 0
+jena-arq-6.3.0.jar: count 0
+## pyoxigraph / rdflib / owlrl python packages: grep for Proposition or interop
+(end)

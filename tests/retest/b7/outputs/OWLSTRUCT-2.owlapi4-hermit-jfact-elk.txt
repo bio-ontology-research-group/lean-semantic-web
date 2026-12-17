@@ -1,0 +1,58 @@
+#### OWLSTRUCT-2a-redefine-byte.ofn
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: ClassAssertion(DataSomeValuesFrom(<http://example.org/n#p> xsd:byte) <http://example.org/n#a>)
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: Declaration(Datatype(xsd:byte))
+  axiom: DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+OWL2DLProfile inProfile=false
+   violation UseOfBuiltInDatatypeInDatatypeDefinition: Use of OWL 2 builtin datatype in datatype definition [DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer))) in OntologyID(OntologyIRI(<http://example.org/n/ds1a>) VersionIRI(<null>))]
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+2026-12-12 08:46:03,263 ERROR uk.ac.manchester.cs.jfact.AxiomTranslator - JFact Kernel: unsupported operation 'OWLDatatypeDefinitionAxiom', axiom ignored: DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true
+#### OWLSTRUCT-2b-fresh-datatype-control.ofn
+  axiom: Declaration(Datatype(<http://example.org/n#big>))
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: DatatypeDefinition(<http://example.org/n#big> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: ClassAssertion(DataSomeValuesFrom(<http://example.org/n#p> <http://example.org/n#big>) <http://example.org/n#a>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+2026-12-12 08:46:04,589 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://example.org/n#big cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:46:04,592 ERROR uk.ac.manchester.cs.jfact.AxiomTranslator - JFact Kernel: unsupported operation 'OWLDatatypeDefinitionAxiom', axiom ignored: DatatypeDefinition(<http://example.org/n#big> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true
+#### OWLSTRUCT-2c-byte-builtin-control.ofn
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: ClassAssertion(DataSomeValuesFrom(<http://example.org/n#p> DatatypeRestriction(xsd:byte facetRestriction(minInclusive "200"^^xsd:integer))) <http://example.org/n#a>)
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=false
+ElkReasonerFactory null 0.0.0: consistent=true
+#### OWLSTRUCT-2d-redefine-byte-with-value.ofn
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: DataPropertyRange(<http://example.org/n#p> xsd:byte)
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: Declaration(Datatype(xsd:byte))
+  axiom: DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+  axiom: DataPropertyAssertion(<http://example.org/n#p> <http://example.org/n#a> "5"^^xsd:byte)
+OWL2DLProfile inProfile=false
+   violation UseOfBuiltInDatatypeInDatatypeDefinition: Use of OWL 2 builtin datatype in datatype definition [DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer))) in OntologyID(OntologyIRI(<http://example.org/n/ds1d>) VersionIRI(<null>))]
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+2026-12-12 08:46:23,604 ERROR uk.ac.manchester.cs.jfact.AxiomTranslator - JFact Kernel: unsupported operation 'OWLDatatypeDefinitionAxiom', axiom ignored: DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true
+#### OWLSTRUCT-2e-fresh-datatype-value-control.ofn
+  axiom: Declaration(Datatype(<http://example.org/n#big>))
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: DatatypeDefinition(<http://example.org/n#big> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: DataPropertyAssertion(<http://example.org/n#p> <http://example.org/n#a> "5"^^xsd:integer)
+  axiom: DataPropertyRange(<http://example.org/n#p> <http://example.org/n#big>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+2026-12-12 08:46:24,966 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://example.org/n#big cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:46:24,970 ERROR uk.ac.manchester.cs.jfact.AxiomTranslator - JFact Kernel: unsupported operation 'OWLDatatypeDefinitionAxiom', axiom ignored: DatatypeDefinition(<http://example.org/n#big> DatatypeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+JFactFactory JFact 1.2.1: consistent=true
+ElkReasonerFactory null 0.0.0: consistent=true

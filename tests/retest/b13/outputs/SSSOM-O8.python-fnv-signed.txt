@@ -1,0 +1,8 @@
+'café' length 4 chars unsigned 3DEBED05CEC75D80
+'café' length 4 chars signed-bytes 3DD99E8BD6BE2F97
+'café' length 5 octets unsigned E876610B40259A5D
+'café' length 5 octets signed-bytes E8FA19BA7B759B4A
+'caféé€' length 6 chars unsigned 0D55F58157561C3C
+'caféé€' length 6 chars signed-bytes 0DF268996A878247
+'caféé€' length 10 octets unsigned 24DCDD9173025D2C
+'caféé€' length 10 octets signed-bytes 240790F6ED532C21

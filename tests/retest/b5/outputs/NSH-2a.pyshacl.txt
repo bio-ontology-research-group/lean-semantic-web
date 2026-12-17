@@ -1,0 +1,42 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:Calvin ;
+            sh:resultMessage "Value does not have class ex:Company" ;
+            sh:resultPath ex:worksFor ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+            sh:sourceShape [ sh:class ex:Company ;
+                    sh:nodeKind sh:IRI ;
+                    sh:path ex:worksFor ] ;
+            sh:value ex:UntypedCompany ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:Alice ;
+            sh:resultMessage "Value does not match pattern '^\\d{3}-\\d{2}-\\d{4}$'" ;
+            sh:resultPath ex:ssn ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape _:n7ee69ce4f7d14d2d93a2a9df2d0baef5b1 ;
+            sh:value "987-65-432A" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:Calvin ;
+            sh:resultMessage "Node ex:Calvin is closed. It cannot have value: Literal(\"1971-07-07\", datatype=xsd:date)" ;
+            sh:resultPath ex:birthDate ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:ClosedConstraintComponent ;
+            sh:sourceShape ex:PersonShape ;
+            sh:value "1971-07-07"^^xsd:date ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:Bob ;
+            sh:resultMessage "More than 1 values on ex:Bob->ex:ssn" ;
+            sh:resultPath ex:ssn ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+            sh:sourceShape _:n7ee69ce4f7d14d2d93a2a9df2d0baef5b1 ] .
+_:n7ee69ce4f7d14d2d93a2a9df2d0baef5b1 sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:path ex:ssn ;
+    sh:pattern "^\\d{3}-\\d{2}-\\d{4}$" .

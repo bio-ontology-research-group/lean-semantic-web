@@ -1,0 +1,6 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-18.html
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+_:Nd5cc596364fb450a8c3bdb663f1677f3 <http://schema.org/location> <http://example.org/base#united> .
+_:Nd5cc596364fb450a8c3bdb663f1677f3 <http://schema.org/image> <http://example.org/Muse1.jpg> .
+_:Nd5cc596364fb450a8c3bdb663f1677f3 <http://schema.org/name> "Muse" .
+_:Nd5cc596364fb450a8c3bdb663f1677f3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicEvent> .

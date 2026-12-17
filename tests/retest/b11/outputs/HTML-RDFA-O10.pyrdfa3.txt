@@ -1,0 +1,22 @@
+=== v-10.html
+
+=== v-11.html
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== v-none.html
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== v-rdfa10.html
+
+=== v-unknown.html
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-dt10-v11.xhtml
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-dt10.xhtml
+
+=== x-dt11-v10.xhtml
+
+=== x-dt11.xhtml
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-nodt-v10.xhtml
+
+=== x-nodt.xhtml
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .

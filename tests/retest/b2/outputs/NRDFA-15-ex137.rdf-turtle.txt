@@ -1,0 +1,60 @@
+ERROR [line 8]      undefined prefix: {:production=>:pname, :token=>"dcterms"}: 
+FATAL [line 8]      recovery:   iri: []
+FATAL [line 8]      recovery:   verb: []
+FATAL [line 8]      recovery:   predicateObjectList: ";"
+FATAL [line 8]      recovery:   triples: ["."]
+FATAL [line 8]      recovery:   statement: ["."]
+ERROR [line 9]     Expected objectList: {:production=>:predicateObjectList, :token=>"."}: 
+FATAL [line 9]     recovery:   _predicateObjectList_5: []
+FATAL [line 9]     recovery:   predicateObjectList: ";"
+FATAL [line 9]     recovery:   triples: ["."]
+FATAL [line 9]     recovery:   statement: ["."]
+ERROR [line 10]      undefined prefix: {:production=>:pname, :token=>"dcterms"}: 
+FATAL [line 10]      recovery:   iri: []
+FATAL [line 10]      recovery:   verb: []
+FATAL [line 10]      recovery:   predicateObjectList: ";"
+FATAL [line 10]      recovery:   triples: ["."]
+FATAL [line 10]      recovery:   statement: ["."]
+ERROR [line 11]     Expected objectList: {:production=>:predicateObjectList, :token=>"."}: 
+FATAL [line 11]     recovery:   _predicateObjectList_5: []
+FATAL [line 11]     recovery:   predicateObjectList: ";"
+FATAL [line 11]     recovery:   triples: ["."]
+FATAL [line 11]     recovery:   statement: ["."]
+ERROR [line 12]      undefined prefix: {:production=>:pname, :token=>"dcterms"}: 
+FATAL [line 12]      recovery:   iri: []
+FATAL [line 12]      recovery:   verb: []
+FATAL [line 12]      recovery:   predicateObjectList: ";"
+FATAL [line 12]      recovery:   triples: ["."]
+FATAL [line 12]      recovery:   statement: ["."]
+ERROR [line 13]     Expected objectList: {:production=>:predicateObjectList, :token=>"."}: 
+FATAL [line 13]     recovery:   _predicateObjectList_5: []
+FATAL [line 13]     recovery:   predicateObjectList: ";"
+FATAL [line 13]     recovery:   triples: ["."]
+FATAL [line 13]     recovery:   statement: ["."]
+ERROR [line 15]     Lexer error: With input '"An error condition to be used when the document
+fails to be fully processed as a result of non-confo': Invalid token "\"An": {:production=>:_predicateObjectList_5, :token=>"\"An"}: 
+FATAL [line 15]     recovery:   _predicateObjectList_5: []
+FATAL [line 15]     recovery:   predicateObjectList: ";"
+FATAL [line 15]     recovery:   triples: ["."]
+FATAL [line 15]     recovery:   statement: ["."]
+ERROR [line 18]     Lexer error: With input '"A warning to be used
+when the value of a @vocab attribute cannot be dereferenced, hence the vocabula': Invalid token "\"A": {:production=>:_predicateObjectList_5, :token=>"\"A"}: 
+FATAL [line 18]     recovery:   _predicateObjectList_5: []
+FATAL [line 18]     recovery:   predicateObjectList: ";"
+FATAL [line 18]     recovery:   triples: ["."]
+FATAL [line 18]     recovery:   statement: ["."]
+ERROR [line 23]     Lexer error: With input '"A warning to be used when a CURIE prefix
+fails to be resolved.";
+rdfs:subClassOf rdfa:Warning .
+rdfa': Invalid token "\"A": {:production=>:_predicateObjectList_5, :token=>"\"A"}: 
+FATAL [line 23]     recovery:   _predicateObjectList_5: []
+FATAL [line 23]     recovery:   predicateObjectList: ";"
+FATAL [line 23]     recovery:   triples: ["."]
+FATAL [line 23]     recovery:   statement: ["."]
+ERROR [line 28]     Lexer error: With input '"Provides extra context for the error, e.g., http response,
+an XPointer/XPath information, or simply ': Invalid token "\"Provides": {:production=>:_predicateObjectList_5, :token=>"\"Provides"}: 
+FATAL [line 28]     recovery:   _predicateObjectList_5: []
+FATAL [line 28]     recovery:   predicateObjectList: ";"
+FATAL [line 28]     recovery:   triples: ["."]
+FATAL [line 28]     recovery:   statement: ["."]
+ERROR RDF::ReaderError: Errors found during processing

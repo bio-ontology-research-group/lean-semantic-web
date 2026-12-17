@@ -1,0 +1,6 @@
+[
+ ["control: start time agrees, attribute lists differ", "normalize([activity(a,t1,t2,[]), wasStartedBy(s,a,e,a1,t1,[p1])],J), J \\= invalid(_)."],
+ ["start times differ, attribute lists equal (both empty)", "normalize([activity(a,t1,t2,[]), wasStartedBy(s,a,e,a1,t3,[])],J), J = invalid(_)."],
+ ["start times differ, attribute lists differ ([] versus [p1])", "normalize([activity(a,t1,t2,[]), wasStartedBy(s,a,e,a1,t3,[p1])],J), J = invalid(_)."],
+ ["start times differ, activity attributes [q] versus [p1]", "normalize([activity(a,t1,t2,[q]), wasStartedBy(s,a,e,a1,t3,[p1])],J), J = invalid(_)."]
+]

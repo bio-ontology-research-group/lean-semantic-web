@@ -1,0 +1,4 @@
+reasoner=micro valid=true clean=true
+   ex:x rdf:type ex:C: false
+reasoner=full valid=true clean=true
+   ex:x rdf:type ex:C: false

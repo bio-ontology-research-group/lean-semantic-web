@@ -1,0 +1,20 @@
+library Eq4
+
+logic Propositional
+
+spec P1 =
+     prop p
+     . p
+end
+
+spec P2 =
+     prop q
+     . q
+end
+
+spec Med =
+     prop r
+end
+
+equivalence E : P1 <-> P2 = Med
+end

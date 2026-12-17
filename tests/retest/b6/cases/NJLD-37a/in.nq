@@ -1,0 +1,4 @@
+<http://example.org/s> <http://example.org/p> _:b0 .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "hello" .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#language> "en" .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> "rtl" .

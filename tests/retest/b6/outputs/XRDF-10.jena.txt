@@ -1,0 +1,66 @@
+Jena 5.2.0
+== RDFS level full
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | true    |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+== RDFS level default
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | false   |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+== RDFS level simple
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | false   |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+== no reasoner
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | false   |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+Jena 6.3.0
+== RDFS level full
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | true    |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+== RDFS level default
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | false   |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+== RDFS level simple
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | false   |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------
+== no reasoner
+--------------------------------------------------------------------------
+| row                                                          | present |
+==========================================================================
+| "1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)"           | false   |
+| "2 rdf:reifies a rdf:Property (RDF 1.2 axiom)"               | false   |
+| "3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | false   |
+--------------------------------------------------------------------------

@@ -1,0 +1,59 @@
+##### input: merged.ttl
+Jena OWL: valid=false clean=false
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = _:7368adf84bc9f8e7488ce1b4169af98c
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/ex613#lon>
+
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = _:5bdc1042f565180fd229e9d8d0e9ddf4
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/ex613#lat>
+
+  lat rdf:type rdfs:Literal inferred: true
+Jena OWLMicro: valid=false clean=false
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = _:5bdc1042f565180fd229e9d8d0e9ddf4
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/ex613#lat>
+
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = _:7368adf84bc9f8e7488ce1b4169af98c
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/ex613#lon>
+
+  lat rdf:type rdfs:Literal inferred: false
+Jena OWLMini: valid=false clean=false
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = _:5bdc1042f565180fd229e9d8d0e9ddf4
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/ex613#lat>
+
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = _:7368adf84bc9f8e7488ce1b4169af98c
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/ex613#lon>
+
+  lat rdf:type rdfs:Literal inferred: true
+##### input: control.ttl
+Jena OWL: valid=false clean=false
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = <http://example.org/c#a2>
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/c#lat>
+
+  lat rdf:type rdfs:Literal inferred: false
+Jena OWLMicro: valid=false clean=false
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = <http://example.org/c#a2>
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/c#lat>
+
+  lat rdf:type rdfs:Literal inferred: false
+Jena OWLMini: valid=false clean=false
+  Error ("range check"): "Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)"
+Culprit = <http://example.org/c#a2>
+Implicated node: <http://www.w3.org/2003/11/swrl#argument2>
+Implicated node: <http://example.org/c#lat>
+
+  lat rdf:type rdfs:Literal inferred: false

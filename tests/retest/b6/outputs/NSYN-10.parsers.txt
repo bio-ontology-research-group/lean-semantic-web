@@ -1,0 +1,189 @@
+## rdflib
+rdflib 7.2.1
+NSYN-10.ex24.printed.ttl ERROR BadSyntax at line 8 of <>: Bad syntax (Prefix ":" not bound) at ^ in: "...b'  rdf:first  3E1 ;\n          rdf:rest   rdf:nil .\n    _:b0  '^b':p         "w" . \n'"
+NSYN-10.ex26.printed.ttl ERROR BadSyntax at line 5 of <>: Bad syntax (Prefix ":" not bound) at ^ in: "...b'    rdf:rest   _:b1 .\n    _:b1  rdf:first  _:b2 .\n    _:b2  '^b':p         :q .\n    _:b1  rdf:rest   _:b3 .\n    _:b3  rdf:fi'..."
+NSYN-10.ex24.fixed.ttl OK 7 type=Dataset
+    _:b <http://example.org/p> "w" | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "30.0"^^<http://www.w3.org/2001/XMLSchema#double> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+NSYN-10.ex26.fixed.ttl OK 9 type=Dataset
+    _:b <http://example.org/p> <http://example.org/q> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+## pyoxigraph
+pyoxigraph 0.5.14
+NSYN-10.ex24.printed.ttl ERROR SyntaxError Parser error at line 8 between columns 11 and 13: The prefix : has not been declared (line 8)
+NSYN-10.ex26.printed.ttl ERROR SyntaxError Parser error at line 5 between columns 11 and 13: The prefix : has not been declared (line 5)
+NSYN-10.ex24.fixed.ttl OK 7
+    _:b0 <http://example.org/p> "w"
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b2
+    _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double>
+    _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+NSYN-10.ex26.fixed.ttl OK 9
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b2
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b3
+    _:b2 <http://example.org/p> <http://example.org/q>
+    _:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b4
+    _:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+## N3.js 2.13.12 (Turtle)
+NSYN-10.ex24.printed.ttl ERROR Undefined prefix ":" on line 8.
+NSYN-10.ex26.printed.ttl ERROR Undefined prefix ":" on line 5.
+NSYN-10.ex24.fixed.ttl OK 7
+    _:b <http://example.org/p> "w"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+NSYN-10.ex26.fixed.ttl OK 9
+    _:b <http://example.org/p> <http://example.org/q> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+NSYN-10.ex24.printed.ttl ERROR RDFParseException Default namespace used but not defined [line 8]
+NSYN-10.ex26.printed.ttl ERROR RDFParseException Default namespace used but not defined [line 5]
+NSYN-10.ex24.fixed.ttl OK 7
+    _:b <http://example.org/p> "w"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+NSYN-10.ex26.fixed.ttl OK 9
+    _:b <http://example.org/p> <http://example.org/q> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+## Jena riot 6.3.0
+NSYN-10.ex24.printed.ttl
+    _:B9888bd518c6404164abb1c2be7fb6446 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B9888bd518c6404164abb1c2be7fb6446 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bde67651ca72bb49f48f07bab3cc2c2df .
+    _:Bde67651ca72bb49f48f07bab3cc2c2df <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:Bde67651ca72bb49f48f07bab3cc2c2df <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Be65c49fb7ef873a3b8be7f3e87e74954 .
+    _:Be65c49fb7ef873a3b8be7f3e87e74954 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:Be65c49fb7ef873a3b8be7f3e87e74954 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    08:42:54 ERROR riot            :: [line: 8, col: 11] Undefined prefix: 
+NSYN-10.ex26.printed.ttl
+    _:B6bc4970ecb646f96e9af1530492e3c84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B6bc4970ecb646f96e9af1530492e3c84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bbbb8ad34103df3820110f3e1f262b487 .
+    _:Bbbb8ad34103df3820110f3e1f262b487 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B352ef511ad88bf010eb14955be56baf9 .
+    08:42:54 ERROR riot            :: [line: 5, col: 11] Undefined prefix: 
+NSYN-10.ex24.fixed.ttl
+    _:B389a93e2d1d501860042e1291e2ad571 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B389a93e2d1d501860042e1291e2ad571 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B824a69088b149e2ead5fff80ea16b47c .
+    _:B824a69088b149e2ead5fff80ea16b47c <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:B824a69088b149e2ead5fff80ea16b47c <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bb0c3e7880ca6143dbbda7edf162e7e2f .
+    _:Bb0c3e7880ca6143dbbda7edf162e7e2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:Bb0c3e7880ca6143dbbda7edf162e7e2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B389a93e2d1d501860042e1291e2ad571 <http://example.org/p> "w" .
+NSYN-10.ex26.fixed.ttl
+    _:Bd3e9ec94aba6da7f55f4ad91469b71b8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:Bd3e9ec94aba6da7f55f4ad91469b71b8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B7fd337d2a852a65cf71db58535141bfd .
+    _:B7fd337d2a852a65cf71db58535141bfd <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:Bf350d5d0b531f42b9b76ef1c90ec23fe .
+    _:Bf350d5d0b531f42b9b76ef1c90ec23fe <http://example.org/p> <http://example.org/q> .
+    _:B7fd337d2a852a65cf71db58535141bfd <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bfa782b99e34d85d4d5a73ebdca78c52e .
+    _:Bfa782b99e34d85d4d5a73ebdca78c52e <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B0c330627cd8cc82fb895cf404ec61ef6 .
+    _:B0c330627cd8cc82fb895cf404ec61ef6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B0c330627cd8cc82fb895cf404ec61ef6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:Bfa782b99e34d85d4d5a73ebdca78c52e <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+## Jena riot 5.2.0
+NSYN-10.ex24.printed.ttl
+    08:42:57 ERROR riot            :: [line: 8, col: 11] Undefined prefix: 
+    _:Baae62d0702433b7416a6caee11089ed4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:Baae62d0702433b7416a6caee11089ed4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B03a8a6fa3d5ec97e11b64eaf915244a4 .
+    _:B03a8a6fa3d5ec97e11b64eaf915244a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:B03a8a6fa3d5ec97e11b64eaf915244a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B391e01d5596cd18f3830ec8855f68bc7 .
+    _:B391e01d5596cd18f3830ec8855f68bc7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:B391e01d5596cd18f3830ec8855f68bc7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+NSYN-10.ex26.printed.ttl
+    08:42:58 ERROR riot            :: [line: 5, col: 11] Undefined prefix: 
+    _:B1ce7120cfb2ff3e33285aeaad31353ab <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B1ce7120cfb2ff3e33285aeaad31353ab <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bf9eafb59ceb72f7406144b036764e5f3 .
+    _:Bf9eafb59ceb72f7406144b036764e5f3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:Bdcb00459e9ee58b42a70c49a5294a8fc .
+NSYN-10.ex24.fixed.ttl
+    _:B9e0350859cf36f9ae951191da6807307 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B9e0350859cf36f9ae951191da6807307 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B80b35a7f9a06f98aa80089e1f436e53b .
+    _:B80b35a7f9a06f98aa80089e1f436e53b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:B80b35a7f9a06f98aa80089e1f436e53b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B1dd8c4c0c7afc62aea92f6668e36a563 .
+    _:B1dd8c4c0c7afc62aea92f6668e36a563 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:B1dd8c4c0c7afc62aea92f6668e36a563 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B9e0350859cf36f9ae951191da6807307 <http://example.org/p> "w" .
+NSYN-10.ex26.fixed.ttl
+    _:B22c1d5b416bad788c67f1b8b05892566 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B22c1d5b416bad788c67f1b8b05892566 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B5000aaf11d30edd93eff35ccee5d56a4 .
+    _:B5000aaf11d30edd93eff35ccee5d56a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B890cedafbe19d90c2de6eab2b59d7941 .
+    _:B890cedafbe19d90c2de6eab2b59d7941 <http://example.org/p> <http://example.org/q> .
+    _:B5000aaf11d30edd93eff35ccee5d56a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B6266f9ed3227d490a3756446fdcfa3b8 .
+    _:B6266f9ed3227d490a3756446fdcfa3b8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B846e6f6161f15066a37d0fd68ab5ce5a .
+    _:B846e6f6161f15066a37d0fd68ab5ce5a <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B846e6f6161f15066a37d0fd68ab5ce5a <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B6266f9ed3227d490a3756446fdcfa3b8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+## rapper 2.0.16 (turtle)
+NSYN-10.ex24.printed.ttl
+    rapper: Error -  - The namespace prefix in ":p" was not declared.
+    rapper: Error - URI NSYN-10.ex24.printed.ttl:7 - Failed to convert qname :p to URI
+    rapper: Error - URI NSYN-10.ex24.printed.ttl:7 - syntax error, unexpected end of file, expecting a or URI literal or QName
+    rapper: Failed to parse file $DATA/semweb-audit-scratch/retest/b6/cases/NSYN-10.ex24.printed.ttl turtle content
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b2 .
+    _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+NSYN-10.ex26.printed.ttl
+    rapper: Error -  - The namespace prefix in ":p" was not declared.
+    rapper: Error - URI NSYN-10.ex26.printed.ttl:4 - Failed to convert qname :p to URI
+    rapper: Error - URI NSYN-10.ex26.printed.ttl:4 - syntax error, unexpected end of file, expecting a or URI literal or QName
+    rapper: Failed to parse file $DATA/semweb-audit-scratch/retest/b6/cases/NSYN-10.ex26.printed.ttl turtle content
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b2 .
+NSYN-10.ex24.fixed.ttl
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b2 .
+    _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:b0 <http://example.org/p> "w" .
+NSYN-10.ex26.fixed.ttl
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b2 .
+    _:b2 <http://example.org/p> <http://example.org/q> .
+    _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b3 .
+    _:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b4 .
+    _:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .

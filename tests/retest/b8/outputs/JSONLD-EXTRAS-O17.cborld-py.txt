@@ -1,0 +1,5 @@
+== property-scoped context on p; sibling without @context; nested node without @context
+input  : {"@context":"https://ex.org/scoped","plain":{"q":"1"},"p":{"q":"2","p":{"q":"3"}},"q":"4"}
+cbor   : d9cb1d8201a4007568747470733a2f2f65782e6f72672f73636f7065641866a21866a1186a6133186a61321868a1186a6131186a6134
+decoded: {"@context":"https://ex.org/scoped","p":{"p":{"q":"3"},"q":"2"},"plain":{"q":"1"},"q":"4"}
+same document (ignoring key order): True

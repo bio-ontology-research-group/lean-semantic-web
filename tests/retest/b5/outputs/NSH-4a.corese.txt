@@ -1,0 +1,14 @@
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:6d91d336-7a59-4a55-bfaf-1549bd05151a> a sh:ValidationResult ;
+  sh:focusNode ns1:a ;
+  sh:resultMessage "Fail at: [sh:in () ;\n  sh:path <http://example.org/p>]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:InConstraintComponent ;
+  sh:sourceShape _:b0 ;
+  sh:value "x" .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:6d91d336-7a59-4a55-bfaf-1549bd05151a> .

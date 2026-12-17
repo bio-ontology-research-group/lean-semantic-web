@@ -1,0 +1,3 @@
+DID URL ...#key-1 -> dereferenced {"id":"did:example:123#key-1","type":"Multikey","controller":"did:example:123"}
+DID URL ...#key-2 -> dereferenced {"id":"#key-2","type":"Multikey","controller":"did:example:123"}
+resolveFragment(doc,"key-1") = {"id":"did:example:123#key-1","type":"Multikey","controller":"did:example:123"}

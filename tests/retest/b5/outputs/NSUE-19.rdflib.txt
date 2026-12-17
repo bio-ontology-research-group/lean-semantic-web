@@ -1,0 +1,5 @@
+rdflib 7.6.0
+input '6'                    int       -> n3="6"^^<http://www.w3.org/2001/XMLSchema#int>  ill_typed=False  value=6
+input '06'                   int       -> n3="6"^^<http://www.w3.org/2001/XMLSchema#int>  ill_typed=False  value=6
+input '6'                    integer   -> n3="6"^^<http://www.w3.org/2001/XMLSchema#integer>  ill_typed=False  value=6
+input '6'                    decimal   -> n3="6"^^<http://www.w3.org/2001/XMLSchema#decimal>  ill_typed=False  value=Decimal('6')

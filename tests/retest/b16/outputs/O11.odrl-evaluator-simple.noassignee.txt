@@ -1,0 +1,7 @@
+# odrl-evaluator 0.6.0 simple engine; obligation noassignee; request: alice compensate doc
+
+<urn:uuid:3b1aa24f-d478-46be-a837-a5f0f4445805> a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2025-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:pol42;
+    report:policyRequest <urn:uuid:0eb73dfb-cdc2-4923-a17f-185e604d67b8>.
+

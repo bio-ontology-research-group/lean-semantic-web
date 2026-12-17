@@ -1,0 +1,8 @@
+xs:date("2002-12-25Z") cast as xs:gMonthDay  =>  --12-25Z
+xs:date("2002-12-25") cast as xs:gMonthDay  =>  --12-25
+xs:dateTime("2002-12-25T10:00:00-05:00") cast as xs:gMonthDay  =>  --12-25-05:00
+xs:date("2002-12-25Z") cast as xs:gYearMonth  =>  2002-12Z
+xs:dateTime("2002-12-25T10:00:00-05:00") cast as xs:gYearMonth  =>  2002-12-05:00
+xs:date("2002-12-25Z") cast as xs:gYear  =>  2002Z
+xs:gYearMonth(fn:concat('--', "12", '-', "25", "Z"))  =>  Error on line 1 column 48 of file:$DATA/owl2verify-semweb/tests/new-query-shapes/:   FORG0001  Cannot convert '--12-25Z' to a gYearMonth Query failed with dynamic error: Cannot convert '--12-25Z' to a gYearMonth 
+xs:gMonthDay(fn:concat('--', "12", '-', "25", "Z"))  =>  --12-25Z

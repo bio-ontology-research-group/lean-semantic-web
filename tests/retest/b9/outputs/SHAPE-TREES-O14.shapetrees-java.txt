@@ -1,0 +1,38 @@
+PLANT request body (one assignment, the root assignment):
+@prefix st: <http://www.w3.org/ns/shapetrees#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix ldp: <http://www.w3.org/ns/ldp#> .
+<http://ex/data/.shapetree> a st:Manager ; st:hasAssignment <http://ex/data/.shapetree#a1> .
+<http://ex/data/.shapetree#a1> a st:Assignment ; st:assigns <http://ex/t#Root> ; st:manages <http://ex/data/> ; st:hasRootAssignment <http://ex/data/.shapetree#a1> .
+
+plant result: valid=true message=Assignment successful.
+--- after plant
+  request: CREATE http://ex/data/sub/g.ttl.shapetree
+  request: CREATE http://ex/data/sub/.shapetree
+  request: CREATE http://ex/data/f.ttl.shapetree
+  request: CREATE http://ex/data/.shapetree
+  manager http://ex/data/sub/g.ttl.shapetree :
+      assignment http://ex/data/sub/g.ttl.shapetree#lKIdnXX4 assigns http://ex/t#File}
+      (1 assignment(s) in this manager)
+  manager http://ex/data/sub/.shapetree :
+      assignment http://ex/data/sub/.shapetree#OYr0eG66 assigns http://ex/t#Sub
+      (1 assignment(s) in this manager)
+  manager http://ex/data/f.ttl.shapetree :
+      assignment http://ex/data/f.ttl.shapetree#uxVLiqaM assigns http://ex/t#File
+      (1 assignment(s) in this manager)
+  manager http://ex/data/.shapetree :
+      assignment http://ex/data/.shapetree#a1 assigns http://ex/t#Root
+      (1 assignment(s) in this manager)
+(re-seeded Turtle managers: root assignment a1 on /data/, non-root assignment s1 on /data/sub/)
+unplant at non-root (DELETE sub manager): ShapeTreeException status=422 Cannot remove non-root assignment: http://ex/data/sub/.shapetree#s1. Must unplant root assignment at: http://ex/data/.shapetree#a1
+--- after attempted non-root unplant
+  manager http://ex/data/sub/g.ttl.shapetree :
+      assignment http://ex/data/sub/g.ttl.shapetree#lKIdnXX4 assigns http://ex/t#File}
+      (1 assignment(s) in this manager)
+  manager http://ex/data/sub/.shapetree :
+      assignment ; assigns http://ex/t#Sub
+      (1 assignment(s) in this manager)
+  manager http://ex/data/f.ttl.shapetree :
+      assignment http://ex/data/f.ttl.shapetree#uxVLiqaM assigns http://ex/t#File
+      (1 assignment(s) in this manager)
+  manager http://ex/data/.shapetree :
+      assignment ; assigns http://ex/t#Root
+      (1 assignment(s) in this manager)

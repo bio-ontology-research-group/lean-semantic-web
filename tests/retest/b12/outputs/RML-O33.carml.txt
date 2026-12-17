@@ -1,0 +1,12 @@
+io.carml.functions.FunctionEvaluationException: no function registered for function IRI [http://w3id.org/rml/fn/isNull]
+	at io.carml.functions.FunctionExecutionSupport.lambda$lookupFunction$0(FunctionExecutionSupport.java:402)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at io.carml.functions.FunctionExecutionSupport.lookupFunction(FunctionExecutionSupport.java:401)
+	at io.carml.functions.FunctionExecutionSupport.evaluateConditionFunctionExecution(FunctionExecutionSupport.java:347)
+	at io.carml.functions.FunctionExecutionSupport.evaluateCondition(FunctionExecutionSupport.java:300)
+	at io.carml.functions.FunctionExecutionSupport.anyConditionFails(FunctionExecutionSupport.java:270)
+	at io.carml.engine.rdf.RdfExpressionMapEvaluation.conditionsHold(RdfExpressionMapEvaluation.java:232)
+	at io.carml.engine.rdf.RdfTermGeneratorFactory.lambda$getConstantGenerator$1(RdfTermGeneratorFactory.java:234)
+	at io.carml.engine.rdf.RdfPredicateObjectMapper.evaluateEagerObjects(RdfPredicateObjectMapper.java:474)
+	at io.carml.engine.rdf.RdfPredicateObjectMapper.evaluatePom(RdfPredicateObjectMapper.java:398)
+	at io.carml.engine.rdf.RdfPredicateObjectMapper.mapToBytes(RdfPredicateObjectMapper.java:574)

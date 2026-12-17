@@ -1,0 +1,51 @@
+## 10a
+SelectQuery(
+    p = Project(
+        p = LeftJoin(
+            p1 = BGP(
+                triples = [(rdflib.term.Variable('x'), rdflib.term.URIRef('http://example.org/p'), rdflib.term.Variable('v'))]
+                _vars = {rdflib.term.Variable('v'), rdflib.term.Variable('x')}
+                )
+            p2 = BGP(
+                triples = [(rdflib.term.Variable('x'), rdflib.term.URIRef('http://example.org/q'), rdflib.term.Variable('w'))]
+                _vars = {rdflib.term.Variable('x'), rdflib.term.Variable('w')}
+                )
+            expr = RelationalExpression(
+                expr = w
+                op = >
+                other = 1
+                _vars = set()
+                )
+            _vars = {rdflib.term.Variable('v'), rdflib.term.Variable('x'), rdflib.term.Variable('w')}
+            )
+        PV = [rdflib.term.Variable('v'), rdflib.term.Variable('x'), rdflib.term.Variable('w')]
+        _vars = {rdflib.term.Variable('v'), rdflib.term.Variable('x'), rdflib.term.Variable('w')}
+        )
+    datasetClause = None
+    PV = [rdflib.term.Variable('v'), rdflib.term.Variable('x'), rdflib.term.Variable('w')]
+    _vars = {rdflib.term.Variable('v'), rdflib.term.Variable('x'), rdflib.term.Variable('w')}
+    )
+## 10b
+SelectQuery(
+    p = Project(
+        p = Extend(
+            p = BGP(
+                triples = [(rdflib.term.Variable('s'), rdflib.term.URIRef('http://example.org/p'), rdflib.term.Variable('v'))]
+                _vars = {rdflib.term.Variable('s'), rdflib.term.Variable('v')}
+                )
+            expr = MultiplicativeExpression(
+                expr = 2
+                op = ['*']
+                other = [rdflib.term.Variable('v')]
+                _vars = {rdflib.term.Variable('v')}
+                )
+            var = v2
+            _vars = {rdflib.term.Variable('s'), rdflib.term.Variable('v'), rdflib.term.Variable('v2')}
+            )
+        PV = [rdflib.term.Variable('s'), rdflib.term.Variable('v'), rdflib.term.Variable('v2')]
+        _vars = {rdflib.term.Variable('s'), rdflib.term.Variable('v'), rdflib.term.Variable('v2')}
+        )
+    datasetClause = None
+    PV = [rdflib.term.Variable('s'), rdflib.term.Variable('v'), rdflib.term.Variable('v2')]
+    _vars = {rdflib.term.Variable('s'), rdflib.term.Variable('v'), rdflib.term.Variable('v2')}
+    )

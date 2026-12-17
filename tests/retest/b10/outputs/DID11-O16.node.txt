@@ -1,0 +1,8 @@
+digitalbazaar ed25519 -> OK, document fields: @context,id,verificationMethod,authentication,assertionMethod,capabilityDelegation,capabilityInvocation | keyAgreement: "none"
+digitalbazaar p256 -> ERROR Unsupported "multibaseMultikeyHeader", "zDna".
+digitalbazaar secp256k1 -> ERROR Unsupported "multibaseMultikeyHeader", "zQ3s".
+digitalbazaar x25519 -> ERROR Unsupported "multibaseMultikeyHeader", "z6LS".
+key-did-resolver ed25519 -> error: none keyAgreement: [{"id":"did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK#z6LSj72tK8brWgZja8NLRwPigth2T9QRiG1
+key-did-resolver p256 -> error: none keyAgreement: "none"
+key-did-resolver secp256k1 -> error: none keyAgreement: "none"
+key-did-resolver x25519 -> error: invalidDid keyAgreement: n/a (no document)

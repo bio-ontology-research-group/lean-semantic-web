@@ -1,0 +1,4 @@
+<http://example.org/s> <http://example.org/a> _:N6e92555586aa4235b369d22bff0fcfbf  .
+<http://example.org/s> <http://example.org/z> _:Nae6d32b46fea40c2bdb310f0f25b4de4  .
+_:N6e92555586aa4235b369d22bff0fcfbf <http://example.org/n> "a-node"  .
+_:Nae6d32b46fea40c2bdb310f0f25b4de4 <http://example.org/n> "z-node"  .

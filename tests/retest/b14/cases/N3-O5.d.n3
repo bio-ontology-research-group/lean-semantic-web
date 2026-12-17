@@ -1,0 +1,3 @@
+@prefix : <http://e/> .
+@prefix id: <http://e/id#> .
+:s :q [ id:x :o ; :p :o2 ] .

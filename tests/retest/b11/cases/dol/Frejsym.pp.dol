@@ -1,0 +1,12 @@
+library Frejsym
+
+logic CASL
+
+spec Both =
+     sort  s
+     preds p, q : s
+end
+
+spec Rej =
+     Both reject p
+end

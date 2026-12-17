@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT * { ?x :p :o MINUS { ?y :p :o } }

@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+# first SERVICE is SILENT and dead, second is not silent and dead: the query must fail
+SELECT * { SERVICE SILENT <http://127.0.0.1:38559/dead1> { ?s :p ?o } SERVICE <http://127.0.0.1:38559/dead2> { ?s :q ?o2 } }

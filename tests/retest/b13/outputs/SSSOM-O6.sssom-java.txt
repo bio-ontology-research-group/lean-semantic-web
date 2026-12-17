@@ -1,0 +1,30 @@
+similarity_score=0.0625 hash=0C42FBCC46C323AA
+similarity_score=-0.0625 hash=5C3ADBA6273E561B
+similarity_score=0.3125 hash=9A1E1639CCA6E61D
+similarity_score=-0.3125 hash=560882D806C126D9
+similarity_score=0.7835 hash=E1D6DD66C1E326B8
+similarity_score=-0.7835 hash=9966228FDA889FE0
+similarity_score=0.7832 hash=95294AB8F39A9488
+similarity_score=-0.7832 hash=B95AE8B2476C5114
+similarity_score=0.7836 hash=9E3273BEBEF06BAE
+similarity_score=-0.7836 hash=5E9783F867ACBF6F
+similarity_score=0.5 hash=0AD5C9C61F9063E0
+similarity_score=0.1875 hash=A01AF831E8675DAE
+similarity_score=-0.1875 hash=62A9FC38FF67FBD3
+-- TSV writer output
+#mapping_set_id: https://example.org/sets/x
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	similarity_score
+http://example.org/s0	skos:exactMatch	http://example.org/o0	semapv:LexicalMatching	0.063
+http://example.org/s1	skos:exactMatch	http://example.org/o1	semapv:LexicalMatching	-0.063
+http://example.org/s10	skos:exactMatch	http://example.org/o10	semapv:LexicalMatching	0.5
+http://example.org/s11	skos:exactMatch	http://example.org/o11	semapv:LexicalMatching	0.188
+http://example.org/s12	skos:exactMatch	http://example.org/o12	semapv:LexicalMatching	-0.188
+http://example.org/s2	skos:exactMatch	http://example.org/o2	semapv:LexicalMatching	0.313
+http://example.org/s3	skos:exactMatch	http://example.org/o3	semapv:LexicalMatching	-0.313
+http://example.org/s4	skos:exactMatch	http://example.org/o4	semapv:LexicalMatching	0.783
+http://example.org/s5	skos:exactMatch	http://example.org/o5	semapv:LexicalMatching	-0.783
+http://example.org/s6	skos:exactMatch	http://example.org/o6	semapv:LexicalMatching	0.783
+http://example.org/s7	skos:exactMatch	http://example.org/o7	semapv:LexicalMatching	-0.783
+http://example.org/s8	skos:exactMatch	http://example.org/o8	semapv:LexicalMatching	0.784
+http://example.org/s9	skos:exactMatch	http://example.org/o9	semapv:LexicalMatching	-0.784

@@ -1,0 +1,282 @@
+{
+ "CONTROLLED-IDS-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "base58 encoding of \"foobar\" and of a 34-byte did:key payload, size rule read literally",
+   "text": "bytes \"foobar\" (66 6f 6f 62 61 72)\nsize (Example 18) = floor(n * log(256)/log(58) + 1)\nsize (literal text) = integer(log(256)/log(58)) * n + 1",
+   "file": "cases/O5_O8_baseconv.py"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (Python)",
+    "version": "0.3.1.post4",
+    "behaviour": "Encodes \"foobar\" as t1Zv2yaZ; the Example 18 code with its floating-point size gives the same.",
+    "output": "n= 6 size(example)= 9 size(literal)= 7 library='t1Zv2yaZ' example='t1Zv2yaZ' literal='Zv2yaZ' -> literal WRONG",
+    "cluster": "A"
+   },
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Same: t1Zv2yaZ; the size reserved is 9 cells.",
+    "output": "n=6 size example/literal 9/7 library t1Zv2yaZ | example t1Zv2yaZ | literal Zv2yaZ WRONG",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No real library follows the literal wording: all use a fractional size factor, and reading step 3 with integer arithmetic only would truncate the result (for example Zv2yaZ instead of t1Zv2yaZ for \"foobar\")."
+ },
+ "CONTROLLED-IDS-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "base58 decode of 115Q (bytes 00 00 ff) and 1ZiCa (00 61 62 63), step 8 offset read as written",
+   "text": "decode \"115Q\": expected 0000ff\ncopy start offset = zeroes (code of Example 19) or zeroes + 1 (text of step 8)",
+   "file": "cases/O5_O8_baseconv.py"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (Python)",
+    "version": "0.3.1.post4",
+    "behaviour": "Decodes 1ZiCa to 00616263 (the correct bytes); the Example 19 code writes from index zeroes and agrees.",
+    "output": "input=00616263 enc='1ZiCa' library=00616263 offset=zeroes -> 00616263 offset=zeroes+1 -> 00006162 plus_one WRONG",
+    "cluster": "A"
+   },
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Same correct bytes for 1ZiCa; Example 19 with offset zeroes gives 00616263.",
+    "output": "input 00616263 enc 1ZiCa offset=zeroes -> 00616263 | offset=zeroes+1 -> 00006162",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Nobody implements the \"plus 1\" of step 8; the libraries decode correctly, and following the sentence literally corrupts the output (00616263 turns into 00006162)."
+ },
+ "DID11-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "did:key with and without a version component",
+   "text": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK\ndid:key:1:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+   "file": "node/O13_version.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/did-method-key",
+    "version": "5.3.0",
+    "behaviour": "Resolves the form without a version; rejects \"did:key:1:...\" as unsupported.",
+    "output": "digitalbazaar did:key:z6MkhaXgBZDvot... -> OK id=did:key:z6MkhaXgBZDvot...\ndigitalbazaar did:key:1:z6MkhaXgBZDv... -> ERROR Unsupported \"multibaseMultikeyHeader\", \"1:z6\".",
+    "cluster": "A"
+   },
+   {
+    "tool": "key-did-resolver",
+    "version": "4.0.0",
+    "behaviour": "Resolves the form without a version; \"did:key:1:...\" gives error invalidDid.",
+    "output": "key-did-resolver did:key:1:z6MkhaXgBZDv... -> error: invalidDid doc id: null",
+    "cluster": "A"
+   },
+   {
+    "tool": "didkit (Spruce, Rust)",
+    "version": "0.3.3",
+    "behaviour": "Resolves the form without a version; \"did:key:1:...\" gives invalidDid.",
+    "output": "did:key:1:z6MkhaXgBZDv -> ERROR invalidDid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three libraries accept only the version-less identifier that the ABNF describes and reject an explicit version 1, so the version step of the algorithm is never exercised."
+ },
+ "DID11-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "did:key for Ed25519, P-256 and secp256k1 keys, asking for key agreement",
+   "text": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK (Ed25519, 0xed)\ndid:key:zDnaerDaTF5BXEavCrfRZEk316dpbLsfPDZ3WJ5hRTPFU2169 (P-256)\ndid:key:zQ3shokFTS3brHcDQrn82RUDfCZESWL1ZdCEJwekUDPQiYBme (secp256k1)",
+   "file": "node/O16_derive.mjs"
+  },
+  "impls": [
+   {
+    "tool": "key-did-resolver",
+    "version": "4.0.0",
+    "behaviour": "For the Ed25519 key it adds a derived X25519 key-agreement key; for P-256 and secp256k1 it adds no key-agreement entry at all (no garbage key).",
+    "output": "key-did-resolver p256 -> error: none keyAgreement: \"none\"\nkey-did-resolver secp256k1 -> error: none keyAgreement: \"none\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "didkit (Spruce, Rust)",
+    "version": "0.3.3",
+    "behaviour": "No key agreement for P-256 or secp256k1 either (nothing is derived for non-Ed25519 keys).",
+    "output": "didkit p256 -> OK verificationMethod count 1 keyAgreement: \"none\"\ndidkit secp256k1 -> OK verificationMethod count 1 keyAgreement: \"none\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-method-key",
+    "version": "5.3.0",
+    "behaviour": "With only the Ed25519 reader registered (as in its documented setup), the other key types are refused, so no key-agreement key is made for them.",
+    "output": "digitalbazaar p256 -> ERROR Unsupported \"multibaseMultikeyHeader\", \"zDna\".\ndigitalbazaar secp256k1 -> ERROR Unsupported \"multibaseMultikeyHeader\", \"zQ3s\".",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tested resolver produces an encryption key for a codec other than Ed25519; they either omit key agreement or refuse the key, so the unconditional last steps are never reached with a non-0xed codec (the text leaves that case undefined, the libraries leave it out)."
+ },
+ "VCALM-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "acceptedIssuers items in three forms, checked against both schemas",
+   "text": "acceptedIssuers: [ \"did:web:different-issuer.example\" ] and [ {\"id\": ...} ], [ {\"issuer\": ...} ]\nvalidated against the 3.6 request schema and against qbe.json",
+   "file": "cases/O11_12_13_accepted.py"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema + qbe.json",
+    "version": "4.26.0",
+    "behaviour": "The linked qbe.json schema accepts a URL string and an {id} object, and rejects the {issuer} object printed in the 3.6 tables.",
+    "output": "string URL (3.4.2 item 1)                                      qbe.json: VALID   3.6 VPR schema: INVALID ('did:web:different-issuer.example' is not of type )\nobject {id} (item 2)                                           qbe.json: VALID   3.6 VPR schema: VALID\nobject {issuer} (3.6 tables)                                   qbe.json: INVALID   3.6 VPR schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv + qbe.json",
+    "version": "8.20.0",
+    "behaviour": "Same as the Python validator.",
+    "output": "string URL                                                     qbe.json: VALID   3.6 VPR schema: INVALID\nobject {issuer} (3.6 tables)                                   qbe.json: INVALID   3.6 VPR schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "openapi-schema-validator + 3.6 request schema",
+    "version": "0.9.0",
+    "behaviour": "The schema printed in 3.6 rejects a plain URL string (Example 5 uses one) and accepts an {id} object only because it does not constrain the members.",
+    "output": "string URL (3.4.2 item 1)                                      qbe.json: VALID   3.6 VPR schema: INVALID ('did:web:different-issuer.example' is not of type )",
+    "cluster": "B"
+   },
+   {
+    "tool": "ajv + 3.6 request schema",
+    "version": "8.20.0",
+    "behaviour": "Same as the Python validator: string rejected, {id} and {issuer} objects accepted.",
+    "output": "string URL                                                     qbe.json: VALID   3.6 VPR schema: INVALID\nobject {issuer} (3.6 tables)                                   qbe.json: INVALID   3.6 VPR schema: VALID",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Under the 3.6 schema a plain URL string is invalid while under 3.4.2 prose and qbe.json it is valid, and {issuer} is accepted by one and not the other.",
+  "summary": "The same Example 5 style request is valid under qbe.json but a plain-string issuer is rejected by the request schema printed in 3.6, so the two normative forms disagree."
+ },
+ "VCALM-O12": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "recognizedIn with the two type names",
+   "text": "{\"recognizedIn\":{\"id\":\"https://url.example/list.vc\",\"type\":\"RecognizedEntityCredential\"}}\n{\"recognizedIn\":{\"id\":\"https://url.example/list.vc\",\"type\":\"VerifiableRecognitionCredential\"}}",
+   "file": "cases/O11_12_13_accepted.py"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema + qbe.json",
+    "version": "4.26.0",
+    "behaviour": "Rejects type RecognizedEntityCredential (the prose value) and accepts VerifiableRecognitionCredential.",
+    "output": "recognizedIn, type RecognizedEntityCredential (3.4.2 prose)    qbe.json: INVALID   3.6 VPR schema: VALID\nrecognizedIn, type VerifiableRecognitionCredential (qbe.json)  qbe.json: VALID   3.6 VPR schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv + qbe.json",
+    "version": "8.20.0",
+    "behaviour": "Same result.",
+    "output": "recognizedIn type RecognizedEntityCredential (prose)           qbe.json: INVALID   3.6 VPR schema: VALID\nrecognizedIn type VerifiableRecognitionCredential (qbe.json)   qbe.json: VALID   3.6 VPR schema: VALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A request written exactly as the prose of 3.4.2 says (type RecognizedEntityCredential) is rejected by the linked qbe.json schema in both validators, which only accepts VerifiableRecognitionCredential."
+ },
+ "VCALM-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "acceptedIssuers containing a nested list of URLs",
+   "text": "\"acceptedIssuers\": [ [\"did:web:a.example\",\"did:web:b.example\"] ]",
+   "file": "cases/O11_12_13_accepted.py"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema + qbe.json and 3.6 schema",
+    "version": "4.26.0 / openapi-schema-validator 0.9.0",
+    "behaviour": "Both schemas reject a nested list: items must be a string or an object.",
+    "output": "nested list of URLs (\"lists that contain items\")               qbe.json: INVALID   3.6 VPR schema: INVALID (['did:web:a.example', 'did:web:b.example'] is not )",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv + qbe.json and 3.6 schema",
+    "version": "8.20.0",
+    "behaviour": "Same: nested list invalid under both schemas.",
+    "output": "nested list of URLs                                            qbe.json: INVALID   3.6 VPR schema: INVALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Despite \"or lists that contain items\" in the prose, both machine-readable schemas reject a nested list, so the meaning of such a list is never given and no validator accepts it."
+ },
+ "VCALM-O19": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 31 index (integer 0) against the printed type (string) and the reference implementation schema",
+   "text": "{\"credentialTemplateIndex\": 0, \"result\": \"issuedExampleNameCredentialResult\"}\n{\"credentialTemplateIndex\": \"0\", ...}",
+   "file": "cases/O19_index.py"
+  },
+  "impls": [
+   {
+    "tool": "ajv, schema as printed in 3.6.1 (string)",
+    "version": "8.20.0",
+    "behaviour": "Rejects the integer 0 of Example 31 and accepts the string \"0\".",
+    "output": "Example 31 verbatim (integer 0)      | printed table schema: INVALID | bedrock schema: VALID\nstring \"0\" as the table prints       | printed table schema: VALID | bedrock schema: INVALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema, schema as printed (string)",
+    "version": "4.26.0",
+    "behaviour": "Same.",
+    "output": "Example 31 verbatim (integer 0)      | printed table schema: INVALID | bedrock schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv, schema of @bedrock/vc-delivery (number)",
+    "version": "8.20.0 / vc-delivery 7.22.0",
+    "behaviour": "The reference implementation declares the index a number: accepts 0 and rejects \"0\".",
+    "output": "Example 31 verbatim (integer 0)      | printed table schema: INVALID | bedrock schema: VALID\nstring \"0\" as the table prints       | printed table schema: VALID | bedrock schema: INVALID",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The table type (string) rejects Example 31 while the reference implementation (number) accepts it and rejects the string.",
+  "summary": "The schema as printed rejects the document of Example 31, whereas the implementation vc-delivery requires a number and so rejects the string the table asks for."
+ },
+ "VCALM-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "requests with GET, POST and DELETE through a zcap express middleware",
+   "text": "GET /issuers/1/credentials/abc\nPOST /issuers/1/credentials/issue\nDELETE /issuers/1/credentials/abc\nDELETE /issuers/1/presentations/abc",
+   "file": "node2/O5_delete.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/ezcap-express (used by the VCALM reference stack)",
+    "version": "7.3.2",
+    "behaviour": "Expects read for GET, write for POST, and write for DELETE; DELETE is treated as a changing operation.",
+    "output": "GET     /issuers/1/credentials/abc     -> 200 {\"method\":\"GET\",\"expectedAction\":\"read\"}\nDELETE  /issuers/1/credentials/abc     -> 200 {\"method\":\"DELETE\",\"expectedAction\":\"write\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The reference zcap middleware (and the OAuth scope checker of the same family, by its source) maps DELETE to write, a choice the VCALM text does not state; only one implementation family was available, so no disagreement could be shown."
+ }
+}

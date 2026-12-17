@@ -1,0 +1,11 @@
+N3-O5.a.n3 OK 2
+    (rdflib.term.BNode('ub1bL2C7'), rdflib.term.URIRef('http://e/id#x'), rdflib.term.URIRef('http://e/o'))
+    (rdflib.term.URIRef('http://e/s'), rdflib.term.URIRef('http://e/q'), rdflib.term.BNode('ub1bL2C7'))
+N3-O5.b.n3 OK 2
+    (rdflib.term.BNode('ub2bL2C7'), rdflib.term.URIRef('http://e/identity#x'), rdflib.term.URIRef('http://e/o'))
+    (rdflib.term.URIRef('http://e/s'), rdflib.term.URIRef('http://e/q'), rdflib.term.BNode('ub2bL2C7'))
+N3-O5.c.n3 ERROR BadSyntax at line 2 of <>: Bad syntax (']' expected) at ^ in: "b'@prefix : <http://e/> .\n:s :q [ '^b'id <http://e/named> ; :p :o ] .\n'"
+N3-O5.d.n3 OK 3
+    (rdflib.term.BNode('ub4bL2C7'), rdflib.term.URIRef('http://e/id#x'), rdflib.term.URIRef('http://e/o'))
+    (rdflib.term.BNode('ub4bL2C7'), rdflib.term.URIRef('http://e/p'), rdflib.term.URIRef('http://e/o2'))
+    (rdflib.term.URIRef('http://e/s'), rdflib.term.URIRef('http://e/q'), rdflib.term.BNode('ub4bL2C7'))

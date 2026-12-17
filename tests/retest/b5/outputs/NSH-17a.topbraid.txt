@@ -1,0 +1,12 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  true;
+  sh:result    [ rdf:type                      dash:FailureResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "Validation Failure: Could not validate shape";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:a
+               ]
+] .

@@ -1,0 +1,4 @@
+python multiformats 0.3.1.post4
+multicodec bls12_381-g2-priv code 0x130a varint bytes 8a26
+multicodec bls12_381-g2-pub code 0xeb varint bytes eb01
+spec secret-key row prefix 0x8030 decodes as varint to 0x1800

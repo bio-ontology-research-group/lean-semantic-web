@@ -1,0 +1,8 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-18b-chain.html
+_:Nba937da03eb3409fa299bcb405548b55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+_:Nba937da03eb3409fa299bcb405548b55 <http://schema.org/name> "John Lennon" .
+_:Nae30a0ec3209495ea62a621881fb97aa <http://schema.org/name> "The Beatles" .
+_:Nba937da03eb3409fa299bcb405548b55 <http://schema.org/band> _:Nae30a0ec3209495ea62a621881fb97aa .
+_:Nae30a0ec3209495ea62a621881fb97aa <http://schema.org/size> "4" .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+_:Nae30a0ec3209495ea62a621881fb97aa <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicGroup> .

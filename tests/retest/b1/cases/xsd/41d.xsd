@@ -1,0 +1,1 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:p='urn:x'><xs:notation name='n1' public='pub1'/><xs:simpleType name='t'><xs:restriction base='xs:NOTATION'><xs:enumeration value='n1'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>

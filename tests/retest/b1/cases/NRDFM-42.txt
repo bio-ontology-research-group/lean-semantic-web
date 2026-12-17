@@ -1,0 +1,5 @@
+decimal|NaN
+decimal|INF
+decimal|-INF
+decimal|1234
+decimal|+0012.30

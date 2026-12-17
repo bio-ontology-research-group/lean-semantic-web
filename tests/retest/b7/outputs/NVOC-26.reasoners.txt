@@ -1,0 +1,13 @@
+# served OWL-Time + ex:t1 intervalDuring ex:t2 ; is ex:t1 intervalIn ex:t2 entailed?
+ReasonerFactory HermiT 1.4.1.513: consistent=true entails(intervalIn)=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(intervalIn)=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true entails(intervalIn)=true
+2026-12-12 08:53:43,212 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#gDay cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,216 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#gYear cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,216 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#gMonth cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,217 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#duration cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,217 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2001/XMLSchema#gYearMonth cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,220 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2006/time#generalYear cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,220 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2006/time#generalDay cannot be found; literal will be replaced with rdfs:Literal
+2026-12-12 08:53:43,220 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://www.w3.org/2006/time#generalMonth cannot be found; literal will be replaced with rdfs:Literal
+JFactFactory JFact 1.2.1: consistent=true entails(intervalIn)=true

@@ -1,0 +1,5 @@
+SPARQLQUERY-10a.rq: rows(1)=[x=<http://example.org/a> v="1"^^<http://www.w3.org/2001/XMLSchema#integer> w="5"^^<http://www.w3.org/2001/XMLSchema#integer>]
+SPARQLQUERY-10b.rq: rows(1)=[s=<http://example.org/a> v="3"^^<http://www.w3.org/2001/XMLSchema#integer> v2="6"^^<http://www.w3.org/2001/XMLSchema#integer>]
+SPARQLQUERY-10c.rq: rows(1)=[s=<http://example.org/a> v="3"^^<http://www.w3.org/2001/XMLSchema#integer> v2="6"^^<http://www.w3.org/2001/XMLSchema#integer>]
+SPARQLQUERY-7.rq: rows(0)=[]
+SPARQLQUERY-7b.rq: rows(1)=[x=<http://example.org/a>]

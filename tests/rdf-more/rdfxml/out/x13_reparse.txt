@@ -1,0 +1,15 @@
+== re-parse rapper and oxigraph N-Triples output of x13
+-- out/x13_rapper.nt: _:a. <http://example.org/ns#p> _:a. .
+rapper ntriples:
+rapper: Error - URI file://$REPO/tests/rdf-more/rdfxml/out/x13_rapper.nt:1 column 5 - Junk after terminating "."
+riot 6.3.0:
+14:54:44 ERROR riot            :: [line: 1, col: 5 ] Expected IRI: Got: [DOT]
+rdflib:
+rdflib.exceptions.ParserError: Invalid line: . <http://example.org/ns#p> _:a. .
+-- out/x13_oxigraph.nt: _:a. <http://example.org/ns#p> _:a. .
+rapper ntriples:
+rapper: Error - URI file://$REPO/tests/rdf-more/rdfxml/out/x13_oxigraph.nt:1 column 5 - Junk after terminating "."
+riot 6.3.0:
+14:54:45 ERROR riot            :: [line: 1, col: 5 ] Expected IRI: Got: [DOT]
+rdflib:
+rdflib.exceptions.ParserError: Invalid line: . <http://example.org/ns#p> _:a. .

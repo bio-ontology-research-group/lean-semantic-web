@@ -1,0 +1,7 @@
+<http://example.edu/roles/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience>  .
+<http://example.edu/roles/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience>  .
+<http://example.org/anno1> <http://schema.org/audience> <http://example.edu/roles/a>  .
+<http://example.org/anno1> <http://schema.org/audience> <http://example.edu/roles/b>  .
+<http://example.org/anno1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation>  .
+<http://example.org/anno1> <http://www.w3.org/ns/oa#hasBody> <http://example.net/b>  .
+<http://example.org/anno1> <http://www.w3.org/ns/oa#hasTarget> <http://example.com/t>  .

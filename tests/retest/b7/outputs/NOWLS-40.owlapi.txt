@@ -1,0 +1,54 @@
+== OWL API 4.5.29
+NOWLS-40-rl-nonsimple.owx DL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owx EL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Class expressions not allowed in profile: ObjectMaxCardinality [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing)) in OntologyID(OntologyIRI(<http://exam
+NOWLS-40-rl-nonsimple.owx QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinali
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Axiom type not allowed in profile [TransitiveObjectProperty(<http://example.org/ns#p>) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+NOWLS-40-rl-nonsimple.owx RL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owl DL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owl EL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Class expressions not allowed in profile: ObjectMaxCardinality [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing)) in OntologyID(OntologyIRI(<http://exam
+NOWLS-40-rl-nonsimple.owl QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinali
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Axiom type not allowed in profile [TransitiveObjectProperty(<http://example.org/ns#p>) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+NOWLS-40-rl-nonsimple.owl RL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-el-schema-invalid.owx DL inProfile=true
+NOWLS-40-el-schema-invalid.owx EL inProfile=true
+NOWLS-40-el-schema-invalid.owx QL inProfile=true
+NOWLS-40-el-schema-invalid.owx RL inProfile=true
+== OWL API 5.5.1
+NOWLS-40-rl-nonsimple.owx DL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owx EL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Class expressions not allowed in profile: ObjectMaxCardinality [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing)) in OntologyID(OntologyIRI(<http://exam
+NOWLS-40-rl-nonsimple.owx QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinali
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Axiom type not allowed in profile [TransitiveObjectProperty(<http://example.org/ns#p>) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+NOWLS-40-rl-nonsimple.owx RL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owl DL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owl EL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+    Class expressions not allowed in profile: ObjectMaxCardinality [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing)) in OntologyID(OntologyIRI(<http://exam
+NOWLS-40-rl-nonsimple.owl QL inProfile=false
+    Axiom type not allowed in profile [TransitiveObjectProperty(<http://example.org/ns#p>) in OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))]
+    Use of non-superclass expression in position that requires a superclass expression: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinali
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-rl-nonsimple.owl RL inProfile=false
+    Use of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin
+NOWLS-40-el-schema-invalid.owx DL inProfile=true
+NOWLS-40-el-schema-invalid.owx EL inProfile=true
+NOWLS-40-el-schema-invalid.owx QL inProfile=true
+NOWLS-40-el-schema-invalid.owx RL inProfile=true

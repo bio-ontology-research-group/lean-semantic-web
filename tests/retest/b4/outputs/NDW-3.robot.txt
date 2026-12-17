@@ -1,0 +1,14 @@
+=== robot convert (OWL API 4 parse) to functional syntax
+2026-12-12 08:58:25,975 ERROR org.obolibrary.robot.IOHelper - Input ontology contains 1 triple(s) that could not be parsed:
+ - <http://www.w3.org/ns/ldp#PreferEmptyContainer> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/ldp#PreferMinimalContainer>.
+
+ClassAssertion(owl:Individual <http://www.w3.org/ns/ldp#PreferEmptyContainer>)
+ClassAssertion(ex:Preference <http://www.w3.org/ns/ldp#PreferMinimalContainer>)
+ClassAssertion(owl:Individual <http://www.w3.org/ns/ldp#PreferMinimalContainer>)
+AnnotationAssertion(<http://www.w3.org/ns/ldp#PreferMinimalContainer> ex:s ex:o)
+=== robot reason hermit
+2026-12-12 08:58:26,975 ERROR org.obolibrary.robot.IOHelper - Input ontology contains 1 triple(s) that could not be parsed:
+ - <http://www.w3.org/ns/ldp#PreferEmptyContainer> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/ldp#PreferMinimalContainer>.
+
+exit 0
+0

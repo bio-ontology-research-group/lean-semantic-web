@@ -1,0 +1,2 @@
+PREFIX ex: <http://example.org/>
+SELECT ?t WHERE { ?s ex:p ?o . BIND(TRIPLE(?s, ex:p, ?o) AS ?t) }

@@ -1,0 +1,2 @@
+sorted on CURIEs first (aa:p, bb:q) then expanded 7CBFB9AAFF58C75F
+expanded first, then sorted (aaa..., zzz...) 64BBB2A64B970101

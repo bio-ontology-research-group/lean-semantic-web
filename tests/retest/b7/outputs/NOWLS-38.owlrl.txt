@@ -1,0 +1,10 @@
+# owlrl closure (OWLRL_Semantics, OWLRL_Extension, RDFS_OWLRL_Semantics), errors printed
+OWLRL_Semantics: triples=155 errors=0
+OWLRL_Extension: triples=217 errors=0
+RDFS_OWLRL_Semantics: triples=427 errors=0
+# is 'ex:a rdf:type ex:B' derived?
+errors: []
+ex:a rdf:type ex:B: False
+owlrl 7.6.2 rdflib 7.6.0
+owlrl     7.6.2
+rdflib    7.6.0

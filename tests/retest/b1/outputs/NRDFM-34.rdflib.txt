@@ -1,0 +1,7 @@
+# rdflib 7.2.1
+gDay|---15 => value=None  normalized-lexical='---15'
+gDay|---15Z => value=None  normalized-lexical='---15Z'
+gDay|---15+00:00 => value=None  normalized-lexical='---15+00:00'
+gDay|---31 => value=None  normalized-lexical='---31'
+gDay|---32 => value=None  normalized-lexical='---32'
+gDay|---05-05:00 => value=None  normalized-lexical='---05-05:00'

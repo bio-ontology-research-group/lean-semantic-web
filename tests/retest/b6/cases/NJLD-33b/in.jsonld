@@ -1,0 +1,5 @@
+{
+  "@id": "http://example.org/s",
+  "http://example.org/z": {"http://example.org/n": "z-node"},
+  "http://example.org/a": {"http://example.org/n": "a-node"}
+}

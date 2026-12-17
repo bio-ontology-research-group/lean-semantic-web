@@ -1,0 +1,9 @@
+Picked up JAVA_TOOL_OPTIONS: 
+### XQS-10-bare.rq
+rows(2)
+  x=http://example.org/A y=http://example.org/B
+  x=http://example.org/B y=http://example.org/C
+### XQS-10-typed.rq
+rows(2)
+  x=http://example.org/A y=http://example.org/B
+  x=http://example.org/B y=http://example.org/C

@@ -1,0 +1,15 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "sparql-based: result" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "sparql-based: result" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this ?failure WHERE { $this ex:q ?o . BIND(true AS ?failure) }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S ;
+            sh:value ex:a ] .

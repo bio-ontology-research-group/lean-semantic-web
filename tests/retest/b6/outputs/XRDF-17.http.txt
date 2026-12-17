@@ -1,0 +1,44 @@
+### /nocharset/ascii.ttl
+header: Content-Type: text/turtle
+-- rdflib
+rdflib 7.2.1
+http://127.0.0.1/nocharset/ascii.ttl OK [('http://example.org/s', 'http://example.org/p', 'plain ascii')]
+-- Jena riot 6.3.0
+<http://example.org/s> <http://example.org/p> "plain ascii" .
+-- Jena riot 5.2.0
+<http://example.org/s> <http://example.org/p> "plain ascii" .
+-- rapper 2.0.16
+<http://example.org/s> <http://example.org/p> "plain ascii" .
+### /nocharset/nonascii.ttl
+header: Content-Type: text/turtle
+-- rdflib
+rdflib 7.2.1
+http://127.0.0.1/nocharset/nonascii.ttl OK [('http://example.org/s', 'http://example.org/p', 'café')]
+-- Jena riot 6.3.0
+<http://example.org/s> <http://example.org/p> "café" .
+-- Jena riot 5.2.0
+<http://example.org/s> <http://example.org/p> "café" .
+-- rapper 2.0.16
+<http://example.org/s> <http://example.org/p> "caf\u00E9" .
+### /charset/ascii.ttl
+header: Content-Type: text/turtle; charset=utf-8
+-- rdflib
+rdflib 7.2.1
+http://127.0.0.1/charset/ascii.ttl OK [('http://example.org/s', 'http://example.org/p', 'plain ascii')]
+-- Jena riot 6.3.0
+<http://example.org/s> <http://example.org/p> "plain ascii" .
+-- Jena riot 5.2.0
+<http://example.org/s> <http://example.org/p> "plain ascii" .
+-- rapper 2.0.16
+<http://example.org/s> <http://example.org/p> "plain ascii" .
+### /charset/nonascii.ttl
+header: Content-Type: text/turtle; charset=utf-8
+-- rdflib
+rdflib 7.2.1
+http://127.0.0.1/charset/nonascii.ttl OK [('http://example.org/s', 'http://example.org/p', 'café')]
+-- Jena riot 6.3.0
+<http://example.org/s> <http://example.org/p> "café" .
+-- Jena riot 5.2.0
+<http://example.org/s> <http://example.org/p> "café" .
+-- rapper 2.0.16
+<http://example.org/s> <http://example.org/p> "caf\u00E9" .

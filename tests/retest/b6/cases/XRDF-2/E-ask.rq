@@ -1,0 +1,5 @@
+# E from RDF 1.1 Semantics Appendix A: ex:a ex:p _:b . ex:b ex:q _:b . _:b rdf:type xsd:string .   (_:b as a variable)
+PREFIX ex: <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK { ex:a ex:p ?b . ex:b ex:q ?b . ?b rdf:type xsd:string }

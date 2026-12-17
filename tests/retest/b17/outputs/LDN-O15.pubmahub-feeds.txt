@@ -1,0 +1,8 @@
+A Link header: <https://hub-header.example/>; rel="hub"
+A {"hubs":["https://hub-header.example/"],"source":"header"}
+B Link header: <http://localhost:18795/B-header-self>; rel="self"
+B {"self":"http://localhost:18795/B-doc-self","hubs":["https://hub-doc.example/"],"source":"document"}
+C Link header: <https://hub-header.example/>; rel="hub", <http://localhost:18795/C-header-self>; rel="self"
+C {"self":"http://localhost:18795/C-header-self","hubs":["https://hub-header.example/"],"source":"header"}
+D Link header: null
+D {"hubs":["https://hub-doc.example/"],"source":"document"}

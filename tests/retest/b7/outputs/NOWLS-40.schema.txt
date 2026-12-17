@@ -1,0 +1,7 @@
+# JDK 21 built-in XML Schema validator against the W3C OWL 2 XML schema
+validator com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory java 21.0.11
+NOWLS-40-el-schema-invalid.owx: INVALID cvc-complex-type.3.2.2: Attribute 'bogusAttribute' is not allowed to appear in element 'Ontology'.
+NOWLS-40-rl-nonsimple.owx: VALID
+# lxml (libxml2)
+cases/NOWLS-40-el-schema-invalid.owx INVALID: cases/NOWLS-40-el-schema-invalid.owx:2:0:ERROR:SCHEMASV:SCHEMAV_CVC_COMPLEX_TYPE_3_2_1: Element '{http://www.w3.org/2002/07/owl#}Ontology', attribute 'bogusAttribute': The attribute 'bogusAttribute' is not allowed.
+cases/NOWLS-40-rl-nonsimple.owx valid

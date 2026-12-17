@@ -1,0 +1,5 @@
+q1_resources.rq [rdfs]: {  }   (only tokens containing example.org)
+q2_inside_pattern.rq [simple]: { http://example.org/a }   (only tokens containing example.org)
+q2_inside_pattern.rq [rdfs]: { http://example.org/a }   (only tokens containing example.org)
+q3_plain.rq [simple]: { http://example.org/p http://example.org/s <<( http://example.org/a http://example.org/b http://example.org/c )>> }   (only tokens containing example.org)
+q3_plain.rq [rdfs]: { http://example.org/p http://example.org/s <<( http://example.org/a http://example.org/b http://example.org/c )>> }   (only tokens containing example.org)

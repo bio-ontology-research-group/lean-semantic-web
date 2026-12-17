@@ -1,0 +1,2 @@
+rdflib 7.6.0
+{'d': 'http://ex.org/d', 'n': '3', 'sum': '600', 'avg': '200', 'nDistinct': '2', 'sumDistinct': '500'}

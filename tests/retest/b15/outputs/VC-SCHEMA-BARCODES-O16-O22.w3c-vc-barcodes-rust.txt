@@ -1,0 +1,20 @@
+   Compiling w3c-vc-barcodes v0.1.0 ($DATA/semweb-audit-scratch/retest/b15/dl/spruce/spruceid-w3c-vc-barcodes-1a51f90)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.40s
+     Running tests/b15.rs ($DATA/semweb-audit-scratch/retest/b15/cargotarget/debug/deps/b15-67ebd6d0fa9deb01)
+
+running 2 tests
+test o16_variants ... O16 | SHA-256 of lines each followed by newline, joined with empty separator (the text of the MRZ rule) | verify -> ACCEPTED
+O16 | SHA-256 of lines joined with newline, no trailing newline | verify -> rejected: Proof(Signature)
+O16 | SHA-256 of lines each followed by newline, joined with a comma | verify -> rejected: Proof(Signature)
+O16 | SHA-256 of lines without any newline | verify -> rejected: Proof(Signature)
+O16 | SHA-512 of lines each followed by newline | verify -> rejected: Proof(Signature)
+O16 | raw lines each followed by newline, not hashed | verify -> rejected: Proof(Signature)
+ok
+test o22_terse_entries ... O22 | BitstringStatusListEntry(revocation, list https://example.com/status/revocation/3, index 7), list length 1000 -> one terse entry: TerseBitstringStatusListEntry { base_url: "https://example.com/status", index: 3007 }
+O22 | terse entry converted with statusPurpose Revocation -> purpose Revocation, statusListCredential https://example.com/status/revocation/3, index 7
+O22 | terse entry converted with statusPurpose Suspension -> purpose Suspension, statusListCredential https://example.com/status/suspension/3, index 7
+O22 | suspension entry pointing at the revocation list URL -> Err(UnexpectedStatusPurpose)
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

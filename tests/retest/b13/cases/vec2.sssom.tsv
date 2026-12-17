@@ -1,0 +1,11 @@
+#curie_map:
+#  FBbt: http://purl.obolibrary.org/obo/FBbt_
+#  UBERON: http://purl.obolibrary.org/obo/UBERON_
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  example: https://example.org/sets/record-id#
+#mapping_set_id: https://example.org/sets/49C94FAF-0D26-4E29-AF9B-192793BDBD08
+#license: https://creativecommons.org/licenses/by/4.0/
+record_id	subject_id	predicate_id	object_id	mapping_justification
+example:0000001	FBbt:0009124	skos:exactMatch	UBERON:0000003	semapv:LexicalMatching
+

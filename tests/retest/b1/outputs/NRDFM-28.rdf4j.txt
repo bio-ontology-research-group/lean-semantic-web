@@ -1,0 +1,7 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+decimal|0.4567 => valid=true normalized=0.4567
+decimal|123.4567 => valid=true normalized=123.4567
+decimal|0.1 => valid=true normalized=0.1
+decimal|.5 => valid=true normalized=0.5
+decimal|100.0 => valid=true normalized=100.0
+decimal|0.000001 => valid=true normalized=0.000001

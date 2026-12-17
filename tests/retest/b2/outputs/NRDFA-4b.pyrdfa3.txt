@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 653, in graph_from_source
+    return self.graph_from_DOM(dom, graph, pgraph)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 497, in graph_from_DOM
+    parse_one_node(topElement, default_graph, None, state, [])
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 55, in parse_one_node
+    _parse_1_1(node, graph, parent_object, incoming_state, parent_incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 262, in _parse_1_1
+    ProcessProperty(node, graph, current_subject, state, typed_resource).generate_1_1()
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/property.py", line 135, in generate_1_1
+    self.graph.add( (self.subject, prop, obj) )
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/rdflib/graph.py", line 627, in add
+    assert isinstance(s, Node), "Subject %s must be an rdflib term" % (s,)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Subject None must be an rdflib term
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-4b.html
+Traceback (most recent call last):
+  File "$DATA/owl2verify-semweb/semweb_ext/newdefects/rdfa/run_pyrdfa.py", line 5, in <module>
+    g = pyRdfa(base="http://example.org/base").graph_from_source(f)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 662, in graph_from_source
+    if not rdfOutput : raise b
+                       ^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 653, in graph_from_source
+    return self.graph_from_DOM(dom, graph, pgraph)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 497, in graph_from_DOM
+    parse_one_node(topElement, default_graph, None, state, [])
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 55, in parse_one_node
+    _parse_1_1(node, graph, parent_object, incoming_state, parent_incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 262, in _parse_1_1
+    ProcessProperty(node, graph, current_subject, state, typed_resource).generate_1_1()
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/property.py", line 135, in generate_1_1
+    self.graph.add( (self.subject, prop, obj) )
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/rdflib/graph.py", line 627, in add
+    assert isinstance(s, Node), "Subject %s must be an rdflib term" % (s,)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Subject None must be an rdflib term

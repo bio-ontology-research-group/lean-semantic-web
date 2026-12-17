@@ -1,0 +1,34 @@
+Picked up JAVA_TOOL_OPTIONS: 
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+### XQS-10-bare.rq
+Classifiying 6 elements
+Classifiying:  16% complete in 00:00Classifiying:  33% complete in 00:00Classifiying:  50% complete in 00:00Classifiying:  66% complete in 00:00Classifiying:  83% complete in 00:00Classifiying:  100% complete in 00:00
+Classifiying finished in 00:00
+rows(9)
+  x=http://example.org/A y=http://example.org/A
+  x=http://example.org/A y=http://example.org/B
+  x=http://example.org/A y=http://example.org/C
+  x=http://example.org/A y=http://www.w3.org/2002/07/owl#Thing
+  x=http://example.org/B y=http://example.org/B
+  x=http://example.org/B y=http://example.org/C
+  x=http://example.org/B y=http://www.w3.org/2002/07/owl#Thing
+  x=http://example.org/C y=http://example.org/C
+  x=http://example.org/C y=http://www.w3.org/2002/07/owl#Thing
+### XQS-10-typed.rq
+rows(14)
+  x=http://example.org/A y=http://example.org/A
+  x=http://example.org/A y=http://example.org/B
+  x=http://example.org/A y=http://example.org/C
+  x=http://example.org/A y=http://www.w3.org/2002/07/owl#Thing
+  x=http://example.org/B y=http://example.org/B
+  x=http://example.org/B y=http://example.org/C
+  x=http://example.org/B y=http://www.w3.org/2002/07/owl#Thing
+  x=http://example.org/C y=http://example.org/C
+  x=http://example.org/C y=http://www.w3.org/2002/07/owl#Thing
+  x=http://www.w3.org/2002/07/owl#Nothing y=http://example.org/A
+  x=http://www.w3.org/2002/07/owl#Nothing y=http://example.org/B
+  x=http://www.w3.org/2002/07/owl#Nothing y=http://example.org/C
+  x=http://www.w3.org/2002/07/owl#Nothing y=http://www.w3.org/2002/07/owl#Thing
+  x=http://www.w3.org/2002/07/owl#Thing y=http://www.w3.org/2002/07/owl#Thing

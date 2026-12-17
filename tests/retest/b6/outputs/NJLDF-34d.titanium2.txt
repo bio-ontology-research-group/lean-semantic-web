@@ -1,0 +1,1 @@
+[{"@id": "http://example.org/s", "http://example.org/pim": [{"@id": "http://example.org/n1", "http://example.org/label": [{"@value": "k1"}]}, {"@id": "http://example.org/n2", "http://example.org/label": [{"@value": "k2"}]}, {"@id": "http://example.org/n3", "http://example.org/label": [{"@value": "k3"}]}]}]

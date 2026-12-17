@@ -1,0 +1,10 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-3.html
+_:N4ae9c2a49ee84edd966427a56b6e3b0f <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "one" .
+<http://example.org/B> <http://example.org/v#p> _:N4ae9c2a49ee84edd966427a56b6e3b0f .
+_:N5b2cb1c726b94bb883ef459faefc5ee8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "two" .
+_:N7be5fbbcb8124fab809dad29b30fe4a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "three" .
+_:N4ae9c2a49ee84edd966427a56b6e3b0f <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:N7be5fbbcb8124fab809dad29b30fe4a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/E> <http://example.org/v#q> _:N7be5fbbcb8124fab809dad29b30fe4a4 .
+<http://example.org/B> <http://example.org/v#p> _:N5b2cb1c726b94bb883ef459faefc5ee8 .
+_:N5b2cb1c726b94bb883ef459faefc5ee8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .

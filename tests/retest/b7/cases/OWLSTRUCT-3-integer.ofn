@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/n/fs-integer>
+Declaration(DataProperty(:p)) Declaration(NamedIndividual(:a))
+ClassAssertion(DataSomeValuesFrom(:p DatatypeRestriction(xsd:integer xsd:minExclusive "5"^^xsd:integer xsd:maxExclusive "6"^^xsd:integer)) :a)
+)

@@ -1,0 +1,4 @@
+## NORDF-5-3-below
+reasoner=full valid=true clean=true
+## NORDF-5-7-sameas
+reasoner=full valid=true clean=true

@@ -1,0 +1,6 @@
+# rdflib 7.2.1
+decimal|NaN => value='NaN'  normalized-lexical='NaN'
+decimal|INF => value='Infinity'  normalized-lexical='Infinity'
+decimal|-INF => value='-Infinity'  normalized-lexical='-Infinity'
+decimal|1234 => value='1234'  normalized-lexical='1234'
+decimal|+0012.30 => value='12.30'  normalized-lexical='12.30'

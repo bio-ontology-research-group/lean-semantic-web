@@ -1,0 +1,3 @@
+single	<https://example.org/n>; rel="related"; anchor="https://example.org/a1"
+two	<https://example.org/n>; rel="related"; anchor="https://example.org/a1"; anchor="https://example.org/a2"
+tworel	<https://example.org/n>; rel="related"; rel="prev"

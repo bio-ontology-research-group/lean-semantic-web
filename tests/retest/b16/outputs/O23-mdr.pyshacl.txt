@@ -1,0 +1,3 @@
+# pyshacl 0.40.2: -s html_shacl_mdr-vocabularies.shape.ttl data o23_data.ttl
+Validation Report
+Conforms: True

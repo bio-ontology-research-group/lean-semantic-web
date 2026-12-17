@@ -1,0 +1,8 @@
+PREFIX st: <https://w3id.org/shapetrees#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX ex: <http://example.org/>
+ex:set a st:DescriptionSet ; st:usesLanguage "en"^^<http://www.w3.org/2001/XMLSchema#language> .
+ex:parent a st:Description ;
+  st:inDescriptionSet ex:set ; st:describes ex:Tree0 ;
+  skos:prefLabel "Parent" ;
+  skos:narrower ex:childA , ex:childB .

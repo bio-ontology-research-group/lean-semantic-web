@@ -1,0 +1,4 @@
+library Fselsym
+logic CASL
+spec Both = sorts s preds p,q : s end
+spec Sel = Both select p end

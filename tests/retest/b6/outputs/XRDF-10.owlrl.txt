@@ -1,0 +1,17 @@
+rdflib 7.6.0 owlrl 7.6.2
+== rdflib, no reasoner
+1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom) | false
+2 rdf:reifies a rdf:Property (RDF 1.2 axiom) | false
+3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom) | false
+== owlrl RDFS_Semantics (axiomatic_triples=True)
+1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom) | false
+2 rdf:reifies a rdf:Property (RDF 1.2 axiom) | true
+3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom) | false
+== owlrl OWLRL_Semantics (axiomatic_triples=True)
+1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom) | false
+2 rdf:reifies a rdf:Property (RDF 1.2 axiom) | false
+3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom) | false
+== pyoxigraph 0.5.14 no reasoner
+"1 ex:b a rdfs:Proposition (RDFS 1.2 range axiom)" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"2 rdf:reifies a rdf:Property (RDF 1.2 axiom)" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+"3 rdf:reifies rdfs:range rdfs:Proposition (RDFS 1.2 axiom)" | "false"^^<http://www.w3.org/2001/XMLSchema#boolean>

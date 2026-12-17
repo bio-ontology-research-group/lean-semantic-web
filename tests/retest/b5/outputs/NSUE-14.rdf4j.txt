@@ -1,0 +1,92 @@
+Picked up JAVA_TOOL_OPTIONS: 
+08:54:25.547 [main] DEBUG org.eclipse.rdf4j.sail.memory.MemoryStore - Initializing MemoryStore...
+08:54:25.596 [main] DEBUG org.eclipse.rdf4j.sail.memory.MemoryStore - MemoryStore initialized
+08:54:25.659 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate inference maps.
+08:54:25.659 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:subClassOf inference map.
+08:54:25.661 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fill initial maps
+08:54:25.663 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.665 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 31
+08:54:25.666 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 31
+08:54:25.674 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.005
+08:54:25.676 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:subPropertyOf inference map.
+08:54:25.677 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.678 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 17
+08:54:25.678 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 17
+08:54:25.678 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.001
+08:54:25.678 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:domain and rdfs:range inference map.
+08:54:25.679 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.682 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 24
+08:54:25.683 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 24
+08:54:25.683 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.004
+08:54:25.683 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:domain and rdfs:range inference map.
+08:54:25.683 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.683 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 25
+08:54:25.684 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 25
+08:54:25.684 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.000
+08:54:25.684 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Add inferred rdfs:subClassOf statements
+08:54:25.685 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Add inferred rdfs:subPropertyOf statements
+08:54:25.686 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Flush updates
+08:54:25.686 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Do inferencing
+08:54:25.686 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Regenerate cache and inference maps
+08:54:25.686 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Clear inference tables
+08:54:25.698 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate inference maps.
+08:54:25.698 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:subClassOf inference map.
+08:54:25.698 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fill initial maps
+08:54:25.698 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.698 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 31
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 31
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.000
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:subPropertyOf inference map.
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 17
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 17
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.000
+08:54:25.699 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:domain and rdfs:range inference map.
+08:54:25.700 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.700 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 24
+08:54:25.700 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 24
+08:54:25.700 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.000
+08:54:25.700 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Calculate rdfs:domain and rdfs:range inference map.
+08:54:25.700 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Run until fixed point
+08:54:25.701 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 25
+08:54:25.701 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Fixed point iteration new size 25
+08:54:25.701 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Took: 00:00:00.000
+08:54:25.701 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Add inferred rdfs:subClassOf statements
+08:54:25.701 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencer - Add inferred rdfs:subPropertyOf statements
+08:54:25.702 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Forward chain all explicit statements
+08:54:25.702 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Inferencing complete
+==== RDF4J 5.3.2 SchemaCachingRDFSInferencer, empty graph
+08:54:25.728 [main] DEBUG org.eclipse.rdf4j.query.parser.QueryParserRegistry - Registered service class org.eclipse.rdf4j.query.parser.sparql.SPARQLParserFactory
+08:54:25.773 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Flush updates
+08:54:25.779 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.spif.ForEach
+08:54:25.779 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.spif.For
+08:54:25.779 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.spif.Split
+08:54:25.780 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.apf.StrSplit
+08:54:25.780 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.apf.ConcatTupleFunction
+08:54:25.780 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.list.Member
+08:54:25.781 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.list.Index
+08:54:25.781 [main] DEBUG org.eclipse.rdf4j.query.algebra.evaluation.function.TupleFunctionRegistry - Registered service class org.eclipse.rdf4j.spin.function.list.Length
+ASK {?x rdf:type rdf:Property} = true
+08:54:25.814 [main] DEBUG org.eclipse.rdf4j.sail.inferencer.fc.SchemaCachingRDFSInferencerConnection - Flush updates
+distinct ?x = 16
+    rdf:first
+    rdf:object
+    rdf:predicate
+    rdf:rest
+    rdf:subject
+    rdf:type
+    rdf:value
+    rdfs:comment
+    rdfs:domain
+    rdfs:isDefinedBy
+    rdfs:label
+    rdfs:member
+    rdfs:range
+    rdfs:seeAlso
+    rdfs:subClassOf
+    rdfs:subPropertyOf
+08:54:25.823 [main] DEBUG org.eclipse.rdf4j.sail.memory.MemoryStore - Initializing MemoryStore...
+08:54:25.823 [main] DEBUG org.eclipse.rdf4j.sail.memory.MemoryStore - MemoryStore initialized
+==== RDF4J 5.3.2 plain MemoryStore, empty graph
+ASK {?x rdf:type rdf:Property} = false
+distinct ?x = 0

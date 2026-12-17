@@ -1,0 +1,3 @@
+# owlrl 7.6.2: served OWL-Time file plus 'ex:t1 time:intervalDuring ex:t2'
+ex:t1 time:intervalDuring ex:t2: True
+ex:t1 time:intervalIn ex:t2: True

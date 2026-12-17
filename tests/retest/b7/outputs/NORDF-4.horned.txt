@@ -1,0 +1,8 @@
+py-horned-owl 3.0.0 file NORDF-4-onproperties.ttl
+   DataPropertyAssertion DataPropertyAssertion(<http://example.org/p1> <http://example.org/x> "1"^^<http://www.w3.org/2001/XMLSchema#integer>)
+   DataPropertyAssertion DataPropertyAssertion(<http://example.org/p2> <http://example.org/x> "2"^^<http://www.w3.org/2001/XMLSchema#integer>)
+   DeclareClass Declaration(Class(<http://example.org/C>))
+   DeclareDataProperty Declaration(DataProperty(<http://example.org/p1>))
+   DeclareDataProperty Declaration(DataProperty(<http://example.org/p2>))
+   DeclareDatatype Declaration(Datatype(<http://example.org/R2>))
+   DeclareNamedIndividual Declaration(NamedIndividual(<http://example.org/x>))

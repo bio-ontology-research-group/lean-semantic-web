@@ -1,0 +1,4 @@
+# Xerces-J 2.12.2 XML Schema 1.0
+44a SCHEMA REJECTED: cvc-maxInclusive-valid: Value '20' is not facet-valid with respect to maxInclusive '10' for type 'b'.
+44b SCHEMA OK; <e>10</e> -> valid ; <e>11</e> -> invalid (cvc-maxInclusive-valid: Value '11' is not facet-valid with respect to maxInclusive '10' for type 't'.) ; 
+44c SCHEMA REJECTED: cvc-maxInclusive-valid: Value '11' is not facet-valid with respect to maxInclusive '10' for type 'b'.

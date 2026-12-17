@@ -1,0 +1,7 @@
+{
+  "@context": {"@vocab": "http://example.org/"},
+  "@id": "http://example.org/s",
+  "p": {"@value": "x"},
+  "q": {"@list": [1, 2]},
+  "r": {"@set": ["a"]}
+}

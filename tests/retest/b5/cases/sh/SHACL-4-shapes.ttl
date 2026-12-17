@@ -1,0 +1,6 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S2 a sh:NodeShape ; sh:targetNode ex:a, ex:b, ex:c ;
+  sh:property [ sh:path ( ex:p ex:q ) ; sh:minCount 1 ; sh:message "S2: nothing at end of path (p q)" ] .
+ex:S3 a sh:NodeShape ; sh:targetNode ex:a, ex:b, ex:c ;
+  sh:property [ sh:path ( ex:p ex:q ex:r ) ; sh:minCount 1 ; sh:message "S3: nothing at end of path (p q r)" ] .

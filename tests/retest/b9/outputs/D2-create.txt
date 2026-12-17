@@ -1,0 +1,5 @@
+container /data/ has two assignments: X (st:contains T1: needs ex:p) and Y (st:contains T2: needs ex:q)
+new file with ex:p only (matches T1 of X, not T2 of Y) -> overall valid=false [assignment a2: false]
+new file with ex:q only (matches T2 of Y, not T1 of X) -> overall valid=false [assignment a1: false] [assignment a2: true]
+new file with ex:p and ex:q (matches both) -> overall valid=true [assignment a1: true] [assignment a2: true]
+new file with neither -> overall valid=false [assignment a2: false]

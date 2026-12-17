@@ -1,0 +1,20 @@
+## N3-O14.r1r2.n3
+@prefix : <http://e/> .
+
+:a a :F .
+## N3-O14.r2r1.n3
+@prefix : <http://e/> .
+
+:b a :F .
+## N3-O14.self.n3
+@prefix : <http://e/> .
+
+:a a :F .
+## N3-O14.late.n3
+@prefix : <http://e/> .
+
+:c a :G .
+## N3-O14.early.n3
+@prefix : <http://e/> .
+
+:c a :G .

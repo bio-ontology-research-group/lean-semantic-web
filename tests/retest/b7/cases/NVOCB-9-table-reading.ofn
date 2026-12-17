@@ -1,0 +1,613 @@
+Prefix(:=<urn:x#>)
+Prefix(dc:=<http://purl.org/dc/elements/1.1/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(foaf:=<http://xmlns.com/foaf/0.1/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(skos:=<http://www.w3.org/2004/02/skos/core#>)
+Prefix(sosa:=<http://www.w3.org/ns/sosa/>)
+Prefix(time:=<http://www.w3.org/2006/time#>)
+Prefix(vann:=<http://purl.org/vocab/vann/>)
+Prefix(voaf:=<http://purl.org/vocommons/voaf#>)
+Prefix(dcterms:=<http://purl.org/dc/terms/>)
+Prefix(schema1:=<http://schema.org/>)
+Prefix(sosa-om:=<http://www.w3.org/ns/sosa/om#>)
+Prefix(iso19156-om:=<http://def.isotc211.org/iso19156/2011/Observation#>)
+Prefix(iso19156-sp:=<http://def.isotc211.org/iso19156/2011/Specimen#>)
+Prefix(iso19156_sf:=<http://def.isotc211.org/iso19156/2011/SamplingFeature#>)
+Prefix(iso19156-sfs:=<http://def.isotc211.org/iso19156/2011/SpatialSamplingFeature#>)
+Prefix(iso19156_gfi:=<http://def.isotc211.org/iso19156/2011/GeneralFeatureInstance#>)
+
+
+Ontology(<urn:x>
+
+Declaration(Class(iso19156_gfi:GFI_DomainFeature))
+Declaration(Class(iso19156_gfi:GFI_Feature))
+Declaration(Class(iso19156-om:OM_Observation))
+Declaration(Class(iso19156-om:OM_Process))
+Declaration(Class(iso19156_sf:SF_SamplingFeature))
+Declaration(Class(iso19156-sp:PreparationStep))
+Declaration(Class(iso19156-sp:SF_Process))
+Declaration(Class(voaf:Vocabulary))
+Declaration(Class(time:TemporalEntity))
+Declaration(Class(sosa:ActuatableProperty))
+Declaration(Class(sosa:Actuation))
+Declaration(Class(sosa:Actuator))
+Declaration(Class(sosa:FeatureOfInterest))
+Declaration(Class(sosa:ObservableProperty))
+Declaration(Class(sosa:Observation))
+Declaration(Class(sosa:Platform))
+Declaration(Class(sosa:Procedure))
+Declaration(Class(sosa:Result))
+Declaration(Class(sosa:Sample))
+Declaration(Class(sosa:Sampler))
+Declaration(Class(sosa:Sampling))
+Declaration(Class(sosa:Sensor))
+Declaration(Class(sosa-om:ActuationProcedure))
+Declaration(Class(sosa-om:ObservationProcedure))
+Declaration(Class(sosa-om:SamplingProcedure))
+Declaration(Class(foaf:Agent))
+Declaration(ObjectProperty(iso19156-om:OM_Observation.procedure))
+Declaration(ObjectProperty(iso19156-om:OM_Observation.result))
+Declaration(ObjectProperty(iso19156-sfs:SF_SpatialSamplingFeature.hostedProcedure))
+Declaration(ObjectProperty(iso19156-sp:PreparationStep.processingDetails))
+Declaration(ObjectProperty(iso19156-sp:SF_Specimen.samplingMethod))
+Declaration(ObjectProperty(sosa:actsOnProperty))
+Declaration(ObjectProperty(sosa:hasFeatureOfInterest))
+Declaration(ObjectProperty(sosa:hasResult))
+Declaration(ObjectProperty(sosa:hasSample))
+Declaration(ObjectProperty(sosa:hosts))
+Declaration(ObjectProperty(sosa:isActedOnBy))
+Declaration(ObjectProperty(sosa:isFeatureOfInterestOf))
+Declaration(ObjectProperty(sosa:isHostedBy))
+Declaration(ObjectProperty(sosa:isObservedBy))
+Declaration(ObjectProperty(sosa:isResultOf))
+Declaration(ObjectProperty(sosa:isSampleOf))
+Declaration(ObjectProperty(sosa:madeActuation))
+Declaration(ObjectProperty(sosa:madeByActuator))
+Declaration(ObjectProperty(sosa:madeBySampler))
+Declaration(ObjectProperty(sosa:madeBySensor))
+Declaration(ObjectProperty(sosa:madeObservation))
+Declaration(ObjectProperty(sosa:madeSampling))
+Declaration(ObjectProperty(sosa:observedProperty))
+Declaration(ObjectProperty(sosa:observes))
+Declaration(ObjectProperty(sosa:phenomenonTime))
+Declaration(ObjectProperty(sosa:usedProcedure))
+Declaration(DataProperty(iso19156-om:OM_Observation.resultTime))
+Declaration(DataProperty(iso19156-sp:PreparationStep.time))
+Declaration(DataProperty(iso19156-sp:SF_Specimen.samplingTime))
+Declaration(DataProperty(sosa:hasSimpleResult))
+Declaration(DataProperty(sosa:resultTime))
+Declaration(NamedIndividual(<http://example.org/p>))
+Declaration(NamedIndividual(<http://example.org/q>))
+Declaration(NamedIndividual(<http://www.w3.org/ns/sosa/>))
+Declaration(AnnotationProperty(dc:creator))
+Declaration(AnnotationProperty(dcterms:created))
+Declaration(AnnotationProperty(dcterms:creator))
+Declaration(AnnotationProperty(dcterms:description))
+Declaration(AnnotationProperty(dcterms:license))
+Declaration(AnnotationProperty(dcterms:modified))
+Declaration(AnnotationProperty(dcterms:rights))
+Declaration(AnnotationProperty(dcterms:title))
+Declaration(AnnotationProperty(vann:preferredNamespacePrefix))
+Declaration(AnnotationProperty(vann:preferredNamespaceUri))
+Declaration(AnnotationProperty(schema1:domainIncludes))
+Declaration(AnnotationProperty(schema1:rangeIncludes))
+Declaration(AnnotationProperty(skos:definition))
+Declaration(AnnotationProperty(skos:example))
+Declaration(AnnotationProperty(skos:note))
+Declaration(AnnotationProperty(foaf:name))
+Declaration(Datatype(xsd:date))
+
+############################
+#   Object Properties
+############################
+
+# Object Property: iso19156-om:OM_Observation.procedure (iso19156-om:OM_Observation.procedure)
+
+AnnotationAssertion(rdfs:comment iso19156-om:OM_Observation.procedure "sosa:usedProcedure covers actuation, observation and sampling, so observation procedure is a sub-property")
+SubObjectPropertyOf(iso19156-om:OM_Observation.procedure sosa:usedProcedure)
+
+# Object Property: iso19156-om:OM_Observation.result (iso19156-om:OM_Observation.result)
+
+AnnotationAssertion(rdfs:comment iso19156-om:OM_Observation.result "sosa:result covers actuation, observation and sampling, so observation result is a sub-property")
+SubObjectPropertyOf(iso19156-om:OM_Observation.result sosa:hasResult)
+
+# Object Property: iso19156-sfs:SF_SpatialSamplingFeature.hostedProcedure (iso19156-sfs:SF_SpatialSamplingFeature.hostedProcedure)
+
+SubObjectPropertyOf(iso19156-sfs:SF_SpatialSamplingFeature.hostedProcedure sosa:hosts)
+
+# Object Property: iso19156-sp:PreparationStep.processingDetails (iso19156-sp:PreparationStep.processingDetails)
+
+SubObjectPropertyOf(iso19156-sp:PreparationStep.processingDetails sosa:isResultOf)
+
+# Object Property: iso19156-sp:SF_Specimen.samplingMethod (iso19156-sp:SF_Specimen.samplingMethod)
+
+SubObjectPropertyOf(iso19156-sp:SF_Specimen.samplingMethod sosa:usedProcedure)
+
+# Object Property: sosa:actsOnProperty (acts on property)
+
+AnnotationAssertion(schema1:domainIncludes sosa:actsOnProperty sosa:Actuation)
+AnnotationAssertion(schema1:rangeIncludes sosa:actsOnProperty sosa:ActuatableProperty)
+AnnotationAssertion(rdfs:comment sosa:actsOnProperty "Relation between an Actuation and the property of a FeatureOfInterest it is acting upon."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:actsOnProperty <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:actsOnProperty "acts on property"@en)
+AnnotationAssertion(skos:definition sosa:actsOnProperty "Relation between an Actuation and the property of a FeatureOfInterest it is acting upon."@en)
+AnnotationAssertion(skos:example sosa:actsOnProperty "In the activity (Actuation) of automatically closing a window if the temperature in a room drops below 20 degrees Celsius, the property on which the Actuator acts upon is the state of the window as it changes from being open to being closed. "@en)
+InverseObjectProperties(sosa:actsOnProperty sosa:isActedOnBy)
+
+# Object Property: sosa:hasFeatureOfInterest (has feature of interest)
+
+AnnotationAssertion(schema1:domainIncludes sosa:hasFeatureOfInterest sosa:Actuation)
+AnnotationAssertion(schema1:domainIncludes sosa:hasFeatureOfInterest sosa:Observation)
+AnnotationAssertion(schema1:domainIncludes sosa:hasFeatureOfInterest sosa:Sampling)
+AnnotationAssertion(schema1:rangeIncludes sosa:hasFeatureOfInterest sosa:FeatureOfInterest)
+AnnotationAssertion(schema1:rangeIncludes sosa:hasFeatureOfInterest sosa:Sample)
+AnnotationAssertion(rdfs:comment sosa:hasFeatureOfInterest "A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:hasFeatureOfInterest <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:hasFeatureOfInterest "has feature of interest"@en)
+AnnotationAssertion(skos:definition sosa:hasFeatureOfInterest "A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled."@en)
+AnnotationAssertion(skos:example sosa:hasFeatureOfInterest "For example, in an Observation of the weight of a person, the FeatureOfInterest is the person and the property is its weight."@en)
+InverseObjectProperties(sosa:hasFeatureOfInterest sosa:isFeatureOfInterestOf)
+
+# Object Property: sosa:hasResult (has result)
+
+AnnotationAssertion(schema1:domainIncludes sosa:hasResult sosa:Actuation)
+AnnotationAssertion(schema1:domainIncludes sosa:hasResult sosa:Observation)
+AnnotationAssertion(schema1:domainIncludes sosa:hasResult sosa:Sampling)
+AnnotationAssertion(schema1:rangeIncludes sosa:hasResult sosa:Result)
+AnnotationAssertion(schema1:rangeIncludes sosa:hasResult sosa:Sample)
+AnnotationAssertion(rdfs:comment sosa:hasResult "Relation linking an Observation or Actuation or act of Sampling and a Result or Sample."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:hasResult <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:hasResult "has result"@en)
+AnnotationAssertion(skos:definition sosa:hasResult "Relation linking an Observation or Actuation or act of Sampling and a Result or Sample."@en)
+InverseObjectProperties(sosa:hasResult sosa:isResultOf)
+
+# Object Property: sosa:hasSample (has sample)
+
+AnnotationAssertion(schema1:domainIncludes sosa:hasSample sosa:FeatureOfInterest)
+AnnotationAssertion(schema1:rangeIncludes sosa:hasSample sosa:Sample)
+AnnotationAssertion(rdfs:comment sosa:hasSample "Relation between a FeatureOfInterest and the Sample used to represent it."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:hasSample <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:hasSample "has sample"@en)
+AnnotationAssertion(skos:definition sosa:hasSample "Relation between a FeatureOfInterest and the Sample used to represent it."@en)
+InverseObjectProperties(sosa:hasSample sosa:isSampleOf)
+
+# Object Property: sosa:hosts (hosts)
+
+AnnotationAssertion(schema1:domainIncludes sosa:hosts sosa:Platform)
+AnnotationAssertion(schema1:rangeIncludes sosa:hosts sosa:Actuator)
+AnnotationAssertion(schema1:rangeIncludes sosa:hosts sosa:Platform)
+AnnotationAssertion(schema1:rangeIncludes sosa:hosts sosa:Sampler)
+AnnotationAssertion(schema1:rangeIncludes sosa:hosts sosa:Sensor)
+AnnotationAssertion(rdfs:comment sosa:hosts "Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:hosts <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:hosts "hosts"@en)
+AnnotationAssertion(skos:definition sosa:hosts "Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it."@en)
+InverseObjectProperties(sosa:hosts sosa:isHostedBy)
+
+# Object Property: sosa:isActedOnBy (is acted on by)
+
+AnnotationAssertion(schema1:domainIncludes sosa:isActedOnBy sosa:ActuatableProperty)
+AnnotationAssertion(schema1:rangeIncludes sosa:isActedOnBy sosa:Actuation)
+AnnotationAssertion(rdfs:comment sosa:isActedOnBy "Relation between an ActuatableProperty of a FeatureOfInterest and an Actuation changing its state."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:isActedOnBy <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:isActedOnBy "is acted on by"@en)
+AnnotationAssertion(skos:definition sosa:isActedOnBy "Relation between an ActuatableProperty of a FeatureOfInterest and an Actuation changing its state."@en)
+AnnotationAssertion(skos:example sosa:isActedOnBy "In the activity (Actuation) of automatically closing a window if the temperature in a room drops below 20 degrees Celsius, the property on which the Actuator acts upon is the state of the window as it changes from being open to being closed. "@en)
+
+# Object Property: sosa:isFeatureOfInterestOf (is feature of interest of)
+
+AnnotationAssertion(schema1:domainIncludes sosa:isFeatureOfInterestOf sosa:FeatureOfInterest)
+AnnotationAssertion(schema1:domainIncludes sosa:isFeatureOfInterestOf sosa:Sample)
+AnnotationAssertion(schema1:rangeIncludes sosa:isFeatureOfInterestOf sosa:Actuation)
+AnnotationAssertion(schema1:rangeIncludes sosa:isFeatureOfInterestOf sosa:Observation)
+AnnotationAssertion(schema1:rangeIncludes sosa:isFeatureOfInterestOf sosa:Sampling)
+AnnotationAssertion(rdfs:comment sosa:isFeatureOfInterestOf "A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:isFeatureOfInterestOf <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:isFeatureOfInterestOf "is feature of interest of"@en)
+AnnotationAssertion(skos:definition sosa:isFeatureOfInterestOf "A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it."@en)
+
+# Object Property: sosa:isHostedBy (is hosted by)
+
+AnnotationAssertion(schema1:domainIncludes sosa:isHostedBy sosa:Actuator)
+AnnotationAssertion(schema1:domainIncludes sosa:isHostedBy sosa:Platform)
+AnnotationAssertion(schema1:domainIncludes sosa:isHostedBy sosa:Sampler)
+AnnotationAssertion(schema1:domainIncludes sosa:isHostedBy sosa:Sensor)
+AnnotationAssertion(schema1:rangeIncludes sosa:isHostedBy sosa:Platform)
+AnnotationAssertion(rdfs:comment sosa:isHostedBy "Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:isHostedBy <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:isHostedBy "is hosted by"@en)
+AnnotationAssertion(skos:definition sosa:isHostedBy "Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by."@en)
+
+# Object Property: sosa:isObservedBy (is observed by)
+
+AnnotationAssertion(schema1:domainIncludes sosa:isObservedBy sosa:ObservableProperty)
+AnnotationAssertion(schema1:rangeIncludes sosa:isObservedBy sosa:Sensor)
+AnnotationAssertion(rdfs:comment sosa:isObservedBy "Relation between an ObservableProperty and the Sensor able to observe it."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:isObservedBy <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:isObservedBy "is observed by"@en)
+AnnotationAssertion(skos:definition sosa:isObservedBy "Relation between an ObservableProperty and the Sensor able to observe it."@en)
+InverseObjectProperties(sosa:isObservedBy sosa:observes)
+
+# Object Property: sosa:isResultOf (is result of)
+
+AnnotationAssertion(schema1:domainIncludes sosa:isResultOf sosa:Result)
+AnnotationAssertion(schema1:domainIncludes sosa:isResultOf sosa:Sample)
+AnnotationAssertion(schema1:rangeIncludes sosa:isResultOf sosa:Actuation)
+AnnotationAssertion(schema1:rangeIncludes sosa:isResultOf sosa:Observation)
+AnnotationAssertion(schema1:rangeIncludes sosa:isResultOf sosa:Sampling)
+AnnotationAssertion(rdfs:comment sosa:isResultOf "Relation linking a Result to the Observation or Actuation or act of Sampling that created or caused it."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:isResultOf <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:isResultOf "is result of"@en)
+AnnotationAssertion(skos:definition sosa:isResultOf "Relation linking a Result to the Observation or Actuation or act of Sampling that created or caused it."@en)
+
+# Object Property: sosa:isSampleOf (is sample of)
+
+AnnotationAssertion(schema1:domainIncludes sosa:isSampleOf sosa:Sample)
+AnnotationAssertion(schema1:rangeIncludes sosa:isSampleOf sosa:FeatureOfInterest)
+AnnotationAssertion(rdfs:comment sosa:isSampleOf "Relation from a Sample to the FeatureOfInterest that it is intended to be representative of."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:isSampleOf <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:isSampleOf "is sample of"@en)
+AnnotationAssertion(skos:definition sosa:isSampleOf "Relation from a Sample to the FeatureOfInterest that it is intended to be representative of."@en)
+
+# Object Property: sosa:madeActuation (made actuation)
+
+AnnotationAssertion(schema1:domainIncludes sosa:madeActuation sosa:Actuator)
+AnnotationAssertion(schema1:rangeIncludes sosa:madeActuation sosa:Actuation)
+AnnotationAssertion(rdfs:comment sosa:madeActuation "Relation between an Actuator and the Actuation it has made."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:madeActuation <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:madeActuation "made actuation"@en)
+AnnotationAssertion(skos:definition sosa:madeActuation "Relation between an Actuator and the Actuation it has made."@en)
+InverseObjectProperties(sosa:madeActuation sosa:madeByActuator)
+
+# Object Property: sosa:madeByActuator (made by actuator)
+
+AnnotationAssertion(schema1:domainIncludes sosa:madeByActuator sosa:Actuation)
+AnnotationAssertion(schema1:rangeIncludes sosa:madeByActuator sosa:Actuator)
+AnnotationAssertion(rdfs:comment sosa:madeByActuator "Relation linking an Actuation to the Actuator that made that Actuation."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:madeByActuator <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:madeByActuator "made by actuator"@en)
+AnnotationAssertion(skos:definition sosa:madeByActuator "Relation linking an Actuation to the Actuator that made that Actuation."@en)
+
+# Object Property: sosa:madeBySampler (made by sampler)
+
+AnnotationAssertion(schema1:domainIncludes sosa:madeBySampler sosa:Sampling)
+AnnotationAssertion(schema1:rangeIncludes sosa:madeBySampler sosa:Sampler)
+AnnotationAssertion(rdfs:comment sosa:madeBySampler "Relation linking an act of Sampling to the Sampler (sampling device or entity) that made it."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:madeBySampler <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:madeBySampler "made by sampler"@en)
+AnnotationAssertion(skos:definition sosa:madeBySampler "Relation linking an act of Sampling to the Sampler (sampling device or entity) that made it."@en)
+InverseObjectProperties(sosa:madeBySampler sosa:madeSampling)
+
+# Object Property: sosa:madeBySensor (made by sensor)
+
+AnnotationAssertion(schema1:domainIncludes sosa:madeBySensor sosa:Observation)
+AnnotationAssertion(schema1:rangeIncludes sosa:madeBySensor sosa:Sensor)
+AnnotationAssertion(rdfs:comment sosa:madeBySensor "Relation between an Observation and the Sensor which made the Observation."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:madeBySensor <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:madeBySensor "made by sensor"@en)
+AnnotationAssertion(skos:definition sosa:madeBySensor "Relation between an Observation and the Sensor which made the Observation."@en)
+InverseObjectProperties(sosa:madeBySensor sosa:madeObservation)
+
+# Object Property: sosa:madeObservation (made observation)
+
+AnnotationAssertion(schema1:domainIncludes sosa:madeObservation sosa:Sensor)
+AnnotationAssertion(schema1:rangeIncludes sosa:madeObservation sosa:Observation)
+AnnotationAssertion(rdfs:comment sosa:madeObservation "Relation between a Sensor and an Observation made by the Sensor."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:madeObservation <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:madeObservation "made observation"@en)
+AnnotationAssertion(skos:definition sosa:madeObservation "Relation between a Sensor and an Observation made by the Sensor."@en)
+
+# Object Property: sosa:madeSampling (made sampling)
+
+AnnotationAssertion(schema1:domainIncludes sosa:madeSampling sosa:Sampler)
+AnnotationAssertion(schema1:rangeIncludes sosa:madeSampling sosa:Sampling)
+AnnotationAssertion(rdfs:comment sosa:madeSampling "Relation between a Sampler (sampling device or entity) and the Sampling act it performed."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:madeSampling <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:madeSampling "made sampling"@en)
+AnnotationAssertion(skos:definition sosa:madeSampling "Relation between a Sampler (sampling device or entity) and the Sampling act it performed."@en)
+
+# Object Property: sosa:observedProperty (observed property)
+
+AnnotationAssertion(schema1:domainIncludes sosa:observedProperty sosa:Observation)
+AnnotationAssertion(schema1:rangeIncludes sosa:observedProperty sosa:ObservableProperty)
+AnnotationAssertion(rdfs:comment sosa:observedProperty "Relation linking an Observation to the property that was observed. The ObservableProperty should be a property of the FeatureOfInterest (linked by hasFeatureOfInterest) of this Observation."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:observedProperty <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:observedProperty "observed property"@en)
+AnnotationAssertion(skos:definition sosa:observedProperty "Relation linking an Observation to the property that was observed. The ObservableProperty should be a property of the FeatureOfInterest (linked by hasFeatureOfInterest) of this Observation."@en)
+
+# Object Property: sosa:observes (observes)
+
+AnnotationAssertion(schema1:domainIncludes sosa:observes sosa:Sensor)
+AnnotationAssertion(schema1:rangeIncludes sosa:observes sosa:ObservableProperty)
+AnnotationAssertion(rdfs:comment sosa:observes "Relation between a Sensor and an ObservableProperty that it is capable of sensing."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:observes <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:observes "observes"@en)
+AnnotationAssertion(skos:definition sosa:observes "Relation between a Sensor and an ObservableProperty that it is capable of sensing."@en)
+
+# Object Property: sosa:phenomenonTime (phenomenon time)
+
+AnnotationAssertion(schema1:domainIncludes sosa:phenomenonTime sosa:Actuation)
+AnnotationAssertion(schema1:domainIncludes sosa:phenomenonTime sosa:Observation)
+AnnotationAssertion(schema1:domainIncludes sosa:phenomenonTime sosa:Sampling)
+AnnotationAssertion(schema1:rangeIncludes sosa:phenomenonTime time:TemporalEntity)
+AnnotationAssertion(rdfs:comment sosa:phenomenonTime "The time that the Result of an Observation, Actuation or Sampling applies to the FeatureOfInterest. Not necessarily the same as the resultTime. May be an Interval or an Instant, or some other compound TemporalEntity."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:phenomenonTime <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:phenomenonTime "phenomenon time"@en)
+AnnotationAssertion(skos:definition sosa:phenomenonTime "The time that the Result of an Observation, Actuation or Sampling applies to the FeatureOfInterest. Not necessarily the same as the resultTime. May be an Interval or an Instant, or some other compound TemporalEntity."@en)
+
+# Object Property: sosa:usedProcedure (used procedure)
+
+AnnotationAssertion(schema1:domainIncludes sosa:usedProcedure sosa:Actuation)
+AnnotationAssertion(schema1:domainIncludes sosa:usedProcedure sosa:Observation)
+AnnotationAssertion(schema1:domainIncludes sosa:usedProcedure sosa:Sampling)
+AnnotationAssertion(schema1:rangeIncludes sosa:usedProcedure sosa:Procedure)
+AnnotationAssertion(rdfs:comment sosa:usedProcedure "A relation to link to a re-usable Procedure used in making an Observation, an Actuation, or a Sample, typically through a Sensor, Actuator or Sampler."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:usedProcedure <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:usedProcedure "used procedure"@en)
+AnnotationAssertion(skos:definition sosa:usedProcedure "A relation to link to a re-usable Procedure used in making an Observation, an Actuation, or a Sample, typically through a Sensor, Actuator or Sampler."@en)
+
+
+############################
+#   Data Properties
+############################
+
+# Data Property: iso19156-om:OM_Observation.resultTime (iso19156-om:OM_Observation.resultTime)
+
+AnnotationAssertion(rdfs:comment iso19156-om:OM_Observation.resultTime "sosa:resultTime covers actuation, observation and sampling, so observation result time is a sub-property")
+SubDataPropertyOf(iso19156-om:OM_Observation.resultTime sosa:resultTime)
+
+# Data Property: iso19156-sp:PreparationStep.time (iso19156-sp:PreparationStep.time)
+
+SubDataPropertyOf(iso19156-sp:PreparationStep.time sosa:resultTime)
+
+# Data Property: iso19156-sp:SF_Specimen.samplingTime (iso19156-sp:SF_Specimen.samplingTime)
+
+SubDataPropertyOf(iso19156-sp:SF_Specimen.samplingTime sosa:resultTime)
+
+# Data Property: sosa:hasSimpleResult (has simple result)
+
+AnnotationAssertion(schema1:domainIncludes sosa:hasSimpleResult sosa:Actuation)
+AnnotationAssertion(schema1:domainIncludes sosa:hasSimpleResult sosa:Observation)
+AnnotationAssertion(schema1:domainIncludes sosa:hasSimpleResult sosa:Sampling)
+AnnotationAssertion(rdfs:comment sosa:hasSimpleResult "The simple value of an Observation or Actuation or act of Sampling."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:hasSimpleResult <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:hasSimpleResult "has simple result"@en)
+AnnotationAssertion(skos:definition sosa:hasSimpleResult "The simple value of an Observation or Actuation or act of Sampling."@en)
+AnnotationAssertion(skos:example sosa:hasSimpleResult "For instance, the values 23 or true."@en)
+
+# Data Property: sosa:resultTime (result time)
+
+AnnotationAssertion(schema1:domainIncludes sosa:resultTime sosa:Actuation)
+AnnotationAssertion(schema1:domainIncludes sosa:resultTime sosa:Observation)
+AnnotationAssertion(schema1:domainIncludes sosa:resultTime sosa:Sampling)
+AnnotationAssertion(rdfs:comment sosa:resultTime "The result time is the instant of time when the Observation, Actuation or Sampling activity was completed."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:resultTime <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:resultTime "result time"@en)
+AnnotationAssertion(skos:definition sosa:resultTime "The result time is the instant of time when the Observation, Actuation or Sampling activity was completed."@en)
+DataPropertyRange(sosa:resultTime xsd:dateTime)
+
+
+
+############################
+#   Classes
+############################
+
+# Class: iso19156-om:OM_Observation (iso19156-om:OM_Observation)
+
+EquivalentClasses(iso19156-om:OM_Observation sosa:Observation)
+
+# Class: iso19156-om:OM_Process (iso19156-om:OM_Process)
+
+AnnotationAssertion(rdfs:comment iso19156-om:OM_Process "sosa:Procedure includes procedures for actuation, sampling and observation, so om:Process is the union of a subclass and Sensor")
+EquivalentClasses(iso19156-om:OM_Process ObjectUnionOf(sosa:Sensor sosa-om:ObservationProcedure))
+
+# Class: iso19156_sf:SF_SamplingFeature (iso19156_sf:SF_SamplingFeature)
+
+EquivalentClasses(iso19156_sf:SF_SamplingFeature sosa:Sample)
+
+# Class: iso19156-sp:PreparationStep (iso19156-sp:PreparationStep)
+
+SubClassOf(iso19156-sp:PreparationStep sosa:Sampling)
+
+# Class: iso19156-sp:SF_Process (iso19156-sp:SF_Process)
+
+AnnotationAssertion(rdfs:comment iso19156-sp:SF_Process "sosa:Procedure includes procedures for actuation, sampling and observation, so sam:Process is the union of a subclass and SamplingDevice")
+EquivalentClasses(iso19156-sp:SF_Process ObjectUnionOf(sosa:Sampler sosa-om:SamplingProcedure))
+
+# Class: sosa:ActuatableProperty (Actuatable Property)
+
+AnnotationAssertion(rdfs:comment sosa:ActuatableProperty "An actuatable quality (property, characteristic) of a FeatureOfInterest."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:ActuatableProperty <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:ActuatableProperty "Actuatable Property"@en)
+AnnotationAssertion(skos:definition sosa:ActuatableProperty "An actuatable quality (property, characteristic) of a FeatureOfInterest."@en)
+AnnotationAssertion(skos:example sosa:ActuatableProperty "A window actuator acts by changing the state between a frame and a window. The ability of the window to be opened and closed is its ActuatableProperty."@en)
+
+# Class: sosa:Actuation (Actuation)
+
+AnnotationAssertion(rdfs:comment sosa:Actuation "An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Actuation <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Actuation "Actuation"@en)
+AnnotationAssertion(skos:definition sosa:Actuation "An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator."@en)
+AnnotationAssertion(skos:example sosa:Actuation "The activity of automatically closing a window if the temperature in a room drops below 20 degree Celsius. The activity is the Actuation and the device that closes the window is the Actuator. The Procedure is the rule, plan, or specification that defines the conditions that triggers the Actuation, here a drop in temperature. "@en)
+
+# Class: sosa:Actuator (Actuator)
+
+AnnotationAssertion(rdfs:comment sosa:Actuator "A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Actuator <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Actuator "Actuator"@en)
+AnnotationAssertion(skos:definition sosa:Actuator "A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world."@en)
+AnnotationAssertion(skos:example sosa:Actuator "A window actuator for automatic window control, i.e., opening or closing the window."@en)
+SubClassOf(sosa:Actuator iso19156_gfi:GFI_Feature)
+
+# Class: sosa:FeatureOfInterest (Feature Of Interest)
+
+AnnotationAssertion(rdfs:comment sosa:FeatureOfInterest "The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:FeatureOfInterest <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:FeatureOfInterest "Feature Of Interest"@en)
+AnnotationAssertion(skos:definition sosa:FeatureOfInterest "The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling."@en)
+AnnotationAssertion(skos:example sosa:FeatureOfInterest "When measuring the height of a tree, the height is the observed ObservableProperty, 20m may be the Result of the Observation, and the tree is the FeatureOfInterest. A window is a FeatureOfInterest for an automatic window control Actuator."@en)
+SubClassOf(sosa:FeatureOfInterest iso19156_gfi:GFI_DomainFeature)
+
+# Class: sosa:ObservableProperty (Observable Property)
+
+AnnotationAssertion(rdfs:comment sosa:ObservableProperty "An observable quality (property, characteristic) of a FeatureOfInterest."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:ObservableProperty <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:ObservableProperty "Observable Property"@en)
+AnnotationAssertion(skos:definition sosa:ObservableProperty "An observable quality (property, characteristic) of a FeatureOfInterest."@en)
+AnnotationAssertion(skos:example sosa:ObservableProperty "The height of a tree, the depth of a water body, or the temperature of a surface are examples of observable properties, while the value of a classic car is not (directly) observable but asserted."@en)
+
+# Class: sosa:Observation (Observation)
+
+AnnotationAssertion(rdfs:comment sosa:Observation "Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Observation <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Observation "Observation"@en)
+AnnotationAssertion(skos:definition sosa:Observation "Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with."@en)
+AnnotationAssertion(skos:example sosa:Observation "The activity of estimating the intensity of an Earthquake using the Mercalli intensity scale is an Observation as is measuring the moment magnitude, i.e., the energy released by said earthquake."@en)
+
+# Class: sosa:Platform (Platform)
+
+AnnotationAssertion(rdfs:comment sosa:Platform "A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Platform <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Platform "Platform"@en)
+AnnotationAssertion(skos:definition sosa:Platform "A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms."@en)
+AnnotationAssertion(skos:example sosa:Platform "A post, buoy, vehicle, ship, aircraft, satellite, cell-phone, human or animal may act as platforms for (technical or biological) sensors or actuators."@en)
+SubClassOf(sosa:Platform iso19156_gfi:GFI_Feature)
+
+# Class: sosa:Procedure (Procedure)
+
+AnnotationAssertion(rdfs:comment sosa:Procedure "A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results."@en)
+AnnotationAssertion(rdfs:comment sosa:Procedure "OM_Process and SF_Process each cover both recipes and implementations, so sosa:Procedure is a union of the subsets")
+AnnotationAssertion(rdfs:isDefinedBy sosa:Procedure <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Procedure "Procedure"@en)
+AnnotationAssertion(skos:definition sosa:Procedure "A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results."@en)
+AnnotationAssertion(skos:example sosa:Procedure "The measured wind speed differs depending on the height of the sensor above the surface, e.g., due to friction. Consequently, procedures for measuring wind speed define a standard height for anemometers above ground, typically 10m for meteorological measures and 2m in Agrometeorology. This definition of height, sensor placement, and so forth are defined by the Procedure."@en)
+AnnotationAssertion(skos:note sosa:Procedure "Many observations may be created via the same Procedure, the same way as many tables are assembled using the same instructions (as information objects, not their concrete realization)."@en)
+
+# Class: sosa:Result (Result)
+
+AnnotationAssertion(rdfs:comment sosa:Result "The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Result <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Result "Result"@en)
+AnnotationAssertion(skos:definition sosa:Result "The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property."@en)
+AnnotationAssertion(skos:example sosa:Result "The value 20 as the height of a certain tree together with the unit, e.g., Meter."@en)
+
+# Class: sosa:Sample (Sample)
+
+AnnotationAssertion(rdfs:comment sosa:Sample "A Sample is the result from an act of Sampling."@en)
+AnnotationAssertion(rdfs:comment sosa:Sample "Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made."@en)
+AnnotationAssertion(rdfs:comment sosa:Sample "Physical samples are sometimes known as 'specimens'."@en)
+AnnotationAssertion(rdfs:comment sosa:Sample "Samples are artifacts of an observational strategy, and have no significant function outside of their role in the observation process. The characteristics of the samples themselves are of little interest, except perhaps to the manager of a sampling campaign.
+
+A Sample is intended to sample some FatureOfInterest, so there is an expectation of at least one isSampleOf property. However, in some cases the identity, and even the exact type, of the sampled feature may not be known when observations are made using the sampling features."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Sample <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Sample "Sample"@en)
+AnnotationAssertion(skos:definition sosa:Sample "Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made."@en)
+AnnotationAssertion(skos:example sosa:Sample "A 'station' is essentially an identifiable locality where a sensor system or Procedure may be deployed and an observation made. In the context of the observation model, it connotes the 'world in the vicinity of the station', so the observed properties relate to the physical medium at the station, and not to any physical artifact such as a mooring, buoy, benchmark, monument, well, etc."@en)
+AnnotationAssertion(skos:example sosa:Sample "A statistical sample is often designed to be characteristic of an entire population, so that observations can be made regarding the sample that provide a good estimate of the properties of the population."@en)
+AnnotationAssertion(skos:note sosa:Sample "A transient sample, such as a ships-track or flight-line, might be identified and described, but is unlikely to be revisited exactly."@en)
+
+# Class: sosa:Sampler (Sampler)
+
+AnnotationAssertion(rdfs:comment sosa:Sampler "A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Sampler <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Sampler "Sampler"@en)
+AnnotationAssertion(skos:definition sosa:Sampler "A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples."@en)
+AnnotationAssertion(skos:example sosa:Sampler "A ball mill, diamond drill, hammer, hypodermic syringe and needle, image Sensor or a soil auger can all act as sampling devices (i.e., be Samplers). However, sometimes the distinction between the Sampler and the Sensor is not evident, as they are packaged as a unit. A Sampler need not be a physical device."@en)
+
+# Class: sosa:Sampling (Sampling)
+
+AnnotationAssertion(rdfs:comment sosa:Sampling "An act of Sampling carries out a sampling Procedure to create or transform one or more samples."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Sampling <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Sampling "Sampling"@en)
+AnnotationAssertion(skos:definition sosa:Sampling "An act of Sampling carries out a sampling Procedure to create or transform one or more samples."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Crushing a rock sample in a ball mill."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Digging a pit through a soil sequence."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Dividing a field site into quadrants."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Drawing blood from a patient."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Drilling an observation well."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Establishing a station for environmental monitoring."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Registering an image of the landscape."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Selecting a subset of a population."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Sieving a powder to separate the subset finer than 100-mesh."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Splitting a piece of drill-core to create two new samples."@en)
+AnnotationAssertion(skos:example sosa:Sampling "Taking a diamond-drill core from a rock outcrop."@en)
+
+# Class: sosa:Sensor (Sensor)
+
+AnnotationAssertion(rdfs:comment sosa:Sensor "Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms."@en)
+AnnotationAssertion(rdfs:isDefinedBy sosa:Sensor <http://www.w3.org/ns/sosa/>)
+AnnotationAssertion(rdfs:label sosa:Sensor "Sensor"@en)
+AnnotationAssertion(skos:definition sosa:Sensor "Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms."@en)
+AnnotationAssertion(skos:example sosa:Sensor "Accelerometers, gyroscopes, barometers, magnetometers, and so forth are Sensors that are typically mounted on a modern smart phone (which acts as Platform). Other examples of sensors include the human eyes."@en)
+
+# Class: sosa-om:ActuationProcedure (Actuation procedure)
+
+AnnotationAssertion(rdfs:comment sosa-om:ActuationProcedure "(Notional) Actuation procedure or recipe, complementing SamplingProcedure and ObservationProcedure"@en)
+AnnotationAssertion(rdfs:label sosa-om:ActuationProcedure "Actuation procedure"@en)
+SubClassOf(sosa-om:ActuationProcedure sosa:Procedure)
+
+# Class: sosa-om:ObservationProcedure (Observation procedure)
+
+AnnotationAssertion(rdfs:comment sosa-om:ObservationProcedure "(Notional) Observation or sensing procedure or recipe, complementing SamplingProcedure and ActuationProcedure"@en)
+AnnotationAssertion(rdfs:label sosa-om:ObservationProcedure "Observation procedure"@en)
+SubClassOf(sosa-om:ObservationProcedure iso19156-om:OM_Process)
+SubClassOf(sosa-om:ObservationProcedure sosa:Procedure)
+
+# Class: sosa-om:SamplingProcedure (Sampling procedure)
+
+AnnotationAssertion(rdfs:comment sosa-om:SamplingProcedure "(Notional) Sampling or sample preparation or processing procedure or recipe, complementing ObservationProcedure and ActuationProcedure"@en)
+AnnotationAssertion(rdfs:label sosa-om:SamplingProcedure "Sampling procedure"@en)
+SubClassOf(sosa-om:SamplingProcedure iso19156-sp:SF_Process)
+SubClassOf(sosa-om:SamplingProcedure sosa:Procedure)
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: <http://example.org/p> (<http://example.org/p>)
+
+ClassAssertion(sosa-om:ObservationProcedure <http://example.org/p>)
+ClassAssertion(sosa-om:SamplingProcedure <http://example.org/p>)
+
+# Individual: <http://example.org/q> (<http://example.org/q>)
+
+ClassAssertion(sosa-om:ObservationProcedure <http://example.org/q>)
+
+# Individual: sosa: (sosa:)
+
+AnnotationAssertion(dcterms:created <http://www.w3.org/ns/sosa/> "2017-04-17"^^xsd:date)
+AnnotationAssertion(dcterms:creator <http://www.w3.org/ns/sosa/> _:genid2147483648)
+AnnotationAssertion(dcterms:description <http://www.w3.org/ns/sosa/> "This ontology is based on the SSN Ontology by the W3C Semantic Sensor Networks Incubator Group (SSN-XG), together with considerations from the W3C/OGC Spatial Data on the Web Working Group."@en)
+AnnotationAssertion(dcterms:license <http://www.w3.org/ns/sosa/> <http://www.opengeospatial.org/ogc/Software>)
+AnnotationAssertion(dcterms:license <http://www.w3.org/ns/sosa/> <http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document>)
+AnnotationAssertion(dcterms:rights <http://www.w3.org/ns/sosa/> "Copyright 2017 W3C/OGC.")
+AnnotationAssertion(dcterms:title <http://www.w3.org/ns/sosa/> "Sensor, Observation, Sample, and Actuator (SOSA) Ontology"@en)
+AnnotationAssertion(vann:preferredNamespacePrefix <http://www.w3.org/ns/sosa/> "sosa")
+AnnotationAssertion(vann:preferredNamespaceUri <http://www.w3.org/ns/sosa/> "http://www.w3.org/ns/sosa/")
+ClassAssertion(voaf:Vocabulary <http://www.w3.org/ns/sosa/>)
+
+
+ClassAssertion(foaf:Agent _:genid2147483648)
+AnnotationAssertion(dc:creator sosa:om "Simon J D Cox")
+AnnotationAssertion(dcterms:created sosa:om "2016-12-14"^^xsd:date)
+AnnotationAssertion(dcterms:creator sosa:om <http://orcid.org/0000-0002-3884-3420>)
+AnnotationAssertion(dcterms:modified sosa:om "2017-01-27"^^xsd:date)
+AnnotationAssertion(rdfs:comment sosa:om "Alignment of the official OWL implementation of ISO 19156 O&M with the W3C/OGC SOSA Ontology;
+
+The official OWL implementation of ISO 19156 O&M was generated automatically from the UML following the rules described in ISO 19150-2 
+It is available from the official ISO/TC 211 repository at https://github.com/ISO-TC211/GOM/tree/master/isotc211_GOM_harmonizedOntology 
+The ontology itself diverges considerably from idiomatic OWL. 
+However, it does provide a canonical URIs for each class and property from the UML model."@en)
+AnnotationAssertion(rdfs:comment sosa:om "This graph is provisional. It is the work of only one person and is provided to allow evaluation and support discussion of the potential modularization approach.")
+AnnotationAssertion(rdfs:label sosa:om "Alignment of ISO 19156 O&M with SOSA"@en)
+AnnotationAssertion(rdfs:seeAlso sosa:om <http://www.iso.org/iso/catalogue_detail.htm?csnumber=32574>)
+AnnotationAssertion(rdfs:seeAlso sosa:om <http://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=57466>)
+AnnotationAssertion(rdfs:seeAlso sosa:om <http://www.opengeospatial.org/standards/om>)
+AnnotationAssertion(rdfs:seeAlso sosa:om <https://github.com/ISO-TC211/GOM/tree/master/isotc211_GOM_harmonizedOntology>)
+AnnotationAssertion(foaf:name _:genid2147483648 "W3C/OGC Spatial Data on the Web Working Group"@en)
+)

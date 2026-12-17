@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/n/q2>
+Declaration(Class(:A)) Declaration(DataProperty(:p))
+SubClassOf(:A DataSomeValuesFrom(:p xsd:integer))
+)

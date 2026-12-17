@@ -1,0 +1,11 @@
+# pyshacl 0.40.2: -s html_shacl_shapes.ttl data o15_data_dctversion.ttl
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in NodeKindConstraintComponent (http://www.w3.org/ns/shacl#NodeKindConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:nodeKind sh:BlankNodeOrIRI ; sh:path dct:hasVersion ; sh:severity sh:Violation ]
+	Focus Node: ex:ds
+	Value Node: Literal("v1")
+	Result Path: dct:hasVersion
+	Message: Value is not of Node Kind sh:BlankNodeOrIRI

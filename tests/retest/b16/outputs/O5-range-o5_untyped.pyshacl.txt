@@ -1,0 +1,11 @@
+# pyshacl 0.40.2: -s html_shacl_range.ttl data o5_untyped.ttl
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class dct:Location ; sh:path dct:spatial ; sh:severity sh:Violation ]
+	Focus Node: ex:ds
+	Value Node: <https://www.geonames.org/390903>
+	Result Path: dct:spatial
+	Message: Value does not have class dct:Location

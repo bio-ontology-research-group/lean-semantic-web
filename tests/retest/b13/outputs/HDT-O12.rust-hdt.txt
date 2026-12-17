@@ -1,0 +1,9 @@
+ex1.hdt: OK triples=7
+v0_original.hdt: OK triples=7
+v1_colon_scheme.hdt: ERROR failed to read HDT triples section
+v2_end_terminator.hdt: OK triples=7
+v3_user_prop_named_END.hdt: OK triples=7
+v4_value_with_semicolon.hdt: OK triples=7
+v5_value_with_equals.hdt: OK triples=7
+v6_colon_in_value.hdt: OK triples=7
+v7_empty_options.hdt: ERROR failed to read HDT triples section

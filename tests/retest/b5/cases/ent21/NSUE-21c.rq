@@ -1,0 +1,13 @@
+PREFIX ex: <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# stand-in for the RIF rule of the example (translated by hand): ?EVT ex:hasHospitalization ?HOSP
+CONSTRUCT { ?EVT ex:hasHospitalization ?HOSP }
+WHERE {
+  ?HOSP a ex:HospitalEncounter ;
+        ex:startsNoEarlierThan ?ENCOUNTER_START ;
+        ex:stopsNoLaterThan ?ENCOUNTER_STOP .
+  ?EVT a ex:HealthCareEvent ;
+       ex:startsNoEarlierThan ?EVT_START_MIN .
+  FILTER ( xsd:dateTime(?EVT_START_MIN) > xsd:dateTime(?ENCOUNTER_START) && xsd:dateTime(?EVT_START_MIN) < xsd:dateTime(?ENCOUNTER_STOP) )
+}

@@ -1,0 +1,9 @@
+# SaxonC-HE 13.1 from Saxonica
+double|1.5E-3 => 0.0015
+double|12e-2 => 0.12
+double|-1.5e+2 => -150
+double|3.0E0 => 3
+float|2.5E-1 => 0.25
+double|1E-3 => 0.001
+xp|xs:double('1.5E-3') * 1000 => 1.5
+xp|xs:double('12e-2') * 100 => 12

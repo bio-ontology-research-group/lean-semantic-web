@@ -1,0 +1,1 @@
+cases/NRDFA-15-ex135.ttl ERROR BadSyntax at line 11 of <>: Bad syntax (objectList expected) at ^ in: "...b'prefix mappings." .\nrdfs:subClassOf rdfa:PrefixOrTermMapping'^b' .\nrdfa:TermMapping dc:description "The class for term mappi'..."

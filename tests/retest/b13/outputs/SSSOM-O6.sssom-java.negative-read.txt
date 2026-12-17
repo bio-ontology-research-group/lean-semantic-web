@@ -1,0 +1,2 @@
+== cases/SSSOM-O6.ties.sssom.tsv
+ERROR org.incenp.obofoundry.sssom.SSSOMFormatException: Out-of-range value for 'similarity_score'

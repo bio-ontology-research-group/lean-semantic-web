@@ -1,0 +1,15 @@
+$DATA/semweb-audit-scratch/retest/b4/cases/nap24/run_assert.py:8: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+  print("jsonschema", jsonschema.__version__)
+jsonschema 4.26.0
+target_one_created.json | 3.3.1-annotationCreatedValidated.json => valid
+target_one_created.json | 3.3.1-bodyCreatedValidated.json => valid
+target_one_created.json | 3.3.1-targCreatedValidated.json => valid
+target_two_created.json | 3.3.1-annotationCreatedValidated.json => valid
+target_two_created.json | 3.3.1-bodyCreatedValidated.json => valid
+target_two_created.json | 3.3.1-targCreatedValidated.json => INVALID
+body_two_created.json | 3.3.1-annotationCreatedValidated.json => valid
+body_two_created.json | 3.3.1-bodyCreatedValidated.json => INVALID
+body_two_created.json | 3.3.1-targCreatedValidated.json => valid
+annotation_two_created.json | 3.3.1-annotationCreatedValidated.json => INVALID
+annotation_two_created.json | 3.3.1-bodyCreatedValidated.json => valid
+annotation_two_created.json | 3.3.1-targCreatedValidated.json => valid

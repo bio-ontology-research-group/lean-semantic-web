@@ -1,0 +1,15 @@
+Warning at char 19 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Cannot convert string "NaN" to
+  xs:decimal: invalid character 'N'
+Warning at char 19 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Cannot convert string "INF" to
+  xs:decimal: invalid character 'I'
+Warning at char 19 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Cannot convert string "-INF" to
+  xs:decimal: invalid character 'I'
+# SaxonC-HE 13.1 from Saxonica
+decimal|NaN => ERROR  Cannot convert string "NaN" to xs:decimal: invalid character 'N'
+decimal|INF => ERROR  Cannot convert string "INF" to xs:decimal: invalid character 'I'
+decimal|-INF => ERROR  Cannot convert string "-INF" to xs:decimal: invalid character 'I'
+decimal|1234 => 1234
+decimal|+0012.30 => 12.3

@@ -1,0 +1,10 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-17-ex123.html
+_:Nc34655e622b94e30a8ca8cb834a671fb <http://purl.org/dc/terms/title> "Semantic Annotation and Retrieval" .
+_:N21cdde30a7bb4c68a960890da613ff54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://twitter.com/markbirbeck> .
+_:N4ed1353fbcf64ee6ae1fc132ea56b05d <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.ivan-herman.net/foaf#me> .
+_:Nff17e22781204fee95f0f38ae06110b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N21cdde30a7bb4c68a960890da613ff54 .
+_:N21cdde30a7bb4c68a960890da613ff54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N4ed1353fbcf64ee6ae1fc132ea56b05d .
+_:Nc34655e622b94e30a8ca8cb834a671fb <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ontology/bibo/Chapter> .
+_:Nc34655e622b94e30a8ca8cb834a671fb <http://purl.org/dc/terms/creator> _:Nff17e22781204fee95f0f38ae06110b3 .
+_:N4ed1353fbcf64ee6ae1fc132ea56b05d <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:Nff17e22781204fee95f0f38ae06110b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://ben.adida.net/#me> .

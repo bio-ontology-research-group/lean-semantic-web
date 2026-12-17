@@ -1,0 +1,7 @@
+# rdflib 7.2.1
+double|1.5E-3 => value='0.0015'  normalized-lexical='0.0015'
+double|12e-2 => value='0.12'  normalized-lexical='0.12'
+double|-1.5e+2 => value='-150.0'  normalized-lexical='-150.0'
+double|3.0E0 => value='3.0'  normalized-lexical='3.0'
+float|2.5E-1 => value='0.25'  normalized-lexical='0.25'
+double|1E-3 => value='0.001'  normalized-lexical='0.001'

@@ -1,0 +1,632 @@
+{
+ "NRDFA-3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "HTML with inlist properties on elements that change the subject",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<div>\n<span about=\"http://example.org/B\" property=\"ex:p\" inlist=\"\">one</span>\n<span about=\"http://example.org/B\" property=\"ex:p\" inlist=\"\">two</span>\n</div>\n<div about=\"http://example.org/E\" property=\"ex:q\" inlist=\"\"><span>three</span></div>\n</body>\n</html>",
+   "file": "cases/NRDFA-3.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Attaches each list to the element's own subject (B and E), never to the surrounding subject A.",
+    "output": "<http://example.org/B> <http://example.org/v#p> _:N4ae9c2a49ee84edd966427a56b6e3b0f .\n<http://example.org/E> <http://example.org/v#q> _:N7be5fbbcb8124fab809dad29b30fe4a4 .\n<http://example.org/B> <http://example.org/v#p> _:N5b2cb1c726b94bb883ef459faefc5ee8 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same: the lists hang on the element's own subject.",
+    "output": "<http://example.org/B> <http://example.org/v#p> _:df_0_0 .\n<http://example.org/B> <http://example.org/v#p> _:df_0_1 .\n<http://example.org/E> <http://example.org/v#q> _:df_0_2 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same: the lists hang on the element's own subject.",
+    "output": "<http://example.org/B> <http://example.org/v#p> _:g4880 .\n<http://example.org/B> <http://example.org/v#p> _:g4900 .\n<http://example.org/E> <http://example.org/v#q> _:g4960 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three read the undefined 'current subject' as the subject the element itself set (the new subject), not the parent subject, so the gap in the text does not show; a separate rel-plus-inlist variant made rdfa-streaming-parser emit a list item '<undefined>', which is a bug unrelated to the question."
+ },
+ "NRDFA-4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Elements whose @about is a safe CURIE with unknown prefix",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<p about=\"[zz:unknown]\" property=\"ex:p1\">safe CURIE with unknown prefix</p>\n<p about=\"[]\" property=\"ex:p2\">empty safe CURIE</p>\n<p property=\"ex:p3\">no about</p>\n</body>\n</html>",
+   "file": "cases/NRDFA-4.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Treats the unusable @about as absent and falls back to the surrounding subject (A).",
+    "output": "<http://example.org/A> <http://example.org/v#p1> \"safe CURIE with unknown prefix\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same: falls back to the surrounding subject (A).",
+    "output": "<http://example.org/A> <http://example.org/v#p1> \"safe CURIE with unknown prefix\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Keeps the unusable value and uses it as the subject IRI zz:unknown.",
+    "output": "<zz:unknown> <http://example.org/v#p1> \"safe CURIE with unknown prefix\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Two tools skip an @about that cannot be resolved and use the next alternative, one uses the raw text as a subject.",
+  "summary": "When @about is a safe CURIE with an unknown prefix, pyRdfa3 and rdf-rdfa fall through to the surrounding subject while rdfa-streaming-parser makes the raw text the subject; on a root element with such a value pyRdfa3 even crashed (AssertionError, subject None) and rdf-rdfa used the base IRI."
+ },
+ "NRDFA-7": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "The saved RDFa Core specification parsed as HTML (script runs on it)",
+   "text": "const {Parser}=require('htmlparser2'); const fs=require('fs');\nlet text='', skip=0, comments=0;\nconst p=new Parser({onopentag(n){if(n==='script'||n==='style')skip++},onclosetag(n){if(n==='script'||n==='style')skip--},ontext(t){if(!skip)text+=t},oncomment(){comments++}});\np.write(fs.readFileSync(process.argv[2],'utf8')); p.end();\nconsole.log('comments seen as comments:',comments);\nconsole.log('visible text length:',text.length);\nconst idx=[]; let i=-1; while((i=text.indexOf('-->',i+1))>=0) idx.push(i);\nconsole.log('visible occurrences of \"-->\":',idx.length);\nfor (const k of ['local term mappings','recurse flag is set to false']) { const j=text.indexOf(k); console.log('context for',JSON.stringify(k),'=>',JSON.stringify(text.slice(j-10,j+160).replace(/\\s+/g,' '))); }",
+   "file": "bin/orphan.js"
+  },
+  "impls": [
+   {
+    "tool": "htmlparser2 (node)",
+    "version": "10.1.0",
+    "behaviour": "Sees the commented-out lines as 33 proper HTML comments; no stray comment end marker is part of the visible text.",
+    "output": "comments seen as comments: 33\nvisible occurrences of \"-->\": 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python html.parser",
+    "version": "3.12.12",
+    "behaviour": "Same: 33 comments, no visible comment end marker.",
+    "output": "comments seen as comments: 33\nvisible occurrences of \"-->\": 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "In the saved specification the commented-out lines are properly closed HTML comments and two HTML parsers find no stray marker in the visible text, so the orphan marker only appears if tags are stripped crudely, not when the page is rendered."
+ },
+ "NRDFA-8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Nested subjects that each contribute to a list for the same predicate",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<span property=\"ex:p\" inlist=\"\">a1</span>\n<div about=\"http://example.org/B\">\n  <span property=\"ex:p\" inlist=\"\">b1</span>\n</div>\n<div>\n  <span property=\"ex:p\" inlist=\"\">a2</span>\n</div>\n</body>\n</html>",
+   "file": "cases/NRDFA-8.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Builds one list for A (a1, a2) and a separate list for B (b1): an ancestor's list for the same predicate does not suppress B's list.",
+    "output": "<http://example.org/A> <http://example.org/v#p> _:N09c8bde9232442b39b5759618abd290d .\n_:Nf3c36e274f854f40b02157729eb551c8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> \"a2\" .\n_:Nf9d9c4ba805e4b8095d2d119b0d2f224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> \"b1\" .\n<http://example.org/B> <http://example.org/v#p> _:Nf9d9c4ba805e4b8095d2d119b0d2f224 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same two lists.",
+    "output": "_:df_0_0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> \"b1\" .\n<http://example.org/B> <http://example.org/v#p> _:df_0_0 .\n_:df_0_2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> \"a2\" .\n<http://example.org/A> <http://example.org/v#p> _:df_0_1 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same two lists.",
+    "output": "_:g4900 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> \"b1\" .\n<http://example.org/B> <http://example.org/v#p> _:g4900 .\n_:g4920 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> \"a2\" .\n<http://example.org/A> <http://example.org/v#p> _:g4860 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three treat 'equivalent list' as the very same list object (identity), not any list with the same predicate, so B still gets its own list."
+ },
+ "NRDFA-11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Unknown prefix zz: used in seven attribute positions",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<p property=\"zz:prop\">property with unknown prefix</p>\n<p rel=\"zz:rel\" resource=\"http://example.org/B\">rel with unknown prefix</p>\n<p rel=\"ex:r1\" resource=\"zz:res\">resource with unknown prefix</p>\n<p rel=\"ex:r2\" href=\"zz:href\">href with unknown prefix</p>\n<p about=\"zz:about\" property=\"ex:p4\">about with unknown prefix</p>\n<p typeof=\"zz:Type\" about=\"http://example.org/T\">typeof with unknown prefix</p>\n<p property=\"ex:p5\" datatype=\"zz:dt\">datatype with unknown prefix</p>\n</body>\n</html>",
+   "file": "cases/NRDFA-11.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Processes zz:... as an IRI in every position and also writes a warning for each one into the processor graph.",
+    "output": "_:N158fa32fa25e41a4ace8dcdeae096437 <http://purl.org/dc/terms/description> \"[In element 'p'] Unusual URI scheme used in <zz:prop>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?\" .\n_:N97dceeccc0d2461086ad9bb96d764d06 <http://purl.org/dc/terms/description> \"[In element 'p'] Unusual URI scheme used in <zz:about>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?\" .\n_:N35701fab2814483d99e6d251f5896951 <http://purl.org/dc/terms/description> \"[In element 'p'] Unusual URI scheme used in <zz:Type>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?\" .\n_:N3de60333826249cfa55f9bdad0c2376b <http://purl.org/dc/terms/description> \"[In element 'p'] Unusual URI scheme used in <zz:href>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Processes zz:... as an IRI in every position; the processor graph holds only informational entries, no warning at all.",
+    "output": "<http://example.org/A> <zz:prop> \"property with unknown prefix\" .\n<zz:about> <http://example.org/v#p4> \"about with unknown prefix\" .\nnode types in processor graph: [[\"http://www.w3.org/ns/rdfa#Info\", 131]]",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same triples with zz:... used as IRIs; this parser has no processor graph, so no warning can be seen.",
+    "output": "<http://example.org/A> <zz:prop> \"property with unknown prefix\" .\n<zz:about> <http://example.org/v#p4> \"about with unknown prefix\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "pyRdfa3 reports the unresolved prefix as a warning, the other two stay silent.",
+  "summary": "All three turn zz:x into the IRI zz:x in every position (so the 'processed as an IRI' rule wins), but only pyRdfa3 also raises the warning the processor-status section demands; Ruby's processor graph has no warning and the JS parser has no processor graph."
+ },
+ "NRDFA-12": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Absolute http:// IRIs where the author has mapped the prefix 'http'",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<p property=\"http://example.org/v#abs\">absolute IRI as property, no mapping for http</p>\n<p rel=\"ex:r\" resource=\"http://example.org/B\">absolute IRI as resource</p>\n<div prefix=\"http: http://example.org/H#\" about=\"http://example.org/C\">\n<p property=\"http://example.org/v#abs2\">absolute IRI as property, prefix http mapped</p>\n<p rel=\"ex:r\" resource=\"http://example.org/D\">absolute IRI as resource, prefix http mapped</p>\n<p rel=\"ex:r\" href=\"http://example.org/E\">absolute IRI as href, prefix http mapped</p>\n<p rel=\"ex:r\" resource=\"[http://example.org/F]\">safe CURIE, prefix http mapped</p>\n</div>\n</body>\n</html>",
+   "file": "cases/NRDFA-12.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Keeps http://... as an absolute IRI even though a prefix http: is declared.",
+    "output": "<http://example.org/C> <http://example.org/v#r> <http://example.org/D> .\n<http://example.org/C> <http://example.org/v#r> <http://example.org/E> .\n<http://example.org/C> <http://example.org/v#abs2> \"absolute IRI as property, prefix http mapped\" .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Reads http://example.org/C as the CURIE http: plus //example.org/C and expands it with the declared mapping.",
+    "output": "<http://example.org/H#//example.org/C> <http://example.org/H#//example.org/v#abs2> \"absolute IRI as property, prefix http mapped\" .\n<http://example.org/H#//example.org/C> <http://example.org/v#r> <http://example.org/H#//example.org/D> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same as the JS parser: expands the absolute IRI as a CURIE (and logs that the result is an invalid statement).",
+    "output": "ERROR <http://example.org/base>html/body/div/p: statement <http://example.org/H#//example.org/C> <http://example.org/H#//example.org/v#abs2> \"absolute IRI as property, prefix http mapped\" .\n<http://example.org/H#//example.org/C> <http://example.org/H#//example.org/v#abs2> \"absolute IRI as property, prefix http mapped\" .\n<http://example.org/H#//example.org/C> <http://example.org/v#r> <http://example.org/H#//example.org/D> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Two tools expand http://example.org/C as a CURIE once the prefix http is declared, one keeps it as an absolute IRI.",
+  "summary": "When the prefix 'http' is declared, rdfa-streaming-parser and rdf-rdfa read http://... values as CURIEs (as the grammar literally allows) and produce nonsense IRIs, while pyRdfa3 keeps them as absolute IRIs; without the declaration all three agree."
+ },
+ "NRDFA-13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Initial-context graph: one subject with prefix, term and IRI; one with two terms",
+   "text": "@prefix rdfa: <http://www.w3.org/ns/rdfa#> .\n# subject with prefix + uri + term: both a prefix and a term mapping could be made\n<http://example.org/ctx-both> rdfa:prefix \"pp\" ; rdfa:term \"tt\" ; rdfa:uri \"http://example.org/both#\" .\n# control: prefix + uri only\n<http://example.org/ctx-prefix> rdfa:prefix \"qq\" ; rdfa:uri \"http://example.org/prefixonly#\" .\n# control: term + uri only\n<http://example.org/ctx-term> rdfa:term \"ss\" ; rdfa:uri \"http://example.org/termonly#\" .\n# two terms with one uri\n<http://example.org/ctx-twoterms> rdfa:term \"t1\" ; rdfa:term \"t2\" ; rdfa:uri \"http://example.org/twoterms#\" .",
+   "file": "cases/NRDFA-13.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Makes both a prefix mapping and a term mapping from the subject with prefix and term; for the subject with two terms it still makes a mapping for the first term.",
+    "output": "http://example.org/ctx-both => prefixes = {:pp=>\"http://example.org/both#\"}, terms = {:tt=>\"http://example.org/both#\"}\nhttp://example.org/ctx-twoterms => prefixes = {}, terms = {:t1=>\"http://example.org/twoterms#\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only implementation that reads context graphs (rdf-rdfa) makes both mappings rather than neither, and even keeps one mapping where a subject has two terms, so it follows neither strict reading of 'additional predicates'; pyRdfa3 and rdfa-streaming-parser have no code that loads a context graph, so no second implementation could be tested."
+ },
+ "NRDFA-15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Turtle of Example 135 copied from the specification",
+   "text": "@prefix dc:      <http://purl.org/dc/terms/> .\n@prefix owl:     <http://www.w3.org/2002/07/owl#> .\n@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix rdfa:    <http://www.w3.org/ns/rdfa#> .\n@prefix foaf:    <http://xmlns.com/foaf/0.1/> .\n<http://www.w3.org/ns/rdfa#> a owl:Ontology .\nrdfa:PrefixOrTermMapping a rdfs:Class, owl:Class ;\ndc:description \"The top level class for prefix or term mappings.\" .\nrdfa:PrefixMapping dc:description \"The class for prefix mappings.\" .\nrdfs:subClassOf rdfa:PrefixOrTermMapping .\nrdfa:TermMapping dc:description \"The class for term mappings.\" .\nrdfs:subClassOf rdfa:PrefixOrTermMapping .\nrdfa:prefix a rdf:Property, owl:DatatypeProperty ;\nrdfs:domain rdfa:PrefixMapping ;\ndc:description \"Defines a prefix mapping for an IRI; the value is supposed to be a NMTOKEN.\" .\nrdfa:term a rdf:Property, owl:DatatypeProperty ;\nrdfs:domain rdfa:TermMapping ;\ndc:description \"Defines a term mapping for an IRI; the value is supposed to be a NMTOKEN.\" .\nrdfa:uri a rdf:Property, owl:DatatypeProperty ;\nrdfs:domain rdfa:PrefixOrTermMapping ;\ndc:description \"\"\"Defines the IRI for either a prefix or a term mapping;\nthe value is supposed to be an absolute IRI.\"\"\" .\nrdfa:vocabulary a rdf:Property, owl:DatatypeProperty ;\ndc:description \"\"\"Defines an IRI to be used as a default vocabulary;\nthe value is can be any string; for documentation purposes it is advised to use\nthe string ‘true’ or ‘True’.\"\"\" .",
+   "file": "cases/NRDFA-15-ex135.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects the example as invalid Turtle at the stray full stop (line 11).",
+    "output": "cases/NRDFA-15-ex135.ttl ERROR BadSyntax at line 11 of <>: Bad syntax (objectList expected) at ^ in: \"...b'prefix mappings.\" .\\nrdfs:subClassOf rdfa:PrefixOrTermMapping'^b' .\\nrdfa:TermMapping dc:description \"The class for term mappi'...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "3.13.1",
+    "behaviour": "Rejects it at line 11.",
+    "output": "08:44:01 ERROR riot                 :: [line: 11, col: 42] Unrecognized (expected an RDF Term): [DOT]",
+    "cluster": "A"
+   },
+   {
+    "tool": "n3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects it at line 11.",
+    "output": "ERROR Expected entity but got . on line 11.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-turtle (Ruby)",
+    "version": "3.3.1",
+    "behaviour": "Rejects it at line 11 and again at line 13.",
+    "output": "ERROR [line 11]     Expected objectList: {:production=>:predicateObjectList, :token=>\".\"}: \nERROR [line 13]     Expected objectList: {:production=>:predicateObjectList, :token=>\".\"}: \nERROR RDF::ReaderError: Errors found during processing",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Four independent Turtle parsers all reject Example 135 as printed (stray full stop), and Example 137 as well because of the undeclared prefix dcterms, so the examples are not valid Turtle exactly as the report says."
+ },
+ "NRDFA-16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Relative IRIs in property, datatype, typeof and rel (the schema printed in Appendix A.1 was compiled separately)",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<p property=\"rel/path/prop\">relative IRI as property</p>\n<p property=\"ex:p1\" datatype=\"rel/path/dt\">relative IRI as datatype</p>\n<p typeof=\"rel/path/Type\" about=\"http://example.org/T\">relative IRI as typeof</p>\n<p rel=\"rel/path/r\" resource=\"http://example.org/B\">relative IRI as rel</p>\n<p rel=\"ex:r2\" resource=\"rel/path/res\">relative IRI as resource (control: allowed to be relative)</p>\n</body>\n</html>",
+   "file": "cases/NRDFA-16.html"
+  },
+  "impls": [
+   {
+    "tool": "Xerces XML Schema validator in OpenJDK",
+    "version": "21.0.11",
+    "behaviour": "On the schema printed in Appendix A.1, after renaming the undeclared prefix xsd, it refuses to compile: the item type SafeCURIEorCURIEorAbsIRI is defined nowhere.",
+    "output": "SCHEMA ERROR: src-resolve: Cannot resolve the name 'xh11d:SafeCURIEorCURIEorAbsIRI' to a(n) 'type definition' component.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces XML Schema validator in OpenJDK (unmodified schema)",
+    "version": "21.0.11",
+    "behaviour": "On the schema exactly as printed, it already stops at the undeclared prefix xsd.",
+    "output": "SCHEMA ERROR: s4s-att-invalid-value: Invalid attribute value for 'memberTypes' in element 'union'. Recorded reason: cvc-datatype-valid.1.2.2: 'xh11d:CURIE xsd:anyURI' is not a valid value of list type '(List of QName)'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Ignores relative IRIs in term/CURIE/absolute-IRI positions (property, typeof, rel, datatype), as the processing section says, although the appendix definition allows them.",
+    "output": "<http://example.org/A> <http://example.org/v#p1> \"relative IRI as datatype\" .\n<http://example.org/A> <http://example.org/v#r2> <http://example.org/rel/path/res> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same: ignores relative IRIs.",
+    "output": "<http://example.org/A> <http://example.org/v#p1> \"relative IRI as datatype\" .\n<http://example.org/A> <http://example.org/v#r2> <http://example.org/rel/path/res> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same: ignores relative IRIs.",
+    "output": "<http://example.org/A> <http://example.org/v#p1> \"relative IRI as datatype\" .\n<http://example.org/A> <http://example.org/v#r2> <http://example.org/rel/path/res> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The schema validator takes the appendix literally and rejects it; the RDFa processors follow the processing section and ignore relative IRIs.",
+  "summary": "The appendix schema does not compile as printed (undeclared prefix, then an item type that is defined nowhere), and all three RDFa processors ignore relative IRIs where the appendix type would allow them ."
+ },
+ "NRDFA-17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 51 markup (base set in the head), whose printed result has a double slash",
+   "text": "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n  <head>\n    <base href=\"http://www.example.org/jo/blog\" />\n    <title>Jo's Friends and Family Blog</title>\n    <link rel=\"foaf:primaryTopic\" href=\"#bbq\" />\n    <meta property=\"dc:creator\" content=\"Jo\" />\n  </head>\n  <body>\n    ...\n  </body>\n</html>",
+   "file": "cases/NRDFA-17-ex51.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Produces .../jo/blog#bbq with a single slash, not the double slash printed in Example 52.",
+    "output": "<http://www.example.org/jo/blog> <http://xmlns.com/foaf/0.1/primaryTopic> <http://www.example.org/jo/blog#bbq> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same single-slash result.",
+    "output": "<http://www.example.org/jo/blog> <http://xmlns.com/foaf/0.1/primaryTopic> <http://www.example.org/jo/blog#bbq> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same single-slash result.",
+    "output": "<http://www.example.org/jo/blog> <http://xmlns.com/foaf/0.1/primaryTopic> <http://www.example.org/jo/blog#bbq> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three tools give the correct single-slash IRI, so Example 52's double slash is a typo; Example 129's markup (a bare term 'prop') gives no triple at all in all three tools, and the Turtle printed in Example 121 (missing '>') is rejected by rdflib; Example 123's list markup is handled identically (a list of three IRIs) in all three."
+ },
+ "NRDFA-18": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Chained property copying (Example 10 of HTML+RDFa)",
+   "text": "<!DOCTYPE html>\n<html><head><title>t</title></head><body>\n<div vocab=\"http://schema.org/\">\n  <div typeof=\"Person\">\n    <link property=\"rdfa:copy\" href=\"#lennon\"/>\n    <link property=\"rdfa:copy\" href=\"#band\"/>\n  </div>\n  <p resource=\"#lennon\" typeof=\"rdfa:Pattern\">\n    Name: <span property=\"name\">John Lennon</span>\n  </p>\n  <div resource=\"#band\" typeof=\"rdfa:Pattern\">\n    <div property=\"band\" typeof=\"MusicGroup\">\n      <link property=\"rdfa:copy\" href=\"#beatles\"/>\n    </div>\n  </div>\n  <div resource=\"#beatles\" typeof=\"rdfa:Pattern\">\n    <p>Band: <span property=\"name\">The Beatles</span></p>\n    <p>Size: <span property=\"size\">4</span> players</p>\n  </div>\n</div>\n</body></html>",
+   "file": "cases/NRDFA-18b-chain.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Copies the patterns, leaves no rdfa:Pattern type or rdfa:copy triple, and the Person gets name, band and size.",
+    "output": "_:Nba937da03eb3409fa299bcb405548b55 <http://schema.org/name> \"John Lennon\" .\n_:Nba937da03eb3409fa299bcb405548b55 <http://schema.org/band> _:Nae30a0ec3209495ea62a621881fb97aa .\n_:Nae30a0ec3209495ea62a621881fb97aa <http://schema.org/size> \"4\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same result.",
+    "output": "_:df_0_0 <http://schema.org/name> \"John Lennon\" .\n_:df_0_0 <http://schema.org/band> _:df_0_1 .\n_:df_0_1 <http://schema.org/size> \"4\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same result.",
+    "output": "_:g4820 <http://schema.org/name> \"John Lennon\" .\n_:g4820 <http://schema.org/band> _:g4920 .\n_:g4920 <http://schema.org/size> \"4\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three implement copying and clean-up the same, sensible way (no Pattern type left on the copying resource, patterns gone), so the odd literal reading of the clean-up rule has no visible effect."
+ },
+ "NRDFA-19": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "XML+RDFa document with @xml:base on the root and on an inner element",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns=\"http://example.org/ns#\" xmlns:ex=\"http://example.org/v#\" xml:base=\"http://example.org/xmlbase/dir/\">\n<p about=\"item\" property=\"ex:p\">xml:base on the root element</p>\n<div xml:base=\"http://example.org/inner/\">\n<p about=\"item2\" property=\"ex:q\">xml:base on an inner element</p>\n</div>\n</doc>",
+   "file": "cases/NRDFA-19.xml"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Honours both xml:base attributes (root and nested).",
+    "output": "<http://example.org/inner/item2> <http://example.org/v#q> \"xml:base on an inner element\" .\n<http://example.org/xmlbase/dir/item> <http://example.org/v#p> \"xml:base on the root element\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Honours both xml:base attributes (host language XML).",
+    "output": "<http://example.org/xmlbase/dir/item> <http://example.org/v#p> \"xml:base on the root element\" .\n<http://example.org/inner/item2> <http://example.org/v#q> \"xml:base on an inner element\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Honours xml:base on the root only; the nested one is ignored.",
+    "output": "<http://example.org/xmlbase/dir/item> <http://example.org/v#p> \"xml:base on the root element\" .\n<http://example.org/xmlbase/dir/item2> <http://example.org/v#q> \"xml:base on an inner element\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Two tools apply a nested xml:base, one only the root's.",
+  "summary": "No processing step sets the base, yet all three tools honour @xml:base on the root element; they differ on a nested one, which pyRdfa3 and rdf-rdfa apply and rdfa-streaming-parser ignores (in XHTML/HTML mode rdf-rdfa and rdfa-streaming-parser ignored xml:base completely)."
+ },
+ "NRDFA-20": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Data page using a vocabulary that is itself published as RDFa (served from a local test server)",
+   "text": "<!DOCTYPE html>\n<html><head><title>t</title></head><body>\n<div vocab=\"http://127.0.0.1:46959/v#\">\n<p about=\"http://example.org/x\" typeof=\"Sub\"><span property=\"subp\">v</span></p>\n</div>\n</body></html>",
+   "file": "cases/NRDFA-20.html"
+  },
+  "impls": [
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Reads the RDFa-serialized vocabulary and, with expansion on, adds the superclass type and the superproperty triple.",
+    "output": "<http://example.org/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://127.0.0.1:46959/v#Super> .\n<http://example.org/x> <http://127.0.0.1:46959/v#superp> \"v\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyRdfa3 (copy with one import line fixed)",
+    "version": "3.6.5",
+    "behaviour": "Same expansion result. The released package crashes with an ImportError as soon as expansion is switched on, so only a copy with one import line corrected could be run.",
+    "output": "<http://example.org/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://127.0.0.1:46959/v#Super> .\n<http://example.org/x> <http://127.0.0.1:46959/v#superp> \"v\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both processors that implement vocabulary expansion accept a vocabulary serialized in RDFa and expand correctly, so the MUST in the non-normative section is honoured in practice; the released pyRdfa3 build, however, crashes on this feature."
+ },
+ "NRDFA-21": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Elements with well-formed and ill-formed language tags",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<p property=\"ex:p1\" lang=\"en-GB\">well-formed tag en-GB</p>\n<p property=\"ex:p2\" lang=\"e n!\">ill-formed tag with space and exclamation mark</p>\n<p property=\"ex:p3\" lang=\"123456789012\">ill-formed tag, a subtag longer than eight characters</p>\n<p property=\"ex:p4\" lang=\"-en\">ill-formed tag with leading hyphen</p>\n<p property=\"ex:p5\" xml:lang=\"not_a_tag\">xml:lang with underscore</p>\n</body>\n</html>",
+   "file": "cases/NRDFA-21.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Aborts the whole document with an error as soon as it meets the tag 'e n!'; no triples at all.",
+    "output": "    raise ValueError(f\"'{str(lang)}' is not a valid language tag!\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Passes the ill-formed tags through unchanged into literals.",
+    "output": "<http://example.org/A> <http://example.org/v#p2> \"ill-formed tag with space and exclamation mark\"@e n!^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .\n<http://example.org/A> <http://example.org/v#p4> \"ill-formed tag with leading hyphen\"@-en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Passes the ill-formed tags through unchanged and only logs an error for the invalid statement.",
+    "output": "ERROR <http://example.org/base>html/body/p: statement <http://example.org/A> <http://example.org/v#p2> \"ill-formed tag with space and exclamation mark\"@e n! .\n<http://example.org/A> <http://example.org/v#p2> \"ill-formed tag with space and exclamation mark\"@e n! .\n<http://example.org/A> <http://example.org/v#p4> \"ill-formed tag with leading hyphen\"@-en .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One tool crashes on an ill-formed tag, the other two emit it as is.",
+  "summary": "With an ill-formed language tag, pyRdfa3 stops with an exception and loses the whole document, while rdfa-streaming-parser and rdf-rdfa copy the invalid tag into the output literal."
+ },
+ "NRDFA-22": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Elements with @rel/@rev whose values are all ignored, or empty, plus @href and @property",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body about=\"http://example.org/A\">\n<span rel=\"bogus\" href=\"http://example.org/B\" property=\"ex:p1\" content=\"rel ignored, href present\"></span>\n<span rev=\"bogus\" href=\"http://example.org/C\" property=\"ex:p2\" content=\"rev ignored, href present\"></span>\n<span rel=\"\" href=\"http://example.org/D\" property=\"ex:p3\" content=\"rel empty, href present\"></span>\n<span href=\"http://example.org/E\" property=\"ex:p4\" content=\"no rel, href present (control)\"></span>\n</body>\n</html>",
+   "file": "cases/NRDFA-22.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "For rel=\"bogus\" and rev=\"bogus\" it treats the attribute as empty (subject is the href target); for rel=\"\" it treats the attribute as present and the property goes to the surrounding subject A.",
+    "output": "<http://example.org/A> <http://example.org/v#p3> \"rel empty, href present\" .\n<http://example.org/B> <http://example.org/v#p1> \"rel ignored, href present\" .\n<http://example.org/C> <http://example.org/v#p2> \"rev ignored, href present\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Treats all of them, including rel=\"\", as absent: subject is the href target.",
+    "output": "<http://example.org/B> <http://example.org/v#p1> \"rel ignored, href present\" .\n<http://example.org/C> <http://example.org/v#p2> \"rev ignored, href present\" .\n<http://example.org/D> <http://example.org/v#p3> \"rel empty, href present\" .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same as the JS parser.",
+    "output": "<http://example.org/B> <http://example.org/v#p1> \"rel ignored, href present\" .\n<http://example.org/C> <http://example.org/v#p2> \"rev ignored, href present\" .\n<http://example.org/D> <http://example.org/v#p3> \"rel empty, href present\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "With rel=\"\" one tool counts the attribute as present (property on A), two as absent (property on the href target D).",
+  "summary": "An @rel whose values are all ignored is treated as empty by all three tools, but a literally empty rel=\"\" is treated as present only by pyRdfa3, so the 'is present' test and the 'treated as empty' rule give different subjects."
+ },
+ "NRDFA-23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "XML+RDFa document using the bare terms license, next and nosuchterm",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<doc xmlns=\"http://example.org/ns#\" xmlns:ex=\"http://example.org/v#\">\n<p about=\"http://example.org/A\">\n<a rel=\"license\" href=\"http://example.org/lic\">term license from the RDFa core initial context</a>\n<a rel=\"next\" href=\"http://example.org/nxt\">term next from the HTML initial context only</a>\n<a rel=\"nosuchterm\" href=\"http://example.org/nst\">term mapped nowhere</a>\n</p>\n</doc>",
+   "file": "cases/NRDFA-23.xml"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Maps 'license' (a term of the RDFa core initial context), ignores 'next' and 'nosuchterm'.",
+    "output": "<http://example.org/A> <http://www.w3.org/1999/xhtml/vocab#license> <http://example.org/lic> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/A> <http://www.w3.org/1999/xhtml/vocab#license> <http://example.org/lic> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same.",
+    "output": "<http://example.org/A> <http://www.w3.org/1999/xhtml/vocab#license> <http://example.org/lic> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "In a plain XML+RDFa document all three tools use a non-empty term list (the core initial context supplies 'license') and ignore unmapped terms, so 'null' is never taken literally; an empty list and no list behave alike."
+ },
+ "NRDFA-24": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Single-valued attributes with leading and trailing spaces",
+   "text": "<!DOCTYPE html>\n<html prefix=\"ex: http://example.org/v#\">\n<head><title>t</title></head>\n<body>\n<p about=\"  http://example.org/A  \" property=\"ex:p1\">spaces around about</p>\n<p about=\"http://example.org/B\" property=\"  ex:p2  \">spaces around property</p>\n<p about=\"http://example.org/C\" rel=\"ex:r1\" resource=\"  http://example.org/R  \">spaces around resource</p>\n<p about=\"http://example.org/D\" rel=\"ex:r2\" href=\"  http://example.org/H  \">spaces around href</p>\n<div vocab=\"  http://example.org/voc#  \" about=\"http://example.org/E\"><span property=\"p3\">spaces around vocab</span></div>\n<p about=\"http://example.org/F\" property=\"ex:p4\" datatype=\"  http://www.w3.org/2001/XMLSchema#integer  \">42</p>\n<p about=\"http://example.org/G\" property=\"ex:p5\" content=\"  padded  \">content attribute with spaces</p>\n</body>\n</html>",
+   "file": "cases/NRDFA-24.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Trims spaces in @about, @property, @resource, @href, @vocab and @datatype, but keeps them in @content.",
+    "output": "<http://example.org/C> <http://example.org/v#r1> <http://example.org/R> .\n<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://example.org/voc#> .\n<http://example.org/G> <http://example.org/v#p5> \"  padded  \" .\n<http://example.org/A> <http://example.org/v#p1> \"spaces around about\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Trims none of the single-valued attributes: @about falls back to the base, @resource/@href give no triple, @vocab and @datatype stay broken.",
+    "output": "<http://example.org/base> <http://example.org/v#p1> \"spaces around about\" .\n<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <  http://example.org/voc#  > .\n<http://example.org/F> <http://example.org/v#p4> \"42\" .\n<http://example.org/G> <http://example.org/v#p5> \"  padded  \" .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Trims all of them, including @content.",
+    "output": "<http://example.org/A> <http://example.org/v#p1> \"spaces around about\" .\n<http://example.org/C> <http://example.org/v#r1> <http://example.org/R> .\n<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://example.org/voc#> .\n<http://example.org/F> <http://example.org/v#p4> \"42\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<http://example.org/G> <http://example.org/v#p5> \"padded\" .",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Three different behaviours: trim all but content, trim nothing, trim everything.",
+  "summary": "The three tools disagree about spaces around single-valued attribute values: pyRdfa3 trims all but @content, rdfa-streaming-parser trims none (losing triples), and rdf-rdfa trims everything including @content."
+ },
+ "NRDB-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Text and integer columns with rr:datatype xsd:string, xsd:token and none",
+   "text": "@base <http://example.com/map/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#TM> rr:logicalTable [ rr:tableName \"T\" ];\n  rr:subjectMap [ rr:template \"http://example.com/t/{ID}\" ];\n  rr:predicateObjectMap [ rr:predicate ex:s_plain;   rr:objectMap [ rr:column \"S\" ] ];\n  rr:predicateObjectMap [ rr:predicate ex:s_string;  rr:objectMap [ rr:column \"S\"; rr:datatype xsd:string ] ];\n  rr:predicateObjectMap [ rr:predicate ex:s_token;   rr:objectMap [ rr:column \"S\"; rr:datatype xsd:token ] ];\n  rr:predicateObjectMap [ rr:predicate ex:n_plain;   rr:objectMap [ rr:column \"N\" ] ];\n  rr:predicateObjectMap [ rr:predicate ex:n_integer; rr:objectMap [ rr:column \"N\"; rr:datatype xsd:integer ] ];\n  rr:predicateObjectMap [ rr:predicate ex:n_string;  rr:objectMap [ rr:column \"N\"; rr:datatype xsd:string ] ] .",
+   "file": "cases/NRDB-O13.ttl"
+  },
+  "impls": [
+   {
+    "tool": "morph-kgc",
+    "version": "2.10.0",
+    "behaviour": "Gives \"abc\" without a datatype for both the plain and the xsd:string map (it also left the integer column plain, an unrelated quirk of its SQLite reading).",
+    "output": "<http://example.com/t/1> <http://example.com/ns#s_plain> \"abc\"  .\n<http://example.com/t/1> <http://example.com/ns#s_string> \"abc\"  .\n<http://example.com/t/1> <http://example.com/ns#s_token> \"abc\"^^<http://www.w3.org/2001/XMLSchema#token>  .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ontop",
+    "version": "5.5.0",
+    "behaviour": "Same plain \"abc\" for plain and xsd:string.",
+    "output": "<http://example.com/t/1> <http://example.com/ns#s_plain> \"abc\";\n<http://example.com/ns#s_token> \"abc\"^^<http://www.w3.org/2001/XMLSchema#token>;\n<http://example.com/ns#s_string> \"abc\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0",
+    "behaviour": "Same plain \"abc\" for plain and xsd:string.",
+    "output": "<http://example.com/t/1> <http://example.com/ns#s_plain> \"abc\" .\n<http://example.com/t/1> <http://example.com/ns#s_string> \"abc\" .\n<http://example.com/t/1> <http://example.com/ns#s_token> \"abc\"^^<http://www.w3.org/2001/XMLSchema#token> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "r2rml-kit",
+    "version": "0.1-SNAPSHOT",
+    "behaviour": "Treats xsd:string as an override: writes \"abc\"^^xsd:string for it and a bare \"abc\" for the plain column.",
+    "output": "<http://example.com/t/1> <http://example.com/ns#s_token> \"abc\"^^<http://www.w3.org/2001/XMLSchema#token> .\n<http://example.com/t/1> <http://example.com/ns#s_string> \"abc\"^^<http://www.w3.org/2001/XMLSchema#string> .\n<http://example.com/t/1> <http://example.com/ns#s_plain> \"abc\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Three tools print the same text for both, one prints the datatype explicitly for the xsd:string map.",
+  "summary": "All tools produce an xsd:string literal for an xsd:string map; three print it plain and r2rml-kit prints the datatype, but in RDF 1.1 these are the same literal, so there is no real difference in the graph."
+ }
+}

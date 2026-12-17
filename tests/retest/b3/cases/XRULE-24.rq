@@ -1,0 +1,1 @@
+SELECT (langMatches("de-at","de-*") AS ?deStar) (langMatches("de-at","de") AS ?de) (langMatches("de-at","*") AS ?star) (langMatches("de-at","de-at") AS ?exact) (langMatches("en","de-*") AS ?enDeStar) {}

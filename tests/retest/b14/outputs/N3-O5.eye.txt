@@ -1,0 +1,23 @@
+N3-O5.a.n3 OK
+    @prefix : <http://e/>.
+    @prefix id: <http://e/id#>.
+    
+    :s :q _:e_2.
+    _:e_2 id:x :o.
+    
+N3-O5.b.n3 OK
+    @prefix : <http://e/>.
+    @prefix identity: <http://e/identity#>.
+    
+    :s :q _:e_2.
+    _:e_2 identity:x :o.
+    
+N3-O5.c.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_document(after_line(1))
+N3-O5.d.n3 OK
+    @prefix : <http://e/>.
+    @prefix id: <http://e/id#>.
+    
+    :s :q _:e_2.
+    _:e_2 id:x :o.
+    _:e_2 :p :o2.
+    

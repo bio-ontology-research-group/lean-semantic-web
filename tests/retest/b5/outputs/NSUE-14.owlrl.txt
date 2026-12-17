@@ -1,0 +1,18 @@
+rdflib 7.6.0 owlrl 7.6.2
+==== owlrl RDFS_Semantics axiomatic_triples=True, empty graph; ASK {?x rdf:type rdf:Property} = True ; distinct ?x = 16
+    rdf:first
+    rdf:object
+    rdf:predicate
+    rdf:rest
+    rdf:subject
+    rdf:type
+    rdf:value
+    rdfs:comment
+    rdfs:domain
+    rdfs:isDefinedBy
+    rdfs:label
+    rdfs:member
+    rdfs:range
+    rdfs:seeAlso
+    rdfs:subClassOf
+    rdfs:subPropertyOf

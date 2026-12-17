@@ -1,0 +1,5 @@
+exit 1
+--- server log for the csv2rdf run:
+REQUEST GET /south-west/devon.csv -> 200
+REQUEST GET /.well-known/csvm -> 200
+REQUEST GET /south-west/devon.csv.json -> 404

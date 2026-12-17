@@ -1,0 +1,20 @@
+== context with @import (term x from import, y own)
+input  : {"@context":"https://ex.org/with-import","x":"a","y":"b"}
+cbor   : d9cb1d8201a300781a68747470733a2f2f65782e6f72672f776974682d696d706f72741864616118686162
+decoded: {"@context":"https://ex.org/with-import","x":"a","y":"b"}
+same document (ignoring key order): True
+== same merged context written out without @import
+input  : {"@context":"https://ex.org/merged","x":"a","y":"b"}
+cbor   : d9cb1d8201a3007568747470733a2f2f65782e6f72672f6d65726765641864616118666162
+decoded: {"@context":"https://ex.org/merged","x":"a","y":"b"}
+same document (ignoring key order): True
+== embedded context with @import
+input  : {"@context":{"@import":"https://ex.org/base","y":"http://ex/y"},"x":"a","y":"b"}
+cbor   : d9cb1d8201a300a26740696d706f72747368747470733a2f2f65782e6f72672f6261736561796b687474703a2f2f65782f791864616118686162
+decoded: {"@context":{"@import":"https://ex.org/base","y":"http://ex/y"},"x":"a","y":"b"}
+same document (ignoring key order): True
+== embedded context, same terms, no @import
+input  : {"@context":{"@vocab":"http://ex/","x":"http://ex/x","y":"http://ex/y"},"x":"a","y":"b"}
+cbor   : d9cb1d8201a300a36640766f6361626a687474703a2f2f65782f61786b687474703a2f2f65782f7861796b687474703a2f2f65782f791864616118666162
+decoded: {"@context":{"@vocab":"http://ex/","x":"http://ex/x","y":"http://ex/y"},"x":"a","y":"b"}
+same document (ignoring key order): True

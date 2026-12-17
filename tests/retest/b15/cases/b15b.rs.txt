@@ -1,0 +1,21 @@
+use iref::IriBuf;
+use rdf_types::{BlankId, Id};
+use ssi_di_sd_primitives::skolemize::{deskolemize_id, Skolemize};
+
+// VC-DATA-INTEGRITY-O23: urnScheme default "custom-scheme:" in ECDSA 3.4.5 / 3.4.6 / 3.4.8, implemented by ssi-di-sd-primitives 0.3.0
+#[test]
+fn o23_urn_scheme() {
+    let blank = BlankId::new("_:b0").unwrap();
+    let mut default = Skolemize::default();
+    println!("O23 | default Skolemize, blank node _:b0 -> <{}>", default.blank_id(blank));
+    for scheme in ["custom-scheme", "custom-scheme:"] {
+        let mut s = Skolemize { urn_scheme: scheme.to_owned(), random_string: "r".to_owned(), count: 0 };
+        let iri = s.blank_id(blank);
+        println!("O23 | urn_scheme = {scheme:?}, blank node _:b0 -> <{iri}>");
+        for back in ["custom-scheme", "custom-scheme:"] {
+            let mut id = Id::Iri(IriBuf::new(iri.to_string()).unwrap());
+            deskolemize_id(back, &mut id);
+            println!("O23 |     deskolemized with urn_scheme = {back:?} -> {:?}", id);
+        }
+    }
+}

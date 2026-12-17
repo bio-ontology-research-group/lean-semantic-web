@@ -1,0 +1,9 @@
+# elementpath 5.1.4
+decimal|123.4567 => 123.4567
+decimal|0.125 => 0.125
+decimal|00012.5000 => 12.5
+decimal|-0.0625 => -0.0625
+xp|xs:decimal('123.4567') * 10000 => 1234567.0000
+xp|xs:decimal('0.125') * 8 => 1.000
+xp|xs:decimal('0.0625') * 16 => 1.0000
+xp|(xs:decimal('0.1') + xs:decimal('0.2')) eq xs:decimal('0.3') => True

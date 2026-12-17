@@ -1,0 +1,6 @@
+# elementpath 5.1.4
+decimal|NaN => ERROR ElementPathValueError 'xs:decimal' constructor function at line 1, column 11: [err:FORG0001] invalid value 'NaN' for xs:de
+decimal|INF => ERROR ElementPathValueError 'xs:decimal' constructor function at line 1, column 11: [err:FORG0001] invalid value 'INF' for xs:de
+decimal|-INF => ERROR ElementPathValueError 'xs:decimal' constructor function at line 1, column 11: [err:FORG0001] invalid value '-INF' for xs:d
+decimal|1234 => 1234
+decimal|+0012.30 => 12.3

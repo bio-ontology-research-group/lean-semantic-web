@@ -1,0 +1,11 @@
+# elementpath 5.1.4
+date|0000-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] year '0000' is an illegal value 
+date|-0001-01-01 => -0001-01-01
+date|0123-01-01 => 0123-01-01
+date|12345-01-01 => 12345-01-01
+date|012345-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '012345-
+date|00123-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '00123-0
+date|123-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '123-01-
+gYear|0000 => ERROR ElementPathValueError 'xs:gYear' constructor function at line 1, column 11: [err:FORG0001] year '0000' is an illegal value
+gYear|-12345 => -12345
+gYear|00001 => ERROR ElementPathValueError 'xs:gYear' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '00001'

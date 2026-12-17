@@ -1,0 +1,26 @@
+$ curl -X PUT -H Content-Type: text/turtle http://localhost:3170/a/ -H Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+HTTP 201
+
+$ curl -X PUT -H Content-Type: text/turtle --data-binary @cases/WAC-O4.a.acl.ttl http://localhost:3170/a/.acl
+HTTP 201
+
+$ curl -X PUT -H Content-Type: text/turtle http://localhost:3170/b/ -H Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+HTTP 201
+
+$ curl -X PUT -H Content-Type: text/turtle --data-binary @cases/WAC-O4.b.acl.ttl http://localhost:3170/b/.acl
+HTTP 201
+
+### container a: Append via acl:accessTo only (no acl:default)
+$ curl -X POST -H Content-Type: text/turtle -H Slug: new1 --data-binary <> <http://example.org/p> "1" . http://localhost:3170/a/
+HTTP 201
+
+$ curl -X PUT -H Content-Type: text/turtle --data-binary <> <http://example.org/p> "1" . http://localhost:3170/a/new2.ttl
+HTTP 401
+{"name":"UnauthorizedHttpError","message":"","statusCode":401,"errorCode":"H401","details":{}}
+### container b: Append via acl:default only (no acl:accessTo for Append)
+$ curl -X POST -H Content-Type: text/turtle -H Slug: new1 --data-binary <> <http://example.org/p> "1" . http://localhost:3170/b/
+HTTP 401
+{"name":"UnauthorizedHttpError","message":"","statusCode":401,"errorCode":"H401","details":{}}
+$ curl -X PUT -H Content-Type: text/turtle --data-binary <> <http://example.org/p> "1" . http://localhost:3170/b/new2.ttl
+HTTP 401
+{"name":"UnauthorizedHttpError","message":"","statusCode":401,"errorCode":"H401","details":{}}

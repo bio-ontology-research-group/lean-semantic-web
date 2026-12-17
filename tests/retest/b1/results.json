@@ -1,0 +1,870 @@
+{
+ "NRDFM-6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "two container membership triples",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix ex: <http://example.org/> .\nex:c rdf:_1 ex:x .\nex:c rdf:_2 ex:y .",
+   "file": "cases/NRDFM-6.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl",
+    "version": "7.6.2 (rdflib 7.6.0)",
+    "behaviour": "RDFS closure derives that the container has rdfs:member x and y, so it treats rdf:_1 and rdf:_2 as sub-properties of rdfs:member without any declaration.",
+    "output": "<http://example.org/c> <http://www.w3.org/2000/01/rdf-schema#member> <http://example.org/x>\n<http://example.org/c> <http://www.w3.org/2000/01/rdf-schema#member> <http://example.org/y>",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J SchemaCachingRDFSInferencer",
+    "version": "5.1.4",
+    "behaviour": "Derives rdfs:member x and y from rdf:_1 and rdf:_2.",
+    "output": "http://example.org/c http://www.w3.org/2000/01/rdf-schema#member http://example.org/x\nhttp://example.org/c http://www.w3.org/2000/01/rdf-schema#member http://example.org/y",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena RDFSRuleReasoner, full level",
+    "version": "6.3.0",
+    "behaviour": "Derives rdfs:member x and y from rdf:_1 and rdf:_2.",
+    "output": "http://example.org/c http://www.w3.org/2000/01/rdf-schema#member http://example.org/x\nhttp://example.org/c http://www.w3.org/2000/01/rdf-schema#member http://example.org/y",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena RDFSRuleReasoner, default level",
+    "version": "6.3.0",
+    "behaviour": "Derives nothing: only the two input triples come back, so rdf:_1 and rdf:_2 are not treated as members.",
+    "output": "http://example.org/c http://www.w3.org/1999/02/22-rdf-syntax-ns#_1 http://example.org/x\nhttp://example.org/c http://www.w3.org/1999/02/22-rdf-syntax-ns#_2 http://example.org/y",
+    "cluster": "B"
+   },
+   {
+    "tool": "Jena command-line infer --rdfs",
+    "version": "6.3.0",
+    "behaviour": "Derives nothing from the numbered properties; only the two input triples come back.",
+    "output": "<http://example.org/c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://example.org/x> .\n<http://example.org/c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> <http://example.org/y> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "RDFS reasoners with the full RDF/RDFS axioms (owlrl, RDF4J, Jena at full level) derive rdfs:member from rdf:_1 and rdf:_2, while Jena at its default level and its infer command derive nothing.",
+  "summary": "The numbered container properties rdf:_1, rdf:_2 and so on can only be covered by a rule, since no finite vocabulary file lists them; reasoners that implement that rule do what the text says, and Jena at its default setting leaves them out."
+ },
+ "NRDFM-7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "rdf:subject, rdf:first and rdf:rest used without any declarations",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix ex: <http://example.org/> .\nex:st rdf:subject ex:s .\nex:l rdf:first ex:a ; rdf:rest ex:m .",
+   "file": "cases/NRDFM-7.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl",
+    "version": "7.6.2 (rdflib 7.6.0)",
+    "behaviour": "Applies the domain and range sentences: infers ex:st is an rdf:Statement and ex:l and ex:m are rdf:Lists.",
+    "output": "<http://example.org/l> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List>\n<http://example.org/m> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List>\n<http://example.org/st> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement>",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J SchemaCachingRDFSInferencer",
+    "version": "5.1.4",
+    "behaviour": "Applies the same domain and range sentences and infers Statement and List.",
+    "output": "http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List\nhttp://example.org/m http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List\nhttp://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena RDFSRuleReasoner, full level",
+    "version": "6.3.0",
+    "behaviour": "Applies the same domain and range sentences and infers Statement and List.",
+    "output": "http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List\nhttp://example.org/m http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List\nhttp://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena RDFSRuleReasoner, default level",
+    "version": "6.3.0",
+    "behaviour": "Applies none of the sentences; only the input triples come back.",
+    "output": "http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#first http://example.org/a\nhttp://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#rest http://example.org/m\nhttp://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List\nhttp://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/2000/01/rdf-schema#Resource\nhttp://example.org/m http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List\nhttp://example.org/m http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/2000/01/rdf-schema#Resource\nhttp://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#subject http://example.org/s\nhttp://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+    "cluster": "B"
+   },
+   {
+    "tool": "Jena command-line infer --rdfs",
+    "version": "6.3.0",
+    "behaviour": "Applies none of the sentences; only the input triples come back.",
+    "output": "<http://example.org/l> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/a> .\n<http://example.org/l> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://example.org/m> .\n<http://example.org/st> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Reasoners with the full RDF/RDFS axioms treat the domain and range sentences of the list and reification terms as binding; Jena at its default level does not apply them.",
+  "summary": "The domain and range sentences marked non-normative in the schema document are in fact applied by reasoners that follow the RDF Semantics axioms, but not by Jena at its default setting."
+ },
+ "NRDFM-11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 7 of the RDF/XML document, copied as printed",
+   "text": "<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n xmlns:dc=\"http://purl.org/dc/elements/1.1/\"\n xmlns:ex=\"http://example.org/stuff/1.0/\">\n <rdf:Description rdf:about=\"http://www.w3.org/TR/rdf-syntax-grammar\"\n dc:title=\"RDF1.1 XML Syntax\">\n <ex:editor>\n <rdf:Description ex:fullName=\"Dave Beckett\">\n <ex:homePage rdf:resource=\"http://purl.org/net/dajobe/\" />\n </rdf:Description>\n </ex:editor>\n </rdf:Description>\n</rdf:RDF>",
+   "file": "cases/NRDFM-11.rdf"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Parses the example and keeps the title exactly as printed, \"RDF1.1 XML Syntax\" without a space.",
+    "output": "<http://www.w3.org/TR/rdf-syntax-grammar> <http://purl.org/dc/elements/1.1/title> \"RDF1.1 XML Syntax\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: title without the space.",
+    "output": "<http://www.w3.org/TR/rdf-syntax-grammar> <http://purl.org/dc/elements/1.1/title> \"RDF1.1 XML Syntax\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Same: title without the space.",
+    "output": "http://www.w3.org/TR/rdf-syntax-grammar http://purl.org/dc/elements/1.1/title \"RDF1.1 XML Syntax\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Same: title without the space.",
+    "output": "<http://www.w3.org/TR/rdf-syntax-grammar> <http://purl.org/dc/elements/1.1/title> \"RDF1.1 XML Syntax\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper",
+    "version": "2.0.16 (Raptor)",
+    "behaviour": "Same: title without the space.",
+    "output": "<http://www.w3.org/TR/rdf-syntax-grammar> <http://purl.org/dc/elements/1.1/title> \"RDF1.1 XML Syntax\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All five RDF/XML parsers faithfully return the misprinted title \"RDF1.1 XML Syntax\" from Example 7, so the typo carries straight into the graph; the outdated example links cannot be tested offline."
+ },
+ "NRDFM-20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "collection of an IRI node, a blank node (nodeID) and a typed node",
+   "text": "<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n xmlns:ex=\"http://example.org/stuff/1.0/\">\n <rdf:Description rdf:about=\"http://example.org/basket\">\n <ex:hasFruit rdf:parseType=\"Collection\">\n <rdf:Description rdf:about=\"http://example.org/banana\"/>\n <rdf:Description rdf:nodeID=\"b1\"/>\n <ex:Fruit rdf:about=\"http://example.org/pear\"/>\n </ex:hasFruit>\n </rdf:Description>\n</rdf:RDF>",
+   "file": "cases/NRDFM-20.rdf"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Builds a three-cell rdf:first/rdf:rest list whose first values are the nodes themselves (banana, a blank node, pear), ending in rdf:nil.",
+    "output": "_:N006d81286f47489ab94bf0a49a0e030d <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:Nd8138aa3b8564eac88f42d47c826a1d2 .\n_:N88c66d94fcac423c922b40d7aafbc22d <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/banana> .\n_:N90af00e58e414b91aea46b9614441ca4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/pear> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same list, first values are the subject nodes.",
+    "output": "_:d28159cffd3d92390ffc6024e562ad77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/banana> .\n_:e17aabd0876016363005e48b96c5f024 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/pear> .\n_:fed6b6e44b0629504677cb4cff29c4f6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b1 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4",
+    "behaviour": "Same list, first values are the subject nodes.",
+    "output": "_:2d092a01f5a14472b5fe3cecbe45da991 http://www.w3.org/1999/02/22-rdf-syntax-ns#first http://example.org/banana\n_:2d092a01f5a14472b5fe3cecbe45da992 http://www.w3.org/1999/02/22-rdf-syntax-ns#first _:genid-95c66066d7ed4f1cad2e03f60ab2bc882-b1\n_:2d092a01f5a14472b5fe3cecbe45da993 http://www.w3.org/1999/02/22-rdf-syntax-ns#first http://example.org/pear",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Same list, first values are the subject nodes.",
+    "output": "_:B911b1be0c6a67492a1702d72c231924c <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/banana> .\n_:Bdb397b0e240e16e4bbd6052f77bac23b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B12ca29f3976493de8f2aed6dca7b7173 .\n_:Becec4108863888a11d3f969fec731350 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/pear> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper",
+    "version": "2.0.16 (Raptor)",
+    "behaviour": "Same list, first values are the subject nodes.",
+    "output": "_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/banana> .\n_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b1 .\n_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/pear> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five parsers add rdf:first with the subject node of each element, which is what the rule means although it literally asks for a string value that element events do not have."
+ },
+ "NRDFM-27": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "decimal lexical forms and the printed digit-weighting formula",
+   "text": "decimal|123.4567\ndecimal|0.125\ndecimal|00012.5000\ndecimal|-0.0625\nxp|xs:decimal('123.4567') * 10000\nxp|xs:decimal('0.125') * 8\nxp|xs:decimal('0.0625') * 16\nxp|(xs:decimal('0.1') + xs:decimal('0.2')) eq xs:decimal('0.3')",
+   "file": "cases/NRDFM-27.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Reads 123.4567 and 0.125 correctly; 123.4567 times 10000 is exactly 1234567.",
+    "output": "decimal|123.4567 => 123.4567\ndecimal|0.125 => 0.125\nxp|xs:decimal('123.4567') * 10000 => 1234567\nxp|xs:decimal('0.125') * 8 => 1",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Reads the same decimals correctly.",
+    "output": "decimal|123.4567 => 123.4567\ndecimal|0.125 => 0.125\nxp|xs:decimal('0.125') * 8 => 1.000",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Accepts and normalises the decimals to their correct values.",
+    "output": "decimal|123.4567 => valid=true normalized=123.4567\ndecimal|0.125 => valid=true normalized=0.125",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Accepts the decimals and keeps them as the decimal values 123.4567 and 0.125.",
+    "output": "decimal|123.4567 => cast,literal: [\"123.4567\" 123.4567]\ndecimal|0.125 => cast,literal: [\"0.125\" 0.125]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Reads the decimals correctly.",
+    "output": "decimal|123.4567 => value='123.4567'  normalized-lexical='123.4567'\ndecimal|0.125 => value='0.125'  normalized-lexical='0.125'",
+    "cluster": "A"
+   },
+   {
+    "tool": "literal transcription of the printed formula (script written for this test, not a product)",
+    "version": "Python 3.12",
+    "behaviour": "Following the printed formula to the letter (minus sign, indices from 0) gives wrong numbers such as 1230 for the digits 1,2,3 and 1250.889 for 123.4567.",
+    "output": "digitSequenceValue('123' as sequence 1,2,3), document intends 123 => 1230\nfractionDigitSequenceValue(4,5,6,7), document intends 0.4567 => 20.889\nunsignedDecimalPtMap('123.4567'), document intends 123.4567 => 1250.889\nunsignedDecimalPtMap('0.125'), document intends 0.125 => 6.89",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Every tested implementation reads decimals correctly, whereas the printed digit-weighting formula, taken literally, gives wrong values.",
+  "summary": "Real decimal parsers all return the right values, which only works if the printed minus sign and index range in the digit-weighting formulas are read as multiplication and a shifted index; a literal transcription of the text gives wrong numbers."
+ },
+ "NRDFM-28": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "decimal 0.4567 and the document own example sequence",
+   "text": "decimal|0.4567\ndecimal|123.4567\ndecimal|0.1\ndecimal|.5\ndecimal|100.0\ndecimal|0.000001\nxp|string(xs:decimal('0.4567') * 10)\nxp|string((xs:decimal('0.4567') * 10) - xs:decimal('4'))",
+   "file": "cases/NRDFM-28.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Decimal 0.4567 round-trips; 0.4567 times 10 is 4.567 as in the document example.",
+    "output": "decimal|0.4567 => 0.4567\nxp|string(xs:decimal('0.4567') * 10) => 4.567\nxp|string((xs:decimal('0.4567') * 10) - xs:decimal('4')) => 0.567",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: 4.567 after multiplying by 10.",
+    "output": "decimal|0.4567 => 0.4567\nxp|string(xs:decimal('0.4567') * 10) => 4.567\nxp|string((xs:decimal('0.4567') * 10) - xs:decimal('4')) => 0.567",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Keeps 0.4567 and 123.4567 as valid decimals.",
+    "output": "decimal|0.4567 => valid=true normalized=0.4567\ndecimal|123.4567 => valid=true normalized=123.4567",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Accepts 0.4567 as a decimal.",
+    "output": "decimal|0.4567 => cast,literal: [\"0.4567\" 0.4567]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Reads 0.4567 correctly.",
+    "output": "decimal|0.4567 => value='0.4567'  normalized-lexical='0.4567'",
+    "cluster": "A"
+   },
+   {
+    "tool": "literal transcription of the printed definition (script written for this test, not a product)",
+    "version": "Python 3.12",
+    "behaviour": "Taking \"s0 = f - 10\" literally gives the constant -9.5433 forever, not the document own example 4.567, 5.67, 6.7, 7, 0; replacing the minus by a times sign gives the example.",
+    "output": "FractionDigitRemainderSeq(0.4567), document example prints 4.567, 5.67, 6.7, 7, 0, 0 => [-9.5433, -9.5433, -9.5433, -9.5433, -9.5433]\nsame with 's_j x 10' (the repair)  => [4.567, 5.67, 6.7, 7.0, 0.0]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Implementations behave as if the definition multiplied by 10 (matching the document example), while the printed subtraction yields a constant sequence.",
+  "summary": "No implementation can follow the subtraction as printed; all of them give the multiplied result that the document own example shows."
+ },
+ "NRDFM-29": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "double and float lexical forms with negative exponents",
+   "text": "double|1.5E-3\ndouble|12e-2\ndouble|-1.5e+2\ndouble|3.0E0\nfloat|2.5E-1\ndouble|1E-3\nxp|xs:double('1.5E-3') * 1000\nxp|xs:double('12e-2') * 100",
+   "file": "cases/NRDFM-29.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Reads 1.5E-3 as 0.0015 and 12e-2 as 0.12.",
+    "output": "double|1.5E-3 => 0.0015\ndouble|12e-2 => 0.12\nxp|xs:double('1.5E-3') * 1000 => 1.5\nxp|xs:double('12e-2') * 100 => 12",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same values.",
+    "output": "double|1.5E-3 => 0.0015\ndouble|12e-2 => 0.12",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Accepts negative exponents as valid doubles.",
+    "output": "double|1.5E-3 => valid=true normalized=1.5E-3\ndouble|12e-2 => valid=true normalized=1.2E-1",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Accepts negative exponents (cast succeeds).",
+    "output": "double|1.5E-3 => cast,literal: [\"1.5E-3\" 1.5E-3]\ndouble|12e-2 => cast,literal: [\"12e-2\" 12e-2]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Reads 1.5E-3 as 0.0015.",
+    "output": "double|1.5E-3 => value='0.0015'  normalized-lexical='0.0015'\ndouble|12e-2 => value='0.12'  normalized-lexical='0.12'",
+    "cluster": "A"
+   },
+   {
+    "tool": "literal transcription of scientificMap (script written for this test, not a product)",
+    "version": "Python 3.12",
+    "behaviour": "The exponent is passed to a function that only accepts a number with a decimal point and no sign, so every exponent, positive or negative, is refused.",
+    "output": "scientificMap('1.5E3') => ERROR ValueError: argument does not match unsignedDecimalPtNumeral: '3'\nscientificMap('1.5E-3') => ERROR ValueError: argument does not match unsignedDecimalPtNumeral: '-3'\nscientificMap('12e-2') => ERROR ValueError: argument does not match unsignedDecimalPtNumeral: '-2'",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "All real implementations read negative exponents; the printed rule, taken literally, cannot read any exponent.",
+  "summary": "Every tested implementation reads numbers like 1.5E-3 correctly, while the rule as printed would refuse them."
+ },
+ "NRDFM-30": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "decimal, double and float values to put in canonical form",
+   "text": "decimal|0123.45670\ndecimal|0.0010\ndouble|123.4567\ndouble|0.0012345\ndouble|1234567.0\ndouble|100\ndouble|1.0E0\nfloat|123.4567\nfloat|0.001",
+   "file": "cases/NRDFM-30.txt"
+  },
+  "impls": [
+   {
+    "tool": "RDF4J normalize",
+    "version": "5.1.4",
+    "behaviour": "Produces the scientific canonical form the document describes: 123.4567 becomes 1.234567E2, 100 becomes 1.0E2, 0.0012345 becomes 1.2345E-3; decimals stay plain.",
+    "output": "decimal|0123.45670 => valid=true normalized=123.4567\ndouble|123.4567 => valid=true normalized=1.234567E2\ndouble|0.0012345 => valid=true normalized=1.2345E-3\ndouble|100 => valid=true normalized=1.0E2",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Writes doubles in XPath string form, plain digits inside the common range (123.4567, 100) and E notation only for large values; this is not the XSD scientific canonical form.",
+    "output": "double|123.4567 => 123.4567\ndouble|1234567.0 => 1.234567E6\ndouble|100 => 100",
+    "cluster": "B"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Plain digits for all of these doubles (1234567 for 1234567.0).",
+    "output": "double|123.4567 => 123.4567\ndouble|1234567.0 => 1234567\ndouble|100 => 100",
+    "cluster": "B"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Keeps the lexical form as written; no canonical rewriting.",
+    "output": "double|123.4567 => cast,literal: [\"123.4567\" \"123.4567\"^^<http://www.w3.org/2001/XMLSchema#double>]\ndouble|100 => cast,literal: [\"100\" \"100\"^^<http://www.w3.org/2001/XMLSchema#double>]",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Keeps (or plainly reprints) the value, e.g. 123.4567 and 100.0.",
+    "output": "double|123.4567 => value='123.4567'  normalized-lexical='123.4567'\ndouble|100 => value='100.0'  normalized-lexical='100.0'",
+    "cluster": "B"
+   },
+   {
+    "tool": "literal transcription of the canonical maps (script written for this test, not a product)",
+    "version": "Python 3.12",
+    "behaviour": "The printed maps use an undefined variable i in place of n, so they cannot run at all.",
+    "output": "scientificCanonicalMap(123.4567) => ERROR NameError: name 'i' is not defined\ndecimalPtCanonicalMap(123.4567) => ERROR NameError: name 'i' is not defined",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Only RDF4J rewrites doubles into the scientific canonical form; the other tools keep or reprint plain digits, and the printed algorithm cannot be executed because of its unbound variable.",
+  "summary": "Of the tools tried only RDF4J produces the scientific canonical form that these maps define; the printed text itself cannot be run as written because it names an undefined variable."
+ },
+ "NRDFM-31": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "duration lexical forms: numeral then letter, and letter then numeral",
+   "text": "duration|P1Y2M3DT4H5M6.7S\nduration|P14M\nduration|PT36H\nduration|P2M\nduration|PT0.50S\nduration|P1M1Y\nduration|P1YM",
+   "file": "cases/NRDFM-31.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Accepts the usual number-then-letter form (P1Y2M3DT4H5M6.7S, P14M) and rejects letter-then-number (P1M1Y, P1YM).",
+    "output": "duration|P1Y2M3DT4H5M6.7S => P1Y2M3DT4H5M6.7S\nduration|P14M => P1Y2M\nduration|P1M1Y => ERROR  Invalid duration value 'P1M1Y' (Y is out of sequence)",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: number-then-letter accepted, letter-first rejected.",
+    "output": "duration|P1Y2M3DT4H5M6.7S => P1Y2M3DT4H5M6.7S\nduration|P14M => P1Y2M\nduration|P1M1Y => ERROR ElementPathValueError 'xs:duration' constructor function at line 1, column 11: [err:FORG0001] 'P1M1Y' is not an xs:duratio",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Same: valid for number-then-letter, invalid for P1M1Y and P1YM.",
+    "output": "duration|P1Y2M3DT4H5M6.7S => valid=true normalized=P1Y2M3DT4H5M6.7S\nduration|P14M => valid=true normalized=P14M\nduration|P1M1Y => valid=false normalized=P1M1Y",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Same: the cast works for P14M and fails (empty result) for P1M1Y.",
+    "output": "duration|P1Y2M3DT4H5M6.7S => cast,literal: [\"P1Y2M3DT4H5M6.7S\" \"P1Y2M3DT4H5M6.7S\"^^<http://www.w3.org/2001/XMLSchema#duration>]\nduration|P14M => cast,literal: [\"P14M\" \"P14M\"^^<http://www.w3.org/2001/XMLSchema#duration>]\nduration|P1M1Y => cast,literal: [ \"P1M1Y\"^^<http://www.w3.org/2001/XMLSchema#duration>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Same: P14M read as 1 year 2 months, P1M1Y gives no value.",
+    "output": "duration|P1Y2M3DT4H5M6.7S => value='1 years, 2 months, 3 days, 4:05:06.700000'  normalized-lexical='P1Y2M3DT4H5M6.7S'\nduration|P14M => value='1 years, 2 months, 0:00:00'  normalized-lexical='P1Y2M'\nduration|P1M1Y => value=None  normalized-lexical='P1M1Y'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every implementation puts the number before the unit letter, the opposite of what the printed fragment rule says, and all refuse the letter-first order."
+ },
+ "NRDFM-33": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "dateTime and time lexical forms with hour, minute, second",
+   "text": "dateTime|2000-01-01T13:20:30.5\ndateTime|2000-01-01T24:00:00\ndateTime|2000-01-01T09:05:07\ndateTime|2000-01-01T13:20:30.500Z\ntime|13:20:30.5\ntime|24:00:00",
+   "file": "cases/NRDFM-33.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Reads the hour, minute and second parts correctly; 24:00:00 becomes midnight of the next day.",
+    "output": "dateTime|2000-01-01T13:20:30.5 => 2000-01-01T13:20:30.5\ndateTime|2000-01-01T24:00:00 => 2000-01-02T00:00:00\ntime|13:20:30.5 => 13:20:30.5\ntime|24:00:00 => 00:00:00",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same results.",
+    "output": "dateTime|2000-01-01T13:20:30.5 => 2000-01-01T13:20:30.5\ndateTime|2000-01-01T24:00:00 => 2000-01-02T00:00:00\ntime|13:20:30.5 => 13:20:30.5\ntime|24:00:00 => 00:00:00",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Accepts the forms; normalises 24:00:00 dateTime to the next day.",
+    "output": "dateTime|2000-01-01T13:20:30.5 => valid=true normalized=2000-01-01T13:20:30.5\ndateTime|2000-01-01T24:00:00 => valid=true normalized=2000-01-02T00:00:00\ndateTime|2000-01-01T13:20:30.500Z => valid=true normalized=2000-01-01T13:20:30.5Z\ntime|13:20:30.5 => valid=true normalized=13:20:30.5\ntime|24:00:00 => valid=true normalized=24:00:00",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Accepts all forms.",
+    "output": "dateTime|2000-01-01T13:20:30.5 => cast,literal: [\"2000-01-01T13:20:30.5\" \"2000-01-01T13:20:30.5\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]\ndateTime|2000-01-01T24:00:00 => cast,literal: [\"2000-01-01T24:00:00\" \"2000-01-01T24:00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]\ndateTime|2000-01-01T13:20:30.500Z => cast,literal: [\"2000-01-01T13:20:30.500Z\" \"2000-01-01T13:20:30.500Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]\ntime|13:20:30.5 => cast,literal: [\"13:20:30.5\" \"13:20:30.5\"^^<http://www.w3.org/2001/XMLSchema#time>]\ntime|24:00:00 => cast,literal: [\"24:00:00\" \"24:00:00\"^^<http://www.w3.org/2001/XMLSchema#time>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Reads 13:20:30.5 correctly (it does not support the 24:00:00 end-of-day form, which is a separate limitation).",
+    "output": "dateTime|2000-01-01T13:20:30.5 => value='2000-01-01 13:20:30.500000'  normalized-lexical='2000-01-01T13:20:30.500000'\ndateTime|2000-01-01T13:20:30.500Z => value='2000-01-01 13:20:30.500000+00:00'  normalized-lexical='2000-01-01T13:20:30.500000+00:00'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The wrongly named variables in the date-time mapping have no effect: every tool reads hour, minute and second correctly."
+ },
+ "NRDFM-34": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "gDay lexical forms with and without a time zone",
+   "text": "gDay|---15\ngDay|---15Z\ngDay|---15+00:00\ngDay|---31\ngDay|---32\ngDay|---05-05:00",
+   "file": "cases/NRDFM-34.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Reads ---15, ---15Z and ---05-05:00; rejects day 32.",
+    "output": "gDay|---15 => ---15\ngDay|---15Z => ---15Z\ngDay|---15+00:00 => ---15Z\ngDay|---32 => ERROR  Invalid date \"1972-01-32\" (Day is out of range)",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same.",
+    "output": "gDay|---15 => ---15\ngDay|---15Z => ---15Z\ngDay|---15+00:00 => ---15Z\ngDay|---32 => ERROR ElementPathValueError 'xs:gDay' constructor function at line 1, column 11: [err:FORG0001] day is out of range for month",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Same acceptance; ---32 is invalid.",
+    "output": "gDay|---15 => valid=true normalized=---15\ngDay|---15Z => valid=true normalized=---15Z\ngDay|---32 => valid=false normalized=---32",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Same acceptance; ---32 fails the cast.",
+    "output": "gDay|---15 => cast,literal: [\"---15\" \"---15\"^^<http://www.w3.org/2001/XMLSchema#gDay>]\ngDay|---15Z => cast,literal: [\"---15Z\" \"---15Z\"^^<http://www.w3.org/2001/XMLSchema#gDay>]\ngDay|---32 => cast,literal: [ \"---32\"^^<http://www.w3.org/2001/XMLSchema#gDay>]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The malformed first Return line in the day mapping has no visible effect: all tools that support gDay (rdflib was left out because it has no gDay support) read days and time zones correctly."
+ },
+ "NRDFM-35": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "gMonth values with and without time zone",
+   "text": "gMonth|--05\ngMonth|--05Z\ngMonth|--05+00:00\ngMonth|--12-05:00\ngMonth|--13",
+   "file": "cases/NRDFM-35.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Gives the canonical form from the month of the value: --05+00:00 becomes --05Z.",
+    "output": "gMonth|--05+00:00 => --05Z",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same canonical form built from the month: --05Z.",
+    "output": "gMonth|--05+00:00 => --05Z",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J normalize",
+    "version": "5.1.4",
+    "behaviour": "Does not canonicalise gMonth: --05+00:00 comes back unchanged (and --05Z is even refused as invalid).",
+    "output": "gMonth|--05Z => valid=false normalized=--05Z\ngMonth|--05+00:00 => valid=true normalized=--05+00:00",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Tools that canonicalise gMonth use the month (never the day, as the printed rule says); RDF4J leaves gMonth literals unchanged.",
+  "summary": "Tools that rewrite gMonth literals to canonical form use the month, so the printed use of the day is simply ignored; RDF4J does not rewrite them at all (rdflib and Jena were left out: no gMonth value support or no rewriting)."
+ },
+ "NRDFM-36": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "dateTime values with seconds from 5.5 up to 69.9",
+   "text": "dateTime|2000-01-01T12:00:05.500\ndateTime|2000-01-01T12:00:59.9\ndateTime|2000-01-01T12:00:60\ndateTime|2000-01-01T12:00:65\ndateTime|2000-01-01T12:00:69.9\ntime|12:00:61\ndate|2000-01-01+00:00",
+   "file": "cases/NRDFM-36.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Accepts seconds up to 59.9 and rejects 60, 65 and 69.9 (not 70 as printed); canonical output is the dateTime form with T.",
+    "output": "dateTime|2000-01-01T12:00:05.500 => 2000-01-01T12:00:05.5\ndateTime|2000-01-01T12:00:59.9 => 2000-01-01T12:00:59.9\ndateTime|2000-01-01T12:00:60 => ERROR  Invalid dateTime value \"2000-01-01T12:00:60\" (Seconds is out of range)\ndateTime|2000-01-01T12:00:65 => ERROR  Invalid dateTime value \"2000-01-01T12:00:65\" (Seconds is out of range)",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: seconds must be 0..59.",
+    "output": "dateTime|2000-01-01T12:00:05.500 => 2000-01-01T12:00:05.5\ndateTime|2000-01-01T12:00:59.9 => 2000-01-01T12:00:59.9\ndateTime|2000-01-01T12:00:60 => ERROR ElementPathValueError 'xs:dateTime' constructor function at line 1, column 11: [err:FORG0001] second must be in 0..59\ndateTime|2000-01-01T12:00:65 => ERROR ElementPathValueError 'xs:dateTime' constructor function at line 1, column 11: [err:FORG0001] second must be in 0..59",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Same: 60 and above are invalid.",
+    "output": "dateTime|2000-01-01T12:00:05.500 => valid=true normalized=2000-01-01T12:00:05.5\ndateTime|2000-01-01T12:00:59.9 => valid=true normalized=2000-01-01T12:00:59.9\ndateTime|2000-01-01T12:00:60 => valid=false normalized=ERROR IllegalArgumentException\ndateTime|2000-01-01T12:00:65 => valid=false normalized=ERROR IllegalArgumentException",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Same: casts for 60, 65 and 69.9 fail.",
+    "output": "dateTime|2000-01-01T12:00:05.500 => cast,literal: [\"2000-01-01T12:00:05.500\" \"2000-01-01T12:00:05.500\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]\ndateTime|2000-01-01T12:00:59.9 => cast,literal: [\"2000-01-01T12:00:59.9\" \"2000-01-01T12:00:59.9\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]\ndateTime|2000-01-01T12:00:60 => cast,literal: [ \"2000-01-01T12:00:60\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]\ndateTime|2000-01-01T12:00:65 => cast,literal: [ \"2000-01-01T12:00:65\"^^<http://www.w3.org/2001/XMLSchema#dateTime>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Same: no value for 60 and above.",
+    "output": "dateTime|2000-01-01T12:00:59.9 => value='2000-01-01 12:00:59.900000'  normalized-lexical='2000-01-01T12:00:59.900000'\ndateTime|2000-01-01T12:00:60 => value=None  normalized-lexical='2000-01-01T12:00:60'\ndateTime|2000-01-01T12:00:65 => value=None  normalized-lexical='2000-01-01T12:00:65'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All tools stop at seconds below 60 although the printed rule allows anything below 70, and the canonical dateTime keeps its date-time shape."
+ },
+ "NRDFM-39": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "dates and years of different digit counts and leading zeros",
+   "text": "date|0000-01-01\ndate|-0001-01-01\ndate|0123-01-01\ndate|12345-01-01\ndate|012345-01-01\ndate|00123-01-01\ndate|123-01-01\ngYear|0000\ngYear|-12345\ngYear|00001",
+   "file": "cases/NRDFM-39.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XPath)",
+    "version": "SaxonC-HE 13.1 (saxonche 13.1.1)",
+    "behaviour": "Accepts year 0000, -0001, 0123 and 12345; rejects 012345, 00123 and 123.",
+    "output": "date|0000-01-01 => 0000-01-01\ndate|-0001-01-01 => -0001-01-01\ndate|0123-01-01 => 0123-01-01\ndate|12345-01-01 => 12345-01-01\ndate|012345-01-01 => ERROR  Invalid date \"012345-01-01\" (When year exceeds 4 digits, leading zeroes are not allowed)\ndate|00123-01-01 => ERROR  Invalid date \"00123-01-01\" (When year exceeds 4 digits, leading zeroes are not allowed)\ndate|123-01-01 => ERROR  Invalid date \"123-01-01\" (Year is less than four digits)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Same pattern as Saxon: accepts 0000, -0001, 0123, 12345; rejects 012345, 00123, 123.",
+    "output": "date|0000-01-01 => cast,literal: [\"0000-01-01\" \"0000-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]\ndate|-0001-01-01 => cast,literal: [\"-0001-01-01\" \"-0001-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]\ndate|0123-01-01 => cast,literal: [\"0123-01-01\" \"0123-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]\ndate|12345-01-01 => cast,literal: [\"12345-01-01\" \"12345-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]\ndate|012345-01-01 => cast,literal: [ \"012345-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]\ndate|00123-01-01 => cast,literal: [ \"00123-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]\ndate|123-01-01 => cast,literal: [ \"123-01-01\"^^<http://www.w3.org/2001/XMLSchema#date>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Rejects year 0000 (XSD 1.0 style) but otherwise like Saxon.",
+    "output": "date|0000-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] year '0000' is an illegal value \ndate|-0001-01-01 => -0001-01-01\ndate|0123-01-01 => 0123-01-01\ndate|12345-01-01 => 12345-01-01\ndate|012345-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '012345-\ndate|00123-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '00123-0\ndate|123-01-01 => ERROR ElementPathValueError 'xs:date' constructor function at line 1, column 11: [err:FORG0001] Invalid datetime string '123-01-",
+    "cluster": "B"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.1.4",
+    "behaviour": "Rejects 0000 and 123 but accepts the leading-zero five-digit years 012345 and 00123.",
+    "output": "date|0000-01-01 => valid=false normalized=0000-01-01\ndate|-0001-01-01 => valid=true normalized=-0001-01-01\ndate|0123-01-01 => valid=true normalized=0123-01-01\ndate|12345-01-01 => valid=true normalized=12345-01-01\ndate|012345-01-01 => valid=true normalized=012345-01-01\ndate|00123-01-01 => valid=true normalized=00123-01-01\ndate|123-01-01 => valid=false normalized=123-01-01",
+    "cluster": "C"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Only reads plain four-digit years (0123); year 0000, negative and five-digit years give no value.",
+    "output": "date|0000-01-01 => value=None  normalized-lexical='0000-01-01'\ndate|-0001-01-01 => value=None  normalized-lexical='-0001-01-01'\ndate|0123-01-01 => value='0123-01-01'  normalized-lexical='0123-01-01'\ndate|12345-01-01 => value=None  normalized-lexical='12345-01-01'\ndate|012345-01-01 => value=None  normalized-lexical='012345-01-01'\ndate|00123-01-01 => value=None  normalized-lexical='00123-01-01'\ndate|123-01-01 => value=None  normalized-lexical='123-01-01'",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The tools disagree on year 0000 and on five-digit years with leading zeros; the grammar rule with its unbalanced parentheses does not settle which is right, though Saxon and Jena match the intended reading.",
+  "summary": "Implementations disagree on which years the year fragment admits (year zero, leading zeros in five-digit years); the disagreement is real but cannot be blamed on the parenthesis typo alone, since the intended grammar is clear."
+ },
+ "NRDFM-41": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "restrict dateTimeStamp time-zone facet; restrict whiteSpace of xs:date",
+   "text": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name='t'><xs:restriction base='xs:dateTimeStamp'><xs:explicitTimezone value='optional'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name='t'><xs:restriction base='xs:date'><xs:whiteSpace value='replace'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>",
+   "file": "cases/xsd/41a.xsd, cases/xsd/41e.xsd"
+  },
+  "impls": [
+   {
+    "tool": "xmlschema (XSD 1.1)",
+    "version": "4.3.2",
+    "behaviour": "Refuses to loosen explicitTimezone on dateTimeStamp (so a second fixed facet exists, besides whiteSpace) and refuses whiteSpace=replace on xs:date.",
+    "output": "41a SCHEMA REJECTED: XMLSchemaParseError invalid restriction from 'required':  Schema component:    <xs:explicitTimezone xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" value=\"optional\"\n41e SCHEMA REJECTED: XMLSchemaParseError facet value can be only 'collapse':  Schema component:    <xs:whiteSpace xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" value=\"replace\" />  Pat",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J XSD 1.1 beta",
+    "version": "Xerces-J 2.11.0 XSD 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)",
+    "behaviour": "Same: both schemas rejected because the facet is fixed in the parent type.",
+    "output": "41a SCHEMA REJECTED: FixedFacetValue: In the definition of t, the value 'optional' for the facet 'explicitTimezone' is invalid, because the value for 'explicitTimezone' has been set to 'required' in one of the ancestor types, and {fixed} = true.\n41e SCHEMA REJECTED: FixedFacetValue: In the definition of t, the value 'replace' for the facet 'whiteSpace' is invalid, because the value for 'whiteSpace' has been set to 'collapse' in one of the ancestor types, and {fixed} = true.",
+    "cluster": "A"
+   },
+   {
+    "tool": "lxml / libxml2 (XSD 1.0 only)",
+    "version": "6.2.1 (libxml2 2.14.6)",
+    "behaviour": "Does not know the time-zone facet at all (schema rejected) and accepts whiteSpace=replace on xs:date without complaint.",
+    "output": "41a SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}restriction': The content is not valid. Expected is (annotation?, (simpleType?, (minExclusive | m\n41e SCHEMA OK; <e>2000-01-01</e> -> valid",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The two XSD 1.1 validators enforce fixed facets beyond whiteSpace (time zone on dateTimeStamp) and fix whiteSpace on dates; libxml2 knows no time-zone facet and does not enforce the fixed whiteSpace on dates.",
+  "summary": "In XSD 1.1 validators the explicitTimezone facet is also fixed on dateTimeStamp, so \"whiteSpace is the only fixed facet\" is not what they implement; xs:QName and xs:NOTATION can also be restricted like any primitive although the list omits them."
+ },
+ "NRDFM-42": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "decimal restricted by totalDigits, instances incl. NaN, INF",
+   "text": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name='t'><xs:restriction base='xs:decimal'><xs:totalDigits value='3'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>\n<e>123</e>\n<e>1234</e>\n<e>12.3</e>\n<e>NaN</e>\n<e>INF</e>\n<e>-INF</e>",
+   "file": "cases/xsd/42a.xsd, cases/xsd/42a.inst"
+  },
+  "impls": [
+   {
+    "tool": "xmlschema (XSD 1.1)",
+    "version": "4.3.2",
+    "behaviour": "totalDigits=3 accepts 123 and 12.3, rejects 1234; NaN, INF and -INF are not decimals at all, so the sentence about them never applies.",
+    "output": "42a SCHEMA OK; <e>123</e> -> valid ; <e>1234</e> -> invalid ; <e>12.3</e> -> valid ; <e>NaN</e> -> invalid ; <e>INF</e> -> invalid ; <e>-INF</e> -> invalid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J XSD 1.1 beta",
+    "version": "Xerces-J 2.11.0 XSD 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)",
+    "behaviour": "Same.",
+    "output": "42a SCHEMA OK; <e>123</e> -> valid ; <e>1234</e> -> invalid (cvc-totalDigits-valid: Value '1234' has 4 total digits, but the number of total digits has been limited to 3.) ; <e>12.3</e> -> valid ; <e>NaN</e> -> invalid (cvc-datatype-valid.1.2.1: 'NaN' is not a valid value for 'decimal'.) ; <e>INF</e> -> invalid (cvc-datatype-valid.1.2.1: 'INF' is not a valid value for 'decimal'.) ; <e>-INF</e> -> invalid (cvc-datatype-valid.1.2.1: '-INF' is not a valid value for 'decimal'.) ; ",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J XSD 1.0",
+    "version": "2.12.2",
+    "behaviour": "Same.",
+    "output": "42a SCHEMA OK; <e>123</e> -> valid ; <e>1234</e> -> invalid (cvc-totalDigits-valid: Value '1234' has 4 total digits, but the number of total digits has been limited to 3.) ; <e>12.3</e> -> valid ; <e>NaN</e> -> invalid (cvc-datatype-valid.1.2.1: 'NaN' is not a valid value for 'decimal'.) ; <e>INF</e> -> invalid (cvc-datatype-valid.1.2.1: 'INF' is not a valid value for 'decimal'.) ; <e>-INF</e> -> invalid (cvc-datatype-valid.1.2.1: '-INF' is not a valid value for 'decimal'.) ; ",
+    "cluster": "A"
+   },
+   {
+    "tool": "lxml / libxml2",
+    "version": "6.2.1 (libxml2 2.14.6)",
+    "behaviour": "Same.",
+    "output": "42a SCHEMA OK; <e>123</e> -> valid ; <e>1234</e> -> invalid ; <e>12.3</e> -> valid ; <e>NaN</e> -> invalid ; <e>INF</e> -> invalid ; <e>-INF</e> -> invalid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Decimal has no NaN or infinity, so the sentence about them in totalDigits is a harmless leftover: all four validators behave identically and correctly."
+ },
+ "NRDFM-43": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "explicitTimezone=required on date, time, gYear, gDay",
+   "text": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name='t'><xs:restriction base='xs:date'><xs:explicitTimezone value='required'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>\n<e>2000-01-01</e>\n<e>2000-01-01Z</e>\n(same for time, gYear, gDay)",
+   "file": "cases/xsd/43-*.xsd"
+  },
+  "impls": [
+   {
+    "tool": "xmlschema (XSD 1.1)",
+    "version": "4.3.2",
+    "behaviour": "Applies the facet to date, time, gYear and gDay alike: values without zone are invalid, with zone valid.",
+    "output": "43-date SCHEMA OK; <e>2000-01-01</e> -> invalid ; <e>2000-01-01Z</e> -> valid\n43-gDay SCHEMA OK; <e>---15</e> -> invalid ; <e>---15Z</e> -> valid\n43-gYear SCHEMA OK; <e>2000</e> -> invalid ; <e>2000+01:00</e> -> valid\n43-time SCHEMA OK; <e>12:00:00</e> -> invalid ; <e>12:00:00Z</e> -> valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J XSD 1.1 beta",
+    "version": "Xerces-J 2.11.0 XSD 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)",
+    "behaviour": "Same on all four types.",
+    "output": "43-date SCHEMA OK; <e>2000-01-01</e> -> invalid (cvc-explicitTimezone-valid: Value '2000-01-01' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>2000-01-01Z</e> -> valid ; \n43-gDay SCHEMA OK; <e>---15</e> -> invalid (cvc-explicitTimezone-valid: Value '---15' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>---15Z</e> -> valid ; \n43-gYear SCHEMA OK; <e>2000</e> -> invalid (cvc-explicitTimezone-valid: Value '2000' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>2000+01:00</e> -> valid ; \n43-time SCHEMA OK; <e>12:00:00</e> -> invalid (cvc-explicitTimezone-valid: Value '12:00:00' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>12:00:00Z</e> -> valid ; ",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The facet works on all date and time types and not only on dateTime as the rule is worded; the two XSD 1.1 validators agree (libxml2 has no XSD 1.1 and was left out)."
+ },
+ "NRDFM-44": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "derive maxInclusive 20 from base maxInclusive 10",
+   "text": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name='b'><xs:restriction base='xs:integer'><xs:maxInclusive value='10'/></xs:restriction></xs:simpleType><xs:simpleType name='t'><xs:restriction base='b'><xs:maxInclusive value='20'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>",
+   "file": "cases/xsd/44a.xsd"
+  },
+  "impls": [
+   {
+    "tool": "xmlschema (XSD 1.1)",
+    "version": "4.3.2",
+    "behaviour": "Rejects the schema: a derived maximum above the base maximum is not allowed (reads the rule as \"greater than\").",
+    "output": "44a SCHEMA REJECTED: XMLSchemaParseError invalid restriction: value has to be less than or equal than 10:  Schema component:    <xs:maxInclusive xmlns:xs=\"http://www.w3.org/2001/XML\n44c SCHEMA REJECTED: XMLSchemaParseError invalid restriction: value has to be less than or equal than 10:  Schema component:    <xs:maxExclusive xmlns:xs=\"http://www.w3.org/2001/XML",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J XSD 1.1 beta",
+    "version": "Xerces-J 2.11.0 XSD 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)",
+    "behaviour": "Rejects both schemas for the same reason.",
+    "output": "44a SCHEMA REJECTED: cvc-maxInclusive-valid: Value '20' is not facet-valid with respect to maxInclusive '10' for type 'b'.\n44c SCHEMA REJECTED: cvc-maxInclusive-valid: Value '11' is not facet-valid with respect to maxInclusive '10' for type 'b'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "lxml / libxml2",
+    "version": "6.2.1 (libxml2 2.14.6)",
+    "behaviour": "Rejects both schemas as well.",
+    "output": "44a SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}maxInclusive': [facet 'maxInclusive'] The value '20' is greater than the maximum value allowed ('\n44c SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}maxExclusive': [facet 'maxInclusive'] The value '11' is greater than the maximum value allowed ('",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The missing word \"than\" in the rule changes nothing: all validators refuse a derived upper bound above the base bound."
+ },
+ "NRDFM-45": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "pattern with the printed ∩ notation, and xs:NCName",
+   "text": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name='t'><xs:restriction base='xs:token'><xs:pattern value='\\i\\c* ∩ [\\i-[:]][\\c-[:]]*'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>\n<e>abc</e>\n<e>a:b</e>\n<e>abc ∩ abc</e>",
+   "file": "cases/xsd/45c.xsd, cases/xsd/45a.xsd"
+  },
+  "impls": [
+   {
+    "tool": "xmlschema (XSD 1.1)",
+    "version": "4.3.2",
+    "behaviour": "xs:NCName behaves as the intersection (abc valid, a:b invalid); the pattern with the printed ∩ is accepted but treats ∩ as an ordinary character, so abc is invalid and only the text \"abc ∩ abc\" matches.",
+    "output": "45a SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> invalid ; <e>1abc</e> -> invalid\n45c SCHEMA OK; <e>abc</e> -> invalid ; <e>a:b</e> -> invalid ; <e>abc ∩ abc</e> -> valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J XSD 1.1 beta",
+    "version": "Xerces-J 2.11.0 XSD 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)",
+    "behaviour": "Same behaviour.",
+    "output": "45a SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> invalid (cvc-datatype-valid.1.2.1: 'a:b' is not a valid value for 'NCName'.) ; <e>1abc</e> -> invalid (cvc-datatype-valid.1.2.1: '1abc' is not a valid value for 'NCName'.) ; \n45c SCHEMA OK; <e>abc</e> -> invalid (cvc-pattern-valid: Value 'abc' is not facet-valid with respect to pattern '\\i\\c* ∩ [\\i-[:]][\\c-[:]]*' for type 't'.) ; <e>a:b</e> -> invalid (cvc-pattern-valid: Value 'a:b' is not facet-valid with respect to pattern '\\i\\c* ∩ [\\i-[:]][\\c-[:]]*' for type 't'.) ; <e>abc ∩ abc</e> -> valid ; ",
+    "cluster": "A"
+   },
+   {
+    "tool": "lxml / libxml2",
+    "version": "6.2.1 (libxml2 2.14.6)",
+    "behaviour": "Same behaviour.",
+    "output": "45a SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> invalid ; <e>1abc</e> -> invalid\n45c SCHEMA OK; <e>abc</e> -> invalid ; <e>a:b</e> -> invalid ; <e>abc ∩ abc</e> -> valid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The built-in NCName works as the intended intersection, while the printed ∩ pattern, if used as written, is read as a literal character and matches almost nothing."
+ }
+}

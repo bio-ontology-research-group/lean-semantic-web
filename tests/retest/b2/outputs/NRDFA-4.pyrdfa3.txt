@@ -1,0 +1,4 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-4.html
+<http://example.org/A> <http://example.org/v#p2> "empty safe CURIE" .
+<http://example.org/A> <http://example.org/v#p1> "safe CURIE with unknown prefix" .
+<http://example.org/A> <http://example.org/v#p3> "no about" .

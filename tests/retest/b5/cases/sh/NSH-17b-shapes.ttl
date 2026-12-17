@@ -1,0 +1,9 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+# the same query as validator of a constraint component
+ex:C a sh:ConstraintComponent ; sh:parameter [ sh:path ex:param ] ;
+  sh:nodeValidator [ a sh:SPARQLSelectValidator ; sh:message "component: result" ; sh:prefixes ex: ;
+    sh:select "SELECT $this ?failure WHERE { $this ex:q ?o . BIND(true AS ?failure) }" ] .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ; ex:param 1 .

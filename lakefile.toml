@@ -1,6 +1,7 @@
-name = "Owl2Verify"
+name = "LeanSemanticWeb"
 version = "0.1.0"
-defaultTargets = ["Owl2Verify"]
+defaultTargets = ["LeanSemanticWeb"]
 
 [[lean_lib]]
-name = "Owl2Verify"
+name = "LeanSemanticWeb"
+moreLeanArgs = ["--tstack=65536"]

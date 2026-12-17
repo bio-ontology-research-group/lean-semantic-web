@@ -1,0 +1,11 @@
+# pattern X: Example 38 of the document, first/last on the series itself
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/> .
+ex:budget a dcat:DatasetSeries ; dcat:first ex:budget-2018 ; dcat:last ex:budget-2020 .
+ex:budget-2018 a dcat:Dataset ; dcat:inSeries ex:budget .
+ex:budget-2020 a dcat:Dataset ; dcat:inSeries ex:budget .
+# pattern Y: reading of the definition, first/last on a member, pointing to the first/last member
+ex:s2 a dcat:DatasetSeries .
+ex:m1 a dcat:Dataset ; dcat:inSeries ex:s2 .
+ex:m2 a dcat:Dataset ; dcat:inSeries ex:s2 ; dcat:first ex:m1 ; dcat:last ex:m2 .

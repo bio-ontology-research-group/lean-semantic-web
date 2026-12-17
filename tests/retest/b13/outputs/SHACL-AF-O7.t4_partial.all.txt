@@ -1,0 +1,7 @@
+##### TopBraid SHACL 1.5.0
+  sh:conforms  false;
+                 sh:resultMessage              "f(X,Y) = a=Y|z=X";
+##### Corese 4.6.2
+##### pySHACL 0.40.2 -a
+    sh:conforms false ;
+            sh:resultMessage "f(X,Y) = a=X|z=Y" ;

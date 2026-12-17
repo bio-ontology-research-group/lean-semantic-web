@@ -1,0 +1,143 @@
+## rdflib
+rdflib 7.2.1
+NSYN-10.ex25.source.ttl OK 10 type=Dataset
+    _:b <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2> | graph urn:x-rdflib:default
+    _:b <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+NSYN-10.ex23.source.ttl OK 7 type=Dataset
+    _:b <http://example.org/stuff/1.0/p> "w" | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "30.0"^^<http://www.w3.org/2001/XMLSchema#double> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph urn:x-rdflib:default
+## pyoxigraph
+pyoxigraph 0.5.14
+NSYN-10.ex25.source.ttl OK 10
+    _:a80fd768e00c42cc7ee883c094a5e96f <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:ed809a55d17825065774d63c52c4880a
+    _:a80fd768e00c42cc7ee883c094a5e96f <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c443d9f4b1b393523b785ef01de1c765
+    _:abad114dcd516d223587c28f4dc6a4d3 <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2>
+    _:abad114dcd516d223587c28f4dc6a4d3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:abad114dcd516d223587c28f4dc6a4d3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:a80fd768e00c42cc7ee883c094a5e96f
+    _:c443d9f4b1b393523b785ef01de1c765 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:ef22089f764fd47f58527fc7c40cc038
+    _:c443d9f4b1b393523b785ef01de1c765 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:ed809a55d17825065774d63c52c4880a <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q>
+    _:ef22089f764fd47f58527fc7c40cc038 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:ef22089f764fd47f58527fc7c40cc038 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+NSYN-10.ex23.source.ttl OK 7
+    _:c74630cbe7ba89faf4bee102d52fbd07 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+    _:c74630cbe7ba89faf4bee102d52fbd07 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:fc6c3846a648357922f6ed0eff5abe8a
+    _:e8e5edbb2c083c8eb782614480e516b9 <http://example.org/stuff/1.0/p> "w"
+    _:e8e5edbb2c083c8eb782614480e516b9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer>
+    _:e8e5edbb2c083c8eb782614480e516b9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:c74630cbe7ba89faf4bee102d52fbd07
+    _:fc6c3846a648357922f6ed0eff5abe8a <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double>
+    _:fc6c3846a648357922f6ed0eff5abe8a <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+## N3.js 2.13.12 (Turtle)
+NSYN-10.ex25.source.ttl OK 10
+    _:b <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2> | graph (default)
+    _:b <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+NSYN-10.ex23.source.ttl OK 7
+    _:b <http://example.org/stuff/1.0/p> "w"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+NSYN-10.ex25.source.ttl OK 10
+    _:b <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2> | graph (default)
+    _:b <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+NSYN-10.ex23.source.ttl OK 7
+    _:b <http://example.org/stuff/1.0/p> "w"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+    _:b <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b | graph (default)
+## Jena riot 6.3.0
+NSYN-10.ex25.source.ttl
+    _:B06673992d6668780a001ce5c2da57849 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B33852d5440b4ef3ae5e4a80bbb9470a3 <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q> .
+    _:B06673992d6668780a001ce5c2da57849 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bba69aa46d7c6647eed19d74542f9ef34 .
+    _:Bba69aa46d7c6647eed19d74542f9ef34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B33852d5440b4ef3ae5e4a80bbb9470a3 .
+    _:B07ffd25bff88e63b6c4e852bb8f562b5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B07ffd25bff88e63b6c4e852bb8f562b5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:Bba69aa46d7c6647eed19d74542f9ef34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B2d4c258c70353289ce3ec421ddaf07f5 .
+    _:B2d4c258c70353289ce3ec421ddaf07f5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B07ffd25bff88e63b6c4e852bb8f562b5 .
+    _:B2d4c258c70353289ce3ec421ddaf07f5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B06673992d6668780a001ce5c2da57849 <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2> .
+NSYN-10.ex23.source.ttl
+    _:B556ae9cefcc63e43d0cdb235d98b8d23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B556ae9cefcc63e43d0cdb235d98b8d23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bfa874be3dddac20c16d1da6efa48b6ee .
+    _:Bfa874be3dddac20c16d1da6efa48b6ee <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:Bfa874be3dddac20c16d1da6efa48b6ee <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B41a4a695cf0aa8da0c0820d1830e1497 .
+    _:B41a4a695cf0aa8da0c0820d1830e1497 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:B41a4a695cf0aa8da0c0820d1830e1497 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B556ae9cefcc63e43d0cdb235d98b8d23 <http://example.org/stuff/1.0/p> "w" .
+## Jena riot 5.2.0
+NSYN-10.ex25.source.ttl
+    _:B1d7eeda9ec2f4e48713008cb50fdf933 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B6af7257e0bf544e108c7239151e9f249 <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q> .
+    _:B1d7eeda9ec2f4e48713008cb50fdf933 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bcac52f63c10e7e7d98818491eef2d5c1 .
+    _:Bcac52f63c10e7e7d98818491eef2d5c1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B6af7257e0bf544e108c7239151e9f249 .
+    _:B80a038c5d012e8867a0c864893d12eee <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B80a038c5d012e8867a0c864893d12eee <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:Bcac52f63c10e7e7d98818491eef2d5c1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B9d9ad0df37306099d3226e76b2ffd596 .
+    _:B9d9ad0df37306099d3226e76b2ffd596 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:B80a038c5d012e8867a0c864893d12eee .
+    _:B9d9ad0df37306099d3226e76b2ffd596 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B1d7eeda9ec2f4e48713008cb50fdf933 <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2> .
+NSYN-10.ex23.source.ttl
+    _:B5f23606044a612ac2f9aaee2088c8d46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:B5f23606044a612ac2f9aaee2088c8d46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Bfe38cb66ed9601c9402bb56e2ce72fab .
+    _:Bfe38cb66ed9601c9402bb56e2ce72fab <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:Bfe38cb66ed9601c9402bb56e2ce72fab <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:B9c30ea3514239f038ca88a4c72ae0181 .
+    _:B9c30ea3514239f038ca88a4c72ae0181 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:B9c30ea3514239f038ca88a4c72ae0181 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:B5f23606044a612ac2f9aaee2088c8d46 <http://example.org/stuff/1.0/p> "w" .
+## rapper 2.0.16 (turtle)
+NSYN-10.ex25.source.ttl
+    _:genid1 <http://example.org/stuff/1.0/p> <http://example.org/stuff/1.0/q> .
+    _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid2 .
+    _:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid1 .
+    _:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid3 .
+    _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid4 .
+    _:genid5 <http://example.org/stuff/1.0/p2> <http://example.org/stuff/1.0/q2> .
+NSYN-10.ex23.source.ttl
+    _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "3E1"^^<http://www.w3.org/2001/XMLSchema#double> .
+    _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+    _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+    _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid1 .
+    _:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    _:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid2 .
+    _:genid3 <http://example.org/stuff/1.0/p> "w" .

@@ -1,0 +1,44 @@
+Picked up JAVA_TOOL_OPTIONS: 
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:Alice;
+                 sh:resultMessage              "Pattern[^\\d{3}-\\d{2}-\\d{4}$]: Does not match: '987-65-432A'";
+                 sh:resultPath                 ex:ssn;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:PatternConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      "987-65-432A"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:Bob;
+                 sh:resultMessage              "maxCount[1]: Invalid cardinality: expected max 1: Got count = 2";
+                 sh:resultPath                 ex:ssn;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MaxCountConstraintComponent;
+                 sh:sourceShape                _:b0
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:Calvin;
+                 sh:resultMessage              "ClassConstraint[<http://example.org/Company>]: Expected class :<http://example.org/Company> for <http://example.org/UntypedCompany>";
+                 sh:resultPath                 ex:worksFor;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      ex:UntypedCompany
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:Calvin;
+                 sh:resultMessage              "Closed[http://example.org/worksFor, http://example.org/ssn][http://www.w3.org/1999/02/22-rdf-syntax-ns#type] Property = <http://example.org/birthDate> : Object = \"1971-07-07\"^^xsd:date";
+                 sh:resultPath                 ex:birthDate;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClosedConstraintComponent;
+                 sh:sourceShape                ex:PersonShape;
+                 sh:value                      "1971-07-07"^^xsd:date
+               ]
+] .

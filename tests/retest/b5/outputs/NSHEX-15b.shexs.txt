@@ -1,0 +1,8 @@
+<http://a.example/s1>@!<http://a.example/S1>
+   # Semantic action exception: Failed semantic action on node: <http://a.example/o1>: Error: <http://a.example/o1>. Processor: Test
+   # Action IRI: <http://shex.io/extensions/Test/>
+   # Action code: Some( fail(s) )
+   # Node: <http://a.example/o1>
+   # Attempt: Attempt: [<http://a.example/s1>,<http://a.example/S1>]
+   # path:  
+rc=0

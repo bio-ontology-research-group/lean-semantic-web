@@ -1,0 +1,8 @@
+a_basic_control.rq: rows(1)=["s=<http://example.org/s>"]
+b_triple_term_literal.rq: rows(1)=["r=<http://example.org/r>"]
+c_TRIPLE_function.rq: rows(1)=["t=<>"]
+d_isTRIPLE_SUBJECT_functions.rq: rows(1)=["x=<> sub=<http://example.org/s>"]
+e_reified_in_object_position.rq: rows(0)=[]
+f_tripleterm_in_subject_of_pattern.rq: rows(0)=[]
+g_version11_with_TRIPLE.rq: rows(1)=["t=<>"]
+h_no_version_TRIPLE.rq: rows(1)=["t=<>"]

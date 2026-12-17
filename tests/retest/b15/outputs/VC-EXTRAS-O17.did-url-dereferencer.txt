@@ -1,0 +1,3 @@
+types [PathHandler,TypeA,TypeB], no priority | did:example:123?service=s -> dereferenced "HANDLED-BY-A" | warnings: ["types TypeA, TypeB define several strategies (strategyA, strategyB); \"strategyA\" was chosen by type order; set strategies.priority to decide"]
+types [TypeB,TypeA], no priority | did:example:123?service=t -> dereferenced "HANDLED-BY-B" | warnings: ["types TypeB, TypeA define several strategies (strategyB, strategyA); \"strategyB\" was chosen by type order; set strategies.priority to decide"]
+types [TypeB,TypeA], priority [strategyA] | did:example:123?service=t -> dereferenced "HANDLED-BY-A" | warnings: []

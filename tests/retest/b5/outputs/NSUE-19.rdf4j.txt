@@ -1,0 +1,6 @@
+Picked up JAVA_TOOL_OPTIONS: 
+RDF4J 5.3.2
+input '6'                    int       -> isValidValue=true normalize='6'
+input '06'                   int       -> isValidValue=true normalize='6'
+input '6'                    integer   -> isValidValue=true normalize='6'
+input '6'                    decimal   -> isValidValue=true normalize='6.0'

@@ -1,0 +1,25 @@
+// VC-DATA-INTEGRITY-O21: ECDSA 3.5.9 createVerifyData step 1 (proofHash) and step 8 (hashMandatory), ecdsa-sd-2023 3.4.1 (digitalbazaar)
+import {makeIssuer, documentLoader, unsigned, DataIntegrityProof, sd, jsigs, purpose} from './harness.mjs';
+import jsonld from 'jsonld';
+import {createHash} from 'node:crypto';
+const hex=b=>Buffer.from(b).toString('hex'); const sha=s=>createHash('sha256').update(s).digest('hex');
+const A=await makeIssuer(1);
+const base=await jsigs.sign(unsigned(),{suite:new DataIntegrityProof({signer:A.keyPair.signer(),cryptosuite:sd.createSignCryptosuite({mandatoryPointers:['/issuer']})}),purpose:purpose(),documentLoader});
+const derived=await jsigs.derive(base,{suite:new DataIntegrityProof({cryptosuite:sd.createDiscloseCryptosuite({selectivePointers:['/credentialSubject/name']})}),purpose:purpose(),documentLoader});
+const r=await jsigs.verify(derived,{suite:new DataIntegrityProof({cryptosuite:sd.createVerifyCryptosuite()}),purpose:purpose(),documentLoader});
+console.log('derived proof verifies with the implementation:',r.verified);
+const {proof,...doc}=derived;
+const vd=await sd.createVerifyCryptosuite().createVerifyData({cryptosuite:sd.createVerifyCryptosuite(),document:doc,proof,documentLoader});
+console.log('createVerifyData fields:',Object.keys(vd).join(', '));
+console.log('implementation proofHash type/length:',vd.proofHash.constructor.name,vd.proofHash.length,'bytes =',hex(vd.proofHash));
+const {proofValue,...opts}=proof;
+const withCtx={'@context':doc['@context'],...opts};
+const canonWith=await jsonld.canonize(withCtx,{algorithm:'RDFC-1.0',format:'application/n-quads',documentLoader,safe:true});
+const canonWithout=await jsonld.canonize(opts,{algorithm:'RDFC-1.0',format:'application/n-quads',documentLoader,safe:false}).catch(e=>'ERROR '+e.name+': '+(e.message||'').slice(0,100));
+console.log('--- step 1 read literally: canonicalize the proof options (no hash, no @context)');
+console.log('canonicalize(proof options WITHOUT @context) ->',JSON.stringify(canonWithout));
+console.log('canonicalize(proof options WITH document @context) ->',JSON.stringify(canonWith).slice(0,200));
+console.log('implementation proofHash == SHA-256(canonicalization WITH @context):',hex(vd.proofHash)===sha(canonWith));
+console.log('implementation proofHash == SHA-256(canonicalization WITHOUT @context):',hex(vd.proofHash)===sha(canonWithout));
+console.log('--- step 8: hashMandatory');
+console.log('mandatoryHash length',vd.mandatoryHash.length,'bytes =',hex(vd.mandatoryHash));

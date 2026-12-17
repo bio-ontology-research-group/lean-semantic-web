@@ -1,0 +1,6 @@
+# lxml 6.2.1 libxml2 (2, 14, 6) (XSD 1.0 only)
+41a SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}restriction': The content is not valid. Expected is (annotation?, (simpleType?, (minExclusive | m
+41b SCHEMA REJECTED: XMLSchemaParseError Element '{http://www.w3.org/2001/XMLSchema}restriction': The content is not valid. Expected is (annotation?, (simpleType?, (minExclusive | m
+41c SCHEMA OK; <e xmlns:p='urn:x'>p:a</e> -> valid ; <e xmlns:q='urn:x'>q:a</e> -> invalid
+41d SCHEMA OK; <e>n1</e> -> valid ; <e>n2</e> -> invalid
+41e SCHEMA OK; <e>2000-01-01</e> -> valid

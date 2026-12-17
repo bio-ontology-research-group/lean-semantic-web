@@ -1,0 +1,9 @@
+@prefix rdfa: <http://www.w3.org/ns/rdfa#> .
+# subject with prefix + uri + term: both a prefix and a term mapping could be made
+<http://example.org/ctx-both> rdfa:prefix "pp" ; rdfa:term "tt" ; rdfa:uri "http://example.org/both#" .
+# control: prefix + uri only
+<http://example.org/ctx-prefix> rdfa:prefix "qq" ; rdfa:uri "http://example.org/prefixonly#" .
+# control: term + uri only
+<http://example.org/ctx-term> rdfa:term "ss" ; rdfa:uri "http://example.org/termonly#" .
+# two terms with one uri
+<http://example.org/ctx-twoterms> rdfa:term "t1" ; rdfa:term "t2" ; rdfa:uri "http://example.org/twoterms#" .

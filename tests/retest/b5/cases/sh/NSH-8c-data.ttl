@@ -1,0 +1,1 @@
+@prefix ex: <http://example.org/> . ex:a ex:q 1 .

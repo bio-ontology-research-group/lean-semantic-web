@@ -1,0 +1,5 @@
+http://example.com/
+http://www.example.com/
+http://badexample.com/
+http://example.com.evil.net/
+http://evil.net/?x=://example.com/

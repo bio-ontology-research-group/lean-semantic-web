@@ -1,0 +1,42 @@
+## NORDF-5-7-inside
+OWLRL_Semantics: triples=131 errors=0
+OWLRL_Extension: triples=192 errors=0
+RDFS_OWLRL_Semantics: triples=407 errors=0
+## NORDF-5-3-below
+Failed to convert Literal lexical form to value. Datatype=http://example.org/D, Converter=<function RestrictedDatatype.__init__.<locals>.<lambda> at 0x7fcda86bae80>
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlrl/RestrictedDatatype.py", line 430, in <lambda>
+    self.toPython = lambda v: _lit_to_value(self, v)
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlrl/RestrictedDatatype.py", line 146, in _lit_to_value
+    raise ValueError(
+ValueError: Literal value 3 does not fit the faceted datatype <owlrl.RestrictedDatatype.RestrictedDatatype object at 0x7fcda8682330>
+OWLRL_Semantics: triples=131 errors=0
+OWLRL_Extension: triples=194 errors=1
+    Lexical value of the literal '3' does not match its datatype (http://example.org/D)
+RDFS_OWLRL_Semantics: triples=409 errors=1
+    Lexical value of the literal '3' does not match its datatype (http://example.org/D)
+## NORDF-5-7-sameas
+OWLRL_Semantics: triples=135 errors=0
+OWLRL_Extension: triples=196 errors=0
+RDFS_OWLRL_Semantics: triples=422 errors=0
+## NORDF-5-3-sameas
+Failed to convert Literal lexical form to value. Datatype=http://example.org/D, Converter=<function RestrictedDatatype.__init__.<locals>.<lambda> at 0x7f8e0786f7e0>
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlrl/RestrictedDatatype.py", line 430, in <lambda>
+    self.toPython = lambda v: _lit_to_value(self, v)
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlrl/RestrictedDatatype.py", line 146, in _lit_to_value
+    raise ValueError(
+ValueError: Literal value 3 does not fit the faceted datatype <owlrl.RestrictedDatatype.RestrictedDatatype object at 0x7f8e07836750>
+OWLRL_Semantics: triples=135 errors=0
+OWLRL_Extension: triples=198 errors=1
+    Lexical value of the literal '3' does not match its datatype (http://example.org/D)
+RDFS_OWLRL_Semantics: triples=424 errors=1
+    Lexical value of the literal '3' does not match its datatype (http://example.org/D)

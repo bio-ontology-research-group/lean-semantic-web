@@ -1,0 +1,513 @@
+{
+ "NDW-3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "two LDP vocabulary statements plus a marker",
+   "text": "@prefix : <http://www.w3.org/ns/ldp#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix ex: <http://example.org/> .\n<http://example.org/onto> a owl:Ontology .\n:PreferEmptyContainer a owl:Individual ;\n    owl:equivalentProperty :PreferMinimalContainer .\n:PreferMinimalContainer a owl:Individual .\n:PreferMinimalContainer a ex:Preference .\nex:s :PreferMinimalContainer ex:o .",
+   "file": "cases/ndw3/ndw3.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib + owlrl (OWL RL)",
+    "version": "rdflib 7.6.0, owlrl 7.6.2",
+    "behaviour": "Applies the property-equivalence statement: it infers a sub-property link and copies property uses from one name to the other, but never concludes that the two names denote the same thing.",
+    "output": "Empty owl:sameAs Minimal : False\nex:s ldp:PreferEmptyContainer ex:o (property use of the other name): True\nEmpty rdfs:subPropertyOf Minimal: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT (OWL API, then HermiT)",
+    "version": "ROBOT 1.9.11",
+    "behaviour": "Throws the property-equivalence statement away when reading the file, because neither name is declared as a property; the reasoner then runs on an ontology without it.",
+    "output": "2026-12-12 08:58:25,975 ERROR org.obolibrary.robot.IOHelper - Input ontology contains 1 triple(s) that could not be parsed:\n - <http://www.w3.org/ns/ldp#PreferEmptyContainer> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/ldp#PreferMinimalContainer>.",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One tool treats the statement as a property equivalence, the other discards it as unparseable; neither makes the two individuals the same, which is what the specification text says in words.",
+  "summary": "Whatever the intended meaning, no tested tool derives that the two preference terms are the same thing; one reads the odd statement as an equivalence of properties and the OWL API drops it."
+ },
+ "NDW-7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "POSTs to an Indirect Container whose insertion predicate is foaf:primaryTopic",
+   "text": "POST A (no foaf:primaryTopic triple):  <> a foaf:Person ; foaf:name \"A\" .\nPOST B (two such triples):  <> foaf:primaryTopic <http://example.org/t1> , <http://example.org/t2> .\nPOST C (control, one):  <> foaf:primaryTopic <http://example.org/t3> .",
+   "file": "cases/ldp/ndw7.sh"
+  },
+  "impls": [
+   {
+    "tool": "Trellis LDP",
+    "version": "0.12.1",
+    "behaviour": "Accepts all three posts (201 Created). With none it adds no membership triple; with two it adds both as members.",
+    "output": "        ex:member  ex:t1 ;\n        ex:member  ex:t2 ;\n        ex:member  ex:t3 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Fedora Commons",
+    "version": "6.5.2",
+    "behaviour": "Accepts all three posts (201 Created). With none it adds no membership triple; with two it silently adds only the first and ignores the second.",
+    "output": "        <http://example.org/member>  <http://example.org/t1> ;\n        <http://example.org/member>  <http://example.org/t3> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Given two insertion triples, Trellis makes both objects members while Fedora keeps only one; with none, both create the resource without a membership triple.",
+  "summary": "Real servers diverge exactly where the text says the behaviour is undefined: one inserts both members, the other only one, and neither rejects the request when there is no insertion triple."
+ },
+ "NDW-8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Direct Container whose membership predicate is changed from ex:p1 to ex:p2 after a member exists",
+   "text": "container:  <> ldp:membershipResource <m> ; ldp:hasMemberRelation ex:p1 .   (member a posted)\nPUT of the container with ldp:hasMemberRelation ex:p2, then member b posted",
+   "file": "cases/ldp/ndw8_9_11.sh"
+  },
+  "impls": [
+   {
+    "tool": "Trellis LDP",
+    "version": "0.12.1",
+    "behaviour": "Membership triples are computed from the current configuration: right after the change the earlier member shows up under the new predicate and the old triple is gone.",
+    "output": "== GET membership resource (right after change)\n        ex:p2     <http://localhost:8686/dc32176/a> .\n== GET membership resource (after adding b)\n        ex:p2     <http://localhost:8686/dc32176/b> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Fedora Commons",
+    "version": "6.5.2",
+    "behaviour": "Same: membership triples are recomputed, the earlier member is listed under the new predicate and the old triple disappears.",
+    "output": "== GET membership resource (right after change)\n        <http://example.org/p2>     <http://localhost:8787/rest/rest/dc15167/a> .\n== GET membership resource (after adding b)\n        <http://example.org/p2>     <http://localhost:8787/rest/rest/dc15167/b> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both servers recompute membership from the container's current settings, so existing members move to the new predicate; the unspecified case does not make the two servers differ."
+ },
+ "NDW-9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "POST to an Indirect Container, then GET of the same container, headers compared",
+   "text": "POST <indirect container>  Slug: george   <> foaf:primaryTopic <http://example.org/george> .\nGET  <indirect container>",
+   "file": "cases/ldp/ndw8_9_11.sh"
+  },
+  "impls": [
+   {
+    "tool": "Trellis LDP",
+    "version": "0.12.1",
+    "behaviour": "The 201 response to the POST names the new resource's types (RDF Source, Resource), as in Example 16; only the GET of the container itself advertises Indirect Container.",
+    "output": "== POST to IndirectContainer http://localhost:8686/ic32176/ (full response headers)\nLink: <http://www.w3.org/ns/ldp#RDFSource>; rel=\"type\"\n== GET of the IndirectContainer itself (headers)\nLink: <http://www.w3.org/ns/ldp#IndirectContainer>; rel=\"type\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Fedora Commons",
+    "version": "6.5.2",
+    "behaviour": "The 201 response to the POST lists the new resource's types (Basic Container, Resource, RDF Source ...) and not Indirect Container; the GET of the container advertises Indirect Container.",
+    "output": "== POST to IndirectContainer http://localhost:8787/rest/rest/ic15167 (full response headers)\nLink: <http://www.w3.org/ns/ldp#BasicContainer>; rel=\"type\"\n== GET of the IndirectContainer itself (headers)\nLink: <http://www.w3.org/ns/ldp#IndirectContainer>; rel=\"type\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both servers answer a POST to an Indirect Container the way Example 16 prints it (without the container type) and not as the 'all responses' rule literally demands."
+ },
+ "NDW-11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Direct Container using ldp:isMemberOfRelation; a member is created and then deleted",
+   "text": "container:  <> ldp:membershipResource <m> ; ldp:isMemberOfRelation ex:memberOf .\nPOST child kid, then DELETE kid",
+   "file": "cases/ldp/ndw8_9_11.sh"
+  },
+  "impls": [
+   {
+    "tool": "Trellis LDP",
+    "version": "0.12.1",
+    "behaviour": "The membership triple has the child as its subject; after the child is deleted it is gone (410 Gone, and nothing is left on the membership resource).",
+    "output": "        ex:memberOf  <http://localhost:8686/m32176> .\n== DELETE child\nHTTP/1.1 204 No Content\nHTTP/1.1 410 Gone",
+    "cluster": "A"
+   },
+   {
+    "tool": "Fedora Commons",
+    "version": "6.5.2",
+    "behaviour": "Same: the triple with the child as subject disappears together with the child (410 Gone afterwards).",
+    "output": "        <http://example.org/memberOf>  <http://localhost:8787/rest/rest/m15167> .\n== DELETE child\nHTTP/1.1 204 No Content\nHTTP/1.1 410 Gone",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both servers remove the membership triple of a deleted member also for the member-of pattern, which the clause literally does not mention; here the triple is stored with the member itself."
+ },
+ "NDW-17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "published Data Cube vocabulary plus one instance of each attachable class and of qb:MeasureProperty",
+   "text": "@prefix qb: <http://purl.org/linked-data/cube#> .\n@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nex:onto a owl:Ontology .\nex:m a qb:MeasureProperty .\nex:d a qb:DimensionProperty .\nex:obs a qb:Observation .\nex:ds a qb:DataSet .\nex:sl a qb:Slice .",
+   "file": "cases/ndw17/data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena RDFS reasoner",
+    "version": "6.3.0",
+    "behaviour": "Instances of Data Set, Slice and Observation are inferred to be Attachable; the measure property is not.",
+    "output": "=== Jena RDFS: SELECT ?x WHERE { ?x a qb:Attachable }\n| <http://example.org/ds>  |\n| <http://example.org/obs> |\n| <http://example.org/sl>  |",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib + owlrl (OWL RL)",
+    "version": "rdflib 7.6.0, owlrl 7.6.2",
+    "behaviour": "Same three instances, not the measure property.",
+    "output": "--- ?x a qb:Attachable ---\nhttp://example.org/ds\nhttp://example.org/obs\nhttp://example.org/sl",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph (SPARQL, no reasoning)",
+    "version": "0.5.14",
+    "behaviour": "Only Data Set, Observation and Slice are declared subclasses of Attachable; the measure property is not.",
+    "output": "pyoxigraph 0.5.14 - subclasses of qb:Attachable declared in the vocabulary:\npyoxigraph ASK { qb:MeasureProperty rdfs:subClassOf+ qb:Attachable } = <QueryBoolean false>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "In the published vocabulary qb:MeasureProperty is not below qb:Attachable, so the vocabulary and every tool disagree with the text that says all attachment levels are subclasses of it."
+ },
+ "NDW-20": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "datatype property with range xsd:integer and a value of an unpublished datatype",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nex:p a owl:DatatypeProperty ; rdfs:range xsd:integer .\nex:a ex:p \"abc\"^^ex:myType .",
+   "file": "cases/ndw20/unknown_range.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena OWL/RDFS reasoners",
+    "version": "6.3.0",
+    "behaviour": "Reports the graph as inconsistent: the value of the unknown datatype is not in the integer range.",
+    "output": "== unknown_range.ttl\nRDFS: valid=false clean=false\n   Error (dtRange): Property http://example.org/p has a typed range Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger]that is not compatible with \"abc\"^^http://example.org/myType",
+    "cluster": "B"
+   },
+   {
+    "tool": "ROBOT with JFact",
+    "version": "ROBOT 1.9.11",
+    "behaviour": "Replaces the unknown datatype by a plain literal, logs it, and then reports the ontology as inconsistent.",
+    "output": "=== robot reason --reasoner jfact unknown_range.ttl\n2026-12-12 09:00:26,398 ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for http://example.org/myType cannot be found; literal will be replaced with rdfs:Literal\n2026-12-12 09:00:26,470 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations\nexit 1",
+    "cluster": "B"
+   },
+   {
+    "tool": "ROBOT with HermiT",
+    "version": "ROBOT 1.9.11",
+    "behaviour": "Treats the unknown datatype as an unknown value space and finds the graph consistent.",
+    "output": "=== robot reason --reasoner hermit unknown_range.ttl\nexit 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib + owlrl (OWL RL)",
+    "version": "rdflib 7.6.0, owlrl 7.6.2",
+    "behaviour": "Finds no datatype error for the unknown datatype (it does flag a clash for a known datatype in the control).",
+    "output": "== unknown_range.ttl | triples added: 255 | datatype error messages: 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Jena and JFact call the graph inconsistent because the value of an undefined datatype cannot be shown to lie in xsd:integer; HermiT and owlrl accept it.",
+  "summary": "For a datatype without a published definition, which the IC-0 wording leaves undefined, tools disagree on a range check: two report inconsistency and two accept the graph (without the range, no tool objected)."
+ },
+ "NDW-47": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "expand /csvm?file={url} for the url of Example 5",
+   "text": "template: /csvm?file={url}\nurl: http://example.org/south-west/devon.csv",
+   "file": "cases/ndw47/expand.py"
+  },
+  "impls": [
+   {
+    "tool": "uritemplate (Python)",
+    "version": "4.2.0",
+    "behaviour": "Expands to a percent-escaped address ending in .csv.",
+    "output": "uritemplate 4.2.0 : /csvm?file=http%3A%2F%2Fexample.org%2Fsouth-west%2Fdevon.csv",
+    "cluster": "A"
+   },
+   {
+    "tool": "uri-template (Python)",
+    "version": "1.3.0",
+    "behaviour": "Same escaped address ending in .csv.",
+    "output": "uri-template 1.3.0 : /csvm?file=http%3A%2F%2Fexample.org%2Fsouth-west%2Fdevon.csv",
+    "cluster": "A"
+   },
+   {
+    "tool": "url-template (Node)",
+    "version": "3.1.1",
+    "behaviour": "Same escaped address ending in .csv.",
+    "output": "url-template 3.1.1 : /csvm?file=http%3A%2F%2Fexample.org%2Fsouth-west%2Fdevon.csv",
+    "cluster": "A"
+   },
+   {
+    "tool": "addressable (Ruby)",
+    "version": "2.10.0",
+    "behaviour": "Same escaped address ending in .csv.",
+    "output": "addressable 2.10.0 : /csvm?file=http%3A%2F%2Fexample.org%2Fsouth-west%2Fdevon.csv",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-tabular (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "In a live lookup against a local server it requested the escaped address ending in .csv, never the unescaped .csv.json address printed in the text.",
+    "output": "REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> 404",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool, including the CSVW reference-style tool in a real lookup, expands the template to the escaped address ending in .csv, not to the unescaped .csv.json address printed in Example 5."
+ },
+ "NAP-22": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "annotation with one audience typed Audience and one typed schema:Audience",
+   "text": "{\"@context\":\"http://www.w3.org/ns/anno.jsonld\",\"id\":\"http://example.org/anno1\",\"type\":\"Annotation\",\n \"audience\":[{\"id\":\"http://example.edu/roles/a\",\"type\":\"Audience\"},\n             {\"id\":\"http://example.edu/roles/b\",\"type\":\"schema:Audience\"}],\n \"body\":\"http://example.net/b\",\"target\":\"http://example.com/t\"}",
+   "file": "cases/nap22/input.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts the bare name and gives the same type as the prefixed one, http://schema.org/Audience, for both audiences.",
+    "output": "<http://example.edu/roles/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .\n<http://example.edu/roles/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Accepts the bare name and gives the same type as the prefixed one, http://schema.org/Audience, for both audiences.",
+    "output": "<http://example.edu/roles/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .\n<http://example.edu/roles/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD",
+    "version": "7.6.0",
+    "behaviour": "Accepts the bare name and gives the same type as the prefixed one, http://schema.org/Audience, for both audiences.",
+    "output": "<http://example.edu/roles/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience>  .\n<http://example.edu/roles/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience>  .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Accepts the bare name and gives the same type as the prefixed one, http://schema.org/Audience, for both audiences.",
+    "output": "<http://example.edu/roles/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .\n<http://example.edu/roles/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Accepts the bare name and gives the same type as the prefixed one, http://schema.org/Audience, for both audiences.",
+    "output": "<http://example.edu/roles/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .\n<http://example.edu/roles/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Audience> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five JSON-LD processors accept the unprefixed Audience through the published context and read it as the same schema.org class, so the 'MUST be prefixed' sentence is not enforced anywhere."
+ },
+ "NAP-24": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "annotation whose target carries two created values",
+   "text": "{\"@context\":\"http://www.w3.org/ns/anno.jsonld\",\"id\":\"http://example.org/anno1\",\"type\":\"Annotation\",\"body\":\"http://example.net/b\",\n \"target\":{\"id\":\"http://example.com/t\",\"created\":[\"2015-01-28T12:00:00Z\",\"2016-02-01T08:00:00Z\"]}}",
+   "file": "cases/nap24/target_two_created.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv with the W3C annotation-model tests",
+    "version": "ajv 8.20.0",
+    "behaviour": "Rejects the target with two created values and accepts the one with a single value, treating targets like bodies.",
+    "output": "target_one_created.json | 3.3.1-targCreatedValidated.json => valid\ntarget_two_created.json | 3.3.1-targCreatedValidated.json => INVALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema with the same tests",
+    "version": "4.26.0",
+    "behaviour": "Same result: two created values on a target are invalid, one is valid.",
+    "output": "target_one_created.json | 3.3.1-targCreatedValidated.json => valid\ntarget_two_created.json | 3.3.1-targCreatedValidated.json => INVALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The W3C test suite and both validators run it with, apply the one-value limit to targets as well, settling the point the sentence leaves open."
+ },
+ "NAP-33": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Agreement with only an obligation (ODRL Information Model Example 20)",
+   "text": "{\n  \"@context\": \"http://www.w3.org/ns/odrl.jsonld\",\n  \"@type\": \"Agreement\",\n  \"uid\": \"http://example.com/policy:42\",\n  \"profile\": \"http://example.com/odrl:profile:09\",\n  \"obligation\": [{\n      \"assigner\": \"http://example.com/org:43\",\n      \"assignee\": \"http://example.com/person:44\",\n      \"action\": [{\n          \"rdf:value\": {\n            \"@id\": \"odrl:compensate\"\n          },\n          \"refinement\": [\n            {\n              \"leftOperand\": \"payAmount\",\n              \"operator\": \"eq\",\n              \"rightOperand\": { \"@value\": \"500.00\", \"@type\": \"xsd:decimal\" },\n              \"unit\": \"http://dbpedia.org/resource/Euro\"\n            }]\n        }]\n    }]\n}",
+   "file": "cases/nap33_ex20/input.json"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL with the ODRL group's shapes",
+    "version": "0.40.2",
+    "behaviour": "Accepts the obligation-only Agreement as conforming, as the Model allows; the same shapes do flag Example 21, where the parties are not inside the rule.",
+    "output": "=== pyshacl: ex20\nConforms: True\n=== pyshacl: ex21\nConforms: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL with the same shapes",
+    "version": "6.3.0",
+    "behaviour": "Same: Example 20 conforms, Example 21 does not.",
+    "output": "=== Jena shacl: ex20\n  sh:conforms  true\n=== Jena shacl: ex21\n  sh:conforms  false;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The ODRL group's own validation shapes accept an Agreement with only an obligation, so the tools follow the Model and not the Vocabulary note that demands a permission or prohibition."
+ },
+ "NAP-43": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "policy action cc:Reproduction, expanded once with the published context and once with the table's https namespace",
+   "text": "{\"@context\":[\"http://www.w3.org/ns/odrl.jsonld\",{\"cc\":\"https://creativecommons.org/ns#\"}],\"@type\":\"Set\",\"uid\":\"http://example.com/policy:1\",\n \"permission\":[{\"target\":\"http://example.com/asset:1\",\"action\":\"cc:Reproduction\"}]}",
+   "file": "cases/nap43b/input.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "With the published context cc: gives the http namespace; with the https namespace of the Vocabulary table the same action gets a different IRI that matches nothing in the ODRL ontology.",
+    "output": "# published ODRL context (cc: http://creativecommons.org/ns#)\n_:b0 <http://www.w3.org/ns/odrl/2/action> <http://creativecommons.org/ns#Reproduction> .\n# context with the Vocabulary table's cc: https://creativecommons.org/ns#\n_:b0 <http://www.w3.org/ns/odrl/2/action> <https://creativecommons.org/ns#Reproduction> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "With the published context cc: gives the http namespace; with the https namespace of the Vocabulary table the same action gets a different IRI that matches nothing in the ODRL ontology.",
+    "output": "# published ODRL context (cc: http://creativecommons.org/ns#)\n_:b0 <http://www.w3.org/ns/odrl/2/action> <http://creativecommons.org/ns#Reproduction> .\n# context with the Vocabulary table's cc: https://creativecommons.org/ns#\n_:b0 <http://www.w3.org/ns/odrl/2/action> <https://creativecommons.org/ns#Reproduction> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD",
+    "version": "7.6.0",
+    "behaviour": "With the published context cc: gives the http namespace; with the https namespace of the Vocabulary table the same action gets a different IRI that matches nothing in the ODRL ontology.",
+    "output": "# published ODRL context (cc: http://creativecommons.org/ns#)\n_:Ne2869103fb46470985549dc93106aeba <http://www.w3.org/ns/odrl/2/action> <http://creativecommons.org/ns#Reproduction>  .\n# context with the Vocabulary table's cc: https://creativecommons.org/ns#\n_:Nd69c13b5e82f45868001f8cb1434a18d <http://www.w3.org/ns/odrl/2/action> <https://creativecommons.org/ns#Reproduction>  .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "With the published context cc: gives the http namespace; with the https namespace of the Vocabulary table the same action gets a different IRI that matches nothing in the ODRL ontology.",
+    "output": "# published ODRL context (cc: http://creativecommons.org/ns#)\n_:b0 <http://www.w3.org/ns/odrl/2/action> <http://creativecommons.org/ns#Reproduction> .\n# context with the Vocabulary table's cc: https://creativecommons.org/ns#\n_:b0 <http://www.w3.org/ns/odrl/2/action> <https://creativecommons.org/ns#Reproduction> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "With the published context cc: gives the http namespace; with the https namespace of the Vocabulary table the same action gets a different IRI that matches nothing in the ODRL ontology.",
+    "output": "# published ODRL context (cc: http://creativecommons.org/ns#)\n_:b0 <http://www.w3.org/ns/odrl/2/action> <http://creativecommons.org/ns#Reproduction> .\n# context with the Vocabulary table's cc: https://creativecommons.org/ns#\n_:b0 <http://www.w3.org/ns/odrl/2/action> <https://creativecommons.org/ns#Reproduction> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every processor expands cc: exactly as defined, so the https namespace printed in the table yields different IRIs than the http namespace used by the published context and the ontology."
+ },
+ "NAP-48": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "credential whose name is an array of two language value objects",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"type\":[\"VerifiableCredential\"],\"issuer\":\"https://university.example/issuers/565049\",\"validFrom\":\"2010-01-01T00:00:00Z\",\"credentialSubject\":{\"id\":\"did:example:ebfeb1f712ebc6f1c276e12ec21\"},\"name\":[{\"@value\":\"Example University\",\"@language\":\"en\"},{\"@value\":\"Universite Exemple\",\"@language\":\"fr\"}]}",
+   "file": "cases/nap48/c-name-array-langobjects.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv with the VC 2.0 JSON Schema",
+    "version": "ajv 8.20.0",
+    "behaviour": "Accepts the array of language objects, as well as a plain string, a single language object, a number and an arbitrary object: the schema does not constrain name.",
+    "output": "c-name-array-langobjects.json\n  ajv valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/vc",
+    "version": "7.3.0",
+    "behaviour": "Accepts the same documents; its credential check does not look at name at all.",
+    "output": "c-name-array-langobjects.json\n  vc.js accepted",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema with the VC 2.0 JSON Schema",
+    "version": "4.26.0",
+    "behaviour": "Accepts all five variants of name.",
+    "output": "c-name-array-langobjects.json\n  python-jsonschema valid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of the tools checks the form of name, so neither the string-or-one-object rule nor the arrays of language objects is enforced, and the two sections cannot be told apart in practice."
+ },
+ "NAP-53": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "sign and verify one credential, then look at the names in the verification result",
+   "text": "vc.issue(credential) with an Ed25519 key, then verifyCredential(signed credential)\n(second tool: JWT credential created and verified with did-jwt-vc)",
+   "file": "tools/node/vc1.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/vc",
+    "version": "7.3.0",
+    "behaviour": "The result contains verified (and a list of per-proof results); it has no status, document or verifiedDocument item.",
+    "output": "@digitalbazaar/vc 7.3.0 verifyCredential result, top-level properties: verified, results\nverified = true\nhas status/document/mediaType/controller/controlledIdentifierDocument/warnings/errors/verifiedDocument: status=false document=false mediaType=false controller=false controlledIdentifierDocument=false warnings=false errors=false verifiedDocument=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "did-jwt-vc",
+    "version": "5.0.2",
+    "behaviour": "The result contains verified (plus payload, issuer, signer and others); no status or document item.",
+    "output": "did-jwt-vc 5.0.2 verifyCredential result, top-level properties: verified, payload, didResolutionResult, issuer, signer, jwt, policies, verifiableCredential\nverified = true\nhas status/document/mediaType/controller/controlledIdentifierDocument/warnings/errors/verifiedDocument: status=false document=false mediaType=false controller=false controlledIdentifierDocument=false warnings=false errors=false verifiedDocument=false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both verification libraries report success as a verified flag (the 5.13 name) and neither uses the status/document names of Section 7.1; neither implements the Section 7 result structure at all."
+ },
+ "NAP-56": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "SHA-256 of the saved copies of the two vocabulary files named in B.2",
+   "text": "sha256 of credentials vocabulary (index.jsonld) and security vocabulary, compared with the digests printed in B.2 (copies saved on 11 Dec 2026; no network access to w3.org in this run)",
+   "file": "cases/nap56/digest.py"
+  },
+  "impls": [
+   {
+    "tool": "sha256sum",
+    "version": "GNU coreutils 9.7",
+    "behaviour": "The digest of the saved credentials vocabulary differs from the one printed in B.2, so the stated check fails; the v2 context control still matches.",
+    "output": "4c03cf32b73a8d805b2c5977758567701892e04c106e0295fb0dc3e48d393498  cred-index.jsonld\n02c4b4882bbf2bf4cf5270bb2dcc2b394bdd56167f45a1eefbe5c39bc44ac270  sec-vocab.jsonld\n59955ced6697d61e03f2b2556febe5308ab16842846f5b586d7f1f7adec92734  vc2.jsonld",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python hashlib",
+    "version": "Python 3.12.12",
+    "behaviour": "Same: both vocabulary digests differ from B.2, the control matches.",
+    "output": "  Recommendation prints : 9db03c54d69a8ec3944f10770e342b33e58a79045c957c35d51285976fc467c4\n  saved copy hashes to  : 4c03cf32b73a8d805b2c5977758567701892e04c106e0295fb0dc3e48d393498\n  match: False\n  match: True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Applying the MUST literally fails: the served credentials and security vocabulary files hash to different values than printed, while the credentials v2 context still matches (the files were saved earlier, not fetched in this run)."
+ }
+}

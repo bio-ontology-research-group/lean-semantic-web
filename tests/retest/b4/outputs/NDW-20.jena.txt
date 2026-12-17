@@ -1,0 +1,29 @@
+== unknown.ttl
+RDFS: valid=true clean=true
+OWL-Mini: valid=true clean=true
+OWL-Full(OWL): valid=true clean=true
+== illtyped.ttl
+RDFS: valid=true clean=true
+OWL-Mini: valid=true clean=true
+OWL-Full(OWL): valid=true clean=true
+== unknown_range.ttl
+RDFS: valid=false clean=false
+   Error (dtRange): Property http://example.org/p has a typed range Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger]that is not compatible with "abc"^^http://example.org/myType
+OWL-Mini: valid=false clean=false
+   Error ("range check"): "Incorrectly typed literal due to range (prop, value)"
+Culprit = <http://example.org/a>
+Implicated node: <http://example.org/p>
+Implicated node: 'abc'^^http://example.org/myType
+
+   Error (dtRange): Property http://example.org/p has a typed range Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger]that is not compatible with "abc"^^http://example.org/myType
+OWL-Full(OWL): valid=false clean=false
+   Error ("range check"): "Incorrectly typed literal due to range (prop, value)"
+Culprit = <http://example.org/a>
+Implicated node: <http://example.org/p>
+Implicated node: 'abc'^^http://example.org/myType
+
+   Error (dtRange): Property http://example.org/p has a typed range Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger]that is not compatible with "abc"^^http://example.org/myType
+== control_range.ttl
+RDFS: valid=false clean=false
+   Error (dtRange): Property http://example.org/p has a typed range Datatype[http://www.w3.org/2001/XMLSchema#integer -> class java.math.BigInteger]that is not compatible with "abc"
+OWL-Mini: valid=false clean=false

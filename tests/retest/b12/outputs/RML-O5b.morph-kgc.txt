@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/__init__.py", line 66, in materialize
+    triples = materialize_set(config, python_source)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/__init__.py", line 58, in materialize_set
+    triples.update(_materialize_mapping_group_to_set(mapping_group, rml_df, fnml_df, config, python_source))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/materializer.py", line 354, in _materialize_mapping_group_to_set
+    data = _materialize_rml_rule(rml_rule, rml_df, fnml_df, config, python_source=python_source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/materializer.py", line 330, in _materialize_rml_rule
+    data = _get_data(config, rml_rule, references, python_source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/materializer.py", line 61, in _get_data
+    data = get_file_data(rml_rule, references)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/data_source/data_file.py", line 53, in get_file_data
+    return _read_json(rml_rule, references)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/data_source/data_file.py", line 185, in _read_json
+    jsonpath_result = JSONPath(jsonpath_expression).parse(json_data)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/jsonpath/__init__.py", line 102, in parse
+    self._trace(obj, 0, "$")
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/jsonpath/__init__.py", line 262, in _trace
+    self._trace(obj[step], i + 1, f"{path}{JSONPath.SEP}{step}")
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/jsonpath/__init__.py", line 311, in _trace
+    raise ExprSyntaxError("field-extractor must acting on dict")
+jsonpath.ExprSyntaxError: field-extractor must acting on dict

@@ -1,0 +1,6 @@
+@prefix : <http://e/> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+:start a :Go .
+# R1 asks whether :c a :G is absent; R3, written after R1, derives :c a :G unconditionally
+{ :start a :Go . ?s log:notIncludes { :c a :G } } => { :a a :F } .
+{ :start a :Go } => { :c a :G } .

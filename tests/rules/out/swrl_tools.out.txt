@@ -1,0 +1,123 @@
+=== eq_int_dec :: run.sh hermit
+axioms=7 logical=3
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== eq_int_dec :: run5.sh openllet
+axioms=7 logical=3
+openllet consistent=true
+IND i types: | a->1^^integer | b->1.0^^decimal | res->yes^^string
+=== eq_int_dec :: run_swrlapi.sh 
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#res> <http://example.org/t#i> "yes"^^xsd:string)
+=== neq_int_dec :: run.sh hermit
+axioms=7 logical=3
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== neq_int_dec :: run5.sh openllet
+axioms=7 logical=3
+openllet consistent=true
+IND i types: | a->1^^integer | b->1.0^^decimal
+=== neq_int_dec :: run_swrlapi.sh 
+new axioms after infer: 0
+=== le_int_dec :: run.sh hermit
+axioms=7 logical=3
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== le_int_dec :: run5.sh openllet
+axioms=7 logical=3
+openllet consistent=true
+IND i types: | a->1^^integer | b->1.0^^decimal | res->yes^^string
+=== le_int_dec :: run_swrlapi.sh 
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#res> <http://example.org/t#i> "yes"^^xsd:string)
+=== op_numeric_add :: run.sh hermit
+axioms=7 logical=3
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== op_numeric_add :: run5.sh openllet
+axioms=7 logical=3
+2026-12-10 12:12:34 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), b(?urn:v:x,?urn:v:q), numeric-add([?urn:v:p, ?urn:v:q, "2"^^integer])] => [res(?urn:v:x,"yes"^^string)]): No builtin for http://www.w3.org/2005/xpath-operators#numeric-add
+openllet consistent=true
+IND i types: | a->1^^integer | b->1.0^^decimal
+=== op_numeric_add :: run_swrlapi.sh 
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInLibraryException: could not find built-in library for prefix autogen0
+new axioms after infer: 0
+=== double_hash :: run.sh hermit
+axioms=7 logical=3
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== double_hash :: run5.sh openllet
+axioms=7 logical=3
+2026-12-10 12:12:40 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), b(?urn:v:x,?urn:v:q), #add([?urn:v:p, ?urn:v:q, "2"^^integer])] => [res(?urn:v:x,"yes"^^string)]): No builtin for http://www.w3.org/2003/11/swrlb##add
+openllet consistent=true
+IND i types: | a->1^^integer | b->1.0^^decimal
+=== double_hash :: run_swrlapi.sh 
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInLibraryException: could not find built-in library for prefix autogen0
+new axioms after infer: 0
+=== no_hash :: run.sh hermit
+axioms=7 logical=3
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== no_hash :: run5.sh openllet
+axioms=7 logical=3
+2026-12-10 12:12:46 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([a(?urn:v:x,?urn:v:p), b(?urn:v:x,?urn:v:q), swrlbadd([?urn:v:p, ?urn:v:q, "2"^^integer])] => [res(?urn:v:x,"yes"^^string)]): No builtin for http://www.w3.org/2003/11/swrlbadd
+openllet consistent=true
+IND i types: | a->1^^integer | b->1.0^^decimal
+=== no_hash :: run_swrlapi.sh 
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInLibraryException: could not find built-in library for prefix autogen0
+new axioms after infer: 0
+=== unsafe_head_var :: run.sh hermit
+axioms=7 logical=3
+hermit consistent=true
+IND i types: A B
+IND j types: A B
+=== unsafe_head_var :: run5.sh openllet
+axioms=7 logical=3
+2026-12-10 12:12:52 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([A(?urn:v:x)] => [B(?urn:v:y)]): Head atom B(?urn:v:y) contains variables not found in body.
+openllet consistent=true
+IND i types: A
+IND j types: A
+=== unsafe_head_var :: run_swrlapi.sh 
+SWRLAPI ERROR: SWRLRuleEngineException / TargetSWRLRuleEngineInternalException: internal error generating Drools rule
+new axioms after infer: 0
+=== ex515_head_builtin :: run.sh hermit
+axioms=5 logical=2
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== ex515_head_builtin :: run5.sh openllet
+axioms=5 logical=2
+2026-12-10 12:12:57 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([lengthInFeet(?urn:v:instance,?urn:v:feet)] => [multiply([?urn:v:inches, ?urn:v:feet, "12"^^int]), lengthInInches(?urn:v:instance,?urn:v:inches)]): Head atom multiply([?urn:v:inches, ?urn:v:feet, "12"^^int]) c
+openllet consistent=true
+IND a types: | lengthInFeet->3^^int
+=== ex515_head_builtin :: run_swrlapi.sh 
+SWRLAPI ERROR: SWRLRuleEngineException / TargetSWRLRuleEngineInternalException: internal error generating Drools rule
+new axioms after infer: 0
+=== ex515_body_builtin :: run.sh hermit
+axioms=5 logical=2
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== ex515_body_builtin :: run5.sh openllet
+axioms=5 logical=2
+openllet consistent=true
+IND a types: | lengthInFeet->3^^int | lengthInInches->36^^integer
+=== ex515_body_builtin :: run_swrlapi.sh 
+new axioms after infer: 1
+  + DataPropertyAssertion(<http://example.org/t#lengthInInches> <http://example.org/t#a> "36"^^xsd:int)
+=== example6.1-1.owl :: OWL API 4.5.29 (run.sh)
+axioms=1 logical=1
+RULE: DLSafeRule(Body(ObjectPropertyAtom(<http://example.org/example-ont#hasParent> Variable(<file:$REPO/tests/rules/swrl/example6.1-1.owl#x1>) Variable
+=== example6.1-1.owl :: OWL API 5.5.1 (run5.sh)
+axioms=1 logical=1
+RULE: DLSafeRule(Body(ObjectPropertyAtom(<http://example.org/example-ont#hasParent> Variable(<file:$REPO/tests/rules/swrl/example6.1-1.owl#x1>) Variable
+=== example6.1-1.ruleml-ns.owl :: OWL API 4.5.29 (run.sh)
+axioms=15 logical=1
+AX: ClassAssertion(<http://www.w3.org/2003/11/ruleml#Imp> _:genid2147483649)
+=== example6.1-1.ruleml-ns.owl :: OWL API 5.5.1 (run5.sh)
+axioms=15 logical=1
+AX: ClassAssertion(<http://www.w3.org/2003/11/ruleml#Imp> _:genid2147483649)
+=== example6.1-2.owl :: OWL API 4.5.29 (run.sh)
+axioms=1 logical=1
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/ulan#Artist> Variable(<file:$REPO/tests/rules/swrl/example6.1-2.owl#x>)) ClassAtom(<http://example.o
+=== example6.1-2.owl :: OWL API 5.5.1 (run5.sh)
+axioms=1 logical=1
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/ulan#Artist> Variable(<file:$REPO/tests/rules/swrl/example6.1-2.owl#x>)) ClassAtom(<http://example.o
+=== example6.1-3.owl :: OWL API 4.5.29 (run.sh)
+axioms=6 logical=2
+RULE: DLSafeRule(Body(ClassAtom(<http://www.daml.org/2001/10/html/airport-ont#Airport> Variable(<file:$REPO/tests/rules/swrl/example6.1-3.owl#airport>))
+AX: ClassAssertion(owl:Item <file:$REPO/tests/rules/swrl/example6.1-3.owl#layer>)
+=== example6.1-3.owl :: OWL API 5.5.1 (run5.sh)
+axioms=6 logical=2
+RULE: DLSafeRule(Body(ClassAtom(<http://www.daml.org/2001/10/html/airport-ont#Airport> Variable(<file:$REPO/tests/rules/swrl/example6.1-3.owl#airport>))
+AX: ClassAssertion(owl:Item <file:$REPO/tests/rules/swrl/example6.1-3.owl#layer>)

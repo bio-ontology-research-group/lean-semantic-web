@@ -1,0 +1,13 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/> .
+# PROV-O inverse (prov-o-inverses) and PROV-DC Table 8
+prov:hadRevision a owl:ObjectProperty ; owl:inverseOf prov:wasRevisionOf .
+prov:wasRevisionOf a owl:ObjectProperty .
+dct:hasVersion a owl:ObjectProperty ; rdfs:subPropertyOf prov:hadRevision .
+# Table 6: West Side Story is a version (adaptation) of Romeo and Juliet, not a revision
+ex:RomeoAndJuliet a owl:NamedIndividual .
+ex:WestSideStory a owl:NamedIndividual .
+ex:RomeoAndJuliet dct:hasVersion ex:WestSideStory .

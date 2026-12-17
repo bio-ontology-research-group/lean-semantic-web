@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 653, in graph_from_source
+    return self.graph_from_DOM(dom, graph, pgraph)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 505, in graph_from_DOM
+    process_rdfa_sem(default_graph, self.options)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/rdfs/process.py", line 260, in process_rdfa_sem
+    from ...pyRdfa import RDFA_VOCAB
+ImportError: attempted relative import beyond top-level package
+== expansion off
+<http://example.org/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://127.0.0.1:8765/v#Sub> .
+<http://example.org/x> <http://127.0.0.1:8765/v#subp> "v" .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://127.0.0.1:8765/v#> .
+== expansion on
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/retest/b2/bin/pyrdfa_exp.py", line 7, in <module>
+    print(pyRdfa(options=opts, base="http://example.org/base").graph_from_source(f).serialize(format='nt').strip())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 662, in graph_from_source
+    if not rdfOutput : raise b
+                       ^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 653, in graph_from_source
+    return self.graph_from_DOM(dom, graph, pgraph)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 505, in graph_from_DOM
+    process_rdfa_sem(default_graph, self.options)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/rdfs/process.py", line 260, in process_rdfa_sem
+    from ...pyRdfa import RDFA_VOCAB
+ImportError: attempted relative import beyond top-level package

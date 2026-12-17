@@ -1,0 +1,7 @@
+c0_plain.srx: OK vars=[x] rows=1
+c1_attr_version.srx: OK vars=[x] rows=1
+c2_child_version.srx: ERROR ResultSetException: Unknown XML element: version
+c3_attr_and_child.srx: ERROR ResultSetException: Unknown XML element: version
+c4_unknown_attr_value.srx: OK vars=[x] rows=1
+c5_its_version.srx: OK vars=[x] rows=1
+c6_child_after_variable.srx: ERROR ResultSetException: Unknown XML element: version

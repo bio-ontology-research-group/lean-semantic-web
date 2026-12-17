@@ -1,0 +1,3 @@
+io.carml.functions.FunctionEvaluationException: no function registered for function IRI [http://example.com/fns#isNull]
+	at io.carml.functions.FunctionExecutionSupport.lambda$lookupFunction$0(FunctionExecutionSupport.java:402)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)

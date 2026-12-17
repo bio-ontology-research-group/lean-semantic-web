@@ -1,0 +1,20 @@
+# odrl-evaluator 0.6.0 multi engine; permission with duty whose target is an asset collection; request alice read doc
+
+<urn:uuid:27023a34-482d-bc82-b19e-8d9fedda7a56> a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2025-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:pol;
+    report:policyRequest <urn:uuid:4ea1e5f5-d429-4894-8d2c-2dba0e00b5e1>;
+    report:ruleReport <urn:uuid:a10a733c-09cc-8d57-26c7-ea39584887c8>.
+<urn:uuid:a10a733c-09cc-8d57-26c7-ea39584887c8> a report:PermissionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:perm;
+    report:ruleRequest <urn:uuid:ab95711d-d413-4002-98bd-0dddbbc212ed>;
+    report:premiseReport <urn:uuid:c6920916-cc3b-f97a-3259-6fe756ea36af>, <urn:uuid:189f05f5-63f0-bfff-b5da-858e1f32b0a0>, <urn:uuid:248792f3-6bd2-2128-d29e-1767418b08d3>.
+<urn:uuid:c6920916-cc3b-f97a-3259-6fe756ea36af> a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:189f05f5-63f0-bfff-b5da-858e1f32b0a0> a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:248792f3-6bd2-2128-d29e-1767418b08d3> a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:a10a733c-09cc-8d57-26c7-ea39584887c8> report:activationState report:Active.
+

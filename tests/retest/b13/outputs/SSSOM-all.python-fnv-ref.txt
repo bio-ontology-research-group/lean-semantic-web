@@ -1,0 +1,17 @@
+input 0.0625 string 0.062 hash 251590463D8316F1
+input 0.0625 string 0.063 hash 0C42FBCC46C323AA
+input -0.0625 string -0.062 hash 35B86F5A1FBEA78C
+input -0.0625 string -0.063 hash 5C3ADBA6273E561B
+input 0.3125 string 0.312 hash 4381AAECC316388F
+input 0.3125 string 0.313 hash 9A1E1639CCA6E61D
+input -0.3125 string -0.312 hash 0F20211500111200
+input -0.3125 string -0.313 hash 560882D806C126D9
+input 0.1875 string 0.187 hash CFAF2BC28D6F1C0B
+input 0.1875 string 0.188 hash A01AF831E8675DAE
+input -0.1875 string -0.187 hash 6DA7D98482BF0811
+input -0.1875 string -0.188 hash 62A9FC38FF67FBD3
+--- SSSOM-O8 sort/unit variants
+sort-expanded chars 6C229D790A032120
+sort-expanded octets 07EF0D0D24CE6444
+sort-curie-then-expand chars 84C5AAE0657ECF0E
+sort-curie-then-expand octets E3CEE2BC1F1C857A

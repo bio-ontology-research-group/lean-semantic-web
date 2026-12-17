@@ -1,0 +1,2 @@
+{"@context":"http://www.w3.org/ns/anno.jsonld","id":"http://example.org/anno1","type":"Annotation","body":"http://example.net/b",
+ "target":{"id":"http://example.com/t","created":"2015-01-28T12:00:00Z"}}

@@ -1,0 +1,6 @@
+# Xerces-J 2.11.0 XML Schema 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)
+43-date SCHEMA OK; <e>2000-01-01</e> -> invalid (cvc-explicitTimezone-valid: Value '2000-01-01' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>2000-01-01Z</e> -> valid ; 
+43-gDay SCHEMA OK; <e>---15</e> -> invalid (cvc-explicitTimezone-valid: Value '---15' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>---15Z</e> -> valid ; 
+43-gYear SCHEMA OK; <e>2000</e> -> invalid (cvc-explicitTimezone-valid: Value '2000' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>2000+01:00</e> -> valid ; 
+43-prohibited SCHEMA OK; <e>2000-01-01</e> -> valid ; <e>2000-01-01Z</e> -> invalid (cvc-explicitTimezone-valid: Value '2000-01-01Z' is not facet-valid with respect to explicitTimezone 'prohibited' for type 't'.  ) ; 
+43-time SCHEMA OK; <e>12:00:00</e> -> invalid (cvc-explicitTimezone-valid: Value '12:00:00' is not facet-valid with respect to explicitTimezone 'required' for type 't'.  ) ; <e>12:00:00Z</e> -> valid ; 

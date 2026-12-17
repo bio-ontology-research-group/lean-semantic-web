@@ -1,0 +1,11 @@
+multiformats 14.0.8
+--- O5 base58btc
+n=1 size example/literal 2/2 library 2m | example 2m | literal 2m OK
+n=6 size example/literal 9/7 library t1Zv2yaZ | example t1Zv2yaZ | literal Zv2yaZ WRONG
+n=11 size example/literal 16/12 library JxF12TrwXzT5jvT | example JxF12TrwXzT5jvT | literal 2TrwXzT5jvT WRONG
+n=34 size example/literal 47/35 library 6Mkevh7bMWWUda468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L | example 6Mkevh7bMWWUda468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L | literal da468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L WRONG
+--- O8 base58btc decode
+input 666f6f626172 enc t1Zv2yaZ offset=zeroes -> 666f6f626172 | offset=zeroes+1 -> 00666f6f6261
+input 0000ff enc 115Q offset=zeroes -> 0000ff | offset=zeroes+1 -> 000000
+input 00616263 enc 1ZiCa offset=zeroes -> 00616263 | offset=zeroes+1 -> 00006162
+input 616263 enc ZiCa offset=zeroes -> 616263 | offset=zeroes+1 -> 006162

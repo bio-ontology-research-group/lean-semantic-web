@@ -1,0 +1,11 @@
+#curie_map:
+#  HP: http://purl.obolibrary.org/obo/HP_
+#  MP: http://purl.obolibrary.org/obo/MP_
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#mapping_set_id: https://example.org/sets/E9BAA638-E4A8-4EA1-A90A-E492F27FDDDC
+#license: https://creativecommons.org/licenses/by/4.0/
+#mapping_provider: https://w3id.org/sssom/core_team
+subject_id	predicate_id	object_id	mapping_justification	similarity_score
+HP:0009124	skos:exactMatch	MP:0000003	semapv:LexicalSimilarityThresholdMatching	0.8
+

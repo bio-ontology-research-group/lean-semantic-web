@@ -1,0 +1,5 @@
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ex: <http://example.org/> .
+ex:t1 a time:ProperInterval . ex:t2 a time:ProperInterval .
+ex:t1 time:intervalIn ex:t2 .
+ex:t1 time:intervalEquals ex:t2 .

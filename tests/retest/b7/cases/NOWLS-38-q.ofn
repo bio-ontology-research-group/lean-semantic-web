@@ -1,0 +1,2 @@
+Prefix(:=<http://example.org/>)
+Ontology(<http://example.org/o2> Import(<http://example.org/o1>) )

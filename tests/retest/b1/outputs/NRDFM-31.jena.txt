@@ -1,0 +1,8 @@
+# Jena arq 6.3.0
+duration|P1Y2M3DT4H5M6.7S => cast,literal: ["P1Y2M3DT4H5M6.7S" "P1Y2M3DT4H5M6.7S"^^<http://www.w3.org/2001/XMLSchema#duration>]
+duration|P14M => cast,literal: ["P14M" "P14M"^^<http://www.w3.org/2001/XMLSchema#duration>]
+duration|PT36H => cast,literal: ["PT36H" "PT36H"^^<http://www.w3.org/2001/XMLSchema#duration>]
+duration|P2M => cast,literal: ["P2M" "P2M"^^<http://www.w3.org/2001/XMLSchema#duration>]
+duration|PT0.50S => cast,literal: ["PT0.50S" "PT0.50S"^^<http://www.w3.org/2001/XMLSchema#duration>]
+duration|P1M1Y => cast,literal: [ "P1M1Y"^^<http://www.w3.org/2001/XMLSchema#duration>]
+duration|P1YM => cast,literal: [ "P1YM"^^<http://www.w3.org/2001/XMLSchema#duration>]

@@ -1,0 +1,2 @@
+?deStar	?de	?star	?exact	?enDeStar
+true	true	true	true	false

@@ -1,0 +1,10 @@
+# serialization (JSON-LD) placed on: logical ; default would be N-Quads
+## target file out-logical.rdf (RMLMapper):
+[
+    {
+        "@id": "http://example.com/s/x",
+        "http://example.com/ns#p": [
+            {
+                "@value": "x"
+            }
+        ]

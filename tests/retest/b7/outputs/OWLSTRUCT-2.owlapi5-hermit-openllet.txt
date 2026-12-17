@@ -1,0 +1,56 @@
+#### OWLSTRUCT-2a-redefine-byte.ofn
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+  axiom: ClassAssertion(DataSomeValuesFrom(<http://example.org/n#p> xsd:byte) <http://example.org/n#a>)
+  axiom: Declaration(Datatype(xsd:byte))
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: DatatypeDefinition(xsd:byte DataRangeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+OWL2DLProfile inProfile=false
+   violation UseOfBuiltInDatatypeInDatatypeDefinition: Use of OWL 2 builtin datatype in datatype definition [DatatypeDefinition(xsd:byte DataRangeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer))) in OntologyID(OntologyIRI(<http://example.org/n/ds1a>) VersionIRI(<null>))]
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### OWLSTRUCT-2b-fresh-datatype-control.ofn
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+  axiom: Declaration(Datatype(<http://example.org/n#big>))
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: DatatypeDefinition(<http://example.org/n#big> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+  axiom: ClassAssertion(DataSomeValuesFrom(<http://example.org/n#p> <http://example.org/n#big>) <http://example.org/n#a>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### OWLSTRUCT-2c-byte-builtin-control.ofn
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: ClassAssertion(DataSomeValuesFrom(<http://example.org/n#p> DataRangeRestriction(xsd:byte facetRestriction(minInclusive "200"^^xsd:integer))) <http://example.org/n#a>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### OWLSTRUCT-2d-redefine-byte-with-value.ofn
+  axiom: DataPropertyRange(<http://example.org/n#p> xsd:byte)
+  axiom: DataPropertyAssertion(<http://example.org/n#p> <http://example.org/n#a> "5"^^xsd:byte)
+  axiom: DatatypeDefinition(xsd:byte DataRangeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+  axiom: Declaration(Datatype(xsd:byte))
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+OWL2DLProfile inProfile=false
+   violation UseOfBuiltInDatatypeInDatatypeDefinition: Use of OWL 2 builtin datatype in datatype definition [DatatypeDefinition(xsd:byte DataRangeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer))) in OntologyID(OntologyIRI(<http://example.org/n/ds1d>) VersionIRI(<null>))]
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### OWLSTRUCT-2e-fresh-datatype-value-control.ofn
+  axiom: DataPropertyAssertion(<http://example.org/n#p> <http://example.org/n#a> "5"^^xsd:integer)
+  axiom: DatatypeDefinition(<http://example.org/n#big> DataRangeRestriction(xsd:integer facetRestriction(minInclusive "200"^^xsd:integer)))
+  axiom: Declaration(Datatype(<http://example.org/n#big>))
+  axiom: Declaration(DataProperty(<http://example.org/n#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/n#a>))
+  axiom: DataPropertyRange(<http://example.org/n#p> <http://example.org/n#big>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false

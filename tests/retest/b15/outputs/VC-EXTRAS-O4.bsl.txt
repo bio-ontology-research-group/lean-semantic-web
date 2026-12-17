@@ -1,0 +1,13 @@
+[A entry has statusSize+statusMessage (2.1), list has none]
+   @4sure-tech: {"verified":false,"status":-1,"error":"StatusSize mismatch: expected 2, got from credentialSubject undefined"}
+[B entry has statusSize+statusMessage(id form), list has none]
+   @4sure-tech: {"verified":false,"status":-1,"error":"StatusSize mismatch: expected 2, got from credentialSubject undefined"}
+[C list has statusSize+statusMessages (2.2), entry has none]
+   @4sure-tech: {"verified":false,"status":-1,"error":"StatusSize mismatch: expected 1, got from credentialSubject 2"}
+[D list has statusSize+statusMessages, entry has statusSize only]
+   @4sure-tech: {"verified":true,"status":2}
+[E both places (2.1 and 2.2), message objects use "status" as the spec says]
+   @4sure-tech: {"verified":true,"status":2}
+[F both places, message objects use "id":]
+   @4sure-tech: {"verified":true,"status":2,"statusMessage":{"id":"0x2","message":"rejected"}}
+[E] @digitalbazaar/vc-bitstring-status-list: {"verified":true,"results":[{"status":false}]}

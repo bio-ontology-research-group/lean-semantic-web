@@ -1,0 +1,4 @@
+# lxml 6.2.1 libxml2 (2, 14, 6) (XSD 1.0 only)
+45a SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> invalid ; <e>1abc</e> -> invalid
+45b SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> valid ; <e>1abc</e> -> invalid
+45c SCHEMA OK; <e>abc</e> -> invalid ; <e>a:b</e> -> invalid ; <e>abc ∩ abc</e> -> valid

@@ -1,0 +1,2 @@
+owlready2 0.51 file NORDF-4-onproperties.ttl
+   example.org.C EquivalentTo None.some(example.org.R2)

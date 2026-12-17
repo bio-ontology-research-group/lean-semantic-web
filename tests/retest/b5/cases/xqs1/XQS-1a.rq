@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+# the remote service returns ?s = :a twice and ?s = :b once; reading the rule literally joins the SERVICE pattern twice
+SELECT ?s { SERVICE <http://127.0.0.1:38551/ds/sparql> { SELECT ?s { ?s :p ?o } } }

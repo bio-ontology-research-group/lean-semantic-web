@@ -1,0 +1,9 @@
+# SaxonC-HE 13.1 from Saxonica
+decimal|0.4567 => 0.4567
+decimal|123.4567 => 123.4567
+decimal|0.1 => 0.1
+decimal|.5 => 0.5
+decimal|100.0 => 100
+decimal|0.000001 => 0.000001
+xp|string(xs:decimal('0.4567') * 10) => 4.567
+xp|string((xs:decimal('0.4567') * 10) - xs:decimal('4')) => 0.567

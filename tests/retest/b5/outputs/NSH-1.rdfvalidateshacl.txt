@@ -1,0 +1,2 @@
+conforms=false
+ focus=http://example.org/a component=http://www.w3.org/ns/shacl#MinCountConstraintComponent value=undefined msg=Less than 1 values

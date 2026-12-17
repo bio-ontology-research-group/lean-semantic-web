@@ -1,0 +1,20 @@
+library Eq3
+
+logic Propositional
+
+spec P1 =
+     prop p
+     . p
+end
+
+spec P2 =
+     prop p
+     . not p
+end
+
+spec Med =
+     prop p
+end
+
+equivalence E : P1 <-> P2 = Med
+end

@@ -1,0 +1,5 @@
+pyshacl 0.40.2 rdflib 7.6.0
+--- full file with r2 (filterShape + nodes only):
+    if executor.sparql_mode:
+       ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RdfLibDataGraph' object has no attribute 'sparql_mode'

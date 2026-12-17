@@ -1,0 +1,12 @@
+CASE single <https://example.org/n>; rel="related"; anchor="https://example.org/a1"
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"related","anchor":"https://example.org/a1"}]
+  http-link-header rel('next'): []
+  parse-link-header: {"related":{"rel":"related","anchor":"https://example.org/a1","url":"https://example.org/n"}}
+CASE two <https://example.org/n>; rel="related"; anchor="https://example.org/a1"; anchor="https://example.org/a2"
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"related","anchor":["https://example.org/a1","https://example.org/a2"]}]
+  http-link-header rel('next'): []
+  parse-link-header: {"related":{"rel":"related","anchor":"https://example.org/a2","url":"https://example.org/n"}}
+CASE tworel <https://example.org/n>; rel="related"; rel="prev"
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"related"}]
+  http-link-header rel('next'): []
+  parse-link-header: {"prev":{"rel":"prev","url":"https://example.org/n"}}

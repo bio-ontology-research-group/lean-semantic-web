@@ -1,0 +1,1 @@
+CLIPS: rule with (not (p (x ?x))) over {p(john)} fired 0 time(s)

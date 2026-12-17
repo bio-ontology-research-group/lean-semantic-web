@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/bin/pyshacl", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/cli.py", line 348, in main
+    is_conform, v_graph, v_text = validate(data_graph, **validator_kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/entrypoints.py", line 243, in validate
+    conforms, report_graph, report_text = validator.run()
+                                          ^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/validator.py", line 340, in run
+    _is_conform, _reports = s.validate(executor, g, focus=on_focus_nodes)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/shape.py", line 774, in validate
+    _is_conform, _reports = c.evaluate(executor, target_graph, focus_value_nodes, _e_p_copy)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/constraints/core/shape_based_constraints.py", line 101, in evaluate
+    _nc, _r = self._evaluate_property_shape(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/constraints/core/shape_based_constraints.py", line 130, in _evaluate_property_shape
+    _is_conform, _r = found_prop_shape.validate(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/shape.py", line 758, in validate
+    c = constraint_component(self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/constraints/core/other_constraints.py", line 58, in __init__
+    for item in sg.items(self.in_list):
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/graph.py", line 1222, in items
+    raise ValueError("List contains a recursive rdf:rest reference")
+ValueError: List contains a recursive rdf:rest reference

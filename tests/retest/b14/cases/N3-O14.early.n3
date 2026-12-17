@@ -1,0 +1,6 @@
+@prefix : <http://e/> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+:start a :Go .
+# same two rules, R3 written first
+{ :start a :Go } => { :c a :G } .
+{ :start a :Go . ?s log:notIncludes { :c a :G } } => { :a a :F } .

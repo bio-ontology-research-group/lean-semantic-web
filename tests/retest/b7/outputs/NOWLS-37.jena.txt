@@ -1,0 +1,6 @@
+reasoner=micro valid=true clean=true
+   ex:A rdfs:subClassOf ex:D: false
+reasoner=mini valid=true clean=true
+   ex:A rdfs:subClassOf ex:D: false
+reasoner=full valid=true clean=true
+   ex:A rdfs:subClassOf ex:D: false

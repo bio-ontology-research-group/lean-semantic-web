@@ -1,0 +1,25 @@
+requests 2.34.2 | httpx 0.29.0 | LinkHeader 0.4.3
+CASE lower <https://example.org/n>; rel="next"
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'next'}]
+  requests Response.links: {'next': {'url': 'https://example.org/n', 'rel': 'next'}}
+  httpx Response.links: {'next': {'url': 'https://example.org/n', 'rel': 'next'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'next']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): ['https://example.org/n']
+CASE upper <https://example.org/n>; rel="Next"
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'Next'}]
+  requests Response.links: {'Next': {'url': 'https://example.org/n', 'rel': 'Next'}}
+  httpx Response.links: {'Next': {'url': 'https://example.org/n', 'rel': 'Next'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'Next']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): []
+CASE allcaps <https://example.org/n>; rel=NEXT
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'NEXT'}]
+  requests Response.links: {'NEXT': {'url': 'https://example.org/n', 'rel': 'NEXT'}}
+  httpx Response.links: {'NEXT': {'url': 'https://example.org/n', 'rel': 'NEXT'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'NEXT']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): []
+CASE mixedlist <https://example.org/n>; rel="Next Prev"
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'Next Prev'}]
+  requests Response.links: {'Next Prev': {'url': 'https://example.org/n', 'rel': 'Next Prev'}}
+  httpx Response.links: {'Next Prev': {'url': 'https://example.org/n', 'rel': 'Next Prev'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'Next Prev']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): []

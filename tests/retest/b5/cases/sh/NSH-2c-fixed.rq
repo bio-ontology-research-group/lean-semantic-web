@@ -1,0 +1,10 @@
+PREFIX ex: <http://example.org/>
+# the same query with the parameter of sh:lessThanOrEquals (ex:le) in place of $lessThan
+SELECT ?this ?value
+WHERE {
+	BIND (ex:a AS ?this)
+	?this ex:p ?value .
+	?this ex:le ?otherValue .
+	BIND (?value <= ?otherValue AS ?result) .
+	FILTER (!bound(?result) || !(?result)) .
+}

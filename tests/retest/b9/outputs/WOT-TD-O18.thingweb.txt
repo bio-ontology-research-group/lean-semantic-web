@@ -1,0 +1,3 @@
+thingweb 1.0.5
+lampThingModel.tm.jsonld -> title: "Lamp Thing Model" | tm:optional: ["/events/overheating"] | events: overheating | links: [{"rel":"type","href":"./LampThingModel.tm.jsonld","type":"application/tm+json"}]
+ex63.tm.jsonld -> title: "Lamp Thing Model (All Mandatory)" | tm:optional: ["/events/overheating"] | events: overheating | links: [{"rel":"type","href":"./LampThingModel(AllMandatory).tm.jsonld","type":"application/tm+json"}]

@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 653, in graph_from_source
+    return self.graph_from_DOM(dom, graph, pgraph)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 497, in graph_from_DOM
+    parse_one_node(topElement, default_graph, None, state, [])
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 55, in parse_one_node
+    _parse_1_1(node, graph, parent_object, incoming_state, parent_incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 276, in _parse_1_1
+    _parse_1_1(n, graph, object_to_children, state, incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 276, in _parse_1_1
+    _parse_1_1(n, graph, object_to_children, state, incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 262, in _parse_1_1
+    ProcessProperty(node, graph, current_subject, state, typed_resource).generate_1_1()
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/property.py", line 127, in generate_1_1
+    obj = self._create_Literal(self._get_literal(self.node), lang=lang)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/property.py", line 276, in _create_Literal
+    return Literal(val, lang=lang)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/rdflib/term.py", line 661, in __new__
+    raise ValueError(f"'{str(lang)}' is not a valid language tag!")
+ValueError: 'e n!' is not a valid language tag!
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-21.html
+Traceback (most recent call last):
+  File "$DATA/owl2verify-semweb/semweb_ext/newdefects/rdfa/run_pyrdfa.py", line 5, in <module>
+    g = pyRdfa(base="http://example.org/base").graph_from_source(f)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 662, in graph_from_source
+    if not rdfOutput : raise b
+                       ^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 653, in graph_from_source
+    return self.graph_from_DOM(dom, graph, pgraph)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/__init__.py", line 497, in graph_from_DOM
+    parse_one_node(topElement, default_graph, None, state, [])
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 55, in parse_one_node
+    _parse_1_1(node, graph, parent_object, incoming_state, parent_incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 276, in _parse_1_1
+    _parse_1_1(n, graph, object_to_children, state, incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 276, in _parse_1_1
+    _parse_1_1(n, graph, object_to_children, state, incomplete_triples)
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/parse.py", line 262, in _parse_1_1
+    ProcessProperty(node, graph, current_subject, state, typed_resource).generate_1_1()
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/property.py", line 127, in generate_1_1
+    obj = self._create_Literal(self._get_literal(self.node), lang=lang)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/pyRdfa/property.py", line 276, in _create_Literal
+    return Literal(val, lang=lang)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdfa/venv/lib/python3.12/site-packages/rdflib/term.py", line 661, in __new__
+    raise ValueError(f"'{str(lang)}' is not a valid language tag!")
+ValueError: 'e n!' is not a valid language tag!

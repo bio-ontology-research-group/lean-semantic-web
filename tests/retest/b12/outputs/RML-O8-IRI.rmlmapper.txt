@@ -1,0 +1,2 @@
+# term type rml:IRI on an object map, value http://example.com/ö x (contains a space)
+## RMLMapper

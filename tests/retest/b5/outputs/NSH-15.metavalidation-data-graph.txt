@@ -1,0 +1,12 @@
+## Jena: Appendix C SHACL-SHACL as shapes, the NSH-15 DATA graph (literal in data graph) as data
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  "not an IRI either";
+                 sh:resultMessage              "NodeKind[IRI] : Expected IRI for \"not an IRI either\"";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:NodeKindConstraintComponent;
+                 sh:sourceShape                shsh:ShapesGraphShape;
+                 sh:value                      "not an IRI either"
+               ]
+] .

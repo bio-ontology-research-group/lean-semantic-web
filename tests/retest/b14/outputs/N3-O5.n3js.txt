@@ -1,0 +1,11 @@
+N3-O5.a.n3 OK 2
+    _:n3-0 <http://e/id#x> <http://e/o>
+    <http://e/s> <http://e/q> _:n3-0
+N3-O5.b.n3 OK 2
+    _:n3-1 <http://e/identity#x> <http://e/o>
+    <http://e/s> <http://e/q> _:n3-1
+N3-O5.c.n3 ERROR Expected predicate but got ; on line 2.
+N3-O5.d.n3 OK 3
+    _:n3-3 <http://e/id#x> <http://e/o>
+    _:n3-3 <http://e/p> <http://e/o2>
+    <http://e/s> <http://e/q> _:n3-3

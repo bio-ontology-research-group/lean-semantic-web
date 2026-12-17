@@ -1,0 +1,10 @@
+== no @context anywhere (input, term defs, types)
+input  : {"@type":"T","plain":"1"}
+cbor   : d9cb1d8201a202615465706c61696e6131
+decoded: {"@type":"T","plain":"1"}
+same document (ignoring key order): True
+== context with only plain term definitions, typed node, property without @context in def
+input  : {"@context":"https://ex.org/scoped","@type":"T","plain":"1","p":{"q":"2"}}
+cbor   : d9cb1d8201a4007568747470733a2f2f65782e6f72672f73636f7065640218641866a1186a613218686131
+decoded: {"@context":"https://ex.org/scoped","@type":"T","p":{"q":"2"},"plain":"1"}
+same document (ignoring key order): True

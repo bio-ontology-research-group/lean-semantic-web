@@ -1,0 +1,265 @@
+######## NDW-8
+HTTP/1.1 201 Created
+Location: http://localhost:8787/rest/rest/m15167
+container: http://localhost:8787/rest/rest/dc15167
+== POST member a
+HTTP/1.1 201 Created
+Location: http://localhost:8787/rest/rest/dc15167/a
+== GET membership resource (before configuration change)
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/m15167>
+        <http://example.org/label>  "mem" ;
+        fedora:created              "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified         "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy            "fedoraAdmin" ;
+        fedora:lastModifiedBy       "fedoraAdmin" ;
+        rdf:type                    ldp:BasicContainer ;
+        rdf:type                    ldp:Resource ;
+        rdf:type                    fedora:Resource ;
+        rdf:type                    ldp:RDFSource ;
+        rdf:type                    ldp:Container ;
+        rdf:type                    fedora:Container ;
+        <http://example.org/p1>     <http://localhost:8787/rest/rest/dc15167/a> .
+== change hasMemberRelation ex:p1 -> ex:p2 on the container (GET etag, then PUT)
+etag: W/"43E669BF5CAC09A3312015B4DF9CC3F7"
+HTTP/1.1 204 No Content
+== GET membership resource (right after change)
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/m15167>
+        <http://example.org/label>  "mem" ;
+        fedora:created              "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified         "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy            "fedoraAdmin" ;
+        fedora:lastModifiedBy       "fedoraAdmin" ;
+        rdf:type                    ldp:BasicContainer ;
+        rdf:type                    ldp:Resource ;
+        rdf:type                    fedora:Resource ;
+        rdf:type                    ldp:RDFSource ;
+        rdf:type                    ldp:Container ;
+        rdf:type                    fedora:Container ;
+        <http://example.org/p2>     <http://localhost:8787/rest/rest/dc15167/a> .
+== POST member b
+HTTP/1.1 201 Created
+Location: http://localhost:8787/rest/rest/dc15167/b
+== GET membership resource (after adding b)
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/m15167>
+        <http://example.org/label>  "mem" ;
+        fedora:created              "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified         "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy            "fedoraAdmin" ;
+        fedora:lastModifiedBy       "fedoraAdmin" ;
+        rdf:type                    ldp:BasicContainer ;
+        rdf:type                    ldp:Resource ;
+        rdf:type                    fedora:Resource ;
+        rdf:type                    ldp:RDFSource ;
+        rdf:type                    ldp:Container ;
+        rdf:type                    fedora:Container ;
+        <http://example.org/p2>     <http://localhost:8787/rest/rest/dc15167/a> ;
+        <http://example.org/p2>     <http://localhost:8787/rest/rest/dc15167/b> .
+
+######## NDW-9
+== POST to DirectContainer (full response headers)
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:56:54 GMT
+Set-Cookie: JSESSIONID=node015lkv9i5wg4sa18n08rlkggh8g37.node0; Path=/rest
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/rest; Max-Age=0; Expires=Fri, 11-Dec-2026 05:56:54 GMT; SameSite=lax
+ETag: W/"6C73C911C8132676BD014E7EF8727F01"
+X-State-Token: BDA7B952D2875B2ABAF5964C92690BE4
+Last-Modified: Sat, 12 Dec 2026 05:56:54 GMT
+Link: <http://localhost:8787/rest/rest/dc15167/d1>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/dc15167/d1>; rel="original"
+Link: <http://localhost:8787/rest/rest/dc15167/d1/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Link: <http://localhost:8787/rest/rest/dc15167/d1/fcr:acl>; rel="acl"
+Location: http://localhost:8787/rest/rest/dc15167/d1
+Content-Type: text/plain
+Content-Length: 42
+Server: Jetty(9.4.54.v20240208)
+
+== POST to IndirectContainer http://localhost:8787/rest/rest/ic15167 (full response headers)
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:56:54 GMT
+Set-Cookie: JSESSIONID=node01e0i6rw3uxqpqxlq3petwtly139.node0; Path=/rest
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/rest; Max-Age=0; Expires=Fri, 11-Dec-2026 05:56:54 GMT; SameSite=lax
+ETag: W/"85A44743348B875C3E7AB48E6E43DB0D"
+X-State-Token: 4455FE59DC5C899E2909EE3E1F470B27
+Last-Modified: Sat, 12 Dec 2026 05:56:54 GMT
+Link: <http://localhost:8787/rest/rest/ic15167/george>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/ic15167/george>; rel="original"
+Link: <http://localhost:8787/rest/rest/ic15167/george/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Link: <http://localhost:8787/rest/rest/ic15167/george/fcr:acl>; rel="acl"
+Location: http://localhost:8787/rest/rest/ic15167/george
+Content-Type: text/plain
+Content-Length: 46
+Server: Jetty(9.4.54.v20240208)
+
+== GET of the IndirectContainer itself (headers)
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 05:56:54 GMT
+Set-Cookie: JSESSIONID=node01gjar0zzc0xqr54iz94o54fko40.node0; Path=/rest
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/rest; Max-Age=0; Expires=Fri, 11-Dec-2026 05:56:54 GMT; SameSite=lax
+ETag: W/"C007C8EA29FEA480C9B83B020F7AB124"
+X-State-Token: 12882A22A3D6059A3563C40CC4E5B6AC
+Last-Modified: Sat, 12 Dec 2026 05:56:54 GMT
+Link: <http://localhost:8787/rest/rest/ic15167>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/ic15167>; rel="original"
+Link: <http://localhost:8787/rest/rest/ic15167/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#IndirectContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Accept-External-Content-Handling: copy,redirect,proxy
+Accept-Patch: application/sparql-update
+Accept-Post: text/turtle,text/rdf+n3,text/n3,application/rdf+xml,application/n-triples,application/ld+json
+Allow: DELETE,POST,HEAD,GET,PUT,PATCH,OPTIONS
+Link: <http://localhost:8787/rest/rest/ic15167/fcr:acl>; rel="acl"
+Preference-Applied: return=representation
+Vary: Prefer
+Vary: Accept
+Vary: Range
+Vary: Accept-Encoding
+Vary: Accept-Language
+Vary: Accept-Datetime
+Content-Type: text/turtle;charset=utf-8
+Content-Length: 0
+Server: Jetty(9.4.54.v20240208)
+
+== OPTIONS on IndirectContainer
+HTTP/1.1 200 OK
+Link: <http://localhost:8787/rest/rest/ic15167>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/ic15167>; rel="original"
+Link: <http://localhost:8787/rest/rest/ic15167/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#IndirectContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Allow: DELETE,POST,HEAD,GET,PUT,PATCH,OPTIONS
+
+######## NDW-11
+container (isMemberOfRelation pattern): http://localhost:8787/rest/rest/mdc15167
+child: http://localhost:8787/rest/rest/mdc15167/kid
+== GET child (membership triple has the child as subject)
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/mdc15167/kid>
+        <http://example.org/label>     "kid" ;
+        fedora:created                 "2026-12-12T05:56:54.902479714Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified            "2026-12-12T05:56:54.902479714Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy               "fedoraAdmin" ;
+        fedora:lastModifiedBy          "fedoraAdmin" ;
+        rdf:type                       ldp:BasicContainer ;
+        rdf:type                       ldp:Resource ;
+        rdf:type                       fedora:Resource ;
+        rdf:type                       ldp:RDFSource ;
+        rdf:type                       ldp:Container ;
+        rdf:type                       fedora:Container ;
+        <http://example.org/memberOf>  <http://localhost:8787/rest/rest/m15167> .
+== GET membership resource
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/m15167>
+        <http://example.org/label>   "mem" ;
+        fedora:created               "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified          "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy             "fedoraAdmin" ;
+        fedora:lastModifiedBy        "fedoraAdmin" ;
+        rdf:type                     ldp:BasicContainer ;
+        rdf:type                     ldp:Resource ;
+        rdf:type                     fedora:Resource ;
+        rdf:type                     ldp:RDFSource ;
+        rdf:type                     ldp:Container ;
+        rdf:type                     fedora:Container ;
+        <http://example.org/member>  <http://example.org/george> ;
+        <http://example.org/p2>      <http://localhost:8787/rest/rest/dc15167/a> ;
+        <http://example.org/p2>      <http://localhost:8787/rest/rest/dc15167/b> ;
+        <http://example.org/p2>      <http://localhost:8787/rest/rest/dc15167/d1> .
+== DELETE child
+HTTP/1.1 204 No Content
+== GET child after delete
+HTTP/1.1 410 Gone
+== GET membership resource after delete
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/m15167>
+        <http://example.org/label>   "mem" ;
+        fedora:created               "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified          "2026-12-12T05:56:54.091950595Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy             "fedoraAdmin" ;
+        fedora:lastModifiedBy        "fedoraAdmin" ;
+        rdf:type                     ldp:BasicContainer ;
+        rdf:type                     ldp:Resource ;
+        rdf:type                     fedora:Resource ;
+        rdf:type                     ldp:RDFSource ;
+        rdf:type                     ldp:Container ;
+        rdf:type                     fedora:Container ;
+        <http://example.org/member>  <http://example.org/george> ;
+        <http://example.org/p2>      <http://localhost:8787/rest/rest/dc15167/a> ;
+        <http://example.org/p2>      <http://localhost:8787/rest/rest/dc15167/b> ;
+        <http://example.org/p2>      <http://localhost:8787/rest/rest/dc15167/d1> .
+== GET container after delete
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/mdc15167>
+        ldp:isMemberOfRelation  <http://example.org/memberOf> ;
+        ldp:membershipResource  <http://localhost:8787/rest/rest/m15167> ;
+        fedora:created          "2026-12-12T05:56:54.852081556Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified     "2026-12-12T05:56:54.852081556Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy        "fedoraAdmin" ;
+        fedora:lastModifiedBy   "fedoraAdmin" ;
+        rdf:type                ldp:DirectContainer ;
+        rdf:type                ldp:Resource ;
+        rdf:type                fedora:Resource ;
+        rdf:type                ldp:RDFSource ;
+        rdf:type                ldp:Container ;
+        rdf:type                fedora:Container .
+
+######## NDW-11 control: hasMemberRelation pattern, DELETE of member
+== membership resource with member (p3 triple expected)
+        <http://example.org/p3>      <http://localhost:8787/rest/rest/dcc15167/kid2> .
+HTTP/1.1 204 No Content
+== membership resource after DELETE (p3 triple expected gone)
+(no p3 triple)

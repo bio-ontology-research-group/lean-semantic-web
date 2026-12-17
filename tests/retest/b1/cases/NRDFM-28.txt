@@ -1,0 +1,8 @@
+decimal|0.4567
+decimal|123.4567
+decimal|0.1
+decimal|.5
+decimal|100.0
+decimal|0.000001
+xp|string(xs:decimal('0.4567') * 10)
+xp|string((xs:decimal('0.4567') * 10) - xs:decimal('4'))

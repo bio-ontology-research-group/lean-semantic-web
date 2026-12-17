@@ -1,0 +1,16 @@
+CASE lower <https://example.org/n>; rel="next"
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"next"}]
+  http-link-header rel('next'): [{"uri":"https://example.org/n","rel":"next"}]
+  parse-link-header: {"next":{"rel":"next","url":"https://example.org/n"}}
+CASE upper <https://example.org/n>; rel="Next"
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"Next"}]
+  http-link-header rel('next'): [{"uri":"https://example.org/n","rel":"Next"}]
+  parse-link-header: {"Next":{"rel":"Next","url":"https://example.org/n"}}
+CASE allcaps <https://example.org/n>; rel=NEXT
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"NEXT"}]
+  http-link-header rel('next'): [{"uri":"https://example.org/n","rel":"NEXT"}]
+  parse-link-header: {"NEXT":{"rel":"NEXT","url":"https://example.org/n"}}
+CASE mixedlist <https://example.org/n>; rel="Next Prev"
+  http-link-header refs: [{"uri":"https://example.org/n","rel":"Next"},{"uri":"https://example.org/n","rel":"Prev"}]
+  http-link-header rel('next'): [{"uri":"https://example.org/n","rel":"Next"}]
+  parse-link-header: {"Next":{"rel":"Next","url":"https://example.org/n"},"Prev":{"rel":"Prev","url":"https://example.org/n"}}

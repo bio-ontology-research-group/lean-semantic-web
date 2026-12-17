@@ -1,0 +1,1 @@
+[{"@id": "http://example.org/s", "http://example.org/tm": [{"@id": "http://example.org/n1", "@type": ["http://example.org/T1"]}, {"@id": "http://example.org/n2", "@type": ["http://example.org/T2"]}, {"http://example.org/p": [{"@value": "v"}], "@type": ["http://example.org/T3"]}]}]

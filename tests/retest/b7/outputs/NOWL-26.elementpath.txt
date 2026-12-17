@@ -1,0 +1,5 @@
+elementpath 5.1.4
+tag present -> ['es']
+no tag (as written in 5.1.3) -> ERROR ElementPathTypeError inline function at line 1, column 1: [err:XPTY0004] '' does not match sequence type xs:language
+no tag, return type xs:string (control) -> ['']
+cast empty string -> ERROR ElementPathValueError 'xs:language' constructor function at line 1, column 4: [err:FORG0001] invalid value '' for xs:language

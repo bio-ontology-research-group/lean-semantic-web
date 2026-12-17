@@ -1,0 +1,84 @@
+# date data, file reading
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+Exception in thread "main" uk.ac.manchester.cs.jfact.helpers.UnreachableSituationException: Unreachable situation!
+Error: bad-tag
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoPriorMatrix.getIndex(ToDoPriorMatrix.java:114)
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoList.addEntry(ToDoList.java:150)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.insertToDoEntry(DlSatTester.java:1733)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.addToDoEntry(DlSatTester.java:1714)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.initHeadOfNewEdge(DlSatTester.java:3042)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.setupEdge(DlSatTester.java:2978)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initRelatedNominals(NominalReasoner.java:199)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initNominalCloud(NominalReasoner.java:169)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.consistentNominalCloud(NominalReasoner.java:127)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.performConsistencyCheck(TBox.java:1780)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.isConsistent(TBox.java:1061)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.processKB(ReasoningKernel.java:2020)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.isKBConsistent(ReasoningKernel.java:821)
+	at uk.ac.manchester.cs.jfact.JFactReasoner.isConsistent(JFactReasoner.java:379)
+	at Ent.main(Ent.java:16)
+# date data, doc reading
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+Exception in thread "main" uk.ac.manchester.cs.jfact.helpers.UnreachableSituationException: Unreachable situation!
+Error: bad-tag
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoPriorMatrix.getIndex(ToDoPriorMatrix.java:114)
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoList.addEntry(ToDoList.java:150)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.insertToDoEntry(DlSatTester.java:1733)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.addToDoEntry(DlSatTester.java:1714)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.initHeadOfNewEdge(DlSatTester.java:3042)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.setupEdge(DlSatTester.java:2978)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initRelatedNominals(NominalReasoner.java:199)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initNominalCloud(NominalReasoner.java:169)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.consistentNominalCloud(NominalReasoner.java:127)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.performConsistencyCheck(TBox.java:1780)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.isConsistent(TBox.java:1061)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.processKB(ReasoningKernel.java:2020)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.isKBConsistent(ReasoningKernel.java:821)
+	at uk.ac.manchester.cs.jfact.JFactReasoner.isConsistent(JFactReasoner.java:379)
+	at Ent.main(Ent.java:16)
+# version data, file reading
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+Exception in thread "main" uk.ac.manchester.cs.jfact.helpers.UnreachableSituationException: Unreachable situation!
+Error: bad-tag
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoPriorMatrix.getIndex(ToDoPriorMatrix.java:114)
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoList.addEntry(ToDoList.java:150)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.insertToDoEntry(DlSatTester.java:1733)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.addToDoEntry(DlSatTester.java:1714)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.initHeadOfNewEdge(DlSatTester.java:3042)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.setupEdge(DlSatTester.java:2978)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initRelatedNominals(NominalReasoner.java:199)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initNominalCloud(NominalReasoner.java:169)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.consistentNominalCloud(NominalReasoner.java:127)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.performConsistencyCheck(TBox.java:1780)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.isConsistent(TBox.java:1061)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.processKB(ReasoningKernel.java:2020)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.isKBConsistent(ReasoningKernel.java:821)
+	at uk.ac.manchester.cs.jfact.JFactReasoner.isConsistent(JFactReasoner.java:379)
+	at Ent.main(Ent.java:16)
+# version data, doc reading
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+Exception in thread "main" uk.ac.manchester.cs.jfact.helpers.UnreachableSituationException: Unreachable situation!
+Error: bad-tag
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoPriorMatrix.getIndex(ToDoPriorMatrix.java:114)
+	at uk.ac.manchester.cs.jfact.kernel.todolist.ToDoList.addEntry(ToDoList.java:150)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.insertToDoEntry(DlSatTester.java:1733)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.addToDoEntry(DlSatTester.java:1714)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.initHeadOfNewEdge(DlSatTester.java:3042)
+	at uk.ac.manchester.cs.jfact.kernel.DlSatTester.setupEdge(DlSatTester.java:2978)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initRelatedNominals(NominalReasoner.java:199)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.initNominalCloud(NominalReasoner.java:169)
+	at uk.ac.manchester.cs.jfact.kernel.NominalReasoner.consistentNominalCloud(NominalReasoner.java:127)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.performConsistencyCheck(TBox.java:1780)
+	at uk.ac.manchester.cs.jfact.kernel.TBox.isConsistent(TBox.java:1061)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.processKB(ReasoningKernel.java:2020)
+	at uk.ac.manchester.cs.jfact.kernel.ReasoningKernel.isKBConsistent(ReasoningKernel.java:821)
+	at uk.ac.manchester.cs.jfact.JFactReasoner.isConsistent(JFactReasoner.java:379)
+	at Ent.main(Ent.java:16)

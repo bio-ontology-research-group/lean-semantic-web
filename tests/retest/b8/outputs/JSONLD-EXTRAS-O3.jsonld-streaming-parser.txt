@@ -1,0 +1,48 @@
+== A value object, @value before @type (not a node object)  [streamingProfile=true]
+input : {"@context":{"x":"http://ex/x"},"@id":"http://ex/s","x":{"@value":"1","@type":"http://www.w3.org/2001/XMLSchema#int"}}
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#int
+== A value object, @value before @type (not a node object)  [streamingProfile=false]
+input : {"@context":{"x":"http://ex/x"},"@id":"http://ex/s","x":{"@value":"1","@type":"http://www.w3.org/2001/XMLSchema#int"}}
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#int
+== B term definition with @id before @type  [streamingProfile=true]
+input : {"@context":{"x":{"@id":"http://ex/x","@type":"http://www.w3.org/2001/XMLSchema#int"}},"@id":"http://ex/s","x":"1"}
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#int
+== B term definition with @id before @type  [streamingProfile=false]
+input : {"@context":{"x":{"@id":"http://ex/x","@type":"http://www.w3.org/2001/XMLSchema#int"}},"@id":"http://ex/s","x":"1"}
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#int
+== C node object with @id before @type (control)  [streamingProfile=true]
+input : {"@context":{"x":"http://ex/x"},"@id":"http://ex/s","@type":"http://ex/T","x":"1"}
+ERROR : Found an out-of-order type-scoped context, while streaming is enabled.(disable `streamingProfile`)
+== C node object with @id before @type (control)  [streamingProfile=false]
+input : {"@context":{"x":"http://ex/x"},"@id":"http://ex/s","@type":"http://ex/T","x":"1"}
+quads : 
+  http://ex/s http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://ex/T
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#string
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#string
+  http://ex/s http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://ex/T
+== D node object with @type before @id, then context in nested node (control, ordered)  [streamingProfile=true]
+input : {"@context":{"x":"http://ex/x"},"@type":"http://ex/T","@id":"http://ex/s","x":{"@id":"http://ex/o","x":"1"}}
+quads : 
+  http://ex/o http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#string
+  http://ex/s http://ex/x http://ex/o
+  http://ex/s http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://ex/T
+== D node object with @type before @id, then context in nested node (control, ordered)  [streamingProfile=false]
+input : {"@context":{"x":"http://ex/x"},"@type":"http://ex/T","@id":"http://ex/s","x":{"@id":"http://ex/o","x":"1"}}
+quads : 
+  http://ex/o http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#string
+  http://ex/s http://ex/x http://ex/o
+  http://ex/s http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://ex/T
+== E node object with property before @context (control)  [streamingProfile=true]
+input : {"@id":"http://ex/s","@context":{"x":"http://ex/x"},"x":"1"}
+ERROR : Found an out-of-order context, while streaming is enabled.(disable `streamingProfile`)
+== E node object with property before @context (control)  [streamingProfile=false]
+input : {"@id":"http://ex/s","@context":{"x":"http://ex/x"},"x":"1"}
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#string
+quads : 
+  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#string

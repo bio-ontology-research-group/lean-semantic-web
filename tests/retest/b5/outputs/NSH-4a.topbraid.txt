@@ -1,0 +1,12 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "Not a value from the sh:in enumeration";
+                 sh:resultPath                 ex:p;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:InConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      "x"
+               ]
+] .

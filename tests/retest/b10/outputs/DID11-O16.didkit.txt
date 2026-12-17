@@ -1,0 +1,4 @@
+didkit ed25519 -> OK verificationMethod count 1 keyAgreement: "none"
+didkit p256 -> OK verificationMethod count 1 keyAgreement: "none"
+didkit secp256k1 -> OK verificationMethod count 1 keyAgreement: "none"
+didkit x25519 -> ERROR notFound

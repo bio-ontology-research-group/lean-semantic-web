@@ -1,0 +1,4 @@
+<http://example.org/B> <http://example.org/v#p1> "rel ignored, href present" .
+<http://example.org/C> <http://example.org/v#p2> "rev ignored, href present" .
+<http://example.org/D> <http://example.org/v#p3> "rel empty, href present" .
+<http://example.org/E> <http://example.org/v#p4> "no rel, href present (control)" .

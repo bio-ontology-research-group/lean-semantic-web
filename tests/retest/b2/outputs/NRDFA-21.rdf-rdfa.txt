@@ -1,0 +1,7 @@
+ERROR <http://example.org/base>html/body/p: statement <http://example.org/A> <http://example.org/v#p2> "ill-formed tag with space and exclamation mark"@e n! .
+ is invalid
+<http://example.org/A> <http://example.org/v#p1> "well-formed tag en-GB"@en-gb .
+<http://example.org/A> <http://example.org/v#p2> "ill-formed tag with space and exclamation mark"@e n! .
+<http://example.org/A> <http://example.org/v#p3> "ill-formed tag, a subtag longer than eight characters"@123456789012 .
+<http://example.org/A> <http://example.org/v#p4> "ill-formed tag with leading hyphen"@-en .
+<http://example.org/A> <http://example.org/v#p5> "xml:lang with underscore"@not_a_tag .

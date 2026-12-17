@@ -1,0 +1,17 @@
+## SPARQLQUERY-10a
+(prefix ((: <http://example.org/>))
+  (leftjoin
+    (bgp (triple ?x :p ?v))
+    (bgp (triple ?x :q ?w))
+    (> ?w 1)))
+## SPARQLQUERY-10b
+(prefix ((: <http://example.org/>))
+  (extend ((?v2 (* 2 ?v)))
+    (bgp (triple ?s :p ?v))))
+## SPARQLQUERY-7
+(prefix ((: <http://example.org/>))
+  (filter (notexists
+             (minus
+               (bgp (triple ?x :p :o))
+               (bgp (triple ?y :p :o))))
+    (bgp (triple ?s :p ?o))))

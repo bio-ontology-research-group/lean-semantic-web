@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/o" bogusAttribute="1">
+  <Prefix name="ex" IRI="http://example.org/ns#"/>
+  <Declaration><Class abbreviatedIRI="ex:A"/></Declaration>
+  <Declaration><Class abbreviatedIRI="ex:B"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI="ex:A"/><Class abbreviatedIRI="ex:B"/></SubClassOf>
+</Ontology>

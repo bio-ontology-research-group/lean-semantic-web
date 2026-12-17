@@ -1,0 +1,7 @@
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix ex: <http://example.com/ns#> .
+<#M> a rr:TriplesMap ; rml:logicalSource [ rml:source "simple.json" ; rml:iterator "$.items" ; rml:referenceFormulation ql:JSONPath ] ;
+ rr:subjectMap [ rr:template "http://example.com/s/{id}" ] ;
+ rr:predicateObjectMap [ rr:predicate ex:p ; rr:objectMap [ rr:template "{a}-{b}-{a}" ; rr:termType rr:Literal ] ] .

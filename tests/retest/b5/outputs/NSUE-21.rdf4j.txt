@@ -1,0 +1,4 @@
+Picked up JAVA_TOOL_OPTIONS: 
+NSUE-21a.rq: triples(0)=[]
+NSUE-21b.rq: triples(0)=[]
+NSUE-21c.rq: triples(1)=[<http://example.org/Operation1> <http://example.org/hasHospitalization> <http://example.org/Episode1>]

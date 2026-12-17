@@ -1,0 +1,23 @@
+REQUEST GET /south-west/devon.csv -> 200
+REQUEST GET /.well-known/csvm -> 200
+REQUEST GET /south-west/devon.csv.json -> File not found
+REQUEST GET /south-west/devon.csv.json -> 404
+REQUEST GET /south-west/devon.csv.json -> File not found
+REQUEST GET /south-west/devon.csv.json -> 404
+REQUEST GET /south-west/csvm.json -> File not found
+REQUEST GET /south-west/csvm.json -> 404
+REQUEST GET /south-west/csvm.json -> File not found
+REQUEST GET /south-west/csvm.json -> 404
+REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> File not found
+REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> 404
+REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> File not found
+REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> 404
+REQUEST GET /south-west/devon.csv -> 200
+REQUEST GET /south-west/devon.csv -> 200
+REQUEST GET /.well-known/csvm -> 200
+REQUEST GET /south-west/devon.csv.json -> File not found
+REQUEST GET /south-west/devon.csv.json -> 404
+REQUEST GET /south-west/devon.csv -> 200
+REQUEST GET /.well-known/csvm -> 200
+REQUEST GET /south-west/devon.csv.json -> File not found
+REQUEST GET /south-west/devon.csv.json -> 404

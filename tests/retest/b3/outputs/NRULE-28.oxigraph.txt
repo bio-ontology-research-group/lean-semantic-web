@@ -1,0 +1,2 @@
+pyoxigraph 0.5.14
+{'?d': '<http://ex.org/d>', '?n': '"3"^^<http://www.w3.org/2001/XMLSchema#integer>', '?sum': '"600"^^<http://www.w3.org/2001/XMLSchema#integer>', '?avg': '"200"^^<http://www.w3.org/2001/XMLSchema#decimal>', '?nDistinct': '"2"^^<http://www.w3.org/2001/XMLSchema#integer>', '?sumDistinct': '"500"^^<http://www.w3.org/2001/XMLSchema#integer>'}

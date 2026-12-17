@@ -1,0 +1,9 @@
+## ASK for G over H (H is an instance of G)
+rdflib 7.2.1 ASK True
+pyoxigraph 0.5.14 ASK <QueryBoolean true>
+Eclipse RDF4J MemoryStore 5.1.4:
+ASK true
+Apache Jena ARQ 6.3.0:
+yes
+Apache Jena ARQ 5.2.0:
+Ask => Yes

@@ -1,0 +1,7 @@
+@prefix : <http://e/> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix list: <http://www.w3.org/2000/10/swap/list#> .
+:start a :Go .
+# R1 and R2 each fire only while the other conclusion is absent from the reasoning scope
+{ :start a :Go . ?s log:notIncludes { :b a :F } } => { :a a :F } .
+{ :start a :Go . ?s log:notIncludes { :a a :F } } => { :b a :F } .

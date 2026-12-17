@@ -1,0 +1,35 @@
+owlready2 0.51 file m17-nnint-values.ttl
+Traceback (most recent call last):
+  File "$DATA/owl2verify-semweb/tests/ext-owl/../owl-rdf/owlready_classes.py", line 8, in <module>
+    for c in sorted(w.classes(), key=str):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/namespace.py", line 233, in classes
+    if not s < 0: yield self.world._get_by_storid(s)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/namespace.py", line 671, in _get_by_storid
+    return self._load_by_storid(storid, full_iri, main_type, main_onto, default_to_none)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/namespace.py", line 805, in _load_by_storid
+    list.extend(entity.is_a, (onto._parse_bnode(bnode) for onto, bnode in is_a_bnodes))
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/namespace.py", line 805, in <genexpr>
+    list.extend(entity.is_a, (onto._parse_bnode(bnode) for onto, bnode in is_a_bnodes))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/namespace.py", line 1334, in _parse_bnode
+    elif pred == owl_max_cardinality: restriction_type = MAX;     restriction_cardinality = self._to_python(obj, d)
+                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/namespace.py", line 220, in _to_python
+    else: return from_literal(o, d, self.world)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/owl-rdf/venv/lib/python3.12/site-packages/owlready2/base.py", line 58, in from_literal
+    raise ValueError("Cannot read literal of datatype %s!" % repr(d))
+ValueError: Cannot read literal of datatype 313!
+# owlready2 crashed on the full file (owl:rational literal): see above
+owlready2 0.51 file m17-nnint-values-no-rational.ttl
+   example.org.C1 SubClassOf example.org.p.max(1.0, owl.Thing)
+   example.org.C2 SubClassOf example.org.p.max(1.0, owl.Thing)
+   example.org.C3 SubClassOf example.org.p.max(1.0, owl.Thing)
+   example.org.C4 SubClassOf example.org.p.max(1.0, owl.Thing)
+   example.org.C6 SubClassOf example.org.p.max(1.0, owl.Thing)
+   example.org.C7 SubClassOf example.org.p.max(1, owl.Thing)
+   example.org.C8 SubClassOf example.org.p.max(1.5, owl.Thing)
+   example.org.p inverse: None

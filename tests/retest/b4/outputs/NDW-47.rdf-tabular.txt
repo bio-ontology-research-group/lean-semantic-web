@@ -1,0 +1,13 @@
+# rdf-tabular 3.3.0: rdf serialize --input-format tabular --output-format ntriples --minimal http://127.0.0.1:8899/south-west/devon.csv
+_:g461260 <http://127.0.0.1:8899/south-west/devon.csv#a> "1" .
+_:g461260 <http://127.0.0.1:8899/south-west/devon.csv#b> "2" .
+# requests seen by the local server during that run:
+REQUEST GET /south-west/devon.csv -> 200
+REQUEST GET /.well-known/csvm -> 200
+REQUEST GET /south-west/devon.csv.json -> 404
+REQUEST GET /south-west/devon.csv.json -> 404
+REQUEST GET /south-west/csvm.json -> 404
+REQUEST GET /south-west/csvm.json -> 404
+REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> 404
+REQUEST GET /csvm?file=http%3A%2F%2F127.0.0.1%3A8899%2Fsouth-west%2Fdevon.csv -> 404
+REQUEST GET /south-west/devon.csv -> 200

@@ -1,0 +1,13 @@
+[
+    {
+        "@type": [
+            "http://example.org/v#A",
+            "http://example.org/v#B"
+        ],
+        "http://example.org/fromOther#x": [
+            {
+                "@value": "val"
+            }
+        ]
+    }
+]

@@ -1,0 +1,10 @@
+library Bnone
+
+logic CASL
+
+from A.dol get S
+
+spec T =
+     S
+then sort  t
+end

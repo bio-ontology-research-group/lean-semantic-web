@@ -1,7 +1,0 @@
-xs:date("2002-03-07") cast as xs:dateTime  =>  2002-03-07T00:00:00
-xs:date("2002-03-07Z") cast as xs:dateTime  =>  2002-03-07T00:00:00Z
-xs:date("2002-03-07+05:00") cast as xs:dateTime  =>  2002-03-07T00:00:00+05:00
-xs:date("2002-03-07-08:00") cast as xs:dateTime  =>  2002-03-07T00:00:00-08:00
-xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00 ', ""))  =>  2002-03-07T00:00:00
-xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00 ', "Z"))  =>  Error on line 1 column 46 of file:$DATA/owl2verify-semweb/semweb_ext/newdefects/new-query-shapes/:   FORG0001  Invalid dateTime value "2002-03-07T00:00:00 Z" (Second must be two digits) Query failed with dynamic error: Invalid dateTime value "2002-03-07T00:00:00 Z" (Second must be two digits) 
-xs:dateTime(fn:concat("2002", '-', "03", '-', "07", 'T00:00:00', "Z"))  =>  2002-03-07T00:00:00Z

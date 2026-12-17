@@ -1,0 +1,8 @@
+ERROR <http://example.org/base>html/body/div/p: statement <http://example.org/H#//example.org/C> <http://example.org/H#//example.org/v#abs2> "absolute IRI as property, prefix http mapped" .
+ is invalid
+<http://example.org/A> <http://example.org/v#abs> "absolute IRI as property, no mapping for http" .
+<http://example.org/A> <http://example.org/v#r> <http://example.org/B> .
+<http://example.org/H#//example.org/C> <http://example.org/H#//example.org/v#abs2> "absolute IRI as property, prefix http mapped" .
+<http://example.org/H#//example.org/C> <http://example.org/v#r> <http://example.org/H#//example.org/D> .
+<http://example.org/H#//example.org/C> <http://example.org/v#r> <http://example.org/E> .
+<http://example.org/H#//example.org/C> <http://example.org/v#r> <http://example.org/H#//example.org/F> .

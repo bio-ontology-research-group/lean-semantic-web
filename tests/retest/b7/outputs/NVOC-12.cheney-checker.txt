@@ -1,0 +1,6 @@
+SWI-Prolog 100107
+consult: {"$tag":"bindings","success":true}
+control: start time agrees, attribute lists differ => normalised document is not invalid 
+start times differ, attribute lists equal (both empty) => normalised document is invalid(...) 
+start times differ, attribute lists differ ([] versus [p1]) => normalised document is invalid(...) 
+start times differ, activity attributes [q] versus [p1] => normalised document is invalid(...) 

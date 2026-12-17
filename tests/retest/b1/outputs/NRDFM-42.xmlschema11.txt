@@ -1,0 +1,3 @@
+# xmlschema 4.3.2 (xmlschema11)
+42a SCHEMA OK; <e>123</e> -> valid ; <e>1234</e> -> invalid ; <e>12.3</e> -> valid ; <e>NaN</e> -> invalid ; <e>INF</e> -> invalid ; <e>-INF</e> -> invalid
+42b SCHEMA REJECTED: XMLSchemaParseError one or more facets are not applicable, admitted set is {'minExclusive', 'maxInclusive', 'assertion', 'minInclusive', 'maxExclusive', 'patter

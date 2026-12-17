@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/t#>)
+Ontology(<http://example.org/t>
+Declaration(Class(:C)) Declaration(Class(:D)) Declaration(ObjectProperty(:p))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+ClassAssertion(:C :a)
+ObjectPropertyAssertion(:p :a :b)
+DLSafeRule(Body(ClassAtom(:C Variable(<urn:v:x>)) ObjectPropertyAtom(:p Variable(<urn:v:x>) Variable(<urn:v:y>))) Head(ClassAtom(:D Variable(<urn:v:y>))))
+)

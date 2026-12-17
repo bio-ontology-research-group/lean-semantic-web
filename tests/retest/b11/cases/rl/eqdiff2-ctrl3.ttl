@@ -1,0 +1,3 @@
+@prefix : <http://example.org/> . @prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:a a owl:NamedIndividual . :b a owl:NamedIndividual . :c a owl:NamedIndividual . :a owl:sameAs :b . [] a owl:AllDifferent ; owl:members ( :a :b :c ) .

@@ -1,0 +1,9 @@
+Jena 6.3.0
+== RDFS level full
+ASK false
+== RDFS level default
+ASK false
+== RDFS level simple
+ASK false
+== no reasoner
+ASK false

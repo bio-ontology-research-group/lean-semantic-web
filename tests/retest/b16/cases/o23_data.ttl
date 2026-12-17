@@ -1,0 +1,12 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex: <http://example.org/> .
+@prefix ds: <http://publications.europa.eu/resource/authority/distribution-status/> .
+
+ex:dist a dcat:Distribution ;
+  adms:status ds:COMPLETED .      # concept of the EU Distribution Status NAL, as the table requires
+
+ds:COMPLETED a skos:Concept ;
+  skos:inScheme <http://publications.europa.eu/resource/authority/distribution-status> .
+<http://publications.europa.eu/resource/authority/distribution-status> a skos:ConceptScheme .

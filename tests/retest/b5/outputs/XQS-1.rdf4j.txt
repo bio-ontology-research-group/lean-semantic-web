@@ -1,0 +1,6 @@
+XQS-1a.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/a>, s=<http://example.org/b>]
+XQS-1b.rq: rows(3)=[s=<http://example.org/a> o="1"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o="2"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o="3"^^<http://www.w3.org/2001/XMLSchema#integer>]
+XQS-1c.rq: ERROR QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Connect to 127.0.0.1:38559 [/127.0.0.1] failed: Connection refused
+XQS-1d.rq: ERROR QueryEvaluationException: org.eclipse.rdf4j.query.QueryEvaluationException: Connect to 127.0.0.1:38559 [/127.0.0.1] failed: Connection refused
+XQS-1e.rq: rows(1)=[s=UNBOUND o=UNBOUND o2=UNBOUND]
+XQS-1f.rq: rows(6)=[s=<http://example.org/a> o="1"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o="1"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o="2"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o="2"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o="3"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o="3"^^<http://www.w3.org/2001/XMLSchema#integer>]

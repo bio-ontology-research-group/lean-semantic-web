@@ -1,0 +1,27 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:b;
+                 sh:resultMessage              "S2: nothing at end of path (p q)";
+                 sh:resultPath                 ( ex:p ex:q );
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:b;
+                 sh:resultMessage              "S3: nothing at end of path (p q r)";
+                 sh:resultPath                 ( ex:p ex:q ex:r );
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                _:b0
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:c;
+                 sh:resultMessage              "S3: nothing at end of path (p q r)";
+                 sh:resultPath                 ( ex:p ex:q ex:r );
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                _:b0
+               ]
+] .

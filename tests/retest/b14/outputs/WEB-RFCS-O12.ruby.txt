@@ -1,0 +1,12 @@
+CASE lower <https://example.org/n>; rel="next"
+  link_header links: [["https://example.org/n", [["rel", "next"]]]]
+  find_link(['rel','next']): #<LinkHeader::Link:0x00007f52abb94c40 @href="https://example.org/n", @attr_pairs=[["rel", "next"]]>
+CASE upper <https://example.org/n>; rel="Next"
+  link_header links: [["https://example.org/n", [["rel", "Next"]]]]
+  find_link(['rel','next']): nil
+CASE allcaps <https://example.org/n>; rel=NEXT
+  link_header links: [["https://example.org/n", [["rel", "NEXT"]]]]
+  find_link(['rel','next']): nil
+CASE mixedlist <https://example.org/n>; rel="Next Prev"
+  link_header links: [["https://example.org/n", [["rel", "Next Prev"]]]]
+  find_link(['rel','next']): nil

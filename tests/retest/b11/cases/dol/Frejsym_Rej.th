@@ -1,0 +1,6 @@
+%prefix(: <file://$DATA/semweb-audit-scratch/retest/b11/cases/dol/Frejsym.dol?>)%
+logic CASL.Atom
+spec Rej =
+sorts s
+pred p : s
+pred q : s

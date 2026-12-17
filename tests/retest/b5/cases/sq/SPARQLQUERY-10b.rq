@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT * { ?s :p ?v . {} BIND (2*?v AS ?v2) }

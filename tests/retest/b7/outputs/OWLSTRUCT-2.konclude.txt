@@ -1,0 +1,49 @@
+#### OWLSTRUCT-2a-redefine-byte.ofn
+{info} 08:46:06:320 >> Starting Konclude ... 
+{info} 08:46:06:320 >> Konclude - Uni Ulm Parallel Reasoner
+{info} 08:46:06:320 >> Reasoner for the SROIQV(D) Description Logic, 64-bit, Version v0.7.0-1138 - 500e11d9 (Jun 18 2021)
+
+{info} 08:46:06:324 >> Starting consistency checking for 'cases/OWLSTRUCT-2a-redefine-byte.ofn'.
+{info} 08:46:06:326 >> Initializing reasoner. Creating calculation context.
+{info} 08:46:06:331 >> Reasoner initialized with 1 processing unit(s).
+{info} 08:46:06:333 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 08:46:06:334 >> Preprocessing ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:336 >> Finished preprocessing in 2 ms for ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:336 >> Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SI(D)'.
+{info} 08:46:06:339 >> Finished precomputing in 3 ms for ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:339 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 08:46:06:339 >> Ontology 'cases/OWLSTRUCT-2a-redefine-byte.ofn' is consistent.
+#### OWLSTRUCT-2b-fresh-datatype-control.ofn
+{info} 08:46:06:352 >> Starting Konclude ... 
+{info} 08:46:06:353 >> Konclude - Uni Ulm Parallel Reasoner
+{info} 08:46:06:353 >> Reasoner for the SROIQV(D) Description Logic, 64-bit, Version v0.7.0-1138 - 500e11d9 (Jun 18 2021)
+
+{info} 08:46:06:357 >> Starting consistency checking for 'cases/OWLSTRUCT-2b-fresh-datatype-control.ofn'.
+{info} 08:46:06:359 >> Initializing reasoner. Creating calculation context.
+{info} 08:46:06:364 >> Reasoner initialized with 1 processing unit(s).
+{info} 08:46:06:366 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 08:46:06:367 >> Preprocessing ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:369 >> Finished preprocessing in 2 ms for ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:369 >> Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SI(D)'.
+{info} 08:46:06:371 >> Finished precomputing in 2 ms for ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:371 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 08:46:06:371 >> Ontology 'cases/OWLSTRUCT-2b-fresh-datatype-control.ofn' is consistent.
+#### OWLSTRUCT-2c-byte-builtin-control.ofn
+{info} 08:46:06:384 >> Starting Konclude ... 
+{info} 08:46:06:385 >> Konclude - Uni Ulm Parallel Reasoner
+{info} 08:46:06:385 >> Reasoner for the SROIQV(D) Description Logic, 64-bit, Version v0.7.0-1138 - 500e11d9 (Jun 18 2021)
+
+{info} 08:46:06:390 >> Starting consistency checking for 'cases/OWLSTRUCT-2c-byte-builtin-control.ofn'.
+{info} 08:46:06:391 >> Initializing reasoner. Creating calculation context.
+{info} 08:46:06:395 >> Reasoner initialized with 1 processing unit(s).
+{info} 08:46:06:396 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 08:46:06:397 >> Preprocessing ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:400 >> Finished preprocessing in 3 ms for ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:400 >> Precomputing ontology 'http://konclude.com/test/kb', expressiveness 'SI(D)'.
+{info} 08:46:06:657 >> Finished precomputing in 257 ms for ontology 'http://konclude.com/test/kb'.
+{info} 08:46:06:657 >> Query 'UnnamedConsistencyQuery' processed in '0' ms.
+{info} 08:46:06:657 >> Ontology 'cases/OWLSTRUCT-2c-byte-builtin-control.ofn' is inconsistent.
+#### OWLSTRUCT-2d-redefine-byte-with-value.ofn
+{info} 08:46:25:351 >> Ontology 'cases/OWLSTRUCT-2d-redefine-byte-with-value.ofn' is consistent.
+#### OWLSTRUCT-2e-fresh-datatype-value-control.ofn
+{info} 08:46:25:378 >> Ontology 'cases/OWLSTRUCT-2e-fresh-datatype-value-control.ofn' is consistent.

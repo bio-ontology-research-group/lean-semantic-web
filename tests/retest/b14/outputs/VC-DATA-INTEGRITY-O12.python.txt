@@ -1,0 +1,6 @@
+py-multibase f0000ab -> bytes 0000ab (length 3) | integer 171
+py-multibase f00ab -> bytes 00ab (length 2) | integer 171
+py-multibase fab -> bytes ab (length 1) | integer 171
+py-multibase z113x -> bytes 0000ab (length 3) | integer 171
+py-multibase z13x -> bytes 00ab (length 2) | integer 171
+py-multibase z3x -> bytes ab (length 1) | integer 171

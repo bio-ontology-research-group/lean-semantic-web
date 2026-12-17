@@ -1,0 +1,63 @@
+# Jena shacl 6.3.0: --shapes shacl_dcat-ap-SHACL.ttl --data o15_data.ttl
+PREFIX dc:    <http://purl.org/dc/terms/>
+PREFIX dcat:  <http://www.w3.org/ns/dcat#>
+PREFIX dct:   <http://purl.org/dc/terms/>
+PREFIX ex:    <http://example.org/>
+PREFIX foaf:  <http://xmlns.com/foaf/0.1/>
+PREFIX prov:  <http://www.w3.org/ns/prov#>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:    <http://www.w3.org/ns/shacl#>
+PREFIX shacl: <http://www.w3.org/ns/shacl#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:ds;
+                 sh:resultMessage              "ClassConstraint[<http://www.w3.org/ns/dcat#Dataset>]: Expected class :<http://www.w3.org/ns/dcat#Dataset> for \"v1\"";
+                 sh:resultPath                 dcat:hasVersion;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/495a2bdea22c8a156f1a7926737cdf33529871fd>;
+                 sh:value                      "v1"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:ds;
+                 sh:resultMessage              "NodeKind[BlankNodeOrIRI] : Expected BlankNodeOrIRI for \"v1\"";
+                 sh:resultPath                 dcat:hasVersion;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:NodeKindConstraintComponent;
+                 sh:sourceShape                <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/cee351ca7e459eb55734fce188a2216ea0cc2b6a>;
+                 sh:value                      "v1"
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:rec;
+                 sh:resultMessage              "ClassConstraint[<http://purl.org/dc/terms/Standard>]: Expected class :<http://purl.org/dc/terms/Standard> for <http://example.org/profileB>";
+                 sh:resultPath                 dc:conformsTo;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:CatalogRecordShape/31d5e2e3aa43e34f78e4557b9a8c4e7507c4948b>;
+                 sh:value                      ex:profileB
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:rec;
+                 sh:resultMessage              "ClassConstraint[<http://purl.org/dc/terms/Standard>]: Expected class :<http://purl.org/dc/terms/Standard> for <http://example.org/profileA>";
+                 sh:resultPath                 dc:conformsTo;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:CatalogRecordShape/31d5e2e3aa43e34f78e4557b9a8c4e7507c4948b>;
+                 sh:value                      ex:profileA
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:rec;
+                 sh:resultMessage              "ClassConstraint[<http://www.w3.org/ns/dcat#Resource>]: Expected class :<http://www.w3.org/ns/dcat#Resource> for <http://example.org/ds>";
+                 sh:resultPath                 foaf:primaryTopic;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:ClassConstraintComponent;
+                 sh:sourceShape                <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:CatalogRecordShape/c65d45ed7195ead5f643ec8c8afd29c6dd9662bf>;
+                 sh:value                      ex:ds
+               ]
+] .

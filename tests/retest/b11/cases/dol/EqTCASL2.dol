@@ -1,0 +1,6 @@
+library EqTCASL2
+logic CASL
+spec P1 = sort s end
+spec P2 = sort s end
+spec Med = sort s end
+equivalence E : { P1 } <-> { P2 } = Med end

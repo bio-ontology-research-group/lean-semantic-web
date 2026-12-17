@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#">
+ <iriset id="lh"><includeiripattern>localhost:8080</includeiripattern></iriset>
+ <iriset id="hostsex"><includehosts>example.com</includehosts></iriset>
+ <iriset id="patex"><includeiripattern>example.com</includeiripattern></iriset>
+ <iriset id="hostsfull"><includehosts>example.com</includehosts></iriset>
+</powder>

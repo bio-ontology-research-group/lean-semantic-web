@@ -1,0 +1,20 @@
+{
+  "@context": "http://www.w3.org/ns/shex.jsonld",
+  "type": "Schema",
+  "shapes": [
+    {
+      "type": "ShapeDecl",
+      "id": "http://ex.example/#S",
+      "abstract": false,
+      "shapeExpr": {
+        "type": "NodeConstraint",
+        "nodeKind": "iri",
+        "minlength": 3
+      }
+    }
+  ],
+  "prefixmap": {
+    "ex": "http://ex.example/#"
+  },
+  "base": "file://$REPO/tests/ext-query-shapes/shexc/"
+}rc=0

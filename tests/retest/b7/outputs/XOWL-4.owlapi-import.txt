@@ -1,0 +1,4 @@
+== OWL API 4.5.29 : v1 had version IRI = ontology IRI (<o>); v2 is now the document published at <o>; a user's import of <o> meant v1
+import resolved to OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms [SubClassOf(<http://example.org/n#V2> <http://example.org/n#Base>)]
+== OWL API 5.5.1 : v1 had version IRI = ontology IRI (<o>); v2 is now the document published at <o>; a user's import of <o> meant v1
+import resolved to OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms [SubClassOf(<http://example.org/n#V2> <http://example.org/n#Base>)]

@@ -1,0 +1,1 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:simpleType name='req'><xs:restriction base='xs:date'><xs:explicitTimezone value='required'/></xs:restriction></xs:simpleType><xs:simpleType name='t'><xs:restriction base='req'><xs:explicitTimezone value='optional'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>

@@ -1,0 +1,6 @@
+# rdflib 7.2.1
+gMonth|--05 => value=None  normalized-lexical='--05'
+gMonth|--05Z => value=None  normalized-lexical='--05Z'
+gMonth|--05+00:00 => value=None  normalized-lexical='--05+00:00'
+gMonth|--12-05:00 => value=None  normalized-lexical='--12-05:00'
+gMonth|--13 => value=None  normalized-lexical='--13'

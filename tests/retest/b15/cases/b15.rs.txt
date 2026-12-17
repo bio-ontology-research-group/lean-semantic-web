@@ -1,0 +1,63 @@
+use iref::UriBuf;
+use sha2::{Digest, Sha256, Sha512};
+use ssi::{
+    dids::{AnyDidMethod, DIDResolver},
+    status::bitstring_status_list_20240406::{BitstringStatusListEntry, StatusPurpose},
+};
+use w3c_vc_barcodes::{
+    optical_barcode_credential::{self, VerificationParameters},
+    terse_bitstring_status_list_entry::{StatusListInfo, TerseBitstringStatusListEntry},
+    MachineReadableZone, MRZ,
+};
+
+mod common;
+pub use common::*;
+
+const DATA: MRZ = [
+    *b"IAUTO0000007010SRC0000000701<<",
+    *b"8804192M2601058NOT<<<<<<<<<<<5",
+    *b"SMITH<<JOHN<<<<<<<<<<<<<<<<<<<",
+];
+
+// VC-SCHEMA-BARCODES-O16: which optical data bytes does the verifier need? Spec 3.2.3.4 does not say separator / hash / encoding.
+#[async_std::test]
+async fn o16_variants() {
+    let vc = load_signed::<MachineReadableZone>("tests/mrz/secured.jsonld");
+    let l: Vec<&[u8]> = DATA.iter().map(|x| &x[..]).collect();
+    let cat = |sep: &[u8], trailing: bool| {
+        let mut v = Vec::new();
+        for (i, x) in l.iter().enumerate() {
+            v.extend_from_slice(x);
+            if i + 1 < l.len() || trailing { v.extend_from_slice(sep); }
+        }
+        v
+    };
+    let variants: Vec<(&str, Vec<u8>)> = vec![
+        ("SHA-256 of lines each followed by newline, joined with empty separator (the text of the MRZ rule)", Sha256::digest(cat(b"\n", true)).to_vec()),
+        ("SHA-256 of lines joined with newline, no trailing newline", Sha256::digest(cat(b"\n", false)).to_vec()),
+        ("SHA-256 of lines each followed by newline, joined with a comma", Sha256::digest(cat(b"\n,", true)).to_vec()),
+        ("SHA-256 of lines without any newline", Sha256::digest(cat(b"", false)).to_vec()),
+        ("SHA-512 of lines each followed by newline", Sha512::digest(cat(b"\n", true)).to_vec()),
+        ("raw lines each followed by newline, not hashed", cat(b"\n", true)),
+    ];
+    for (label, bytes) in variants {
+        let params = VerificationParameters::new(AnyDidMethod::default().into_vm_resolver());
+        let r = optical_barcode_credential::verify_from_optical_data(&vc, bytes, params).await;
+        println!("O16 | {label} | verify -> {}", match r { Ok(Ok(())) => "ACCEPTED".to_string(), Ok(Err(e)) => format!("rejected: {e:?}"), Err(e) => format!("rejected: {e}") });
+    }
+}
+
+// VC-SCHEMA-BARCODES-O22: one terse entry, two derived BitstringStatusListEntry values (revocation and suspension)
+#[test]
+fn o22_terse_entries() {
+    let url = |p: &str| UriBuf::new(format!("https://example.com/status/{p}/3").into_bytes()).unwrap();
+    let rev = BitstringStatusListEntry::new(None, StatusPurpose::Revocation, url("revocation"), 7);
+    let terse = TerseBitstringStatusListEntry::from_bitstring_status_list_entry(rev, 1000).unwrap();
+    println!("O22 | BitstringStatusListEntry(revocation, list https://example.com/status/revocation/3, index 7), list length 1000 -> one terse entry: {terse:?}");
+    for p in [StatusPurpose::Revocation, StatusPurpose::Suspension] {
+        let e = terse.to_bitstring_status_list_entry(StatusListInfo::new(1000, p));
+        println!("O22 | terse entry converted with statusPurpose {p:?} -> purpose {:?}, statusListCredential {}, index {}", e.status_purpose, e.status_list_credential, e.status_list_index);
+    }
+    let sus = BitstringStatusListEntry::new(None, StatusPurpose::Suspension, url("revocation"), 7);
+    println!("O22 | suspension entry pointing at the revocation list URL -> {:?}", TerseBitstringStatusListEntry::from_bitstring_status_list_entry(sus, 1000).map(|_| ()));
+}

@@ -1,0 +1,8 @@
+#### OWLSTRUCT-3-decimal.ofn
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### OWLSTRUCT-3-integer.ofn
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false

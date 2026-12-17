@@ -20,14 +20,8 @@ jobs:
       - name: Build
         run: lake build
 
-      - name: Audit axioms of Semantic Web extension modules (every theorem)
+      - name: Axiom audit (every theorem of every module)
         run: |
-          lake env lean AuditAxiomsSemWeb.lean > audit-semweb.out
-          cat audit-semweb.out
-          test "$(grep -c ', 0 forbidden axiom uses' audit-semweb.out)" -eq 10
-
-      - name: Audit axioms of the full specification translations (every theorem)
-        run: |
-          lake env lean AuditAxiomsSemWebFull.lean > audit-semweb-full.out
-          cat audit-semweb-full.out
-          test "$(grep -c ', 0 forbidden axiom uses' audit-semweb-full.out)" -eq 105
+          lake env lean AuditAxioms.lean > audit.out
+          cat audit.out
+          test "$(grep -c ', 0 forbidden axiom uses' audit.out)" -eq 116

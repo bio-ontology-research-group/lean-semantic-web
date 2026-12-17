@@ -1,0 +1,9 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/n/ds1d>
+Declaration(Datatype(xsd:byte))
+Declaration(DataProperty(:p)) Declaration(NamedIndividual(:a))
+DatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer xsd:minInclusive "200"^^xsd:integer))
+DataPropertyRange(:p xsd:byte)
+DataPropertyAssertion(:p :a "5"^^xsd:byte)
+)

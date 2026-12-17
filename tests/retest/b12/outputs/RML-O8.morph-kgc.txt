@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/plugins/parsers/nquads.py", line 103, in parse
+    self.parseline(bnode_context)
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/plugins/parsers/nquads.py", line 120, in parseline
+    obj = self.object(bnode_context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/plugins/parsers/ntriples.py", line 286, in object
+    objt = self.uriref() or self.nodeid(bnode_context) or self.literal()
+           ^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/plugins/parsers/ntriples.py", line 293, in uriref
+    uri = self.eat(r_uriref).group(1)
+          ^^^^^^^^^^^^^^^^^^
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/plugins/parsers/ntriples.py", line 266, in eat
+    raise ParseError("Failed to eat %s at %s" % (pattern.pattern, self.line))
+rdflib.exceptions.ParserError: Failed to eat <([^:]+:[^\s"<>]*)> at <http://example.com/ö x>.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/morph_kgc/__init__.py", line 71, in materialize
+    graph.parse(data=rdf_ntriples, format='nquads')
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/graph.py", line 1554, in parse
+    parser.parse(source, self, **args)
+  File "$DATA/semweb-audit-scratch/newdefects/rdb/venv/lib/python3.12/site-packages/rdflib/plugins/parsers/nquads.py", line 105, in parse
+    raise ParseError("Invalid line (%s):\n%r" % (msg, __line))
+rdflib.exceptions.ParserError: Invalid line (Failed to eat <([^:]+:[^\s"<>]*)> at <http://example.com/ö x>.):
+'<http://example.com/s/a> <http://example.com/ns#iri> <http://example.com/ö x>.'

@@ -1,0 +1,11 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+date|0000-01-01 => valid=false normalized=0000-01-01
+date|-0001-01-01 => valid=true normalized=-0001-01-01
+date|0123-01-01 => valid=true normalized=0123-01-01
+date|12345-01-01 => valid=true normalized=12345-01-01
+date|012345-01-01 => valid=true normalized=012345-01-01
+date|00123-01-01 => valid=true normalized=00123-01-01
+date|123-01-01 => valid=false normalized=123-01-01
+gYear|0000 => valid=false normalized=0000
+gYear|-12345 => valid=true normalized=-12345
+gYear|00001 => valid=true normalized=00001

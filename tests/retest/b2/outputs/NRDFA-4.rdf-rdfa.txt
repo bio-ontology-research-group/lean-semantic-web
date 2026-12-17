@@ -1,0 +1,3 @@
+<http://example.org/A> <http://example.org/v#p1> "safe CURIE with unknown prefix" .
+<http://example.org/A> <http://example.org/v#p2> "empty safe CURIE" .
+<http://example.org/A> <http://example.org/v#p3> "no about" .

@@ -1,0 +1,5 @@
+{"@context": {"@vocab": "http://example.org/",
+              "p": {"@id": "http://example.org/p", "@context": {"T": "http://example.org/scoped#T"}}},
+ "@id": "http://example.org/s",
+ "@type": "T",
+ "p": {"@id": "http://example.org/n", "@type": "T"}}

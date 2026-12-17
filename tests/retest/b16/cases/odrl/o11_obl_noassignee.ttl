@@ -1,0 +1,4 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix ex: <http://example.org/> .
+ex:pol42 a odrl:Agreement ; odrl:uid ex:pol42 ; odrl:obligation ex:ob .
+ex:ob a odrl:Duty ; odrl:assigner ex:bob ; odrl:target ex:doc ; odrl:action odrl:compensate .

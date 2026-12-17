@@ -1,0 +1,16 @@
+#curie_map:
+#  EX: http://example.org/
+#  EY: http://example.org/y/
+#mapping_set_id: http://example.org/set
+#mapping_set_version: 1.1
+#mapping_set_description: true
+#creator_label:
+#  - 2026-01-01
+#  - no
+#  - "a: b"
+#  - 0x1F
+#  - 1e3
+#license: http://creativecommons.org/licenses/by/4.0/
+#comment: null
+subject_id	predicate_id	object_id	mapping_justification
+EX:a	skos:exactMatch	EY:b	semapv:ManualMappingCuration

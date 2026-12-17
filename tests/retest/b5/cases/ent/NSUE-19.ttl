@@ -1,0 +1,5 @@
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:x owl:sameAs "5"^^xsd:decimal .
+ex:Mary ex:hasAge "6"^^xsd:int .

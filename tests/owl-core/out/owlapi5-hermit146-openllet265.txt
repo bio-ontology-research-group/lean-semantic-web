@@ -1,0 +1,258 @@
+#### t10-simple-scope-filler.ofn
+  axiom: TransitiveObjectProperty(<http://example.org/nd#t>)
+  axiom: ClassAssertion(ObjectMaxCardinality(1 <http://example.org/nd#r> ObjectSomeValuesFrom(<http://example.org/nd#t> <http://example.org/nd#C>)) <http://example.org/nd#a>)
+  axiom: Declaration(ObjectProperty(<http://example.org/nd#r>))
+  axiom: Declaration(Class(<http://example.org/nd#C>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(ObjectProperty(<http://example.org/nd#t>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t11-totaldigits.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "123"^^xsd:decimal)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: DataPropertyRange(<http://example.org/nd#p> DataRangeRestriction(xsd:decimal facetRestriction(totalDigits "2"^^xsd:positiveInteger)))
+OWL2DLProfile inProfile=false
+   violation UseOfIllegalFacetRestriction: Facet in datatype restriction does not belong to restricted datatype: totalDigits in DataRangeRestriction(xsd:decimal facetRestriction(totalDigits "2"^^xsd:positiveInteger)) [DataPropertyRange(<http://example.org/nd#p> DataRangeRestriction(xsd:decimal facetRestriction(totalDigits "2"^^xsd:positiveInteger))) in OntologyID(OntologyIRI(<http://example.org/nd/t11-totaldigits>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION UnsupportedFacetException: A facet with URI 'http://www.w3.org/2001/XMLSchema#totalDigits' is not supported on datatypes derived from owl:real. The owl:real derived datatypes support only xsd:minInclusive, xsd:maxInclusive, xsd:minExclusive, and xsd:maxExclusive, but the ontology contains a datatype restriction org.semanticweb.HermiT.datatypes.owlreal.OWLRealDatatypeHandler@e041f0c
+OpenlletReasonerFactory: EXCEPTION ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+#### t1a-topinv-maxcard.ofn
+  axiom: ClassAssertion(ObjectMaxCardinality(1 ObjectInverseOf(owl:topObjectProperty) owl:Thing) <http://example.org/nd#a>)
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#b>))
+  axiom: DifferentIndividuals(<http://example.org/nd#a> <http://example.org/nd#b> )
+OWL2DLProfile inProfile=false
+   violation UseOfNonSimplePropertyInCardinalityRestriction: Use of non-simple property in a restriction: ObjectMaxCardinality(1 ObjectInverseOf(owl:topObjectProperty) owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 ObjectInverseOf(owl:topObjectProperty) owl:Thing) <http://example.org/nd#a>) in OntologyID(OntologyIRI(<http://example.org/nd/t1a-topinv-maxcard>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION IllegalArgumentException: Non-simple property 'ObjectInverseOf(owl:topObjectProperty)' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 ObjectInverseOf(owl:topObjectProperty) owl:Thing)'.
+2026-12-10 12:06:22 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for _TOP_OBJECT_PROPERTY_
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t1b-top-maxcard.ofn
+  axiom: ClassAssertion(ObjectMaxCardinality(1 owl:topObjectProperty owl:Thing) <http://example.org/nd#a>)
+  axiom: DifferentIndividuals(<http://example.org/nd#a> <http://example.org/nd#b> )
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#b>))
+OWL2DLProfile inProfile=false
+   violation UseOfNonSimplePropertyInCardinalityRestriction: Use of non-simple property in a restriction: ObjectMaxCardinality(1 owl:topObjectProperty owl:Thing) [ClassAssertion(ObjectMaxCardinality(1 owl:topObjectProperty owl:Thing) <http://example.org/nd#a>) in OntologyID(OntologyIRI(<http://example.org/nd/t1b-top-maxcard>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION IllegalArgumentException: Non-simple property 'owl:topObjectProperty' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 owl:topObjectProperty owl:Thing)'.
+2026-12-10 12:06:23 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for _TOP_OBJECT_PROPERTY_
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t1c-topinv-functional.ofn
+  axiom: DifferentIndividuals(<http://example.org/nd#a> <http://example.org/nd#b> )
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#b>))
+  axiom: FunctionalObjectProperty(ObjectInverseOf(owl:topObjectProperty))
+OWL2DLProfile inProfile=false
+   violation UseOfNonSimplePropertyInFunctionalPropertyAxiom: Use of non-simple property in functional axiom ObjectInverseOf(owl:topObjectProperty) [FunctionalObjectProperty(ObjectInverseOf(owl:topObjectProperty)) in OntologyID(OntologyIRI(<http://example.org/nd/t1c-topinv-functional>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION IllegalArgumentException: Non-simple property 'ObjectInverseOf(owl:topObjectProperty)' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 ObjectInverseOf(owl:topObjectProperty) owl:Thing)'.
+2026-12-10 12:06:24 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for _TOP_OBJECT_PROPERTY_
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t1d-topinv-disjoint.ofn
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#b>))
+  axiom: Declaration(ObjectProperty(<http://example.org/nd#r>))
+  axiom: ObjectPropertyAssertion(<http://example.org/nd#r> <http://example.org/nd#a> <http://example.org/nd#b>)
+  axiom: DisjointObjectProperties(<http://example.org/nd#r> ObjectInverseOf(owl:topObjectProperty) )
+OWL2DLProfile inProfile=false
+   violation UseOfNonSimplePropertyInDisjointPropertiesAxiom: Use of non-simple property in an axiom ObjectInverseOf(owl:topObjectProperty) [DisjointObjectProperties(<http://example.org/nd#r> ObjectInverseOf(owl:topObjectProperty) ) in OntologyID(OntologyIRI(<http://example.org/nd/t1d-topinv-disjoint>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION IllegalArgumentException: Non-simple property 'ObjectInverseOf(owl:topObjectProperty)' or its inverse appears in disjoint properties axiom.
+2026-12-10 12:06:24 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for _TOP_OBJECT_PROPERTY_
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t1e-topinv-maxcard2-consistent.ofn
+  axiom: DifferentIndividuals(<http://example.org/nd#a> <http://example.org/nd#b> )
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#b>))
+  axiom: ClassAssertion(ObjectMaxCardinality(2 ObjectInverseOf(owl:topObjectProperty) owl:Thing) <http://example.org/nd#a>)
+OWL2DLProfile inProfile=false
+   violation UseOfNonSimplePropertyInCardinalityRestriction: Use of non-simple property in a restriction: ObjectMaxCardinality(2 ObjectInverseOf(owl:topObjectProperty) owl:Thing) [ClassAssertion(ObjectMaxCardinality(2 ObjectInverseOf(owl:topObjectProperty) owl:Thing) <http://example.org/nd#a>) in OntologyID(OntologyIRI(<http://example.org/nd/t1e-topinv-maxcard2-consistent>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION IllegalArgumentException: Non-simple property 'ObjectInverseOf(owl:topObjectProperty)' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(2 ObjectInverseOf(owl:topObjectProperty) owl:Thing)'.
+2026-12-10 12:06:25 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for _TOP_OBJECT_PROPERTY_
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t1f-top-functional.ofn
+  axiom: DifferentIndividuals(<http://example.org/nd#a> <http://example.org/nd#b> )
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#b>))
+  axiom: FunctionalObjectProperty(owl:topObjectProperty)
+OWL2DLProfile inProfile=false
+   violation UseOfNonSimplePropertyInFunctionalPropertyAxiom: Use of non-simple property in functional axiom owl:topObjectProperty [FunctionalObjectProperty(owl:topObjectProperty) in OntologyID(OntologyIRI(<http://example.org/nd/t1f-top-functional>) VersionIRI(<null>))]
+ReasonerFactory: EXCEPTION IllegalArgumentException: Non-simple property 'owl:topObjectProperty' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 owl:topObjectProperty owl:Thing)'.
+2026-12-10 12:06:26 WARNING openllet.core.boxes.rbox.RBox ignoreTransitivity Unsupported axiom: Ignoring transitivity and/or complex subproperty axioms for _TOP_OBJECT_PROPERTY_
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t2-double-inverse.ofn
+LOAD ERROR: UnparsableOntologyException / UnparsableOntologyException: Problem parsing file:$DATA/owl2verify-semweb/tests/owl-core/inputs/t2-double-inverse.ofn
+#### t3a-anon-assert.ofn
+  axiom: ClassAssertion(<http://example.org/nd#C> _:genid2147483648)
+  axiom: Declaration(Class(<http://example.org/nd#C>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t3b-exist.ofn
+  axiom: ClassAssertion(ObjectSomeValuesFrom(<http://example.org/nd#p> <http://example.org/nd#D>) <http://example.org/nd#a>)
+  axiom: Declaration(Class(<http://example.org/nd#D>))
+  axiom: Declaration(ObjectProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t4-langrange-de-DE-1996.ofn
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/nd#p> DataRangeRestriction(rdf:PlainLiteral facetRestriction(langRange "de-DE"^^xsd:string))) <http://example.org/nd#a>)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "abc"@de-de-1996)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory: EXCEPTION ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+#### t4-langrange-de-DE.ofn
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "abc"@de-de)
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/nd#p> DataRangeRestriction(rdf:PlainLiteral facetRestriction(langRange "de-DE"^^xsd:string))) <http://example.org/nd#a>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory: EXCEPTION ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+#### t4-langrange-de-Deva.ofn
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/nd#p> DataRangeRestriction(rdf:PlainLiteral facetRestriction(langRange "de-DE"^^xsd:string))) <http://example.org/nd#a>)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "abc"@de-deva)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory: EXCEPTION ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+#### t4-langrange-de-Latn-DE.ofn
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/nd#p> DataRangeRestriction(rdf:PlainLiteral facetRestriction(langRange "de-DE"^^xsd:string))) <http://example.org/nd#a>)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "abc"@de-latn-de)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory: EXCEPTION ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+#### t4-langrange-fr.ofn
+  axiom: ClassAssertion(DataAllValuesFrom(<http://example.org/nd#p> DataRangeRestriction(rdf:PlainLiteral facetRestriction(langRange "de-DE"^^xsd:string))) <http://example.org/nd#a>)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "abc"@fr)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory: EXCEPTION ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+#### t5a-anyuri-space.ofn
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "a b"^^xsd:anyURI)
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION MalformedLiteralException: Literal "a b"^^<http://www.w3.org/2001/XMLSchema#anyURI> is malformed
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t5b-anyuri-angle.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "http://example.org/<x>"^^xsd:anyURI)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION MalformedLiteralException: Literal "http://example.org/<x>"^^<http://www.w3.org/2001/XMLSchema#anyURI> is malformed
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t5c-anyuri-control.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "http://example.org/x"^^xsd:anyURI)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t5d-anyuri-range-space.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "a b"^^xsd:anyURI)
+  axiom: DataPropertyRange(<http://example.org/nd#p> xsd:anyURI)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION MalformedLiteralException: Literal "a b"^^<http://www.w3.org/2001/XMLSchema#anyURI> is malformed
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t6a-rational-long-eq.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "9223372036854775807/1"^^owl:rational)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "9223372036854775807"^^xsd:integer)
+  axiom: FunctionalDataProperty(<http://example.org/nd#p>)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t6b-rational-long-neq.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "9223372036854775806/1"^^owl:rational)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "9223372036854775807"^^xsd:integer)
+  axiom: FunctionalDataProperty(<http://example.org/nd#p>)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t6c-rational-small-eq.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "1/3"^^owl:rational)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "2/6"^^owl:rational)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: FunctionalDataProperty(<http://example.org/nd#p>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t6d-rational-space.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "1 / 2"^^owl:rational)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION NumberFormatException: For input string: "1 "
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t6e-integer-long-neq.ofn
+  axiom: FunctionalDataProperty(<http://example.org/nd#p>)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "9223372036854775806"^^xsd:integer)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "9223372036854775807"^^xsd:integer)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t6f-rational-denominator-long.ofn
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "1/9223372036854775807"^^owl:rational)
+  axiom: DataPropertyAssertion(<http://example.org/nd#p> <http://example.org/nd#a> "1/9223372036854775806"^^owl:rational)
+  axiom: Declaration(DataProperty(<http://example.org/nd#p>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+  axiom: FunctionalDataProperty(<http://example.org/nd#p>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+#### t7-disjoint-duplicate.ofn
+  axiom: ClassAssertion(<http://example.org/nd#A> <http://example.org/nd#a>)
+  axiom: DisjointClasses(<http://example.org/nd#A> <http://example.org/nd#B>)
+  axiom: Declaration(Class(<http://example.org/nd#A>))
+  axiom: Declaration(Class(<http://example.org/nd#B>))
+  axiom: Declaration(NamedIndividual(<http://example.org/nd#a>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t8a-owl-prefix-same.ofn
+  axiom: SubClassOf(<http://example.org/nd#A> owl:Thing)
+  axiom: Declaration(Class(<http://example.org/nd#A>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t8b-owl-prefix-other.ofn
+  axiom: Declaration(Class(<http://example.org/nd#A>))
+  axiom: Declaration(Class(<http://example.org/other#B>))
+  axiom: SubClassOf(<http://example.org/nd#A> <http://example.org/other#B>)
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t8c-no-prefix-control.ofn
+  axiom: SubClassOf(<http://example.org/nd#A> owl:Thing)
+  axiom: Declaration(Class(<http://example.org/nd#A>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t9a-topdata-declared.ofn
+  axiom: SubDataPropertyOf(<http://example.org/nd#d> owl:topDataProperty)
+  axiom: Declaration(DataProperty(owl:topDataProperty))
+  axiom: Declaration(DataProperty(<http://example.org/nd#d>))
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+#### t9b-topdata-domain-control.ofn
+  axiom: DataPropertyDomain(owl:topDataProperty <http://example.org/nd#C>)
+  axiom: Declaration(Class(<http://example.org/nd#C>))
+OWL2DLProfile inProfile=true
+ReasonerFactory: EXCEPTION IllegalArgumentException: Error: In OWL 2 DL, owl:topDataProperty is only allowed to occur in the super property position of SubDataPropertyOf axioms, but the ontology contains an axiom DataPropertyDomain(owl:topDataProperty <http://example.org/nd#C>) that violates this condition.
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true

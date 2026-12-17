@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html prefix="ex: http://example.org/v#">
+<head><title>t</title></head>
+<body about="http://example.org/A">
+<p property="ex:p1" lang="en-GB">well-formed tag en-GB</p>
+<p property="ex:p2" lang="e n!">ill-formed tag with space and exclamation mark</p>
+<p property="ex:p3" lang="123456789012">ill-formed tag, a subtag longer than eight characters</p>
+<p property="ex:p4" lang="-en">ill-formed tag with leading hyphen</p>
+<p property="ex:p5" xml:lang="not_a_tag">xml:lang with underscore</p>
+</body>
+</html>

@@ -1,0 +1,3 @@
+owlrl 7.6.2, served OWL-Time file + one interval with time:xsdDateTime
+triples about ex:i with predicate hasBeginning / hasEnd / hasDuration: []
+all predicates of ex:i: ['sameAs', 'type', 'xsdDateTime']

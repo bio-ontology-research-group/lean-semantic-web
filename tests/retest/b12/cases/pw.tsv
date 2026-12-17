@@ -1,0 +1,2 @@
+hosts(example.com)	://(([^/\?#]*)@)?([^:/\?#@]+\.)?(example\.com)(:([0-9]+))?/
+iripattern(example.com)	^[A-Za-z]+://([^:/\?#@]+\.)*example.com(:[0-9]+)?

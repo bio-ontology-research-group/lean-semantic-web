@@ -1,0 +1,10 @@
+# pyshacl 0.40.2: -s html_shacl_shapes.ttl data o15_data.ttl
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:path dct:conformsTo ; sh:severity sh:Violation ]
+	Focus Node: ex:rec
+	Result Path: dct:conformsTo
+	Message: More than 1 values on ex:rec->dct:conformsTo

@@ -1,0 +1,11 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <http://schema.org/> .
+@prefix ex: <http://example.org/> .
+ex:ds a dcat:Dataset ;
+  dct:hasVersion ex:ds1 ;          # deprecated in DCAT-AP 3
+  dct:isVersionOf ex:ds0 ;         # deprecated
+  owl:versionInfo "1.0" ;          # deprecated
+  dcat:isVersionOf ex:ds0 .        # inverse, should warn if no dcat:hasVersion
+ex:per a dct:PeriodOfTime ; schema:startDate "2020-01-01" ; schema:endDate "2021-01-01" .

@@ -1,0 +1,4 @@
+6	http://www.w3.org/2001/XMLSchema#int
+06	http://www.w3.org/2001/XMLSchema#int
+6	http://www.w3.org/2001/XMLSchema#integer
+6	http://www.w3.org/2001/XMLSchema#decimal

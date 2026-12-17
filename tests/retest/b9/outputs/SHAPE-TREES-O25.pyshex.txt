@@ -1,0 +1,2 @@
+pyshex 0.9.0 SHAPE-TREES-O25.ttl conforms=False   Testing ex:parent against shape https://w3id.org/shapetrees#DescriptionShape     Triples:       ex:parent skos:narrower ex:childA .       ex:parent 
+pyshex 0.9.0 SHAPE-TREES-O25-one.ttl conforms=True 

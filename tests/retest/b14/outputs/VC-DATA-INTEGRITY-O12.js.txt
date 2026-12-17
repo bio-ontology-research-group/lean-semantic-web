@@ -1,0 +1,6 @@
+multiformats base16 f0000ab -> bytes 0000ab (length 3) | integer 171n
+multiformats base16 f00ab -> bytes 00ab (length 2) | integer 171n
+multiformats base16 fab -> bytes ab (length 1) | integer 171n
+bytes 0000ab -> multiformats base58btc z113x -> multiformats decode 0000ab | CID Example 19 decoder 0000ab | integer 171n
+bytes 00ab -> multiformats base58btc z13x -> multiformats decode 00ab | CID Example 19 decoder 00ab | integer 171n
+bytes ab -> multiformats base58btc z3x -> multiformats decode ab | CID Example 19 decoder ab | integer 171n

@@ -1,0 +1,1 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:simpleType name='b'><xs:restriction base='xs:integer'><xs:maxInclusive value='10'/></xs:restriction></xs:simpleType><xs:simpleType name='t'><xs:restriction base='b'><xs:maxInclusive value='20'/></xs:restriction></xs:simpleType><xs:element name='e' type='t'/></xs:schema>

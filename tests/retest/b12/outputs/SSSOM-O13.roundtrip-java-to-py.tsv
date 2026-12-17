@@ -1,0 +1,21 @@
+# creator_label:
+# - 2026-01-01
+# - false
+# - 'a: b'
+# - 31
+# - 1e3
+# curie_map:
+#   EX: http://example.org/
+#   EY: http://example.org/y/
+#   owl: http://www.w3.org/2002/07/owl#
+#   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+#   rdfs: http://www.w3.org/2000/01/rdf-schema#
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+# license: http://creativecommons.org/licenses/by/4.0/
+# mapping_set_description: true
+# mapping_set_id: http://example.org/set
+# mapping_set_version: 1.1
+subject_id	predicate_id	object_id	mapping_justification
+EX:a	skos:exactMatch	EY:b	semapv:ManualMappingCuration

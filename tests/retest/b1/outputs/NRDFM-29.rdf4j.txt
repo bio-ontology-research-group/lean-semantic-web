@@ -1,0 +1,7 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+double|1.5E-3 => valid=true normalized=1.5E-3
+double|12e-2 => valid=true normalized=1.2E-1
+double|-1.5e+2 => valid=true normalized=-1.5E2
+double|3.0E0 => valid=true normalized=3.0E0
+float|2.5E-1 => valid=true normalized=2.5E-1
+double|1E-3 => valid=true normalized=1.0E-3

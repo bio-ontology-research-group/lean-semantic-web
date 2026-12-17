@@ -1,0 +1,6 @@
+# xmlschema 4.3.2 (xmlschema11)
+41a SCHEMA REJECTED: XMLSchemaParseError invalid restriction from 'required':  Schema component:    <xs:explicitTimezone xmlns:xs="http://www.w3.org/2001/XMLSchema" value="optional"
+41b SCHEMA REJECTED: XMLSchemaParseError invalid restriction from 'required':  Schema component:    <xs:explicitTimezone xmlns:xs="http://www.w3.org/2001/XMLSchema" value="optional"
+41c SCHEMA OK; <e xmlns:p='urn:x'>p:a</e> -> valid ; <e xmlns:q='urn:x'>q:a</e> -> invalid
+41d SCHEMA OK; <e>n1</e> -> valid ; <e>n2</e> -> invalid
+41e SCHEMA REJECTED: XMLSchemaParseError facet value can be only 'collapse':  Schema component:    <xs:whiteSpace xmlns:xs="http://www.w3.org/2001/XMLSchema" value="replace" />  Pat

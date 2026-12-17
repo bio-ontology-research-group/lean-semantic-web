@@ -1,0 +1,3 @@
+PREFIX : <http://ex.org/>
+SELECT ?d (COUNT(?s) AS ?n) (SUM(?s) AS ?sum) (AVG(?s) AS ?avg) (COUNT(DISTINCT ?s) AS ?nDistinct) (SUM(DISTINCT ?s) AS ?sumDistinct)
+WHERE { ?e :dept ?d ; :salary ?s } GROUP BY ?d

@@ -1,0 +1,1 @@
+ERROR Error Cannot find validator for constraint component http://www.w3.org/ns/shacl#SPARQLConstraintComponent

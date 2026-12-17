@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/> .
+ex:a ex:p ex:a1 . ex:a1 ex:q ex:a2 . ex:a2 ex:r "end-a" .
+ex:b ex:p ex:b1 .
+ex:c ex:p ex:c1 . ex:c1 ex:q ex:c2 .

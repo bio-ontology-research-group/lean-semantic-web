@@ -1,0 +1,13 @@
+owlrl 7.6.2 / rdflib 7.6.0
+--- rdfs:subClassOf qb:Attachable (after OWL RL closure) ---
+http://purl.org/NET/scovo#Dataset
+http://purl.org/NET/scovo#Item
+http://purl.org/linked-data/cube#Attachable
+http://purl.org/linked-data/cube#DataSet
+http://purl.org/linked-data/cube#Observation
+http://purl.org/linked-data/cube#Slice
+http://www.w3.org/2002/07/owl#Nothing
+--- ?x a qb:Attachable ---
+http://example.org/ds
+http://example.org/obs
+http://example.org/sl

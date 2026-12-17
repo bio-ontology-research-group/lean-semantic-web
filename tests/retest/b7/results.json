@@ -1,0 +1,723 @@
+{
+ "NOWLS-26": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "OWL/XML annotation assertion whose subject is an AbbreviatedIRI element with an undeclared prefix (and the attribute form as control)",
+   "file": "cases/NOWLS-26-undeclared.owx",
+   "text": "<?xml version=\"1.0\"?>\n<Ontology xmlns=\"http://www.w3.org/2002/07/owl#\" ontologyIRI=\"http://example.org/o\">\n  <Prefix name=\"ex\" IRI=\"http://example.org/ns#\"/>\n  <Declaration><AnnotationProperty IRI=\"http://example.org/ns#ap\"/></Declaration>\n  <AnnotationAssertion><AnnotationProperty IRI=\"http://example.org/ns#ap\"/><AbbreviatedIRI>zz:s</AbbreviatedIRI><Literal>v</Literal></AnnotationAssertion>\n</Ontology>\n"
+  },
+  "impls": [
+   {
+    "tool": "OWL API",
+    "version": "4.5.29 and 5.5.1",
+    "behaviour": "Refuses to load the document, both for the undeclared prefix in the element and in the attribute: 'Prefix name not defined: zz:'.",
+    "output": "== OWL API 4.5.29 : NOWLS-26-undeclared.owx\nPrefix name not defined: zz: (Line 5 column 113)        org.semanticweb.owlapi.owlxml.parser.OWLXMLParserHandler.getAbbreviatedIRI(OWLXMLParserHandler.java:401)\n== OWL API 4.5.29 : NOWLS-26-attr-undeclared.owx\nPrefix name not defined: zz: (Line 5 column 68)        org.semanticweb.owlapi.owlxml.parser.OWLXMLParserHandler.getAbbreviatedIRI(OWLXMLParserHandler.java:401)",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-horned-owl",
+    "version": "3.0.0",
+    "behaviour": "Loads the document and silently reads the undeclared prefix as part of an absolute IRI such as <zz:s>, for both the element and the attribute.",
+    "output": "== NOWLS-26-undeclared.owx\nAnnotationAssertion(<http://example.org/ns#ap> <zz:s> \"v\")\n== NOWLS-26-attr-undeclared.owx\nAnnotationAssertion(<zz:ap> <http://example.org/s> \"v\")",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "OWL API rejects the undeclared prefix in both forms, py-horned-owl accepts both; the element is not singled out by either.",
+  "summary": "An undeclared prefix inside an AbbreviatedIRI element is rejected by the OWL API exactly like in the attribute, while py-horned-owl accepts both and invents an IRI."
+ },
+ "NOWLS-37": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "document outside OWL 2 RL (union on the right of a subclass axiom) whose entailment A subClassOf D holds under the Direct Semantics",
+   "file": "cases/NOWLS-37-union.ttl",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n<http://example.org/d1> a owl:Ontology .\nex:A a owl:Class ; rdfs:subClassOf [ a owl:Class ; owl:unionOf ( ex:B ex:C ) ] .\nex:B a owl:Class ; rdfs:subClassOf ex:D .\nex:C a owl:Class ; rdfs:subClassOf ex:D .\nex:D a owl:Class .\n"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RL rules over rdflib)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Accepts the document without complaint (it takes any RDF graph) but does not derive the entailed subclass statement, and says nothing about not being able to decide it.",
+    "output": "errors: []\nex:A rdfs:subClassOf ex:D: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena OWL rule reasoners (micro, mini, full)",
+    "version": "5.2.0",
+    "behaviour": "Accept the document and do not derive the subclass statement in any of the three rule sets.",
+    "output": "reasoner=micro valid=true clean=true\nex:A rdfs:subClassOf ex:D: false\nreasoner=full valid=true clean=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT (via ROBOT)",
+    "version": "1.4.5.456 in ROBOT 1.9.11",
+    "behaviour": "Derives that A is a subclass of D.",
+    "output": "## ROBOT reason --reasoner hermit (inferred subclass axioms written; looking for A SubClassOf D)\nSubClassOf(<http://example.org/A> <http://example.org/D>)",
+    "cluster": "B"
+   },
+   {
+    "tool": "JFact (via ROBOT)",
+    "version": "4.0.4 in ROBOT 1.9.11",
+    "behaviour": "Derives that A is a subclass of D.",
+    "output": "## ROBOT reason --reasoner jfact (inferred subclass axioms written; looking for A SubClassOf D)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Rule-based RL engines return no derivation for an entailment that DL reasoners find; no tool offers a Direct-Semantics RL checker of the kind the text describes.",
+  "summary": "RL rule engines accept the full document but only derive part of what the Direct Semantics entails, so a Direct-Semantics RL checker that never says Unknown would have to be a complete DL reasoner, which none of the rule engines is."
+ },
+ "NOWLS-38": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Profiles witness: O1 has a qualified data max-cardinality 1 on a property with two values (inconsistent under the Direct Semantics), O2 asks for ex:a a ex:B",
+   "file": "cases/NOWLS-38-o1.ttl",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/o1> a owl:Ontology .\nex:A a owl:Class . ex:B a owl:Class . ex:dp a owl:DatatypeProperty .\nex:A rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:dp ;\n    owl:maxQualifiedCardinality \"1\"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:integer ] .\nex:a a ex:A ; ex:dp 5, 6 .\n"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RL rules over rdflib)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Derives no inconsistency and does not derive that ex:a is a ex:B, in all three rule sets; a checker following the Note would return False.",
+    "output": "OWLRL_Semantics: triples=155 errors=0\nOWLRL_Extension: triples=217 errors=0\nex:a rdf:type ex:B: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena OWL rule reasoners (micro, mini, full)",
+    "version": "5.2.0",
+    "behaviour": "Report the data as valid and consistent and do not derive that ex:a is a ex:B.",
+    "output": "reasoner=micro valid=true clean=true\nex:a rdf:type ex:B: false\nreasoner=full valid=true clean=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT (via ROBOT)",
+    "version": "1.4.5.456 in ROBOT 1.9.11",
+    "behaviour": "Finds the ontology inconsistent, so it entails everything, including O2.",
+    "output": "## ROBOT reason --reasoner hermit\n2026-12-12 08:43:00,023 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations",
+    "cluster": "B"
+   },
+   {
+    "tool": "JFact (via ROBOT)",
+    "version": "4.0.4 in ROBOT 1.9.11",
+    "behaviour": "Finds the ontology inconsistent.",
+    "output": "## ROBOT reason --reasoner jfact",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Rule engines see nothing to derive and would answer False; DL reasoners find the first ontology inconsistent, so the entailment holds.",
+  "summary": "On a pair that meets the Note's conditions, the RL rule engines derive nothing while DL reasoners find the ontology inconsistent, so answering False because nothing was derived is wrong here; this shows the Note's claim fails, not which missing link in the argument is responsible."
+ },
+ "NOWLS-40": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OWL/XML document that meets the RL grammar but breaks a DL restriction (transitive property in a max-cardinality), plus an EL document that is not valid against the XML schema",
+   "file": "cases/NOWLS-40-rl-nonsimple.owx",
+   "text": "<?xml version=\"1.0\"?>\n<Ontology xmlns=\"http://www.w3.org/2002/07/owl#\" ontologyIRI=\"http://example.org/o\">\n  <Prefix name=\"ex\" IRI=\"http://example.org/ns#\"/>\n  <Declaration><Class abbreviatedIRI=\"ex:A\"/></Declaration>\n  <Declaration><ObjectProperty abbreviatedIRI=\"ex:p\"/></Declaration>\n  <TransitiveObjectProperty><ObjectProperty abbreviatedIRI=\"ex:p\"/></TransitiveObjectProperty>\n  <SubClassOf>\n    <Class abbreviatedIRI=\"ex:A\"/>\n    <ObjectMaxCardinality cardinality=\"1\"><ObjectProperty abbreviatedIRI=\"ex:p\"/></ObjectMaxCardinality>\n  </SubClassOf>\n</Ontology>\n"
+  },
+  "impls": [
+   {
+    "tool": "OWL API profile checker",
+    "version": "4.5.29 and 5.5.1",
+    "behaviour": "For the transitive-property document it reports not RL and not DL ('Use of non-simple property in a restriction'), the same as for the RDF/XML copy, although the XML clause only asks for the profile definition. Only the OWL API was available as a profile checker, so there is no second independent implementation.",
+    "output": "== OWL API 4.5.29\nNOWLS-40-rl-nonsimple.owx RL inProfile=false\nUse of non-simple property in a restriction: ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thing) [SubClassOf(<http://example.org/ns#A> ObjectMaxCardinality(1 <http://example.org/ns#p> owl:Thin",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API profile checker",
+    "version": "4.5.29 and 5.5.1",
+    "behaviour": "For the EL document with a stray attribute that fails schema validation, it loads the document and reports it inside DL, EL, QL and RL, i.e. no schema check takes place.",
+    "output": "NOWLS-40-el-schema-invalid.owx DL inProfile=true\nNOWLS-40-el-schema-invalid.owx EL inProfile=true\nNOWLS-40-el-schema-invalid.owx RL inProfile=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JDK 21 XML Schema validator and lxml 6.2.1 (libxml2)",
+    "version": "JDK 21.0.11 / lxml 6.2.1",
+    "behaviour": "Both confirm that the stray-attribute document is invalid against the OWL 2 XML schema (and the other document valid).",
+    "output": "NOWLS-40-el-schema-invalid.owx: INVALID cvc-complex-type.3.2.2: Attribute 'bogusAttribute' is not allowed to appear in element 'Ontology'.\nNOWLS-40-rl-nonsimple.owx: VALID\ncases/NOWLS-40-el-schema-invalid.owx INVALID: cases/NOWLS-40-el-schema-invalid.owx:2:0:ERROR:SCHEMASV:SCHEMAV_CVC_COMPLEX_TYPE_3_2_1: Element '{http://www.w3.org/2002/07/owl#}Ontology', attribute 'bogusAttribute': The attribute 'bogusAttribute' is not allowed.",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The OWL API applies the DL restrictions to XML documents when checking a profile although the XML clause does not require it, but it does not check the XML schema at all."
+ },
+ "OWLSTRUCT-2": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "ontology that redefines the built-in datatype xsd:byte as integers at least 200 and asserts the value 5 of type xsd:byte",
+   "file": "cases/OWLSTRUCT-2d-redefine-byte-with-value.ofn",
+   "text": "Prefix(:=<http://example.org/n#>)\nPrefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)\nOntology(<http://example.org/n/ds1d>\nDeclaration(Datatype(xsd:byte))\nDeclaration(DataProperty(:p)) Declaration(NamedIndividual(:a))\nDatatypeDefinition(xsd:byte DatatypeRestriction(xsd:integer xsd:minInclusive \"200\"^^xsd:integer))\nDataPropertyRange(:p xsd:byte)\nDataPropertyAssertion(:p :a \"5\"^^xsd:byte)\n)\n"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "Uses the ontology's definition of xsd:byte instead of the built-in one: inconsistent, because 5 is not at least 200.",
+    "output": "#### OWLSTRUCT-2d-redefine-byte-with-value.ofn\nReasonerFactory HermiT 1.4.1.513: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Same as HermiT: inconsistent.",
+    "output": "#### OWLSTRUCT-2d-redefine-byte-with-value.ofn\nOpenlletReasonerFactory Openllet 0.0.0: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Ignores the datatype definition and uses the built-in xsd:byte: consistent.",
+    "output": "#### OWLSTRUCT-2d-redefine-byte-with-value.ofn\nJFactFactory JFact 1.2.1: consistent=true",
+    "cluster": "B"
+   },
+   {
+    "tool": "Konclude",
+    "version": "0.7.0-1138",
+    "behaviour": "Ignores the datatype definition: consistent. (It also ignores a definition of a fresh datatype, so it is not using the built-in meaning on purpose.)",
+    "output": "#### OWLSTRUCT-2d-redefine-byte-with-value.ofn\n{info} 08:46:25:351 >> Ontology 'cases/OWLSTRUCT-2d-redefine-byte-with-value.ofn' is consistent.",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Reasoners that honour datatype definitions let the ontology's definition override the built-in datatype and report inconsistency; reasoners that ignore definitions keep the built-in meaning and report consistency.",
+  "summary": "Redefining a built-in datatype in the ontology gives opposite answers: HermiT and Openllet let the ontology's definition replace the built-in one and find a contradiction, JFact and Konclude use the built-in one and find none, so the answer does depend on which datatype map the reasoner brings."
+ },
+ "OWLSTRUCT-3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "the same two facet restrictions (min exclusive 5, max exclusive 6) applied once to xsd:integer and once to xsd:decimal",
+   "file": "cases/OWLSTRUCT-3-decimal.ofn",
+   "text": "Prefix(:=<http://example.org/n#>)\nPrefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)\nOntology(<http://example.org/n/fs-decimal>\nDeclaration(DataProperty(:p)) Declaration(NamedIndividual(:a))\nClassAssertion(DataSomeValuesFrom(:p DatatypeRestriction(xsd:decimal xsd:minExclusive \"5\"^^xsd:integer xsd:maxExclusive \"6\"^^xsd:integer)) :a)\n)\n"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "Treats the facets per datatype: no integer lies strictly between 5 and 6 (inconsistent), but decimals do (consistent).",
+    "output": "#### OWLSTRUCT-3-decimal.ofn\nReasonerFactory HermiT 1.4.1.513: consistent=true\n#### OWLSTRUCT-3-integer.ofn\nReasonerFactory HermiT 1.4.1.513: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Same as HermiT.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=true\nOpenlletReasonerFactory Openllet 0.0.0: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "Konclude",
+    "version": "0.7.0-1138",
+    "behaviour": "Same as HermiT.",
+    "output": "{info} 08:46:57:474 >> Ontology 'cases/OWLSTRUCT-3-decimal.ofn' is consistent.\n{info} 08:46:57:497 >> Ontology 'cases/OWLSTRUCT-3-integer.ofn' is inconsistent.",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Answers inconsistent also for decimals, i.e. it applies the integer meaning of the facet bounds to xsd:decimal (a bug unrelated to the wording, but on the same input).",
+    "output": "JFactFactory JFact 1.2.1: consistent=false",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "HermiT, Openllet and Konclude evaluate the facets separately for each datatype; JFact treats decimal bounds like integer bounds.",
+  "summary": "Three of four reasoners give the facet pair a different meaning per datatype, as the text cannot express with a single facet function; JFact gets xsd:decimal wrong on the same input. ELK was left out because it ignores datatypes."
+ },
+ "NOWL-26": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the function written exactly as in 5.1.3 (return type xs:language) and called on a literal without a language tag",
+   "file": "cases/NOWL-26-lang-notag.xq",
+   "text": "xquery version \"3.1\";\ndeclare function local:lang-from-PlainLiteral($arg as xs:string) as xs:language {\n  if (contains($arg, \"@\")) then xs:language(replace($arg, \"^.*@\", \"\")) else \"\"\n};\nlocal:lang-from-PlainLiteral(\"Padre\")\n"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XQuery 3.1)",
+    "version": "12.5",
+    "behaviour": "Raises a type error when the function returns the empty string: 'required item type of the result ... is xs:language. The supplied value is of type xs:string'. The tagged case works; a variant declared as returning xs:string works.",
+    "output": "## cases/NOWL-26-lang-notag.xq\nXPTY0004  The required item type of the result of a call to local:lang-from-PlainLiteral\n## cases/NOWL-26-lang-notag-string-control.xq",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath (XPath 3.1)",
+    "version": "5.1.4",
+    "behaviour": "Same type error XPTY0004 ('does not match sequence type xs:language'); the tagged case returns 'es'; the xs:string variant returns the empty string.",
+    "output": "no tag (as written in 5.1.3) -> ERROR ElementPathTypeError inline function at line 1, column 1: [err:XPTY0004] '' does not match sequence type xs:language\ntag present -> ['es']\nno tag, return type xs:string (control) -> ['']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Written as declared, the function fails with a type error on a literal without a language tag in both XQuery/XPath processors; no existing implementation of the PlainLiteral functions was found, so the function was transcribed from the text."
+ },
+ "NPROF-1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "RL ontology with a complement on the right of a subclass axiom (and controls: complement of a universal restriction, complement on the left)",
+   "file": "cases/NPROF-1-complement-of-class.ofn",
+   "text": "Prefix(:=<http://example.org/n#>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nOntology(<http://example.org/n/rl-compl>\nDeclaration(Class(:A)) Declaration(Class(:B)) Declaration(ObjectProperty(:p))\nSubClassOf(:A ObjectComplementOf(:B))\n)\n"
+  },
+  "impls": [
+   {
+    "tool": "OWL API RL profile checker",
+    "version": "3.5.7",
+    "behaviour": "Accepts a complement of a class (and of a union and existential) on the right, i.e. reads the production as the defined complement production; rejects the complement of a universal restriction and any complement on the left.",
+    "output": "== OWL API 3.5.7\nNPROF-1-complement-of-class.ofn RL inProfile=true\nNPROF-1-complement-of-subclassexpr.ofn RL inProfile=true\nNPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API RL profile checker",
+    "version": "4.5.29",
+    "behaviour": "Same verdicts as 3.5.7.",
+    "output": "== OWL API 4.5.29\nNPROF-1-complement-of-class.ofn RL inProfile=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API RL profile checker",
+    "version": "5.5.1",
+    "behaviour": "Same verdicts as 3.5.7.",
+    "output": "== OWL API 5.5.1\nNPROF-1-complement-of-class.ofn RL inProfile=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The grammar uses a name that is defined nowhere (the defined one is superObjectComplementOf), yet the checker silently reads the undefined production as the defined complement production, accepting exactly the complements that the defined production allows; only the OWL API was available as a profile checker."
+ },
+ "NPROF-5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "QL ontology with DataSomeValuesFrom over two data properties and one unary data range (control: one property)",
+   "file": "cases/NPROF-5-nary-two-properties.ofn",
+   "text": "Prefix(:=<http://example.org/n#>)\nPrefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)\nOntology(<http://example.org/n/q1>\nDeclaration(Class(:A)) Declaration(DataProperty(:p)) Declaration(DataProperty(:q))\nSubClassOf(:A DataSomeValuesFrom(:p :q xsd:integer))\n)\n"
+  },
+  "impls": [
+   {
+    "tool": "OWL API (functional-syntax parser)",
+    "version": "4.5.29 and 5.5.1",
+    "behaviour": "Refuses to parse the two-property form ('Encountered unexpected token xsd:integer'), so no profile verdict is possible; the one-property control is accepted and is in QL.",
+    "output": "== OWL API 4.5.29 : NPROF-5-nary-two-properties.ofn\nEncountered \" <PNAME_LN> \"xsd:integer \"\" at line 5, column 41.",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API (3.5.7, 4.5.29, 5.5.1 profile checker run)",
+    "version": "3.5.7 / 4.5.29 / 5.5.1",
+    "behaviour": "Same: the two-property document cannot be loaded; the control passes the QL check.",
+    "output": "NPROF-5-nary-two-properties.ofn LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NPROF-5-nary-two-properties.ofn\nNPROF-5-unary-control.ofn QL inProfile=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-horned-owl",
+    "version": "3.0.0",
+    "behaviour": "Refuses the two-property form with an explicit message that it does not support data property chaining in DataSomeValuesFrom; accepts the control.",
+    "output": "LOAD-ERROR ValueError Failed to open ontology: ValidityError(\"horned-owl does not support data property chaining in `DataSomeValuesFrom` (line 5, column 37)\", ByteSpan(237..239))",
+    "cluster": "A"
+   },
+   {
+    "tool": "funowl",
+    "version": "0.2.3",
+    "behaviour": "Parses the two-property form without complaint and keeps both properties; no profile check exists in this tool.",
+    "output": "== funowl NPROF-5-nary-two-properties.ofn\nparsed: SubClassOf( :A DataSomeValuesFrom( :p :q xsd:integer ) ) )",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "funowl parses the several-property form, the OWL API and py-horned-owl reject it, so no QL checker ever has to decide whether it belongs to QL.",
+  "summary": "Of the tools tried, only the funowl parser reads the several-property form that the structural grammar allows; the profile checker never sees it, so the QL appendix's single-property form and the QL section's reference to the structural form cannot be told apart in practice."
+ },
+ "NORDF-4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "class defined by a restriction with owl:onProperties over two data properties and a (made-up) binary datatype; one individual with both properties",
+   "file": "cases/NORDF-4-onproperties.ttl",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/o> a owl:Ontology .\nex:p1 a owl:DatatypeProperty . ex:p2 a owl:DatatypeProperty .\nex:C a owl:Class ;\n   owl:equivalentClass [ a owl:Restriction ; owl:onProperties ( ex:p1 ex:p2 ) ; owl:someValuesFrom ex:R2 ] .\nex:R2 a rdfs:Datatype .\nex:x a owl:NamedIndividual ; ex:p1 1 ; ex:p2 2 .\n"
+  },
+  "impls": [
+   {
+    "tool": "OWL API",
+    "version": "4.5.29 and 5.5.1",
+    "behaviour": "Logs 'Entity not properly recognized' and replaces the restriction by a placeholder class (EquivalentClasses(C, error#Error1)): the n-ary restriction is not understood.",
+    "output": "2026-12-12 08:48:08,013 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error1 for type Class\nEquivalentClasses(<http://example.org/C> <http://org.semanticweb.owlapi/error#Error1>)",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-horned-owl",
+    "version": "3.0.0",
+    "behaviour": "Silently drops the whole equivalence axiom; only declarations and the two data assertions remain.",
+    "output": "DeclareClass Declaration(Class(<http://example.org/C>))\nDataPropertyAssertion DataPropertyAssertion(<http://example.org/p1> <http://example.org/x> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+    "cluster": "B"
+   },
+   {
+    "tool": "owlready2",
+    "version": "0.51",
+    "behaviour": "Reads half of it: the class becomes 'EquivalentTo None.some(R2)', i.e. a restriction with no property.",
+    "output": "example.org.C EquivalentTo None.some(example.org.R2)",
+    "cluster": "C"
+   },
+   {
+    "tool": "owlrl (RL rules)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Raises no error and derives nothing about the individual's membership in the class.",
+    "output": "errors: []\nex:x rdf:type ex:C: False",
+    "cluster": "D"
+   },
+   {
+    "tool": "Apache Jena OWL rule reasoners (micro, full)",
+    "version": "5.2.0",
+    "behaviour": "Report no problem and derive nothing about membership.",
+    "output": "reasoner=micro valid=true clean=true\nex:x rdf:type ex:C: false\nreasoner=full valid=true clean=true",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Four different ways of not supporting owl:onProperties: error placeholder, dropped axiom, a restriction without property, and ignored triples.",
+  "summary": "No tool implements the optional n-ary restriction; each one copes differently (error placeholder, silent drop, half a restriction, or ignoring it), so the undefined tuple condition never has to be evaluated."
+ },
+ "NORDF-5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "datatype ex:D = xsd:integer with minInclusive 5, plus the statement that xsd:minInclusive owl:sameAs xsd:maxInclusive, and the literal \"7\"^^ex:D",
+   "file": "cases/NORDF-5-7-sameas.ttl",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/o> a owl:Ontology .\nex:D a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:minInclusive 5 ] ) .\nex:x ex:p \"7\"^^ex:D .\nxsd:minInclusive owl:sameAs xsd:maxInclusive .\n"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RL rules with datatype extension)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Evaluates the facets by their IRI only: the literal 3 below the bound is reported as ill-typed (control), and the literal 7 is accepted with and without the sameAs statement, so the co-denotation of the facet IRIs has no effect.",
+    "output": "## NORDF-5-3-below\nLexical value of the literal '3' does not match its datatype (http://example.org/D)\n## NORDF-5-7-sameas\nOWLRL_Extension: triples=196 errors=0",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena OWL rule reasoner (full)",
+    "version": "5.2.0",
+    "behaviour": "Does not evaluate facets at all: reports no problem for a value below the bound (control) and none for the sameAs case.",
+    "output": "## NORDF-5-3-below\n## NORDF-5-7-sameas\nreasoner=full valid=true clean=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only tool that evaluates facets matches them by IRI and ignores a sameAs between facet IRIs, so the case where the facet function would not be a function never arises; DL tools cannot state such a sameAs at all."
+ },
+ "XOWL-4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "version 1 of a series with version IRI equal to the ontology IRI; version 2 is then published at the ontology IRI; a third ontology imports the ontology IRI",
+   "file": "cases/XOWL-4-v1-with-vi-equal-oi.ofn",
+   "text": "Prefix(:=<http://example.org/n#>)\nOntology(<http://example.org/series/o> <http://example.org/series/o>\nDeclaration(Class(:V1))\nSubClassOf(:V1 :Base)\n)\n"
+  },
+  "impls": [
+   {
+    "tool": "OWL API",
+    "version": "4.5.29",
+    "behaviour": "Following the publishing convention (the new document replaces the one at the ontology IRI), the import of that IRI now brings in version 2 (class V2) instead of version 1; version 1 can no longer be reached by its own version IRI, which is the same IRI. Loading both versions into one manager when both use the same IRI for ontology and version fails with 'Ontology already exists'.",
+    "output": "== OWL API 4.5.29 : v1 had version IRI = ontology IRI (<o>); v2 is now the document published at <o>; a user's import of <o> meant v1\nimport resolved to OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms [SubClassOf(<http://example.org/n#V2> <http://example.org/n#Base>)]",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API",
+    "version": "5.5.1",
+    "behaviour": "Same result as 4.5.29.",
+    "output": "== OWL API 5.5.1 : v1 had version IRI = ontology IRI (<o>); v2 is now the document published at <o>; a user's import of <o> meant v1\nimport resolved to OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms [SubClassOf(<http://example.org/n#V2> <http://example.org/n#Base>)]",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API (same-ID check)",
+    "version": "4.5.29",
+    "behaviour": "Two versions that both use the ontology IRI as version IRI cannot live in one manager; versions with distinct version IRIs can.",
+    "output": "== OWL API 4.5.29 : version IRI equal to ontology IRI (two versions v1, v2 of one series, loaded into one manager)\nFAILED XOWL-4-same-v2.ofn: OWLOntologyAlreadyExistsException: Ontology already exists. OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>))\n== OWL API 4.5.29 : distinct version IRIs (control)\nloaded XOWL-4-diff-v2.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms=2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Once a newer version replaces the document at the ontology IRI, a link that was meant to reach the older version through its version IRI (equal to the ontology IRI) resolves to the newer one, so the two recommendations cannot both be met; only the OWL API was tested because no other tool resolves imports."
+ },
+ "NVOC-12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "an activity and a wasStartedBy statement for it with different start times (t1 versus t3) and different attribute lists",
+   "text": "activity(a,t1,t2,[q])\nwasStartedBy(s,a,e,a1,t3,[p1])   % start time t3 differs from t1; attribute lists [q] and [p1] differ\n(control: same start time t1, attribute list [p1])",
+   "file": "cases/NVOC-12-tests.json"
+  },
+  "impls": [
+   {
+    "tool": "Cheney's PROV-CONSTRAINTS checker (Prolog), run on SWI-Prolog 10.1.7 (swipl-wasm 7.0.10)",
+    "version": "checker of Feb 2013; only change: a local subset/2 with the old behaviour",
+    "behaviour": "Reports the document invalid whenever the start times differ, also when the two attribute lists are different, i.e. it uses separate attribute variables (as in the neighbouring constraints) and not the shared name printed in the text. Only this one open-source validator was found, so there is no second implementation.",
+    "output": "control: start time agrees, attribute lists differ => normalised document is not invalid\nstart times differ, attribute lists differ ([] versus [p1]) => normalised document is invalid(...)\nstart times differ, activity attributes [q] versus [p1] => normalised document is invalid(...)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The reference checker applies unique-startTime regardless of the attribute lists, i.e. it silently repairs the shared variable name; no other validator was available to compare."
+ },
+ "NVOC-26": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "served OWL-Time ontology plus the single statement ex:t1 time:intervalDuring ex:t2",
+   "file": "cases/NVOC-26-data.ttl",
+   "text": "@prefix time: <http://www.w3.org/2006/time#> .\n@prefix ex: <http://example.org/> .\nex:t1 a time:ProperInterval . ex:t2 a time:ProperInterval .\nex:t1 time:intervalDuring ex:t2 .\n"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RL rules)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Derives ex:t1 time:intervalIn ex:t2, i.e. uses the published file, where intervalDuring is a sub-property of intervalIn, although the entry for intervalDuring does not list it.",
+    "output": "ex:t1 time:intervalIn ex:t2: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "Entails the intervalIn statement.",
+    "output": "ReasonerFactory HermiT 1.4.1.513: consistent=true entails(intervalIn)=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Entails the intervalIn statement.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(intervalIn)=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Entails the intervalIn statement.",
+    "output": "JFactFactory JFact 1.2.1: consistent=true entails(intervalIn)=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool works from the published file, in which intervalDuring is under intervalIn, so the omission in the printed entry has no effect on tools (they cannot see the document text)."
+ },
+ "NVOC-30": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "served OWL-Time ontology with ex:t1 intervalIn ex:t2 and ex:t1 intervalEquals ex:t2 (equal intervals)",
+   "file": "cases/NVOC-30-data.ttl",
+   "text": "@prefix time: <http://www.w3.org/2006/time#> .\n@prefix ex: <http://example.org/> .\nex:t1 a time:ProperInterval . ex:t2 a time:ProperInterval .\nex:t1 time:intervalIn ex:t2 .\nex:t1 time:intervalEquals ex:t2 .\n"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "Reports the data inconsistent because intervalIn is declared disjoint from intervalEquals, i.e. follows the strict definition of section 4.2, not the weaker link-relation text of section 6 that would admit equal intervals. The data with intervalIn alone is consistent.",
+    "output": "# NVOC-30-control\nReasonerFactory HermiT 1.4.1.513: consistent=true entails(intervalIn)=true\n# NVOC-30-data\nReasonerFactory HermiT 1.4.1.513: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Same: inconsistent.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Same: inconsistent.",
+    "output": "JFactFactory JFact 1.2.1: consistent=false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only software that interprets these relations, the OWL-Time ontology in reasoners, follows the strict section 4.2 definition; no consumer of the weaker section 6 link-relation wording exists, so only the ontology side could be checked (and only intervalIn, not the overlap relations)."
+ },
+ "NVOCB-7": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "served SOSA-OBOE alignment plus 'o1 usesMethod m1'; second file rewrites the alignment as the table prints it (equivalent property, subclass)",
+   "file": "cases/NVOCB-7-file-reading.ttl",
+   "text": "@prefix dc: <http://purl.org/dc/elements/1.1/> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix oboe-core: <http://ecoinformatics.org/oboe/oboe.1.0/oboe-core.owl#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix schema1: <http://schema.org/> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix sosa: <http://www.w3.org/ns/sosa/> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix vann: <http://purl.org/vocab/vann/> .\n@prefix voaf: <http://purl.org/vocommons/voaf#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\nsosa:ActuatableProperty a rdfs:Class,\n        owl:Class ;\n    rdfs:label \"Actuatable Property\"@en ;\n    rdfs:comment \"An actuatable quality (property, characteristic) of a FeatureOfInterest.\"@en ;\n    rdfs:isDefinedBy sosa: ;\n    skos:definition \"An actuatable quality (property, characteristic) of a FeatureOfInterest.\"@en ;\n    skos:example \"A window actuator acts by changing the state between a frame and a window. The ability of the window to be opened and closed is its ActuatableProperty.\"@en .\n\nsosa:Actuation a rdfs:Class,\n        owl:Class ;\n    rdfs:label \"Actuation\"@en ;\n    rdfs:comment \"An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator.\"@en ;\n    rdfs:isDefinedBy sosa: ;\n    skos:definition \"An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator.\"@en ;\n    skos:example \"The activity of automatically closing a window if the temperature in a room drops below 20 degree Celsius. The activity is the Actuation and the device that closes the window is the Actuator. The Procedure is the rule, plan, or specification that defines the conditions that triggers the Actuation, here a drop in temperature. \"@en .\n\nsosa:Actuator a rdfs:Class,\n        owl:Class ;\n    rdfs:label \"Actuator\"@en ;\n    rdfs:comment \"A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world.\"@en ;\n    rdfs:isDefinedBy sosa: ;\n    skos:definition \"A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world.\"@en ;\n    skos:example \"A window actuator for automatic window control, i.e., opening or closing the window.\"@en .\n\nsosa:FeatureOfInterest a rdfs:Class,"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "With the published alignment (sub-properties) it does not conclude that o1 usesProtocol m1. With the alignment rewritten as the table prints it, it does conclude so, i.e. usesProtocol and usesMethod become interchangeable.",
+    "output": "# file reading: data 'o1 usesMethod m1'; is 'o1 usesProtocol m1' entailed?\nReasonerFactory HermiT 1.4.1.513: consistent=true entails(usesProtocol)=false\n# table reading: data 'o1 usesMethod m1'; is 'o1 usesProtocol m1' entailed?\nReasonerFactory HermiT 1.4.1.513: consistent=true entails(usesProtocol)=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Same two answers as HermiT.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(usesProtocol)=false\nOpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(usesProtocol)=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Same two answers as HermiT.",
+    "output": "JFactFactory JFact 1.2.1: consistent=true entails(usesProtocol)=false\nJFactFactory JFact 1.2.1: consistent=true entails(usesProtocol)=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Software only ever reads the published file, which has sub-properties as the sentence says, so the table's wording has no effect; a hand-made file following the table literally does make the two OBOE properties interchangeable in every reasoner."
+ },
+ "NVOCB-9": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "individual typed as both ObservationProcedure and SamplingProcedure; the published O&M alignment versus a copy cut down to what the table prints",
+   "file": "cases/NVOCB-9-file-reading.ttl",
+   "text": "@prefix dc: <http://purl.org/dc/elements/1.1/> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix iso19156-om: <http://def.isotc211.org/iso19156/2011/Observation#> .\n@prefix iso19156-sfs: <http://def.isotc211.org/iso19156/2011/SpatialSamplingFeature#> .\n@prefix iso19156-sp: <http://def.isotc211.org/iso19156/2011/Specimen#> .\n@prefix iso19156_gfi: <http://def.isotc211.org/iso19156/2011/GeneralFeatureInstance#> .\n@prefix iso19156_sf: <http://def.isotc211.org/iso19156/2011/SamplingFeature#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix schema1: <http://schema.org/> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix sosa: <http://www.w3.org/ns/sosa/> .\n@prefix sosa-om: <http://www.w3.org/ns/sosa/om#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix vann: <http://purl.org/vocab/vann/> .\n@prefix voaf: <http://purl.org/vocommons/voaf#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\nsosa:ActuatableProperty a rdfs:Class,\n        owl:Class ;\n    rdfs:label \"Actuatable Property\"@en ;\n    rdfs:comment \"An actuatable quality (property, characteristic) of a FeatureOfInterest.\"@en ;\n    rdfs:isDefinedBy sosa: ;\n    skos:definition \"An actuatable quality (property, characteristic) of a FeatureOfInterest.\"@en ;\n    skos:example \"A window actuator acts by changing the state between a frame and a window. The ability of the window to be opened and closed is its ActuatableProperty.\"@en .\n\nsosa:Actuation a rdfs:Class,\n        owl:Class ;\n    rdfs:label \"Actuation\"@en ;\n    rdfs:comment \"An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator.\"@en ;\n    rdfs:isDefinedBy sosa: ;\n    skos:definition \"An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator.\"@en ;\n    skos:example \"The activity of automatically closing a window if the temperature in a room drops below 20 degree Celsius. The activity is the Actuation and the device that closes the window is the Actuator. The Procedure is the rule, plan, or specification that defines the conditions that triggers the Actuation, here a drop in temperature. \"@en .\n\nsosa:Actuator a rdfs:Class,\n        owl:Class ;\n    rdfs:label \"Actuator\"@en ;\n    rdfs:comment \"A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world.\"@en ;"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "With the published alignment the data is inconsistent (the three procedure classes are pairwise disjoint in the file); with the file reduced to what the table prints it is consistent.",
+    "output": "# file reading: individual p typed as both ObservationProcedure and SamplingProcedure\nReasonerFactory HermiT 1.4.1.513: consistent=false\n# table reading: individual p typed as both ObservationProcedure and SamplingProcedure\nReasonerFactory HermiT 1.4.1.513: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Same two answers as HermiT.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=false\nOpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Same two answers as HermiT.",
+    "output": "JFactFactory JFact 1.2.1: consistent=false\nJFactFactory JFact 1.2.1: consistent=true entails(http://www.w3.org/ns/sosa/usedProcedure)=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / OWL API",
+    "version": "1.9.11 / 4.5.29",
+    "behaviour": "Cannot read the file's 'Procedure equivalent to a disjoint union' (an anonymous class carrying disjointUnionOf) and reports that triple as unparsed; only the pairwise disjointness is used.",
+    "output": "2026-12-12 08:55:30,118 ERROR org.obolibrary.robot.IOHelper - Input ontology contains 5 triple(s) that could not be parsed:\n- _:genid-nodeid-node1k9kd46tfx1 <http://www.w3.org/2002/07/owl#disjointUnionOf> _:genid-nodeid-node1k9kd46tfx2.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Tools read the published file, whose extra disjointness is what makes doubly-typed procedures inconsistent; the table never reaches any tool, so its omission and the missing non-normative marker have no effect on software (the disjoint-union triple itself is not even parsed)."
+ },
+ "NVOCB-25": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "a period of time whose end date is the string 'banana' (not a date), with the range as the document describes it (union of date and date-time datatypes) versus the file's rdfs:Literal",
+   "file": "cases/NVOCB-25-minimal-union-range.ofn",
+   "text": "Prefix(:=<http://example.org/n#>)\nPrefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)\nOntology(<http://example.org/n/dcat-min>\nDeclaration(DataProperty(:endDate)) Declaration(NamedIndividual(:pt))\nDataPropertyRange(:endDate DataUnionOf(xsd:date xsd:dateTime xsd:gYear xsd:gYearMonth))\nDataPropertyAssertion(:endDate :pt \"banana\"^^xsd:string)\n)\n"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "Finds the data consistent although the string is no date: xsd:date, xsd:gYear and xsd:gYearMonth are not in the OWL 2 datatype map and are not checked. With the range reduced to xsd:dateTime (in the map) the data is inconsistent. With the file's range (any literal) the data is consistent.",
+    "output": "# NVOCB-25-minimal-union-range.ofn\nReasonerFactory HermiT 1.4.1.513: consistent=true\n# NVOCB-25-minimal-datetime-range.ofn\nReasonerFactory HermiT 1.4.1.513: consistent=false",
+    "cluster": "A"
+   },
+   {
+    "tool": "Konclude",
+    "version": "0.7.0-1138",
+    "behaviour": "Same as HermiT: consistent for the union of date datatypes.",
+    "output": "Ontology 'cases/NVOCB-25-minimal-union-range.ofn' is consistent.",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4 (reports 1.2.1)",
+    "behaviour": "Consistent for the union of date datatypes (crashes with an internal error on the full published file, so only the small input was used).",
+    "output": "JFactFactory JFact 1.2.1: consistent=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Finds the data inconsistent for the union of date datatypes, i.e. it enforces the document's date typing, which the published file does not state.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=false",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Openllet enforces a range of xsd:date-like datatypes; HermiT, JFact and Konclude cannot check datatypes outside the OWL 2 map and accept anything.",
+  "summary": "The file only says Literal, so nothing is enforced from it; if the document's date typing were added, Openllet would reject non-date values while the other reasoners would not even notice because most of those date datatypes are outside the OWL 2 datatype map."
+ },
+ "NVOCB-29": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "the same DCAT file with first/last used both as in Example 38 (on the series) and as the definition reads (on a member of the series, pointing to the first member)",
+   "file": "cases/NVOCB-29-patterns.ttl",
+   "text": "# pattern X: Example 38 of the document, first/last on the series itself\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix ex: <http://example.org/> .\nex:budget a dcat:DatasetSeries ; dcat:first ex:budget-2018 ; dcat:last ex:budget-2020 .\nex:budget-2018 a dcat:Dataset ; dcat:inSeries ex:budget .\nex:budget-2020 a dcat:Dataset ; dcat:inSeries ex:budget .\n# pattern Y: reading of the definition, first/last on a member, pointing to the first/last member\nex:s2 a dcat:DatasetSeries .\nex:m1 a dcat:Dataset ; dcat:inSeries ex:s2 .\nex:m2 a dcat:Dataset ; dcat:inSeries ex:s2 ; dcat:first ex:m1 ; dcat:last ex:m2 .\n"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RL rules)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Handles both patterns identically: no inconsistency and no extra class derived for the series or the member; both are only lifted to the parent property xhv:first.",
+    "output": "types derived for budget : ['Dataset', 'DatasetSeries', 'Resource']\ntypes derived for m2 : ['Dataset', 'Resource']\nex:budget xhv:first ex:budget-2018: True\nex:m2 xhv:first ex:m1: True\ninconsistency errors: 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT",
+    "version": "1.4.1.513 and 1.4.1.432",
+    "behaviour": "Finds the data with both patterns consistent (the file gives first and last no domain or range).",
+    "output": "ReasonerFactory HermiT 1.4.1.513: consistent=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Consistent.",
+    "output": "OpenlletReasonerFactory Openllet 0.0.0: consistent=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The published file says nothing about which resource carries first and last (no domain or range), so both readings give the same results in every tool tried (JFact crashed with an internal error on the file and is left out) and the mismatch between definition and example is invisible to software."
+ },
+ "XVOC-8": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the deprecated implicit-interval rule exists: searches of npm, PyPI and Maven Central for OWL-Time tooling found nothing that interprets time:xsdDateTime, and OWL-Time reasoning (owlrl run as evidence) derives nothing from the value. The defect is a wording problem in the definition (day and month are never zero) that no input can make visible without such an implementation.",
+  "input": {
+   "label": "an interval with time:xsdDateTime = 2020-01-01T00:00:00 under the served OWL-Time ontology",
+   "file": "cases/XVOC-8-data.ttl",
+   "text": "@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.org/> .\nex:i a time:DateTimeInterval ; time:xsdDateTime \"2020-01-01T00:00:00\"^^xsd:dateTime .\n"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RL rules)",
+    "version": "7.6.2 / rdflib 7.6.0",
+    "behaviour": "Treats the date-time as an opaque value: no beginning, end or duration is derived for the interval, whichever reading of 'smallest non-zero element' one prefers.",
+    "output": "owlrl 7.6.2, served OWL-Time file + one interval with time:xsdDateTime\nall predicates of ex:i: ['sameAs', 'type', 'xsdDateTime']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No implementation that computes the implicit interval of a time:xsdDateTime value exists to run (searched npm, PyPI names, Maven Central and the earlier audit's tool set); ontology reasoners only treat the value as an opaque date-time, so the rule never gets applied."
+ }
+}

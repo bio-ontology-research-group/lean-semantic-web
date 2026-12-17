@@ -1,0 +1,4 @@
+# xmlschema 4.3.2 (xmlschema11)
+45a SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> invalid ; <e>1abc</e> -> invalid
+45b SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> valid ; <e>1abc</e> -> invalid
+45c SCHEMA OK; <e>abc</e> -> invalid ; <e>a:b</e> -> invalid ; <e>abc ∩ abc</e> -> valid

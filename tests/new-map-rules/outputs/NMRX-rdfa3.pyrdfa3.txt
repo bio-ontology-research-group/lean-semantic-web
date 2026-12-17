@@ -1,0 +1,2 @@
+== $REPO/tests/new-map-rules/cases/NMRX-rdfa3.xhtml
+<http://example.org/a> <https://w3id.org/payswarm#name> "Alice" .

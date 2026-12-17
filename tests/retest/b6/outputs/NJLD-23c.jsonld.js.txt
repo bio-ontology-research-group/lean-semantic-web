@@ -1,0 +1,18 @@
+[
+ {
+  "http://example.org/p": [
+   {
+    "@value": "c"
+   },
+   {
+    "@value": "d"
+   },
+   {
+    "@value": "a"
+   },
+   {
+    "@value": "b"
+   }
+  ]
+ }
+]

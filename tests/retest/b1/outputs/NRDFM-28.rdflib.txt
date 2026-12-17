@@ -1,0 +1,7 @@
+# rdflib 7.2.1
+decimal|0.4567 => value='0.4567'  normalized-lexical='0.4567'
+decimal|123.4567 => value='123.4567'  normalized-lexical='123.4567'
+decimal|0.1 => value='0.1'  normalized-lexical='0.1'
+decimal|.5 => value='0.5'  normalized-lexical='0.5'
+decimal|100.0 => value='100.0'  normalized-lexical='100.0'
+decimal|0.000001 => value='0.000001'  normalized-lexical='0.000001'

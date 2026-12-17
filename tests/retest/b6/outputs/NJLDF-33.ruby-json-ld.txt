@@ -1,0 +1,16 @@
+[
+  {
+    "@id": "http://example.org/s",
+    "@type": [
+      "http://example.org/T"
+    ],
+    "http://example.org/p": [
+      {
+        "@id": "http://example.org/n",
+        "@type": [
+          "http://example.org/scoped#T"
+        ]
+      }
+    ]
+  }
+]

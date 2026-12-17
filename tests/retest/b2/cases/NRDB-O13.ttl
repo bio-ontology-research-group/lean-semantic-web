@@ -1,0 +1,12 @@
+@base <http://example.com/map/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<#TM> rr:logicalTable [ rr:tableName "T" ];
+  rr:subjectMap [ rr:template "http://example.com/t/{ID}" ];
+  rr:predicateObjectMap [ rr:predicate ex:s_plain;   rr:objectMap [ rr:column "S" ] ];
+  rr:predicateObjectMap [ rr:predicate ex:s_string;  rr:objectMap [ rr:column "S"; rr:datatype xsd:string ] ];
+  rr:predicateObjectMap [ rr:predicate ex:s_token;   rr:objectMap [ rr:column "S"; rr:datatype xsd:token ] ];
+  rr:predicateObjectMap [ rr:predicate ex:n_plain;   rr:objectMap [ rr:column "N" ] ];
+  rr:predicateObjectMap [ rr:predicate ex:n_integer; rr:objectMap [ rr:column "N"; rr:datatype xsd:integer ] ];
+  rr:predicateObjectMap [ rr:predicate ex:n_string;  rr:objectMap [ rr:column "N"; rr:datatype xsd:string ] ] .

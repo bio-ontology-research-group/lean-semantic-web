@@ -1,0 +1,78 @@
+=== Bsame.dol
+Reading file file://$W/cases/dol/Bsame.dol
+Analyzing library Bsame
+logic CASL
+Downloading A.dol ...
+Reading file file://$W/cases/dol/A.dol
+Analyzing library A
+logic CASL
+Analyzing spec S
+... loaded A.dol
+file://$W/cases/dol/Bsame.dol:4.1-4.14:
+### Warning:
+A.dol does not match internal name A
+Analyzing spec T
+Writing file: $W/cases/dol/Bsame.pp.dol
+exit=0
+=== Bconflict.dol
+Reading file file://$W/cases/dol/Bconflict.dol
+Analyzing library Bconflict
+logic CASL
+Downloading A.dol ...
+Reading file file://$W/cases/dol/A.dol
+Analyzing library A
+logic CASL
+Analyzing spec S
+... loaded A.dol
+file://$W/cases/dol/Bconflict.dol:4.1-4.14:
+### Warning:
+A.dol does not match internal name A
+Analyzing spec T
+Writing file: $W/cases/dol/Bconflict.pp.dol
+exit=0
+=== Bnone.dol
+Reading file file://$W/cases/dol/Bnone.dol
+Analyzing library Bnone
+logic CASL
+Downloading A.dol ...
+Reading file file://$W/cases/dol/A.dol
+Analyzing library A
+logic CASL
+Analyzing spec S
+... loaded A.dol
+file://$W/cases/dol/Bnone.dol:4.1-4.14:
+### Warning:
+A.dol does not match internal name A
+Analyzing spec T
+Writing file: $W/cases/dol/Bnone.pp.dol
+exit=0
+=== Cimport.dol
+Reading file file://$W/cases/dol/Cimport.dol
+Analyzing library Cimport
+Downloading S ...
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/S.env
+no input found for: S
+hets-server: user error (Stopped due to errors)
+exit=1
+=== Cconflict.dol
+Reading file file://$W/cases/dol/Cconflict.dol
+Analyzing library Cconflict
+Downloading S ...
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/S.env
+no input found for: S
+hets-server: user error (Stopped due to errors)
+exit=1
+=== Cimport2.dol
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/A?S.env
+no input found for: A?S
+hets-server: user error (Stopped due to errors)
+exit=1
+=== Cimport3.dol
+*** Error:
+file does not exist: $DATA/libs/usr/lib/hets/hets-lib/S.env
+no input found for: S
+hets-server: user error (Stopped due to errors)
+exit=1

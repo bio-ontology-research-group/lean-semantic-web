@@ -1,0 +1,29 @@
+# same, multi-step engine
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:42955780-f6fa-cbbd-4d7d-267ccccfbe39> a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2025-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:pol;
+    report:policyRequest <urn:uuid:c7e12e2c-d951-48c4-8a5d-9c312e21c9f4>;
+    report:ruleReport <urn:uuid:1dc3d351-bd3c-e0b4-4b6c-1957ddb5a097>, <urn:uuid:0a817121-062c-a166-768b-1bd20dcef022>.
+<urn:uuid:1dc3d351-bd3c-e0b4-4b6c-1957ddb5a097> a report:PermissionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:perm;
+    report:ruleRequest <urn:uuid:e0258299-7b86-4ec7-bec8-e48af3f5966e>;
+    report:premiseReport <urn:uuid:657b493b-c567-49db-9bf0-4117c032f542>, <urn:uuid:a671c2ee-7d60-56d6-756e-65296f095e44>, <urn:uuid:818f28b1-dd3c-39ad-dc26-d825d545d2c9>.
+<urn:uuid:0a817121-062c-a166-768b-1bd20dcef022> a report:ProhibitionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:proh;
+    report:ruleRequest <urn:uuid:e0258299-7b86-4ec7-bec8-e48af3f5966e>;
+    report:premiseReport <urn:uuid:657b493b-c567-49db-9bf0-4117c032f542>, <urn:uuid:a671c2ee-7d60-56d6-756e-65296f095e44>, <urn:uuid:818f28b1-dd3c-39ad-dc26-d825d545d2c9>.
+<urn:uuid:657b493b-c567-49db-9bf0-4117c032f542> a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:a671c2ee-7d60-56d6-756e-65296f095e44> a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:818f28b1-dd3c-39ad-dc26-d825d545d2c9> a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:1dc3d351-bd3c-e0b4-4b6c-1957ddb5a097> report:activationState report:Active.
+<urn:uuid:0a817121-062c-a166-768b-1bd20dcef022> report:activationState report:Active.
+

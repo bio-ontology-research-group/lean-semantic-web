@@ -1,0 +1,8 @@
+# rdflib 7.2.1
+duration|P1Y2M3DT4H5M6.7S => value='1 years, 2 months, 3 days, 4:05:06.700000'  normalized-lexical='P1Y2M3DT4H5M6.7S'
+duration|P14M => value='1 years, 2 months, 0:00:00'  normalized-lexical='P1Y2M'
+duration|PT36H => value='1 day, 12:00:00'  normalized-lexical='P1DT12H'
+duration|P2M => value='2 months, 0:00:00'  normalized-lexical='P2M'
+duration|PT0.50S => value='0:00:00.500000'  normalized-lexical='PT0.5S'
+duration|P1M1Y => value=None  normalized-lexical='P1M1Y'
+duration|P1YM => value=None  normalized-lexical='P1YM'

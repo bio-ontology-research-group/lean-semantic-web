@@ -1,0 +1,59 @@
+##### TopBraid SHACL 1.5.0
+Picked up JAVA_TOOL_OPTIONS: 
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:n;
+                 sh:resultMessage              "f(X,Y) = a=Y|z=X";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      "a=Y|z=X"
+               ]
+] .
+##### Corese 4.6.2
+Picked up JAVA_TOOL_OPTIONS: 
+2026-12-16 23:19:30.988 [main] ERROR f.i.c.c.c.parser.FunctionCompiler - Undefined expression
+2026-12-16 23:19:30.988 [main] ERROR f.i.c.c.c.parser.FunctionCompiler - Undefined expression
+2026-12-16 23:19:30.990 [main] ERROR f.i.c.c.c.parser.FunctionCompiler - ex:f('X', 'Y')
+
+2026-12-16 23:19:30.990 [main] ERROR f.i.c.c.c.parser.FunctionCompiler - ex:f('X', 'Y')
+
+2026-12-16 23:19:30.993 [main] ERROR f.i.c.c.s.t.f.script.Extension - Undefined function: http://example.org/f ex:f('X', 'Y')
+2026-12-16 23:19:30.993 [main] ERROR f.i.c.c.s.t.f.script.Extension - Undefined function: http://example.org/f ex:f('X', 'Y')
+
+
+##### pySHACL 0.40.2 -a
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:n ;
+            sh:resultMessage "f(X,Y) = a=X|z=Y" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ a sh:SPARQLConstraint ;
+                    sh:message "f(X,Y) = {?value}" ;
+                    sh:select """PREFIX ex: <http://example.org/>
+SELECT $this ?value WHERE { BIND(ex:f("X","Y") AS ?value) }""" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S ;
+            sh:value "a=X|z=Y" ] .
+

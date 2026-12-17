@@ -1,0 +1,6 @@
+# Jena arq 6.3.0
+decimal|NaN => cast,literal: [ "NaN"^^<http://www.w3.org/2001/XMLSchema#decimal>]
+decimal|INF => cast,literal: [ "INF"^^<http://www.w3.org/2001/XMLSchema#decimal>]
+decimal|-INF => cast,literal: [ "-INF"^^<http://www.w3.org/2001/XMLSchema#decimal>]
+decimal|1234 => cast,literal: ["1234" "1234"^^<http://www.w3.org/2001/XMLSchema#decimal>]
+decimal|+0012.30 => cast,literal: ["+0012.30" +0012.30]

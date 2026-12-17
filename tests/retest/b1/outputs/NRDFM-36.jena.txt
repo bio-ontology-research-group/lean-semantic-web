@@ -1,0 +1,8 @@
+# Jena arq 6.3.0
+dateTime|2000-01-01T12:00:05.500 => cast,literal: ["2000-01-01T12:00:05.500" "2000-01-01T12:00:05.500"^^<http://www.w3.org/2001/XMLSchema#dateTime>]
+dateTime|2000-01-01T12:00:59.9 => cast,literal: ["2000-01-01T12:00:59.9" "2000-01-01T12:00:59.9"^^<http://www.w3.org/2001/XMLSchema#dateTime>]
+dateTime|2000-01-01T12:00:60 => cast,literal: [ "2000-01-01T12:00:60"^^<http://www.w3.org/2001/XMLSchema#dateTime>]
+dateTime|2000-01-01T12:00:65 => cast,literal: [ "2000-01-01T12:00:65"^^<http://www.w3.org/2001/XMLSchema#dateTime>]
+dateTime|2000-01-01T12:00:69.9 => cast,literal: [ "2000-01-01T12:00:69.9"^^<http://www.w3.org/2001/XMLSchema#dateTime>]
+time|12:00:61 => cast,literal: [ "12:00:61"^^<http://www.w3.org/2001/XMLSchema#time>]
+date|2000-01-01+00:00 => cast,literal: ["2000-01-01+00:00" "2000-01-01+00:00"^^<http://www.w3.org/2001/XMLSchema#date>]

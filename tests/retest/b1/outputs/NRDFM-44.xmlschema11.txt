@@ -1,0 +1,4 @@
+# xmlschema 4.3.2 (xmlschema11)
+44a SCHEMA REJECTED: XMLSchemaParseError invalid restriction: value has to be less than or equal than 10:  Schema component:    <xs:maxInclusive xmlns:xs="http://www.w3.org/2001/XML
+44b SCHEMA OK; <e>10</e> -> valid ; <e>11</e> -> invalid
+44c SCHEMA REJECTED: XMLSchemaParseError invalid restriction: value has to be less than or equal than 10:  Schema component:    <xs:maxExclusive xmlns:xs="http://www.w3.org/2001/XML

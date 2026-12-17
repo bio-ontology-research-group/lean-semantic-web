@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://a.example/s1
+  Start: http://a.example/S1
+  Reason: Import failure on NSHEX-27-B.shex
+rc=1

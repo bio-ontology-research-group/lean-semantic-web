@@ -1,0 +1,40 @@
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:b ;
+            sh:resultMessage "S3: nothing at end of path (p q r)" ;
+            sh:resultPath _:n9b298988df5d44a4a3ed8b8a68feb625b5 ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n9b298988df5d44a4a3ed8b8a68feb625b4 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:c ;
+            sh:resultMessage "S3: nothing at end of path (p q r)" ;
+            sh:resultPath _:n9b298988df5d44a4a3ed8b8a68feb625b5 ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n9b298988df5d44a4a3ed8b8a68feb625b4 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:b ;
+            sh:resultMessage "S2: nothing at end of path (p q)" ;
+            sh:resultPath ( ex:p ex:q ) ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:message "S2: nothing at end of path (p q)" ;
+                    sh:minCount 1 ;
+                    sh:path ( ex:p ex:q ) ] ] .
+_:N0eab0477b43645f0bb375e41982460ca rdf:first ex:r ;
+    rdf:rest () .
+_:N16a3c74533b34b5cad957f3198612830 rdf:first ex:p ;
+    rdf:rest ( ex:q ex:r ) .
+_:N36f6cfdd4ea34ed18e1755b5040d9ef2 rdf:first ex:q ;
+    rdf:rest ( ex:r ) .
+_:n9b298988df5d44a4a3ed8b8a68feb625b4 sh:message "S3: nothing at end of path (p q r)" ;
+    sh:minCount 1 ;
+    sh:path _:N16a3c74533b34b5cad957f3198612830 .
+_:n9b298988df5d44a4a3ed8b8a68feb625b5 rdf:first ex:p ;
+    rdf:rest _:N36f6cfdd4ea34ed18e1755b5040d9ef2 .

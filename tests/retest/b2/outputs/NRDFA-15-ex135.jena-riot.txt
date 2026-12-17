@@ -1,0 +1,4 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+WARNING: java.io.tmpdir directory does not exist
+08:44:01 ERROR riot                 :: [line: 11, col: 42] Unrecognized (expected an RDF Term): [DOT]
+exit 1

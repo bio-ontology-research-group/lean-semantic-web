@@ -1,0 +1,4 @@
+http://ben.adida.net/#me ;
+    rdf:rest [
+      rdf:first <http://twitter.com/markbirbeck does not look like a valid URI, trying to serialize this will break.
+cases/NRDFA-17-ex121.ttl ERROR BadSyntax at line 10 of <>: Bad syntax (']' expected) at ^ in: "...b'p://www.ivan-herman.net/foaf#me> ;\n        rdf:rest rdf:nil '^b'.\n      ] .\n    ] .\n  ] .\n]\n'"

@@ -1,0 +1,240 @@
+{
+ "NANOPUB-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "nanopublication with one extra rdf:type np:Nanopublication quad (in assertion, in pubinfo, or in head)",
+   "text": "@prefix : <http://example.org/pub1/> .\n@prefix ex: <http://example.org/> .\n@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n:Head { : a np:Nanopublication ; np:hasAssertion :assertion ; np:hasProvenance :provenance ; np:hasPublicationInfo :pubinfo . }\n:provenance { :assertion prov:wasDerivedFrom ex:paper . }\n:assertion { ex:mosquito ex:transmits ex:malaria . ex:other a np:Nanopublication . }\n:pubinfo { : dct:created \"2020-07-10T10:20:22Z\"^^xsd:dateTime . }\n",
+   "file": "cases/O8/"
+  },
+  "impls": [
+   {
+    "tool": "nanopub-java (trustyuri 1.24.1)",
+    "version": "nanopub 1.107.0",
+    "behaviour": "Rejects every set with a second nanopublication type quad, wherever it sits, as malformed.",
+    "output": "base-ok.trig -> ACCEPTED, uri=http://example.org/pub1/, assertion triples=1\nother-subject-in-head.trig -> REJECTED MalformedNanopubException: Two nanopub URIs found\nsame-subject-in-pubinfo.trig -> REJECTED MalformedNanopubException: Two nanopub URIs found\ntype-quad-in-assertion.trig -> REJECTED MalformedNanopubException: Two nanopub URIs found\n",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-py",
+    "version": "2.3.0",
+    "behaviour": "Accepts all of them as valid nanopublications.",
+    "output": "nanopub-py 2.3.0 base-ok.trig is_valid -> True\nnanopub-py 2.3.0 other-subject-in-head.trig is_valid -> True\nnanopub-py 2.3.0 same-subject-in-pubinfo.trig is_valid -> True\nnanopub-py 2.3.0 type-quad-in-assertion.trig is_valid -> True\n",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The Java library enforces \"exactly one such quad\" over the whole set, the Python library does not check it.",
+  "summary": "Two real nanopublication libraries disagree: the Java one rejects a set containing a second type quad, the Python one accepts it."
+ },
+ "NANOPUB-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "four objects with the same label \"a\": language tagged, xsd:int, plain, explicit xsd:string",
+   "text": "<s> <p> \"a\"@en ; \"a\"^^xsd:int ; \"a\" ; \"a\"^^xsd:string  (one graph)",
+   "file": "cases/TrustyOrder.java, cases/trusty_py.py"
+  },
+  "impls": [
+   {
+    "tool": "trustyuri-java",
+    "version": "1.24.1",
+    "behaviour": "Sorts the language-tagged literal first, then xsd:int, then xsd:string (plain and explicit string merge).",
+    "output": "@en a\\n\n^http://www.w3.org/2001/XMLSchema#int a\\n\n^http://www.w3.org/2001/XMLSchema#string a\\n",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-py trusty module",
+    "version": "2.3.0",
+    "behaviour": "Same order: language-tagged first, then xsd:int, then xsd:string.",
+    "output": "@en a\\n\n^http://www.w3.org/2001/XMLSchema#int a\\n\n^http://www.w3.org/2001/XMLSchema#string a\\n",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations treat a language-tagged literal as having no datatype and a plain string as xsd:string, so the language-tagged one sorts first; this is one of the readings of rules 7-8, and neither flips to the RDF 1.1 reading."
+ },
+ "NANOPUB-O15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "same label \"a\" with tags EN, en, de-DE, de-de, Fr, de",
+   "text": "<s> <p> \"a\"@EN, \"a\"@en, \"a\"@de-DE, \"a\"@de-de, \"a\"@Fr, \"a\"@de  (one graph)",
+   "file": "cases/TrustyOrder.java, cases/trusty_py.py"
+  },
+  "impls": [
+   {
+    "tool": "trustyuri-java",
+    "version": "1.24.1",
+    "behaviour": "Compares tags after lower-casing: de, de-de, en, fr; the hashed text has the lower-cased tags.",
+    "output": "@de a\\n\n@de-de a\\n\n@en a\\n\n@fr a\\n",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-py trusty module",
+    "version": "2.3.0",
+    "behaviour": "Compares the raw tags case-sensitively (EN and Fr before de), but writes them lower-cased; so the sequence differs and the hash differs.",
+    "output": "@en a\\n\n@fr a\\n\n@de a\\n\n@de-de a\\n\n@en a\\n",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Java sorts on the lower-cased tag, Python sorts on the raw tag and only lower-cases when writing, giving a different order and therefore a different trusty URI.",
+  "summary": "The two implementations of the trusty URI module put language-tagged literals in a different order when tags differ in case, so they would compute different artifact codes for the same data."
+ },
+ "JSONLD-EXTRAS-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "value object with @value before @type; term definition with @id before @type; node with @id before @type",
+   "text": "const cases = {\n...",
+   "file": "cases/stream-test.mjs"
+  },
+  "impls": [
+   {
+    "tool": "jsonld-streaming-parser",
+    "version": "5.0.4 (streamingProfile on)",
+    "behaviour": "Accepts the value object and the term definition although @type comes after other keys; rejects only a node object whose @id comes before @type or whose @context is not first.",
+    "output": "== A value object, @value before @type (not a node object)  [streamingProfile=true]\nquads : \n  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#int\n== B term definition with @id before @type  [streamingProfile=true]\nquads : \n  http://ex/s http://ex/x 1 ^^http://www.w3.org/2001/XMLSchema#int\n== C node object with @id before @type (control)  [streamingProfile=true]\nERROR : Found an out-of-order type-scoped context, while streaming is enabled.(disable `streamingProfile`)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only streaming JSON-LD parser (Comunica family) applies the ordering rule to node objects only, so value objects and context definitions are fine, which silently resolves what \"JSON node\" means."
+ },
+ "JSONLD-EXTRAS-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "context with \"@import\" plus own term vs the same merged context without @import",
+   "text": "{\"@context\":{\"@import\":\"https://ex.org/base\",\"y\":\"http://ex/y\"}} ; base defines x",
+   "file": "cases/cbor-test.mjs, cases/cbor_test.py"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/cborld (JS)",
+    "version": "8.1.0",
+    "behaviour": "Gives \"@import\" its own term id (102), so the next term y gets 104 instead of 102 in the equivalent context without @import.",
+    "output": "== context with @import (term x from import, y own)\ncbor   : d9cb1d8201a300781a68747470733a2f2f65782e6f72672f776974682d696d706f72741864616118686162\n== same merged context written out without @import\ncbor   : d9cb1d8201a3007568747470733a2f2f65782e6f72672f6d65726765641864616118666162",
+    "cluster": "A"
+   },
+   {
+    "tool": "cborld (Python port)",
+    "version": "1.0.0",
+    "behaviour": "Same: y is encoded as 104 (0x1868) with @import, 102 (0x1866) without.",
+    "output": "== context with @import (term x from import, y own)\ncbor   : d9cb1d8201a300781a68747470733a2f2f65782e6f72672f776974682d696d706f72741864616118686162\n== same merged context written out without @import\ncbor   : d9cb1d8201a3007568747470733a2f2f65782e6f72672f6d65726765641864616118666162",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both CBOR-LD libraries treat the keyword \"@import\" as an ordinary term and use up a term id for it, as the text literally says, shifting all later ids; the other point (a variable named context vs contextIdentifier) is editorial and shows in no input."
+ },
+ "JSONLD-EXTRAS-O17": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "property-scoped context on p, nested nodes without @context",
+   "text": "{\"@context\":\"https://ex.org/scoped\",\"plain\":{\"q\":\"1\"},\"p\":{\"q\":\"2\",\"p\":{\"q\":\"3\"}},\"q\":\"4\"}",
+   "file": "cases/cbor-test.mjs, cases/cbor_test.py"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/cborld (JS)",
+    "version": "8.1.0",
+    "behaviour": "Encodes and decodes the document back to the identical document.",
+    "output": "same document (ignoring key order): true",
+    "cluster": "A"
+   },
+   {
+    "tool": "cborld (Python port)",
+    "version": "1.0.0",
+    "behaviour": "Same, identical document after the round trip.",
+    "output": "same document (ignoring key order): True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The mismatched parameters and return values in the pseudo-code have no visible effect: both libraries handle property-scoped contexts and nodes without @context and round-trip the document."
+ },
+ "JSONLD-EXTRAS-O18": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "documents with no @context, types and terms without scoped @context",
+   "text": "{\"@type\":\"T\",\"plain\":\"1\"}  and  {\"@context\":\"https://ex.org/scoped\",\"@type\":\"T\",\"plain\":\"1\",\"p\":{\"q\":\"2\"}}",
+   "file": "cases/cbor-test.mjs, cases/cbor_test.py"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/cborld (JS)",
+    "version": "8.1.0",
+    "behaviour": "No error; both documents round-trip unchanged.",
+    "output": "same document (ignoring key order): true\nsame document (ignoring key order): true",
+    "cluster": "A"
+   },
+   {
+    "tool": "cborld (Python port)",
+    "version": "1.0.0",
+    "behaviour": "No error; both documents round-trip unchanged.",
+    "output": "same document (ignoring key order): True\nsame document (ignoring key order): True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both libraries silently skip a missing @context in input, term definitions and type definitions, so the missing guard in the text is not observable."
+ },
+ "JSONLD-EXTRAS-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "encode with date table A, decode the same bytes with date table B under the same registry entry id",
+   "text": "A: 2000-01-02 -> 5, 2001-03-04 -> 6 ; B: 2000-01-02 -> 6, 2001-03-04 -> 5 ; doc {\"day\":\"2000-01-02\"}",
+   "file": "cases/cbor-test.mjs, cases/cbor_test.py"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/cborld (JS)",
+    "version": "8.1.0",
+    "behaviour": "Decodes without any error to a different date (2001-03-04).",
+    "output": "== encoder table A, decoder table B (same registry entry id 2)\ninput  : {\"@context\":\"https://ex.org/dates\",\"day\":\"2000-01-02\"}\ncbor   : d9cb1d8202a2007468747470733a2f2f65782e6f72672f646174657318644105\ndecoded: {\"@context\":\"https://ex.org/dates\",\"day\":\"2001-03-04\"}\nsame document (ignoring key order): false",
+    "cluster": "A"
+   },
+   {
+    "tool": "cborld (Python port)",
+    "version": "1.0.0",
+    "behaviour": "Same: silently decodes to the wrong date.",
+    "output": "== encoder table A, decoder table B (same registry entry id 2)\ninput  : {\"@context\":\"https://ex.org/dates\",\"day\":\"2000-01-02\"}\ncbor   : d9cb1d8202a2007468747470733a2f2f65782e6f72672f646174657318644105\ndecoded: {\"@context\":\"https://ex.org/dates\",\"day\":\"2001-03-04\"}\nsame document (ignoring key order): False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Nothing ties the encoder table to the registry entry, and both libraries just take whatever table they are given, so a mismatch decodes silently to wrong data."
+ },
+ "NDX-22": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "recursive plant of a project collection on an existing hierarchy (repository test fixture, mock server)",
+   "text": "plant(client, context, /data/projects/, ProjectCollectionTree)",
+   "file": "cases/nd/DumpRootTests.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (janeirodigital)",
+    "version": "main branch tarball (older algorithm generation)",
+    "behaviour": "Child assignments point to the root of the planted hierarchy; only the root assignment points to itself, not every assignment.",
+    "output": "=== PUT /data/projects/project-1/milestone-3/issue-3.shapetree\n {http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree#scQGl3po @st:focusNode http://localhost:57673/data/projects/project-1/milestone-3/issue-3#issue; http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree#scQGl3po @st:shape http://localhost:57673/static/shex/project/shex#IssueShape; http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree#scQGl3po @st:hasRootAssignment http://localhost:57673/data/projects/.shapetree#D4rGbRg2; http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree#scQGl3po @st:manages http://localhost:57673/data/projects/project-1/milestone-3/issue-3; http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree#scQGl3po @st:assigns http://localhost:57673/static/shapetrees/project/shapetree#IssueTree; http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree @st:hasAssignment http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree#scQGl3po; http://localhost:57673/data/projects/project-1/milestone-3/issue-3.shapetree @http://www.w3.org/1999/02/22-rdf-syntax-ns#type st:Manager}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only implementation found (an older generation of the algorithm) gives child assignments the planted root as root assignment, not themselves, so it silently does what the vocabulary says and not what the sentence literally says."
+ }
+}

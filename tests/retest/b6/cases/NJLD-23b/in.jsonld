@@ -1,0 +1,4 @@
+{"@context": {"@vocab": "http://example.org/", "n1": "@nest", "n2": "@nest"},
+ "n1": {"n2": {"p": "inner"}, "p": "mid"},
+ "n2": {"p": "outer-n2"},
+ "p": "top"}

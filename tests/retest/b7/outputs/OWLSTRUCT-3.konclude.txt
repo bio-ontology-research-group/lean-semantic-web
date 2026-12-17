@@ -1,0 +1,4 @@
+#### OWLSTRUCT-3-decimal.ofn
+{info} 08:46:57:474 >> Ontology 'cases/OWLSTRUCT-3-decimal.ofn' is consistent.
+#### OWLSTRUCT-3-integer.ofn
+{info} 08:46:57:497 >> Ontology 'cases/OWLSTRUCT-3-integer.ofn' is inconsistent.

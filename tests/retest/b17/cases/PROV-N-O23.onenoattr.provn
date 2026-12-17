@@ -1,0 +1,7 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:d, [prov:type='prov:Dictionary'])
+  entity(ex:d1, [prov:type='prov:Dictionary'])
+  entity(ex:e1)
+  prov:derivedByInsertionFrom(ex:id; ex:d1, ex:d, {("k1", ex:e1)})
+endDocument

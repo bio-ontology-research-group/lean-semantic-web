@@ -1,0 +1,9 @@
+CASE single <https://example.org/n>; rel="related"; anchor="https://example.org/a1"
+  link_header links: [["https://example.org/n", [["rel", "related"], ["anchor", "https://example.org/a1"]]]]
+  find_link(['rel','next']): nil
+CASE two <https://example.org/n>; rel="related"; anchor="https://example.org/a1"; anchor="https://example.org/a2"
+  link_header links: [["https://example.org/n", [["rel", "related"], ["anchor", "https://example.org/a1"], ["anchor", "https://example.org/a2"]]]]
+  find_link(['rel','next']): nil
+CASE tworel <https://example.org/n>; rel="related"; rel="prev"
+  link_header links: [["https://example.org/n", [["rel", "related"], ["rel", "prev"]]]]
+  find_link(['rel','next']): nil

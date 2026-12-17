@@ -1,0 +1,88 @@
+=== o14
+>> Query: http://e/s1 ? ?
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p3 http://e/o3
+Iterated 4 triples
+>> Query: http://e/s1 http://e/p1 ?
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples
+>> Query: http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p2 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s1 http://e/p3 http://e/o3
+http://e/s1 http://e/p3 http://e/o3
+Iterated 1 triples
+>> Query: http://e/s2 http://e/p2 http://e/o1
+http://e/s2 http://e/p2 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s2 http://e/p2 http://e/o3
+http://e/s2 http://e/p2 http://e/o3
+Iterated 1 triples
+>> Query: ? http://e/p1 ?
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples
+=== o14_uP
+>> Query: http://e/s1 ? ?
+http://e/s1 http://e/p3 http://e/o3
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p2 http://e/o1
+Iterated 4 triples
+>> Query: http://e/s1 http://e/p1 ?
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples
+>> Query: http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p2 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s1 http://e/p3 http://e/o3
+Iterated 0 triples
+>> Query: http://e/s2 http://e/p2 http://e/o1
+http://e/s2 http://e/p2 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s2 http://e/p2 http://e/o3
+http://e/s2 http://e/p2 http://e/o3
+Iterated 1 triples
+>> Query: ? http://e/p1 ?
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples
+=== o14_uO
+>> Query: http://e/s1 ? ?
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p3 http://e/o3
+Iterated 4 triples
+>> Query: http://e/s1 http://e/p1 ?
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p1 http://e/o1
+Iterated 2 triples
+>> Query: http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p2 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s1 http://e/p3 http://e/o3
+http://e/s1 http://e/p3 http://e/o3
+Iterated 1 triples
+>> Query: http://e/s2 http://e/p2 http://e/o1
+http://e/s2 http://e/p2 http://e/o1
+Iterated 1 triples
+>> Query: http://e/s2 http://e/p2 http://e/o3
+Iterated 0 triples
+>> Query: ? http://e/p1 ?
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p1 http://e/o1
+Iterated 2 triples

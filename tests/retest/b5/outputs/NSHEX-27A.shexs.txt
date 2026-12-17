@@ -1,0 +1,2 @@
+Error Can not obtain schema from iri: <http://base/NSHEX-27-B.shex>, Exts: List() 
+rc=1

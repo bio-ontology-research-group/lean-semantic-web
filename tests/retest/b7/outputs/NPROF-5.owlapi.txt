@@ -1,0 +1,9 @@
+== OWL API 3.5.7
+NPROF-5-nary-two-properties.ofn LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NPROF-5-nary-two-properties.ofn
+NPROF-5-unary-control.ofn QL inProfile=true
+== OWL API 4.5.29
+NPROF-5-nary-two-properties.ofn LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NPROF-5-nary-two-properties.ofn
+NPROF-5-unary-control.ofn QL inProfile=true
+== OWL API 5.5.1
+NPROF-5-nary-two-properties.ofn LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NPROF-5-nary-two-properties.ofn
+NPROF-5-unary-control.ofn QL inProfile=true

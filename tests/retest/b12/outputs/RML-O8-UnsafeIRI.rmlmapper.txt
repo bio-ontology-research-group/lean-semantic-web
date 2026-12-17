@@ -1,0 +1,3 @@
+# term type rml:UnsafeIRI on an object map, value http://example.com/ö x (contains a space)
+## RMLMapper
+<http://example.com/s/x> <http://example.com/ns#p> _:http3a2f2fexample2ecom2ff620x .

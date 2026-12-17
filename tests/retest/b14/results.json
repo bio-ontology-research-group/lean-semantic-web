@@ -1,0 +1,331 @@
+{
+ "HDT-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "six triples in scrambled order; HDT files with the predicate list or object list of a subject stored unsorted",
+   "text": "<http://e/s1> <http://e/p3> <http://e/o3> .\n<http://e/s1> <http://e/p1> <http://e/o2> .\n<http://e/s1> <http://e/p1> <http://e/o1> .\n<http://e/s1> <http://e/p2> <http://e/o1> .\n<http://e/s2> <http://e/p2> <http://e/o3> .\n<http://e/s2> <http://e/p2> <http://e/o1> .",
+   "file": "cases/HDT-O14.nt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Wrote the lists sorted ascending. On a hand-edited file with an unsorted object list, asking for a triple that exists returned nothing (the binary search skipped it); with an unsorted predicate list the same happened.",
+    "output": ">> Query: |http://e/s1| |http://e/p1| |http://e/o1|\nIterated 0 triples in 172 us",
+    "cluster": "A"
+   },
+   {
+    "tool": "hdt-rs (Rust crate hdt)",
+    "version": "0.8.0",
+    "behaviour": "Wrote the lists sorted ascending from the same unsorted input (predicates 1,2,3 and objects 1,2,1,3,1,3). On a hand-edited unsorted predicate list it answered the full scan correctly but returned no result for the existing triple s1 p3 o3.",
+    "output": "Sp [1, 2, 3, 2] bits 2\nSo [1, 2, 1, 3, 1, 3] bits 2\n>> Query: http://e/s1 http://e/p3 http://e/o3\nIterated 0 triples",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Both libraries sort the lists on writing and rely on that order on reading; an unsorted list makes lookups of existing triples fail.",
+  "summary": "Section 3.4.2 never says the lists are sorted, yet both implementations write them sorted and their binary search silently returns wrong answers if a file has them unsorted."
+ },
+ "HDT-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "graphs with n subjects, n predicates, n objects for n = 3, 4, 7, 8",
+   "text": "<http://e/s1> <http://e/p1> <http://e/o1> .\n<http://e/s2> <http://e/p2> <http://e/o2> .\n<http://e/s3> <http://e/p3> <http://e/o3> .\n<http://e/s4> <http://e/p4> <http://e/o4> .",
+   "file": "cases/HDT-O6.n4.nt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Uses as many bits per ID as the largest ID needs: 2 bits for n=3, 3 bits for n=4, 3 for n=7, 4 for n=8, so n=4 is not squeezed into log2(4)=2 bits.",
+    "output": "== n=4\nSp [1, 2, 3, 4] bits 3",
+    "cluster": "A"
+   },
+   {
+    "tool": "hdt-rs (Rust crate hdt)",
+    "version": "0.8.0",
+    "behaviour": "Same widths: 2, 3, 3 and 4 bits for n=3, 4, 7, 8.",
+    "output": "== n=8\nSp [1, 2, 3, 4, 5, 6, 7, 8] bits 4",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Both write ceil(log2(n+1)) bits, enough to hold the ID n itself.",
+  "summary": "Both libraries use enough bits to store the largest ID (3 bits for n=4), so the loose wording 'log(n) bits' is read as 'bits needed for n' and not literally as log2(n)."
+ },
+ "HDT-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the first control information of an HDT file written by each library, and a file given the control information as the text describes it",
+   "text": "$HDT 0x0f format:<http://purl.org/HDT/hdt#HDTv1>;$END   (cookie, one byte of version/component/presence bits, text options, $END)",
+   "file": null
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Writes the cookie, a whole type byte, the format IRI ended by a zero byte, then properties as key=value; text ended by a zero byte and a checksum; no bit fields. Rejected a file with the control information built as the text describes.",
+    "output": "hdt-java 3.0.10 file starts: b'$HDT\\x01<http://purl.org/HDT/hdt#HDTv1>\\x00\\x00v5'\nException in thread \"main\" org.rdfhdt.hdt.exceptions.IllegalFormatException: The type of the ControlInformation is unknown for this implementation",
+    "cluster": "A"
+   },
+   {
+    "tool": "hdt-rs (Rust crate hdt)",
+    "version": "0.8.0",
+    "behaviour": "Writes the same layout (the options are the text Software=hdt_rs;). Rejected the file with the described control information.",
+    "output": "hdt-rs 0.8.0 file starts: b'$HDT\\x01<http://purl.org/HDT/hdt#HDTv1>\\x00Software=hdt_rs;\\x00R\"'\nread: Header(ControlInfo(Error(InvalidControlType(15))))",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Both use the same byte-oriented layout with NUL-terminated strings, key=value options and a checksum, which is not the bit layout the text sketches.",
+  "summary": "Real HDT files use a byte-level control information with NUL-terminated strings that the text does not describe, and both libraries reject control information written as the text reads."
+ },
+ "N3-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "two rules, each firing only while the other's conclusion is absent from the reasoning scope (second file: same rules in the opposite order)",
+   "text": "@prefix : <http://e/> .\n@prefix log: <http://www.w3.org/2000/10/swap/log#> .\n@prefix list: <http://www.w3.org/2000/10/swap/list#> .\n:start a :Go .\n# R1 and R2 each fire only while the other conclusion is absent from the reasoning scope\n{ :start a :Go . ?s log:notIncludes { :b a :F } } => { :a a :F } .\n{ :start a :Go . ?s log:notIncludes { :a a :F } } => { :b a :F } .",
+   "file": "cases/N3-O14.r1r2.n3"
+  },
+  "impls": [
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Fired whichever rule was written first and blocked the other; swapping the rule order gave :b a :F instead of :a a :F. A rule whose notIncludes target is derived later by another rule was not fired in either order.",
+    "output": ":a a :F.\n:b a :F.\n:c a :G.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eyeling",
+    "version": "2.35.31",
+    "behaviour": "Same: first rule in the file won (:a a :F), swapped order gave :b a :F; the late-derived target also blocked the rule in either order.",
+    "output": ":a a :F .\n:b a :F .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Where the reasoning scope is circular (two rules each depending on the other's absence) the result depends on the order of the rules in the file in both reasoners, so the 'closure except this rule' wording gives no unique answer."
+ },
+ "N3-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "blank node property list whose first predicate is a prefixed name starting with 'id'",
+   "text": "@prefix : <http://e/> .\n@prefix id: <http://e/id#> .\n:s :q [ id:x :o ] .",
+   "file": "cases/N3-O5.a.n3"
+  },
+  "impls": [
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Read [ id:x :o ] as an ordinary property list with predicate id:x.",
+    "output": "N3-O5.a.n3 OK 2\n_:n3-0 <http://e/id#x> <http://e/o>",
+    "cluster": "A"
+   },
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Same: blank node with predicate id:x.",
+    "output": "N3-O5.a.n3 OK\n_:e_2 id:x :o.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib N3 parser",
+    "version": "7.6.0",
+    "behaviour": "Same: blank node with predicate http://e/id#x.",
+    "output": "N3-O5.a.n3 OK 2\n(rdflib.term.BNode('ub1bL2C7'), rdflib.term.URIRef('http://e/id#x'), rdflib.term.URIRef('http://e/o'))",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eyeling",
+    "version": "2.35.31",
+    "behaviour": "Same: a rule sees predicate id:x. (It is the only one that also understands the real IRI property list [ id <iri> ; ... ], where the other three give a syntax error.)",
+    "output": "## N3-O5.a.n3 plus rule { :s :q ?x. ?x ?p ?o } => { :r :found ?p }\n:r :found id:x .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All four N3 parsers read [ id:x :o ] as a normal property list, so none of them applies the longest-match tokenisation that would make it an IRI property list."
+ },
+ "WEB-RFCS-O12": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Link headers with rel written as Next, NEXT or next, then looked up as next",
+   "text": "lower\t<https://example.org/n>; rel=\"next\"\nupper\t<https://example.org/n>; rel=\"Next\"\nallcaps\t<https://example.org/n>; rel=NEXT\nmixedlist\t<https://example.org/n>; rel=\"Next Prev\"",
+   "file": "cases/WEB-RFCS-O12.txt"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Keeps the value as written (Next) but its rel('next') lookup compares case-insensitively and finds the link.",
+    "output": "http-link-header rel('next'): [{\"uri\":\"https://example.org/n\",\"rel\":\"Next\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "requests",
+    "version": "2.34.2",
+    "behaviour": "Keeps Next as the key of links, so a lookup of next finds nothing.",
+    "output": "requests Response.links: {'Next': {'url': 'https://example.org/n', 'rel': 'Next'}}",
+    "cluster": "B"
+   },
+   {
+    "tool": "httpx",
+    "version": "0.29.0",
+    "behaviour": "Same as requests: key Next.",
+    "output": "httpx Response.links: {'Next': {'url': 'https://example.org/n', 'rel': 'Next'}}",
+    "cluster": "B"
+   },
+   {
+    "tool": "linkheader (PyPI, module link_header)",
+    "version": "0.4.3",
+    "behaviour": "Keeps Next; a lookup for next finds nothing.",
+    "output": "LinkHeader.links_by_attr_pairs([('rel','next')]): []",
+    "cluster": "B"
+   },
+   {
+    "tool": "link_header (Ruby gem)",
+    "version": "0.0.8",
+    "behaviour": "Keeps Next; find_link for next returns nil.",
+    "output": "find_link(['rel','next']): nil",
+    "cluster": "B"
+   },
+   {
+    "tool": "parse-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Keeps Next as the key.",
+    "output": "parse-link-header: {\"Next\":{\"rel\":\"Next\",\"url\":\"https://example.org/n\"}}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One library matches the relation type case-insensitively, the other five keep and match the exact case, so rel=\"Next\" is not found when asking for next.",
+  "summary": "None of the six libraries lower-cases the relation type as the algorithm in the appendix does; only one still finds it case-insensitively, the rest lose the link when looking up next."
+ },
+ "WEB-RFCS-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "a Link header value with two anchor parameters",
+   "text": "<https://example.org/n>; rel=\"related\"; anchor=\"https://example.org/a1\"; anchor=\"https://example.org/a2\"",
+   "file": "cases/WEB-RFCS-O9.txt"
+  },
+  "impls": [
+   {
+    "tool": "requests",
+    "version": "2.34.2",
+    "behaviour": "Keeps only the last anchor (a2); the first is silently dropped.",
+    "output": "requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a2'}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "httpx",
+    "version": "0.29.0",
+    "behaviour": "Same: last anchor only.",
+    "output": "httpx Response.links: {'related': {'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a2'}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Keeps only the last anchor.",
+    "output": "parse-link-header: {\"related\":{\"rel\":\"related\",\"anchor\":\"https://example.org/a2\",\"url\":\"https://example.org/n\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "http-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Keeps both anchors as a list.",
+    "output": "http-link-header refs: [{\"uri\":\"https://example.org/n\",\"rel\":\"related\",\"anchor\":[\"https://example.org/a1\",\"https://example.org/a2\"]}]",
+    "cluster": "B"
+   },
+   {
+    "tool": "linkheader (PyPI)",
+    "version": "0.4.3",
+    "behaviour": "Keeps both anchor pairs in order.",
+    "output": "LinkHeader.parse: [('https://example.org/n', [['rel', 'related'], ['anchor', 'https://example.org/a1'], ['anchor', 'https://example.org/a2']])]",
+    "cluster": "B"
+   },
+   {
+    "tool": "link_header (Ruby gem)",
+    "version": "0.0.8",
+    "behaviour": "Keeps both anchor pairs in order.",
+    "output": "link_header links: [[\"https://example.org/n\", [[\"rel\", \"related\"], [\"anchor\", \"https://example.org/a1\"], [\"anchor\", \"https://example.org/a2\"]]]]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Three libraries keep only the last anchor value, three keep all of them.",
+  "summary": "With two anchor parameters, half the libraries silently keep just the last one and half keep both, so the same header gives different link contexts."
+ },
+ "VC-DATA-INTEGRITY-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "multibase strings for the byte strings 00 00 ab, 00 ab, ab (all the integer 171)",
+   "text": "Byte strings 00 00 ab, 00 ab and ab all have the integer value 171 (0xab).\nMultibase strings tested: f0000ab, f00ab, fab (base16) and the base58btc encodings of the same bytes.",
+   "file": "cases/VC-DATA-INTEGRITY-O12.txt"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (npm) and the decoder printed in the CID spec",
+    "version": "14.0.8",
+    "behaviour": "Decode to the byte strings with their leading zero bytes (3, 2 and 1 bytes), not to the integer 171.",
+    "output": "multiformats base16 f0000ab -> bytes 0000ab (length 3) | integer 171n\nmultiformats base16 f00ab -> bytes 00ab (length 2) | integer 171n\nmultiformats base16 fab -> bytes ab (length 1) | integer 171n",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase",
+    "version": "2.1.0",
+    "behaviour": "Same: 3, 2 and 1 bytes.",
+    "output": "py-multibase f0000ab -> bytes 0000ab (length 3) | integer 171\npy-multibase f00ab -> bytes 00ab (length 2) | integer 171\npy-multibase fab -> bytes ab (length 1) | integer 171",
+    "cluster": "A"
+   },
+   {
+    "tool": "multibase (Rust crate)",
+    "version": "0.9.3",
+    "behaviour": "Same: 3, 2 and 1 bytes.",
+    "output": "rust multibase f0000ab -> base Base16Lower bytes 0000ab (length 3) | integer 171\nrust multibase f00ab -> base Base16Lower bytes 00ab (length 2) | integer 171\nrust multibase fab -> base Base16Lower bytes ab (length 1) | integer 171",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All libraries decode a multibase string to bytes and keep leading zero bytes, so three different strings stay distinct although they would all map to the integer 171."
+ },
+ "VC-DATA-INTEGRITY-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "controlled identifier document whose service map has type and serviceEndpoint but no id",
+   "text": "{\n  \"@context\": [\"https://www.w3.org/ns/cid/v1\"],\n  \"id\": \"did:example:123\",\n  \"service\": [{\n    \"type\": \"ExampleService\",\n    \"serviceEndpoint\": \"https://example.com/endpoint\"\n  }]\n}",
+   "file": "cases/VC-DATA-INTEGRITY-O13.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid (Python DID document model)",
+    "version": "0.5.3",
+    "behaviour": "Rejected the document: the service id is required.",
+    "output": "VC-DATA-INTEGRITY-O13.json pydid REJECTED: ValueError Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot service.0.id   Field required [type=missing, input_value={'type': 'ExampleService'...//example.com",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-did (Go)",
+    "version": "v0.22.4",
+    "behaviour": "Accepted the document; the service has an empty id.",
+    "output": "../cases/VC-DATA-INTEGRITY-O13.json go-did ACCEPTED, services: 1\nservice id=\"\" type=\"ExampleService\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One library requires the service id (as the MUST sentence says), the other treats it as optional (as the OPTIONAL sentence says).",
+  "summary": "A service without id is rejected by one DID document library and accepted by another, matching the two contradictory sentences."
+ }
+}

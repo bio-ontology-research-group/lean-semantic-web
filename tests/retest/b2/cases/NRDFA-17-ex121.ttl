@@ -1,0 +1,16 @@
+@prefix bibo:  <http://purl.org/ontology/bibo/> .
+@prefix dc:    <http://purl.org/dc/terms/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+[ a bibo:Chapter ;
+  dc:title "Semantic Annotation and Retrieval" ;
+  dc:creator [
+    rdf:first <http://ben.adida.net/#me ;
+    rdf:rest [
+      rdf:first <http://twitter.com/markbirbeck> ;
+      rdf:rest [
+        rdf:first <http://www.ivan-herman.net/foaf#me> ;
+        rdf:rest rdf:nil .
+      ] .
+    ] .
+  ] .
+]

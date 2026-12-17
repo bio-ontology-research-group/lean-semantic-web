@@ -1,0 +1,30 @@
+=== eqdiff2-ok (HermiT)
+exit=0
+=== eqdiff2-dup (HermiT)
+exit=0
+=== eqdiff2-dup3 (HermiT)
+exit=0
+=== eqdiff3-dup (HermiT)
+exit=0
+=== prpadp-ok (HermiT)
+exit=0
+=== prpadp-dup (HermiT)
+exit=0
+=== caxadc-ok (HermiT)
+exit=0
+=== caxadc-dup (HermiT)
+2026-12-16 23:19:48,434 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit=1
+=== eqdiff2-ctrl (HermiT)
+2026-12-16 23:20:21,129 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit=1
+=== eqdiff2-ctrl3 (HermiT)
+2026-12-16 23:20:22,231 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit=1
+=== prpadp-ctrl3 (HermiT)
+2026-12-16 23:20:23,371 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit=1
+=== prpadp-dup3 (HermiT)
+exit=0
+=== caxadc-dup3 (HermiT)
+exit=0

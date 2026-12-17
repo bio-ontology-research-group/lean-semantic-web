@@ -1,0 +1,4 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:RegexShape a sh:NodeShape ; sh:targetNode ex:Alice ;
+	sh:property [ sh:path ex:ssn ; sh:regex "^\\d{3}-\\d{2}-\\d{4}$" ] .

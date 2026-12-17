@@ -1,0 +1,26 @@
+multiformats 0.3.1.post4 py-multibase 2.1.0
+=== O5: Base Encode size (step 3). Example-18 size vs literal integer-arithmetic size vs libraries
+--- base58btc
+n= 1 size(example)= 2 size(literal)= 2 library='2m' example='2m' literal='2m' -> literal OK
+n= 2 size(example)= 3 size(literal)= 3 library='8o8' example='8o8' literal='8o8' -> literal OK
+n= 3 size(example)= 5 size(literal)= 4 library='bQbp' example='bQbp' literal='bQbp' -> literal OK
+n= 6 size(example)= 9 size(literal)= 7 library='t1Zv2yaZ' example='t1Zv2yaZ' literal='Zv2yaZ' -> literal WRONG
+n=11 size(example)=16 size(literal)=12 library='JxF12TrwXzT5jvT' example='JxF12TrwXzT5jvT' literal='2TrwXzT5jvT' -> literal WRONG
+n= 3 size(example)= 2 size(literal)= 2 library='115Q' example='115Q' literal='115Q' -> literal OK
+n=34 size(example)=47 size(literal)=35 library='6Mkevh7bMWWUda468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L' example='6Mkevh7bMWWUda468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L' literal='da468bFjfFGtDxLXgkG8L46bsaXEwHD9Z3L' -> literal WRONG
+n=32 size(example)=44 size(literal)=33 library='4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw' example='4wBqpZM9xaSheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw' literal='SheZzJSMawUKKwhdpChKbZ5eu5ky4Vigw' -> literal WRONG
+--- base64url
+n= 1 size(example)= 2 size(literal)= 2 library='Zg' example='Bm' literal='Bm' -> literal WRONG
+n= 2 size(example)= 3 size(literal)= 3 library='Zm8' example='GZv' literal='GZv' -> literal WRONG
+n= 3 size(example)= 5 size(literal)= 4 library='Zm9v' example='Zm9v' literal='Zm9v' -> literal OK
+n= 6 size(example)= 9 size(literal)= 7 library='Zm9vYmFy' example='Zm9vYmFy' literal='m9vYmFy' -> literal WRONG
+n=11 size(example)=15 size(literal)=12 library='SGVsbG8gd29ybGQ' example='EhlbGxvIHdvcmxk' literal='bGxvIHdvcmxk' -> literal WRONG
+n= 3 size(example)= 2 size(literal)= 2 library='AAD_' example='AAD_' literal='AAD_' -> literal OK
+n=34 size(example)=46 size(literal)=35 library='7QEHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw' example='DtAQcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH' literal='wcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH' -> literal WRONG
+n=32 size(example)=43 size(literal)=33 library='AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA' example='ECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g' literal='ICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g' -> literal WRONG
+=== O8: Base Decode step 8 offset (zeroes+1 literal vs zeroes)
+input=666f6f626172 enc='t1Zv2yaZ' library=666f6f626172 offset=zeroes -> 666f6f626172 offset=zeroes+1 -> 00666f6f6261 plus_one WRONG
+input=0000ff enc='115Q' library=0000ff offset=zeroes -> 0000ff offset=zeroes+1 -> 000000 plus_one WRONG
+input=00010203 enc='1Ldp' library=00010203 offset=zeroes -> 00010203 offset=zeroes+1 -> 00000102 plus_one WRONG
+input=00616263 enc='1ZiCa' library=00616263 offset=zeroes -> 00616263 offset=zeroes+1 -> 00006162 plus_one WRONG
+input=616263 enc='ZiCa' library=616263 offset=zeroes -> 616263 offset=zeroes+1 -> 006162 plus_one WRONG

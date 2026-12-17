@@ -1,0 +1,2 @@
+<http://example.org/xmlbase/dir/item> <http://example.org/v#p> "xml:base on the root element" .
+<http://example.org/xmlbase/dir/item2> <http://example.org/v#q> "xml:base on an inner element" .

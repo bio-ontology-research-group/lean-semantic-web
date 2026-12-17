@@ -1,0 +1,9 @@
+Prefix(:=<http://example.org/>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/o1>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(DataProperty(:dp)) Declaration(NamedIndividual(:a))
+SubClassOf(:A DataMaxCardinality(1 :dp xsd:integer))
+ClassAssertion(:A :a)
+DataPropertyAssertion(:dp :a "5"^^xsd:integer)
+DataPropertyAssertion(:dp :a "6"^^xsd:integer)
+)

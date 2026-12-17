@@ -1,0 +1,233 @@
+{
+ "GEOSPARQL-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "point literal with the CRS IRI directly followed by the geometry, with no space",
+   "text": "\"<http://www.opengis.net/def/crs/OGC/1.3/CRS84>POINT(1 1)\"^^geo:wktLiteral   (also: one space, two spaces, tab, newline, no IRI)",
+   "file": "cases/O13-queries.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL",
+    "version": "6.3.0",
+    "behaviour": "Accepts the literal with the IRI directly followed by the geometry (no whitespace), exactly like the versions with one or more spaces, a tab or a newline, and reads the CRS correctly.",
+    "output": "O13.nospace :: inter=\"true\"^^xsd:boolean srid=http://www.opengis.net/def/crs/OGC/1.3/CRS84 \nO13.onespace :: inter=\"true\"^^xsd:boolean srid=http://www.opengis.net/def/crs/OGC/1.3/CRS84 \nO13.tab :: inter=\"true\"^^xsd:boolean srid=http://www.opengis.net/def/crs/OGC/1.3/CRS84 \nO13.newline :: inter=\"true\"^^xsd:boolean srid=http://www.opengis.net/def/crs/OGC/1.3/CRS84 ",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J geosparql functions",
+    "version": "5.3.1",
+    "behaviour": "Rejects every literal that starts with a CRS IRI, whatever the spacing, and accepts only literals without the IRI; so it never reaches the whitespace rule.",
+    "output": "nospace :: org.eclipse.rdf4j.query.algebra.evaluation.ValueExprEvaluationException: Invalid argument: \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84>POINT(1 1)\"^^<http://www.opengis.net/ont/geosparql#\nonespace :: org.eclipse.rdf4j.query.algebra.evaluation.ValueExprEvaluationException: Invalid argument: \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT(1 1)\"^^<http://www.opengis.net/ont/geosparq\nPOINT(1 1)\"^^<http://www.opengis.net/ont/geosparql#wktLiteral>",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Jena accepts zero whitespace after the IRI, although the text says 'one or more'; RDF4J does not support the IRI prefix at all, so it is silent on the question.",
+  "summary": "Jena accepts a CRS IRI immediately followed by the geometry, so it reads the ABNF whitespace as optional (the RFC 5234 meaning) and ignores the text 'one or more'; RDF4J does not read CRS IRIs in WKT literals, so only Jena reached the passage."
+ },
+ "GEOSPARQL-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "line crossing into a polygon, asked with sfOverlaps (not listed under 'Applies To' L/A)",
+   "text": "A = POLYGON((0 0,2 0,2 2,0 2,0 0)); E = LINESTRING(-1 1,1 1)\nsfOverlaps(E, A)   -- DE-9IM matrix 1010F0212 matches the P/P pattern T*T***T**",
+   "file": "cases/O9-queries.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL",
+    "version": "6.3.0",
+    "behaviour": "sfOverlaps of a line and a polygon is false (and sfOverlaps of two polygons is true); sfCrosses of two polygons is false; so the 'Applies To' restriction is applied, contrary to the printed example in Annex C.2.3.1 where a line overlaps a polygon.",
+    "output": "O9.overlaps_LA :: v=\"false\"^^xsd:boolean \nO9.overlaps_AL :: v=\"false\"^^xsd:boolean \nO9.overlaps_AA :: v=\"true\"^^xsd:boolean \nO9.crosses_AA :: v=\"false\"^^xsd:boolean ",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J geosparql functions (with JTS 1.19.0 matrix)",
+    "version": "5.3.1",
+    "behaviour": "Same answers: sfOverlaps(line, polygon) false, sfOverlaps(polygon, polygon) true, sfCrosses(polygon, polygon) false, although the line/polygon matrix does match the polygon overlaps pattern.",
+    "output": "RDF4J overlaps_LA sfOverlaps = \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 1010F0212 overlaps=false crosses=true\nRDF4J overlaps_AA sfOverlaps = \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 212101212 overlaps=true crosses=false\nRDF4J crosses_AA sfCrosses = \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>   | JTS relate matrix = 212101212 overlaps=true crosses=false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools give false for sfOverlaps between a line and a polygon, i.e. they treat the 'Applies To Geometry Types' column as a restriction (matching the JTS definitions), which contradicts the printed Annex C.2.3.1 result where a line overlaps a polygon."
+ },
+ "NDG-2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "library that repeats (or changes) the prefix declarations of a library it takes an OMS from",
+   "text": "library A:  %prefix( log: <http://example.org/log#> ser: <http://example.org/ser#> )%  logic CASL  spec S = sort s end\nlibrary Bsame: same prefix block, then  from A.dol get S  spec T = S then sort t end\nlibrary Bconflict: log: bound to <http://example.org/OTHER#> instead",
+   "file": "cases/dol/Bsame.dol, cases/dol/Bconflict.dol, cases/dol/A.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (DOL)",
+    "version": "0.108.0",
+    "behaviour": "Accepts the library with the identical prefix block and also the library that binds the same prefix to a different IRI; no error about the clashing prefix. The separate 'import A.dol' form does not make any name of A visible, so the union rule is not reached through it.",
+    "output": "=== Bconflict.dol\nA.dol does not match internal name A\nWriting file: $W/cases/dol/Bconflict.pp.dol\nexit=0\n=== Cimport.dol\nno input found for: S\nexit=1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets, the only DOL tool, silently accepts a library that repeats the same prefixes of the library it takes from (and even one that rebinds a prefix), so it does not apply the 'domains must be disjoint' rule; only the 'from ... get' construct reaches the prefix handling, plain 'import' is not usable in Hets."
+ },
+ "NDG-3": {
+  "effect": "untestable",
+  "reason": "The only DOL implementation (Hets 0.108.0, the newest release; Ontohub is built on Hets and no other open-source DOL tool exists) parses 'select/reject' with a basic OMS but its analysis stops with 'filtering a basic spec not implemented yet', so the clause 10.3.3.17 semantics is not implemented anywhere.",
+  "input": {
+   "label": "reject with a basic OMS as filter (CASL)",
+   "text": "logic CASL\nspec Both = sorts s preds p,q : s end\nspec Rej = Both reject pred p : s end\nspec Sel = Both select pred p : s end",
+   "file": "cases/dol/Frejbasic.dol, cases/dol/Fselbasic.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (DOL)",
+    "version": "0.108.0",
+    "behaviour": "Parses the basic-OMS filter but aborts in analysis with a 'not implemented yet' error for both reject and select; the symbol-list form of reject runs but removes nothing (a separate known bug), and select with a symbol list is also not implemented.",
+    "output": "=== Frejbasic.dol\nhets-server: filtering a basic spec not implemented yet\n  error, called at ./Static/AnalysisStructured.hs:853:28\n=== Fselsym.dol\nhets-server: analysis of select not implemented yet",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets reaches the filter with a basic OMS but stops with 'not implemented yet', so the empty-difference problem cannot be observed in any available tool."
+ },
+ "NDG-5": {
+  "effect": "untestable",
+  "reason": "The only DOL implementation (Hets 0.108.0, newest release; no other open-source DOL tool exists) parses 'equivalence' definitions but its library analysis has no case for them (they fall through a default branch), so no equivalence condition is ever checked.",
+  "input": {
+   "label": "two contradictory propositional OMS declared equivalent via an empty mediating OMS",
+   "text": "logic Propositional\nspec P1 = props p . p end\nspec P2 = props p . not p end\nspec Med = props p end\nequivalence E : { P1 } <-> { P2 } = Med end",
+   "file": "cases/dol/Eq3.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (DOL)",
+    "version": "0.108.0",
+    "behaviour": "Accepts the definition without any message and without an analysis step for it; it also accepts an equivalence between OMS over unrelated symbols (Eq4), so nothing is checked either way.",
+    "output": "=== Eq3.dol\nAnalyzing spec P1\nAnalyzing spec P2\nAnalyzing spec Med\nWriting file: $W/cases/dol/Eq3.pp.dol\nWriting file: ./Eq3_Med.th\nWriting file: ./Eq3_P1.th\nWriting file: ./Eq3_P2.th",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets accepts the contradictory 'equivalence' without checking anything, so the missing condition of 10.3.4.11 cannot be exercised on any available tool."
+ },
+ "NDG-6": {
+  "effect": "untestable",
+  "reason": "The only DOL implementation (Hets 0.108.0, newest release; no other open-source DOL tool exists) parses 'module' (conservative extension) definitions but never analyses them: the library analysis ignores the item, so neither the signature inclusion nor the model/consequence conditions are checked.",
+  "input": {
+   "label": "module definitions with module and whole in both orders and nonsense",
+   "text": "logic CASL\nspec Whole = sorts A, B, C preds a : A; c : C end\nspec Module = sorts A, C preds a : A; c : C end\nmodule M1 : Module of Whole for A, C end\nmodule M2 : Whole of Module for A, C end\nmodule M3 : Module of Module for A, C, B end",
+   "file": "cases/dol/Mod1.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (DOL)",
+    "version": "0.108.0",
+    "behaviour": "Accepts all three definitions, including the one with an undeclared symbol B, without any message; no analysis step runs for them.",
+    "output": "Writing file: ./Eq4_P2.th\nexit=0\n=== Mod1.dol\nAnalyzing spec Whole\nAnalyzing spec Module\nWriting file: $W/cases/dol/Mod1.pp.dol\nWriting file: ./Mod1_Module.th\nWriting file: ./Mod1_Whole.th",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets accepts module definitions in any orientation without checking them, so the swapped module/whole definition of 10.3.4.13 cannot be observed in any available tool."
+ },
+ "HTML-RDFA-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "XHTML page whose DOCTYPE says RDFa 1.0 while the html element says version 1.1; the body uses the 1.1-only prefix attribute",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML+RDFa 1.0//EN\" \"http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" version=\"XHTML+RDFa 1.1\"><head><title>t</title></head><body prefix=\"dc: http://purl.org/dc/terms/\"><p about=\"http://example.org/doc\" property=\"dc:title\">Hello</p></body></html>",
+   "file": "cases/rdfa/x-dt10-v11.xhtml"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "The version attribute decides: with DOCTYPE 1.0 and version 1.1 it applies RDFa 1.1 and produces the triple; with DOCTYPE 1.1 and version 1.0 it applies RDFa 1.0 and produces nothing.",
+    "output": "=== x-dt10-v11.xhtml\n<http://example.org/doc> <http://purl.org/dc/terms/title> \"Hello\" .\n=== x-dt11-v10.xhtml\n(no triples)",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Applies RDFa 1.0 whenever either the DOCTYPE or the version says 1.0, so both conflicting pages produce no triple.",
+    "output": "=== x-dt10-v11.xhtml (host xhtml1)\n(no triples)\n=== x-dt11-v10.xhtml (host xhtml1)\n(no triples)",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdfa-streaming-parser (JavaScript)",
+    "version": "3.1.0",
+    "behaviour": "Ignores both the DOCTYPE and the version attribute and always applies RDFa 1.1, even for a plain HTML page with version 'XHTML+RDFa 1.0'.",
+    "output": "=== v-10.html (text/html)\n<http://example.org/doc> <http://purl.org/dc/terms/title> \"Hello\" .\n=== x-dt11-v10.xhtml (application/xhtml+xml)\n<http://example.org/doc> <http://purl.org/dc/terms/title> \"Hello\" .",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "For conflicting DOCTYPE and version, one processor lets the version win, one lets a 1.0 marker win from either place, and one ignores both.",
+  "summary": "The three RDFa processors disagree on a page whose DOCTYPE and @version name different RDFa versions (and the JavaScript one ignores @version altogether), which is the missing precedence the text leaves open."
+ },
+ "OWL-RL-RIF-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "lists with a repeated member in eq-diff2 (AllDifferent), prp-adp (AllDisjointProperties) and cax-adc (AllDisjointClasses)",
+   "text": ":a a owl:NamedIndividual . :c a owl:NamedIndividual .\n[] a owl:AllDifferent ; owl:members ( :a :a :c ) .\n--\n:C a owl:Class . :D a owl:Class . :x a :C .\n[] a owl:AllDisjointClasses ; owl:members ( :C :C :D ) .\n(also two-member lists, and prp-adp with ( :p :p :q ) and :x :p :y)",
+   "file": "cases/rl/eqdiff2-dup3.ttl, cases/rl/caxadc-dup3.ttl, cases/rl/prpadp-dup3.ttl"
+  },
+  "impls": [
+   {
+    "tool": "OWL-RL (python owlrl, OWL 2 RL rule engine) on rdflib 7.6.0",
+    "version": "7.6.2",
+    "behaviour": "A repeated member in AllDifferent does not make the data inconsistent; a repeated class in AllDisjointClasses with an instance does, and a repeated property with a statement in a three-member AllDisjointProperties list does (but not in a two-member list, because its loops stop one short). The control with a sameAs between two different listed members is found only with three or more members.",
+    "output": "caxadc-dup3.ttl -> INCONSISTENT ['http://www.daml.org/2002/03/agents/agent-ont#ErrorMessage', 'Disjoint classes http://example.org/C and http://exampl\neqdiff2-ctrl3.ttl -> INCONSISTENT [\"'sameAs' and 'AllDifferent' cannot be used on the same subject-object pair: (http://example.org/a, h\", 'http://www\neqdiff2-dup3.ttl -> consistent []\neqdiff2-dup.ttl -> consistent []\nprpadp-dup3.ttl -> INCONSISTENT ['http://www.daml.org/2002/03/agents/agent-ont#ErrorMessage', \"Disjoint properties in an 'AllDisjointProperties' are n\nprpadp-dup.ttl -> consistent []",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT via ROBOT",
+    "version": "HermiT 1.4.5.456 in ROBOT 1.9.11",
+    "behaviour": "A repeated individual in AllDifferent gives no inconsistency; the same for repeated properties in AllDisjointProperties; a repeated class in a two-member AllDisjointClasses list with an instance is inconsistent but in the three-member list it is not. Controls with a real sameAs conflict are inconsistent.",
+    "output": "eqdiff2-dup: consistent\neqdiff2-dup3: consistent\nprpadp-dup: consistent\ncaxadc-dup: INCONSISTENT\neqdiff2-ctrl: INCONSISTENT\nprpadp-dup3: consistent\ncaxadc-dup3: consistent",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Neither tool derives falsity for a repeated member of AllDifferent (as the RIF rules and unlike the profile table read with eq-ref), but they disagree on repeated members of AllDisjointClasses and AllDisjointProperties.",
+  "summary": "For lists with a repeated member the profile table, the RIF rules and the tools do not agree: neither tool treats a repeated individual in AllDifferent as inconsistent (matching the RIF rules, not the table), while the two tools differ on repeated classes and properties in the disjointness axioms; the OWL-RL engine also stops its loops one member short, so two-member lists are not checked at all. Jena's built-in OWL reasoner does not implement these rules and was left out."
+ },
+ "POWDER-O21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "POWDER-BASE attribution with dates that are valid, date only, plain text, impossible and empty",
+   "text": "<powder xmlns=\"http://www.w3.org/2007/05/powder#\"><attribution>\n <issuedby src=\"http://example.org/company.rdf#me\"/>\n <issued>yesterday</issued><validfrom>next week</validfrom><validuntil>never</validuntil>\n</attribution></powder>",
+   "file": "cases/powder/text.xml (and valid.xml, dateonly.xml, impossible.xml, empty.xml)"
+  },
+  "impls": [
+   {
+    "tool": "W3C reference POWDER-to-POWDER-S stylesheet (powderBase2powderS.xsl) run with Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Copies issued, validfrom and validuntil unchanged into the output for every input, including text, impossible dates and empty values; no error, no warning, no datatype added.",
+    "output": "=== text\n      <wdrs:issued>yesterday</wdrs:issued>\n      <wdrs:validFrom>next week</wdrs:validFrom>\n      <wdrs:validUntil>never</wdrs:validUntil>\n=== impossible\n      <wdrs:issued>2007-13-45T99:99:99</wdrs:issued>",
+    "cluster": "A"
+   },
+   {
+    "tool": "same stylesheet run with lxml/libxslt",
+    "version": "lxml 6.2.1, libxslt 1.1.43",
+    "behaviour": "Identical result: all values copied verbatim, nothing checked.",
+    "output": "=== text\n    <wdrs:issued>yesterday</wdrs:issued>\n    <wdrs:validFrom>next week</wdrs:validFrom>\n    <wdrs:validUntil>never</wdrs:validUntil>\n=== empty\n    <wdrs:issued/>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The reference transformation only copies the three date elements and checks nothing, so whether the text says MUST (formal document) or SHOULD (description resources document), a non-dateTime value gives no error in either engine; the conflict has no visible effect on the available software."
+ }
+}

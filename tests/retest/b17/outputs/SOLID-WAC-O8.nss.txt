@@ -1,0 +1,26 @@
+### patch where-var
+  solid:where { ?b ex:p "1" . };
+  solid:inserts { ex:z ex:flag "yes" . }.
+PATCH -> HTTP 200
+Patch applied successfully.
+
+resource afterwards:
+ex:a ex:p "1".
+ex:z ex:flag "yes".
+### patch where-bnode
+  solid:where { _:b ex:p "1" . };
+  solid:inserts { ex:z ex:flag "yes" . }.
+PATCH -> HTTP 200
+Patch applied successfully.
+
+resource afterwards:
+ex:a ex:p "1".
+ex:z ex:flag "yes".
+### patch where-bnode-nomatch
+  solid:where { _:b ex:p "nonexistent" . };
+  solid:inserts { ex:z ex:flag "no" . }.
+PATCH -> HTTP 409
+The patch could not be applied. No match found to be patched:{_:b <http://example.org/p> "nonexistent" .}
+
+resource afterwards:
+ex:a ex:p "1" .

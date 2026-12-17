@@ -1,0 +1,23 @@
+# request for action not covered by any rule: alice print doc
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:bb2417e2-121f-4e8b-9281-e54a580327e3> a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2025-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:pol;
+    report:policyRequest <urn:uuid:afef6a34-6b9f-47a1-b514-1c0ccb39eb03>;
+    report:ruleReport <urn:uuid:db56ad3e-4b27-471f-b727-56614c844911>.
+<urn:uuid:db56ad3e-4b27-471f-b727-56614c844911> a report:PermissionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:perm;
+    report:ruleRequest <urn:uuid:4fba22d6-d2bd-4e9a-b9d0-0c0f8e82173f>;
+    report:premiseReport <urn:uuid:b9dc347e-56f4-41b7-a962-a2a2f1c940bd>, <urn:uuid:4a54dcca-7592-4b94-a0d7-e490fa746622>, <urn:uuid:102b0cf6-aa6f-49c8-806b-1d52137f660a>;
+    report:activationState report:Inactive.
+<urn:uuid:b9dc347e-56f4-41b7-a962-a2a2f1c940bd> a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:4a54dcca-7592-4b94-a0d7-e490fa746622> a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:102b0cf6-aa6f-49c8-806b-1d52137f660a> a report:ActionReport;
+    report:satisfactionState report:Unsatisfied.
+

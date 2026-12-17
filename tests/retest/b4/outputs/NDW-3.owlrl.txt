@@ -1,0 +1,6 @@
+owlrl 7.6.2 rdflib 7.6.0
+Empty owl:sameAs Minimal : False
+Empty rdf:type ex:Preference (marker typed on Minimal): False
+ex:s ldp:PreferEmptyContainer ex:o (property use of the other name): True
+Empty rdf:type rdf:Property: False ; Minimal rdf:type rdf:Property: False
+Empty rdfs:subPropertyOf Minimal: True

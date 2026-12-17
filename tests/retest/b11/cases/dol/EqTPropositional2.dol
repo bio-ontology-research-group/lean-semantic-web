@@ -1,0 +1,6 @@
+library EqTPropositional2
+logic Propositional
+spec P1 = props p end
+spec P2 = props p end
+spec Med = props p end
+equivalence E : { P1 } <-> { P2 } = Med end

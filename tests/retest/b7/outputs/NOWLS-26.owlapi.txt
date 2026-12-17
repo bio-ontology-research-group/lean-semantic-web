@@ -1,0 +1,36 @@
+== OWL API 4.5.29 : NOWLS-26-undeclared.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NOWLS-26-undeclared.owx
+    Stack trace:
+Prefix name not defined: zz: (Line 5 column 113)        org.semanticweb.owlapi.owlxml.parser.OWLXMLParserHandler.getAbbreviatedIRI(OWLXMLParserHandler.java:401)
+        org.semanticweb.owla...
+== OWL API 5.5.1 : NOWLS-26-undeclared.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NOWLS-26-undeclared.owx
+    Stack trace:
+Prefix name not defined: zz: (Line 5)        org.semanticweb.owlapi.owlxml.parser.OWLXMLPH.getAbbreviatedIRI(OWLXMLPH.java:390)
+        org.semanticweb.owlapi.owlxml.parser.IRIEH.shortIri(P...
+== OWL API 4.5.29 : NOWLS-26-declared.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/ns#ap> <http://example.org/ns#s> "v")
+  Declaration(AnnotationProperty(<http://example.org/ns#ap>))
+== OWL API 5.5.1 : NOWLS-26-declared.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/ns#ap> <http://example.org/ns#s> "v"^^xsd:string)
+  Declaration(AnnotationProperty(<http://example.org/ns#ap>))
+== OWL API 4.5.29 : NOWLS-26-attr-undeclared.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NOWLS-26-attr-undeclared.owx
+    Stack trace:
+Prefix name not defined: zz: (Line 5 column 68)        org.semanticweb.owlapi.owlxml.parser.OWLXMLParserHandler.getAbbreviatedIRI(OWLXMLParserHandler.java:401)
+        org.semanticweb....
+== OWL API 5.5.1 : NOWLS-26-attr-undeclared.owx
+LOAD-ERROR UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b7/cases/NOWLS-26-attr-undeclared.owx
+    Stack trace:
+Prefix name not defined: zz: (Line 5)        org.semanticweb.owlapi.owlxml.parser.OWLXMLPH.getAbbreviatedIRI(OWLXMLPH.java:390)
+        org.semanticweb.owlapi.owlxml.parser.OWLEH.getIR...
+== OWL API 4.5.29 : NOWLS-26-attr-declared.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/ns#ap> <http://example.org/s> "v")
+  Declaration(AnnotationProperty(<http://example.org/ns#ap>))
+== OWL API 5.5.1 : NOWLS-26-attr-declared.owx
+FORMAT OWLXMLDocumentFormat
+  AnnotationAssertion(<http://example.org/ns#ap> <http://example.org/s> "v"^^xsd:string)
+  Declaration(AnnotationProperty(<http://example.org/ns#ap>))

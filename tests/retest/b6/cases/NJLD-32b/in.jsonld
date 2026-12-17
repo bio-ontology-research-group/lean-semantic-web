@@ -1,0 +1,5 @@
+{
+  "@context": {"@vocab": "http://example.org/"},
+  "@id": "http://example.org/g",
+  "@graph": [{"@id": "http://example.org/s", "p": "v"}]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc xmlns="http://example.org/ns#" xmlns:ex="http://example.org/v#">
+<p about="http://example.org/A">
+<a rel="license" href="http://example.org/lic">term license from the RDFa core initial context</a>
+<a rel="next" href="http://example.org/nxt">term next from the HTML initial context only</a>
+<a rel="nosuchterm" href="http://example.org/nst">term mapped nowhere</a>
+</p>
+</doc>

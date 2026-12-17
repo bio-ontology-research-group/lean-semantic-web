@@ -1,0 +1,3 @@
+<http://ex/d> <http://ex/p> "default" .
+<http://ex/g1> { <http://ex/x1> <http://ex/p> "g1" . }
+<http://ex/g2> { <http://ex/x2> <http://ex/p> "g2" . }

@@ -1,0 +1,20 @@
+## N3-O5.a.n3 plus rule { :s :q ?x. ?x ?p ?o } => { :r :found ?p }
+@prefix : <http://e/> .
+@prefix id: <http://e/id#> .
+
+:r :found id:x .
+## N3-O5.b.n3 plus rule { :s :q ?x. ?x ?p ?o } => { :r :found ?p }
+@prefix : <http://e/> .
+@prefix identity: <http://e/identity#> .
+
+:r :found identity:x .
+## N3-O5.c.n3 plus rule { :s :q ?x. ?x ?p ?o } => { :r :found ?p }
+@prefix : <http://e/> .
+
+:r :found :p .
+## N3-O5.d.n3 plus rule { :s :q ?x. ?x ?p ?o } => { :r :found ?p }
+@prefix : <http://e/> .
+@prefix id: <http://e/id#> .
+
+:r :found id:x .
+:r :found :p .

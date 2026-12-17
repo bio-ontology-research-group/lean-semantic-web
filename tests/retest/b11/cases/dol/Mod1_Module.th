@@ -1,0 +1,6 @@
+%prefix(: <file://$DATA/semweb-audit-scratch/retest/b11/cases/dol/Mod1.dol?>)%
+logic CASL.Atom
+spec Module =
+sorts A, C
+pred a : A
+pred c : C

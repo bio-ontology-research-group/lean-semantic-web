@@ -1,0 +1,31 @@
+# pyshacl 0.40.2: -s shacl_dcat-ap-SHACL.ttl data o5_doc_example.ttl
+Validation Report
+Conforms: False
+Results (4):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DataServiceShape/eb3ac4e4fdde2e2588a9502c5956060a18c5c99f>
+	Focus Node: <example-api:EA-API-Platform>
+	Value Node: <https://ea.gov.gr/api/v2/biodiversity>
+	Result Path: dcat:endpointURL
+	Message: Value does not have class rdfs:Resource
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/00a99d55cbc03165373a8348d5a88402ea4f239a>
+	Focus Node: example-ds:BeePopulationLive
+	Value Node: <https://www.geonames.org/390903>
+	Result Path: dc:spatial
+	Message: Value does not have class dc:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/63790d4374dda7d88681e2756e114a65082d9bfd>
+	Focus Node: example-ds:BeePopulationLive
+	Value Node: example-ser:BeePopulation
+	Result Path: dcat:inSeries
+	Message: Value does not have class dcat:DatasetSeries
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/8f61614144aa7bca188b24f5976593dc08aad0e6>
+	Focus Node: example-ds:BeePopulationLive
+	Result Path: dc:description
+	Message: Less than 1 values on example-ds:BeePopulationLive->dc:description

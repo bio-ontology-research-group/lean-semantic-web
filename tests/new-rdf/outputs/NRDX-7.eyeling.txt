@@ -1,0 +1,22 @@
+== n3_at_keywords.n3
+Syntax error in $REPO/tests/new-rdf/cases/n3_at_keywords.n3:2:4: Unknown directive @a
+:s @a :C .
+   ^
+exit 1
+== n3_at_is_of.n3
+Syntax error in $REPO/tests/new-rdf/cases/n3_at_is_of.n3:2:4: Unknown directive @is
+:x @is :p @of :y .
+   ^
+exit 1
+== n3_at_has.n3
+Syntax error in $REPO/tests/new-rdf/cases/n3_at_has.n3:2:4: Unknown directive @has
+:x @has :p :y .
+   ^
+exit 1
+== n3_at_true.n3
+Syntax error in $REPO/tests/new-rdf/cases/n3_at_true.n3:2:7: Unknown directive @true
+:x :p @true .
+      ^
+exit 1
+== n3_bare_keywords.n3
+exit 0

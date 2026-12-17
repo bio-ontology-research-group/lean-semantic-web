@@ -1,0 +1,10 @@
+# published ODRL context (cc: http://creativecommons.org/ns#)
+<http://example.com/policy:1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/odrl/2/Set> .
+<http://example.com/policy:1> <http://www.w3.org/ns/odrl/2/permission> _:b0 .
+_:b0 <http://www.w3.org/ns/odrl/2/action> <http://creativecommons.org/ns#Reproduction> .
+_:b0 <http://www.w3.org/ns/odrl/2/target> <http://example.com/asset:1> .
+# context with the Vocabulary table's cc: https://creativecommons.org/ns#
+<http://example.com/policy:1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/odrl/2/Set> .
+<http://example.com/policy:1> <http://www.w3.org/ns/odrl/2/permission> _:b0 .
+_:b0 <http://www.w3.org/ns/odrl/2/action> <https://creativecommons.org/ns#Reproduction> .
+_:b0 <http://www.w3.org/ns/odrl/2/target> <http://example.com/asset:1> .

@@ -1,0 +1,2 @@
+<http://example.org/n>
+        <http://example.org/out1>  "A" , "B" .

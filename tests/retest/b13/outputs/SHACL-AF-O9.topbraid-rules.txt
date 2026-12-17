@@ -1,0 +1,5 @@
+Picked up JAVA_TOOL_OPTIONS: 
+<http://example.org/n>
+        <http://example.org/out1>  "A" , "B";
+        <http://example.org/out2>  <http://example.org/a>;
+        <http://example.org/out3>  "B" , "A" .

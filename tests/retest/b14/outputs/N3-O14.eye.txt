@@ -1,0 +1,30 @@
+N3-O14.r1r2.n3 OK
+    @prefix : <http://e/>.
+    
+    :start a :Go.
+    :a a :F.
+    
+N3-O14.r2r1.n3 OK
+    @prefix : <http://e/>.
+    
+    :start a :Go.
+    :b a :F.
+    
+N3-O14.self.n3 OK
+    @prefix : <http://e/>.
+    
+    :start a :Go.
+    :a a :F.
+    
+N3-O14.late.n3 OK
+    @prefix : <http://e/>.
+    
+    :start a :Go.
+    :c a :G.
+    
+N3-O14.early.n3 OK
+    @prefix : <http://e/>.
+    
+    :start a :Go.
+    :c a :G.
+    

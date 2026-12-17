@@ -1,0 +1,4 @@
+<http://example.org/s> <http://example.org/a> _:b0 .
+<http://example.org/s> <http://example.org/z> _:b1 .
+_:b0 <http://example.org/n> "a-node" .
+_:b1 <http://example.org/n> "z-node" .

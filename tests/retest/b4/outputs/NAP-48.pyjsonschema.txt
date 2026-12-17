@@ -1,0 +1,12 @@
+c-name-array-langobjects.json
+  python-jsonschema valid
+c-name-array-strings.json
+  python-jsonschema valid
+c-name-number.json
+  python-jsonschema valid
+c-name-one-langobject.json
+  python-jsonschema valid
+c-name-plain-object.json
+  python-jsonschema valid
+c-name-string.json
+  python-jsonschema valid

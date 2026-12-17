@@ -1,0 +1,7 @@
+Prefix(:=<http://example.org/>)
+Ontology(<http://example.org/d1>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+SubClassOf(:A ObjectUnionOf(:B :C))
+SubClassOf(:B :D)
+SubClassOf(:C :D)
+)

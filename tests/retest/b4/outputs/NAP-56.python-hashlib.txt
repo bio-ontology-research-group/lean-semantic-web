@@ -1,0 +1,12 @@
+credentials-vocabulary (https://www.w3.org/2018/credentials/index.jsonld)
+  Recommendation prints : 9db03c54d69a8ec3944f10770e342b33e58a79045c957c35d51285976fc467c4
+  saved copy hashes to  : 4c03cf32b73a8d805b2c5977758567701892e04c106e0295fb0dc3e48d393498
+  match: False
+security-vocabulary (https://w3id.org/security)
+  Recommendation prints : 689af6f3...
+  saved copy hashes to  : 02c4b4882bbf2bf4cf5270bb2dcc2b394bdd56167f45a1eefbe5c39bc44ac270
+  match: False
+credentials v2 context (B.1, control)
+  Recommendation prints : 59955ced...
+  saved copy hashes to  : 59955ced6697d61e03f2b2556febe5308ab16842846f5b586d7f1f7adec92734
+  match: True

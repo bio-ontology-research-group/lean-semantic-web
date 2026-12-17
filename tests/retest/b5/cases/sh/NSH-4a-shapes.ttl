@@ -1,0 +1,8 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:property [ sh:path ex:p ; sh:in rdf:nil ] .
+# rdf:nil given values: a list ("x" "y") if the second branch of the definition applies to it
+rdf:nil rdf:first "x" ; rdf:rest ex:tail .
+ex:tail rdf:first "y" ; rdf:rest rdf:nil .

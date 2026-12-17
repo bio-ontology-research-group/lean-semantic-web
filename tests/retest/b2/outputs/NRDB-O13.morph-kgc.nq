@@ -1,0 +1,6 @@
+<http://example.com/t/1> <http://example.com/ns#n_integer> "7"^^<http://www.w3.org/2001/XMLSchema#integer>  .
+<http://example.com/t/1> <http://example.com/ns#n_plain> "7"  .
+<http://example.com/t/1> <http://example.com/ns#n_string> "7"  .
+<http://example.com/t/1> <http://example.com/ns#s_plain> "abc"  .
+<http://example.com/t/1> <http://example.com/ns#s_string> "abc"  .
+<http://example.com/t/1> <http://example.com/ns#s_token> "abc"^^<http://www.w3.org/2001/XMLSchema#token>  .

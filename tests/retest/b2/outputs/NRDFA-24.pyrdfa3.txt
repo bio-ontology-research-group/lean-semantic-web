@@ -1,0 +1,9 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-24.html
+<http://example.org/F> <http://example.org/v#p4> "42"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/D> <http://example.org/v#r2> <http://example.org/H> .
+<http://example.org/C> <http://example.org/v#r1> <http://example.org/R> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://example.org/voc#> .
+<http://example.org/B> <http://example.org/v#p2> "spaces around property" .
+<http://example.org/G> <http://example.org/v#p5> "  padded  " .
+<http://example.org/A> <http://example.org/v#p1> "spaces around about" .
+<http://example.org/E> <http://example.org/voc#p3> "spaces around vocab" .

@@ -1,0 +1,4 @@
+library A
+%prefix( log: <http://example.org/log#> ser: <http://example.org/ser#> )%
+logic CASL
+spec S = sort s end

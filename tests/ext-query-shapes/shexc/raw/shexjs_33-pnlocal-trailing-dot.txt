@@ -1,0 +1,10 @@
+Error: error parsing ShEx file://$REPO/tests/ext-query-shapes/shexc/33-pnlocal-trailing-dot.shex(2:18): Parse error on line 2:
+...>ex:S { ex:p [ex:a.] }
+----------------------^
+Expecting '-', got ']'
+    at JisonParser.parseError ($DATA/npm/node_modules/@ts-jison/parser/lib/parser.js:16:25)
+    at JisonParser.parse ($DATA/npm/node_modules/@ts-jison/parser/lib/parser.js:97:26)
+    at ShExJisonParser.runParser [as parse] ($DATA/npm/node_modules/@shexjs/parser/lib/shex-parser.js:261:28)
+    at parseShExC ($DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:314:35)
+    at $DATA/npm/node_modules/@shexjs/loader/lib/shex-loader.js:229:32
+rc=99

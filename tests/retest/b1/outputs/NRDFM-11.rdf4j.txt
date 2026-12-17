@@ -1,0 +1,4 @@
+_:f36f800f7eaf411c811aa863fd6d4b001 http://example.org/stuff/1.0/fullName "Dave Beckett"
+_:f36f800f7eaf411c811aa863fd6d4b001 http://example.org/stuff/1.0/homePage http://purl.org/net/dajobe/
+http://www.w3.org/TR/rdf-syntax-grammar http://example.org/stuff/1.0/editor _:f36f800f7eaf411c811aa863fd6d4b001
+http://www.w3.org/TR/rdf-syntax-grammar http://purl.org/dc/elements/1.1/title "RDF1.1 XML Syntax"

@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> .
+ex:Alice ex:ssn "987-65-432A" .

@@ -1,0 +1,42 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:fad69715-c5fd-4d12-aa51-d029d84bcb12> a sh:ValidationResult ;
+  sh:focusNode ns1:Calvin ;
+  sh:resultMessage "Fail at: [sh:class <http://example.org/Company> ;\n  sh:nodeKind sh:IRI ;\n  sh:path <http://example.org/worksFor>]" ;
+  sh:resultPath ns1:worksFor ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:ClassConstraintComponent ;
+  sh:sourceShape _:b1 ;
+  sh:value ns1:UntypedCompany .
+<urn:uuid:ad831817-d6e9-4da8-98a8-1f4e9910e3f1> a sh:ValidationResult ;
+  sh:focusNode ns1:Bob ;
+  sh:resultMessage "Fail at: [sh:datatype xsd:string ;\n  sh:maxCount 1 ;\n  sh:path <http://example.org/ssn> ;\n  sh:pattern \"^\\\\d{3}-\\\\d{2}-\\\\d{4}$\"]" ;
+  sh:resultPath ns1:ssn ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+  sh:sourceShape _:b0 ;
+  sh:value 2 .
+<urn:uuid:43e4570e-5d31-4b39-b9ca-71ee6bd343dc> a sh:ValidationResult ;
+  sh:focusNode ns1:Alice ;
+  sh:resultMessage "Fail at: [sh:datatype xsd:string ;\n  sh:maxCount 1 ;\n  sh:path <http://example.org/ssn> ;\n  sh:pattern \"^\\\\d{3}-\\\\d{2}-\\\\d{4}$\"]" ;
+  sh:resultPath ns1:ssn ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+  sh:sourceShape _:b0 ;
+  sh:value "987-65-432A" .
+<urn:uuid:6184cfb5-acca-443c-9da3-853988bd1803> a sh:ValidationResult ;
+  sh:focusNode ns1:Calvin ;
+  sh:resultMessage "Fail at: <http://example.org/PersonShape> a sh:NodeShape ;\n  sh:closed true ;\n  sh:ignoredProperties (rdf:type) ;\n  sh:property [sh:datatype xsd:string ;\n    sh:maxCount 1 ;\n    sh:path <http://example.org/ssn> ;\n    sh:pattern \"^\\\\d{3}-\\\\d{2}-\\\\d{4}$\"] ;\n  sh:property [sh:class <http://example.org/Company> ;\n    sh:nodeKind sh:IRI ;\n    sh:path <http://example.org/worksFor>] ;\n  sh:targetClass <http://example.org/Person>" ;
+  sh:resultPath ns1:birthDate ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:ClosedConstraintComponent ;
+  sh:sourceShape ns1:PersonShape ;
+  sh:value "1971-07-07"^^xsd:date .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:fad69715-c5fd-4d12-aa51-d029d84bcb12> ;
+  sh:result <urn:uuid:6184cfb5-acca-443c-9da3-853988bd1803> ;
+  sh:result <urn:uuid:43e4570e-5d31-4b39-b9ca-71ee6bd343dc> ;
+  sh:result <urn:uuid:ad831817-d6e9-4da8-98a8-1f4e9910e3f1> .

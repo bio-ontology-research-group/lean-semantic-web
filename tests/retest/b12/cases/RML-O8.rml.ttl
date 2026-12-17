@@ -1,0 +1,10 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+@base <http://example.com/mapping/> .
+<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "data.json" ] ; rml:iterator "$.items[*]" ; rml:referenceFormulation rml:JSONPath ] ;
+ rml:subjectMap [ rml:template "http://example.com/s/{$.name}" ] ;
+ rml:predicateObjectMap [ rml:predicate ex:iri ; rml:objectMap [ rml:template "http://example.com/ö {$.name}" ; rml:termType rml:IRI ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:uri ; rml:objectMap [ rml:template "http://example.com/ö {$.name}" ; rml:termType rml:URI ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:unsafeIri ; rml:objectMap [ rml:template "http://example.com/ö {$.name}" ; rml:termType rml:UnsafeIRI ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:unsafeUri ; rml:objectMap [ rml:template "http://example.com/ö {$.name}" ; rml:termType rml:UnsafeURI ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:lit ; rml:objectMap [ rml:template "http://example.com/ö {$.name}" ; rml:termType rml:Literal ] ] .

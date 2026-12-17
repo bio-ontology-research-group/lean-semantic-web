@@ -1,0 +1,16 @@
+# pyshacl 0.40.2: -s shacl_dcat-ap-SHACL.ttl data o5_typed_variant.ttl
+Validation Report
+Conforms: False
+Results (2):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/8f61614144aa7bca188b24f5976593dc08aad0e6>
+	Focus Node: ex:ds
+	Result Path: dc:description
+	Message: Less than 1 values on ex:ds->dc:description
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/f8b02efd063b8089b72ce9677a1e4a3488eeb9a9>
+	Focus Node: ex:ds
+	Result Path: dc:title
+	Message: Less than 1 values on ex:ds->dc:title

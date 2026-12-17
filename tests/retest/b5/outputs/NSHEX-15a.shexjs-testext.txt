@@ -1,0 +1,24 @@
+{
+  "type": "Failure",
+  "node": "http://a.example/s1",
+  "shape": "http://a.example/S1",
+  "errors": [
+    {
+      "type": "SemActFailure",
+      "errors": [
+        {
+          "type": "SemActFailure",
+          "errors": [
+            "fail(http://a.example/s1)"
+          ]
+        }
+      ]
+    }
+  ],
+  "semActResults": {
+    "http://shex.io/extensions/Test/": [
+      "http://a.example/s1"
+    ]
+  }
+}
+rc=1

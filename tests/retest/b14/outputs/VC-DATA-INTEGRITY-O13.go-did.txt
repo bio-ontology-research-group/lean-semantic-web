@@ -1,0 +1,16 @@
+go: downloading go1.25.0 (linux/amd64)
+go: downloading github.com/shengdoushi/base58 v1.0.0
+go: downloading github.com/lestrrat-go/jwx/v3 v3.5.1
+go: downloading github.com/multiformats/go-multibase v0.3.0
+go: downloading github.com/lestrrat-go/option/v2 v2.0.0
+go: downloading github.com/lestrrat-go/blackmagic v1.0.4
+go: downloading github.com/valyala/fastjson v1.6.10
+go: downloading github.com/lestrrat-go/httprc/v3 v3.0.6
+go: downloading github.com/mr-tron/base58 v1.3.0
+go: downloading github.com/multiformats/go-base32 v0.1.0
+go: downloading github.com/multiformats/go-base36 v0.2.0
+go: downloading github.com/lestrrat-go/httpcc v1.0.1
+../cases/VC-DATA-INTEGRITY-O13.json go-did ACCEPTED, services: 1
+  service id="" type="ExampleService"
+../cases/VC-DATA-INTEGRITY-O13.with-id.json go-did ACCEPTED, services: 1
+  service id="did:example:123#svc" type="ExampleService"

@@ -1,0 +1,7 @@
+c0_plain.srx: OK rows=1
+c1_attr_version.srx: OK rows=1
+c2_child_version.srx: OK rows=1
+c3_attr_and_child.srx: OK rows=1
+c4_unknown_attr_value.srx: ERROR Detected unsupported version: 9.9
+c5_its_version.srx: OK rows=1
+c6_child_after_variable.srx: OK rows=1

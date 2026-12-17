@@ -1,0 +1,18 @@
+# pyshacl 0.40.2: -s html_shacl_shapes.ttl data o16_data.ttl
+Validation Report
+Conforms: False
+Results (1):
+Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:node :DateOrDateTimeDataType_Shape ; sh:path dct:issued ; sh:severity sh:Violation ]
+	Focus Node: ex:rec
+	Value Node: Literal("last week")
+	Result Path: dct:issued
+	Message: Value does not conform to Shape :DateOrDateTimeDataType_Shape. See details for more information.
+	Details:
+		Constraint Violation in OrConstraintComponent (http://www.w3.org/ns/shacl#OrConstraintComponent):
+			Severity: sh:Violation
+			Source Shape: :DateOrDateTimeDataType_Shape
+			Focus Node: Literal("last week")
+			Value Node: Literal("last week")
+			Message: The values must be data typed as either xsd:date, xsd:dateTime, xsd:gYear or xsd:gYearMonth

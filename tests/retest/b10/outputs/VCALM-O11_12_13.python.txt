@@ -1,0 +1,7 @@
+jsonschema 4.26.0 openapi-schema-validator 0.9.0
+string URL (3.4.2 item 1)                                      qbe.json: VALID   3.6 VPR schema: INVALID ('did:web:different-issuer.example' is not of type )
+object {id} (item 2)                                           qbe.json: VALID   3.6 VPR schema: VALID
+recognizedIn, type RecognizedEntityCredential (3.4.2 prose)    qbe.json: INVALID   3.6 VPR schema: VALID
+recognizedIn, type VerifiableRecognitionCredential (qbe.json)  qbe.json: VALID   3.6 VPR schema: VALID
+object {issuer} (3.6 tables)                                   qbe.json: INVALID   3.6 VPR schema: VALID
+nested list of URLs ("lists that contain items")               qbe.json: INVALID   3.6 VPR schema: INVALID (['did:web:a.example', 'did:web:b.example'] is not )

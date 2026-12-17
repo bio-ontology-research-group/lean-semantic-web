@@ -1,0 +1,7 @@
+library Mod1
+logic CASL
+spec Whole = sorts A, B, C preds a : A; c : C end
+spec Module = sorts A, C preds a : A; c : C end
+module M1 : Module of Whole for A, C end
+module M2 : Whole of Module for A, C end
+module M3 : Module of Module for A, C, B end

@@ -1,0 +1,2 @@
+%<http://shex.io/extensions/Test/>{ fail(s) %}
+<http://a.example/S1> { <http://a.example/p1> . }

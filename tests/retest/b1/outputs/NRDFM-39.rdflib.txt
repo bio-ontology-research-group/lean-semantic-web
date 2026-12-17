@@ -1,0 +1,11 @@
+# rdflib 7.2.1
+date|0000-01-01 => value=None  normalized-lexical='0000-01-01'
+date|-0001-01-01 => value=None  normalized-lexical='-0001-01-01'
+date|0123-01-01 => value='0123-01-01'  normalized-lexical='0123-01-01'
+date|12345-01-01 => value=None  normalized-lexical='12345-01-01'
+date|012345-01-01 => value=None  normalized-lexical='012345-01-01'
+date|00123-01-01 => value=None  normalized-lexical='00123-01-01'
+date|123-01-01 => value=None  normalized-lexical='123-01-01'
+gYear|0000 => value=None  normalized-lexical='0000'
+gYear|-12345 => value=None  normalized-lexical='-12345'
+gYear|00001 => value='0001-01-01'  normalized-lexical='0001'

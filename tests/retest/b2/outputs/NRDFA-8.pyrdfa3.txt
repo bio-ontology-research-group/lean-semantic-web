@@ -1,0 +1,9 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-8.html
+<http://example.org/A> <http://example.org/v#p> _:N09c8bde9232442b39b5759618abd290d .
+_:Nf3c36e274f854f40b02157729eb551c8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "a2" .
+_:Nf9d9c4ba805e4b8095d2d119b0d2f224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "b1" .
+_:Nf3c36e274f854f40b02157729eb551c8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/B> <http://example.org/v#p> _:Nf9d9c4ba805e4b8095d2d119b0d2f224 .
+_:Nf9d9c4ba805e4b8095d2d119b0d2f224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:N09c8bde9232442b39b5759618abd290d <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:Nf3c36e274f854f40b02157729eb551c8 .
+_:N09c8bde9232442b39b5759618abd290d <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "a1" .

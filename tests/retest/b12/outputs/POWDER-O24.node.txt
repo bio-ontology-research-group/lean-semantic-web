@@ -1,0 +1,5 @@
+localhost:8080 -> scheme=localhost host=8080 port=undefined
+http://localhost:8080 -> scheme=http host=localhost port=8080
+example.com:8080 -> scheme=undefined host=example.com port=8080
+http://example.com:8080 -> scheme=http host=example.com port=8080
+*.example.org:8080 -> scheme=undefined host=*.example.org port=8080

@@ -1,0 +1,66 @@
+{
+ "NRDFM-6": [
+  "none",
+  "The difference is a setting of one tool, not an effect of this defect."
+ ],
+ "NRDFM-7": [
+  "none",
+  "The difference is a setting of one tool, not an effect of this defect."
+ ],
+ "NRDFM-30": [
+  "uniform",
+  "Real tools give sensible values; the difference between them is whether they rewrite numbers at all, not the misprint."
+ ],
+ "NRDFM-35": [
+  "uniform",
+  "The tools that rewrite the value all ignore the misprint; the remaining difference is that one tool does not rewrite at all."
+ ],
+ "NRDFM-39": [
+  "none",
+  "The tools differ here, but the difference comes from the tools themselves and not from this defect."
+ ],
+ "NRDFM-41": [
+  "uniform",
+  "Both validators of the current schema language deviate from the text in the same way; the third tool only supports the older language."
+ ],
+ "NRULE-73": [
+  "follows",
+  "The two groups read different syntaxes, so this is not a disagreement between implementations of the same thing: the printed schema accepts the faulty atoms."
+ ],
+ "NSUE-14": [
+  "none",
+  "The tested reasoners implement a different regime from the one in the text, so their difference says nothing about this defect."
+ ],
+ "XRDF-2": [
+  "none",
+  "No tool implements the procedure in question; the difference seen is only a loose stand-in."
+ ],
+ "XRDF-15": [
+  "none",
+  "The tools differ here, but the difference comes from the tools themselves and not from this defect."
+ ],
+ "NSHEX-27": [
+  "none",
+  "All tools finish and give the same validation result; they differ only in one warning."
+ ],
+ "NOWLS-37": [
+  "none",
+  "Rule engines and full reasoners differ by design; no checker of the kind the text describes exists."
+ ],
+ "NPROF-5": [
+  "none",
+  "The difference is which parsers read the longer form at all; the two readings of the text cannot be told apart in practice."
+ ],
+ "NORDF-4": [
+  "none",
+  "No tool implements the optional feature, so the undefined condition is never evaluated; the tools only differ in how they skip it."
+ ],
+ "NVOCB-25": [
+  "none",
+  "Nothing is enforced from the published file; the difference appears only on a hand-made variant."
+ ],
+ "OWLSTRUCT-3": [
+  "uniform",
+  "Three reasoners agree; the fourth gives a wrong answer because of a fault of its own."
+ ]
+}

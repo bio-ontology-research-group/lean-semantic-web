@@ -1,0 +1,7 @@
+Prefix(:=<http://example.org/t#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+Ontology(<http://example.org/t>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(NamedIndividual(:i))
+ClassAssertion(:A :i)
+DLSafeRule(Body(ClassAtom(:A Variable(<urn:v:x>)) BuiltInAtom(swrlb:sublist Variable(<urn:v:x>) Variable(<urn:v:x>))) Head(ClassAtom(:B Variable(<urn:v:x>))))
+)

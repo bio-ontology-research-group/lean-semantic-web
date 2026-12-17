@@ -1,0 +1,1 @@
+/bin/bash: line 21: xmllint: command not found

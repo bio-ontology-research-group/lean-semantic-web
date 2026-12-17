@@ -1,0 +1,4 @@
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+JFactFactory: EXCEPTION UnreachableSituationException: Unreachable situation!

@@ -1,0 +1,11 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.org/"^^xsd:anyURI ] .
+ex:C a sh:ConstraintComponent ;
+  sh:parameter [ sh:path ex:param ] ;
+  sh:nodeValidator ex:Vz , ex:Va .
+# a SELECT validator yields one violation per solution
+ex:Vz a sh:SPARQLSelectValidator ; sh:message "validator Vz reported a violation" ; sh:prefixes ex: ; sh:select "SELECT $this WHERE { $this ex:q ?o }" .
+ex:Va a sh:SPARQLSelectValidator ; sh:message "validator Va reported a violation" ; sh:prefixes ex: ; sh:select "SELECT $this WHERE { $this ex:none ?o }" .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ; ex:param 1 .

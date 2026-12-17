@@ -1,0 +1,14 @@
+#curie_map:
+#  aa: http://zzz.example.org/
+#  bb: http://aaa.example.org/
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  ex: http://example.org/
+#mapping_set_id: https://example.org/sets/sort-test
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	confidence
+ex:s0	skos:exactMatch	ex:o0	semapv:ManualMappingCuration	0.0625
+ex:s1	skos:exactMatch	ex:o1	semapv:ManualMappingCuration	0.3125
+ex:s2	skos:exactMatch	ex:o2	semapv:ManualMappingCuration	0.1875
+ex:s3	skos:exactMatch	ex:o3	semapv:ManualMappingCuration	0.7835
+ex:s4	skos:exactMatch	ex:o4	semapv:ManualMappingCuration	0.9995

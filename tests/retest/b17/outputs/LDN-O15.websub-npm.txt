@@ -1,0 +1,5 @@
+websub exports: [ 'WebSub' ]
+A {"hub":"https://hub-header.example/","topic":"http://127.0.0.1:18795/A"}
+B {"hub":"https://hub-doc.example/","topic":"http://localhost:18795/B-doc-self"}
+C {"hub":"https://hub-header.example/","topic":"http://localhost:18795/C-header-self"}
+D {"hub":"https://hub-doc.example/","topic":"http://127.0.0.1:18795/D"}

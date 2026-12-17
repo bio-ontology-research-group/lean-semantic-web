@@ -1,0 +1,14 @@
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:8bb30703-24f5-4c96-8e31-47742971b471> a sh:ValidationResult ;
+  sh:focusNode ns1:a ;
+  sh:resultMessage "Fail at: [sh:minCount 1 ;\n  sh:path <http://example.org/p>]" ;
+  sh:resultPath ns1:p ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+  sh:sourceShape _:b0 ;
+  sh:value 0 .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:8bb30703-24f5-4c96-8e31-47742971b471> .

@@ -1,0 +1,3 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-19.xml
+<http://example.org/inner/item2> <http://example.org/v#q> "xml:base on an inner element" .
+<http://example.org/xmlbase/dir/item> <http://example.org/v#p> "xml:base on the root element" .

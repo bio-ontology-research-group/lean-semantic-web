@@ -1,0 +1,9 @@
+[
+  {
+    "http://example.org/p": [
+      {
+        "@value": "deep"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+== $DATA/semweb-audit-scratch/retest/b2/cases/NRDFA-23.xml
+<http://example.org/A> <http://www.w3.org/1999/xhtml/vocab#license> <http://example.org/lic> .

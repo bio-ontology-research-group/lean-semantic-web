@@ -1,0 +1,5 @@
+Prefix(:=<http://example.org/n#>)
+Ontology(<http://example.org/dependent>
+Import(<http://example.org/series/o>)
+Declaration(Class(:User))
+)

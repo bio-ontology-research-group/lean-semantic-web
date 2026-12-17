@@ -1,0 +1,22 @@
+=== v-10.html (text/html)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== v-11.html (text/html)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== v-none.html (text/html)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== v-rdfa10.html (text/html)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== v-unknown.html (text/html)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-dt10-v11.xhtml (application/xhtml+xml)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-dt10.xhtml (application/xhtml+xml)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-dt11-v10.xhtml (application/xhtml+xml)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-dt11.xhtml (application/xhtml+xml)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-nodt-v10.xhtml (application/xhtml+xml)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .
+=== x-nodt.xhtml (application/xhtml+xml)
+<http://example.org/doc> <http://purl.org/dc/terms/title> "Hello" .

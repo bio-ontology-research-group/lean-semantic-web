@@ -1,0 +1,15 @@
+=== pyshacl: ex20
+Conforms: True
+=== pyshacl: ex21
+Conforms: False
+Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Source Shape: [ sh:node odrl:assigneeMinShape, odrl:assignerMinShape ; sh:path [ sh:alternativePath ( odrl:permission odrl:prohibition odrl:obligation ) ] ]
+	Result Path: [ sh:alternativePath ( odrl:permission odrl:prohibition odrl:obligation ) ]
+	Message: Value must conform to every Shape in ('odrl:assignerMinShape', 'odrl:assigneeMinShape'). See details for more information.
+		Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+			Source Shape: [ sh:minCount Literal("1", datatype=xsd:integer) ; sh:path odrl:assignee ]
+			Result Path: odrl:assignee
+=== pyshacl: ctrl_perm
+Conforms: True
+=== pyshacl: ctrl_empty
+Conforms: True

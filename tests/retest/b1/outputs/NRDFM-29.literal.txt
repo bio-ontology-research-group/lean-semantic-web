@@ -1,0 +1,4 @@
+# literal transcription of the printed algorithm (Python 3.12.12), not a product
+scientificMap('1.5E3') => ERROR ValueError: argument does not match unsignedDecimalPtNumeral: '3'
+scientificMap('1.5E-3') => ERROR ValueError: argument does not match unsignedDecimalPtNumeral: '-3'
+scientificMap('12e-2') => ERROR ValueError: argument does not match unsignedDecimalPtNumeral: '-2'

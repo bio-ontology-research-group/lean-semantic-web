@@ -1,0 +1,21 @@
+$DATA/semweb-audit-scratch/retest/b17/cases/run_o23_provpy.py:7: ProvWarning: PROV-N extensibility expression dropped: line 6, column 3: 'prov:derivedByInsertionFrom'
+  d = ProvDocument.deserialize(source=f, format="provn")
+prov 3.3.1
+## cases/PROV-N-O23.one.provn
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:d, [prov:type='prov:Dictionary'])
+  entity(ex:d1, [prov:type='prov:Dictionary'])
+  entity(ex:e1)
+endDocument
+## cases/PROV-N-O23.two.provn
+ERROR ProvNSyntaxError line 6, column 37: expected an extensibility argument, found ';'
+## cases/PROV-N-O23.none.provn
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:d, [prov:type='prov:Dictionary'])
+  entity(ex:d1, [prov:type='prov:Dictionary'])
+  entity(ex:e1)
+endDocument

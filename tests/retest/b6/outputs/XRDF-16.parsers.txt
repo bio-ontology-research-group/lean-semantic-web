@@ -1,0 +1,38 @@
+## rdflib
+rdflib 7.2.1
+XRDF-16.ttl OK 3 type=Dataset
+    <http://example.org/s> <http://example.org/directChars> "]]>" | graph urn:x-rdflib:default
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>" | graph urn:x-rdflib:default
+    <http://example.org/s> <http://example.org/printedEscape> "]T>" | graph urn:x-rdflib:default
+## pyoxigraph
+pyoxigraph 0.5.14
+XRDF-16.ttl OK 3
+    <http://example.org/s> <http://example.org/directChars> "]]>"
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>"
+    <http://example.org/s> <http://example.org/printedEscape> "]T>"
+## N3.js 2.13.12 (Turtle)
+XRDF-16.ttl OK 3
+    <http://example.org/s> <http://example.org/directChars> "]]>"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    <http://example.org/s> <http://example.org/printedEscape> "]T>"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+XRDF-16.ttl OK 3
+    <http://example.org/s> <http://example.org/directChars> "]]>"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    <http://example.org/s> <http://example.org/printedEscape> "]T>"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+## Jena riot 6.3.0
+XRDF-16.ttl
+    <http://example.org/s> <http://example.org/printedEscape> "]T>" .
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>" .
+    <http://example.org/s> <http://example.org/directChars> "]]>" .
+## Jena riot 5.2.0
+XRDF-16.ttl
+    <http://example.org/s> <http://example.org/printedEscape> "]T>" .
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>" .
+    <http://example.org/s> <http://example.org/directChars> "]]>" .
+## rapper 2.0.16 (turtle)
+XRDF-16.ttl
+    <http://example.org/s> <http://example.org/printedEscape> "]T>" .
+    <http://example.org/s> <http://example.org/intendedEscape> "]]>" .
+    <http://example.org/s> <http://example.org/directChars> "]]>" .

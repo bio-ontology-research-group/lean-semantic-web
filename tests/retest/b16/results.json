@@ -1,0 +1,253 @@
+{
+ "DCAT-AP-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "catalogue record with two application profiles, checked against the document's shapes file and the new-design shapes",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.org/> .\n\nex:rec a dcat:CatalogRecord ;\n  dct:modified \"2024-01-01\"^^xsd:date ;\n  foaf:primaryTopic ex:ds ;\n  dct:conformsTo ex:profileA , ex:profileB .   # table: application profile 0..*\n\nex:ds a dcat:Dataset ;\n  dct:title \"d\"@en ; dct:description \"d\"@en ;\n  dcat:hasVersion \"v1\" .                       # literal: dcat:hasVersion is the new property",
+   "file": "cases/o15_data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pyshacl",
+    "version": "0.40.2",
+    "behaviour": "With the shapes file, reports a violation because the record has two values for the application profile (max count 1), although the table and change list say 0..*.",
+    "output": "Conforms: False\nConstraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):\n\tFocus Node: ex:rec\n\tResult Path: dct:conformsTo",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: a max-count violation on the application profile of the record.",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"maxCount[1]: Invalid cardinality: expected max 1: Got count = 2\";\n                 sh:resultPath                 dct:conformsTo;",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyshacl",
+    "version": "0.40.2",
+    "behaviour": "With the new-design shapes there is no max-count violation on the application profile (only class and node-kind complaints, and dcat:hasVersion is the checked property).",
+    "output": "Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):\n\tResult Path: dc:conformsTo\nConstraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):\n\tResult Path: dc:conformsTo\nConstraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):\n\tResult Path: foaf:primaryTopic",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The shapes file still enforces at most one application profile and checks the old dct:hasVersion, while the new-design shapes allow several and check dcat:hasVersion.",
+  "summary": "Two SHACL engines both enforce the shapes file as printed, rejecting a record with two application profiles even though the change list says the limit was lifted; the new-design shapes accept it."
+ },
+ "DCAT-AP-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "record, dataset and period with non-date values on paths guarded by sh:shape or sh:node",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcat2: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix ex: <http://example.org/> .\n\nex:rec a dcat:CatalogRecord ;\n  foaf:primaryTopic ex:ds ;\n  dct:modified \"yesterday\" ;      # path guarded by sh:shape in the shapes file\n  dct:issued   \"last week\" .      # path guarded by sh:node in the shapes file\n\nex:ds a dcat:Dataset ; dct:title \"d\"@en ; dct:description \"d\"@en ;\n  dct:modified \"tomorrow\" ;       # Dataset modified: sh:shape\n  dct:issued \"soon\" .             # Dataset issued: sh:node or sh:shape (see shapes)\nex:per a <http://purl.org/dc/terms/PeriodOfTime> ; dcat:startDate \"never\" .",
+   "file": "cases/o16_data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pyshacl",
+    "version": "0.40.2",
+    "behaviour": "Flags only the value guarded by sh:node (record issued); the invalid values on paths guarded by sh:shape are not checked.",
+    "output": "Results (1):\n\tFocus Node: ex:rec\n\tResult Path: dct:issued\n\t\t\tFocus Node: Literal(\"last week\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: one result, for dct:issued of the record; the sh:shape paths give nothing.",
+    "output": "                 sh:focusNode                  ex:rec;\n                 sh:resultMessage              \"Node[<https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#DateOrDateTimeDataType_Shape>] at focusNode \\\"last week\\\"\";\n                 sh:resultPath                 dct:issued;\n                 sh:value                      \"last week\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both engines ignore sh:shape as the text literally implies, so a nonsense modified date, dataset dates and period start date pass while the sh:node date is checked."
+ },
+ "DCAT-AP-O19": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "dataset and period using the deprecated properties",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix schema: <http://schema.org/> .\n@prefix ex: <http://example.org/> .\nex:ds a dcat:Dataset ;\n  dct:hasVersion ex:ds1 ;          # deprecated in DCAT-AP 3\n  dct:isVersionOf ex:ds0 ;         # deprecated\n  owl:versionInfo \"1.0\" ;          # deprecated\n  dcat:isVersionOf ex:ds0 .        # inverse, should warn if no dcat:hasVersion\nex:per a dct:PeriodOfTime ; schema:startDate \"2020-01-01\" ; schema:endDate \"2021-01-01\" .",
+   "file": "cases/o19_data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pyshacl",
+    "version": "0.40.2",
+    "behaviour": "With the deprecation shapes as printed, the data conforms: no deprecation is reported.",
+    "output": "# pyshacl 0.40.2: -s html_shacl_deprecateduris.ttl data o19_data.ttl\nValidation Report\nConforms: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: report says conforms.",
+    "output": "  sh:conforms  true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With only path, severity and message the deprecation shapes report nothing on data full of deprecated properties; adding a max count of 0 to each (control run) gives six warnings."
+ },
+ "DCAT-AP-O23": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "distribution with a status from the EU Distribution Status list, checked with the controlled-vocabulary shapes alone and together with the deprecation file",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix adms: <http://www.w3.org/ns/adms#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix ex: <http://example.org/> .\n@prefix ds: <http://publications.europa.eu/resource/authority/distribution-status/> .\n\nex:dist a dcat:Distribution ;\n  adms:status ds:COMPLETED .      # concept of the EU Distribution Status NAL, as the table requires\n\nds:COMPLETED a skos:Concept ;\n  skos:inScheme <http://publications.europa.eu/resource/authority/distribution-status> .\n<http://publications.europa.eu/resource/authority/distribution-status> a skos:ConceptScheme .",
+   "file": "cases/o23_data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pyshacl",
+    "version": "0.40.2",
+    "behaviour": "Controlled-vocabulary shapes alone: conforms. Loaded together with the deprecation file: a warning that the status is not in the ADMS status scheme.",
+    "output": "Conforms: False\n\tSeverity: sh:Warning\n\tMessage: Value does not conform to Shape :StatusRestrictionADMS. See details for more information.\n\t\t\tSeverity: sh:Violation",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: conforms alone, a warning when both files are loaded.",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"Node[<http://data.europa.eu/r5r#StatusRestrictionADMS>] at focusNode <http://publications.europa.eu/resource/authority/distribution-status/COMPLETED>\";\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The two files define the same shape name, and when loaded together a status from the status list required by the table draws a warning in both engines."
+ },
+ "DCAT-AP-O5": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the document's own example dataset with an untyped Geonames place, and a minimal untyped case",
+   "text": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix ex: <http://example.org/> .\nex:ds a dcat:Dataset ; dct:spatial <https://www.geonames.org/390903> .",
+   "file": "cases/o5_untyped.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pyshacl",
+    "version": "0.40.2",
+    "behaviour": "Range shapes: an untyped place IRI for dct:spatial is a violation; the same place typed as a location passes. The document's own example also fails (spatial; official shapes also flag the endpoint URL).",
+    "output": "Conforms: False\nResults (1):\n\tFocus Node: ex:ds\n\tResult Path: dct:spatial\nConforms: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same results as the other engine.",
+    "output": "                 sh:resultPath                 dcat:endpointURL;\n                 sh:resultPath                 dc:spatial;\n                 sh:resultPath                 dcat:inSeries;\n                 sh:resultPath                 dc:description;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both engines enforce the range as a required class, so an untyped place IRI, as used in the document's own examples, is rejected by the shapes."
+ },
+ "ODRL-SEMANTICS-O11": {
+  "effect": "untestable",
+  "reason": "Neither open-source ODRL evaluator found (odrl-evaluator 0.6.0, pyodre 1.0.6) implements the obligation semantics, so the assignee requirement cannot be exercised.",
+  "input": {
+   "label": "obligation without an assignee, and the same with an assignee",
+   "text": "{\"@context\":\"http://www.w3.org/ns/odrl.jsonld\",\"@type\":\"Agreement\",\"uid\":\"http://example.org/pol42\",\n \"obligation\":[{\"assigner\":\"http://example.org/bob\",\"action\":\"compensate\",\"target\":\"http://example.org/doc\"}]}",
+   "file": "cases/odrl/o11_obl_noassignee.jsonld"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither available open-source tool implements the obligation semantics, so the assignee requirement is neither enforced nor contradicted; the tools treat obligations with and without assignee identically."
+ },
+ "ODRL-SEMANTICS-O2": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "permission and prohibition for the same action, party and asset",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.org/> .\nex:pol a odrl:Set ; odrl:uid ex:pol ;\n  odrl:permission ex:perm ; odrl:prohibition ex:proh .\nex:perm a odrl:Permission ; odrl:assignee ex:alice ; odrl:target ex:doc ; odrl:action odrl:read .\nex:proh a odrl:Prohibition ; odrl:assignee ex:alice ; odrl:target ex:doc ; odrl:action odrl:read .",
+   "file": "cases/odrl/o2_conflict.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator (default engine)",
+    "version": "0.6.0",
+    "behaviour": "The report lists only the permission as active; no overall result or conflict outcome, and the prohibition is not reported.",
+    "output": "<urn:uuid:114b0401-1b26-4f03-9ddd-c55bfcf2b2e7> a report:PolicyReport;\n<urn:uuid:b1cf5e68-f5f2-4c44-90b6-c200276d3229> a report:PermissionReport;\n    report:activationState report:Active.",
+    "cluster": "A"
+   },
+   {
+    "tool": "odrl-evaluator (multi-step engine)",
+    "version": "0.6.0",
+    "behaviour": "Reports both the permission and the prohibition as active, with no overall result or conflict value.",
+    "output": "<urn:uuid:1dc3d351-bd3c-e0b4-4b6c-1957ddb5a097> a report:PermissionReport;\n<urn:uuid:0a817121-062c-a166-768b-1bd20dcef022> a report:ProhibitionReport;\n<urn:uuid:1dc3d351-bd3c-e0b4-4b6c-1957ddb5a097> report:activationState report:Active.\n<urn:uuid:0a817121-062c-a166-768b-1bd20dcef022> report:activationState report:Active.",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyodre",
+    "version": "1.0.6",
+    "behaviour": "Returns one entry for the action, without telling permission from prohibition and without any conflict outcome.",
+    "output": "{'http://www.w3.org/ns/odrl/2/read': None}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "No tool produces an overall result or applies the conflict strategy; reports contain only per-rule states, consistent with the text leaving the result undefined."
+ },
+ "ODRL-SEMANTICS-O8": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the duty (condition) fulfilment semantics could be found or installed: odrl-evaluator 0.6.0 (npm) evaluates only permission and prohibition target, party and action checks and produces no condition report for a duty (run on a permission with a duty targeting a collection), and pyodre 1.0.6 has no targets or duties; the OVAL evaluator named in the literature has no public package.",
+  "input": {
+   "label": "permission with a duty whose target is an asset collection",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.org/> .\nex:pol a odrl:Agreement ; odrl:uid ex:pol ; odrl:permission ex:perm .\nex:perm a odrl:Permission ; odrl:assignee ex:alice ; odrl:target ex:doc ; odrl:action odrl:read ; odrl:duty ex:duty .\nex:duty a odrl:Duty ; odrl:action odrl:archive ; odrl:target ex:album .      # ex:album an asset collection\nex:album a odrl:AssetCollection .",
+   "file": "cases/odrl/o8_duty_collection.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Reports the permission only; nothing for the duty or its collection target.",
+    "output": "<urn:uuid:a10a733c-09cc-8d57-26c7-ea39584887c8> a report:PermissionReport;\n<urn:uuid:c6920916-cc3b-f97a-3259-6fe756ea36af> a report:TargetReport;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The duty target rule could not be exercised because the only installable evaluator does not implement duties or conditions."
+ },
+ "PROV-DC-O6": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "hasVersion mapped below hadRevision, inverse of wasRevisionOf, one hasVersion statement",
+   "text": "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix ex: <http://example.org/> .\n# PROV-O inverse (prov-o-inverses) and PROV-DC Table 8\nprov:hadRevision a owl:ObjectProperty ; owl:inverseOf prov:wasRevisionOf .\nprov:wasRevisionOf a owl:ObjectProperty .\ndct:hasVersion a owl:ObjectProperty ; rdfs:subPropertyOf prov:hadRevision .\n# Table 6: West Side Story is a version (adaptation) of Romeo and Juliet, not a revision\nex:RomeoAndJuliet a owl:NamedIndividual .\nex:WestSideStory a owl:NamedIndividual .\nex:RomeoAndJuliet dct:hasVersion ex:WestSideStory .",
+   "file": "cases/o6_axioms.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT (OWL API)",
+    "version": "1.4.5.456",
+    "behaviour": "Entails that West Side Story is a revision of Romeo and Juliet.",
+    "output": "hermit entailed op http://example.org/WestSideStory http://www.w3.org/ns/prov#wasRevisionOf http://example.org/RomeoAndJuliet = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact (OWL API)",
+    "version": "4.0.4",
+    "behaviour": "Same entailment.",
+    "output": "jfact entailed op http://example.org/WestSideStory http://www.w3.org/ns/prov#wasRevisionOf http://example.org/RomeoAndJuliet = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "owlrl",
+    "version": "7.6.2",
+    "behaviour": "Same entailment.",
+    "output": "WestSideStory prov:wasRevisionOf RomeoAndJuliet entailed = True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every reasoner derives a revision statement from a plain hasVersion statement, which is what the table says and what Table 6 argues is wrong."
+ }
+}

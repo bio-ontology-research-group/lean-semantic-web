@@ -1,0 +1,3 @@
+%prefix(: <file://$DATA/semweb-audit-scratch/retest/b11/cases/dol/EqTPropositional2.dol?>)%
+logic Propositional.HornClause
+spec Med = prop p

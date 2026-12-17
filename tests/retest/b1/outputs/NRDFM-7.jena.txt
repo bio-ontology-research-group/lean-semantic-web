@@ -1,0 +1,4 @@
+## Jena 6.3.0 infer --rdfs=dummy vocabulary
+<http://example.org/l> <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/a> .
+<http://example.org/l> <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://example.org/m> .
+<http://example.org/st> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .

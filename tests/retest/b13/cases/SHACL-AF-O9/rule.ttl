@@ -1,0 +1,20 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:n ex:friend ex:a , ex:b .
+ex:a a ex:Good ; ex:name "A" .
+ex:b ex:name "B" .
+
+ex:GoodShape a sh:NodeShape ; sh:class ex:Good .
+
+ex:S a sh:NodeShape ; sh:targetNode ex:n ;
+  sh:rule
+   # r1: filterShape + nodes + path in one blank node (matches both 6.3 and 6.5)
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out1 ;
+     sh:object [ sh:filterShape ex:GoodShape ; sh:nodes [ sh:path ex:friend ] ; sh:path ex:name ] ] ,
+   # r2: control, filterShape + nodes only
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out2 ;
+     sh:object [ sh:filterShape ex:GoodShape ; sh:nodes [ sh:path ex:friend ] ] ] ,
+   # r3: control, path expression with nodes
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out3 ;
+     sh:object [ sh:nodes [ sh:path ex:friend ] ; sh:path ex:name ] ] .

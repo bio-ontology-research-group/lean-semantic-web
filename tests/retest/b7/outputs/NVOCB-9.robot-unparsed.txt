@@ -1,0 +1,7 @@
+2026-12-12 08:55:30,118 ERROR org.obolibrary.robot.IOHelper - Input ontology contains 5 triple(s) that could not be parsed:
+ - <http://def.isotc211.org/iso19156/2011/Observation#OM_Observation.observedProperty> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/sosa/observedProperty>.
+ - <http://def.isotc211.org/iso19156/2011/SamplingFeature#SF_SamplingFeature.sampledFeature> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/sosa/isSampleOf>.
+ - _:genid-nodeid-node1k9kd46tfx1 <http://www.w3.org/2002/07/owl#disjointUnionOf> _:genid-nodeid-node1k9kd46tfx2.
+ - <http://def.isotc211.org/iso19156/2011/Observation#OM_Observation.phenomenonTime> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/sosa/phenomenonTime>.
+ - <http://def.isotc211.org/iso19156/2011/Observation#OM_Observation.featureOfInterest> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.w3.org/ns/sosa/hasFeatureOfInterest>.
+

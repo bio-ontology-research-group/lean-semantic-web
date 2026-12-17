@@ -1,0 +1,2 @@
+occurrences of 'superComplementOf': 1 ; occurrences of 'superObjectComplementOf': 7
+context: := Class other than owl:Thing | superObjectIntersectionOf | superComplementOf | superObjectAllValuesFrom | 

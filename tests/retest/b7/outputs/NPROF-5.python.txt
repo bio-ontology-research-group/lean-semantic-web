@@ -1,0 +1,12 @@
+py-horned-owl 3.0.0
+== NPROF-5-nary-two-properties.ofn
+  LOAD-ERROR ValueError Failed to open ontology: ValidityError("horned-owl does not support data property chaining in `DataSomeValuesFrom` (line 5, column 37)", ByteSpan(237..239))
+== NPROF-5-unary-control.ofn
+   Declaration(Class(<http://example.org/n#A>))
+   Declaration(DataProperty(<http://example.org/n#p>))
+   SubClassOf(<http://example.org/n#A> DataSomeValuesFrom(<http://example.org/n#p> <http://www.w3.org/2001/XMLSchema#integer>))
+funowl 0.2.3
+== funowl NPROF-5-nary-two-properties.ofn
+  parsed: SubClassOf( :A DataSomeValuesFrom( :p :q xsd:integer ) ) )
+== funowl NPROF-5-unary-control.ofn
+  parsed: SubClassOf( :A DataSomeValuesFrom( :p xsd:integer ) ) )

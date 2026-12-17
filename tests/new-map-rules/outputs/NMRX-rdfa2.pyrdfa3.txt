@@ -1,0 +1,4 @@
+== $REPO/tests/new-map-rules/cases/NMRX-rdfa2.html
+_:N959076d9892a4521adec4ee773b141fd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+_:N959076d9892a4521adec4ee773b141fd <http://schema.org/name> "Bob" .

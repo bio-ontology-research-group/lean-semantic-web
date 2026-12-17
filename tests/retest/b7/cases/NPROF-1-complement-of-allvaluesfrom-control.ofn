@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://example.org/n/rl-compl3>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(ObjectProperty(:p))
+SubClassOf(:A ObjectComplementOf(ObjectAllValuesFrom(:p :B)))
+)

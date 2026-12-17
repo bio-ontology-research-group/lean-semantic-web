@@ -1,0 +1,6 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix ex: <http://example.org/> .
+ex:pol a odrl:Set ; odrl:uid ex:pol ;
+  odrl:permission ex:perm ; odrl:prohibition ex:proh .
+ex:perm a odrl:Permission ; odrl:assignee ex:alice ; odrl:target ex:doc ; odrl:action odrl:read .
+ex:proh a odrl:Prohibition ; odrl:assignee ex:alice ; odrl:target ex:doc ; odrl:action odrl:read .

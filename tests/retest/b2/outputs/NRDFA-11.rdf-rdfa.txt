@@ -1,0 +1,10 @@
+# output graph
+<http://example.org/A> <zz:prop> "property with unknown prefix" .
+<http://example.org/A> <zz:rel> <http://example.org/B> .
+<http://example.org/A> <http://example.org/v#r1> <zz:res> .
+<http://example.org/A> <http://example.org/v#r2> <zz:href> .
+<http://example.org/A> <http://example.org/v#p5> "datatype with unknown prefix"^^<zz:dt> .
+<zz:about> <http://example.org/v#p4> "about with unknown prefix" .
+<http://example.org/T> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <zz:Type> .
+# processor graph: all rdfa:Warning and rdfa:Error nodes
+node types in processor graph: [["http://www.w3.org/ns/rdfa#Info", 131]]

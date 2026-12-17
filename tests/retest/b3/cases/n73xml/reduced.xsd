@@ -1,0 +1,28 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:swrlx="http://www.w3.org/2003/11/swrlx" targetNamespace="http://www.w3.org/2003/11/swrlx" elementFormDefault="qualified">
+  <!-- REDUCED: the two atom elements and the iObject group below are copied verbatim from swrlx.xsd; owlx:Individual and ruleml:var are replaced by local stubs because the imported schemas are not available offline -->
+  <xsd:element name="Individual" type="xsd:string"/>
+  <xsd:element name="var" type="xsd:string"/>
+  <xsd:element name="Rule"><xsd:complexType><xsd:choice maxOccurs="unbounded"><xsd:element ref="swrlx:sameIndividualAtom"/><xsd:element ref="swrlx:differentIndividualAtom"/></xsd:choice></xsd:complexType></xsd:element>
+  <xsd:element name="sameIndividualAtom">
+    <xsd:complexType>
+      <xsd:sequence minOccurs="0" maxOccurs="unbounded">
+        <xsd:group ref="swrlx:iObject" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:element name="differentIndividualAtom">
+    <xsd:complexType>
+      <xsd:sequence minOccurs="0" maxOccurs="unbounded">
+        <xsd:group ref="swrlx:iObject" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:group name="iObject">
+    <xsd:choice>
+      <xsd:element ref="swrlx:Individual" />
+      <xsd:element ref="swrlx:var" />
+    </xsd:choice>
+  </xsd:group>
+</xsd:schema>

@@ -1,0 +1,8 @@
+# elementpath 5.1.4
+duration|P1Y2M3DT4H5M6.7S => P1Y2M3DT4H5M6.7S
+duration|P14M => P1Y2M
+duration|PT36H => P1DT12H
+duration|P2M => P2M
+duration|PT0.50S => PT0.5S
+duration|P1M1Y => ERROR ElementPathValueError 'xs:duration' constructor function at line 1, column 11: [err:FORG0001] 'P1M1Y' is not an xs:duratio
+duration|P1YM => ERROR ElementPathValueError 'xs:duration' constructor function at line 1, column 11: [err:FORG0001] 'P1YM' is not an xs:duration

@@ -1,0 +1,28 @@
+[
+  {
+    "@id": "http://example.org/s",
+    "http://example.org/p": [
+      {
+        "@id": "_:N49b2a94b21ce456db2672cccdd579d63"
+      }
+    ]
+  },
+  {
+    "@id": "_:N49b2a94b21ce456db2672cccdd579d63",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#direction": [
+      {
+        "@value": "rtl"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#language": [
+      {
+        "@value": "en"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#value": [
+      {
+        "@value": "hello"
+      }
+    ]
+  }
+]

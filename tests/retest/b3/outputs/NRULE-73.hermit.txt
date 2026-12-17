@@ -1,0 +1,26 @@
+=== same2.owl (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=6 logical=3
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#A> Variable(<http://example.org/t#x>))) Head(SameAsAtom(Variable(<http://example.org/t#x>) <http://example.org/t#i>)))
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#j>)
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#i>)
+hermit consistent=true
+IND i types: A
+IND j types: A
+=== same1.owl (OWL API 4.5.29 + HermiT 1.4.5.456)
+LOAD-ERROR: OWLRuntimeException: Cannot translate SWRL Atom I-Object for http://www.w3.org/2003/11/swrl#argument2 Triple not found.
+=== same0.owl (OWL API 4.5.29 + HermiT 1.4.5.456)
+LOAD-ERROR: OWLRuntimeException: Cannot translate SWRL Atom I-Object for http://www.w3.org/2003/11/swrl#argument1 Triple not found.
+=== diff1.owl (OWL API 4.5.29 + HermiT 1.4.5.456)
+LOAD-ERROR: OWLRuntimeException: Cannot translate SWRL Atom I-Object for http://www.w3.org/2003/11/swrl#argument2 Triple not found.
+=== diff0.owl (OWL API 4.5.29 + HermiT 1.4.5.456)
+LOAD-ERROR: OWLRuntimeException: Cannot translate SWRL Atom I-Object for http://www.w3.org/2003/11/swrl#argument1 Triple not found.
+=== same1.ofn (OWL API 4.5.29 + HermiT 1.4.5.456)
+LOAD-ERROR: UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b3/cases/NRULE-73.same1.ofn
+=== same2.ofn (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=6 logical=3
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#A> Variable(<urn:v:x>))) Head(SameAsAtom(Variable(<urn:v:x>) <http://example.org/t#i>)))
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#j>)
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#i>)
+hermit consistent=true
+IND i types: A
+IND j types: A

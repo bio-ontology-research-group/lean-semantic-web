@@ -1,0 +1,12 @@
+# NVOCB-25-minimal-union-range.ofn
+ReasonerFactory HermiT 1.4.1.513: consistent=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+JFactFactory JFact 1.2.1: consistent=true
+Ontology 'cases/NVOCB-25-minimal-union-range.ofn' is consistent.
+# NVOCB-25-minimal-datetime-range.ofn
+ReasonerFactory HermiT 1.4.1.513: consistent=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=false
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=false
+Ontology 'cases/NVOCB-25-minimal-datetime-range.ofn' is inconsistent.

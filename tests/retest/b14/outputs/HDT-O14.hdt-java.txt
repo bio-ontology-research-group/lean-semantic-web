@@ -1,0 +1,90 @@
+=== o14
+>> Query: |http://e/s1| |?| |?|
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p3 http://e/o3
+Iterated 4 triples in 14 ms 419 us
+>> Query: |http://e/s1| |http://e/p1| |?|
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples in 325 us
+>> Query: |http://e/s1| |http://e/p1| |http://e/o1|
+http://e/s1 http://e/p1 http://e/o1
+Iterated 1 triples in 226 us
+>> Query: |http://e/s1| |http://e/p2| |http://e/o1|
+http://e/s1 http://e/p2 http://e/o1
+Iterated 1 triples in 817 us
+>> Query: |http://e/s1| |http://e/p3| |http://e/o3|
+http://e/s1 http://e/p3 http://e/o3
+Iterated 1 triples in 402 us
+>> Query: |http://e/s2| |http://e/p2| |http://e/o1|
+http://e/s2 http://e/p2 http://e/o1
+Iterated 1 triples in 356 us
+>> Query: |http://e/s2| |http://e/p2| |http://e/o3|
+http://e/s2 http://e/p2 http://e/o3
+Iterated 1 triples in 431 us
+>> Query: |?| |http://e/p1| |?|
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples in 680 us
+>> 
+=== o14_uP
+>> Query: |http://e/s1| |?| |?|
+http://e/s1 http://e/p3 http://e/o3
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p2 http://e/o1
+Iterated 4 triples in 14 ms 766 us
+>> Query: |http://e/s1| |http://e/p1| |?|
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples in 417 us
+>> Query: |http://e/s1| |http://e/p1| |http://e/o1|
+http://e/s1 http://e/p1 http://e/o1
+Iterated 1 triples in 214 us
+>> Query: |http://e/s1| |http://e/p2| |http://e/o1|
+http://e/s1 http://e/p2 http://e/o1
+Iterated 1 triples in 845 us
+>> Query: |http://e/s1| |http://e/p3| |http://e/o3|
+Iterated 0 triples in 395 us
+>> Query: |http://e/s2| |http://e/p2| |http://e/o1|
+http://e/s2 http://e/p2 http://e/o1
+Iterated 1 triples in 395 us
+>> Query: |http://e/s2| |http://e/p2| |http://e/o3|
+http://e/s2 http://e/p2 http://e/o3
+Iterated 1 triples in 467 us
+>> Query: |?| |http://e/p1| |?|
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p1 http://e/o2
+Iterated 2 triples in 728 us
+>> 
+=== o14_uO
+>> Query: |http://e/s1| |?| |?|
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p1 http://e/o1
+http://e/s1 http://e/p2 http://e/o1
+http://e/s1 http://e/p3 http://e/o3
+Iterated 4 triples in 14 ms 474 us
+>> Query: |http://e/s1| |http://e/p1| |?|
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p1 http://e/o1
+Iterated 2 triples in 399 us
+>> Query: |http://e/s1| |http://e/p1| |http://e/o1|
+Iterated 0 triples in 172 us
+>> Query: |http://e/s1| |http://e/p2| |http://e/o1|
+http://e/s1 http://e/p2 http://e/o1
+Iterated 1 triples in 311 us
+>> Query: |http://e/s1| |http://e/p3| |http://e/o3|
+http://e/s1 http://e/p3 http://e/o3
+Iterated 1 triples in 988 us
+>> Query: |http://e/s2| |http://e/p2| |http://e/o1|
+Iterated 0 triples in 321 us
+>> Query: |http://e/s2| |http://e/p2| |http://e/o3|
+http://e/s2 http://e/p2 http://e/o3
+Iterated 1 triples in 450 us
+>> Query: |?| |http://e/p1| |?|
+http://e/s1 http://e/p1 http://e/o2
+http://e/s1 http://e/p1 http://e/o1
+Iterated 2 triples in 746 us
+>> 

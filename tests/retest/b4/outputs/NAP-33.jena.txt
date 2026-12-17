@@ -1,0 +1,14 @@
+=== Jena shacl: ex20
+  sh:conforms  true
+=== Jena shacl: ex21
+  sh:conforms  false;
+                 sh:resultMessage              "Node[<http://www.w3.org/ns/odrl/2/assignerMinShape>] at focusNode _:B8f56ff896648e6491bb1fb654d88a834";
+                 sh:resultPath                 [ sh:alternativePath  ( [ sh:alternativePath  ( odrl:permission odrl:prohibition )
+                 sh:sourceShape                _:b0;
+                 sh:resultMessage              "Node[<http://www.w3.org/ns/odrl/2/assigneeMinShape>] at focusNode _:B8f56ff896648e6491bb1fb654d88a834";
+                 sh:resultPath                 [ sh:alternativePath  ( [ sh:alternativePath  ( odrl:permission odrl:prohibition )
+                 sh:sourceShape                _:b0;
+=== Jena shacl: ctrl_perm
+  sh:conforms  true
+=== Jena shacl: ctrl_empty
+  sh:conforms  true

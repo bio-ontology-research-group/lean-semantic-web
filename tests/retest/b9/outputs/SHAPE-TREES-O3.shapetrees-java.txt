@@ -1,0 +1,6 @@
+variant 0 contains order [http://ex/t#B, http://ex/t#A]
+  -> valid=true validating=http://ex/t#P matching=http://ex/t#B focus=null
+variant 1 contains order [http://ex/t#A, http://ex/t#B]
+  -> valid=true validating=http://ex/t#P matching=http://ex/t#A focus=null
+variant 2 contains order [http://ex/t#L, http://ex/t#B, http://ex/t#A]
+  -> valid=true validating=http://ex/t#P matching=http://ex/t#L focus=null

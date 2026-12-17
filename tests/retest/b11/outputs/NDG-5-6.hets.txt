@@ -1,0 +1,25 @@
+=== Eq3.dol
+Analyzing spec P1
+Analyzing spec P2
+Analyzing spec Med
+Writing file: $W/cases/dol/Eq3.pp.dol
+Writing file: ./Eq3_Med.th
+Writing file: ./Eq3_P1.th
+Writing file: ./Eq3_P2.th
+exit=0
+=== Eq4.dol
+Analyzing spec P1
+Analyzing spec P2
+Analyzing spec Med
+Writing file: $W/cases/dol/Eq4.pp.dol
+Writing file: ./Eq4_Med.th
+Writing file: ./Eq4_P1.th
+Writing file: ./Eq4_P2.th
+exit=0
+=== Mod1.dol
+Analyzing spec Whole
+Analyzing spec Module
+Writing file: $W/cases/dol/Mod1.pp.dol
+Writing file: ./Mod1_Module.th
+Writing file: ./Mod1_Whole.th
+exit=0

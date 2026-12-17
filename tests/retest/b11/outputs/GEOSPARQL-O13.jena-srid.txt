@@ -1,0 +1,6 @@
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+O13.srid_nospace_4326 :: srid=http://www.opengis.net/def/crs/EPSG/0/4326 
+O13.srid_onespace_4326 :: srid=http://www.opengis.net/def/crs/EPSG/0/4326 
+O13.srid_nospace_junk :: (unbound / error)

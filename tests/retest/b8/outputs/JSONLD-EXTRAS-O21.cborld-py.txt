@@ -1,0 +1,10 @@
+== same table on both sides
+input  : {"@context":"https://ex.org/dates","day":"2000-01-02"}
+cbor   : d9cb1d8202a2007468747470733a2f2f65782e6f72672f646174657318644105
+decoded: {"@context":"https://ex.org/dates","day":"2000-01-02"}
+same document (ignoring key order): True
+== encoder table A, decoder table B (same registry entry id 2)
+input  : {"@context":"https://ex.org/dates","day":"2000-01-02"}
+cbor   : d9cb1d8202a2007468747470733a2f2f65782e6f72672f646174657318644105
+decoded: {"@context":"https://ex.org/dates","day":"2001-03-04"}
+same document (ignoring key order): False

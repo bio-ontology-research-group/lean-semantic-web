@@ -1,0 +1,1 @@
+{"@id": "http://example.org/s", "http://example.org/p": {"@value": "hello", "@language": "en", "@direction": "rtl"}}

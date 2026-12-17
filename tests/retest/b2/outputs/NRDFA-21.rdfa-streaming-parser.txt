@@ -1,0 +1,5 @@
+<http://example.org/A> <http://example.org/v#p1> "well-formed tag en-GB"@en-gb^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/A> <http://example.org/v#p2> "ill-formed tag with space and exclamation mark"@e n!^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/A> <http://example.org/v#p3> "ill-formed tag, a subtag longer than eight characters"@123456789012^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/A> <http://example.org/v#p4> "ill-formed tag with leading hyphen"@-en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .
+<http://example.org/A> <http://example.org/v#p5> "xml:lang with underscore"@not_a_tag^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .

@@ -1,0 +1,14 @@
+Warning at char 20 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid duration value 'P1M1Y' (Y
+  is out of sequence)
+Warning at char 20 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid duration value 'P1YM'
+  (missing unit letter at end)
+# SaxonC-HE 13.1 from Saxonica
+duration|P1Y2M3DT4H5M6.7S => P1Y2M3DT4H5M6.7S
+duration|P14M => P1Y2M
+duration|PT36H => P1DT12H
+duration|P2M => P2M
+duration|PT0.50S => PT0.5S
+duration|P1M1Y => ERROR  Invalid duration value 'P1M1Y' (Y is out of sequence)
+duration|P1YM => ERROR  Invalid duration value 'P1YM' (missing unit letter at end)

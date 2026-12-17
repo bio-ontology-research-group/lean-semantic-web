@@ -1,0 +1,6 @@
+# Xerces-J 2.11.0 XML Schema 1.1 beta (xercesImpl-xsd11 2.12-beta-r1667115)
+41a SCHEMA REJECTED: FixedFacetValue: In the definition of t, the value 'optional' for the facet 'explicitTimezone' is invalid, because the value for 'explicitTimezone' has been set to 'required' in one of the ancestor types, and {fixed} = true.
+41b SCHEMA REJECTED: timezone-valid-restriction: In the definition of t, the value 'optional' for the facet 'explicitTimezone' is invalid, because the value for 'explicitTimezone' has been set to 'required' in one of the ancestor types.
+41c SCHEMA OK; <e xmlns:p='urn:x'>p:a</e> -> valid ; <e xmlns:q='urn:x'>q:a</e> -> invalid (cvc-pattern-valid: Value 'q:a' is not facet-valid with respect to pattern 'p:.*' for type 't'.) ; 
+41d SCHEMA OK; <e>n1</e> -> valid ; <e>n2</e> -> invalid (cvc-enumeration-valid: Value 'n2' is not facet-valid with respect to enumeration '[n1]'. It must be a value from the enumeration.) ; 
+41e SCHEMA REJECTED: FixedFacetValue: In the definition of t, the value 'replace' for the facet 'whiteSpace' is invalid, because the value for 'whiteSpace' has been set to 'collapse' in one of the ancestor types, and {fixed} = true.

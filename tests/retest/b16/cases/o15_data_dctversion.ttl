@@ -1,0 +1,5 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/> .
+ex:ds a dcat:Dataset ; dct:title "d"@en ; dct:description "d"@en ;
+  dct:hasVersion "v1" .                        # same literal on the old property

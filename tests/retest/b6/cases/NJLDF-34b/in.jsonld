@@ -1,0 +1,5 @@
+{"@context": {"@vocab": "http://example.org/", "im": {"@container": "@id"}},
+ "@id": "http://example.org/s",
+ "im": {"http://example.org/a": {"@id": "http://example.org/b", "p": "differs"},
+        "c": {"@id": "c", "p": "same-key-same-id"},
+        "http://example.org/d": {"@id": "d", "p": "equivalent-after-expansion"}}}

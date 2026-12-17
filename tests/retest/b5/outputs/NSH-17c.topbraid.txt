@@ -1,0 +1,11 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "component: result";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  ex:C;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:a
+               ]
+] .

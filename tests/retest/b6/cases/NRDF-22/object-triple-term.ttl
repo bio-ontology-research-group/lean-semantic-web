@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> .
+ex:r ex:p <<( ex:a ex:b ex:c )>> .

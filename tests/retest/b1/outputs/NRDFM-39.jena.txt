@@ -1,0 +1,11 @@
+# Jena arq 6.3.0
+date|0000-01-01 => cast,literal: ["0000-01-01" "0000-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+date|-0001-01-01 => cast,literal: ["-0001-01-01" "-0001-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+date|0123-01-01 => cast,literal: ["0123-01-01" "0123-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+date|12345-01-01 => cast,literal: ["12345-01-01" "12345-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+date|012345-01-01 => cast,literal: [ "012345-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+date|00123-01-01 => cast,literal: [ "00123-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+date|123-01-01 => cast,literal: [ "123-01-01"^^<http://www.w3.org/2001/XMLSchema#date>]
+gYear|0000 => cast,literal: ["0000" "0000"^^<http://www.w3.org/2001/XMLSchema#gYear>]
+gYear|-12345 => cast,literal: ["-12345" "-12345"^^<http://www.w3.org/2001/XMLSchema#gYear>]
+gYear|00001 => cast,literal: [ "00001"^^<http://www.w3.org/2001/XMLSchema#gYear>]

@@ -1,0 +1,9 @@
+_:g4840 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ontology/bibo/Chapter> .
+_:g4840 <http://purl.org/dc/terms/title> "Semantic Annotation and Retrieval" .
+_:g4840 <http://purl.org/dc/terms/creator> _:g4940 .
+_:g4940 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://ben.adida.net/#me> .
+_:g4940 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:g4980 .
+_:g4980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://twitter.com/markbirbeck> .
+_:g4980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:g5020 .
+_:g5020 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.ivan-herman.net/foaf#me> .
+_:g5020 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .

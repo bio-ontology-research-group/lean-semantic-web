@@ -1,0 +1,7 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/n/dcat-min>
+Declaration(DataProperty(:endDate)) Declaration(NamedIndividual(:pt))
+DataPropertyRange(:endDate xsd:dateTime)
+DataPropertyAssertion(:endDate :pt "banana"^^xsd:string)
+)

@@ -1,0 +1,4 @@
+http://example.org/ctx-both => prefixes = {:pp=>"http://example.org/both#"}, terms = {:tt=>"http://example.org/both#"}
+http://example.org/ctx-prefix => prefixes = {:qq=>"http://example.org/prefixonly#"}, terms = {}
+http://example.org/ctx-term => prefixes = {}, terms = {:ss=>"http://example.org/termonly#"}
+http://example.org/ctx-twoterms => prefixes = {}, terms = {:t1=>"http://example.org/twoterms#"}

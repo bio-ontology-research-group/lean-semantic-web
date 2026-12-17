@@ -1,0 +1,12 @@
+input: rdflib.term.Literal('a', lang='EN') lang= EN
+input: rdflib.term.Literal('a', lang='en') lang= en
+input: rdflib.term.Literal('a', lang='de-DE') lang= de-DE
+input: rdflib.term.Literal('a', lang='de-de') lang= de-de
+input: rdflib.term.Literal('a', lang='Fr') lang= Fr
+input: rdflib.term.Literal('a', lang='de') lang= de
+--- normalised string ---
+@en a\n
+@fr a\n
+@de a\n
+@de-de a\n
+@en a\n

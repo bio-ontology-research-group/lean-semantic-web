@@ -1,0 +1,10 @@
+# file reading: data 'o1 usesMethod m1'; is 'o1 usesProtocol m1' entailed?
+ReasonerFactory HermiT 1.4.1.513: consistent=true entails(usesProtocol)=false
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(usesProtocol)=false
+ReasonerFactory HermiT 1.4.1.432: consistent=true entails(usesProtocol)=false
+JFactFactory JFact 1.2.1: consistent=true entails(usesProtocol)=false
+# table reading: data 'o1 usesMethod m1'; is 'o1 usesProtocol m1' entailed?
+ReasonerFactory HermiT 1.4.1.513: consistent=true entails(usesProtocol)=true
+OpenlletReasonerFactory Openllet 0.0.0: consistent=true entails(usesProtocol)=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true entails(usesProtocol)=true
+JFactFactory JFact 1.2.1: consistent=true entails(usesProtocol)=true

@@ -1,0 +1,11 @@
+Picked up JAVA_TOOL_OPTIONS: 
+Jena 6.3.0
+input 'abc'                  integer   -> canonical ILL-FORMED (isWellFormed=false); lexical form kept as 'abc'
+input '06'                   integer   -> canonical '6' (value 6)
+input '+5'                   integer   -> canonical '5' (value 5)
+input '06'                   int       -> canonical '6' (value 6)
+input '6'                    int       -> canonical '6' (value 6)
+input '1e1'                  double    -> canonical '10.0' (value 10.0)
+input 'yes'                  boolean   -> canonical ILL-FORMED (isWellFormed=false); lexical form kept as 'yes'
+input '2000-11-31T05:36:00'  dateTime  -> canonical ILL-FORMED (isWellFormed=false); lexical form kept as '2000-11-31T05:36:00'
+input '2000-12-26T05:36:00'  dateTime  -> canonical '2000-12-26T05:36:00' (value 2000-12-26T05:36:00)

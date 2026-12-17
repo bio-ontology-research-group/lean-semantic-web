@@ -1,0 +1,25 @@
+## ldes-client options: []
+@version "1.2-messages".
+<http://example.org/m2> <http://purl.org/dc/terms/created> "2024-03-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+@message .
+<http://example.org/m3> <http://purl.org/dc/terms/created> "2025-02-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+@message .
+2026-12-16T20:31:19.528Z {ldes-client} [Client] [32minfo[39m: Client has been gracefully closed
+-- requests seen by the server:
+REQUEST GET /root 200
+REQUEST GET /stream 200
+REQUEST GET /p2 200
+REQUEST GET /p3 200
+## ldes-client options: [--after 2025-01-01T00:00:00Z]
+2026-12-16T20:31:20.186Z {ldes-client} [Client] [32minfo[39m: Client has been gracefully closed
+@version "1.2-messages".
+-- requests seen by the server:
+REQUEST GET /root 200
+REQUEST GET /stream 200
+## ldes-client options: [--before 2024-01-01T00:00:00Z]
+2026-12-16T20:31:20.879Z {ldes-client} [Client] [32minfo[39m: Client has been gracefully closed
+@version "1.2-messages".
+-- requests seen by the server:
+REQUEST GET /root 200
+REQUEST GET /stream 200
+REQUEST GET /p2 200

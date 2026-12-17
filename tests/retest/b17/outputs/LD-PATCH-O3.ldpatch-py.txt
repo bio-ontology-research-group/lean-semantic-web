@@ -1,0 +1,8 @@
+## wrong: UpdateList <http://example.org/s> ex:p 4..2 ( "X" ) .
+RESULT: patch applied, no error; list now: ['a', 'b', 'c', 'd', 'X', 'e']
+## wrong2: UpdateList <http://example.org/s> ex:p 2868..42 ( "X" ) .
+RESULT: error OutOfBoundUpdateListError imin (2868) is greater than the length (5)
+## neg: UpdateList <http://example.org/s> ex:p 3..-4 ( "X" ) .
+RESULT: patch applied, no error; list now: ['a', 'b', 'c', 'X', 'd', 'e']
+## neg2: UpdateList <http://example.org/s> ex:p 3..-2 ( "X" ) .
+RESULT: patch applied, no error; list now: ['a', 'b', 'c', 'X', 'd', 'e']

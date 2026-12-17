@@ -1,0 +1,39 @@
+# pyshacl 0.40.2: -s shacl_dcat-ap-SHACL.ttl data o15_data.ttl
+Validation Report
+Conforms: False
+Results (5):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:CatalogRecordShape/31d5e2e3aa43e34f78e4557b9a8c4e7507c4948b>
+	Focus Node: ex:rec
+	Value Node: ex:profileA
+	Result Path: dc:conformsTo
+	Message: Value does not have class dc:Standard
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:CatalogRecordShape/31d5e2e3aa43e34f78e4557b9a8c4e7507c4948b>
+	Focus Node: ex:rec
+	Value Node: ex:profileB
+	Result Path: dc:conformsTo
+	Message: Value does not have class dc:Standard
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:CatalogRecordShape/c65d45ed7195ead5f643ec8c8afd29c6dd9662bf>
+	Focus Node: ex:rec
+	Value Node: ex:ds
+	Result Path: foaf:primaryTopic
+	Message: Value does not have class dcat:Resource
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/495a2bdea22c8a156f1a7926737cdf33529871fd>
+	Focus Node: ex:ds
+	Value Node: Literal("v1")
+	Result Path: dcat:hasVersion
+	Message: Value does not have class dcat:Dataset
+Constraint Violation in NodeKindConstraintComponent (http://www.w3.org/ns/shacl#NodeKindConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/cee351ca7e459eb55734fce188a2216ea0cc2b6a>
+	Focus Node: ex:ds
+	Value Node: Literal("v1")
+	Result Path: dcat:hasVersion
+	Message: Value is not of Node Kind shacl:BlankNodeOrIRI

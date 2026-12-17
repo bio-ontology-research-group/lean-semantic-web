@@ -1,0 +1,10 @@
+pyoxigraph 0.5.14 - subclasses of qb:Attachable declared in the vocabulary:
+   http://purl.org/linked-data/cube#DataSet
+   http://purl.org/linked-data/cube#Observation
+   http://purl.org/linked-data/cube#Slice
+pyoxigraph ASK { qb:MeasureProperty rdfs:subClassOf+ qb:Attachable } = <QueryBoolean false>
+rdflib 7.6.0 - subclasses of qb:Attachable declared in the vocabulary:
+   http://purl.org/linked-data/cube#DataSet
+   http://purl.org/linked-data/cube#Observation
+   http://purl.org/linked-data/cube#Slice
+rdflib ASK { qb:MeasureProperty rdfs:subClassOf+ qb:Attachable } = False

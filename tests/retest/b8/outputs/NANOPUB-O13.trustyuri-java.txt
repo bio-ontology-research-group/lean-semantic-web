@@ -1,0 +1,17 @@
+input: "a"@en
+input: "a"^^<http://www.w3.org/2001/XMLSchema#int>
+input: "a"
+input: "a"
+--- digest string (sorted, duplicates removed) ---
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+@en a\n
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+^http://www.w3.org/2001/XMLSchema#int a\n
+http://ex/g\n
+http://ex/s\n
+http://ex/p\n
+^http://www.w3.org/2001/XMLSchema#string a\n

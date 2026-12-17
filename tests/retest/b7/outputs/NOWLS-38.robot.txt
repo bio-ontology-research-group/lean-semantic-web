@@ -1,0 +1,4 @@
+## ROBOT reason --reasoner hermit
+2026-12-12 08:43:00,023 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+## ROBOT reason --reasoner jfact
+2026-12-12 08:43:01,228 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations

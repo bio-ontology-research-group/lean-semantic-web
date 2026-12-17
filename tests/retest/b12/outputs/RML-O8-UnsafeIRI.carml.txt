@@ -1,0 +1,3 @@
+# term type rml:UnsafeIRI on an object map
+## CARML
+<http://example.com/s/x> <http://example.com/ns#p> <http://example.com/ö x> .

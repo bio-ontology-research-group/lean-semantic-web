@@ -1,0 +1,9 @@
+rdflib 7.6.0 owlrl 7.6.2
+== rdflib, no reasoner
+ASK False
+== owlrl RDFS_Semantics (axiomatic_triples=True)
+ASK True
+== owlrl OWLRL_Semantics (axiomatic_triples=True)
+ASK True
+== pyoxigraph 0.5.14 no reasoner
+ASK False

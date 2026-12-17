@@ -1,0 +1,5 @@
+library Cimport
+%prefix( log: <http://example.org/log#> ser: <http://example.org/ser#> )%
+logic CASL
+import A.dol
+spec T = S then sort t end

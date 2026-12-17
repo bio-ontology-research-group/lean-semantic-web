@@ -1,0 +1,35 @@
+### object-triple-term.ttl
+-- Jena riot 6.3.0
+<http://example.org/r> <http://example.org/p> <<( <http://example.org/a> <http://example.org/b> <http://example.org/c> )>> .
+-- Jena riot 5.2.0
+08:47:07 ERROR riot            :: [line: 2, col: 11] Unrecognized (expected an RDF Term): [L_TRIPLE]
+-- pyoxigraph 0.5.14
+['<http://example.org/r> <http://example.org/p> <<( <http://example.org/a> <http://example.org/b> <http://example.org/c> )>>']
+-- rdflib 7.2.1
+<( ex:a ex:b ex:c ) does not look like a valid URI, trying to serialize this will break.
+ERROR BadSyntax at line 2 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b' ex: <http://example.org/> .\nex:r ex:p <<( ex:a ex:b ex:c
+-- N3.js 2.13.12
+object-triple-term.ttl OK 1
+    <http://example.org/r> <http://example.org/p> <> | graph (default)
+-- RDF4J Rio 5.1.4
+object-triple-term.ttl ERROR RDFParseException Expected an RDF value here, found '(' [line 2]
+-- rapper
+rapper: Error - URI file://$DATA/semweb-audit-scratch/retest/b6/cases/NRDF-22/object-triple-term.ttl:1 - syntax error at '<'
+rapper: Failed to parse file cases/NRDF-22/object-triple-term.ttl turtle content
+### subject-triple-term.ttl
+-- Jena riot 6.3.0
+08:47:09 ERROR riot            :: [line: 2, col: 34] Unrecognized (expected an RDF Term): [DOT]
+-- Jena riot 5.2.0
+08:47:10 ERROR riot            :: [line: 2, col: 1 ] Out of place: [L_TRIPLE]
+-- pyoxigraph 0.5.14
+ERROR SyntaxError Parser error at line 2 between columns 1 and 4: <<( is not a valid subject or graph name (line 2)
+-- rdflib 7.2.1
+<( ex:a ex:b ex:c ) does not look like a valid URI, trying to serialize this will break.
+ERROR BadSyntax at line 2 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "b'@prefix ex: <http://example.org/> .\n<<( ex:a ex:b ex:c )>'^b
+-- N3.js 2.13.12
+subject-triple-term.ttl ERROR Disallowed triple term as subject on line 2.
+-- RDF4J Rio 5.1.4
+subject-triple-term.ttl ERROR RDFParseException Expected an RDF value here, found '(' [line 2]
+-- rapper
+rapper: Error - URI file://$DATA/semweb-audit-scratch/retest/b6/cases/NRDF-22/subject-triple-term.ttl:1 - syntax error at '<'
+rapper: Failed to parse file cases/NRDF-22/subject-triple-term.ttl turtle content

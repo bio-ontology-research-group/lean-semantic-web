@@ -1,0 +1,9 @@
+╭───────────────────────┬───────────────────────┬────────┬──────────────────────╮
+│ Node                  │ Shape                 │ Status │ Summary              │
+├───────────────────────┼───────────────────────┼────────┼──────────────────────┤
+│ <http://a.example/s1> │ <http://a.example/S1> │ FAIL   │ property <http://a.… │
+╰───────────────────────┴───────────────────────┴────────┴──────────────────────╯
+
+<http://a.example/s1>@<http://a.example/S1> FAIL
+  <http://a.example/s1> does not conform to <http://a.example/S1>: property <http://a.example/p1> value <http://a.example/o1>: Semantic action error for http://shex.io/extensions/Test/: Test semact fail: http://a.example/s1 (at @<http://a.example/S1>~<http://a.example/p1>)
+rc=0

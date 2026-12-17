@@ -1,0 +1,13 @@
+#curie_map:
+#  HP: http://purl.obolibrary.org/obo/HP_
+#  MP: http://purl.obolibrary.org/obo/MP_
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#mapping_set_id: https://example.org/sets/E9BAA638-E4A8-4EA1-A90A-E492F27FDDDC
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	confidence	similarity_score
+HP:0000	skos:exactMatch	MP:0000	semapv:LexicalMatching	0.0625	0.0625
+HP:0001	skos:exactMatch	MP:0001	semapv:LexicalMatching	0.3125	0.3125
+HP:0002	skos:exactMatch	MP:0002	semapv:LexicalMatching	0.7835	-0.0625
+HP:0003	skos:exactMatch	MP:0003	semapv:LexicalMatching	0.9995	-0.3125
+HP:0004	skos:exactMatch	MP:0004	semapv:LexicalMatching	0.2	-0.7835

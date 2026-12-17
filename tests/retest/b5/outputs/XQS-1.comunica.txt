@@ -1,0 +1,5 @@
+XQS-1a.rq: ERROR Query source identification failed: none of the configured actors were able to identify http://127.0.0.1:38551/ds/sparql     Error messages of failing actors:         urn:comunica:default:query-source
+XQS-1b.rq: ERROR Query source identification failed: none of the configured actors were able to identify http://127.0.0.1:38551/ds/sparql     Error messages of failing actors:         urn:comunica:default:query-source
+XQS-1c.rq: ERROR Query source identification failed: none of the configured actors were able to identify http://127.0.0.1:1/dead1     Error messages of failing actors:         urn:comunica:default:query-source-identif
+XQS-1d.rq: ERROR Query source identification failed: none of the configured actors were able to identify http://127.0.0.1:1/dead1     Error messages of failing actors:         urn:comunica:default:query-source-identif
+XQS-1e.rq: ERROR Query source identification failed: none of the configured actors were able to identify http://127.0.0.1:1/dead1     Error messages of failing actors:         urn:comunica:default:query-source-identif

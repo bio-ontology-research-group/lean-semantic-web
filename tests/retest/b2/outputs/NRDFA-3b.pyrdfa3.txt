@@ -1,0 +1,7 @@
+== cases/NRDFA-3b-rel.html
+<http://example.org/B> <http://example.org/v#p> _:Ne8cc1346e1324982ba0e05fd7c50029e .
+_:Ne8cc1346e1324982ba0e05fd7c50029e <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "one" .
+_:N25fe0c43422748f08cf6df8d6da84a3d <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/D> .
+_:Ne8cc1346e1324982ba0e05fd7c50029e <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/C> <http://example.org/v#r> _:N25fe0c43422748f08cf6df8d6da84a3d .
+_:N25fe0c43422748f08cf6df8d6da84a3d <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .

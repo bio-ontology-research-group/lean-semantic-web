@@ -1,0 +1,4 @@
+lower	<https://example.org/n>; rel="next"
+upper	<https://example.org/n>; rel="Next"
+allcaps	<https://example.org/n>; rel=NEXT
+mixedlist	<https://example.org/n>; rel="Next Prev"

@@ -1,0 +1,8 @@
+## Oxigraph server 0.5.14 (GET /query, Accept text/turtle) after loading the seed data with two named graphs
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+_:fdb4eba3c7af057b0ad4cffe345d3c5c a sd:Service ;
+	sd:endpoint <> ;
+	sd:supportedLanguage sd:SPARQL10Query , sd:SPARQL11Query ;
+	sd:resultFormat <http://www.w3.org/ns/formats/SPARQL_Results_JSON> , <http://www.w3.org/ns/formats/SPARQL_Results_XML> , <http://www.w3.org/ns/formats/SPARQL_Results_CSV> , <http://www.w3.org/ns/formats/SPARQL_Results_T
+	sd:feature sd:BasicFederatedQuery , sd:EmptyGraphs ;
+	sd:defaultEntailmentRegime <http://www.w3.org/ns/entailment/Simple> ;

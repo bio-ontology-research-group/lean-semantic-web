@@ -1,0 +1,7 @@
+duration|P1Y2M3DT4H5M6.7S
+duration|P14M
+duration|PT36H
+duration|P2M
+duration|PT0.50S
+duration|P1M1Y
+duration|P1YM

@@ -1,0 +1,84 @@
+== OWL API 3.5.7
+NPROF-1-complement-of-allvaluesfrom-control.ofn DL inProfile=true
+NPROF-1-complement-of-allvaluesfrom-control.ofn EL inProfile=false
+    ObjectComplementOf class expressions are not allowed in profile: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://example.org/n#A> ObjectC
+    ObjectAllValuesFrom class expressions are not allowed in profile: ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>) [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectA
+NPROF-1-complement-of-allvaluesfrom-control.ofn QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://examp
+NPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://examp
+NPROF-1-complement-of-class.ofn DL inProfile=true
+NPROF-1-complement-of-class.ofn EL inProfile=false
+    ObjectComplementOf class expressions are not allowed in profile: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(<http://example.org/n#A> ObjectComplementOf(<http://example.org/n#B>)) in Onto
+NPROF-1-complement-of-class.ofn QL inProfile=true
+NPROF-1-complement-of-class.ofn RL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn DL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn EL inProfile=false
+    ObjectUnionOf class expressions are not allowed in profile: ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <http://example.org/n#C>)) [SubClassOf(<http://example.
+    ObjectComplementOf class expressions are not allowed in profile: ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <http://example.org/n#C>))) [Su
+NPROF-1-complement-of-subclassexpr.ofn QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <http://exam
+NPROF-1-complement-of-subclassexpr.ofn RL inProfile=true
+NPROF-1-complement-on-left-control.ofn DL inProfile=true
+NPROF-1-complement-on-left-control.ofn EL inProfile=false
+    ObjectComplementOf class expressions are not allowed in profile: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.org/n#A>) in Onto
+NPROF-1-complement-on-left-control.ofn QL inProfile=false
+    Use of non-subclass expression in position that requires a subclass expression: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.or
+NPROF-1-complement-on-left-control.ofn RL inProfile=false
+    Use of non-subclass expression in position that requires a subclass expression: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.or
+== OWL API 4.5.29
+NPROF-1-complement-of-allvaluesfrom-control.ofn DL inProfile=true
+NPROF-1-complement-of-allvaluesfrom-control.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>))) in Ontolog
+    Class expressions not allowed in profile: ObjectAllValuesFrom [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>))) in Ontolo
+NPROF-1-complement-of-allvaluesfrom-control.ofn QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://examp
+NPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://examp
+NPROF-1-complement-of-class.ofn DL inProfile=true
+NPROF-1-complement-of-class.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(<http://example.org/n#B>)) in OntologyID(OntologyIRI(<http://example.org/n/rl-compl
+NPROF-1-complement-of-class.ofn QL inProfile=true
+NPROF-1-complement-of-class.ofn RL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn DL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p
+    Class expressions not allowed in profile: ObjectUnionOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <ht
+NPROF-1-complement-of-subclassexpr.ofn QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <http://exam
+NPROF-1-complement-of-subclassexpr.ofn RL inProfile=true
+NPROF-1-complement-on-left-control.ofn DL inProfile=true
+NPROF-1-complement-on-left-control.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.org/n#A>) in OntologyID(OntologyIRI(<http://example.org/n/rl-compl
+NPROF-1-complement-on-left-control.ofn QL inProfile=false
+    Use of non-subclass expression in position that requires a subclass expression: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.or
+NPROF-1-complement-on-left-control.ofn RL inProfile=false
+    Use of non-subclass expression in position that requires a subclass expression: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.or
+== OWL API 5.5.1
+NPROF-1-complement-of-allvaluesfrom-control.ofn DL inProfile=true
+NPROF-1-complement-of-allvaluesfrom-control.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>))) in Ontolog
+    Class expressions not allowed in profile: ObjectAllValuesFrom [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>))) in Ontolo
+NPROF-1-complement-of-allvaluesfrom-control.ofn QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://examp
+NPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectAllValuesFrom(<http://example.org/n#p> <http://example.org/n#B>)) [SubClassOf(<http://examp
+NPROF-1-complement-of-class.ofn DL inProfile=true
+NPROF-1-complement-of-class.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(<http://example.org/n#B>)) in OntologyID(OntologyIRI(<http://example.org/n/rl-compl
+NPROF-1-complement-of-class.ofn QL inProfile=true
+NPROF-1-complement-of-class.ofn RL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn DL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p
+    Class expressions not allowed in profile: ObjectUnionOf [SubClassOf(<http://example.org/n#A> ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <ht
+NPROF-1-complement-of-subclassexpr.ofn QL inProfile=false
+    Use of non-superclass expression in position that requires a superclass expression: ObjectComplementOf(ObjectUnionOf(<http://example.org/n#B> ObjectSomeValuesFrom(<http://example.org/n#p> <http://exam
+NPROF-1-complement-of-subclassexpr.ofn RL inProfile=true
+NPROF-1-complement-on-left-control.ofn DL inProfile=true
+NPROF-1-complement-on-left-control.ofn EL inProfile=false
+    Class expressions not allowed in profile: ObjectComplementOf [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.org/n#A>) in OntologyID(OntologyIRI(<http://example.org/n/rl-compl
+NPROF-1-complement-on-left-control.ofn QL inProfile=false
+    Use of non-subclass expression in position that requires a subclass expression: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.or
+NPROF-1-complement-on-left-control.ofn RL inProfile=false
+    Use of non-subclass expression in position that requires a subclass expression: ObjectComplementOf(<http://example.org/n#B>) [SubClassOf(ObjectComplementOf(<http://example.org/n#B>) <http://example.or

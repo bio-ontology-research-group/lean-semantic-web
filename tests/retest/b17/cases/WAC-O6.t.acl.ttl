@@ -1,0 +1,5 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>. @prefix foaf: <http://xmlns.com/foaf/0.1/>.
+# t: D = agent me, Read, no origin; E = agent me, Write, origin trusted
+<#ctl> a acl:Authorization; acl:agent <https://me.example/#me>; acl:accessTo <./t.ttl>; acl:mode acl:Control.
+<#D> a acl:Authorization; acl:agent <https://me.example/#me>; acl:accessTo <./t.ttl>; acl:mode acl:Read.
+<#E> a acl:Authorization; acl:agent <https://me.example/#me>; acl:origin <https://trusted.example>; acl:accessTo <./t.ttl>; acl:mode acl:Write.

@@ -1,0 +1,3 @@
+owlrl 7.6.2 RDFS closure: triples whose object is xsd:string and predicate rdf:type
+   "string"^^<http://www.w3.org/2001/XMLSchema#string> rdf:type xsd:string | subject is a Literal
+blank-node subjects with rdf:type xsd:string: 0

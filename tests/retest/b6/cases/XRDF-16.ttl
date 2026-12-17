@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+:s :printedEscape "]T>" .
+:s :intendedEscape "]]>" .
+:s :directChars "]]>" .

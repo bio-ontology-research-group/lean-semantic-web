@@ -1,0 +1,8 @@
+input: ["_:b0 <http://schema.org/name> \"A\" .\n","<urn:ex:1> <http://schema.org/knows> _:b0 .\n"]
+impl skolemizeNQuads({nquads}): ["<urn:bnid:b0> <http://schema.org/name> \"A\" .\n","<urn:ex:1> <http://schema.org/knows> <urn:bnid:b0> .\n"]
+impl skolemizeNQuads({nquads, urnScheme:"custom-scheme:"}): ["<urn:bnid:b0> <http://schema.org/name> \"A\" .\n","<urn:ex:1> <http://schema.org/knows> <urn:bnid:b0> .\n"]
+impl skolemizeCompactJsonLd blank node ids: ["urn:bnid:_7efecbca-5dd9-403e-a29c-b81681685bef_1","urn:bnid:_7efecbca-5dd9-403e-a29c-b81681685bef_0"]
+literal 3.4.5 transcription (default scheme): ["<urn:custom-scheme::b0> <http://schema.org/name> \"A\" .\n","<urn:ex:1> <http://schema.org/knows> <urn:custom-scheme::b0> .\n"]
+spec regex example in 3.4.5 (<urn:custom-scheme:$2>): ["<urn:custom-scheme:b0> <http://schema.org/name> \"A\" .\n","<urn:ex:1> <http://schema.org/knows> <urn:custom-scheme:b0> .\n"]
+literal round trip with default scheme works: true
+literal-skolemized output deskolemized by the spec example regex (3.4.6): ["_::b0 <http://schema.org/name> \"A\" .\n","<urn:ex:1> <http://schema.org/knows> _::b0 .\n"]

@@ -1,0 +1,4 @@
+{"@context":"http://www.w3.org/ns/anno.jsonld","id":"http://example.org/anno1","type":"Annotation",
+ "audience":[{"id":"http://example.edu/roles/a","type":"Audience"},
+             {"id":"http://example.edu/roles/b","type":"schema:Audience"}],
+ "body":"http://example.net/b","target":"http://example.com/t"}

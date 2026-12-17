@@ -1,0 +1,7 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+dateTime|2000-01-01T13:20:30.5 => valid=true normalized=2000-01-01T13:20:30.5
+dateTime|2000-01-01T24:00:00 => valid=true normalized=2000-01-02T00:00:00
+dateTime|2000-01-01T09:05:07 => valid=true normalized=2000-01-01T09:05:07
+dateTime|2000-01-01T13:20:30.500Z => valid=true normalized=2000-01-01T13:20:30.5Z
+time|13:20:30.5 => valid=true normalized=13:20:30.5
+time|24:00:00 => valid=true normalized=24:00:00

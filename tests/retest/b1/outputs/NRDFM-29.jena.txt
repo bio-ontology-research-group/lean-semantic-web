@@ -1,0 +1,7 @@
+# Jena arq 6.3.0
+double|1.5E-3 => cast,literal: ["1.5E-3" 1.5E-3]
+double|12e-2 => cast,literal: ["12e-2" 12e-2]
+double|-1.5e+2 => cast,literal: ["-1.5e+2" -1.5e+2]
+double|3.0E0 => cast,literal: ["3.0E0" 3.0E0]
+float|2.5E-1 => cast,literal: ["2.5E-1" "2.5E-1"^^<http://www.w3.org/2001/XMLSchema#float>]
+double|1E-3 => cast,literal: ["1E-3" 1E-3]

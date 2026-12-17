@@ -1,0 +1,74 @@
+## rdflib
+rdflib 7.2.1
+NSYN-2.printed.trig ERROR BadSyntax at line 2 of <>: Bad syntax (expected directive or statement) at ^ in: "b'# This document contains a same data as the\n'^b'previous example.\n\n@prefix rdf: <http://www.w3.org/1999/02/2'..."
+NSYN-2.fixed.trig OK 7 type=Dataset
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice" | graph urn:x-rdflib:default
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob" | graph urn:x-rdflib:default
+    _:b <http://xmlns.com/foaf/0.1/knows> _:b | graph http://example.org/bob
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:alice@work.example.org> | graph http://example.org/alice
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@oldcorp.example.org> | graph http://example.org/bob
+    _:b <http://xmlns.com/foaf/0.1/name> "Alice" | graph http://example.org/alice
+    _:b <http://xmlns.com/foaf/0.1/name> "Bob" | graph http://example.org/bob
+## pyoxigraph
+pyoxigraph 0.5.14
+NSYN-2.printed.trig ERROR SyntaxError Parser error at line 2 between columns 1 and 9: previous is not a valid subject or graph name (line 2)
+NSYN-2.fixed.trig OK 7
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice"
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob"
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:alice@work.example.org> <http://example.org/alice>
+    _:b <http://xmlns.com/foaf/0.1/name> "Alice" <http://example.org/alice>
+    _:f5a4acf31e2abd52af3cdc67db220302 <http://xmlns.com/foaf/0.1/knows> _:b <http://example.org/bob>
+    _:f5a4acf31e2abd52af3cdc67db220302 <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@oldcorp.example.org> <http://example.org/bob>
+    _:f5a4acf31e2abd52af3cdc67db220302 <http://xmlns.com/foaf/0.1/name> "Bob" <http://example.org/bob>
+## N3.js 2.13.12 (TriG)
+NSYN-2.printed.trig ERROR Unexpected "previous" on line 2.
+NSYN-2.fixed.trig OK 7
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    _:b <http://xmlns.com/foaf/0.1/knows> _:b | graph http://example.org/bob
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:alice@work.example.org> | graph http://example.org/alice
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@oldcorp.example.org> | graph http://example.org/bob
+    _:b <http://xmlns.com/foaf/0.1/name> "Alice"^^<http://www.w3.org/2001/XMLSchema#string> | graph http://example.org/alice
+    _:b <http://xmlns.com/foaf/0.1/name> "Bob"^^<http://www.w3.org/2001/XMLSchema#string> | graph http://example.org/bob
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+NSYN-2.printed.trig ERROR RDFParseException Expected ':', found ' ' [line 2]
+NSYN-2.fixed.trig OK 7
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob"^^<http://www.w3.org/2001/XMLSchema#string> | graph (default)
+    _:b <http://xmlns.com/foaf/0.1/knows> _:b | graph http://example.org/bob
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:alice@work.example.org> | graph http://example.org/alice
+    _:b <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@oldcorp.example.org> | graph http://example.org/bob
+    _:b <http://xmlns.com/foaf/0.1/name> "Alice"^^<http://www.w3.org/2001/XMLSchema#string> | graph http://example.org/alice
+    _:b <http://xmlns.com/foaf/0.1/name> "Bob"^^<http://www.w3.org/2001/XMLSchema#string> | graph http://example.org/bob
+## Jena riot 6.3.0
+NSYN-2.printed.trig
+    08:42:45 ERROR riot            :: [line: 2, col: 1 ] Keyword 'previous' not allowed here
+NSYN-2.fixed.trig
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob" .
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice" .
+    _:B0a138ed5f44e21664ff4c206ab186889 <http://xmlns.com/foaf/0.1/name> "Bob" <http://example.org/bob> .
+    _:B0a138ed5f44e21664ff4c206ab186889 <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@oldcorp.example.org> <http://example.org/bob> .
+    _:B0a138ed5f44e21664ff4c206ab186889 <http://xmlns.com/foaf/0.1/knows> _:Bf6c06818d3a244aeeb38ffbf7931ec6d <http://example.org/bob> .
+    _:Bf6c06818d3a244aeeb38ffbf7931ec6d <http://xmlns.com/foaf/0.1/name> "Alice" <http://example.org/alice> .
+    _:Bf6c06818d3a244aeeb38ffbf7931ec6d <http://xmlns.com/foaf/0.1/mbox> <mailto:alice@work.example.org> <http://example.org/alice> .
+## Jena riot 5.2.0
+NSYN-2.printed.trig
+    08:42:47 ERROR riot            :: [line: 2, col: 1 ] Keyword 'previous' not allowed here
+NSYN-2.fixed.trig
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob" .
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice" .
+    _:Bbf36bd0778d1f20394b1dbba591288ae <http://xmlns.com/foaf/0.1/name> "Bob" <http://example.org/bob> .
+    _:Bbf36bd0778d1f20394b1dbba591288ae <http://xmlns.com/foaf/0.1/mbox> <mailto:bob@oldcorp.example.org> <http://example.org/bob> .
+    _:Bbf36bd0778d1f20394b1dbba591288ae <http://xmlns.com/foaf/0.1/knows> _:B8b33b6649c5ce76c8910b5f8fb431eb0 <http://example.org/bob> .
+    _:B8b33b6649c5ce76c8910b5f8fb431eb0 <http://xmlns.com/foaf/0.1/name> "Alice" <http://example.org/alice> .
+    _:B8b33b6649c5ce76c8910b5f8fb431eb0 <http://xmlns.com/foaf/0.1/mbox> <mailto:alice@work.example.org> <http://example.org/alice> .
+## rapper 2.0.16 (trig)
+NSYN-2.printed.trig
+    rapper: Error - URI NSYN-2.printed.trig:1 - syntax error at 'p'
+    rapper: Failed to parse file $DATA/semweb-audit-scratch/retest/b6/cases/NSYN-2.printed.trig trig content
+NSYN-2.fixed.trig
+    rapper: Error - URI NSYN-2.fixed.trig:12 - syntax error at 'G'
+    rapper: Failed to parse file $DATA/semweb-audit-scratch/retest/b6/cases/NSYN-2.fixed.trig trig content
+    <http://example.org/bob> <http://purl.org/dc/terms/publisher> "Bob" .
+    <http://example.org/alice> <http://purl.org/dc/terms/publisher> "Alice" .

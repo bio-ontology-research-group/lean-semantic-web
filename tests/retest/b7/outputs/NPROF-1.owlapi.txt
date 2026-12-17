@@ -1,0 +1,15 @@
+== OWL API 3.5.7
+NPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false
+NPROF-1-complement-of-class.ofn RL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn RL inProfile=true
+NPROF-1-complement-on-left-control.ofn RL inProfile=false
+== OWL API 4.5.29
+NPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false
+NPROF-1-complement-of-class.ofn RL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn RL inProfile=true
+NPROF-1-complement-on-left-control.ofn RL inProfile=false
+== OWL API 5.5.1
+NPROF-1-complement-of-allvaluesfrom-control.ofn RL inProfile=false
+NPROF-1-complement-of-class.ofn RL inProfile=true
+NPROF-1-complement-of-subclassexpr.ofn RL inProfile=true
+NPROF-1-complement-on-left-control.ofn RL inProfile=false

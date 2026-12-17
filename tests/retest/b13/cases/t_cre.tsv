@@ -1,0 +1,10 @@
+#curie_map:
+#  aa: http://zzz.example.org/
+#  bb: http://aaa.example.org/
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  ex: http://example.org/
+#mapping_set_id: https://example.org/sets/sort-test
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	creator_id
+ex:s	skos:exactMatch	ex:o	semapv:ManualMappingCuration	aa:p|bb:q

@@ -1,0 +1,6 @@
+# elementpath 5.1.4
+gMonth|--05 => --05
+gMonth|--05Z => --05Z
+gMonth|--05+00:00 => --05Z
+gMonth|--12-05:00 => --12-05:00
+gMonth|--13 => ERROR ElementPathValueError 'xs:gMonth' constructor function at line 1, column 11: [err:FORG0001] month must be in 1..12

@@ -1,0 +1,32 @@
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix ns1: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:uuid:e9702358-b178-4f75-b83f-a4b74a6051a0> a sh:ValidationResult ;
+  sh:focusNode ns1:b ;
+  sh:resultMessage "S3: nothing at end of path (p q r)" ;
+  sh:resultPath "(<http://example.org/p>\n<http://example.org/q>\n<http://example.org/r>)"^^<http://ns.inria.fr/sparql-extension/graph> ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+  sh:sourceShape _:b6 ;
+  sh:value 0 .
+<urn:uuid:59831b43-a494-4ed7-9ea4-4b062095af7e> a sh:ValidationResult ;
+  sh:focusNode ns1:c ;
+  sh:resultMessage "S3: nothing at end of path (p q r)" ;
+  sh:resultPath "(<http://example.org/p>\n<http://example.org/q>\n<http://example.org/r>)"^^<http://ns.inria.fr/sparql-extension/graph> ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+  sh:sourceShape _:b6 ;
+  sh:value 0 .
+<urn:uuid:d6bee43b-bb74-4b53-b3d3-de6e6a2cd156> a sh:ValidationResult ;
+  sh:focusNode ns1:b ;
+  sh:resultMessage "S2: nothing at end of path (p q)" ;
+  sh:resultPath "(<http://example.org/p>\n<http://example.org/q>)"^^<http://ns.inria.fr/sparql-extension/graph> ;
+  sh:resultSeverity sh:Violation ;
+  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+  sh:sourceShape _:b2 ;
+  sh:value 0 .
+_:bb2 a sh:ValidationReport ;
+  sh:conforms false ;
+  sh:result <urn:uuid:d6bee43b-bb74-4b53-b3d3-de6e6a2cd156> ;
+  sh:result <urn:uuid:e9702358-b178-4f75-b83f-a4b74a6051a0> ;
+  sh:result <urn:uuid:59831b43-a494-4ed7-9ea4-4b062095af7e> .

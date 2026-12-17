@@ -1,0 +1,15 @@
+== cases/vec1.sssom.tsv
+hash=97170EB542E9AE8F
+97170EB542E9AE8F
+== cases/vec2.sssom.tsv
+hash=18F3436E89AA1AA2
+18F3436E89AA1AA2
+== cases/vec3.sssom.tsv
+hash=0D45A2E8C64EBD65
+0D45A2E8C64EBD65
+== cases/vec4.sssom.tsv
+hash=3C696C516DD896A7
+66BD0A57A976A109
+== cases/vec5.sssom.tsv
+hash=A015682A21D145D0
+1058491DA22C623E

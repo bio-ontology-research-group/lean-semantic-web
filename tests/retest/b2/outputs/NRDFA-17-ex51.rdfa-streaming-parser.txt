@@ -1,0 +1,2 @@
+<http://www.example.org/jo/blog> <http://xmlns.com/foaf/0.1/primaryTopic> <http://www.example.org/jo/blog#bbq> .
+<http://www.example.org/jo/blog> <http://purl.org/dc/terms/creator> "Jo" .

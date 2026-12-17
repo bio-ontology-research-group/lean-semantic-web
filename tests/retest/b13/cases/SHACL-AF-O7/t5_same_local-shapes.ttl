@@ -1,0 +1,10 @@
+@prefix ex: <http://example.org/> .
+@prefix ex2: <http://example.org/other#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:f a sh:SPARQLFunction ;
+  sh:parameter [ sh:path ex2:p ] , [ sh:path ex:p ] ;
+  sh:select """SELECT (CONCAT("p=",STR($p)) AS ?r) WHERE { }""" .
+ex:S a sh:NodeShape ; sh:targetClass ex:Thing ;
+  sh:sparql [ a sh:SPARQLConstraint ; sh:message "f(X,Y) = {?value}" ;
+    sh:select """PREFIX ex: <http://example.org/>
+SELECT $this ?value WHERE { BIND(ex:f("X","Y") AS ?value) }""" ] .

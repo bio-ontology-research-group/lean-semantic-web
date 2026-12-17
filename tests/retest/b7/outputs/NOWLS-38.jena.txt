@@ -1,0 +1,6 @@
+reasoner=micro valid=true clean=true
+   ex:a rdf:type ex:B: false
+reasoner=mini valid=true clean=true
+   ex:a rdf:type ex:B: false
+reasoner=full valid=true clean=true
+   ex:a rdf:type ex:B: false

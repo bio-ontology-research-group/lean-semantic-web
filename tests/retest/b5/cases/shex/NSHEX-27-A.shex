@@ -1,0 +1,2 @@
+IMPORT <NSHEX-27-B.shex>
+<http://a.example/S1> { <http://a.example/p1> @<http://a.example/S2> }

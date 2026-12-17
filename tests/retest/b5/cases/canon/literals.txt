@@ -1,0 +1,9 @@
+abc	http://www.w3.org/2001/XMLSchema#integer
+06	http://www.w3.org/2001/XMLSchema#integer
++5	http://www.w3.org/2001/XMLSchema#integer
+06	http://www.w3.org/2001/XMLSchema#int
+6	http://www.w3.org/2001/XMLSchema#int
+1e1	http://www.w3.org/2001/XMLSchema#double
+yes	http://www.w3.org/2001/XMLSchema#boolean
+2000-11-31T05:36:00	http://www.w3.org/2001/XMLSchema#dateTime
+2000-12-26T05:36:00	http://www.w3.org/2001/XMLSchema#dateTime

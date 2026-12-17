@@ -1,0 +1,10 @@
+## Jena 6.3.0 RDFSRuleReasoner, RDFS level=default
+http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#first http://example.org/a
+http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#rest http://example.org/m
+http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List
+http://example.org/l http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/2000/01/rdf-schema#Resource
+http://example.org/m http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#List
+http://example.org/m http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/2000/01/rdf-schema#Resource
+http://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#subject http://example.org/s
+http://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement
+http://example.org/st http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/2000/01/rdf-schema#Resource

@@ -1,0 +1,128 @@
+=== create membership resource
+HTTP/1.1 201 Created
+Location: http://localhost:8787/rest/rest/m22645
+http://localhost:8787/rest/rest/m22645
+=== create IndirectContainer (membership: hasMemberRelation ex:member, insertedContentRelation foaf:primaryTopic)
+HTTP/1.1 201 Created
+Location: http://localhost:8787/rest/rest/ic22645
+http://localhost:8787/rest/rest/ic22645
+=== POST A: body has NO foaf:primaryTopic triple
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:57:12 GMT
+Set-Cookie: JSESSIONID=node0ftyn4ojy3ya27li4uxjyuuv57.node0; Path=/rest
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/rest; Max-Age=0; Expires=Fri, 11-Dec-2026 05:57:12 GMT; SameSite=lax
+ETag: W/"A9CE49B02302A4F3480482C058F093CD"
+X-State-Token: 1103C93E9C03BF517C3ABD84BCDF8B45
+Last-Modified: Sat, 12 Dec 2026 05:57:12 GMT
+Link: <http://localhost:8787/rest/rest/ic22645/a>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/ic22645/a>; rel="original"
+Link: <http://localhost:8787/rest/rest/ic22645/a/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Link: <http://xmlns.com/foaf/0.1/Person>; rel="type"
+Link: <http://localhost:8787/rest/rest/ic22645/a/fcr:acl>; rel="acl"
+Location: http://localhost:8787/rest/rest/ic22645/a
+Content-Type: text/plain
+Content-Length: 41
+Server: Jetty(9.4.54.v20240208)
+
+=== POST B: body has TWO foaf:primaryTopic triples
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:57:12 GMT
+Set-Cookie: JSESSIONID=node0t5wr1mu284hi1sjhk1zkh8wbu58.node0; Path=/rest
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/rest; Max-Age=0; Expires=Fri, 11-Dec-2026 05:57:12 GMT; SameSite=lax
+ETag: W/"9A3D9EDFE633B5B2D7E623B153F2F38A"
+X-State-Token: 045C7A8FECC695168EA319407772FFAC
+Last-Modified: Sat, 12 Dec 2026 05:57:12 GMT
+Link: <http://localhost:8787/rest/rest/ic22645/b>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/ic22645/b>; rel="original"
+Link: <http://localhost:8787/rest/rest/ic22645/b/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Link: <http://localhost:8787/rest/rest/ic22645/b/fcr:acl>; rel="acl"
+Location: http://localhost:8787/rest/rest/ic22645/b
+Content-Type: text/plain
+Content-Length: 41
+Server: Jetty(9.4.54.v20240208)
+
+=== POST C (control): exactly ONE foaf:primaryTopic triple
+HTTP/1.1 201 Created
+Date: Sat, 12 Dec 2026 05:57:12 GMT
+Set-Cookie: JSESSIONID=node0tbnpi9t9wdh41e5w73kk2na0z59.node0; Path=/rest
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: rememberMe=deleteMe; Path=/rest; Max-Age=0; Expires=Fri, 11-Dec-2026 05:57:12 GMT; SameSite=lax
+ETag: W/"1AB764C1DBE5630FECB34B0223324C3A"
+X-State-Token: 105E6D1387AEFF751EDC1F78B042168C
+Last-Modified: Sat, 12 Dec 2026 05:57:12 GMT
+Link: <http://localhost:8787/rest/rest/ic22645/c>; rel="timegate"
+Link: <http://localhost:8787/rest/rest/ic22645/c>; rel="original"
+Link: <http://localhost:8787/rest/rest/ic22645/c/fcr:versions>; rel="timemap"
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Resource>; rel="type"
+Link: <http://mementoweb.org/ns#OriginalResource>; rel="type"
+Link: <http://mementoweb.org/ns#TimeGate>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://fedora.info/definitions/v4/repository#Container>; rel="type"
+Link: <http://localhost:8787/rest/rest/ic22645/c/fcr:acl>; rel="acl"
+Location: http://localhost:8787/rest/rest/ic22645/c
+Content-Type: text/plain
+Content-Length: 41
+Server: Jetty(9.4.54.v20240208)
+
+=== GET membership resource
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/m22645>
+        <http://example.org/label>   "membership resource" ;
+        fedora:created               "2026-12-12T05:57:12.494126366Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified          "2026-12-12T05:57:12.494126366Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy             "fedoraAdmin" ;
+        fedora:lastModifiedBy        "fedoraAdmin" ;
+        rdf:type                     ldp:BasicContainer ;
+        rdf:type                     ldp:Resource ;
+        rdf:type                     fedora:Resource ;
+        rdf:type                     ldp:RDFSource ;
+        rdf:type                     ldp:Container ;
+        rdf:type                     fedora:Container ;
+        <http://example.org/member>  <http://example.org/t1> ;
+        <http://example.org/member>  <http://example.org/t3> .
+=== GET indirect container
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fedora: <http://fedora.info/definitions/v4/repository#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+
+<http://localhost:8787/rest/rest/ic22645>
+        ldp:insertedContentRelation  <http://xmlns.com/foaf/0.1/primaryTopic> ;
+        ldp:hasMemberRelation        <http://example.org/member> ;
+        ldp:membershipResource       <http://localhost:8787/rest/rest/m22645> ;
+        fedora:created               "2026-12-12T05:57:12.553361545Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:lastModified          "2026-12-12T05:57:12.553361545Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+        fedora:createdBy             "fedoraAdmin" ;
+        fedora:lastModifiedBy        "fedoraAdmin" ;
+        rdf:type                     ldp:IndirectContainer ;
+        rdf:type                     ldp:Resource ;
+        rdf:type                     fedora:Resource ;
+        rdf:type                     ldp:RDFSource ;
+        rdf:type                     ldp:Container ;
+        rdf:type                     fedora:Container ;
+        ldp:contains                 <http://localhost:8787/rest/rest/ic22645/a> ;
+        ldp:contains                 <http://localhost:8787/rest/rest/ic22645/b> ;
+        ldp:contains                 <http://localhost:8787/rest/rest/ic22645/c> .

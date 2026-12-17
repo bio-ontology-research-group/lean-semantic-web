@@ -1,0 +1,4 @@
+<http://example.com/s/x> <http://example.com/ns#lit> "http://example.com/ö x" .
+<http://example.com/s/x> <http://example.com/ns#unsafeIri> _:http3a2f2fexample2ecom2ff620x .
+<http://example.com/s/x> <http://example.com/ns#unsafeUri> _:http3a2f2fexample2ecom2ff620x .
+<http://example.com/s/x> <http://example.com/ns#uri> _:http3a2f2fexample2ecom2ff620x .

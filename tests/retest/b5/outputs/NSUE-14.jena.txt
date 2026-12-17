@@ -1,0 +1,21 @@
+Picked up JAVA_TOOL_OPTIONS: 
+==== Jena 6.3.0 RDFS reasoner (default level), empty graph
+ASK {?x rdf:type rdf:Property} = true
+distinct ?x = 14
+    rdf:first
+    rdf:object
+    rdf:predicate
+    rdf:rest
+    rdf:subject
+    rdf:type
+    rdfs:comment
+    rdfs:domain
+    rdfs:isDefinedBy
+    rdfs:label
+    rdfs:range
+    rdfs:seeAlso
+    rdfs:subClassOf
+    rdfs:subPropertyOf
+==== Jena 6.3.0 plain empty model, empty graph
+ASK {?x rdf:type rdf:Property} = false
+distinct ?x = 0

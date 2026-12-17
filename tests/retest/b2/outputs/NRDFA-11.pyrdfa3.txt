@@ -1,0 +1,29 @@
+== cases/NRDFA-11.html
+_:N158fa32fa25e41a4ace8dcdeae096437 <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.299544"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:N35701fab2814483d99e6d251f5896951 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+<http://example.org/T> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <zz:Type> .
+_:N97dceeccc0d2461086ad9bb96d764d06 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+_:N97dceeccc0d2461086ad9bb96d764d06 <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.300406"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:Nbd55f18a002d40b8bf31a5cd82cf4ba0 <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.300815"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:N3de60333826249cfa55f9bdad0c2376b <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.300217"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:N16fdf868ee7b4bef996c12fe1c966303 <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.299793"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/A> <http://example.org/v#r2> <zz:href> .
+<zz:about> <http://example.org/v#p4> "about with unknown prefix" .
+<http://example.org/A> <http://example.org/v#r1> <zz:res> .
+_:N158fa32fa25e41a4ace8dcdeae096437 <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:prop>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+_:Nf3e5345f38fe43189040e7dcc8625d14 <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.300019"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:N3de60333826249cfa55f9bdad0c2376b <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+_:N35701fab2814483d99e6d251f5896951 <http://purl.org/dc/terms/date> "2026-12-12T05:42:26.300649"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:N158fa32fa25e41a4ace8dcdeae096437 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+_:N97dceeccc0d2461086ad9bb96d764d06 <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:about>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+_:N35701fab2814483d99e6d251f5896951 <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:Type>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+_:Nbd55f18a002d40b8bf31a5cd82cf4ba0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+<http://example.org/A> <zz:rel> <http://example.org/B> .
+_:N3de60333826249cfa55f9bdad0c2376b <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:href>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+_:N16fdf868ee7b4bef996c12fe1c966303 <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:rel>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+_:Nbd55f18a002d40b8bf31a5cd82cf4ba0 <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:dt>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+_:N16fdf868ee7b4bef996c12fe1c966303 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+_:Nf3e5345f38fe43189040e7dcc8625d14 <http://purl.org/dc/terms/description> "[In element 'p'] Unusual URI scheme used in <zz:res>; may that be a mistake, e.g., resulting from using an undefined CURIE prefix or an incorrect CURIE?" .
+<http://example.org/A> <zz:prop> "property with unknown prefix" .
+_:Nf3e5345f38fe43189040e7dcc8625d14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/rdfa#Warning> .
+<http://example.org/A> <http://example.org/v#p5> "datatype with unknown prefix"^^<zz:dt> .

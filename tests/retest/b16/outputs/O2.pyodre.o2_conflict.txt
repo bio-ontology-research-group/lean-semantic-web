@@ -1,0 +1,2 @@
+# pyodre 1.0.6, policy cases/odrl/o2_conflict.jsonld
+{'http://www.w3.org/ns/odrl/2/read': None}

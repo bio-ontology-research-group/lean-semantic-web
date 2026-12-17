@@ -1,0 +1,15 @@
+pyldapi 4.2
+1 client lists G then S (equal q)             Accept-Profile: <http://example.org/prof/general>, <http://example.org/prof/specific>
+    -> chosen token: ('general', None)
+2 client lists S then G (equal q)             Accept-Profile: <http://example.org/prof/specific>, <http://example.org/prof/general>
+    -> chosen token: ('specific', None)
+3 G with q=0.2, S with q=0.9                  Accept-Profile: <http://example.org/prof/general>;q=0.2, <http://example.org/prof/specific>;q=0.9
+    -> chosen token: ('specific', None)
+4 S with q=0.2, G with q=0.9                  Accept-Profile: <http://example.org/prof/specific>;q=0.2, <http://example.org/prof/general>;q=0.9
+    -> chosen token: ('general', None)
+5 only unknown narrower profile X             Accept-Profile: <http://example.org/prof/unknown-narrower>
+    -> chosen token: ('general', None)
+6 X first, then G                             Accept-Profile: <http://example.org/prof/unknown-narrower>, <http://example.org/prof/general>
+    -> chosen token: ('general', None)
+7 X first, then S                             Accept-Profile: <http://example.org/prof/unknown-narrower>, <http://example.org/prof/specific>
+    -> chosen token: ('specific', None)

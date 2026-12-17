@@ -1,0 +1,13 @@
+py-horned-owl 3.0.0
+== NOWLS-26-attr-declared.owx
+   AnnotationAssertion(<http://example.org/ns#ap> <http://example.org/s> "v")
+   Declaration(AnnotationProperty(<http://example.org/ns#ap>))
+== NOWLS-26-attr-undeclared.owx
+   AnnotationAssertion(<zz:ap> <http://example.org/s> "v")
+   Declaration(AnnotationProperty(<http://example.org/ns#ap>))
+== NOWLS-26-declared.owx
+   AnnotationAssertion(<http://example.org/ns#ap> <http://example.org/ns#s> "v")
+   Declaration(AnnotationProperty(<http://example.org/ns#ap>))
+== NOWLS-26-undeclared.owx
+   AnnotationAssertion(<http://example.org/ns#ap> <zz:s> "v")
+   Declaration(AnnotationProperty(<http://example.org/ns#ap>))

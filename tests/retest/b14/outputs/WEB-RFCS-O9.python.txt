@@ -1,0 +1,19 @@
+requests 2.34.2 | httpx 0.29.0 | LinkHeader 0.4.3
+CASE single <https://example.org/n>; rel="related"; anchor="https://example.org/a1"
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a1'}]
+  requests Response.links: {'related': {'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a1'}}
+  httpx Response.links: {'related': {'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a1'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'related'], ['anchor', 'https://example.org/a1']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): []
+CASE two <https://example.org/n>; rel="related"; anchor="https://example.org/a1"; anchor="https://example.org/a2"
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a2'}]
+  requests Response.links: {'related': {'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a2'}}
+  httpx Response.links: {'related': {'url': 'https://example.org/n', 'rel': 'related', 'anchor': 'https://example.org/a2'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'related'], ['anchor', 'https://example.org/a1'], ['anchor', 'https://example.org/a2']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): []
+CASE tworel <https://example.org/n>; rel="related"; rel="prev"
+  requests parse_header_links: [{'url': 'https://example.org/n', 'rel': 'prev'}]
+  requests Response.links: {'prev': {'url': 'https://example.org/n', 'rel': 'prev'}}
+  httpx Response.links: {'prev': {'url': 'https://example.org/n', 'rel': 'prev'}}
+  LinkHeader.parse: [('https://example.org/n', [['rel', 'related'], ['rel', 'prev']])]
+  LinkHeader.links_by_attr_pairs([('rel','next')]): []

@@ -1,0 +1,10 @@
+Warning at char 16 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid date "1972-01-32" (Day is
+  out of range)
+# SaxonC-HE 13.1 from Saxonica
+gDay|---15 => ---15
+gDay|---15Z => ---15Z
+gDay|---15+00:00 => ---15Z
+gDay|---31 => ---31
+gDay|---32 => ERROR  Invalid date "1972-01-32" (Day is out of range)
+gDay|---05-05:00 => ---05-05:00

@@ -1,0 +1,5 @@
+<http://example.com/s> <http://example.com/ns#isNotNull_name> "isNotNull-true" .
+<http://example.com/s> <http://example.com/ns#isNull_empty> "isNull-true" .
+<http://example.com/s> <http://example.com/ns#isNull_missing> "isNull-true" .
+<http://example.com/s> <http://example.com/ns#isNull_name> "isNull-true" .
+<http://example.com/s> <http://example.com/ns#isNull_nul> "isNull-true" .

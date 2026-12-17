@@ -1,0 +1,31 @@
+[
+    {
+        "@id": "http://example.org/s",
+        "http://example.org/im": [
+            {
+                "@id": "http://example.org/b",
+                "http://example.org/p": [
+                    {
+                        "@value": "differs"
+                    }
+                ]
+            },
+            {
+                "@id": "http://example.org/c",
+                "http://example.org/p": [
+                    {
+                        "@value": "same-key-same-id"
+                    }
+                ]
+            },
+            {
+                "@id": "http://example.org/d",
+                "http://example.org/p": [
+                    {
+                        "@value": "equivalent-after-expansion"
+                    }
+                ]
+            }
+        ]
+    }
+]

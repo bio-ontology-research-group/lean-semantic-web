@@ -1,0 +1,6 @@
+## ROBOT reason --reasoner hermit (inferred subclass axioms written; looking for A SubClassOf D)
+SubClassOf(<http://example.org/A> <http://example.org/D>)
+SubClassOf(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C>))
+## ROBOT reason --reasoner jfact (inferred subclass axioms written; looking for A SubClassOf D)
+SubClassOf(<http://example.org/A> <http://example.org/D>)
+SubClassOf(<http://example.org/A> ObjectUnionOf(<http://example.org/B> <http://example.org/C>))

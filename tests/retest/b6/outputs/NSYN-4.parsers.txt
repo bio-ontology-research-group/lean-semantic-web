@@ -1,0 +1,45 @@
+## rdflib
+rdflib 7.2.1
+labels.ttl OK 4 type=Dataset
+    _:nea57a0ae1564466eb1eb62e04881217ab1 <http://example.org/p> _:nea57a0ae1564466eb1eb62e04881217ab1 | graph urn:x-rdflib:default
+    _:nea57a0ae1564466eb1eb62e04881217ab2 <http://example.org/p> _:nea57a0ae1564466eb1eb62e04881217ab1 | graph urn:x-rdflib:default
+    _:nea57a0ae1564466eb1eb62e04881217ab3 <http://example.org/q> _:nea57a0ae1564466eb1eb62e04881217ab2 | graph urn:x-rdflib:default
+    _:nea57a0ae1564466eb1eb62e04881217ab4 <http://example.org/r> _:nea57a0ae1564466eb1eb62e04881217ab3 | graph urn:x-rdflib:default
+## pyoxigraph
+pyoxigraph 0.5.14
+labels.ttl OK 4
+    _:1x <http://example.org/r> _:ab
+    _:a <http://example.org/p> _:a.b
+    _:a.b <http://example.org/p> _:a.b
+    _:ab <http://example.org/q> _:a
+## N3.js 2.13.12 (Turtle)
+labels.ttl OK 4
+    _:b0_1x <http://example.org/r> _:b0_ab | graph (default)
+    _:b0_a <http://example.org/p> _:b0_a.b | graph (default)
+    _:b0_a.b <http://example.org/p> _:b0_a.b | graph (default)
+    _:b0_ab <http://example.org/q> _:b0_a | graph (default)
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+labels.ttl OK 4
+    _:genid-4bcd151e8f024c60a475731547ccdb1c2-1x <http://example.org/r> _:genid-4bcd151e8f024c60a475731547ccdb1c2-ab | graph (default)
+    _:genid-4bcd151e8f024c60a475731547ccdb1c2-a <http://example.org/p> _:genid-4bcd151e8f024c60a475731547ccdb1c2-a.b | graph (default)
+    _:genid-4bcd151e8f024c60a475731547ccdb1c2-a.b <http://example.org/p> _:genid-4bcd151e8f024c60a475731547ccdb1c2-a.b | graph (default)
+    _:genid-4bcd151e8f024c60a475731547ccdb1c2-ab <http://example.org/q> _:genid-4bcd151e8f024c60a475731547ccdb1c2-a | graph (default)
+## Jena riot 6.3.0
+labels.ttl
+    _:Bb33f8bfcd2510dd049c593b70689a9a5 <http://example.org/p> _:Bb33f8bfcd2510dd049c593b70689a9a5 .
+    _:Bcd9e9952fb49eb01a7ca7a24ead32769 <http://example.org/p> _:Bb33f8bfcd2510dd049c593b70689a9a5 .
+    _:B6931c07dbffe0ad3d6ae21170e2bcb8a <http://example.org/q> _:Bcd9e9952fb49eb01a7ca7a24ead32769 .
+    _:B288d39d62e4538f54dcdb5eb0e748571 <http://example.org/r> _:B6931c07dbffe0ad3d6ae21170e2bcb8a .
+## Jena riot 5.2.0
+labels.ttl
+    _:Bc89cf402cf05e37a27943919559b80e9 <http://example.org/p> _:Bc89cf402cf05e37a27943919559b80e9 .
+    _:B4a6775d37461a8d601fd3ee84c785728 <http://example.org/p> _:Bc89cf402cf05e37a27943919559b80e9 .
+    _:B03b6c31db2aec5b9185a41ec1492e1d1 <http://example.org/q> _:B4a6775d37461a8d601fd3ee84c785728 .
+    _:B108307be98a0582eb84361e4ffcf609b <http://example.org/r> _:B03b6c31db2aec5b9185a41ec1492e1d1 .
+## rapper 2.0.16 (turtle)
+labels.ttl
+    _:a.b <http://example.org/p> _:a.b .
+    _:a <http://example.org/p> _:a.b .
+    _:ab <http://example.org/q> _:a .
+    _:1x <http://example.org/r> _:ab .

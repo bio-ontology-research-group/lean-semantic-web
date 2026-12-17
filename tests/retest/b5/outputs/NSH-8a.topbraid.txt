@@ -1,0 +1,3 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  true
+] .

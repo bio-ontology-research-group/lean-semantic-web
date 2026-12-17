@@ -1,0 +1,458 @@
+{
+ "NRULE-1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Rule document with a list as an atom argument (also a list equality)",
+   "text": "<Document xmlns=\"http://www.w3.org/2007/rif#\">\n <payload><Group><sentence>\n  <Atom><op><Const type=\"http://www.w3.org/2007/rif#iri\">http://example.org/p</Const></op>\n   <args ordered=\"yes\"><List><items ordered=\"yes\"><Const type=\"http://www.w3.org/2001/XMLSchema#integer\">1</Const></items></List></args></Atom>\n </sentence></Group></payload>\n</Document>",
+   "file": "cases/nrule1/doc_list_arg.rif"
+  },
+  "impls": [
+   {
+    "tool": "libxml2 (lxml)",
+    "version": "6.2.1",
+    "behaviour": "Accepts the documents with a list as argument and as equality side, against the BLD schema.",
+    "output": "SCHEMA BLDRule.xsd loaded\nVALID   doc_list_arg.rif\nVALID   doc_list_equality.rif",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J",
+    "version": "2.12.2",
+    "behaviour": "Same: accepts both list documents.",
+    "output": "SCHEMA BLDRule.xsd loaded\nVALID   doc_list_arg.rif\nVALID   doc_list_equality.rif",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both schema validators accept lists as arguments and in equalities, although the English definition of base terms excludes lists; so the normative schema silently overrides the prose. No RIF consumer exists, so only validation was possible."
+ },
+ "NRULE-14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Fact p(john); rule condition Not(Exists ?x p(?x)) written as a production-rule not-pattern",
+   "text": "(deftemplate p (slot x))\n(defrule R (not (p (x ?x))) => ...)\nfact: (p (x john))",
+   "file": "cases/NRULE-14.clips.py"
+  },
+  "impls": [
+   {
+    "tool": "CLIPS (clipspy)",
+    "version": "1.0.6",
+    "behaviour": "The not-exists rule does not fire when a matching fact exists (the answer of Appendix 12, not the literal 2.2.1 reading).",
+    "output": "CLIPS: rule with (not (p (x ?x))) over {p(john)} fired 0 time(s)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Drools",
+    "version": "7.74.1",
+    "behaviour": "Same: rule with not P() does not fire when P(john) exists.",
+    "output": "Drools 7.74.1: rule with 'not P()' over {P(john)} fired 0 time(s)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Two production-rule engines (not RIF-PRD implementations, since none exist) give the intended answer where the quantified variable is not pre-bound; the literal text reading would let the rule fire."
+ },
+ "NRULE-28": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Three employees, two with equal salary, aggregated per department",
+   "text": "@prefix : <http://ex.org/> .\n:e1 :dept :d ; :salary 100 .\n:e2 :dept :d ; :salary 100 .\n:e3 :dept :d ; :salary 400 .\nPREFIX : <http://ex.org/>\nSELECT ?d (COUNT(?s) AS ?n) (SUM(?s) AS ?sum) (AVG(?s) AS ?avg) (COUNT(DISTINCT ?s) AS ?nDistinct) (SUM(DISTINCT ?s) AS ?sumDistinct)\nWHERE { ?e :dept ?d ; :salary ?s } GROUP BY ?d",
+   "file": "cases/NRULE-28.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Count, sum and average keep the repeated salary (bag behaviour); the DISTINCT variants drop it.",
+    "output": "?d\t?n\t?sum\t?avg\t?nDistinct\t?sumDistinct\n<http://ex.org/d>\t3\t600\t200.0\t2\t500",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same bag behaviour.",
+    "output": "rdflib 7.6.0\n{'d': 'http://ex.org/d', 'n': '3', 'sum': '600', 'avg': '200', 'nDistinct': '2', 'sumDistinct': '500'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same bag behaviour.",
+    "output": "{'?d': '<http://ex.org/d>', '?n': '\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>', '?sum': '\"600\"^^<http://www.w3.org/2001/XMLSchema#integer>', '?avg': '\"200\"^^<http://www.w3.org/2001/XMLSchema#decimal>', '?nDistinct': '\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>', '?sumDistinct': '\"500\"^^<http://www.w3.org/2001/XMLSchema#integer>'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "SQLite",
+    "version": "3.50.4",
+    "behaviour": "Same bag behaviour in SQL.",
+    "output": "['dept', 'n', 'sum', 'avg', 'nDistinct', 'sumDistinct']\n[('d', 3, 600, 200.0, 2, 500)]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every aggregate engine tried counts the two equal salaries twice (3 rows, sum 600), which is what the FLD example intends and not what a set of tuples would give; these are SPARQL and SQL engines used as stand-ins because no FLD implementation exists."
+ },
+ "NRULE-73": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SWRL rule whose head is a same-individual atom with one argument",
+   "text": "swrl:Imp body: ClassAtom A(?x)\nhead: swrl:SameIndividualAtom with only swrl:argument1 (also: no arguments; different-individuals atom with 0 or 1)\nXML form: <swrlx:sameIndividualAtom><swrlx:var>x1</swrlx:var></swrlx:sameIndividualAtom>",
+   "file": "cases/NRULE-73.same1.owl"
+  },
+  "impls": [
+   {
+    "tool": "XML Schema validators on swrlx.xsd atom definitions (libxml2 via lxml 6.2.1)",
+    "version": "6.2.1",
+    "behaviour": "Accept a same-individual or different-individuals atom with zero, one, two or three arguments (reduced schema with the two element definitions copied verbatim, other parts stubbed).",
+    "output": "VALID   same0.xml\nVALID   same1.xml\nVALID   same2.xml\nVALID   diff0.xml",
+    "cluster": "A"
+   },
+   {
+    "tool": "Xerces-J (same reduced schema)",
+    "version": "2.12.2",
+    "behaviour": "Same: accepts any number of arguments.",
+    "output": "VALID   same0.xml\nVALID   same1.xml\nVALID   same3.xml",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API + HermiT",
+    "version": "4.5.29 / 1.4.5.456",
+    "behaviour": "Reads the two-argument RDF atom, but refuses an RDF atom with one or no argument, and refuses a one-argument atom in functional syntax.",
+    "output": "=== same1.owl (OWL API 4.5.29 + HermiT 1.4.5.456)\nLOAD-ERROR: OWLRuntimeException: Cannot translate SWRL Atom I-Object for http://www.w3.org/2003/11/swrl#argument2 Triple not found.\n=== same1.ofn (OWL API 4.5.29 + HermiT 1.4.5.456)\nLOAD-ERROR: UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b3/cases/NRULE-73.same1.ofn",
+    "cluster": "B"
+   },
+   {
+    "tool": "OWL API + Openllet",
+    "version": "5.5.1 / 2.6.5",
+    "behaviour": "Same refusals as the older OWL API.",
+    "output": "=== same0.owl (OWL API 5.5.1 + Openllet 2.6.5)\nLOAD-ERROR: OWLRuntimeException: Cannot translate SWRL Atom I-Object for http://www.w3.org/2003/11/swrl#argument2 Triple not found.\nLOAD-ERROR: UnparsableOntologyException: Problem parsing file:$DATA/semweb-audit-scratch/retest/b3/cases/NRULE-73.same1.ofn",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The XML schema accepts atoms with any number of arguments, while the OWL API readers for the RDF and functional forms reject atoms that do not have exactly two.",
+  "summary": "The XML form of the schema accepts same/different atoms with zero or one argument, but the two OWL API versions reject such atoms in the RDF and functional forms; no tool reads the XML form itself, and the schema test used a reduced copy because the imported schemas are not available offline."
+ },
+ "NRULE-78": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the SWRL list built-ins exists: SWRLAPI 2.1.4 has sublist, listIntersection, member and others as stubs that throw not-implemented (checked in its bytecode and by running a rule), Openllet 2.6.5 has no list built-ins and HermiT 1.4.5.456 supports no built-ins; no other SWRL engine could be found in pip, npm, Maven or gem.",
+  "input": {
+   "label": "Rule using swrlb:sublist (and swrlb:listIntersection) in the body",
+   "text": "Prefix(:=<http://example.org/t#>)\nPrefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)\nOntology(<http://example.org/t>\nDeclaration(Class(:A)) Declaration(Class(:B)) Declaration(NamedIndividual(:i))\nClassAssertion(:A :i)\nDLSafeRule(Body(ClassAtom(:A Variable(<urn:v:x>)) BuiltInAtom(swrlb:sublist Variable(<urn:v:x>) Variable(<urn:v:x>))) Head(ClassAtom(:B Variable(<urn:v:x>))))\n)",
+   "file": "cases/NRULE-78.sublist.ofn"
+  },
+  "impls": [
+   {
+    "tool": "SWRLAPI + Drools",
+    "version": "2.1.4 / 7.74.1",
+    "behaviour": "Knows the built-in names but stops with a not-implemented error.",
+    "output": "SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInNotImplementedException: built-in not yet implemented\nnew axioms after infer: 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Ignores the rule, saying it has no built-in of that name.",
+    "output": "2026-12-12 08:50:37 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([A(?urn:v:x), sublist([?urn:v:x, ?urn:v:x])] => [B(?urn:v:x)]): No builtin for http://www.w3.org/2003/11/swrlb#sublist",
+    "cluster": "B"
+   },
+   {
+    "tool": "HermiT",
+    "version": "1.4.5.456",
+    "behaviour": "Refuses every rule with a built-in atom.",
+    "output": "hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No installed or installable open-source tool evaluates the SWRL list built-ins (SWRLAPI declares them but throws not-implemented, Openllet has none, HermiT rejects all built-ins), so the open questions about order, duplicates and sublist direction cannot be observed."
+ },
+ "XRULE-21": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Row 29 as printed for three individuals (and row 15 with a data property)",
+   "text": "Prefix(:=<http://example.org/t#>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nOntology(<http://example.org/t>\nDeclaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) Declaration(NamedIndividual(:c))\nDifferentIndividuals(:a :b)\nSameIndividual(:a :c)\nSameIndividual(:b :c)\n)\n-- row 15: SubClassOf(ObjectSomeValuesFrom(:dp owl:Thing) :C) with :dp a declared data property and dp(i,\"x\")",
+   "file": "cases/XRULE-21.row29_as_printed.ofn"
+  },
+  "impls": [
+   {
+    "tool": "HermiT (OWL API 4.5.29)",
+    "version": "1.4.5.456",
+    "behaviour": "Row 29 as printed (different a b, same a c, same b c) is inconsistent, while the intended all-pairs different version is consistent. Row 15 as printed: derives that i is a C although dp is a data property.",
+    "output": "hermit consistent=false\nIND i types: C | dp->x^^PlainLiteral",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet (OWL API 5.5.1)",
+    "version": "2.6.5",
+    "behaviour": "Row 29 as printed is likewise inconsistent. Row 15 as printed: warns that it ignores the literal value for an object property and does not derive C.",
+    "output": "openllet consistent=false\n2026-12-12 08:49:28 WARNING openllet.core.KnowledgeBaseImpl addPropertyValue Ignoring literal value literal(x,(),http://www.w3.org/2001/XMLSchema#string) for object property http://example.org/t#dp",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Both reasoners derive an inconsistency from row 29 as printed, but on row 15 (object restriction over a data property) HermiT still infers membership in C while Openllet ignores the data value and infers nothing.",
+  "summary": "The printed translation of DifferentIndividuals makes the ontology inconsistent in both reasoners (the intended version is consistent), and the misprinted row 15 is handled differently by the two reasoners."
+ },
+ "XRULE-22": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Row 3a as printed: head variable not in body (plus row 3 as tautology, data C(a), p(a,b))",
+   "text": "Prefix(:=<http://example.org/t#>)\nOntology(<http://example.org/t>\nDeclaration(Class(:C)) Declaration(Class(:D)) Declaration(ObjectProperty(:p))\nDeclaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))\nClassAssertion(:C :a)\nObjectPropertyAssertion(:p :a :b)\nClassAssertion(:D :a)\nDLSafeRule(Body(ClassAtom(:C Variable(<urn:v:x>)) ClassAtom(:D Variable(<urn:v:x>))) Head(ClassAtom(:D Variable(<urn:v:y>))))\n)",
+   "file": "cases/XRULE-22.row3a_as_printed.ofn"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.5.456",
+    "behaviour": "Row 3a (head variable not in body): treats it as holding for every named individual, so b becomes a D. Row 3 as printed (head atom also in body) infers nothing: b gets no D (intended version gives D for b).",
+    "output": "IND b types: D",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet",
+    "version": "2.6.5",
+    "behaviour": "Row 3a: ignores the rule with a warning, b stays untyped. Row 3 as printed infers nothing as well.",
+    "output": "2026-12-12 08:49:58 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([C(?urn:v:x), D(?urn:v:x)] => [D(?urn:v:y)]): Head atom D(?urn:v:y) contains variables not found in body.",
+    "cluster": "B"
+   },
+   {
+    "tool": "SWRLAPI + Drools",
+    "version": "2.1.4 / 7.74.1",
+    "behaviour": "Row 3a: fails with an internal error. Row 3 as printed infers nothing; the intended row 3 gives D(b).",
+    "output": "SWRLAPI ERROR: SWRLRuleEngineException / TargetSWRLRuleEngineInternalException: internal error generating Drools rule",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "On the unquantified-variable row three tools do three different things; on the tautological row 3 all three infer nothing where the intended rule infers D(b).",
+  "summary": "Run as SWRL rules, row 3 as printed derives nothing in all three tools (the intended version derives the class), and row 3a with a free head variable gets three different treatments."
+ },
+ "XRULE-24": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Language-range match with the range de-* (SPARQL langMatches as stand-in for the built-in)",
+   "text": "SELECT (langMatches(\"de-at\",\"de-*\") AS ?deStar) (langMatches(\"de-at\",\"de\") AS ?de) (langMatches(\"de-at\",\"*\") AS ?star) (langMatches(\"de-at\",\"de-at\") AS ?exact) (langMatches(\"en\",\"de-*\") AS ?enDeStar) {}",
+   "file": "cases/XRULE-24.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Treats de-* as matching de-at.",
+    "output": "?deStar\t?de\t?star\t?exact\t?enDeStar\ntrue\ttrue\ttrue\ttrue\tfalse",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Treats de-* as matching de-at.",
+    "output": "rdflib 7.6.0\n{'deStar': 'true', 'de': 'true', 'star': 'true', 'exact': 'true', 'enDeStar': 'false'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Says de-* does not match de-at (the star is only valid alone).",
+    "output": "pyoxigraph 0.5.14\n{'?deStar': 'false', '?de': 'true', '?star': 'true', '?exact': 'true', '?enDeStar': 'false'}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Jena and rdflib accept de-* as a wildcard range, pyoxigraph rejects it as a range, so the outcome for this out-of-domain range depends on the tool.",
+  "summary": "Because de-* is not a valid language range, tools disagree on the result of matching de-at against it, so the approved test could pass or fail depending on the engine; SPARQL langMatches was used as a stand-in because no RIF engine exists."
+ },
+ "XRULE-34": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "substring of foobar from position 3 (and 0,3; and F&O example)",
+   "text": "SELECT (SUBSTR(\"foobar\",3) AS ?a) (SUBSTR(\"foobar\",0,3) AS ?b) (SUBSTR(\"motor car\",6) AS ?c) {}",
+   "file": "cases/XRULE-34.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Counts from 1 and returns obar.",
+    "output": "?a\t?b\t?c\n\"obar\"\t\"fo\"\t\" car\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE (XPath fn:substring)",
+    "version": "12.5",
+    "behaviour": "Counts from 1: obar.",
+    "output": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>obar fo  car",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Counts from 1: obar.",
+    "output": "['obar', 'fo', ' car']",
+    "cluster": "A"
+   },
+   {
+    "tool": "libxml2 XPath 1.0 (lxml)",
+    "version": "6.2.1",
+    "behaviour": "Counts from 1: obar.",
+    "output": "lxml/libxml2 XPath1.0 ['obar', 'fo', ' car']",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Counts from 1: obar.",
+    "output": "{'?a': 'obar', '?b': 'fo', '?c': ' car'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Gives obar for start 3 (but an empty string for the 0,3 case, unlike the others).",
+    "output": "{'a': 'obar', 'b': '', 'c': ' car'}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All six implementations return obar for substring of foobar from 3, so the approved test that expects bar would fail on every conforming engine."
+ },
+ "XRULE-39": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Date subtraction from the F&O example, with implicit timezone +05:00 and Z",
+   "text": "(xs:date(\"2000-10-30\") - xs:date(\"1999-11-28Z\"), xs:date(\"2000-10-30\") - xs:date(\"1999-11-28\"))",
+   "file": "cases/XRULE-39.xq"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE (XQuery)",
+    "version": "12.5",
+    "behaviour": "With implicit timezone +05:00 the difference is 336 days 19 hours (not 336 days).",
+    "output": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>P336DT19H P337D",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: 336 days and 19 hours.",
+    "output": "implicit tz +05:00 xs:date(\"2000-10-30\") - xs:date(\"1999-11-28Z\") -> P336DT19H\nimplicit tz +05:00 xs:date(\"2000-10-30\") - xs:date(\"1999-11-28\") -> P337D",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both XPath 2 engines give 336 days and 19 hours for the example (and 337 days without timezone effects), matching the corrected later document and not the \"336 days\" printed in the 2004 draft; the draft text itself was not available locally, its wording is taken from the audit report."
+ },
+ "XRULE-43": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "swrl.owl merged with SWRL Example 6.1-3, where argument2 of a data-valued atom is a variable",
+   "text": "swrl:DatavaluedPropertyAtom\n  swrl:propertyPredicate :latitude ; swrl:argument1 :loc ; swrl:argument2 :lat   (:lat is a swrl:Variable)\nvocabulary: argument2 allValuesFrom rdfs:Literal",
+   "file": "cases/x43/merged.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena (OWL, OWLMini, OWLMicro reasoners)",
+    "version": "6.3.0",
+    "behaviour": "Reports the graph as invalid: the variable used as argument2 is flagged as an incorrectly typed literal (range check); a control graph with a literal argument2 is not flagged.",
+    "output": "Jena OWL: valid=false clean=false\n  Error (\"range check\"): \"Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)\"\nImplicated node: <http://example.org/ex613#lon>\n  Error (\"range check\"): \"Incorrectly typed literal due to allValuesFrom rdfs:Literal (prop, value)\"\nImplicated node: <http://example.org/ex613#lat>\nJena OWLMicro: valid=false clean=false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Under the vocabulary as written Jena flags Example 6.1-3 as invalid, so the example contradicts the vocabulary file; only one implementation family (three Jena reasoner profiles) was available."
+ },
+ "NRULE-29": {
+  "effect": "untestable",
+  "reason": "No RIF-PRD, RIF-BLD, RIF-FLD or RIF RDF/OWL implementation could be installed: PyPI, npm, Maven Central and RubyGems have no RIF engine (searched rif, rif-bld, FuXi, riftr, rif-parser, iris-rif; FuXi needs Python 2, RIF4J needs a missing IRIS jar, the only PyPI package called pyRIF is an unrelated protein-docking tool). Remote terms (the @ syntax) are part of FLD only and are not supported by any tool known to us.",
+  "input": {
+   "label": "remote term reference under an outer Forall (FLD 3.7)",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source implementation of this RIF feature could be installed, so the defect could not be observed."
+ },
+ "NRULE-36": {
+  "effect": "untestable",
+  "reason": "No RIF-PRD, RIF-BLD, RIF-FLD or RIF RDF/OWL implementation could be installed: PyPI, npm, Maven Central and RubyGems have no RIF engine (searched rif, rif-bld, FuXi, riftr, rif-parser, iris-rif; FuXi needs Python 2, RIF4J needs a missing IRIS jar, the only PyPI package called pyRIF is an unrelated protein-docking tool). The combination semantics is implemented by no tool, so the choice of profile cannot be observed.",
+  "input": {
+   "label": "RIF-OWL Direct combination with several imports at different profiles",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source implementation of this RIF feature could be installed, so the defect could not be observed."
+ },
+ "NRULE-37": {
+  "effect": "untestable",
+  "reason": "No RIF-PRD, RIF-BLD, RIF-FLD or RIF RDF/OWL implementation could be installed: PyPI, npm, Maven Central and RubyGems have no RIF engine (searched rif, rif-bld, FuXi, riftr, rif-parser, iris-rif; FuXi needs Python 2, RIF4J needs a missing IRIS jar, the only PyPI package called pyRIF is an unrelated protein-docking tool). The condition is part of the RIF-RDF compatibility semantics, which no tool implements; ordinary RDF tools do not check it.",
+  "input": {
+   "label": "RDF graph with a list node having two rdf:first values",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source implementation of this RIF feature could be installed, so the defect could not be observed."
+ },
+ "NRULE-53": {
+  "effect": "untestable",
+  "reason": "No RIF-PRD, RIF-BLD, RIF-FLD or RIF RDF/OWL implementation could be installed: PyPI, npm, Maven Central and RubyGems have no RIF engine (searched rif, rif-bld, FuXi, riftr, rif-parser, iris-rif; FuXi needs Python 2, RIF4J needs a missing IRIS jar, the only PyPI package called pyRIF is an unrelated protein-docking tool). No DTB built-in library is available; XPath subsequence and SWRL sublist are different functions.",
+  "input": {
+   "label": "func:sublist on List(0 1 2 3 4) with bounds 0 5 and 2 4",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source implementation of this RIF feature could be installed, so the defect could not be observed."
+ },
+ "XRULE-10": {
+  "effect": "untestable",
+  "reason": "No RIF-PRD, RIF-BLD, RIF-FLD or RIF RDF/OWL implementation could be installed: PyPI, npm, Maven Central and RubyGems have no RIF engine (searched rif, rif-bld, FuXi, riftr, rif-parser, iris-rif; FuXi needs Python 2, RIF4J needs a missing IRIS jar, the only PyPI package called pyRIF is an unrelated protein-docking tool). Well-formedness of imports is not checked by the XML schema validators, which only see syntax.",
+  "input": {
+   "label": "PRD document with a two-argument import of an RDF graph",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source implementation of this RIF feature could be installed, so the defect could not be observed."
+ },
+ "XRULE-11": {
+  "effect": "untestable",
+  "reason": "No RIF-PRD, RIF-BLD, RIF-FLD or RIF RDF/OWL implementation could be installed: PyPI, npm, Maven Central and RubyGems have no RIF engine (searched rif, rif-bld, FuXi, riftr, rif-parser, iris-rif; FuXi needs Python 2, RIF4J needs a missing IRIS jar, the only PyPI package called pyRIF is an unrelated protein-docking tool). Well-formedness through imports is not a property any schema validator checks.",
+  "input": {
+   "label": "PRD document that imports itself",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source implementation of this RIF feature could be installed, so the defect could not be observed."
+ }
+}

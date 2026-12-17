@@ -1,0 +1,5 @@
+conforms=false
+ focus=http://example.org/Alice component=http://www.w3.org/ns/shacl#PatternConstraintComponent value=987-65-432A msg=Value does not match pattern "^\d{3}-\d{2}-\d{4}$"
+ focus=http://example.org/Bob component=http://www.w3.org/ns/shacl#MaxCountConstraintComponent value=undefined msg=More than 1 values
+ focus=http://example.org/Calvin component=http://www.w3.org/ns/shacl#ClassConstraintComponent value=http://example.org/UntypedCompany msg=
+ focus=http://example.org/Calvin component=http://www.w3.org/ns/shacl#ClosedConstraintComponent value=1971-07-07 msg=Predicate is not allowed (closed shape)

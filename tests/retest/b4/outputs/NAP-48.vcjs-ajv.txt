@@ -1,0 +1,18 @@
+c-name-array-langobjects.json
+  ajv valid
+  vc.js accepted
+c-name-array-strings.json
+  ajv valid
+  vc.js accepted
+c-name-number.json
+  ajv valid
+  vc.js accepted
+c-name-one-langobject.json
+  ajv valid
+  vc.js accepted
+c-name-plain-object.json
+  ajv valid
+  vc.js accepted
+c-name-string.json
+  ajv valid
+  vc.js accepted

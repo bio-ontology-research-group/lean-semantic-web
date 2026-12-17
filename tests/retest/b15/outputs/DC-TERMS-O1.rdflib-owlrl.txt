@@ -1,0 +1,4 @@
+rdflib 7.6.0 owlrl 7.6.2
+cases/dct-2020-01-20.ttl: rdfs:subPropertyOf triples = 0; path query rows = 0 []; after owlrl RDFS closure, dc:date triples = 0 []
+cases/dct-2020-01-20.rdf: rdfs:subPropertyOf triples = 0; path query rows = 0 []; after owlrl RDFS closure, dc:date triples = 0 []
+cases/dct-current.ttl: rdfs:subPropertyOf triples = 81; path query rows = 1 [('http://purl.org/dc/terms/created', '2020-01-01')]; after owlrl RDFS closure, dc:date triples = 1 ['2020-01-01']

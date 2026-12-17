@@ -1,0 +1,4 @@
+@prefix : <http://ex.org/> .
+:e1 :dept :d ; :salary 100 .
+:e2 :dept :d ; :salary 100 .
+:e3 :dept :d ; :salary 400 .

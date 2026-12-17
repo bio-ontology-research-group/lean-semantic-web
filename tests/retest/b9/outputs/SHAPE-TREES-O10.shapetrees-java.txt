@@ -1,0 +1,6 @@
+ST has no st:contains; contained resource is a plain RDF file
+validateContainedResource -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null
+same, resource is a NON_RDF file -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null
+same, a sub-container -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null
+TST given (File) but ST has empty contains -> valid=true validating=http://ex/t#Empty matching=http://ex/t#Empty focus=null
+control: ST contains File, contained resource RDF -> valid=true validating=http://ex/t#ReservedLike matching=http://ex/t#File focus=null

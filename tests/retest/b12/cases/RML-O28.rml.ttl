@@ -1,0 +1,7 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix q: <http://semweb.datasciencelab.be/ns/rml-ns#> .
+@base <http://example.com/mapping/> .
+<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "data.json" ] ; rml:iterator "$.items[*]" ; rml:referenceFormulation rml:JSONPath ] ;
+ rml:subjectMap [ rml:constant <http://example.com/s> ] ;
+ rml:predicateObjectMap [ rml:predicate ex:p ; rml:objectMap [ rml:reference "$.tag[*]" ; rml:languageMap [ rml:reference "$.lang[*]" ] ] ] .

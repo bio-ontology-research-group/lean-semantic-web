@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+# the remote service returns every (?s ?o) twice (UNION of the same pattern): 6 solutions; joined twice would give 12
+SELECT ?s ?o { SERVICE <http://127.0.0.1:38551/ds/sparql> { { ?s :p ?o } UNION { ?s :p ?o } } }

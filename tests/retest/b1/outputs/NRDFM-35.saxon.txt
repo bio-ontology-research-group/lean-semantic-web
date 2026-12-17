@@ -1,0 +1,9 @@
+Warning at char 18 of file:$DATA/semweb-audit-scratch/retest/b1/ 
+  SXWN9027  Evaluation will always throw a dynamic error: Invalid date "1972-13-01" (Month
+  is out of range)
+# SaxonC-HE 13.1 from Saxonica
+gMonth|--05 => --05
+gMonth|--05Z => --05Z
+gMonth|--05+00:00 => --05Z
+gMonth|--12-05:00 => --12-05:00
+gMonth|--13 => ERROR  Invalid date "1972-13-01" (Month is out of range)

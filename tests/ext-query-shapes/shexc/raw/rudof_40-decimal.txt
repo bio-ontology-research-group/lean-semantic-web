@@ -1,0 +1,31 @@
+{
+  "@context": "http://www.w3.org/ns/shex.jsonld",
+  "type": "Schema",
+  "shapes": [
+    {
+      "type": "ShapeDecl",
+      "id": "http://ex.example/#S",
+      "abstract": false,
+      "shapeExpr": {
+        "type": "Shape",
+        "expression": {
+          "type": "TripleConstraint",
+          "predicate": "http://ex.example/#p",
+          "valueExpr": {
+            "type": "NodeConstraint",
+            "values": [
+              {
+                "type": "http://www.w3.org/2001/XMLSchema#decimal",
+                "value": "1.5"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "prefixmap": {
+    "ex": "http://ex.example/#"
+  },
+  "base": "file://$REPO/tests/ext-query-shapes/shexc/"
+}rc=0

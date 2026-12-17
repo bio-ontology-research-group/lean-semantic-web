@@ -1,0 +1,3 @@
+# literal transcription of the printed algorithm (Python 3.12.12), not a product
+FractionDigitRemainderSeq(0.4567), document example prints 4.567, 5.67, 6.7, 7, 0, 0 => [-9.5433, -9.5433, -9.5433, -9.5433, -9.5433]
+same with 's_j x 10' (the repair)  => [4.567, 5.67, 6.7, 7.0, 0.0]

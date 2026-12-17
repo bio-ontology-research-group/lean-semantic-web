@@ -1,0 +1,1 @@
+SELECT (SUBSTR("foobar",3) AS ?a) (SUBSTR("foobar",0,3) AS ?b) (SUBSTR("motor car",6) AS ?c) {}

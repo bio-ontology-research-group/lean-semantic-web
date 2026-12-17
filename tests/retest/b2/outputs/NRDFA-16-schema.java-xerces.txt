@@ -1,0 +1,1 @@
+SCHEMA ERROR: s4s-att-invalid-value: Invalid attribute value for 'memberTypes' in element 'union'. Recorded reason: cvc-datatype-valid.1.2.2: 'xh11d:CURIE xsd:anyURI' is not a valid value of list type '(List of QName)'.

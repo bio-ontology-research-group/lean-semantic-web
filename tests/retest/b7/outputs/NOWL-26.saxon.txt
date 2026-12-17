@@ -1,0 +1,18 @@
+## cases/NOWL-26-lang.xq
+<?xml version="1.0" encoding="UTF-8"?>es
+## cases/NOWL-26-lang-notag.xq
+Type error on line 3 column 78 of NOWL-26-lang-notag.xq:
+  XPTY0004  The required item type of the result of a call to local:lang-from-PlainLiteral
+  is xs:language. The supplied value is of type xs:string
+     invoked by function call at file:$DATA/semweb-audit-scratch/retest/b7/cases/NOWL-26-lang-notag.xq#5
+<?xml version="1.0" encoding="UTF-8"?>Query failed with type error: The required item type of the result of a call to local:lang-from-PlainLiteral is xs:language. The supplied value is of type xs:string
+
+## cases/NOWL-26-lang-notag-string-control.xq
+<?xml version="1.0" encoding="UTF-8"?>
+## cases/NOWL-26-cast-empty.xq
+Error on line 2 column 14 of NOWL-26-cast-empty.xq:
+  FORG0001  The value '' is not a valid xs:language
+Static error(s) in query
+
+SaxonJ-HE 12.5 from Saxonica
+Usage: see http://www.saxonica.com/documentation/index.html#!using-xquery/commandline

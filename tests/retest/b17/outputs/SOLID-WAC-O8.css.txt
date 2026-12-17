@@ -1,0 +1,22 @@
+### patch where-var
+  solid:where { ?b ex:p "1" . };
+  solid:inserts { ex:z ex:flag "yes" . }.
+PATCH -> HTTP 205
+
+resource afterwards:
+ex:a ex:p "1".
+ex:z ex:flag "yes".
+### patch where-bnode
+  solid:where { _:b ex:p "1" . };
+  solid:inserts { ex:z ex:flag "yes" . }.
+PATCH -> HTTP 409
+{"name":"ConflictHttpError","message":"The document does not contain any matches for the N3 Patch solid:where condition.","statusCode":409,"errorCode":"H409","details":{}}
+resource afterwards:
+ex:a ex:p "1" .
+### patch where-bnode-nomatch
+  solid:where { _:b ex:p "nonexistent" . };
+  solid:inserts { ex:z ex:flag "no" . }.
+PATCH -> HTTP 409
+{"name":"ConflictHttpError","message":"The document does not contain any matches for the N3 Patch solid:where condition.","statusCode":409,"errorCode":"H409","details":{}}
+resource afterwards:
+ex:a ex:p "1" .

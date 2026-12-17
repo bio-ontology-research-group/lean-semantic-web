@@ -1,0 +1,8 @@
+== cases/t_lab_ascii.tsv
+hash=2A72AEEC1368D9EE
+== cases/t_lab.tsv
+hash=3DD99E8BD6BE2F97
+== cases/t_lab3.tsv
+hash=0DF268996A878247
+== cases/t_cre.tsv
+hash=64BBB2A64B970101

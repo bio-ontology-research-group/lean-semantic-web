@@ -1,0 +1,69 @@
+=== row29_source (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=4 logical=1
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#b> <http://example.org/t#c>)
+hermit consistent=true
+IND a types:
+IND b types:
+IND c types:
+=== row29_source (OWL API 5.5.1 + Openllet 2.6.5)
+axioms=4 logical=1
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#b> <http://example.org/t#c>)
+openllet consistent=true
+IND a types:
+IND b types:
+IND c types:
+=== row29_as_printed (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=6 logical=3
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#b>)
+AX: SameIndividual(<http://example.org/t#a> <http://example.org/t#c>)
+AX: SameIndividual(<http://example.org/t#b> <http://example.org/t#c>)
+hermit consistent=false
+=== row29_as_printed (OWL API 5.5.1 + Openllet 2.6.5)
+axioms=6 logical=3
+AX: SameIndividual(<http://example.org/t#a> <http://example.org/t#c>)
+AX: SameIndividual(<http://example.org/t#b> <http://example.org/t#c>)
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#b>)
+openllet consistent=false
+=== row29_as_intended (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=6 logical=3
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#b>)
+AX: DifferentIndividuals(<http://example.org/t#b> <http://example.org/t#c>)
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#c>)
+hermit consistent=true
+IND a types:
+IND b types:
+IND c types:
+=== row29_as_intended (OWL API 5.5.1 + Openllet 2.6.5)
+axioms=6 logical=3
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#b>)
+AX: DifferentIndividuals(<http://example.org/t#a> <http://example.org/t#c>)
+AX: DifferentIndividuals(<http://example.org/t#b> <http://example.org/t#c>)
+openllet consistent=true
+IND a types:
+IND b types:
+IND c types:
+=== row15_source (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=5 logical=2
+AX: DataPropertyAssertion(<http://example.org/t#dp> <http://example.org/t#i> "x")
+AX: DataPropertyDomain(<http://example.org/t#dp> <http://example.org/t#C>)
+hermit consistent=true
+IND i types: C | dp->x^^PlainLiteral
+=== row15_source (OWL API 5.5.1 + Openllet 2.6.5)
+axioms=5 logical=2
+AX: DataPropertyDomain(<http://example.org/t#dp> <http://example.org/t#C>)
+AX: DataPropertyAssertion(<http://example.org/t#dp> <http://example.org/t#i> "x"^^xsd:string)
+openllet consistent=true
+IND i types: C | dp->x^^string
+=== row15_as_printed (OWL API 4.5.29 + HermiT 1.4.5.456)
+axioms=5 logical=2
+AX: SubClassOf(ObjectSomeValuesFrom(<http://example.org/t#dp> owl:Thing) <http://example.org/t#C>)
+AX: DataPropertyAssertion(<http://example.org/t#dp> <http://example.org/t#i> "x")
+hermit consistent=true
+IND i types: C | dp->x^^PlainLiteral
+=== row15_as_printed (OWL API 5.5.1 + Openllet 2.6.5)
+axioms=5 logical=2
+AX: DataPropertyAssertion(<http://example.org/t#dp> <http://example.org/t#i> "x"^^xsd:string)
+AX: SubClassOf(ObjectSomeValuesFrom(<http://example.org/t#dp> owl:Thing) <http://example.org/t#C>)
+2026-12-12 08:49:28 WARNING openllet.core.KnowledgeBaseImpl addPropertyValue Ignoring literal value literal(x,(),http://www.w3.org/2001/XMLSchema#string) for object property http://example.org/t#dp
+openllet consistent=true
+IND i types:

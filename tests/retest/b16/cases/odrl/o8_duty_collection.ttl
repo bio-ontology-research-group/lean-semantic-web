@@ -1,0 +1,6 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix ex: <http://example.org/> .
+ex:pol a odrl:Agreement ; odrl:uid ex:pol ; odrl:permission ex:perm .
+ex:perm a odrl:Permission ; odrl:assignee ex:alice ; odrl:target ex:doc ; odrl:action odrl:read ; odrl:duty ex:duty .
+ex:duty a odrl:Duty ; odrl:action odrl:archive ; odrl:target ex:album .      # ex:album an asset collection
+ex:album a odrl:AssetCollection .

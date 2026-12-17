@@ -1,0 +1,4 @@
+== SHAPE-TREES-O25
+Failure [('ExcessTripleViolation', None)]
+== SHAPE-TREES-O25-one
+ShapeTest []

@@ -1,0 +1,5 @@
+Errors:
+  Focus: http://a.example/s1
+  Start: http://a.example/S1
+  Reason: Import failure on file://$DATA/semweb-audit-scratch/retest/b5/cases/shex/NSHEX-27-ctlB.shex
+rc=1

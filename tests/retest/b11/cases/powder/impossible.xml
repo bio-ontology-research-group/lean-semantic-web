@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#">
+ <attribution>
+  <issuedby src="http://example.org/company.rdf#me"/>
+  <issued>2007-13-45T99:99:99</issued>
+  <validfrom>2008-02-30T00:00:00</validfrom>
+  <validuntil>31 December 2008</validuntil>
+ </attribution>
+</powder>

@@ -1,0 +1,4 @@
+# implicit timezone +05:00 (-now)
+<?xml version="1.0" encoding="UTF-8"?>P336DT19H P337D
+# implicit timezone Z
+<?xml version="1.0" encoding="UTF-8"?>P337D P337D

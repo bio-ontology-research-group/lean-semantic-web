@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+# both SERVICE SILENT and dead: one solution, nothing bound
+SELECT * { SERVICE SILENT <http://127.0.0.1:38559/dead1> { ?s :p ?o } SERVICE SILENT <http://127.0.0.1:38559/dead2> { ?s :q ?o2 } }

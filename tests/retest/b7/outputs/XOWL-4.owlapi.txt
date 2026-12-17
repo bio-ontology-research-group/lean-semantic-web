@@ -1,0 +1,24 @@
+== OWL API 3.5.7 : version IRI equal to ontology IRI (two versions v1, v2 of one series, loaded into one manager)
+loaded XOWL-4-same-v1.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>)) axioms=2
+FAILED XOWL-4-same-v2.ofn: OWLOntologyAlreadyExistsException: Ontology already exists. OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>))
+manager holds 2 ontologies
+== OWL API 3.5.7 : distinct version IRIs (control)
+loaded XOWL-4-diff-v1.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/1.0>)) axioms=2
+loaded XOWL-4-diff-v2.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms=2
+manager holds 2 ontologies
+== OWL API 4.5.29 : version IRI equal to ontology IRI (two versions v1, v2 of one series, loaded into one manager)
+loaded XOWL-4-same-v1.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>)) axioms=2
+FAILED XOWL-4-same-v2.ofn: OWLOntologyAlreadyExistsException: Ontology already exists. OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>))
+manager holds 1 ontologies
+== OWL API 4.5.29 : distinct version IRIs (control)
+loaded XOWL-4-diff-v1.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/1.0>)) axioms=2
+loaded XOWL-4-diff-v2.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms=2
+manager holds 2 ontologies
+== OWL API 5.5.1 : version IRI equal to ontology IRI (two versions v1, v2 of one series, loaded into one manager)
+loaded XOWL-4-same-v1.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>)) axioms=2
+FAILED XOWL-4-same-v2.ofn: OWLOntologyAlreadyExistsException: Ontology already exists. OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o>))
+manager holds 1 ontologies
+== OWL API 5.5.1 : distinct version IRIs (control)
+loaded XOWL-4-diff-v1.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/1.0>)) axioms=2
+loaded XOWL-4-diff-v2.ofn as OntologyID(OntologyIRI(<http://example.org/series/o>) VersionIRI(<http://example.org/series/o/2.0>)) axioms=2
+manager holds 2 ontologies

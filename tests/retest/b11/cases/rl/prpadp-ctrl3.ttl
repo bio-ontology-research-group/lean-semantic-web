@@ -1,0 +1,3 @@
+@prefix : <http://example.org/> . @prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:p a owl:ObjectProperty . :q a owl:ObjectProperty . :r a owl:ObjectProperty . :x :p :y . :x :q :y . [] a owl:AllDisjointProperties ; owl:members ( :p :q :r ) .

@@ -1,0 +1,8 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+duration|P1Y2M3DT4H5M6.7S => valid=true normalized=P1Y2M3DT4H5M6.7S
+duration|P14M => valid=true normalized=P14M
+duration|PT36H => valid=true normalized=PT36H
+duration|P2M => valid=true normalized=P2M
+duration|PT0.50S => valid=true normalized=PT0.50S
+duration|P1M1Y => valid=false normalized=P1M1Y
+duration|P1YM => valid=false normalized=P1YM

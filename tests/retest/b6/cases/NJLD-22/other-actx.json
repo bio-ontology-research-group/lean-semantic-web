@@ -1,0 +1,1 @@
+{"@context": {"B": {"@id": "http://example.org/v#B", "@context": "sub.json"}}}

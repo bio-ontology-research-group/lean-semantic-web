@@ -1,0 +1,11 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
+@prefix ex: <http://example.com/ns#> .
+@base <http://example.com/mapping/> .
+<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "data.json" ] ; rml:iterator "$.items[*]" ; rml:referenceFormulation rml:JSONPath ] ;
+ rml:subjectMap [ rml:constant <http://example.com/s> ] ;
+ rml:predicateObjectMap [ rml:predicate ex:isNull_nul ; rml:objectMap [ rml:constant "isNull-true" ; rml:condition [ rml:functionExecution [ rml:function <http://example.com/fns#isNull> ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference "$.nul" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:isNull_empty ; rml:objectMap [ rml:constant "isNull-true" ; rml:condition [ rml:functionExecution [ rml:function <http://example.com/fns#isNull> ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference "$.empty" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:isNull_missing ; rml:objectMap [ rml:constant "isNull-true" ; rml:condition [ rml:functionExecution [ rml:function <http://example.com/fns#isNull> ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference "$.missing" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:isNull_name ; rml:objectMap [ rml:constant "isNull-true" ; rml:condition [ rml:functionExecution [ rml:function <http://example.com/fns#isNull> ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference "$.name" ] ] ] ; rml:return rml-fn:boolOut ] ] ] ;
+ rml:predicateObjectMap [ rml:predicate ex:isNotNull_name ; rml:objectMap [ rml:constant "isNotNull-true" ; rml:condition [ rml:functionExecution [ rml:function <http://example.com/fns#isNotNull> ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference "$.name" ] ] ] ; rml:return rml-fn:boolOut ] ] ] .

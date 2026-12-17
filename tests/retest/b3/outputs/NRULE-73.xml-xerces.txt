@@ -1,0 +1,7 @@
+Xerces 2.12.2
+SCHEMA reduced.xsd loaded
+VALID   same0.xml
+VALID   same1.xml
+VALID   same2.xml
+VALID   same3.xml
+VALID   diff0.xml

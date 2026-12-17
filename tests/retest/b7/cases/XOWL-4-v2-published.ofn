@@ -1,0 +1,5 @@
+Prefix(:=<http://example.org/n#>)
+Ontology(<http://example.org/series/o> <http://example.org/series/o/2.0>
+Declaration(Class(:V2))
+SubClassOf(:V2 :Base)
+)

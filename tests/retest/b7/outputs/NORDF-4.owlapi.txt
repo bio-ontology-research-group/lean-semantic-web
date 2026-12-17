@@ -1,0 +1,11 @@
+2026-12-12 08:48:08,013 ERROR org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer - Entity not properly recognized, missing triples in input? http://org.semanticweb.owlapi/error#Error1 for type Class
+OWL API null  file=NORDF-4-onproperties.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  DataPropertyAssertion(<http://example.org/p1> <http://example.org/x> "1"^^xsd:integer)
+  DataPropertyAssertion(<http://example.org/p2> <http://example.org/x> "2"^^xsd:integer)
+  EquivalentClasses(<http://example.org/C> <http://org.semanticweb.owlapi/error#Error1>)
+OWL API 5.5.1.2024-09-07T21:41:32Z  file=NORDF-4-onproperties.ttl
+  id=OntologyID(OntologyIRI(<http://example.org/o>) VersionIRI(<null>))
+  DataPropertyAssertion(<http://example.org/p1> <http://example.org/x> "1"^^xsd:integer)
+  DataPropertyAssertion(<http://example.org/p2> <http://example.org/x> "2"^^xsd:integer)
+  EquivalentClasses(<http://example.org/C> <http://org.semanticweb.owlapi/error#Error1>)

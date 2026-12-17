@@ -1,0 +1,6 @@
+Prefix(:=<http://example.org/n#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/n/ds1c>
+Declaration(DataProperty(:p)) Declaration(NamedIndividual(:a))
+ClassAssertion(DataSomeValuesFrom(:p DatatypeRestriction(xsd:byte xsd:minInclusive "200"^^xsd:integer)) :a)
+)

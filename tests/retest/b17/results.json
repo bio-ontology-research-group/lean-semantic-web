@@ -1,0 +1,223 @@
+{
+ "PROV-N-O21": {
+  "effect": "untestable",
+  "reason": "The passage is the model-theoretic definition of satisfaction (existential quantification over objects while the inferences quantify over times); no implementation evaluates this semantics. The open-source PROV tools I looked for (ProvToolbox, the python prov package, a SPIN-based and a PHP constraint validator found on GitHub) either only read and write PROV-N or apply the PROV-CONSTRAINTS rules, so no input makes two readings of the semantics give different outputs.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: the quantifier mismatch lives in the formal semantics, which no PROV tool implements; tools only apply the constraint rules."
+ },
+ "PROV-N-O23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "insertion with one identifier and one semicolon",
+   "text": "document\n  prefix ex <http://example.org/>\n  entity(ex:d, [prov:type='prov:Dictionary'])\n  entity(ex:d1, [prov:type='prov:Dictionary'])\n  entity(ex:e1)\n  prov:derivedByInsertionFrom(ex:id; ex:d1, ex:d, {(\"k1\", ex:e1)}, [])\nendDocument",
+   "file": "cases/PROV-N-O23.one.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox (prov-n parser)",
+    "version": "2.5.0",
+    "behaviour": "Accepts the identifier followed by a single semicolon, as in the document's examples, and rejects the identifier followed by two semicolons.",
+    "output": "prov:derivedByInsertionFrom(ex:id;ex:d1,ex:d,{(\"k1\" %% xsd:string, ex:e1)})\nException in thread \"main\" org.openprovenance.prov.notation.ProvNSyntaxException: Invalid PROV-N in <unknown>: line 6:36 extraneous input ';' expecting {DIGITS, PREFX, QUALIFIED_NAME, '-'}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "ProvToolbox reads the example form with one semicolon and rejects the doubled semicolon the literal grammar asks for, so it silently repairs the grammar; the python prov package drops dictionary relations altogether and could not serve as a second check."
+ },
+ "CONNEG-PROFILE-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Accept-Profile with an unknown profile first, then one the server offers",
+   "text": "Server offers profiles G (general) and S (specific, narrower than G).\nAccept-Profile: <http://example.org/prof/unknown-narrower>, <http://example.org/prof/specific>\n(Prez variant: Accept-Profile: ex:unknownprofile, alt)",
+   "file": "cases/CONNEG-PROFILE-O4.run-pyldapi.py"
+  },
+  "impls": [
+   {
+    "tool": "pyldapi",
+    "version": "4.2",
+    "behaviour": "Walks down the client's list and takes the first profile it offers, so it skips the unknown profile and serves the second one; it uses client order and q-values only and knows nothing about narrower or broader profiles.",
+    "output": "7 X first, then S                             Accept-Profile: <http://example.org/prof/unknown-narrower>, <http://example.org/prof/specific>\n    -> chosen token: ('specific', None)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Prez",
+    "version": "4.7.5",
+    "behaviour": "Only looks at the single most preferred requested profile; when that one is unknown it serves the default profile and ignores the rest of the list.",
+    "output": "Accept-Profile: alt                                                    -> HTTP 200 selected <http://www.w3.org/ns/dx/connegp/altr-ext#alt-profile>; rel=\"profile\"\nAccept-Profile: ex:unknownprofile, alt                                 -> HTTP 200 selected <https://prez.dev/OGCItemProfile>; rel=\"profile\"\nAccept-Profile: alt;q=0.2, prez:OGCItemProfile;q=0.9                   -> HTTP 200 selected <https://prez.dev/OGCItemProfile>; rel=\"profile\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "With several requested profiles where the first is not available, pyldapi falls through to the next one but Prez serves its default.",
+  "summary": "The two servers handle a multi-profile request differently (one walks the whole list, the other only the top choice), and neither uses a profile hierarchy to find the next most specific profile; the text does not say which is right."
+ },
+ "LD-PATCH-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "list of 5 items, UpdateList with a reversed and with a negative slice",
+   "text": "@prefix ex: <http://example.org/> .\nex:s ex:p (\"a\" \"b\" \"c\" \"d\" \"e\") .\n# patch 1:\nUpdateList <http://example.org/s> ex:p 4..2 ( \"X\" ) .\n# patch 2:\nUpdateList <http://example.org/s> ex:p 3..-4 ( \"X\" ) .",
+   "file": "cases/LD-PATCH-O3.wrong.ldp"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (python, pchampin)",
+    "version": "0.9 (ported to python 3, rdflib 7.6.0)",
+    "behaviour": "Does not fail at parse time for the reversed slice 4..2; it just inserts at position 4. The negative slice 3..-4 is resolved against the list length only when applied, and a slice that ends up reversed is again accepted silently. Only an index beyond the end of the list is an error, and that is a different error from the one the text names.",
+    "output": "## wrong: UpdateList <http://example.org/s> ex:p 4..2 ( \"X\" ) .\nRESULT: patch applied, no error; list now: ['a', 'b', 'c', 'd', 'X', 'e']\n## wrong2: UpdateList <http://example.org/s> ex:p 2868..42 ( \"X\" ) .\nRESULT: error OutOfBoundUpdateListError imin (2868) is greater than the length (5)\n## neg: UpdateList <http://example.org/s> ex:p 3..-4 ( \"X\" ) .\nRESULT: patch applied, no error; list now: ['a', 'b', 'c', 'X', 'd', 'e']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only open-source LD Patch implementation I could run accepts a reversed slice instead of failing with a bad request, and resolves negative indexes only against the actual list, so the parse-time rule cannot apply to them; no second implementation was found."
+ },
+ "LDN-O15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "topic whose Link header names a hub but no self, while the HTML head has another hub and a self",
+   "text": "HTTP 200 text/html\nLink: <https://hub-header.example/>; rel=\"hub\"\n<head><link rel=\"hub\" href=\"https://hub-doc.example/\"><link rel=\"self\" href=\"http://localhost:18795/A-self\"></head>",
+   "file": "cases/LDN-O15.server.mjs"
+  },
+  "impls": [
+   {
+    "tool": "websub (npm)",
+    "version": "0.7.1",
+    "behaviour": "Stops at the Link header as soon as it finds a hub; with no self there it uses the URL it fetched as the topic and ignores the self link in the HTML.",
+    "output": "A {\"hub\":\"https://hub-header.example/\",\"topic\":\"http://127.0.0.1:18795/A\"}\nB {\"hub\":\"https://hub-doc.example/\",\"topic\":\"http://localhost:18795/B-doc-self\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "@pubmahub/feeds discoverHubs",
+    "version": "0.1.1",
+    "behaviour": "Also stops at the Link header for the hub, but reports no topic at all when the header has no self, and again ignores the self in the HTML.",
+    "output": "A {\"hubs\":[\"https://hub-header.example/\"],\"source\":\"header\"}\nB {\"self\":\"http://localhost:18795/B-doc-self\",\"hubs\":[\"https://hub-doc.example/\"],\"source\":\"document\"}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "For a header with a hub but no self, one library substitutes the fetched URL as topic while the other leaves the topic empty; both ignore the HTML self link, and both fall back to the HTML when the header has no hub.",
+  "summary": "Both libraries stop at the first Link header hub and never mix header and HTML links, but they disagree on the topic when the self link is missing, a case the text leaves open."
+ },
+ "NWX-17": {
+  "effect": "untestable",
+  "reason": "No open-source tool evaluates a TREE relation against the values of a member's path. ldes-client 0.6.2 compares relations only with the requested time window and demands exactly one timestamp literal per member (it throws for two values), and the Comunica TREE actors (all versions 0.0.2 to 0.8.0 and the tree-relations metadata extractor 1.1.0) only extract relation links; I also searched npm for other TREE or LDES consumers.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: the every-value versus some-value question concerns how a client checks a member's path values, and none of the available TREE clients does that."
+ },
+ "SOLID-WAC-O4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "container a gives Append through acl:accessTo only; container b gives Append through acl:default only; then create a resource in each",
+   "text": "<#app> a acl:Authorization; acl:agentClass foaf:Agent; acl:accessTo <./>; acl:mode acl:Append.\n<#app> a acl:Authorization; acl:agentClass foaf:Agent; acl:default <./>; acl:mode acl:Append.\nPOST /a/ ; POST /b/ ; PUT /a/new2.ttl ; PUT /b/new2.ttl",
+   "file": "cases/WAC-O4.a.acl.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "Creating a resource needs Append on the container itself (accessTo): POST into a/ works, POST into b/ is refused; a PUT of a new resource is refused in both because there is no Write on the new resource.",
+    "output": "$ curl -X POST -H Content-Type: text/turtle -H Slug: new1 --data-binary <> <http://example.org/p> \"1\" . http://localhost:3170/a/\nHTTP 201\n$ curl -X PUT -H Content-Type: text/turtle --data-binary <> <http://example.org/p> \"1\" . http://localhost:3170/a/new2.ttl\nHTTP 401\n$ curl -X POST -H Content-Type: text/turtle -H Slug: new1 --data-binary <> <http://example.org/p> \"1\" . http://localhost:3170/b/\nHTTP 401\n$ curl -X PUT -H Content-Type: text/turtle --data-binary <> <http://example.org/p> \"1\" . http://localhost:3170/b/new2.ttl\nHTTP 401",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server",
+    "version": "6.0.0 (acl-check 0.4.5)",
+    "behaviour": "Same decisions as the other server: Append on the container through accessTo is what counts for creation.",
+    "output": "$ curl -X POST -H Content-Type: text/turtle -H Slug: new1 --data-binary <> <http://example.org/p> \"1\" . https://localhost:3171/a/\nHTTP 201\n$ curl -X PUT -H Content-Type: text/turtle --data-binary <> <http://example.org/p> \"1\" . https://localhost:3171/a/new2.ttl\nHTTP 401\n$ curl -X POST -H Content-Type: text/turtle -H Slug: new1 --data-binary <> <http://example.org/p> \"1\" . https://localhost:3171/b/\nHTTP 401\n$ curl -X PUT -H Content-Type: text/turtle --data-binary <> <http://example.org/p> \"1\" . https://localhost:3171/b/new2.ttl\nHTTP 401",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both Solid servers check Append on the container (accessTo) when a resource is created and ignore the acl:default of the container, which is the reading of the method note and not the literal 'access on the resource to be created'."
+ },
+ "SOLID-WAC-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "agent 'me' reads r.ttl: Authorization A (me, Read, no origin) and B (another agent, origin trusted, Read); request carries an Origin header",
+   "text": "# r: A = agent me, Read, no origin;  B = other agent, origin trusted, Read\n<#ctl> a acl:Authorization; acl:agent <https://me.example/#me>; acl:accessTo <./r.ttl>; acl:mode acl:Control.\n<#A> a acl:Authorization; acl:agent <https://me.example/#me>; acl:accessTo <./r.ttl>; acl:mode acl:Read.\n<#B> a acl:Authorization; acl:agent <https://nobody.example/#me>; acl:origin <https://trusted.example>; acl:accessTo <./r.ttl>; acl:mode acl:Read.",
+   "file": "cases/WAC-O6.r.acl.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Node Solid Server (--strict-origin)",
+    "version": "6.0.0 (acl-check 0.4.5)",
+    "behaviour": "Wants agent and origin to match in the same Authorization: with an Origin header the request is refused although the agent matches A and the origin matches B.",
+    "output": "GET /r.ttl Origin=none -> HTTP 200\nGET /r.ttl Origin=https://trusted.example -> HTTP 403\nGET /s.ttl Origin=https://trusted.example -> HTTP 200\nGET /s.ttl Origin=https://evil.example -> HTTP 403",
+    "cluster": "A"
+   },
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "Ignores acl:origin completely: every origin is served.",
+    "output": "GET /r.ttl Origin=none -> HTTP 200\nGET /r.ttl Origin=https://trusted.example -> HTTP 200\nGET /s.ttl Origin=https://trusted.example -> HTTP 200\nGET /s.ttl Origin=https://evil.example -> HTTP 200",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Node Solid Server requires agent and origin in one Authorization and denies the split case; Community Solid Server does not check origins at all.",
+  "summary": "Only one of the two servers checks acl:origin, and it demands that agent and origin come from the same Authorization, which is one of the readings the text allows; the other grants everything."
+ },
+ "SOLID-WAC-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "N3 Patch with a blank node in solid:where against a document with one matching triple",
+   "text": "Document:\nex:a ex:p \"1\" .\nPatch:\n@prefix solid: <http://www.w3.org/ns/solid/terms#>.\n@prefix ex: <http://example.org/>.\n_:rename a solid:InsertDeletePatch;\n  solid:where { _:b ex:p \"1\" . };\n  solid:inserts { ex:z ex:flag \"yes\" . }.",
+   "file": "cases/SOLID-WAC-O8.where-bnode.n3"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "Treats the blank node in the condition as a fixed node that is not in the document, finds no match and answers 409; the same patch with a variable works.",
+    "output": "### patch where-var\nPATCH -> HTTP 205\n### patch where-bnode\nPATCH -> HTTP 409\n{\"name\":\"ConflictHttpError\",\"message\":\"The document does not contain any matches for the N3 Patch solid:where condition.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server",
+    "version": "6.0.0",
+    "behaviour": "Treats the blank node like a variable: it matches the one triple and the patch is applied (200); a blank node that matches nothing gives 409.",
+    "output": "### patch where-var\nPATCH -> HTTP 200\n### patch where-bnode\nPATCH -> HTTP 200\nex:z ex:flag \"yes\".",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "A blank node in the condition is a constant that cannot match in one server (409) and an existential variable in the other (patch applied).",
+  "summary": "The two servers split on blank nodes in the where formula, which the text does not mention: one treats them as constants and refuses, the other as variables and applies the patch."
+ },
+ "TREE-LDES-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "stream root -(LessThan 2024-06-01)-> p2 -(GreaterThanOrEqual 2025-01-01)-> p3, client asks only for members after 2025-01-01",
+   "text": "root: tree:relation [ a tree:LessThanRelation ; tree:node p2 ; tree:path dct:created ; tree:value \"2024-06-01T00:00:00Z\" ]\np2: member created 2024-03-01; relation GreaterThanOrEqual 2025-01-01 -> p3\np3: member created 2025-02-01\nclient: ldes-client --after 2025-01-01T00:00:00Z",
+   "file": "cases/TREE-LDES-O3.server.mjs"
+  },
+  "impls": [
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2",
+    "behaviour": "Treats the relation's guarantee as covering everything reachable behind it: with the window after 2025-01-01 it never requests p2 or p3 (the member in p3 is not delivered), although the text only guarantees the members at the target page.",
+    "output": "## ldes-client options: [--after 2025-01-01T00:00:00Z]\nREQUEST GET /root 200\nREQUEST GET /stream 200",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one TREE client available prunes the whole subtree behind a relation, as the example in the document intends, rather than only the target page as the sentence literally says; no second TREE client with relation pruning exists."
+ }
+}

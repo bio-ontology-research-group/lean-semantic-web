@@ -1,0 +1,8 @@
+digitalbazaar did:key:z6MkhaXgBZDvot... -> OK id=did:key:z6MkhaXgBZDvot...
+digitalbazaar did:key:1:z6MkhaXgBZDv... -> ERROR Unsupported "multibaseMultikeyHeader", "1:z6".
+digitalbazaar did:key:2:z6MkhaXgBZDv... -> ERROR Unsupported "multibaseMultikeyHeader", "2:z6".
+digitalbazaar did:key:0:z6MkhaXgBZDv... -> ERROR Unsupported "multibaseMultikeyHeader", "0:z6".
+key-did-resolver did:key:z6MkhaXgBZDvot... -> error: none doc id: did:key:z6MkhaXgBZDvot
+key-did-resolver did:key:1:z6MkhaXgBZDv... -> error: invalidDid doc id: null
+key-did-resolver did:key:2:z6MkhaXgBZDv... -> error: invalidDid doc id: null
+key-did-resolver did:key:0:z6MkhaXgBZDv... -> error: invalidDid doc id: null

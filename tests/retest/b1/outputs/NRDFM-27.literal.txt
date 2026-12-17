@@ -1,0 +1,5 @@
+# literal transcription of the printed algorithm (Python 3.12.12), not a product
+digitSequenceValue('123' as sequence 1,2,3), document intends 123 => 1230
+fractionDigitSequenceValue(4,5,6,7), document intends 0.4567 => 20.889
+unsignedDecimalPtMap('123.4567'), document intends 123.4567 => 1250.889
+unsignedDecimalPtMap('0.125'), document intends 0.125 => 6.89

@@ -1,0 +1,4 @@
+# Xerces-J 2.12.2 XML Schema 1.0
+45a SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> invalid (cvc-datatype-valid.1.2.1: 'a:b' is not a valid value for 'NCName'.) ; <e>1abc</e> -> invalid (cvc-datatype-valid.1.2.1: '1abc' is not a valid value for 'NCName'.) ; 
+45b SCHEMA OK; <e>abc</e> -> valid ; <e>a:b</e> -> valid ; <e>1abc</e> -> invalid (cvc-datatype-valid.1.2.1: '1abc' is not a valid value for 'Name'.) ; 
+45c SCHEMA OK; <e>abc</e> -> invalid (cvc-pattern-valid: Value 'abc' is not facet-valid with respect to pattern '\i\c* ∩ [\i-[:]][\c-[:]]*' for type 't'.) ; <e>a:b</e> -> invalid (cvc-pattern-valid: Value 'a:b' is not facet-valid with respect to pattern '\i\c* ∩ [\i-[:]][\c-[:]]*' for type 't'.) ; <e>abc ∩ abc</e> -> valid ; 

@@ -1,0 +1,38 @@
+## one
+document
+prefix ex <http://example.org/>
+entity(ex:d,[prov:type = 'prov:Dictionary'])
+entity(ex:d1,[prov:type = 'prov:Dictionary'])
+entity(ex:e1)
+prov:derivedByInsertionFrom(ex:id;ex:d1,ex:d,{("k1" %% xsd:string, ex:e1)})
+endDocument
+
+## two
+Exception in thread "main" org.openprovenance.prov.notation.ProvNSyntaxException: Invalid PROV-N in <unknown>: line 6:36 extraneous input ';' expecting {DIGITS, PREFX, QUALIFIED_NAME, '-'}
+	at org.openprovenance.prov.notation.ProvNReader.parse(ProvNReader.java:201)
+	at org.openprovenance.prov.notation.ProvNReader.parse(ProvNReader.java:157)
+	at org.openprovenance.prov.notation.ProvNReader.readDocument(ProvNReader.java:86)
+	at org.openprovenance.prov.notation.ProvNReader.readDocument(ProvNReader.java:67)
+	at org.openprovenance.prov.notation.ProvDeserialiser.deserialiseDocument(ProvDeserialiser.java:48)
+	at org.openprovenance.prov.interop.Inputer.deserialiseDocument(Inputer.java:69)
+	at org.openprovenance.prov.interop.Inputer.readDocumentFromFile(Inputer.java:138)
+	at org.openprovenance.prov.interop.InteropFramework.readDocumentFromFile(InteropFramework.java:910)
+	at Conv.main(Conv.java:7)
+## none
+document
+prefix ex <http://example.org/>
+entity(ex:d,[prov:type = 'prov:Dictionary'])
+entity(ex:d1,[prov:type = 'prov:Dictionary'])
+entity(ex:e1)
+prov:derivedByInsertionFrom(ex:d1,ex:d,{("k1" %% xsd:string, ex:e1)})
+endDocument
+
+## onenoattr
+document
+prefix ex <http://example.org/>
+entity(ex:d,[prov:type = 'prov:Dictionary'])
+entity(ex:d1,[prov:type = 'prov:Dictionary'])
+entity(ex:e1)
+prov:derivedByInsertionFrom(ex:id;ex:d1,ex:d,{("k1" %% xsd:string, ex:e1)})
+endDocument
+

@@ -1,0 +1,8 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+dateTime|2000-01-01T12:00:05.500 => valid=true normalized=2000-01-01T12:00:05.5
+dateTime|2000-01-01T12:00:59.9 => valid=true normalized=2000-01-01T12:00:59.9
+dateTime|2000-01-01T12:00:60 => valid=false normalized=ERROR IllegalArgumentException
+dateTime|2000-01-01T12:00:65 => valid=false normalized=ERROR IllegalArgumentException
+dateTime|2000-01-01T12:00:69.9 => valid=false normalized=ERROR IllegalArgumentException
+time|12:00:61 => valid=false normalized=12:00:61
+date|2000-01-01+00:00 => valid=true normalized=2000-01-01+00:00

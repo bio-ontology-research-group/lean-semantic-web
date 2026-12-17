@@ -1,0 +1,5 @@
+library Cconflict
+%prefix( log: <http://example.org/OTHER#> ser: <http://example.org/ser#> )%
+logic CASL
+import A.dol
+spec T = S then sort t end

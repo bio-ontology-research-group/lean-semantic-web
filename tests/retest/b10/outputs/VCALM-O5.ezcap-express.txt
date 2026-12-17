@@ -1,0 +1,5 @@
+@digitalbazaar/ezcap-express 7.3.2
+GET     /issuers/1/credentials/abc     -> 200 {"method":"GET","expectedAction":"read"}
+POST    /issuers/1/credentials/issue   -> 200 {"method":"POST","expectedAction":"write"}
+DELETE  /issuers/1/credentials/abc     -> 200 {"method":"DELETE","expectedAction":"write"}
+DELETE  /issuers/1/presentations/abc   -> 200 {"method":"DELETE","expectedAction":"write"}

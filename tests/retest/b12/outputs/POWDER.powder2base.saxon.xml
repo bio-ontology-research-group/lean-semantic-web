@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><powder xmlns="http://www.w3.org/2007/05/powder#">
+ <iriset id="lh"><includeregex>^localhost:\/\/([^:/\?#@]+\.)*)8080:</includeregex></iriset>
+ <iriset id="hostsex"><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com)(\:([0-9]+))?\/</includeregex></iriset>
+ <iriset id="patex"><includeregex>^[A-Za-z]+:\/\/([^:/\?#@]+\.)*)example.com(\:[0-9]+)?</includeregex></iriset>
+ <iriset id="hostsfull"><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com)(\:([0-9]+))?\/</includeregex></iriset>
+</powder>

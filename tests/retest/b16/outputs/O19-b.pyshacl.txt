@@ -1,0 +1,40 @@
+# pyshacl 0.40.2: -s o19_deprecateduris_maxcount0.ttl data o19_data.ttl
+Validation Report
+Conforms: False
+Results (6):
+Validation Result in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("dcat:isVersionOf is an inverse property and should only be used if dcat:hasVersion is present.", lang=en) ; sh:path dcat:isVersionOf ; sh:severity sh:Warning ]
+	Focus Node: ex:ds
+	Result Path: dcat:isVersionOf
+	Message: dcat:isVersionOf is an inverse property and should only be used if dcat:hasVersion is present.
+Validation Result in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("replace dct:isVersionOf with dcat:isVersionOf", lang=en) ; sh:path dct:isVersionOf ; sh:severity sh:Warning ]
+	Focus Node: ex:ds
+	Result Path: dct:isVersionOf
+	Message: replace dct:isVersionOf with dcat:isVersionOf
+Validation Result in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("replace owl:versionInfo with dcat:version", lang=en) ; sh:path owl:versionInfo ; sh:severity sh:Warning ]
+	Focus Node: ex:ds
+	Result Path: owl:versionInfo
+	Message: replace owl:versionInfo with dcat:version
+Validation Result in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("replace property dct:hasVersion with dcat:hasVersion", lang=en) ; sh:path dct:hasVersion ; sh:severity sh:Warning ]
+	Focus Node: ex:ds
+	Result Path: dct:hasVersion
+	Message: replace property dct:hasVersion with dcat:hasVersion
+Validation Result in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("replace property schema:endDate with dcat:endDate", lang=en) ; sh:path schema:endDate ; sh:severity sh:Warning ]
+	Focus Node: ex:per
+	Result Path: schema:endDate
+	Message: replace property schema:endDate with dcat:endDate
+Validation Result in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:maxCount Literal("0", datatype=xsd:integer) ; sh:message Literal("replace property schema:startDate with dcat:startDate", lang=en) ; sh:path schema:startDate ; sh:severity sh:Warning ]
+	Focus Node: ex:per
+	Result Path: schema:startDate
+	Message: replace property schema:startDate with dcat:startDate

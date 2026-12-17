@@ -1,0 +1,29 @@
+## rdflib
+rdflib 7.2.1
+XRDF-15.nq OK 2 type=Dataset
+    <http://example.org/s> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> | graph http://example.org/g1
+    <http://example.org/s> <http://example.org/p> "hi"@en | graph urn:x-rdflib:default
+## pyoxigraph
+pyoxigraph 0.5.14
+XRDF-15.nq OK 2
+    <http://example.org/s> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1>
+    <http://example.org/s> <http://example.org/p> "hi"@en
+## N3.js 2.13.12 (N-Quads)
+XRDF-15.nq OK 2
+    <http://example.org/s> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> | graph http://example.org/g1
+    <http://example.org/s> <http://example.org/p> "hi"@en | graph (default)
+## RDF4J Rio 5.1.4
+Picked up JAVA_TOOL_OPTIONS: -Xmx1g
+XRDF-15.nq ERROR UnsupportedRDFormatException Did not recognise RDF format object N-Quads (mimeTypes=application/n-quads, text/x-nquads, text/nquads; ext=nq)
+## Jena riot 6.3.0
+XRDF-15.nq
+    <http://example.org/s> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .
+    <http://example.org/s> <http://example.org/p> "hi"@en .
+## Jena riot 5.2.0
+XRDF-15.nq
+    <http://example.org/s> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .
+    <http://example.org/s> <http://example.org/p> "hi"@en .
+## rapper 2.0.16 (nquads)
+XRDF-15.nq
+    <http://example.org/s> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    <http://example.org/s> <http://example.org/p> "hi"@en .

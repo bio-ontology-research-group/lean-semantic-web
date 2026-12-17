@@ -1,0 +1,17 @@
+Jena 6.3.0
+== RDFS level full
+| row                                     | present |
+=====================================================
+| "1 some term has type rdfs:Proposition" | false   |
+== RDFS level default
+| row                                     | present |
+=====================================================
+| "1 some term has type rdfs:Proposition" | false   |
+== RDFS level simple
+| row                                     | present |
+=====================================================
+| "1 some term has type rdfs:Proposition" | false   |
+== no reasoner
+| row                                     | present |
+=====================================================
+| "1 some term has type rdfs:Proposition" | false   |

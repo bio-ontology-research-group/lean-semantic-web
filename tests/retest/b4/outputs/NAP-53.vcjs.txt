@@ -1,0 +1,4 @@
+@digitalbazaar/vc 7.3.0 verifyCredential result, top-level properties: verified, results
+verified = true
+result.results[0] keys: proof, verified, verificationMethod, error, purposeResult
+has status/document/mediaType/controller/controlledIdentifierDocument/warnings/errors/verifiedDocument: status=false document=false mediaType=false controller=false controlledIdentifierDocument=false warnings=false errors=false verifiedDocument=false

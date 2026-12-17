@@ -1,0 +1,10 @@
+#### OWLSTRUCT-3-decimal.ofn
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=true
+JFactFactory JFact 1.2.1: consistent=false
+ElkReasonerFactory null 0.0.0: consistent=true
+#### OWLSTRUCT-3-integer.ofn
+OWL2DLProfile inProfile=true
+ReasonerFactory HermiT 1.4.1.432: consistent=false
+JFactFactory JFact 1.2.1: consistent=false
+ElkReasonerFactory null 0.0.0: consistent=true

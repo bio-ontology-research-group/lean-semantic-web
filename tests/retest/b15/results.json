@@ -1,0 +1,204 @@
+{
+ "VC-DATA-INTEGRITY-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "DID document with an absolute and a relative key id, looked up by fragment",
+   "text": "doc id: did:example:123\nverificationMethod ids: did:example:123#key-1 and #key-2\nlookups: fragment identifier 'key-1', '#key-1', 'key-2'",
+   "file": "cases/o14_dud.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer (DID Resolution / CID 3.4 fragment code)",
+    "version": "0.1.0 (commit 64bae9c)",
+    "behaviour": "Inserts the missing \"#\" itself, so a fragment given without \"#\" finds both the absolute and the relative key id.",
+    "output": "DID URL ...#key-1 -> dereferenced {\"id\":\"did:example:123#key-1\",\"type\":\"Multikey\",\"controller\":\"did:example:123\"}\nDID URL ...#key-2 -> dereferenced {\"id\":\"#key-2\",\"type\":\"Multikey\",\"controller\":\"did:example:123\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one real implementation we found silently inserts the missing \"#\" so lookups work, whereas a literal transcription of step 3 only works if the caller already includes the \"#\"."
+ },
+ "VC-DATA-INTEGRITY-O21": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "ecdsa-sd-2023 derived proof; compute proofHash the implementation way and the literal way",
+   "text": "credential with mandatory pointer /issuer, derived disclosing /credentialSubject/name; compare proofHash from createVerifyData with SHA-256 of the canonicalised proof options with and without the document @context",
+   "file": "cases/o21_sd.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/ecdsa-sd-2023-cryptosuite (with di-sd-primitives 3.3.0)",
+    "version": "3.4.1",
+    "behaviour": "Adds the document context to the proof options, canonicalises, then hashes with SHA-256 (32 bytes); the literal step 1 (canonicalise only, no context) would give an empty string; hashMandatory yields a 32-byte hash.",
+    "output": "derived proof verifies with the implementation: true\nimplementation proofHash type/length: Uint8Array 32 bytes = f90641f384c4364c4f0346f54e45584856a30b3fd9fa7ac1d7d3a6269f778eb2\ncanonicalize(proof options WITHOUT @context) -> \"\"\nimplementation proofHash == SHA-256(canonicalization WITH @context): true\nimplementation proofHash == SHA-256(canonicalization WITHOUT @context): false\nmandatoryHash length 32 bytes = 0b84c49512669f227b564a005a1fe6c542f577a181a72b3747018cb045d8be84",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation hashes the canonical proof options after adding the document context (the literal step would give an empty result), and calls the hashing function that the spec names only loosely; only one implementation of this suite could be installed."
+ },
+ "VC-DATA-INTEGRITY-O23": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "skolemise a blank node _:b0 with the default scheme and with \"custom-scheme:\"",
+   "text": "N-Quads: _:b0 <http://schema.org/name> \"A\" .\nskolemizeNQuads default urnScheme \"custom-scheme:\" (3.4.5 adds \"urn:\" before and \":\" after)",
+   "file": "cases/o23_skolem.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/di-sd-primitives (JavaScript)",
+    "version": "3.3.0",
+    "behaviour": "Has no urnScheme parameter: always writes urn:bnid:, so the default never appears and no double colon arises.",
+    "output": "impl skolemizeNQuads({nquads}): [\"<urn:bnid:b0> <http://schema.org/name> \\\"A\\\" .\\n\",\"<urn:ex:1> <http://schema.org/knows> <urn:bnid:b0> .\\n\"]\nimpl skolemizeNQuads({nquads, urnScheme:\"custom-scheme:\"}): [\"<urn:bnid:b0> <http://schema.org/name> \\\"A\\\" .\\n\",\"<urn:ex:1> <http://schema.org/knows> <urn:bnid:b0> .\\n\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-di-sd-primitives (Rust)",
+    "version": "0.3.0",
+    "behaviour": "Takes the scheme as a parameter and adds the colons itself; if the spec default \"custom-scheme:\" is passed, the result is urn:custom-scheme::b0 and the deskolemizer with the same string does not recognise it.",
+    "output": "O23 | default Skolemize, blank node _:b0 -> <urn:bnid:b0>\nO23 | urn_scheme = \"custom-scheme:\", blank node _:b0 -> <urn:custom-scheme::b0>\nO23 |     deskolemized with urn_scheme = \"custom-scheme\" -> Blank(\"_::b0\")\nO23 |     deskolemized with urn_scheme = \"custom-scheme:\" -> Iri(\"urn:custom-scheme:b0\")",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The JavaScript library ignores urnScheme and uses a fixed urn:bnid:, while the Rust library builds the identifier as the text says, giving a double colon for the default.",
+  "summary": "The default \"custom-scheme:\" plus the colon the algorithm adds gives urn:custom-scheme::b0 in the Rust library, which then fails to deskolemise; the JavaScript library avoids the problem by not having the parameter."
+ },
+ "VC-EXTRAS-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "service with two types, each defining a different handling strategy",
+   "text": "service id did:example:123#s, type [PathHandler, TypeA, TypeB]; TypeA -> strategyA, TypeB -> strategyB; dereference did:example:123?service=s ; second service has types [TypeB, TypeA]",
+   "file": "cases/o17_dud.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer",
+    "version": "0.1.0 (commit 64bae9c)",
+    "behaviour": "Takes the strategy of the first type in the list and issues a warning; it only follows a different one if the application configures a priority order.",
+    "output": "types [PathHandler,TypeA,TypeB], no priority | did:example:123?service=s -> dereferenced \"HANDLED-BY-A\" | warnings: [\"types TypeA, TypeB define several strategies (strategyA, strategyB); \\\"strategyA\\\" was chosen by type order; set strategies.priority to decide\"]\ntypes [TypeB,TypeA], no priority | did:example:123?service=t -> dereferenced \"HANDLED-BY-B\" | warnings: [\"types TypeB, TypeA define several strategies (strategyB, strategyA); \\\"strategyB\\\" was chosen by type order; set strategies.priority to decide\"]\ntypes [TypeB,TypeA], priority [strategyA] | did:example:123?service=t -> dereferenced \"HANDLED-BY-A\" | warnings: []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only DID URL dereferencer found picks a strategy by the order of the types and warns that the spec leaves this open, so the outcome depends on how the service lists its types."
+ },
+ "VC-EXTRAS-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "status list credential and entry with statusSize 2 and messages placed in the entry, the list, or both",
+   "text": "statusPurpose message, statusListIndex 5, bit pair at index 5 = 2 (\"rejected\"); variants: A entry has statusSize+statusMessage, list has none; C list has statusSize+statusMessages, entry none; E both places",
+   "file": "cases/o4_bsl.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@4sure-tech/vc-bitstring-status-lists",
+    "version": "0.1.0",
+    "behaviour": "Demands statusSize on the entry and the same statusSize in the list credential (case A fails, case C fails); it reads messages only from the entry and matches them on an \"id\" key, not on \"status\".",
+    "output": "   @4sure-tech: {\"verified\":false,\"status\":-1,\"error\":\"StatusSize mismatch: expected 2, got from credentialSubject undefined\"}\n   @4sure-tech: {\"verified\":false,\"status\":-1,\"error\":\"StatusSize mismatch: expected 1, got from credentialSubject 2\"}\n   @4sure-tech: {\"verified\":true,\"status\":2}",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/vc-bitstring-status-list",
+    "version": "2.0.1",
+    "behaviour": "Ignores statusSize and messages entirely and reads a single bit, so index 5 comes back as status false although the entry holds 2.",
+    "output": "[E] @digitalbazaar/vc-bitstring-status-list: {\"verified\":true,\"results\":[{\"status\":false}]}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One library requires statusSize in both the entry and the list and takes messages from the entry only; the other ignores multi-bit statuses completely.",
+  "summary": "Where statusSize and the messages live is read differently by the two libraries (entry only versus both places versus ignored), so the same credential passes, fails or gives another status depending on the library."
+ },
+ "VC-SCHEMA-BARCODES-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "MRZ credential from the Rust test vector verified against six variants of the optical data bytes",
+   "text": "MRZ lines IAUTO0000007010SRC0000000701<<, 8804192M2601058NOT<<<<<<<<<<<5, SMITH<<JOHN<<<<<<<<<<<<<<<<<<<; variants differ in separator, trailing newline, hash function, hashing at all",
+   "file": "cases/b15.rs.txt"
+  },
+  "impls": [
+   {
+    "tool": "w3c-vc-barcodes (Rust, on ssi 0.16.0)",
+    "version": "commit 1a51f90",
+    "behaviour": "Verification succeeds only for lines each followed by a newline, joined with no separator and hashed with SHA-256; any other separator, hash or no hashing is rejected.",
+    "output": "test o16_variants ... O16 | SHA-256 of lines each followed by newline, joined with empty separator (the text of the MRZ rule) | verify -> ACCEPTED\nO16 | SHA-256 of lines joined with newline, no trailing newline | verify -> rejected: Proof(Signature)\nO16 | SHA-256 of lines each followed by newline, joined with a comma | verify -> rejected: Proof(Signature)\nO16 | SHA-512 of lines each followed by newline | verify -> rejected: Proof(Signature)\nO16 | raw lines each followed by newline, not hashed | verify -> rejected: Proof(Signature)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one real implementation found (written for an earlier draft) verifies the spec test vector only with an empty separator and SHA-256, so the unstated choices are fixed by the vectors rather than by the text."
+ },
+ "VC-SCHEMA-BARCODES-O22": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "one BitstringStatusListEntry converted to a terse entry and back",
+   "text": "revocation entry, list https://example.com/status/revocation/3, index 7, list length 1000; convert the terse entry back with purpose revocation and with purpose suspension",
+   "file": "cases/b15.rs.txt"
+  },
+  "impls": [
+   {
+    "tool": "w3c-vc-barcodes (Rust, on ssi 0.16.0)",
+    "version": "commit 1a51f90",
+    "behaviour": "The terse entry carries no purpose; the caller supplies the purpose when converting back, so one terse entry can give both the revocation and the suspension entry, and a purpose that does not match the URL is refused.",
+    "output": "test o22_terse_entries ... O22 | BitstringStatusListEntry(revocation, list https://example.com/status/revocation/3, index 7), list length 1000 -> one terse entry: TerseBitstringStatusListEntry { base_url: \"https://example.com/status\", index: 3007 }\nO22 | terse entry converted with statusPurpose Revocation -> purpose Revocation, statusListCredential https://example.com/status/revocation/3, index 7\nO22 | terse entry converted with statusPurpose Suspension -> purpose Suspension, statusListCredential https://example.com/status/suspension/3, index 7\nO22 | suspension entry pointing at the revocation list URL -> Err(UnexpectedStatusPurpose)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The Rust implementation yields a single terse entry and takes the purpose as an extra input when converting back, which is what the appendix example needs but the step in 3.2.2 does not mention."
+ },
+ "VC-SCHEMA-BARCODES-O28": {
+  "effect": "untestable",
+  "reason": "No implementation of the Forgery Defense specification exists: searches of npm (witness list, forgery defense, WitnessListCredential), PyPI by name and GitHub repository names only find the specification repositories themselves (w3c/vc-forgery-defense and a fork containing only the document), no code.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software implementing the witness list algorithm could be found, so the question of what happens when witnessLength exceeds the 256 bits of SHA-256 could not be run."
+ },
+ "DC-TERMS-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "published 2020-01-20 schema (Turtle and RDF/XML) versus current schema, with one resource using dcterms:created",
+   "text": "ex:doc dcterms:created \"2020-01-01\" ; query: which properties of ex:doc are rdfs:subPropertyOf+ dc:date (and RDFS closure with owlrl)",
+   "file": "cases/dct_q.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib + owlrl",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "The 2020-01-20 files contain no subPropertyOf triple, so no dc:date value is found or inferred; the current file has 81 such triples and gives the value.",
+    "output": "cases/dct-2020-01-20.ttl: rdfs:subPropertyOf triples = 0; path query rows = 0 []; after owlrl RDFS closure, dc:date triples = 0 []\ncases/dct-2020-01-20.rdf: rdfs:subPropertyOf triples = 0; path query rows = 0 []; after owlrl RDFS closure, dc:date triples = 0 []\ncases/dct-current.ttl: rdfs:subPropertyOf triples = 81; path query rows = 1 [('http://purl.org/dc/terms/created', '2020-01-01')]; after owlrl RDFS closure, dc:date triples = 1 ['2020-01-01']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same: the property path query returns no row for the 2020-01-20 Turtle file and one row (dcterms:created) for the current file.",
+    "output": "== arq dct-2020-01-20.ttl\nJena:       VERSION: 3.13.1\n---------\n| p | d |\n=========",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The dated schema files do not state the sub-property links that the page lists, so a reasoner or query on them finds nothing; only the current file has them."
+ }
+}

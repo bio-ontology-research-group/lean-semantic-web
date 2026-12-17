@@ -1,0 +1,18 @@
+# pyshacl 0.40.2: -s html_shacl_deprecateduris.ttl data o23_data.ttl
+Validation Report
+Conforms: False
+Results (1):
+Validation Result in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:description Literal("The codelist of adms:status has changed from DCAT-AP 2.1 to DCAT-AP 3.0.0") ; sh:node :StatusRestrictionADMS ; sh:nodeKind sh:IRI ; sh:path adms:status ; sh:severity sh:Warning ]
+	Focus Node: ex:dist
+	Value Node: ds:COMPLETED
+	Result Path: adms:status
+	Message: Value does not conform to Shape :StatusRestrictionADMS. See details for more information.
+	Details:
+		Constraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):
+			Severity: sh:Violation
+			Source Shape: [ sh:class skos:ConceptScheme ; sh:hasValue <http://purl.org/adms/status/1.0> ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path skos:inScheme ]
+			Focus Node: ds:COMPLETED
+			Result Path: skos:inScheme
+			Message: Node ds:COMPLETED->skos:inScheme does not contain a value in the set: ['<http://purl.org/adms/status/1.0>']

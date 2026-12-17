@@ -1,0 +1,5 @@
+@digitalbazaar/bls12-381-multikey 2.2.0
+generated secret key: prefix 8a26 total 34 bytes, key data 32 bytes
+generated public key: prefix eb01 total 98 bytes, key data 96 bytes
+spec-literal secret key (0x8030 + 96 public-key bytes, 98 bytes) -> rejected: Unsupported secret multikey header.
+generated secret key (2-byte prefix + 32 bytes) -> accepted, has signer: true

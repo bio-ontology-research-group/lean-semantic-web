@@ -1,0 +1,2 @@
+?d	?n	?sum	?avg	?nDistinct	?sumDistinct
+<http://ex.org/d>	3	600	200.0	2	500

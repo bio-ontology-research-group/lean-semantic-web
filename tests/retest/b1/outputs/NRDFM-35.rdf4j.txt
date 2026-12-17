@@ -1,0 +1,6 @@
+# RDF4J model 5.1.4 XMLDatatypeUtil
+gMonth|--05 => valid=true normalized=--05
+gMonth|--05Z => valid=false normalized=--05Z
+gMonth|--05+00:00 => valid=true normalized=--05+00:00
+gMonth|--12-05:00 => valid=true normalized=--12-05:00
+gMonth|--13 => valid=false normalized=--13

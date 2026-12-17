@@ -1,0 +1,6 @@
+Errors:
+  Focus: http://a.example/s1
+  Start: http://a.example/S1
+  Reason:   Testing <http://a.example/s1> against shape http://a.example/S1
+    Semantic action failed: fail(s)
+rc=1

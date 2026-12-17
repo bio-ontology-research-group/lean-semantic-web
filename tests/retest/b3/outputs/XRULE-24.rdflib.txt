@@ -1,0 +1,2 @@
+rdflib 7.6.0
+{'deStar': 'true', 'de': 'true', 'star': 'true', 'exact': 'true', 'enDeStar': 'false'}

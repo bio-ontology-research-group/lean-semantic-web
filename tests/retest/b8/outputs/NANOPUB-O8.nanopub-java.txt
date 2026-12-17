@@ -1,0 +1,4 @@
+base-ok.trig -> ACCEPTED, uri=http://example.org/pub1/, assertion triples=1
+other-subject-in-head.trig -> REJECTED MalformedNanopubException: Two nanopub URIs found
+same-subject-in-pubinfo.trig -> REJECTED MalformedNanopubException: Two nanopub URIs found
+type-quad-in-assertion.trig -> REJECTED MalformedNanopubException: Two nanopub URIs found

@@ -1,0 +1,5 @@
+fragmentIdentifier "key-1" -> null
+fragmentIdentifier "#key-1" -> {"id":"did:example:123#key-1"}
+fragmentIdentifier "key-2" -> null
+fragmentIdentifier "#key-2" -> {"id":"#key-2"}
+fragmentIdentifier "key-3" -> {"id":"key-3"}

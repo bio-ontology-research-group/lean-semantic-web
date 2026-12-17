@@ -1,0 +1,1 @@
+ERROR: INVALID_VALUE_OBJECT A value object with disallowed entries has been detected [code=INVALID_VALUE_OBJECT].

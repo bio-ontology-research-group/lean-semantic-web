@@ -1,0 +1,59 @@
+=== row3_as_intended HermiT 1.4.5.456 (OWL API 4.5.29)
+axioms=8 logical=3
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#C> Variable(<urn:v:x>)) ObjectPropertyAtom(<http://example.org/t#p> Variable(<urn:v:x>) Variable(<urn:v:y>))) Head(ClassAtom(<http://example.org/t#D> Variable(<urn:v:y>))))
+AX: ClassAssertion(<http://example.org/t#C> <http://example.org/t#a>)
+AX: ObjectPropertyAssertion(<http://example.org/t#p> <http://example.org/t#a> <http://example.org/t#b>)
+hermit consistent=true
+IND a types: C | p->b
+IND b types: D
+=== row3_as_intended Openllet 2.6.5 (OWL API 5.5.1)
+axioms=8 logical=3
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#C> Variable(<urn:v:x>)) ObjectPropertyAtom(<http://example.org/t#p> Variable(<urn:v:x>) Variable(<urn:v:y>))) Head(ClassAtom(<http://example.org/t#D> Variable(<urn:v:y>))))
+AX: ClassAssertion(<http://example.org/t#C> <http://example.org/t#a>)
+AX: ObjectPropertyAssertion(<http://example.org/t#p> <http://example.org/t#a> <http://example.org/t#b>)
+openllet consistent=true
+IND a types: C | p->b
+IND b types: D
+=== row3_as_intended SWRLAPI 2.1.4 + Drools 7.74.1
+new axioms after infer: 1
+  + ClassAssertion(<http://example.org/t#D> <http://example.org/t#b>)
+=== row3_as_printed HermiT 1.4.5.456 (OWL API 4.5.29)
+axioms=8 logical=3
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#C> Variable(<urn:v:x>)) ObjectPropertyAtom(<http://example.org/t#p> Variable(<urn:v:x>) Variable(<urn:v:y>)) ClassAtom(<http://example.org/t#D> Variable(<urn:v:y>))) Head(Class
+AX: ClassAssertion(<http://example.org/t#C> <http://example.org/t#a>)
+AX: ObjectPropertyAssertion(<http://example.org/t#p> <http://example.org/t#a> <http://example.org/t#b>)
+hermit consistent=true
+IND a types: C | p->b
+IND b types:
+=== row3_as_printed Openllet 2.6.5 (OWL API 5.5.1)
+axioms=8 logical=3
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#C> Variable(<urn:v:x>)) ObjectPropertyAtom(<http://example.org/t#p> Variable(<urn:v:x>) Variable(<urn:v:y>)) ClassAtom(<http://example.org/t#D> Variable(<urn:v:y>))) Head(Class
+AX: ObjectPropertyAssertion(<http://example.org/t#p> <http://example.org/t#a> <http://example.org/t#b>)
+AX: ClassAssertion(<http://example.org/t#C> <http://example.org/t#a>)
+openllet consistent=true
+IND a types: C | p->b
+IND b types:
+=== row3_as_printed SWRLAPI 2.1.4 + Drools 7.74.1
+new axioms after infer: 0
+=== row3a_as_printed HermiT 1.4.5.456 (OWL API 4.5.29)
+axioms=9 logical=4
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#C> Variable(<urn:v:x>)) ClassAtom(<http://example.org/t#D> Variable(<urn:v:x>))) Head(ClassAtom(<http://example.org/t#D> Variable(<urn:v:y>))))
+AX: ClassAssertion(<http://example.org/t#D> <http://example.org/t#a>)
+AX: ClassAssertion(<http://example.org/t#C> <http://example.org/t#a>)
+AX: ObjectPropertyAssertion(<http://example.org/t#p> <http://example.org/t#a> <http://example.org/t#b>)
+hermit consistent=true
+IND a types: C D | p->b
+IND b types: D
+=== row3a_as_printed Openllet 2.6.5 (OWL API 5.5.1)
+axioms=9 logical=4
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#C> Variable(<urn:v:x>)) ClassAtom(<http://example.org/t#D> Variable(<urn:v:x>))) Head(ClassAtom(<http://example.org/t#D> Variable(<urn:v:y>))))
+AX: ClassAssertion(<http://example.org/t#C> <http://example.org/t#a>)
+AX: ClassAssertion(<http://example.org/t#D> <http://example.org/t#a>)
+AX: ObjectPropertyAssertion(<http://example.org/t#p> <http://example.org/t#a> <http://example.org/t#b>)
+2026-12-12 08:49:58 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([C(?urn:v:x), D(?urn:v:x)] => [D(?urn:v:y)]): Head atom D(?urn:v:y) contains variables not found in body.
+openllet consistent=true
+IND a types: D C | p->b
+IND b types:
+=== row3a_as_printed SWRLAPI 2.1.4 + Drools 7.74.1
+SWRLAPI ERROR: SWRLRuleEngineException / TargetSWRLRuleEngineInternalException: internal error generating Drools rule
+new axioms after infer: 0

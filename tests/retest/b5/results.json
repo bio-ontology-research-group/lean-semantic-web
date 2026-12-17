@@ -1,0 +1,827 @@
+{
+ "SHACL-4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "sequence paths of length 2 and 3, one complete chain and two broken ones",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S2 a sh:NodeShape ; sh:targetNode ex:a, ex:b, ex:c ;\n  sh:property [ sh:path ( ex:p ex:q ) ; sh:minCount 1 ; sh:message \"S2: nothing at end of path (p q)\" ] .\nex:S3 a sh:NodeShape ; sh:targetNode ex:a, ex:b, ex:c ;\n  sh:property [ sh:path ( ex:p ex:q ex:r ) ; sh:minCount 1 ; sh:message \"S3: nothing at end of path (p q r)\" ] .\n@prefix ex: <http://example.org/> .\nex:a ex:p ex:a1 . ex:a1 ex:q ex:a2 . ex:a2 ex:r \"end-a\" .\nex:b ex:p ex:b1 .\nex:c ex:p ex:c1 . ex:c1 ex:q ex:c2 .",
+   "file": "cases/sh/SHACL-4-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Followed the sequence path step by step and reported exactly the broken chains (ex:b for both shapes, ex:c for the three-step path) and nothing for the complete chain.",
+    "output": "            sh:focusNode ex:b ;\n            sh:resultMessage \"S3: nothing at end of path (p q r)\" ;\n            sh:focusNode ex:c ;\n            sh:resultMessage \"S3: nothing at end of path (p q r)\" ;\n            sh:focusNode ex:b ;\n            sh:resultMessage \"S2: nothing at end of path (p q)\" ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "Followed the sequence path step by step and reported exactly the broken chains (ex:b for both shapes, ex:c for the three-step path) and nothing for the complete chain.",
+    "output": "                 sh:focusNode                  ex:b;\n                 sh:resultMessage              \"S2: nothing at end of path (p q)\";\n                 sh:focusNode                  ex:b;\n                 sh:resultMessage              \"S3: nothing at end of path (p q r)\";\n                 sh:focusNode                  ex:c;\n                 sh:resultMessage              \"S3: nothing at end of path (p q r)\";",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Followed the sequence path step by step and reported exactly the broken chains (ex:b for both shapes, ex:c for the three-step path) and nothing for the complete chain.",
+    "output": "                 sh:focusNode                  ex:b;\n                 sh:resultMessage              \"S2: nothing at end of path (p q)\";\n                 sh:focusNode                  ex:b;\n                 sh:resultMessage              \"S3: nothing at end of path (p q r)\";\n                 sh:focusNode                  ex:c;\n                 sh:resultMessage              \"S3: nothing at end of path (p q r)\";",
+    "cluster": "A"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Followed the sequence path step by step and reported exactly the broken chains (ex:b for both shapes, ex:c for the three-step path) and nothing for the complete chain.",
+    "output": "  sh:focusNode ns1:b ;\n  sh:resultMessage \"S3: nothing at end of path (p q r)\" ;\n  sh:focusNode ns1:c ;\n  sh:resultMessage \"S3: nothing at end of path (p q r)\" ;\n  sh:focusNode ns1:b ;\n  sh:resultMessage \"S2: nothing at end of path (p q)\" ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Followed the sequence path step by step and reported exactly the broken chains (ex:b for both shapes, ex:c for the three-step path) and nothing for the complete chain.",
+    "output": " focus=http://example.org/b component=http://www.w3.org/ns/shacl#MinCountConstraintComponent value=undefined msg=S2: nothing at end of path (p q)\n focus=http://example.org/b component=http://www.w3.org/ns/shacl#MinCountConstraintComponent value=undefined msg=S3: nothing at end of path (p q r)\n focus=http://example.org/c component=http://www.w3.org/ns/shacl#MinCountConstraintComponent value=undefined msg=S3: nothing at end of path (p q r)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five SHACL engines evaluate sequence paths of two and three steps correctly, so the missing base case in the path mapping is silently repaired."
+ },
+ "NSH-1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "node shape with a nested property shape that fails",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:P a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:property [ sh:path ex:p ; sh:minCount 1 ] .\n@prefix ex: <http://example.org/> .\nex:a ex:q 1 .",
+   "file": "cases/sh/NSH-1-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Nested property shape evaluated normally; the report names the constraint component of the inner constraint. Neither the heading name nor the vocabulary name of the property component shows up in the report. The heading name occurs once in the source only inside a documentation comment; the code uses the vocabulary name.",
+    "output": "            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "Nested property shape evaluated normally; the report names the constraint component of the inner constraint. Neither the heading name nor the vocabulary name of the property component shows up in the report.",
+    "output": "                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Nested property shape evaluated normally; the report names the constraint component of the inner constraint. Neither the heading name nor the vocabulary name of the property component shows up in the report.",
+    "output": "                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Nested property shape evaluated normally; the report names the constraint component of the inner constraint. Neither the heading name nor the vocabulary name of the property component shows up in the report.",
+    "output": "  sh:sourceConstraintComponent sh:MinCountConstraintComponent ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Nested property shape evaluated normally; the report names the constraint component of the inner constraint. Neither the heading name nor the vocabulary name of the property component shows up in the report.",
+    "output": " focus=http://example.org/a component=http://www.w3.org/ns/shacl#MinCountConstraintComponent value=undefined msg=Less than 1 values",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The heading's component name appears in none of the five engines (only in a code comment of one); all use the vocabulary name sh:PropertyConstraintComponent, so the typo has no effect."
+ },
+ "NSH-2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the section 1.4 example, a shape with sh:regex, and sh:lessThanOrEquals (5 against 7)",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:LeShape a sh:NodeShape ; sh:targetNode ex:a ;\n\tsh:property [ sh:path ex:p ; sh:lessThanOrEquals ex:le ] .\n@prefix ex: <http://example.org/> .\nex:a ex:p 5 ; ex:le 7 ; ex:other 3 .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:RegexShape a sh:NodeShape ; sh:targetNode ex:Alice ;\n\tsh:property [ sh:path ex:ssn ; sh:regex \"^\\\\d{3}-\\\\d{2}-\\\\d{4}$\" ] .",
+   "file": "cases/sh/NSH-2a-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "On the shapes and data of section 1.4 it reports a pattern violation (component sh:PatternConstraintComponent), and for the closed shape the source shape ex:PersonShape; so the slips in the printed example are not reproduced. A shape using sh:regex instead of sh:pattern conformed (the property is ignored) and sh:lessThanOrEquals worked natively and conformed on 5 <= 7.",
+    "output": "            sh:sourceConstraintComponent sh:PatternConstraintComponent ;\n            sh:sourceShape ex:PersonShape ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "On the shapes and data of section 1.4 it reports a pattern violation (component sh:PatternConstraintComponent), and for the closed shape the source shape ex:PersonShape; so the slips in the printed example are not reproduced. A shape using sh:regex instead of sh:pattern conformed (the property is ignored) and sh:lessThanOrEquals worked natively and conformed on 5 <= 7.",
+    "output": "                 sh:sourceConstraintComponent  sh:PatternConstraintComponent;\n                 sh:sourceShape                ex:PersonShape;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "On the shapes and data of section 1.4 it reports a pattern violation (component sh:PatternConstraintComponent), and for the closed shape the source shape ex:PersonShape; so the slips in the printed example are not reproduced. A shape using sh:regex instead of sh:pattern conformed (the property is ignored) and sh:lessThanOrEquals worked natively and conformed on 5 <= 7.",
+    "output": "                 sh:sourceConstraintComponent  sh:PatternConstraintComponent;\n                 sh:sourceShape                ex:PersonShape;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "On the shapes and data of section 1.4 it reports a pattern violation (component sh:PatternConstraintComponent), and for the closed shape the source shape ex:PersonShape; so the slips in the printed example are not reproduced. A shape using sh:regex instead of sh:pattern conformed (the property is ignored) and sh:lessThanOrEquals worked natively and conformed on 5 <= 7.",
+    "output": "  sh:sourceConstraintComponent sh:PatternConstraintComponent ;\n  sh:sourceShape ns1:PersonShape ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "On the shapes and data of section 1.4 it reports a pattern violation (component sh:PatternConstraintComponent), ; so the slips in the printed example are not reproduced. A shape using sh:regex instead of sh:pattern conformed (the property is ignored) and sh:lessThanOrEquals worked natively and conformed on 5 <= 7.",
+    "output": " focus=http://example.org/Alice component=http://www.w3.org/ns/shacl#PatternConstraintComponent value=987-65-432A msg=Value does not match pattern \"^\\d{3}-\\d{2}-\\d{4}$\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Ran the SPARQL query printed under sh:lessThanOrEquals literally ($this and $PATH filled in, $lessThan left as the text has it). Because $lessThan is not a parameter of that component it stays a free variable and the query matches any predicate, flagging ex:a although 5 <= 7. With the right parameter filled in no row comes back.",
+    "output": "## literal\n| ex:a | 5     |\n## fixed",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The five SHACL engines behave as the intended text says; only running the printed (slip-containing) query literally gives the odd result.",
+  "summary": "The SHACL engines ignore the slips in the examples: sh:regex does nothing, sh:lessThanOrEquals works natively and the report names ex:PersonShape; only the literal printed SPARQL query with $lessThan misbehaves."
+ },
+ "NSH-4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "sh:in rdf:nil where rdf:nil also has rdf:first and rdf:rest values",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\nex:S a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:property [ sh:path ex:p ; sh:in rdf:nil ] .\n# rdf:nil given values: a list (\"x\" \"y\") if the second branch of the definition applies to it\nrdf:nil rdf:first \"x\" ; rdf:rest ex:tail .\nex:tail rdf:first \"y\" ; rdf:rest rdf:nil .\n@prefix ex: <http://example.org/> .\nex:a ex:p \"x\" .",
+   "file": "cases/sh/NSH-4a-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Crashed with an exception about a recursive rdf:rest reference: it looked inside rdf:nil as if it were a list node and found a cycle (rdf:nil given an rdf:first and a rdf:rest leading to a tail that ends in rdf:nil).",
+    "output": "    raise ValueError(\"List contains a recursive rdf:rest reference\")\nValueError: List contains a recursive rdf:rest reference",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "Treated sh:in rdf:nil as the empty list, ignoring the rdf:first and rdf:rest values given to rdf:nil, and reported the value \"x\" as not allowed.",
+    "output": "  sh:conforms  false;\n                 sh:sourceConstraintComponent  sh:InConstraintComponent;",
+    "cluster": "B"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Treated sh:in rdf:nil as the empty list, ignoring the rdf:first and rdf:rest values given to rdf:nil, and reported the value \"x\" as not allowed.",
+    "output": "  sh:conforms  false;\n                 sh:sourceConstraintComponent  sh:InConstraintComponent;",
+    "cluster": "B"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Treated sh:in rdf:nil as the empty list, ignoring the rdf:first and rdf:rest values given to rdf:nil, and reported the value \"x\" as not allowed.",
+    "output": "  sh:sourceConstraintComponent sh:InConstraintComponent ;\n  sh:conforms false ;",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Treated sh:in rdf:nil as the empty list, ignoring the rdf:first and rdf:rest values given to rdf:nil, and reported the value \"x\" as not allowed.",
+    "output": "conforms=false\n focus=http://example.org/a component=http://www.w3.org/ns/shacl#InConstraintComponent value=x msg=Value is not one of the allowed values: <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Four engines take rdf:nil as the empty list whatever values it has (the sentence that rdf:nil has no members); pySHACL follows the second branch of the list definition into the extra values and fails on the cycle.",
+  "summary": "Four SHACL engines treat rdf:nil as the empty list even if it has rdf:first and rdf:rest values, while pySHACL crashes on the same input, so the unclear definition of a list shows up in one engine."
+ },
+ "NSH-8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "a custom constraint component with two sh:nodeValidator values, one that reports a violation and one that does not",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex: sh:declare [ sh:prefix \"ex\" ; sh:namespace \"http://example.org/\"^^xsd:anyURI ] .\nex:C a sh:ConstraintComponent ;\n  sh:parameter [ sh:path ex:param ] ;\n  sh:nodeValidator ex:V1 , ex:V2 .\n# a SELECT validator yields one violation per solution\nex:V1 a sh:SPARQLSelectValidator ; sh:message \"validator V1 reported a violation\" ; sh:prefixes ex: ; sh:select \"SELECT $this WHERE { $this ex:none ?o }\" .\nex:V2 a sh:SPARQLSelectValidator ; sh:message \"validator V2 reported a violation\" ; sh:prefixes ex: ; sh:select \"SELECT $this WHERE { $this ex:q ?o }\" .\nex:S a sh:NodeShape ; sh:targetNode ex:a ; ex:param 1 .\n@prefix ex: <http://example.org/> . ex:a ex:q 1 .",
+   "file": "cases/sh/NSH-8b-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Picked a different validator on different runs of the very same input: of 6 runs of the first variant 2 reported the violation of validator V1 and 4 conformed; of 6 runs of the second variant 2 reported V2 and 4 conformed.",
+    "output": "NSH-8a run 1:  sh:conforms false ; sh:resultMessage \"validator V1 reported a violation\" ;\nNSH-8a run 2:  sh:conforms true .\nNSH-8a run 3:  sh:conforms true .\nNSH-8a run 4:  sh:conforms true .\nNSH-8a run 5:  sh:conforms false ; sh:resultMessage \"validator V1 reported a violation\" ;\nNSH-8a run 6:  sh:conforms true .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "Deterministic: in all four variants it used the validator listed second (variant a: conforms, variant b: reports the violation of V2, c: conforms, d: reports the violation of Va).  Three repeated runs gave the same answer.",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"validator V2 reported a violation\";",
+    "cluster": "B"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Deterministic: in all four variants it used the validator listed second (variant a: conforms, variant b: reports the violation of V2, c: conforms, d: reports the violation of Va). ",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"validator V2 reported a violation\";",
+    "cluster": "B"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Did not apply the custom constraint component at all (conforms in all four variants).",
+    "output": "  sh:conforms true .",
+    "cluster": "C"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Did not apply the custom constraint component at all (conforms in all four variants).",
+    "output": "conforms=true",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "pySHACL chooses between the validators differently from run to run, Jena and TopBraid always take the second one, Corese and rdf-validate-shacl run neither.",
+  "summary": "With two node validators the result depends on the engine: pySHACL's choice changes from run to run, Jena and TopBraid always use the second, and two engines ignore the custom component."
+ },
+ "NSH-15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "a literal as value of sh:shapesGraph, once in the shapes graph and once in the data graph",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetNode ex:a ; sh:property [ sh:path ex:p ; sh:minCount 1 ] .\n# Appendix B: \"Every value of sh:shapesGraph is an IRI\" -- here a literal, inside the shapes graph\nex:g sh:shapesGraph \"not an IRI\" .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:a ex:p 1 .\n# Section 3.3: sh:shapesGraph triples belong in the data graph -- here a literal there\nex:a sh:shapesGraph \"not an IRI either\" .",
+   "file": "cases/sh/NSH-15-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Ordinary validation conforms; the sh:shapesGraph triples with a literal value (one in the shapes graph, one in the data graph) are ignored, no engine applies the 'every value is an IRI' rule.",
+    "output": "    sh:conforms true .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "Ordinary validation conforms; the sh:shapesGraph triples with a literal value (one in the shapes graph, one in the data graph) are ignored, no engine applies the 'every value is an IRI' rule.",
+    "output": "  sh:conforms  true",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Ordinary validation conforms; the sh:shapesGraph triples with a literal value (one in the shapes graph, one in the data graph) are ignored, no engine applies the 'every value is an IRI' rule.",
+    "output": "  sh:conforms  true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Ordinary validation conforms; the sh:shapesGraph triples with a literal value (one in the shapes graph, one in the data graph) are ignored, no engine applies the 'every value is an IRI' rule.",
+    "output": "  sh:conforms true .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Ordinary validation conforms; the sh:shapesGraph triples with a literal value (one in the shapes graph, one in the data graph) are ignored, no engine applies the 'every value is an IRI' rule.",
+    "output": "conforms=true",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL -m (meta check)",
+    "version": "0.40.2",
+    "behaviour": "The built-in check of the shapes graph against SHACL-SHACL flags the literal sh:shapesGraph value in the shapes graph.",
+    "output": "Conforms: False\n\tSource Shape: shsh:ShapesGraphShape\n\tValue Node: Literal(\"not an IRI\")",
+    "cluster": "B"
+   },
+   {
+    "tool": "Jena SHACL with Appendix C as shapes",
+    "version": "6.3.0",
+    "behaviour": "Appendix C applied to the data graph file flags the literal sh:shapesGraph value there as well, so the rule is checked wherever the triple is found.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  \"not an IRI either\";\n                 sh:resultMessage              \"NodeKind[IRI] : Expected IRI for \\\"not an IRI either\\\"\";",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Normal validation never looks at sh:shapesGraph; the SHACL-SHACL meta check flags the literal in whichever graph it is given.",
+  "summary": "No engine applies the rule in normal validation, and the SHACL-SHACL check treats the triple the same in either graph, so the unclear scope has no practical effect."
+ },
+ "NSH-17": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "a constraint component whose SELECT validator binds ?failure to true",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex: sh:declare [ sh:prefix \"ex\" ; sh:namespace \"http://example.org/\"^^xsd:anyURI ] .\n# the same query as validator of a constraint component\nex:C a sh:ConstraintComponent ; sh:parameter [ sh:path ex:param ] ;\n  sh:nodeValidator [ a sh:SPARQLSelectValidator ; sh:message \"component: result\" ; sh:prefixes ex: ;\n    sh:select \"SELECT $this ?failure WHERE { $this ex:q ?o . BIND(true AS ?failure) }\" ] .\nex:S a sh:NodeShape ; sh:targetNode ex:a ; ex:param 1 .\n@prefix ex: <http://example.org/> . ex:a ex:q 1 .",
+   "file": "cases/sh/NSH-17b-shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Ignores ?failure: the solution with failure = true gives an ordinary validation result, both for the component validator and for the sh:sparql constraint.",
+    "output": "    sh:conforms false ;\n            sh:resultMessage \"component: result\" ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena SHACL",
+    "version": "6.3.0 (Jena SHACL)",
+    "behaviour": "Ignores ?failure: the solution with failure = true gives an ordinary validation result, both for the component validator and for the sh:sparql constraint.",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"component: result\";",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Treats failure = true as a failure, not a violation: it reports a dash:FailureResult (\"Could not validate shape\"), for the component validator as well as for the sh:sparql constraint. With failure = false it reports a normal result.",
+    "output": "  sh:conforms  true;\n  sh:result    [ rdf:type                      dash:FailureResult;\n                 sh:resultMessage              \"Validation Failure: Could not validate shape\";",
+    "cluster": "B"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Did not run the custom SPARQL validator (conforms), and printed nothing for the sh:sparql constraint.",
+    "output": "  sh:conforms true .",
+    "cluster": "C"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Conforms for the custom component (not applied); for the sh:sparql constraint it stops with an error that it has no validator for sh:SPARQLConstraintComponent.",
+    "output": "conforms=true",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "TopBraid applies the failure rule to the component validator (and to sh:sparql) and reports a failure; pySHACL and Jena produce an ordinary result; Corese and rdf-validate-shacl run neither.",
+  "summary": "Only TopBraid honours ?failure = true (as failure, for components as well as sh:sparql constraints), pySHACL and Jena report a normal violation, two engines do not run SPARQL components."
+ },
+ "NSHEX-15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "a Shape with a semantic action that always fails, node with the required triple",
+   "text": "<http://a.example/S1> { <http://a.example/p1> . } %<http://shex.io/extensions/Test/>{ fail(s) %}\n<http://a.example/s1> <http://a.example/p1> <http://a.example/o1> .",
+   "file": "cases/shex/NSHEX-15a.shex"
+  },
+  "impls": [
+   {
+    "tool": "shex.js with Test extension",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "With the Test semantic-action extension switched on it evaluated the action %<Test>{ fail(s) %} attached to the Shape and the node failed (exit code 1).",
+    "output": "  \"type\": \"Failure\",\n            \"fail(http://a.example/s1)\"\nrc=1",
+    "cluster": "A"
+   },
+   {
+    "tool": "shex.js without extension",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "Without the extension the action is not run and the node passes.",
+    "output": "  \"type\": \"ShapeTest\",\nrc=0",
+    "cluster": "B"
+   },
+   {
+    "tool": "PyShEx",
+    "version": "0.9.0",
+    "behaviour": "Passed silently; the Shape-level action was not evaluated.",
+    "output": "rc=0",
+    "cluster": "B"
+   },
+   {
+    "tool": "PyShEx git head",
+    "version": "1a28604 (0.9.0.post65)",
+    "behaviour": "Passed silently; the Shape-level action was not evaluated (the same action put on a triple constraint does make it fail).",
+    "output": "rc=0",
+    "cluster": "B"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Passed; the Shape-level action was not evaluated (the same action on a triple constraint gives FAIL).",
+    "output": "│ <http://a.example/s1> │ <http://a.example/S1> │ OK     │ Shape passed <http:… │\n<http://a.example/s1>@<http://a.example/S1> OK",
+    "cluster": "B"
+   },
+   {
+    "tool": "shex-s",
+    "version": "0.2.33",
+    "behaviour": "Passed; the Shape-level action was not evaluated (the same action on a triple constraint gives a failure).",
+    "output": "<http://a.example/s1>@<http://a.example/S1>\n   # Node <http://a.example/s1>: number of values (1) for path <http://a.example/p1> fits card {1,1}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Only shex.js (with the Test extension on) runs the Shape-level action and fails the node; the other four and shex.js without the extension ignore it, as the rules for matching a Shape literally do.",
+  "summary": "Shape-level semantic actions are run by shex.js with the Test extension only; PyShEx, rudof and shex-s never evaluate them, although three of the four do evaluate the same action on a triple constraint."
+ },
+ "NSHEX-27": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "two schemas that import each other, the second spells the first's IRI with './'",
+   "text": "IMPORT <file://$DATA/semweb-audit-scratch/retest/b5/cases/shex/NSHEX-27-spB.shex>\n<http://a.example/S1> { <http://a.example/p1> @<http://a.example/S2> }\nIMPORT <file://$DATA/semweb-audit-scratch/retest/b5/cases/shex/./NSHEX-27-spA.shex>\n<http://a.example/S2> { <http://a.example/p2> . }",
+   "file": "cases/shex/NSHEX-27-spA.shex"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (@shexjs/cli)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "Terminated with the correct result, but printed a warning that the starting schema's shape is defined twice, because the loop came back to it under a differently spelled IRI (a './' in the path): it did not recognise the importing schema as the one it started from. With identical spelling no warning appeared.",
+    "output": "Duplicate definitions for http://a.example/S1:\n  \"type\": \"ShapeTest\",\n          \"type\": \"ShapeTest\",\nrc=0",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyShEx git head",
+    "version": "1a28604 (0.9.0.post65)",
+    "behaviour": "Terminated and passed, no warning (same with identical spelling).",
+    "output": "rc=0",
+    "cluster": "B"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Terminated and passed, no warning (same with identical spelling).",
+    "output": "│ <http://a.example/s1> │ <http://a.example/S1> │ OK     │ Shape passed <http:… │\n<http://a.example/s1>@<http://a.example/S1> OK",
+    "cluster": "B"
+   },
+   {
+    "tool": "shex-s",
+    "version": "0.2.33",
+    "behaviour": "Terminated and passed, no warning (same with identical spelling).",
+    "output": "<http://a.example/s1>@<http://a.example/S1>",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "All four terminate with the same validation result; only shex.js warns about a duplicate definition when the importing schema is reached again under a different spelling of its IRI.",
+  "summary": "Circular imports terminate and give the right answer in shex.js, PyShEx (head), rudof and shex-s, but shex.js does not recognise the importing schema under a differently spelled IRI and warns of duplicate definitions; PyShEx 0.9.0 was left out because it cannot import file IRIs at all, even without a cycle."
+ },
+ "XQS-1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a SERVICE call to a local endpoint that returns every solution twice",
+   "text": "PREFIX : <http://example.org/>\n# the remote service returns every (?s ?o) twice (UNION of the same pattern): 6 solutions; joined twice would give 12\nSELECT ?s ?o { SERVICE <http://127.0.0.1:38551/ds/sparql> { { ?s :p ?o } UNION { ?s :p ?o } } }\n@prefix : <http://example.org/> .\n:a :p 1 , 2 . :b :p 3 .",
+   "file": "cases/xqs1/XQS-1f.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Returned each of the 6 solutions of the remote service once (not 12), so the SERVICE pattern is joined once. A failing SILENT service gave one empty solution; a failing non-silent one raised an error, in either order.",
+    "output": "XQS-1f.rq: rows(6)=[s=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Returned each of the 6 solutions of the remote service once (not 12), so the SERVICE pattern is joined once. A failing SILENT service gave one empty solution; a failing non-silent one raised an error, in either order.",
+    "output": "XQS-1f.rq: rows(6)=[s=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>, s=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Returned each of the 6 solutions of the remote service once (not 12), so the SERVICE pattern is joined once. A failing SILENT service gave one empty solution; a failing non-silent one raised an error, in either order.",
+    "output": "XQS-1f.rq: rows(6)=['s=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Returned each of the 6 solutions of the remote service once (not 12), so the SERVICE pattern is joined once. (Its handling of failing SILENT services differs: it returned no row instead of one empty solution, which is a separate matter.)",
+    "output": "XQS-1f.rq: rows(6)=['s=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/a> o=\"2\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>', 's=<http://example.org/b> o=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer>']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Four engines join a SERVICE pattern once (6 rows, not 12 as a double join would give) and handle the SILENT flag per SERVICE element, so the double listing and the single SilentOp are silently repaired; Comunica's lite build cannot call remote endpoints and was left out."
+ },
+ "XQS-10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "three classes in a subclass chain, queried with the bare pattern ?x rdfs:subClassOf ?y",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:A a owl:Class ; rdfs:subClassOf ex:B .\nex:B a owl:Class ; rdfs:subClassOf ex:C .\nex:C a owl:Class .\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?x ?y WHERE { ?x rdfs:subClassOf ?y }",
+   "file": "cases/ent/XQS-10-bare.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ, plain graph",
+    "version": "6.3.0",
+    "behaviour": "Accepted the bare pattern and returned the 2 asserted subclass pairs; the version with owl:Class typing triples gives the same 2 rows.",
+    "output": "### XQS-10-bare.rq\nrows(2)\n  x=http://example.org/A y=http://example.org/B",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ, OWL micro rule reasoner",
+    "version": "6.3.0",
+    "behaviour": "Accepted the bare pattern and returned 58 rows (the typed query: 50), many of them about the built-in RDF, RDFS and OWL vocabulary.",
+    "output": "### XQS-10-bare.rq\nrows(58)\n  x=http://example.org/A y=http://example.org/A",
+    "cluster": "A"
+   },
+   {
+    "tool": "Openllet (SPARQL-DL)",
+    "version": "2.6.5",
+    "behaviour": "Accepted the bare pattern and returned the 9 pairs of named classes, including reflexive pairs and owl:Thing; the typed query gives 14 rows (adds owl:Nothing pairs).",
+    "output": "### XQS-10-bare.rq\nrows(9)\n  x=http://example.org/A y=http://example.org/C",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of three engines (plain Jena, Jena's OWL rule reasoner, Openllet) rejects the bare pattern as illegal; all answer it, although the number of rows differs because they reason differently (none of them implements the OWL Direct Semantics regime itself)."
+ },
+ "SPARQLQUERY-7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "FILTER NOT EXISTS around a pattern with MINUS, one triple in the data",
+   "text": "@prefix : <http://example.org/> .\n:a :p :o .\nPREFIX : <http://example.org/>\nSELECT * { ?s :p ?o FILTER NOT EXISTS { ?x :p :o MINUS { ?y :p :o } } }",
+   "file": "cases/sq/SPARQLQUERY-7.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Empty answer: the inner pattern (without the outer solution) has a solution, so NOT EXISTS is false (the SPARQL 1.1 answer).",
+    "output": "SPARQLQUERY-7.rq: rows(0)=[]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite",
+    "version": "5.5.1",
+    "behaviour": "Empty answer, as in 1.1.",
+    "output": "SPARQLQUERY-7.rq: rows(0)=[]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Returned the outer solution: the inner MINUS behaves as if correlated with the outer solution, which is what the 1.2 draft rules give.",
+    "output": "SPARQLQUERY-7.rq: rows(1)=[s=<http://example.org/a> o=<http://example.org/o>]",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Returned the outer solution (and two inner variables left unbound), as the 1.2 draft rules give.",
+    "output": "SPARQLQUERY-7.rq: rows(1)=['o=<http://example.org/o> s=<http://example.org/a> y=UNBOUND x=UNBOUND']",
+    "cluster": "B"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Returned the outer solution, as the 1.2 draft rules give.",
+    "output": "SPARQLQUERY-7.rq: rows(1)=['o=<http://example.org/o> s=<http://example.org/a>']",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Jena and Comunica give the 1.1 answer (empty); RDF4J, rdflib and Oxigraph return the row that the 1.2 draft rules (context solution in every group) produce.",
+  "summary": "Five engines split three to two: Jena and Comunica return the SPARQL 1.1 result (no rows), while RDF4J, rdflib and Oxigraph return a row, which is exactly what the 1.2 draft rule would give."
+ },
+ "SPARQLQUERY-10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OPTIONAL with FILTER(?w > 1) where one left row has right-hand values 1 and 5",
+   "text": "@prefix : <http://example.org/> .\n:a :p 1 .\n:a :q 1 , 5 .\nPREFIX : <http://example.org/>\nSELECT * { ?x :p ?v OPTIONAL { ?x :q ?w FILTER(?w > 1) } }",
+   "file": "cases/sq/SPARQLQUERY-10a.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "OPTIONAL with a filter that is true for one of two compatible right-hand solutions returned only the joined row (w = 5) and no extra row with ?w unbound, as the definition says; the 'there is' wording of the written-in-full form would also have kept the left row. The BIND example query gives ?v2 = 6 as the algorithm says; Jena's algebra for it is a single Extend over the BGP, not the printed Join of BGP, ?v2 and Extend.",
+    "output": "SPARQLQUERY-10a.rq: rows(1)=[x=<http://example.org/a> v=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer> w=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "5.3.2",
+    "behaviour": "OPTIONAL with a filter that is true for one of two compatible right-hand solutions returned only the joined row (w = 5) and no extra row with ?w unbound, as the definition says; the 'there is' wording of the written-in-full form would also have kept the left row. The BIND example query gives ?v2 = 6 as the algorithm says.",
+    "output": "SPARQLQUERY-10a.rq: rows(1)=[x=<http://example.org/a> v=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer> w=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "OPTIONAL with a filter that is true for one of two compatible right-hand solutions returned only the joined row (w = 5) and no extra row with ?w unbound, as the definition says; the 'there is' wording of the written-in-full form would also have kept the left row. The BIND example query gives ?v2 = 6 as the algorithm says; the type of ?v2 is xsd:decimal instead of xsd:integer (an rdflib quirk).",
+    "output": "SPARQLQUERY-10a.rq: rows(1)=['w=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer> v=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer> x=<http://example.org/a>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "OPTIONAL with a filter that is true for one of two compatible right-hand solutions returned only the joined row (w = 5) and no extra row with ?w unbound, as the definition says; the 'there is' wording of the written-in-full form would also have kept the left row. The BIND example query gives ?v2 = 6 as the algorithm says.",
+    "output": "SPARQLQUERY-10a.rq: rows(1)=['v=\"1\"^^<http://www.w3.org/2001/XMLSchema#integer> w=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer> x=<http://example.org/a>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite",
+    "version": "5.5.1",
+    "behaviour": "OPTIONAL with a filter that is true for one of two compatible right-hand solutions returned only the joined row (w = 5) and no extra row with ?w unbound, as the definition says; the 'there is' wording of the written-in-full form would also have kept the left row. The BIND example query gives ?v2 = 6 as the algorithm says.",
+    "output": "SPARQLQUERY-10a.rq: rows(1)=[\"v=\\\"1\\\"^^<http://www.w3.org/2001/XMLSchema#integer> w=\\\"5\\\"^^<http://www.w3.org/2001/XMLSchema#integer> x=<http://example.org/a>\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five engines implement LeftJoin with 'for all' semantics and translate BIND as the algorithm says, so neither the 'there is' wording nor the ill-formed printed BIND algebra is reproduced."
+ },
+ "NSPP-31": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "RDF dataset with two named graphs served by an endpoint, service description requested",
+   "text": "<http://ex/d> <http://ex/p> \"default\" .\n<http://ex/g1> { <http://ex/x1> <http://ex/p> \"g1\" . }\n<http://ex/g2> { <http://ex/x2> <http://ex/p> \"g2\" . }",
+   "file": "cases/NSPP-31-seed.trig"
+  },
+  "impls": [
+   {
+    "tool": "rdflib-endpoint",
+    "version": "0.6.3 (rdflib 7.6.0)",
+    "behaviour": "Its description contains an sd:Dataset (a kind of sd:GraphCollection) and every named graph description hangs off it via sd:namedGraph, as the rule demands.",
+    "output": "    sd:defaultDataset [ a sd:Dataset ;\n            sd:namedGraph [ a sd:NamedGraph ;\n                    sd:name <http://ex/g1> ],\n                    sd:name <http://ex/g2> ] ] ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Oxigraph server",
+    "version": "0.5.14",
+    "behaviour": "Its description lists the service only and describes no graph collection or named graph at all, so the rule is never triggered.",
+    "output": "_:fdb4eba3c7af057b0ad4cffe345d3c5c a sd:Service ;\n\tsd:endpoint <> ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only producer that describes named graphs (rdflib-endpoint) links them with sd:namedGraph and Oxigraph describes none, so the undefined 'belonging to' has no visible effect; no validator for the rule exists."
+ },
+ "SE-3": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the SPARQL RIF Core entailment regime, or of RIF-RDF combinations with RIF-Simple entailment, could be found or installed: PyPI has only unrelated packages named rif and pyrif (protein design), Maven Central has no RIF engine, and Jena, RDF4J, rdflib and owlrl only do RDF, RDFS and OWL RL materialisation. The claim about infinitely many literal variants concerns the regime's definition itself.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not tested: no open-source engine for the RIF entailment regime exists to try the infinite literal-variant answers on."
+ },
+ "NSUE-14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "empty graph, ASK for any ?x rdf:type rdf:Property under RDF(S) reasoning",
+   "text": "(empty graph)\nASK { ?x rdf:type rdf:Property }\nSELECT DISTINCT ?x { ?x rdf:type rdf:Property }",
+   "file": "tools/ent/Ent14Jena.java"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena RDFS reasoner",
+    "version": "6.3.0",
+    "behaviour": "ASK is true; 14 distinct properties are typed rdf:Property in the empty graph.",
+    "output": "==== Jena 6.3.0 RDFS reasoner (default level), empty graph\nASK {?x rdf:type rdf:Property} = true\ndistinct ?x = 14",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J SchemaCachingRDFSInferencer",
+    "version": "5.3.2",
+    "behaviour": "ASK is true; 16 distinct properties.",
+    "output": "==== RDF4J 5.3.2 SchemaCachingRDFSInferencer, empty graph\nASK {?x rdf:type rdf:Property} = true\ndistinct ?x = 16",
+    "cluster": "B"
+   },
+   {
+    "tool": "owlrl RDFS closure",
+    "version": "7.6.2 (rdflib 7.6.0)",
+    "behaviour": "ASK is true; 16 distinct properties.",
+    "output": "==== owlrl RDFS_Semantics axiomatic_triples=True, empty graph; ASK {?x rdf:type rdf:Property} = True ; distinct ?x = 16",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The ASK is true everywhere, but the number of rdf:Property instances is 14 in Jena and 16 in RDF4J and owlrl; none gives the four of the text.",
+  "summary": "All three RDFS reasoners answer true for the empty graph, but none finds four properties (14 in Jena, 16 in RDF4J and owlrl); they implement RDFS rather than the RDF regime, so this shows that the number four does not match common axiomatic triples."
+ },
+ "NSUE-17": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "ill-typed literals such as \"abc\"^^xsd:integer and \"2000-11-31...\"^^xsd:dateTime, asked for their canonical form",
+   "text": "abc  http://www.w3.org/2001/XMLSchema#integer\n06  http://www.w3.org/2001/XMLSchema#integer\n+5  http://www.w3.org/2001/XMLSchema#integer\n06  http://www.w3.org/2001/XMLSchema#int\n6  http://www.w3.org/2001/XMLSchema#int\n1e1  http://www.w3.org/2001/XMLSchema#double\nyes  http://www.w3.org/2001/XMLSchema#boolean\n2000-11-31T05:36:00  http://www.w3.org/2001/XMLSchema#dateTime\n2000-12-26T05:36:00  http://www.w3.org/2001/XMLSchema#dateTime",
+   "file": "cases/canon/literals.txt"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Gives no canonical form for ill-typed literals: it reports them as ill-formed and keeps the lexical form as written ('abc', 'yes', the 31 November date); well-typed ones are canonicalised ('06' becomes '6').",
+    "output": "input 'abc'                  integer   -> canonical ILL-FORMED (isWellFormed=false); lexical form kept as 'abc'\ninput '2000-11-31T05:36:00'  dateTime  -> canonical ILL-FORMED (isWellFormed=false); lexical form kept as '2000-11-31T05:36:00'",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Keeps ill-typed literals as written and flags them ill_typed (it even turns 'yes' into the value false with a warning); well-typed ones are normalised ('06' becomes '6').",
+    "output": "input 'abc'                  integer   -> n3=\"abc\"^^<http://www.w3.org/2001/XMLSchema#integer>  ill_typed=True  value=None\ninput '2000-11-31T05:36:00'  dateTime  -> n3=\"2000-11-31T05:36:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime>  ill_typed=True  value=None",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Throws an exception when asked to normalise an ill-typed literal ('Not a legal integer: abc', 'invalid dateTime value'); well-typed ones are normalised.",
+    "output": "input 'abc'                  integer   -> EXCEPTION IllegalArgumentExceptionWithoutStackTrace: Not a legal integer: abc\ninput '2000-11-31T05:36:00'  dateTime  -> EXCEPTION IllegalArgumentException: invalid dateTime value: 2000-11-31T05:36:00",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "For ill-typed literals Jena and rdflib return the literal unchanged, RDF4J fails with an error; none of them defines a canonical form in the sense of the text.",
+  "summary": "No library has a canonical form for ill-typed literals: Jena and rdflib keep them unchanged and mark them ill-typed, RDF4J raises an error, so the requirement for all literals cannot be met and is silently limited to well-typed ones."
+ },
+ "NSUE-19": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "\"06\"^^xsd:int, \"6\"^^xsd:int and other spellings of 6, asked for the canonical literal",
+   "text": "6  http://www.w3.org/2001/XMLSchema#int\n06  http://www.w3.org/2001/XMLSchema#int\n6  http://www.w3.org/2001/XMLSchema#integer\n6  http://www.w3.org/2001/XMLSchema#decimal",
+   "file": "cases/canon/int-literals.txt"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The canonical form keeps the datatype xsd:int and only tidies the lexical form ('06' becomes '6'); it never turns an xsd:int into a xsd:decimal.",
+    "output": "input '06'                   int       -> n3=\"6\"^^<http://www.w3.org/2001/XMLSchema#int>  ill_typed=False  value=6",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Same: the canonical lexical form of 06 is 6, the datatype stays xsd:int.",
+    "output": "input '06'                   int       -> canonical '6' (value 6)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Same: normalisation changes the lexical form only ('06' becomes '6'); a decimal 6 becomes '6.0'.",
+    "output": "input '06'                   int       -> isValidValue=true normalize='6'\ninput '6'                    decimal   -> isValidValue=true normalize='6.0'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every library keeps the original datatype when it canonicalises a literal, so the answer \"6\"^^xsd:int in the example is what practice produces; the 'primitive type' suggestion is only an example and is not followed. The example query itself could not be run: Jena's OWL rule reasoner gave no row and Openllet refused literals as individuals."
+ },
+ "NSUE-21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the data of the example and its rule translated by hand into a SPARQL CONSTRUCT (stand-in for the RIF rule)",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:Operation1 a ex:HealthCareEvent ;\n   ex:startsNoEarlierThan \"2000-12-01T05:00:00\"^^xsd:dateTime ;\n   ex:startsNoEarlierThan \"2000-12-11T16:31:00\"^^xsd:dateTime .\nex:XRay1 a ex:HealthCareEvent ;\n   ex:startsNoEarlierThan \"1960-01-10T03:00:00\"^^xsd:dateTime ;\n   ex:stopsNoEarlierThan \"1960-01-11T07:00:00\"^^xsd:dateTime .\nex:Episode1 a ex:HospitalEncounter ;\n   ex:startsNoEarlierThan \"2000-11-31T12:00:00\"^^xsd:dateTime ;\n   ex:stopsNoEarlierThan \"2000-12-26T05:36:00\"^^xsd:dateTime .",
+   "file": "cases/ent21/NSUE-21a.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "On the printed data the rule produces no ex:hasHospitalization triple; with stopsNoLaterThan but the invalid date it still produces none; with both repaired it produces Operation1 hasHospitalization Episode1.",
+    "output": "NSUE-21a.rq: triples(0)=[]\nNSUE-21b.rq: triples(0)=[]\nNSUE-21c.rq: triples(1)=[<http://example.org/Operation1> <http://example.org/hasHospitalization> <http://example.org/Episode1>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Same as Jena: nothing on the printed data, nothing with only the property fixed, the expected triple with both fixed.",
+    "output": "NSUE-21a.rq: triples(0)=[]\nNSUE-21b.rq: triples(0)=[]\nNSUE-21c.rq: triples(1)=[<http://example.org/Operation1> <http://example.org/hasHospitalization> <http://example.org/Episode1>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same as Jena (it also logs that the 31 November literal cannot be converted to a value).",
+    "output": "NSUE-21a.rq: triples(0)=[]\nNSUE-21b.rq: triples(0)=[]\nNSUE-21c.rq: triples(1)=['<http://example.org/Operation1> <http://example.org/hasHospitalization> <http://example.org/Episode1>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same as Jena.",
+    "output": "NSUE-21a.rq: triples(0)=[]\nNSUE-21b.rq: triples(0)=[]\nNSUE-21c.rq: triples(1)=['<http://example.org/Operation1> <http://example.org/hasHospitalization> <http://example.org/Episode1>']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "No RIF engine was available, so the rule was run as an equivalent SPARQL CONSTRUCT in four engines: on the printed data it yields nothing (the rule needs stopsNoLaterThan and a valid date), and only after repairing both slips does the answer promised in the text appear."
+ }
+}

@@ -1,0 +1,24 @@
+=== sublist SWRLAPI 2.1.4 + Drools 7.74.1
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInNotImplementedException: built-in not yet implemented
+new axioms after infer: 0
+=== sublist Openllet 2.6.5
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#i>)
+2026-12-12 08:50:37 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([A(?urn:v:x), sublist([?urn:v:x, ?urn:v:x])] => [B(?urn:v:x)]): No builtin for http://www.w3.org/2003/11/swrlb#sublist
+openllet consistent=true
+IND i types: A
+=== sublist HermiT 1.4.5.456
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#A> Variable(<urn:v:x>)) BuiltInAtom(<http://www.w3.org/2003/11/swrlb#sublist> Variable(<urn:v:x>) Variable(<urn:v:x>))) Head(ClassAtom(<http://example.org/t#B> Variable(<urn:v:x>))))
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#i>)
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.
+=== listIntersection SWRLAPI 2.1.4 + Drools 7.74.1
+SWRLAPI ERROR: TargetSWRLRuleEngineException / SWRLBuiltInNotImplementedException: built-in not yet implemented
+new axioms after infer: 0
+=== listIntersection Openllet 2.6.5
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#i>)
+2026-12-12 08:50:43 WARNING openllet.core.KnowledgeBaseImpl consistency Ignoring rule Rule([A(?urn:v:x), listIntersection([?urn:v:x, ?urn:v:x])] => [B(?urn:v:x)]): No builtin for http://www.w3.org/2003/11/swrlb#listIntersection
+openllet consistent=true
+IND i types: A
+=== listIntersection HermiT 1.4.5.456
+RULE: DLSafeRule(Body(ClassAtom(<http://example.org/t#A> Variable(<urn:v:x>)) BuiltInAtom(<http://www.w3.org/2003/11/swrlb#listIntersection> Variable(<urn:v:x>) Variable(<urn:v:x>))) Head(ClassAtom(<http://example.org/t#B> Variable(<urn:v:x>))))
+AX: ClassAssertion(<http://example.org/t#A> <http://example.org/t#i>)
+hermit ERROR: java.lang.IllegalArgumentException: A SWRL rule uses a built-in atom, but built-in atoms are not supported yet.

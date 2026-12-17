@@ -1,0 +1,3 @@
+no node has ex:p (zero conforming nodes) -> valid=false validating=http://ex/t#R matching=null focus=null msg=Failed to validate: http://ex/shex/S: org.apache.jena.shex.ShexReport@625abb97
+one node has ex:p (one conforming node) -> valid=true validating=http://ex/t#R matching=http://ex/t#R focus=http://ex/a
+two nodes have ex:p (two conforming nodes) -> valid=true validating=http://ex/t#R matching=http://ex/t#R focus=http://ex/a

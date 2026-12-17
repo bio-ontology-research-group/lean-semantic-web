@@ -1,0 +1,18 @@
+# pyshacl 0.40.2: -s html_shacl_range.ttl data o5_doc_example.ttl
+Validation Report
+Conforms: False
+Results (2):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class dcat:DatasetSeries ; sh:path dcat:inSeries ; sh:severity sh:Violation ]
+	Focus Node: example-ds:BeePopulationLive
+	Value Node: example-ser:BeePopulation
+	Result Path: dcat:inSeries
+	Message: Value does not have class dcat:DatasetSeries
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class dct:Location ; sh:path dct:spatial ; sh:severity sh:Violation ]
+	Focus Node: example-ds:BeePopulationLive
+	Value Node: <https://www.geonames.org/390903>
+	Result Path: dct:spatial
+	Message: Value does not have class dct:Location

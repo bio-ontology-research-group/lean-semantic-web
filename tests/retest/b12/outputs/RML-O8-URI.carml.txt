@@ -1,0 +1,6 @@
+# term type rml:URI on an object map
+## CARML
+io.carml.engine.TermGeneratorFactoryException: Could not generate a valid iri from term lexical form [http://example.com/ö x] as-is, or prefixed with base iri [http://example.org/]
+	at io.carml.engine.rdf.RdfTermGeneratorFactory.generateIriTerm(RdfTermGeneratorFactory.java:461)
+	at io.carml.engine.rdf.RdfTermGeneratorFactory.lambda$generateTerms$1(RdfTermGeneratorFactory.java:419)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
