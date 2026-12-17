@@ -1,5 +1,5 @@
 import Owl2Verify.SemWeb.Full.OwlDirectSemantics.Basic
-import Owl2Verify.Certify
+import Owl2Verify.SemWeb.OwlCore
 
 /-!
   Owl2Verify.SemWeb.Full.OwlDirectSemantics.Findings

@@ -17,7 +17,7 @@ Lean module: `Owl2Verify/SemWeb/Full/OwlStructuralFull.lean`, importing
 `OwlStructuralFull/Metamodel.lean` (the UML figures 1 to 23 row by row),
 `OwlStructuralFull/Documents.lean` (ontology series and versions, redirection, canonical parsing of functional-style documents, checked standardising apart, the media type),
 `OwlStructuralFull/Examples.lean`, `OwlStructuralFull/Examples11.lean` and `OwlStructuralFull/ExamplesComplete.lean` (the document's examples, the earlier audit's findings, the checks of the completion pass).
-Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl2Verify/Section11.lean`, `Owl2Verify/SemWeb/OwlStructural.lean`) is not imported; its findings are re-stated against the new model.
+Namespace `Owl2Verify.SemWeb.Full.OwlStructuralFull`. The earlier fragment (`Owl2Verify/SemWeb/OwlStructural.lean`) is not imported; its findings are re-stated against the new model.
 
 ## Summary
 

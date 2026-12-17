@@ -1,6 +1,4 @@
-import Owl2Verify.Section11
-import Owl2Verify.CalculusFixes
-import Owl2Verify.Certify
+import Owl2Verify.SemWeb.OwlCore
 import Owl2Verify.SemWeb.OwlProfiles
 import Owl2Verify.SemWeb.OwlRdfBased
 import Owl2Verify.SemWeb.OwlStructural

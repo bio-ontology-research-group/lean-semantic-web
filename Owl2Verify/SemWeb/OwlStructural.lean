@@ -3,8 +3,7 @@
 
   Audit of the parts of the W3C OWL 2 Structural Specification (Second Edition,
   11 Dec 2012), OWL 2 Direct Semantics and OWL 2 Conformance that the original
-  audit did not cover (Section 11.2 regularity and equivalent-role collapsing are
-  out of scope here; see `Owl2Verify/Section11.lean`).
+  audit did not cover.
 
   Contents
   * Part A  Simple object property expressions (Syntax 11.1) and n-ary

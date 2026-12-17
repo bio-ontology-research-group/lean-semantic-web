@@ -12,8 +12,7 @@ The translation and the testing were done with substantial help from AI coding a
 | [`audit/semweb/coverage/`](audit/semweb/coverage/README.md) | For each specification, every normative item and how it is translated: in full, as a parameter for a delegated part, simplified, or omitted |
 | [`audit/semweb/newdefects/`](audit/semweb/newdefects/README.md) | The defects: the passage, why it is wrong, the Lean theorem that shows it, and the test results |
 | [`semweb_ext/`](semweb_ext/) | Test inputs and recorded outputs of the open-source implementations |
-| [`Owl2Verify/SemWeb/`](Owl2Verify/SemWeb/), [`Owl2Verify/*.lean`](Owl2Verify/) | Deeper treatments of the logic layer: OWL 2 DL regularity, profiles, RDF-Based Semantics, SPARQL entailment, RIF, SHACL |
-| [`w3c_ext/`](w3c_ext/) | An extended OWL 2 DL conformance suite with results for twelve reasoners |
+| [`Owl2Verify/SemWeb/`](Owl2Verify/SemWeb/) | Deeper treatments of the logic layer: OWL 2 profiles, RDF-Based Semantics, SPARQL entailment, RIF, SHACL |
 
 ## Build and check
 
@@ -23,7 +22,6 @@ Requires [`elan`](https://github.com/leanprover/elan), which installs the pinned
 lake build
 lake env lean AuditAxiomsSemWebFull.lean   # every theorem of the specification translations
 lake env lean AuditAxiomsSemWeb.lean       # the logic-layer modules
-lake env lean AuditAxioms.lean             # the OWL 2 DL modules
 ```
 
 Each audit fails if any theorem depends on `sorry` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The full build is large; on hosts with little memory, use

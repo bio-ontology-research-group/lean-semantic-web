@@ -17,20 +17,8 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build Owl2Verify
+      - name: Build
         run: lake build
-
-      - name: Audit axioms (zero sorryAx, zero Lean.ofReduceBool)
-        run: |
-          lake env lean AuditAxioms.lean > audit.out
-          cat audit.out
-          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit.out; then
-            echo "ERROR: Forbidden axiom detected!"
-            exit 1
-          fi
-          COUNT=$(grep -c -E "depends on axioms:|does not depend on any axioms" audit.out)
-          echo "Verified $COUNT audited theorems cleanly."
-          test "$COUNT" -eq 53
 
       - name: Audit axioms of Semantic Web extension modules (every theorem)
         run: |
@@ -42,4 +30,4 @@ jobs:
         run: |
           lake env lean AuditAxiomsSemWebFull.lean > audit-semweb-full.out
           cat audit-semweb-full.out
-          test "$(grep -c ', 0 forbidden axiom uses' audit-semweb-full.out)" -eq 32
+          test "$(grep -c ', 0 forbidden axiom uses' audit-semweb-full.out)" -eq 105

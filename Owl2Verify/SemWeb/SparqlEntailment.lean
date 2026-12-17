@@ -1,4 +1,4 @@
-import Owl2Verify.Certify
+import Owl2Verify.SemWeb.OwlCore
 
 /-!
   Owl2Verify.SemWeb.SparqlEntailment
