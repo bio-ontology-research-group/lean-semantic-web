@@ -1,0 +1,72 @@
+# SPARQL 1.2 RL: this audit compared with the design review in w3c/data-shapes#1410
+
+Two independent readings of the same specification are compared here: the Lean translation in
+this repository ([coverage/sparql-rl.md](../coverage/sparql-rl.md), observations 1 to 12, on the
+Working Draft of 7 December 2026) and Andy Seaborne's design review
+([w3c/data-shapes#1410](https://github.com/w3c/data-shapes/issues/1410), on the editor's
+revision of 4 December 2026). Every review point named below was checked against the text of the
+7 December draft and still applies to it.
+
+## Summary
+
+| | Count |
+|---|---:|
+| Points found by both | 6 |
+| Points only in the review | 12 |
+| Points only in the audit | 4 |
+| Properties the review argues for and the audit checked in Lean | 5 |
+
+The review finds more. It reads for design: determinism, what a processor must detect, and
+wording that contradicts itself. The translation finds what stops a definition from being written
+down, and it misses a defect when the affected part is left as a parameter. That happened twice
+here (points 3.1 and 3.2 of the review).
+
+## Found by both
+
+| Review | Audit | Point | Difference |
+|---|---|---|---|
+| 3.5 | Obs. 7 | A rule head can instantiate to something that is not an RDF triple, and the text does not say what happens | Same finding. The translation drops such results. |
+| 4.2 | Obs. 8 | The goal pattern of the query operation is not defined | Same finding. The review adds that nothing ties query to conformance. |
+| 4.1 | Obs. 1 | No mapping from the grammar to the abstract syntax | The review shows why it matters: whether a rule is run-once depends on how the short forms expand. The audit only recorded the gap. |
+| 2.3 | Obs. 2 | Evaluation is undefined for rule sets that are not well-formed or not stratified | The review adds that a processor is not required to detect this. The audit rated it as no defect. |
+| 3.1 | Obs. 6 | "Any order of the solution mappings of the group may be used" | The review shows a defect: SUM over doubles and MIN/MAX over equal values depend on the order, so the result is not unique. The audit left the set functions as parameters and rated it as no defect. The review is right. |
+| 3.3 | Obs. 9 | Results are the same only up to renaming of blank nodes | The review goes further: UUID and STRUUID give results that are not even isomorphic, and "any algorithm that generates the same outcome" cannot be met when a head has a blank node. |
+
+## Only in the review
+
+| Review | Point | Status in the Lean translation |
+|---|---|---|
+| 3.2 | UUID, STRUUID and BNODE can be called in a FILTER of a general rule, which is evaluated again in every pass | Confirmed: `uuid_filter_rule_is_general` in `Specs/SparqlRl/DefectProofs2.lean` shows such a rule is well-formed and not run-once. The audit had modelled these built-ins as depending on the solution, and did not see the consequence. |
+| 3.4 | Extension functions are not restricted | Confirmed in the same file (`extension_function_rule_is_general`). |
+| 4.3 | The same blank node label in the head and the body of a rule has two meanings; labels across rules and data blocks | Not recorded. Observation 11 touches the data-block part only (how imported data blocks are merged). |
+| 4.4 | Rule identity is undefined: two identical run-once rules from two imports give one or two sets of new blank nodes | Not recorded. The translation uses lists, so duplicates are kept; that is a choice the audit did not flag. |
+| 4.5 | Which base IRI the IRI() built-in uses | Not recorded. |
+| 5.1 | A rule id may be a blank node, but the grammar allows only an IRI | Not recorded. |
+| 5.2 | "Executed until no more triples are inferred" does not hold for run-once rules | Not recorded. |
+| 5.3 | "SPARQL-RL document" and "conforming SPARQL-RL document" have the same definition | Not recorded. |
+| 5.4 | The note on data blocks overstates: only triples not in the base graph enter the inference graph | Not recorded. |
+| 5.5 | A citation points to the algorithm where the definition is meant | Not recorded. |
+| 6.1 | The group element without BY is defined only in comments of the pseudocode | Not recorded; the translation follows the pseudocode. |
+| 6.4, 6.6 | COUNT(DISTINCT *) always equals COUNT(*); blocks of triple patterns are stricter than SPARQL at FILTER | Not recorded (design remarks, not defects). |
+
+## Only in the audit
+
+| Audit | Point |
+|---|---|
+| Obs. 3 | "The longest match is chosen" when tokenising: no example or test depends on it, and the translation does not implement it. |
+| Obs. 4 | The claim that the grammar is LL(1) and LALR(1) is not checked by anyone here. |
+| Obs. 10 | Partial support of imports: the MUST is translated; no defect. |
+| Obs. 12 | Two tests of the suite, `wellformed/inuse-04` and `wellformed/group-10`, contain the same rule. |
+
+## Properties the review argues for, checked in Lean
+
+| Review | Property | In Lean |
+|---|---|---|
+| 1.2 | A stratification exists exactly when no cycle has a closed dependency | One direction is proved (a stratification implies the condition). The other direction is not. |
+| 1.2 | The stratification algorithm is correct | Proved only that its result respects the dependency edges. |
+| 1.11 | The worked example: dependencies, strata and the 13 inferred triples | Checked by the kernel (`Specs/SparqlRl/Worked.lean`). |
+| 1.5 to 1.8 | Well-formedness: in-scope, in-use, blank nodes confined to one block | The definitions are translated and the positive and negative well-formedness tests of the suite are checked; the general statements of the review are not proved. |
+| 2.2 | Evaluation terminates | Not proved; the translation uses a step bound. |
+
+Examples 1 to 13 of the document and the test suite (well-formedness, stratification, and six
+evaluation tests) are also checked by the kernel; the review does not cover the test suite.
