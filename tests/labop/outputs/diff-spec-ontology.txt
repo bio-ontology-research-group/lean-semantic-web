@@ -1,0 +1,34 @@
+== Namespaces
+ontology files: http://bioprotocols.org/labop# http://bioprotocols.org/uml#
+specification 3.2: http://bioprotocols.org/labop/v1# http://bioprotocols.org/uml/v251#
+
+== Classes
+in specification, not in ontology: []
+in ontology, not in specification: ['labop:Dataset', 'labop:PrimitiveArray', 'labop:SampleMap', 'labop:SampleMetadata']
+
+== Properties and cardinalities (classes present in both)
+uml:DurationObservation.uml:durationObservationValue: specification 1..*, ontology 1..2
+uml:DurationObservation.uml:firstEventValue: specification 0..*, ontology 0..2
+uml:DurationConstraint.uml:firstEventValue: specification 0..*, ontology 0..2
+uml:ActivityEdge.uml:guard: only in ontology (0..1)
+labop:ProtocolExecution.labop:activityCallEdge: only in ontology (0..*)
+labop:ProtocolExecution.labop:activityCallNode: only in ontology (0..*)
+labop:ActivityEdgeFlow.labop:edgeValue: specification 1..1, ontology 1..*
+labop:SampleArray.labop:contents: only in specification
+labop:SampleArray.labop:initial_contents: only in ontology (1..1)
+labop:ContainerSpec.labop:prefixMap: specification 1..1, ontology 0..1
+labop:ContainerSpec.labop:queryString: specification 1..1, ontology 0..1
+differences: 11
+
+== Parents
+labop:ContainerSpec: specification parent sbol:Identified, ontology parents ['sbol:TopLevel']
+
+== Ownership (composite aggregation)
+properties the ontology marks as owning their value (rdfs:subPropertyOf sbol:directlyComprises): 36
+['labop:activityCallEdge', 'labop:activityCallNode', 'labop:amount', 'labop:consumedMaterial', 'labop:data', 'labop:edgeValue', 'labop:elements', 'labop:execution', 'labop:flow', 'labop:metadata', 'labop:parameterValue', 'labop:parameterValuePair', 'uml:constrainedElement', 'uml:defaultValue', 'uml:durationSpecification', 'uml:edge', 'uml:exprValue', 'uml:firstEventValue', 'uml:guard', 'uml:identifiedValue', 'uml:input', 'uml:lowerValue', 'uml:maxDurationValue', 'uml:maxTimeValue', 'uml:minDurationValue', 'uml:minTimeValue', 'uml:node', 'uml:operandValue', 'uml:output', 'uml:ownedParameter', 'uml:postcondition', 'uml:precondition', 'uml:propertyValue', 'uml:timeSpecification', 'uml:upperValue', 'uml:value']
+
+== Properties declared twice with different kinds
+labop:sampleDataValues is both owl:ObjectProperty and owl:DatatypeProperty; ranges: ['xsd:string']
+
+== Object properties whose range is a datatype
+labop:sampleDataValues range xsd:string

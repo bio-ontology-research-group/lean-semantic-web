@@ -1,0 +1,53 @@
+
+********************************************************************************
+
+    Harness Results Summary
+
+    Artifacts:
+    ----------------------------------------------------------------------------
+    - ProtocolNTuples (pass): 
+    ----------------------------------------------------------------------------
+{
+    "document": {
+        "namespace": "https://example.org/scratch/"
+    },
+    "libraries": [
+        "liquid_handling",
+        "plate_handling",
+        "spectrophotometry",
+        "sample_arrays"
+    ],
+    "protocol": {
+        "name": "decision_node_test",
+        "version": "1.0",
+        "validation": "pass"
+    },
+    "nt_filename": "$DATA/tests/labop/outputs/execution/decision_node_test/artifacts/decision_node_test.nt"
+}
+    ----------------------------------------------------------------------------
+    - ProtocolDiagram (pass): 
+    ----------------------------------------------------------------------------
+{
+    "filename": "$DATA/tests/labop/outputs/execution/decision_node_test/artifacts/decision_node_test.diagram"
+}
+    ----------------------------------------------------------------------------
+    - ProtocolExecutionNTuples (pass): 
+    ----------------------------------------------------------------------------
+{
+    "filename": "$DATA/tests/labop/outputs/execution/decision_node_test/artifacts/decision_node_test.nt"
+}
+    ----------------------------------------------------------------------------
+    - ProtocolExecutionDiagram (pass): 
+    ----------------------------------------------------------------------------
+{
+    "filename": "$DATA/tests/labop/outputs/execution/decision_node_test/artifacts/decision_node_test.execution.diagram"
+}
+    ----------------------------------------------------------------------------
+    - ProtocolSampleTrace (pass): 
+    ----------------------------------------------------------------------------
+{
+    "filename": "$DATA/tests/labop/outputs/execution/decision_node_test/artifacts/sample_traces"
+}
+
+********************************************************************************
+        

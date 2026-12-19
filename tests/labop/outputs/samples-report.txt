@@ -1,0 +1,26 @@
+ContainerSpec without queryString and prefixMap accepted by the constructor: yes; validation errors: []
+
+-- SampleArray: the property of the specification (contents) and of the implementation
+   SampleArray(contents=...) rejected: TypeError: CustomIdentified.__init__() got an unexpected keyword argument 'contents'
+   SampleArray(initial_contents=...) accepted; has attribute contents: False
+   an array of 4 samples, URI https://example.org/scratch/pe/ParameterValue1/LiteralIdentified1/SampleArray1 ; validation errors: []
+
+-- 5.8.2: mask whose dimensions differ from the source (source has 4 samples)
+   mask='[true, false]': accepted; validation errors: []
+   mask='this is not an array': accepted; validation errors: []
+   mask='[[true, true, true, true, true, true, tr': accepted; validation errors: []
+
+-- 5.9: SampleData whose values differ in dimension from the samples
+   values='[0.1]': accepted; validation errors: []
+   values='not an array': accepted; validation errors: []
+   whole document: validation errors: ['https://example.org/scratch/pe: Too few values for property completed_normally. Expected 1, found 0', 'https://example.org/scratch/pe/ParameterValue1: Too few values for property parameter. Expected 1, found 0', 'https://example.org/scratch/pe/ParameterValue2: Too few values for property parameter. Expected 1, found 0', 'https://example.org/scratch/pe/ParameterValue3: Too few values for property parameter. Expected 1, found 0', 'https://example.org/scratch/pe/ParameterValue4: Too few values for property parameter. Expected 1, found 0']
+
+-- what the implementation writes for an empty 96-well array (start of the string)
+   %7B%22coords%22%3A%20%7B%22reagent%22%3A%20%7B%22dims%22%3A%20%5B%22reagent%22%5D%2C%20%22attrs%22%3A%20%7B%7D%2C%20%22data%22%3A%20%5B%5D%7D%2C%20%22container%22%3A%20%7B%22dims%22%3A%20%5B%22container%22%5D%2C%20%22attrs%22%3A%20%7B%7D%2C%20%22data%22%3A%20%5B%22https%3A//example.org/scratch/plate_spec%22%5D%7D%2C%20%22location%22%3A%20%7B%22dims%22%3A%20%5B%22location%22%5D%2C%20%22attrs%22%3A%
+
+-- 4.2: first-event flags as the timing extension stores them
+   labop_time.precedes(step1, [10, 20], step2) -> DurationConstraint
+      firstEvent: OrderedPropertyValue index=0, value LiteralBoolean(False)
+      firstEvent: OrderedPropertyValue index=1, value LiteralBoolean(True)
+      constrainedElement: OrderedPropertyValue index=0
+      constrainedElement: OrderedPropertyValue index=1

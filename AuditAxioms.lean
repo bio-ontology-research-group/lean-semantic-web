@@ -49,6 +49,7 @@ elab "#audit_ns " ns:ident : command => do
 #audit_ns LeanSemanticWeb.Specs.JsonLdExtras
 #audit_ns LeanSemanticWeb.Specs.JsonLdFraming
 #audit_ns LeanSemanticWeb.Specs.JsonLdRdf
+#audit_ns LeanSemanticWeb.Specs.LabOp
 #audit_ns LeanSemanticWeb.Specs.LdPatch
 #audit_ns LeanSemanticWeb.Specs.Ldn
 #audit_ns LeanSemanticWeb.Specs.Ldp

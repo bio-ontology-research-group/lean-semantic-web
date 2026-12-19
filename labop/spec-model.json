@@ -1,0 +1,1347 @@
+[
+ {
+  "ns": "uml",
+  "name": "ValueSpecification",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "LiteralSpecification",
+   "Expression",
+   "TimeExpression",
+   "Duration",
+   "Interval"
+  ],
+  "listed": [
+   "type"
+  ],
+  "properties": [
+   {
+    "name": "type",
+    "required": false,
+    "many": false,
+    "kind": "value",
+    "type": "URI"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralSpecification",
+  "level": "subsubsection",
+  "parent": "uml:ValueSpecification",
+  "specializations": [
+   "LiteralNull",
+   "LiteralString",
+   "LiteralInteger",
+   "LiteralBoolean",
+   "LiteralReal",
+   "LiteralIdentified",
+   "LiteralReference"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralNull",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralString",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [
+   "stringValue"
+  ],
+  "properties": [
+   {
+    "name": "stringValue",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralInteger",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [
+   "integerValue"
+  ],
+  "properties": [
+   {
+    "name": "integerValue",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "integer"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralBoolean",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [
+   "booleanValue"
+  ],
+  "properties": [
+   {
+    "name": "booleanValue",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralReal",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [
+   "realValue"
+  ],
+  "properties": [
+   {
+    "name": "realValue",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "float"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralIdentified",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [
+   "identifiedValue"
+  ],
+  "properties": [
+   {
+    "name": "identifiedValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Identified"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "LiteralReference",
+  "level": "paragraph",
+  "parent": "uml:LiteralSpecification",
+  "specializations": [],
+  "listed": [
+   "referenceValue"
+  ],
+  "properties": [
+   {
+    "name": "referenceValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Identified"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Expression",
+  "level": "subsubsection",
+  "parent": "uml:ValueSpecification",
+  "specializations": [],
+  "listed": [
+   "isOrdered",
+   "symbolValue",
+   "operandValue"
+  ],
+  "properties": [
+   {
+    "name": "operandValue",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   },
+   {
+    "name": "isOrdered",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   },
+   {
+    "name": "symbolValue",
+    "required": false,
+    "many": false,
+    "kind": "value",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "TimeExpression",
+  "level": "subsubsection",
+  "parent": "uml:ValueSpecification",
+  "specializations": [],
+  "listed": [
+   "observationValue",
+   "exprValue"
+  ],
+  "properties": [
+   {
+    "name": "observationValue",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "Observation"
+   },
+   {
+    "name": "exprValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Duration",
+  "level": "subsubsection",
+  "parent": "uml:ValueSpecification",
+  "specializations": [],
+  "listed": [
+   "observationValue",
+   "exprValue"
+  ],
+  "properties": [
+   {
+    "name": "observationValue",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "Observation"
+   },
+   {
+    "name": "exprValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Interval",
+  "level": "subsubsection",
+  "parent": "uml:ValueSpecification",
+  "specializations": [
+   "TimeInterval",
+   "DurationInterval"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "TimeInterval",
+  "level": "paragraph",
+  "parent": "uml:Interval",
+  "specializations": [],
+  "listed": [
+   "minTimeValue",
+   "maxTimeValue"
+  ],
+  "properties": [
+   {
+    "name": "minTimeValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "maxTimeValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "DurationInterval",
+  "level": "paragraph",
+  "parent": "uml:Interval",
+  "specializations": [],
+  "listed": [
+   "minDurationValue",
+   "maxDurationValue"
+  ],
+  "properties": [
+   {
+    "name": "minDurationValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "maxDurationValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Observation",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "TimeObservation",
+   "DurationObservation"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "TimeObservation",
+  "level": "subsubsection",
+  "parent": "uml:Observation",
+  "specializations": [],
+  "listed": [
+   "timeObservationValue",
+   "firstEventValue"
+  ],
+  "properties": [
+   {
+    "name": "timeObservationValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Identified"
+   },
+   {
+    "name": "firstEventValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "DurationObservation",
+  "level": "subsubsection",
+  "parent": "uml:Observation",
+  "specializations": [],
+  "listed": [
+   "durationObservationValue",
+   "firstEventValue"
+  ],
+  "properties": [
+   {
+    "name": "durationObservationValue",
+    "required": true,
+    "many": true,
+    "kind": "reference",
+    "type": "Identified"
+   },
+   {
+    "name": "firstEventValue",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Constraint",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "IntervalConstraint"
+  ],
+  "listed": [
+   "constrainedElement"
+  ],
+  "properties": [
+   {
+    "name": "constrainedElement",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "IntervalConstraint",
+  "level": "subsubsection",
+  "parent": "uml:Constraint",
+  "specializations": [
+   "TimeConstraint",
+   "DurationConstraint"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "TimeConstraint",
+  "level": "paragraph",
+  "parent": "uml:IntervalConstraint",
+  "specializations": [],
+  "listed": [
+   "timeSpecification",
+   "firstEventValue"
+  ],
+  "properties": [
+   {
+    "name": "timeSpecification",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "TimeInterval"
+   },
+   {
+    "name": "firstEventValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "DurationConstraint",
+  "level": "paragraph",
+  "parent": "uml:IntervalConstraint",
+  "specializations": [],
+  "listed": [
+   "durationSpecification",
+   "firstEventValue"
+  ],
+  "properties": [
+   {
+    "name": "durationSpecification",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "DurationInterval"
+   },
+   {
+    "name": "firstEventValue",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Parameter",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "direction",
+   "type",
+   "isOrdered",
+   "isUnique",
+   "upperValue",
+   "defaultValue",
+   "lowerValue"
+  ],
+  "properties": [
+   {
+    "name": "upperValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "defaultValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "lowerValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "direction",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "URI"
+   },
+   {
+    "name": "type",
+    "required": false,
+    "many": false,
+    "kind": "value",
+    "type": "URI"
+   },
+   {
+    "name": "isOrdered",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   },
+   {
+    "name": "isUnique",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Behavior",
+  "level": "subsection",
+  "parent": "sbol:TopLevel",
+  "specializations": [
+   "Activity"
+  ],
+  "listed": [
+   "ownedParameter",
+   "postcondition",
+   "precondition"
+  ],
+  "properties": [
+   {
+    "name": "ownedParameter",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "OrderedPropertyValue"
+   },
+   {
+    "name": "postcondition",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "Constraint"
+   },
+   {
+    "name": "precondition",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "Constraint"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Activity",
+  "level": "subsubsection",
+  "parent": "uml:Behavior",
+  "specializations": [],
+  "listed": [
+   "edge",
+   "node"
+  ],
+  "properties": [
+   {
+    "name": "edge",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "ActivityEdge"
+   },
+   {
+    "name": "node",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "ActivityNode"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "OrderedPropertyValue",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "indexValue",
+   "propertyValue"
+  ],
+  "properties": [
+   {
+    "name": "propertyValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Identified"
+   },
+   {
+    "name": "indexValue",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "integer"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "ActivityNode",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "ControlNode",
+   "ObjectNode",
+   "ExecutableNode"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "ControlNode",
+  "level": "subsubsection",
+  "parent": "uml:ActivityNode",
+  "specializations": [
+   "InitialNode",
+   "FinalNode",
+   "ForkNode",
+   "JoinNode",
+   "MergeNode",
+   "DecisionNode"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "InitialNode",
+  "level": "paragraph",
+  "parent": "uml:ControlNode",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "FinalNode",
+  "level": "paragraph",
+  "parent": "uml:ControlNode",
+  "specializations": [
+   "FlowFinalNode"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "FlowFinalNode",
+  "level": "subparagraph",
+  "parent": "uml:FinalNode",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "ForkNode",
+  "level": "paragraph",
+  "parent": "uml:ControlNode",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "JoinNode",
+  "level": "paragraph",
+  "parent": "uml:ControlNode",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "MergeNode",
+  "level": "paragraph",
+  "parent": "uml:ControlNode",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "DecisionNode",
+  "level": "paragraph",
+  "parent": "uml:ControlNode",
+  "specializations": [],
+  "listed": [
+   "decisionInput",
+   "decisionInputFlow"
+  ],
+  "properties": [
+   {
+    "name": "decisionInput",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "Behavior"
+   },
+   {
+    "name": "decisionInputFlow",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ObjectFlow"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "ObjectNode",
+  "level": "subsubsection",
+  "parent": "uml:ActivityNode",
+  "specializations": [
+   "ActivityParameterNode",
+   "Pin"
+  ],
+  "listed": [
+   "type"
+  ],
+  "properties": [
+   {
+    "name": "type",
+    "required": false,
+    "many": false,
+    "kind": "value",
+    "type": "URI"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "ActivityParameterNode",
+  "level": "paragraph",
+  "parent": "uml:ObjectNode",
+  "specializations": [],
+  "listed": [
+   "parameter"
+  ],
+  "properties": [
+   {
+    "name": "parameter",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Parameter"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "Pin",
+  "level": "paragraph",
+  "parent": "uml:ObjectNode",
+  "specializations": [
+   "InputPin",
+   "OutputPin"
+  ],
+  "listed": [
+   "isOrdered",
+   "isUnique",
+   "upperValue",
+   "lowerValue"
+  ],
+  "properties": [
+   {
+    "name": "upperValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "lowerValue",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   },
+   {
+    "name": "isOrdered",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   },
+   {
+    "name": "isUnique",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "InputPin",
+  "level": "subparagraph",
+  "parent": "uml:Pin",
+  "specializations": [
+   "ValuePin"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "ValuePin",
+  "level": "subparagraph",
+  "parent": "uml:InputPin",
+  "specializations": [],
+  "listed": [
+   "value"
+  ],
+  "properties": [
+   {
+    "name": "value",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ValueSpecification"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "OutputPin",
+  "level": "subparagraph",
+  "parent": "uml:Pin",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "ExecutableNode",
+  "level": "subsubsection",
+  "parent": "uml:ActivityNode",
+  "specializations": [
+   "Action"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "Action",
+  "level": "paragraph",
+  "parent": "uml:ExecutableNode",
+  "specializations": [
+   "InvocationAction"
+  ],
+  "listed": [
+   "output",
+   "input"
+  ],
+  "properties": [
+   {
+    "name": "output",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "OutputPin"
+   },
+   {
+    "name": "input",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "InputPin"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "InvocationAction",
+  "level": "subparagraph",
+  "parent": "uml:Action",
+  "specializations": [
+   "CallAction"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "CallAction",
+  "level": "subparagraph",
+  "parent": "uml:InvocationAction",
+  "specializations": [
+   "CallBehaviorAction"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "CallBehaviorAction",
+  "level": "subparagraph",
+  "parent": "uml:CallAction",
+  "specializations": [],
+  "listed": [
+   "behavior"
+  ],
+  "properties": [
+   {
+    "name": "behavior",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Behavior"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "ActivityEdge",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "ControlFlow",
+   "ObjectFlow"
+  ],
+  "listed": [
+   "source",
+   "target"
+  ],
+  "properties": [
+   {
+    "name": "source",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ActivityNode"
+   },
+   {
+    "name": "target",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ActivityNode"
+   }
+  ]
+ },
+ {
+  "ns": "uml",
+  "name": "ControlFlow",
+  "level": "subsubsection",
+  "parent": "uml:ActivityEdge",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "uml",
+  "name": "ObjectFlow",
+  "level": "subsubsection",
+  "parent": "uml:ActivityEdge",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "labop",
+  "name": "Protocol",
+  "level": "subsection",
+  "parent": "uml:Activity",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "labop",
+  "name": "Primitive",
+  "level": "subsection",
+  "parent": "uml:Behavior",
+  "specializations": [],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "labop",
+  "name": "BehaviorExecution",
+  "level": "subsection",
+  "parent": "prov:Activity",
+  "specializations": [
+   "ProtocolExecution"
+  ],
+  "listed": [
+   "completedNormally",
+   "parameterValuePair",
+   "consumedMaterial"
+  ],
+  "properties": [
+   {
+    "name": "parameterValuePair",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "ParameterValue"
+   },
+   {
+    "name": "consumedMaterial",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "Material"
+   },
+   {
+    "name": "completedNormally",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "boolean"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "ProtocolExecution",
+  "level": "subsubsection",
+  "parent": "labop:BehaviorExecution",
+  "specializations": [],
+  "listed": [
+   "execution",
+   "protocol",
+   "flow"
+  ],
+  "properties": [
+   {
+    "name": "execution",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "ActivityNodeExecution"
+   },
+   {
+    "name": "protocol",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Protocol"
+   },
+   {
+    "name": "flow",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "ActivityEdgeFlow"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "ParameterValue",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "parameter",
+   "parameterValue"
+  ],
+  "properties": [
+   {
+    "name": "parameter",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Parameter"
+   },
+   {
+    "name": "parameterValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "LiteralSpecification"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "Material",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "amount",
+   "specification"
+  ],
+  "properties": [
+   {
+    "name": "amount",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Measure"
+   },
+   {
+    "name": "specification",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "TopLevel"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "ActivityEdgeFlow",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "tokenSource",
+   "edge",
+   "edgeValue"
+  ],
+  "properties": [
+   {
+    "name": "tokenSource",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ActivityNodeExecution"
+   },
+   {
+    "name": "edge",
+    "required": false,
+    "many": false,
+    "kind": "reference",
+    "type": "ActivityEdge"
+   },
+   {
+    "name": "edgeValue",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "Identified"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "ActivityNodeExecution",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "CallBehaviorExecution"
+  ],
+  "listed": [
+   "node",
+   "incomingFlow"
+  ],
+  "properties": [
+   {
+    "name": "node",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "ActivityNode"
+   },
+   {
+    "name": "incomingFlow",
+    "required": false,
+    "many": true,
+    "kind": "reference",
+    "type": "ActivityEdgeFlow"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "CallBehaviorExecution",
+  "level": "subsubsection",
+  "parent": "labop:ActivityNodeExecution",
+  "specializations": [],
+  "listed": [
+   "call"
+  ],
+  "properties": [
+   {
+    "name": "call",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "BehaviorExecution"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "SampleCollection",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [
+   "SampleArray",
+   "SampleMask"
+  ],
+  "listed": [],
+  "properties": []
+ },
+ {
+  "ns": "labop",
+  "name": "SampleArray",
+  "level": "subsubsection",
+  "parent": "labop:SampleCollection",
+  "specializations": [],
+  "listed": [
+   "contents",
+   "containerType"
+  ],
+  "properties": [
+   {
+    "name": "contents",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "string"
+   },
+   {
+    "name": "containerType",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "URI"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "SampleMask",
+  "level": "subsubsection",
+  "parent": "labop:SampleCollection",
+  "specializations": [],
+  "listed": [
+   "mask",
+   "source"
+  ],
+  "properties": [
+   {
+    "name": "source",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "SampleCollection"
+   },
+   {
+    "name": "mask",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "SampleData",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "fromSamples",
+   "sampleDataValues"
+  ],
+  "properties": [
+   {
+    "name": "fromSamples",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "SampleCollection"
+   },
+   {
+    "name": "sampleDataValues",
+    "required": true,
+    "many": false,
+    "kind": "reference",
+    "type": "string"
+   }
+  ]
+ },
+ {
+  "ns": "labop",
+  "name": "ContainerSpec",
+  "level": "subsection",
+  "parent": "sbol:Identified",
+  "specializations": [],
+  "listed": [
+   "prefixMap",
+   "queryString"
+  ],
+  "properties": [
+   {
+    "name": "prefixMap",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "string"
+   },
+   {
+    "name": "queryString",
+    "required": true,
+    "many": false,
+    "kind": "value",
+    "type": "string"
+   }
+  ]
+ }
+]

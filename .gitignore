@@ -5,3 +5,5 @@ __pycache__/
 *.class
 w3c_ext/owx/
 w3c_ext/out/
+labop/upstream/
+labop/logs/

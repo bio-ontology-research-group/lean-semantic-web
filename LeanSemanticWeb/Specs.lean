@@ -21,6 +21,7 @@ import LeanSemanticWeb.Specs.JsonLdExpand
 import LeanSemanticWeb.Specs.JsonLdExtras
 import LeanSemanticWeb.Specs.JsonLdFraming
 import LeanSemanticWeb.Specs.JsonLdRdf
+import LeanSemanticWeb.Specs.LabOp
 import LeanSemanticWeb.Specs.LdPatch
 import LeanSemanticWeb.Specs.Ldn
 import LeanSemanticWeb.Specs.Ldp
@@ -122,6 +123,7 @@ import LeanSemanticWeb.Specs.JsonLdExpand.DefectProofs2
 import LeanSemanticWeb.Specs.JsonLdExtras.DefectProofs
 import LeanSemanticWeb.Specs.JsonLdFraming.DefectProofs
 import LeanSemanticWeb.Specs.JsonLdRdf.DefectProofs
+import LeanSemanticWeb.Specs.LabOp.DefectProofs
 import LeanSemanticWeb.Specs.LdPatch.DefectProofs
 import LeanSemanticWeb.Specs.Ldn.DefectProofs
 import LeanSemanticWeb.Specs.Ldp.DefectProofs

@@ -1,0 +1,72 @@
+harness errors: []
+files written: ['decision_node_test/artifacts/decision_node_test.nt']
+
+== 3.2 namespaces of the rdf:type values in the output
+   27  http://bioprotocols.org/labop#
+   41  http://bioprotocols.org/uml#
+   69  http://sbols.org/v3#
+    1  http://www.w3.org/ns/prov#
+objects typed in http://bioprotocols.org/labop/v1# or http://bioprotocols.org/uml/v251#: 0
+
+== 5.6 ActivityEdgeFlow records
+ 11 flow(s): edge uml:ControlFlow; edgeValue count 1; value uml:LiteralString=uml.ControlFlow
+  2 flow(s): edge uml:ObjectFlow; edgeValue count 1; value uml:LiteralBoolean=true
+
+== 5.3 BehaviorExecution / ProtocolExecution records
+ex:test_execution
+   rdf:type             ['labop:ProtocolExecution', 'sbol:TopLevel']
+   sbol:type            []
+   prov:type            []
+   labop:protocol       ['ex:decision_node_test']
+   prov:startedAtTime   ['2000-01-01T00:00:00']
+   prov:endedAtTime     ['2000-01-01T00:00:04']
+   completedNormally    ['true']
+   prov:qualifiedAssociation 1
+ex:execute_0
+   rdf:type             ['labop:BehaviorExecution', 'sbol:TopLevel']
+   sbol:type            []
+   prov:type            []
+   labop:protocol       []
+   prov:startedAtTime   ['2000-01-01T00:00:00']
+   prov:endedAtTime     ['2000-01-01T00:00:01']
+   completedNormally    ['true']
+   prov:qualifiedAssociation 0
+ex:execute_1
+   rdf:type             ['labop:BehaviorExecution', 'sbol:TopLevel']
+   sbol:type            []
+   prov:type            []
+   labop:protocol       []
+   prov:startedAtTime   ['2000-01-01T00:00:02']
+   prov:endedAtTime     ['2000-01-01T00:00:03']
+   completedNormally    ['true']
+   prov:qualifiedAssociation 0
+
+ProtocolExecution while the decision primitive was running (in progress):
+   start_time = 2000-01-01 00:00:00
+   end_time = None
+   completed_normally = None
+   triples_completedNormally = []
+   validation = ['https://example.org/scratch/test_execution: Too few values for property completed_normally. Expected 1, found 0']
+
+== 4.7.1 / 4.8 guards on edges leaving the decision node
+ex:decision_node_test/ControlFlow4 ['uml:ControlFlow', 'sbol:Identified'] guard ['uml:LiteralBoolean', 'sbol:Identified'] ['true']
+ex:decision_node_test/ControlFlow5 ['uml:ControlFlow', 'sbol:Identified'] guard ['uml:LiteralBoolean', 'sbol:Identified'] ['false']
+edges with uml:guard: 2 of 13
+
+== 4.4 values of uml:direction, lowerValue of parameters
+['http://bioprotocols.org/uml#out']
+
+== 3.6.2 which classes the implementation treats as TopLevel
+   labop.Protocol: TopLevel = True
+   labop.Primitive: TopLevel = True
+   labop.BehaviorExecution: TopLevel = True
+   labop.ProtocolExecution: TopLevel = True
+   labop.SampleCollection: TopLevel = False
+   labop.SampleArray: TopLevel = False
+   labop.SampleMask: TopLevel = False
+   labop.SampleData: TopLevel = False
+   labop.ContainerSpec: TopLevel = True
+   labop.Material: TopLevel = False
+   labop.ParameterValue: TopLevel = False
+   labop.ActivityEdgeFlow: TopLevel = False
+   labop.ActivityNodeExecution: TopLevel = False

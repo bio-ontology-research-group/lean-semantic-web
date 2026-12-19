@@ -1,0 +1,20 @@
+-- 3.1 rule 2: TopLevel URL as a prefix of another TopLevel URL
+   https://igem.org/protocols/OD/calibration_2018b: accepted; document validation errors: []
+   https://igem.org/protocols/OD/calibration_2018/run102: accepted; document validation errors: []
+-- 3.1 rule 3 and 3.1.1: URLs of child objects
+   https://igem.org/protocols/OD/calibration_2018/InitialNode1 displayId: InitialNode1
+   https://igem.org/protocols/OD/calibration_2018/FinalNode1 displayId: FinalNode1
+   https://igem.org/protocols/OD/calibration_2018/ControlFlow1 displayId: ControlFlow1
+   https://igem.org/protocols/OD/calibration_2018/ControlFlow2 displayId: ControlFlow2
+-- 3.6.1: displayId that is empty or starts with a digit
+   '': rejected: ValueError: Identity must be a non-empty string
+   '2018_calibration': rejected: ValueError: "2018_calibration" is not a valid displayId. A displayId MUST be composed of only alphanumeric or underscore characters 
+   'run-102': rejected: ValueError: "run-102" is not a valid displayId. A displayId MUST be composed of only alphanumeric or underscore characters and MUST 
+-- 3.4: rdf:type statements of one Protocol; 3.2/3.7: namespace used for PROV
+   ['http://bioprotocols.org/labop#Protocol', 'http://sbols.org/v3#TopLevel']
+   sbol3.PROV_NS = http://www.w3.org/ns/prov#
+-- 6: serialisation formats
+   xml: 5908 characters
+   nt: 8537 characters
+   json-ld: 5799 characters
+   ttl: 3577 characters
