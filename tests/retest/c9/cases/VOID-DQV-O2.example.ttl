@@ -1,0 +1,5 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix : <#> .
+:Example a void:Dataset ;
+    dcterms:license <http://www.opendatacommons.org/odc-public-domain-dedication-and-licence/> .

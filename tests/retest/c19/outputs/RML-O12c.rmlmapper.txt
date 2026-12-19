@@ -1,0 +1,16 @@
+12:52:49.367 [main] ERROR be.ugent.rml.cli.Main               .run(478) - Index 0 out of bounds for length 0
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.util.Objects.checkIndex(Objects.java:385)
+	at java.base/java.util.ArrayList.get(ArrayList.java:427)
+	at be.ugent.rml.MappingFactory.areDoubleQuotesIgnored(MappingFactory.java:684)
+	at be.ugent.rml.MappingFactory.createMapping(MappingFactory.java:66)
+	at be.ugent.rml.Initializer.extractMappings(Initializer.java:50)
+	at be.ugent.rml.Initializer.<init>(Initializer.java:45)
+	at be.ugent.rml.Executor.<init>(Executor.java:94)
+	at be.ugent.rml.cli.Main.run(Main.java:416)
+	at be.ugent.rml.cli.Main.main(Main.java:49)
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+exit 1

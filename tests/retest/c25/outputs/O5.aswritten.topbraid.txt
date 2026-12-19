@@ -1,0 +1,2 @@
+Picked up JAVA_TOOL_OPTIONS: 
+ERROR java.lang.NullPointerException: Cannot invoke "org.topbraid.shacl.targets.CustomTargetLanguage.createTarget(org.apache.jena.rdf.model.Resource, org.topbraid.shacl.model.SHParameterizableTarget)" because "language" is null

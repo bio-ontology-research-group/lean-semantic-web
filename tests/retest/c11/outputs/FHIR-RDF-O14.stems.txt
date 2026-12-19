@@ -1,0 +1,4 @@
+# stems: HL7 core writer (built-in prefixes) / HL7 terminology registry / page example
+HL7 core writer: @prefix loinc: <https://loinc.org/rdf/> .
+NamingSystem LOINC    systems=['http://loinc.org']  iri-stems=['http://loinc.org/rdf/'] (count 1)
+page 2.1.6.6.2 example: a <http://loinc.org/rdf#29463-7> ; page 2.1.6.6.3.10: stem http://loinc.org/rdf/ ; page Appendix 1 table: https://loinc.org/rdf/

@@ -1,0 +1,3 @@
+validating <http://data.example/n2> as <http://data.example/S>:
+  to conform: add 1 <http://data.example/name>
+  missing property <http://data.example/name>

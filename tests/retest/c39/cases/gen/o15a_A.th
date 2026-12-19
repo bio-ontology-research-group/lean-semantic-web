@@ -1,0 +1,6 @@
+%prefix(: <file://./cases/o15a.dol?>)%
+logic Propositional.HornClause
+spec A =
+prop p
+
+. p %(Ax_0)%

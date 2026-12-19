@@ -1,0 +1,19 @@
+### grep for a functional-syntax parser in installed linkml 1.12.1 / linkml-runtime 1.12.1
+<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml/generators/markdowndatadictgen.py
+(files listed above, if any)
+<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml/utils/deprecation.py
+<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml/generators/docgen.py
+### loaders available in linkml-runtime
+context_flattener.py
+csv_loader.py
+delimited_file_loader.py
+json_loader.py
+loader_root.py
+rdflib_loader.py
+rdf_loader.py
+requests_ssl_patch.py
+tsv_loader.py
+yaml_loader.py
+### cargo search linkml
+error: rustup could not choose a version of cargo to run, because one wasn't specified explicitly, and no default is configured.
+help: run 'rustup default stable' to download the latest stable release of Rust and set it as your default toolchain.

@@ -1,0 +1,9 @@
+"did:example:123?hl=zQmWvQ" did-resolver parse -> {"did":"did:example:123","method":"example","id":"123","didUrl":"did:example:123?hl=zQmWvQ","query":"hl=zQmWvQ"}
+"did:example:123?hl=héllo" did-resolver parse -> null
+"did:example:123?hl=a%20b" did-resolver parse -> {"did":"did:example:123","method":"example","id":"123","didUrl":"did:example:123?hl=a%20b","query":"hl=a%20b"}
+"did:example:123?hl=☃" did-resolver parse -> null
+ed25519-multikey publicKeyMultibase "z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK" -> ACCEPTED
+ed25519-multikey publicKeyMultibase "not multibase at all!!" -> REJECTED: "publicKeyMultibase" must be a multibase, base58-encoded string.
+ed25519-multikey publicKeyMultibase "z0OIl" -> REJECTED: Cannot read properties of undefined (reading 'slice')
+ed25519-multikey publicKeyMultibase "" -> REJECTED: The "publicKeyMultibase" property is required.
+ed25519-multikey publicKeyMultibase "éé" -> REJECTED: "publicKeyMultibase" must be a multibase, base58-encoded string.

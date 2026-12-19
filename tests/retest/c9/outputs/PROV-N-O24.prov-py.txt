@@ -1,0 +1,47 @@
+./run/pp.py:7: ProvWarning: PROV-N extensibility expression dropped: line 6, column 3: 'prov:derivedByInsertionFrom'
+  d = ProvDocument.deserialize(source=f, format="provn")
+prov 3.3.1
+## cases/PROV-N-O24.qname_type.provn
+-- PROV-N out
+document
+  default <http://example.org/>
+  
+  entity(d0, [prov:type='prov:EmptyDictionary'])
+  entity(e1)
+  entity(d1, [prov:type='prov:Dictionary'])
+endDocument
+-- Turtle out
+@prefix : <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+:d0 a prov:EmptyDictionary,
+        prov:Entity .
+
+:d1 a prov:Dictionary,
+        prov:Entity .
+
+:e1 a prov:Entity .
+
+
+## cases/PROV-N-O24.string_type.provn
+-- PROV-N out
+document
+  default <http://example.org/>
+  
+  entity(d0, [prov:type="prov:EmptyDictionary"])
+  entity(e1)
+  entity(d1, [prov:type="prov:Dictionary"])
+endDocument
+-- Turtle out
+@prefix : <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+:d0 a prov:Entity,
+        "prov:EmptyDictionary" .
+
+:d1 a prov:Entity,
+        "prov:Dictionary" .
+
+:e1 a prov:Entity .
+
+

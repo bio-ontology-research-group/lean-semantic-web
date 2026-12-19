@@ -1,0 +1,12 @@
+format-version: 1.4
+ontology: t39
+owl-axioms: SubClassOf(:T_0000001
+owl-axioms: :T_0000002)
+
+[Term]
+id: T:0000001
+name: a
+
+[Term]
+id: T:0000002
+name: b

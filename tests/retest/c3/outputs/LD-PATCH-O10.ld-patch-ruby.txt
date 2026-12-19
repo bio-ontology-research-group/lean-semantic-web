@@ -1,0 +1,1 @@
+RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 1] undefined prefix "foaf"

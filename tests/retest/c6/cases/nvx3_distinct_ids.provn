@@ -1,0 +1,8 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:e)
+  activity(ex:act)
+  agent(ex:ag)
+  wasAttributedTo(ex:r1; ex:e, ex:ag)
+  wasAssociatedWith(ex:r2; ex:act, ex:ag, -)
+endDocument

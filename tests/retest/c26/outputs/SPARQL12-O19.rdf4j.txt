@@ -1,0 +1,6 @@
+interleaved.rq: ERROR MalformedQueryException: Lexical error at line 2, column 8.  Encountered: '32' (32), after prefix "VERSION"
+one.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+two_diff.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+two_diff_tt.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+two_diff_tt_rev.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+two_same.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"

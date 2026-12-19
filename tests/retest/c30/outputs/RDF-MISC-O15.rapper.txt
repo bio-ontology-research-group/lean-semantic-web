@@ -1,0 +1,13 @@
+== O15_bnode_labels.json
+_:A1 <http://e/p> _:1b .
+_:A1 <http://e/p> _:a.b .
+_:A1 <http://e/p> _:a-b .
+_:A1 <http://e/p> _:é .
+exit=0
+== O15_bnode_no_prefix.json
+_:s <http://e/p> _:x .
+exit=0
+== O15_bnode_bad_label.json
+_:s <http://e/p> _:a b .
+_:s <http://e/p> _:a. .
+exit=0

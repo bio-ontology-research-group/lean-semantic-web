@@ -1,0 +1,7 @@
+== N3-O13_path.n3
+exit 0
+== N3-O13_path_as_printed.n3
+Syntax error in ./cases/N3-O13_path_as_printed.n3:2:1: invalid_keyword(john)
+john^:father!:mother a :Person .
+^
+exit 1

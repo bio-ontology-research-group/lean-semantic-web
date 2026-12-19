@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+RULE { ?t :total ?s } WHERE { ?t :p ?z . GROUP BY ?t { ?t :q ?v } [ ?s := SUM(DISTINCT ?v) ] }

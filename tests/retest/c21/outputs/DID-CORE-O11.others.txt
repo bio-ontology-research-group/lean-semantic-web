@@ -1,0 +1,4 @@
+jq jq-1.7: id = "did:example:222"
+go version go1.24.4 linux/amd64
+go encoding/json: err = <nil> id = did:example:222
+ruby 3.3.8 JSON 2.7.2: id = did:example:222

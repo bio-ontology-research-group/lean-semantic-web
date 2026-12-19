@@ -1,0 +1,2 @@
+# rudof 0.3.45 schema=cases/fhir/mod.shex data=cases/O18-A-plain.ttl node=<http://example.org/fhir/MedicationRequest/MR321> shape=MedicationRequest
+│ <http://example.org/fhir/MedicationRequest/MR321> │ <MedicationRequest> │ OK     │ Extends passed (<ht… │

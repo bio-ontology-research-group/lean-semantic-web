@@ -1,0 +1,47 @@
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix : <http://example.org/#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix iso: <http://example.org/iso#> .
+@prefix ex: <http://example.org/ex#> .
+:serviceProvider a odrl:Party .
+:myDataset a  dcat:Dataset ;
+  dcat:distribution :myDatasetSparqlDistribution ;
+:myDatasetSparqlDistribution a dcat:Distribution .
+
+:policy1 a odrl:Offer, dqv:QualityPolicy ;
+  odrl:permission [
+    a odrl:Permission ;
+    odrl:target :myDataset ;
+    odrl:action odrl:read ;
+    odrl:assigner :serviceProvider;    
+    odrl:duty [
+      a odrl:Duty; 
+      odrl:assignee :serviceProvider;
+      odrl:target :myDatasetSparqlDistribution ;
+      odrl:constraint [
+        a odrl:Constraint ;
+        prov:wasDerivedFrom :sparqlEndpointUptime;
+        odrl:percentage  "99"^^xsd:double ;
+        odrl:operator odrl:gteq
+      ]     
+    ]
+  ]
+  .
+

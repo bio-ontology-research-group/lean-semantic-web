@@ -1,0 +1,2 @@
+performerIn node with name ['F2F5 - Linked Data Platform'] -> [('ex:probe', 'this is the node ?event is bound to')]
+performerIn node with name ['TED 2009'] -> [('rdf:type', 'http://schema.org/Event'), ('schema1:startDate', '2009-02-04')]

@@ -1,0 +1,6 @@
+[
+  { "nodeSelector": "<http://data.example/#n1>",
+    "shapeLabel": "<http://schema.example/Shape2>" },
+  { "nodeSelector": "<http://data.example/#n1>",
+    "shapeLabel": "<http://schema.example/Shape2>" }
+]

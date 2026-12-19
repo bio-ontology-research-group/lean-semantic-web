@@ -1,0 +1,20 @@
+# Apache Jena arq 6.3.0: as-o8b
+-------------
+| super     |
+=============
+| as:Object |
+-------------
+# Apache Jena arq 6.3.0: as-o8
+------------------------------------------------------------------------------------------------------------------------------
+| term            | domain          | range                                                 | label             | functional |
+==============================================================================================================================
+| as:accuracy     | as:Place        | _:b0                                                  | "accuracy"@en     | true       |
+| as:altitude     | as:Place        | <http://www.w3.org/2001/XMLSchema#float>              | "altitude"@en     | true       |
+| as:anyOf        | as:Question     | _:b1                                                  | "oneOf"@en        | false      |
+| as:closed       |                 |                                                       |                   | false      |
+| as:formerType   | as:Tombstone    | as:Object                                             | "formerType"@en   | true       |
+| as:hreflang     | as:Link         | <http://www.w3.org/2001/XMLSchema#language>           | "hreflang"@en     | true       |
+| as:relationship | as:Relationship | <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> | "relationship"@en | false      |
+| as:replies      | as:Object       | as:Collection                                         | "replies"@en      | false      |
+| as:url          | as:Object       | _:b2                                                  | "url"@en          | false      |
+------------------------------------------------------------------------------------------------------------------------------

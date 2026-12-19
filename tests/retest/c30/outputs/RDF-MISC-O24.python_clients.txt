@@ -1,0 +1,8 @@
+GET /cr-plain
+   requests 2.34.2 -> status 200 final /customer-relations?page1 body 'FINAL PAGE\n'
+   httpx 0.29.0 -> status 200 final /customer-relations?page1 body 'FINAL PAGE\n'
+   urllib (python 3.12) -> status 200 final /customer-relations?page1 body b'FINAL PAGE\n'
+GET /cr-bracket
+   requests 2.34.2 -> status 200 final /%3Chttp:/127.0.0.1:33414/customer-relations?page1%3E body 'FINAL PAGE\n'
+   httpx 0.29.0 -> status 200 final /%3Chttp:/127.0.0.1:33414/customer-relations?page1%3E body 'FINAL PAGE\n'
+   urllib (python 3.12) -> status 200 final /<http:/127.0.0.1:33414/customer-relations?page1> body b'FINAL PAGE\n'

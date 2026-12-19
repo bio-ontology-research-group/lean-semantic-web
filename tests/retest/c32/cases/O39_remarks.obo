@@ -1,0 +1,9 @@
+format-version: 1.4
+ontology: t39
+remark: zebra line one
+remark: apple line two
+remark: mango line three
+
+[Term]
+id: T:0000001
+name: a

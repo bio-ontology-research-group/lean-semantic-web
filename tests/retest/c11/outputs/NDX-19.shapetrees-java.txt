@@ -1,0 +1,3 @@
+C11 NDX-19 tree with st:expectedType only: ShapeTreeException: Shape Tree :expectsType not found
+C11 NDX-19 tree with st:expectsType st:Resource, resource offered is a Container: valid=false message=Resource type CONTAINER is invalid. Expected http://www.w3.org/ns/shapetrees#Resource
+C11 NDX-19 same tree, resource offered is a Resource: valid=true

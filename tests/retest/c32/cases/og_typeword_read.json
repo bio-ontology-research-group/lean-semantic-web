@@ -1,0 +1,9 @@
+{"graphs":[{"id":"http://example.org/g",
+ "nodes":[
+  {"id":"http://example.org/C","type":"CLASS"},
+  {"id":"http://example.org/D","type":"CLASS"},
+  {"id":"http://example.org/i","type":"INDIVIDUAL"},
+  {"id":"type","type":"PROPERTY","propertyType":"OBJECT"}],
+ "edges":[
+  {"sub":"http://example.org/i","pred":"type","obj":"http://example.org/D"},
+  {"sub":"http://example.org/C","pred":"type","obj":"http://example.org/D"}]}]}

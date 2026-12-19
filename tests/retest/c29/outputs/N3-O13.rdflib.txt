@@ -1,0 +1,5 @@
+N3-O13_path.n3 OK 3
+    (rdflib.term.BNode('ub1bL1C14'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/Person'))
+    (rdflib.term.BNode('ub1bL1C6'), rdflib.term.URIRef('http://example.org/father'), rdflib.term.URIRef('http://example.org/john'))
+    (rdflib.term.BNode('ub1bL1C6'), rdflib.term.URIRef('http://example.org/mother'), rdflib.term.BNode('ub1bL1C14'))
+N3-O13_path_as_printed.n3 ERROR BadSyntax at line 2 of <>: Bad syntax (expected directive or statement) at ^ in: "b'@prefix : <http://example.org/> .\n'^b'john^:father!:mother a :Person .\n'"

@@ -1,0 +1,4 @@
+ex31 as printed: REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Field required [type=missing, input_value={'@context': ['https://ww...H
+ex32 as printed: REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Field required [type=missing, input_value={'@context': ['https://ww...S
+Figure 4 JSON-LD box: ACCEPTED, id = did:example:123 authentication = ['did:example:123#keys-1']
+Example 31 duplicate kty, json.loads keeps: OKP

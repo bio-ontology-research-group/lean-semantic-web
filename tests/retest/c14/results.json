@@ -1,0 +1,590 @@
+{
+ "SHAPE-TREES-O19": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the specification's own single-assignment manager (no a st:Assignment), checked against ManagerShape",
+   "text": "@base <https://storage.example/data/.shapetree> .\n@prefix st: <https://w3id.org/shapetrees#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix ex: <http://www.example/ns/ex#> .\n<>\n  a st:Manager ;\n  st:hasAssignment <#assignment1> .\n\n<#assignment1>\n  st:assigns ex:TaskTree ;\n  st:manages <https://storage.example/data/projects/project-1/milestone-A/task-48> ;\n  st:hasRootAssignment <https://storage.example/data/projects/.shapetree#assignment2> ;\n  st:focusNode <https://storage.example/data/projects/project-1/milestone-A/task-48#task> ;\n  st:shape ex:ProjectCollectionShape .",
+   "file": "cases/O19-single-as-printed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (shex-validate)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "rejected the manager: its assignment is not typed st:Assignment",
+    "output": "  \"type\": \"Failure\",\n(exit 1)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyShEx",
+    "version": "0.9.0",
+    "behaviour": "reported the manager as not conforming",
+    "output": "pyshex 0.9.0 O19-single-as-printed.ttl conforms=False   Testing <https://storage.example/data/.shapetree> against shape https://w3id.org/shapetrees#ManagerShape     Testing <https://storage.example/da",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "reported the manager as not conforming; the assignment has no rdf:type value",
+    "output": "│ <https://storage.example/data/.shapetree> │ st:ManagerShape │ FAIL   │ property st:hasAssi… │\n<https://storage.example/data/.shapetree>@st:ManagerShape FAIL\n  <https://storage.example/data/.shapetree> does not conform to st:ManagerShape\n  └── property st:hasAssignment value <https://storage.example/data/.shapetree#assignment1> does not conform to st:AssignmentShape",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three ShEx engines reject the specification's own manager examples against its schema, and accept them once 'a st:Assignment' is added to each assignment."
+ },
+ "SHAPE-TREES-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "an assignment that has st:shape but no st:focusNode (what the client steps of 5.2 produce when FN is absent)",
+   "text": "@prefix st: <https://w3id.org/shapetrees#> .\n@prefix ex: <http://www.example/ns/ex#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@base <http://ex.org/> .\n<#shape-no-focus> a st:Assignment ; st:assigns ex:T ; st:manages <http://ex.org/m> ; st:hasRootAssignment <#shape-no-focus> ; st:shape ex:S .",
+   "file": "cases/O21-assignments.ttl"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (shex-validate)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "rejected: the focus-node and shape properties must come together",
+    "output": "  \"type\": \"Failure\",\n(exit 1)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyShEx",
+    "version": "0.9.0",
+    "behaviour": "reported not conforming",
+    "output": "pyshex 0.9.0 O21-assignments.ttl conforms=False   Testing <http://ex.org/#shape-no-focus> against shape https://w3id.org/shapetrees#AssignmentShape     Triples:       <http://ex.org/#shape-no-focus>",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "reported not conforming (focus node property missing)",
+    "output": "│ <http://ex.org/#shape-no-focus> │ st:AssignmentShape │ FAIL   │ property st:focusNo… │\n<http://ex.org/#shape-no-focus>@st:AssignmentShape FAIL\n  <http://ex.org/#shape-no-focus> does not conform to st:AssignmentShape: property st:focusNode: expected exactly 1 value, found 0 (at @st:AssignmentShape~st:focusNode)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The specification's AssignmentShape rejects an assignment with a shape but no focus node in all three ShEx engines, while the 5.2 client steps can produce exactly that (the client algorithm itself could not be run; no implementation exists)."
+ },
+ "SHAPE-TREES-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "a container tree whose st:contains names a malformed tree by IRI",
+   "text": "@prefix st: <https://w3id.org/shapetrees#> .\n@prefix ex: <http://www.example/ns/ex#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@base <http://ex.org/> .\n<#Parent> a st:ShapeTree ; st:expectsType st:Container ; st:contains <#Bad> .\n<#Bad> st:expectsType \"banana\" ; st:shape \"not an IRI\" ; st:contains 42 .",
+   "file": "cases/O22-trees.ttl"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (shex-validate)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "accepted the parent although the contained tree has no type, a bogus expectsType and a literal as shape",
+    "output": "  \"type\": \"ShapeTest\",\n(exit 0)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyShEx",
+    "version": "0.9.0",
+    "behaviour": "reported the parent as conforming",
+    "output": "pyshex 0.9.0 O22-trees.ttl conforms=True",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "reported the parent as conforming",
+    "output": "│ <http://ex.org/#Parent> │ st:ShapeTreeShape │ OK     │ Shape passed <http:/… │\n  Shape passed <http://ex.org/#Parent>@st:ShapeTreeShape",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "A tree that contains an IRI naming a completely malformed tree still conforms to ShapeTreeShape in all three engines, because every IRI satisfies the second alternative of LocalOrExternalShape (checked directly, the malformed tree itself fails)."
+ },
+ "SHAPE-TREES-O23": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the specification source, built with Bikeshed (figure 'ShEx Schema for a Shape Tree' shows schema lines 7-28)",
+   "text": "path: shapetrees-schema.shex\nshow: 7-28\n(schema lines 30-35 define <#ReferenceShape>; the other figures show 37-49, 51-54 and 56-65)",
+   "file": "bs/index.bs"
+  },
+  "impls": [
+   {
+    "tool": "Bikeshed",
+    "version": "9.0.0",
+    "behaviour": "built the page as written; the only place ReferenceShape appears in the page is the reference 'st:references @<#ReferenceShape>', its definition is in no figure",
+    "output": "  show: 7-28\n  show: 37-49\n    show: 56-65\n    show: 51-54\n-- occurrences of 'ReferenceShape' in the generated page:\n1\n1231:  st:references @&lt;#ReferenceShape> * ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Building the specification with Bikeshed reproduces the flaw: the schema figure ends before ReferenceShape, so the rendered page uses ReferenceShape but never shows it."
+ },
+ "SHAPE-TREES-O26": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the published vocabulary, plus one added axiom saying that Container, Resource and NonRDFResource are three different things",
+   "text": "st:expectsType rdfs:range [ owl:oneOf ( :Container :Resource ) ] .   (published)\n:NonRDFResourceTree :expectsType :NonRDFResource .   (published)\n[] a owl:AllDifferent ; owl:distinctMembers ( :Container :Resource :NonRDFResource ) .   (added)",
+   "file": "cases/O26-vocab-plus-distinct.ttl"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT / HermiT",
+    "version": "ROBOT 1.9.11 (bundled HermiT)",
+    "behaviour": "published vocabulary alone: consistent; with the three values distinct: ontology reported inconsistent",
+    "output": "2026-12-19 12:33:24,599 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations\n(exit 1)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / JFact",
+    "version": "ROBOT 1.9.11 (bundled JFact)",
+    "behaviour": "same as HermiT: inconsistent once the three values are distinct",
+    "output": "2026-12-19 12:33:25,805 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations\n(exit 1)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / ELK",
+    "version": "ROBOT 1.9.11 (bundled ELK)",
+    "behaviour": "no complaint (ELK is an EL-profile reasoner without disjunction, so it does not derive the contradiction)",
+    "output": "(exit 0)",
+    "cluster": "B"
+   },
+   {
+    "tool": "ROBOT / Whelk",
+    "version": "ROBOT 1.9.11 (bundled Whelk)",
+    "behaviour": "no complaint, same reason as ELK (EL-only reasoner)",
+    "output": "(exit 0)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The two full OWL DL reasoners derive the contradiction; the two EL-only reasoners miss it because of their profile, not because of the flaw.",
+  "summary": "Read literally, the range of expectsType allows only Container and Resource, so the vocabulary's own NonRDFResourceTree forces NonRDFResource to equal one of them; HermiT and JFact report an inconsistency as soon as the three values are declared different (ELK and Whelk cannot see it for profile reasons)."
+ },
+ "SHAPE-TREES-O27": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the published vocabulary plus data in the style of the specification's examples",
+   "text": "data:assignment1 a :Assignment ; :manages data:task48 ; :shape ex:S ; :focusNode data:f .\ndata:descSet :usesLanguage \"en\"^^xsd:language .\ndata:ref a :Reference ; :referencesShapeTree data:TreeB ; :viaPredicate ex:hasTask .\ndata:TreeB a :ShapeTree .",
+   "file": "cases/O27-vocab-plus-data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (OWL 2 RL closure over rdflib)",
+    "version": "owlrl 7.6.2, rdflib 7.6.0",
+    "behaviour": "infers that the assignment is also a Manager and a ShapeTree, and that descSet is a member of the class ShapeTreeDecoratorIndex, which is declared nowhere; accepts IRI values for the 'datatype' properties without complaint",
+    "output": "assignment1 inferred types: ['https://w3id.org/shapetrees#Assignment', 'https://w3id.org/shapetrees#Manager', 'https://w3id.org/shapetrees#ShapeTree']\ndescSet inferred types: ['https://w3id.org/shapetrees#ShapeTreeDecoratorIndex']\nTreeB inferred types: ['https://w3id.org/shapetrees#ShapeTree']",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / HermiT (OWL API)",
+    "version": "ROBOT 1.9.11",
+    "behaviour": "infers the same wrong types; the OWL API silently rewrites the viaPredicate statement (IRI value on a datatype property) into an annotation and declares usesLanguage as an object property but keeps a data-property assertion on it",
+    "output": "267:ClassAssertion(:Manager data:assignment1)\n268:ClassAssertion(:ShapeTree data:assignment1)\n275:ClassAssertion(:ShapeTreeDecoratorIndex data:descSet)\n284:AnnotationAssertion(:viaPredicate data:ref ex:hasTask)\n42:Declaration(DataProperty(:viaPredicate))\n277:AnnotationAssertion(:viaPredicate data:ref ex:hasTask)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Both reasoners draw the wrong domain conclusions; the OWL API additionally repairs the datatype-property slip, which owlrl ignores.",
+  "summary": "Applying the vocabulary as published makes every assignment with st:manages a Manager and with st:shape a ShapeTree, and puts the object of usesLanguage into an undeclared class; the OWL API repairs the datatype-property slip quietly."
+ },
+ "SHAPE-TREES-O28": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the specification's project-tree.ttl, VirtualIssueTree as printed (expects a Container), checked against a plain RDF resource issue-1",
+   "text": "<#VirtualIssueTree>\n  a st:ShapeTree ;\n  st:expectsType st:Container ;\n  st:shape ex:IssueShape ;\n  st:references [ ... st:NonRDFResourceTree ... ] .\n(the other virtual trees expect st:Resource)",
+   "file": "cases/O28-project-tree-javans.ttl"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (main)",
+    "behaviour": "rejects the issue as a plain resource when the tree expects a Container, accepts it when the tree expects a Resource like its sibling trees",
+    "output": "== cases/O28-project-tree-javans.ttl\nVirtualIssueTree expects http://www.w3.org/ns/shapetrees#Container; plain RDF resource issue-1 -> valid=false message=Resource type RESOURCE is invalid. Expected http://www.w3.org/ns/shapetrees#Container\nVirtualTaskTree expects http://www.w3.org/ns/shapetrees#Resource; plain RDF resource issue-1 -> valid=true\n== cases/O28-project-tree-issue-as-resource.ttl\nVirtualIssueTree expects http://www.w3.org/ns/shapetrees#Resource; plain RDF resource issue-1 -> valid=true\nVirtualTaskTree expects http://www.w3.org/ns/shapetrees#Resource; plain RDF resource issue-1 -> valid=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With VirtualIssueTree as printed (expects a Container), the reference implementation rejects the issues drawn in the figure as plain resources; changing it to Resource makes them valid."
+ },
+ "SHAPE-TREES-O29": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the specification's project-tree.ttl and manager-multiple.ttl loaded together",
+   "text": "project-tree.ttl:      PREFIX ex: <http://www.example.com/ns/ex#>\nmanager-multiple.ttl:  PREFIX ex: <http://www.example/ns/ex#>\nassignments assign ex:DataCollectionTree, ex:ProjectCollectionTree (defined nowhere)",
+   "file": "cases/O29-q1.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib (SPARQL)",
+    "version": "7.6.0",
+    "behaviour": "finds two different ex: namespaces in the same examples; none of the assigned trees is described as a shape tree in the data, and no assignment shape is the shape of a tree",
+    "output": "http://www.example.com/ns/ex#\nhttp://www.example/ns/ex#\n2 | 0 | 2 | 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena arq",
+    "version": "6.3.0",
+    "behaviour": "same answers",
+    "output": "| \"http://www.example.com/ns/ex#\" |\n| \"http://www.example/ns/ex#\"     |\n| 2             | 0                          | 2                | 0                           |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The specification's examples do not fit together: two different ex: namespaces are in use, and the trees and shapes named by the assignments are not those defined in the project tree, as both SPARQL engines show."
+ },
+ "SHAPE-TREES-O30": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "a resource linked to a description set with st:describedBy (the property named only in the vocabulary and the snippet, not in the text)",
+   "text": "data:resource :describedBy data:project-en .",
+   "file": "cases/O30-vocab-plus-data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl",
+    "version": "7.6.2",
+    "behaviour": "the vocabulary alone fixes the property: the object is inferred to be a DescriptionSet",
+    "output": "resource inferred types: []\nproject-en inferred types: ['https://w3id.org/shapetrees#DescriptionSet']",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / HermiT",
+    "version": "ROBOT 1.9.11",
+    "behaviour": "same inference",
+    "output": "ClassAssertion(:DescriptionSet data:project-en)\nObjectPropertyAssertion(:describedBy data:resource data:project-en)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The unnamed property in section 7.2 has no effect on software: the vocabulary and the snippet fix st:describedBy, and the reference implementation has no description-set support at all (a search of its source finds none)."
+ },
+ "SHAPE-TREES-O31": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the specification source, section 8 (Managed Container), built with Bikeshed",
+   "text": "A Managed Container MAY be an [=Instance Root=] or hierarchically nested within the resource hierarchy ...",
+   "file": "bs/index.bs"
+  },
+  "impls": [
+   {
+    "tool": "Bikeshed",
+    "version": "9.0.0",
+    "behaviour": "links the term to nothing and warns that no definition of 'instance root' exists",
+    "output": "LINE 1860:15: No 'dfn' refs found for 'instance root' that are marked for export.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Bikeshed, the tool that builds the specification, reports that the term 'Instance Root' used in section 8 has no definition anywhere (the reference implementation's source does not contain the term either)."
+ },
+ "SHAPE-TREES-O32": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "unplant the root assignment of /data/ when the member f.ttl was planted separately (its only assignment is its own root)",
+   "text": "/data/.shapetree : a1 (tree Root, root assignment a1)\n/data/f.ttl.shapetree : own (tree Other, root assignment own)\nDELETE /data/.shapetree",
+   "file": "cases/java/Driver3.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java",
+    "version": "0.9.12-SNAPSHOT (main)",
+    "behaviour": "crashes with a null-pointer error because no assignment with that root exists on f.ttl; nothing is removed",
+    "output": "unplant root assignment a1 at /data/: java.lang.NullPointerException: Cannot invoke \"com.janeirodigital.shapetrees.core.validation.ShapeTreeAssignment.getShapeTree()\" because \"assignmentToRemove\" is null\n  manager http://ex/data/f.ttl.shapetree :\n      assignment ; assigns http://ex/t#Other\n  manager http://ex/data/.shapetree :\n      assignment ; assigns http://ex/t#Root",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "When the member has no assignment whose root is the one being removed, the reference implementation, which follows the step literally, fails with a null-pointer error instead of skipping or reporting a clean error."
+ },
+ "WOT-TD-O3": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 4, second tab: an event form with op given as a single string, where Table 31 says the default is an array of both operations",
+   "text": "\"events\": {\"overheating\": {\"data\": {\"type\": \"string\"},\n  \"forms\": [{\"op\": \"subscribeevent\", \"href\": \"https://mylamp.example.com/oh\",\n             \"contentType\": \"application/json\", \"subprotocol\": \"longpoll\"}]}}",
+   "file": "cases/O3-ex4-tab2-op-string.td.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv (TD JSON Schema)",
+    "version": "8.20.0",
+    "behaviour": "valid for all three variants: op omitted, op as a string, op as an array",
+    "output": "O3-ex4-tab2-op-string.td.json ajv 8.20.0 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema (TD JSON Schema)",
+    "version": "4.26.0",
+    "behaviour": "valid for all three variants",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyshacl (TD SHACL shapes on the JSON-LD form)",
+    "version": "0.40.2 with rdflib 7.6.0",
+    "behaviour": "conforms for all three variants",
+    "output": "pyshacl 0.40.2 td-validation(main) conforms=True violations=0",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot",
+    "version": "td-tools 0.9.0 / core 0.9.2",
+    "behaviour": "subscribes and unsubscribes equally well with op omitted, op as a string, or op as an array (the stop step reuses the same form)",
+    "output": "O3-ex4-tab2-op-string.td.json\n  subscribe via form op=\"subscribeevent\"\n  subscribeEvent ok\n  unsubscribe via form op=\"subscribeevent\"\n  stop (unsubscribe) ok",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The string form of op in Example 4's second tab and the array default in Table 31 make no difference to any tool: the schema validators accept both and node-wot subscribes and unsubscribes with either."
+ },
+ "WOT-TD-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 9 completed (titles as a map from language to text), and the same TD with titles read literally as a map of maps",
+   "text": "\"titles\": {\"en\": \"MyThing\", \"de\": \"MeinDing\", ...}        (Example 9)\n\"titles\": {\"en\": {\"de\": \"MeinDing\"}, \"de\": {\"en\": \"MyThing\"}}   (literal \"Map of MultiLanguage\")",
+   "file": "cases/O5-titles-map-of-maps.td.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv (TD JSON Schema)",
+    "version": "8.20.0",
+    "behaviour": "accepts Example 9 and rejects the map of maps (titles must hold plain strings)",
+    "output": "O5-ex9-completed.td.json ajv 8.20.0 VALID\nO5-titles-map-of-maps.td.json ajv 8.20.0 INVALID {\"instancePath\":\"/titles/en\",\"schemaPath\":\"#/definitions/titles/additionalProperties/type\",\"keyword\":\"type\",\"params\":{\"type\":\"string\"},\"mess",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema (TD JSON Schema)",
+    "version": "4.26.0",
+    "behaviour": "same as ajv: Example 9 valid, map of maps invalid",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID\npython-jsonschema 4.26.0 TD JSON Schema: INVALID: {'en': 'MyThing'} is not of type 'string'",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot",
+    "version": "td-tools 0.9.0 / core 0.9.2",
+    "behaviour": "parses both without any check",
+    "output": "O5-ex9-completed.td.json node-wot td-tools 0.9.0: parsed; titles = {\"en\":\"MyThing\",\"de\":\"MeinDing\",\"ja\":\"私の物\",\"zh-Hans\":\"我的东西\",\"zh-Hant\":\"我的東西\"}\nO5-titles-map-of-maps.td.json node-wot td-tools 0.9.0: parsed; titles = {\"en\":{\"de\":\"MeinDing\"},\"de\":{\"en\":\"MyThing\"}}",
+    "cluster": "B"
+   },
+   {
+    "tool": "pyshacl (TD SHACL shapes on the JSON-LD form)",
+    "version": "0.40.2 with rdflib 7.6.0",
+    "behaviour": "conforms for both (the JSON-LD reader silently drops the nested values, so nothing is left to check)",
+    "output": "rdflib 7.6.0 JSON-LD triples: 16\npyshacl 0.40.2 td-validation(main) conforms=True violations=0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The two JSON Schema validators apply the intended reading (a map from language to text); node-wot and the SHACL route do not check the shape of titles at all.",
+  "summary": "No tool reads 'Map of MultiLanguage' literally as a map of maps: Example 9 is accepted everywhere and the validators that check the member insist on plain strings."
+ },
+ "WOT-TD-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 34 completed: uriVariables with a member named unit, which is also a DataSchema term",
+   "text": "\"uriVariables\": {\n  \"city\": {\"type\": \"string\", \"description\": \"...\"},\n  \"unit\": {\"type\": \"string\", \"enum\": [\"fahrenheit_value\",\"celsius_value\"], \"description\": \"...\"}\n},\n\"forms\": [{\"href\": \"http://example.org/weather/{city}/{?unit}\", \"htv:methodName\": \"GET\"}]",
+   "file": "cases/O6-ex34-completed.td.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv (TD JSON Schema)",
+    "version": "8.20.0",
+    "behaviour": "valid",
+    "output": "O6-ex34-completed.td.json ajv 8.20.0 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema (TD JSON Schema)",
+    "version": "4.26.0",
+    "behaviour": "valid",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyshacl (TD SHACL shapes on the JSON-LD form)",
+    "version": "0.40.2 with rdflib 7.6.0",
+    "behaviour": "conforms; unit is taken as a variable name",
+    "output": "pyshacl 0.40.2 td-validation(main) conforms=True violations=0",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot",
+    "version": "td-tools 0.9.0 / core 0.9.2",
+    "behaviour": "parses; keeps city and unit as uri variables",
+    "output": "O6-ex34-completed.td.json node-wot td-tools 0.9.0: parsed; properties.weather.uriVariables = {\"city\":{\"type\":\"string\",\"description\":\"City name to find the weather information for\"},\"unit\":{\"type\":\"string\",\"enum\":[\"fahrenheit_value",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool accepts Example 34 and treats unit as an ordinary variable name, although the literal definition of Map (names that are not terms of any vocabulary) would exclude it."
+ },
+ "WOT-TD-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a bare Term where a DataSchema is expected, and the empty Object where an Array is expected",
+   "text": "\"properties\": {\"p\": \"unit\"}\n\"links\": {}",
+   "file": "cases/O7-bare-term-as-dataschema.td.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv (TD JSON Schema)",
+    "version": "8.20.0",
+    "behaviour": "rejects both: a string is not an object, and {} is not an array",
+    "output": "O7-bare-term-as-dataschema.td.json ajv 8.20.0 INVALID {\"instancePath\":\"/properties/p\",\"schemaPath\":\"#/type\",\"keyword\":\"type\",\"params\":{\"type\":\"object\"},\"message\":\"must be object\"}\nO7-empty-object-as-array.td.json ajv 8.20.0 INVALID {\"instancePath\":\"/links\",\"schemaPath\":\"#/properties/links/type\",\"keyword\":\"type\",\"params\":{\"type\":\"array\"},\"message\":\"must be array\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema (TD JSON Schema)",
+    "version": "4.26.0",
+    "behaviour": "rejects both",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: INVALID: 'unit' is not of type 'object'\npython-jsonschema 4.26.0 TD JSON Schema: INVALID: {} is not of type 'array'",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot",
+    "version": "td-tools 0.9.0 / core 0.9.2",
+    "behaviour": "crashes on the bare term (a string treated as a schema object); quietly keeps the empty object as links",
+    "output": "O7-bare-term-as-dataschema.td.json node-wot td-tools 0.9.0: REJECTED: Cannot create property 'readOnly' on string 'unit'\nO7-empty-object-as-array.td.json node-wot td-tools 0.9.0: parsed; links = {}",
+    "cluster": "B"
+   },
+   {
+    "tool": "pyshacl (TD SHACL shapes on the JSON-LD form)",
+    "version": "0.40.2 with rdflib 7.6.0",
+    "behaviour": "conforms in both cases (the RDF form no longer contains the offending values)",
+    "output": "pyshacl 0.40.2 td-validation(main) conforms=True violations=0\npyshacl 0.40.2 td-validation(main) conforms=True violations=0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Only the JSON Schema validators check the shape of the values and they reject what the literal Instance Relation would allow; node-wot and the SHACL route do not check it.",
+  "summary": "Software does not use the loose 'instance of' definition: the JSON Schema validators reject a bare term as a DataSchema and an empty object as an array, while the other tools simply do not check."
+ },
+ "WOT-TD-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 23 completed as printed (member written \"action\", required on the affordance), against the same TD with actions",
+   "text": "\"action\": {\n  \"on\":  {\"required\": [\"auth\"], \"forms\": [{\"href\": \"https://example.com/on\"}]},\n  \"off\": {\"forms\": [{\"href\": \"https://example.com/off\"}]}\n}",
+   "file": "cases/O8-ex23-as-printed.td.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv (TD JSON Schema)",
+    "version": "8.20.0",
+    "behaviour": "valid as printed and valid corrected: the misspelled member is just an unknown member",
+    "output": "O8-ex23-as-printed.td.json ajv 8.20.0 VALID\nO8-ex23-corrected.td.json ajv 8.20.0 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jsonschema (TD JSON Schema)",
+    "version": "4.26.0",
+    "behaviour": "valid as printed and corrected",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot",
+    "version": "td-tools 0.9.0 / core 0.9.2",
+    "behaviour": "as printed the Thing has no actions at all (on and off are lost); corrected, both actions are there",
+    "output": "O8-ex23-as-printed.td.json node-wot td-tools 0.9.0: actions=[] ; unknown member \"action\"=[\"on\",\"off\"]\nO8-ex23-corrected.td.json node-wot td-tools 0.9.0: actions=[\"on\",\"off\"] ; unknown member \"action\"=absent",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Examples 22 and 23 pass every validator but contain no actions for software: the member is spelled \"action\", so node-wot sees an empty actions list until it is corrected (the SHACL route was left out because its stricter shape file also rejects the abbreviated example for unrelated reasons)."
+ },
+ "WOT-TD-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 20 completed: an apikey scheme with in=uri whose variable adminKey appears in the form href but not in uriVariables",
+   "text": "\"securityDefinitions\": {\"apikey_key\": {\"scheme\": \"apikey\", \"in\": \"uri\", \"name\": \"adminKey\"}},\n\"security\": \"apikey_key\",\n\"properties\": {\"status\": {\"type\": \"string\",\n  \"forms\": [{\"href\": \"https://example.com/{adminKey}/status\"}]}}",
+   "file": "cases/O9-ex20-security-only.td.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot",
+    "version": "td-tools 0.9.0 / core 0.9.2",
+    "behaviour": "refuses to read: the variable is not found among the uriVariables of the affordance or the Thing; once uriVariables declares adminKey the request goes out with the key filled in",
+    "output": "O9-ex20-security-only.td.json uriVariables={\"adminKey\":\"K123\"} -> readProperty failed: CoreHelpers one or more uriVariables were not found under neither 'undefined' Thing Interaction nor 'Ex20' Thing\nO9-ex20-with-uriVariables.td.json uriVariables={\"adminKey\":\"K123\"} -> client received href https://example.com/K123/status",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv (TD JSON Schema)",
+    "version": "8.20.0",
+    "behaviour": "valid, no check of template variables",
+    "output": "O9-ex20-security-only.td.json ajv 8.20.0 VALID",
+    "cluster": "B"
+   },
+   {
+    "tool": "python-jsonschema (TD JSON Schema)",
+    "version": "4.26.0",
+    "behaviour": "valid",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID",
+    "cluster": "B"
+   },
+   {
+    "tool": "pyshacl (TD SHACL shapes on the JSON-LD form)",
+    "version": "0.40.2 with rdflib 7.6.0",
+    "behaviour": "conforms",
+    "output": "pyshacl 0.40.2 td-validation(main) conforms=True violations=0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "node-wot enforces the rule of 6.3.9.1 (variables must be declared in uriVariables) and so cannot use Example 20; the validators accept it.",
+  "summary": "Example 20, which declares its template variable only in the security scheme, is valid for every validator but cannot be used with node-wot, which insists on 6.3.9.1's uriVariables."
+ },
+ "WOT-TD-O10": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "the templates of Examples 32 and 40 expanded with the values the prose uses",
+   "text": "Ex32: http://example.org/weather/{?lat,long}   with lat=35, lon=139\nEx40: https://mything.example.com/properties{?unitSystem}   with unitSystem=metric (enumeration: metric_value, ...)",
+   "file": "cases/o10.py"
+  },
+  "impls": [
+   {
+    "tool": "python uritemplate (RFC 6570)",
+    "version": "4.2.0",
+    "behaviour": "expands the template as written: long is used, so the prose's lon is dropped; metric is not in the enumeration",
+    "output": "  variables as the template names them  lat=35,long=139 -> http://example.org/weather/?lat=35&long=139\n  variables as the prose names them     lat=35,lon=139  -> http://example.org/weather/?lat=35\n  value 'metric' against the uriVariables schema of Example 40: INVALID ('metric' is not one of ['metric_value', 'imperial_value', 'uscustomary_value'])\n  value 'metric_value' against the uriVariables schema of Example 40: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "url-template and uri-templates (npm)",
+    "version": "3.3.0 / 0.2.0",
+    "behaviour": "identical expansions; ajv 8.20.0 rejects metric as well",
+    "output": "Ex32 lat=35,lon=139  -> http://example.org/weather/?lat=35 | uri-templates: http://example.org/weather/?lat=35\nEx40 unitSystem=metric -> https://mything.example.com/properties?unitSystem=metric | uri-templates: https://mything.example.com/properties?unitSystem=metric\nEx40 value \"metric\" against the uriVariables schema: INVALID (must be equal to one of the allowed values)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Tools do what the examples literally say: with the template's variable long the prose's lon=139 vanishes from the URL, and metric is not a valid unitSystem; the examples are slips with no effect on software."
+ }
+}

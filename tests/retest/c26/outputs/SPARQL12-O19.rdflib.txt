@@ -1,0 +1,6 @@
+interleaved.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 31), (line:2, col:1)
+one.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+two_diff.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+two_diff_tt.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+two_diff_tt_rev.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+two_same.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)

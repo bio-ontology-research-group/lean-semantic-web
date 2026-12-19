@@ -1,0 +1,5 @@
+repeated set item in authentication (same string twice) -> ACCEPTED; authentication = ['did:example:123#k', 'did:example:123#k'] ; alsoKnownAs = None
+authentication is a single string, not an array -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | authentication |   Input should be a valid list [type=list_type, inp
+alsoKnownAs is a single string, not an array -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | alsoKnownAs |   Input should be a valid list [type=list_type, input_
+id is the number 5 -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Input should be a valid string [type=string_type, input_value
+controller is a number -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | controller.0 |   Input should be a valid string [type=string_type, i

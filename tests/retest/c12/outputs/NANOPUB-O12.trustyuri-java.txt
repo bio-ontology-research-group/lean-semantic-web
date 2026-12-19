@@ -1,0 +1,9 @@
+trustyuri-java 1.24.1 datatype-int1.RA5fsw7Zno_l__3D_bb-fPTz52CAhAWlknPvEqblNt1zk.ttl -> correct hash
+trustyuri-java 1.24.1 datatype-string1.RA8B9vxcgh9IgnoVKPAlErVDFS2r_bRG4eYrWNS-R5MvA.ttl -> correct hash
+trustyuri-java 1.24.1 duplicates1.RAFuESz5mmMo_eMyGvVvXTFjhPFrR2x5lbNBlUS-s10q0.ttl -> correct hash
+trustyuri-java 1.24.1 file2.FAT-NmyX72cnFIf9aCx-TvoSIzgnLBLfZgA638PsbAZK8.txt -> correct hash
+trustyuri-java 1.24.1 language-de1.RAalZIsk4BTDcuA_hvKuCo6s6MFkDyX7210Z9epifEw9s.ttl -> correct hash
+trustyuri-java 1.24.1 literals1.RAmlIKbud0SUy-7wuH9zwuuQSaGp8Doyd1RM4N3RoPoEk.ttl -> correct hash
+trustyuri-java 1.24.1 nanopub1.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8.nq -> correct hash
+trustyuri-java 1.24.1 sorting1.RAJ8oOBI5SUieR_rIlCJRU5p2PtcSQS_jNmeYJwlfQVu0.nq -> correct hash
+trustyuri-java 1.24.1 whitespace.RA9GZZpn3DbLz2UK3vbJbSUY_-p1K-wc-2CVEAvDv2ZRA.ttl -> correct hash

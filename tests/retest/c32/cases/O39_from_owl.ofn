@@ -1,0 +1,11 @@
+Prefix(:=<http://purl.obolibrary.org/obo/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://purl.obolibrary.org/obo/t39.owl>
+Declaration(Class(:T_0000001))
+Declaration(Class(:T_0000002))
+Declaration(Class(:T_0000003))
+Declaration(ObjectProperty(:r))
+DisjointClasses(ObjectSomeValuesFrom(:r :T_0000003) ObjectSomeValuesFrom(:r :T_0000002))
+DisjointClasses(ObjectSomeValuesFrom(:r :T_0000001) ObjectSomeValuesFrom(:r :T_0000002))
+SubClassOf(ObjectUnionOf(:T_0000001 :T_0000002) :T_0000003)
+)

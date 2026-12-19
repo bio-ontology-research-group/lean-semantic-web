@@ -1,0 +1,9 @@
+jsonschema 4.26.0
+o11.td.json VALID
+o11.td.json ajv 8.20.0 VALID
+content-type npm 1.0.5
+" application/td+json" -> {"parameters":{},"type":"application/td+json"}
+"application/td+json" -> {"parameters":{},"type":"application/td+json"}
+node-wot td-tools 0.9.0 parseTD link types: [" application/td+json"," application/td+json"]
+python stdlib email.message 3.12.12 ' application/td+json' -> get_content_type: application/td+json
+python stdlib email.message 3.12.12 'application/td+json' -> get_content_type: application/td+json

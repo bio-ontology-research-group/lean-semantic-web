@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "<work>/shacl/wild/py/v/bin/pyshacl", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/cli.py", line 348, in main
+    is_conform, v_graph, v_text = validate(data_graph, **validator_kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/entrypoints.py", line 193, in validate
+    loaded_dg = load_from_source(
+                ^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/rdfutil/load.py", line 498, in load_from_source
+    dest_g.parse(source=cast(IO[bytes], _source), format=rdf_format, publicID=parser_base_uri)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/graph.py", line 1669, in parse
+    raise se
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/graph.py", line 1660, in parse
+    parser.parse(source, self, **args)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 2034, in parse
+    p.loadStream(stream)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 492, in loadStream
+    return self.loadBuf(stream.read())  # Not ideal
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 498, in loadBuf
+    self.feed(buf)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 524, in feed
+    i = self.directiveOrStatement(s, j)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 545, in directiveOrStatement
+    return self.checkDot(argstr, j)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 1227, in checkDot
+    self.BadSyntax(argstr, j, "expected '.' or '}' or ']' at end of statement")
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 1743, in BadSyntax
+    raise BadSyntax(self._thisDoc, self.lines, argstr, i, msg)
+rdflib.plugins.parsers.notation3.BadSyntax: at line 20 of <>:
+Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in:
+"...b'ample-ds:BeePopulation2022 .\n\nexample-dist:BeePopulation2023'^b'/biojson a dcat:Distribution .\n\nexample-dist:BeePopulation20'..."

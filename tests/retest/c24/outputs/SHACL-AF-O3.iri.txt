@@ -1,0 +1,68 @@
+### cases/SHACL-AF-O3/shapes-iri.ttl (data.ttl: ex:alice a ex:Person)
+##### pyshacl
+Traceback (most recent call last):
+  File "<work>/shacl/wild/py/v/bin/pyshacl", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/cli.py", line 348, in main
+    is_conform, v_graph, v_text = validate(data_graph, **validator_kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/entrypoints.py", line 243, in validate
+    conforms, report_graph, report_text = validator.run()
+                                          ^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/validator.py", line 340, in run
+    _is_conform, _reports = s.validate(executor, g, focus=on_focus_nodes)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/shape.py", line 758, in validate
+    c = constraint_component(self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/constraints/sparql/sparql_based_constraints.py", line 81, in __init__
+    query_helper.collect_prefixes()
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/helper/sparql_query_helper.py", line 184, in collect_prefixes
+    namespace.datatype == XSD.string
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'URIRef' object has no attribute 'datatype'
+##### jena
+PREFIX ex:   <http://example.com/ns#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:alice;
+                 sh:resultMessage              "constraint query ran and found a Person";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:alice
+               ]
+] .
+##### topbraid
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  true;
+  sh:result    [ rdf:type                      dash:FailureResult;
+                 sh:focusNode                  <http://example.com/ns#S>;
+                 sh:resultMessage              "Failed to create validator: Invalid SPARQL constraint (Line 1, column 30: Unresolved prefixed name: ex:Person):\nSELECT $this WHERE { $this a ex:Person }";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                <http://example.com/ns#S>
+               ]
+] .
+##### corese
+##### semops
+semops-wasm 0.35.0 shapeCount 1
+conforms false results 1
+{"focusNode":"http://example.com/ns#alice","value":"http://example.com/ns#alice","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"http://example.com/ns#S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"constraint query ran and found a Person"}

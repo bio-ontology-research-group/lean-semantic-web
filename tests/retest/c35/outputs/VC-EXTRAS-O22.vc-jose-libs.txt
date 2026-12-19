@@ -1,0 +1,9 @@
+-- A: VC 2.0 secured with JOSE, claims = the credential only
+   @transmute/verifiable-credentials verify: ACCEPTED, claims seen: iss,@context,type,issuer,validFrom,credentialSubject
+   did-jwt-vc verifyCredential: REJECTED: schema_error: @context is missing default context "https://www.w3.org/2018/credentials/v1"
+-- B: same plus a JWT claim named vc (spec says MUST NOT be present)
+   @transmute/verifiable-credentials verify: ACCEPTED, claims seen: iss,@context,type,issuer,validFrom,credentialSubject,vc
+   did-jwt-vc verifyCredential: REJECTED: schema_error: @context is missing default context "https://www.w3.org/2018/credentials/v1"
+-- C: same plus an unknown claim "foo" (spec says MUST be ignored)
+   @transmute/verifiable-credentials verify: ACCEPTED, claims seen: iss,@context,type,issuer,validFrom,credentialSubject,foo
+   did-jwt-vc verifyCredential: REJECTED: schema_error: @context is missing default context "https://www.w3.org/2018/credentials/v1"

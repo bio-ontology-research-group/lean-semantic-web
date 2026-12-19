@@ -1,0 +1,47 @@
+[
+  {
+    "@id": "ro-crate-metadata.json",
+    "@type": [
+      "http://schema.org/CreativeWork"
+    ],
+    "http://schema.org/about": [
+      {
+        "@id": "./"
+      }
+    ],
+    "http://purl.org/dc/terms/conformsTo": [
+      {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      }
+    ],
+    "http://schema.org/description": [
+      {
+        "@value": "RO-Crate Metadata Descriptor (this file)"
+      }
+    ]
+  },
+  {
+    "@id": "./",
+    "@type": [
+      "http://schema.org/Dataset"
+    ],
+    "http://schema.org/description": [
+      {
+        "@value": "The RO-Crate Root Data Entity"
+      }
+    ],
+    "http://schema.org/hasPart": [
+      {
+        "@id": "data1.txt"
+      },
+      {
+        "@id": "subfolder/"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@value": "Example RO-Crate"
+      }
+    ]
+  }
+]

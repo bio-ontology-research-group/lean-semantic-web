@@ -1,0 +1,4 @@
+issue request result = 'x'                                                     -> ACCEPTED
+issue request result = '/x'                                                    -> ACCEPTED
+issue request result = '' (empty string)                                       -> ACCEPTED
+issue request result = '/' (root pointer)                                      -> ACCEPTED

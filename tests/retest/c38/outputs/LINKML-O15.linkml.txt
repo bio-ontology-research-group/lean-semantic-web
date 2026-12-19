@@ -1,0 +1,28 @@
+### linkml-validate
+No issues found
+### linkml-lint
+  warning  Slot 'c' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'd' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'e' does not have recommended slot 'description'  (recommended)
+  warning  Type 'NonXsdType' does not have recommended slot 'description'  (recommended)
+  warning  Type 'NoUriType' does not have recommended slot 'description'  (recommended)
+  warning  Type 'ShexType' does not have recommended slot 'description'  (recommended)
+
+✖ Found 16 problems in 1 schema
+### gen-json-schema property types
+{'a': ['string', 'null'], 'b': ['integer', 'null'], 'c': ['string', 'null'], 'd': ['string', 'null'], 'e': ['string', 'null']}
+### gen-owl ranges
+### gen-shacl datatypes
+_:c14n0 sh:datatype ex:MyOwnDatatype ;
+	sh:nodeKind sh:Literal ;
+	sh:path ex:a .
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path ex:d .
+_:c14n3 sh:datatype linkml:DateOrDatetime ;
+	sh:nodeKind sh:Literal ;
+	sh:path ex:e .
+_:c14n4 sh:datatype xsd:integer ;
+	sh:nodeKind sh:Literal ;
+	sh:path ex:b .
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:path ex:c .

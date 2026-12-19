@@ -1,0 +1,36 @@
+N3-O6_prefix_in_formula.n3 OK
+    @prefix : <http://a.example/>.
+    @prefix ns1: <http://b.example/>.
+    
+    :s <urn:seen> ns1:says.
+    ns1:after <urn:seen> ns1:p.
+    :s ns1:says {
+        ns1:x ns1:y ns1:z.
+    }.
+    ns1:after ns1:p ns1:q.
+    :s <urn:seen> <urn:seen>.
+    ns1:after <urn:seen> <urn:seen>.
+    
+N3-O6_prefix_inside_only.n3 OK
+    @prefix : <http://a.example/>.
+    @prefix q: <http://b.example/>.
+    
+    :s <urn:seen> :says.
+    :after <urn:seen> q:p.
+    :s :says {
+        q:x :y :z.
+    }.
+    :after q:p :q.
+    :s <urn:seen> <urn:seen>.
+    :after <urn:seen> <urn:seen>.
+    
+N3-O6_base_in_formula.n3 OK
+    <http://a.example/dir/s> <urn:seen> <http://b.example/other/says>.
+    <http://b.example/other/after> <urn:seen> <http://b.example/other/p>.
+    <http://a.example/dir/s> <http://b.example/other/says> {
+        <http://b.example/other/x> <http://b.example/other/y> <http://b.example/other/z>.
+    }.
+    <http://b.example/other/after> <http://b.example/other/p> <http://b.example/other/q>.
+    <http://a.example/dir/s> <urn:seen> <urn:seen>.
+    <http://b.example/other/after> <urn:seen> <urn:seen>.
+    

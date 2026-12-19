@@ -1,0 +1,6 @@
+### rdflib 7.6.0 + owlrl 7.6.2 (OWL RL closure)
+types of mailto:corky@example.com: ['vcard:Email']
+vcard:Email owl:deprecated: [rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean'))]
+### Jena 3.13.1 infer --rdfs (output lines mentioning the address)
+<http://example.com/me/corky> <http://www.w3.org/2006/vcard/ns#hasEmail> <mailto:corky@example.com> .
+<mailto:corky@example.com> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/vcard/ns#Email> .

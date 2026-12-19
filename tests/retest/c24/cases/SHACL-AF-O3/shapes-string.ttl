@@ -1,0 +1,7 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.com/ns#> .
+ex: sh:declare [ sh:prefix "ex" ; sh:namespace "http://example.com/ns#" ] .
+ex:S a sh:NodeShape ; sh:targetNode ex:alice ;
+  sh:sparql [ sh:prefixes ex: ; sh:message "constraint query ran and found a Person" ;
+    sh:select """SELECT $this WHERE { $this a ex:Person }""" ] .

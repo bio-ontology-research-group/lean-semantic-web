@@ -1,0 +1,7 @@
+<http://example.com/policy/evaluationrequest/B11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/force/sotw#EvaluationRequest>  .
+<http://example.com/policy/evaluationrequest/B11> <https://w3id.org/force/sotw#evaluatedAction> <http://www.w3.org/ns/odrl/2/print>  .
+<http://example.com/policy/evaluationrequest/B11> <https://w3id.org/force/sotw#evaluatedTarget> <http://example.com/document/1234>  .
+<http://example.com/policy/evaluationrequest/B11> <https://w3id.org/force/sotw#requestParameter> _:Ne6ce82b143184c80a4bbe8480f0a7fce  .
+_:Ne6ce82b143184c80a4bbe8480f0a7fce <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/force/sotw#RequestParameter>  .
+_:Ne6ce82b143184c80a4bbe8480f0a7fce <https://w3id.org/force/sotw#describesFeature> <http://dbpedia.org/resource/Dots_per_inch>  .
+_:Ne6ce82b143184c80a4bbe8480f0a7fce <https://w3id.org/force/sotw#value> "1000"^^<http://www.w3.org/2001/XMLSchema#integer>  .

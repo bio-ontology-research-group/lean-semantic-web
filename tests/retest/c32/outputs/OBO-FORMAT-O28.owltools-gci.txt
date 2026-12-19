@@ -1,0 +1,9 @@
+## owltools 2024-09-08, org.obolibrary.macro.MacroExpansionGCIVisitor.createGCIOntology() on cases/O28_macro.ofn
+input: A SubClassOf (p only B); C SubClassOf (p some B); p expand_expression_to 'q some ?Y'
+GCI axioms produced: 1
+EquivalentClasses(ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/p> <http://purl.obolibrary.org/obo/B>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/q> <http://purl.obolibrary.org/obo/B>))
+
+## same, input with ONLY the universal use: A SubClassOf (p only B)
+GCI axioms produced: 0
+
+## ROBOT 1.9.11 expand uses SPARQL CONSTRUCT templates (not the Manchester '?Y' templates of section 7), so it does not implement the section 7 tables; see O28.robot-expand.txt

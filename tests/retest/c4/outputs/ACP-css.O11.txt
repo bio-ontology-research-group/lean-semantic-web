@@ -1,0 +1,6 @@
+[O11] PUT o11a.txt.acr -> HTTP 201
+[O11] GET /o11a.txt as anonymous -> HTTP 200
+[O11] GET /o11a.txt as https://alice.example/#me -> HTTP 200
+[O11-only] PUT o11b.txt.acr -> HTTP 201
+[O11-only] GET /o11b.txt as anonymous -> HTTP 401
+[O11-only] GET /o11b.txt as https://alice.example/#me -> HTTP 403

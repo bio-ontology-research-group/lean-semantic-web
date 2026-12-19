@@ -1,0 +1,8 @@
+Reading file file://./cases/DOL-O23.keep_p.dol
+### file name 'file://./cases/DOL-O23.keep_p.dol' does not match library name 'Lkeepp'
+Analyzing library Lkeepp
+logic CASL
+Analyzing spec Both
+Analyzing spec K
+*** Error: AnalysisStructured: Both keep p
+hets-server: user error (Stopped due to errors)

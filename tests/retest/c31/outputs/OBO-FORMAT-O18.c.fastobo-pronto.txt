@@ -1,0 +1,10 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format_version: 1.4
+ontology: t18
+
+[Term]
+id: T:0000001
+name: x
+
+pronto ERROR: ValueError could not find a parser to parse 'cases/NOBO-OBO-FORMAT-O18.c.obo'

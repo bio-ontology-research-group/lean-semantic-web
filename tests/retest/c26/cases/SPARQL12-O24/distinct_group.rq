@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT ?w (COUNT(?v) AS ?c) (COUNT(DISTINCT ?v) AS ?cd) { ?x :v ?v ; :w ?w } GROUP BY ?w

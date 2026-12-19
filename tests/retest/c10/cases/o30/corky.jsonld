@@ -1,0 +1,21 @@
+
+{
+  "@context": "http://www.w3.org/2006/vcard/ns",
+  "@id": "http://example.com/me/corky",
+  "@type": "Individual",
+  "fn": "Corky Crystal",
+  "nickname": "Corks",
+  "hasEmail": "mailto:corky@example.com",
+  "hasAddress": {
+    "@type": "Home",
+    "country-name": "Australia",
+    "locality": "WonderCity",
+    "postal-code": "5555",
+    "street-address": "111 Lake Drive"
+  },
+  "hasTelephone": {
+    "@type": [ "Home", "Voice" ],
+    "hasValue": "tel:+61755555555"
+  }
+}
+           

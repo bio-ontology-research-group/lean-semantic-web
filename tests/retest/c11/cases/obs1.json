@@ -1,0 +1,1 @@
+{"resourceType":"Observation","id":"ex1","status":"final","code":{"coding":[{"system":"http://loinc.org","code":"29463-7"}]},"subject":{"reference":"Patient/example"},"effectiveDateTime":"2020-01-01","valueQuantity":{"value":1e5,"unit":"kg"}}

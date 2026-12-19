@@ -1,0 +1,5 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> .
+<http://localhost:3157/s4/i> a ldes:EventStream ; tree:view <http://localhost:3157/s4/vA> .
+<http://localhost:3157/s4/other> a ldes:EventStream ; tree:view <http://localhost:3157/s4/i> .
+<http://localhost:3157/s4/other> tree:member ex:mI .
+ex:mI dct:created "2024-01-01T00:00:00Z" ; ex:from "page I itself (I used as view)" .

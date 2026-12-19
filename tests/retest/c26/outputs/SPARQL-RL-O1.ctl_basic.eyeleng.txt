@@ -1,0 +1,4 @@
+$ eyeleng --data data.ttl ctl_basic.srl
+:a :ok 1 .
+:b :ok 2 .
+:c :ok 2 .

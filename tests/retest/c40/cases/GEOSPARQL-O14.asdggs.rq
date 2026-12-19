@@ -1,0 +1,6 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?asDGGS ?viaWktCall WHERE {
+  BIND(geof:asDGGS("POINT(1 1)"^^geo:wktLiteral, <https://w3id.org/dggs/auspix>) AS ?asDGGS)
+  BIND(geof:asGeoJSON("POINT(1 1)"^^geo:wktLiteral) AS ?viaWktCall)
+}

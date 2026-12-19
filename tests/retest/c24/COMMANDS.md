@@ -1,0 +1,7 @@
+# Commands (batch c24, 19 Dec 2026)
+Work dir: . (HOME=work/home, TMPDIR=work/tmp, Java -Djava.io.tmpdir=work/tmp). Inputs in cases/, raw outputs in outputs/, wrappers in bin/, spec text extracts in spec/.
+Tools (reused read-only): Jena 6.3.0 (arq/shacl), Fuseki 6.3.0, Oxigraph server 0.5.14, pySHACL 0.40.2, TopBraid SHACL 1.5.0 (TB2 runner), Corese 4.6.2 (returns nothing for sh:sparql; ignored where it printed nothing).
+Newly installed here: npm semops-wasm-node 0.35.0 (Rust SHACL 1.0/1.2 engine, the only SHACL 1.2 implementation found; npm), shacl-engine 1.1.6, rdf-validate-shacl 0.7.0 (n3 2.13.12, rdf-ext), srl-engine (SHACL Rules only, not used); pip ldpatch 0.9 (sdist) in venv-ldp with rdflib 7.6.0.
+- NQSX-3/4/5: Fuseki (--mem --update, random port) and Oxigraph server on random ports (killed by pid afterwards); bin/nqsx3.sh <name> <port> <path>, bin/nqsx4.sh <port> <path>, curl for NQSX-5 (see outputs/NQSX-5.servers.txt).
+- NQSX-9: ldpatch 0.9 is Python 2 code. Copy of the sdist in ldpatch-src/ with ONLY mechanical Python 3 fixes: `from urllib import pathname2url` -> urllib.request, `ur'..'` -> `r'..'`, `except X, ex` -> `except X as ex`, unicode( -> str(, `.next()` -> next(), `type(txt) is str` -> bytes. bin/ldp.py graph patch (probe), bin/ldp_full.py (whole patch).
+- SHACL: bin/shacl_all.sh shapes.ttl data.ttl [pyshacl jena topbraid corese semops] (PYSHACL_ARGS=-a enables pySHACL advanced features; SEMOPS_MODE selects inference), bin/semops.js shapes data [mode], npm/rdfv.mjs (rdf-validate-shacl), npm/se.mjs (shacl-engine).

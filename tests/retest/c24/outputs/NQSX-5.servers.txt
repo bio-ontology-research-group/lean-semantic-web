@@ -1,0 +1,4 @@
+fuseki litsubj -> HTTP 200 { "head": { "vars": [ "p" , "o" ] } , "results": { "bindings": [ ] }}
+fuseki nested -> HTTP 200 { "head": { "vars": [ "r" , "s" , "o" ] } , "results": { "bindings": [ ] }}
+oxigraph litsubj -> HTTP 200 {"head":{"vars":["o","p"]},"results":{"bindings":[]}}
+oxigraph nested -> HTTP 200 {"head":{"vars":["o","r","s"]},"results":{"bindings":[]}}

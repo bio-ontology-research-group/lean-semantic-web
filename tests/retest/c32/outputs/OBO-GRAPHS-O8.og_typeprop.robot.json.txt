@@ -1,0 +1,52 @@
+{
+ "graphs": [
+  {
+   "id": "http://purl.obolibrary.org/obo/ogtype.owl",
+   "nodes": [
+    {
+     "id": "http://purl.obolibrary.org/obo/T_C",
+     "type": "CLASS"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/T_D",
+     "type": "CLASS"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/P",
+     "type": "PROPERTY",
+     "propertyType": "OBJECT"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/type",
+     "type": "PROPERTY",
+     "propertyType": "OBJECT"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/I",
+     "type": "INDIVIDUAL"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/J",
+     "type": "INDIVIDUAL"
+    }
+   ],
+   "edges": [
+    {
+     "sub": "http://purl.obolibrary.org/obo/T_C",
+     "pred": "http://purl.obolibrary.org/obo/type",
+     "obj": "http://purl.obolibrary.org/obo/T_D"
+    },
+    {
+     "sub": "http://purl.obolibrary.org/obo/I",
+     "pred": "type",
+     "obj": "http://purl.obolibrary.org/obo/T_D"
+    },
+    {
+     "sub": "http://purl.obolibrary.org/obo/I",
+     "pred": "http://purl.obolibrary.org/obo/type",
+     "obj": "http://purl.obolibrary.org/obo/J"
+    }
+   ]
+  }
+ ]
+}

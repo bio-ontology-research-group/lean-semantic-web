@@ -1,0 +1,17 @@
+rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O9-2017 passed = False
+   REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"
+   RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+   RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+   RECOMMENDED | ro-crate-1.2_54.0 | The Root Data Entity SHOULD use PropertyValue entities for identifiers (Science On Schema.org approach)
+   RECOMMENDED | ro-crate-1.2_55.1 | The Root Data Entity SHOULD specify datePublished to at least the precision of a day (YYYY-MM-DD)
+   RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+   RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+   RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O9-day passed = False
+   REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"
+   RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+   RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+   RECOMMENDED | ro-crate-1.2_54.0 | The Root Data Entity SHOULD use PropertyValue entities for identifiers (Science On Schema.org approach)
+   RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+   RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+   RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.

@@ -1,0 +1,3 @@
+<http://example.com/baseIRI/43> <http://example.com/ns#title> "City Views" .
+<http://example.com/baseIRI/43> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Album> .
+exit 0

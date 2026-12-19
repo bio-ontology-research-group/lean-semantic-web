@@ -1,0 +1,2 @@
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?metric ?dt WHERE { ?metric dqv:expectedDataType ?dt }

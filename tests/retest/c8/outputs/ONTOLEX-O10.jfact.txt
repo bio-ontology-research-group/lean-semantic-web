@@ -1,0 +1,12 @@
+### case a-as-printed
+loaded cases/ONTOLEX-O10-a-as-printed.ttl
+merged axioms=11 logical=6
+jfact consistent=true
+jfact entailed type http://example.org/o10#know_frame http://example.org/o10#EntryOrArgument = true
+jfact types(http://example.org/o10#know_frame)=[http://example.org/o10#EntryOrArgument, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#SyntacticFrame]
+### case b-frame-disjoint
+loaded cases/ONTOLEX-O10-b-frame-disjoint.ttl
+merged axioms=13 logical=8
+jfact consistent=false
+jfact ERROR in 'type http://example.org/o10#know_frame http://example.org/o10#EntryOrArgument': InconsistentOntologyException: Inconsistent ontology
+jfact ERROR in 'types http://example.org/o10#know_frame': InconsistentOntologyException: Inconsistent ontology

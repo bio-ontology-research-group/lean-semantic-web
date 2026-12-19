@@ -1,0 +1,3 @@
+rdflib 7.6.0
+query in word_order: []
+query in vocab_order: [('DBpedia_Geonames', 'DBpedia')]

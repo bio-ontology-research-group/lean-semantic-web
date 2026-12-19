@@ -1,0 +1,19 @@
+##### capital with data_bad (a=not a number, b=maybe)
+No issues found
+##### lower with data_bad (a=not a number, b=maybe)
+[ERROR] [data_bad.yaml/0] 'not a number' is not of type 'integer', 'null' in /a
+[ERROR] [data_bad.yaml/0] 'maybe' is not of type 'boolean', 'null' in /b
+[ERROR] [data_bad.yaml/0] 5 is not of type 'string', 'null' in /c
+##### capital, gen-pydantic first lines
+##### capital, SchemaView
+range Integer defined as type? False | as class? False
+integer in all_types: True
+--- linkml-lint capital.yaml
+  warning  Class has name 'C'  (standard_naming)
+  warning  Slot has name 'a'  (standard_naming)
+  warning  Slot has name 'b'  (standard_naming)
+  warning  Slot has name 'c'  (standard_naming)
+
+✖ Found 12 problems in 1 schema
+--- gen-pydantic capital.yaml (stdout+stderr)
+Exception: range: Integer

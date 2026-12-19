@@ -1,0 +1,2 @@
+{"@context":"https://www.w3.org/ns/lws/v1","id":"/alice/notes/","type":"Container","totalItems":1,
+ "items":[{"type":"DataResource","id":"/alice/notes/shoppinglist.txt","representations":[{"format":"text/plain","size":34}]}]}

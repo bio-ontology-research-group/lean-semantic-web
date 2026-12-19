@@ -1,0 +1,4 @@
+<http://example.org/n>
+        <http://example.org/flag>  <http://example.org/Yes>;
+        <http://example.org/fromActiveRule>
+                "ran" .

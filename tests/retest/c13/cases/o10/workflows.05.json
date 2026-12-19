@@ -1,0 +1,13 @@
+{
+  "@id": "workflow/workflow.svg",
+  "@type": ["File", "ImageObject"],
+  "encodingFormat":  ["image/svg+xml", {"@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/92"}],
+  "name": "Diagram of RetroPath2.0 workflow",
+  "about": {"@id": "workflow/workflow.knime"}
+},
+,
+{
+  "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/92",
+  "name": "Scalable Vector Graphics",
+  "@type": ["WebPage", "Standard"]
+}

@@ -1,0 +1,9 @@
+# ruby json-ld 3.3.2 (rdf 3.3.4) cases/stream/ex23.jsonld
+<https://greggkellogg.net/foaf#me> <http://schema.org/name> "Gregg Kellogg" <http://example.org/graph2> .
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> <http://example.org/graph2> .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman" <http://example.org/graph1> .
+<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .
+# ruby json-ld 3.3.2 (rdf 3.3.4) cases/stream/ex25.jsonld
+<https://greggkellogg.net/foaf#me> <http://schema.org/name> "Gregg Kellogg" .
+<https://www.rubensworks.net/#me> <http://schema.org/knows> <https://greggkellogg.net/foaf#me> .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman" .

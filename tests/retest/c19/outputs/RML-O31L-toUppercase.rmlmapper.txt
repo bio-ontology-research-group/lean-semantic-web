@@ -1,0 +1,15 @@
+12:55:48.647 [main] ERROR be.ugent.rml.cli.Main               .run(442) - Function with id http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase not found
+12:55:48.649 [main] ERROR be.ugent.rml.cli.Main               .run(478) - Function with id http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase not found
+be.ugent.idlab.knows.functions.agent.functionModelProvider.fno.exception.FunctionNotFoundException: Function with id http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase not found
+	at be.ugent.idlab.knows.functions.agent.AgentImpl.execute(AgentImpl.java:78)
+	at be.ugent.idlab.knows.functions.agent.AgentImpl.execute(AgentImpl.java:54)
+	at be.ugent.rml.functions.DynamicMultipleRecordsFunctionExecutor.execute(DynamicMultipleRecordsFunctionExecutor.java:85)
+	at be.ugent.rml.functions.AbstractSingleRecordFunctionExecutor.execute(AbstractSingleRecordFunctionExecutor.java:16)
+	at be.ugent.rml.termgenerator.LiteralGenerator.generate(LiteralGenerator.java:47)
+	at be.ugent.rml.Executor.generatePredicateObjectsForSubjects(Executor.java:504)
+	at be.ugent.rml.Executor.executeWithFunction(Executor.java:175)
+	at be.ugent.rml.Executor.execute(Executor.java:155)
+	at be.ugent.rml.cli.Main.run(Main.java:440)
+	at be.ugent.rml.cli.Main.main(Main.java:49)
+be.ugent.idlab.knows.functions.agent.functionModelProvider.fno.exception.FunctionNotFoundException: Function with id http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase not found
+exit 1

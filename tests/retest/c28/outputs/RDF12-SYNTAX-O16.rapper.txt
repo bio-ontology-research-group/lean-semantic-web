@@ -1,0 +1,16 @@
+== cases/RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf
+rapper: Error - URI RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf:4 - Property element 'p' has both property attributes and a node element content
+== cases/RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf
+rapper: Error - URI RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf:4 - Property element 'p' has both property attributes and a node element content
+== cases/RDF12-SYNTAX-O16.c_collection.rdf
+rapper: Error - URI RDF12-SYNTAX-O16.c_collection.rdf:4 - Property attributes cannot be used with rdf:parseType='Collection'
+== cases/RDF12-SYNTAX-O16.d_collection_nodeid.rdf
+rapper: Error - URI RDF12-SYNTAX-O16.d_collection_nodeid.rdf:4 - Property attributes cannot be used with rdf:parseType='Collection'
+== cases/RDF12-SYNTAX-O16.e_collection_id.rdf
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/o> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+<http://example.org/s> <http://example.org/p> _:genid1 .
+<RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+<RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+<RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/p> .
+<RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> _:genid1 .

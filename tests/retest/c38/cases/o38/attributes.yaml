@@ -1,0 +1,22 @@
+id: https://example.org/o38
+name: o38
+prefixes:
+  linkml: https://w3id.org/linkml/
+  mymetamodel: https://example.org/mymetamodel/
+  ex: https://example.org/o38/
+default_prefix: ex
+imports:
+  - linkml:types
+
+classes:
+  Reviewable:
+    class_uri: mymetamodel:Reviewable
+    attributes:
+      review:
+        range: string
+        description: an expert review of a schema element
+  Person:
+    instantiates:
+      - mymetamodel:Reviewable
+    annotations:
+      review: A very useful class that is well defined

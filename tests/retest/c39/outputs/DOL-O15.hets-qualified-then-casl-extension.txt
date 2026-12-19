@@ -1,0 +1,18 @@
+Reading file file://<work>/cases/o15b.dol
+Analyzing library o15b
+logic CASL
+Analyzing spec A
+file://<work>/cases/o15b.dol:3.34-3.46:
+### Warning:
+signature difference could not be computed using full one
+Writing file: <work>/cases/gen/o15b_A.th
+Writing file: <work>/cases/gen/o15b_gn_n0.th
+Writing file: <work>/cases/gen/o15b_gn_n1.th
+exit=0
+--- theory of A (written by Hets)
+%prefix(: <file://./cases/o15b.dol?>)%
+logic CASL.Atom
+spec A =
+sorts s
+pred p : ()
+. p %(Ax_0)%

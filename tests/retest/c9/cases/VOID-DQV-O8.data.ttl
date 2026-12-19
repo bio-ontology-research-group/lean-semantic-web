@@ -1,0 +1,6 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix : <http://example.org/> .
+# the linkset is contained in DBpedia; triple direction as the vocabulary defines void:subset (container -> part)
+:DBpedia a void:Dataset ; void:subset :DBpedia_Geonames .
+:DBpedia_Geonames a void:Linkset ; void:target :DBpedia, :Geonames .
+:Geonames a void:Dataset .

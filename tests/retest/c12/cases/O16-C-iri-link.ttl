@@ -1,0 +1,5 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+<http://example.org/fhir/Patient/1> a fhir:Patient;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:link <http://example.org/fhir/Patient/2> .
+<http://example.org/fhir/Patient/2> a fhir:Patient .

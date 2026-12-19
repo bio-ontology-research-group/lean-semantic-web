@@ -1,0 +1,8 @@
+triples CI: <http://purl.org/HDT/hdt#triplesBitmap> order=1;
+hdt-java Bp = 010011  Sp = [2, 3, 1, 2, 4, 3]
+hdt-java Bo = 1110111  So = [6, 2, 3, 4, 5, 1, 2]
+printed   Sp = [2, 3, 1, 2, 4, 3]  So = [6, 2, 3, 4, 5, 1, 2]
+same Sp: True  same So: True
+Predicates stream rebuilt from hdt-java: [2, 3, 0, 1, 2, 4, 0, 3, 0]
+Objects stream rebuilt from hdt-java:    [6, 0, 2, 0, 3, 0, 4, 5, 0, 1, 0, 2, 0]
+printed Objects stream: {6,0,2,0,3,0,4,5,0,1,0,2.0}; read as 2,0 -> [6, 0, 2, 0, 3, 0, 4, 5, 0, 1, 0, 2, 0]

@@ -1,0 +1,61 @@
+== TM with instance-specific binding and security data
+validateThingModel: {"valid":true}
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Lamp",
+  "base": "coaps://mylamp.example.com/",
+  "securityDefinitions": {
+   "basic_sc": {
+    "scheme": "basic",
+    "in": "header"
+   }
+  },
+  "security": [
+   "basic_sc"
+  ],
+  "properties": {
+   "status": {
+    "type": "string",
+    "forms": [
+     {
+      "href": "coaps://mylamp.example.com/status"
+     }
+    ]
+   }
+  },
+  "links": [
+   {
+    "rel": "type",
+    "href": "./Lamp.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]
+== TM without them
+validateThingModel: {"valid":true}
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Lamp",
+  "properties": {
+   "status": {
+    "type": "string"
+   }
+  },
+  "links": [
+   {
+    "rel": "type",
+    "href": "./Lamp.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]

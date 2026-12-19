@@ -1,0 +1,727 @@
+{
+ "RDF-MISC-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 21 as printed, with the document's four prefixes",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.org/voc#> .\n{ ex:g  ex:quotes  \"ex:a  ex:b  []\"^^ex:turtle . }\nex:g { ex:b  rdf:type  rdfex:Property .\n  ex:a  ex:b  _:x . }",
+   "file": "cases/O10_ex21_printed.trig"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejects the example: undefined prefix rdfex.",
+    "output": "13:13:09 ERROR riot            :: [line: 6, col: 24] Undefined prefix: rdfex",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.2.1",
+    "behaviour": "Rejects the example: prefix rdfex not bound.",
+    "output": "ERROR BadSyntax at line 6 of <>: Bad syntax (Prefix \"rdfex:\" not bound) at ^ in: \"...b'tes  \"ex:a  ex:b  []\"^^ex:turtle . }\\nex:g { ex:b  rdf:type  '^b'rdfex:Property .\\n  ex:a  ex:b  _:x . }\\n'\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Rejects the example: prefix rdfex not declared.",
+    "output": "ERROR SyntaxError Parser error at line 6 between columns 24 and 38: The prefix rdfex: has not been declared (line 6)",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects the example: undefined prefix rdfex.",
+    "output": "O10_ex21_printed.trig ERROR Undefined prefix \"rdfex:\" on line 6.",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Reports the undeclared prefix as an error and then crashes (segmentation fault).",
+    "output": "rapper: Error -  - The namespace prefix in \"rdfex:Property\" was not declared.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All five TriG parsers refuse Example 21 exactly as printed because the prefix rdfex is undeclared; with rdf: written instead (the evident intent) the same parsers accept it."
+ },
+ "RDF-MISC-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "RDF/JSON with a repeated subject key and an empty lang",
+   "text": "{ \"http://e/s\": {\"http://e/p\": [ {\"type\":\"literal\",\"value\":\"one\"} ]},\n  \"http://e/s\": {\"http://e/p\": [ {\"type\":\"literal\",\"value\":\"two\"} ]} }\n{ \"http://e/s\": {\"http://e/p\": [ {\"type\":\"literal\",\"value\":\"x\",\"lang\":\"\"} ]} }",
+   "file": "cases/O13_dup_root_key.json, cases/O13_empty_lang.json"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepts the repeated key (keeps both objects) and the empty lang; rejects capitalised key names and an object that is not an array.",
+    "output": "<http://e/s> <http://e/p> \"one\" .\n<http://e/s> <http://e/p> \"two\" .\n13:12:19 ERROR riot            :: [line: 1, col: 35] Unexpected Property Name TYPE encountered, expected one of value, type, lang or datatype",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4 (Rio RDF/JSON)",
+    "behaviour": "Same: repeated key and empty lang accepted, capitalised key names and non-array object rejected.",
+    "output": "http://e/s http://e/p \"one\" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]\nERROR RDFParseException: Unrecognised JSON field name for object: subject=http://e/s predicate=http://e/p fieldname=TYPE [line 1, column 43]",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Same: repeated key and empty lang accepted, capitalised key names and non-array object rejected.",
+    "output": "<http://e/s> <http://e/p> \"one\" .\nrapper: Error - URI http://base/ - Unexpected key name in triple definition",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Although Section 3 is marked non-normative, all three readers enforce its key names, array and required keys, yet silently accept the two rules it states as 'may not' (a repeated key, an empty lang); so Section 3 acts as the only definition of the syntax in practice."
+ },
+ "RDF-MISC-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 7 as printed (unbalanced braces)",
+   "text": "{\n  \"http://example.org/about\" : {\n      \"http://purl.org/dc/terms/creator\" : [ { \"value\" : \"_:anna\", \n                                               \"type\" : \"bnode\" } ] ,\n  \"_:anna\" : {\n      \"http://xmlns.com/foaf/0.1/name\" : [ { \"value\" : \"Anna\", \n                                             \"type\" : \"literal\" } ] \n  }\n}",
+   "file": "cases/O14_ex7_literal.json"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejects Example 7 as printed; accepts the repaired two-subject version (2 triples).",
+    "output": "13:12:14 ERROR riot            :: [line: 5, col: 14] Expected a [ character to start a JSON Array for the Object List but got [LBRACE]",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4 (Rio RDF/JSON)",
+    "behaviour": "Rejects Example 7 as printed; accepts the repaired version.",
+    "output": "ERROR RDFParseException: Expected predicate value to start with an array [line 5, column 15]",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Rejects Example 7 as printed; accepts the repaired version.",
+    "output": "rapper: Error - URI http://base/ - Unexpected start of JSON map",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three RDF/JSON readers reject Example 7 exactly as printed (the anna member sits inside the subject object), and all accept it once the stray brace is moved, giving the two triples of Example 8."
+ },
+ "RDF-MISC-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "RDF/JSON with blank node labels of different shapes",
+   "text": "{ \"_:A1\": {\"http://e/p\": [ {\"type\":\"bnode\",\"value\":\"_:1b\"}, {\"type\":\"bnode\",\"value\":\"_:a.b\"}, {\"type\":\"bnode\",\"value\":\"_:a-b\"}, {\"type\":\"bnode\",\"value\":\"_:é\"} ]} }\n{ \"_:s\": {\"http://e/p\": [ {\"type\":\"bnode\",\"value\":\"_:a b\"}, {\"type\":\"bnode\",\"value\":\"_:a.\"} ]} }",
+   "file": "cases/O15_bnode_labels.json, cases/O15_bnode_bad_label.json"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepts labels such as _:1b, _:a.b, _:a-b and even _:a b, _:a. without checking any nodeID production (relabels them anyway).",
+    "output": "_:Bf38eac08fcfd8778a5bdeb01bcf5cf32 <http://e/p> _:Ba1b62a84f2517245ac1e03f8e4ee722d .",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4 (Rio RDF/JSON)",
+    "behaviour": "Accepts the same labels including the invalid '_:a b'.",
+    "output": "_:genid-c810215e4a97462d85a26dc5651542bc8-s http://e/p _:genid-c810215e4a97462d85a26dc5651542bc8-a b\ntriples=2",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Accepts the same labels and even prints the invalid label '_:a b' unchanged.",
+    "output": "_:A1 <http://e/p> _:1b .\n_:s <http://e/p> _:a b .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of the three readers checks blank node labels against any Turtle production, so the missing nodeID production has no visible effect (a separate crash of two readers on a blank node value lacking the _: prefix is unrelated to this flaw)."
+ },
+ "RDF-MISC-O16": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "literal with both lang and datatype",
+   "text": "{ \"http://e/s\": {\"http://e/p\": [\n  {\"type\":\"literal\",\"value\":\"hi\",\"lang\":\"en\",\"datatype\":\"http://www.w3.org/2001/XMLSchema#string\"} ]} }",
+   "file": "cases/O16_lang_and_datatype.json, cases/O16_lang_and_integer.json"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejects a value object that has both lang and datatype (even with xsd:string); plain literals and explicit xsd:string come out as simple strings.",
+    "output": "13:12:25 ERROR riot            :: [line: 2, col: 46] Encountered the datatype property on an Object when lang/datatype has already been specified",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Also rejects lang plus datatype; keeps an explicit xsd:string datatype in the output.",
+    "output": "rapper: Failed to parse file O16_lang_and_datatype.json json content",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4 (Rio RDF/JSON)",
+    "behaviour": "Accepts lang plus datatype and silently ignores the datatype, even when it is xsd:integer; result is a language-tagged string.",
+    "output": "http://e/s http://e/p \"hi\"@en [dt=http://www.w3.org/1999/02/22-rdf-syntax-ns#langString lang=en]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Jena and rapper reject a value object carrying both lang and datatype, while RDF4J accepts it and drops the datatype.",
+  "summary": "Because Section 4 does not say what a reader does with lang and datatype together, readers split: two reject it and RDF4J silently discards the datatype (even xsd:integer); the plain/xsd:string question is also handled differently (rapper alone prints the xsd:string datatype)."
+ },
+ "RDF-MISC-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "literal value object with an extra key",
+   "text": "{ \"http://e/s\": {\"http://e/p\": [ {\"type\":\"literal\",\"value\":\"x\",\"comment\":\"extra\"} ]} }",
+   "file": "cases/O17_extra_key.json"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejects the unknown key; also rejects a missing value or type.",
+    "output": "13:12:27 ERROR riot            :: [line: 1, col: 64] Unexpected Property Name comment encountered, expected one of value, type, lang or datatype\n13:12:28 ERROR riot            :: [line: 1, col: 53] Unable to parse the Object for a Triple from a JSON Object as the required 'value' property is not present",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4 (Rio RDF/JSON)",
+    "behaviour": "Rejects the unknown key; also rejects a missing value or type.",
+    "output": "ERROR RDFParseException: Unrecognised JSON field name for object: subject=http://e/s predicate=http://e/p fieldname=comment [line 1, column 75]\nERROR RDFParseException: No value for object: subject=http://e/s predicate=http://e/p [line 1, column 52]",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Rejects the unknown key; also rejects a missing value or type.",
+    "output": "rapper: Error - URI http://base/ - Unexpected key name in triple definition\nrapper: Error - URI http://base/ - No value for term defined",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The text marks only type as required and is silent about other keys, but all three readers reject unknown keys and also require value, so they uniformly settle the ambiguity as 'value required, no other keys'."
+ },
+ "RDF-MISC-O19": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 5 as printed (XML literal ends 'Homepage>/p>')",
+   "text": "{\n  \"http://example.org/about\" : {\n      \"http://purl.org/dc/terms/title\" : [ { \"value\" : \"<p xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><b>Anna's</b> Homepage>/p>\", \n                                             \"type\" : \"literal\", \n                                             \"datatype\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral\" } ] \n  }\n}",
+   "file": "cases/O19_ex5.json"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Parses it but warns that the lexical form is not valid for XMLLiteral.",
+    "output": "13:12:31 WARN  riot            :: [line: 3, col: 56] Lexical form '<p xmlns=\"http://www.w3.org/1999/xhtml\"><b>Anna's</b> Homepage>/p>' not valid for datatype XSD XMLLiteral",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J Rio",
+    "version": "5.1.4 (Rio RDF/JSON)",
+    "behaviour": "Parses it silently, keeping the broken text.",
+    "output": "triples=1",
+    "cluster": "B"
+   },
+   {
+    "tool": "raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Parses it silently, keeping the broken text.",
+    "output": "<http://example.org/about> <http://purl.org/dc/terms/title> \"<p xmlns=\\\"http://www.w3.org/1999/xhtml\\\"><b>Anna's</b> Homepage>/p>\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Only Jena warns that the XML literal of Example 5 is not well-formed; the others accept it silently.",
+  "summary": "All readers accept Example 5 and produce the printed N-Triples of Example 6 including the broken XML literal; only Jena warns, so the typo is harmless for parsing (the RFC627 typo is purely editorial)."
+ },
+ "RDF-MISC-O20": {
+  "effect": "untestable",
+  "reason": "The defect is a mismatch between the ETag values printed in two examples of the LDP Paging note. I looked for an open-source LDP Paging server: npm (searches 'ldp paging', 'ldp server' gave only @semapps/ldp, which needs a Moleculer and triple-store stack, and Solid servers), PyPI (no LDP package) and Maven Central (Trellis LDP exists; I did not install it and could not confirm it implements LDP Paging). Nothing found that emits paged responses with the etag link parameter.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source LDP Paging server could be found or installed, so the ETag mismatch between Example 2 and Examples 6 and 8 could not be observed on software."
+ },
+ "RDF-MISC-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Link header of Example 15",
+   "text": "<http://example.org/netWorth/nw1/assetContainer/?pageSortOrder>; rel=\"prev\"",
+   "file": "cases/links_cases.json (group O22)"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Reports a prev link whose target is ?pageSortOrder.",
+    "output": "http-link-header 2.0.0: [{\"uri\":\"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder\",\"rel\":\"prev\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Same prev link to ?pageSortOrder.",
+    "output": "parse-link-header 2.0.0: {\"prev\":{\"pageSortOrder\":\"\",\"rel\":\"prev\",\"url\":\"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "requests (python)",
+    "version": "2.34.2",
+    "behaviour": "Same prev link to ?pageSortOrder.",
+    "output": "requests.parse_header_links: [{\"url\": \"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder\", \"rel\": \"prev\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "httpx (python)",
+    "version": "0.29.0",
+    "behaviour": "Same prev link to ?pageSortOrder.",
+    "output": "httpx Response.links       : {\"prev\": {\"url\": \"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder\", \"rel\": \"prev\"}}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Link parsers read Example 15 as a previous-page link to ?pageSortOrder, so a client following it would not reach page 1 (?p=1); no software can flag the wrong target, no LDP Paging server was available to test."
+ },
+ "RDF-MISC-O23": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Link header of Example 17",
+   "text": "<http://example.org/customer-relations?resumebefore=GlenWSmith>; rel=\"next\"",
+   "file": "cases/links_cases.json (group O23)"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Reports a next link, not a previous link.",
+    "output": "http-link-header 2.0.0: [{\"uri\":\"http://example.org/customer-relations?resumebefore=GlenWSmith\",\"rel\":\"next\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Reports a next link.",
+    "output": "parse-link-header 2.0.0: {\"next\":{\"resumebefore\":\"GlenWSmith\",\"rel\":\"next\",\"url\":\"http://example.org/customer-relations?resumebefore=GlenWSmith\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "requests (python)",
+    "version": "2.34.2",
+    "behaviour": "Reports a next link.",
+    "output": "requests.parse_header_links: [{\"url\": \"http://example.org/customer-relations?resumebefore=GlenWSmith\", \"rel\": \"next\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "httpx (python)",
+    "version": "0.29.0",
+    "behaviour": "Reports a next link.",
+    "output": "httpx Response.links       : {\"next\": {\"url\": \"http://example.org/customer-relations?resumebefore=GlenWSmith\", \"rel\": \"next\"}}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Link parsers take Example 17 at its word and report a next link for what the text calls the previous-page link, so a client that follows next from page 2 would go forward again; no LDP Paging server was available to test."
+ },
+ "RDF-MISC-O24": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "303 response with Location in angle brackets, as in Example 4",
+   "text": "HTTP/1.1 303 See Other\nLocation: <http://127.0.0.1:33414/customer-relations?page1>",
+   "file": "work/locsrv.py (local test server)"
+  },
+  "impls": [
+   {
+    "tool": "curl",
+    "version": "8.14.1",
+    "behaviour": "Follows the redirect to a nonsense address that keeps the brackets; the server saw a request for the bracketed text, not for ?page1.",
+    "output": "curl -> status 200 final /</customer-relations?page1> redirects 1",
+    "cluster": "A"
+   },
+   {
+    "tool": "python requests",
+    "version": "2.34.2",
+    "behaviour": "Treats the bracketed text as a relative path (percent-encodes the brackets).",
+    "output": "requests 2.34.2 -> status 200 final /%3Chttp:/127.0.0.1:33414/customer-relations?page1%3E body 'FINAL PAGE\\n'",
+    "cluster": "A"
+   },
+   {
+    "tool": "python httpx",
+    "version": "0.29.0",
+    "behaviour": "Same: requests the percent-encoded bracketed path.",
+    "output": "httpx 0.29.0 -> status 200 final /%3Chttp:/127.0.0.1:33414/customer-relations?page1%3E body 'FINAL PAGE\\n'",
+    "cluster": "A"
+   },
+   {
+    "tool": "python urllib",
+    "version": "3.12",
+    "behaviour": "Same, with the raw brackets in the path.",
+    "output": "urllib (python 3.12) -> status 200 final /<http:/127.0.0.1:33414/customer-relations?page1> body b'FINAL PAGE\\n'",
+    "cluster": "A"
+   },
+   {
+    "tool": "node fetch (undici)",
+    "version": "node 20.19.2",
+    "behaviour": "Same: requests the percent-encoded bracketed path.",
+    "output": "node fetch (undici) -> status 200 final /%3Chttp://127.0.0.1:33414/customer-relations?page1%3E body \"FINAL PAGE\\n\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every client takes the bracketed Location literally as a relative reference and goes to a wrong address (while the plain URI in the same test is followed correctly), so Example 4 as printed would not work against real clients."
+ },
+ "RDF-MISC-O27": {
+  "effect": "untestable",
+  "reason": "Purely editorial: the Change History says 'max-kbytes-count' while Section 5.2 defines 'max-kbyte-count'. Only a server that honours these paging hints could show it, and no open-source LDP Paging implementation was found on npm, PyPI or Maven Central (see the search described for RDF-MISC-O20); parse-prefer-header 1.0.0 parses preferences generically and does not know the hint names.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "An inconsistent hint name in the change history cannot be observed on software; no LDP Paging implementation was found."
+ },
+ "WEB-RFCS-O4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "template and value with an empty member",
+   "text": "X{.k*}   with k = {\"p\": \"\"}",
+   "file": "cases/uritpl_cases.json (group O4)"
+  },
+  "impls": [
+   {
+    "tool": "uri-template (python)",
+    "version": "1.3.0",
+    "behaviour": "Gives X.p= (Appendix A reading), not X.p.",
+    "output": "uri_template  : 'X.p='",
+    "cluster": "A"
+   },
+   {
+    "tool": "uritemplate (python)",
+    "version": "4.2.0",
+    "behaviour": "Gives X.p=.",
+    "output": "uritemplate   : 'X.p='",
+    "cluster": "A"
+   },
+   {
+    "tool": "url-template (npm)",
+    "version": "3.1.1",
+    "behaviour": "Gives X.p=.",
+    "output": "url-template     : \"X.p=\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "uri-templates (npm)",
+    "version": "0.2.0",
+    "behaviour": "Gives X.p=.",
+    "output": "uri-templates    : \"X.p=\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "uri-template-lite (npm)",
+    "version": "26.11.0",
+    "behaviour": "Gives X.p=.",
+    "output": "uri-template-lite: \"X.p=\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five libraries expand an empty member as name= (what Appendix A says, and what the form-style operators do) and none produces the bare name that Section 3.2.1 asks for in the dot case."
+ },
+ "WEB-RFCS-O5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "exploded key containing a slash",
+   "text": "{?k*}   with k = {\"a/b\": \"1\"}",
+   "file": "cases/uritpl_cases.json (group O5)"
+  },
+  "impls": [
+   {
+    "tool": "uri-template (python)",
+    "version": "1.3.0",
+    "behaviour": "Leaves the slash in the key unencoded (Appendix A reading).",
+    "output": "uri_template  : '?a/b=1'",
+    "cluster": "A"
+   },
+   {
+    "tool": "uritemplate (python)",
+    "version": "4.2.0",
+    "behaviour": "Encodes the key like a value: %2F (Section 3.2.1 reading).",
+    "output": "uritemplate   : '?a%2Fb=1'",
+    "cluster": "B"
+   },
+   {
+    "tool": "url-template (npm)",
+    "version": "3.1.1",
+    "behaviour": "Encodes the key: %2F.",
+    "output": "url-template     : \"?a%2Fb=1\"",
+    "cluster": "B"
+   },
+   {
+    "tool": "uri-templates (npm)",
+    "version": "0.2.0",
+    "behaviour": "Encodes the key: %2F.",
+    "output": "uri-templates    : \"?a%2Fb=1\"",
+    "cluster": "B"
+   },
+   {
+    "tool": "uri-template-lite (npm)",
+    "version": "26.11.0",
+    "behaviour": "Encodes the key: %2F.",
+    "output": "uri-template-lite: \"?a%2Fb=1\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One library encodes exploded key names as literals (slash stays), the other four as values (slash becomes %2F), matching the two contradictory passages.",
+  "summary": "Section 3.2.1 (names encoded like values) and Appendix A (names encoded like literals) disagree, and the libraries split 1 to 4 along that line: uri-template yields ?a/b=1, the other four ?a%2Fb=1."
+ },
+ "WEB-RFCS-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "template with an empty variable name",
+   "text": "{x,,y}   with x = \"1\", y = \"2\"",
+   "file": "cases/uritpl_cases.json (group O6)"
+  },
+  "impls": [
+   {
+    "tool": "uritemplate (python)",
+    "version": "4.2.0",
+    "behaviour": "Skips the empty name silently (Appendix A reading).",
+    "output": "uritemplate   : '1,2'",
+    "cluster": "A"
+   },
+   {
+    "tool": "url-template (npm)",
+    "version": "3.1.1",
+    "behaviour": "Skips the empty name silently.",
+    "output": "url-template     : \"1,2\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "uri-templates (npm)",
+    "version": "0.2.0",
+    "behaviour": "Skips the empty name silently.",
+    "output": "uri-templates    : \"1,2\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "uri-template-lite (npm)",
+    "version": "26.11.0",
+    "behaviour": "Treats it as an invalid expression and leaves the template text unexpanded.",
+    "output": "uri-template-lite: \"{x,,y}\"",
+    "cluster": "B"
+   },
+   {
+    "tool": "uri-template (python)",
+    "version": "1.3.0",
+    "behaviour": "Crashes with an IndexError.",
+    "output": "uri_template  : ERROR IndexError string index out of range",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Three libraries follow Appendix A and skip the empty name, one leaves the invalid expression unexpanded as the grammar implies, and one crashes.",
+  "summary": "The grammar forbids empty names in {x,,y} but Appendix A skips them; libraries disagree (three skip, one leaves it unexpanded, one throws an IndexError), so the lenient algorithm is observable."
+ },
+ "WEB-RFCS-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "link with rel and rev",
+   "text": "<http://example.org/t>; rel=\"x\"; rev=\"made\"",
+   "file": "cases/links_cases.json (group O8)"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Keeps rev as an ordinary attribute next to rel.",
+    "output": "http-link-header 2.0.0: [{\"uri\":\"http://example.org/t\",\"rel\":\"x\",\"rev\":\"made\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Keeps rev as an ordinary attribute.",
+    "output": "parse-link-header 2.0.0: {\"x\":{\"rel\":\"x\",\"rev\":\"made\",\"url\":\"http://example.org/t\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "requests (python)",
+    "version": "2.34.2",
+    "behaviour": "Keeps rev as an ordinary attribute.",
+    "output": "requests.parse_header_links: [{\"url\": \"http://example.org/t\", \"rel\": \"x\", \"rev\": \"made\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "httpx (python)",
+    "version": "0.29.0",
+    "behaviour": "Keeps rev as an ordinary attribute.",
+    "output": "httpx Response.links       : {\"x\": {\"url\": \"http://example.org/t\", \"rel\": \"x\", \"rev\": \"made\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "LinkHeader (python)",
+    "version": "0.4.3",
+    "behaviour": "Keeps rev as an ordinary attribute.",
+    "output": "LinkHeader.parse           : [['http://example.org/t', [['rel', 'x'], ['rev', 'made']]]]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every parser passes rev through as a plain attribute, as Appendix B.2 step 14 literally does, and none treats it as a reverse relation, so the claim that rev is part of the link model has no effect in software (li, which returns only the rel-to-target map, was left out)."
+ },
+ "WEB-RFCS-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "conflicting return preferences",
+   "text": "Prefer: return=minimal, return=representation",
+   "file": "work/npm3/prefer.cjs"
+  },
+  "impls": [
+   {
+    "tool": "parse-prefer-header (npm)",
+    "version": "1.0.0",
+    "behaviour": "Keeps only the first instance and drops the second, so the two preferences never meet and the exclusion rule is never reached.",
+    "output": "\"return=minimal, return=representation\" -> {\"return\":\"minimal\"}\n\"handling=strict, handling=lenient\" -> {\"handling\":\"strict\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only Prefer parser found (npm; none on PyPI) applies the first-instance rule, so contradictory return values leave just the first and nothing ever treats the pair as 'neither specified'; only one implementation could be tested."
+ },
+ "WEB-RFCS-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 2 header and the intended form",
+   "text": "Prefer: Lenient\nPrefer: handling=lenient",
+   "file": "work/npm3/prefer.cjs"
+  },
+  "impls": [
+   {
+    "tool": "parse-prefer-header (npm)",
+    "version": "1.0.0",
+    "behaviour": "Reads 'Lenient' as a valueless preference named lenient, not as handling=lenient.",
+    "output": "\"Lenient\" -> {\"lenient\":true}\n\"handling=lenient\" -> {\"handling\":\"lenient\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The one available Prefer parser reads the printed example as a preference called lenient with no value, so it does not mean handling=lenient; only one implementation could be tested."
+ },
+ "WEB-RFCS-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "link whose rel contains only spaces",
+   "text": "<http://example.org/t>; rel=\"   \"",
+   "file": "cases/links_cases.json (group O13)"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Splits rel and emits four links with an empty relation type.",
+    "output": "http-link-header 2.0.0: [{\"uri\":\"http://example.org/t\",\"rel\":\"\"},{\"uri\":\"http://example.org/t\",\"rel\":\"\"},{\"uri\":\"http://example.org/t\",\"rel\":\"\"},{\"uri\":\"http://example.org/t\",\"rel\":\"\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header (npm)",
+    "version": "2.0.0",
+    "behaviour": "Emits an entry whose relation name is the empty string.",
+    "output": "parse-link-header 2.0.0: {\"\":{\"rel\":\"\",\"url\":\"http://example.org/t\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "li (npm)",
+    "version": "1.3.0",
+    "behaviour": "Emits an entry whose relation name is the empty string.",
+    "output": "li: {\"\":\"http://example.org/t\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "requests (python)",
+    "version": "2.34.2",
+    "behaviour": "Does not split rel; returns the link with an empty rel value.",
+    "output": "requests.parse_header_links: [{\"url\": \"http://example.org/t\", \"rel\": \"\"}]",
+    "cluster": "B"
+   },
+   {
+    "tool": "LinkHeader (python)",
+    "version": "0.4.3",
+    "behaviour": "Does not split; keeps the raw rel string.",
+    "output": "LinkHeader.parse           : [['http://example.org/t', [['rel', '   ']]]]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The npm parsers split the rel value as step 10 does and so create links with an empty relation type; the Python parsers do not split at all.",
+  "summary": "Splitting an empty or blank relation string produces empty relation types in the three npm parsers (http-link-header also invents an extra empty type from 'next  prev'), as the algorithm's step 17 would; the Python parsers never split."
+ },
+ "WEB-RFCS-X1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "object whose string holds control, quote, DEL, U+2028 and non-ASCII characters",
+   "text": "{\"k\": \"\\u0000\\u001f\\b\\t\\n\\f\\r\\\"\\\\/ \\u007f \\u2028 é 😀\"}",
+   "file": "work/jcs.py"
+  },
+  "impls": [
+   {
+    "tool": "rfc8785 (python)",
+    "version": "0.1.4",
+    "behaviour": "Serialises the string by the JSON quoting rules of ECMA-262 24.5.2.2 (control characters escaped, others raw).",
+    "output": "raw bytes hex: 7b226b223a225c75303030305c75303031665c625c745c6e5c665c725c225c5c2f207f20e280a820c3a920f09f9880227d",
+    "cluster": "A"
+   },
+   {
+    "tool": "canonicalize (npm)",
+    "version": "2.1.0",
+    "behaviour": "Gives exactly the same bytes.",
+    "output": "raw bytes hex: 7b226b223a225c75303030305c75303031665c625c745c6e5c665c725c225c5c2f207f20e280a820c3a920f09f9880227d",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both JCS libraries produce identical bytes following the JSON string-quoting rule that sits in section 24.5.2.2 of ECMA-262 (section 24.3.2.2 is DataView in the saved edition), so the wrong section number in the RFC is a harmless cross-reference slip."
+ }
+}

@@ -1,0 +1,30 @@
+[00 00 ff 01] base2: "000000000000000001111111100000001"
+[00 00 ff 01] base8: NOT SUPPORTED by this library
+[00 00 ff 01] base10: NOT SUPPORTED by this library
+[00] base2: "000000000"
+[00] base8: NOT SUPPORTED by this library
+[00] base10: NOT SUPPORTED by this library
+[ff] base2: "011111111"
+[ff] base8: NOT SUPPORTED by this library
+[ff] base10: NOT SUPPORTED by this library
+[empty] base2: "0"
+[empty] base8: NOT SUPPORTED by this library
+[empty] base10: NOT SUPPORTED by this library
+[Hi (48 69)] base2: "00100100001101001"
+[Hi (48 69)] base8: NOT SUPPORTED by this library
+[Hi (48 69)] base10: NOT SUPPORTED by this library
+[01] base2: "000000001"
+[01] base8: NOT SUPPORTED by this library
+[01] base10: NOT SUPPORTED by this library
+[00 01] base2: "00000000000000001"
+[00 01] base8: NOT SUPPORTED by this library
+[00 01] base10: NOT SUPPORTED by this library
+decode "000000000000000001111111100000001": base2 -> hex 0000ff01 text "\x00\x00\xff\x01"
+decode "000000000000000001111111100000001": base2 -> hex 0000ff01 text "\x00\x00\xff\x01"
+decode "0001111111100000001": base2 -> hex 00ff01 text "\x00\xff\x01"
+decode "700000377002": ERROR selected encoding not supported
+decode "700177401": ERROR selected encoding not supported
+decode "0000000001": base2 -> hex 0001 text "\x00\x01"
+decode "90": ERROR selected encoding not supported
+decode "9": ERROR selected encoding not supported
+decode "7": ERROR selected encoding not supported

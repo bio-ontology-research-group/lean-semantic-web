@@ -1,0 +1,33 @@
+id: https://example.org/o40
+name: o40
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o40/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Container:
+    attributes:
+      items:
+        range: Item
+        multivalued: true
+        inlined: true
+        inlined_as_list: false
+  Item:
+    attributes:
+      id: {identifier: true}
+      v: {}
+  Item3:
+    attributes:
+      id: {identifier: true}
+      v: {}
+      w: {}
+  Container3:
+    attributes:
+      items:
+        range: Item3
+        multivalued: true
+        inlined: true
+        inlined_as_list: false

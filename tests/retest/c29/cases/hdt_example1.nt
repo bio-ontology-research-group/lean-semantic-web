@@ -1,0 +1,7 @@
+<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> "Label1"@en .
+<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> "Label2"@en .
+<http://dbpedia.org/resource/page1> <http://www.w3.org/2004/02/skos/core#subject> <http://dbpedia.org/resource/page2> .
+<http://dbpedia.org/resource/page1> <http://dbpedia.org/property/reference> <http://example.org/example1> .
+<http://dbpedia.org/resource/page2> <http://www.w3.org/2000/01/rdf-schema#label> "Label3"@en .
+<http://dbpedia.org/resource/page2> <http://www.w3.org/2004/02/skos/core#broader> <http://dbpedia.org/resource/page3> .
+<http://dbpedia.org/resource/page4> <http://www.w3.org/2004/02/skos/core#broader> <http://dbpedia.org/resource/page3> .

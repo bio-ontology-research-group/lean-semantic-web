@@ -1,0 +1,12 @@
+== cases/nvx3_same_id.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none
+== cases/nvx3_distinct_ids.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none

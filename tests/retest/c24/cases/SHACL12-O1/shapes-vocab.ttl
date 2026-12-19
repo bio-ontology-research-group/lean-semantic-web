@@ -1,0 +1,6 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <http://example.org/> .
+sh:ShapeClass rdfs:subClassOf sh:NodeShape, rdfs:Class .
+ex:Person a sh:ShapeClass ;
+  sh:property [ sh:path ex:name ; sh:minCount 1 ] .

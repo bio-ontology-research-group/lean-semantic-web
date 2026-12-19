@@ -1,0 +1,4 @@
+== RDF12-SYNTAX-O5.nq
+OK 2
+    b0_a | http://a/p | Quad ""  
+    http://a/s2 | http://a/p | Quad ""  

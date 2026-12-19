@@ -1,0 +1,3 @@
+import { parseNotification } from './npm/node_modules/@dwk/ldn/dist/index.js';
+const cases = [['valid JSON-LD','application/ld+json','{"@context":{"ex":"http://example.org/"},"@id":"http://a/n","ex:p":"v"}'],['text/turtle','text/turtle','<http://a> <http://b> <http://c> .'],['not parsable JSON','application/ld+json','{not json'],['text/plain','text/plain','hello'],['JSON-LD with no triples','application/ld+json','{"@context":{}}']];
+for (const [l,ct,b] of cases) { try { const r = await parseNotification(b, ct, {baseIRI:'http://localhost/inbox/'}); console.log('@dwk/ldn 1.0.0-beta.2', l, '=> accepted,', r.quads.length, 'triple(s)'); } catch(e){ console.log('@dwk/ldn 1.0.0-beta.2', l, '=> rejected, status', e.status); } }

@@ -1,0 +1,3 @@
+#!/bin/bash
+# usage: ajv-run.sh files...
+cd <work>/newdefects/new-data/ajv && TD_SCHEMA=<work>/full/wot-td/src/td-schema-v1.1.json node ajv-validate.mjs "$@"

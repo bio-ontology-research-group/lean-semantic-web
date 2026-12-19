@@ -1,0 +1,15 @@
+# schema-dts 2.1.0, tsc 7.1.2, file cases/ts/o7.ts (lines without an error line are accepted)
+     1	import type { QuantitativeValue } from "schema-dts";
+     2	const a: QuantitativeValue = { "@type": "QuantitativeValue", minValue: 10.5 };
+     3	const b: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "10.50" };
+     4	const c: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "-10.50" };
+     5	const d: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "+10.50" };
+     6	const e: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "1.05e1" };
+     7	const f: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "1,000.50" };
+     8	const g: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "ten" };
+     9	const h: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "0x10" };
+    10	const i: QuantitativeValue = { "@type": "QuantitativeValue", minValue: ".5" };
+# tsc output:
+o7.ts(7,62): error TS2322: Type '"1,000.50"' is not assignable to type 'SchemaValue<Number, "minValue"> | undefined'.
+o7.ts(8,62): error TS2322: Type '"ten"' is not assignable to type 'SchemaValue<Number, "minValue"> | undefined'.
+# (end; exit as above)

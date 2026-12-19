@@ -1,0 +1,16 @@
+### @sdxc/websub 2026.12.15
+valid signature: verifyDelivery ok=true  -> HTTP 202 (recommended reply: received())
+WRONG signature (right algorithm, wrong secret): verifyDelivery ok=false error=WebSubSignatureError/mismatch -> HTTP 202 (recommended reply: received())
+signature header missing: verifyDelivery ok=false error=WebSubSignatureError/missing -> HTTP 202 (recommended reply: received())
+
+### @pubmahub/websub 0.1.1
+valid signature: HTTP 204, result={"kind":"delivery"}
+WRONG signature (right algorithm, wrong secret): HTTP 204, result={"kind":"rejected","reason":"signature"}
+signature header missing: HTTP 204, result={"kind":"rejected","reason":"signature"}
+delivery to an unknown/deleted subscription: HTTP 410, result={"kind":"rejected","reason":"unknown"}
+
+### websub 0.7.1 (real HTTP server)
+valid signature: HTTP 204
+WRONG signature (right algorithm, wrong secret): HTTP 202
+signature header missing: HTTP 403
+feed events delivered to the application: 1

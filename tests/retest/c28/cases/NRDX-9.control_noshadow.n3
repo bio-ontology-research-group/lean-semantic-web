@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+@forAll :v .
+:a :p :b .
+{ :a :p :v } => { :r :out { { :v :q :c } => { :v :s :d } } } .

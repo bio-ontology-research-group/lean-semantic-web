@@ -1,0 +1,10 @@
+== ex9 + Example 11 VC: schema=ex9_schema.json instance=ex11_vc.json
+  ajv 2020 (formats off)                   valid
+  ajv 2020 +ajv-formats                    INVALID ["/credentialSubject/emailAddress must match format \"email\""]
+  hyperjump (default)                      valid
+  hyperjump (BASIC output)                 valid
+== control: ex9 + Example 10 VC: schema=ex9_schema.json instance=ex10_vc.json
+  ajv 2020 (formats off)                   valid
+  ajv 2020 +ajv-formats                    valid
+  hyperjump (default)                      valid
+  hyperjump (BASIC output)                 valid

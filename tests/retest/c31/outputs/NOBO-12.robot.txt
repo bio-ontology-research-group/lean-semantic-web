@@ -1,0 +1,10 @@
+--- ROBOT functional-syntax output (axioms and annotations only; line breaks and control characters inside values shown escaped) ---
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-has-subclass> "HP")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-is_a> "MA")\n
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/HP_0000009> "hp9")\n
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/MA_0000007> "ma7")\n
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000001> "HP:0000009")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "parent")\n
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000002> "MA:0000007")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000002> "other")\n\n\n)

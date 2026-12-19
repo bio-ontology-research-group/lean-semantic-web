@@ -1,0 +1,6 @@
+PREFIX schema: <https://schema.org/>
+SELECT ?p ?role WHERE {
+  { ?p schema:domainIncludes schema:PropertyValue . BIND("domain PropertyValue" AS ?role) }
+  UNION { schema:identifier schema:rangeIncludes ?p . BIND("range of identifier" AS ?role) }
+  UNION { schema:name schema:domainIncludes ?p . BIND("domain of name" AS ?role) }
+} ORDER BY ?role ?p

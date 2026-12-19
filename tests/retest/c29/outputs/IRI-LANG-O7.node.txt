@@ -1,0 +1,8 @@
+node v20.19.2 Intl.getCanonicalLocales (ICU 76.1, CLDR 46.0)
+zh-cmn-Hans -> ERROR Incorrect locale information provided
+zh-cmn-Hans-CN -> ERROR Incorrect locale information provided
+sgn-BE-FR -> ERROR Incorrect locale information provided
+sgn-BE-FR-x-test -> ERROR Incorrect locale information provided
+zh-min-nan -> ERROR Incorrect locale information provided
+zh-min-nan-TW -> ERROR Incorrect locale information provided
+i-klingon -> ERROR Incorrect locale information provided

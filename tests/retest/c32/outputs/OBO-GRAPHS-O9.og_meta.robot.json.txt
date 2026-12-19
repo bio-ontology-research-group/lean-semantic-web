@@ -1,0 +1,140 @@
+{
+ "graphs": [
+  {
+   "id": "http://purl.obolibrary.org/obo/ogmeta.owl",
+   "meta": {
+    "basicPropertyValues": [
+     {
+      "pred": "http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion",
+      "val": "1.4"
+     },
+     {
+      "pred": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "val": "ontology level remark"
+     }
+    ]
+   },
+   "nodes": [
+    {
+     "id": "http://purl.obolibrary.org/obo/T_0000001",
+     "lbl": "a",
+     "type": "CLASS",
+     "meta": {
+      "comments": [
+       "node comment"
+      ],
+      "synonyms": [
+       {
+        "pred": "hasBroadSynonym",
+        "val": "alef"
+       },
+       {
+        "synonymType": "http://purl.obolibrary.org/obo/ogmeta#mysyn",
+        "pred": "hasExactSynonym",
+        "val": "alpha"
+       }
+      ],
+      "xrefs": [
+       {
+        "val": "X:1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/T_0000002",
+     "lbl": "b",
+     "type": "CLASS"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/ogmeta#part_of",
+     "lbl": "part of",
+     "type": "PROPERTY",
+     "propertyType": "OBJECT"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#SynonymTypeProperty",
+     "lbl": "synonym_type_property",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasBroadSynonym",
+     "lbl": "has_broad_synonym",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasDbXref",
+     "lbl": "database_cross_reference",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym",
+     "lbl": "has_exact_synonym",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion",
+     "lbl": "has_obo_format_version",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasScope",
+     "lbl": "has_scope",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasSynonymType",
+     "lbl": "has_synonym_type",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#id",
+     "lbl": "id",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.w3.org/2000/01/rdf-schema#comment",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.w3.org/2000/01/rdf-schema#label",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/ogmeta#mysyn",
+     "lbl": "my synonym type",
+     "meta": {
+      "basicPropertyValues": [
+       {
+        "pred": "http://www.geneontology.org/formats/oboInOwl#hasScope",
+        "val": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym"
+       }
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "sub": "http://purl.obolibrary.org/obo/T_0000002",
+     "pred": "is_a",
+     "obj": "http://purl.obolibrary.org/obo/T_0000001"
+    },
+    {
+     "sub": "http://purl.obolibrary.org/obo/T_0000002",
+     "pred": "http://purl.obolibrary.org/obo/ogmeta#part_of",
+     "obj": "http://purl.obolibrary.org/obo/T_0000001"
+    }
+   ]
+  }
+ ]
+}

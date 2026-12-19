@@ -1,0 +1,193 @@
+## cases/PROV-N-O9.comment_inside.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1,[ex:p = "v" %% xsd:string])
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : {
+      "ex:p" : "v"
+    }
+  }
+}
+## cases/PROV-N-O9.comment_nospace.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : { }
+  }
+}
+## cases/PROV-N-O9.literal_spacing.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1,[ex:p = "a  b" %% xsd:string])
+entity(ex:e2,[ex:p = "x" %% xsd:string])
+entity(ex:e3,[ex:p = "x" %% xsd:string])
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : {
+      "ex:p" : "a  b"
+    },
+    "ex:e2" : {
+      "ex:p" : "x"
+    },
+    "ex:e3" : {
+      "ex:p" : "x"
+    }
+  }
+}
+## cases/PROV-N-O9.newline_in_args.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : { }
+  }
+}
+## cases/PROV-N-O9.one_line.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : { }
+  }
+}
+## cases/PROV-N-O9.space_after_time.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1)
+wasGeneratedBy(ex:e1,-,2011-11-16T16:00:00.000+03:00)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : { }
+  },
+  "wasGeneratedBy" : {
+    "_:n0" : {
+      "prov:entity" : "ex:e1",
+      "prov:time" : "2011-11-16T16:00:00.000+03:00"
+    }
+  }
+}
+## cases/PROV-N-O9.space_before_paren.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : { }
+  }
+}
+## cases/PROV-N-O9.space_in_name.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:13 extraneous input 'e1' expecting ')'
+## cases/PROV-N-O9.space_in_percent.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:28 token recognition error at: '% '; line 3:30 token recognition error at: '% '; line 3:32 extraneous input 'xsd:string' expecting ']'
+## cases/PROV-N-O9.spaces_commas.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+wasGeneratedBy(ex:e1,ex:a1,-)
+wasGeneratedBy(ex:e2,ex:a1,-)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "wasGeneratedBy" : {
+    "_:n0" : {
+      "prov:entity" : "ex:e1",
+      "prov:activity" : "ex:a1"
+    },
+    "_:n1" : {
+      "prov:entity" : "ex:e2",
+      "prov:activity" : "ex:a1"
+    }
+  }
+}
+## cases/PROV-N-O9.split_prefix_decl.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : { }
+  }
+}

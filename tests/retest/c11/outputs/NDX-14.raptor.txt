@@ -1,0 +1,6 @@
+rapper: Parsing URI file://./cases/NDX-14.stems.ttl with parser turtle
+rapper: Serializing with serializer ntriples
+rapper: Parsing returned 3 triples
+<http://ex/c1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <doi:10.1111/29463-7> .
+<http://ex/c2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:loinc.org:29463-7> .
+<http://ex/c3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://loinc.org/rdf/29463-7> .

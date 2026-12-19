@@ -1,0 +1,3 @@
+<http://example.org/age/0> <http://xmlns.com/foaf/0.1/age> "33" <http://example.com/ns#Ages> .
+<http://example.org/age/1> <http://xmlns.com/foaf/0.1/age> "34" <http://example.com/ns#Ages> .
+exit 0

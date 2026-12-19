@@ -1,0 +1,5 @@
+jsonld.js expand: accepted; authentication entries: 2 -> https://controllerB.example/123456789abcdefghi#keys-1 (reference only) | https://controllerA.example/123456789abcdefghi#keys-2 (embedded node with 3 more properties)
+jsonld.js toRDF triples: 5
+did-io findVerificationMethod https://controllerA.example/123456789abcdefghi#keys-2 -> found embedded method (type Multikey)
+did-io findVerificationMethod https://controllerB.example/123456789abcdefghi#keys-1 -> undefined
+did-io first method for purpose authentication -> undefined (first entry is a reference to another document)

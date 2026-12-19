@@ -1,0 +1,12 @@
+base64: "m+//+Pvs"  (prefix bytes in UTF-8: 1)
+base64url: "u-__-Pvs"  (prefix bytes in UTF-8: 1)
+base32: "bnbswy3dp"  (prefix bytes in UTF-8: 1)
+base32upper: "BNBSWY3DP"  (prefix bytes in UTF-8: 1)
+decode base32 "bnbswy3dp": hex 68656c6c6f text "hello"
+decode base32 "bNBSWY3DP": hex 68656c6c6f text "hello"
+decode base32upper "BNBSWY3DP": hex 68656c6c6f text "hello"
+decode base32upper "Bnbswy3dp": hex 68656c6c6f text "hello"
+decode base64 "m+//+Pvs": hex fbfffe3efb text "���>�"
+decode base64url "u-__-Pvs": hex fbfffe3efb text "���>�"
+decode base64 "m-__-Pvs": ERROR Non-base64 character
+decode base64url "u+//+Pvs": ERROR Non-base64url character

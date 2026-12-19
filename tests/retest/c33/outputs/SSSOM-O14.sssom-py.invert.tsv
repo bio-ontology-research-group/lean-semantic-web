@@ -1,0 +1,24 @@
+# curie_map:
+#   ex: http://example.org/
+#   owl: http://www.w3.org/2002/07/owl#
+#   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+#   rdfs: http://www.w3.org/2000/01/rdf-schema#
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_set_id: http://example.org/set
+# sssom_version: '1.1'
+subject_id	predicate_id	predicate_modifier	object_id	mapping_justification
+ex:a	skos:narrowMatch		ex:b	semapv:ManualMappingCuration
+ex:c	skos:broadMatch		ex:d	semapv:ManualMappingCuration
+ex:e	semapv:crossSpeciesExactMatch		ex:f	semapv:ManualMappingCuration
+ex:g	skos:exactMatch		ex:h	semapv:ManualMappingCuration
+ex:i	skos:narrowMatch	Not	ex:j	semapv:ManualMappingCuration
+ex:k	owl:equivalentClass		ex:l	semapv:ManualMappingCuration
+ex:m	rdfs:subClassOf		ex:n	semapv:ManualMappingCuration
+ex:b	skos:broadMatch		ex:a	semapv:MappingInversion
+ex:d	skos:narrowMatch		ex:c	semapv:MappingInversion
+ex:f	semapv:crossSpeciesExactMatch		ex:e	semapv:MappingInversion
+ex:h	skos:exactMatch		ex:g	semapv:MappingInversion
+ex:l	owl:equivalentClass		ex:k	semapv:MappingInversion

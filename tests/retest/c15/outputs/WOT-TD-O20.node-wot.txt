@@ -1,0 +1,18 @@
+== O20 (A and B)
+validateThingModel: {"valid":true}
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "first and second",
+  "links": [
+   {
+    "rel": "type",
+    "href": "./firstandsecond.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]

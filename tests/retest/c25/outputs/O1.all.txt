@@ -1,0 +1,28 @@
+##### ex1a_verbatim
+-- python3 json.load
+json.decoder.JSONDecodeError: Invalid control character at: line 2 column 50 (char 51)
+-- node JSON.parse
+ERROR Bad control character in string literal in JSON at position 51 (line 2 column 50)
+-- rudof shapemap -f json
+Error: Data error: No data loaded
+##### ex1b_verbatim
+-- python3 json.load
+json.decoder.JSONDecodeError: Invalid control character at: line 2 column 50 (char 51)
+-- node JSON.parse
+ERROR Bad control character in string literal in JSON at position 51 (line 2 column 50)
+-- rudof shapemap -f json
+Error: Data error: No data loaded
+##### ex1a_quotes_added
+-- python3 json.load
+[{'nodeSelector': '<http://data.example/node1>', 'shapeLabel': '<http://schema.example/Shape2>', 'status': 'nonconformant'}, {'nodeSelector': '<http://data.example/node1>', 'shapeLabel': '<http://schema.example/Shape2>'}]
+-- node JSON.parse
+[{"nodeSelector":"<http://data.example/node1>","shapeLabel":"<http://schema.example/Shape2>","status":"nonconformant"},{"nodeSelector":"<http://data.example/node1>","shapeLabel":"<http://schema.example/Shape2>"}]
+-- rudof shapemap -f json
+Error: Data error: No data loaded
+##### ex1b_quotes_added
+-- python3 json.load
+[{'nodeSelector': '<http://data.example/node1>', 'shapeLabel': '<http://schema.example/Shape2>'}, {'nodeSelector': '<http://data.example/node1>', 'shapeLabel': '<http://schema.example/Shape2>'}]
+-- node JSON.parse
+[{"nodeSelector":"<http://data.example/node1>","shapeLabel":"<http://schema.example/Shape2>"},{"nodeSelector":"<http://data.example/node1>","shapeLabel":"<http://schema.example/Shape2>"}]
+-- rudof shapemap -f json
+Error: Data error: No data loaded

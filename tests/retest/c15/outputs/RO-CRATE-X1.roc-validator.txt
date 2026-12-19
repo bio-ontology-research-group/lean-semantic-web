@@ -1,0 +1,2 @@
+rc-contentURL roc-validator 0.14.0 profile ro-crate-1.2: passed = False ; issues: [('REQUIRED', 'The 1 occurrence of the JSON-LD key "contentURL" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document')]
+rc-contentUrl roc-validator 0.14.0 profile ro-crate-1.2: passed = True ; issues: []

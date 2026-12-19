@@ -1,0 +1,478 @@
+{
+ "OBO-FORMAT-O22": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "term with three xrefs and three definition xrefs",
+   "text": "format-version: 1.4\nontology: t22\n\n[Term]\nid: T:0000001\nname: a\ndef: \"a definition\" [X:1, X:2, X:3]\nxref: X:1 \"first\"\nxref: X:2\nxref: X:3 {source=\"s\"}",
+   "file": "cases/O22_xref.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Turned every one of the three xrefs into its own database cross-reference annotation, so the third one is not lost or repeated as the first.",
+    "output": "AnnotationAssertion(Annotation(rdfs:label \"first\") <http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000001> \"X:1\")\nAnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000001> \"X:2\")\nAnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#source> \"s\") <http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000001> \"X:3\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Parsed the term with its three xrefs without complaint.",
+    "output": "pronto OK: terms= ['T:0000001'] rels= []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The typo in the translation table (the last xref written as Xref1) has no effect: the converter writes one annotation per xref, up to the last one."
+ },
+ "OBO-FORMAT-O23": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "relationships with all_only and all_some",
+   "text": "format-version: 1.4\nontology: t23\n\n[Term]\nid: T:0000001\nname: a\nrelationship: part_of T:0000002 {all_only=\"true\"}\nrelationship: has_part T:0000002 {all_some=\"true\"}\nrelationship: overlaps T:0000002 {all_only=\"true\", all_some=\"true\"}\n\n[Term]\nid: T:0000002\nname: b\n\n[Typedef]\nid: part_of\nname: part of\n[Typedef]\nid: has_part\nname: has part\n[Typedef]\nid: overlaps\nname: overlaps",
+   "file": "cases/O23_allonly.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Translated all_some together with all_only into an existential plus a universal restriction, all_only alone into a universal restriction; the stray X in the table plays no role.",
+    "output": "SubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectIntersectionOf(ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/t23#overlaps> <http://purl.obolibrary.org/obo/T_0000002>) ObjectAllValuesFrom(<http://purl.obolibrary.\nSubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/t23#has_part> <http://purl.obolibrary.org/obo/T_0000002>))\nSubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/t23#part_of> <http://purl.obolibrary.org/obo/T_0000002>))",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Parsed the three qualified relationships without complaint.",
+    "output": "pronto OK: terms= ['T:0000001', 'T:0000002'] rels= ['has_part', 'overlaps', 'part_of']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The stray X in the all_only/all_some rows of the table does not matter: ROBOT produces the intended some-and-only restrictions."
+ },
+ "OBO-FORMAT-O25": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "generic tags: strings, IRIs and a header comment",
+   "text": "format-version: 1.4\nontology: t25\ncomment: header comment text\nsubsetdef: s1 \"Subset one\"\n\n[Term]\nid: T:0000001\nname: a\ncomment: a term comment\nsubset: s1\ncreated_by: someone\ncreation_date: 2020-01-01T00:00:00Z\nconsider: T:0000002\nreplaced_by: T:0000002\nis_obsolete: true\nproperty_value: http://example.org/p \"hello\" xsd:string\nproperty_value: http://example.org/q http://example.org/target\n\n[Term]\nid: T:0000002\nname: b",
+   "file": "cases/O25_generic.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Chose the value type per tag: comment, created_by and creation_date become plain strings, consider and replaced_by become IRIs, a string property_value stays a string and an IRI property_value becomes an IRI.",
+    "output": "AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#created_by> <http://purl.obolibrary.org/obo/T_0000001> \"someone\")\nAnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#consider> <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000002>)\nAnnotationAssertion(<http://example.org/p> <http://purl.obolibrary.org/obo/T_0000001> \"hello\")\nAnnotationAssertion(<http://example.org/q> <http://purl.obolibrary.org/obo/T_0000001> <http://example.org/target>)\nAnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/T_0000001> \"a term comment\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Parsed the file; they only read OBO and do not translate to OWL, so they say nothing about string versus IRI.",
+    "output": "pronto OK: terms= ['T:0000001', 'T:0000002'] rels= []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The generic row does not say which tags take strings and which take IRIs, but the only translator tested (ROBOT) picks a sensible type per tag, so nothing breaks; no second OWL translator for OBO was found."
+ },
+ "OBO-FORMAT-O28": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "A only B, C some B, p expands to q some ?Y",
+   "text": "Prefix(:=<http://purl.obolibrary.org/obo/>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nPrefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)\nOntology(<http://purl.obolibrary.org/obo/macro.owl>\nDeclaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:Dd)) Declaration(Class(:E)) Declaration(Class(:F))\nDeclaration(ObjectProperty(:p)) Declaration(ObjectProperty(:q))\nDeclaration(AnnotationProperty(:IAO_0000424))\nDeclaration(AnnotationProperty(:IAO_0000425))\nAnnotationAssertion(rdfs:label :IAO_0000424 \"expand expression to\")\nAnnotationAssertion(rdfs:label :p \"p\")\nAnnotationAssertion(rdfs:label :q \"q\")\nAnnotationAssertion(rdfs:label :B \"B\")\nAnnotationAssertion(:IAO_0000424 :p \"q some ?Y\")\nSubClassOf(:A ObjectAllValuesFrom(:p :B))\nSubClassOf(:C ObjectSomeValuesFrom(:p :B))\n)",
+   "file": "cases/O28_macro.ofn"
+  },
+  "impls": [
+   {
+    "tool": "owltools (MacroExpansionGCIVisitor)",
+    "version": "release 2024-09-08",
+    "behaviour": "Added one equivalence for the existential use (p some B with q some B) and nothing at all for the universal use (p only B).",
+    "output": "GCI axioms produced: 1\nGCI axioms produced: 0\nEquivalentClasses(ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/p> <http://purl.obolibrary.org/obo/B>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/q> <http://purl.obolibrary.org/obo/B>))",
+    "cluster": "A"
+   },
+   {
+    "tool": "owltools (--expand-macros, replacement table)",
+    "version": "release 2024-09-08",
+    "behaviour": "In plain replacement mode the universal restriction was replaced by the bare class B, which loses the restriction.",
+    "output": "SubClassOf(<http://purl.obolibrary.org/obo/A> <http://purl.obolibrary.org/obo/B>)\nSubClassOf(<http://purl.obolibrary.org/obo/C> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/q> <http://purl.obolibrary.org/obo/B>))",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The printed GCI table would add an equivalence with an existential for a universal restriction; the one open-source implementation of it (owltools) adds no axiom for universal restrictions, so the wrong row is not acted on. ROBOT's expand command works with SPARQL templates, not these macros, so it could not be used."
+ },
+ "OBO-FORMAT-O35": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "two blank lines before a Typedef frame",
+   "text": "format-version: 1.4\nontology: t35\n\n[Term]\nid: T:0000001\nname: a\n\n\n[Typedef]\nid: r1\nname: r one",
+   "file": "cases/O35_two_blank_typedef.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Accepted two blank lines before the Typedef and translated the property.",
+    "output": "AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/t35#r1> \"r one\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Accepted the file and read both the term and the typedef.",
+    "output": "fastobo OK: frames= 2 header= ['format-version: 1.4', 'ontology: t35']\npronto OK: terms= ['T:0000001'] rels= ['r1']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Read literally the grammar allows only one blank line before a Typedef frame, but all tools accept two, as they do for Term frames."
+ },
+ "OBO-FORMAT-O36": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "header lines with trailing ! comments",
+   "text": "format-version: 1.4 ! version comment\nontology: t36 ! ontology comment\nremark: a remark ! trailing text\ndefault-namespace: ns1 ! the ns\n\n[Term]\nid: T:0000001 ! term id comment\nname: a",
+   "file": "cases/O36_hdr_comment.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Dropped the trailing comment and trimmed the value, so the version is 1.4 and the remark is 'a remark'.",
+    "output": "Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> \"1.4\")\nAnnotation(rdfs:comment \"a remark\")\nAnnotation(<http://www.geneontology.org/formats/oboInOwl#default-namespace> \"ns1\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Also dropped the comment text but kept the space before it (version '1.4 ', remark 'a remark ').",
+    "output": "pronto format_version: '1.4 ' ontology: 't36 ' remarks: {'a remark '} default_namespace: 'ns1'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The three tools differ only in whether a trailing space stays; none of them keeps the comment as part of the header value.",
+  "summary": "The text suggests that a ! comment in a header line becomes part of the value, but all tested tools treat it as a comment and drop it (ROBOT also trims the space left behind)."
+ },
+ "OBO-FORMAT-O39": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "remark clauses written out of alphabetical order (plus split owl-axioms case)",
+   "text": "format-version: 1.4\nontology: t39\nremark: zebra line one\nremark: apple line two\nremark: mango line three\n\n[Term]\nid: T:0000001\nname: a",
+   "file": "cases/O39_remarks.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Rewrote the header with the remark clauses sorted alphabetically, as the guide's ordering rule says, which scrambles the order of a multi-line remark.",
+    "output": "remark: apple line two\nremark: mango line three\nremark: zebra line one",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Dumped the remark clauses sorted alphabetically too.",
+    "output": "--- pronto dump (header):\nremark: apple line two\nremark: mango line three\nremark: zebra line one",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Wrote the clauses back in the order they were read.",
+    "output": "--- fastobo dumps (header):\nremark: zebra line one\nremark: apple line two",
+    "cluster": "B"
+   },
+   {
+    "tool": "ROBOT (axiom split over two owl-axioms clauses)",
+    "version": "1.9.11",
+    "behaviour": "Did not accept an axiom split over two owl-axioms clauses at all (expects one complete Ontology(...) text in one clause), so the split case never reaches a sorting step; pronto and fastobo kept the two clauses in order.",
+    "output": "## ROBOT convert obo->obo\norg.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863898698163979\norg.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863899773404429\norg.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863907856444272\norg.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863908955970567\nCould not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "One group of tools sorts remark clauses alphabetically (as the guide prescribes), the other keeps the written order.",
+  "summary": "Writers that follow the guide's alphabetical rule scramble multi-line remarks; the same rule would break an axiom split over several owl-axioms clauses, but no tool does that (pronto keeps them in order, ROBOT rejects split axioms), so only the remark case could be shown."
+ },
+ "OBO-FORMAT-O40": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the informal synonym semantics of section 5.8.1 exists in the tools I looked at (ROBOT with ELK, pronto, fastobo); they keep synonyms as annotations and never derive equivalence from shared names.",
+  "input": {
+   "label": "name equal to another class's exact synonym",
+   "text": "format-version: 1.4\nontology: t40\n\n[Term]\nid: T:0000001\nname: heart\n\n[Term]\nid: T:0000002\nname: cardiac organ\nsynonym: \"heart\" EXACT []\n\n[Term]\nid: T:0000003\nname: lung\nsynonym: \"pulmo\" EXACT []\n\n[Term]\nid: T:0000004\nname: pulmo",
+   "file": "cases/O40_syn.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11 (ELK reasoner)",
+    "behaviour": "Translated the synonyms to annotations and inferred no equivalence between classes sharing a name and an exact synonym.",
+    "output": "EquivalentClasses axioms in result: 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Lists the exact synonyms but has no notion of equivalence derived from them.",
+    "output": "T:0000002 name= cardiac organ exact synonyms= ['heart'] equivalent_to= []\nT:0000004 name= pulmo exact synonyms= [] equivalent_to= []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The sentence belongs to an informal section on semantics outside OWL, and none of the tools tried implements it (they never infer equivalence from shared labels), so the questionable case cannot be observed."
+ },
+ "OBO-GRAPHS-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "class with a universal restriction (P only D)",
+   "text": "Prefix(:=<http://purl.obolibrary.org/obo/>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nPrefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)\nPrefix(oboInOwl:=<http://www.geneontology.org/formats/oboInOwl#>)\nOntology(<http://purl.obolibrary.org/obo/ogt.owl>\nAnnotation(rdfs:comment \"ontology level comment\")\nDeclaration(Class(:T_C)) Declaration(Class(:T_D)) Declaration(Class(:T_E)) Declaration(Class(:T_F))\nDeclaration(ObjectProperty(:P)) Declaration(ObjectProperty(:Q))\nDeclaration(NamedIndividual(:I)) Declaration(NamedIndividual(:J))\nDeclaration(AnnotationProperty(oboInOwl:hasExactSynonym))\nDeclaration(AnnotationProperty(oboInOwl:hasSynonymType))\nAnnotationAssertion(rdfs:label :T_C \"C\")\nAnnotationAssertion(rdfs:label :T_D \"D\")\nAnnotationAssertion(rdfs:comment :T_C \"node comment\")\nAnnotationAssertion(rdfs:label :P \"P\")\nSubClassOf(:T_C ObjectAllValuesFrom(:P :T_D))\nSubClassOf(:T_E ObjectSomeValuesFrom(:P :T_D))\nSubClassOf(:T_F ObjectHasValue(:P :J))\nClassAssertion(ObjectSomeValuesFrom(:P :T_D) :I)\nObjectPropertyAssertion(:P :I :J)\nEquivalentClasses(:T_C :T_E)\nAnnotationAssertion(Annotation(oboInOwl:hasSynonymType :mysyn) oboInOwl:hasExactSynonym :T_D \"dee\")\n)",
+   "file": "cases/og_axioms.ofn"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT (obographs library)",
+    "version": "1.9.11",
+    "behaviour": "Put the allValuesFromEdges edge inside the domain-range axiom of P, as the schema has it, and not on the graph.",
+    "output": "\"domainRangeAxioms\": [\n\"predicateId\": \"http://purl.obolibrary.org/obo/P\",\n\"allValuesFromEdges\": [",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs-python",
+    "version": "0.1.0",
+    "behaviour": "Reads the edge only from inside a domain-range axiom; the same edge placed directly on the graph is silently ignored.",
+    "output": "[inside domainRangeAxioms] jsonschema: INVALID Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Edge; obographs-python graph.domainRangeAxioms: [('http://example.org/P', [('http://example.org/C', 'http://example.\n[directly on graph] jsonschema: VALID; obographs-python graph.domainRangeAxioms: [] | extra on graph: None",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The text does not say where allValuesFromEdges goes, but both tools use the one place the schema allows, and ignore the other."
+ },
+ "OBO-GRAPHS-O4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "graph with its own @context next to the document's",
+   "text": "{\n  \"@context\": {\"UB\": \"http://example.org/ub/\"},\n  \"graphs\": [\n    {\n      \"@context\": {\"UB\": \"http://example.org/OTHER/\", \"rel\": \"http://example.org/rel/\"},\n      \"id\": \"UB:graph1\",\n      \"nodes\": [\n        {\"id\": \"UB:1\", \"lbl\": \"one\", \"type\": \"CLASS\"},\n        {\"id\": \"UB:2\", \"lbl\": \"two\", \"type\": \"CLASS\"}\n      ],\n      \"edges\": [\n        {\"sub\": \"UB:1\", \"pred\": \"is_a\", \"obj\": \"UB:2\"},\n        {\"sub\": \"UB:1\", \"pred\": \"rel:part_of\", \"obj\": \"UB:2\"}\n      ]\n    }\n  ]\n}",
+   "file": "cases/og_ctx_graph.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema + obographs-python",
+    "version": "4.26.0 / 0.1.0",
+    "behaviour": "Accepted the file as valid but ignored the graph-level context: no context attribute, identifiers unchanged.",
+    "output": "== jsonschema 4.26.0 (obographs-schema.json): VALID\ngraph id: UB:graph1 | graph context attr: None\nedges: [('UB:1', 'is_a', 'UB:2'), ('UB:1', 'rel:part_of', 'UB:2')]",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Also ignored both contexts and read the identifiers as written (UB:1).",
+    "output": "compact_ids frames: ['UB:1', 'UB:2']\nterms: ['UB:1', 'UB:2'] rels: []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A graph-level @context is accepted by the schema but used by none of the readers, so how it would combine with the document context never matters."
+ },
+ "OBO-GRAPHS-O5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "short-form and full-IRI ids with a context",
+   "text": "{\n  \"@context\": {\"UBERON\": \"http://purl.obolibrary.org/obo/UBERON_\", \"part_of\": \"http://purl.obolibrary.org/obo/BFO_0000050\"},\n  \"graphs\": [\n    {\n      \"id\": \"http://example.org/g\",\n      \"nodes\": [\n        {\"id\": \"UBERON:0000001\", \"lbl\": \"short form node\", \"type\": \"CLASS\"},\n        {\"id\": \"http://purl.obolibrary.org/obo/UBERON_0000002\", \"lbl\": \"full IRI node\", \"type\": \"CLASS\"}\n      ],\n      \"edges\": [\n        {\"sub\": \"http://purl.obolibrary.org/obo/UBERON_0000001\", \"pred\": \"part_of\", \"obj\": \"UBERON:0000002\"}\n      ]\n    }\n  ]\n}",
+   "file": "cases/og_ctx_equiv.json"
+  },
+  "impls": [
+   {
+    "tool": "obographs-python",
+    "version": "0.1.0",
+    "behaviour": "Kept every identifier exactly as written, so UBERON:0000001 and its full IRI count as different strings; the context is not used.",
+    "output": "nodes: ['UBERON:0000001', 'http://purl.obolibrary.org/obo/UBERON_0000002']\nedges: [('http://purl.obolibrary.org/obo/UBERON_0000001', 'part_of', 'UBERON:0000002')]",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Merged the short and long form of OBO identifiers into UBERON:... (by OBO naming convention, not the context) and dropped the edge whose predicate part_of was not defined as a property.",
+    "output": "compact_ids frames: ['UBERON:0000001', 'UBERON:0000002']\npronto UBERON:0000001 is_a: [] relationships: {}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One reader treats a short form and the full IRI as different identifiers, the other treats them as the same, because nobody says how the @context expands identifiers.",
+  "summary": "The text says every identifier is a URI shortened by a JSON-LD context, but no tested reader applies the context; they disagree on whether UBERON:0000001 and its IRI are the same node (the readers do different jobs, so this is only partly comparable)."
+ },
+ "OBO-GRAPHS-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "equivalence of three classes, written in two orders",
+   "text": "Prefix(:=<http://purl.obolibrary.org/obo/>)\nOntology(<http://purl.obolibrary.org/obo/eq.owl>\nDeclaration(Class(:T_A)) Declaration(Class(:T_B)) Declaration(Class(:T_Z))\nEquivalentClasses(:T_Z :T_A :T_B)\n)",
+   "file": "cases/og_equiv_a.ofn"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT (obographs library)",
+    "version": "1.9.11",
+    "behaviour": "Wrote the group under the schema's name equivalentNodesSets and chose the alphabetically smallest IRI as representative, whatever order the axiom was written in.",
+    "output": "\"representativeNodeId\": \"http://purl.obolibrary.org/obo/T_A\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs-python",
+    "version": "0.1.0",
+    "behaviour": "Reads only equivalentNodesSets; a member named equivalenceSet (the README's term) is silently ignored.",
+    "output": "[member named equivalentNodesSets] obographs-python equivalentNodesSets: [('http://example.org/A', ['http://example.org/A', 'http://example.org/B'])]\n[member named equivalenceSet] obographs-python equivalentNodesSets: []",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Same: turns equivalentNodesSets into equivalent_to clauses and ignores equivalenceSet.",
+    "output": "[member named equivalentNodesSets] fastobo frames: ['[Term] / id: http://example.org/A / equivalent_to: http://example.org/B / ', '[Term] / id: http://example.org/B / equivalent_to: http://example.org/A / ']\n[member named equivalenceSet] fastobo frames: ['[Term] / id: http://example.org/A / ', '[Term] / id: http://example.org/B / ']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All tools use the schema's name and ignore the README's equivalenceSet, and ROBOT does set a representative node (the smallest IRI), unlike the converter comment cited in the audit."
+ },
+ "OBO-GRAPHS-O8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "object property whose id is the word type, used in edges",
+   "text": "Prefix(:=<http://purl.obolibrary.org/obo/>)\nPrefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)\nOntology(<http://purl.obolibrary.org/obo/ogtype.owl>\nDeclaration(Class(:T_C)) Declaration(Class(:T_D))\nDeclaration(ObjectProperty(<http://purl.obolibrary.org/obo/type>))\nDeclaration(ObjectProperty(:P))\nDeclaration(NamedIndividual(:I)) Declaration(NamedIndividual(:J))\nObjectPropertyAssertion(<http://purl.obolibrary.org/obo/type> :I :J)\nSubClassOf(:T_C ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/type> :T_D))\nClassAssertion(:T_D :I)\n)",
+   "file": "cases/og_typeprop.ofn"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT (obographs library)",
+    "version": "1.9.11",
+    "behaviour": "Wrote the property as a full IRI, so its edges are not confused with class-assertion edges, which get the bare word type.",
+    "output": "\"pred\": \"http://purl.obolibrary.org/obo/type\",\n\"pred\": \"type\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto (JSON writer)",
+    "version": "2.7.4",
+    "behaviour": "Also wrote the relation with a full IRI; the bare word is kept only for is_a.",
+    "output": "{'sub': 'http://purl.obolibrary.org/obo/T_0000001', 'pred': 'http://purl.obolibrary.org/obo/ogw.owl#type', 'obj': 'http://purl.obolibrary.org/obo/T_0000002'}\n{'sub': 'http://purl.obolibrary.org/obo/T_0000001', 'pred': 'http://purl.obolibrary.org/obo/ogw.owl#inverseOf', 'obj': 'http://purl.obolibrary.org/obo/T_0000002'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo + pronto (JSON reader)",
+    "version": "0.14.2 / 2.7.4",
+    "behaviour": "Read an edge with the bare predicate type between two classes as a relationship of the property type, without confusion (individuals are not supported by them).",
+    "output": "[Term] / id: http://example.org/C / is_a: http://example.org/D / relationship: type http://example.org/D /\npronto http://example.org/C is_a: ['http://example.org/D'] relationships: {'type': ['http://example.org/D']}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The clash between the word type and a property called type does not appear, because the writers always give properties full IRIs; it could only occur with a producer that shortens property names."
+ },
+ "OBO-GRAPHS-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OBO file with a typed exact synonym",
+   "text": "format-version: 1.4\nontology: ogmeta\nremark: ontology level remark\nsynonymtypedef: mysyn \"my synonym type\" EXACT\n\n[Term]\nid: T:0000001\nname: a\ncomment: node comment\nsynonym: \"alpha\" EXACT mysyn []\nsynonym: \"alef\" BROAD []\nxref: X:1\n\n[Term]\nid: T:0000002\nname: b\nrelationship: part_of T:0000001\nis_a: T:0000001\n\n[Typedef]\nid: part_of\nname: part of",
+   "file": "cases/og_meta.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT (obographs library)",
+    "version": "1.9.11",
+    "behaviour": "Wrote the synonym predicate as the local name hasExactSynonym (as in the README example), not as the IRI the OBO translation gives; the synonym type is a full IRI.",
+    "output": "\"synonymType\": \"http://purl.obolibrary.org/obo/ogmeta#mysyn\",\n\"pred\": \"hasExactSynonym\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs-python",
+    "version": "0.1.0",
+    "behaviour": "Accepts only the local names (hasExactSynonym and so on) and rejects the full IRI.",
+    "output": "[pred='hasExactSynonym']\nInput should be 'hasExactSynonym', 'hasNarrowSynonym', 'hasBroadSynonym' or 'hasRelatedSynonym' [type=literal_error, input_",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Reads the local name as an exact synonym (dropping the synonym type) and refuses the full IRI.",
+    "output": "fastobo: ['[Term] / id: http://example.org/A / name: a / synonym: \"alpha\" EXACT [] / ']\nfastobo ERROR: ValueError invalid synonym type: \"http://www.geneontology.org/formats/oboInOwl#hasExactSynonym\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool uses the local name shown in the example and rejects the IRI form that the OBO translation would give."
+ },
+ "OBO-GRAPHS-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "OBO file with a remark in the header and a comment on a term",
+   "text": "format-version: 1.4\nontology: ogmeta\nremark: ontology level remark\nsynonymtypedef: mysyn \"my synonym type\" EXACT\n\n[Term]\nid: T:0000001\nname: a\ncomment: node comment\nsynonym: \"alpha\" EXACT mysyn []\nsynonym: \"alef\" BROAD []\nxref: X:1\n\n[Term]\nid: T:0000002\nname: b\nrelationship: part_of T:0000001\nis_a: T:0000001\n\n[Typedef]\nid: part_of\nname: part of",
+   "file": "cases/og_meta.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT (obographs library)",
+    "version": "1.9.11",
+    "behaviour": "Put the ontology-level comment into basicPropertyValues, while the term comment goes into comments.",
+    "output": "\"pred\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n\"id\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n\"val\": \"ontology level remark\"\n\"node comment\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto (JSON writer)",
+    "version": "2.7.4",
+    "behaviour": "Put the ontology-level remark into the graph's comments list (the term comment is not written at all, a separate gap).",
+    "output": "\"ontology level remark\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The ontology-level comment lands in basicPropertyValues in one tool and in comments in the other.",
+  "summary": "The text only points to the OBO syntax document for meta objects, and the two writers file the ontology-level comment in different members."
+ },
+ "OBO-GRAPHS-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "universal, value, and existential class-assertion axioms",
+   "text": "Prefix(:=<http://purl.obolibrary.org/obo/>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nPrefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)\nPrefix(oboInOwl:=<http://www.geneontology.org/formats/oboInOwl#>)\nOntology(<http://purl.obolibrary.org/obo/ogt.owl>\nAnnotation(rdfs:comment \"ontology level comment\")\nDeclaration(Class(:T_C)) Declaration(Class(:T_D)) Declaration(Class(:T_E)) Declaration(Class(:T_F))\nDeclaration(ObjectProperty(:P)) Declaration(ObjectProperty(:Q))\nDeclaration(NamedIndividual(:I)) Declaration(NamedIndividual(:J))\nDeclaration(AnnotationProperty(oboInOwl:hasExactSynonym))\nDeclaration(AnnotationProperty(oboInOwl:hasSynonymType))\nAnnotationAssertion(rdfs:label :T_C \"C\")\nAnnotationAssertion(rdfs:label :T_D \"D\")\nAnnotationAssertion(rdfs:comment :T_C \"node comment\")\nAnnotationAssertion(rdfs:label :P \"P\")\nSubClassOf(:T_C ObjectAllValuesFrom(:P :T_D))\nSubClassOf(:T_E ObjectSomeValuesFrom(:P :T_D))\nSubClassOf(:T_F ObjectHasValue(:P :J))\nClassAssertion(ObjectSomeValuesFrom(:P :T_D) :I)\nObjectPropertyAssertion(:P :I :J)\nEquivalentClasses(:T_C :T_E)\nAnnotationAssertion(Annotation(oboInOwl:hasSynonymType :mysyn) oboInOwl:hasExactSynonym :T_D \"dee\")\n)",
+   "file": "cases/og_axioms.ofn"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT (obographs library)",
+    "version": "1.9.11",
+    "behaviour": "Made edges for the existential subclass axiom and the plain fact, but none for the value restriction (F P value J) or the existential class assertion (I : P some D), as the text's UNIMPLEMENTED note says.",
+    "output": "\"sub\": \"http://purl.obolibrary.org/obo/T_E\",\n\"sub\": \"http://purl.obolibrary.org/obo/I\",\n\"sub\": \"http://purl.obolibrary.org/obo/T_C\",\n\"obj\": \"http://purl.obolibrary.org/obo/T_D\"\n\"obj\": \"http://purl.obolibrary.org/obo/J\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The reference converter really does not apply the value-restriction and existential class-assertion rules that the text still lists as rules; no second converter from OWL to OBO Graphs was found."
+ }
+}

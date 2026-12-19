@@ -1,0 +1,66 @@
+Reading file file://<work>/cases/ndg7c.dol
+Analyzing library ndg7c
+logic Propositional
+Analyzing spec Base
+file://<work>/cases/ndg7c.dol:3.13-3.25:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Mc
+file://<work>/cases/ndg7c.dol:5.3-5.19:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Df
+file://<work>/cases/ndg7c.dol:7.3-7.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Inc
+file://<work>/cases/ndg7c.dol:9.3-9.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Nc
+file://<work>/cases/ndg7c.dol:11.3-11.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Nm
+file://<work>/cases/ndg7c.dol:13.3-13.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Un
+file://<work>/cases/ndg7c.dol:15.3-15.15:
+### Warning:
+signature difference could not be computed using full one
+Writing file: <work>/cases/gen/ndg7c.pp.dol
+Writing file: <work>/cases/gen/ndg7c.graph.dot
+Writing file: <work>/cases/gen/ndg7c.xml
+Writing file: <work>/cases/gen/ndg7c_Base.th
+Writing file: <work>/cases/gen/ndg7c_Df.th
+Writing file: <work>/cases/gen/ndg7c_Inc.th
+Writing file: <work>/cases/gen/ndg7c_Mc.th
+Writing file: <work>/cases/gen/ndg7c_Nc.th
+Writing file: <work>/cases/gen/ndg7c_Nm.th
+Writing file: <work>/cases/gen/ndg7c_Un.th
+exit=0
+--- dot edges
+0 -> 1 [id=0, arrowsize=0.5];
+0 -> 2 [id=1, fontname=Helvetica, fontsize=10, label="Def?", arrowsize=0.5];
+0 -> 3 [id=2, arrowsize=0.5];
+0 -> 4 [id=3, arrowsize=0.5];
+0 -> 5 [id=4, arrowsize=0.5];
+0 -> 6 [id=5, arrowsize=0.5];
+--- xml
+<DGLink source="Base" target="Mc" linkid="0" id_source="0" id_target="1">
+<DGLink source="Base" target="Df" linkid="1" id_source="0" id_target="2">
+<ConsStatus>Def</ConsStatus>
+<DGLink source="Base" target="Inc" linkid="2" id_source="0" id_target="3">
+<DGLink source="Base" target="Nc" linkid="3" id_source="0" id_target="4">
+<DGLink source="Base" target="Nm" linkid="4" id_source="0" id_target="5">
+<DGLink source="Base" target="Un" linkid="5" id_source="0" id_target="6">
+--- Mc theory (inconsistent extension, no obligation)
+%prefix(: <file://./cases/ndg7c.dol?>)%
+logic Propositional.HornClause
+spec Mc =
+prop p, q
+
+. not p %(Ax_0)%
+
+. p %(Ax_0_2)%

@@ -1,0 +1,5 @@
+PREFIX : <http://example.org/>
+VERSION "1.2"
+PREFIX x: <http://example.org/x/>
+VERSION "1.2"
+SELECT ?s { ?s :p ?o }

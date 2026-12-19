@@ -1,0 +1,22 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:n ex:v 21 .
+
+ex:double a sh:SPARQLFunction ;
+  sh:parameter [ sh:path ex:x ; sh:order 0 ] ;
+  sh:returnType xsd:integer ;
+  sh:select "SELECT ($x * 2 AS ?r) WHERE {}" .
+
+ex:S a sh:NodeShape ; sh:targetNode ex:n ;
+  sh:rule
+   # control: exactly one triple, its object is a list
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out_one_triple ;
+     sh:object [ ex:double ( [ sh:path ex:v ] ) ] ] ,
+   # two triples, only one of which has a list as object (second reading: still a function expression)
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out_extra_literal ;
+     sh:object [ ex:double ( [ sh:path ex:v ] ) ; ex:note "extra triple" ] ] ,
+   # two triples with list objects (both readings: not a function expression)
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out_two_lists ;
+     sh:object [ ex:double ( [ sh:path ex:v ] ) ; ex:double ( [ sh:path ex:v ] 1 ) ] ] .

@@ -1,0 +1,12 @@
+== nocomment
+RESULT: applied OK
+== comment
+RESULT: applied OK
+== lowercase
+RESULT: FAILED: ParserError Expected end of text, found 'add'  (at char 34), (line:2, col:1)
+== upper
+RESULT: FAILED: ParserError Expected end of text, found 'ADD'  (at char 34), (line:2, col:1)
+== mixedcase
+RESULT: FAILED: ParserError Expected end of text, found 'aDd'  (at char 34), (line:2, col:1)
+== uppercase-prefix
+RESULT: FAILED: ParserError Expected end of text, found '@'  (at char 0), (line:1, col:1)

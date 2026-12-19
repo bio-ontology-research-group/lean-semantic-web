@@ -1,0 +1,4 @@
+library LO24
+logic CASL
+spec S = sort s pred p : s end
+spec T = S with translation CASL2SubCFOL

@@ -1,0 +1,48 @@
+## cases/PROV-N-O8.xsd.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1,[ex:a = "5" %% xsd:int])
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : {
+      "ex:a" : {
+        "$" : "5",
+        "type" : "xsd:int"
+      }
+    }
+  }
+}
+## cases/PROV-N-O8.xsd_redecl.provn
+-- PROV-N out
+document
+prefix pre_0 <http://www.w3.org/2000/10/XMLSchema#>
+prefix ex <http://example.org/>
+entity(ex:e1,[ex:a = "5" %% xsd:int])
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "pre_0" : "http://www.w3.org/2000/10/XMLSchema#",
+    "ex" : "http://example.org/",
+    "prov" : "http://www.w3.org/ns/prov#"
+  },
+  "entity" : {
+    "ex:e1" : {
+      "ex:a" : {
+        "$" : "5",
+        "type" : "xsd:int"
+      }
+    }
+  }
+}

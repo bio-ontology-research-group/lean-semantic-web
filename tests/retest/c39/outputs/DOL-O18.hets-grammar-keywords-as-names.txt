@@ -1,0 +1,14 @@
+Reading file file://<work>/cases/o18a.dol
+Analyzing library o18a
+logic CASL
+Analyzing spec interpreted
+Analyzing spec by
+Analyzing spec satisfiable
+Analyzing spec unsatisfiable
+Analyzing spec X
+Writing file: <work>/cases/gen/o18a_X.th
+Writing file: <work>/cases/gen/o18a_by.th
+Writing file: <work>/cases/gen/o18a_interpreted.th
+Writing file: <work>/cases/gen/o18a_satisfiable.th
+Writing file: <work>/cases/gen/o18a_unsatisfiable.th
+exit=0

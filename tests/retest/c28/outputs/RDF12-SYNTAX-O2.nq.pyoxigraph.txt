@@ -1,0 +1,2 @@
+== RDF12-SYNTAX-O2.colon_bnode.nq
+ERROR SyntaxError Parser error at line 1 between columns 4 and 6: The predicate of a triple must be an IRI (line 1)

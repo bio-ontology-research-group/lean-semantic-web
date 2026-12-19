@@ -1,0 +1,2 @@
+## ROBOT 1.9.11 reason (ELK) on cases/O40_syn.obo: T1 name 'heart' = EXACT synonym of T2; EXACT synonym 'pulmo' of T3 = name of T4
+EquivalentClasses axioms in result: 0

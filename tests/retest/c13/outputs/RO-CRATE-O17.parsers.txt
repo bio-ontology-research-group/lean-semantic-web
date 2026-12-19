@@ -1,0 +1,15 @@
+## as-printed
+json.decoder.JSONDecodeError: Expecting value: line 9 column 5 (char 379)
+ValueError: <string>:18 Unexpected "{" at column 9
+SyntaxError: Unexpected token ']', ...".2"},
+jq: parse error
+## trailing-commas-removed
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 18 column 9 (char 689)
+ValueError: <string>:18 Unexpected "{" at column 9
+SyntaxError: Expected ',' or ']' after array element in JSON at position 689
+jq: parse error
+## missing-comma-added
+python json: ok
+json5 (python): ok
+node JSON.parse: ok
+jq: ok

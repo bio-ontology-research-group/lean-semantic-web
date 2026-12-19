@@ -1,0 +1,22 @@
+## aso1_example2.jsonld
+N-Quads:
+_:b0 <https://canine-extension.example/terms/nose> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:b0 <https://canine-extension.example/terms/smell> "terrible"@en .
+_:b0 <https://www.w3.org/ns/activitystreamscontent> "My dog has fleas."@en .
+_:b0 <https://www.w3.org/ns/activitystreamssummary> "A note"@en .
+_:b0 <https://www.w3.org/ns/activitystreamstype> "Note"@en .
+expanded: [{"https://www.w3.org/ns/activitystreamscontent": [{"@language": "en", "@value": "My dog has fleas."}], "https://canine-extension.example/terms/nose": [{"@value": 0}], "https://canine-extension.example/terms/smell": [{"@language": "en", "@value": "terrible"}], "https://www.w3.org/ns/activitystreamssummary": [{"@language": "en", "@value": "A note"}], "https://www.w3.org/ns/activitystreamstype": [{"@language": "en", "@value": "Note"}]}]
+## aso1_augment.jsonld
+N-Quads:
+_:b0 <http://override.example/foo> "bar" .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Note> .
+_:b0 <https://www.w3.org/ns/activitystreams#content> "My dog has fleas." .
+_:b0 <https://www.w3.org/ns/activitystreams#summary> "A note" .
+expanded: [{"https://www.w3.org/ns/activitystreams#content": [{"@value": "My dog has fleas."}], "http://override.example/foo": [{"@value": "bar"}], "https://www.w3.org/ns/activitystreams#summary": [{"@value": "A note"}], "@type": ["https://www.w3.org/ns/activitystreams#Note"]}]
+## aso1_normative.jsonld
+N-Quads:
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Note> .
+_:b0 <https://canine-extension.example/terms/nose> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:b0 <https://www.w3.org/ns/activitystreams#content> "My dog has fleas." .
+_:b0 <https://www.w3.org/ns/activitystreams#summary> "A note" .
+expanded: [{"https://www.w3.org/ns/activitystreams#content": [{"@value": "My dog has fleas."}], "https://canine-extension.example/terms/nose": [{"@value": 0}], "https://www.w3.org/ns/activitystreams#summary": [{"@value": "A note"}], "@type": ["https://www.w3.org/ns/activitystreams#Note"]}]

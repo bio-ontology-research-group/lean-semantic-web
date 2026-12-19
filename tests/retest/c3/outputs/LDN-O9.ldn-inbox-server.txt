@@ -1,0 +1,38 @@
+ldn-inbox-server 1.12.0
+notification file: 3dc44617c0740f37498f572c319693e4.jsonld
+=== GET /inbox/  Accept: [application/ld+json]
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/  Accept: [text/turtle]
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/  Accept: [text/html]
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/  Accept: []
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/3dc44617c0740f37498f572c319693e4.jsonld  Accept: [application/ld+json]
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/3dc44617c0740f37498f572c319693e4.jsonld  Accept: [text/turtle]
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/3dc44617c0740f37498f572c319693e4.jsonld  Accept: [text/html]
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /inbox/3dc44617c0740f37498f572c319693e4.jsonld  Accept: []
+HTTP/1.1 200 OK
+Content-Type: application/ld+json
+=== GET /  Accept: [application/ld+json]
+HTTP/1.1 200 OK
+Content-Type: text/html
+=== GET /  Accept: [text/turtle]
+HTTP/1.1 200 OK
+Content-Type: text/html
+=== GET /  Accept: [text/html]
+HTTP/1.1 200 OK
+Content-Type: text/html
+=== GET /  Accept: []
+HTTP/1.1 200 OK
+Content-Type: text/html

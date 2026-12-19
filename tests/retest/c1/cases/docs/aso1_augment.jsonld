@@ -1,0 +1,12 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/activitystreams",
+  {
+   "@vocab": "http://override.example/"
+  }
+ ],
+ "summary": "A note",
+ "type": "Note",
+ "content": "My dog has fleas.",
+ "foo": "bar"
+}

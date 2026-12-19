@@ -1,0 +1,2 @@
+# shex-validate (ShEx.js) schema=cases/fhir/patient.shex data=cases/O16-B-element-link.ttl node=<http://example.org/fhir/Patient/1> shape=Patient
+ShapeTest node http://example.org/fhir/Patient/1 shape Patient

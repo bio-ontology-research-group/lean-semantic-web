@@ -1,0 +1,6 @@
+<file://./4995c86c-851f-43a6-9dd2-03dc891091fd> <https://www.w3.org/2018/credentials#issuer> <did:example:1234> .
+<file://./4995c86c-851f-43a6-9dd2-03dc891091fd> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#VerifiableCredential> .
+<file://./4995c86c-851f-43a6-9dd2-03dc891091fd> <https://www.w3.org/2018/credentials#validFrom> "2023-01-01T05:05:05+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<file://./4995c86c-851f-43a6-9dd2-03dc891091fd> <https://www.w3.org/2018/credentials#credentialSchema> <file://./multiple-credential-schema-test> .
+<file://./4995c86c-851f-43a6-9dd2-03dc891091fd> <https://www.w3.org/2018/credentials#credentialSubject> _:N56905246cfc94c5aa302ac32e0871425 .
+<file://./multiple-credential-schema-test> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#JsonSchemaCredential> .

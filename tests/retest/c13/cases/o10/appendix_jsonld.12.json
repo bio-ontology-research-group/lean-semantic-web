@@ -1,0 +1,15 @@
+ {
+      "@id": "http://purl.archive.org/textcommons/terms#participant",
+      "@type": "rdf:Property",
+      "name":       "participant",
+      "rdfs:label": "participant",
+      "description":  "This role is intended for minor participants such as audience members or other peripherally-involved participants in the event…",
+      "rdfs:comment": "This role is intended for minor participants such as audience members or other peripherally-involved participants in the event…",
+      "rdfs:subPropertyOf": {"@id": "http://schema.org/participant"},
+      "domainIncludes": {"@id": "http://schema.org/CreativeWork"},
+      "rangeIncludes": [
+         {"@id": "http://schema.org/Person"},
+         {"@id": "http://schema.org/Organization"}
+      ],
+      "sameAs": "http://www.language-archives.org/REC/role.html#participant",
+    }

@@ -1,0 +1,6 @@
+java.lang.IllegalArgumentException: Unsupported SHACL rule type for _:68e4fe848e7f2583cc6d4b99d3d118d0
+	at org.topbraid.shacl.rules.RuleEngine.lambda$getShapeRules$3(RuleEngine.java:265)
+	at java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1228)
+	at org.topbraid.shacl.rules.RuleEngine.getShapeRules(RuleEngine.java:253)
+	at org.topbraid.shacl.rules.RuleEngine.executeShape(RuleEngine.java:173)
+	at org.topbraid.shacl.rules.RuleEngine.executeShapes(RuleEngine.java:161)

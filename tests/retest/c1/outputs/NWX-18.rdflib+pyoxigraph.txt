@@ -1,0 +1,13 @@
+rdflib 7.6.0 | pyoxigraph 0.5.14
+
+FILTER CONTAINS(?l, "wor")  (what the description means)
+  rdflib   : ['http://ex/m1', 'http://ex/m3']
+  oxigraph : ['http://ex/m1', 'http://ex/m3']
+
+FILTER SUBSTR(?l, 1, 3) = "wor"  (SUBSTR as defined: start position, length)
+  rdflib   : ['http://ex/m3']
+  oxigraph : ['http://ex/m3']
+
+FILTER SUBSTR(?l, "wor")  (value passed as the substring, as the TREE text suggests)
+  rdflib   : []
+  oxigraph : []

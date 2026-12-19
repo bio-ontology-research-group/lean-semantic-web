@@ -1,0 +1,24 @@
+== RDF12-SYNTAX-O11.l1.ttl
+OK 1
+    <http://a/s> <http://a/p1> "1.e3"^^<http://www.w3.org/2001/XMLSchema#double>
+nquads-out: <http://a/s> <http://a/p1> "1.e3"^^<http://www.w3.org/2001/XMLSchema#double> .
+== RDF12-SYNTAX-O11.l2.ttl
+OK 1
+    <http://a/s> <http://a/p2> "+5e1"^^<http://www.w3.org/2001/XMLSchema#double>
+nquads-out: <http://a/s> <http://a/p2> "+5e1"^^<http://www.w3.org/2001/XMLSchema#double> .
+== RDF12-SYNTAX-O11.l3.ttl
+OK 1
+    <http://a/s> <http://a/p3> "5E-1"^^<http://www.w3.org/2001/XMLSchema#double>
+nquads-out: <http://a/s> <http://a/p3> "5E-1"^^<http://www.w3.org/2001/XMLSchema#double> .
+== RDF12-SYNTAX-O11.l4.ttl
+OK 1
+    <http://a/s> <http://a/p4> ".5e0"^^<http://www.w3.org/2001/XMLSchema#double>
+nquads-out: <http://a/s> <http://a/p4> ".5e0"^^<http://www.w3.org/2001/XMLSchema#double> .
+== RDF12-SYNTAX-O11.l5.ttl
+OK 1
+    <http://a/s> <http://a/p5> "+1.5e+2"^^<http://www.w3.org/2001/XMLSchema#double>
+nquads-out: <http://a/s> <http://a/p5> "+1.5e+2"^^<http://www.w3.org/2001/XMLSchema#double> .
+== RDF12-SYNTAX-O11.l6.ttl
+OK 1
+    <http://a/s> <http://a/p6> "-1.e-3"^^<http://www.w3.org/2001/XMLSchema#double>
+nquads-out: <http://a/s> <http://a/p6> "-1.e-3"^^<http://www.w3.org/2001/XMLSchema#double> .

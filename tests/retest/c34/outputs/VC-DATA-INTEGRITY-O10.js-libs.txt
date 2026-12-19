@@ -1,0 +1,12 @@
+== O10: decode with leading zero bytes (base58btc); the text says "offset = number of zeroes plus 1"
+bytes 00         enc 1        spec-JS-decode 00         multiformats 00         base58-universal 00
+bytes 0000       enc 11       spec-JS-decode 0000       multiformats 0000       base58-universal 0000
+bytes 000001     enc 112      spec-JS-decode 000001     multiformats 000001     base58-universal 000001
+bytes 00000102   enc 115T     spec-JS-decode 00000102   multiformats 00000102   base58-universal 00000102
+bytes 0001020304 enc 12VfUX   spec-JS-decode 0001020304 multiformats 0001020304 base58-universal 0001020304
+bytes ff         enc 5Q       spec-JS-decode ff         multiformats ff         base58-universal ff
+bytes 00ff00     enc 1LQX     spec-JS-decode 00ff00     multiformats 00ff00     base58-universal 00ff00
+== O9: encodings by the spec JavaScript (floating point log) against libraries, lengths 0..600 (base64url only for lengths divisible by 3, where Multibase and the radix algorithm agree)
+compared 3606 encodings, differing: 0
+lengths 1..1000 where the floating-point size is SMALLER than the digits needed: 0
+lengths where the floating-point size differs from (exact digits needed + 1), by base: {"16":0,"58":1000,"64":667}

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#" xmlns:ex="http://example.org/vocab#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<attribution>
+  <issuedby src="http://authority.example.org/company.rdf#me" />
+  <abouthosts>example.org example.com</abouthosts>
+</attribution>
+<dr>
+  <iriset>
+    <includehosts>square.example.org</includehosts>
+  </iriset>
+  <descriptorset>
+    <ex:shape>square</ex:shape>
+  </descriptorset>
+</dr>
+<dr>
+  <iriset>
+    <includehosts>round.example.com</includehosts>
+  </iriset>
+  <descriptorset>
+    <ex:shape>round</ex:shape>
+  </descriptorset>
+</dr>
+<descriptorset xml:id="silver">
+  <ex:finish rdf:resource="http://example.org/vocab#shiny"/>
+  <ex:shape>square</ex:shape>
+</descriptorset>
+</powder>

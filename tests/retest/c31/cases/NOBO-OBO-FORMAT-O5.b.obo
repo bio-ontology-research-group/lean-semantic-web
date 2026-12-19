@@ -1,0 +1,7 @@
+format-version: 1.4
+ontology: t5
+date: 2024-12-19T10:30:00Z
+
+[Term]
+id: T:0000001
+name: x

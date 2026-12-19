@@ -1,0 +1,11 @@
+# rdflib 7.6.0
+cases/cn-codelisting4-ext-joined.ttl : ERROR BadSyntax at line 21 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'he specified Standard."@en ;\n    rdfs:domain\n    rdfs:range '^b'xsd:boolean ;\n    skos:scopeNote "Use this property to indic'..."
+cases/cn-example22-prefixed.ttl : ERROR BadSyntax at line 32 of <>: Bad syntax (objectList expected) at ^ in: "...b'otherexample.org/profile/z> .\n    dcterms:format "text/html"'^b' ;\n    ex:isProfilesDefault "true" .\n\n:rep-4\n    a altr:Repr'..."
+# N3.js 2.13.12
+../cases/cn-codelisting4-ext-joined.ttl : ERROR Expected dot to follow quad on line 21.
+../cases/cn-example22-prefixed.ttl : ERROR Unexpected literal on line 32.
+# Apache Jena riot 6.3.0
+-- cn-codelisting4-ext-joined
+12:00:57 ERROR riot            :: [line: 21, col: 16] Triples not terminated by DOT
+-- cn-example22-prefixed
+12:00:58 ERROR riot            :: [line: 32, col: 20] Expected IRI for predicate: got: [STRING:text/html]

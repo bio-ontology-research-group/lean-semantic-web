@@ -1,0 +1,1 @@
+<http://data.example.com/album/43> <http://example.com/ns#createdOn> "2023-10-01" .

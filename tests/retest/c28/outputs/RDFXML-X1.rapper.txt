@@ -1,0 +1,5 @@
+== cases/RDFXML-X1.a_node_type_attr.rdf
+<http://example.org/s> <http://example.org/q> "v" .
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .
+== cases/RDFXML-X1.b_node_bnode_type_attr.rdf
+_:n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .

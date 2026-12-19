@@ -1,0 +1,7 @@
+$ POST resource with BOTH type links
+HTTP/1.1 201 Created
+$ GET container
+{"@context":"https://www.w3.org/ns/lws/v1","id":"/lws/notes/","type":"Container","totalItems":2,"items":[{"type":"Container","id":"/lws/notes/both.txt/"},{"type":"DataResource","id":"/lws/notes/list.txt","format":"text/plain","size":9,"modified":"2026-12-19T08:53:12.687Z"}]}
+$ GET both.txt headers
+HTTP/1.1 200 OK
+link: <http://localhost:3126/lws/-/meta/notes/both.txt/>; rel="linkset"; type="application/linkset+json", <https://www.w3.org/ns/lws#Container>; rel="type", <http://localhost:3126/lws/>; rel="https://www.w3.org/ns/lws#storage", <http://localhost:3126/lws/notes/>; rel="up"

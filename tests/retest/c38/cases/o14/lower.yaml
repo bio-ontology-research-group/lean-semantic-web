@@ -1,0 +1,14 @@
+id: https://example.org/lower
+name: lower
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/lower/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  C:
+    attributes:
+      a: {range: integer}
+      b: {range: boolean}
+      c: {range: string}

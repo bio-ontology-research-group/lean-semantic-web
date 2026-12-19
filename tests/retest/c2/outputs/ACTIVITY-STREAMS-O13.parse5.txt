@@ -1,0 +1,4 @@
+parse5 8.1.1 input: <p dir="rtl">HTML היא שפת סימון>/p> 
+  top-level nodes: 1 ; <p> text child: ["HTML היא שפת סימון>/p>"] ; serialized: <p dir="rtl">HTML היא שפת סימון&gt;/p&gt;</p>
+parse5 8.1.1 input: <p dir="rtl">HTML היא שפת סימון</p> 
+  top-level nodes: 1 ; <p> text child: ["HTML היא שפת סימון"] ; serialized: <p dir="rtl">HTML היא שפת סימון</p>

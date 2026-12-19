@@ -1,0 +1,23 @@
+id: http://example.org/dotted
+name: dotted
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: http://example.org/dotted/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Person:
+    tree_root: true
+    attributes:
+      id:
+        identifier: true
+      i.height:
+        range: Measurement
+        description: a slot whose name contains a dot (PN_LOCAL allows this)
+      i:
+        range: Measurement
+  Measurement:
+    attributes:
+      unit: {}

@@ -1,0 +1,13 @@
+Reading file file://<work>/cases/o18d-ContextualizedDomain.dol
+### file name 'file://<work>/cases/o18d-ContextualizedDomain.dol' does not match library name 'o18d_ContextualizedDomain'
+Analyzing library o18d_ContextualizedDomain
+logic OWL serialization Manchester
+Analyzing spec O1
+Analyzing spec O2
+Analyzing alignment AL
+Writing file: ./o18d-ContextualizedDomain_O1.th
+Writing file: ./o18d-ContextualizedDomain_O2.th
+Writing file: ./o18d-ContextualizedDomain_gn_n2.th
+Writing file: ./o18d-ContextualizedDomain_gn_n3.th
+Writing file: ./o18d-ContextualizedDomain_gn_n4.th
+exit=0

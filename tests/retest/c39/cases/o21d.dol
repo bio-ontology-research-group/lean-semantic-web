@@ -1,0 +1,14 @@
+library o21d
+logic OWL serialization Manchester
+ontology P1 =
+  Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Person
+  Class: Female
+end
+ontology P2 =
+  Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Woman
+end
+ontology P3 = P1 and P2

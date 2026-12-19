@@ -1,0 +1,132 @@
+## cases/PROV-N-O7.t1.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e)
+activity(ex:a,-,-)
+used(ex:a,ex:e,2011-11-16T16:00:00.000+03:00)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e" : { }
+  },
+  "activity" : {
+    "ex:a" : { }
+  },
+  "used" : {
+    "_:n0" : {
+      "prov:activity" : "ex:a",
+      "prov:entity" : "ex:e",
+      "prov:time" : "2011-11-16T16:00:00.000+03:00"
+    }
+  }
+}
+## cases/PROV-N-O7.t2.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e)
+activity(ex:a,-,-)
+used(ex:a,ex:e,2011-11-16T16:00:00.000Z)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e" : { }
+  },
+  "activity" : {
+    "ex:a" : { }
+  },
+  "used" : {
+    "_:n0" : {
+      "prov:activity" : "ex:a",
+      "prov:entity" : "ex:e",
+      "prov:time" : "2011-11-16T16:00:00.000Z"
+    }
+  }
+}
+## cases/PROV-N-O7.t3.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e)
+activity(ex:a,-,-)
+used(ex:a,ex:e,2011-11-16T16:00:00.123+03:00)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e" : { }
+  },
+  "activity" : {
+    "ex:a" : { }
+  },
+  "used" : {
+    "_:n0" : {
+      "prov:activity" : "ex:a",
+      "prov:entity" : "ex:e",
+      "prov:time" : "2011-11-16T16:00:00.123+03:00"
+    }
+  }
+}
+## cases/PROV-N-O7.t4.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e)
+activity(ex:a,-,-)
+used(ex:a,ex:e,2011-11-17T00:00:00.000+03:00)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e" : { }
+  },
+  "activity" : {
+    "ex:a" : { }
+  },
+  "used" : {
+    "_:n0" : {
+      "prov:activity" : "ex:a",
+      "prov:entity" : "ex:e",
+      "prov:time" : "2011-11-17T00:00:00.000+03:00"
+    }
+  }
+}
+## cases/PROV-N-O7.t5.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 5:33 token recognition error at: ':'; line 5:19 mismatched input '12011-11-16T16' expecting {DATETIME, '-'}; line 5:36 token recognition error at: ':'; line 5:34 missing '(' at '00'; line 5:37 extraneous input '00' expecting {')', ','}
+## cases/PROV-N-O7.t6.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 5:19 mismatched input '-0001' expecting {DATETIME, '-'}; line 5:36 token recognition error at: ':'; line 5:37 missing '(' at '00'
+## cases/PROV-N-O7.t7.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 5:32 token recognition error at: ':'; line 5:19 mismatched input '2011-11-16T16' expecting {DATETIME, '-'}; line 5:33 missing '(' at '00'
+## cases/PROV-N-O7.t8.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 5:19 mismatched input '2011-11-16' expecting {DATETIME, '-'}
+## cases/PROV-N-O7.t9.provn
+ERROR IllegalArgumentException: Invalid value 13 for Month field.
+## cases/PROV-N-O7.t10.provn
+ERROR IllegalArgumentException: "2011-02-30T16:00:00" is not a valid representation of an XML Gregorian Calendar value.

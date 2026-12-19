@@ -1,0 +1,3 @@
+<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .
+<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .
+exit 0

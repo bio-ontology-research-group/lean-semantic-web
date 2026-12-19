@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/> .
+ex:tt ex:p <<( ex:s ex:q ex:o )>> .
+ex:bn ex:p [ ex:z 1 ] .
+ex:lit ex:p "abc" .

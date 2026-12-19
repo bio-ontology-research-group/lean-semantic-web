@@ -1,0 +1,37 @@
+== sssom-py convert extension_definitions
+No attr for myext [1 instances]
+# curie_map:
+# extension_definitions:
+# - property: ex:myprop
+#   slot_name: myext
+#   type_hint: xsd:string
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_set_id: http://example.org/set
+# sssom_version: '1.1'
+subject_id	predicate_id	object_id	mapping_justification
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration
+== sssom-java extension_definitions
+exit 0
+#curie_map:
+#  ex: http://example.org/
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration
+== sssom-py convert extension_definition
+Metadata key 'extension_definition' is not a standard SSSOM mapping set metadata field. See https://mapping-commons.github.io/sssom/spec-model/#non-standard-slots on how to specify additional, non-standard fields in a SSSOM file.
+No attr for myext [1 instances]
+# curie_map:
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_set_id: http://example.org/set
+# sssom_version: '1.1'
+subject_id	predicate_id	object_id	mapping_justification
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration
+== sssom-java extension_definition
+exit 0
+#curie_map:
+#  ex: http://example.org/
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration

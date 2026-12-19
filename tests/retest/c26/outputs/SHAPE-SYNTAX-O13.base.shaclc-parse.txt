@@ -1,0 +1,6 @@
+NamedNode:http://example.org/S http://www.w3.org/1999/02/22-rdf-syntax-ns#type NamedNode:http://www.w3.org/ns/shacl#NodeShape
+NamedNode:http://example.org/S http://www.w3.org/ns/shacl#property BlankNode:g_0
+BlankNode:g_0 http://www.w3.org/ns/shacl#path NamedNode:http://example.org/p
+BlankNode:g_0 http://www.w3.org/ns/shacl#class NamedNode:http://example.org/C
+NamedNode:http://example.org/doc http://www.w3.org/1999/02/22-rdf-syntax-ns#type NamedNode:http://www.w3.org/2002/07/owl#Ontology
+-- 5 triples

@@ -1,0 +1,14 @@
+@base <https://storage.example/data/.shapetree> .
+@prefix st: <https://w3id.org/shapetrees#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <http://www.example/ns/ex#> .
+<>
+  a st:Manager ;
+  st:hasAssignment <#assignment1> .
+
+<#assignment1> a st:Assignment ;
+  st:assigns ex:TaskTree ;
+  st:manages <https://storage.example/data/projects/project-1/milestone-A/task-48> ;
+  st:hasRootAssignment <https://storage.example/data/projects/.shapetree#assignment2> ;
+  st:focusNode <https://storage.example/data/projects/project-1/milestone-A/task-48#task> ;
+  st:shape ex:ProjectCollectionShape .

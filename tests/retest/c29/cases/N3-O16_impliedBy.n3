@@ -1,0 +1,7 @@
+@prefix : <http://example.org/> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+:rex a :Poodle .
+:fifi a :Poodle .
+{ ?x a :Dog } <= { ?x a :Poodle } .
+{ ?x a :Animal } log:impliedBy { ?x a :Dog } .
+{ ?x a :Dog } => { ?x a :Loved } .

@@ -1,0 +1,13 @@
+Reading file file://<work>/cases/ndg10c.dol
+Analyzing library ndg10c
+logic CASL
+Analyzing spec A
+logic Propositional
+Analyzing spec A2
+file://<work>/cases/ndg10c.dol:5.15-5.27:
+### Warning:
+signature difference could not be computed using full one
+Analyzing network N
+Writing file: <work>/cases/gen/ndg10c_A.th
+Writing file: <work>/cases/gen/ndg10c_A2.th
+exit=0

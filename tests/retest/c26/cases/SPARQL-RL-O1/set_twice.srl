@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+RULE { ?x :r ?r } WHERE { ?x :p ?v . SET(?r := ?v + 1) SET(?r := ?v + 2) }

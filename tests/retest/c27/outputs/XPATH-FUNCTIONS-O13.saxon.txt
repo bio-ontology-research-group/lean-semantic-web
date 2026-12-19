@@ -1,0 +1,3 @@
+distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001', xs:double( '1.00000000001'))  =>  Static error near {....00000000001'))) return str...} at char 128 of file:./    XPST0003  expected ")", found "return" Static error(s) in query 
+distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001')))  =>  1 1.00000000001
+count(distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001'))))  =>  2

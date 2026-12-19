@@ -1,0 +1,5 @@
+Jena riot 3.13.1
+p1> <schema:isFamilyFriendly> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+p2> <schema:isFamilyFriendly> <schema:True> .
+p3> <schema:isFamilyFriendly> "https://schema.org/True" .
+p4> <schema:isFamilyFriendly> "True" .

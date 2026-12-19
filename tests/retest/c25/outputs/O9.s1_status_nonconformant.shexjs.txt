@@ -1,0 +1,8 @@
+Error: file://./cases/sm9(1): Parse error on line 1:
+...//schema.example/S2>!
+-----------------------^
+Expecting 'EOF', 'GT_COMMA', 'GT_DIVIDE', 'GT_DOLLAR', got 'GT_NOT'
+
+    at <work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:623:30
+    at Generator.next (<anonymous>)
+    at fulfilled (<work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:73:58)

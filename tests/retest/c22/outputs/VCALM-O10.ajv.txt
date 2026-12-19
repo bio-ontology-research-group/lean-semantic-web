@@ -1,0 +1,4 @@
+ajv 8.20.0 (strict mode off because the OpenAPI schema uses the keyword "example")
+ajv: Example 15 as printed (query is an object, type is a string) -> INVALID: data/query must be array
+ajv: query wrapped in an array, type still a string -> INVALID: data/query/0/type must be array
+ajv: query array and type array (what the printed table asks for) -> VALID

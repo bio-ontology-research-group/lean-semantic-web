@@ -1,0 +1,2 @@
+$ eyeleng --data data.ttl filter_before_bind.srl
+eyeleng: error: rule#1 FILTER uses ?w before it is bound

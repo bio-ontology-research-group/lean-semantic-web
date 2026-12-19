@@ -1,0 +1,12 @@
+base64: "m+//+Pvs"
+base64url: "u-__-Pvs"
+base32: "bnbswy3dp"
+base32upper: "BNBSWY3DP"
+decode "bnbswy3dp": base32 -> hex 68656c6c6f text "hello"
+decode "bNBSWY3DP": base32 -> hex 68656c6c6f text "hello"
+decode "BNBSWY3DP": base32upper -> hex 68656c6c6f text "hello"
+decode "Bnbswy3dp": base32upper -> hex 68656c6c6f text "hello"
+decode "m+//+Pvs": base64 -> hex fbfffe3efb text "\xfb\xff\xfe>\xfb"
+decode "u-__-Pvs": base64url -> hex fbfffe3efb text "\xfb\xff\xfe>\xfb"
+decode "m-__-Pvs": ERROR illegal base64 data at input byte 0
+decode "u+//+Pvs": ERROR illegal base64 data at input byte 0

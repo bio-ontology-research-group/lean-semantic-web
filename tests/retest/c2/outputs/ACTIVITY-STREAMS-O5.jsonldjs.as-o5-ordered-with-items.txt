@@ -1,0 +1,13 @@
+# jsonld.js 9 N-Quads for as-o5-ordered-with-items
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#OrderedCollection> .
+_:b0 <https://www.w3.org/ns/activitystreams#items> _:b1 .
+_:b0 <https://www.w3.org/ns/activitystreams#items> _:b2 .
+_:b0 <https://www.w3.org/ns/activitystreams#name> "Object history" .
+_:b0 <https://www.w3.org/ns/activitystreams#totalItems> "2"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Create> .
+_:b1 <https://www.w3.org/ns/activitystreams#actor> <http://www.test.example/sally> .
+_:b1 <https://www.w3.org/ns/activitystreams#object> <http://example.org/foo> .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Like> .
+_:b2 <https://www.w3.org/ns/activitystreams#actor> <http://www.test.example/joe> .
+_:b2 <https://www.w3.org/ns/activitystreams#object> <http://example.org/foo> .
+

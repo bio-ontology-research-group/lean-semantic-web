@@ -1,0 +1,14 @@
+# normalised serialisation after the preprocessing step (artifact code replaced), one literal whose datatype URI contains the code
+datatype-with-code preprocessed statement: http://example.org/r1. |http://example.org/r1. #a|http://example.org/p|^http://example.org/dt.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8 v|
+uri-object preprocessed: http://example.org/r1.<20><0a>http://example.org/r1.<20>#a<0a>http://example.org/p<0a>http://example.org/o.<20><0a>
+
+# TransformRdf on self-dt.trig (graph/subject/object under the base get the trusty URI, the datatype URI under the same base):
+  @prefix this: <http://example.org/r1/RA9iO-fVDXQ_VdGuuK7aZO9iW6ZLNnVHXHFCig6vhu70c> .
+  @prefix sub: <http://example.org/r1/RA9iO-fVDXQ_VdGuuK7aZO9iW6ZLNnVHXHFCig6vhu70c#> .
+  @prefix ex: <http://example.org/> .
+  
+  sub:g {
+    <http://example.org/r1/RA9iO-fVDXQ_VdGuuK7aZO9iW6ZLNnVHXHFCig6vhu70c> ex:p "v"^^<http://example.org/r1/dt>;
+      ex:q sub:other .
+  }
+trustyuri-java 1.24.1 RA9iO-fVDXQ_VdGuuK7aZO9iW6ZLNnVHXHFCig6vhu70c.trig -> correct hash

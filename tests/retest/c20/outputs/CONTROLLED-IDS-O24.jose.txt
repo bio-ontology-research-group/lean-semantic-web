@@ -1,0 +1,5 @@
+method id: https://controller.example/123456789abcdefghi#keys-2
+kid in example: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A
+jose RFC 7638 SHA-256 thumbprint of the key: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A
+kid equals thumbprint: true
+id contains kid: false

@@ -1,0 +1,9 @@
+endpoint-table rows found: 52
+3 x GET /interactions/{interactionId} | Anyone with provided URL | 3.7.1 Interaction URL Format
+3 x POST /callbacks/{localCallbackId} | Workflow Service | 3.6.8 Exchange Step Callbacks
+2 x GET /credentials/{id} | Issuer Coordinator, Holder Coordinator, Workflow Service | 3.2.2 Get a Specific Creden
+2 x DELETE /credentials/{id} | Issuer Coordinator, Holder Coordinator | 3.2.3 Delete a Specific Credential
+2 x GET /presentations | Gets list of presentations or verifiable presentations
+2 x POST /presentations | Creates a presentation and returns it in the response body.
+1 x POST /exchanges/ | Error: API Endpoint not defined - /exchanges/
+1 x POST /exchanges/{exchangeId} | Error: API Endpoint not defined - /exchanges/{exchangeId}

@@ -1,0 +1,5 @@
+library o12d
+logic CASL
+spec O = sort s pred p : s end
+spec F = O forget p
+spec G = O keep s

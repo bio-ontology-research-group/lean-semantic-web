@@ -1,0 +1,31 @@
+# schema-dts 2.1.0, tsc 7.1.2, file cases/ts/o8.ts (lines without an error line are accepted)
+     1	import type { Book, Person, Role, Thing } from "schema-dts";
+     2	// Role as value of a property, carrying the qualified property
+     3	const a: Book = { "@type": "Book", author: { "@type": "Role", roleName: "editor", author: { "@type": "Person", name: "A" } } };
+     4	// Role used with a property that is not defined for Role: isbn belongs to Book
+     5	const b: Role = { "@type": "Role", isbn: "123" };
+     6	// Role as value of a property whose range is Text (name), and a node reference
+     7	const c: Thing = { "@type": "Thing", name: { "@type": "Role", roleName: "x" } };
+     8	const d: Thing = { "@type": "Thing", name: { "@id": "https://example.org/x" } };
+     9	// URL where Text is expected / IRI reference where URL is expected
+    10	const e: Thing = { "@type": "Thing", url: "https://example.org/x" };
+    11	const f: Thing = { "@type": "Thing", url: { "@id": "https://example.org/x" } };
+    12	const g: Thing = { "@type": "Thing", url: "relative/path#frag" };
+    13	const h: Thing = { "@type": "Thing", url: "not an iri at all" };
+    14	// Role as value of url
+    15	const i: Thing = { "@type": "Thing", url: { "@type": "Role", url: "https://example.org/x" } };
+    16	// URL / IRI-reference value for properties whose range is not Text/URL
+    17	import type { Offer, Book as Bk } from "schema-dts";
+    18	const j: Offer = { "@type": "Offer", seller: "https://example.org/org1" };
+    19	const k: Offer = { "@type": "Offer", seller: { "@id": "https://example.org/org1" } };
+    20	const l: Bk = { "@type": "Book", numberOfPages: "https://example.org/x" };
+    21	const m: Bk = { "@type": "Book", numberOfPages: { "@id": "https://example.org/x" } };
+    22	const n: Bk = { "@type": "Book", numberOfPages: { "@type": "Role", numberOfPages: 3, roleName: "x" } };
+# tsc output:
+o8.ts(5,36): error TS2353: Object literal may only specify known properties, and 'isbn' does not exist in type 'RoleLeaf<never, never>'.
+o8.ts(7,38): error TS2322: Type '{ "@type": "Role"; roleName: string; }' is not assignable to type 'SchemaValue<Text, "name"> | undefined'.
+o8.ts(8,38): error TS2322: Type '{ "@id": string; }' is not assignable to type 'SchemaValue<Text, "name"> | undefined'.
+o8.ts(11,38): error TS2322: Type '{ "@id": string; }' is not assignable to type 'SchemaValue<string, "url"> | undefined'.
+o8.ts(20,34): error TS2322: Type '"https://example.org/x"' is not assignable to type 'SchemaValue<Integer, "numberOfPages"> | undefined'.
+o8.ts(21,34): error TS2322: Type '{ "@id": string; }' is not assignable to type 'SchemaValue<Integer, "numberOfPages"> | undefined'.
+# (end)

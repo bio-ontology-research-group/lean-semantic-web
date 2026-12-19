@@ -1,0 +1,22 @@
+## HL7 core: Observation with two components, only the second has a modifierExtension
+  fhir:component ( [
+     fhir:code [
+       fhir:text [ fhir:v "first" ]
+     ]
+  ] ) ; # 
+  fhir:_component ( [
+     fhir:modifierExtension ( [
+       fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/anti-component"^^xsd:anyURI ] ;
+       fhir:value [
+         a fhir:boolean ;
+         fhir:v true
+       ]
+     ] ) ;
+     fhir:code [
+       fhir:text [ fhir:v "second" ]
+     ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+
+

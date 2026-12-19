@@ -1,0 +1,171 @@
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix : <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix iso: <http://example.org/iso#> .
+@prefix ex: <http://example.org/ex#> .
+:myDataset1 
+    a dcat:Dataset ;
+    dcterms:title "My dataset 1" 
+    .
+
+:myDataset2 
+    a dcat:Dataset ;
+    dcterms:title "My dataset 2"  
+    .
+
+:myLinkset 
+    a dcat:Dataset, void:Linkset ;
+    dcterms:title "A Linkset from My dataset 1 to My dataset 2"; 
+    void:linkPredicate skos:exactMatch ;
+    void:subjectsTarget :myDataset1 ;
+    void:objectsTarget :myDataset2  
+    .
+
+
+# Definition of instances for Metric, Dimension and Category. 
+
+:importingForPropertyPercentage 
+    a dqv:Metric ;
+    skos:definition "Ratio between novel preferred or alternative labels 
+    gained from the object dataset via skos:exactMatch links and the  preferred or
+    alternative labels that are in the subject and object datasets."@en
+    dqv:expectedDataType xsd:double ;
+    dqv:inDimension  :completeness .
+
+:completenessGain
+    a  dqv:Dimension ;
+    skos:prefLabel "Completeness Gain"@en ;
+    skos:definition "Degree to which a linkset 
+    contribute to add relevant information to a particular dataset."@en ;
+    dqv:inCategory :complementationGain 
+    .
+
+:complementationGain
+    a  dqv:Category ;
+    skos:definition "Category that groups dimensions measuring the data quality gain 
+    obtained by exploiting linksets."@en
+    .
+
+
+:onLanguage
+    a qb:DimensionProperty, owl:DataProperty ;
+    rdfs:comment   "Language on which label importing is assessed."@en ;
+    rdfs:domain    dqv:QualityMeasurement;
+    rdfs:label     "Label import assessment language"@en ;
+    rdfs:range       xsd:string 
+    .
+
+:onProperty
+    a qb:DimensionProperty, rdf:Property ;
+    rdfs:comment 	"Property on which label importing is assessed."@en ;
+    rdfs:domain 	dqv:QualityMeasurement ;
+    rdfs:label  	"Label import assessment property"@en ;
+    rdfs:range     	rdf:Property 
+    .
+
+
+## for Italian alternative labels 
+:measurement_exactMatchAltLabelIt 
+       a 		dqv:QualityMeasurement;
+       dqv:computedOn  	:myLinkset ;
+       dqv:value       	"1.0"^^xsd:double ;
+       dcterms:date      "2016-01-10"^^xsd:date ;
+       dqv:isMeasurementOf    :importingForPropertyPercentage ;
+       :onLanguage    	"it" ;
+       :onProperty    	skos:altLabel .
+
+## for English alternative labels
+:measurement_exactMatchAltLabelEn
+       a 		dqv:QualityMeasurement;
+       dqv:computedOn  	:myLinkset ;
+       dqv:value       	"0.1"^^xsd:double ;
+       dcterms:date     "2016-01-10"^^xsd:date;
+       dqv:isMeasurementOf     :importingForPropertyPercentage ;
+       :onLanguage    	"en" ;
+       :onProperty    	skos:altLabel .
+
+## for Italian preferred labels
+:measurement_exactMatchPrefLabelIt 
+       a 		dqv:QualityMeasurement;
+       dqv:computedOn  	:myLinkset ;
+       dqv:value       	"0.5"^^xsd:double ;
+       dcterms:date     "2016-01-10"^^xsd:date ;
+       dqv:isMeasurementOf    :importingForPropertyPercentage ;
+       :onLanguage    	"it" ;
+       :onProperty    	skos:prefLabel .
+
+## for English preferred labels
+:measurement_exactMatchPrefLabelEn 
+       a 		dqv:QualityMeasurement;
+       dqv:computedOn  	:myLinkset ;
+       dqv:value       	"1"^^xsd:double ;
+       dcterms:date     "2016-01-10"^^xsd:date ;
+       dqv:isMeasurementOf    :importingForPropertyPercentage ;
+       :onLanguage    	"en" ;
+       :onProperty    	skos:prefLabel .
+
+
+:linksetQualityMeasurements a dqv:QualityMeasurementDataset ;
+    qb:structure  ex:dsd .
+		    
+ex:dsd a qb:DataStructureDefinition ;
+    ## Expressing Data Cube dimensions
+    qb:component [ qb:dimension  dqv:isMeasurementOf ;
+                   qb:order      1
+                 ] ;
+    qb:component [ qb:dimension  dqv:computedOn ;
+                   qb:order      2
+                 ] ;
+    qb:component [ qb:dimension  dcterms:date ;
+                   qb:order      3
+                 ] ;
+    
+    ## Expressing the Data Cube measure 
+    qb:component [ qb:measure  dqv:value ; ] ;
+
+    ## Expressing the Data Cube attribute (here, unit of measurement)
+    qb:component [ qb:attribute sdmx-attribute:unitMeasure ;
+                   qb:componentRequired false ;
+                   qb:componentAttachment qb:DataSet
+                 ] .
+
+
+
+:measurement_exactMatchAltLabelItDataset1 qb:dataSet :linksetQualityMeasurements .
+:measurement_exactMatchAltLabelItDataset2 qb:dataSet :linksetQualityMeasurements .
+:measurement_exactMatchAltLabelEnDataset1 qb:dataSet :linksetQualityMeasurements .
+:measurement_exactMatchAltLabelEnDataset2 qb:dataSet :linksetQualityMeasurements .
+:measurement_exactMatchPrefLabelItDataset1 qb:dataSet :linksetQualityMeasurements .
+:measurement_exactMatchprefLabelItDataset2 qb:dataSet :linksetQualityMeasurements .
+
+
+    ## Adding a new type to the parameter properties
+    :onLanguage a qb:DimensionProperty .
+    :onProperty a qb:DimensionProperty .
+
+    ## Extending the structure of daq:dsq with two new dimensions
+    ex:dsd qb:component [ qb:dimension :onProperty ;
+                          qb:order      4
+                        ] ;
+           qb:component [ qb:dimension :onLanguage ;
+                          qb:order      5
+                        ] .     
+
+

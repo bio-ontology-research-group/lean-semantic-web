@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT (COUNT(?v) AS ?c) (COUNT(DISTINCT ?v) AS ?cd) (SUM(?v) AS ?s) (SUM(DISTINCT ?v) AS ?sd) (AVG(DISTINCT ?v) AS ?ad) { ?x :v ?v }

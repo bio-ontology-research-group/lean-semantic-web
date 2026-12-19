@@ -1,0 +1,8 @@
+document
+  default <http://example.org/>
+  entity(d1, [prov:type='prov:Dictionary'])
+  entity(d2, [prov:type='prov:Dictionary'])
+  entity(e1)
+  prov:derivedByRemovalFrom(r1; d2, d1, {"k1"})
+  prov:hadDictionaryMember(d2, e1, "k2")
+endDocument

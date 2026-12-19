@@ -1,0 +1,6 @@
+rdflib 7.6.0 owlrl 7.6.2
+['http://purl.org/dc/terms/hasFormat', 'http://www.w3.org/2000/01/rdf-schema#subPropertyOf', 'http://www.w3.org/ns/prov#alternateOf']
+['http://purl.org/dc/terms/hasFormat', 'http://www.w3.org/2000/01/rdf-schema#subPropertyOf', 'http://www.w3.org/ns/prov#hadDerivation']
+['http://purl.org/dc/terms/provenance', 'http://www.w3.org/2000/01/rdf-schema#subPropertyOf', 'http://www.w3.org/ns/prov#has_provenance']
+after RDFS closure: ex:report prov:has_provenance ex:statement1 -> True
+after RDFS closure: ex:report rdf:type prov:has_provenance (what a subclass reading would give) -> False

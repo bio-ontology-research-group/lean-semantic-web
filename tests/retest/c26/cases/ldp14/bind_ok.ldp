@@ -1,0 +1,3 @@
+@prefix ex: <http://example.org/> .
+Bind ?x <http://example.org/a> .
+Add { ?x ex:q "v" } .

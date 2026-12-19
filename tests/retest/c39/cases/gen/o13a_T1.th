@@ -1,0 +1,14 @@
+%prefix(: <file://./cases/o13a.dol?>)%
+logic CASL.Prenex
+spec T1 =
+sorts DATA, Thing
+pred A : Thing
+pred B : Thing
+pred Nothing : Thing
+pred Thing : Thing
+
+forall gn_x1 : Thing . not Nothing(gn_x1) %(nothing in Nothing)%
+
+forall gn_x1 : Thing . Thing(gn_x1) %(thing in Thing)%
+
+forall gn_x1 : Thing . B(gn_x1) => A(gn_x1) %(Ax1)%

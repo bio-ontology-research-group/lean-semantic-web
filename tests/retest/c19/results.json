@@ -1,0 +1,478 @@
+{
+ "RML-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 15 mapping (parent subject map is a reference to the thumbnail URL)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#ImageLogicalSource>\n rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"images.json\" ] ;\n rml:iterator \"$.Images[*]\" ; rml:referenceFormulation rml:JSONPath .\n<#ImageTriplesMap>\n rml:logicalSource <#ImageLogicalSource> ;\n rml:subjectMap [ rml:template \"http://data.example.com/image/{$.ID}\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:hasThumbnail ;\n   rml:objectMap [ rml:parentTriplesMap <#ThumbnailTriplesMap> ] ] .\n<#ThumbnailTriplesMap>\n rml:logicalSource <#ImageLogicalSource> ;\n rml:subjectMap [ rml:reference \"$.Thumbnail.Url\" ; rml:termType rr:IRI ] .",
+   "file": "cases/RML-O11.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Uses the thumbnail URL from the data as the object; does not produce the printed \".../image/116/thumbnail\".",
+    "output": "<http://data.example.com/image/116> <http://example.com/ns#hasThumbnail> <http://www.example.com/image/481989943> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same: the object is the thumbnail URL taken from the data.",
+    "output": "<http://data.example.com/image/116> <http://example.com/ns#hasThumbnail> <http://www.example.com/image/481989943> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools generate the thumbnail URL from the input data as the object, not the IRI printed in Example 15, so the printed output of the example is wrong."
+ },
+ "RML-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "CSV mapping whose source is typed rml:RelativePathSource (as in the Core examples)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"people.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n  rml:subjectMap [ rml:template \"http://example.com/p/{ID}\" ] ;\n  rml:predicateObjectMap [ rml:predicate ex:name ; rml:objectMap [ rml:reference \"Name\" ] ] .",
+   "file": "cases/RML-O12a.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Reads the file for both rml:RelativePathSource (Core examples) and rml:FilePath (IO); a made-up source class is rejected as not implemented.",
+    "output": "<http://example.com/p/1> <http://example.com/ns#name> \"Alice\" .\n<http://example.com/p/2> <http://example.com/ns#name> \"Bob\" .\n--- as rml:FilePath:\n<http://example.com/p/1> <http://example.com/ns#name> \"Alice\" .\n<http://example.com/p/2> <http://example.com/ns#name> \"Bob\" .\n--- made-up class:\norg.apache.commons.lang3.NotImplementedException: http://w3id.org/rml/NoSuchSource",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Reads the file for both classes with identical result; only a made-up class fails.",
+    "output": "<http://example.com/p/2> <http://example.com/ns#name> \"Bob\" .\n<http://example.com/p/1> <http://example.com/ns#name> \"Alice\" .\n--- as rml:FilePath:\n<http://example.com/p/2> <http://example.com/ns#name> \"Bob\" .\n<http://example.com/p/1> <http://example.com/ns#name> \"Alice\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools accept the Core examples' rml:RelativePathSource and the IO rml:FilePath as the same kind of source, so the mismatch between the two documents does not stop anything in practice."
+ },
+ "RML-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Graph map wired to a target whose serialization is N-Triples (no named graphs)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix formats: <http://www.w3.org/ns/formats/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#TriplesMap> a rml:TriplesMap;\n rml:logicalSource [ a rml:LogicalSource; rml:source <#SourceAccess>; rml:referenceFormulation rml:JSONPath; rml:iterator \"$.[*]\" ];\n rml:subjectMap [ a rml:SubjectMap; rml:template \"http://example.org/{id}\";\n   rml:graphMap [ rml:logicalTarget <#TargetDump1>; rml:constant ex:Friends ] ];\n rml:predicateObjectMap [ rml:predicateMap [ rml:constant foaf:name ]; rml:objectMap [ rml:reference \"$.name\" ] ] .\n<#SourceAccess> a rml:Source, rml:FilePath; rml:path \"friends.json\" .\n<#TargetDump1> a rml:LogicalTarget; rml:target <#Dump1>; rml:serialization formats:N-Triples .\n<#Dump1> a rml:Target, rml:FilePath; rml:path \"O15a-dump1.nt\" .",
+   "file": "cases/RML-O15a.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Accepts the mapping as valid and writes the triples to the N-Triples dump without any graph, silently dropping the named graph. Also no error when the graph map is in another triples map (variant c) or the target hangs on the subject map (variant b).",
+    "output": "<http://example.org/0> <http://xmlns.com/foaf/0.1/name> \"Monica Geller\" .\n<http://example.org/1> <http://xmlns.com/foaf/0.1/name> \"Rachel Green\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Has no logical target support; accepts the mapping and writes plain triples without graph.",
+    "output": "<http://example.org/0> <http://xmlns.com/foaf/0.1/name> \"Monica Geller\" .\n<http://example.org/1> <http://xmlns.com/foaf/0.1/name> \"Rachel Green\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither tool rejects the mapping, so the rule that such a mapping is invalid is not enforced and the question whether any graph map or only one on that target counts never arises; the graph is silently lost."
+ },
+ "RML-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Logical Target example of IO section 6 (CSV changed to comma-separated)",
+   "text": "@base <http://example.com/ns#> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix formats: <http://www.w3.org/ns/formats/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#CSVSourceAccess> a rml:Source, rml:FilePath; rml:root rml:CurrentWorkingDirectory; rml:path \"leverage.csv\" .\n<#TriplesMap> a rml:TriplesMap;\n rml:logicalSource [ a rml:LogicalSource; rml:source <#CSVSourceAccess> ];\n rml:subjectMap [ a rml:SubjectMap; rml:template \"http://example.com/{id}\"; rml:logicalTarget <#TargetDump1>; rml:class foaf:Person ];\n rml:predicateObjectMap [ a rml:PredicateObjectMap;\n   rml:predicateMap [ a rml:PredicateMap; rml:constant foaf:name; rml:logicalTarget <#TargetDump2> ];\n   rml:objectMap [ a rml:ObjectMap; rml:reference \"name\" ] ];\n rml:predicateObjectMap [ a rml:PredicateObjectMap;\n   rml:predicateMap [ a rml:PredicateMap; rml:constant foaf:nickname ];\n   rml:objectMap [ a rml:ObjectMap; rml:reference \"nickname\" ] ] .\n<#TargetDump1> a rml:LogicalTarget; rml:target <#Dump1>; rml:serialization formats:N-Triples .\n<#TargetDump2> a rml:LogicalTarget; rml:target <#Dump2>; rml:serialization formats:Turtle .\n<#Dump1> a rml:FilePath; rml:path \"O16-dump1.nt\" .\n<#Dump2> a rml:FilePath; rml:path \"O16-dump2.ttl.zip\"; rml:compression rml:zip .",
+   "file": "cases/RML-O16.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Generates IRIs from the template (example.com, not the printed example.org), keeps the input name \"Eliot Spender\", writes the first target as plain N-Triples without any graph; the \"Turtle, zip\" second target comes out as an uncompressed N-Triples-like text file.",
+    "output": "<http://example.com/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .\n<http://example.com/0> <http://xmlns.com/foaf/0.1/name> \"Nathan Ford\" .\n<http://example.com/0> <http://xmlns.com/foaf/0.1/nickname> \"Mastermind\" .\n<http://example.com/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .\n--- second target file:\n<http://example.com/0> <http://xmlns.com/foaf/0.1/name> \"Nathan Ford\" .\n<http://example.com/1> <http://xmlns.com/foaf/0.1/name> \"Sophie Devereaux\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The tool output differs from the printed example in the IRI base, the spelling of a name, the file extension and the graph column, so the printed output is wrong; only RMLMapper supports logical targets (morph-kgc has none)."
+ },
+ "RML-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Subject map with rml:termType rml:URI (text lists this as a way to get a blank node)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"people.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n  rml:subjectMap [ rml:template \"http://example.com/p/{ID}\" ; rml:termType rml:URI ] ;\n  rml:predicateObjectMap [ rml:predicate ex:name ; rml:objectMap [ rml:reference \"Name\" ] ] .",
+   "file": "cases/RML-O17-URI.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Treats rml:URI like IRI: IRI subjects, no blank nodes; only rml:BlankNode gives blank nodes.",
+    "output": "<http://example.com/p/1> <http://example.com/ns#name> \"Alice\" .\n<http://example.com/p/2> <http://example.com/ns#name> \"Bob\" .\n--- rml:BlankNode:\n_:http3a2f2fexample2ecom2fp2f1 <http://example.com/ns#name> \"Alice\" .\n_:http3a2f2fexample2ecom2fp2f2 <http://example.com/ns#name> \"Bob\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same: rml:URI gives IRI subjects; rml:BlankNode gives blank nodes.",
+    "output": "<http://example.com/p/1> <http://example.com/ns#name> \"Alice\" .\n<http://example.com/p/2> <http://example.com/ns#name> \"Bob\" .\n--- rml:BlankNode:\n_:http_3A_2F_2Fexample_2Ecom_2Fp_2F1 <http://example.com/ns#name> \"Alice\" .\n_:http_3A_2F_2Fexample_2Ecom_2Fp_2F2 <http://example.com/ns#name> \"Bob\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools give an IRI for rml:URI and a blank node only for rml:BlankNode, so they quietly ignore the garbled sentence that lists rml:URI as a way to get a blank node."
+ },
+ "RML-O18": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of RML-CC (rml:gather, rml:gatherAs) exists or could be installed: RMLMapper 8.1.0-r380 and morph-kgc 2.11.0 ignore the vocabulary (checked by running the section 7.4 example); RocketRML, rmlmapper-js and pyRML implement only original RML.",
+  "input": {
+   "label": "RML-CC section 7.4 example (gather map into rdf:Seq), run as printed",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.org/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n<#TM> a rml:TriplesMap;\n  rml:logicalSource [\n    rml:source [ a rml:RelativePathSource; rml:root rml:MappingDirectory; rml:path \"data.json\" ] ;\n    rml:referenceFormulation rml:JSONPath ;\n    rml:iterator \"$.*\" ; ];\n  rml:subjectMap [ rml:template \"http://example.org/seq{id}\" ; rml:gather ( [ rml:reference \"values.*\" ; ] ) ; rml:gatherAs rdf:Seq ; ] ;\n  rml:predicateObjectMap [ rml:predicate prov:wasDerivedFrom ; rml:object <data.json> ] .",
+   "file": "cases/RML-O18.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Ignores rml:gather and rml:gatherAs: generates only the provenance triples, no rdf:Seq container, so the typing of containers cannot be observed.",
+    "output": "<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .\n<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same: gather ignored, no container.",
+    "output": "<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .\n<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither RMLMapper nor morph-kgc implements the RML-CC gather vocabulary (no container or list is generated), and no other open-source RML-CC processor was found, so the printed containers cannot be compared with real output."
+ },
+ "RML-O19": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Template \"/person{ID}\" with base IRI http://example.org/ on the triples map",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n<#M> a rml:TriplesMap ; rml:baseIRI <http://example.org/> ;\n  rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"people.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n  rml:subjectMap [ rml:template \"/person{ID}\" ] ;\n  rml:predicateObjectMap [ rml:predicate ex:name ; rml:objectMap [ rml:reference \"Name\" ] ] .",
+   "file": "cases/RML-O19-slash.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Concatenates base and template as Core 12.2 says: double slash.",
+    "output": "<http://example.org//person1> <http://example.com/ns#name> \"Alice\" .\n<http://example.org//person2> <http://example.com/ns#name> \"Bob\" .\n--- template \"person{ID}\":\n<http://example.org/person1> <http://example.com/ns#name> \"Alice\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same double slash.",
+    "output": "<http://example.org//person2> <http://example.com/ns#name> \"Bob\" .\n<http://example.org//person1> <http://example.com/ns#name> \"Alice\" .\n--- template \"person{ID}\":\n<http://example.org/person2> <http://example.com/ns#name> \"Bob\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools follow Core's plain concatenation and produce http://example.org//person1, not the http://example.org/person1 printed in the Collections example."
+ },
+ "RML-O20": {
+  "effect": "untestable",
+  "reason": "Needs an RML-CC implementation (rml:gather, rml:gatherAs, containers and lists); none exists in open source: RMLMapper 8.1.0-r380 and morph-kgc 2.11.0 ignore it (run on the section 7.4 example); RocketRML, rmlmapper-js and pyRML implement only original RML.",
+  "input": {
+   "label": "RML-CC section 7.4 example (gather map into rdf:Seq), run as printed",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.org/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n<#TM> a rml:TriplesMap;\n  rml:logicalSource [\n    rml:source [ a rml:RelativePathSource; rml:root rml:MappingDirectory; rml:path \"data.json\" ] ;\n    rml:referenceFormulation rml:JSONPath ;\n    rml:iterator \"$.*\" ; ];\n  rml:subjectMap [ rml:template \"http://example.org/seq{id}\" ; rml:gather ( [ rml:reference \"values.*\" ; ] ) ; rml:gatherAs rdf:Seq ; ] ;\n  rml:predicateObjectMap [ rml:predicate prov:wasDerivedFrom ; rml:object <data.json> ] .",
+   "file": "cases/RML-O18.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Ignores rml:gather: no container or list is built, so the blank node collision cannot occur or be seen.",
+    "output": "<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .\n<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same: gather ignored.",
+    "output": "<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .\n<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The collision of two gathered containers needs an RML-CC processor, and the two available RML processors ignore the gather vocabulary."
+ },
+ "RML-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "CC mapping with rml:logicalTable [ rml:tableName \"AUTHOR\" ] (SQLite table AUTHOR present)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n<#AuthorTM>\n    rml:logicalTable [ rml:tableName \"AUTHOR\" ; ] ;\n    rml:subjectMap [ rml:template \"http://example.org/person{ID}\" ; ] ;\n    rml:predicateObjectMap [ rml:predicate ex:firstName ; rml:objectMap [ rml:reference \"FNAME\" ] ] .",
+   "file": "cases/RML-O21.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Does not see a triples map: stops with \"Mapping requires at least one TriplesMap\" (same if the map is typed rml:TriplesMap).",
+    "output": "12:55:02.392 [main] ERROR be.ugent.rml.Executor               .<init>(89) - Failed to make mapping file conformant to RML spec.\njava.lang.Exception: Mapping requires at least one TriplesMap",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Retrieves 0 mapping rules and crashes; the same mapping with rml:logicalSource [ rml:tableName ... ] works and gives triples from the SQLite table.",
+    "output": "ValueError: max() iterable argument is empty\n--- control, logicalSource instead:\n<http://example.org/person2> <http://example.com/ns#firstName> \"Terry\" .\n<http://example.org/person1> <http://example.com/ns#firstName> \"Mary\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools do not know rml:logicalTable, which neither Core nor IO defines, so the Collections examples cannot be run as printed."
+ },
+ "RML-O23": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the new RML-FNML built-ins (rml-fn:IF, rml:condition semantics): RMLMapper 8.1.0-r380 and morph-kgc 2.11.0 fail on rml-fn:IF and ignore rml:condition; other RML tools implement only the older FnML syntax.",
+  "input": {
+   "label": "FNML 4.2 rml-fn:IF rewriting with rml-fn:expressionParam, as printed",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rml-fn: <http://w3id.org/rml/fn/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"names.csv\" ] ; rml:referenceFormulation rml:CSV ] ; rml:subjectMap [ rml:template \"http://example.com/person/{id}\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:title ; rml:objectMap [\n   rml:functionExecution [ rml:function rml-fn:IF ;\n     rml:input [ rml:parameter rml-fn:boolParam ; rml:inputValueMap [ rml:functionExecution <#Cond> ; rml:return rml-fn:boolOut ] ] ,\n                [ rml:parameter rml-fn:expressionParam ; rml:inputValue \"[Default Title]\" ] ] ;\n   rml:return rml-fn:resultOut ] ] .\n<#Cond> rml:function rml-fn:isNotNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference \"name\" ] ] .",
+   "file": "cases/RML-O23b.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Fails on rml-fn:IF (function executor is null); rml:condition itself is ignored (the empty-name row still gets the title).",
+    "output": "12:56:12.646 [main] ERROR be.ugent.rml.cli.Main               .run(442) - Cannot invoke \"be.ugent.rml.functions.SingleRecordFunctionExecutor.execute(be.ugent.idlab.knows.dataio.record.Record)\" because \"this.functionExecutor\" is nu\n--- rml:condition, row with empty name:\n<http://example.com/person/1> <http://example.com/ns#title> \"[Default Title]\" .\n<http://example.com/person/2> <http://example.com/ns#title> \"[Default Title]\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Fails: rml-fn:IF is not a built-in function; rml:condition is ignored.",
+    "output": "KeyError: \"Function 'http://w3id.org/rml/fn/IF' is not a built-in function and was not found in the UDFs file.\"\n--- rml:condition, row with empty name:\n<http://example.com/person/2> <http://example.com/ns#title> \"[Default Title]\" .\n<http://example.com/person/1> <http://example.com/ns#title> \"[Default Title]\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither tool implements rml-fn:IF or the rml:condition semantics of this FNML draft, so the mismatch of parameter names cannot be observed."
+ },
+ "RML-O24": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Core example mapping of ex:height from the JSON number 600",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n<#ImageLogicalSource>\n rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"images.json\" ] ;\n rml:iterator \"$.Images[*]\" ; rml:referenceFormulation rml:JSONPath .\n<#ImageTriplesMap>\n rml:logicalSource <#ImageLogicalSource> ;\n rml:subjectMap [ rml:template \"http://data.example.com/image/{$.ID}\" ; rml:class ex:Image ] ;\n rml:predicateObjectMap [ rml:predicate ex:height ; rml:objectMap [ rml:reference \"$.Height\" ] ] .",
+   "file": "cases/RML-O24.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Writes the JSON number as a plain string \"600\", as FNML 6.4 and IO 7 print it.",
+    "output": "<http://data.example.com/image/116> <http://example.com/ns#height> \"600\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Writes it as xsd:integer, as RML-Core Example 2 prints it.",
+    "output": "<http://data.example.com/image/116> <http://example.com/ns#height> \"600\"^^<http://www.w3.org/2001/XMLSchema#integer> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "RMLMapper gives a plain string like the FNML and IO examples, morph-kgc gives an integer like Core Example 2.",
+  "summary": "The two tools each match one of the two inconsistent sets of printed examples (plain string versus integer), so the documents cannot both be right; RMLMapper may simply not implement the Core natural mapping yet."
+ },
+ "RML-O25": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "RML-star section 4 example without the star part (the RML-star syntax is not supported by either tool)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.org/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n<#outerTriplesMap>\n    rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"conf.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n    rml:subjectMap [ rml:template \"http://example.com/{entity}\" ];\n    rml:predicateObjectMap [ rml:predicate rdf:type; rml:objectMap [ rml:template \"http://example.com/{class}\" ] ] ;\n    rml:predicateObjectMap [ rml:predicate ex:confidence; rml:objectMap [ rml:reference \"confidence\" ] ].",
+   "file": "cases/RML-O25b.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Generates the example.com IRIs from the template and the confidence as a plain string \"0.8\"; with rml:quotedTriplesMap the run crashes.",
+    "output": "<http://example.com/Alice> <http://example.org/confidence> \"0.8\" .\n<http://example.com/Alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/Person> .\n<http://example.com/Bobby> <http://example.org/confidence> \"0.6\" .\n<http://example.com/Bobby> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/Dog> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same IRIs and plain string values; rml:quotedTriplesMap is silently ignored (the outer triples map yields nothing).",
+    "output": "<http://example.com/Bobby> <http://example.org/confidence> \"0.6\" .\n<http://example.com/Alice> <http://example.org/confidence> \"0.8\" .\n<http://example.com/Alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/Person> .\n<http://example.com/Bobby> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/Dog> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools give http://example.com/Alice and \"0.8\" as a plain string, not the ex:Alice (example.org) and decimal 0.8 printed in the examples; the star construct itself is unsupported by both, so only the template and value part was tested."
+ },
+ "RML-O27": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Core Example 5 exactly as printed (prefixes added)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n# Triples Map that has a declared base IRI\n<#TriplesMap> a rml:TriplesMap;\n rml:baseIRI <http://example.com/baseIRI/> ;\n rml:source [\n a rml:RelativePathSource ;\n rml:root rml:MappingDirectory ;\n rml:path \"album43.json\" ;\n ] ;\n rml:iterator \"$.Album\" ;\n rml:referenceFormulation rml:JSONPath ;\n ] ;\n rml:subjectMap [\n rml:template \"{$.ID}\" ;\n rml:class ex:Album ;\n ] ;\n rml:predicateObjectMap [\n rml:predicate ex:title ;\n rml:objectMap [\n rml:reference \"$.Title\" ;\n ] ;\n ] .",
+   "file": "cases/RML-O27.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Rejects the mapping: it is not valid Turtle (stray bracket); the repaired version gives the printed triples.",
+    "output": "12:57:08.722 [main] ERROR be.ugent.rml.cli.Main               .run(287) - Unable to parse mapping rules as Turtle. Does the file exist and is it valid Turtle?\norg.eclipse.rdf4j.rio.RDFParseException: Expected '.', found ']' [line 14]\n--- repaired:\n<http://example.com/baseIRI/43> <http://example.com/ns#title> \"City Views\" .\n<http://example.com/baseIRI/43> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Album> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Rejects it with a Turtle syntax error; the repaired version gives the printed triples.",
+    "output": "Bad syntax (expected directive or statement) at ^ in:\n\"...b'rator \"$.Album\" ;\\n rml:referenceFormulation rml:JSONPath ;\\n '^b'] ;\\n rml:subjectMap [\\n rml:template \"{$.ID}\" ;\\n rml:class ex'...\"\n--- repaired:\n<http://example.com/baseIRI/43> <http://example.com/ns#title> \"City Views\" .\n<http://example.com/baseIRI/43> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Album> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.1.3",
+    "behaviour": "Turtle parser reports a syntax error at the stray \"]\".",
+    "output": "rdflib error: BadSyntax at line 14 of <>:\nBad syntax (expected directive or statement) at ^ in:",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The example as printed is not valid Turtle and all tools reject it; with the logical source properly nested, both RML tools give exactly the printed output."
+ },
+ "RML-O29": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Subject map with a graph map that yields no term for one row (empty g)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"graphs.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n rml:subjectMap [ rml:template \"http://example.com/person/{id}\" ; rml:graphMap [ rml:reference \"g\" ] ] ;\n rml:predicateObjectMap [ rml:predicate ex:name ; rml:objectMap [ rml:reference \"name\" ] ] .",
+   "file": "cases/RML-O29.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Puts the triple of the row without a graph value into the default graph.",
+    "output": "<http://example.com/person/1> <http://example.com/ns#name> \"alice\" <http://example.com/g1> .\n<http://example.com/person/2> <http://example.com/ns#name> \"bob\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Drops the triple of that row; it appears in no graph (N-Quads output).",
+    "output": "<http://example.com/person/1> <http://example.com/ns#name> \"alice\" <http://example.com/g1> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "RMLMapper keeps the triple in the default graph, morph-kgc drops it, as the literal 12.1.1 steps do.",
+  "summary": "The text says every triple goes into one or more graphs but its steps add it nowhere when the graph map gives no term, and the two tools resolve this differently."
+ },
+ "RML-O30": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Object map on a reference with rml:termType rr:IRI (R2RML namespace)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix rr: <http://www.w3.org/ns/r2rml#> .\n@prefix ex: <http://example.com/ns#> .\n<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"urls.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n rml:subjectMap [ rml:template \"http://example.com/p/{id}\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:link ; rml:objectMap [ rml:reference \"url\" ; rml:termType rr:IRI ] ] .",
+   "file": "cases/RML-O30-rr_IRI.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Treats rr:IRI as IRI: object is an IRI (a literal without the term type).",
+    "output": "<http://example.com/p/1> <http://example.com/ns#link> <http://example.org/a> .\n--- no termType:\n<http://example.com/p/1> <http://example.com/ns#link> \"http://example.org/a\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Same: rr:IRI accepted as IRI.",
+    "output": "<http://example.com/p/1> <http://example.com/ns#link> <http://example.org/a> .\n--- no termType:\n<http://example.com/p/1> <http://example.com/ns#link> \"http://example.org/a\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools silently accept the R2RML term type rr:IRI as if it were rml:IRI, so the wrong namespace in the examples does no harm."
+ },
+ "RML-O31": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Function call as in FNML example 2 (grel:toUppercase); the same with the declared name grel:toUpperCase",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .\n<#Person_Mapping>\n rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"names.csv\" ] ; rml:referenceFormulation rml:CSV ] ;\n rml:subjectMap [ rml:template \"http://example.com/person/{id}\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:title ;\n   rml:objectMap [ rml:functionExecution <#UppercaseExecution> ; rml:return grel:stringOut ] ] .\n<#UppercaseExecution> a rml:FunctionExecution ;\n rml:function grel:toUppercase ;\n rml:input [ a rml:Input ; rml:parameter grel:valueParam ; rml:inputValueMap [ rml:reference \"name\" ] ] .",
+   "file": "cases/RML-O31-toUppercase.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Runs grel:toUpperCase (the declared name); grel:toUppercase (name in the examples) fails: function not found.",
+    "output": "<http://example.com/person/2> <http://example.com/ns#title> \"BOB\" .\n<http://example.com/person/1> <http://example.com/ns#title> \"ALICE\" .\n--- grel:toUppercase:\nKeyError: \"Function 'http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase' is not a built-in function and was not found in the UDFs file.\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380 (old FnML mapping syntax, because the new syntax crashes it)",
+    "behaviour": "Runs grel:toUpperCase; grel:toUppercase fails with \"Function ... not found\".",
+    "output": "<http://example.com/person/1> <http://example.com/ns#title> \"ALICE\" .\n<http://example.com/person/2> <http://example.com/ns#title> \"BOB\" .\n--- grel:toUppercase:\nbe.ugent.idlab.knows.functions.agent.functionModelProvider.fno.exception.FunctionNotFoundException: Function with id http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase not found",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools only know the function under its declared name toUpperCase, so the FNML examples that call toUppercase do not run; the \"fns:\" prefix note was not tested separately."
+ },
+ "RML-O32": {
+  "effect": "untestable",
+  "reason": "Purely editorial spelling slip in an RML-CC example, and the example can only be run with an RML-CC processor: none exists in open source (RMLMapper 8.1.0-r380 and morph-kgc 2.11.0 ignore rml:gather).",
+  "input": {
+   "label": "RML-CC section 7.4 example (gather map into rdf:Seq), run as printed",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.org/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n<#TM> a rml:TriplesMap;\n  rml:logicalSource [\n    rml:source [ a rml:RelativePathSource; rml:root rml:MappingDirectory; rml:path \"data.json\" ] ;\n    rml:referenceFormulation rml:JSONPath ;\n    rml:iterator \"$.*\" ; ];\n  rml:subjectMap [ rml:template \"http://example.org/seq{id}\" ; rml:gather ( [ rml:reference \"values.*\" ; ] ) ; rml:gatherAs rdf:Seq ; ] ;\n  rml:predicateObjectMap [ rml:predicate prov:wasDerivedFrom ; rml:object <data.json> ] .",
+   "file": "cases/RML-O18.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Ignores rml:gather, so a list of authors per book cannot be produced.",
+    "output": "<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .\n<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "morph-kgc",
+    "version": "2.11.0",
+    "behaviour": "Ignores rml:gather as well.",
+    "output": "<http://example.org/seqb> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .\n<http://example.org/seqa> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.com/mapping/data.json> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The spelling difference writtenBy/writtenby is in an RML-CC example that no available tool can run."
+ }
+}

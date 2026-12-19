@@ -1,0 +1,2 @@
+_:a <http://a/p> <<( <http://a/s> <http://a/q> "x" )>> <http://a/g> .
+<http://a/s2>   <http://a/p>	<<(_:b <http://a/q> <http://a/o>)>> .

@@ -1,0 +1,11 @@
+Error: Unexpected termType: undefined
+    at termToId (<work>/newdefects/shex/npm/node_modules/n3/lib/N3DataFactory.js:347:13)
+    at entityKey (<work>/newdefects/shex/npm/node_modules/n3/lib/N3Store.js:46:42)
+    at N3EntityIndex._termToNumericId (<work>/newdefects/shex/npm/node_modules/n3/lib/N3Store.js:98:81)
+    at N3Store.readQuads (<work>/newdefects/shex/npm/node_modules/n3/lib/N3Store.js:659:163)
+    at readQuads.next (<anonymous>)
+    at N3Store.getQuads (<work>/newdefects/shex/npm/node_modules/n3/lib/N3Store.js:646:21)
+    at Object.getQuads (<work>/newdefects/shex/npm/node_modules/@shexjs/neighborhood-rdfjs/lib/neighborhood-rdfjs.js:38:35)
+    at getQuads (<work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:365:32)
+    at _makeShapeMap (<work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:389:23)
+    at <work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:446:63

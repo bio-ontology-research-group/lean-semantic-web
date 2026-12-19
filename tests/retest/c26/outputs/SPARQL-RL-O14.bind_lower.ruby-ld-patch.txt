@@ -1,0 +1,3 @@
+ERROR LD::Patch::ParseError: ERROR [line: 2] With input 'bind ?x <http://example.org/a> .
+ Add { ?x ex:q "v" } .
+ ': Invalid token "bind" (found "bind"), production = :_prologue_1

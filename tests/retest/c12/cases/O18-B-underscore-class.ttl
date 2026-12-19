@@ -1,0 +1,9 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/fhir/MedicationRequest/MR321> a fhir:_MedicationRequest;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:status [ fhir:v "active" ];
+  fhir:intent [ fhir:v "order" ];
+  fhir:subject [ fhir:link <http://example.org/fhir/Patient/1> ];
+  fhir:medication [ ];
+  fhir:modifierExtension ( [ fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/anti-prescription"^^xsd:anyURI ]; fhir:value [ a fhir:boolean; fhir:v true ] ] ) .

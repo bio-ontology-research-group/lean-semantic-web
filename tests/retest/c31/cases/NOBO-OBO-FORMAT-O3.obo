@@ -1,0 +1,10 @@
+format-version: 1.4
+ontology: t3
+
+[Term]
+id: T:0000001
+name: firstsecond linename: third
+
+[Term]
+id: T:0000002
+name: ok

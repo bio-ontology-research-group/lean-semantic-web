@@ -1,0 +1,8 @@
+bcp-47-normalize (npm)
+zh-cmn-Hans -> zh
+zh-cmn-Hans-CN -> zh
+sgn-BE-FR -> sfb
+sgn-BE-FR-x-test -> 
+zh-min-nan -> nan
+zh-min-nan-TW -> zh-min-nan-TW
+i-klingon -> tlh

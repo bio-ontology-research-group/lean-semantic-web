@@ -1,0 +1,4 @@
+### Jena infer --rdfs vcard_file: triples with vcard:org
+(end)
+### Jena infer --rdfs vcard_noorg: triples with vcard:org
+(end)

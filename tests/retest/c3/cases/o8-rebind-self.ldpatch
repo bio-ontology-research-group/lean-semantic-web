@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+Bind ?x :a .
+Bind ?x ?x /:next .
+Add { ?x :seen "yes" } .

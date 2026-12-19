@@ -1,0 +1,466 @@
+{
+ "RO-CRATE-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the 106 example blocks of the RO-Crate 1.2 pages that start with { or [ (here: Introduction example 4)",
+   "text": "{\n    \"@id\": \"./\",\n    \"@type\": \"Dataset\",\n    \"publisher\": {\"@id\": \"https://ror.org/04dkp1p98\"},\n    \"…\": \"…\"\n }\n\n{\n   \"@id\": \"https://ror.org/04dkp1p98\",\n   \"@type\": \"Organization\",\n   \"name\": \"Bureau of Meteorology\",\n   \"description\": \"Australian Government Bureau of Meteorology\",\n   \"url\": \"http://www.bom.gov.au/\"\n}",
+   "file": "cases/o10/"
+  },
+  "impls": [
+   {
+    "tool": "python json",
+    "version": "3.12.12",
+    "behaviour": "Rejected 56 of the 106 blocks, among them the blocks named in the defect list (objects without separating comma, trailing commas, ellipsis lines).",
+    "output": "crate-focus.01.json json:ERR json5:ERR\nintroduction.03.json json:ERR json5:ERR\nintroduction.04.json json:ERR json5:ERR\nprofiles.17.json json:ERR json5:ERR\nstructure.02.json json:ERR json5:ERR",
+    "cluster": "A"
+   },
+   {
+    "tool": "node JSON.parse",
+    "version": "v20.19.2",
+    "behaviour": "Rejected the same 56 blocks.",
+    "output": "appendix_jsonld.08.json JSON.parse: ERR Unexpected token ']', ...\"ewee\"},\nintroduction.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR\nintroduction.04.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR\nstructure.02.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR",
+    "cluster": "A"
+   },
+   {
+    "tool": "jq",
+    "version": "1.7",
+    "behaviour": "Rejected 52 blocks (it accepts a few that are several objects in a row without commas).",
+    "output": "crate-focus.01.json jq:ok\nintroduction.03.json jq:ERR\nintroduction.04.json jq:ok\nprofiles.17.json jq:ERR",
+    "cluster": "A"
+   },
+   {
+    "tool": "json5 (python 0.17.3 and node 2.2.3)",
+    "version": "0.17.3 / 2.2.3",
+    "behaviour": "Lenient: accepts the five blocks whose only fault is a trailing comma, still rejects the 51 with missing commas or other faults.",
+    "output": "appendix_jsonld.08.json json:ERR json5:ok\nappendix_jsonld.12.json json:ERR json5:ok\nappendix_relative-uris.04.json json:ERR json5:ok\nappendix_relative-uris.16.json json:ERR json5:ok\ndata-entities.01.json json:ERR json5:ok",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Strict JSON parsers reject the examples as printed, while a lenient JSON5 parser accepts only the ones with a trailing comma.",
+  "summary": "Of 106 example blocks, 56 are not valid JSON as printed (several are deliberate fragments, but the listed ones have missing or extra commas); strict parsers reject them and only the trailing-comma cases survive a lenient parser."
+ },
+ "RO-CRATE-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the Web-based Data Entities example, verbatim, as a crate",
+   "text": "{ \"@context\": \"https://w3id.org/ro/crate/1.2/context\",\n  \"@graph\": [\n    {\n        \"@type\": \"CreativeWork\",\n        \"@id\": \"ro-crate-metadata.json\",\n        \"conformsTo\": {\"@id\": \"https://w3id.org/ro/crate/1.2\"},\n        \"about\": {\"@id\": \"./\"}\n  },  \n  {\n    \"@id\": \"./\",\n    \"@type\": [\n      \"Dataset\"\n    ],\n    \"hasPart\": [\n      {\n        \"@id\": \"survey-responses-2019.csv\"\n      },\n      {\n        \"@id\": \"https://zenodo.org/record/3541888/files/ro-crate-1.0.0.pdf\"\n      }\n    ]\n  },\n  {\n    \"@id\": \"survey-responses-2019.csv\",\n    \"@type\": \"File\",\n    \"name\": \"Survey responses\",\n    \"contentSize\": \"26452\",\n    \"encodingFormat\": \"text/csv\"\n  },\n  {\n    \"@id\": \"https://zenodo.org/record/3541888/files/ro-crate-1.0.0.pdf\",\n    \"@type\": \"File\",\n    \"name\": \"RO-Crate specification\",\n    \"contentSize\": \"310691\",\n    \"description\": \"RO-Crate specification\",\n    \"encodingFormat\": \"application/pdf\"\n  }\n]\n}",
+   "file": "cases/o11-web-example/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports four required failures: the root has no name, description, license and datePublished (it also notes that the listed local file is missing from the crate folder).",
+    "output": "REQUIRED | ro-crate-1.2_13.1 | The Root Data Entity MUST have a `name` property (as specified by schema.org)\nREQUIRED | ro-crate-1.2_13.2 | The Root Data Entity MUST have a `description` property (as specified by schema.org)\nREQUIRED | ro-crate-1.2_13.3 | The Root Data Entity MUST have a `license` property (as specified by schema.org).\nREQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The validator rejects the printed Web-based example as a crate because its root lacks name, description, license and datePublished, so the example does not meet the rules the same page states (only one validator was applicable)."
+ },
+ "RO-CRATE-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "web-based file entity with sdDatePublished 2020-04-09T13:09:21+01:00Z (offset and Z together)",
+   "text": "\"sdDatePublished\": \"2020-04-09T13:09:21+01:00Z\"\n(inside a minimal valid crate: cases/o12-spec; corrected twin: cases/o12-fixed)",
+   "file": "cases/o12-spec/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Does not accept the timestamp: it reports the web-based entity as lacking a valid sdDatePublished, while the corrected twin without the Z gets no such message.",
+    "output": "### o12-spec\nRECOMMENDED | ro-crate-1.2_76.2 | Web-based Data Entities SHOULD have a `sdDatePublished` property to indicate when the absolute URL was accessed\n### o12-fixed",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python datetime and rdflib",
+    "version": "3.12.12 / 7.6.0",
+    "behaviour": "Both refuse to read the timestamp (rdflib yields no value for an xsd:dateTime literal).",
+    "output": "input 2020-04-09T13:09:21+01:00Z | python datetime.fromisoformat -> ERROR: Invalid isoformat string: '2020-04-09T13:09:21+01:00Z' | rdflib xsd:dateTime value -> None",
+    "cluster": "A"
+   },
+   {
+    "tool": "node Date.parse",
+    "version": "v20.19.2",
+    "behaviour": "Returns NaN (Invalid Date) for the printed value, a normal date for the corrected one.",
+    "output": "input 2020-04-09T13:09:21+01:00Z | node Date.parse -> NaN Invalid Date\ninput 2020-04-09T13:09:21+01:00 | node Date.parse -> 1586434161000 Thu Apr 09 2020 15:09:21 GMT+0300 (Arabian Standard Time)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every tool treats the printed timestamp with both an offset and a Z as invalid, so the example is wrong as printed and a copy of it would be rejected."
+ },
+ "RO-CRATE-O13": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "thumbnail example: item points to files/383/, described File entities are under files/384/",
+   "text": "{\n  \"@context\": \"https://w3id.org/ro/crate/1.2/context\",\n  \"@graph\": [\n    {\n      \"@id\": \"ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"about\": {\n        \"@id\": \"./\"\n      },\n      \"conformsTo\": {\n        \"@id\": \"https://w3id.org/ro/crate/1.2\"\n      }\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"name\": \"Test crate\",\n      \"description\": \"A minimal crate\",\n      \"datePublished\": \"2024-01-01\",\n      \"license\": {\n        \"@id\": \"https://creativecommons.org/licenses/by/4.0/\"\n      },\n      \"hasPart\": [\n        {\n          \"@id\": \"https://omeka.example.org/items/383\"\n        },\n        {\n          \"@id\": \"files/384/original.jpg\"\n        },\n        {\n          \"@id\": \"files/384/thumbnail.jpg\"\n        }\n      ]\n    },\n    {\n      \"@id\": \"https://creativecommons.org/licenses/by/4.0/\",\n      \"@type\": \"CreativeWork\",\n      \"name\": \"CC BY 4.0\"\n    },\n    {",
+   "file": "cases/o13-spec/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports a required failure on the printed version (the thumbnail does not reference a File entity); the twin with the folder number corrected passes that check.",
+    "output": "### o13-spec\nREQUIRED | ro-crate-1.2_33.1 | If present, `thumbnail` MUST reference a File data entity\n### o13-fixed",
+    "cluster": "A"
+   },
+   {
+    "tool": "rocrate (ro-crate-py)",
+    "version": "0.17.0",
+    "behaviour": "Loads both versions silently; in the printed one the thumbnail simply points to a path that has no entity.",
+    "output": "### cases/o13-spec\nentity files/384/thumbnail.jpg File\nhttps://omeka.example.org/items/383 thumbnail -> ['files/383/thumbnail.jpg']\nhttps://omeka.example.org/items/383 hasFile -> ['files/383/original.jpg', 'files/383/thumbnail.jpg']\n### cases/o13-fixed\nentity files/384/thumbnail.jpg File\nhttps://omeka.example.org/items/383 thumbnail -> ['files/384/thumbnail.jpg']\nhttps://omeka.example.org/items/383 hasFile -> ['files/384/original.jpg', 'files/384/thumbnail.jpg']",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The validator flags the dangling thumbnail, the loading library does not check it.",
+  "summary": "The example's thumbnail path matches no described file, and the validator reports exactly that as a MUST failure (the other tool only loads the crate and does not check)."
+ },
+ "RO-CRATE-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "vocabulary example: root mentions given as plain strings",
+   "text": "\"mentions\": [\"txc:Annotation\", \"txc:CollectionEvent\"]\n(in the full crate cases/o14-spec; twin cases/o14-fixed uses {\"@id\": ...})",
+   "file": "cases/o14-spec/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Turns the strings into plain text values, so the root is not linked to the class entities; with {\"@id\":...} it links to the real IRIs.",
+    "output": "### cases/o14-spec\nmentions object: Literal 'txc:Annotation'\nmentions object: Literal 'txc:CollectionEvent'\n### cases/o14-fixed\nmentions object: URIRef 'https://purl.archive.org/language-data-commons/terms#Annotation'\nmentions object: URIRef 'https://purl.archive.org/language-data-commons/terms#CollectionEvent'",
+    "cluster": "A"
+   },
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports that contextual entities (the two classes) are not referenced by any other entity in the printed version, and does not in the corrected twin.",
+    "output": "### o14-spec\nRECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.\nRECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.\n### o14-fixed",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With mentions written as strings the vocabulary entities are left unlinked, which both a JSON-LD parser and the validator show, against the principle that references must be entities."
+ },
+ "RO-CRATE-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the test-suite example crate that uses TestSuite, TestInstance, instance, definition, runsOn, resource",
+   "text": "{\n  \"@context\": \"https://w3id.org/ro/crate/1.2/context\",\n  \"@graph\": [\n    {\n      \"@id\": \"ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"about\": {\n        \"@id\": \"./\"\n      },\n      \"conformsTo\": {\n        \"@id\": \"https://w3id.org/ro/crate/1.2\"\n      }\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"name\": \"sort-and-change-case\",\n      \"description\": \"sort lines and change text to upper case\",\n      \"license\": \"Apache-2.0\",\n      \"mainEntity\": {\n        \"@id\": \"sort-and-change-case.ga\"\n      },\n      \"mentions\": [\n        {\n          \"@id\": \"#test1\"\n        }\n      ],\n      \"hasPart\": [\n        {\n          \"@id\": \"sort-and-change-case.ga\"\n        },\n        {\n          \"@id\": \"test/test1/sort-and-change-case-test.yml\"\n        }\n      ]\n    },\n    {\n      \"@id\": \"#test1\",\n      \"name\": \"test1\",\n      \"@type\": \"TestSuite\",",
+   "file": "cases/o15-tests/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Silently drops the properties instance, definition, runsOn and resource, and turns TestSuite, TestInstance, TestDefinition, TestService into made-up IRIs under the document base.",
+    "output": "<http://example.org/crate/#jenkins> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/crate/TestService> .\n<http://example.org/crate/#test1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/crate/TestSuite> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same graph as rdflib (identical triples).",
+    "output": "<http://example.org/crate/#test1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/crate/TestSuite> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Same graph as rdflib (identical triples).",
+    "output": "<http://example.org/crate/#test1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/crate/TestSuite> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports each undefined key as a required failure because the context does not define it.",
+    "output": "REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key \"definition\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document\nREQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key \"instance\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document\nREQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key \"resource\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document\nREQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key \"runsOn\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "JSON-LD processors quietly lose the undefined terms; the validator reports them as violations of the MUST about adding terms to the context.",
+  "summary": "Terms used in the examples but missing from the context are dropped without a word by three JSON-LD processors, and only the validator reports them, as the text's MUST requires."
+ },
+ "RO-CRATE-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Multiple profiles example, as printed (wrapped in [ ] to make it one document)",
+   "text": "{\n    \"@id\": \"https://w3id.org/ro/wfrun/workflow/0.4\",\n    \"@type\": [\"Dataset\", \"Profile\"],\n    \"name\": \"Workflow Run crate profile\",\n    \"description\": \"Profile for recording a workflow run. It is recommended to also conform to profiles Process Run Crate and Workflow RO-Crate\",\n    \"version\": \"0.4.0\",\n    \"isProfileOf\": [\n        {\"@id\": \"https://w3id.org/ro/crate/1.2\"},\n    ],\n    \"hasPart\": [ \n        { \"@id\": \"https://w3id.org/ro/wfrun/process/0.4\" },\n        { \"@id\": \"https://w3id.org/workflowhub/workflow-ro-crate/1.0\" },\n        { \"…\": \"\" }\n    ],\n    \"hasResource\": [ \n        { \"@id\": \"#shouldConformToWorkflowROCrate\" },\n        { \"@id\": \"#shouldConformToProcess\" }\n        { \"…\": \"\" }\n    ],\n    \"…\": \"\"\n},\n{\n    \"@id\": \"https://w3id.org/ro/wfrun/process/0.4\",\n    \"@type\": [\"CreativeWork\", \"Profile\"],",
+   "file": "cases/o17/as-printed.json"
+  },
+  "impls": [
+   {
+    "tool": "python json, node JSON.parse, jq",
+    "version": "3.12.12 / v20.19.2 / 1.7",
+    "behaviour": "All reject the printed text, and still reject it after trailing commas are removed; they accept it only after a comma is added in hasResource.",
+    "output": "## as-printed\njq: parse error\n## trailing-commas-removed\njq: parse error\n## missing-comma-added\npython json: ok\nnode JSON.parse: ok\njq: ok",
+    "cluster": "A"
+   },
+   {
+    "tool": "json5 (python)",
+    "version": "0.17.3",
+    "behaviour": "Accepts trailing commas, but also rejects the example because of the missing comma in hasResource.",
+    "output": "## as-printed\n## trailing-commas-removed\n## missing-comma-added\njson5 (python): ok",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The example is not parseable even by a lenient JSON5 parser because of a missing comma in hasResource."
+ },
+ "RO-CRATE-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Python ComputerLanguage example (name, version, no url) inside a minimal crate",
+   "text": "{\n  \"@context\": \"https://w3id.org/ro/crate/1.2/context\",\n  \"@graph\": [\n    {\n      \"@id\": \"ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"about\": {\n        \"@id\": \"./\"\n      },\n      \"conformsTo\": {\n        \"@id\": \"https://w3id.org/ro/crate/1.2\"\n      }\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"name\": \"Test crate\",\n      \"description\": \"A minimal crate\",\n      \"datePublished\": \"2024-01-01\",\n      \"license\": {\n        \"@id\": \"https://creativecommons.org/licenses/by/4.0/\"\n      },\n      \"hasPart\": [\n        {\n          \"@id\": \"scripts/analyse_csv.py\"\n        }\n      ]\n    },\n    {\n      \"@id\": \"https://creativecommons.org/licenses/by/4.0/\",\n      \"@type\": \"CreativeWork\",\n      \"name\": \"CC BY 4.0\"\n    },\n    {\n      \"@id\": \"scripts/analyse_csv.py\",\n      \"@type\": [\n        \"File\",\n        \"SoftwareSourceCode\"\n      ],\n      \"name\": \"Analyze CSV files\",",
+   "file": "cases/o18-python/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports a required failure: a ComputerLanguage or SoftwareApplication must have a url.",
+    "output": "REQUIRED | ro-crate-1.2_32.2 | A SoftwareApplication or ComputerLanguage MUST have a `url` property",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The validator rejects the page's own Python example for lacking url, as the page's MUST says (one applicable tool)."
+ },
+ "RO-CRATE-O19": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Complete Workflow Example verbatim (root has only @id, @type, hasPart)",
+   "text": "{ \"@context\": \"https://w3id.org/ro/crate/1.2/context\", \n  \"@graph\": [\n    {\n      \"@type\": \"CreativeWork\",\n      \"@id\": \"ro-crate-metadata.json\",\n      \"conformsTo\": {\"@id\": \"https://w3id.org/ro/crate/1.2\"},\n      \"about\": {\"@id\": \"./\"}\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"hasPart\": [\n          { \"@id\": \"workflow/alignment.knime\" }\n      ]\n    },\n    {\n      \"@id\": \"workflow/alignment.knime\",  \n      \"@type\": [\"File\", \"SoftwareSourceCode\", \"ComputationalWorkflow\"],\n      \"conformsTo\": {\n        \"@id\": \"https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE\"\n      },\n      \"name\": \"Sequence alignment workflow\",",
+   "file": "cases/o19-complete/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports required failures: root has no name, description, license, datePublished; also the key `format` is not in the context.",
+    "output": "REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key \"format\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document\nREQUIRED | ro-crate-1.2_13.1 | The Root Data Entity MUST have a `name` property (as specified by schema.org)\nREQUIRED | ro-crate-1.2_13.2 | The Root Data Entity MUST have a `description` property (as specified by schema.org)\nREQUIRED | ro-crate-1.2_13.3 | The Root Data Entity MUST have a `license` property (as specified by schema.org).\nREQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The validator rejects the complete workflow example because its root lacks four required properties (and it uses an undefined key format)."
+ },
+ "RO-CRATE-O20": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "relativising http://example.com/crate255/other.txt against a crate in a sibling folder, and resolving the printed result",
+   "text": "target: http://example.com/crate255/other.txt\nbase:   http://example.com/crate123/ro-crate-metadata.json\nprinted in the spec: ../create255/other.txt",
+   "file": "cases/o20.cjs, cases/o20.py"
+  },
+  "impls": [
+   {
+    "tool": "url-relative (npm)",
+    "version": "1.0.0",
+    "behaviour": "Computes ../crate255/other.txt (spelled crate), and the node URL parser resolves it back to the original address.",
+    "output": "url-relative: from http://example.com/crate123/ro-crate-metadata.json to http://example.com/crate255/other.txt => ../crate255/other.txt",
+    "cluster": "A"
+   },
+   {
+    "tool": "node URL",
+    "version": "v20.19.2",
+    "behaviour": "Resolving the text as printed (create) gives http://example.com/create255/other.txt, a different address.",
+    "output": "node URL: resolving the printed text ../create255/other.txt against http://example.com/crate123/ro-crate-metadata.json => http://example.com/create255/other.txt",
+    "cluster": "B"
+   },
+   {
+    "tool": "python urljoin and rfc3987",
+    "version": "3.12.12",
+    "behaviour": "Same: crate resolves back to the original, create leads to a different address.",
+    "output": "python urljoin ../crate255/other.txt => http://example.com/crate255/other.txt | rfc3987.resolve => http://example.com/crate255/other.txt\npython urljoin ../create255/other.txt => http://example.com/create255/other.txt | rfc3987.resolve => http://example.com/create255/other.txt",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "A relativiser produces crate, while following the printed text literally gives a different URL.",
+  "summary": "The printed ../create255/other.txt resolves to a different address than the original; real relativising gives ../crate255/other.txt. (Also, the page's own other.txt lies inside crate255, where the correct relative form would simply be other.txt.)"
+ },
+ "RO-CRATE-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "relativizing output example, with \"@context\": \"https://w3id.org/ro/crate/1.2\"",
+   "text": "{\n  \"@context\": \"https://w3id.org/ro/crate/1.2\",\n  \"@graph\": [\n    {\n      \"@id\": \"http://example.com/crate415/ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"conformsTo\": {\n        \"@id\": \"https://w3id.org/ro/crate/1.2\"\n      },\n      \"about\": {\n        \"@id\": \"http://example.com/crate415/\"\n      }",
+   "file": "cases/o21-permalink/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports that the descriptor does not reference the required context .../1.2/context (the other message about retrieving the permalink as a context is partly due to running offline).",
+    "output": "REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor \"ro-crate-metadata.json\" does not reference the required context \"https://w3id.org/ro/crate/1.2/context\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The validator rejects the example because its @context is the specification permalink instead of the context address."
+ },
+ "RO-CRATE-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "BagIt data entity example (no @type) in a minimal crate",
+   "text": "{\n  \"@id\": \"bag1/data/example.txt\",\n  \"name\": \"Example file\"\n}",
+   "file": "cases/o22-bagit/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports a required failure: the entity has no @type.",
+    "output": "REQUIRED | ro-crate-1.2_4.7 | Entity \"Example file\" of RO-Crate \"ro-crate-metadata.json\" file descriptor does not contain the @type attribute",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The validator rejects the BagIt entity example because it has no @type."
+ },
+ "RO-CRATE-O24": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "profile description ResourceDescriptor: hasRole (as in examples) vs identifier (as in prose)",
+   "text": "{\"@id\": \"#hasSpecification\", \"@type\": \"ResourceDescriptor\",\n \"hasRole\": {\"@id\": \"http://www.w3.org/ns/dx/prof/role/specification\"}, ...}\nvs. \"identifier\": \"http://www.w3.org/ns/dx/prof/role/specification\"",
+   "file": "cases/o24-hasRole-as-in-examples/, cases/o24-identifier-as-in-prose/"
+  },
+  "impls": [
+   {
+    "tool": "roc-validator",
+    "version": "0.14.0",
+    "behaviour": "Accepts both versions equally; it has no check on resource descriptors (the only difference is an extra note about the untyped role term).",
+    "output": "### o24-hasRole-as-in-examples\nvalidator passed: False\n### o24-identifier-as-in-prose\nvalidator passed: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Produces different graphs: prof:hasRole pointing to the role IRI versus a plain schema:identifier text value.",
+    "output": "### o24-hasRole-as-in-examples\n<http://example.org/crate/#hasSpecification> <http://www.w3.org/ns/dx/prof/hasRole> <http://www.w3.org/ns/dx/prof/role/specification> .\n### o24-identifier-as-in-prose\n<http://example.org/crate/#hasSpecification> <http://schema.org/identifier> \"http://www.w3.org/ns/dx/prof/role/specification\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool distinguishes the two spellings as valid or invalid; they only give different graphs (property hasRole versus plain identifier text), so the text and examples disagree without any checker noticing."
+ },
+ "RO-CRATE-O25": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Detached-to-Attached: save a Web-based file into the crate (local server file)",
+   "text": "c.add_file('http://127.0.0.1:<port>/other.txt', dest_path='other.txt', fetch_remote=True); c.write(dir)",
+   "file": "cases/o25.py"
+  },
+  "impls": [
+   {
+    "tool": "rocrate (ro-crate-py)",
+    "version": "0.17.0",
+    "behaviour": "Downloads the web file into the crate folder and records the old address as contentUrl, giving an Attached crate, as the steps intend; no tool follows the misprinted word.",
+    "output": "['other.txt', 'ro-crate-metadata.json']\n{\"@id\": \"other.txt\", \"@type\": \"File\", \"contentUrl\": \"http://127.0.0.1:21908/other.txt\", \"encodingFormat\": \"text/plain\", \"name\": \"Web file\"}\nfile content present: hello from the web",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only implementation found that does this conversion produces an Attached crate, matching the intended meaning, so the wrong word Detached in the step has no effect on software."
+ },
+ "SHAPE-TREES-O9": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "plant a shape tree on an existing resource using a local mock server (no root manager supplied anywhere)",
+   "text": "plant(client, ctx, http://127.0.0.1:<port>/A/res1, shapeTree, null)",
+   "file": "cases/st/mock_server.py, cases/st/java/Probe.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (client)",
+    "version": "0.9.11",
+    "behaviour": "The planting operation takes only the resource, the shape tree and an optional focus node, has no root-manager input, and succeeds (written against an earlier revision of the specification, so this is indirect evidence).",
+    "output": "plant /A/res1 -> HTTP 201 Created",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one open-source implementation (an older revision of the specification) plants a shape tree without any root shape tree manager input, which suggests the unused RTMR input does no work; no implementation of the current algorithm text exists."
+ },
+ "SHAPE-TREES-O11": {
+  "effect": "untestable",
+  "reason": "The flaw is purely editorial (undefined input names SHAPETREEURI and FNURI where the inputs are called TST and FN, a typo, a wrong cross-reference); no input can show it. The only open-source implementation found (shapetrees-java 0.9.11, an older revision of the specification) does not implement the Create Managed Instance algorithm with these Link headers and uses its own parameter names. Looked for implementations in npm, PyPI, Maven Central and GitHub (shapetrees.js 2021, shapetrees-java).",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Editorial naming slips in the algorithm text cannot be observed in software; the only implementation found follows an older revision."
+ },
+ "SHAPE-TREES-O13": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "resource whose manager exists but is not a valid shape tree manager (two kinds), on a local mock server",
+   "text": "/D/: manager body is \"this is { not turtle\"\n/E/: manager body is valid Turtle but contains no shape tree manager: <> a <http://example.org/Other> .",
+   "file": "cases/st/mock_server.py"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (client)",
+    "version": "0.9.11",
+    "behaviour": "Never treats such a resource as managed: discovery aborts with an error, a parse error for unparseable text and a different error (no manager found) for parseable text without a manager; it does not report the resource as simply unmanaged.",
+    "output": "discover /D/res1 -> EXCEPTION ShapeTreeException: Error processing input - [line: 1, col: 1 ] Out of place: [KEYWORD:this]\ndiscover /E/res1 -> EXCEPTION IllegalStateException: No ShapeTreeManager instances found: 0\nplant /D/res1 -> EXCEPTION ShapeTreeException: Error processing input - [line: 1, col: 1 ] Out of place: [KEYWORD:this]\nplant /E/res1 -> EXCEPTION IllegalStateException: No ShapeTreeManager instances found: 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The text defines only the valid-manager case; the one implementation (an older revision) fails with an error, not with unmanaged, and with different errors for the two kinds of invalid manager, which shows the gap."
+ },
+ "SHAPE-TREES-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "plant on an existing but unmanaged resource, with and without an advertised managedBy link, on a local mock server",
+   "text": "/A/res1: Link managedBy header present, manager resource returns 404\n/B/res1: no managedBy header, manager resource returns 404",
+   "file": "cases/st/mock_server.py"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (client)",
+    "version": "0.9.11",
+    "behaviour": "Plants successfully only when the server advertises a manager address for the unmanaged resource (A); without the advertised link it cannot discover where to put the manager and fails (B).",
+    "output": "discover /A/res1 -> null (treated as NOT managed)\nplant /A/res1 -> HTTP 201 Created\ndiscover /A/res1 -> manager with 1 assignment(s) (treated as managed)\ndiscover /B/res1 -> EXCEPTION ShapeTreeException: Cannot discover shape tree manager for http://127.0.0.1:26055/B/res1\nplant /B/res1 -> EXCEPTION ShapeTreeException: Cannot discover shape tree manager for http://127.0.0.1:26055/B/res1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The one implementation (an older revision) needs the manager address to be advertised even for unmanaged resources, which is the reading of section 3.1 that makes planting possible."
+ }
+}

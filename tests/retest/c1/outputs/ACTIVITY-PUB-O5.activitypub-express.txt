@@ -1,0 +1,7 @@
+==== ACTIVITY-PUB-O5: status of an inbox POST ====
+ valid Create from dave -> HTTP 200
+ same activity delivered again -> HTTP 200
+ body that is not an activity -> HTTP 500
+ valid activity, Content-Type text/plain -> HTTP 404
+ recipient does not exist (/inbox/nobody) -> HTTP 500
+

@@ -1,0 +1,4 @@
+rdflib 7.6.0
+_:N3397e378508e4cd1bda0c65c427f6690 <http://www.w3.org/ns/prov#atTime> "2012-02-28T10:00:00+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>
+_:N68efd02920764cfe939cbcd0801fd0ef <http://www.w3.org/ns/prov#atTime> "2012-02-28"
+_:Nb59c949327d54b3c95886d4ad816bf76 <http://www.w3.org/ns/prov#atTime> "2012-02-28"^^<http://www.w3.org/2001/XMLSchema#date>

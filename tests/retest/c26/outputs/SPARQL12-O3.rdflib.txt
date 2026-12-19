@@ -1,0 +1,6 @@
+<( :s :p :o ) does not look like a valid URI, trying to serialize this will break.
+<( :s :p :o ) does not look like a valid URI, trying to serialize this will break.
+<( :s :p :o ) does not look like a valid URI, trying to serialize this will break.
+nested_bnode.rq: ERROR BadSyntax: at line 3 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'x : <http://example.org/> .\n:s :p :o .\n:a :q <<( :s :p :o )>'^b'> .\n:a2 :q <<( :s :p :other )>> .\n'"
+plain_bnode.rq: ERROR BadSyntax: at line 3 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'x : <http://example.org/> .\n:s :p :o .\n:a :q <<( :s :p :o )>'^b'> .\n:a2 :q <<( :s :p :other )>> .\n'"
+plain_var.rq: ERROR BadSyntax: at line 3 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'x : <http://example.org/> .\n:s :p :o .\n:a :q <<( :s :p :o )>'^b'> .\n:a2 :q <<( :s :p :other )>> .\n'"

@@ -1,0 +1,8 @@
+Error: file://./cases/sm8(1): Parse error on line 1:
+{FOCUS A <http://schema.exa
+-------^
+Expecting 'APPINFO_COLON', 'IT_a', 'IRIREF', 'PNAME_LN', 'PNAME_NS', got 'unexpected word "A"'
+
+    at <work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:623:30
+    at Generator.next (<anonymous>)
+    at fulfilled (<work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:73:58)

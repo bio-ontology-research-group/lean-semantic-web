@@ -1,0 +1,3 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo ERROR: SyntaxError expected Id (<stdin>, line 7)
+pronto ERROR: SyntaxError expected Id (NOBO-OBO-FORMAT-O9.e.obo, line 7)

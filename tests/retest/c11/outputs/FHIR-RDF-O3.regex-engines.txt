@@ -1,0 +1,28 @@
+Python 3.12.12 re; regex = -?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?
+  1        fullmatch: True
+  1.5      fullmatch: True
+  1e5      fullmatch: False
+  1E+5     fullmatch: False
+  1e5}     fullmatch: True
+  1.5e10}  fullmatch: True
+Node v20.19.2 RegExp; regex = -?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?
+  1        full match: true
+  1.5      full match: true
+  1e5      full match: false
+  1E+5     full match: false
+  1e5}     full match: true
+  1.5e10}  full match: true
+Java 21.0.11 java.util.regex; regex = -?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?
+  1        matches(): true
+  1.5      matches(): true
+  1e5      matches(): false
+  1E+5     matches(): false
+  1e5}     matches(): true
+  1.5e10}  matches(): true
+grep (PCRE) ugrep 7.8.4 x86_64-pc-linux-gnu +sse2; -P:pcre2jit; -z:zlib,bzip2,zstd,brotli,7z,tar/pax/cpio/zip: 
+  1        match
+  1.5      match
+  1e5      no-match
+  1E+5     no-match
+  1e5}     match
+  1.5e10}  match

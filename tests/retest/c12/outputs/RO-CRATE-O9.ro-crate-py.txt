@@ -1,0 +1,3 @@
+ro-crate-py (rocrate) 0.17.0
+O9-2017 | loaded without complaint | datePublished = "2017"
+O9-day | loaded without complaint | datePublished = "2017-07-13"

@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT ?s WHERE { ?s :p ?v } ORDER BY DESC(EXISTS { ?s :flag :yes }) ?v

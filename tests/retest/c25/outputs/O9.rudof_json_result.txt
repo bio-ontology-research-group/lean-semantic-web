@@ -1,0 +1,37 @@
+[
+  {
+    "node": "http://data.example/#n2",
+    "shape": "http://schema.example/S2",
+    "status": "nonconformant",
+    "appInfo": {
+      "info": [
+        {
+          "error": "<http://data.example/#n2> does not conform to <http://schema.example/S2>: property ex:name: expected exactly 1 value, found 0 (at @<http://schema.example/S2>~ex:name)",
+          "path": "@<http://schema.example/S2>~ex:name",
+          "paths": [
+            "@<http://schema.example/S2>",
+            "@<http://schema.example/S2>~ex:name"
+          ]
+        }
+      ],
+      "reason": "<http://data.example/#n2> does not conform to <http://schema.example/S2>: property ex:name: expected exactly 1 value, found 0 (at @<http://schema.example/S2>~ex:name)",
+      "status": "nonconformant"
+    },
+    "reason": "<http://data.example/#n2> does not conform to <http://schema.example/S2>: property ex:name: expected exactly 1 value, found 0 (at @<http://schema.example/S2>~ex:name)"
+  },
+  {
+    "node": "http://data.example/#n1",
+    "shape": "http://schema.example/S2",
+    "status": "conformant",
+    "appInfo": {
+      "info": [
+        {
+          "reason": "Shape passed <http://data.example/#n1>@<http://schema.example/S2>"
+        }
+      ],
+      "reason": "Shape passed <http://data.example/#n1>@<http://schema.example/S2>",
+      "status": "conformant"
+    },
+    "reason": "Shape passed <http://data.example/#n1>@<http://schema.example/S2>"
+  }
+]

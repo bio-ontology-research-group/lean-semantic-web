@@ -1,0 +1,27 @@
+== O13_dup_root_key.json
+<http://e/s> <http://e/p> "one" .
+<http://e/s> <http://e/p> "two" .
+exit=0
+== O13_dup_pred_key.json
+<http://e/s> <http://e/p> "one" .
+<http://e/s> <http://e/p> "two" .
+exit=0
+== O13_empty_lang.json
+<http://e/s> <http://e/p> "x" .
+exit=0
+== O13_uppercase_keys.json
+rapper: Error - URI http://base/ - Unexpected key name in triple definition
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          e/s": {"http://e/p": [ {"TYPE":"literal","VALUE":"x"} ]} } 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O13_uppercase_keys.json json content
+exit=1
+== O13_object_not_array.json
+rapper: Error - URI http://base/ - Unexpected start of JSON map
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          "http://e/s": {"http://e/p": {"type":"literal","value":"x"} 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O13_object_not_array.json json content
+exit=1

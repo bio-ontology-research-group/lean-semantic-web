@@ -1,0 +1,62 @@
+Validation Report
+Conforms: False
+Results (9):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetSeriesShape/00a99d55cbc03165373a8348d5a88402ea4f239a>
+	Focus Node: example-ser:BeePopulation
+	Value Node: <https://www.geonames.org/390903>
+	Result Path: dc:spatial
+	Message: Value does not have class dc:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/00a99d55cbc03165373a8348d5a88402ea4f239a>
+	Focus Node: example-ds:BeePopulation2000
+	Value Node: <https://www.geonames.org/390903>
+	Result Path: dc:spatial
+	Message: Value does not have class dc:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/00a99d55cbc03165373a8348d5a88402ea4f239a>
+	Focus Node: example-ds:BeePopulation2022
+	Value Node: <https://sws.geonames.org/734077>
+	Result Path: dc:spatial
+	Message: Value does not have class dc:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/00a99d55cbc03165373a8348d5a88402ea4f239a>
+	Focus Node: example-ds:BeePopulation2023
+	Value Node: <https://sws.geonames.org/264371>
+	Result Path: dc:spatial
+	Message: Value does not have class dc:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/00a99d55cbc03165373a8348d5a88402ea4f239a>
+	Focus Node: example-ds:BeePopulation2023
+	Value Node: <https://sws.geonames.org/734077>
+	Result Path: dc:spatial
+	Message: Value does not have class dc:Location
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetSeriesShape/8f61614144aa7bca188b24f5976593dc08aad0e6>
+	Focus Node: example-ser:BeePopulation
+	Result Path: dc:description
+	Message: Less than 1 values on example-ser:BeePopulation->dc:description
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/8f61614144aa7bca188b24f5976593dc08aad0e6>
+	Focus Node: example-ds:BeePopulation2000
+	Result Path: dc:description
+	Message: Less than 1 values on example-ds:BeePopulation2000->dc:description
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/8f61614144aa7bca188b24f5976593dc08aad0e6>
+	Focus Node: example-ds:BeePopulation2022
+	Result Path: dc:description
+	Message: Less than 1 values on example-ds:BeePopulation2022->dc:description
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DatasetShape/8f61614144aa7bca188b24f5976593dc08aad0e6>
+	Focus Node: example-ds:BeePopulation2023
+	Result Path: dc:description
+	Message: Less than 1 values on example-ds:BeePopulation2023->dc:description

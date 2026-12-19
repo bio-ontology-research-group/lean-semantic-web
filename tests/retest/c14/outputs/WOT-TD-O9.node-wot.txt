@@ -1,0 +1,2 @@
+O9-ex20-security-only.td.json uriVariables={"adminKey":"K123"} -> readProperty failed: CoreHelpers one or more uriVariables were not found under neither 'undefined' Thing Interaction nor 'Ex20' Thing
+O9-ex20-with-uriVariables.td.json uriVariables={"adminKey":"K123"} -> client received href https://example.com/K123/status

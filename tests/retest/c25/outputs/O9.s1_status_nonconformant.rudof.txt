@@ -1,0 +1,7 @@
+Error: ShEx error: Failed to parse ShapeMap from './cases/sm9/s1_status_nonconformant.sm': Parsing error: Parse error on line 1, column 1: Expected ShapeMap association
+at "<http://data.example/#n1>@<http://schema.example/S2>!"
+----^
+Context:
+  Parse error on line 1, column 53: Syntax error: End of file
+  at "<http://data.example/#n1>@<http://schema.example/S2>!"
+  --------------------------------------------------------^

@@ -1,0 +1,27 @@
+validateThingModel: {"valid":true}
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Thermostate No. 4",
+  "base": "mqtt://192.168.178.72:1883",
+  "properties": {
+   "temperature": {
+    "description": "Shows the current temperature value",
+    "type": "number",
+    "minimum": -20,
+    "maximum": 47.7,
+    "observable": true
+   }
+  },
+  "links": [
+   {
+    "rel": "type",
+    "href": "./ThermostateNo.4.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]

@@ -1,0 +1,34 @@
+Reading file file://<work>/cases/ndg7.dol
+Analyzing library ndg7
+logic Propositional
+Analyzing spec Base
+file://<work>/cases/ndg7.dol:3.13-3.25:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec E1
+file://<work>/cases/ndg7.dol:5.3-5.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec E2
+file://<work>/cases/ndg7.dol:7.3-7.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec E3
+file://<work>/cases/ndg7.dol:9.3-9.21:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec E4
+file://<work>/cases/ndg7.dol:11.3-11.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec E5
+file://<work>/cases/ndg7.dol:13.3-13.15:
+### Warning:
+signature difference could not be computed using full one
+Writing file: ./ndg7_Base.th
+Writing file: ./ndg7_E1.th
+Writing file: ./ndg7_E2.th
+Writing file: ./ndg7_E3.th
+Writing file: ./ndg7_E4.th
+Writing file: ./ndg7_E5.th
+exit=0

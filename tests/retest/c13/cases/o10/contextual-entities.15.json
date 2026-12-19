@@ -1,0 +1,7 @@
+{
+  "@id": "photos/",
+  "@type": "Dataset",
+  "name": "Photos of Gibraltar from 1950 till 1975",
+  "about": {"@id": "http://dbpedia.org/resource/Gibraltar"},
+  "temporalCoverage": "1950/1975"
+}

@@ -1,0 +1,6 @@
+_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocab/Outer> .
+_:g4840 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocab/Inner> .
+_:g4840 <http://example.org/vocab/a> "1" .
+_:g4740 <http://example.org/vocab/child> _:g4840 .
+_:g4880 <http://example.org/vocab/b> "2" .
+_:g4740 <http://example.org/vocab/child2> _:g4880 .

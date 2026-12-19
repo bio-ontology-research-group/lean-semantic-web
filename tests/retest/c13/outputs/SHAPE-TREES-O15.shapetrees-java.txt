@@ -1,0 +1,16 @@
+# base http://127.0.0.1:26055
+## O15: unmanaged resource, manager advertised (/A/) vs not advertised (/B/)
+26-12-19 12:44:51:948  WARN main okhttp.OkHttpHelper:256 - GET request to http://127.0.0.1:26055/A/res1.shapetree unsuccessful: 404 Not Found
+discover /A/res1 -> null (treated as NOT managed)
+26-12-19 12:44:53:045  WARN main okhttp.OkHttpHelper:256 - GET request to http://127.0.0.1:26055/A/res1.shapetree unsuccessful: 404 Not Found
+plant /A/res1 -> HTTP 201 Created
+discover /A/res1 -> manager with 1 assignment(s) (treated as managed)
+discover /B/res1 -> EXCEPTION ShapeTreeException: Cannot discover shape tree manager for http://127.0.0.1:26055/B/res1
+plant /B/res1 -> EXCEPTION ShapeTreeException: Cannot discover shape tree manager for http://127.0.0.1:26055/B/res1
+## O13: manager exists but is not valid
+26-12-19 12:44:57:701 ERROR main jena.riot:120 - [line: 1, col: 1 ] Out of place: [KEYWORD:this]
+discover /D/res1 -> EXCEPTION ShapeTreeException: Error processing input - [line: 1, col: 1 ] Out of place: [KEYWORD:this]
+discover /E/res1 -> EXCEPTION IllegalStateException: No ShapeTreeManager instances found: 0
+26-12-19 12:45:00:402 ERROR main jena.riot:120 - [line: 1, col: 1 ] Out of place: [KEYWORD:this]
+plant /D/res1 -> EXCEPTION ShapeTreeException: Error processing input - [line: 1, col: 1 ] Out of place: [KEYWORD:this]
+plant /E/res1 -> EXCEPTION IllegalStateException: No ShapeTreeManager instances found: 0

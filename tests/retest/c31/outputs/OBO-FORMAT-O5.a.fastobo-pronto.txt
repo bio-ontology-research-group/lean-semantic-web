@@ -1,0 +1,12 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t5
+date: 19:12:2024 10:30
+
+[Term]
+id: T:0000001
+name: x
+
+pronto OK. metadata: {'format_version': '1.4', 'date': datetime.datetime(2024, 12, 19, 10, 30), 'remarks': set(), 'unreserved': {}}
+ term 'T:0000001' name= 'x' def= None xrefs= [] superclasses= []

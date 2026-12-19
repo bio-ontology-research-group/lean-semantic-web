@@ -1,0 +1,7 @@
+== N3-O10_iterate.n3
+@prefix : <http://example.org/> .
+
+:race :entries "0. http://example.org/flash" .
+:race :entries "1. http://example.org/superman" .
+:race :entries "2. http://example.org/spiderman" .
+exit 0

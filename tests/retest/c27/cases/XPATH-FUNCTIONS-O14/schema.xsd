@@ -1,0 +1,5 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:t" targetNamespace="urn:t" elementFormDefault="qualified">
+  <xs:simpleType name="V"><xs:union memberTypes="xs:short xs:negativeInteger"/></xs:simpleType>
+  <xs:simpleType name="W"><xs:restriction base="t:V"><xs:pattern value="-?\d\d"/></xs:restriction></xs:simpleType>
+  <xs:element name="r" type="xs:string"/>
+</xs:schema>

@@ -1,0 +1,7 @@
+{
+   "@id": "https://mod.paradisec.org.au/",
+   "@type": "RepositoryCollection",
+   "title":  "Modern PARADISEC demonstrator",   
+   "description": "PARADISEC curates digital material about small or endangered languages",
+   "publisher": {"@id": "https://paradisec.org.au/"}
+}

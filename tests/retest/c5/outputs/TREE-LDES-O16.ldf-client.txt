@@ -1,0 +1,4 @@
+[
+{"?s":"http://example.org/a","?p":"http://example.org/p"},
+{"?s":"http://example.org/b","?p":"http://example.org/q"}
+]

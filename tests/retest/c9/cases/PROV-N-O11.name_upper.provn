@@ -1,0 +1,4 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:caf\u00E9)
+endDocument

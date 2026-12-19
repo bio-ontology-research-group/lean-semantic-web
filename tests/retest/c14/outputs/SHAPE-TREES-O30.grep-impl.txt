@@ -1,0 +1,3 @@
+== grep of the shapetrees-java reference implementation source (java, md, ttl files) for 'describedBy' / 'DescriptionSet' / 'instance root'
+(end of matches)
+../b9/src/stj/shapetrees-java-main/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/LinkRelation.java:4:    DESCRIBED_BY("descri

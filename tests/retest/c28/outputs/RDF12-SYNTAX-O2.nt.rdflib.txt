@@ -1,0 +1,3 @@
+== RDF12-SYNTAX-O2.colon_bnode.nt
+OK 1
+_:Na68109cd168f4928a3ed78854b589d9c <http://a/p> <http://a/o> .

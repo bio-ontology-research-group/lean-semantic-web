@@ -1,0 +1,17 @@
+id: https://w3id.org/linkml/examples/core
+name: person-core
+prefixes:
+  person: https://w3id.org/linkml/examples/person
+  linkml: https://w3id.org/linkml/
+default_prefix: person
+imports:
+  - linkml:types
+
+classes:
+  NamedThing:
+    attributes:
+      id:
+        range: string
+        identifier: true
+      name:
+        range: string

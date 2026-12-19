@@ -1,0 +1,32 @@
+{ "@context": [
+    "https://w3id.org/ro/crate/1.1/context",
+    "https://w3id.org/cpm/ro-crate/0.1"
+  ],
+  "@graph": [
+
+ {
+    "@type": "CreativeWork",
+    "@id": "ro-crate-metadata.json",
+    "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+    "about": {"@id": "./"}
+ },
+ {
+    "@id": "./",
+    "@type": "Dataset",
+    "conformsTo": {"@id": "https://w3id.org/cpm/crate/0.1"},
+    "hasPart": [
+        { "@id": "CPM_COMPLIANT_PROVENANCE" }
+    ],
+    "…" : ""
+ },
+ {
+   "@id": "CPM_COMPLIANT_PROVENANCE",
+   "@type": ["File", "CPMProvenanceFile"],
+   "encodingFormat": [
+      "text/provenance-notation",
+      { "@id": "http://www.w3.org/TR/2013/REC-prov-n-20130430/"}
+   ],
+   "name": "Provenance file"
+ }
+]
+}

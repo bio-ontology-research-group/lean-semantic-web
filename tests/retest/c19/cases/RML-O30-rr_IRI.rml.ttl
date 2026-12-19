@@ -1,0 +1,7 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "urls.csv" ] ; rml:referenceFormulation rml:CSV ] ;
+ rml:subjectMap [ rml:template "http://example.com/p/{id}" ] ;
+ rml:predicateObjectMap [ rml:predicate ex:link ; rml:objectMap [ rml:reference "url" ; rml:termType rr:IRI ] ] .

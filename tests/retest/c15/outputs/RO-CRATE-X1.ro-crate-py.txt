@@ -1,0 +1,3 @@
+rocrate (ro-crate-py) 0.17.0
+rc-contentURL File contentUrl= None contentURL= http://example.com/downloads/2019/survey-responses-2019.csv sources of data entity: rc-contentURL/survey-responses-2019.csv
+rc-contentUrl File contentUrl= http://example.com/downloads/2019/survey-responses-2019.csv contentURL= None sources of data entity: rc-contentUrl/survey-responses-2019.csv

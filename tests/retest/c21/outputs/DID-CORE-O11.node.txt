@@ -1,0 +1,2 @@
+node v20.19.2 JSON.parse: id = did:example:222
+jsonld.js expand: @id = did:example:222

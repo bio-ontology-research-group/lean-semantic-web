@@ -1,0 +1,8 @@
+document
+  default <http://example.org/default/>
+  prefix ex <http://example.org/1/>
+  entity(ex:e001)
+  bundle b
+    entity(ex:001)
+  endBundle
+endDocument

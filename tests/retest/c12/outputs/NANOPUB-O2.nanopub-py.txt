@@ -1,0 +1,2 @@
+nanopub-py 2.3.0 O2-dot.trig is_valid -> MalformedNanopubError: No nanopublication has been found in the provided RDF. It should contain a np:Nanopublication object in a Head
+nanopub-py 2.3.0 O2-hash.trig is_valid -> True

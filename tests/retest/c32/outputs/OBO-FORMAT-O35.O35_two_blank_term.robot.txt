@@ -1,0 +1,36 @@
+## O35_two_blank_term: ROBOT 1.9.11 convert -> ofn
+
+
+Ontology(<http://purl.obolibrary.org/obo/t35.owl>
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")
+
+############################
+#   Annotation Properties
+############################
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> (has_obo_format_version)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "has_obo_format_version")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#id> (id)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#id> "id")
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://purl.obolibrary.org/obo/T_0000001> (a)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/T_0000001> "T:0000001")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "a")
+
+# Class: <http://purl.obolibrary.org/obo/T_0000002> (b)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/T_0000002> "T:0000002")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000002> "b")
+
+
+)

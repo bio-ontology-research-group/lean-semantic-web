@@ -1,0 +1,12 @@
+== nocomment
+RESULT: applied OK
+== comment
+RESULT: applied OK
+== lowercase
+RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 2] Finished processing before end of file (found "a")
+== upper
+RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 2] Unexpected (found "D"), production = "{"
+== mixedcase
+RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 2] Finished processing before end of file (found "a")
+== uppercase-prefix
+RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 1] Expected one of [:_eps, "@prefix", "Bind", "B", "Add", "A", "AddNew", "AN", "Delete", "D", "DeleteExisting", "DE", "Cut", "C", "UpdateList", "UL"] (found "@PREFIX"(LANGTAG)), productio

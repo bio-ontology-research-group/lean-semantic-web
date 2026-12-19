@@ -1,0 +1,36 @@
+## ldes-client 0.6.2: -t -14:00 --after 2024-01-01T12:00:00Z  (relations: LessThan and GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00)
+pages requested:
+/t1/coll /t1/root /t1/after 
+
+## ldes-client 0.6.2: -t -14:00 --before 2024-01-01T08:00:00Z  (relations: LessThan and GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00)
+<http://example.org/m0> <http://purl.org/dc/terms/created> "2023-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+<http://example.org/mBefore> <http://purl.org/dc/terms/created> "2024-01-01T09:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+pages requested:
+/t1/coll /t1/root /t1/before /t1/after 
+
+## ldes-client 0.6.2: -t Z --after 2024-01-01T12:00:00Z  (relations: LessThan and GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00)
+pages requested:
+/t1/coll /t1/root /t1/after 
+
+## ldes-client 0.6.2: -t Z --before 2024-01-01T08:00:00Z  (relations: LessThan and GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00)
+<http://example.org/m0> <http://purl.org/dc/terms/created> "2023-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+<http://example.org/mBefore> <http://purl.org/dc/terms/created> "2024-01-01T09:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+pages requested:
+/t1/coll /t1/root /t1/before /t1/after 
+
+## ldes-client 0.6.2: -t +14:00 --after 2024-01-01T12:00:00Z  (relations: LessThan and GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00)
+pages requested:
+/t1/coll /t1/root /t1/after 
+
+## ldes-client 0.6.2: -t +14:00 --before 2024-01-01T08:00:00Z  (relations: LessThan and GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00)
+<http://example.org/m0> <http://purl.org/dc/terms/created> "2023-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+<http://example.org/mBefore> <http://purl.org/dc/terms/created> "2024-01-01T09:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+pages requested:
+/t1/coll /t1/root /t1/before /t1/after 
+

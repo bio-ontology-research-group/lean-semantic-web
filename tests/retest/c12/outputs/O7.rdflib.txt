@@ -1,0 +1,10 @@
+# rdflib 7.6.0 cases/stream/ex15.jsonld
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/>  .
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://www.rubensworks.net/>  .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Gregg Kellogg"  .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman"  .
+# rdflib 7.6.0 cases/stream/ex12.ttl
+<https://greggkellogg.net/foaf#me> <http://schema.org/name> "Gregg Kellogg"  .
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/>  .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman"  .
+<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/>  .

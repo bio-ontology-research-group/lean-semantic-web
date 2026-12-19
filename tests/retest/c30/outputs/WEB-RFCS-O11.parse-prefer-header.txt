@@ -1,0 +1,4 @@
+"Lenient" -> {"lenient":true}
+"lenient" -> {"lenient":true}
+"handling=lenient" -> {"handling":"lenient"}
+"respond-async, wait=10" -> {"respondAsync":true,"wait":"10"}

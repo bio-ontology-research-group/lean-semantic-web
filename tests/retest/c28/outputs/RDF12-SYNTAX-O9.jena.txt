@@ -1,0 +1,9 @@
+== cases/RDF12-SYNTAX-O9.version.ttl
+<http://a/s> <http://a/p1> "A"@version .
+exit 0
+== cases/RDF12-SYNTAX-O9.base.ttl
+<http://a/s> <http://a/p1> "A"@base .
+exit 0
+== cases/RDF12-SYNTAX-O9.prefix.ttl
+<http://a/s> <http://a/p1> "A"@prefix .
+exit 0

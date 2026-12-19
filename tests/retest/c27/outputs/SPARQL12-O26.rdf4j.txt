@@ -1,0 +1,4 @@
+bad_int.rq: rows(0)=[]
+not_bad_bool.rq: rows(1)=[s=<http://example.org/a>]
+not_bad_int.rq: rows(1)=[s=<http://example.org/a>]
+or_false.rq: rows(0)=[]

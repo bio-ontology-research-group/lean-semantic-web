@@ -1,0 +1,114 @@
+appendix_implementation-notes.08.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+appendix_implementation-notes.09.json JSON.parse: ok json5: ok
+appendix_implementation-notes.12.json JSON.parse: ok json5: ok
+appendix_implementation-notes.13.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+appendix_jsonld.00.json JSON.parse: ok json5: ok
+appendix_jsonld.02.json JSON.parse: ok json5: ok
+appendix_jsonld.03.json JSON.parse: ok json5: ok
+appendix_jsonld.08.json JSON.parse: ERR Unexpected token ']', ..."ewee"},
+  ],
+  "@gra"... json5: ok
+appendix_jsonld.10.json JSON.parse: ERR Unexpected token ']', ..."ests"},
+  ],
+  "@gra"... json5: ERR
+appendix_jsonld.11.json JSON.parse: ok json5: ok
+appendix_jsonld.12.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ok
+appendix_jsonld.13.json JSON.parse: ok json5: ok
+appendix_relative-uris.00.json JSON.parse: ok json5: ok
+appendix_relative-uris.01.json JSON.parse: ok json5: ok
+appendix_relative-uris.02.json JSON.parse: ERR Unexpected token ']', ...""},
+      ],
+      ""... json5: ERR
+appendix_relative-uris.03.json JSON.parse: ok json5: ok
+appendix_relative-uris.04.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ok
+appendix_relative-uris.05.json JSON.parse: ok json5: ok
+appendix_relative-uris.06.json JSON.parse: ok json5: ok
+appendix_relative-uris.07.json JSON.parse: ok json5: ok
+appendix_relative-uris.08.json JSON.parse: ok json5: ok
+appendix_relative-uris.12.json JSON.parse: ok json5: ok
+appendix_relative-uris.14.json JSON.parse: ok json5: ok
+appendix_relative-uris.16.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ok
+appendix_relative-uris.17.json JSON.parse: ok json5: ok
+appendix_relative-uris.18.json JSON.parse: ok json5: ok
+contextual-entities.00.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.01.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.02.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.04.json JSON.parse: ok json5: ok
+contextual-entities.05.json JSON.parse: ok json5: ok
+contextual-entities.06.json JSON.parse: ok json5: ok
+contextual-entities.07.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.08.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.09.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.10.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.11.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.12.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.13.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+contextual-entities.14.json JSON.parse: ok json5: ok
+contextual-entities.15.json JSON.parse: ok json5: ok
+contextual-entities.16.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ERR
+crate-focus.00.json JSON.parse: ok json5: ok
+crate-focus.01.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+crate-focus.02.json JSON.parse: ok json5: ok
+crate-focus.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.01.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ok
+data-entities.02.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ERR
+data-entities.03.json JSON.parse: ok json5: ok
+data-entities.04.json JSON.parse: ok json5: ok
+data-entities.05.json JSON.parse: ok json5: ok
+data-entities.06.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.07.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.08.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.09.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.10.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.11.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.12.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.13.json JSON.parse: ok json5: ok
+data-entities.14.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+data-entities.15.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+introduction.00.json JSON.parse: ok json5: ok
+introduction.01.json JSON.parse: ok json5: ok
+introduction.02.json JSON.parse: ok json5: ok
+introduction.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+introduction.04.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.00.json JSON.parse: ok json5: ok
+profiles.01.json JSON.parse: ok json5: ok
+profiles.02.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.04.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ERR
+profiles.05.json JSON.parse: ok json5: ok
+profiles.06.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.07.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ERR
+profiles.08.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.09.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.10.json JSON.parse: ok json5: ok
+profiles.11.json JSON.parse: ok json5: ok
+profiles.12.json JSON.parse: ok json5: ok
+profiles.13.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ERR
+profiles.14.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.15.json JSON.parse: ok json5: ok
+profiles.16.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+profiles.17.json JSON.parse: ERR Unexpected token ']', ...".2"},
+    ],
+    "ha"... json5: ERR
+provenance.00.json JSON.parse: ok json5: ok
+provenance.01.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+provenance.02.json JSON.parse: ok json5: ok
+provenance.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+provenance.04.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+provenance.05.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+root-data-entity.00.json JSON.parse: ERR Expected double-quoted property name in JSON at po json5: ERR
+root-data-entity.02.json JSON.parse: ok json5: ok
+root-data-entity.03.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+structure.00.json JSON.parse: ok json5: ok
+structure.02.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+workflows.00.json JSON.parse: ok json5: ok
+workflows.01.json JSON.parse: ok json5: ok
+workflows.02.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+workflows.03.json JSON.parse: ok json5: ok
+workflows.04.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+workflows.05.json JSON.parse: ERR Unexpected non-whitespace character after JSON at  json5: ERR
+workflows.06.json JSON.parse: ok json5: ok
+workflows.07.json JSON.parse: ok json5: ok
+workflows.08.json JSON.parse: ok json5: ok
+workflows.09.json JSON.parse: ok json5: ok

@@ -1,0 +1,26 @@
+== single_bgp.rq
+(prefix ((: <http://example.org/>))
+  (bgp (triple ?s :p1 ?v1)))
+== optional.rq
+(prefix ((: <http://example.org/>))
+  (leftjoin
+    (bgp (triple ?s :p1 ?v1))
+    (bgp (triple ?s :p2 ?v2))))
+== two_optional.rq
+(prefix ((: <http://example.org/>))
+  (leftjoin
+    (leftjoin
+      (bgp (triple ?s :p1 ?v1))
+      (bgp (triple ?s :p2 ?v2)))
+    (bgp (triple ?s :p3 ?v3))))
+== bind.rq
+(prefix ((: <http://example.org/>))
+  (join
+    (extend ((?x 1))
+      (bgp (triple ?s :p1 ?v1)))
+    (bgp (triple ?s :p2 ?v2))))
+== minus.rq
+(prefix ((: <http://example.org/>))
+  (minus
+    (bgp (triple ?s :p1 ?v1))
+    (bgp (triple ?s :p2 ?v2))))

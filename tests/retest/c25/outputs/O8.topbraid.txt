@@ -1,0 +1,7 @@
+<http://example.org/n>
+        <http://example.org/out_extra_literal>
+                42;
+        <http://example.org/out_one_triple>
+                42;
+        <http://example.org/out_two_lists>
+                42 .

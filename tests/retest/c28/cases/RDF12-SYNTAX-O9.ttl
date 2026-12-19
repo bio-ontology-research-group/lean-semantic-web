@@ -1,0 +1,3 @@
+<http://a/s> <http://a/p1> "A"@base .
+<http://a/s> <http://a/p2> "B"@version .
+<http://a/s> <http://a/p3> "C"@prefix .

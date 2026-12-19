@@ -1,0 +1,10 @@
+== N3-O9_dedup_eyeling2.n3
+@prefix : <http://example.org/> .
+
+:s :holds {
+    ?e :q ?e .
+} .
+:s :holds {
+    ?a :q ?b .
+} .
+exit 0

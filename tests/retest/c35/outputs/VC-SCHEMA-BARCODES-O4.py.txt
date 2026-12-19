@@ -1,0 +1,11 @@
+jsonschema 4.26.0 jsonschema_rs 0.66.1
+== ex14 + realistic VC (validUntil string): schema=ex14_schema.json instance=ex14_vc_ok.json
+  jsonschema(py) default [Draft202012Validator] INVALID ["'2030-01-01T00:00:00Z' is not of type 'object'"]
+  jsonschema(py) +format_checker           INVALID ["'2030-01-01T00:00:00Z' is not of type 'object'"]
+  jsonschema_rs default                    INVALID
+  jsonschema_rs validate_formats=True      INVALID
+== ex14 + VC with validUntil object: schema=ex14_schema.json instance=ex14_vc_obj.json
+  jsonschema(py) default [Draft202012Validator] valid
+  jsonschema(py) +format_checker           valid
+  jsonschema_rs default                    valid
+  jsonschema_rs validate_formats=True      valid

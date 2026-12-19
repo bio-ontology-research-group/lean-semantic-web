@@ -1,0 +1,3 @@
+143:OWL_EQUIVALENT_CLASS = "owl:equivalentClass"
+146:RDFS_SUBCLASS_OF = "rdfs:subClassOf"
+(grep for 'equivalentTo' in sssom package: 0 files)

@@ -1,0 +1,8 @@
+# c14 commands (work dir = this directory; HOME=home, TMPDIR=tmp)
+Shape Trees (SHAPE-TREES-O19..O32), ShEx: `cases/run-shex.sh <id> cases/shapetrees-schema.shex <data.ttl> <shape IRI> <node IRI>` runs shex.js 1.0.0-alpha.33 (shex-validate), PyShEx 0.9.0 (cases/pyshex-run.py), rudof 0.3.45 (tools from ../../newdefects/shex); outputs/SHAPE-TREES-O19|O21|O22.*.txt
+O23, O31: Bikeshed 9.0.0 (pip, venv/): `cd bs; ../venv/bin/bikeshed --no-update --die-on=nothing spec index.bs out.html` (index.bs, snippets and the schema copied from full/shape-trees/src)
+O26: `java -Xmx2g -jar vocabularies/wild/jars/robot.jar reason --input cases/<file>.ttl --reasoner HermiT|JFact|ELK|Whelk` (ROBOT 1.9.11); O27, O30: same with --axiom-generators ClassAssertion plus `robot convert --format ofn`, and cases/o27-owlrl.py / o30-owlrl.py (owlrl 7.6.2, rdflib 7.6.0, venv from retest/c2/v)
+O28, O32: shapetrees-java (retest/b9 build, cp.txt) with cases/java/Driver3.java (O32) and Driver4.java (O28): javac -proc:none -cp "$(cat cp.txt):<b9>/shapetrees-java-core/target/classes" -d tmp/cls ...; java -Xmx2g -cp ... Driver3|Driver4
+O29: cases/o29-rdflib.py and Jena arq 6.3.0 with cases/O29-q1.rq, O29-q2.rq over cases/O29-project-tree.ttl + O29-manager-multiple.ttl
+WoT TD: cases/ajv-run.sh (ajv 8.20.0 + TD JSON Schema), cases/wot-validate.py (python-jsonschema 4.26.0, pyshacl 0.40.2), cases/nodewot-event.cjs / nodewot-parse.cjs / nodewot-actions.cjs / nodewot-read.cjs (node-wot td-tools 0.9.0, core 0.9.2, run from newdefects/new-data/wot with NODE_PATH), cases/o10.py (uritemplate 4.2.0) and cases/o10.cjs (url-template 3.3.0, uri-templates 0.2.0, ajv)
+Result JSON built by build1.py, build2.py, build3.py (build_lib.py).

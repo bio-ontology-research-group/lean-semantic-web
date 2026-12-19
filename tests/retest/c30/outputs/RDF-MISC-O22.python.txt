@@ -1,0 +1,5 @@
+requests 2.34.2 | LinkHeader 0.4.3 | httpx 0.29.0
+[O22] HEADER <http://example.org/netWorth/nw1/assetContainer/?pageSortOrder>; rel="prev"
+   requests.parse_header_links: [{"url": "http://example.org/netWorth/nw1/assetContainer/?pageSortOrder", "rel": "prev"}]
+   LinkHeader.parse           : [['http://example.org/netWorth/nw1/assetContainer/?pageSortOrder', [['rel', 'prev']]]]
+   httpx Response.links       : {"prev": {"url": "http://example.org/netWorth/nw1/assetContainer/?pageSortOrder", "rel": "prev"}}

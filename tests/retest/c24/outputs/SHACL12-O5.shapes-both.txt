@@ -1,0 +1,73 @@
+### cases/SHACL12-O5/shapes-both.ttl
+##### pyshacl
+Traceback (most recent call last):
+  File "<work>/shacl/wild/py/v/bin/pyshacl", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/cli.py", line 348, in main
+    is_conform, v_graph, v_text = validate(data_graph, **validator_kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/entrypoints.py", line 207, in validate
+    loaded_sg = load_from_source(
+                ^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/pyshacl/rdfutil/load.py", line 498, in load_from_source
+    dest_g.parse(source=cast(IO[bytes], _source), format=rdf_format, publicID=parser_base_uri)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/graph.py", line 1669, in parse
+    raise se
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/graph.py", line 1660, in parse
+    parser.parse(source, self, **args)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 2034, in parse
+    p.loadStream(stream)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 492, in loadStream
+    return self.loadBuf(stream.read())  # Not ideal
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 498, in loadBuf
+    self.feed(buf)
+  File "<work>/shacl/wild/py/v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 524, in feed
+    i = self.directiveOrStatement(s, j)
+##### jena
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "sparql constraint fires";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:a
+               ]
+] .
+##### topbraid
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "sparql constraint fires";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:a
+               ]
+] .
+##### corese
+##### semops
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Warning","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}

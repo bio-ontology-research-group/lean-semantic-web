@@ -1,0 +1,54 @@
+{
+   "@id": "https://omeka.uws.edu.au/farmstofreeways/api/collections/6",
+   "@type": "RepositoryCollection",
+   "title":  "Project Materials",   
+   "description": [
+      "Materials associated with the project, including fliers seeking participants, lists of sources and question outline.   "
+   ],
+   "publisher": {"@id": "University of Western Sydney"},
+   "rights": "Copyright University of Western Sydney 2015",
+   "hasMember": [
+      {
+         "@id": "https://omeka.uws.edu.au/farmstofreeways/api/items/166"
+      },
+      {
+         "@id": "https://omeka.uws.edu.au/farmstofreeways/api/items/167"
+      },
+      {
+         "@id": "https://omeka.uws.edu.au/farmstofreeways/api/items/168"
+      },
+      {
+         "@id": "https://omeka.uws.edu.au/farmstofreeways/api/items/169"
+      }
+   ]
+},
+{
+   "@id": "https://omeka.uws.edu.au/farmstofreeways/api/items/166",
+   "@type": "RepositoryObject",
+   "title": [
+      "Western Sydney Women's Oral History Project: Flier (illustrated)"
+   ],
+   "description": [
+      "Flier (illustrated) seeking participants for the project."
+   ],
+   "publisher": { "@id": "https://westernsydney.edu.au"},
+   "rights": "Copyright University of Western Sydney 2015",
+   "originalFormat": "Paper",
+   "identifier": "FTF_flier_illust",   
+   "rightsHolder": [
+      "Western Sydney University"
+   ],
+   "license": { 
+     "@id": "https://creativecommons.org/licenses/by/3.0/au/"
+   },
+   "hasFile": [
+      {
+         "@id": "content/166/original_eece70f73bf8979c0bcfb97065948531.pdf"
+      },
+     ...
+   ]
+},
+{
+   "@type": "File",
+   "@id": "content/166/original_eece70f73bf8979c0bcfb97065948531.pdf"
+}

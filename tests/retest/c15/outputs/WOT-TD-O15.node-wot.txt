@@ -1,0 +1,30 @@
+validateThingModel: {"valid":true}
+[resolver] fetch http://example.com/SmartControlLampTM
+[resolver] fetch http://example.com/BasicOnOffTM
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Smart Lamp Control with Dimming",
+  "properties": {
+   "dim": {
+    "title": "Dimming level",
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 200
+   },
+   "onOff": {
+    "type": "boolean"
+   }
+  },
+  "links": [
+   {
+    "rel": "type",
+    "href": "./.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]

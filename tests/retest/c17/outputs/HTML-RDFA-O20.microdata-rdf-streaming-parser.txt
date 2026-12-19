@@ -1,0 +1,6 @@
+df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://a.example/v/T
+df_0_0 http://a.example/v/p item of vocabulary a, name p ^^http://www.w3.org/2001/XMLSchema#string
+df_0_0 http://b.example/w/q item of vocabulary a, name p ^^http://www.w3.org/2001/XMLSchema#string
+df_0_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://b.example/w/T
+df_0_1 http://b.example/w/q item of vocabulary b, name q ^^http://www.w3.org/2001/XMLSchema#string
+END triples=5

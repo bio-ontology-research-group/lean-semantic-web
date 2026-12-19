@@ -1,0 +1,32 @@
+=== cases/SHACL12-O5/shapes-both.ttl
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Warning","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}
+=== cases/SHACL12-O5/shapes-inside.ttl
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Warning","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}
+=== cases/SHACL12-O5/shapes-reifier.ttl
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}
+=== cases/SHACL12-O5/shapes-none.ttl
+semops-wasm 0.35.0 shapeCount 1
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}
+=== cases/SHACL12-O5/ctrl-core-reifier.ttl
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 1
+{"focusNode":"http://example.org/a","path":"http://example.org/name","severity":"http://www.w3.org/ns/shacl#Info","sourceShape":"_:0_b0","component":"http://www.w3.org/ns/shacl#MinCountConstraintComponent","message":""}
+=== cases/SHACL12-O5/ctrl-core-reifier-explicit.ttl
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 1
+{"focusNode":"http://example.org/a","path":"http://example.org/name","severity":"http://www.w3.org/ns/shacl#Info","sourceShape":"http://example.org/P","component":"http://www.w3.org/ns/shacl#MinCountConstraintComponent","message":""}
+=== cases/SHACL12-O5/shapes-reifier-explicit.ttl
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}
+=== cases/SHACL12-O5/shapes-both-explicit.ttl
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Warning","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"sparql constraint fires"}

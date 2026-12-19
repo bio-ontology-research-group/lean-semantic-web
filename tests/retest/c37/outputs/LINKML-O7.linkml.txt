@@ -1,0 +1,26 @@
+# linkml-validate with a slot named 'i.height' (data key i.height)
+No issues found
+# linkml-validate, data with nested i -> height (no such slot)
+[ERROR] [o7_data_nested.yaml/0] Additional properties are not allowed ('height' was unexpected) in /i
+# SchemaView
+[('id', 'string'), ('i.height', 'Measurement'), ('i', 'Measurement')]
+# gen-json-schema (properties)
+21:                "i": {
+31:                "i.height": {
+59:        "i": {
+69:        "i.height": {
+# gen-python
+86:    i.height: Optional[Union[dict, "Measurement"]] = None
+95:        if self.i.height is not None and not isinstance(self.i.height, Measurement):
+96:            self.i.height = Measurement(**as_dict(self.i.height))
+132:slots.person__i.height = Slot(uri=EX['i.height'], name="person__i.height", curie=EX.curie('i.height'),
+133:                   model_uri=EX['person__i.height'], domain=None, range=Optional[Union[dict, Measurement]])
+# gen-pydantic
+85:    i_height: Optional[Measurement] = Field(default=None, alias="i.height", description="""a slot whose name contains a dot (PN_LOCAL allows this)""", json_schema_extra = { "linkml_meta": {'domain_of': ['Person']} })
+# gen-python o7_dotted.yaml > m7.py ; import it
+  File "./tmp/m7.py", line 86, in Person
+    i.height: Optional[Union[dict, "Measurement"]] = None
+    ^
+NameError: name 'i' is not defined. Did you mean: 'id'?
+# gen-pydantic module import and load of data with key i.height
+Person(id='p1', i_height=Measurement(unit='cm'), i=None)

@@ -1,0 +1,2 @@
+@prefix ex: <http://example.com/ns#> .
+ex:alice a ex:Person .

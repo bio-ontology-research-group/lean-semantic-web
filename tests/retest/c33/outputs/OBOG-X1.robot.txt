@@ -1,0 +1,3 @@
+graph keys: ['id', 'nodes', 'edges', 'domainRangeAxioms']
+edges: [{"sub": "http://example.org/I", "pred": "type", "obj": "http://example.org/C"}, {"sub": "http://example.org/I", "pred": "http://example.org/P", "obj": "http://example.org/J"}]
+domainRangeAxioms: [{"predicateId": "http://example.org/P", "allValuesFromEdges": [{"sub": "http://example.org/C", "pred": "http://example.org/P", "obj": "http://example.org/D"}]}]

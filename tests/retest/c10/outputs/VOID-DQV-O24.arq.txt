@@ -1,0 +1,9 @@
+### Jena ARQ 3.13.1 (property, declared in duv.ttl?)
+?p	?declared_in_file
+<http://www.w3.org/ns/duv#performedBy>	false
+<http://www.w3.org/ns/duv#hasFeedback>	true
+<http://www.w3.org/ns/duv#hasRating>	true
+<http://www.w3.org/ns/duv#hasUsage>	true
+<http://www.w3.org/ns/duv#refersTo>	true
+<http://www.w3.org/ns/duv#hasDistributor>	true
+<http://www.w3.org/ns/duv#hasUsageTool>	true

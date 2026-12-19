@@ -1,0 +1,5 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#> .
+<#FriendsOnly> a acl:Authorization ;
+   acl:accessTo <http://localhost:3125/friends> ;
+   acl:agent <http://example.edu/p/Alice#Msc>, <http://example.com/people/Mary/card#me> ;
+   acl:mode acl:Read .

@@ -1,0 +1,3 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:asGeoJSON("POINT EMPTY"^^geo:wktLiteral) AS ?v) }

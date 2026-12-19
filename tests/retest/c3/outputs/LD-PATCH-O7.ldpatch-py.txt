@@ -1,0 +1,28 @@
+== UL :s :p 0..-1 ( 9 ) .
+RESULT: applied OK
+== UL :s :p 0..-6 ( 9 ) .
+RESULT: FAILED: OutOfBoundUpdateListError imax too small
+== UL :s :p 1..-6 ( 9 ) .
+RESULT: FAILED: OutOfBoundUpdateListError imax too small
+== UL :s :p ..3 ( 9 ) .
+RESULT: FAILED: ParserError Expected end of text, found 'UL'  (at char 34), (line:2, col:1)
+== UL :s :p 5.. ( 9 ) .
+RESULT: applied OK
+== UL :s :p 6.. ( 9 ) .
+RESULT: FAILED: OutOfBoundUpdateListError imin (6) is greater than the length (5)
+== UL :s :p ..-1 ( 9 ) .
+RESULT: FAILED: ParserError Expected end of text, found 'UL'  (at char 34), (line:2, col:1)
+== UL :s :p -1.. ( 9 ) .
+RESULT: applied OK
+== UL :s :p ..-5 ( 9 ) .
+RESULT: FAILED: ParserError Expected end of text, found 'UL'  (at char 34), (line:2, col:1)
+== UL :s :p -5.. ( 9 ) .
+RESULT: applied OK
+== UL :s :p -5..-4 ( 9 ) .
+RESULT: applied OK
+== UL :s :p ..-6 ( 9 ) .
+RESULT: FAILED: ParserError Expected end of text, found 'UL'  (at char 34), (line:2, col:1)
+== UL :s :p -6.. ( 9 ) .
+RESULT: FAILED: OutOfBoundUpdateListError imin too small
+== UL :s :p -6..-5 ( 9 ) .
+RESULT: FAILED: OutOfBoundUpdateListError imin too small

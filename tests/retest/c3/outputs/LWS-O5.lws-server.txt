@@ -1,0 +1,33 @@
+lws-server 0.0.4 on http://localhost:3812/
+=== GET / Accept: []
+HTTP/1.1 200 OK
+content-type: application/ld+json; charset=utf-8
+etag: "1797670839691-4096"
+link: <http://www.w3.org/ns/ldp#Resource>; rel="type", <http://www.w3.org/ns/ldp#Container>; rel="type", <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+accept-post: */*
+allow: GET, HEAD, POST, PUT, DELETE, OPTIONS
+access-control-allow-origin: *
+access-control-allow-credentials: true
+access-control-expose-headers: Content-Length, ETag, Location, Link, Accept-Post, Allow
+content-length: 210
+Date: Sat, 19 Dec 2026 09:00:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"@context":{"@vocab":"http://www.w3.org/ns/ldp#","contains":{"@id":"http://www.w3.org/ns/ldp#contains","@type":"@id"}},"@id":"http://localhost/","@type":["Container","BasicContainer","Resource"],"con
+=== GET / Accept: [application/ld+json]
+HTTP/1.1 200 OK
+content-type: application/ld+json; charset=utf-8
+etag: "1797670839691-4096"
+link: <http://www.w3.org/ns/ldp#Resource>; rel="type", <http://www.w3.org/ns/ldp#Container>; rel="type", <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+accept-post: */*
+allow: GET, HEAD, POST, PUT, DELETE, OPTIONS
+access-control-allow-origin: *
+access-control-allow-credentials: true
+access-control-expose-headers: Content-Length, ETag, Location, Link, Accept-Post, Allow
+content-length: 210
+Date: Sat, 19 Dec 2026 09:00:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"@context":{"@vocab":"http://www.w3.org/ns/ldp#","contains":{"@id":"http://www.w3.org/ns/ldp#contains","@type":"@id"}},"@id":"http://localhost/","@type":["Container","BasicContainer","Resource"],"con

@@ -1,0 +1,6 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix ex: <http://example.org/o18shape#> .
+# the specification's axiom "LexicalSense SubClassOf reference exactly 1" read as a closed-world constraint
+ex:SenseShape a sh:NodeShape ; sh:targetClass ontolex:LexicalSense ;
+  sh:property [ sh:path ontolex:reference ; sh:minCount 1 ; sh:maxCount 1 ] .

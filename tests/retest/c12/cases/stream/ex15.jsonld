@@ -1,0 +1,18 @@
+[
+  {
+    "@id": "https://www.rubensworks.net/#me",
+    "http://schema.org/name": "Ruben Taelman"
+  },
+  {
+    "@id": "https://www.rubensworks.net/#me",
+    "http://schema.org/name": "Gregg Kellogg"
+  },
+  {
+    "@id": "https://greggkellogg.net/foaf#me",
+    "http://schema.org/url": { "@id": "https://www.rubensworks.net/" }
+  },
+  {
+    "@id": "https://greggkellogg.net/foaf#me",
+    "http://schema.org/url": { "@id": "https://greggkellogg.net/" }
+  }
+]

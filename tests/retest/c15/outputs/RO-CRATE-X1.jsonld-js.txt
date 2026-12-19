@@ -1,0 +1,12 @@
+jsonld.js 9.0.0
+rc-contentURL-inlinectx.json
+   <http://example.org/crate/> <http://schema.org/hasPart> <http://example.org/crate/survey-responses-2019.csv> .
+   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/encodingFormat> "text/csv" .
+   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/name> "Survey responses" .
+   <http://example.org/crate/survey-responses-2019.csv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .
+rc-contentUrl-inlinectx.json
+   <http://example.org/crate/> <http://schema.org/hasPart> <http://example.org/crate/survey-responses-2019.csv> .
+   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/contentUrl> "http://example.com/downloads/2019/survey-responses-2019.csv" .
+   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/encodingFormat> "text/csv" .
+   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/name> "Survey responses" .
+   <http://example.org/crate/survey-responses-2019.csv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .

@@ -1,0 +1,13 @@
+=== example-bee-population-dataset-series-api
+rapper: Parsing URI file://./cases/ex/example-bee-population-dataset-series-api.ttl with parser turtle
+rapper: Error - URI file://./cases/ex/example-bee-population-dataset-series-api.ttl:19 - syntax error at '/'
+rapper: Failed to parse file ex/example-bee-population-dataset-series-api.ttl turtle content
+rapper: Parsing returned 10 triples
+=== example-bee-population-dataset-series-combined
+rapper: Parsing URI file://./cases/ex/example-bee-population-dataset-series-combined.ttl with parser turtle
+rapper: Error - URI file://./cases/ex/example-bee-population-dataset-series-combined.ttl:31 - syntax error at '/'
+rapper: Failed to parse file ex/example-bee-population-dataset-series-combined.ttl turtle content
+rapper: Parsing returned 20 triples
+=== example-bee-population
+rapper: Parsing URI file://./cases/ex/example-bee-population.ttl with parser turtle
+rapper: Parsing returned 4 triples

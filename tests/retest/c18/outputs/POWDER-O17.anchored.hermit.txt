@@ -1,0 +1,4 @@
+Exception in thread "main" org.semanticweb.owlapi.reasoner.InconsistentOntologyException: Inconsistent ontology
+	at org.semanticweb.HermiT.Reasoner.throwInconsistentOntologyExceptionIfNecessary(Unknown Source)
+	at org.semanticweb.HermiT.Reasoner.checkPreConditions(Unknown Source)
+	at org.semanticweb.HermiT.Reasoner.precomputeInferences(Unknown Source)

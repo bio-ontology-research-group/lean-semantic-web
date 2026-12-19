@@ -1,0 +1,4 @@
+N3-O17_diagnosis_example.n3 ERROR BadSyntax at line 13 of <>: Bad syntax (EOF found after object) at ^ in: "b'            @prefix ex: <http://example.org/> .\n            @base <http://example.org/> .\n            @prefix xsd: <http://www.w3.or
+N3-O17_semantics_example.n3 OK 2
+    (rdflib.term.URIRef('file://./cases/N3-O17_semantics_example.n3#s'), rdflib.term.URIRef('file://./cases/N3-O17_semantics_example.n3#p'), rdflib.term.URIRef('file://./cases/N3-O17_semantics_example.n3#o'))
+    (<Graph identifier=_:Formula3 (<class 'rdflib.graph.QuotedGraph'>)>, rdflib.term.URIRef('http://www.w3.org/2000/10/swap/log#implies'), <Graph identifier=_:Formula4 (<class 'rdflib.graph.QuotedGraph'>)>)

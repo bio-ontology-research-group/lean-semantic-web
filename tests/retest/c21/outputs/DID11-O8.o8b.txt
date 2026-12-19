@@ -1,0 +1,10 @@
+did-resolver parse "did:example:123" -> accepted
+@web5/dids Did.parse "did:example:123" -> accepted
+did-resolver parse "DID:example:123" -> rejected (null)
+@web5/dids Did.parse "DID:example:123" -> rejected (null)
+did-resolver parse "Did:example:123" -> rejected (null)
+@web5/dids Did.parse "Did:example:123" -> rejected (null)
+did-resolver parse "did:EXAMPLE:123" -> rejected (null)
+@web5/dids Did.parse "did:EXAMPLE:123" -> rejected (null)
+did-resolver parse "did:example:ABC" -> accepted
+@web5/dids Did.parse "did:example:ABC" -> accepted

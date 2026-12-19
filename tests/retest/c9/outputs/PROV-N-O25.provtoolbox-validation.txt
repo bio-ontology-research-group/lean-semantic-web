@@ -1,0 +1,12 @@
+== cases/PROV-N-O25.d11.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none
+== cases/PROV-N-O25.d12.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none

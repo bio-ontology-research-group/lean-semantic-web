@@ -1,0 +1,51 @@
+[
+ {
+  "@id": "http://ex/a",
+  "http://ex/p": [
+   {
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://ex/b",
+  "http://ex/q": [
+   {
+    "@value": "2"
+   }
+  ]
+ },
+ {
+  "@id": "http://ex/a",
+  "http://ex/q": [
+   {
+    "@value": "3"
+   }
+  ]
+ },
+ {
+  "@id": "http://ex/b",
+  "http://ex/p": [
+   {
+    "@value": "4"
+   }
+  ]
+ },
+ {
+  "@id": "http://ex/a",
+  "http://ex/p": [
+   {
+    "@value": "5"
+   }
+  ]
+ },
+ {
+  "@id": "http://ex/b",
+  "http://ex/r": [
+   {
+    "@id": "http://ex/a"
+   }
+  ]
+ }
+]
+

@@ -1,0 +1,15 @@
+## JsonschemaValidationPlugin
+   ERROR | 'green' is not one of ['red'] in /color
+   ERROR | 'Person' is not one of ['Org'] in /type
+   ERROR | 'req' is a required property in /
+## PydanticValidationPlugin
+   ERROR | 3 validation errors for Org
+type
+  Input should be 'Org' [type=literal_error, input_value='Person', input_type
+## RecommendedSlotsPlugin
+   WARN | Slot 'rec' is recommended on class 'Org' in /
+# data: Thing(id=t1,type=Thing); Thing is abstract
+## instance of abstract class Thing, and Org-only deprecated slot unused
+results: none (no Abstract result)
+
+# deprecated slot used in n14_data.yaml: see above, no DeprecatedSlot result from any plugin

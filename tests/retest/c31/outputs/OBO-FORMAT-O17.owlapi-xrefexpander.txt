@@ -1,0 +1,2 @@
+=== imported (generated) document, header: Frame(null ontology( t17/xref_expansions))
+term frame: Frame(T:0000001 intersection_of( HP:0000009)intersection_of( part_of UBERON:0000001)intersection_of( MA:0000007)intersection_of( has_part UBERON:0000002))

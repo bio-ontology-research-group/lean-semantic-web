@@ -1,0 +1,25 @@
+{
+  "@id": "./",
+  "@type": "Dataset",
+  "...": "...",
+  "contentLocation": {
+    "@id": "http://sws.geonames.org/8152662/"
+  }
+},
+{
+  "@id": "http://sws.geonames.org/8152662/",
+  "@type": "Place",
+  "description": "Catalina Park is a disused motor racing venue, located at Katoomba ...",
+  "geo": {
+    "@id": "_:Geometry-1"
+  },
+  "identifier": "http://sws.geonames.org/8152662/",
+  "url": "https://www.geonames.org/8152662/catalina-park.html",
+  "name": "Catalina Park"
+},
+{
+  "@id": "_:Geometry-1",
+  "@type": "Geometry",
+  "name": "Geometry-1",
+  "asWKT": "<http://www.opengis.net/def/crs/OGC/1.3/CRS84> POINT (150.301195 -33.7152)"
+}

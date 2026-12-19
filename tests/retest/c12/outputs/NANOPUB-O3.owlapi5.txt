@@ -1,0 +1,13 @@
+OWL API 5.5.1 O3-as-printed.ttl: axioms=12 in OWL2_DL=false violations=18
+   UseOfUndeclaredClass Use of undeclared class: Assertion
+   UseOfUndeclaredClass Use of undeclared class: Graph
+   UseOfUndeclaredClass Use of undeclared class: Provenance
+   UseOfUndeclaredClass Use of undeclared class: PublicationInfo
+   UseOfUndeclaredObjectProperty Use of undeclared object property: hasAssertion
+   UseOfUndeclaredObjectProperty Use of undeclared object property: hasProvenance
+   UseOfUndeclaredObjectProperty Use of undeclared object property: hasPublicationInfo
+OWL API 5.5.1 O3-declared.ttl: axioms=12 in OWL2_DL=false violations=9
+   UseOfUndeclaredObjectProperty Use of undeclared object property: hasAssertion
+   UseOfUndeclaredObjectProperty Use of undeclared object property: hasProvenance
+   UseOfUndeclaredObjectProperty Use of undeclared object property: hasPublicationInfo
+OWL API 5.5.1 O3-fully-declared.ttl: axioms=12 in OWL2_DL=true violations=0

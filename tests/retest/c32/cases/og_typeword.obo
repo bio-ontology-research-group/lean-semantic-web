@@ -1,0 +1,20 @@
+format-version: 1.4
+ontology: ogw
+
+[Term]
+id: T:0000001
+name: a
+relationship: type T:0000002
+relationship: inverseOf T:0000002
+
+[Term]
+id: T:0000002
+name: b
+
+[Typedef]
+id: type
+name: type relation
+
+[Typedef]
+id: inverseOf
+name: inverseOf relation

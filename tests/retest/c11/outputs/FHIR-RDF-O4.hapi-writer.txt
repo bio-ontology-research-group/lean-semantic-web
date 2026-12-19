@@ -1,0 +1,3 @@
+## HAPI writer, Observation.subject reference (JSON -> Turtle)
+        fhir:Observation.subject  [ fhir:Reference.reference  [ fhir:value  "Patient/example" ]
+                                  ];

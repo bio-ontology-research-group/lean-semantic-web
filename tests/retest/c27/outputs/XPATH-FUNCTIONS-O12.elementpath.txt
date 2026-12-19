@@ -1,0 +1,8 @@
+elementpath 5.1.4
+xs:date(xs:dateTime("2000-01-01T00:00:00-00:30"))  =>  Date10(2000, 1, 1, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=84600)))
+xs:date(xs:dateTime("2000-01-01T00:00:00+00:30"))  =>  Date10(2000, 1, 1, tzinfo=Timezone(datetime.timedelta(seconds=1800)))
+xs:date(xs:dateTime("2000-01-01T00:00:00-01:30"))  =>  Date10(2000, 1, 1, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=81000)))
+timezone-from-dateTime(xs:dateTime("2000-01-01T00:00:00-00:30"))  =>  DayTimeDuration(seconds=-1800)
+timezone-from-date(xs:date(xs:dateTime("2000-01-01T00:00:00-00:30")))  =>  DayTimeDuration(seconds=-1800)
+xs:time(xs:dateTime("2000-01-01T10:00:00-00:30"))  =>  Time(10, 0, 0, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=84600)))
+xs:gYear(xs:dateTime("2000-01-01T00:00:00-00:30"))  =>  GregorianYear10(2000, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=84600)))

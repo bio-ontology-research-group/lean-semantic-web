@@ -1,0 +1,4 @@
+@base <http://a.example/dir/> .
+{ ?s ?p ?o } => { ?s <urn:seen> ?p } .
+<s> <says> { @base <http://b.example/other/> . <x> <y> <z> . } .
+<after> <p> <q> .

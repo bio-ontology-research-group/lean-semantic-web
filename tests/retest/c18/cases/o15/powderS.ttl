@@ -1,0 +1,39 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wdrs: <http://www.w3.org/2007/05/powder-s#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file://./outputs/POWDER-O15.saxon.xml> a owl:Ontology ;
+    wdrs:issued "2007-12-14T00:00:00" ;
+    wdrs:issuedby <http://authority.example.org/company.rdf#me> .
+
+<http://www.example.com/> a _:Ne21b64b2ad3345969e7d53425e45bc79 .
+
+wdrs:logo a owl:AnnotationProperty .
+
+wdrs:text a owl:AnnotationProperty .
+
+[] a owl:Class ;
+    rdfs:subClassOf _:Ne21b64b2ad3345969e7d53425e45bc79 ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:hasValue "\\:\\/\\/(([^\\/\\?\\#]*)\\@)?([^\\:\\/\\?\\#\\@]+\\.)?(example\\.com)(\\:([0-9]+))?\\/"^^xsd:string ;
+                        owl:onProperty wdrs:matchesregex ] ) ] .
+
+_:N02bb02e1e3134813a1534f170d0b80f1 rdf:first [ a owl:Restriction ;
+            owl:hasValue "red" ;
+            owl:onProperty <http://example.org/vocab#color> ] ;
+    rdf:rest ( [ a owl:Restriction ;
+                owl:hasValue "square" ;
+                owl:onProperty <http://example.org/vocab#shape> ] ) .
+
+_:Nde65a156e24143bbba1f90a47f758fd7 a owl:Class ;
+    owl:intersectionOf _:N02bb02e1e3134813a1534f170d0b80f1 .
+
+_:Ne21b64b2ad3345969e7d53425e45bc79 a owl:Class ;
+    rdfs:subClassOf _:Nde65a156e24143bbba1f90a47f758fd7,
+        owl:Thing ;
+    wdrs:logo <http://authority.example.org/icon.png> ;
+    wdrs:text "Everything on example.com is red and square" .
+

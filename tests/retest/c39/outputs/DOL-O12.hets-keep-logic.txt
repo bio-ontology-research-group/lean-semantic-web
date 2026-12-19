@@ -1,0 +1,8 @@
+Reading file file://<work>/cases/o12b.dol
+Analyzing library o12b
+logic OWL serialization Manchester
+Analyzing spec O
+Analyzing spec K2
+*** Error: AnalysisStructured: O keep OWL.EL
+hets-server: user error (Stopped due to errors)
+exit=1

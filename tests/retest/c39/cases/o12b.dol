@@ -1,0 +1,9 @@
+library o12b
+logic OWL serialization Manchester
+ontology O =
+  Prefix: : <http://example.org/o12#>
+  Ontology:
+  Class: A
+  Class: B SubClassOf: A
+end
+ontology K2 = O keep OWL.EL

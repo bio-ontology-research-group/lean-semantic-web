@@ -1,0 +1,52 @@
+### a-hl7core-style (ShEx.js, shape Narrative of the saved fhir.shex)
+{
+  "type": "Failure",
+  "node": "http://ex/n1",
+  "shape": "file://./cases/fhirshex/Narrative",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex/n1",
+        "predicate": "http://hl7.org/fhir/div",
+        "object": "_:n3-1"
+### b-page-text (ShEx.js, shape Narrative of the saved fhir.shex)
+{
+  "type": "Failure",
+  "node": "http://ex/n1",
+  "shape": "file://./cases/fhirshex/Narrative",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex/n1",
+        "predicate": "http://hl7.org/fhir/div",
+        "object": "_:n3-1"
+### c-hapi-style (ShEx.js, shape Narrative of the saved fhir.shex)
+{
+  "type": "ShapeTest",
+  "node": "http://ex/n1",
+  "shape": "file://./cases/fhirshex/Narrative",
+  "solution": {
+    "type": "ExtendedResults",
+    "extensions": {
+      "type": "ExtensionResults",
+      "solutions": [
+        {
+          "type": "ShapeTest",
+          "node": "http://ex/n1",
+### d-empty-node (ShEx.js, shape Narrative of the saved fhir.shex)
+{
+  "type": "ShapeTest",
+  "node": "http://ex/n1",
+  "shape": "file://./cases/fhirshex/Narrative",
+  "solution": {
+    "type": "ExtendedResults",
+    "extensions": {
+      "type": "ExtensionResults",
+      "solutions": [
+        {
+          "type": "ShapeTest",
+          "node": "http://ex/n1",

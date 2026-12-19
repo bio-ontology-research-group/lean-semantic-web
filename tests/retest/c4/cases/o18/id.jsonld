@@ -1,0 +1,9 @@
+{
+  "@context": ["https://www.w3.org/ns/solid/oidc-context.jsonld"],
+  "client_id": "http://localhost:18090/id",
+  "client_name": "Solid Application Name",
+  "redirect_uris": ["http://localhost:18090/callback"],
+  "scope": "openid webid",
+  "grant_types": ["authorization_code"],
+  "response_types": ["code"]
+}

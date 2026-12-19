@@ -1,0 +1,27 @@
+rdflib 7.6.0
+## q01_sec3.3.1.1.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 429), (line:13, col:7)
+## q02_sec3.3.1.2.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 427), (line:13, col:7)
+## q03_sec3.3.1.3.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 589), (line:17, col:7)
+## q04_sec3.3.1.4.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 608), (line:17, col:7)
+## q05_sec3.3.2.1.rq
+PARSED OK
+## q06_sec3.3.2.2.rq
+ERROR ParseException Expected ConstructQuery, found '_'  (at char 383), (line:11, col:4)
+## q07_sec3.3.2.3.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 384), (line:13, col:7)
+## q08_sec3.3.2.4.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 401), (line:13, col:25)
+## q09_sec3.3.2.5.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 383), (line:13, col:7)
+## q10_sec3.3.2.6.rq
+ERROR ParseException Expected ConstructQuery, found '_'  (at char 316), (line:10, col:4)
+## q11_sec3.3.2.7.rq
+ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 383), (line:13, col:7)
+## q12_sec3.3.3.1.rq
+ERROR ParseException Expected ConstructQuery, found '_'  (at char 513), (line:17, col:4)
+## q13_sec3.4.rq
+ERROR ParseException Expected ConstructQuery, found '['  (at char 324), (line:10, col:33)

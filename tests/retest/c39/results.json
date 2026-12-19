@@ -1,0 +1,238 @@
+{
+ "NDG-7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "extensions with the strengths the clause leaves out",
+   "text": "library ndg7c\nlogic Propositional\nspec Base = props p . p end\nspec Mc = Base then %mcons\n  props q . not p end\nspec Df = Base then %def\n  props q . q end\nspec Inc = Base then %inconsistent\n  props r . r end\nspec Nc = Base then %notccons\n  props r . r end\nspec Nm = Base then %notmcons\n  props r . r end\nspec Un = Base then %unsatisfiable\n  props r . r end",
+   "file": "cases/ndg7c.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Reads every one of the strengths without complaint and draws the extension link, but records no condition and no proof obligation for %inconsistent, %unsatisfiable, %notccons or %notmcons; even the extension that contradicts its own base (%mcons, with p and not p) goes through unchecked. Only %def is turned into an obligation.",
+    "output": "0 -> 1 [id=0, arrowsize=0.5];\n0 -> 2 [id=1, fontname=Helvetica, fontsize=10, label=\"Def?\", arrowsize=0.5];\n0 -> 3 [id=2, arrowsize=0.5];\n0 -> 4 [id=3, arrowsize=0.5];\n0 -> 5 [id=4, arrowsize=0.5];\n0 -> 6 [id=5, arrowsize=0.5];",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Hets (the only DOL implementation found) reads the four 'not' strengths but attaches no condition to them, which is what the clause literally says; it does the same for %mcons, so the test shows the omission rather than a clash between tools."
+ },
+ "NDG-8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "one extension per strength, plus named extensions",
+   "text": "library ndg8\nlogic Propositional\nspec Base = props p . p end\nspec Sc = Base then %cons\n  props q . q end\nspec Sm = Base then %mcons\n  props q . q end\nspec Scc = Base then %ccons\n  props q . q end\nspec Sd = Base then %def\n  props q . q <=> p end\nspec Sw = Base then %wdef\n  props q . q end\nspec Smono = Base then %mono\n  props q . q end\nspec Snm = Base then %notmcons\n  props q . q end\nspec Snc = Base then %notccons\n  props q . q end\nspec Sim = Base then %implied\n  props p . p end\nspec Sn = Base then %(MyLink)%\n  props q . q end\nspec Sdn = Base then %def %(MyDefLink)%\n  props q . q <=> p end\nspec Scn = Base then %cons %(MyConsLink)%\n  props q . q end",
+   "file": "cases/ndg8.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Accepts all strengths. Only %cons, %def and %mono produce a proof obligation on the link; %wdef, %notmcons, %notccons (and %mcons, %ccons) produce none. A name given with %(MyLink)% is kept in the printed source but not on the link in the development graph.",
+    "output": "0 -> 1 [id=0, fontname=Helvetica, fontsize=10, label=\"Cons?\", arrowsize=0.5];\n0 -> 5 [id=4, arrowsize=0.5];\n0 -> 6 [id=5, fontname=Helvetica, fontsize=10, label=\"Mono?\", arrowsize=0.5];\n0 -> 7 [id=6, arrowsize=0.5];\n0 -> 8 [id=7, arrowsize=0.5];\n78:     %(MyLink)%\ncases/gen/ndg8.xml:0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Hets shows the same gaps as the clause: %wdef, %notmcons and %notccons impose no condition, and the extension name never ends up as a label on the link in the development graph."
+ },
+ "NDG-10": {
+  "effect": "untestable",
+  "reason": "The only open-source DOL implementation, Hets 0.108.0, parses 'network' but builds no network nodes (the development graph has only the two OMS nodes, and an undefined member name 'Missing' is silently ignored), so network insertion and its lookup are not exercised; no other DOL tool is available offline.",
+  "input": {
+   "label": "network with a defined and an undefined member",
+   "text": "library ndg10b\nlogic Propositional\nontology A = props a . a end\nnetwork N =\n  A, Missing\nend",
+   "file": "cases/ndg10b.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Accepts the network and writes only the theory of the defined member; the undefined member name is not reported and no network node exists.",
+    "output": "Analyzing network N\nWriting file: <work>/cases/gen/ndg10b_A.th\nexit=0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets reads network definitions but does not build the network (it ignores even an undefined member), so the bare-IRI versus logic-postfixed lookup cannot be observed in any installable tool."
+ },
+ "NDG-20": {
+  "effect": "untestable",
+  "reason": "Purely editorial bookkeeping in a conformance annex (a requirement identifier that does not exist, and a missing one); GeoSPARQL implementations (Jena GeoSPARQL 6.3.0, RDF4J geosparql 5.3.1, looked at earlier) execute functions and declare no per-requirement conformance classes, so no input can show it. A text search of the saved specification confirms the defect.",
+  "input": {
+   "label": "text search of the specification for the identifiers",
+   "text": "search for /req/geometry-extension/feature-properties and /req/geometry-extension/query-functions-non-sf in the saved specification text",
+   "file": "outputs/NDG-20.doc-check.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The class 2 list names /req/geometry-extension/feature-properties, which appears only in that list and its abstract test (the requirement is /req/core/feature-properties); no software checks such lists."
+ },
+ "DOL-O12": {
+  "effect": "untestable",
+  "reason": "The defect is in the typing of an edge label in the formal semantics of approximation; the only DOL implementation, Hets 0.108.0, parses 'forget' and 'keep' but stops with an internal analysis error, so approximation is not implemented anywhere installable.",
+  "input": {
+   "label": "ontology with forget",
+   "text": "library o12c\nlogic OWL serialization Manchester\nontology O =\n  Prefix: : <http://example.org/o12#>\n  Ontology:\n  Class: A\n  Class: B SubClassOf: A\nend\nontology F = O forget B",
+   "file": "cases/o12c.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Reads the file but stops during analysis of the forget operation with a generic error; the same for keep and for CASL specifications.",
+    "output": "Analyzing spec F\n*** Error: AnalysisStructured: O forget B\nhets-server: user error (Stopped due to errors)\nexit=1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets does not implement forget/keep approximation, so the mixed-signature edge label cannot be observed."
+ },
+ "DOL-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OWL ontology translated to CASL while the current logic is CASL",
+   "text": "library o13a\nlogic OWL serialization Manchester\nontology O =\n  Prefix: : <http://example.org/o13#>\n  Ontology:\n  Class: A\n  Class: B SubClassOf: A\nend\nlogic CASL\nspec T1 = O with translation OWL22CASL",
+   "file": "cases/o13a.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Accepts the language translation OWL22CASL and translates the OWL ontology, so the translation is checked against the logic of the translated ontology (OWL), not against the current logic (CASL) as the clause says.",
+    "output": "Analyzing spec O\nlogic CASL\nAnalyzing spec T1\nexit=0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets applies a translation from OWL to an OWL ontology even though the current logic is CASL, silently using the ontology's own logic as the sensible reading; the undefined result signature cannot be tested."
+ },
+ "DOL-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "qualified OMS in another logic, then an extension in the outer logic",
+   "text": "library o15b\nlogic CASL\nspec A = logic Propositional : { props p . p }\nthen sort s\nend",
+   "file": "cases/o15b.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "After 'logic Propositional : {...}' the extension 'then sort s' is still read as CASL, and the Propositional axiom is translated into CASL: the change of logic was local, so the outer context is restored rather than the inner one being returned.",
+    "output": "logic CASL.Atom\nspec A =\nsorts s\npred p : ()\n. p %(Ax_0)%",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets restores the outer logic after a qualified OMS, as the prose says, not the inner one that the formula returns."
+ },
+ "DOL-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "refinement using interpreted ... by",
+   "text": "library o17b\nlogic CASL\nspec A = sort s end\nspec B = sort s pred p : s end\nrefinement R3 = A interpreted by B end",
+   "file": "cases/o17-interp.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Rejects 'interpreted ... by' with a syntax error (the word is read as a name, then 'by' is unexpected), so the grammar form without a semantic rule has no working implementation. Plain 'refined to' chains work, and a network name in a refinement is told apart from an OMS name by looking the name up.",
+    "output": "*** Error:\nunexpected 'b'\nfile://<work>/cases/o17-interp.dol:5.31:\nexit=2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The grammar's 'interpreted ... by' form has no semantics and Hets does not accept it; the OMS-versus-network name ambiguity is settled in Hets by name lookup. The composition-index error is internal to the semantics and not observable."
+ },
+ "DOL-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "grammar words used as names, alignment semantics words, annex M.7 network ids",
+   "text": "library o18a\nlogic CASL\nspec interpreted = sort s end\nspec by = sort t end\nspec satisfiable = sort u end\nspec unsatisfiable = sort v end\nspec X = interpreted and by",
+   "file": "cases/o18a.dol, cases/o18d-*.dol, cases/o18e.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "The grammar-only words interpreted, by, satisfiable and unsatisfiable are accepted as names (not reserved), while 'then' and 'reject' are refused. Alignment semantics values are accepted only in the capitalised form (singledomain is refused). The annex M.7 network with ids '1:Onto1' reads but then fails: no entry for 1:Onto1.",
+    "output": "Analyzing spec interpreted\nAnalyzing spec by\nunexpected reject\nunexpected \"s\"\nhets-server: No entry for 1:Onto1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Hets leaves the grammar-only words unreserved, takes the capitalised alignment values as printed, and cannot resolve the annex M.7 ids such as 1:Onto1, so the example as printed does not run."
+ },
+ "DOL-O19": {
+  "effect": "untestable",
+  "reason": "sameName is a relation of the formal semantics between symbols of two signatures; Hets 0.108.0 (the only open-source DOL implementation) exposes no such relation and no input can show whether it is an equivalence relation.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The requirement that a relation between two different signatures be an equivalence relation is internal to the formal semantics and no tool exposes it."
+ },
+ "DOL-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "unbraced Manchester ontology followed by DOL \"and\" and a name",
+   "text": "library o21e\nlogic OWL serialization Manchester\nontology P1 =\n  Prefix: : <http://example.org/o21#>\n  Ontology:\n  Class: Female\nend\nontology P5 =\n  Prefix: : <http://example.org/o21#>\n  Ontology:\n  Class: Person\n  Class: Woman\n    SubClassOf: Person\nand P1\nend",
+   "file": "cases/o21e.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "The Manchester parser takes the DOL word 'and' as part of the class expression ('Person and P1'), so the DOL conjunction is never seen and it fails with 'unknown Class: P1'; putting the basic OMS in braces makes the same text work. 'Person and Female' inside the ontology is read correctly.",
+    "output": "Analyzing spec P5\nunknown Class: 'P1'\nAnalyzing spec P5\nWriting file: <work>/cases/gen/o21f_P5.th",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With nothing marking the end of an unbraced basic OMS, Hets lets the Manchester parser swallow a following DOL 'and', so the text fails unless the basic OMS is put in braces."
+ },
+ "DOL-O22": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "braces around a name and around basic content",
+   "text": "library o22a\nlogic CASL\nspec S1 = sort s end\nspec G = { S1 }\nspec B = { sort t }\nspec C = { S1 } and { sort t }",
+   "file": "cases/o22a.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets (hets-server)",
+    "version": "0.108.0",
+    "behaviour": "Reads '{ S1 }' as a group around the existing OMS name (printed as 'spec G = S1') and '{ sort t }' as braces around basic content; an undefined name inside braces is treated as a library name to download. The two grammar rules are told apart by what is inside.",
+    "output": "spec G =\n     S1\nspec B =\n     sort  t\nDownloading Undefined ...",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets settles the '{ A }' ambiguity by context (a name becomes a group, other content becomes basic OMS) without complaint."
+ }
+}

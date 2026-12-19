@@ -1,0 +1,22 @@
+Reading file file://<work>/cases/o15a.dol
+Analyzing library o15a
+logic CASL
+Analyzing spec A
+file://<work>/cases/o15a.dol:3.34-3.46:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec B
+Writing file: <work>/cases/gen/o15a_A.th
+Writing file: <work>/cases/gen/o15a_B.th
+exit=0
+--- theory of spec A and B
+%prefix(: <file://./cases/o15a.dol?>)%
+logic Propositional.HornClause
+spec A =
+prop p
+. p %(Ax_0)%
+%prefix(: <file://./cases/o15a.dol?>)%
+logic CASL.Atom
+spec B =
+sorts s
+pred q : s

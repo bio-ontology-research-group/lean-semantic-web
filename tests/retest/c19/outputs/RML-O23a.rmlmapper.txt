@@ -1,0 +1,3 @@
+<http://example.com/person/1> <http://example.com/ns#title> "[Default Title]" .
+<http://example.com/person/2> <http://example.com/ns#title> "[Default Title]" .
+exit 0

@@ -1,0 +1,15 @@
+Reading file file://<work>/cases/o18f.dol
+Analyzing library o18f
+logic OWL serialization Manchester
+Analyzing spec Onto1
+Analyzing spec Onto2
+Analyzing alignment VAlignment
+Analyzing network N
+Analyzing spec VAlignedOntology
+Writing file: <work>/cases/gen/o18f_Onto1.th
+Writing file: <work>/cases/gen/o18f_Onto2.th
+Writing file: <work>/cases/gen/o18f_VAlignedOntology.th
+Writing file: <work>/cases/gen/o18f_gn_n2.th
+Writing file: <work>/cases/gen/o18f_gn_n3.th
+Writing file: <work>/cases/gen/o18f_gn_n4.th
+exit=0

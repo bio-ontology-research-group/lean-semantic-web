@@ -1,0 +1,5 @@
+INVALID ONTOLOGY FILE ERROR Could not load a valid ontology from file: NOBO-OBO-FORMAT-O5.b.obo
+For details see: http://robot.obolibrary.org/errors#invalid-ontology-file-error
+Use the -vvv option to show the stack trace.
+Use the --help option to see usage information.
+--- ROBOT functional-syntax output (axioms and annotations only; line breaks and control characters inside values shown escaped) ---

@@ -1,0 +1,373 @@
+@prefix : <http://www.opengis.net/ont/geosparql#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+geo:SpatialObject
+    a rdfs:Class, owl:Class ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "Spatial Object"@en ;
+    skos:definition "Anything spatial (being or having a shape, position or an extent)."@en ;
+    skos:note "Subclasses of this class are expected to be used for instance data."@en ;
+.
+
+geo:Feature
+    a rdfs:Class, owl:Class ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "Feature"@en ;
+    rdfs:subClassOf geo:SpatialObject ;
+    owl:disjointWith geo:Geometry ;
+    skos:definition "A discrete spatial phenomenon in a universe of discourse."@en ;
+    skos:note "A Feature represents a uniquely identifiable phenomenon, for example               a river or an apple. While such phenomena (and therefore the Features               used to represent them) are bounded, their boundaries may be crisp               (e.g., the declared boundaries of a state), vague (e.g., the               delineation of a valley versus its neighboring mountains), and change               with time (e.g., a storm front). While discrete in nature, Features               may be created from continuous observations, such as an isochrone               that determines the region that can be reached by ambulance within               5 minutes."@en ;
+.
+
+geo:SpatialObjectCollection
+    a owl:Class ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "Spatial Object Collection" ;
+    skos:definition "A collection of individual Spatial Objects."@en ;
+    skos:note "This is the superclass of Feature Collection and Geometry Collection."@en ;
+    rdfs:subClassOf rdfs:Container ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:allValuesFrom geo:SpatialObject ;
+        owl:onProperty rdfs:member ;
+    ] ;
+.
+
+geo:FeatureCollection
+    a owl:Class ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "Feature Collection" ;
+    skos:definition "A collection of individual Features."@en ;
+    rdfs:subClassOf geo:SpatialObjectCollection ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:allValuesFrom :Feature ;
+        owl:onProperty rdfs:member ;
+    ] ;
+.
+
+geo:hasSize
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:domain geo:SpatialObject ;
+	skos:definition "Subproperties of this property are used to indicate the size of a                     Spatial Object as a measurement or estimate of one or more dimensions                     of the Spatial Object's spatial presence."@en ;
+	skos:prefLabel "has size"@en ;
+.
+
+geo:hasMetricSize
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:domain geo:SpatialObject ;
+	rdfs:range xsd:double ;
+	skos:definition "Subproperties of this property are used to indicate the size of a                     Spatial Object, as a measurement or estimate of one or more dimensions                     of the Spatial Object's spatial presence. Units are always metric                     (meter, square meter or cubic meter)."@en ;
+	skos:prefLabel "has metric size"@en ;
+.
+
+geo:hasLength
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasSize ;
+	rdfs:domain geo:SpatialObject ;
+	skos:definition "The length of a Spatial Object."@en ;
+	skos:prefLabel "has length"@en ;
+.
+
+geo:hasMetricLength
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasMetricSize ;
+	rdfs:domain geo:SpatialObject ;
+	rdfs:range xsd:double ;
+	skos:definition "The length of a Spatial Object in meters."@en ;
+	skos:prefLabel "has length in meters"@en ;
+.
+
+geo:hasPerimeterLength
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasSize ;
+	skos:definition "The length of the perimeter of a Spatial Object."@en ;
+	skos:prefLabel "has perimeter length"@en ;
+.
+
+geo:hasMetricPerimeterLength
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasMetricSize ;
+	rdfs:domain geo:SpatialObject ;
+	rdfs:range xsd:double ;
+	skos:definition "The length of the perimeter of a Spatial Object in meters."@en ;
+	skos:prefLabel "has perimeter length in meters"@en ;
+.
+
+geo:hasArea
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasSize ;
+	rdfs:domain geo:SpatialObject ;
+	skos:definition "The area of a Spatial Object."@en ;
+	skos:prefLabel "has area"@en ;
+.
+
+geo:hasMetricArea
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasMetricSize ;
+	rdfs:domain geo:SpatialObject ;
+	rdfs:range xsd:double ;
+	skos:definition "The area of a Spatial Object in square meters."@en ;
+	skos:prefLabel "has area in meters"@en ;
+.
+
+geo:hasVolume
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf geo:hasSize ;
+	rdfs:domain geo:SpatialObject ;
+	skos:definition "The volume of a three-dimensional Spatial Object."@en ;
+	skos:prefLabel "has volume"@en ;
+.
+
+geo:hasMetricVolume
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+	rdfs:subPropertyOf :hasMetricSize ;
+	rdfs:domain geo:SpatialObject ;
+	rdfs:range xsd:double ;
+	skos:definition "The volume of a Spatial Object in cubic meters."@en ;
+	skos:prefLabel "has area in meters"@en ;
+.
+
+geo:hasGeometry
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+    rdfs:domain geo:Feature ;
+    rdfs:range geo:Geometry ;
+    skos:prefLabel "has Geometry"@en ;
+    skos:definition "A spatial representation for a given Feature."@en ;
+.
+
+geo:hasDefaultGeometry
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+    rdfs:domain geo:Feature ;
+    rdfs:range geo:Geometry ;
+    skos:prefLabel "has Default Geometry"@en ;
+    skos:definition "The default geometry to be used in spatial calculations,                     usually the most detailed geometry."@en ;
+    rdfs:subPropertyOf geo:hasGeometry ;
+.
+
+geo:hasBoundingBox
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+    rdfs:subPropertyOf geo:hasGeometry ;
+    rdfs:domain geo:Feature ;
+    rdfs:range geo:Geometry ;
+    skos:prefLabel "has bounding box"@en ;
+    skos:definition "The minimum or smallest bounding or enclosing box of a given Feature."@en ;
+    skos:scopeNote "The target is a geometry that defines a rectilinear region whose edges are                     aligned with the axes of the coordinate reference system, which exactly                     contains the geometry or Feature e.g. sf:Envelope"@en ;
+.
+
+geo:hasCentroid
+    a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy geo: ;
+    rdfs:subPropertyOf geo:hasGeometry ;
+    rdfs:domain geo:Feature ;
+    rdfs:range geo:Geometry ;
+    skos:prefLabel "has centroid"@en ;
+    skos:definition "The arithmetic mean position of all the geometry points                     of a given Feature."@en ;
+    skos:scopeNote "The target geometry shall describe a point, e.g. sf:Point"@en ;
+.
+
+geo:Geometry
+    a rdfs:Class, owl:Class ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "Geometry"@en ;
+    rdfs:subClassOf geo:SpatialObject ;
+    owl:disjointWith geo:Feature;
+    skos:definition "A coherent set of direct positions in space. The positions                     are held within a Spatial Reference System (SRS)."@en ;
+    skos:note "Geometry can be used as a representation of the shape, extent or               location of a Feature and may exist as a self-contained entity."@en ;
+.
+
+geo:GeometryCollection
+  a owl:Class ;
+  rdfs:isDefinedBy geo: ;
+  skos:prefLabel "Geometry Collection"@en ;
+  skos:definition "A collection of individual Geometries."@en ;
+  rdfs:subClassOf geo:SpatialObjectCollection ;
+  rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:allValuesFrom geo:Geometry ;
+      owl:onProperty rdfs:member ;
+    ] ;
+.
+
+geo:dimension
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "dimension"@en ;
+    skos:definition "The topological dimension of this geometric object, which                     must be less than or equal to the coordinate dimension. In                     non-homogeneous collections, this is the largest                     topological dimension of the contained objects."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:integer ;
+.
+
+geo:coordinateDimension
+    a rdf:Property, owl:DatatypeProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "coordinate dimension"@en ;
+    skos:definition "The number of measurements or axes needed to describe the                     position of this Geometry in a coordinate system."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:integer ;
+.
+
+geo:spatialDimension
+    a rdf:Property, owl:DatatypeProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "spatial dimension"@en ;
+    skos:definition "The number of measurements or axes needed to describe the                     spatial position of this Geometry in a coordinate system."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:integer ;
+.
+
+geo:hasSpatialResolution
+    a rdf:Property, owl:ObjectProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "has spatial resolution"@en ;
+    skos:definition "The spatial resolution of a Geometry"@en ;
+    rdfs:domain geo:Geometry ;
+.
+
+geo:hasMetricSpatialResolution
+    a rdf:Property, owl:ObjectProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "has spatial resolution in meters"@en ;
+    skos:definition "The spatial resolution of a Geometry in meters."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:double ;
+.
+
+geo:hasSpatialAccuracy
+    a rdf:Property, owl:ObjectProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "has spatial accuracy"@en ;
+    skos:definition "The positional accuracy of the coordinates of a Geometry."@en ;
+    rdfs:domain geo:Geometry ;
+.
+
+geo:hasMetricSpatialAccuracy
+    a rdf:Property, owl:ObjectProperty;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "has spatial accuracy in meters"@en ;
+    skos:definition "The positional accuracy of the coordinates of a Geometry in meters."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:double ;
+.
+
+geo:isEmpty
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "is empty"@en ;
+    skos:definition "(true) if this geometric object is the empty Geometry. If                     true, then this geometric object represents the empty point                     set for the coordinate space."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:boolean ;
+.
+
+geo:isSimple
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "is simple"@en ;
+    skos:definition "(true) if this geometric object has no anomalous geometric                     points, such as self intersection or self tangency."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range xsd:boolean ;
+.
+
+geo:hasSerialization
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "has serialization"@en ;
+    skos:definition "Connects a Geometry object with its text-based serialization."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range rdfs:Literal ;
+.
+
+geo:wktLiteral
+    a rdfs:Datatype ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "Well-known Text literal"@en ;
+    skos:definition "A Well-known Text serialization of a Geometry object."@en ;
+.
+
+geo:asWKT
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:subPropertyOf geo:hasSerialization ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "as WKT"@en ;
+    skos:definition "The WKT serialization of a Geometry."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range geo:wktLiteral ;
+.
+
+geo:gmlLiteral
+    a rdfs:Datatype ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "GML literal"@en ;
+    skos:definition "The datatype of GML literal values"@en ;
+.
+
+geo:asGML
+    a rdf:Property ;
+    rdfs:subPropertyOf geo:hasSerialization ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "as GML"@en ;
+    skos:definition "The GML serialization of a Geometry."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range geo:gmlLiteral ;
+.
+
+geo:asGeoJSON
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:subPropertyOf geo:hasSerialization ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "as GeoJSON"@en ;
+    skos:definition "The GeoJSON serialization of a Geometry."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range geo:geoJSONLiteral ;
+.
+
+geo:kmlLiteral
+    a rdfs:Datatype ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "KML Literal"@en ;
+    skos:definition "A KML serialization of a Geometry object."@en ;
+.
+
+geo:asKML
+    a rdf:Property, owl:DatatypeProperty;
+    rdfs:subPropertyOf geo:hasSerialization ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "as KML"@en ;
+    skos:definition "The KML serialization of a Geometry."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range geo:kmlLiteral ;
+.
+
+geo:dggsLiteral
+    a rdfs:Datatype ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "DGGS Literal"@en ;
+    skos:definition "A textual serialization of a Discrete Global Grid System (DGGS) Geometry object."@en
+.
+
+geo:asDGGS
+    a rdf:Property, owl:DatatypeProperty ;
+    rdfs:subPropertyOf geo:hasSerialization ;
+    rdfs:isDefinedBy geo: ;
+    skos:prefLabel "as DGGS"@en ;
+    skos:definition "A DGGS serialization of a Geometry."@en ;
+    rdfs:domain geo:Geometry ;
+    rdfs:range geo:dggsLiteral ;
+.

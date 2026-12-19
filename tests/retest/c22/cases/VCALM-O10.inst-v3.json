@@ -1,0 +1,1 @@
+{"query": [{"type": ["DIDAuthentication"], "acceptedMethods": [{"method": "key"}, {"method": "web"}], "acceptedCryptosuites": [{"cryptosuite": "eddsa-rdfc-2022"}, {"cryptosuite": "ed25519-2020"}]}], "domain": "https://issuer.example.com"}

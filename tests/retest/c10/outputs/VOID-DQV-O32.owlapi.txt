@@ -1,0 +1,11 @@
+##### hermit
+loaded vcard.ttl
+loaded corky.ttl
+merged axioms=696 logical=105
+hermit entailed type mailto:corky@example.com http://www.w3.org/2006/vcard/ns#Email = true
+hermit types(mailto:corky@example.com)=[http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/2006/vcard/ns#Email]
+##### jfact
+loaded vcard.ttl
+loaded corky.ttl
+merged axioms=696 logical=105
+jfact entailed type mailto:corky@example.com http://www.w3.org/2006/vcard/ns#Email = true

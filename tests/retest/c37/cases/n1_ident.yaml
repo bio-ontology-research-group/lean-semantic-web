@@ -1,0 +1,14 @@
+id: http://example.org/ident
+name: ident
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: http://example.org/ident/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  C:
+    attributes:
+      a: {range: integer}
+      b: {range: integer}

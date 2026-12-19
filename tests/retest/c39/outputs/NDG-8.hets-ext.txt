@@ -1,0 +1,125 @@
+Reading file file://<work>/cases/ndg8.dol
+Analyzing library ndg8
+logic Propositional
+Analyzing spec Base
+file://<work>/cases/ndg8.dol:3.13-3.25:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sc
+file://<work>/cases/ndg8.dol:5.3-5.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sm
+file://<work>/cases/ndg8.dol:7.3-7.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Scc
+file://<work>/cases/ndg8.dol:9.3-9.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sd
+file://<work>/cases/ndg8.dol:11.3-11.21:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sw
+file://<work>/cases/ndg8.dol:13.3-13.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Smono
+file://<work>/cases/ndg8.dol:15.3-15.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Snm
+file://<work>/cases/ndg8.dol:17.3-17.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Snc
+file://<work>/cases/ndg8.dol:19.3-19.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sim
+file://<work>/cases/ndg8.dol:21.3-21.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sn
+file://<work>/cases/ndg8.dol:23.3-23.15:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Sdn
+file://<work>/cases/ndg8.dol:25.3-25.21:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec Scn
+file://<work>/cases/ndg8.dol:27.3-27.15:
+### Warning:
+signature difference could not be computed using full one
+Writing file: <work>/cases/gen/ndg8.pp.dol
+Writing file: <work>/cases/gen/ndg8.graph.dot
+Writing file: <work>/cases/gen/ndg8.xml
+Writing file: <work>/cases/gen/ndg8_Base.th
+Writing file: <work>/cases/gen/ndg8_Sc.th
+Writing file: <work>/cases/gen/ndg8_Scc.th
+Writing file: <work>/cases/gen/ndg8_Scn.th
+Writing file: <work>/cases/gen/ndg8_Sd.th
+Writing file: <work>/cases/gen/ndg8_Sdn.th
+Writing file: <work>/cases/gen/ndg8_Sim.th
+Writing file: <work>/cases/gen/ndg8_Sm.th
+Writing file: <work>/cases/gen/ndg8_Smono.th
+Writing file: <work>/cases/gen/ndg8_Sn.th
+Writing file: <work>/cases/gen/ndg8_Snc.th
+Writing file: <work>/cases/gen/ndg8_Snm.th
+Writing file: <work>/cases/gen/ndg8_Sw.th
+exit=0
+--- dot edges
+0 -> 1 [id=0, fontname=Helvetica, fontsize=10, label="Cons?", arrowsize=0.5];
+0 -> 2 [id=1, arrowsize=0.5];
+0 -> 3 [id=2, arrowsize=0.5];
+0 -> 4 [id=3, fontname=Helvetica, fontsize=10, label="Def?", arrowsize=0.5];
+0 -> 5 [id=4, arrowsize=0.5];
+0 -> 6 [id=5, fontname=Helvetica, fontsize=10, label="Mono?", arrowsize=0.5];
+0 -> 7 [id=6, arrowsize=0.5];
+0 -> 8 [id=7, arrowsize=0.5];
+0 -> 9 [id=8, arrowsize=0.5];
+0 -> 10 [id=10, arrowsize=0.5];
+0 -> 11 [id=11, fontname=Helvetica, fontsize=10, label="Def?", arrowsize=0.5];
+0 -> 12 [id=12, fontname=Helvetica, fontsize=10, label="Cons?", arrowsize=0.5];
+9 -> 0 [id=9, arrowsize=0.5, color=red];
+--- xml links (type, status)
+  <DGLink source="Base" target="Sc" linkid="0" id_source="0" id_target="1">
+    <Type>GlobalDefInc</Type>
+    <ConsStatus>Cons</ConsStatus>
+  <DGLink source="Base" target="Sm" linkid="1" id_source="0" id_target="2">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Scc" linkid="2" id_source="0" id_target="3">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Sd" linkid="3" id_source="0" id_target="4">
+    <Type>GlobalDefInc</Type>
+    <ConsStatus>Def</ConsStatus>
+  <DGLink source="Base" target="Sw" linkid="4" id_source="0" id_target="5">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Smono" linkid="5" id_source="0" id_target="6">
+    <Type>GlobalDefInc</Type>
+    <ConsStatus>Mono</ConsStatus>
+  <DGLink source="Base" target="Snm" linkid="6" id_source="0" id_target="7">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Snc" linkid="7" id_source="0" id_target="8">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Sim" linkid="8" id_source="0" id_target="9">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Sn" linkid="10" id_source="0" id_target="10">
+    <Type>GlobalDefInc</Type>
+  <DGLink source="Base" target="Sdn" linkid="11" id_source="0" id_target="11">
+    <Type>GlobalDefInc</Type>
+    <ConsStatus>Def</ConsStatus>
+  <DGLink source="Base" target="Scn" linkid="12" id_source="0" id_target="12">
+    <Type>GlobalDefInc</Type>
+    <ConsStatus>Cons</ConsStatus>
+  <DGLink source="Sim" target="Base" linkid="9" id_source="9" id_target="0">
+    <Type>GlobalUnprovenThmInc</Type>
+--- name kept in pretty print only
+78:     %(MyLink)%
+86:     %(MyDefLink)%
+94:     %(MyConsLink)%
+--- name in xml/dot:
+cases/gen/ndg8.xml:0
+cases/gen/ndg8.graph.dot:0

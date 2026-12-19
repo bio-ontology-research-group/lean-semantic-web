@@ -1,0 +1,14 @@
+{
+    "@id": "./",
+    "@type": "Dataset",
+    "publisher": {"@id": "https://ror.org/04dkp1p98"},
+    "…": "…"
+ }
+
+{
+   "@id": "https://ror.org/04dkp1p98",
+   "@type": "Organization",
+   "name": "Bureau of Meteorology",
+   "description": "Australian Government Bureau of Meteorology",
+   "url": "http://www.bom.gov.au/"
+}

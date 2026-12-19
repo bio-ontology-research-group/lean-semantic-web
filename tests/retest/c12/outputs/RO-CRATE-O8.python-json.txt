@@ -1,0 +1,2 @@
+python 3.12.12 json.loads of the three objects as printed (inside a @graph array, commas as printed):
+  JSONDecodeError: Expecting ',' delimiter: line 7 column 1 (char 104)

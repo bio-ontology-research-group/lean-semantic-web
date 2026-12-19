@@ -1,0 +1,3 @@
+exports with decode: Sign1,decode
+@auth0/cose Sign1.decode: OK; protected headers: [[1,-9]]
+  algorithm header (1): -9  typ(16): undefined  content type(3): undefined

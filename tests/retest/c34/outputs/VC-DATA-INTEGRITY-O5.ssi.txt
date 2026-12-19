@@ -1,0 +1,3 @@
+proofValue produced by ssi: z4KKHqaD4F7GHyLA6f3wK9Eh...  (first character 'z', length 89)
+proofValue in the specification's example: z4KKHqaD4F7GHyLA6f3wK9Eh...
+whole signed document identical to the specification's example output: true

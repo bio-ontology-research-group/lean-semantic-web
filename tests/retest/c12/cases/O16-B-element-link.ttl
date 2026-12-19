@@ -1,0 +1,6 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+<http://example.org/fhir/Patient/1> a fhir:Patient;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:link ( [ fhir:other [ fhir:reference [ fhir:v "Patient/2" ]; fhir:link <http://example.org/fhir/Patient/2> ];
+                fhir:type [ fhir:v "seealso" ] ] ).
+<http://example.org/fhir/Patient/2> a fhir:Patient .

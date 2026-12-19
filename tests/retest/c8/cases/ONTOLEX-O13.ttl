@@ -1,0 +1,10 @@
+@prefix : <http://example.org/o13#> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/o13> a owl:Ontology .
+lime:percentage a owl:DatatypeProperty . lime:LexicalizationSet a owl:Class .
+# ontology of 30 entities, 15 of them have a lexicalization (formula of Figure 7: 15/30 = 0.5)
+:ratioStyle a lime:LexicalizationSet ; lime:percentage "0.5"^^xsd:decimal .
+:percentStyle a lime:LexicalizationSet ; lime:percentage "50"^^xsd:decimal .
+:absurd a lime:LexicalizationSet ; lime:percentage "5000"^^xsd:decimal .

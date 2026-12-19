@@ -1,0 +1,11 @@
+### rdflib 7.6.0
+# printed.ttl / q.rq (a dataset contains a linkset)
+0 result(s)
+# printed.ttl / q2.rq (a linkset contains something)
+1 result(s)
+   DBpedia_Geonames DBpedia
+# intended.ttl / q.rq (a dataset contains a linkset)
+1 result(s)
+   DBpedia DBpedia_Geonames
+# intended.ttl / q2.rq (a linkset contains something)
+0 result(s)

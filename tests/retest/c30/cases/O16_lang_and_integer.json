@@ -1,0 +1,2 @@
+{ "http://e/s": {"http://e/p": [
+  {"type":"literal","value":"hi","lang":"en","datatype":"http://www.w3.org/2001/XMLSchema#integer"} ]} }

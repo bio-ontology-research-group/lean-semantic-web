@@ -1,0 +1,8 @@
+math:cos(0e0)
+math:cos(0)
+math:cos(-0.0e0)
+math:cos(xs:double('-0'))
+1 div math:cos(-0.0e0)
+math:cos(xs:double('INF'))
+math:sin(-0.0e0)
+1 div math:sin(-0.0e0)

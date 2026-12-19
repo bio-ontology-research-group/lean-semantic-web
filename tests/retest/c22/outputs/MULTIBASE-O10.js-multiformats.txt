@@ -1,0 +1,6 @@
+base36: "k3yud78mn"  (prefix bytes in UTF-8: 1)
+base36upper: "K3YUD78MN"  (prefix bytes in UTF-8: 1)
+decode base36upper "KFSBYC3Z5": hex 01200b008d21 text "\u0001 \u000b\u0000�!"
+decode base36upper "Kfsbyc3z5": hex 01200b008d21 text "\u0001 \u000b\u0000�!"
+decode base36 "kfsbyc3z5": hex 01200b008d21 text "\u0001 \u000b\u0000�!"
+decode base36 "kFSBYC3Z5": hex 01200b008d21 text "\u0001 \u000b\u0000�!"

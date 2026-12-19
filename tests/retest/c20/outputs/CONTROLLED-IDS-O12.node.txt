@@ -1,0 +1,10 @@
+web-did-resolver 200 valid        -> document returned | error: none | 
+web-did-resolver 404              -> didDocument null | error: notFound | DID document request failed with HTTP 404 Not Found
+web-did-resolver 200 broken JSON  -> didDocument null | error: resolutionError | DID document is not valid JSON: Unexpected end of JSON input
+web-did-resolver 200 HTML         -> didDocument null | error: resolutionError | DID document is not valid JSON: Unexpected token '<', "<html>not "... 
+web-did-resolver unreachable port -> didDocument null | error: resolutionError | Unable to retrieve DID document: fetch failed
+jsonld.js documentLoader 200 valid        -> returned document, type object
+jsonld.js documentLoader 404              -> THROWS jsonld.InvalidUrl: URL "http://127.0.0.1:22283/missing/did.json" could not be dereferenced
+jsonld.js documentLoader 200 broken JSON  -> THROWS jsonld.LoadDocumentError: URL could not be dereferenced, an error occurred.
+jsonld.js documentLoader 200 HTML         -> returned document, type object
+jsonld.js documentLoader unreachable port -> THROWS jsonld.LoadDocumentError: URL could not be dereferenced, an error occurred.

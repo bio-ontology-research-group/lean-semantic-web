@@ -1,0 +1,10 @@
+state before: /data/ has root assignment a1 (tree Root); /data/f.ttl was planted separately (own root assignment, tree Other); it has no assignment whose root is a1
+unplant root assignment a1 at /data/: java.lang.NullPointerException: Cannot invoke "com.janeirodigital.shapetrees.core.validation.ShapeTreeAssignment.getShapeTree()" because "assignmentToRemove" is null
+--- after unplant
+  manager http://ex/data/f.ttl.shapetree :
+      assignment ; assigns http://ex/t#Other
+      (1 assignment(s) in this manager)
+  manager http://ex/data/.shapetree :
+      assignment ; assigns http://ex/t#Root
+      (1 assignment(s) in this manager)
+store keys: [http://ex/data/, http://ex/data/f.ttl, http://ex/data/f.ttl.shapetree, http://ex/data/.shapetree]

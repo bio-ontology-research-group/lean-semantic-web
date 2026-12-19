@@ -1,0 +1,5 @@
+@prefix schema: <http://schema.org/> .
+<https://www.rubensworks.net/#me> schema:name "Ruben Taelman" .
+<https://www.rubensworks.net/#me> schema:url <https://www.rubensworks.net/> .
+<https://greggkellogg.net/foaf#me> schema:name "Gregg Kellogg" .
+<https://greggkellogg.net/foaf#me> schema:url <https://greggkellogg.net/> .

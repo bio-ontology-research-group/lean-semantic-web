@@ -1,0 +1,8 @@
+==== ACTIVITY-PUB-O4: client submits ids of its own choosing ====
+POST Create with id=https://evil.example/forged-activity-1, embedded Note id=https://evil.example/forged-note-1, nested attachment id=https://evil.example/forged-nested-1
+ -> 201 Location: https://localhost/s/6b264978db285c394ed5b2fe
+ stored Create id: https://localhost/s/6b264978db285c394ed5b2fe
+ stored object id: "https://localhost/o/6b264978db285c394ed5b2fc"
+ stored nested attachment id: "https://evil.example/forged-nested-1"
+ Like submitted with id=https://evil.example/forged-like-1 -> status 201 stored id: https://localhost/s/6b264978db285c394ed5b302
+

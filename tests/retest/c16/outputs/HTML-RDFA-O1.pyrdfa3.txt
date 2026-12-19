@@ -1,0 +1,4 @@
+== ./cases/HTML-RDFA-O1.html
+<http://example.org/s> <http://example.org/html> "Hello <b>bold</b> world"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .
+<http://example.org/s> <http://example.org/xml> "Hello <b>bold</b> world"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+<http://example.org/s> <http://example.org/str> "Hello bold world"^^<http://www.w3.org/2001/XMLSchema#string> .

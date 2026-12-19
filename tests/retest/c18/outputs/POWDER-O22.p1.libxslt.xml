@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:wdrs="http://www.w3.org/2007/05/powder-s#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <owl:Ontology rdf:about="">
+    <wdrs:issuedby rdf:resource="http://education.example.org/company.rdf#me"/>
+  </owl:Ontology>
+  <owl:Class rdf:nodeID="aboutset">
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+            <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(books\.example\.com|archive\.example\.net)(\:([0-9]+))?\/</owl:hasValue>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:ID="ks1">
+    <!--xsl:template match=wdr:descriptorset mode=predefined-->
+    <rdfs:subClassOf rdf:nodeID="aboutset"/>
+    <rdfs:subClassOf>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection"/>
+      </owl:Class>
+    </rdfs:subClassOf>
+    <wdrs:text>This material is suitable for UK National Curriculum Key Stage 1</wdrs:text>
+    <wdrs:logo rdf:resource="http://education.example.org/ks1.png"/>
+  </owl:Class>
+  <owl:Class rdf:ID="ks2">
+    <!--xsl:template match=wdr:descriptorset mode=predefined-->
+    <rdfs:subClassOf rdf:nodeID="aboutset"/>
+    <rdfs:subClassOf>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection"/>
+      </owl:Class>
+    </rdfs:subClassOf>
+    <wdrs:text>This material is suitable for UK National Curriculum Key Stage 2</wdrs:text>
+    <wdrs:logo rdf:resource="http://education.example.org/ks2.png"/>
+  </owl:Class>
+</rdf:RDF>

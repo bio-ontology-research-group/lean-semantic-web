@@ -1,0 +1,7 @@
+##### elk
+loaded inv_sub.ttl
+merged axioms=5 logical=3
+elk entailed op http://example.org/dim1 http://purl.org/eis/vocab/daq#hasMetric http://example.org/m1 = false
+elk entailed op http://example.org/m2 http://www.w3.org/ns/dqv#inDimension http://example.org/dim2 = false
+
+(ELK 0.6.0 does not derive even the entailed direction (it did return true for a directly asserted fact), so it was left out of the comparison.)

@@ -1,0 +1,12 @@
+base64: b'm+//+Pvs'
+base64url: b'u-__-Pvs'
+base32: b'bnbswy3dp'
+base32upper: b'BNBSWY3DP'
+decode 'bnbswy3dp': base32 -> hex 68656c6c6f text b'hello'
+decode 'bNBSWY3DP': base32 -> hex 68656c6c6f text b'hello'
+decode 'BNBSWY3DP': base32upper -> hex 68656c6c6f text b'hello'
+decode 'Bnbswy3dp': base32upper -> hex 68656c6c6f text b'hello'
+decode 'm+//+Pvs': base64 -> hex fbfffe3efb text b'\xfb\xff\xfe>\xfb'
+decode 'u-__-Pvs': base64url -> hex fbfffe3efb text b'\xfb\xff\xfe>\xfb'
+decode 'm-__-Pvs': ERROR DecodingError: Failed to decode multibase data: substring not found
+decode 'u+//+Pvs': ERROR DecodingError: Failed to decode multibase data: substring not found

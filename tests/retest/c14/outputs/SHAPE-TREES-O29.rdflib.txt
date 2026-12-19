@@ -1,0 +1,7 @@
+== query q1
+rdflib 7.6.0 61 triples
+http://www.example.com/ns/ex#
+http://www.example/ns/ex#
+== query q2
+rdflib 7.6.0 61 triples
+2 | 0 | 2 | 0

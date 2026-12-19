@@ -1,0 +1,13 @@
+## HAPI 8.10.0
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sct:  <http://snomed.info/id#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+        rdf:type                 fhir:Observation;
+                                                                  fhir:index          6
+                                                                  fhir:index          5
+                                                                  fhir:index          4
+                                                                  fhir:index          3
+                                                                  fhir:index          2
+                                                                  fhir:index          1

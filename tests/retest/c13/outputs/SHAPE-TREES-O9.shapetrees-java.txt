@@ -1,0 +1,1 @@
+plant /A/res1 -> HTTP 201 Created

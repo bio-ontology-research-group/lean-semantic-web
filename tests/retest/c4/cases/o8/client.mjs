@@ -1,0 +1,1 @@
+const r=await fetch('http://127.0.0.1:18088/x'); const b=await r.arrayBuffer(); console.log('node',process.version,'status',r.status,'bytes',b.byteLength, JSON.stringify(new TextDecoder().decode(b)));

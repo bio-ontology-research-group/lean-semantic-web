@@ -1,0 +1,192 @@
+[
+ {
+  "n": 1,
+  "title": ": A simple DID document",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ]\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"authentication\": [{\n    \n    \"id\": \"did:example:123456789abcdefghi#keys-1\",\n    \"type\": \"Ed25519VerificationKey2020\",\n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n  }]\n}"
+ },
+ {
+  "n": 2,
+  "title": "",
+  "code": "did:example:123456/path"
+ },
+ {
+  "n": 3,
+  "title": "",
+  "code": "did:example:123456?versionId=1"
+ },
+ {
+  "n": 4,
+  "title": ": A unique verification method in a DID Document",
+  "code": "did:example:123#public-key-0"
+ },
+ {
+  "n": 5,
+  "title": ": A unique service in a DID Document",
+  "code": "did:example:123#agent"
+ },
+ {
+  "n": 6,
+  "title": ": A resource external to a DID Document",
+  "code": "did:example:123?service=agent&relativeRef=/credentials#degree"
+ },
+ {
+  "n": 7,
+  "title": ": A DID URL with a 'versionTime' DID parameter",
+  "code": "did:example:123?versionTime=2021-05-10T17:00:00Z"
+ },
+ {
+  "n": 8,
+  "title": ": A DID URL with a 'service' and a 'relativeRef' DID parameter",
+  "code": "did:example:123?service=files&relativeRef=/resume.pdf"
+ },
+ {
+  "n": 9,
+  "title": ": An example of a relative DID URL",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ]\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"verificationMethod\": [{\n    \"id\": \"did:example:123456789abcdefghi#key-1\",\n    \"type\": \"Ed25519VerificationKey2020\", \n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n  }, ...],\n  \"authentication\": [\n\n    \"#key-1\"\n  ]\n}"
+ },
+ {
+  "n": 10,
+  "title": "",
+  "code": "{\n  \"id\": \"did:example:123456789abcdefghijk\"\n}"
+ },
+ {
+  "n": 11,
+  "title": ": DID document with a controller property",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/did/v1\",\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"controller\": \"did:example:bcehfew7h32f32h7af3\",\n}"
+ },
+ {
+  "n": 12,
+  "title": ": Example verification method structure",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/jws-2020/v1\"\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ]\n  \"id\": \"did:example:123456789abcdefghi\",\n  ...\n  \"verificationMethod\": [{\n    \"id\": ...,\n    \"type\": ...,\n    \"controller\": ...,\n    \"publicKeyJwk\": ...\n  }, {\n    \"id\": ...,\n    \"type\": ...,\n    \"controller\": ...,\n    \"publicKeyMultibase\": ...\n  }]\n}"
+ },
+ {
+  "n": 13,
+  "title": ": Verification methods using publicKeyJwk and publicKeyMultibase",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/jws-2020/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ]\n  \"id\": \"did:example:123456789abcdefghi\",\n  \n  \"verificationMethod\": [{\n    \"id\": \"did:example:123#_Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\",\n    \"type\": \"JsonWebKey2020\", \n    \"controller\": \"did:example:123\",\n    \"publicKeyJwk\": {\n      \"crv\": \"Ed25519\", \n      \"x\": \"VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ\", \n      \"kty\": \"OKP\", \n      \"kid\": \"_Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\" \n    }\n  }, {\n    \"id\": \"did:example:123456789abcdefghi#keys-1\",\n    \"type\": \"Ed25519VerificationKey2020\", \n    \"controller\": \"did:example:pqrstuvwxyz0987654321\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n  }],\n  \n}"
+ },
+ {
+  "n": 14,
+  "title": ": Embedding and referencing verification methods",
+  "code": "{\n\n\n  \"authentication\": [\n    \n    \n    \"did:example:123456789abcdefghi#keys-1\",\n    \n    {\n      \"id\": \"did:example:123456789abcdefghi#keys-2\",\n      \"type\": \"Ed25519VerificationKey2020\", \n      \"controller\": \"did:example:123456789abcdefghi\",\n      \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n    }\n  ],\n\n\n}"
+ },
+ {
+  "n": 15,
+  "title": ": Authentication property\n                      containing three verification methods",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ],\n  \"id\": \"did:example:123456789abcdefghi\",\n  \n  \"authentication\": [\n    \n    \"did:example:123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n      \"id\": \"did:example:123456789abcdefghi#keys-2\",\n      \"type\": \"Ed25519VerificationKey2020\",\n      \"controller\": \"did:example:123456789abcdefghi\",\n      \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n    }\n  ],\n  \n}"
+ },
+ {
+  "n": 16,
+  "title": ": Assertion method property\n                    containing two verification methods",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ],\n  \"id\": \"did:example:123456789abcdefghi\",\n  \n  \"assertionMethod\": [\n    \n    \"did:example:123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n      \"id\": \"did:example:123456789abcdefghi#keys-2\",\n      \"type\": \"Ed25519VerificationKey2020\", \n      \"controller\": \"did:example:123456789abcdefghi\",\n      \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n    }\n  ],\n  \n}"
+ },
+ {
+  "n": 17,
+  "title": ": Key agreement property\n                      containing two verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/did/v1\",\n  \"id\": \"did:example:123456789abcdefghi\",\n  \n  \"keyAgreement\": [\n    \n    \"did:example:123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n      \"id\": \"did:example:123#zC9ByQ8aJs8vrNXyDhPHHNNMSHPcaSgNpjjsBYpMMjsTdS\",\n      \"type\": \"X25519KeyAgreementKey2019\", \n      \"controller\": \"did:example:123\",\n      \"publicKeyMultibase\": \"z9hFgmPVfmBZwRvFEyniQDBkz9LmV7gDEqytWyGZLmDXE\"\n    }\n  ],\n  \n}"
+ },
+ {
+  "n": 18,
+  "title": ": Capability invocation property\n                      containing two verification methods",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ],\n  \"id\": \"did:example:123456789abcdefghi\",\n  \n  \"capabilityInvocation\": [\n    \n    \"did:example:123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n    \"id\": \"did:example:123456789abcdefghi#keys-2\",\n    \"type\": \"Ed25519VerificationKey2020\", \n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n    }\n  ],\n  \n}"
+ },
+ {
+  "n": 19,
+  "title": ": Capability Delegation property\n                      containing two verification methods",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ],\n  \"id\": \"did:example:123456789abcdefghi\",\n  \n  \"capabilityDelegation\": [\n    \n    \"did:example:123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n    \"id\": \"did:example:123456789abcdefghi#keys-2\",\n    \"type\": \"Ed25519VerificationKey2020\", \n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n    }\n  ],\n  \n}"
+ },
+ {
+  "n": 20,
+  "title": ": Usage of the service property",
+  "code": "{\n  \"service\": [{\n    \"id\":\"did:example:123#linked-domain\",\n    \"type\": \"LinkedDomains\", \n    \"serviceEndpoint\": \"https://bar.example.com\"\n  }]\n}"
+ },
+ {
+  "n": 21,
+  "title": ": Example DID document in JSON representation",
+  "code": "{\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"authentication\": [{\n    \"id\": \"did:example:123456789abcdefghi#keys-1\",\n    \"type\": \"Ed25519VerificationKey2018\",\n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyBase58\": \"H3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n  }]\n}"
+ },
+ {
+  "n": 22,
+  "title": ": A valid serialization of a simple @context entry",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/did/v1\",\n  ...\n}"
+ },
+ {
+  "n": 23,
+  "title": ": A valid serialization of a layered @context entry",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://did-method-extension.example/v1\"\n  ],\n  ...\n}"
+ },
+ {
+  "n": 24,
+  "title": ": JSON-encoded DID resolution input metadata example",
+  "code": "{\n  \"accept\": \"application/did+ld+json\"\n}"
+ },
+ {
+  "n": 25,
+  "title": ": DID resolution input metadata example",
+  "code": "\u00ab[\n  \"accept\" \u2192 \"application/did+ld+json\"\n]\u00bb"
+ },
+ {
+  "n": 26,
+  "title": ": JSON-encoded DID resolution metadata example",
+  "code": "{\n  \"error\": \"notFound\"\n}"
+ },
+ {
+  "n": 27,
+  "title": ": DID resolution metadata example",
+  "code": "\u00ab[\n  \"error\" \u2192 \"notFound\"\n]\u00bb"
+ },
+ {
+  "n": 28,
+  "title": ": JSON-encoded DID document metadata example",
+  "code": "{\n  \"created\": \"2019-03-23T06:35:22Z\",\n  \"updated\": \"2023-08-10T13:40:06Z\"\n}"
+ },
+ {
+  "n": 29,
+  "title": ": DID document metadata example",
+  "code": "\u00ab[\n  \"created\" \u2192 \"2019-03-23T06:35:22Z\",\n  \"updated\" \u2192 \"2023-08-10T13:40:06Z\"\n]\u00bb"
+ },
+ {
+  "n": 30,
+  "title": ": DID Document with 1 verification method type",
+  "code": "  {\n    \"@context\": [\n      \"https://www.w3.org/ns/did/v1\",\n      \"https://w3id.org/security/suites/ed25519-2020/v1\"\n    ],\n    \"id\": \"did:example:123\",\n    \"authentication\": [\n      {\n        \"id\": \"did:example:123#z6MkecaLyHuYWkayBDLw5ihndj3T1m6zKTGqau3A51G7RBf3\",\n        \"type\": \"Ed25519VerificationKey2020\", // external (property value)\n        \"controller\": \"did:example:123\",\n        \"publicKeyMultibase\": \"zAKJP3f7BD6W4iWEQ9jwndVTCBq8ua2Utt8EEjJ6Vxsf\"\n      }\n    ],\n    \"capabilityInvocation\": [\n      {\n        \"id\": \"did:example:123#z6MkhdmzFu659ZJ4XKj31vtEDmjvsi5yDZG5L7Caz63oP39k\",\n        \"type\": \"Ed25519VerificationKey2020\", // external (property value)\n        \"controller\": \"did:example:123\",\n        \"publicKeyMultibase\": \"z4BWwfeqdp1obQptLLMvPNgBw48p7og1ie6Hf9p5nTpNN\"\n      }\n    ],\n    \"capabilityDelegation\": [\n      {\n        \"id\": \"did:example:123#z6Mkw94ByR26zMSkNdCUi6FNRsWnc2DFEeDXyBGJ5KTzSWyi\",\n        \"type\": \"Ed25519VerificationKey2020\", // external (property value)\n        \"controller\": \"did:example:123\",\n        \"publicKeyMultibase\": \"zHgo9PAmfeoxHG8Mn2XHXamxnnSwPpkyBHAMNF3VyXJCL\"\n      }\n    ],\n    \"assertionMethod\": [\n      {\n        \"id\": \"did:example:123#z6MkiukuAuQAE8ozxvmahnQGzApvtW7KT5XXKfojjwbdEomY\",\n        \"type\": \"Ed25519VerificationKey2020\", // external (property value)\n        \"controller\": \"did:example:123\",\n        \"publicKeyMultibase\": \"z5TVraf9itbKXrRvt2DSS95Gw4vqU3CHAdetoufdcKazA\"\n      }\n    ]\n}"
+ },
+ {
+  "n": 31,
+  "title": ": DID Document with many different key types",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/jws-2020/v1\"\n  ],\n  \"verificationMethod\": [\n    {\n      \"id\": \"did:example:123#key-0\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"OKP\", // external (property name)\n        \"crv\": \"Ed25519\", // external (property name)\n        \"x\": \"VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-1\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"OKP\", // external (property name)\n        \"crv\": \"X25519\", // external (property name)\n        \"x\": \"pE_mG098rdQjY3MKK2D5SUQ6ZOEW3a6Z6T7Z4SgnzCE\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-2\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\", // external (property name)\n        \"crv\": \"secp256k1\", // external (property name)\n        \"x\": \"Z4Y3NNOxv0J6tCgqOBFnHnaZhJF6LdulT7z8A-2D5_8\", // external (property name)\n        \"y\": \"i5a2NtJoUKXkLm6q8nOEu9WOkso1Ag6FTUT6k_LMnGk\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-3\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\", // external (property name)\n        \"crv\": \"secp256k1\", // external (property name)\n        \"x\": \"U1V4TVZVMUpUa0ZVU1NBcU9CRm5IbmFaaEpGNkxkdWx\", // external (property name)\n        \"y\": \"i5a2NtJoUKXkLm6q8nOEu9WOkso1Ag6FTUT6k_LMnGk\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-4\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\", // external (property name)\n        \"crv\": \"P-256\", // external (property name)\n        \"x\": \"Ums5WVgwRkRTVVFnU3k5c2xvZllMbEcwM3NPRW91ZzN\", // external (property name)\n        \"y\": \"nDQW6XZ7b_u2Sy9slofYLlG03sOEoug3I0aAPQ0exs4\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-5\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\", // external (property name)\n        \"crv\": \"P-384\", // external (property name)\n        \"x\": \"VUZKSlUwMGdpSXplekRwODhzX2N4U1BYdHVYWUZsaXVDR25kZ1U0UXA4bDkxeHpE\", // external (property name)\n        \"y\": \"jq4QoAHKiIzezDp88s_cxSPXtuXYFliuCGndgU4Qp8l91xzD1spCmFIzQgVjqvcP\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-6\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\", // external (property name)\n        \"crv\": \"P-521\", // external (property name)\n        \"x\": \"VTI5c1lYSmZWMmx1WkhNZ0dQTXhaYkhtSnBEU3UtSXZwdUtpZ0VOMnB6Z1d0U28tLVJ3ZC1uNzhuclduWnplRGMx\", // external (property name)\n        \"y\": \"UW5WNVgwSnBkR052YVc0Z1VqY1B6LVpoZWNaRnliT3FMSUpqVk9sTEVUSDd1UGx5RzBnRW9NV25JWlhoUVZ5cFB5\" // external (property name)\n      }\n    },\n    {\n      \"id\": \"did:example:123#key-7\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"RSA\", // external (property name)\n        \"e\": \"AQAB\", // external (property name)\n        \"n\": \"UkhWaGJGOUZRMTlFVWtKSElBdENGV2hlU1F2djFNRXh1NVJMQ01UNGpWazlraEpLdjhKZU1YV2UzYldIYXRqUHNrZGYyZGxhR2tXNVFqdE9uVUtMNzQybXZyNHRDbGRLUzNVTElhVDFoSkluTUhIeGoyZ2N1Yk82ZUVlZ0FDUTRRU3U5TE8wSC1MTV9MM0RzUkFCQjdRamE4SGVjcHl1c3BXMVR1X0RicXhjU253ZW5kYW13TDUyVjE3ZUtobE80dVh3djJIRmx4dWZGSE0wS21DSnVqSUt5QXhqRF9tM3FfX0lpSFVWSEQxdERJRXZMUGhHOUF6c24zajk1ZC1zYU\" // external (property name)\n      }\n    }\n  ]\n}"
+ },
+ {
+  "n": 32,
+  "title": ": DID Document with different verification method types",
+  "code": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2018/v1\",\n    \"https://w3id.org/security/suites/x25519-2019/v1\",\n    \"https://w3id.org/security/suites/secp256k1-2019/v1\",\n    \"https://w3id.org/security/suites/jws-2020/v1\"\n  ],\n  \"verificationMethod\": [\n    {\n      \"id\": \"did:example:123#key-0\",\n      \"type\": \"Ed25519VerificationKey2018\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyBase58\": \"3M5RCDjPTWPkKSN3sxUmmMqHbmRPegYP1tjcKyrDbt9J\" // external (property name)\n    },\n    {\n      \"id\": \"did:example:123#key-1\",\n      \"type\": \"X25519KeyAgreementKey2019\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyBase58\": \"FbQWLPRhTH95MCkQUeFYdiSoQt8zMwetqfWoxqPgaq7x\" // external (property name)\n    },\n    {\n      \"id\": \"did:example:123#key-2\",\n      \"type\": \"EcdsaSecp256k1VerificationKey2019\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyBase58\": \"ns2aFDq25fEV1NUd3wZ65sgj5QjFW8JCAHdUJfLwfodt\" // external (property name)\n    },\n    {\n      \"id\": \"did:example:123#key-3\",\n      \"type\": \"JsonWebKey2020\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\", // external (property name)\n        \"crv\": \"P-256\", // external (property name)\n        \"x\": \"Er6KSSnAjI70ObRWhlaMgqyIOQYrDJTE94ej5hybQ2M\", // external (property name)\n        \"y\": \"pPVzCOTJwgikPjuUE6UebfZySqEJ0ZtsWFpj7YSPGEk\" // external (property name)\n      }\n    }\n  ]\n}"
+ },
+ {
+  "n": 33,
+  "title": ": Verifiable Credential linked to a verification method of type Ed25519VerificationKey2020",
+  "code": "{  // external (all terms in this example)\n  \"@context\": [\n    \"https://www.w3.org/2018/credentials/v1\",\n    \"https://w3id.org/citizenship/v1\"\n  ],\n  \"type\": [\n    \"VerifiableCredential\",\n    \"PermanentResidentCard\"\n  ],\n  \"credentialSubject\": {\n    \"id\": \"did:example:123\",\n    \"type\": [\n      \"PermanentResident\",\n      \"Person\"\n    ],\n    \"givenName\": \"JOHN\",\n    \"familyName\": \"SMITH\",\n    \"gender\": \"Male\",\n    \"image\": \"data:image/png;base64,iVBORw0KGgo...kJggg==\",\n    \"residentSince\": \"2015-01-01\",\n    \"lprCategory\": \"C09\",\n    \"lprNumber\": \"000-000-204\",\n    \"commuterClassification\": \"C1\",\n    \"birthCountry\": \"Bahamas\",\n    \"birthDate\": \"1958-08-17\"\n  },\n  \"issuer\": \"did:example:456\",\n  \"issuanceDate\": \"2020-04-22T10:37:22Z\",\n  \"identifier\": \"83627465\",\n  \"name\": \"Permanent Resident Card\",\n  \"description\": \"Government of Example Permanent Resident Card.\",\n  \"proof\": {\n    \"type\": \"Ed25519Signature2018\",\n    \"created\": \"2020-04-22T10:37:22Z\",\n    \"proofPurpose\": \"assertionMethod\",\n    \"verificationMethod\": \"did:example:456#key-1\",\n    \"jws\": \"eyJjcml0IjpbImI2NCJdLCJiNjQiOmZhbHNlLCJhbGciOiJFZERTQSJ9..BhWew0x-txcroGjgdtK-yBCqoetg9DD9SgV4245TmXJi-PmqFzux6Cwaph0r-mbqzlE17yLebjfqbRT275U1AA\"\n  }\n}"
+ },
+ {
+  "n": 34,
+  "title": ": Verifiable Credential linked to a verification method of type JsonWebKey2020",
+  "code": "{  // external (all terms in this example)\n  \"@context\": [\n    \"https://www.w3.org/2018/credentials/v1\",\n    \"https://www.w3.org/2018/credentials/examples/v1\"\n  ],\n  \"id\": \"http://example.gov/credentials/3732\",\n  \"type\": [\"VerifiableCredential\", \"UniversityDegreeCredential\"],\n  \"issuer\": { \"id\": \"did:example:123\" },\n  \"issuanceDate\": \"2020-03-10T04:24:12.164Z\",\n  \"credentialSubject\": {\n    \"id\": \"did:example:456\",\n    \"degree\": {\n      \"type\": \"BachelorDegree\",\n      \"name\": \"Bachelor of Science and Arts\"\n    }\n  },\n  \"proof\": {\n    \"type\": \"JsonWebSignature2020\",\n    \"created\": \"2020-02-15T17:13:18Z\",\n    \"verificationMethod\": \"did:example:123#_Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\",\n    \"proofPurpose\": \"assertionMethod\",\n    \"jws\": \"eyJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdLCJhbGciOiJFZERTQSJ9..Y0KqovWCPAeeFhkJxfQ22pbVl43Z7UI-X-1JX32CA9MkFHkmNprcNj9Da4Q4QOl0cY3obF8cdDRdnKr0IwNrAw\"\n  }\n}"
+ },
+ {
+  "n": 35,
+  "title": ": Verifiable Credential linked to a bls12381 verification method",
+  "code": "{  // external (all terms in this example)\n  \"@context\": [\n    \"https://www.w3.org/2018/credentials/v1\",\n    \"https://w3id.org/security/bbs/v1\",\n    {\n      \"name\": \"https://schema.org/name\",\n      \"birthDate\": \"https://schema.org/birthDate\"\n    }\n  ],\n  \"id\": \"urn:uuid:c499e122-3ba9-4e95-8d4d-c0ebfcf8c51a\",\n  \"type\": [\"VerifiableCredential\"],\n  \"issuanceDate\": \"2021-02-07T16:02:08.571Z\",\n  \"issuer\": {\n    \"id\": \"did:example:123\"\n  },\n  \"credentialSubject\": {\n    \"id\": \"did:example:456\",\n    \"name\": \"John Smith\",\n    \"birthDate\": \"2021-02-07\"\n  },\n  \"proof\": {\n    \"type\": \"BbsBlsSignature2020\",\n    \"created\": \"2021-02-07T16:02:10Z\",\n    \"proofPurpose\": \"assertionMethod\",\n    \"proofValue\": \"o7zD2eNTp657YzkJLub+IO4Zqy/R3Lv/AWmtSA/kUlEAOa73BNyP1vOeoow35jkABolx4kYMKkp/ZsFDweuKwe/p9vxv9wrMJ9GpiOZjHcpjelDRRJLBiccg9Yv7608mHgH0N1Qrj14PZ2saUlfhpQ==\",\n    \"verificationMethod\": \"did:example:123#bls12381-g2-key\"\n  }\n}"
+ },
+ {
+  "n": 36,
+  "title": ": Verifiable Credential selective disclosure zero knowledge proof linked to a bls12381 verification method",
+  "code": "{  // external (all terms in this example)\n  \"@context\": [\n    \"https://www.w3.org/2018/credentials/v1\",\n    \"https://w3id.org/security/bbs/v1\",\n    {\n      \"name\": \"https://schema.org/name\",\n      \"birthDate\": \"https://schema.org/birthDate\"\n    }\n  ],\n  \"id\": \"urn:uuid:c499e122-3ba9-4e95-8d4d-c0ebfcf8c51a\",\n  \"type\": \"VerifiableCredential\",\n  \"issuanceDate\": \"2021-02-07T16:02:08.571Z\",\n  \"issuer\": {\n    \"id\": \"did:example:123\"\n  },\n  \"credentialSubject\": {\n    \"id\": \"did:example:456\",\n    \"birthDate\": \"2021-02-07\"\n  },\n  \"proof\": {\n    \"type\": \"BbsBlsSignatureProof2020\",\n    \"created\": \"2021-02-07T16:02:10Z\",\n    \"nonce\": \"OqZHsV/aunS34BhLaSoxiHWK+SUaG4iozM3V+1jO06zRRNcDWID+I0uwtPJJ767Yo8Q=\",\n    \"proofPurpose\": \"assertionMethod\",\n    \"proofValue\": \"AAsH34lcKsqaqPaLQWcnLMe3mDM+K7fZM0t4Iesfj7BhD//HBtuWCmZE946BqW7OHYU106MP8mLntutqB8FyGwS7AOyK+5/7iW6JwLNVCvh4Nt3IaF3AN47fqVs2VikD9DiCsaFAUU6ISj5pbad8O+6jiT9Yw6ug8t8vJn3XHvMUhCPnDZJeBEdKD1qo4Z0LOq3L8QAAAHSEgtC9BoZL2MLjz4QuPxpwbhTTRC08MIUjdJnP4JUtz6163Lsl3rpadGu2d3Te7loAAAACZBD4YWOgV0xpPoYZ5vywNA5/NTeDHDbX36gvoV5RDJtY1SLU2LN/IDPZGrfhEiASbD1/QXqj8dod6FbjBs9m/LchBcy7z4yDBv/8DnBzDJ9dEaM4bDjpwmqtgJqha2kwtlyNog67xG9tNjnp5rrbIgAAAANMVanwWmlkg5I/f1M2QJ5GRvQiBL4lyL5sttxwIOalbTZP8VqWtFJI54xMNjTiK71aFWWN8SlNEwfVIX34HO5zBIb6fvc+Or21ubYllT9eXv1epl2o2CojuieCZyxE8/Q=\",\n    \"verificationMethod\": \"did:example:123#bls12381-g2-key\"\n  }\n}"
+ },
+ {
+  "n": 37,
+  "title": ": Verifiable Credential as Decoded JWT",
+  "code": "{ // external (all terms in this example)\n  \"protected\": {\n    \"kid\": \"did:example:123#_Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\",\n    \"alg\": \"EdDSA\"\n  },\n  \"payload\": {\n    \"iss\": \"did:example:123\",\n    \"sub\": \"did:example:456\",\n    \"vc\": {\n      \"@context\": [\n        \"https://www.w3.org/2018/credentials/v1\",\n        \"https://www.w3.org/2018/credentials/examples/v1\"\n      ],\n      \"id\": \"http://example.gov/credentials/3732\",\n      \"type\": [\n        \"VerifiableCredential\",\n        \"UniversityDegreeCredential\"\n      ],\n      \"issuer\": {\n        \"id\": \"did:example:123\"\n      },\n      \"issuanceDate\": \"2020-03-10T04:24:12.164Z\",\n      \"credentialSubject\": {\n        \"id\": \"did:example:456\",\n        \"degree\": {\n          \"type\": \"BachelorDegree\",\n          \"name\": \"Bachelor of Science and Arts\"\n        }\n      }\n    },\n    \"jti\": \"http://example.gov/credentials/3732\",\n    \"nbf\": 1583814252\n  },\n  \"signature\": \"qSv6dpZJGFybtcifLwGf4ujzlEu-fam_M7HPxinCbVhz9iIJCg70UMeQbPa1ex6BmQ2tnSS7F11FHnMB2bJRAw\"\n}"
+ },
+ {
+  "n": 38,
+  "title": ": JWE linked to a verification method via kid",
+  "code": "{ // external (all terms in this example)\n  \"ciphertext\": \"3SHQQJajNH6q0fyAHmw...\",\n  \"iv\": \"QldSPLVnFf2-VXcNLza6mbylYwphW57Q\",\n  \"protected\": \"eyJlbmMiOiJYQzIwUCJ9\",\n  \"recipients\": [\n    {\n      \"encrypted_key\": \"BMJ19zK12YHftJ4sr6Pz1rX1HtYni_L9DZvO1cEZfRWDN2vXeOYlwA\",\n      \"header\": {\n        \"alg\": \"ECDH-ES+A256KW\",\n        \"apu\": \"Tx9qG69ZfodhRos-8qfhTPc6ZFnNUcgNDVdHqX1UR3s\",\n        \"apv\": \"ZGlkOmVsZW06cm9wc3RlbjpFa...\",\n        \"epk\": {\n          \"crv\": \"X25519\",\n          \"kty\": \"OKP\",\n          \"x\": \"Tx9qG69ZfodhRos-8qfhTPc6ZFnNUcgNDVdHqX1UR3s\"\n        },\n        \"kid\": \"did:example:123#zC1Rnuvw9rVa6E5TKF4uQVRuQuaCpVgB81Um2u17Fu7UK\"\n      }\n    }\n  ],\n  \"tag\": \"xbfwwDkzOAJfSVem0jr1bA\"\n}"
+ }
+]

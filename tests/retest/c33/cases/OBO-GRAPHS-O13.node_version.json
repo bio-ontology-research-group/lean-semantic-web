@@ -1,0 +1,3 @@
+{"graphs":[{"id":"http://example.org/g","meta":{"version":"http://example.org/g/1.0"},
+ "nodes":[{"id":"http://example.org/A","type":"CLASS","meta":{"version":"http://example.org/g/1.0/A-version"}}],
+ "edges":[{"sub":"http://example.org/A","pred":"is_a","obj":"http://example.org/A","meta":{"version":"edge-version"}}]}]}

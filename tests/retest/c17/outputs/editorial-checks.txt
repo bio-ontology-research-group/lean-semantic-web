@@ -1,0 +1,22 @@
+OWL-RL-RIF-O9: occurrences of '(* <#cax-dw> *)': 4
+OWL-RL-RIF-O3: occurrences of '_member': 1 ; 'pred:list-contains': 39
+    where the _member predicate was defined earlier.
+OWL-RL-RIF-O10: 'owl:sameAs->l2' (no ?): ['  Forall\xa0?l1\xa0?l2 (\xa0?l1[owl:sameAs->l2]\xa0:-\xa0?l1 =\xa0?l2 )', '   (\xa0?l1[owl:sameAs->l2]\xa0:- And( ']
+OWL-RL-RIF-O5: quantifier lines with repeated ?c: ['Forall\xa0?x\xa0?y\xa0?c\xa0?u\xa0?c (']
+OWL-RL-RIF-O2: text after first '<#dt-type2>': fs:Datatype) for each datatype dt supported in OWL 2 RL dt-type2 true T(lt, rdf:type, dt) for each literal lt and each datatype dt supported in OWL 2 RL such that the data value of lt is contained in the value space of dt dt-eq true T(lt1, owl:sameAs, lt2) for all literals lt1 and lt2 with the same data value dt-diff true T(lt1, owl:differentFrom, lt2) for all literals
+OWL-RL-RIF-O1: Theorem 1 sentence: Then, O1 entails O2 under the OWL 2 RDF-Based semantics [OWL2-RDF-Semantics] if and only if the RIF-RDF combination of R(O1) and RDF(O1) entails the generalized RDF graph RDF(O2) according to the notion of simple entailment for RIF-RDF combinations as defined in [RIF RDF and OWL Compatibility]. 4 Analysis of OWL 2 RL rules 
+Profiles PR1: Theorem PR1 and OWL 2 Conformance [OWL 2 Conformance]). Such an implementation can also be used with arbitrary RDF graphs. In this case, however, these properties no longer hold — in particular, it is no longer possible to guarantee that all correct answers can be returned, for example if the RDF graph uses the built-in vocabulary in unusual ways. Such an implementation will, however, still produc
+HTML-RDFA-O12 cross-refs:
+    section 4.4.1:
+    Extracting URI Mappings from Infos
+    section 4.5.1:
+    Extracting URI Mappings from DOMs
+
+    Step #4 through Step #9
+    Section 5.5: Sequence,
+  Step #3 through Step #9:
+
+  
+    For each RDFa attribute
+   headings present: ['5.4.1 Extracting URI Mappings from Infosets5.4.2 Processi', '5.5.1 Extracting URI Mappings via DOM Level 25.5.2 Proces', '5.4.1 Extracting URI Mappings from Infosets', '5.4.2 Processing RDFa Attributes', '5.5.1 Extracting URI Mappings via DOM Level 2', '5.5.2 Processing RDFa Attributes']
+HTML-RDFA-O26 prefix-table rows starting 'rdf:': ['rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#']

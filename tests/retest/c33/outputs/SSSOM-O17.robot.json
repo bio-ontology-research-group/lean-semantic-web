@@ -1,0 +1,51 @@
+{
+  "graphs" : [ {
+    "id" : "http://example.org/g",
+    "nodes" : [ {
+      "id" : "http://example.org/A",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://example.org/B",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://example.org/C",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://example.org/G",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://example.org/p",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "http://example.org/q",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "http://example.org/r",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    } ],
+    "equivalentNodesSets" : [ {
+      "representativeNodeId" : "http://example.org/A",
+      "nodeIds" : [ "http://example.org/A", "http://example.org/B" ]
+    } ],
+    "logicalDefinitionAxioms" : [ {
+      "definedClassId" : "http://example.org/C",
+      "genusIds" : [ "http://example.org/G" ],
+      "restrictions" : [ {
+        "propertyId" : "http://example.org/p",
+        "fillerId" : "http://example.org/B"
+      } ]
+    } ],
+    "domainRangeAxioms" : [ {
+      "predicateId" : "http://example.org/p",
+      "domainClassIds" : [ "http://example.org/A" ],
+      "rangeClassIds" : [ "http://example.org/B" ]
+    } ],
+    "propertyChainAxioms" : [ {
+      "predicateId" : "http://example.org/r",
+      "chainPredicateIds" : [ "http://example.org/p", "http://example.org/q" ]
+    } ]
+  } ]
+}

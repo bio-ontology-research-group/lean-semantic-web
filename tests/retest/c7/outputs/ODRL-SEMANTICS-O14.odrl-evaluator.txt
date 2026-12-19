@@ -1,0 +1,13 @@
+=== request without any instant, state of the world empty
+
+a report:ConstraintReport;
+    report:constraint ex:constraint_A1;
+    report:satisfactionState report:Unsatisfied.
+
+=== same request, state of the world with current time 2017-12-19T15:00:00Z
+a report:ConstraintReport;
+    report:satisfactionState report:Satisfied.
+    <http://purl.org/dc/terms/created> "2017-12-19T15:00:00.000Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:satisfactionState report:Satisfied.
+    report:satisfactionState report:Satisfied.
+    report:satisfactionState report:Satisfied.

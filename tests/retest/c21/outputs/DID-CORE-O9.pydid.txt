@@ -1,0 +1,9 @@
+'did:example:123?hl=zQmWvQxTqbG2Z9HPJgG57jjwR154cKhbtJenbyYTWkjgF3e' -> parsed, query = {'hl': 'zQmWvQxTqbG2Z9HPJgG57jjwR154cKhbtJenbyYTWkjgF3e'}
+'did:example:123?hl=héllo' -> parsed, query = {'hl': 'héllo'}
+'did:example:123?hl=a%20b' -> parsed, query = {'hl': 'a b'}
+'did:example:123?hl=☃' -> parsed, query = {'hl': '☃'}
+publicKeyMultibase 'z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK' -> ACCEPTED by pydid
+publicKeyMultibase 'not multibase at all!!' -> ACCEPTED by pydid
+publicKeyMultibase 'z0OIl' -> ACCEPTED by pydid
+publicKeyMultibase '' -> ACCEPTED by pydid
+publicKeyMultibase 'éé' -> ACCEPTED by pydid

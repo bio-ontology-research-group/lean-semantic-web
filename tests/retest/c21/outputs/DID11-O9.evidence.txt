@@ -1,0 +1,12 @@
+Controlled Identifiers v1.0 (saved copy), section headings:
+class="secno">2.2 </bdi>Verification Methods
+class="secno">2.3 </bdi>Verification Relationships
+DID 1.1 section 5.3 sentence (saved copy): ### 5.3 Verification Relationships
+
+A DID document can express verification relationships, as defined
+in Section 2.3: Verification
+Relationships of the Controlled Identifiers v1.0 specification. See
+Section 2.3: Verification
+Relationships of the Controlled Identifiers v1.0 specification for a description of
+verification methods.
+

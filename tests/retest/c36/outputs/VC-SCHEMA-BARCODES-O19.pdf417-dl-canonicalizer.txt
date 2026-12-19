@@ -1,0 +1,5 @@
+Header says: ZZ offset 0275, length 0202. Actual bytes from offset 275 to the final CR: 206
+Text cut at the declared length (275..477): last 12 chars "T263ZHMGOQYr"
+pdf417-dl-canonicalizer subfile DL fields 25
+pdf417-dl-canonicalizer subfile ZZ fields 1
+  canonicalizer ZZ field ZZA: length 200, last 12 chars "3ZHMGOQYrA=="

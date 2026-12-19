@@ -1,0 +1,2 @@
+_:b0 <http://purl.org/dc/terms/format> "text/plain" .
+_:b0 <http://schema.org/size> "34"^^<http://www.w3.org/2001/XMLSchema#long> .

@@ -1,0 +1,8 @@
+# ldes-client 0.6.2, sh2
+2026-12-19T09:04:09.787Z {ldes-client} [getShape] error: Expected at most one shape id, found 2
+<http://example.org/m1> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z" .
+<http://example.org/m1> <http://example.org/a> "A-value" .
+<http://example.org/m1> <http://example.org/b> "B-value" .
+<http://example.org/m1> <http://example.org/c> "C-value-not-in-any-shape" .
+
+2026-12-19T09:04:09.806Z {ldes-client} [Client] info: Client has been gracefully closed

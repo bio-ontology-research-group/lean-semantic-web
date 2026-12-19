@@ -1,0 +1,32 @@
+validateThingModel: {"valid":true}
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Lamp",
+  "properties": {
+   "status": {
+    "type": "string"
+   }
+  },
+  "events": {
+   "overheating": {
+    "data": {
+     "type": "string"
+    }
+   }
+  },
+  "tm:optional": [
+   "/events/overheating"
+  ],
+  "links": [
+   {
+    "rel": "type",
+    "href": "./Lamp.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]

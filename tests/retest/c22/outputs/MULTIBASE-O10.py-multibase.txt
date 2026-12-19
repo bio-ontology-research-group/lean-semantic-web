@@ -1,0 +1,6 @@
+base36: b'k3yud78mn'
+base36upper: b'K3YUD78MN'
+decode 'KFSBYC3Z5': base36upper -> hex 01200b008d21 text b'\x01 \x0b\x00\x8d!'
+decode 'Kfsbyc3z5': ERROR DecodingError: Failed to decode multibase data: substring not found
+decode 'kfsbyc3z5': base36 -> hex 01200b008d21 text b'\x01 \x0b\x00\x8d!'
+decode 'kFSBYC3Z5': ERROR DecodingError: Failed to decode multibase data: substring not found

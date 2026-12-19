@@ -1,0 +1,25 @@
+{
+  "@type": "Dataset",
+  "@id": "./",
+  "...": "...",
+  "publisher": {
+    "@id": "https://ror.org/03f0f6041"
+  },
+  "author": {
+    "@id": "https://orcid.org/0000-0002-3545-944X"
+  }
+},
+{
+  "@id": "https://ror.org/03f0f6041",
+  "@type": "Organization",
+  "name": "University of Technology Sydney"
+},
+{
+  "@id": "https://orcid.org/0000-0002-3545-944X",
+  "@type": "Person",
+  "affiliation": {
+    "@id": "https://ror.org/03f0f6041"
+  },
+  "email": "peter.sefton@uts.edu.au",
+  "name": "Peter Sefton"
+}

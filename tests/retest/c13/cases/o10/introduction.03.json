@@ -1,0 +1,7 @@
+{
+  "@id": "data.csv",
+  "@type": "File",
+  "name": "Rainfall data for Katoomba, NSW Australia February 2022",
+  "encodingFormat": "text/csv",
+  "license": { "@id": "https://creativecommons.org/licenses/by-nc-sa/3.0/au/" }
+},

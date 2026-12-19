@@ -1,0 +1,43 @@
+terms defined in document snippets: 39
+terms in geo.ttl with no document snippet (26): defaultGeometry ehContains ehCoveredBy ehCovers ehDisjoint ehEquals ehInside ehMeet ehOverlap geoJSONLiteral rcc8dc rcc8ec rcc8eq rcc8ntpp rcc8ntppi rcc8po rcc8tpp rcc8tppi sfContains sfCrosses sfDisjoint sfEquals sfIntersects sfOverlaps sfTouches sfWithin
+== geo:FeatureCollection
+   only in document: prefLabel Feature Collection
+   only in geo.ttl : type http://www.w3.org/2000/01/rdf-schema#Class
+   only in geo.ttl : prefLabel Feature Collection@en
+== geo:Geometry
+   only in document: disjointWith http://www.opengis.net/ont/geosparql#Feature
+== geo:GeometryCollection
+   only in geo.ttl : type http://www.w3.org/2000/01/rdf-schema#Class
+== geo:SpatialObjectCollection
+   only in document: prefLabel Spatial Object Collection
+   only in geo.ttl : type http://www.w3.org/2000/01/rdf-schema#Class
+   only in geo.ttl : prefLabel Spatial Object Collection@en
+== geo:asGML
+   only in geo.ttl : type http://www.w3.org/2002/07/owl#DatatypeProperty
+== geo:gmlLiteral
+   only in document: prefLabel GML literal@en
+   only in geo.ttl : prefLabel GML Literal@en
+== geo:hasDefaultGeometry
+   only in document: prefLabel has Default Geometry@en
+   only in geo.ttl : equivalentProperty http://www.opengis.net/ont/geosparql#defaultGeometry
+   only in geo.ttl : prefLabel has default geometry@en
+== geo:hasGeometry
+   only in document: prefLabel has Geometry@en
+   only in geo.ttl : prefLabel has geometry@en
+== geo:hasMetricArea
+   only in document: prefLabel has area in meters@en
+   only in geo.ttl : prefLabel has area in square meters@en
+== geo:hasMetricSpatialAccuracy
+   only in document: type http://www.w3.org/2002/07/owl#ObjectProperty
+   only in geo.ttl : type http://www.w3.org/2002/07/owl#DatatypeProperty
+== geo:hasMetricSpatialResolution
+   only in document: type http://www.w3.org/2002/07/owl#ObjectProperty
+   only in geo.ttl : type http://www.w3.org/2002/07/owl#DatatypeProperty
+== geo:hasMetricVolume
+   only in document: prefLabel has area in meters@en
+   only in geo.ttl : prefLabel has volume in cubic meters@en
+== geo:hasPerimeterLength
+   only in geo.ttl : domain http://www.opengis.net/ont/geosparql#SpatialObject
+== geo:wktLiteral
+   only in document: prefLabel Well-known Text literal@en
+   only in geo.ttl : prefLabel Well-known Text Literal@en

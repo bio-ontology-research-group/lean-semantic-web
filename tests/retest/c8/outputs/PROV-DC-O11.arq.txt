@@ -1,0 +1,7 @@
+------------------------------------------------------------------------------------
+| p              | relation           | o                                          |
+====================================================================================
+| dct:provenance | rdfs:subPropertyOf | <http://www.w3.org/ns/prov#has_provenance> |
+| dct:hasFormat  | rdfs:subPropertyOf | <http://www.w3.org/ns/prov#alternateOf>    |
+| dct:hasFormat  | rdfs:subPropertyOf | <http://www.w3.org/ns/prov#hadDerivation>  |
+------------------------------------------------------------------------------------

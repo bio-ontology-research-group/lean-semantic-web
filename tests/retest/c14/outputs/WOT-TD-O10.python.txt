@@ -1,0 +1,9 @@
+python uritemplate 4.2.0 | jsonschema 4.26.0
+Ex32 template http://example.org/weather/{?lat,long}
+  variables as the template names them  lat=35,long=139 -> http://example.org/weather/?lat=35&long=139
+  variables as the prose names them     lat=35,lon=139  -> http://example.org/weather/?lat=35
+Ex40 templates https://mything.example.com/properties{?unitSystem} https://mylamp.example.com/properties{?propertyNames,unitSystem}
+  unitSystem=metric -> https://mything.example.com/properties?unitSystem=metric
+  unitSystem=metric_value -> https://mything.example.com/properties?unitSystem=metric_value
+  value 'metric' against the uriVariables schema of Example 40: INVALID ('metric' is not one of ['metric_value', 'imperial_value', 'uscustomary_value'])
+  value 'metric_value' against the uriVariables schema of Example 40: VALID

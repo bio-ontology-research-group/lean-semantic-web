@@ -1,0 +1,26 @@
+web-did-resolver 3.2.0 did-resolver 6.0.0 @web5/dids 1.2.0
+
+#### O20: @context handling (served document has id did:web:example.com)
+@context = only DID 1.0 context (control)    
+   web-did-resolver: error=none 
+   @web5/dids      : error=none
+@context = only DID 1.1 context              
+   web-did-resolver: error=none 
+   @web5/dids      : error=none
+@context = unrelated context only            
+   web-did-resolver: error=none 
+   @web5/dids      : error=none
+no @context (plain JSON)                     
+   web-did-resolver: error=none 
+   @web5/dids      : error=none
+
+#### O21: relative DID URLs inside the served document
+all DID URLs absolute (control)              
+   web-did-resolver: error=none 
+   @web5/dids      : error=none
+authentication uses relative '#k'            
+   web-did-resolver: error=none 
+   @web5/dids      : error=none
+verification method id is relative '#k'      
+   web-did-resolver: error=none 
+   @web5/dids      : error=none

@@ -1,0 +1,28 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://ex.org/rec2>;
+                 sh:resultMessage              "Value does not have shape :DcatResource_Shape";
+                 sh:resultPath                 foaf:primaryTopic;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:NodeConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      <http://ex.org/thing>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://ex.org/ds1>;
+                 sh:resultMessage              "Property needs to have at least 1 value";
+                 sh:resultPath                 dct:title;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://ex.org/ds1>;
+                 sh:resultMessage              "Property needs to have at least 1 value";
+                 sh:resultPath                 dct:description;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraintComponent  sh:MinCountConstraintComponent;
+                 sh:sourceShape                [] 
+               ]
+] .

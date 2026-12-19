@@ -1,0 +1,5 @@
+loaded cases/lime-saved.rdf
+loaded cases/ONTOLEX-O13.ttl
+merged axioms=913 logical=138
+jfact consistent=true
+jfact unsatisfiable classes=[]

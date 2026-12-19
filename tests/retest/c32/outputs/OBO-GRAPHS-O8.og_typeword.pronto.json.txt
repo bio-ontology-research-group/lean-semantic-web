@@ -1,0 +1,4 @@
+nodes: [('http://purl.obolibrary.org/obo/T_0000001', 'CLASS'), ('http://purl.obolibrary.org/obo/T_0000002', 'CLASS'), ('http://purl.obolibrary.org/obo/ogw.owl#inverseOf', 'PROPERTY'), ('http://purl.obolibrary.org/obo/ogw.owl#type', 'PROPERTY')]
+edges:
+   {'sub': 'http://purl.obolibrary.org/obo/T_0000001', 'pred': 'http://purl.obolibrary.org/obo/ogw.owl#type', 'obj': 'http://purl.obolibrary.org/obo/T_0000002'}
+   {'sub': 'http://purl.obolibrary.org/obo/T_0000001', 'pred': 'http://purl.obolibrary.org/obo/ogw.owl#inverseOf', 'obj': 'http://purl.obolibrary.org/obo/T_0000002'}

@@ -1,0 +1,9 @@
+== O10_ex21_printed.trig
+<http://example.org/voc#g> <http://example.org/voc#quotes> "ex:a  ex:b  []"^^<http://example.org/voc#turtle> .
+13:13:09 ERROR riot            :: [line: 6, col: 24] Undefined prefix: rdfex
+exit=1
+== O10_ex21_rdf.trig
+<http://example.org/voc#g> <http://example.org/voc#quotes> "ex:a  ex:b  []"^^<http://example.org/voc#turtle> .
+<http://example.org/voc#b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://example.org/voc#g> .
+<http://example.org/voc#a> <http://example.org/voc#b> _:B6a96fe6c6a0a438d824d656a6c9998b7 <http://example.org/voc#g> .
+exit=0

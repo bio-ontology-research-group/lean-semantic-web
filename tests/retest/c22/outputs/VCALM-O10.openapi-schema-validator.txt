@@ -1,0 +1,4 @@
+openapi-schema-validator 0.9.0 jsonschema 4.26.0
+OAS30Validator: Example 15 as printed (query is an object, type is a string) -> INVALID: {'type': 'DIDAuthentication', 'acceptedMethods': [{'method': 'key'}, {'method': 'web'}], 'acceptedCryptosuites (at query)
+OAS30Validator: query wrapped in an array, type still a string -> INVALID: 'DIDAuthentication' is not of type 'array' (at query/0/type)
+OAS30Validator: query array and type array (what the printed table asks for) -> VALID

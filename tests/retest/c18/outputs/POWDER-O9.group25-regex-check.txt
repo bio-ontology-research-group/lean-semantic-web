@@ -1,0 +1,9 @@
+regex: ^http:\/\/([^:/\?#@]+\.)*)example.org: on: http://example.org:80/
+saxon: ERROR err:FORX0002 Syntax error at char 8 in regular expression: Escape character '/' not allowed
+python re: ERROR re.error: unbalanced parenthesis at position 25
+regex: ^[A-Za-z]+:\/\/([^:/\?#@]+\.)*)search.example.com(\:[0-9]+)? on: http://search.example.com:81/
+saxon: ERROR err:FORX0002 Syntax error at char 13 in regular expression: Escape character '/' not allowed
+python re: ERROR re.error: unbalanced parenthesis at position 30
+regex: ^http\:\/\/([^\:\/\?\#\@]+\.)+example.org(\:[0-9]+)? on: http://www.example.org/
+saxon: ERROR err:FORX0002 Syntax error at char 7 in regular expression: Escape character ':' not allowed
+python re: True

@@ -1,0 +1,20 @@
+library o22a
+
+logic CASL
+
+spec S1 =
+     sort  s
+end
+
+spec G =
+     S1
+end
+
+spec B =
+     sort  t
+end
+
+spec C =
+     S1
+and  sort  t
+end

@@ -1,0 +1,995 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] shapetrees-java-core                                               [jar]
+[INFO] shapetrees-java-client-okhttp                                      [jar]
+[INFO] 
+[INFO] --------------< com.janeirodigital:shapetrees-java-core >---------------
+[INFO] Building shapetrees-java-core 0.9.11                               [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact org.slf4j:slf4j-log4j12:jar:2.0.7 has been relocated to org.slf4j:slf4j-reload4j:jar:2.0.7
+[INFO] 
+[INFO] --- jacoco:0.8.7:prepare-agent (default) @ shapetrees-java-core ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- delombok:1.18.24:delombok (default) @ shapetrees-java-core ---
+[INFO] Starting delombok process...
+[INFO] Detected 55 files
+[INFO] Using command: java -jar ./stjava/m2/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar delombok ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/exceptions/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/exceptions/ShapeTreeException.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/vocabularies/ShapeTreeVocabulary.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/vocabularies/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/vocabularies/Namespaces.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/vocabularies/RdfVocabulary.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/vocabularies/LdpVocabulary.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/contentloaders/HttpExternalDocumentLoader.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/contentloaders/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/contentloaders/DocumentLoaderManager.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/contentloaders/ExternalDocumentLoader.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/DocumentResponseHelper.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/comparators/ShapeTreeContainsPriority.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/comparators/ResourceTypeAssignmentPriority.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/comparators/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/SchemaCache.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManagerDelta.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ContainingValidationResult.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeContext.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeRequestProcessor.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeRequest.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeReference.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeAssignment.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ValidationResult.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/annotations/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/annotations/ExcludeFromGeneratedCoverage.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/HttpMethod.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/LinkRelation.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/HttpHeader.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/ContentType.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/ShapeTreeResourceType.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/enums/RecursionMethod.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManagerResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/RelationAttributes.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/MissingManageableResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManagedResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/MissingManagerResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManageableResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManageableInstance.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/InstanceResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/DocumentResponse.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ResourceAttributes.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/UnmanagedResource.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ResourceAccessor.java -d ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/target/delombok --encoding=UTF-8
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ResourceAttributes.java:3: error: package com.google.re2j does not exist
+import com.google.re2j.Matcher;
+                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ResourceAttributes.java:4: error: package com.google.re2j does not exist
+import com.google.re2j.Pattern;
+                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ResourceAttributes.java:198: error: cannot find symbol
+    private static final Pattern LINK_HEADER_PATTERN = Pattern.compile("^<(.*?)>\\s*;\\s*rel\\s*=\"(.*?)\"\\s*");
+                         ^
+  symbol:   class Pattern
+  location: class com.janeirodigital.shapetrees.core.resources.ResourceAttributes
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:5: error: package org.apache.jena.datatypes.xsd does not exist
+import org.apache.jena.datatypes.xsd.XSDDatatype;
+                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:7: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.Model;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:8: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.ModelFactory;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:9: error: package org.apache.jena.riot does not exist
+import org.apache.jena.riot.Lang;
+                           ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:10: error: package org.apache.jena.riot does not exist
+import org.apache.jena.riot.RDFDataMgr;
+                           ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:11: error: package org.apache.jena.riot does not exist
+import org.apache.jena.riot.RiotException;
+                           ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:36: error: cannot find symbol
+    public static Lang getLangForContentType(String contentType) { // !! Optional<String>
+                  ^
+  symbol:   class Lang
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:57: error: cannot find symbol
+    public static String writeGraphToTurtleString(Graph graph) {
+                                                  ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:75: error: cannot find symbol
+    public static Model readStringIntoModel(URI baseURI, String rawContent, String contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:95: error: cannot find symbol
+    public static Graph readStringIntoGraph(URI baseURI, String rawContent, String contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:103: error: cannot find symbol
+    public static Graph getEmptyGraph() {
+                  ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:118: error: cannot find symbol
+    public static Triple newTriple(URI subject, URI predicate, Object object) throws ShapeTreeException {
+                  ^
+  symbol:   class Triple
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:135: error: cannot find symbol
+    public static Triple newTriple(String subject, String predicate, Object object) throws ShapeTreeException {
+                  ^
+  symbol:   class Triple
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:187: error: cannot find symbol
+    public static URL nodeToUrl(Node node) throws ShapeTreeException {
+                                ^
+  symbol:   class Node
+  location: class com.janeirodigital.shapetrees.core.helpers.GraphHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/GraphHelper.java:6: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.*;
+^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java:14: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java:15: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.ModelFactory;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java:16: error: package org.apache.jena.update does not exist
+import org.apache.jena.update.UpdateAction;
+                             ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java:17: error: package org.apache.jena.update does not exist
+import org.apache.jena.update.UpdateFactory;
+                             ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java:18: error: package org.apache.jena.update does not exist
+import org.apache.jena.update.UpdateRequest;
+                             ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManagerResource.java:7: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/InstanceResource.java:8: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:9: error: package org.apache.commons.lang3 does not exist
+import org.apache.commons.lang3.RandomStringUtils;
+                               ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:10: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:11: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Node;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:12: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.NodeFactory;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:13: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Triple;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:14: error: package org.apache.jena.vocabulary does not exist
+import org.apache.jena.vocabulary.RDF;
+                                 ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/helpers/RequestHelper.java:160: error: cannot find symbol
+    public static Graph getIncomingBodyGraph(ShapeTreeRequest shapeTreeRequest, URL baseUrl, InstanceResource targetResource) throws ShapeTreeException {
+                  ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.helpers.RequestHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeAssignment.java:8: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeAssignment.java:9: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Node;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeAssignment.java:10: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.NodeFactory;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeAssignment.java:11: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Triple;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:63: error: cannot find symbol
+    public Graph
+           ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeManager
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeManager.java:179: error: cannot find symbol
+    public static ShapeTreeManager getFromGraph(URL id, Graph managerGraph) throws ShapeTreeException {
+                                                        ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeManager
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeAssignment.java:58: error: cannot find symbol
+    public static ShapeTreeAssignment getFromGraph(URL url, Graph managerGraph) throws MalformedURLException, ShapeTreeException {
+                                                            ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeAssignment
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/InstanceResource.java:59: error: cannot find symbol
+    public Graph getGraph(URL baseUrl) throws ShapeTreeException {
+           ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.resources.InstanceResource
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManageableInstance.java:10: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManageableInstance.java:11: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Node;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManageableInstance.java:12: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.NodeFactory;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/resources/ManageableInstance.java:13: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Triple;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/SchemaCache.java:5: error: package org.apache.jena.shex does not exist
+import org.apache.jena.shex.ShexSchema;
+                           ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/SchemaCache.java:20: error: cannot find symbol
+    private static Map<URL, ShexSchema> cache = null;
+                            ^
+  symbol:   class ShexSchema
+  location: class com.janeirodigital.shapetrees.core.validation.SchemaCache
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/SchemaCache.java:26: error: cannot find symbol
+    public static void initializeCache(Map<URL, ShexSchema> existingCache) {
+                                                ^
+  symbol:   class ShexSchema
+  location: class com.janeirodigital.shapetrees.core.validation.SchemaCache
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/SchemaCache.java:44: error: cannot find symbol
+    public static ShexSchema getSchema(URL schemaUrl) throws ShapeTreeException {
+                  ^
+  symbol:   class ShexSchema
+  location: class com.janeirodigital.shapetrees.core.validation.SchemaCache
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/SchemaCache.java:52: error: cannot find symbol
+    public static void putSchema(URL schemaUrl, ShexSchema schema) throws ShapeTreeException {
+                                                ^
+  symbol:   class ShexSchema
+  location: class com.janeirodigital.shapetrees.core.validation.SchemaCache
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:14: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:15: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.GraphUtil;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:16: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Node;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:17: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.NodeFactory;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:19: error: package org.jetbrains.annotations does not exist
+import org.jetbrains.annotations.NotNull;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeReference.java:3: error: package com.google.re2j does not exist
+import com.google.re2j.Matcher;
+                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeReference.java:4: error: package com.google.re2j does not exist
+import com.google.re2j.Pattern;
+                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeReference.java:7: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.Property;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeReference.java:8: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.ResourceFactory;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:71: error: cannot find symbol
+    public ValidationResult validateResource(String requestedName, ShapeTreeResourceType resourceType, Graph bodyGraph, List<URL> focusNodeUrls) throws ShapeTreeException {
+                                                                                                       ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:94: error: cannot find symbol
+    public ValidationResult validateGraph(Graph graph, List<URL> focusNodeUrls) throws ShapeTreeException {
+                                          ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:178: error: cannot find symbol
+    public ValidationResult validateContainedResource(String requestedName, ShapeTreeResourceType resourceType, List<URL> targetShapeTreeUrls, Graph bodyGraph, List<URL> focusNodeUrls) throws ShapeTreeException {
+                                                                                                                                               ^
+  symbol:   class Graph
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeReference.java:44: error: cannot find symbol
+    public static Property getPropertyFromReference(ShapeTreeReference reference) throws ShapeTreeException {
+                  ^
+  symbol:   class Property
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeReference
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:18: error: package org.apache.jena.shex does not exist
+import org.apache.jena.shex.*;
+^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeRequestProcessor.java:14: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Graph;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeResource.java:10: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.Model;
+                                ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeResource.java:30: error: cannot find symbol
+    final Model model;
+          ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeResource
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:7: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Node;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:8: error: package org.apache.jena.graph does not exist
+import org.apache.jena.graph.Node_URI;
+                            ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:98: error: cannot find symbol
+    getContains(Model resourceModel, Resource shapeTreeNode, URL shapeTreeUrl) throws ShapeTreeException {
+                ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:98: error: cannot find symbol
+    getContains(Model resourceModel, Resource shapeTreeNode, URL shapeTreeUrl) throws ShapeTreeException {
+                                     ^
+  symbol:   class Resource
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:115: error: cannot find symbol
+    getReferences(Model resourceModel, Resource shapeTreeNode, URL shapeTreeUrl) throws ShapeTreeException {
+                  ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:115: error: cannot find symbol
+    getReferences(Model resourceModel, Resource shapeTreeNode, URL shapeTreeUrl) throws ShapeTreeException {
+                                       ^
+  symbol:   class Resource
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:155: error: cannot find symbol
+    private static URL getUrlValue(Model model, Resource resource, String predicate, URL shapeTreeUrl) throws ShapeTreeException {
+                                   ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:155: error: cannot find symbol
+    private static URL getUrlValue(Model model, Resource resource, String predicate, URL shapeTreeUrl) throws ShapeTreeException {
+                                                ^
+  symbol:   class Resource
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:181: error: cannot find symbol
+    private static String getStringValue(Model model, Resource resource, String predicate) throws ShapeTreeException {
+                                         ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:181: error: cannot find symbol
+    private static String getStringValue(Model model, Resource resource, String predicate) throws ShapeTreeException {
+                                                      ^
+  symbol:   class Resource
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:206: error: cannot find symbol
+    private static List<URL> getURLListValue(Model model, Resource resource, String predicate) throws MalformedURLException, ShapeTreeException {
+                                             ^
+  symbol:   class Model
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:206: error: cannot find symbol
+    private static List<URL> getURLListValue(Model model, Resource resource, String predicate) throws MalformedURLException, ShapeTreeException {
+                                                          ^
+  symbol:   class Resource
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTreeFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeFactory.java:9: error: package org.apache.jena.rdf.model does not exist
+import org.apache.jena.rdf.model.*;
+^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/contentloaders/DocumentLoaderManager.java:13: error: cannot find symbol
+    @Setter(onMethod_={@Synchronized})
+            ^
+  symbol:   method onMethod_()
+  location: @interface lombok.Setter
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:30: error: cannot find symbol
+    @NotNull
+     ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:32: error: cannot find symbol
+    @NotNull
+     ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:36: error: cannot find symbol
+    @NotNull
+     ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:38: error: cannot find symbol
+    @NotNull
+     ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:41: error: cannot find symbol
+    public ShapeTree(@NotNull URL id,
+                      ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:42: error: cannot find symbol
+                     @NotNull URL expectedResourceType,
+                      ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:45: error: cannot find symbol
+                     @NotNull List<ShapeTreeReference> references,
+                      ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTree.java:46: error: cannot find symbol
+                     @NotNull List<URL> contains) {
+                      ^
+  symbol:   class NotNull
+  location: class com.janeirodigital.shapetrees.core.validation.ShapeTree
+Exception in thread "main" com.sun.tools.javac.processing.AnnotationProcessingError: java.lang.NoSuchFieldError: Class com.sun.tools.javac.tree.JCTree$JCImport does not have member field 'com.sun.tools.javac.tree.JCTree qualid'
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.callProcessor(JavacProcessingEnvironment.java:1033)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.discoverAndRunProcs(JavacProcessingEnvironment.java:937)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment$Round.run(JavacProcessingEnvironment.java:1265)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.doProcessing(JavacProcessingEnvironment.java:1380)
+	at jdk.compiler/com.sun.tools.javac.main.JavaCompiler.processAnnotations(JavaCompiler.java:1272)
+	at lombok.delombok.Delombok.delombok(Delombok.java:788)
+	at lombok.delombok.Delombok.main(Delombok.java:326)
+	at lombok.delombok.DelombokApp.runDirectly(DelombokApp.java:176)
+	at lombok.delombok.DelombokApp.runApp(DelombokApp.java:47)
+	at lombok.core.Main.go(Main.java:130)
+	at lombok.core.Main.main(Main.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at lombok.launch.Main.main(Main.java:46)
+Caused by: java.lang.NoSuchFieldError: Class com.sun.tools.javac.tree.JCTree$JCImport does not have member field 'com.sun.tools.javac.tree.JCTree qualid'
+	at lombok.javac.JavacImportList.getFullyQualifiedNameForSimpleNameNoAliasing(JavacImportList.java:53)
+	at lombok.core.TypeResolver.typeRefToFullyQualifiedName(TypeResolver.java:60)
+	at lombok.javac.HandlerLibrary.handleAnnotation(HandlerLibrary.java:247)
+	at lombok.javac.JavacTransformer$AnnotationVisitor.visitAnnotationOnType(JavacTransformer.java:79)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:132)
+	at lombok.javac.JavacAST.traverseChildren(JavacAST.java:222)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:95)
+	at lombok.javac.JavacAST.traverseChildren(JavacAST.java:222)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:90)
+	at lombok.javac.JavacAST.traverse(JavacAST.java:218)
+	at lombok.javac.JavacTransformer.transform(JavacTransformer.java:63)
+	at lombok.javac.apt.LombokProcessor.process(LombokProcessor.java:328)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.callProcessor(JavacProcessingEnvironment.java:1021)
+	... 13 more
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ shapetrees-java-core ---
+[INFO] skip non existing resourceDirectory ./stjava/shapetrees-java-0.9.11/shapetrees-java-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ shapetrees-java-core ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ shapetrees-java-core ---
+[INFO] Copying 116 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ shapetrees-java-core ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.0.0-M5:test (default-test) @ shapetrees-java-core ---
+[INFO] 
+[INFO] --- jar:3.2.2:jar (default-jar) @ shapetrees-java-core ---
+[INFO] 
+[INFO] --- jar:3.2.2:test-jar (Jar Tests Package) @ shapetrees-java-core ---
+[INFO] 
+[INFO] ----------< com.janeirodigital:shapetrees-java-client-okhttp >----------
+[INFO] Building shapetrees-java-client-okhttp 0.9.11                      [2/2]
+[INFO]   from ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact org.slf4j:slf4j-log4j12:jar:2.0.7 has been relocated to org.slf4j:slf4j-reload4j:jar:2.0.7
+[INFO] 
+[INFO] --- jacoco:0.8.7:prepare-agent (default) @ shapetrees-java-client-okhttp ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- delombok:1.18.24:delombok (default) @ shapetrees-java-client-okhttp ---
+[INFO] Starting delombok process...
+[INFO] Detected 15 files
+[INFO] Using command: java -jar ./stjava/m2/org/projectlombok/lombok/1.18.24/lombok-1.18.24.jar delombok ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpClientFactory.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPostMethodHandler.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingShapeTreeInterceptor.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpShapeTreeRequest.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpShapeTreeClient.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/package-info.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpBasicClientFactory.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPutMethodHandler.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpResourceAccessor.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpClientFactoryManager.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpExternalDocumentLoader.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingClientFactory.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPatchMethodHandler.java ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingMethodHandler.java -d ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/target/delombok --encoding=UTF-8
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:3: error: package com.janeirodigital.shapetrees.core.validation does not exist
+import com.janeirodigital.shapetrees.core.validation.ContainingValidationResult;
+                                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:4: error: package com.janeirodigital.shapetrees.core.resources does not exist
+import com.janeirodigital.shapetrees.core.resources.ResourceAttributes;
+                                                   ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:5: error: package com.janeirodigital.shapetrees.core.validation does not exist
+import com.janeirodigital.shapetrees.core.validation.ValidationResult;
+                                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:6: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import com.janeirodigital.shapetrees.core.enums.ContentType;
+                                               ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:7: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import com.janeirodigital.shapetrees.core.enums.HttpHeader;
+                                               ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:8: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import com.janeirodigital.shapetrees.core.enums.LinkRelation;
+                                               ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:9: error: package com.janeirodigital.shapetrees.core.exceptions does not exist
+import com.janeirodigital.shapetrees.core.exceptions.ShapeTreeException;
+                                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:19: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import static com.janeirodigital.shapetrees.core.enums.ContentType.OCTET_STREAM;
+                                                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:19: error: static import only from classes and interfaces
+import static com.janeirodigital.shapetrees.core.enums.ContentType.OCTET_STREAM;
+^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:20: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import static com.janeirodigital.shapetrees.core.enums.ContentType.TEXT_PLAIN;
+                                                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:20: error: static import only from classes and interfaces
+import static com.janeirodigital.shapetrees.core.enums.ContentType.TEXT_PLAIN;
+^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:21: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import static com.janeirodigital.shapetrees.core.enums.HttpHeader.*;
+                                                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:22: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import static com.janeirodigital.shapetrees.core.enums.HttpMethod.*;
+                                                      ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:40: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                                           ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:40: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                                                                                                   ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:40: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:40: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                                                                                                                           ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:62: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials) throws ShapeTreeException {
+                                           ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:62: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:62: error: cannot find symbol
+    public static Response getHttpResource(OkHttpClient okHttpClient, URL url, String credentials) throws ShapeTreeException {
+                                                                                                          ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:79: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                            ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:79: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                    ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:79: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                  ^
+  symbol:   class ContentType
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:79: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:79: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                                                  ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:110: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                            ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:110: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                 ^
+  symbol:   class ContentType
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:110: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:110: error: cannot find symbol
+    public static Response postHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                                 ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:126: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                           ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:126: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                   ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:126: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                 ^
+  symbol:   class ContentType
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:126: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:126: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                                                 ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:157: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                           ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:157: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                ^
+  symbol:   class ContentType
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:157: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:157: error: cannot find symbol
+    public static Response putHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                                ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:173: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                             ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:173: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                     ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:173: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                   ^
+  symbol:   class ContentType
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:173: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:173: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                                                   ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:204: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                             ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:204: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                  ^
+  symbol:   class ContentType
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:204: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:204: error: cannot find symbol
+    public static Response patchHttpResource(OkHttpClient okHttpClient, URL url, String credentials, String body, ContentType contentType) throws ShapeTreeException {
+                                                                                                                                                  ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:218: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                                              ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:218: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                                                                                                      ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:218: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:218: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials, Headers headers) throws ShapeTreeException {
+                                                                                                                              ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:244: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials) throws ShapeTreeException {
+                                              ^
+  symbol:   class OkHttpClient
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:244: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:244: error: cannot find symbol
+    public static Response deleteHttpResource(OkHttpClient okHttpClient, URL url, String credentials) throws ShapeTreeException {
+                                                                                                             ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:253: error: cannot find symbol
+    public static Response checkResponse(Response response) throws ShapeTreeException {
+                                         ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:253: error: cannot find symbol
+    public static Response checkResponse(Response response) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:253: error: cannot find symbol
+    public static Response checkResponse(Response response) throws ShapeTreeException {
+                                                                   ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:269: error: cannot find symbol
+    public static Headers setHttpHeader(HttpHeader name, String value, Headers headers) {
+                                        ^
+  symbol:   class HttpHeader
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:269: error: cannot find symbol
+    public static Headers setHttpHeader(HttpHeader name, String value, Headers headers) {
+                                                                       ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:269: error: cannot find symbol
+    public static Headers setHttpHeader(HttpHeader name, String value, Headers headers) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:282: error: cannot find symbol
+    public static Headers setHttpHeader(HttpHeader name, String value) {
+                                        ^
+  symbol:   class HttpHeader
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:282: error: cannot find symbol
+    public static Headers setHttpHeader(HttpHeader name, String value) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:294: error: cannot find symbol
+    public static Headers addHttpHeader(HttpHeader name, String value, Headers headers) {
+                                        ^
+  symbol:   class HttpHeader
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:294: error: cannot find symbol
+    public static Headers addHttpHeader(HttpHeader name, String value, Headers headers) {
+                                                                       ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:294: error: cannot find symbol
+    public static Headers addHttpHeader(HttpHeader name, String value, Headers headers) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:307: error: cannot find symbol
+    public static Headers addHttpHeader(HttpHeader name, String value) {
+                                        ^
+  symbol:   class HttpHeader
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:307: error: cannot find symbol
+    public static Headers addHttpHeader(HttpHeader name, String value) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:317: error: cannot find symbol
+    public static Headers attributesToHeaders(ResourceAttributes attributes) {
+                                              ^
+  symbol:   class ResourceAttributes
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:317: error: cannot find symbol
+    public static Headers attributesToHeaders(ResourceAttributes attributes) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:338: error: cannot find symbol
+    public static Headers addLinkRelationHeader(LinkRelation type, String target, Headers headers) {
+                                                ^
+  symbol:   class LinkRelation
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:338: error: cannot find symbol
+    public static Headers addLinkRelationHeader(LinkRelation type, String target, Headers headers) {
+                                                                                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:338: error: cannot find symbol
+    public static Headers addLinkRelationHeader(LinkRelation type, String target, Headers headers) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:349: error: cannot find symbol
+    public static Headers addLinkRelationHeader(LinkRelation type, String target) {
+                                                ^
+  symbol:   class LinkRelation
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:349: error: cannot find symbol
+    public static Headers addLinkRelationHeader(LinkRelation type, String target) {
+                  ^
+  symbol:   class Headers
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:359: error: cannot find symbol
+    public static String getLinkRelationString(LinkRelation type, String target) {
+                                               ^
+  symbol:   class LinkRelation
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:363: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ValidationResult result) throws ShapeTreeException {
+                                                 ^
+  symbol:   class Request
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:363: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ValidationResult result) throws ShapeTreeException {
+                                                                        ^
+  symbol:   class ValidationResult
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:363: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ValidationResult result) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:363: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ValidationResult result) throws ShapeTreeException {
+                                                                                                        ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:377: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ContainingValidationResult containingResult) throws ShapeTreeException {
+                                                 ^
+  symbol:   class Request
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:377: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ContainingValidationResult containingResult) throws ShapeTreeException {
+                                                                        ^
+  symbol:   class ContainingValidationResult
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:377: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ContainingValidationResult containingResult) throws ShapeTreeException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:377: error: cannot find symbol
+    public static Response createInvalidResponse(Request nativeRequest, ContainingValidationResult containingResult) throws ShapeTreeException {
+                                                                                                                            ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:385: error: cannot find symbol
+    public static Response createErrorResponse(Request nativeRequest, ShapeTreeException exception) {
+                                               ^
+  symbol:   class Request
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:385: error: cannot find symbol
+    public static Response createErrorResponse(Request nativeRequest, ShapeTreeException exception) {
+                                                                      ^
+  symbol:   class ShapeTreeException
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:385: error: cannot find symbol
+    public static Response createErrorResponse(Request nativeRequest, ShapeTreeException exception) {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:397: error: cannot find symbol
+    public static Response createResponse(Request nativeRequest, int code) {
+                                          ^
+  symbol:   class Request
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:397: error: cannot find symbol
+    public static Response createResponse(Request nativeRequest, int code) {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:409: error: cannot find symbol
+    public static Response check(Response response) throws IOException {
+                                 ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:409: error: cannot find symbol
+    public static Response check(Response response) throws IOException {
+                  ^
+  symbol:   class Response
+  location: class com.janeirodigital.shapetrees.client.okhttp.OkHttpHelper
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpHelper.java:11: error: package okhttp3 does not exist
+import okhttp3.*;
+^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpClientFactory.java:3: error: package com.janeirodigital.shapetrees.core.exceptions does not exist
+import com.janeirodigital.shapetrees.core.exceptions.ShapeTreeException;
+                                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpClientFactory.java:4: error: package okhttp3 does not exist
+import okhttp3.OkHttpClient;
+              ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpClientFactory.java:14: error: cannot find symbol
+        OkHttpClient getOkHttpClient() throws ShapeTreeException;
+        ^
+  symbol:   class OkHttpClient
+  location: interface com.janeirodigital.shapetrees.client.okhttp.OkHttpClientFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpClientFactory.java:14: error: cannot find symbol
+        OkHttpClient getOkHttpClient() throws ShapeTreeException;
+                                              ^
+  symbol:   class ShapeTreeException
+  location: interface com.janeirodigital.shapetrees.client.okhttp.OkHttpClientFactory
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPostMethodHandler.java:3: error: package com.janeirodigital.shapetrees.core.enums does not exist
+import com.janeirodigital.shapetrees.core.enums.HttpHeader;
+                                               ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPostMethodHandler.java:4: error: package com.janeirodigital.shapetrees.core.exceptions does not exist
+import com.janeirodigital.shapetrees.core.exceptions.ShapeTreeException;
+                                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPostMethodHandler.java:5: error: package com.janeirodigital.shapetrees.core.helpers does not exist
+import com.janeirodigital.shapetrees.core.helpers.RequestHelper;
+                                                 ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPostMethodHandler.java:6: error: package com.janeirodigital.shapetrees.core.validation does not exist
+import com.janeirodigital.shapetrees.core.validation.ShapeTreeContext;
+                                                    ^
+./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/java/com/janeirodigital/shapetrees/client/okhttp/OkHttpValidatingPostMethodHandler.java:7: error: package com.janeirodigital.shapetrees.core.validation does not exist
+import com.janeirodigital.shapetrees.core.validation.ShapeTreeRequest;
+                                                    ^
+Exception in thread "main" com.sun.tools.javac.processing.AnnotationProcessingError: java.lang.NoSuchFieldError: Class com.sun.tools.javac.tree.JCTree$JCImport does not have member field 'com.sun.tools.javac.tree.JCTree qualid'
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.callProcessor(JavacProcessingEnvironment.java:1033)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.discoverAndRunProcs(JavacProcessingEnvironment.java:937)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment$Round.run(JavacProcessingEnvironment.java:1265)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.doProcessing(JavacProcessingEnvironment.java:1380)
+	at jdk.compiler/com.sun.tools.javac.main.JavaCompiler.processAnnotations(JavaCompiler.java:1272)
+	at lombok.delombok.Delombok.delombok(Delombok.java:788)
+	at lombok.delombok.Delombok.main(Delombok.java:326)
+	at lombok.delombok.DelombokApp.runDirectly(DelombokApp.java:176)
+	at lombok.delombok.DelombokApp.runApp(DelombokApp.java:47)
+	at lombok.core.Main.go(Main.java:130)
+	at lombok.core.Main.main(Main.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at lombok.launch.Main.main(Main.java:46)
+Caused by: java.lang.NoSuchFieldError: Class com.sun.tools.javac.tree.JCTree$JCImport does not have member field 'com.sun.tools.javac.tree.JCTree qualid'
+	at lombok.javac.JavacImportList.getFullyQualifiedNameForSimpleNameNoAliasing(JavacImportList.java:53)
+	at lombok.core.TypeResolver.typeRefToFullyQualifiedName(TypeResolver.java:60)
+	at lombok.javac.HandlerLibrary.handleAnnotation(HandlerLibrary.java:247)
+	at lombok.javac.JavacTransformer$AnnotationVisitor.visitAnnotationOnField(JavacTransformer.java:84)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:135)
+	at lombok.javac.JavacAST.traverseChildren(JavacAST.java:222)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:100)
+	at lombok.javac.JavacAST.traverseChildren(JavacAST.java:222)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:95)
+	at lombok.javac.JavacAST.traverseChildren(JavacAST.java:222)
+	at lombok.javac.JavacNode.traverse(JavacNode.java:90)
+	at lombok.javac.JavacAST.traverse(JavacAST.java:218)
+	at lombok.javac.JavacTransformer.transform(JavacTransformer.java:63)
+	at lombok.javac.apt.LombokProcessor.process(LombokProcessor.java:328)
+	at jdk.compiler/com.sun.tools.javac.processing.JavacProcessingEnvironment.callProcessor(JavacProcessingEnvironment.java:1021)
+	... 13 more
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ shapetrees-java-client-okhttp ---
+[INFO] skip non existing resourceDirectory ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ shapetrees-java-client-okhttp ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ shapetrees-java-client-okhttp ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ shapetrees-java-client-okhttp ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 10 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.0.0-M5:test (default-test) @ shapetrees-java-client-okhttp ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.janeirodigital.shapetrees.client.okhttp.Probe3Test
+26-12-19 12:44:46:966  INFO main okhttp.OkHttpValidatingShapeTreeInterceptor:52 - Intercepting POST request to http://localhost:36275/data/projects/ for client-side validation: 
+26-12-19 12:44:46:990 DEBUG main resources.ManageableInstance:170 - Getting manageable instance for http://localhost:36275/data/projects/
+26-12-19 12:44:47:141 DEBUG main resources.ManageableInstance:258 - Got manageable instance for managed resource http://localhost:36275/data/projects/
+26-12-19 12:44:47:144 DEBUG main resources.ManageableInstance:170 - Getting manageable instance for http://localhost:36275/data/projects/stray/
+26-12-19 12:44:47:148  WARN main okhttp.OkHttpHelper:256 - GET request to http://localhost:36275/data/projects/stray/ unsuccessful: 404 Client Error
+26-12-19 12:44:47:149 DEBUG main resources.ManageableInstance:204 - Got manageable instance for missing resource http://localhost:36275/data/projects/stray/
+26-12-19 12:44:47:675  INFO main okhttp.OkHttpValidatingShapeTreeInterceptor:84 - Client-side validation successful. Passing POST request to http://localhost:36275/data/projects/ through to server
+26-12-19 12:44:47:678  WARN main okhttp.OkHttpHelper:256 - POST request to http://localhost:36275/data/projects/ unsuccessful: 404 Client Error
+PROBE A (tree has empty st:contains): POST /data/projects/ slug=stray (no target shape tree) -> HTTP 404
+PROBE   request: GET /data/projects/
+PROBE   request: GET /data/projects/.shapetree
+PROBE   request: GET /data/projects/stray/
+PROBE   request: GET /static/shapetrees/project/shapetree
+PROBE   request: POST /data/projects/
+26-12-19 12:44:47:885  INFO main okhttp.OkHttpValidatingShapeTreeInterceptor:52 - Intercepting POST request to http://localhost:39811/data/ for client-side validation: 
+26-12-19 12:44:47:885 DEBUG main resources.ManageableInstance:170 - Getting manageable instance for http://localhost:39811/data/
+26-12-19 12:44:47:937 DEBUG main resources.ManageableInstance:258 - Got manageable instance for managed resource http://localhost:39811/data/
+26-12-19 12:44:47:938 DEBUG main resources.ManageableInstance:170 - Getting manageable instance for http://localhost:39811/data/stray/
+26-12-19 12:44:47:941  WARN main okhttp.OkHttpHelper:256 - GET request to http://localhost:39811/data/stray/ unsuccessful: 404 Client Error
+26-12-19 12:44:47:942 DEBUG main resources.ManageableInstance:204 - Got manageable instance for missing resource http://localhost:39811/data/stray/
+26-12-19 12:44:48:009 DEBUG main validation.ShapeTreeResource:48 - [http://localhost:39811/static/shapetrees/project/shapetree] previously cached -- returning
+26-12-19 12:44:48:023 DEBUG main helpers.RequestHelper:161 - Reading request body into graph with baseUrl http://localhost:39811/data/stray/
+26-12-19 12:44:48:029 DEBUG main validation.ShapeTree:106 - Did not find schema in cache http://localhost:39811/static/shex/project/shex#DataCollectionShape will retrieve and parse
+26-12-19 12:44:48:173  INFO main okhttp.OkHttpHelper:367 - Incoming POST request to http://localhost:39811/data/ failed shape tree validation: Failed to validate shape tree: http://localhost:39811/static/shapetrees/project/shapetree#DataRepositoryTree
+26-12-19 12:44:48:174  WARN main okhttp.OkHttpHelper:256 - POST request to http://localhost:39811/data/ unsuccessful: 422 Unprocessable Entity
+PROBE B (tree contains DataCollectionTree): POST /data/ slug=stray (no target shape tree) -> HTTP 422
+PROBE   request: GET /data/
+PROBE   request: GET /data/.shapetree
+PROBE   request: GET /data/stray/
+PROBE   request: GET /static/shapetrees/project/shapetree
+PROBE   request: GET /static/shex/project/shex
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.783 s - in com.janeirodigital.shapetrees.client.okhttp.Probe3Test
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.2.2:jar (default-jar) @ shapetrees-java-client-okhttp ---
+[INFO] 
+[INFO] --- jar:3.2.2:test-jar (Jar Tests Package) @ shapetrees-java-client-okhttp ---
+[INFO] Building jar: ./stjava/shapetrees-java-0.9.11/shapetrees-java-client-okhttp/target/shapetrees-java-client-okhttp-0.9.11-tests.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for shapetrees-java-core 0.9.11:
+[INFO] 
+[INFO] shapetrees-java-core ............................... SUCCESS [  4.364 s]
+[INFO] shapetrees-java-client-okhttp ...................... SUCCESS [  6.169 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.642 s
+[INFO] Finished at: 2026-12-19T12:44:49+03:00
+[INFO] ------------------------------------------------------------------------

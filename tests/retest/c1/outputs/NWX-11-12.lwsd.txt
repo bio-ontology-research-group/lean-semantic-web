@@ -1,0 +1,19 @@
+Subjects are http://127.0.0.1:18941/alice-<x>; the server lists all of them as trusted writers; each key has jwk.kid = c1f52577
+
+### NWX-12: how kid selects the verification method
+A. kid = "c1f52577" (bare key id as in the suite Example 1, not a URL); method id is <subject>#c1f52577
+   -> HTTP 201
+B. kid = the full verification method URL <subject>#c1f52577
+   -> HTTP 201
+C. kid = "unknown-key"
+   -> HTTP 401
+D. no kid header at all
+   -> HTTP 401
+E. kid = "c1f52577"; document has only method <subject>#other, whose key has jwk.kid = zzz
+   -> HTTP 401
+
+### NWX-11: the subject is on the storage's own list of trusted writers (stand-in for a pre-existing trust relationship)
+F. trusted subject, CID document reachable, valid credential
+   -> HTTP 201
+G. trusted subject, CID document NOT reachable (404), otherwise valid credential
+   -> HTTP 401

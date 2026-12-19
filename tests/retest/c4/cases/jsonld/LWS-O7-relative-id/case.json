@@ -1,0 +1,1 @@
+{"op":"toRdf","input":"in.jsonld","base":"https://storage.example/alice/notes/","docs":{"https://www.w3.org/ns/lws/v1":"lws.jsonld"}}

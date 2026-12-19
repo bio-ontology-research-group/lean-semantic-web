@@ -1,0 +1,6 @@
+# PyLD 3.3.0 N-Quads (type triples)
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsContact> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsFollowing> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsMember> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Relationship> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b0 .

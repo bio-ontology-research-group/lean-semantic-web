@@ -1,0 +1,22 @@
+== cases/RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf
+RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf OK 2
+    <http://example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> <http://example.org/o> )>>
+    <http://example.org/s> <http://example.org/p> <http://example.org/o>
+== cases/RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf
+RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf OK 2
+    <http://example.org/s> <http://example.org/p> <http://example.org/o>
+    _:r1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> <http://example.org/o> )>>
+== cases/RDF12-SYNTAX-O16.c_collection.rdf
+RDF12-SYNTAX-O16.c_collection.rdf OK 4
+    <http://example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> _:d3321d7bcc0b273905a25aaeca75ebba )>>
+    <http://example.org/s> <http://example.org/p> _:d3321d7bcc0b273905a25aaeca75ebba
+    _:d3321d7bcc0b273905a25aaeca75ebba <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/o>
+    _:d3321d7bcc0b273905a25aaeca75ebba <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+== cases/RDF12-SYNTAX-O16.d_collection_nodeid.rdf
+RDF12-SYNTAX-O16.d_collection_nodeid.rdf OK 4
+    <http://example.org/s> <http://example.org/p> _:c81598966246957e782c96d88161ee4f
+    _:c81598966246957e782c96d88161ee4f <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/o>
+    _:c81598966246957e782c96d88161ee4f <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+    _:r1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> _:c81598966246957e782c96d88161ee4f )>>
+== cases/RDF12-SYNTAX-O16.e_collection_id.rdf
+RDF12-SYNTAX-O16.e_collection_id.rdf ERROR SyntaxError error while parsing IRI '#r1': No scheme found in an absolute IRI

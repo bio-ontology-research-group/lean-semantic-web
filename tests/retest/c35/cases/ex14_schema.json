@@ -1,0 +1,16 @@
+{
+  "$id": "validuntil-and-evidence-schema",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Example validUntil and evidence schema",
+  "description": "Schema requiring validUntil and evidence properties",
+  "type": "object",
+  "properties": {
+    "validUntil": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object"
+    }
+  },
+  "required": ["validUntil", "evidence"]
+}

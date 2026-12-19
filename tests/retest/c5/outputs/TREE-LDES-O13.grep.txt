@@ -1,0 +1,8 @@
+grep in newdefects/../retest/c5/old/node_modules/@treecg
+(end)
+grep in <work>/newdefects/new-web/ldes/node_modules/ldes-client/dist
+(end)
+--- 'retention' matches:
+<work>/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/ldes2/runner.js:74:    const retentionPolicies = getObjects(store, stream, V.retentionPolicy);
+<work>/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/ldes2/runner.js:93:        retentionPolicies,
+<work>/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/ldes2/runner.js:94:        emptyRetentionPolicies: retentionPolicies.filter((policy) => store.getQuads(policy, null, null, null).length === 0),

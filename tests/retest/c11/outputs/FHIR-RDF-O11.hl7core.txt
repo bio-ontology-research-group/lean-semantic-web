@@ -1,0 +1,16 @@
+## HL7 core: JSON MedicationRequest with an extension -> Turtle
+<http://hl7.org/fhir/MedicationRequest/MR321> a fhir:MedicationRequest ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "MR321"] ; # 
+  fhir:extension ( [
+     fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/observation-bodyPosition"^^xsd:anyURI ] ;
+     fhir:value [
+       a fhir:CodeableConcept ;
+       fhir:coding ( [
+         a sct:33586001 ;
+         fhir:system [ fhir:v "http://snomed.info/sct"^^xsd:anyURI ] ;
+         fhir:code [ fhir:v "33586001" ] ;
+         fhir:display [ fhir:v "Sitting position (finding)" ]
+       ] )
+     ]
+  ] ) . # 

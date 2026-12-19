@@ -1,0 +1,4 @@
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+<http://example.org/doc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Thing> .
+<http://example.org/doc> <http://schema.org/about> <http://example.org/doc> .
+<http://example.org/doc> <http://schema.org/name> "N" .

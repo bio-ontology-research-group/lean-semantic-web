@@ -1,0 +1,5 @@
+# PyLD 3.3.0 to_rdf cases/stream/ex15.jsonld
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> .
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://www.rubensworks.net/> .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Gregg Kellogg" .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman" .

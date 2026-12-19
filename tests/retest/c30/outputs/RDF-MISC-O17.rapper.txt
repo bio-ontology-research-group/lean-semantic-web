@@ -1,0 +1,27 @@
+== O17_extra_key.json
+rapper: Error - URI http://base/ - Unexpected key name in triple definition
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          literal","value":"x","comment":"extra"} ]} } 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O17_extra_key.json json content
+exit=1
+== O17_no_value.json
+rapper: Error - URI http://base/ - No value for term defined
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          p://e/p": [ {"type":"literal"} ]} } 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O17_no_value.json json content
+exit=1
+== O17_no_type.json
+rapper: Error - URI http://base/ - No type for term defined
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          {"http://e/p": [ {"value":"x"} ]} } 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O17_no_type.json json content
+exit=1
+== O17_lang_on_uri.json
+<http://e/s> <http://e/p> <http://e/o> .
+exit=0

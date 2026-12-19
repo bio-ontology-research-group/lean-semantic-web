@@ -1,0 +1,14 @@
+{
+  "@context": [ 
+    "https://w3id.org/ro/crate/1.2/context",
+    {"interviewee": "http://purl.org/ontology/bibo/interviewee"},
+  ],
+  "@graph": [
+  {
+      "@id": "http://purl.org/ontology/bibo/interviewee",
+      "@type": "DefinedTerm",
+      "name": "interviewee",
+      "sameAs": "http://neologism.ecs.soton.ac.uk/bibo.html#interviewee"
+  }
+ ]
+}

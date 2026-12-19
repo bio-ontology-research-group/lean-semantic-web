@@ -1,0 +1,8 @@
+{
+    "@id": "http://example.com/my-crate-profile/0.1/shape.shex",
+    "@type": "File",
+    "encodingFormat": [
+        "text/shex", 
+        {"@id": "http://shex.io/shex-semantics/" }
+    ]
+}

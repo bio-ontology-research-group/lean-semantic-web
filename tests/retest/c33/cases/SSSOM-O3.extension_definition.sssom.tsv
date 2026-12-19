@@ -1,0 +1,13 @@
+#curie_map:
+#  ex: http://example.org/
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+#sssom_version: "1.1"
+#extension_definition:
+#  - slot_name: myext
+#    property: ex:myprop
+#    type_hint: xsd:string
+subject_id	predicate_id	object_id	mapping_justification	myext
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration	hello

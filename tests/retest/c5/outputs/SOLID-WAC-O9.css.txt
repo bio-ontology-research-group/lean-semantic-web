@@ -1,0 +1,15 @@
+create container: 201
+--- slash semantics (container /o9/c/ exists)
+GET /o9/c (no slash) as admin:
+HTTP/1.1 404 Not Found
+Vary: Accept,Authorization,Origin
+X-Powered-By: Community Solid Server
+HEAD /o9/c (no slash) as admin:
+HTTP/1.1 404 Not Found
+Vary: Accept,Authorization,Origin
+X-Powered-By: Community Solid Server
+--- POST to URI with no existing representation
+POST nonexistent /o9/none: POST /o9/none as admin -> 404
+POST nonexistent /o9/none/: POST /o9/none/ as admin -> 404
+POST container /o9/c (no slash): POST /o9/c as admin -> 201
+POST container /o9/c/: POST /o9/c/ as admin -> 201

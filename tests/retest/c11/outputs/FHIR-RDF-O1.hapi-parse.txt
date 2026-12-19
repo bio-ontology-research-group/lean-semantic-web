@@ -1,0 +1,26 @@
+## HAPI: parse template-form
+[main] WARN ca.uhn.fhir.parser.LenientErrorHandler - Unknown element '22-rdf-syntax-ns#first' found while parsing
+[main] WARN ca.uhn.fhir.parser.LenientErrorHandler - Unknown element '22-rdf-syntax-ns#rest' found while parsing
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "org.apache.jena.rdf.model.Statement.getObject()" because "resourceTypeStatement" is null
+	at ca.uhn.fhir.parser.RDFParser.processStatementObject(RDFParser.java:983)
+	at ca.uhn.fhir.parser.RDFParser.processStatementObject(RDFParser.java:970)
+	at ca.uhn.fhir.parser.RDFParser.processStatementObject(RDFParser.java:970)
+	at ca.uhn.fhir.parser.RDFParser.parseResource(RDFParser.java:892)
+	at ca.uhn.fhir.parser.RDFParser.parseRootResource(RDFParser.java:868)
+	at ca.uhn.fhir.parser.RDFParser.parseResource(RDFParser.java:839)
+	at ca.uhn.fhir.parser.RDFParser.doParseResource(RDFParser.java:191)
+	at ca.uhn.fhir.parser.BaseParser.parseResource(BaseParser.java:702)
+	at ca.uhn.fhir.parser.BaseParser.parseResource(BaseParser.java:771)
+## HAPI: parse type-in-object
+[main] WARN ca.uhn.fhir.parser.LenientErrorHandler - Unknown element '22-rdf-syntax-ns#first' found while parsing
+[main] WARN ca.uhn.fhir.parser.LenientErrorHandler - Unknown element '22-rdf-syntax-ns#rest' found while parsing
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "org.apache.jena.rdf.model.Statement.getObject()" because "resourceTypeStatement" is null
+	at ca.uhn.fhir.parser.RDFParser.processStatementObject(RDFParser.java:983)
+	at ca.uhn.fhir.parser.RDFParser.processStatementObject(RDFParser.java:970)
+	at ca.uhn.fhir.parser.RDFParser.processStatementObject(RDFParser.java:970)
+	at ca.uhn.fhir.parser.RDFParser.parseResource(RDFParser.java:892)
+	at ca.uhn.fhir.parser.RDFParser.parseRootResource(RDFParser.java:868)
+	at ca.uhn.fhir.parser.RDFParser.parseResource(RDFParser.java:839)
+	at ca.uhn.fhir.parser.RDFParser.doParseResource(RDFParser.java:191)
+	at ca.uhn.fhir.parser.BaseParser.parseResource(BaseParser.java:702)
+	at ca.uhn.fhir.parser.BaseParser.parseResource(BaseParser.java:771)

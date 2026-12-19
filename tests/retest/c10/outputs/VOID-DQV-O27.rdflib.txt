@@ -1,0 +1,4 @@
+### rdflib 7.6.0: does the example contain usage (duv:hasUsage or a duv:Usage)?
+Example 4: False
+Example 5: False
+Example 6: True

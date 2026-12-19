@@ -1,0 +1,6 @@
+== O6: proof whose type is wrong but cryptosuite right (and the reverse): rejected or accepted?
+- both right (control): proof.type=DataIntegrityProof, proof.cryptosuite=ecdsa-rdfc-2019 -> verified=true
+- type wrong only: proof.type=SomethingElseProof, proof.cryptosuite=ecdsa-rdfc-2019 -> verified=false | Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).
+- cryptosuite wrong only: proof.type=DataIntegrityProof, proof.cryptosuite=ecdsa-rdfc-2099 -> verified=false | Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).
+- both wrong: proof.type=SomethingElseProof, proof.cryptosuite=ecdsa-rdfc-2099 -> verified=false | Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).
+- signature damaged only (control for the message of a bad signature): proof.type=DataIntegrityProof, proof.cryptosuite=ecdsa-rdfc-2019 -> verified=false | Invalid signature.

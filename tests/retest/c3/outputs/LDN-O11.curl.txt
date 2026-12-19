@@ -1,0 +1,21 @@
+== curl -si /literal
+HTTP/1.1 200 OK^M$
+Content-type: application/json^M$
+^M$
+Link: </feed-de.json>; rel="self"^M$
+Link: <https://hub.example.com/>; rel="hub"^M$
+^M$
+{$
+  "items": [...]$
+}$
+== curl -si /fixed
+HTTP/1.1 200 OK^M$
+Content-type: application/json^M$
+Link: </feed-de.json>; rel="self"^M$
+Link: <https://hub.example.com/>; rel="hub"^M$
+Content-Length: 21^M$
+Connection: close^M$
+^M$
+{$
+  "items": [...]$
+}$

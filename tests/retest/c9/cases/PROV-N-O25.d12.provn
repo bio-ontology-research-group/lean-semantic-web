@@ -1,0 +1,8 @@
+document
+  default <http://example.org/>
+  entity(d0, [prov:type='prov:Dictionary'])
+  entity(d1, [prov:type='prov:Dictionary'])
+  entity(d2, [prov:type='prov:Dictionary'])
+  prov:derivedByRemovalFrom(r1; d2, d0, {"k1"})
+  prov:derivedByRemovalFrom(r2; d2, d1, {"k2"})
+endDocument

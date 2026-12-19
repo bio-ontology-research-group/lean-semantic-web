@@ -1,0 +1,2 @@
+{ "title": "test TPF server",
+  "datasources": { "data": { "title": "d", "type": "TurtleDatasource", "description": "d", "settings": { "file": "./cases/tpf/data.ttl" } } } }

@@ -1,0 +1,5 @@
+basic_with_tt.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+bogus_label.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+rdf_only_label.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+v11_with_tt.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)
+v12_with_tt.rq: ERROR ParseException: Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, found 'VERSION'  (at char 0), (line:1, col:1)

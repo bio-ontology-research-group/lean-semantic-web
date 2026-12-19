@@ -1,0 +1,17 @@
+{
+    "@id": "./",
+    "@type": [
+        "Dataset"
+    ],
+    "hasPart": [
+        {
+            "@id": "#ai-files"
+        }
+    ],
+},
+{
+    "@id": "#ai-files",
+    "@type": "Dataset",
+    "name": ".ai Files",
+    "description": "This dataset contains some files with the extension '.ai' which despite their extension have an encoding format of 'application/pdf'. These have yet to be catalogued."
+}

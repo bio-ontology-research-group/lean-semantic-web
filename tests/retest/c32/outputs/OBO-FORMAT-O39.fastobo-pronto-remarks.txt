@@ -1,0 +1,14 @@
+fastobo header after load: ['format-version: 1.4', 'ontology: t39', 'remark: zebra line one', 'remark: apple line two', 'remark: mango line three']
+--- fastobo dumps (header):
+format-version: 1.4
+ontology: t39
+remark: zebra line one
+remark: apple line two
+remark: mango line three
+--- pronto metadata.owl_axioms: []
+--- pronto dump (header):
+format-version: 1.4
+remark: apple line two
+remark: mango line three
+remark: zebra line one
+ontology: t39

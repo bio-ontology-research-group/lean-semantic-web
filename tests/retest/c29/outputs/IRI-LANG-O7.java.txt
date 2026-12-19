@@ -1,0 +1,8 @@
+java.util.Locale (OpenJDK 21.0.11)
+zh-cmn-Hans -> cmn-Hans
+zh-cmn-Hans-CN -> cmn-Hans-CN
+sgn-BE-FR -> sfb
+sgn-BE-FR-x-test -> sgn-BE
+zh-min-nan -> nan
+zh-min-nan-TW -> min-TW
+i-klingon -> tlh

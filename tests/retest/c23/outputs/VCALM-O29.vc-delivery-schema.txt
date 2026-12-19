@@ -1,0 +1,7 @@
+openId = {clientProfiles only}                                                 -> REJECTED
+openId = {createAuthorizationRequest only}                                     -> ACCEPTED
+openId = {authorizationRequest only}                                           -> ACCEPTED
+openId = {createAuthorizationRequest and authorizationRequest}                 -> ACCEPTED
+openId = {createAuthorizationRequest and clientProfiles}                       -> ACCEPTED
+openId = {} (nothing)                                                          -> ACCEPTED
+openId = {unrelated: 1}                                                        -> ACCEPTED

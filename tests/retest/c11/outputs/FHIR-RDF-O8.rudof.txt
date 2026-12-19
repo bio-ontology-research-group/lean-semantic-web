@@ -1,0 +1,6 @@
+rudof 0.3.45, shape Narrative of the saved fhir.shex excerpt, node http://ex/n1
+a-hl7core-style: │ <http://ex/n1> │ <Narrative> │ OK │
+b-page-text: │ <http://ex/n1> │ <Narrative> │ OK │
+c-hapi-style: │ <http://ex/n1> │ <Narrative> │ OK │
+d-empty-node: │ <http://ex/n1> │ <Narrative> │ OK │
+control (status "bogus"): │ <http://ex/n1> │ <Narrative> │ FAIL │

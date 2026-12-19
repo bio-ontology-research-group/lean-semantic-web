@@ -1,0 +1,13 @@
+subject_id	predicate_id	predicate_modifier	object_id
+ex:a	skos:narrowMatch		ex:b
+ex:c	skos:broadMatch		ex:d
+ex:e	semapv:crossSpeciesExactMatch		ex:f
+ex:g	skos:exactMatch		ex:h
+ex:i	skos:narrowMatch	Not	ex:j
+ex:k	owl:equivalentClass		ex:l
+ex:m	rdfs:subClassOf		ex:n
+ex:b	skos:broadMatch		ex:a
+ex:d	skos:narrowMatch		ex:c
+ex:f	semapv:crossSpeciesExactMatch		ex:e
+ex:h	skos:exactMatch		ex:g
+ex:l	owl:equivalentClass		ex:k

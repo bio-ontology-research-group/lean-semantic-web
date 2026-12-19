@@ -1,0 +1,485 @@
+{
+ "VOID-DQV-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DQV 6.1 example (uses xsd:) with only the prefixes of the DQV namespace table declared",
+   "text": "@prefix daq: <http://purl.org/eis/vocab/daq#> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix duv: <http://www.w3.org/ns/duv#> .\n@prefix oa: <http://www.w3.org/ns/oa#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix : <http://example.org/#> .\n:myDataset \n    a dcat:Dataset ;\n    dcterms:title \"My dataset\" ; \n    dcat:distribution :myDatasetDistribution\n    .\n\n:myDatasetDistribution\n    a dcat:Distribution ;\n    dcat:downloadURL <http://www.example.org/files/mydataset.csv> ;\n    dcterms:title \"CSV distribution of dataset\" ;\n    dcat:mediaType \"text/csv\" ;\n    dcat:byteSize \"87120\"^^xsd:decimal \n    .",
+   "file": "cases/o14/dqv04.s2.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects the example: the prefix xsd is not declared, so the document cannot be read. With all prefixes added it loads (8 triples).",
+    "output": "ERROR at line 22 of <>: Bad syntax (Prefix \"xsd:\" not bound) at ^ in: \"...b'\\n    dcat:mediaType \"text/csv\" ;\\n    dcat:byteSize \"87120\"^^'^b'xsd:decimal \\n    .\\n'\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "3.13.1",
+    "behaviour": "Rejects it with an undefined-prefix error; accepts it once the missing prefixes are added.",
+    "output": "12:15:00 ERROR riot                 :: [line: 22, col: 28] Undefined prefix: xsd",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Rejects it because the namespace prefix is not declared; accepts it once the prefixes are added.",
+    "output": "rapper: Error -  - The namespace prefix in \"xsd:decimal\" was not declared.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Copied out as printed and given only the nine prefixes of the DQV namespace table, the examples fail to load in rdflib, Jena and Raptor alike (xsd, qb, owl and others are undeclared); with the missing prefixes added they all load."
+ },
+ "VOID-DQV-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DQV 6.12 example as printed (a semicolon before a new subject); prefixes added in the file",
+   "text": ":serviceProvider a odrl:Party .\n:myDataset a  dcat:Dataset ;\n  dcat:distribution :myDatasetSparqlDistribution ;\n:myDatasetSparqlDistribution a dcat:Distribution .\n\n:policy1 a odrl:Offer, dqv:QualityPolicy ;\n  odrl:permission [\n    a odrl:Permission ;\n    odrl:target :myDataset ;\n    odrl:action odrl:read ;\n    odrl:assigner :serviceProvider;    \n    odrl:duty [\n      a odrl:Duty; \n      odrl:assignee :serviceProvider;\n      odrl:target :myDatasetSparqlDistribution ;\n      odrl:constraint [\n        a odrl:Constraint ;\n        prov:wasDerivedFrom :sparqlEndpointUptime;\n        odrl:percentage  \"99\"^^xsd:double ;\n        odrl:operator odrl:gteq\n      ]     \n    ]\n  ]\n  .",
+   "file": "cases/o15/dqv22.full.ttl (and 36 more example files in cases/o15/)"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects 18 of the 37 DQV examples; for 6.12 it stops at the new subject that follows a semicolon.",
+    "output": "ERROR at line 26 of <>: Bad syntax (objectList expected) at ^ in: \"...b' :myDatasetSparqlDistribution ;\\n:myDatasetSparqlDistribution'^b' a dcat:Distribution .\\n\\n:policy1 a odrl:Offer, dqv:QualityPo'...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "3.13.1",
+    "behaviour": "Rejects the same 18 examples; for 6.12 it complains about the keyword 'a' at that point.",
+    "output": "12:14:32 ERROR riot                 :: [line: 26, col: 30] Keyword 'a' not legal at this point",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Rejects the same 18 examples; for 6.12 it reports a syntax error at 'a'.",
+    "output": " URI file://./cases/o15/dqv22.full.ttl:25 - syntax error, unexpected a",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Even with every prefix declared, 18 of the 37 DQV examples are not valid Turtle (missing semicolons or full stops, line breaks inside short quotes, curly quotes), and rdflib, Jena and Raptor reject exactly the same 18."
+ },
+ "VOID-DQV-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DQV 6.9 examples (line breaks inside literals joined), then three checks",
+   "text": "# excerpts of the 6.9 example as printed\n:numOfConceptsWithLabelConflicts a dqv:Metric;\n    dqv:expectedDataType xsd:interger ;\n    dqv:inDimension :LabelConflicts .\n:myDatasetDistribution dqv:hasQualityMeasurement :measurement1, :measurement2 .\n:measurement1 a dqv:QualityMeasurement ;\n    dqv:computedOn :myControlledVocabulary ;\n    dqv:isMeasurementOf :numOfConceptsWithMissingValues ;\n    dqv:value \"1500\"^^xsd:integer .\n# checks: SPARQL for metrics that are used but not defined, for holder/computedOn mismatch, and the datatype names",
+   "file": "cases/o16/dqv69.fixed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepts the data; the checks show an undefined metric, measurements held by one resource but computed on another, and a datatype name that is not an XSD datatype (it only warns).",
+    "output": "http://example.org/numOfConceptsWithMissingValues\nhttp://example.org/myDatasetDistribution http://example.org/measurement1 http://example.org/myControlledVocabulary\n./cases/o16/xsdcheck.py:9: UserWarning: Code: interger is not defined in namespace XSD",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Accepts the data and gives the same findings: one undefined metric, two mismatched measurements, datatype IRI xsd:interger kept as is.",
+    "output": "| <http://example.org/numOfConceptsWithMissingValues> |\n| <http://example.org/myDatasetDistribution> | <http://example.org/measurement1> | <http://example.org/myControlledVocabulary> |\n| <http://example.org/numOfConceptsWithIncompleteLanguageCoverage> | <http://www.w3.org/2001/XMLSchema#interger> |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The 6.9 example loads in both tools, and queries confirm what is printed: a measurement of a metric that is never defined, measurements attached to a different resource than they are computed on, and the non-existent datatype xsd:interger (rdflib warns that it is not an XSD term)."
+ },
+ "VOID-DQV-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DQV 6.10 parameter and D.2 constraint as printed, plus one measurement with two languages",
+   "text": "@prefix : <http://example.org/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix qb: <http://purl.org/linked-data/cube#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n:onLanguage\n    a qb:DimensionProperty, owl:DataProperty ;\n    rdfs:comment   \"Language on which label importing is assessed.\"@en ;\n    rdfs:domain    dqv:QualityMeasurement;\n    rdfs:label     \"Label import assessment language\"@en ;\n    rdfs:range       xsd:string \n    .\n\n:onProperty\n    a qb:DimensionProperty, rdf:Property ;\n    rdfs:comment \t\"Property on which label importing is assessed.\"@en ;\n    rdfs:domain \tdqv:QualityMeasurement ;\n    rdfs:label  \t\"Label import assessment property\"@en ;\n    rdfs:range     \trdf:Property \n    .\n\n\n# D.2 as printed\n# The following statements should be added to the ones from Section 6.10\n\n:MeasurementWithLanguageParameter\n  rdfs:subClassOf dqv:Measurement,\n                  [ a owl:Restriction ;\n                    owl:onProperty :onLanguage ;\n                    owl:cardinality  \"1\"^^xsd:nonNegativeInteger\n                  ] .\n\n:mTwo a :MeasurementWithLanguageParameter ;\n    :onLanguage \"it\" , \"en\" .",
+   "file": "cases/o17/asprinted.ttl"
+  },
+  "impls": [
+   {
+    "tool": "OWL API 4.5.29 (ROBOT 1.9.11) with HermiT 1.4.5.456 and JFact 4.0.4",
+    "version": "4.5.29",
+    "behaviour": "Loads the file and treats owl:DataProperty and dqv:Measurement as two new, unrelated classes (the property becomes an individual); it guesses from the literal values that onLanguage is a data property, so the cardinality rule still works and both reasoners report the two-language measurement as inconsistent, exactly as with the corrected terms.",
+    "output": "Declaration(Class(owl:DataProperty))\nDeclaration(Class(dqv:Measurement))\nClassAssertion(owl:DataProperty <http://example.org/onLanguage>)",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib + owlrl",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "Does not recognise onLanguage as a datatype property as printed (it does after the one-word fix); dqv:Measurement stays an undeclared name.",
+    "output": "  :onLanguage a owl:DatatypeProperty ? False\n  dqv:Measurement a owl:Class        ? False\nrdflib OWL namespace: term 'DataProperty' not in namespace 'http://www.w3.org/2002/07/owl#'",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The OWL API recovers the property kind from how it is used, while the rule engine takes owl:DataProperty at face value and learns nothing from it; both treat the printed class dqv:Measurement as an unknown new name.",
+  "summary": "owl:DataProperty and dqv:Measurement do not exist, so they become meaningless new names in every tool; one OWL API based stack still reaches the intended result only by guessing the property kind from the literal values, the rule engine does not."
+ },
+ "VOID-DQV-O20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "The axiom from DQV 4.11 with one fact in each direction",
+   "text": "@prefix : <http://example.org/> .\n@prefix daq: <http://purl.org/eis/vocab/daq#> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ndaq:hasMetric a owl:ObjectProperty .\ndqv:inDimension a owl:ObjectProperty .\n# DQV 4.11, as in the vocabulary file: SubObjectPropertyOf(ObjectInverseOf(daq:hasMetric) dqv:inDimension)\n[ owl:inverseOf daq:hasMetric ] rdfs:subPropertyOf dqv:inDimension .\n# data: only the inDimension direction is asserted\n:m1 dqv:inDimension :dim1 .\n# data: only the hasMetric direction is asserted\n:dim2 daq:hasMetric :m2 .",
+   "file": "cases/o20/inv_sub.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.5.456",
+    "behaviour": "Derives the sub-property direction only: from hasMetric it infers inDimension, but from inDimension it does not infer hasMetric, so the axiom is not an equivalence.",
+    "output": "hermit entailed op http://example.org/dim1 http://purl.org/eis/vocab/daq#hasMetric http://example.org/m1 = false\nhermit entailed op http://example.org/m2 http://www.w3.org/ns/dqv#inDimension http://example.org/dim2 = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4",
+    "behaviour": "Gives the same two answers as HermiT.",
+    "output": "jfact entailed op http://example.org/dim1 http://purl.org/eis/vocab/daq#hasMetric http://example.org/m1 = false\njfact entailed op http://example.org/m2 http://www.w3.org/ns/dqv#inDimension http://example.org/dim2 = true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The axiom behaves as the one-directional sub-property axiom it is; the row label 'Equivalent to' is wrong and no reasoner treats it as an equivalence (ELK was left out because it did not derive even the valid direction)."
+ },
+ "VOID-DQV-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DQV 6.10 measurements and Appendix E dataset links (merged, line breaks in literals joined, one missing semicolon added)",
+   "text": "# Appendix E as printed\n:measurement_exactMatchAltLabelItDataset1 qb:dataSet :linksetQualityMeasurements .\n...\n:measurement_exactMatchPrefLabelItDataset1 qb:dataSet :linksetQualityMeasurements .\n:measurement_exactMatchprefLabelItDataset2 qb:dataSet :linksetQualityMeasurements .\n# 6.10 defines :measurement_exactMatchAltLabelIt, ...AltLabelEn, ...PrefLabelIt, ...PrefLabelEn",
+   "file": "cases/o21/dqv610_E.fixed2.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The six measurements linked in Appendix E have no description and none of the four described in 6.10 is linked.",
+    "output": "# q1\nmeasurement_exactMatchAltLabelEnDataset1\n...\nmeasurement_exactMatchprefLabelItDataset2\n# q2\nmeasurement_exactMatchAltLabelEn",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same result: six linked but undescribed names, four described but unlinked names.",
+    "output": "# q1\n?m\n<http://example.org/measurement_exactMatchAltLabelEnDataset1>\n...\n<http://example.org/measurement_exactMatchprefLabelItDataset2>\n# q2\n?m\n<http://example.org/measurement_exactMatchAltLabelEn>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Queries on the merged example show that no name used in Appendix E is defined in 6.10 and the four measurements of 6.10 are not in the Data Cube dataset, so the example cannot be combined as printed."
+ },
+ "VOID-DQV-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DQV 6.10 dimension and metric (repaired only for a missing semicolon)",
+   "text": "# 6.10 as printed (excerpt)\n:importingForPropertyPercentage a dqv:Metric ;\n    dqv:expectedDataType xsd:double ;\n    dqv:inDimension  :completeness .\n:completenessGain a dqv:Dimension ;\n    skos:prefLabel \"Completeness Gain\"@en ;\n    dqv:inCategory :complementationGain .",
+   "file": "cases/o22/dqv610.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The only declared dimension (completenessGain) has no metric, and the metric points to a dimension (completeness) that is never declared.",
+    "output": "### rdflib 7.6.0\n# q1\ncompletenessGain\n# q2\nimportingForPropertyPercentage completeness\n",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same two findings.",
+    "output": "# q1\n?d\n<http://example.org/completenessGain>\n# q2\n?m\t?d\n<http://example.org/importingForPropertyPercentage>\t<http://example.org/completeness>\n",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools show the printed example leaves the metric attached to an undeclared dimension while the declared dimension has no metric."
+ },
+ "VOID-DQV-O24": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The property list of DUV 7.5 checked against the vocabulary file",
+   "text": "duv:performedBy  duv:hasFeedback  duv:hasRating  duv:hasUsage  duv:refersTo  duv:hasDistributor  duv:hasUsageTool\n# is each term declared (has an rdf:type) in duv.ttl?",
+   "file": "cases/o24/duv.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "performedBy, which section 7.5 lists, is not declared in the vocabulary file; hasFeedback, which 7.5 omits, is.",
+    "output": "performedBy False\nhasFeedback True",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same: performedBy false, hasFeedback true.",
+    "output": "### Jena ARQ 3.13.1 (property, declared in duv.ttl?)\n?p\t?declared_in_file\n<http://www.w3.org/ns/duv#performedBy>\tfalse",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The machine-readable DUV file does not declare duv:performedBy, which section 7.5 documents, so a user following the text uses a term the vocabulary does not know."
+ },
+ "VOID-DQV-O26": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DUV Examples 4, 5 and 6 as printed (with the DUV namespace table), checked by queries",
+   "text": "# Example 4\n:comment1 a duv:UserFeedback ;\n  oa:hasBody \"This list is missing stop 3\"^^xsd:string ; ...\n# Example 5\n:rating1 a duv:RatingFeedback ;\n  oa:hasBody :good ; oa:hasTarget :stops-2015-05-05 ; ...\n# Example 6\n:route-vis a duv:Usage ;\n  duv:refersTo :stops-2015-05-05.csv .   # a dcat:Distribution\n:route-calculator a duv:UsageTool ;\n  dct:identifier \"http://dx.doi.org/10.0902/1975.16\"^^xsd:anyURI .\n:localresident foaf:Name \"Alan Law\" .",
+   "file": "cases/o26/all.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "All three examples load; the queries show string bodies in Example 4, oa:hasBody instead of duv:hasRating in Example 5, refersTo pointing to a distribution and an identifier on the tool in Example 6. Its FOAF vocabulary list has no term 'Name' (only 'name').",
+    "output": "Ex4: oa:hasBody is a plain literal (not an oa:TextualBody) | comment1 | This list is missing stop 3\nEx5: RatingFeedback uses oa:hasBody for the rating | rating1 | http://example.org/good\nEx6: duv:refersTo points to a dcat:Distribution | route-vis | http://example.org/stops-2015-05-05.csv\nFOAF[Name]: term 'Name' not in namespace 'http://xmlns.com/foaf/0.1/'",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same findings from the same queries.",
+    "output": "\"Ex4: oa:hasBody is a plain literal (not an oa:TextualBody)\"\t<http://example.org/comment2>\t\"Are tab delimited formats also available?\"\n\"Ex4: oa:hasBody is a plain literal (not an oa:TextualBody)\"\t<http://example.org/comment1>\t\"This list is missing stop 3\"\n\"Ex5: RatingFeedback uses oa:hasBody for the rating\"\t<http://example.org/rating1>\t<http://example.org/good>\n\"Ex6: duv:refersTo points to a dcat:Distribution\"\t<http://example.org/route-vis>\t<http://example.org/stops-2015-05-05.csv>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The examples parse, and queries confirm each inconsistency with the usage notes: literal feedback bodies, a rating given as a plain body, a usage pointing at a distribution, and foaf:Name that is not a FOAF term."
+ },
+ "VOID-DQV-O27": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "DUV Examples 4, 5, 6 asked whether they contain any usage",
+   "text": "ASK { { ?s duv:hasUsage ?o } UNION { ?s a duv:Usage } }",
+   "file": "cases/o26/ask_usage.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Only Example 6 contains a usage; Example 5 (the rating feedback) does not.",
+    "output": "Example 4: False\nExample 5: False\nExample 6: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same answers.",
+    "output": "Example 4: Ask => No\nExample 5: Ask => No\nExample 6: Ask => Yes",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The wrong cross-reference has no effect on software; running the examples only confirms that the usage example is Example 6, not Example 5."
+ },
+ "VOID-DQV-O28": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "vCard 2.7 names as printed versus the file name, with the vCard file loaded",
+   "text": "@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .\n@prefix : <http://example.org/> .\n# names exactly as printed in vCard section 2.7\n:org1 a vcard:Organization ;\n    vcard:organization-name \"KAUST\" ;\n    vcard:organizational-unit \"Computer Science\" .\n--- same with the name from the file:\n:org2 a vcard:Organization ;\n    vcard:organization-unit \"Computer Science\" .",
+   "file": "cases/o28/data_printed.ttl, cases/o28/data_file.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib + owlrl",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "The printed name is not a vCard term, so nothing is inferred; the file's name is a sub-property of organization-name, so the unit is also reported as an organization name.",
+    "output": "data_printed.ttl organization-name values after OWL RL closure: [('org1', 'KAUST')]\n   term vcard:organizational-unit declared in vcard.ttl: False\ndata_file.ttl organization-name values after OWL RL closure: [('org2', 'Computer Science')]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena infer (RDFS)",
+    "version": "3.13.1",
+    "behaviour": "Same: no inferred organization-name for the printed name, one for the file's name.",
+    "output": "<http://example.org/org1> <http://www.w3.org/2006/vcard/ns#organizational-unit> \"Computer Science\" .\n<http://example.org/org2> <http://www.w3.org/2006/vcard/ns#organization-unit> \"Computer Science\" .\n<http://example.org/org2> <http://www.w3.org/2006/vcard/ns#organization-name> \"Computer Science\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The names printed in the vCard tables (hasHonorifixSuffix, organizational-unit, hasOrganizationalUnit) are not in the vocabulary file, and data written with them gets none of the vocabulary's inferences."
+ },
+ "VOID-DQV-O29": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "vcard.ttl (with the org / organization-name equivalence that section 4 omits) and one organisation",
+   "text": "# in the vCard file\n<#org> a owl:ObjectProperty; owl:equivalentProperty <#organization-name>.\n<#organization-name> a owl:DatatypeProperty; rdfs:range xsd:string.\n# data\n:o1 a vcard:Organization ; vcard:organization-name \"KAUST\" .",
+   "file": "cases/o29/vcard_file.ttl, cases/o29/data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "OWL API 4.5.29 (ROBOT 1.9.11), profile checker",
+    "version": "4.5.29",
+    "behaviour": "Silently drops the equivalence between the object property and the data property: the file with and without it gives exactly the same 103 logical axioms and the same two (unrelated) OWL 2 DL violations.",
+    "output": "merged axioms=694 logical=103\nOWL 2 DL: inProfile=false violations=2\nmerged axioms=694 logical=103",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib + owlrl",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "Applies the equivalence anyway: it derives a vcard:org triple whose value is the string, an object property with a literal; without the equivalence nothing is derived.",
+    "output": "vcard_file.ttl -> triples with vcard:org as predicate after OWL RL closure: [('o1', 'KAUST')]\nvcard_noorg.ttl -> triples with vcard:org as predicate after OWL RL closure: []",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The OWL API drops the axiom that equates an object property with a data property (not OWL 2 DL), while the OWL RL rule engine applies it and produces an object-property triple with a literal.",
+  "summary": "The equivalence of vcard:org with the data property vcard:organization-name, which section 4 leaves out, is treated in opposite ways by the two tools; the other two points (Kind restriction, missing deprecation of Email) were not tested."
+ },
+ "VOID-DQV-O30": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "vCard 3 JSON-LD example with the context saved from the stated address",
+   "text": "\n{\n  \"@context\": \"http://www.w3.org/2006/vcard/ns\",\n  \"@id\": \"http://example.com/me/corky\",\n  \"@type\": \"Individual\",\n  \"fn\": \"Corky Crystal\",\n  \"nickname\": \"Corks\",\n  \"hasEmail\": \"mailto:corky@example.com\",\n  \"hasAddress\": {\n    \"@type\": \"Home\",\n    \"country-name\": \"Australia\",\n    \"locality\": \"WonderCity\",\n    \"postal-code\": \"5555\",\n    \"street-address\": \"111 Lake Drive\"\n  },\n  \"hasTelephone\": {\n    \"@type\": [ \"Home\", \"Voice\" ],\n    \"hasValue\": \"tel:+61755555555\"\n  }\n}\n           ",
+   "file": "cases/o30/corky.jsonld, corky.inline.jsonld, corky.vocab.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "With the saved context it yields one triple, a type with a made-up IRI; with an added @vocab it yields 14 triples but hasEmail is the string \"mailto:...\", not an IRI.",
+    "output": "### jsonld.js on corky.jsonld -> quads: 1\n<http://example.com/me/corky> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/Individual> .\n<http://example.com/me/corky> <http://www.w3.org/2006/vcard/ns#hasEmail> \"mailto:corky@example.com\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "3.13.1",
+    "behaviour": "Same one triple with the saved context; with @vocab 14 triples, e-mail again a string, and the graph is not equal to the Turtle version.",
+    "output": "<http://example.com/me/corky> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <file://./cases/o30/Individual> .\n<http://example.com/me/corky> <http://www.w3.org/2006/vcard/ns#hasEmail> \"mailto:corky@example.com\" .\nmodels are unequal",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same: one triple with the saved context, and not isomorphic to the Turtle graph even with @vocab (Turtle and RDF/XML versions agree, 14 triples each).",
+    "output": "Turtle triples: 14  RDF/XML triples: 14  isomorphic(Turtle,RDF/XML): True\ncorky.inline.jsonld -> triples: 1  isomorphic to Turtle: False\ncorky.vocab.jsonld -> triples: 14  isomorphic to Turtle: False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As printed, the JSON-LD example produces a single meaningless triple in jsonld.js, Jena and rdflib; even with a vocabulary mapping the e-mail address and phone number become strings, unlike the other serialisations."
+ },
+ "VOID-DQV-O32": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "vcard.ttl plus the vCard 3 example reduced to the e-mail address",
+   "text": "@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n# the vCard 3 example (Turtle), reduced to the e-mail address\nvcard:hasEmail a owl:ObjectProperty .   # repeated here because the OWL API reads each file on its own\n<http://example.com/me/corky> a vcard:Individual ;\n    vcard:hasEmail <mailto:corky@example.com> .",
+   "file": "cases/o32/corky.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "1.4.5.456",
+    "behaviour": "Infers that the e-mail address is a vcard:Email, the class the file marks as deprecated.",
+    "output": "hermit entailed type mailto:corky@example.com http://www.w3.org/2006/vcard/ns#Email = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "4.0.4",
+    "behaviour": "Same entailment.",
+    "output": "jfact entailed type mailto:corky@example.com http://www.w3.org/2006/vcard/ns#Email = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib + owlrl",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "Same: the address gets type vcard:Email, and the file's owl:deprecated true on it is present.",
+    "output": "types of mailto:corky@example.com: ['vcard:Email']\nvcard:Email owl:deprecated: [rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean'))]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every recommended use of hasEmail makes the address a member of vcard:Email, which the same vocabulary declares deprecated; three reasoners derive it."
+ },
+ "VOID-DQV-X1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "VoID 5.2 example as printed, queried in both directions",
+   "text": "@prefix void: <http://rdfs.org/ns/void#> .\n@prefix : <http://example.org/> .\n# VoID 5.2, as printed (\"The example expresses that the DBpedia dataset contains a linkset ...\")\n:DBpedia_Geonames a void:Linkset;\n    void:target :DBpedia;\n    void:target :Geonames;\n    void:subset :DBpedia;\n    void:triples 252000;\n    .",
+   "file": "cases/x1/printed.ttl, intended.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The printed example makes the linkset the container: no dataset contains a linkset, but the linkset contains DBpedia. Only the reversed version answers 'DBpedia contains a linkset'.",
+    "output": "# printed.ttl / q.rq (a dataset contains a linkset)\n0 result(s)\n# printed.ttl / q2.rq (a linkset contains something)\n1 result(s)\n   DBpedia_Geonames DBpedia",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same answers.",
+    "output": "# printed.ttl / q.rq (a dataset contains a linkset)\n?whole\t?part\n# printed.ttl / q2.rq (a linkset contains something)\n?whole\t?part\n<http://example.org/DBpedia_Geonames>\t<http://example.org/DBpedia>",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT with the VoID vocabulary",
+    "version": "1.4.5.456",
+    "behaviour": "Finds both the printed and the reversed version consistent, so nothing flags the reversal.",
+    "output": "hermit consistent=true\nhermit consistent=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The printed triple states that the linkset contains DBpedia, the reverse of the sentence beside it, and no tool notices because both directions are consistent."
+ },
+ "VOID-DQV-X2": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "VoID vocabulary files searched for the typo",
+   "text": "# the HTML index says: void:feature  'A void:TechnicalFeature supported by a void:Datset.'\n# query both machine-readable VoID vocabularies for literals containing 'Datset'",
+   "file": "cases/x2/q2.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Neither vocabulary file contains the typo; the related comments say void:Dataset.",
+    "output": "# void-lov-2011-03-06.n3\n216 triples\nTechnicalFeature | A technical feature of a void:Dataset, such as a supported RDF serialization format.\nuriSpace | A URI that is a common string prefix of all the entity URIs in a void:Dataset.\nliterals containing the typo \"Datset\": 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same: no literal with the typo.",
+    "output": "# void-lov-2011-03-06.n3\n?term\t?comment\n<http://rdfs.org/ns/void#TechnicalFeature>\t\"A technical feature of a void:Dataset, such as a supported RDF serialization format.\"\n<http://rdfs.org/ns/void#uriSpace>\t\"A URI that is a common string prefix of all the entity URIs in a void:Dataset.\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The misspelling 'void:Datset' occurs only in the HTML index; the machine-readable vocabularies are correct, so no software is affected."
+ }
+}

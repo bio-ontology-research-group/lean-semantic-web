@@ -1,0 +1,10 @@
+Prefix(:=<http://example.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://example.org/o17>
+Declaration(Class(:Set)) Declaration(DataProperty(:hasIRI)) Declaration(NamedIndividual(:x)) Declaration(NamedIndividual(:y))
+FunctionalDataProperty(:hasIRI) DataPropertyRange(:hasIRI xsd:anyURI)
+EquivalentClasses(:Set DataSomeValuesFrom(:hasIRI DatatypeRestriction(xsd:anyURI xsd:pattern "example\.org")))
+ClassAssertion(:Set :x)
+DataPropertyAssertion(:hasIRI :x "example.org"^^xsd:anyURI)
+)

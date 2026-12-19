@@ -1,0 +1,13 @@
+@prefix : <http://example.org/o6#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+<http://example.org/o6> a owl:Ontology .
+ontolex:denotes a owl:ObjectProperty . ontolex:sense a owl:ObjectProperty . ontolex:reference a owl:ObjectProperty .
+# a class that names "has some sense"; entailed for every entry with a denotation iff denotes is EQUIVALENT to the chain
+:HasSense owl:equivalentClass [ a owl:Restriction ; owl:onProperty ontolex:sense ; owl:someValuesFrom owl:Thing ] .
+# e1: only a direct denotation
+:e1 a ontolex:LexicalEntry ; ontolex:denotes :c1 .
+# e2: sense + reference, no direct denotation written
+:e2 a ontolex:LexicalEntry ; ontolex:sense :s2 . :s2 ontolex:reference :c2 .

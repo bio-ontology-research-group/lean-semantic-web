@@ -1,0 +1,8 @@
+pydid 0.5.3
+Example 32 as printed (no id) -> REJECTED: ValueError Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Field required [type=missing, input_value={'@context': ['https://ww...SqEJ0ZtsWFpj7YSPGEk'}}]}, input_type=dict] |     For further information visit https://errors.pydantic.dev/2.14/v/missing
+Example 32 with id added -> ACCEPTED; id = did:example:123 ; vm ids = ['did:example:123#key-0', 'did:example:123#key-1', 'did:example:123#key-2', 'did:example:123#key-3']
+Example 9 (authentication '#key-1') -> ACCEPTED; id = did:example:123456789abcdefghi ; vm ids = ['did:example:123456789abcdefghi#key-1']
+relative verificationMethod id '#key-1' (DID 1.1 5.2 form) -> ACCEPTED; id = did:example:123456789abcdefghi ; vm ids = ['#key-1']
+absolute ids, authentication '#key-1' -> ACCEPTED; id = did:example:123456789abcdefghi ; vm ids = ['did:example:123456789abcdefghi#key-1']
+absolute vm id, authentication 'key-1' (relative path ref) -> REJECTED: AttributeError 'str' object has no attribute '__dict__'
+authentication 'not a url at all' -> REJECTED: AttributeError 'str' object has no attribute '__dict__'

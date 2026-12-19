@@ -1,0 +1,561 @@
+{
+ "DID-CORE-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DID Core Example 32 as printed (no id) and the JSON-LD box of Figure 4",
+   "text": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2018/v1\",\n    \"https://w3id.org/security/suites/x25519-2019/v1\",\n    \"https://w3id.org/security/suites/secp256k1-2019/v1\",\n    \"https://w3id.org/security/suites/jws-2020/v1\"\n  ],\n  \"verificationMethod\": [\n    {\n      \"id\": \"did:example:123#key-0\",\n      \"type\": \"Ed25519VerificationKey2018\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyBase58\": \"3M5RCDjPTWPkKSN3sxUmmMqHbmRPegYP1tjcKyrDbt9J\"\n  ... (rest: three more verification methods; there is no top-level \"id\" member; Example 31 in cases/ex31.json is likewise without id)",
+   "file": "cases/ex32.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Refused Example 32 and Example 31 as printed because the document has no id; accepted the Figure 4 JSON box and read its id as a full DID.",
+    "output": "ex31 as printed: REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Field required [type=missing, input_value={'@context': ['https://ww...H\nex32 as printed: REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Field required [type=missing, input_value={'@context': ['https://ww...S\nFigure 4 JSON-LD box: ACCEPTED, id = did:example:123 authentication = ['did:example:123#keys-1']",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expanded Example 32 without complaint (a document without id is just an unnamed node); it does not check DID conformance.",
+    "output": "## Example 32 (no id)\njsonld.js expand ok; top-level keys: [[\"https://w3id.org/security#verificationMethod\"]]",
+    "cluster": "B"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same as jsonld.js: expanded Example 32 without complaint.",
+    "output": "## Example 32 (no id)\npyld 3.3.0 expand ok; top-level keys: [['https://w3id.org/security#verificationMethod']]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The only tool that checks DID document conformance rejects the two examples; the JSON-LD processors do not check conformance at all, so they just process the examples.",
+  "summary": "The one DID document library tested rejects Examples 31 and 32 because they lack the required id, as the audit says; the Figure 4 JSON boxes are fine, and no tool reads the data model box that says example:123."
+ },
+ "DID-CORE-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 9 with a relative authentication reference, and a variant with a relative verification method id",
+   "text": "{\n  \"@context\": [\"https://www.w3.org/ns/did/v1\", \"https://w3id.org/security/suites/ed25519-2020/v1\"],\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"verificationMethod\": [{\n    \"id\": \"did:example:123456789abcdefghi#key-1\",\n    \"type\": \"Ed25519VerificationKey2020\",\n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n  }],\n  \"authentication\": [\"#key-1\"]\n}",
+   "file": "cases/ex9.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepted the relative reference '#key-1' (and a relative verification method id) as valid, without resolving it.",
+    "output": "Example 9 (authentication '#key-1') -> ACCEPTED; id = did:example:123456789abcdefghi ; vm ids = ['did:example:123456789abcdefghi#key-1']\nrelative verificationMethod id '#key-1' (DID 1.1 5.2 form) -> ACCEPTED; id = did:example:123456789abcdefghi ; vm ids = ['#key-1']",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Resolved '#key-1' against the DID to the absolute DID URL did:example:123456789abcdefghi#key-1 (base set to the DID).",
+    "output": "## ex9 base=did:example:123456789abcdefghi\n{\"authentication\":[{\"@id\":\"did:example:123456789abcdefghi#key-1\"}],\"vm_id\":\"did:example:123456789abcdefghi#key-1\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same as jsonld.js; relative values become absolute DID URLs.",
+    "output": "## ex9\n{\"authentication\":[{\"@id\":\"did:example:123456789abcdefghi#key-1\"}],\"vm_id\":\"did:example:123456789abcdefghi#key-1\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All tools accept the relative '#key-1' form of Example 9 although the tables literally ask for the DID URL syntax of 3.2; they silently read it as the section on relative DID URLs allows."
+ },
+ "DID-CORE-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DID Core Example 17 with the single context https://www.w3.org/ns/did/v1",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/did/v1\",\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"keyAgreement\": [\n    \"did:example:123456789abcdefghi#keys-1\",\n    {\n      \"id\": \"did:example:123#zC9ByQ8aJs8vrNXyDhPHHNNMSHPcaSgNpjjsBYpMMjsTdS\",\n      \"type\": \"X25519KeyAgreementKey2019\",\n      \"controller\": \"did:example:123\",\n      \"publicKeyMultibase\": \"z9hFgmPVfmBZwRvFEyniQDBkz9LmV7gDEqytWyGZLmDXE\"\n    }\n  ]\n}",
+   "file": "cases/ex17.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expanded the document and silently dropped publicKeyMultibase from the embedded X25519 key, as the context does not define it.",
+    "output": "{\"keyAgreement_embedded_node_keys\":[[\"@id\",\"@type\",\"https://w3id.org/security#controller\"]]}\n(properties of the embedded key node after expansion: no publicKeyMultibase)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same: publicKeyMultibase is gone from the expanded node.",
+    "output": "{\"keyAgreement_embedded_node_keys\":[[\"@id\",\"@type\",\"https://w3id.org/security#controller\"]]}\n(properties of the embedded key node after expansion: no publicKeyMultibase)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Expanding Example 17 with the only context it declares drops the key material (publicKeyMultibase) in both JSON-LD processors, so the example loses its keys as the audit predicts."
+ },
+ "DID-CORE-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "DID URL with a non-ASCII hl value, and verification methods with malformed publicKeyMultibase",
+   "text": "did:example:123?hl=héllo        did:example:123?hl=☃\ndid:example:123?hl=a%20b\npublicKeyMultibase: \"not multibase at all!!\", \"z0OIl\", \"\", \"éé\"",
+   "file": "cases/o9.py"
+  },
+  "impls": [
+   {
+    "tool": "did-resolver",
+    "version": "6.0.0",
+    "behaviour": "Refused the DID URLs whose hl value contains non-ASCII characters; accepted the percent-encoded one.",
+    "output": "\"did:example:123?hl=héllo\" did-resolver parse -> null\n\"did:example:123?hl=☃\" did-resolver parse -> null\n\"did:example:123?hl=a%20b\" did-resolver parse -> {\"did\":\"did:example:123\",\"method\":\"example\",\"id\":\"123\",\"didUrl\":\"did:example:123?hl=a%20b\",\"query\":\"hl=a%20b\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepted every hl value including non-ASCII ones, and accepted any string as publicKeyMultibase.",
+    "output": "'did:example:123?hl=héllo' -> parsed, query = {'hl': 'héllo'}\n'did:example:123?hl=☃' -> parsed, query = {'hl': '☃'}\npublicKeyMultibase 'not multibase at all!!' -> ACCEPTED by pydid",
+    "cluster": "B"
+   },
+   {
+    "tool": "ed25519-multikey",
+    "version": "1.3.1",
+    "behaviour": "Key import rejected the malformed multibase values (a check of the key type, not of the DID document rule).",
+    "output": "ed25519-multikey publicKeyMultibase \"not multibase at all!!\" -> REJECTED: \"publicKeyMultibase\" must be a multibase, base58-encoded string.\ned25519-multikey publicKeyMultibase \"\" -> REJECTED: The \"publicKeyMultibase\" property is required.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The ASCII rule on hl is enforced by one parser and ignored by the other; for publicKeyMultibase the document-level library checks nothing and only a key-import library checks the value.",
+  "summary": "A parser that follows the ASCII rule on hl refuses non-ASCII values while the document library accepts them, and the multibase rule is checked by key libraries but not by the document library."
+ },
+ "DID-CORE-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "JSON numbers 1000, 1000.0, 1e3, 1E+3, 1.5, 12345678901234567890 in one object",
+   "text": "{\"@context\":{\"@vocab\":\"https://ex/#\"},\"@id\":\"did:example:1\",\"i\":1000,\"f\":1000.0,\"e\":1e3,\"e2\":1E+3,\"frac\":1.5,\"big\":12345678901234567890}",
+   "file": "cases/nums.json"
+  },
+  "impls": [
+   {
+    "tool": "PyLD (Python json)",
+    "version": "3.3.0",
+    "behaviour": "Read 1e3 and 1000.0 as decimal numbers (double); only 1000 stays an integer.",
+    "output": "pyld e -> [{\"@value\": 1000.0}]\npyld f -> [{\"@value\": 1000.0}]\npyld i -> [{\"@value\": 1000}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Go encoding/json",
+    "version": "go1.24.4",
+    "behaviour": "Treats 1e3 and 1000.0 as not integers (not readable as an integer).",
+    "output": "go json.Number i = 1000 ; Int64() ok: true\ngo json.Number f = 1000.0 ; Int64() ok: false\ngo json.Number e = 1e3 ; Int64() ok: false",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js (JS JSON.parse)",
+    "version": "9.0.0",
+    "behaviour": "Cannot tell 1e3, 1000.0 and 1000 apart: all three come out as the integer 1000.",
+    "output": "jsonld.js e -> [{\"@value\":1000}]\njsonld.js f -> [{\"@value\":1000}]\njsonld.js i -> [{\"@value\":1000}]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Python and Go treat a number written with an exponent or a decimal point as a double, while JavaScript-based software reads 1e3 as the plain integer 1000.",
+  "summary": "The same JSON number 1e3 is a double in Python and Go but an integer in JavaScript, so the integer/double rows of 6.2.2 give different results depending on the parser; no tool implements 6.2.2 itself, so this is shown through JSON and JSON-LD parsers."
+ },
+ "DID-CORE-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "JSON object with the member id twice",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/did/v1\"],\"id\":\"did:example:111\",\"id\":\"did:example:222\",\"service\":[{\"id\":\"did:example:111#s\",\"type\":\"X\",\"serviceEndpoint\":\"https://a.example/\"}]}",
+   "file": "cases/dupkey.json"
+  },
+  "impls": [
+   {
+    "tool": "Python json + pydid",
+    "version": "3.12.12 / 0.5.3",
+    "behaviour": "Silently kept the last value.",
+    "output": "python json.loads: id = did:example:222\npydid on that: id = did:example:222",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node JSON.parse + jsonld.js",
+    "version": "v20.19.2 / 9.0.0",
+    "behaviour": "Silently kept the last value.",
+    "output": "node v20.19.2 JSON.parse: id = did:example:222\njsonld.js expand: @id = did:example:222",
+    "cluster": "A"
+   },
+   {
+    "tool": "jq, Go, Ruby",
+    "version": "1.7 / 1.24.4 / 3.3.8",
+    "behaviour": "All silently kept the last value.",
+    "output": "jq jq-1.7: id = \"did:example:222\"\ngo encoding/json: err = <nil> id = did:example:222\nruby 3.3.8 JSON 2.7.2: id = did:example:222",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every parser silently keeps the last of two equal member names; none reports an error as a strict reading of 'non-conforming documents' might require."
+ },
+ "DID11-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Figure 3 JSON box; the data model box writes the id as example:123",
+   "text": "{\n  \"@context\": [\"https://www.w3.org/ns/did/v1\"],\n  \"id\": \"did:example:123\",\n  \"verificationMethod\": [{\n    \"id\": \"did:example:123#keys-1\",\n    \"controller\": \"did:example:123\",\n    \"type\": \"Ed25519VerificationKey2018\",\n    \"publicKeyBase58\": \"H3C2AVvLMv6gmMNam3uVA\"\n  }],\n  \"authentication\": [\"did:example:123#keys-1\"]\n}",
+   "file": "cases/fig4_ld.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepts did:example:123 as the id; rejects example:123 (the data model box value) as not a DID.",
+    "output": "id as in the JSON boxes: did:example:123 -> ACCEPTED, id = did:example:123\nid as in the data model box: example:123 -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Value error, Unable to parse DID example:123 [type=value_error, input_value='example:123', input_type=str] |",
+    "cluster": "A"
+   },
+   {
+    "tool": "did-resolver",
+    "version": "6.0.0",
+    "behaviour": "Parses did:example:123 as a DID; example:123 is not a DID (returns null).",
+    "output": "\"did:example:123\" did-resolver parse -> {\"did\":\"did:example:123\",\"method\":\"example\",\"id\":\"123\",\"didUrl\":\"did:example:123\"}\n\"example:123\" did-resolver parse -> null",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expands the JSON-LD box with id did:example:123 (the data model box is not machine-readable).",
+    "output": "## Figure 4 JSON-LD box",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All tools treat the id as a full DID (did:example:123) and reject the printed data model value example:123, so only the figure text is wrong, not any behaviour."
+ },
+ "DID11-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Verification method with id '#key-1' (Example 15 form)",
+   "text": "{\n  \"@context\": [\"https://www.w3.org/ns/did/v1\", \"https://w3id.org/security/suites/ed25519-2020/v1\"],\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"verificationMethod\": [{\n    \"id\": \"#key-1\",\n    \"type\": \"Ed25519VerificationKey2020\",\n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"\n  }],\n  \"authentication\": [\"#key-1\"]\n}",
+   "file": "cases/ex15rel.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepted the relative verification method id '#key-1', as section 5.2 allows.",
+    "output": "relative verificationMethod id '#key-1' (DID 1.1 5.2 form) -> ACCEPTED; id = did:example:123456789abcdefghi ; vm ids = ['#key-1']",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Resolved '#key-1' to did:example:123456789abcdefghi#key-1 (base set to the DID).",
+    "output": "## ex15rel base=did:example:123456789abcdefghi",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same as jsonld.js.",
+    "output": "## ex15rel",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All tools follow the 5.2 sentence (DID URL or relative DID URL) and accept '#key-1', ignoring the narrower table cell."
+ },
+ "DID11-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Documents with a string where a set is expected, a repeated set item, a number as id, plus JSON numbers and repeated member names",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/did/v1\"],\"id\":\"did:example:123\",\"authentication\":[\"did:example:123#k\",\"did:example:123#k\"],\"alsoKnownAs\":\"did:example:456\",\"controller\":7}",
+   "file": "cases/o7_types.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Rejected a string where a set is required and a number as id; kept both copies of a repeated set item.",
+    "output": "repeated set item in authentication (same string twice) -> ACCEPTED; authentication = ['did:example:123#k', 'did:example:123#k'] ; alsoKnownAs = None\nauthentication is a single string, not an array -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | authentication |   Input should be a valid list [type=list_type, inp\nid is the number 5 -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Input should be a valid string [type=string_type, input_value",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepted the same shapes: a single string becomes a one-item set, a number becomes a plain value, repeated items are kept.",
+    "output": "{\"alsoKnownAs\":[{\"@id\":\"did:example:456\"}],\"authentication\":[\"did:example:123#k\",\"did:example:123#k\"],\"controller\":[{\"@value\":7}]}",
+    "cluster": "B"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same as jsonld.js.",
+    "output": "{\"alsoKnownAs\":[{\"@id\":\"did:example:456\"}],\"authentication\":[\"did:example:123#k\",\"did:example:123#k\"],\"controller\":[{\"@value\":7}]}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The DID library refuses JSON values of the wrong type while JSON-LD processors coerce them; exponent numbers and repeated members are handled as in the tests of the 1.0 passages.",
+  "summary": "Because 6.2.2 is silent on a JSON type that does not fit the data model type, the strict DID library rejects such documents and the JSON-LD processors accept them; repeated member names and 1e3 behave as in the DID Core tests (last value wins; JavaScript reads 1e3 as an integer)."
+ },
+ "DID11-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "DID with upper-case scheme or method name",
+   "text": "DID:example:123\nDid:example:123\ndid:EXAMPLE:123\ndid:example:ABC   (control: upper case in the identifier is allowed)",
+   "file": "cases/o8"
+  },
+  "impls": [
+   {
+    "tool": "did-resolver",
+    "version": "6.0.0",
+    "behaviour": "Rejected DID:example:123, Did:example:123 and did:EXAMPLE:123; accepted upper case in the method-specific id.",
+    "output": "did-resolver parse \"DID:example:123\" -> rejected (null)\ndid-resolver parse \"did:EXAMPLE:123\" -> rejected (null)\ndid-resolver parse \"did:example:ABC\" -> accepted",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Same: upper-case prefix or method name is refused.",
+    "output": "@web5/dids Did.parse \"DID:example:123\" -> rejected (null)\n@web5/dids Did.parse \"Did:example:123\" -> rejected (null)\n@web5/dids Did.parse \"did:EXAMPLE:123\" -> rejected (null)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Same: refused.",
+    "output": "'DID:example:123' -> rejected: Unable to parse DID DID:example:123\n'did:EXAMPLE:123' -> rejected: Unable to parse DID did:EXAMPLE:123\n'did:example:ABC' -> accepted",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three parsers treat did: and the method name as lower case only, although the ABNF as written would also match DID:example:123."
+ },
+ "DID11-O9": {
+  "effect": "untestable",
+  "reason": "Purely editorial: a wrong word in a sentence of explanation; no implementation reads it. Checked the saved CID 1.0 text: 2.3 is 'Verification Relationships' and 2.2 is 'Verification Methods', so the sentence points to the right section with the wrong noun.",
+  "input": {
+   "label": "Text of section 5.3 and the two cited headings",
+   "text": "Controlled Identifiers v1.0 (saved copy), section headings:\nclass=\"secno\">2.2 </bdi>Verification Methods\nclass=\"secno\">2.3 </bdi>Verification Relationships\nDID 1.1 section 5.3 sentence (saved copy): ### 5.3 Verification Relationships\n\nA DID document can express verification relationships, as defined\nin Section 2.3: Verification\nRelationships of the Controlled Identifiers v1.0 specification. See\nSection 2.3: Verification\nRelationships of the Controlled Identifiers v1.0 specification for a description of\nverification methods.",
+   "file": "outputs/DID11-O9.evidence.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "This is a wrong word in a cross-reference ('verification methods' where 'relationships' is meant); no software input can show it, but the saved Controlled Identifiers text confirms section 2.3 is titled Verification Relationships."
+ },
+ "DID11-O15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK resolved with X25519 key derivation, compared with the test vector",
+   "text": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK\n(test vector: one verificationMethod, X25519 method embedded in keyAgreement)",
+   "file": "cases/key1.mjs"
+  },
+  "impls": [
+   {
+    "tool": "key-did-resolver",
+    "version": "4.0.0",
+    "behaviour": "Output has one verification method and the X25519 key embedded in keyAgreement, exactly as the example and test vector print.",
+    "output": "== key-did-resolver (decentralized-identity)\n  verificationMethod ids: [\"z6MkhaXgBZDv.. Ed25519VerificationKey2018\"]\n  keyAgreement: [\"EMBEDDED z6LSj72tK8br.. X25519KeyAgreementKey2019\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Implements the written algorithm: two verification methods (Ed25519 and X25519) and keyAgreement holding only a reference to the X25519 id.",
+    "output": " publicKeyFormat Ed25519VerificationKey2020 error: none\n  verificationMethod: [\"z6MkhaXgBZDv.. Ed25519VerificationKey2020\",\"z6LSj72tK8br.. X25519KeyAgreementKey2020\"]\n  keyAgreement: [\"ref z6LSj72tK8brWgZja8NLRwPigth2T9QRiG1uH9oKZuKjdh9p\"]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "One resolver reproduces the printed test vector (embedded key agreement method); another follows the algorithm (method listed in verificationMethod, referenced from keyAgreement).",
+  "summary": "The two did:key resolvers produce different documents for the same did:key, one matching the printed example and one matching the written algorithm, so the example and the algorithm really disagree."
+ },
+ "DID11-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "The X25519 key of the test vector, encoded with the codec 0xec as one byte and as a varint",
+   "text": "z6LSj72tK8brWgZja8NLRwPigth2T9QRiG1uH9oKZuKjdh9p  (test vector)\nz2DEccBvzCZnMsM6Co9Whmj2PmdaYjapmW4YCCPCqTLo7UA  (0xec as a single byte + key)",
+   "file": "cases/key3.mjs"
+  },
+  "impls": [
+   {
+    "tool": "multiformats",
+    "version": "14.0.8",
+    "behaviour": "The varint form (ec 01 + key) reproduces the test vector exactly; the literal single-byte form gives a different string.",
+    "output": "literal reading (multicodecValue 0xec as one byte + key): z2DEccBvzCZnMsM6Co9Whmj2PmdaYjapmW4YCCPCqTLo7UA\nvarint reading (ec 01 + key):                           z6LSj72tK8brWgZja8NLRwPigth2T9QRiG1uH9oKZuKjdh9p == test vector: true",
+    "cluster": "A"
+   },
+   {
+    "tool": "key-did-resolver",
+    "version": "4.0.0",
+    "behaviour": "Refuses the did:key built the literal way (invalidDid) and accepts the varint form.",
+    "output": "## O18 case: X25519 header as raw single byte 0xec (literal reading of 17) \n   key-did-resolver 4.0.0: error = invalidDid ",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Same: literal single-byte header is refused, varint header accepted.",
+    "output": "## O18 case: X25519 header as raw single byte 0xec (literal reading of 17) \n   @web5/dids 1.2.0: error = invalidDid ; msg=invalidDid: Invalid multibase identifier: z2DEccBvzCZnMsM6Co9Whmj2PmdaYjapmW4YCC",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every implementation uses the varint codec header (ec 01) that reproduces the test vector and rejects the single-byte reading of the sentence, so the missing word 'varint' has no practical effect."
+ },
+ "DID11-O18": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "did:key values that are not valid: bad base58 characters, base64url with prefix u, raw single-byte codec, empty value",
+   "text": "did:key:z0OIl0OIl\ndid:key:u7QEub8zjZwHceRSI4NCxdFzB4zpMHJ_MQcY700Pbvglw5g\ndid:key:z2DTYLUEG8fdXVQQ7mNGgh917Ft7fGA2kpKkewvPK8TWAMK\ndid:key:z",
+   "file": "cases/key3.mjs"
+  },
+  "impls": [
+   {
+    "tool": "key-did-resolver",
+    "version": "4.0.0",
+    "behaviour": "Returns the error code invalidDid for all of these.",
+    "output": "## O18 case: not base58-btc characters after z \n   key-did-resolver 4.0.0: error = invalidDid ",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Returns the error code invalidDid for all of these, with a message about the multibase identifier.",
+    "output": "## O18 case: not base58-btc characters after z \n   @web5/dids 1.2.0: error = invalidDid ; msg=invalidDid: Invalid multibase identifier: z0OIl0OIl",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-method-key",
+    "version": "5.3.0",
+    "behaviour": "Throws a generic 'Unsupported multibaseMultikeyHeader' error for all of these; no error code from the specification.",
+    "output": "## O18 case: not base58-btc characters after z \n   digitalbazaar did-method-key 5.3.0: THROWS Error: Unsupported \"multibaseMultikeyHeader\", \"z0OI\".",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Two resolvers answer with the error code invalidDid; the third throws an unspecific exception with no error code.",
+  "summary": "Since the text names no error for undecodable values, two resolvers choose invalidDid and one throws a plain exception, so callers see different failures."
+ },
+ "DID11-O19": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "did:web identifiers with empty and odd path segments",
+   "text": "did:web:example.com:\ndid:web:example.com::alice\ndid:web:example.com:..:secret\ndid:web:example.com:user:alice   (control)",
+   "file": "cases/web1.mjs"
+  },
+  "impls": [
+   {
+    "tool": "web-did-resolver",
+    "version": "3.2.0",
+    "behaviour": "Refuses an empty path segment anywhere (invalidDid); builds the URL otherwise.",
+    "output": "did:web:example.com:\n   web-did-resolver: error=invalidDid url=(no request) \ndid:web:example.com::alice\n   web-did-resolver: error=invalidDid url=(no request) ",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Refuses a trailing empty segment but accepts '::' and builds https://example.com//alice/did.json.",
+    "output": "did:web:example.com:\n   @web5/dids      : error=invalidDid url=(no request)\ndid:web:example.com::alice\n   @web5/dids      : error=none url=https://example.com//alice/did.json",
+    "cluster": "B"
+   },
+   {
+    "tool": "@digitalbazaar/did-method-web",
+    "version": "1.0.1",
+    "behaviour": "Accepts both and builds https://example.com//did.json and https://example.com//alice/did.json.",
+    "output": "did:web:example.com:               ACCEPTED id=did:web:example.com:; url=https://example.com//did.json\ndid:web:example.com::alice         ACCEPTED id=did:web:example.com::alice; url=https://example.com//alice/did.json",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Three resolvers give three answers for an empty path segment (refuse both, refuse only the trailing one, accept both), because 'path' is not defined in the ABNF.",
+  "summary": "Since the ABNF never defines path, resolvers disagree about whether an empty segment such as 'example.com::alice' is valid and what URL it maps to."
+ },
+ "DID11-O20": {
+  "effect": "untestable",
+  "reason": "No open-source did:web implementation applies the rule: web-did-resolver 3.2.0, @web5/dids 1.2.0 and @digitalbazaar/did-method-web 1.0.1 (the three found on npm that resolve did:web; searched npm and PyPI) accept a document with the 1.0 context, only the 1.1 context, an unrelated context or none, so the context requirement is not implemented anywhere to compare.",
+  "input": {
+   "label": "did:web document with only the DID 1.1 context",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/did/v1.1\"],\"id\":\"did:web:example.com\",\"verificationMethod\":[...]}",
+   "file": "cases/web2.mjs"
+  },
+  "impls": [
+   {
+    "tool": "web-did-resolver",
+    "version": "3.2.0",
+    "behaviour": "Accepted documents with the 1.0 context, the 1.1 context, an unrelated context and no context; no context rule.",
+    "output": "@context = only DID 1.1 context\n   web-did-resolver: error=none ",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Same: accepts every variant.",
+    "output": "@context = only DID 1.1 context\n   @web5/dids      : error=none",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-method-web",
+    "version": "1.0.1",
+    "behaviour": "Same: accepts every variant.",
+    "output": "only DID 1.1 context       ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Three did:web resolvers never look at @context at all, so the rule that a document must contain the DID 1.0 context cannot be observed."
+ },
+ "DID11-O21": {
+  "effect": "untestable",
+  "reason": "No open-source did:web implementation enforces the absolute-URL rule: web-did-resolver 3.2.0, @web5/dids 1.2.0 and @digitalbazaar/did-method-web 1.0.1 all accept relative DID URLs ('#k') in the served document, so there is no enforcing implementation to compare and the lower-case 'must' has no observable effect.",
+  "input": {
+   "label": "did:web document with relative DID URLs",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/did/v1\"],\"id\":\"did:web:example.com\",\"verificationMethod\":[{\"id\":\"#k\",...}],\"authentication\":[\"#k\"]}",
+   "file": "cases/web2.mjs"
+  },
+  "impls": [
+   {
+    "tool": "web-did-resolver",
+    "version": "3.2.0",
+    "behaviour": "Accepted documents with relative DID URLs.",
+    "output": "authentication uses relative '#k'\n   web-did-resolver: error=none ",
+    "cluster": "A"
+   },
+   {
+    "tool": "@web5/dids",
+    "version": "1.2.0",
+    "behaviour": "Accepted documents with relative DID URLs.",
+    "output": "authentication uses relative '#k'\n   @web5/dids      : error=none",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-method-web",
+    "version": "1.0.1",
+    "behaviour": "Accepted documents with relative DID URLs.",
+    "output": "relative authentication '#k'   ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json\nrelative vm id '#k'            ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Three did:web resolvers accept relative DID URLs in the document, so the lower-case 'must' is not enforced by any of them."
+ }
+}

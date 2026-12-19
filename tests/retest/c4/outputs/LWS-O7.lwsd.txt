@@ -1,0 +1,42 @@
+$ POST container notes
+HTTP/1.1 201 Created
+access-control-allow-origin: *
+access-control-allow-methods: GET, HEAD, POST, PUT, PATCH, DELETE, QUERY, OPTIONS
+access-control-allow-headers: Accept, Authorization, Content-Type, DPoP, If-Match, If-None-Match, Link, Range, Slug, Origin, Depth, Prefer, Content-Digest, Signature, Signature-Input, X-LWS-Purpose
+access-control-expose-headers: Accept-Patch, Accept-Post, Accept-Query, Accept-Ranges, Allow, Content-Length, Content-Range, Content-Type, ETag, Last-Modified, Link, Location, Updates-Via, WAC-Allow, WWW-Authenticate, X-Cost, X-Balance, X-Pay-Currency
+access-control-allow-credentials: true
+access-control-max-age: 86400
+link: <http://localhost:3126/lws/-/meta/notes/>; rel="linkset"; type="application/linkset+json", <https://www.w3.org/ns/lws#Container>; rel="type", <http://localhost:3126/lws/>; rel="https://www.w3.org/ns/lws#storage", <http://localhost:3126/lws/>; rel="up"
+location: http://localhost:3126/lws/notes/
+etag: "da39a3ee5e6b4b0d"
+content-length: 0
+Date: Sat, 19 Dec 2026 08:53:12 GMT
+$ POST resource
+HTTP/1.1 201 Created
+access-control-allow-origin: *
+access-control-allow-methods: GET, HEAD, POST, PUT, PATCH, DELETE, QUERY, OPTIONS
+access-control-allow-headers: Accept, Authorization, Content-Type, DPoP, If-Match, If-None-Match, Link, Range, Slug, Origin, Depth, Prefer, Content-Digest, Signature, Signature-Input, X-LWS-Purpose
+access-control-expose-headers: Accept-Patch, Accept-Post, Accept-Query, Accept-Ranges, Allow, Content-Length, Content-Range, Content-Type, ETag, Last-Modified, Link, Location, Updates-Via, WAC-Allow, WWW-Authenticate, X-Cost, X-Balance, X-Pay-Currency
+access-control-allow-credentials: true
+access-control-max-age: 86400
+link: <http://localhost:3126/lws/-/meta/notes/list.txt>; rel="linkset"; type="application/linkset+json", <https://www.w3.org/ns/lws#DataResource>; rel="type", <http://localhost:3126/lws/>; rel="https://www.w3.org/ns/lws#storage", <http://localhost:3126/lws/notes/>; rel="up"
+location: http://localhost:3126/lws/notes/list.txt
+etag: "1b120c3e2e856cb6"
+content-length: 0
+Date: Sat, 19 Dec 2026 08:53:12 GMT
+$ GET container
+access-control-allow-credentials: true
+access-control-max-age: 86400
+link: <http://localhost:3126/lws/-/meta/notes/>; rel="linkset"; type="application/linkset+json", <https://www.w3.org/ns/lws#Container>; rel="type", <http://localhost:3126/lws/>; rel="https://www.w3.org/ns/lws#storage", <http://localhost:3126/lws/>; rel="up"
+etag: "e24d60c948f46db0"
+vary: Accept
+content-type: application/lws+json; charset=utf-8
+content-length: 226
+Date: Sat, 19 Dec 2026 08:53:12 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"@context":"https://www.w3.org/ns/lws/v1","id":"/lws/notes/","type":"Container","totalItems":1,"items":[{"type":"DataResource","id":"/lws/notes/list.txt","format":"text/plain","size":9,"modified":"2026-12-19T08:53:12.687Z"}]}$ GET root
+Keep-Alive: timeout=72
+
+{"@context":"https://www.w3.org/ns/lws/v1","id":"/lws/","type":"Container","totalItems":1,"items":[{"type":"Container","id":"/lws/notes/"}]}

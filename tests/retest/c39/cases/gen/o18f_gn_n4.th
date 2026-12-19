@@ -1,0 +1,20 @@
+%prefix(: <file://./cases/o18f.dol?>)%
+logic OWL.ELQL-ALC
+spec gn_n4 =
+Ontology:
+
+Class: <file://o18f.dol?HumanBeing_target>
+	EquivalentTo:
+		<file://o18f.dol?Person_source>
+
+Class: <file://o18f.dol?Person_source>
+	EquivalentTo:
+		<file://o18f.dol?HumanBeing_target>
+
+Class: <file://o18f.dol?Woman_source>
+	EquivalentTo:
+		<file://o18f.dol?Woman_target>
+
+Class: <file://o18f.dol?Woman_target>
+	EquivalentTo:
+		<file://o18f.dol?Woman_source>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#" xmlns:ex="http://example.org/vocab#">
+<attribution>
+  <issuedby src="http://authority.example.org/company.rdf#me" />
+  <abouthosts>example.org</abouthosts>
+</attribution>
+<dr>
+  <iriset><includehosts>square.example.org</includehosts></iriset>
+  <descriptorset><ex:shape>square</ex:shape></descriptorset>
+  <tagset><tag>box</tag></tagset>
+</dr>
+</powder>

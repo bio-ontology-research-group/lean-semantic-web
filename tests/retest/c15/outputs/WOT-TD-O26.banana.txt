@@ -1,0 +1,6 @@
+### o26b.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0 []
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0 []
+o26b.td.json ajv 8.20.0 VALID
+node-wot td-tools 0.9.0 parseTD: accepted, title = NotASecuritySchemeThing

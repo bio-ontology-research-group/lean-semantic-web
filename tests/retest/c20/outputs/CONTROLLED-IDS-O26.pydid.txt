@@ -1,0 +1,2 @@
+pydid same_key -> REJECTED: Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot verificationMethod.0   Value error, Found properties ; only one is allowed [type=value_error, input_value={'id': 'did:exam
+pydid different_keys -> REJECTED: Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot verificationMethod.0   Value error, Found properties ; only one is allowed [type=value_error, input_value={'id': 'did:exam

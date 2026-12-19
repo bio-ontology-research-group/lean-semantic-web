@@ -1,0 +1,3 @@
+$ eyeleng --data data.ttl group_by_count.srl
+1 :n 1 .
+2 :n 2 .

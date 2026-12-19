@@ -1,0 +1,57 @@
+prov 3.3.1
+## cases/PROV-N-O1.control.provn
+-- PROV-N out
+document
+  default <http://example.org/d/>
+  prefix ex <http://example.org/>
+  prefix tr <http://www.w3.org/TR/>
+  
+  entity(e)
+  activity(a, -, -)
+  wasGeneratedBy(ex:g1; e, a, 2011-11-16T16:00:00)
+endDocument
+-- Turtle out
+@prefix : <http://example.org/d/> .
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:e a prov:Entity ;
+    prov:qualifiedGeneration ex:g1 .
+
+:a a prov:Activity .
+
+ex:g1 a prov:Generation ;
+    prov:activity :a ;
+    prov:atTime "2011-11-16T16:00:00"^^xsd:dateTime .
+
+
+## cases/PROV-N-O1.intended.provn
+-- PROV-N out
+document
+  default <http://example.org/d/>
+  prefix ex <http://example.org/>
+  prefix tr <http://www.w3.org/TR/>
+  
+  entity(e)
+  activity(a, -, -)
+  wasGeneratedBy(ex:g1; tr:WD-prov-dm-20111215, a, -)
+endDocument
+-- Turtle out
+@prefix : <http://example.org/d/> .
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix tr: <http://www.w3.org/TR/> .
+
+:e a prov:Entity .
+
+tr:WD-prov-dm-20111215 prov:qualifiedGeneration ex:g1 .
+
+:a a prov:Activity .
+
+ex:g1 a prov:Generation ;
+    prov:activity :a .
+
+
+## cases/PROV-N-O1.line.provn
+ERROR ProvNSyntaxError line 7, column 31: expected a time for prov:time, found 'tr:WD-prov-dm-20111215'

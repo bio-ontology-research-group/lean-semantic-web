@@ -1,0 +1,1 @@
+{"@context":["https://www.w3.org/ns/did/v1"],"id":"did:example:123","authentication":["did:example:123#k","did:example:123#k"],"alsoKnownAs":"did:example:456","controller":7}

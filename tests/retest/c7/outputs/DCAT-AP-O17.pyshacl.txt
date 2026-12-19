@@ -1,0 +1,46 @@
+@prefix : <https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <http://ex.org/ds1> ;
+            sh:resultMessage "Less than 1 values on <http://ex.org/ds1>->dct:title" ;
+            sh:resultPath dct:title ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path dct:title ;
+                    sh:severity sh:Violation ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <http://ex.org/ds1> ;
+            sh:resultMessage "Less than 1 values on <http://ex.org/ds1>->dct:description" ;
+            sh:resultPath dct:description ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path dct:description ;
+                    sh:severity sh:Violation ] ],
+        [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode <http://ex.org/thing> ;
+                    sh:resultMessage "The node is either a Catalog, Dataset or a DataService" ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                    sh:sourceShape :DcatResource_Shape ;
+                    sh:value <http://ex.org/thing> ] ;
+            sh:focusNode <http://ex.org/rec2> ;
+            sh:resultMessage "Value does not conform to Shape :DcatResource_Shape. See details for more information." ;
+            sh:resultPath foaf:primaryTopic ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape [ sh:maxCount 1 ;
+                    sh:minCount 1 ;
+                    sh:node :DcatResource_Shape ;
+                    sh:path foaf:primaryTopic ;
+                    sh:severity sh:Violation ] ;
+            sh:value <http://ex.org/thing> ] .

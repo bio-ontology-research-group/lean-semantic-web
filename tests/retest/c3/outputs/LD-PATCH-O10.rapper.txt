@@ -1,0 +1,7 @@
+rapper: Parsing URI file://./cases/o10-example24.ttl with parser turtle and base URI http://example.org/doc/
+rapper: Serializing with serializer ntriples and base URI http://example.org/doc/
+rapper: Error -  - The namespace prefix in "foaf:name" was not declared.
+rapper: Error - URI http://example.org/doc/:0 - Failed to convert qname foaf:name to URI
+rapper: Error - URI http://example.org/doc/:0 - syntax error, unexpected end of file, expecting a or URI literal or QName
+rapper: Failed to parse file cases/o10-example24.ttl turtle content
+rapper: Parsing returned 0 triples

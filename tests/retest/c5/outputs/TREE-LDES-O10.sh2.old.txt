@@ -1,0 +1,6 @@
+# actor-init-ldes-client 4.0.9, sh2
+<http://example.org/m1> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z" .
+<http://example.org/m1> <http://example.org/a> "A-value" .
+<http://example.org/m1> <http://example.org/b> "B-value" .
+<http://example.org/m1> <http://example.org/c> "C-value-not-in-any-shape" .
+

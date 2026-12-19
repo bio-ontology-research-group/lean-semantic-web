@@ -1,0 +1,17 @@
+uri-template 1.3.0 | uritemplate 4.2.0
+[O6] TEMPLATE {x,}  VARS {"x": "1"}
+   uri_template  : '1,'
+   uritemplate   : '1'
+[O6] TEMPLATE {x,,y}  VARS {"x": "1", "y": "2"}
+   uri_template  : ERROR IndexError string index out of range
+   uritemplate   : '1,2'
+[O6] TEMPLATE {,x}  VARS {"x": "1"}
+   uri_template  : ',1'
+   uritemplate   : ',1'
+[O6] TEMPLATE {}  VARS {"x": "1"}
+   uri_template  : ERROR ExpansionInvalidError Bad expansion: {}
+   uritemplate   : '{}'
+[O6] TEMPLATE {x,y,}  VARS {"x": "1", "y": "2"}
+   uri_template  : '1,2,'
+   uritemplate   : '1,2'
+

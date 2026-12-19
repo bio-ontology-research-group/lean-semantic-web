@@ -1,0 +1,12 @@
+format-version: 1.4
+ontology: t14
+
+[Term]
+id: T:0000001  
+name: foo   
+comment: bar	
+is_a: T:0000002   
+
+[Term]
+id: T:0000002
+name: y

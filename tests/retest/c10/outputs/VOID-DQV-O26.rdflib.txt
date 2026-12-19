@@ -1,0 +1,8 @@
+### rdflib 7.6.0
+Ex4: oa:hasBody is a plain literal (not an oa:TextualBody) | comment1 | This list is missing stop 3
+Ex4: oa:hasBody is a plain literal (not an oa:TextualBody) | comment2 | Are tab delimited formats also available?
+Ex5: RatingFeedback uses oa:hasBody for the rating | rating1 | http://example.org/good
+Ex6: duv:refersTo points to a dcat:Distribution | route-vis | http://example.org/stops-2015-05-05.csv
+Ex6: UsageTool carries a dct:identifier | route-calculator | http://example.org/route-calculator
+FOAF[Name]: term 'Name' not in namespace 'http://xmlns.com/foaf/0.1/'
+FOAF[name]: found in rdflib FOAF namespace

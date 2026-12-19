@@ -1,0 +1,14 @@
+N3-O16_impliedBy.n3 OK
+    @prefix : <http://example.org/>.
+    @prefix log: <http://www.w3.org/2000/10/swap/log#>.
+    
+    :rex a :Poodle.
+    :fifi a :Poodle.
+    :rex a :Loved.
+    :fifi a :Loved.
+    {
+        _:sk_0 a :Animal.
+    } log:impliedBy {
+        _:sk_0 a :Dog.
+    }.
+    

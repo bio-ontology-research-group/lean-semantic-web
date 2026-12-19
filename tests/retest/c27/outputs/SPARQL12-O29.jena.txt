@@ -1,0 +1,48 @@
+{ "head": {
+    "vars": [ "plain" , "str" , "t1" , "t2" , "t3" , "t4" ]
+  } ,
+  "results": {
+    "bindings": [
+      { 
+        "plain": { "type": "literal" , "value": "x" } ,
+        "str": { "type": "literal" , "value": "x" } ,
+        "t1": {
+          "type": "triple" , 
+          "value": {
+            "subject":  { "type": "uri" , "value": "http://example.org/a" } ,
+            "predicate": { "type": "uri" , "value": "http://example.org/p" } ,
+            "object":   { "type": "literal" , "value": "x" }
+          }
+        } ,
+        "t2": {
+          "type": "triple" , 
+          "value": {
+            "subject":  { "type": "uri" , "value": "http://example.org/a" } ,
+            "predicate": { "type": "uri" , "value": "http://example.org/q" } ,
+            "object":   { "type": "literal" , "value": "y" }
+          }
+        } ,
+        "t3": {
+          "type": "triple" , 
+          "value": {
+            "subject":  { "type": "uri" , "value": "http://example.org/a" } ,
+            "predicate": { "type": "uri" , "value": "http://example.org/r" } ,
+            "object":   { "type": "literal" , "xml:lang": "en" , "value": "z" }
+          }
+        } ,
+        "t4": {
+          "type": "triple" , 
+          "value": {
+            "subject":  { "type": "uri" , "value": "http://example.org/a" } ,
+            "predicate": { "type": "uri" , "value": "http://example.org/s" } ,
+            "object":   { "type": "literal" , "datatype": "http://www.w3.org/2001/XMLSchema#integer" , "value": "5" }
+          }
+        }
+      }
+    ]
+  }
+}
+
+real	0m1.013s
+user	0m2.976s
+sys	0m0.186s

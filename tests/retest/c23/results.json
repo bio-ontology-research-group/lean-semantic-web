@@ -1,0 +1,428 @@
+{
+ "VCALM-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "query set: two named groups plus one ungrouped query",
+   "text": "{\n  \"query\": [\n    {\"type\": \"QueryByExample\", \"group\": \"g1\", \"credentialQuery\": {\"example\": {\"@context\": [\"https://www.w3.org/ns/credentials/v2\"], \"type\": \"AlumniCredential\"}}},\n    {\"type\": \"QueryByExample\", \"group\": \"g2\", \"credentialQuery\": {\"example\": {\"@context\": [\"https://www.w3.org/ns/credentials/v2\"], \"type\": \"LibraryCardCredential\"}}},\n    {\"type\": \"QueryByExample\", \"credentialQuery\": {\"example\": {\"@context\": [\"https://www.w3.org/ns/credentials/v2\"], \"type\": \"EmployeeCredential\"}}}\n  ],\n  \"challenge\": \"c1\", \"domain\": \"example.com\"\n}",
+   "file": "cases/VCALM-O15.vpr.json"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/web-wallet (npm)",
+    "version": "15.12.0, its own matching code run in Node with browser-only helper modules replaced by stand-ins",
+    "behaviour": "Treats the queries without a group as one more group next to the named groups. When the wallet holds only the first group's credential, the first group is satisfied and the ungrouped query is not, so the ungrouped query is not a condition on every answer.",
+    "output": "wallet holds credentials of type: AlumniCredential\ngroup \"g1\": AlumniCredential: 1 match(es) -> group satisfied: true\ngroup \"g2\": LibraryCardCredential: 0 match(es) -> group satisfied: false\ngroup (undefined, i.e. no group value): EmployeeCredential: 0 match(es) -> group satisfied: false\ngroups handled separately: g1, g2, undefined | group returned as the default result: EmployeeCredential",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only grouped-query implementation that could be run treats ungrouped queries as one more alternative group (one of the two readings of 3.4.2); no second implementation exists, so no disagreement could be shown."
+ },
+ "VCALM-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 10 verbatim: two DIDAuthentication queries, the second with \"required\": false",
+   "text": "{\n  \"query\": [{\n    \"type\": \"DIDAuthentication\",\n    \"acceptedMethods\": [{\"method\": \"key\"}, {\"method\": \"web\"}],\n    \"acceptedCryptosuites\": [{\"cryptosuite\": \"ecdsa-rdfc-2019\"}]\n  }, {\n    \"type\": \"DIDAuthentication\",\n    \"required\": false,\n    \"acceptedMethods\": [{\"method\": \"key\"}, {\"method\": \"web\"}],\n    \"acceptedCryptosuites\": [{\"cryptosuite\": \"bbs-2023\"}]\n  }],\n  \"challenge\": \"zLEwtBYgQVNR4tyeo\",\n  \"domain\": \"didauth.example\"\n}",
+   "file": "cases/VCALM-O16.ex10.json"
+  },
+  "impls": [
+   {
+    "tool": "@interop/wallet-request (npm)",
+    "version": "0.7.0",
+    "behaviour": "Gives the member `required` no meaning (no code reads it) and refuses the whole example because it holds two DID authentication queries.",
+    "output": "== VCALM-O16.ex10.json\nqueriesOf: kept 2 of 2 queries\nclassifyRequest -> THROWS: More than one DIDAuthentication found, exiting.",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv with the VCALM request schema",
+    "version": "8.20.0",
+    "behaviour": "Accepts the example once the query type is read as a string; `required` is an unknown extra member and has no effect.",
+    "output": "[query type: string] VCALM-O16.ex10.json -> VALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool gives `required: false` on a query any effect, and the wallet refuses Example 10 outright because it has two DID authentication queries."
+ },
+ "VCALM-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 9 verbatim: prose says did:web, query lists only method \"key\"",
+   "text": "{\n  \"query\": [{\n    \"type\": \"DIDAuthentication\",\n    \"acceptedMethods\": [{\"method\": \"key\"}],\n    \"acceptedCryptosuites\": [{\"cryptosuite\": \"ecdsa-rdfc-2019\"}]\n  }],\n  \"challenge\": \"99612b24-63d9-11ea-b99f-4f66f3e4f81a\",\n  \"domain\": \"example.com\"\n}",
+   "file": "cases/VCALM-O17.ex9.json"
+  },
+  "impls": [
+   {
+    "tool": "@interop/wallet-request (npm)",
+    "version": "0.7.0",
+    "behaviour": "Reads only the query: a wallet that can present a did:key holder is accepted, one that can present only did:web is refused. The prose about DID Web plays no part.",
+    "output": "classifyRequest -> didAuth = true , credential queries = 0\ndidAuthMethodSupported with wallet DID methods [\"key\"] -> true\ndidAuthMethodSupported with wallet DID methods [\"web\"] -> false\ndidAuthMethodSupported with wallet DID methods [\"key\",\"web\"] -> true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The wallet follows the query (key only), not the prose that speaks of DID Web, so the example as printed asks for the wrong thing."
+ },
+ "VCALM-O18": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 32 request: credentialQuery written as an array",
+   "text": "{\n  \"query\": [\n    {\"type\": \"DIDAuthentication\", \"acceptedMethods\": [{\"method\": \"key\"}]},\n    {\"type\": \"QueryByExample\",\n     \"credentialQuery\": [{\n       \"reason\": \"We require a verifiable credential to pass this test\",\n       \"example\": {\"@context\": [\"https://www.w3.org/ns/credentials/v2\", \"https://www.w3.org/ns/credentials/examples/v2\"], \"type\": \"UniversityDegreeCredential\"}\n     }]}\n  ],\n  \"domain\": \"https://localhost:18443\"\n}",
+   "file": "cases/VCALM-O18.ex32vpr.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Python) with the VCALM request schema",
+    "version": "4.26.0",
+    "behaviour": "Rejects: credentialQuery must be a single object (the schema also rejects the query type, see X1).",
+    "output": "VCALM-O18.ex32vpr.json -> INVALID: 'DIDAuthentication' is not of type 'array' at /query/0/type; 'QueryByExample' is not of type 'array' at /query/1/type; [{'reason': 'We require a verifiable credential to pass this test', 'example': {'@context': ['https://www.w3.org/ns/credentials/v2', 'https://www.w3.org/ns/credentials/examples/v2'], 'type': 'UniversityDegreeCredential'}}] is not of type 'object' at /query/1/credentialQuery",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv with the same schema, query type read as a string",
+    "version": "8.20.0",
+    "behaviour": "Rejects: credentialQuery must be an object.",
+    "output": "[query type: string] VCALM-O18.ex32vpr.json -> INVALID: data/query/1/credentialQuery must be object",
+    "cluster": "A"
+   },
+   {
+    "tool": "@interop/wallet-request (npm)",
+    "version": "0.7.0",
+    "behaviour": "Accepts an array of credential queries and treats it as one query with its detail objects.",
+    "output": "classifyRequest -> didAuth = true , credential queries = 1\ncredentialQueriesOf -> array of 1 detail object(s)",
+    "cluster": "B"
+   },
+   {
+    "tool": "@bedrock/vc-delivery (npm)",
+    "version": "7.22.0",
+    "behaviour": "Accepts the whole Example 32 step list, including the array form.",
+    "output": "Example 32 \"steps\" object checked against vc-delivery steps() schema -> VALID ",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Schema validators follow 3.4.2 (a single object) and refuse Example 32; the wallet and the workflow server accept the array form that the example uses.",
+  "summary": "Example 32 is refused by validators that follow the text of 3.4.2 but accepted by the software that handles real requests."
+ },
+ "VCALM-O20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 1: zcap with expires and created = 2027-06-30T16:45:73Z",
+   "text": "{\n  \"@context\": [\"https://w3id.org/zcap/v1\", \"https://w3id.org/security/suites/ed25519-2020/v1\"],\n  \"id\": \"urn:uuid:cdc77118-6bfa-11ec-aceb-10bf48838a41\",\n  \"expires\": \"2027-06-30T16:45:73Z\",\n  \"proof\": {\"type\": \"Ed25519Signature2020\", \"created\": \"2026-06-30T16:45:73Z\"}\n}",
+   "file": "cases/VCALM-O20.zcap.json"
+  },
+  "impls": [
+   {
+    "tool": "Python datetime / dateutil / isodate / rdflib",
+    "version": "3.12 / 4.0.0 / 0.7.2 / 7.6.0",
+    "behaviour": "All refuse the value: seconds must be 0 to 59; rdflib marks it ill-typed.",
+    "output": "value expires 2027-06-30T16:45:73Z\n  datetime.fromisoformat -> ERROR ValueError second must be in 0..59\n  dateutil.parser.isoparse -> ERROR ValueError second must be in 0..59\n  isodate.parse_datetime -> ERROR ValueError second must be in 0..59\n  rdflib xsd:dateTime ill_typed = True  python value = None",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Date, ajv-formats, @bedrock/validation date schema",
+    "version": "20.19.2 / 3.0.1 / 7.4.1",
+    "behaviour": "All refuse the value (Date.parse gives NaN, both schemas say invalid).",
+    "output": "value expires 2027-06-30T16:45:73Z\n  Date.parse -> NaN\n  ajv-formats date-time -> INVALID\n  @bedrock/validation w3cDateTime schema -> INVALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "Java java.time",
+    "version": "OpenJDK 21.0.11",
+    "behaviour": "Refuses: second of minute must be 0 to 59.",
+    "output": "2027-06-30T16:45:73Z Instant.parse -> ERROR Text '2027-06-30T16:45:73Z' could not be parsed at index 0\n2027-06-30T16:45:73Z OffsetDateTime.parse -> ERROR Text '2027-06-30T16:45:73Z' could not be parsed: Invalid value for SecondOfMinute (valid values 0 - 59): 73",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every date parser tried rejects the 73 seconds printed in Example 1, so the example cannot be used as written."
+ },
+ "VCALM-O21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "acceptedCryptosuites with the name used in Example 15",
+   "text": "[{\"cryptosuite\": \"eddsa-rdfc-2022\"}, {\"cryptosuite\": \"ed25519-2020\"}]",
+   "file": "cases/VCALM-O21.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@interop/wallet-request (npm)",
+    "version": "0.7.0",
+    "behaviour": "Picks the one suite it knows (eddsa-rdfc-2022) from the full list and ignores the unknown name; given only the unknown name it chooses nothing.",
+    "output": "@interop/wallet-request negotiateCryptosuite with acceptedCryptosuites = Example 15 whole list [eddsa-rdfc-2022, ed25519-2020] -> eddsa-rdfc-2022\n@interop/wallet-request negotiateCryptosuite with acceptedCryptosuites = Example 15 value {\"cryptosuite\":\"ed25519-2020\"} -> no suite chosen (undefined)\n@interop/wallet-request negotiateCryptosuite with acceptedCryptosuites = {\"cryptosuite\":\"eddsa-rdfc-2022\"} -> eddsa-rdfc-2022",
+    "cluster": "A"
+   },
+   {
+    "tool": "Digital Bazaar eddsa / ecdsa suite packages",
+    "version": "see COMMANDS",
+    "behaviour": "The registered names are eddsa-rdfc-2022 and ecdsa-rdfc-2019; ed25519-2020 is not a suite name.",
+    "output": "Cryptosuite names declared by the Digital Bazaar suites: eddsa package -> \"eddsa-rdfc-2022\" ; ecdsa package -> \"ecdsa-rdfc-2019\"\nDigital Bazaar Ed25519Signature2020 class: suite type = \"Ed25519Signature2020\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The wallet silently ignores the made-up suite name in Example 15 and works from the real one next to it, so the flaw has no effect in practice."
+ },
+ "VCALM-O22": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "failed presentation verification passed through the result builder",
+   "text": "verifyResult = {verified: false, presentationResult: {...}, credentialResults: [{verified: false, ...}]}",
+   "file": "cases/VCALM-O22.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm)",
+    "version": "7.22.0",
+    "behaviour": "Its result has only `verified` and `results`; it produces none of document, warnings, errors, credential or problemDetails.",
+    "output": "top-level members of the verification result built by @bedrock/vc-delivery: [\"verified\",\"results\"]\nmembers of results: [\"presentation\",\"credentials\"] ; members of one credential entry: [\"verified\",\"results\"]\nverified        present in output\ndocument        not produced\nwarnings        not produced\nerrors          not produced\ncredential      not produced\nproblemDetails  not produced",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one server implementation uses `verified` plus nested results and neither the names of Example 29 nor those of the response table, so the two printed vocabularies are not both in use."
+ },
+ "VCALM-O23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "step with verifiablePresentationRequest and redirectUrl",
+   "text": "steps.a = {verifiablePresentationRequest: {query: [{type: DIDAuthentication}], challenge: c1}, redirectUrl: https://example.com/done}",
+   "file": "cases/VCALM-O23.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) (stand-in only for the MongoDB storage module)",
+    "version": "7.22.0",
+    "behaviour": "Never sends both: while it waits for the client it sends only the request; with nothing to wait for it sends only the redirect.",
+    "output": "A. one step with verifiablePresentationRequest and redirectUrl, client input needed (call 1) => response {\"verifiablePresentationRequest\":{\"query\":[{\"type\":\"DIDAuthentication\"}],\"challenge\":\"c1\"}} | state active step a sequence 1\nB. same step, no client input needed (call 1) => response {\"redirectUrl\":\"https://example.com/done\"} | state complete step a sequence 1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server avoids the contradictory response by sending either the request or the redirect, never both, although the text would allow both."
+ },
+ "VCALM-O24": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "steps a/b with nextStep and redirectUrl variations",
+   "text": "A: {redirectUrl, nextStep: b}\nB: a.nextStep = b, b.nextStep = a\nC: a.nextStep = nowhere (undefined step)\nD: templated step returning nextStep from a variable",
+   "file": "cases/VCALM-O24.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) (stand-in only for the MongoDB storage module)",
+    "version": "7.22.0",
+    "behaviour": "The last step is simply the one without nextStep. redirectUrl together with nextStep is refused; a loop runs until a 100-step limit; a nextStep naming an undefined step is treated as an empty last step.",
+    "output": "A. step with nextStep and redirectUrl (call 1) => ERROR DataError \"Only the last step of a workflow can use \\\"redirectUrl\\\".\" httpStatus 500\nB. two steps pointing at each other (a->b->a), nothing waits for the client (call 1) => ERROR DataError \"Maximum step count exceeded.\" httpStatus 500\nC. nextStep names a step that does not exist (call 1) => response {} | state complete step nowhere sequence 2\nD. templated step that chooses nextStep from a variable (go=\"b\") (call 1) => response {} | state complete step b sequence 2",
+    "cluster": "A"
+   },
+   {
+    "tool": "@bedrock/vc-delivery (npm) step schema",
+    "version": "7.22.0",
+    "behaviour": "The configuration schema accepts nextStep with redirectUrl and nextStep naming a missing step; only running the step catches them.",
+    "output": "step with nextStep = 'b' and redirectUrl                                       -> ACCEPTED\nstep with only redirectUrl                                                     -> ACCEPTED\nstep with nextStep pointing to a step that is not defined                      -> ACCEPTED",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The server takes 'final step' to mean 'no nextStep', checks it only while running, and stops loops after 100 steps; a dangling nextStep silently ends the exchange."
+ },
+ "VCALM-O25": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "issueRequests with and without result",
+   "text": "A: [{credentialTemplateIndex: 0}]\nB: [{credentialTemplateIndex: 0, result: \"stored\"}]\nC: both requests in one step",
+   "file": "cases/VCALM-O25.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) (stand-in only for the MongoDB storage module)",
+    "version": "7.22.0",
+    "behaviour": "A credential with a result location is stored there and is not put in the presentation sent to the client; one without is delivered. The issuer call itself was a stand-in.",
+    "output": "B. one issue request with result \"stored\" => response sent to client {} | stored in exchange variables: {\"id\":\"urn:vc:stored\"}\nC. two issue requests, one of them with result \"stored\" => response sent to client {\"verifiablePresentation\":{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"type\":[\"VerifiablePresentation\"],\"verifiableCredential\":[{\"id\":\"urn:vc:delivered\"}]}} | stored in exchange variables: {\"id\":\"urn:vc:stored\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server does not deliver a credential that has a result location, which settles the point the text leaves open."
+ },
+ "VCALM-O26": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "variable names tried as result values",
+   "text": "\"x\"   \"/x\"   \"\"   \"/\"   \"x/y\"   \"/a/b\"",
+   "file": "cases/VCALM-O26.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm)",
+    "version": "7.22.0",
+    "behaviour": "A name without a leading slash is a top-level variable (also \"x/y\" as one literal key); a leading slash is a JSON pointer, so \"x\" and \"/x\" store in the same place; \"/\" is an error. The empty string counts as no result and the credential goes to the client.",
+    "output": "\"x\" => variables = {\"x\":\"V\"}\n\"/x\" => variables = {\"x\":\"V\"}\n\"\" => variables = {\"\":\"V\"}\n\"/\" => ERROR NotSupportedError Invalid variable name \"/\".\n\"x/y\" => variables = {\"x/y\":\"V\"}\n\"/a/b\" => variables = {\"a\":{\"b\":\"V\"}}\n\"/a/0\" => variables = {\"a\":[\"V\"]}",
+    "cluster": "A"
+   },
+   {
+    "tool": "@bedrock/vc-delivery (npm) (stand-in only for the MongoDB storage module)",
+    "version": "7.22.0",
+    "behaviour": "In a running step, a result of \"x\" or \"/x\" keeps the credential out of the client response; an empty string counts as no result and the credential goes to the client; \"/\" fails. (Issuer call was a stand-in.)",
+    "output": "   stored under result = \"x\"\nresult = \"x\" => response to client has credential: false | exchange variables: {\"results\":{},\"globals\":{\"workflow\":{\"id\":\"https://example.com/workflows/w1\"},\"exchange\":{\"id\":\"ex1\"},\"localExchangeId\":\"ex1\",\"exchangeId\":\"https://example.com/workflows/w1/exchanges/ex1\",\"exchanger\":{\"id\":\"https://example.com/workflows/w1\"}},\"x\":{\"id\":\"urn:vc:1\"}}\n   stored under result = \"/x\"\nresult = \"/x\" => response to client has credential: false | exchange variables: {\"results\":{},\"globals\":{\"workflow\":{\"id\":\"https://example.com/workflows/w1\"},\"exchange\":{\"id\":\"ex1\"},\"localExchangeId\":\"ex1\",\"exchangeId\":\"https://example.com/workflows/w1/exchanges/ex1\",\"exchanger\":{\"id\":\"https://example.com/workflows/w1\"}},\"x\":{\"id\":\"urn:vc:1\"}}\nresult = \"\" => response to client has credential: true | exchange variables: {\"results\":{},\"globals\":{\"workflow\":{\"id\":\"https://example.com/workflows/w1\"},\"exchange\":{\"id\":\"ex1\"},\"localExchangeId\":\"ex1\",\"exchangeId\":\"https://example.com/workflows/w1/exchanges/ex1\",\"exchanger\":{\"id\":\"https://example.com/workflows/w1\"}}}\n   storing under \"/\" failed: Invalid variable name \"/\".\nresult = \"/\" => ERROR NotSupportedError Invalid variable name \"/\".",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server settles the overlap by the leading slash and treats the empty string as 'no result'."
+ },
+ "VCALM-O27": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "repeated processing of one exchange",
+   "text": "A: exchange waiting for client input, three POSTs\nB: step completes at once, then a second POST\nC: two steps without waiting",
+   "file": "cases/VCALM-O27.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) (stand-in only for the MongoDB storage module)",
+    "version": "7.22.0",
+    "behaviour": "The sequence number goes up by one every time the exchange is saved: once per POST while waiting, once per step passed. A POST to a completed exchange is refused with 403.",
+    "output": "A. exchange waiting for client input, 3 POSTs with nothing new (call 1) => response {} | state active step a sequence 1\nA. exchange waiting for client input, 3 POSTs with nothing new (call 2) => response {} | state active step a sequence 2\nA. exchange waiting for client input, 3 POSTs with nothing new (call 3) => response {} | state active step a sequence 3\nB. step that completes immediately, then a 2nd POST to the completed exchange (call 1) => response {} | state complete step a sequence 1\nB. step that completes immediately, then a 2nd POST to the completed exchange (call 2) => ERROR NotAllowedError \"Exchange is complete\" httpStatus 403\nC. two steps, no input needed (a->b), single POST (call 1) => response {} | state complete step b sequence 2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server increases sequence by one on every save, which fills the gap in the text."
+ },
+ "VCALM-O28": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "exchange with expires in the past, read through the server's storage code",
+   "text": "expires = now - 1 hour (also: now + 1 hour as control)",
+   "file": "cases/VCALM-O28b.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) storage code, MongoDB collection replaced by a one-record fake",
+    "version": "7.22.0",
+    "behaviour": "An expired exchange is reported as not found (404); with a future expiry it is returned. The step-processing code alone does not refuse an expired exchange.",
+    "output": "expires 1 hour ago => get() ERROR NotFoundError \"Exchange not found.\" httpStatus 404\nexpires in 1 hour => get() returns exchange ex1 state active\nexpired, allowExpired:true => get() returns exchange ex1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server answers 404 Not Found for an expired exchange, a choice the text does not state."
+ },
+ "VCALM-O29": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "openId values with the three forms and combinations",
+   "text": "[[\"openId = {clientProfiles only}\", {\"openId\":{\"clientProfiles\":{\"p1\":{\"createAuthorizationRequest\":\"x\"}}}}],\n [\"openId = {createAuthorizationRequest only}\", {\"openId\":{\"createAuthorizationRequest\":\"x\"}}],\n [\"openId = {authorizationRequest only}\", {\"openId\":{\"authorizationRequest\":{\"client_id\":\"c\"}}}],\n [\"openId = {createAuthorizationRequest and authorizationRequest}\", {\"openId\":{\"createAuthorizationRequest\":\"x\",\"authorizationRequest\":{\"client_id\":\"c\"}}}],\n [\"openId = {createAuthorizationRequest and clientProfiles}\", {\"openId\":{\"createAuthorizationRequest\":\"x\",\"clientProfiles\":{\"p1\":{\"createAuthorizationRequest\":\"x\"}}}}],\n [\"openId = {} (nothing)\", {\"openId\":{}}],\n [\"openId = {unrelated: 1}\", {\"openId\":{\"unrelated\":1}}]]",
+   "file": "cases/VCALM-O29.json"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) workflow schema",
+    "version": "7.22.0",
+    "behaviour": "Applies the 'not both' rule per client profile and allows a clientProfiles form, which is what the table lists. Its step-level schema has a coding slip that makes it refuse the clientProfiles-only form.",
+    "output": "clientProfiles: profile with createAuthorizationRequest only       -> ACCEPTED\nclientProfiles: profile with authorizationRequest only             -> ACCEPTED\nclientProfiles: profile with both                                  -> REJECTED\nclientProfiles: profile with neither                               -> REJECTED\nopenId = {clientProfiles only}                                                 -> REJECTED",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one implementation reads the 'not both' rule as applying to each client profile, so the clientProfiles form is not excluded; its own step schema also has a slip."
+ },
+ "VCALM-O30": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "presentationSchema in both forms",
+   "text": "[[\"presentationSchema = {type: JsonSchema, jsonSchema: {...}}\", {\"presentationSchema\":{\"type\":\"JsonSchema\",\"jsonSchema\":{\"type\":\"object\"}}}],\n [\"presentationSchema = {type: AlternateFormat, other: ...} (no jsonSchema)\", {\"presentationSchema\":{\"type\":\"AlternateFormat\",\"other\":{\"x\":1}}}],\n [\"presentationSchema = {type: AlternateFormat} only\", {\"presentationSchema\":{\"type\":\"AlternateFormat\"}}],\n [\"presentationSchema = {type: JsonSchema} without jsonSchema\", {\"presentationSchema\":{\"type\":\"JsonSchema\"}}]]",
+   "file": "cases/VCALM-O30.json"
+  },
+  "impls": [
+   {
+    "tool": "@bedrock/vc-delivery (npm) workflow schema",
+    "version": "7.22.0",
+    "behaviour": "Only the JSON Schema form is supported: both type and jsonSchema are required, and an 'alternate format' without jsonSchema is refused, so the overlap never arises.",
+    "output": "presentationSchema = {type: JsonSchema, jsonSchema: {...}}                     -> ACCEPTED\npresentationSchema = {type: AlternateFormat, other: ...} (no jsonSchema)       -> REJECTED\npresentationSchema = {type: AlternateFormat} only                              -> REJECTED\npresentationSchema = {type: JsonSchema} without jsonSchema                     -> REJECTED",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server accepts only the JSON Schema form, so the overlap between the two alternatives has no effect."
+ },
+ "VCALM-O33": {
+  "effect": "untestable",
+  "reason": "Purely editorial (rendering artefacts in the endpoint table); no implementation consumes the table. The saved page was parsed to confirm the duplicate rows and the two 'Error: API Endpoint not defined' rows exist.",
+  "input": {
+   "label": "endpoint table of section 3.5 read with an HTML parser",
+   "text": "2 x GET /credentials/{id} | Issuer Coordinator, Holder Coordinator, Workflow Service | 3.2.2 Get a Specific Creden\n2 x DELETE /credentials/{id} | Issuer Coordinator, Holder Coordinator | 3.2.3 Delete a Specific Credential\n2 x GET /presentations | Gets list of presentations or verifiable presentations\n2 x POST /presentations | Creates a presentation and returns it in the response body.\n1 x POST /exchanges/ | Error: API Endpoint not defined - /exchanges/",
+   "file": "outputs/VCALM-O33.python-htmlparser.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The duplicated and 'Error: API Endpoint not defined' rows are really in the published page, but this is a page-rendering fault that no software reads or acts on."
+ },
+ "VCALM-X1": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "query with type as a string, and as an array",
+   "text": "{\"query\": [{\"type\": \"QueryByExample\", \"credentialQuery\": {\"reason\": \"r\", \"example\": {\"type\": \"UniversityDegreeCredential\"}}}], \"challenge\": \"c\", \"domain\": \"d\"}",
+   "file": "cases/VCALM-X1.query.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Python) with the VCALM request schema",
+    "version": "4.26.0",
+    "behaviour": "Requires the type of a query to be an array, so it rejects the string form that every example uses, and accepts the array form.",
+    "output": "VCALM-X1.query.json -> INVALID: 'QueryByExample' is not of type 'array' at /query/0/type\nVCALM-X1.arraytype.json -> VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv with the same schema",
+    "version": "8.20.0",
+    "behaviour": "Same: string type rejected, array type accepted.",
+    "output": "VCALM-X1.query.json -> INVALID: data/query/0/type must be array\nVCALM-X1.arraytype.json -> VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "@interop/wallet-request (npm)",
+    "version": "0.7.0",
+    "behaviour": "Needs the type to be a string: the string form is kept, the array form is silently dropped as not a query.",
+    "output": "queriesOf: kept 1 of 1 queries\nqueriesOf: kept 0 of 1 queries\nclassifyRequest -> didAuth = false , credential queries = 0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Schema validators follow the printed 'type [array]' and refuse the string form; the wallet follows the examples and drops array types.",
+  "summary": "Taken literally the printed table makes every example in the document invalid, while the wallet accepts only the string form."
+ }
+}

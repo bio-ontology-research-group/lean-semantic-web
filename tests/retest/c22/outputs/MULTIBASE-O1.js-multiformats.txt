@@ -1,0 +1,7 @@
+"F4D756C74696261736520697320617765736F6D6521205C6F2F" => base16upper -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+"BJV2WY5DJMJQXGZJANFZSAYLXMVZW63LFEEQFY3ZP" => base32upper -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+"zYAjKoNbau5KiqmHPmSxYCvn66dA1vLmwbt" => base58btc -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+"MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==" => base64pad -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+known prefixes: "0" "7" "9" "\u0000" "f" "F" "b" "v" "t" "T" "V" "c" "C" "B" "h" "k" "K" "z" "Z" "m" "M" "u" "U" "🚀"
+decoder restricted to the 9 rows of the draft Table 1, input "zYAjKoNb"...: decoded "Multibase is awesome! \\o/"
+decoder restricted to the 9 rows of the draft Table 1, input "MTXVsdGl"...: prefix "M" has no row in the draft table -> cannot decode

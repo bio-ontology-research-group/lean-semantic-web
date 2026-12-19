@@ -1,0 +1,6 @@
+df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.org/Person
+df_0_0 http://schema.org/additionalType http://xmlns.com/foaf/0.1/Person
+df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://xmlns.com/foaf/0.1/Person
+df_0_0 http://schema.org/email mailto:mail@gmail.com
+df_0_0 http://xmlns.com/foaf/0.1/mbox mailto:mail@gmail.com
+END triples=5

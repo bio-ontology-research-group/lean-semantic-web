@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<r:RDF xmlns:g="http://www.w3.org/2003/g/data-view#"
+       xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <r:Description r:about="">
+      <g:namespaceTransformation r:resource="one"/>
+   </r:Description>
+</r:RDF>

@@ -1,0 +1,64 @@
+### cases/SHACL-AF-O4/shapes-bound.ttl: variable ?note IS bound (control: does the tool support result annotations at all?)
+##### pyshacl
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "fires" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "fires" ;
+                    sh:resultAnnotation [ sh:annotationProperty ex:note ;
+                            sh:annotationValue "DEFAULT" ] ;
+                    sh:select "SELECT $this ?note WHERE { $this a <http://example.org/Thing> BIND(\"BOUND-VALUE\" AS ?note) }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S ;
+            sh:value ex:a ] .
+##### jena
+PREFIX ex:   <http://example.org/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "fires";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:a
+               ]
+] .
+##### topbraid
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "fires";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:a
+               ]
+] .
+##### corese
+##### semops
+semops-wasm 0.35.0 shapeCount 1
+conforms false results 1
+{"focusNode":"http://example.org/a","value":"http://example.org/a","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"http://example.org/S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"fires"}

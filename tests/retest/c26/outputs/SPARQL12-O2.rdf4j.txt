@@ -1,0 +1,90 @@
+== single_bgp.rq
+13:10:45.383 [main] DEBUG org.eclipse.rdf4j.query.parser.QueryParserRegistry - Registered service class org.eclipse.rdf4j.query.parser.sparql.SPARQLParserFactory
+QueryRoot
+   Projection
+      ProjectionElemList
+         ProjectionElem "s"
+         ProjectionElem "v1"
+      StatementPattern
+         Var (name=s)
+         Var (name=_const_5bbda062_uri, value=http://example.org/p1, anonymous)
+         Var (name=v1)
+
+== optional.rq
+QueryRoot
+   Projection
+      ProjectionElemList
+         ProjectionElem "s"
+         ProjectionElem "v1"
+         ProjectionElem "v2"
+      LeftJoin
+         StatementPattern
+            Var (name=s)
+            Var (name=_const_5bbda062_uri, value=http://example.org/p1, anonymous)
+            Var (name=v1)
+         StatementPattern
+            Var (name=s)
+            Var (name=_const_5bbda063_uri, value=http://example.org/p2, anonymous)
+            Var (name=v2)
+
+== two_optional.rq
+QueryRoot
+   Projection
+      ProjectionElemList
+         ProjectionElem "s"
+         ProjectionElem "v1"
+         ProjectionElem "v2"
+         ProjectionElem "v3"
+      LeftJoin
+         LeftJoin
+            StatementPattern
+               Var (name=s)
+               Var (name=_const_5bbda062_uri, value=http://example.org/p1, anonymous)
+               Var (name=v1)
+            StatementPattern
+               Var (name=s)
+               Var (name=_const_5bbda063_uri, value=http://example.org/p2, anonymous)
+               Var (name=v2)
+         StatementPattern
+            Var (name=s)
+            Var (name=_const_5bbda064_uri, value=http://example.org/p3, anonymous)
+            Var (name=v3)
+
+== bind.rq
+QueryRoot
+   Projection
+      ProjectionElemList
+         ProjectionElem "s"
+         ProjectionElem "v1"
+         ProjectionElem "x"
+         ProjectionElem "v2"
+      Join
+         Extension
+            StatementPattern
+               Var (name=s)
+               Var (name=_const_5bbda062_uri, value=http://example.org/p1, anonymous)
+               Var (name=v1)
+            ExtensionElem (x)
+               ValueConstant (value="1"^^<http://www.w3.org/2001/XMLSchema#integer>)
+         StatementPattern
+            Var (name=s)
+            Var (name=_const_5bbda063_uri, value=http://example.org/p2, anonymous)
+            Var (name=v2)
+
+== minus.rq
+QueryRoot
+   Projection
+      ProjectionElemList
+         ProjectionElem "s"
+         ProjectionElem "v1"
+         ProjectionElem "v2"
+      Difference
+         StatementPattern
+            Var (name=s)
+            Var (name=_const_5bbda062_uri, value=http://example.org/p1, anonymous)
+            Var (name=v1)
+         StatementPattern (new scope)
+            Var (name=s)
+            Var (name=_const_5bbda063_uri, value=http://example.org/p2, anonymous)
+            Var (name=v2)
+

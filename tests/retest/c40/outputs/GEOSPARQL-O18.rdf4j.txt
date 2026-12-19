@@ -1,0 +1,5 @@
+pattern TFFFTFFFT -> true
+pattern T*F**F*** -> true
+pattern 2FFF1FFF2 -> true
+pattern 2******** -> true
+pattern T*F**F**1 -> false

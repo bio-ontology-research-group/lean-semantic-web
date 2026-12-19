@@ -1,0 +1,14 @@
+== RDF-MISC-O7_bnode_graph.trig
+rdflib 7.6.0 graph names in dataset: ['BNode:n9b38450c39db48d0aa4bfe76fc77dda1b1', 'URIRef:http://example.org/named', 'URIRef:urn:x-rdflib:default']
+  rdflib GRAPH ?g -> BNode n9b38450c39db48d0aa4bfe76fc77dda1b1 | http://example.org/a
+  rdflib GRAPH ?g -> URIRef http://example.org/named | http://example.org/d
+pyoxigraph 0.5.14 quads: [('NamedNode', '<http://example.org/named>'), ('BlankNode', '_:a79dda45eb6f82ebd47c50718f28'), ('DefaultGraph', 'DEFAULT')]
+  pyoxigraph GRAPH ?g -> BlankNode _:a79dda45eb6f82ebd47c50718f289e5e | <http://example.org/a>
+  pyoxigraph GRAPH ?g -> NamedNode <http://example.org/named> | <http://example.org/d>
+== RDF-MISC-O7_bnode_graph.nq
+rdflib 7.6.0 graph names in dataset: ['BNode:Nb274e86cabb647d386c43f924fe605c8', 'URIRef:http://example.org/named']
+  rdflib GRAPH ?g -> BNode Nb274e86cabb647d386c43f924fe605c8 | http://example.org/a
+  rdflib GRAPH ?g -> URIRef http://example.org/named | http://example.org/d
+pyoxigraph 0.5.14 quads: [('NamedNode', '<http://example.org/named>'), ('BlankNode', '_:a5bbe7eeab020d4f41e2de6f9633')]
+  pyoxigraph GRAPH ?g -> BlankNode _:a5bbe7eeab020d4f41e2de6f9633a0d | <http://example.org/a>
+  pyoxigraph GRAPH ?g -> NamedNode <http://example.org/named> | <http://example.org/d>

@@ -1,0 +1,16 @@
+:onLanguage
+    a qb:DimensionProperty, owl:DataProperty ;
+    rdfs:comment   "Language on which label importing is assessed."@en ;
+    rdfs:domain    dqv:QualityMeasurement;
+    rdfs:label     "Label import assessment language"@en ;
+    rdfs:range       xsd:string 
+    .
+
+:onProperty
+    a qb:DimensionProperty, rdf:Property ;
+    rdfs:comment 	"Property on which label importing is assessed."@en ;
+    rdfs:domain 	dqv:QualityMeasurement ;
+    rdfs:label  	"Label import assessment property"@en ;
+    rdfs:range     	rdf:Property 
+    .
+

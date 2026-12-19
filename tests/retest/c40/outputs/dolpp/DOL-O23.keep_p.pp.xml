@@ -1,0 +1,25 @@
+<?xml version='1.0' ?>
+<Lib name="Lkeepp" range="1.1">
+  <Logic name="logic CASL" range="2.1" />
+  <SpecDefn name="Both" range="3.1-3.35">
+    <Basicspec range="3.13-3.33">
+      <Sort_items SortsKind="NonEmptySorts" range="3.13-3.18">
+        <Sort_decl range="3.18">
+          <SORT range="3.18">s</SORT>
+        </Sort_decl>
+      </Sort_items>
+      <Pred_items range="3.20-3.31">
+        <Pred_decl range="3.25-3.31">
+          <PRED_NAMES>
+            <PRED_NAME range="3.25">p</PRED_NAME>
+            <PRED_NAME range="3.27">q</PRED_NAME>
+          </PRED_NAMES>
+          <PRED_TYPE range="3.31">s</PRED_TYPE>
+        </Pred_decl>
+      </Pred_items>
+    </Basicspec>
+  </SpecDefn>
+  <SpecDefn name="K" range="4.1-4.8">
+    <Unsupported>Both keep p</Unsupported>
+  </SpecDefn>
+</Lib>

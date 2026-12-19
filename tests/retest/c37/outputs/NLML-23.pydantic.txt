@@ -1,0 +1,6 @@
+# gen-pydantic n23_slot_inlined.yaml; Container.model_validate
+{'item': 'i1'} -> rejected: 1 validation error for Container item
+{'item': {'id': 'i1', 'label': 'x'}} -> Container(item=Item(id='i1', label='x'))
+# gen-pydantic n23_slot_notinlined.yaml; Container.model_validate
+{'item': 'i1'} -> Container(item='i1')
+{'item': {'id': 'i1', 'label': 'x'}} -> rejected: 1 validation error for Container item

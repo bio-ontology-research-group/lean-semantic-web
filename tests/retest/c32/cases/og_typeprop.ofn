@@ -1,0 +1,11 @@
+Prefix(:=<http://purl.obolibrary.org/obo/>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(<http://purl.obolibrary.org/obo/ogtype.owl>
+Declaration(Class(:T_C)) Declaration(Class(:T_D))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/type>))
+Declaration(ObjectProperty(:P))
+Declaration(NamedIndividual(:I)) Declaration(NamedIndividual(:J))
+ObjectPropertyAssertion(<http://purl.obolibrary.org/obo/type> :I :J)
+SubClassOf(:T_C ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/type> :T_D))
+ClassAssertion(:T_D :I)
+)

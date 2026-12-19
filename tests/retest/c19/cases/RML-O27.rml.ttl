@@ -1,0 +1,24 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+# Triples Map that has a declared base IRI
+<#TriplesMap> a rml:TriplesMap;
+ rml:baseIRI <http://example.com/baseIRI/> ;
+ rml:source [
+ a rml:RelativePathSource ;
+ rml:root rml:MappingDirectory ;
+ rml:path "album43.json" ;
+ ] ;
+ rml:iterator "$.Album" ;
+ rml:referenceFormulation rml:JSONPath ;
+ ] ;
+ rml:subjectMap [
+ rml:template "{$.ID}" ;
+ rml:class ex:Album ;
+ ] ;
+ rml:predicateObjectMap [
+ rml:predicate ex:title ;
+ rml:objectMap [
+ rml:reference "$.Title" ;
+ ] ;
+ ] .

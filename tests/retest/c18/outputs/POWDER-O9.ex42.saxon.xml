@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><powder xmlns="http://www.w3.org/2007/05/powder#">
+<iriset><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.org)(\:([0-9]+))?\/</includeregex><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&amp;)?id=123456(\&amp;|$)</includeregex><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?\/[^\?\#]*\?([^\#]*\&amp;)?group=abcdefg(\&amp;|$)</includeregex></iriset>
+</powder>

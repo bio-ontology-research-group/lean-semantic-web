@@ -1,0 +1,5 @@
+{"@context":["https://www.w3.org/2022/wot/td/v1.1",{"ace":"http://www.example.org/ace-security#"}],
+ "title":"AceThing",
+ "securityDefinitions":{"ace_sc":{"scheme":"ace:ACESecurityScheme","ace:as":"coaps://as.example.com/token","ace:audience":"coaps://rs.example.com"}},
+ "security":["ace_sc"],
+ "properties":{"status":{"type":"string","forms":[{"href":"coaps://rs.example.com/status"}]}}}

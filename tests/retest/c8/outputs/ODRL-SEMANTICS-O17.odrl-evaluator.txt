@@ -1,0 +1,5 @@
+# Search in the rule file of odrl-evaluator 0.6.0 (the only open-source ODRL evaluator found; npm) for any rule about duties or compensation parties:
+$ grep -n -i "duty\|compensat" dist/rules/Rules.js | grep -v "skos:\|rdfs:\|vocabulary declarations"
+2111:	owl:disjointWith odrl:Duty, odrl:Prohibition ;
+2198:	owl:disjointWith odrl:Duty, odrl:Permission ;
+# Only two disjointness declarations; no rule evaluates a duty/condition or odrl:compensatedParty, so Example C1 cannot be run.

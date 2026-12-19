@@ -1,0 +1,5 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:property [ sh:path ex:l ; sh:memberShape ex:Bad ] .
+ex:Bad a sh:NodeShape ; sh:pattern "([" .

@@ -1,0 +1,9 @@
+--- ROBOT functional-syntax output (axioms and annotations only; line breaks and control characters inside values shown escaped) ---
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")\n
+AnnotationAssertion(rdfs:label <http:thing> "prefixed-looking http id")\n
+AnnotationAssertion(rdfs:label <http://example.org/x> "url term")
+SubClassOf(<http://example.org/x> <http:thing>)
+SubClassOf(<http://example.org/x> <http://example.org/a:b>)
+SubClassOf(<http://example.org/x> <https://example.org/y>)\n
+AnnotationAssertion(rdfs:label <http://example.org/a:b> "ab")\n
+AnnotationAssertion(rdfs:label <https://example.org/y> "y")\n\n\n)

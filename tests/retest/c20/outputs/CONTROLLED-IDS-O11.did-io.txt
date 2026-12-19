@@ -1,0 +1,8 @@
+== CIDO11.json authentication= ["#key-1"] VM id= did:example:123#key-1
+did-io findVerificationMethod {"methodId":"#key-1"} -> undefined
+did-io findVerificationMethod {"methodId":"did:example:123#key-1"} -> found id=did:example:123#key-1
+did-io findVerificationMethod {"purpose":"authentication"} -> undefined
+== CIDO11b.json authentication= ["#key-1"] VM id= #key-1
+did-io findVerificationMethod {"methodId":"#key-1"} -> found id=#key-1
+did-io findVerificationMethod {"methodId":"did:example:123#key-1"} -> undefined
+did-io findVerificationMethod {"purpose":"authentication"} -> found id=#key-1

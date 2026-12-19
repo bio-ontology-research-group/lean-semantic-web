@@ -1,0 +1,10 @@
+== RDF12-SYNTAX-O19.a.trig
+OK 1
+    <http://a/s> <http://a/p> "xy�" <http://a/g>
+nquads-out: <http://a/s> <http://a/p> "xy�" <http://a/g> .
+== RDF12-SYNTAX-O19.b.trig
+OK 1
+    <http://a/s> <http://a/p> "xy\uFFFF" <http://a/g>
+nquads-out: <http://a/s> <http://a/p> "xy\uFFFF" <http://a/g> .
+== RDF12-SYNTAX-O19.c.trig
+ERROR SyntaxError Parser error at line 1 between columns 44 and 50: The escape sequence '\uD800' is encoding D800 that is not a valid unicode character (line 1)

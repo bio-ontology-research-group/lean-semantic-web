@@ -1,0 +1,16 @@
+--- Example 29
+python json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 25 column 5 (char 1004)
+node JSON.parse: Expected ',' or ']' after array element in JSON at position 1004
+jq: jq: parse error: Expected separator between values at line 25, column 42
+ruby JSON.parse: unexpected token at '"https://controller.example/123#key-3"
+  ],
+  "capabilityDelegation": [
+    "ht
+--- Example 35
+python json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 39 column 5 (char 1290)
+node JSON.parse: Expected ',' or ']' after array element in JSON at position 1290
+jq: jq: parse error: Expected separator between values at line 39, column 42
+ruby JSON.parse: unexpected token at '"https://controller.example/123#key-3"
+  ],
+  "capabilityDelegation": [
+    "ht

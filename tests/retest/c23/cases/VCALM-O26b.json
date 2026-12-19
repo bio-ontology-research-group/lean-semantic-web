@@ -1,0 +1,4 @@
+[["issue request result = 'x'", {"issueRequests":[{"credentialTemplateIndex":0,"result":"x"}]}],
+ ["issue request result = '/x'", {"issueRequests":[{"credentialTemplateIndex":0,"result":"/x"}]}],
+ ["issue request result = '' (empty string)", {"issueRequests":[{"credentialTemplateIndex":0,"result":""}]}],
+ ["issue request result = '/' (root pointer)", {"issueRequests":[{"credentialTemplateIndex":0,"result":"/"}]}]]

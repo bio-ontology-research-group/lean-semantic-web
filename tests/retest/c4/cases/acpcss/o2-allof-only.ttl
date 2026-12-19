@@ -1,0 +1,7 @@
+@prefix acp: <http://www.w3.org/ns/solid/acp#> .
+@prefix acl: <http://www.w3.org/ns/auth/acl#> .
+@prefix ex: <http://example.org/> .
+<#acr> acp:resource <http://localhost:3124/o2.txt> ; acp:accessControl [ acp:apply <#p> ] .
+<#p> acp:allow acl:Read ; acp:allOf <#m1>, <#m2> .
+<#m1> acp:agent acp:PublicAgent .
+<#m2> acp:client acp:PublicClient .

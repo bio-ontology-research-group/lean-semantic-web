@@ -1,0 +1,22 @@
+== sssom-py empty_with_tool (condense)
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+# curie_map:
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_set_id: http://example.org/set
+# sssom_version: '1.1'
+
+== sssom-java empty_with_tool (condensation)
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification
+== sssom-py empty_plain (condense)
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+# curie_map:
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_set_id: http://example.org/set
+# sssom_version: '1.1'
+
+== sssom-java empty_plain (condensation)
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification

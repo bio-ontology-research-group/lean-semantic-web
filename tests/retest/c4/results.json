@@ -1,0 +1,643 @@
+{
+ "LWS-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "create a data resource while asking for both type links; and a container item typed with both",
+   "text": "{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"https://storage.example/alice/notes/\",\"type\":\"Container\",\"totalItems\":1,\n \"items\":[{\"id\":\"https://storage.example/alice/notes/x\",\"type\":[\"DataResource\",\"Container\"],\n   \"representations\":[{\"format\":\"text/plain\",\"size\":4}],\"modified\":\"2026-03-26T10:30:00Z\",\"totalItems\":0,\"items\":[]}]}",
+   "file": "cases/jsonld/LWS-O6-both-types/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server on JSS)",
+    "version": "0.0.7",
+    "behaviour": "Accepted the request and silently made a container, so the listing shows type Container only; it never emits an array with both strings.",
+    "output": "HTTP/1.1 201 Created\n{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"/lws/notes/\",\"type\":\"Container\",\"totalItems\":2,\"items\":[{\"type\":\"Container\",\"id\":\"/lws/notes/both.txt/\"},{\"type\":\"DataResource\",\"id\":\"/lws/notes/list.txt\",\"format\":\"text/p",
+    "cluster": "A"
+   },
+   {
+    "tool": "ebremer lws-server",
+    "version": "1.0.0",
+    "behaviour": "Refused the request with 409 Conflict; no array with both types is ever produced.",
+    "output": "HTTP/1.1 409 Conflict\n{\"type\":\"about:blank\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"A container's representation is its membership and is managed by this storage; POST or PUT the members instead: http://localhost:8080/notes/both.txt/\"}",
+    "cluster": "B"
+   },
+   {
+    "tool": "jsonld.js, PyLD, rdflib, Ruby json-ld, Titanium",
+    "version": "9.0.0 / 3.3.0 / 7.6.0 / 3.3.2 / 1.7.0",
+    "behaviour": "As consumers of a container item typed [\"DataResource\",\"Container\"] with the LWS context, all five accept it and produce both rdf:type triples for the item.",
+    "output": "<https://storage.example/alice/notes/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Container> .\n<https://storage.example/alice/notes/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#DataResource> .",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The text allows an array holding both type strings; one server turns such a create request into a plain container, another rejects it, and JSON-LD consumers accept the array without complaint.",
+  "summary": "No server emits the both-types array the text permits; the two servers react differently to asking for both types (one makes a container, one answers 409), while all five JSON-LD processors read the both-types item without error."
+ },
+ "LWS-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "container listing whose id is a relative reference (as in the 7.1.4 example)",
+   "text": "{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"/alice/notes/\",\"type\":\"Container\",\"totalItems\":1,\n \"items\":[{\"type\":\"DataResource\",\"id\":\"/alice/notes/shoppinglist.txt\",\"representations\":[{\"format\":\"text/plain\",\"size\":34}]}]}",
+   "file": "cases/jsonld/LWS-O7-relative-id/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server on JSS)",
+    "version": "0.0.7",
+    "behaviour": "Prints the container id as a relative reference, like the spec example.",
+    "output": "{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"/lws/notes/\",\"type\":\"Container\",\"totalItems\":1,\"items\":[{\"type\":\"DataResource\",\"id\":\"/lws/notes/list.txt\",\"format\":\"text/plain\",\"size\":9,\"modified\":\"2026-12-19T08:53:12.68\n{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"/lws/\",\"type\":\"Container\",\"totalItems\":1,\"items\":[{\"type\":\"Container\",\"id\":\"/lws/notes/\"}]}",
+    "cluster": "A"
+   },
+   {
+    "tool": "ebremer lws-server",
+    "version": "1.0.0",
+    "behaviour": "Prints the container id as a full URI, as 7.1.1 says.",
+    "output": "{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"http://localhost:8080/notes/\",\"type\":\"Container\",\"totalItems\":1,\"items\":[{\"type\":\"DataResource\",\"id\":\"http://localhost:8080/notes/list.txt\",\"representations\":[{\"format\":\"t\n{\"@context\":\"https://www.w3.org/ns/lws/v1\",\"id\":\"http://localhost:8080/\",\"type\":\"Container\",\"totalItems\":1,\"items\":[{\"type\":\"Container\",\"id\":\"http://localhost:8080/notes/\",\"modified\":\"2026-12-19T08:56:48.002070162Z\"}]}",
+    "cluster": "B"
+   },
+   {
+    "tool": "jsonld.js, PyLD, rdflib, Ruby json-ld, Titanium (base given)",
+    "version": "9.0.0 / 3.3.0 / 7.6.0 / 3.3.2 / 1.7.0",
+    "behaviour": "With a base URI all five resolve the relative id to the same absolute IRI.",
+    "output": "<https://storage.example/alice/notes/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Container> .\n<https://storage.example/alice/notes/> <https://www.w3.org/ns/lws#items> <https://storage.example/alice/notes/shoppinglist.txt> .",
+    "cluster": "C"
+   },
+   {
+    "tool": "same five, no base URI",
+    "version": "same",
+    "behaviour": "Without a base the results differ: jsonld.js, Ruby and Titanium drop the container and its items from the RDF, PyLD invents a base (example.org), rdflib uses a file: base.",
+    "output": "<file:///alice/notes/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Container>  .\n<file:///alice/notes/> <https://www.w3.org/ns/lws#items> <file:///alice/notes/shoppinglist.txt>  .\n[pyld] <http://example.org/alice/notes/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Container> .\n[titanium] WARNING: Non well-formed subject [/alice/notes/] has been skipped.",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "One server follows the text (absolute URI), the other follows the examples (relative reference); a client that reads the relative id out of context gets four different results.",
+  "summary": "The two LWS servers disagree on whether a container id is an absolute URI or a relative reference, and relative ids become unusable (dropped or given invented bases) in JSON-LD processors when no base URI is known."
+ },
+ "LWS-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the 8.3 GET response (Content-Length: 34, 58-byte body) served byte for byte; the 8.2 POST (Content-Length: 47, 43-byte body) sent to real servers",
+   "text": "HTTP/1.1 200 OK\nContent-Type: text/plain; charset=UTF-8\nContent-Length: 34\nETag: \"abc123456\"\nConnection: close\n\nmilk\ncheese\nbread\nguacamole\nsoda\nchocolate bars\nhash\neggs",
+   "file": "cases/o8/get-response.raw"
+  },
+  "impls": [
+   {
+    "tool": "curl",
+    "version": "8.14.1",
+    "behaviour": "Delivered only the first 34 bytes of the 58-byte body, cutting the list in the middle of 'chocolate bars'.",
+    "output": "Content-Length: 34\nETag: \"abc123456\"\nsoda\nc[exit 0]\n34",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python http.client",
+    "version": "3.12.12",
+    "behaviour": "Read 34 bytes and stopped.",
+    "output": "3.12.12 status 200 bytes read 34\nb'milk\\ncheese\\nbread\\nguacamole\\nsoda\\nc'",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node fetch (undici)",
+    "version": "v20.19.2",
+    "behaviour": "Read 34 bytes and stopped.",
+    "output": "node v20.19.2 status 200 bytes 34 \"milk\\ncheese\\nbread\\nguacamole\\nsoda\\nc\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Go net/http",
+    "version": "go1.24.4",
+    "behaviour": "Read 34 bytes and stopped.",
+    "output": "go status 200 bytes 34 err=<nil> \"milk\\ncheese\\nbread\\nguacamole\\nsoda\\nc\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "lwsd (server) with the POST of 8.2",
+    "version": "0.0.7",
+    "behaviour": "Waited for the 4 missing bytes and never answered; the client gave up after 8 seconds.",
+    "output": "body bytes sent 43 declared 47\nclient wait ended: TimeoutError after 8.0s\n(no response bytes)",
+    "cluster": "B"
+   },
+   {
+    "tool": "ebremer lws-server with the POST of 8.2",
+    "version": "1.0.0",
+    "behaviour": "Waited for the 4 missing bytes and never answered; the client gave up after 8 seconds.",
+    "output": "body bytes sent 43 declared 47\nclient wait ended: TimeoutError after 8.0s\n(no response bytes)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "HTTP software obeys the printed Content-Length, so the example response is cut after 34 of 58 bytes and the example POST (47 declared, 43 sent) hangs on both servers; the figures in the examples are wrong, not the software."
+ },
+ "LWS-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "DELETE on the storage root, plain and with Depth: infinity",
+   "text": "DELETE <storage root>/\nDELETE <storage root>/  Depth: infinity",
+   "file": "outputs/LWS-O9.lwsd.txt"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server on JSS)",
+    "version": "0.0.7",
+    "behaviour": "Plain DELETE on a non-empty root gave 409; with Depth: infinity it deleted the whole storage including the root, after which every request to the root gives 404 and no new container can be created.",
+    "output": "$ DELETE /lws/ (storage root, non-empty)\nHTTP/1.1 409 Conflict\n$ DELETE /lws/ with Depth: infinity\nHTTP/1.1 204 No Content\n$ GET root after\n{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404}\n$ Create empty container and root check after cleanup\n$ POST to /lws/ after root deleted",
+    "cluster": "A"
+   },
+   {
+    "tool": "ebremer lws-server",
+    "version": "1.0.0",
+    "behaviour": "Refuses to delete the storage root in every case (403 'Cannot delete the storage root'); the storage stays intact.",
+    "output": "HTTP/1.1 403 Forbidden\n{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Cannot delete the storage root\"}$ DELETE / Depth infinity\nHTTP/1.1 403 Forbidden\n{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"Cannot delete the storage root\"}$ GET /\nHTTP/1.1 200 OK",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One server lets a recursive DELETE remove the storage root and leaves an unusable storage, the other forbids deleting the root.",
+  "summary": "The text is silent about DELETE on the storage root and two servers differ: one destroys the root and the whole storage on a recursive delete, the other answers 403."
+ },
+ "LWS-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "notification envelope of Example 5 (activity id is a bare UUID), read as JSON-LD",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/lws/v1\",\"https://www.w3.org/ns/activitystreams\"],\"type\":\"Notification\",\"storage\":\"https://storage.example/\",\n \"activity\":{\"id\":\"ec4dcc48-6581-4232-81c9-584525a98693\",\"type\":[\"Delete\"],\n  \"object\":{\"id\":\"https://storage.example/alice/notes/shopping.txt\",\"type\":[\"DataResource\"]},\n  \"origin\":\"https://storage.example/alice/notes/\",\"published\":\"2026-03-26T10:30:00Z\"}}",
+   "file": "cases/jsonld/LWS-O14-uuid-id/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js 9.0.0, Ruby json-ld 3.3.2",
+    "version": "9.0.0 / 3.3.2",
+    "behaviour": "With no base URI the activity (bare UUID id) vanishes from the RDF; only the notification and the object remain.",
+    "output": "<https://storage.example/alice/notes/shopping.txt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#DataResource> .\n_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Notification> .\n_:b0 <https://www.w3.org/ns/lws#storage> <https://storage.example/> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Same loss, with the warning 'Non well-formed subject [ec4dcc48-...] has been skipped'.",
+    "output": "WARNING: Non well-formed subject [ec4dcc48-6581-4232-81c9-584525a98693] has been skipped.",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Invents the base http://example.org/base/ and keeps the activity under that IRI.",
+    "output": "<http://example.org/base/ec4dcc48-6581-4232-81c9-584525a98693> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Delete> .\n<http://example.org/base/ec4dcc48-6581-4232-81c9-584525a98693> <https://www.w3.org/ns/activitystreams#object> <https://storage.example/alice/notes/shopping.txt> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Resolves the UUID against the local file path, giving a file: IRI.",
+    "output": "<file://$DATA/retest/c4/ec4dcc48-6581-4232-81c9-584525a98693> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Delete>  .\n<file://$DATA/retest/c4/ec4dcc48-6581-4232-81c9-584525a98693> <https://www.w3.org/ns/activitystreams#object> <https://storage.example/alice/notes/shopping.txt>  .",
+    "cluster": "C"
+   },
+   {
+    "tool": "all five with base https://storage.example/notifications",
+    "version": "same",
+    "behaviour": "With a base all five agree: the activity id becomes https://storage.example/ec4dcc48-...",
+    "output": "<https://storage.example/alice/notes/shopping.txt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#DataResource> .\n<https://storage.example/ec4dcc48-6581-4232-81c9-584525a98693> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Delete> .",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": null,
+  "difference": "A bare UUID is not an IRI, so without a base the activity is dropped (three tools), given an invented http base (PyLD) or a file: IRI (rdflib); only with a base do all agree.",
+  "summary": "The Example 5 notification, read as the Activity Streams data model requires, loses its activity in three JSON-LD processors and gets invented IRIs in two others, because a bare UUID is not an IRI."
+ },
+ "LWS-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "ES256 JWT whose protected header is exactly the header of the OIDC Example 1 (kty and crv included), signed by an independent signer",
+   "text": "header: {\"typ\":\"JWT\",\"kid\":\"12dbe73a\",\"kty\":\"EC\",\"alg\":\"ES256\",\"crv\":\"P-256\"}\npayload: Example 1 claims (sub, iss, azp, aud, iat, exp)\nsigned with a fresh P-256 key (python cryptography)",
+   "file": "cases/o15/token.jwt"
+  },
+  "impls": [
+   {
+    "tool": "jose (npm)",
+    "version": "6.3.1",
+    "behaviour": "Verified the signature and ignored kty and crv in the header.",
+    "output": "jose: VERIFIED, header seen {\"typ\":\"JWT\",\"kid\":\"12dbe73a\",\"kty\":\"EC\",\"alg\":\"ES256\",\"crv\":\"P-256\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonwebtoken (npm)",
+    "version": "9.0.3",
+    "behaviour": "Verified; kept the extra header members untouched.",
+    "output": "jsonwebtoken: VERIFIED header {\"typ\":\"JWT\",\"kid\":\"12dbe73a\",\"kty\":\"EC\",\"alg\":\"ES256\",\"crv\":\"P-256\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyJWT",
+    "version": "2.15.1",
+    "behaviour": "Verified; extra header members ignored.",
+    "output": "PyJWT 2.15.1 : VERIFIED {'typ': 'JWT', 'kid': '12dbe73a', 'kty': 'EC', 'alg': 'ES256', 'crv': 'P-256'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "python-jose",
+    "version": "3.5.0",
+    "behaviour": "Verified; extra header members ignored.",
+    "output": "python-jose: VERIFIED {'typ': 'JWT', 'kid': '12dbe73a', 'kty': 'EC', 'alg': 'ES256', 'crv': 'P-256'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "jwcrypto",
+    "version": "1.6.4",
+    "behaviour": "Verified the signature (JWS level); extra header members ignored.",
+    "output": "jwcrypto signature: VERIFIED, header {'typ': 'JWT', 'kid': '12dbe73a', 'kty': 'EC', 'alg': 'ES256', 'crv': 'P-256'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "ruby-jwt",
+    "version": "3.4.0",
+    "behaviour": "Verified; extra header members ignored.",
+    "output": "ruby-jwt 3.4.0: VERIFIED header {\"typ\":\"JWT\",\"kid\":\"12dbe73a\",\"kty\":\"EC\",\"alg\":\"ES256\",\"crv\":\"P-256\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Six JWT libraries all accept the Example 1 header with kty and crv and verify the signature, because RFC 7515 lets unknown header members be ignored, so the odd header does no harm."
+ },
+ "SOLID-AUTH-O2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "policy with only acp:allOf matchers, all satisfied (public agent and public client)",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n<#acr> acp:resource <http://localhost:3124/o2.txt> ; acp:accessControl [ acp:apply <#p> ] .\n<#p> acp:allow acl:Read ; acp:allOf <#m1>, <#m2> .\n<#m1> acp:agent acp:PublicAgent .\n<#m2> acp:client acp:PublicClient .",
+   "file": "cases/acpcss/o2-allof-only.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (ACP reader, @solid/access-control-policy 0.1.3)",
+    "version": "7.3.1",
+    "behaviour": "Granted Read to anonymous and to a logged-in agent: an allOf-only policy is treated as satisfied, as the pseudocode comment says (and unlike its last line).",
+    "output": "[O2] GET /o2.txt as anonymous -> HTTP 200\n[O2] GET /o2.txt as https://alice.example/#me -> HTTP 200\n[O2-control] GET /o2b.txt as anonymous -> HTTP 200\n[O2-control] GET /o2b.txt as https://alice.example/#me -> HTTP 200",
+    "cluster": "A"
+   },
+   {
+    "tool": "@solid/access-control-policy applyPolicy",
+    "version": "1.0.0",
+    "behaviour": "Returns true for the allOf-only policy; the literal 6.4 bullets would give false.",
+    "output": "library applyPolicy(allOf=[A,B], anyOf=[])      -> true\n6.4 bullets read literally (no anyOf -> false)  -> false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The tested ACP engines treat a policy with only allOf matchers as satisfied, which matches the pseudocode comment rather than its last line (a Set compared with 0 is never true) or the plain 6.4 bullets; the Rust engine was not run."
+ },
+ "SOLID-AUTH-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "matcher naming acp:PublicAgent in the http namespace vs the https IRI used in the pseudocode",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n<#acr> acp:resource <http://localhost:3124/o3.txt> ; acp:accessControl [ acp:apply <#p> ] .\n<#p> acp:allow acl:Read ; acp:anyOf <#m1> .\n<#m1> acp:agent acp:PublicAgent .",
+   "file": "cases/acpcss/o3-http-public.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (ACP reader, @solid/access-control-policy 0.1.3)",
+    "version": "7.3.1",
+    "behaviour": "Public agent with the http namespace IRI (acp:PublicAgent) matched everyone (200 for anonymous); the https IRI from the pseudocode is treated as an ordinary unrelated agent and matched nobody (401/403).",
+    "output": "[O3] GET /o3.txt as anonymous -> HTTP 200\n[O3] GET /o3.txt as https://alice.example/#me -> HTTP 200\n[O3-https] GET /o3b.txt as anonymous -> HTTP 401\n[O3-https] GET /o3b.txt as https://alice.example/#me -> HTTP 403",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server uses the http namespace (so acp:PublicAgent works) and does not recognise the https IRIs of the pseudocode constants; only one ACP engine could be driven from RDF."
+ },
+ "SOLID-AUTH-O4": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "ACP 4.4.1 last example, with prefixes added",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\nex:policyA\n  acp:deny acl:Read, acl:Write ;\n  acp:anyOf [\n    acp:client acp:PublicClient ;\n  ] ,\n  acp:noneOf [\n    acp:client ex:clientC\n  ] .\nex:policyB\n  acp:allow acl:Read ;\n  acp:anyOf [\n    acp:client:PublicClient ;\n  ] .",
+   "file": "cases/ttl/SOLID-AUTH-O4.acp-4.4.1-last-example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejected the example with a syntax error at the second Matcher.",
+    "output": "rdflib 7.6.0 ERROR: BadSyntax at line 9 of <>:\nBad syntax (expected '.' or '}' or ']' at end of statement) at ^ in:\n\"...b'nyOf [\\n    acp:client acp:PublicClient ;\\n  ] ,\\n  acp:noneOf '^b'[\\n    acp:client ex:clientC\\n  ] .\\nex:policyB\\n  acp:allow acl'...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor (rapper)",
+    "version": "2.0.16",
+    "behaviour": "Rejected the example with a syntax error.",
+    "output": "rapper: Error - URI https://bob.example.org/acl:8 - syntax error, unexpected [, expecting .\nrapper: Failed to parse file cases/ttl/SOLID-AUTH-O4.acp-4.4.1-last-example.ttl turtle content",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejected the example with a syntax error.",
+    "output": "n3.js ERROR: Expected entity but got [ on line 9.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three Turtle parsers reject the printed example (a comma after a bracketed blank node and acp:client:PublicClient), so the example cannot be loaded as written."
+ },
+ "SOLID-AUTH-O5": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "ACP 6.4.1 example, with prefixes added",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n[\n  acp:resource ex:X ;\n  acp:accessControl [\n    acp:apply ex:policyA ;\n  ]\n] .\nex:policyA\n  acp:allOf ex:matcherB, ex:matcherC ;\n  acp:anyOf ex:matcherD, matcherE ;\n  acp:noneOf ex:matcherF, ex:matcherG .",
+   "file": "cases/ttl/SOLID-AUTH-O5.acp-6.4.1-example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejected the example with a syntax error at the second Matcher.",
+    "output": "rdflib 7.6.0 ERROR: BadSyntax at line 12 of <>:\nBad syntax (objectList expected) at ^ in:\n\"...b'x:policyA\\n  acp:allOf ex:matcherB, ex:matcherC ;\\n  acp:anyOf'^b' ex:matcherD, matcherE ;\\n  acp:noneOf ex:matcherF, ex:matche'...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor (rapper)",
+    "version": "2.0.16",
+    "behaviour": "Rejected the example with a syntax error.",
+    "output": "rapper: Error - URI https://bob.example.org/acl:11 - syntax error at 'm'\nrapper: Failed to parse file cases/ttl/SOLID-AUTH-O5.acp-6.4.1-example.ttl turtle content",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejected the example with a syntax error.",
+    "output": "n3.js ERROR: Unexpected \"matcherE\" on line 12.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three Turtle parsers reject the printed example because of the unprefixed name matcherE; the missing matcher G in the prose is editorial."
+ },
+ "SOLID-AUTH-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the 6.3.1 policies B and C verbatim (no matchers), one control with a public matcher added",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n<#acr> acp:resource <http://localhost:3124/o7.txt> ; acp:accessControl [ acp:apply ex:policyB, ex:policyC ] .\nex:policyB acp:allow acl:Read, acl:Write .\nex:policyC acp:deny acl:Write .",
+   "file": "cases/acpcss/o7-63.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (ACP reader, @solid/access-control-policy 0.1.3)",
+    "version": "7.3.1",
+    "behaviour": "With the example exactly as printed nobody gets Read (401 anonymous, 403 for a logged-in agent) because a policy without matchers is never satisfied; with a public matcher added to both policies Read is granted.",
+    "output": "[O7] GET /o7.txt as anonymous -> HTTP 401\n[O7] GET /o7.txt as https://alice.example/#me -> HTTP 403\n[O7-control] GET /o7b.txt as anonymous -> HTTP 200",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As 6.4 says, the printed example policies without matchers grant nothing in a real ACP server; the prose about which modes are granted only holds once matchers are added."
+ },
+ "SOLID-AUTH-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "matcher agent IRI differing from the request's WebID only in letter case (#Me vs #me); client and issuer IRIs differing in capitalisation",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n<#acr> acp:resource <http://localhost:3124/o10b.txt> ; acp:accessControl [ acp:apply <#p> ] .\n<#p> acp:allow acl:Read ; acp:anyOf <#m1> .\n<#m1> acp:agent <https://alice.example/#Me> .",
+   "file": "cases/acpcss/o10-case.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (ACP reader, @solid/access-control-policy 0.1.3)",
+    "version": "7.3.1",
+    "behaviour": "Exact IRI equality: access for https://alice.example/#me with a matching rule, refused (403) when the rule names #Me.",
+    "output": "[O10] GET /o10a.txt as https://alice.example/#me -> HTTP 200\n[O10-case] GET /o10b.txt as https://alice.example/#me -> HTTP 403",
+    "cluster": "A"
+   },
+   {
+    "tool": "@solid/access-control-policy",
+    "version": "1.0.0",
+    "behaviour": "Client ex:clientApplicationY matches itself; ex:ClientApplicationY and ex:IdentityProviderZ do not match the lower-case context values.",
+    "output": "matcher client ex:clientApplicationY -> true\nmatcher client ex:ClientApplicationY -> false\nmatcher issuer ex:IdentityProviderZ  -> false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both ACP implementations compare IRIs exactly, so the capitalised names in the 1.4 grant graph would not match the lower-case ones in its context graph."
+ },
+ "SOLID-AUTH-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "matcher with public agent plus a target attribute naming another resource; matcher with only a target attribute; context with two clients",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n<#acr> acp:resource <http://localhost:3124/o11a.txt> ; acp:accessControl [ acp:apply <#p> ] .\n<#p> acp:allow acl:Read ; acp:anyOf <#m1> .\n<#m1> acp:agent acp:PublicAgent ; acp:target <http://localhost:3124/some-other-resource> .",
+   "file": "cases/acpcss/o11-target-other.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (ACP reader, @solid/access-control-policy 0.1.3)",
+    "version": "7.3.1",
+    "behaviour": "Matches only agent, client, issuer: a matcher with agent=public plus target=other-resource is satisfied (target ignored, 200); a matcher with only a target is empty and never satisfied (401/403).",
+    "output": "[O11] GET /o11a.txt as anonymous -> HTTP 200\n[O11] GET /o11a.txt as https://alice.example/#me -> HTTP 200\n[O11-only] GET /o11b.txt as anonymous -> HTTP 401\n[O11-only] GET /o11b.txt as https://alice.example/#me -> HTTP 403",
+    "cluster": "A"
+   },
+   {
+    "tool": "@solid/access-control-policy",
+    "version": "1.0.0",
+    "behaviour": "Context holds a single client string: a context with two clients matches only PublicClient and fails for a named client; target in a matcher is ignored.",
+    "output": "== SOLID-AUTH-O11: context with two clients (spec 3.1.1) and target attribute\ncontext.client = [c1,c2], matcher client c1 -> false\ncontext.client = [c1,c2], matcher client PublicClient -> true\nmatcher with agent=PublicAgent plus a (non-library) target attribute naming another resource -> true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The engines implement exactly the four attributes of the pseudocode and a single value for client, agent and issuer, ignoring target and a second client, so the wider reading of 'each defined attribute' in 6.5 is not what runs."
+ },
+ "SOLID-AUTH-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "matcher with acp:vc ex:FamilyMember (plus public agent)",
+   "text": "@prefix acp: <http://www.w3.org/ns/solid/acp#> .\n@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix ex: <http://example.org/> .\n<#acr> acp:resource <http://localhost:3124/o14.txt> ; acp:accessControl [ acp:apply <#p> ] .\n<#p> acp:allow acl:Read ; acp:anyOf <#m1> .\n<#m1> acp:agent acp:PublicAgent ; acp:vc ex:FamilyMember .",
+   "file": "cases/acpcss/o14-vc.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (ACP reader, @solid/access-control-policy 0.1.3)",
+    "version": "7.3.1",
+    "behaviour": "Cannot present a VC at all (its context has no vc): a matcher with acp:vc is never satisfied (401/403).",
+    "output": "[O14] GET /o14.txt as anonymous -> HTTP 401\n[O14] GET /o14.txt as https://alice.example/#me -> HTTP 403",
+    "cluster": "A"
+   },
+   {
+    "tool": "@solid/access-control-policy",
+    "version": "1.0.0",
+    "behaviour": "Treats the context's vc as a list of type IRIs and matches by plain membership; nothing checks that a credential of that type was presented and valid.",
+    "output": "matcher vc [ex:FamilyMember], context.vc = [ex:FamilyMember] (a type IRI only, nothing verified) -> true\nmatcher vc [ex:FamilyMember], context.vc = [ex:Other] -> false\nmatcher vc [ex:FamilyMember], context.vc absent -> false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The engine matches acp:vc by comparing IRIs of VC types in the context; whether a valid credential was presented is the resource server's job, and the server tested supports no VCs."
+ },
+ "SOLID-AUTH-O16": {
+  "effect": "untestable",
+  "reason": "The defect is a contradiction inside the document's own labelling (a section declared non-normative whose subsections use MUST/SHOULD); it is purely editorial and no input to any Solid-OIDC implementation can show it.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely editorial labelling conflict in Solid-OIDC section 11; there is no behaviour to run."
+ },
+ "SOLID-AUTH-O17": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Client ID Document served over plain http that references the Solid-OIDC context",
+   "text": "{\n  \"@context\": [\"https://www.w3.org/ns/solid/oidc-context.jsonld\"],\n  \"client_id\": \"http://localhost:18090/id\",\n  \"client_name\": \"Solid Application Name\",\n  \"redirect_uris\": [\"http://localhost:18090/callback\"],\n  \"scope\": \"openid webid\",\n  \"grant_types\": [\"authorization_code\"],\n  \"response_types\": [\"code\"]\n}",
+   "file": "cases/o18/id.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (Solid-OIDC provider)",
+    "version": "7.3.1",
+    "behaviour": "Accepted a Client ID Document at an http:// address that uses the context and went on to the login step; it neither rejects nor reports the 'MUST use the HTTPS scheme' wording.",
+    "output": "## A: all parameters equal to the document\nLocation: http://localhost:3125/.account/",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The odd wording ('a document uses the HTTPS scheme') has no effect on the one provider tested, which accepts an http:// Client ID Document using the context; only one provider was available."
+ },
+ "SOLID-AUTH-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "authorization requests whose redirect_uri, scope and response_type differ from the Client ID Document",
+   "text": "{\n  \"@context\": [\"https://www.w3.org/ns/solid/oidc-context.jsonld\"],\n  \"client_id\": \"http://localhost:18090/id\",\n  \"client_name\": \"Solid Application Name\",\n  \"redirect_uris\": [\"http://localhost:18090/callback\"],\n  \"scope\": \"openid webid\",\n  \"grant_types\": [\"authorization_code\"],\n  \"response_types\": [\"code\"]\n}",
+   "file": "cases/o18/id.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server (oidc-provider based)",
+    "version": "7.3.1",
+    "behaviour": "Applies a different rule per parameter: redirect_uri must equal a listed value (400 otherwise), response_type must be listed, scope values outside the document are refused for 'profile' but accepted for 'offline_access'.",
+    "output": "## B: redirect_uri not in the document\nHTTP/1.1 400 Bad Request\n## C: scope contains profile (not in the document)\nLocation: http://localhost:18090/callback?error=invalid_scope&error_description=requested+scope+is+not+allowed&scope=profile&state=s&iss=http%3A%2F%2Flocalhost%3A3125%2F\n## D: scope contains offline_access (not in the document)\n## E: response_type=id_token (not in the document)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The one provider tested does 'match' differently for each parameter (exact list for redirect_uri, listed values for response_type, subset with an exception for scope), which the sentence leaves open; no second provider could be tested."
+ },
+ "SOLID-AUTH-O19": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Solid-OIDC 5.1 example Client ID Document with the Appendix A context",
+   "text": "{\n \"@context\": [\n  \"https://www.w3.org/ns/solid/oidc-context.jsonld\"\n ],\n \"client_id\": \"https://app.example/id\",\n \"client_name\": \"Solid Application Name\",\n \"redirect_uris\": [\n  \"https://app.example/callback\"\n ],\n \"post_logout_redirect_uris\": [\n  \"https://app.example/logout\"\n ],\n \"client_uri\": \"https://app.example/\",\n \"logo_uri\": \"https://app.example/logo.png\",\n \"tos_uri\": \"https://app.example/tos.html\",\n \"scope\": \"openid profile offline_access webid\",\n \"grant_types\": [\n  \"refresh_token\",\n  \"authorization_code\"\n ],\n \"response_types\": [\n  \"code\"\n ],\n \"default_max_age\": 3600,\n \"require_auth_time\": true\n}",
+   "file": "cases/jsonld/SOLID-AUTH-O19-post-logout/in.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Dropped post_logout_redirect_uris; 11 triples, none mention logout.",
+    "output": "<https://app.example/id> <http://www.w3.org/ns/solid/oidc#redirect_uris> <https://app.example/callback> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same output as jsonld.js.",
+    "output": "<https://app.example/id> <http://www.w3.org/ns/solid/oidc#redirect_uris> <https://app.example/callback> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Dropped it too.",
+    "output": "<https://app.example/id> <http://www.w3.org/ns/solid/oidc#redirect_uris> <https://app.example/callback>  .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Dropped it too.",
+    "output": "<https://app.example/id> <http://www.w3.org/ns/solid/oidc#redirect_uris> <https://app.example/callback> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Dropped it too.",
+    "output": "<https://app.example/id> <http://www.w3.org/ns/solid/oidc#redirect_uris> <https://app.example/callback> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five JSON-LD processors silently drop post_logout_redirect_uris from the 5.1 example because the context does not define it, so its value never reaches the RDF."
+ },
+ "SOLID-AUTH-O21": {
+  "effect": "untestable",
+  "reason": "The defect is the lower-case 'must' in a document that has no key-word convention; it is a wording issue with no behaviour a program could show.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely editorial wording ('must' in lower case); there is no behaviour to run."
+ },
+ "SOLID-AUTH-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "WebID Example 6 as printed, and with only the first line repaired",
+   "text": "@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n<#FriendsOnly> ;\n   acl:accessTo <https://bob.example.org/friends> ;\n   acl:agent <http://example.edu/p/Alice#Msc>, <http://example.com/people/Mary/card#me> ;\n   acl:mode acl:Read .",
+   "file": "cases/ttl/SOLID-AUTH-O22.webid-example6.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Rejects Example 6 as printed (syntax error after '<#FriendsOnly> ;').",
+    "output": "rapper: Error - URI https://bob.example.org/acl:1 - syntax error, unexpected ;, expecting a or URI literal or QName",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects Example 6 as printed.",
+    "output": "n3.js ERROR: Expected predicate but got ; on line 2.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Community Solid Server (WAC, N3.js parser)",
+    "version": "7.3.1",
+    "behaviour": "Refuses to store Example 6 as an ACL (HTTP 400). With the first line repaired, only the exact http://...#Msc is let in (200); the WebID https://...#MSc used in Examples 1 and 5 gets 403.",
+    "output": " -> HTTP 400\n -> HTTP 201\nGET /friends as http://example.edu/p/Alice#Msc -> HTTP 200\nGET /friends as https://example.edu/p/Alice#MSc -> HTTP 403\nGET /friends as http://example.com/people/Mary/card#me -> HTTP 200",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepts the broken line and reads it as a subject without a predicate, giving 4 triples, so it is more lenient than the others.",
+    "output": "rdflib 7.6.0 parsed 4 triples\nhttps://bob.example.org/acl#FriendsOnly http://www.w3.org/ns/auth/acl#agent http://example.com/people/Mary/card#me",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "rdflib accepts the invalid Turtle of Example 6 while Raptor, N3.js and the Solid server reject it.",
+  "summary": "Example 6 is not valid Turtle (three parsers refuse it, rdflib tolerates it) and, once repaired, a Solid server grants access only to the http:// ...#Msc WebID, not to Alice's https:// ...#MSc."
+ }
+}

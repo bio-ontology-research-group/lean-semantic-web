@@ -1,0 +1,22 @@
+format-version: 1.4
+ontology: ogmeta
+remark: ontology level remark
+synonymtypedef: mysyn "my synonym type" EXACT
+
+[Term]
+id: T:0000001
+name: a
+comment: node comment
+synonym: "alpha" EXACT mysyn []
+synonym: "alef" BROAD []
+xref: X:1
+
+[Term]
+id: T:0000002
+name: b
+relationship: part_of T:0000001
+is_a: T:0000001
+
+[Typedef]
+id: part_of
+name: part of

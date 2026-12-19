@@ -1,0 +1,6 @@
+# actor-init-ldes-client 4.0.9, tree:member statement inside named graph G1
+<http://example.org/m1> <http://example.org/inDefaultGraph> "d" .
+<http://example.org/m1> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z" <http://example.org/graphG1> .
+<http://example.org/m1> <http://example.org/inGraphG1> "g1" <http://example.org/graphG1> .
+<http://example.org/m1> <http://example.org/inGraphG2> "g2" <http://example.org/graphG2> .
+

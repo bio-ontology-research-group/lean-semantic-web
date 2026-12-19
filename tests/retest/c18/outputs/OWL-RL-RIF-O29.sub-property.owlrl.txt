@@ -1,0 +1,2 @@
+<http://example.org/book> <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.org/original> .
+<http://example.org/doc> <http://www.w3.org/ns/prov#has_provenance> <http://example.org/statement> .

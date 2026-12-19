@@ -1,0 +1,13 @@
+### o12-spec
+validator passed: False
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "./" property "hasPart" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_76.2 | Web-based Data Entities SHOULD have a `sdDatePublished` property to indicate when the absolute URL was accessed
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description
+### o12-fixed
+validator passed: False
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "./" property "hasPart" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description

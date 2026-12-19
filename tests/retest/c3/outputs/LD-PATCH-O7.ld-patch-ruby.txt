@@ -1,0 +1,28 @@
+== UL :s :p 0..-1 ( 9 ) .
+RESULT: applied OK
+== UL :s :p 0..-6 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 0..-1}
+== UL :s :p 1..-6 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 1..-1}
+== UL :s :p ..3 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 5..3}
+== UL :s :p 5.. ( 9 ) .
+RESULT: applied OK
+== UL :s :p 6.. ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 6..5}
+== UL :s :p ..-1 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 5..4}
+== UL :s :p -1.. ( 9 ) .
+RESULT: applied OK
+== UL :s :p ..-5 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 5..0}
+== UL :s :p -5.. ( 9 ) .
+RESULT: applied OK
+== UL :s :p -5..-4 ( 9 ) .
+RESULT: applied OK
+== UL :s :p ..-6 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 5..-1}
+== UL :s :p -6.. ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList out of bounds -1..5}
+== UL :s :p -6..-5 ( 9 ) .
+RESULT: FAILED: LD::Patch::Error: UpdateList out of bounds -1..0}

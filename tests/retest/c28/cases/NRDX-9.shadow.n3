@@ -1,0 +1,7 @@
+@prefix : <http://example.org/> .
+@forAll :v .
+:a :p :b .
+# Outer rule instantiates :v := :b.  The conclusion contains a graph term that itself
+# quantifies :v (depth 2).  Capture-avoiding application keeps the inner :v; a literal
+# reading of the recursion would replace it by :b.
+{ :a :p :v } => { :r :out { @forAll :v . { :v :q :c } => { :v :s :d } } } .

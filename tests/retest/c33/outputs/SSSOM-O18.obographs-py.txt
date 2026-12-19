@@ -1,0 +1,1 @@
+cases/SSSOM-O18.readme_subj.json obographs-py REJECTED: ValidationError 1 validation error for GraphDocument | graphs.0.edges.0.sub |   Field required [type=missing, input_value={'subj': 'UBERON:0002102'...'obj': 'UBERON:0002101'}, input_type=dict] |     For further information visit https://errors.pydantic.dev/2.14/v/missing

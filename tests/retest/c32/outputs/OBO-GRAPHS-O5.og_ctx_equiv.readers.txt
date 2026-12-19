@@ -1,0 +1,21 @@
+== jsonschema 4.26.0 (obographs-schema.json): VALID
+== obographs-python 0.1.0:
+  document context: None
+  graph id: http://example.org/g | graph context attr: None
+  nodes: ['UBERON:0000001', 'http://purl.obolibrary.org/obo/UBERON_0000002']
+  edges: [('http://purl.obolibrary.org/obo/UBERON_0000001', 'part_of', 'UBERON:0000002')]
+== fastobo 0.14.2 load_graph:
+  raw: []
+  compact_ids frames: ['UBERON:0000001', 'UBERON:0000002']
+    [Term] / id: UBERON:0000001 / name: short form node / 
+    [Term] / id: UBERON:0000002 / name: full IRI node / 
+== pronto 2.7.4:
+  terms: ['UBERON:0000001', 'UBERON:0000002'] rels: []
+    UBERON:0000001 superclasses: []
+    UBERON:0000002 superclasses: []
+fastobo load_graph frames (OBO text):
+   [Term] / id: UBERON:0000001 / name: short form node / 
+   [Term] / id: UBERON:0000002 / name: full IRI node / 
+pronto UBERON:0000001 is_a: [] relationships: {}
+pronto UBERON:0000002 is_a: [] relationships: {}
+pronto relationships: []

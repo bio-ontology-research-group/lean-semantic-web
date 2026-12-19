@@ -1,0 +1,352 @@
+{
+ "DOL-O23": {
+  "effect": "untestable",
+  "reason": "Hets, the only open-source implementation of DOL, parses `keep p` and `keep CASL` into the same unspecific form and then stops with an 'Unsupported' / not-analysed error for every approximation, so the choice between reading the name as a signature or as a logic is never made. No other open-source DOL implementation exists (looked for: Hets, OntoHub/Ontohub backend which uses Hets, DOLCE-style OWL tools that only read the DOL surface syntax).",
+  "input": {
+   "label": "approximation with a bare name",
+   "text": "library Lkeepp\nlogic CASL\nspec Both = sort s pred p,q : s end\nspec K = Both keep p\n---\nlibrary LkeepCASL\nlogic CASL\nspec Both = sort s pred p,q : s end\nspec K = Both keep CASL",
+   "file": "cases/DOL-O23.keep_p.dol, cases/DOL-O23.keep_CASL.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets 0.108.0",
+    "version": "0.108.0 (Ubuntu 22.04 build)",
+    "behaviour": "Accepts both `Both keep p` and `Both keep CASL` as input and writes both back unchanged; the analysis step then refuses both with the same error, so the two readings of the grammar are never told apart.",
+    "output": "Analyzing library Lkeepp\nlogic CASL\nAnalyzing spec Both\nAnalyzing spec K\n*** Error: AnalysisStructured: Both keep p\nhets-server: user error (Stopped due to errors)\n*** Error: AnalysisStructured: Both keep CASL",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Hets accepts `keep <name>` but does not implement approximations at all, so whether the name is a signature or a logic cannot be observed in any open-source DOL tool."
+ },
+ "DOL-O24": {
+  "effect": "untestable",
+  "reason": "Hets, the only open-source DOL implementation, models logics and comorphisms but has no objects for OMS languages or serializations and no 'default language of a logic'; translations just run (see output), so the text's use of defaults for logic0 cannot be probed. No other open-source DOL implementation exists.",
+  "input": {
+   "label": "a translation whose target logic needs a default language",
+   "text": "library LO24\nlogic CASL\nspec S = sort s pred p : s end\nspec T = S with translation CASL2SubCFOL",
+   "file": "cases/DOL-O24.trans.dol"
+  },
+  "impls": [
+   {
+    "tool": "Hets 0.108.0",
+    "version": "0.108.0",
+    "behaviour": "Analyses the translation and writes the theories; it never asks for or reports a default language or serialization, so the requirement in the text neither helps nor hurts.",
+    "output": "Analyzing library LO24\nlogic CASL\nAnalyzing spec S\nAnalyzing spec T\nWriting file: cases/DOL-O24.trans_S.th\nWriting file: cases/DOL-O24.trans_T.th",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The translation runs in Hets, but the tool has no notion of default language or serialization, so the gap between 'each language has defaults' and 'each logic has defaults' cannot be observed."
+ },
+ "GEOSPARQL-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Annex C example with the 6.2 prefix table",
+   "text": "@prefix ex: <http://example.com/> .\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\n@prefix geof: <http://www.opengis.net/def/function/geosparql/> .\n@prefix geor: <http://www.opengis.net/def/rule/geosparql/> .\n@prefix gml: <http://www.opengis.net/ont/gml#> .\n@prefix my: <http://example.org/ApplicationSchema#> .\n@prefix ogc: <http://www.opengis.net/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\neg:x    a geo:SpatialObject ;     skos:prefLabel \"Object X\".",
+   "file": "cases/GEOSPARQL-O1.eg-example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena RIOT (jena-arq 6.3.0)",
+    "version": "6.3.0",
+    "behaviour": "Rejects the example because the prefix eg: is not in the table (the table defines ex:); the same example written with ex: parses.",
+    "output": "PARSE ERROR RiotException: [line: 14, col: 1 ] Undefined prefix: eg\nPARSED OK, triples=2",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same: eg: is unbound and the parse fails; with ex: the example parses.",
+    "output": "PARSE ERROR BadSyntax at line 14 of <>: Bad syntax (Prefix \"eg:\" not bound) at ^ in: \"...b'core#> .\\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\\n'^b'eg:x    a geo:SpatialObje\nPARSED OK, triples= 2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Using exactly the prefixes of the table, the specification's own `eg:` examples do not parse in two RDF parsers, while the same text with `ex:` does."
+ },
+ "GEOSPARQL-O5": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "ontology snippets printed in the document vs the published ontology file",
+   "text": "39 class/property definitions copied from clauses 8 and 10 of the document into one Turtle file, compared with the published geo.ttl; the same files are then checked against the OWL 2 DL profile.",
+   "file": "cases/GEOSPARQL-O5.doc-snippets.ttl, cases/GEOSPARQL-O5.compare.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Comparing the two versions term by term shows the differences named in the report (asGML type, hasPerimeterLength domain, wrong label for hasMetricVolume, collection classes without rdfs:Class) and more: hasMetricSpatialAccuracy and hasMetricSpatialResolution are object properties in the document but datatype properties in the file.",
+    "output": "   only in document: prefLabel Feature Collection\n   only in geo.ttl : type http://www.w3.org/2000/01/rdf-schema#Class\n   only in geo.ttl : prefLabel Feature Collection@en\n   only in document: disjointWith http://www.opengis.net/ont/geosparql#Feature\n== geo:GeometryCollection\n   only in geo.ttl : type http://www.w3.org/2000/01/rdf-schema#Class\n   only in document: prefLabel Spatial Object Collection\n   only in geo.ttl : type http://www.w3.org/2000/01/rdf-schema#Class",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / OWL API",
+    "version": "1.9.11",
+    "behaviour": "The document version is not in the OWL 2 DL profile in additional ways: asGML is an undeclared object property used with a datatype, so DL fails on it.",
+    "output": "Use of undeclared object property: <http://www.opengis.net/ont/geosparql#asGML> [ObjectPropertyDomain(<http://www.opengis.net/ont/geosparql#asGML> <ht\nCannot pun between properties: <http://www.opengis.net/ont/geosparql#asGML> [ObjectPropertyDomain(<http://www.opengis.net/ont/geosparql#asGML> <http:/\nUse of undeclared object property: <http://www.opengis.net/ont/geosparql#asGML> [ObjectPropertyRange(<http://www.opengis.net/ont/geosparql#asGML> <htt",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT / OWL API",
+    "version": "1.9.11",
+    "behaviour": "The published file has no asGML violation (its other DL violations concern annotations and rdfs:member only).",
+    "output": "Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483653) in OntologyID(OntologyIRI(<http://\nUse of reserved vocabulary for object property IRI: rdfs:member [SubClassOf(<http://www.opengis.net/ont/geosparql#SpatialObjectCollection> ObjectAllVa\nUse of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483654) in OntologyID(OntologyIRI(<http://",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The ontology printed in the document and the published ontology file give different profile and comparison results for the same terms.",
+  "summary": "Tools show the printed ontology differs from the published file in types, domains and labels, and only the printed version breaks the OWL 2 DL profile for asGML."
+ },
+ "GEOSPARQL-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "crossing of degenerate (zero-length) lines",
+   "text": "A = LINESTRING(1 3,1 3)\nB = LINESTRING(3 3,1 3,2 3,2 3)\nsfCrosses(A,B)? relate(A,B,\"0********\") (Table 2)? relate(A,B,\"0*T***T**\") (Table 6)?\nFor ordinary valid lines, 1.37 million random line pairs never separated the two patterns.",
+   "file": "cases/GEOSPARQL-O11.degA.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "sfCrosses is true, the same as the Table 2 pattern; Table 6 pattern gives false.",
+    "output": "crosses=\"true\"^^xsd:boolean t2=\"true\"^^xsd:boolean t6=\"false\"^^xsd:boolean ",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J queryalgebra-geosparql 5.3.1 (JTS 1.19.0)",
+    "version": "5.3.1",
+    "behaviour": "sfCrosses is false: its code uses the Table 6 pattern 0*T***T** for line/line.",
+    "output": "degA :: sfCrosses=\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0********)=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0*T***T**)=\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>\n      69: ldc           #99                 // String T*T***T**\n      90: ldc           #101                // String 0*T***T**\n       3: ldc           #103                // String T*F**F***",
+    "cluster": "B"
+   },
+   {
+    "tool": "JTS 1.20.0 (random search)",
+    "version": "1.20.0",
+    "behaviour": "On valid lines the two patterns agree on all 1,371,486 random pairs; they disagree only on zero-length lines.",
+    "output": "pairs tested: 1371486, pairs where the two patterns disagree: 0, distinct disagreeing matrices: []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "On zero-length lines Jena follows the Table 2 pattern and RDF4J follows the Table 6 pattern, so they disagree on sfCrosses.",
+  "summary": "The two tables for crosses on line/line differ only on degenerate lines, and there Jena and RDF4J give opposite answers; for valid lines the tables never disagree."
+ },
+ "GEOSPARQL-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "definition patterns from geo.ttl used as patterns",
+   "text": "sfCrosses definition: T*T******  (overlapping polygons)\nsfOverlaps definition: T*T***T**  (crossing lines)\nsfTouches definition: FT******* ^ F**T***** ^ F***T****  (polygons sharing an edge)\nEach pair is tested with the real function and with geof:relate using the printed pattern.",
+   "file": "cases/GEOSPARQL-O12.overlapping-polygons.rq, cases/GEOSPARQL-O12.crossing-lines.rq, cases/GEOSPARQL-O12.touching-polygons.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "The pattern printed in the ontology says 'crosses' for overlapping polygons and 'overlaps' for crossing lines, while the functions say false; the '^' pattern is rejected as malformed.",
+    "output": "sfCrosses=\"false\"^^xsd:boolean withDefinitionPattern=\"true\"^^xsd:boolean \nsfOverlaps=\"false\"^^xsd:boolean withDefinitionPattern=\"true\"^^xsd:boolean \nEXCEPTION IllegalArgumentException: Should be length 9: FT******* ^ F**T***** ^ F***T****",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J queryalgebra-geosparql 5.3.1 (JTS 1.19.0)",
+    "version": "5.3.1",
+    "behaviour": "Same three results.",
+    "output": "overlapping-polygons :: sfCrosses=false  relate(definition pattern)=true\ncrossing-lines :: sfOverlaps=false  relate(definition pattern)=true\ntouching-polygons :: sfTouches=true  relate(definition pattern) EXC IllegalArgumentException: Should be length 9: FT******* ^ F**T***** ^ F***T****",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Using the DE-9IM text in the ontology's definitions literally gives wrong answers for crosses and overlaps and a malformed pattern for touches, in both Jena and RDF4J."
+ },
+ "GEOSPARQL-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "ABNF blocks as printed",
+   "text": "dggsLiteral ::= iri-and-whitespace dggs-geomety-data\niri-and-whitespace = \"<\" IRI \">\" LWSP\n---\ndggsLiteral ::= iri-and-space dggs-geometry-data\niri-and-whitespace = \"<\" IRI \">\" LWSP / \"\"",
+   "file": "cases/GEOSPARQL-O14.abnf.py, cases/GEOSPARQL-O14.asdggs.rq"
+  },
+  "impls": [
+   {
+    "tool": "abnf (Python ABNF grammar parser)",
+    "version": "2.9.1",
+    "behaviour": "Rejects both blocks as printed because ::= is not ABNF; once read as =, the first block uses an undefined name (a typo) and the second uses names that are not defined at all (my own small name check, not the library's).",
+    "output": "-> REJECTED: ParseError Concatenation(Alternation(ABNFGrammarRule('rule'), Concatenation(Repetition(Repeat(0, None), ABNFGrammarRule('c-wsp')), ABNFGrammarRule('c-nl')))): 0\n-> REJECTED: ParseError Concatenation(Alternation(ABNFGrammarRule('rule'), Concatenation(Repetition(Repeat(0, None), ABNFGrammarRule('c-wsp')), ABNFGrammarRule('c-nl')))): 0\n-> accepted as ABNF\n-> accepted as ABNF",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib reading geo.ttl",
+    "version": "7.6.0",
+    "behaviour": "The ontology file defines geo:dggsLiteral but nothing named geo:DggsLiteral, which is the name the function signature uses.",
+    "output": "dggsLiteral subject in geo.ttl with 9 statements\nDggsLiteral subject in geo.ttl with 0 statements",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "Has no geof:asDGGS and no DGGS literal type; the call returns nothing (only the control column is bound). Jena cannot test the DGGS clause beyond that.",
+    "output": "viaWktCall=\"{\\\"type\\\":\\\"Point\\\",\\\"coordinates\\\":[1,1]}\"^^http://www.opengis.net/ont/geosparql#geoJSONLiteral ",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Jena has no DGGS support at all; the grammar and name defects are visible in the grammar parser and the ontology file.",
+  "summary": "The grammar as printed is not valid ABNF and has misspelled or undefined names, and the datatype named in the function signature does not exist in the ontology; no open-source GeoSPARQL tool implements DGGS."
+ },
+ "GEOSPARQL-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the empty-geometry object of Requirement 27",
+   "text": "{\"geometry\": null}\n(plus: asGeoJSON of POINT EMPTY / POLYGON EMPTY / GEOMETRYCOLLECTION EMPTY)",
+   "file": "cases/GEOSPARQL-O15.validate.py, cases/GEOSPARQL-O15.asGeoJSON-*.rq"
+  },
+  "impls": [
+   {
+    "tool": "geojson (Python)",
+    "version": "3.3.0",
+    "behaviour": "Treats {\"geometry\": null} as a plain JSON object without a type, not as a GeoJSON geometry; shapely cannot convert it.",
+    "output": "the object Requirement 27 gives : {\"geometry\": null} \n   geojson library: parsed as a plain JSON dict, not a GeoJSON object (no 'type' member)\n   shapely.shape -> AttributeError: 'NoneType' object has no attribute 'lower'",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "When writing an empty geometry as GeoJSON it uses a normal geometry object with empty coordinates, not {\"geometry\": null}; it cannot read GeoJSON literals as input.",
+    "output": "v=\"{\\\"type\\\":\\\"Point\\\",\\\"coordinates\\\":[]}\"^^http://www.opengis.net/ont/geosparql#geoJSONLiteral \nv=\"{\\\"type\\\":\\\"GeometryCollection\\\",\\\"geometries\\\":[]}\"^^http://www.opengis.net/ont/geosparql#geoJSONLiteral \n(row with no bindings)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The object Requirement 27 prescribes is not accepted as GeoJSON by the GeoJSON library, and Jena writes empty geometries as ordinary typed geometries instead; no tested tool reads GeoJSON literals as input."
+ },
+ "GEOSPARQL-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "geometry with dimension 4 and the 8.3.8 check",
+   "text": "@prefix geo: <http://www.opengis.net/ont/geosparql#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix eg: <http://example.com/> .\neg:g a geo:Geometry ; geo:hasMetricArea \"10\"^^xsd:double ; geo:dimension 4 .\n---\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\nASK\nWHERE {\n    ?g geo:hasMetricArea ?a ;\n       geo:dimension ?d .\n    FILTER (?d < 2)\n}",
+   "file": "cases/GEOSPARQL-O17.dim4.ttl, cases/GEOSPARQL-O17.query.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "The check returns false (no problem found) for dimension 4, true for dimension 1.",
+    "output": "ASK => false\nASK => true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J (SPARQL engine)",
+    "version": "5.3.1",
+    "behaviour": "Same.",
+    "output": "ASK => false\nASK => true",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same.",
+    "output": "ASK => False\nASK => True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The printed consistency query only flags dimensions below 2, so a geometry with dimension 4 passes in all three engines although the text says only 2 or 3 are allowed."
+ },
+ "GEOSPARQL-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "geof:relate on two equal polygons with patterns outside T/F",
+   "text": "relate(P,P,\"TFFFTFFFT\") ; \"T*F**F***\" ; \"2FFF1FFF2\" ; \"2********\" ; \"T*F**F**1\"  (P = POLYGON((0 0,2 0,2 2,0 2,0 0)))",
+   "file": "cases/GEOSPARQL-O18.*.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "Accepts the full pattern alphabet (digits and *), not only T and F, and matches correctly.",
+    "output": "pattern TFFFTFFFT -> v=\"true\"^^xsd:boolean \npattern T*F**F*** -> v=\"true\"^^xsd:boolean \npattern 2FFF1FFF2 -> v=\"true\"^^xsd:boolean \npattern 2******** -> v=\"true\"^^xsd:boolean \npattern T*F**F**1 -> v=\"false\"^^xsd:boolean ",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eclipse RDF4J queryalgebra-geosparql 5.3.1 (JTS 1.19.0)",
+    "version": "5.3.1",
+    "behaviour": "Same full alphabet, same answers.",
+    "output": "pattern TFFFTFFFT -> true\npattern T*F**F*** -> true\npattern 2FFF1FFF2 -> true\npattern 2******** -> true\npattern T*F**F**1 -> false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines accept the whole DE-9IM pattern alphabet in geof:relate, quietly going beyond the 'T and F only' wording."
+ },
+ "GEOSPARQL-O23": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Annex C examples as printed",
+   "text": "PREFIX geof: <http://www.opengis.net/def/geosparql/function>   (no trailing slash, C.2.2.4 query on the Annex C data)\n... ^^go:gmlLiteral   (go: never declared, C.1 Turtle)",
+   "file": "cases/GEOSPARQL-O23.go-prefix.ttl, cases/GEOSPARQL-O26.printed.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "With the printed geof: prefix the function name is unknown, so the sort key fails silently and the three results come back in a different, wrong order without any error (A, B, D).",
+    "output": "f=http://example.org/ApplicationSchema#A \nf=http://example.org/ApplicationSchema#B \nf=http://example.org/ApplicationSchema#D ",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena RIOT",
+    "version": "6.3.0",
+    "behaviour": "Rejects the Turtle example with the undeclared go: prefix.",
+    "output": "PARSE ERROR RiotException: [line: 7, col: 211] Undefined prefix: go",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects it too.",
+    "output": "PARSE ERROR BadSyntax at line 7 of <>:",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The two defects behave differently: the query defect is silent, the undeclared prefix is a hard parse error.",
+  "summary": "Run as printed, the C.2.2.4 query silently returns a wrong order and the Turtle example with go: does not parse; both work once the prefix is fixed."
+ },
+ "GEOSPARQL-O26": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "C.2.2.4 query on the Annex C data, prefix fixed",
+   "text": "PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>\nPREFIX my: <http://example.org/ApplicationSchema#>\nPREFIX geo: <http://www.opengis.net/ont/geosparql#>\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\nSELECT ?f\nWHERE {\n    my:C my:hasExactGeometry ?cGeom .\n    ?cGeom geo:asWKT ?cWKT .\n    ?f my:hasExactGeometry ?fGeom .\n    ?fGeom geo:asWKT ?fWKT .\n    FILTER (?fGeom != ?cGeom)\n}\nORDER BY ASC (geof:distance(?cWKT, ?fWKT, uom:metre))\nLIMIT 3",
+   "file": "cases/GEOSPARQL-O26.fixedprefix.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena GeoSPARQL 6.3.0 (JTS 1.20.0)",
+    "version": "6.3.0",
+    "behaviour": "With the trailing slash added, the three nearest features to C come back as A, E, D (E at about 9.2 km is nearer than D at about 11.1 km), not A, D, E as printed.",
+    "output": "f=http://example.org/ApplicationSchema#A \nf=http://example.org/ApplicationSchema#E \nf=http://example.org/ApplicationSchema#D \nf=http://example.org/ApplicationSchema#A d=\"0.0e0\"^^xsd:double \nf=http://example.org/ApplicationSchema#E d=\"9185.806202243013e0\"^^xsd:double \nf=http://example.org/ApplicationSchema#D d=\"11119.507973436243e0\"^^xsd:double ",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Jena computes the order A, E, D for the example, so the order printed in the document is wrong; RDF4J's distance function only handles points and could not run it."
+ }
+}

@@ -1,0 +1,7 @@
+bytes 00         base58 1        base58.b58decode 00         py-multibase decode 00
+bytes 0000       base58 11       base58.b58decode 0000       py-multibase decode 0000
+bytes 000001     base58 112      base58.b58decode 000001     py-multibase decode 000001
+bytes 00000102   base58 115T     base58.b58decode 00000102   py-multibase decode 00000102
+bytes 0001020304 base58 12VfUX   base58.b58decode 0001020304 py-multibase decode 0001020304
+bytes ff         base58 5Q       base58.b58decode ff         py-multibase decode ff
+bytes 00ff00     base58 1LQX     base58.b58decode 00ff00     py-multibase decode 00ff00

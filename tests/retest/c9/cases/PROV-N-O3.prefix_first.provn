@@ -1,0 +1,6 @@
+document
+  prefix ex <http://example.org/>
+  default <http://example.org/default/>
+  entity(ex:foo)
+  entity(bar)
+endDocument

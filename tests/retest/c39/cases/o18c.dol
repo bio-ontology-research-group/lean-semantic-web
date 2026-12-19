@@ -1,0 +1,3 @@
+library o18c
+logic CASL
+spec then = sort s end

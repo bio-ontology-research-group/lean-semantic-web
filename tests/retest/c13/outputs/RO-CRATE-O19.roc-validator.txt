@@ -1,0 +1,26 @@
+### o19-complete
+validator passed: False
+  REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key "format" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document
+  REQUIRED | ro-crate-1.2_13.1 | The Root Data Entity MUST have a `name` property (as specified by schema.org)
+  REQUIRED | ro-crate-1.2_13.2 | The Root Data Entity MUST have a `description` property (as specified by schema.org)
+  REQUIRED | ro-crate-1.2_13.3 | The Root Data Entity MUST have a `license` property (as specified by schema.org).
+  REQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "./" property "hasPart" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "workflow/alignment.knime" property "input" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_65.0 | File `conformsTo` SHOULD reference a Profile or CreativeWork entity
+  RECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.
+  RECOMMENDED | ro-crate-1.2_81.1 | Encoding format entities SHOULD include WebPage and/or Standard types
+  RECOMMENDED | ro-crate-1.2_81.1 | Encoding format entities SHOULD include WebPage and/or Standard types
+  RECOMMENDED | ro-crate-1.2_81.1 | Encoding format entities SHOULD include WebPage and/or Standard types
+  RECOMMENDED | ro-crate-1.2_81.1 | Encoding format entities SHOULD include WebPage and/or Standard types
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description
+  RECOMMENDED | ro-crate-1.2_89.0 | An Organization entity SHOULD have a ROR identifier as its @id (e.g., https://ror.org/03f0f6041)
+  RECOMMENDED | ro-crate-1.2_90.1 | An Organization's contactPoint SHOULD reference a ContactPoint contextual entity
+  RECOMMENDED | ro-crate-1.2_91.0 | A Person entity SHOULD have an ORCID identifier as its @id (e.g., https://orcid.org/0000-0001-2345-6789)

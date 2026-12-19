@@ -1,0 +1,9 @@
+##### schema with asserted class_references key
+  error    In <root>: Additional properties are not allowed ('class_references' was unexpected)  (valid-schema)
+TypeError: SchemaDefinition.__init__() got an unexpected keyword argument 'class_references'
+##### metamodel search for class_references / ClassDefinitionReference
+class_references slot in metamodel: False
+class_definition_reference class in metamodel: False
+metaslots of schema_definition with "ref": ['prefixes', 'emit_prefixes', 'default_prefix', 'id_prefixes', 'id_prefixes_are_closed']
+SchemaDefinition python attribute class_references: False
+derived (SchemaView) APIs with "reference": []

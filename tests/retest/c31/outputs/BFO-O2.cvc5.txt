@@ -1,0 +1,6 @@
+# cvc5 1.5.0 (finite model finding) on cases/BFO-O2.printed.smt2
+"printed formula + (precedes c c):"
+unsat
+# cvc5 1.5.0 (finite model finding) on cases/BFO-O2.antisym.smt2
+"antisymmetric reading + (precedes c c):"
+sat

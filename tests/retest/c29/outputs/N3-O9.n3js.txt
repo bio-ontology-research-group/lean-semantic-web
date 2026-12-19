@@ -1,0 +1,23 @@
+N3-O9_shadow.n3 OK 10
+    <z> <http://example.org/q> <n3-1>
+    <http://example.org/g1> <http://example.org/holds> _:n3-0
+    <n3-3> <http://example.org/q> <n3-3>
+    <http://example.org/g2> <http://example.org/holds> _:n3-2
+    <a> <http://example.org/q> <b>
+    <http://example.org/g3> <http://example.org/holds> _:n3-4
+    <c> <http://example.org/q> <d>
+    <http://example.org/g4> <http://example.org/holds> _:n3-5
+    <e> <http://example.org/q> <e>
+    <http://example.org/g5> <http://example.org/holds> _:n3-6
+N3-O9_shadow_rules.n3 OK 11
+    <http://example.org/zc> <http://example.org/q> <n3-8>
+    <http://example.org/g1> <http://example.org/holds> _:n3-7
+    <n3-10> <http://example.org/q> <n3-10>
+    <http://example.org/g2> <http://example.org/holds> _:n3-9
+    <http://example.org/zc> <http://example.org/q> <http://example.org/zc>
+    <http://example.org/g3> <http://example.org/holds> _:n3-11
+    <g> <http://example.org/holds> <F>
+    <http://example.org/zc> <http://example.org/q> <http://example.org/zc>
+    <F> <http://www.w3.org/2000/10/swap/log#includes> _:n3-13
+    <g> <http://example.org/includesSelfLoop> "true"^^<http://www.w3.org/2001/XMLSchema#boolean>
+    _:n3-12 <http://www.w3.org/2000/10/swap/log#implies> _:n3-14

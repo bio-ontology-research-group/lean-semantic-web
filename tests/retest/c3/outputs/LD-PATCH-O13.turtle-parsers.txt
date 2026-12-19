@@ -1,0 +1,12 @@
+== space
+WARNING:rdflib.term:http://example.org/a b does not look like a valid URI, trying to serialize this will break.
+rdflib 4.2.0 PARSED [('http://example.org/a b', 'http://example.org/p', 'http://example.org/o')]
+n3.js 2.13.12 ERROR: Unexpected "<http://example.org/a\u0020b>" on line 1.
+rapper 2.0.16 rapper: Error - URI http://example.org/:0 - Turtle URI error - illegal Unicode escape \u0020 in URI.
+rapper 2.0.16 <http://example.org/a> <http://example.org/p> <http://example.org/o> .
+== gt
+WARNING:rdflib.term:http://example.org/a>b does not look like a valid URI, trying to serialize this will break.
+rdflib 4.2.0 PARSED [('http://example.org/a>b', 'http://example.org/p', 'http://example.org/o')]
+n3.js 2.13.12 ERROR: Unexpected "<http://example.org/a\u003Eb>" on line 1.
+rapper 2.0.16 rapper: Error - URI http://example.org/:0 - Turtle URI error - illegal Unicode escape \u003E in URI.
+rapper 2.0.16 <http://example.org/a> <http://example.org/p> <http://example.org/o> .

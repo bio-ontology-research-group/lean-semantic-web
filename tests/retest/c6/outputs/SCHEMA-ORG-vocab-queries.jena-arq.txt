@@ -1,0 +1,60 @@
+Jena ARQ 3.13.1
+## q_o11
+-----------------------------------------------------------
+| term           | isClass | isDataTypeDirect | underText |
+===========================================================
+| schema:Boolean | true    | true             | false     |
+| schema:Integer | true    | false            | false     |
+| schema:Number  | true    | true             | false     |
+| schema:Text    | true    | true             | false     |
+| schema:Time    | true    | true             | false     |
+| schema:URL     | true    | false            | true      |
+-----------------------------------------------------------
+## q_o4
+---------------------------------
+| member       | type           |
+=================================
+| schema:True  | schema:Boolean |
+| schema:False | schema:Boolean |
+---------------------------------
+## q_o4b
+----------------------------------------------
+| cls                   | sup                |
+==============================================
+| schema:Boolean        |                    |
+| schema:DayOfWeek      | schema:Enumeration |
+| schema:BookFormatType | schema:Enumeration |
+----------------------------------------------
+## q_o3
+--------------------------------------------------------
+| p                           | role                   |
+========================================================
+| schema:maxValue             | "domain PropertyValue" |
+| schema:measurementMethod    | "domain PropertyValue" |
+| schema:measurementTechnique | "domain PropertyValue" |
+| schema:minValue             | "domain PropertyValue" |
+| schema:propertyID           | "domain PropertyValue" |
+| schema:unitCode             | "domain PropertyValue" |
+| schema:unitText             | "domain PropertyValue" |
+| schema:value                | "domain PropertyValue" |
+| schema:valueGroup           | "domain PropertyValue" |
+| schema:valueReference       | "domain PropertyValue" |
+| schema:Thing                | "domain of name"       |
+| schema:PropertyValue        | "range of identifier"  |
+| schema:Text                 | "range of identifier"  |
+| schema:URL                  | "range of identifier"  |
+--------------------------------------------------------
+## q_o8
+------------------------------------------------------
+| what                        | val                  |
+======================================================
+| "property with domain Role" | schema:endDate       |
+| "property with domain Role" | schema:namedPosition |
+| "property with domain Role" | schema:roleName      |
+| "property with domain Role" | schema:startDate     |
+| "range of author"           | schema:Organization  |
+| "range of author"           | schema:Person        |
+| "range of name"             | schema:Text          |
+| "range of url"              | schema:URL           |
+| "superclass of Role"        | schema:Intangible    |
+------------------------------------------------------

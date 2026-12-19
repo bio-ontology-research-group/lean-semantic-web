@@ -1,0 +1,6 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ex: <http://example.org/> .
+# the TREE 8.2.2 example shape: tree:remainingItems on a relation
+ex:rel a tree:GreaterThanRelation ; tree:node ex:n2 ; tree:remainingItems 7 .
+ex:n2 a tree:Node .
+# tiles: tree:zoom with an integer
+ex:search tree:zoom 3 .

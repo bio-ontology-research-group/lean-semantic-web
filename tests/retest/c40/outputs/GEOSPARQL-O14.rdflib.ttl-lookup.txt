@@ -1,0 +1,2 @@
+dggsLiteral subject in geo.ttl with 9 statements
+DggsLiteral subject in geo.ttl with 0 statements

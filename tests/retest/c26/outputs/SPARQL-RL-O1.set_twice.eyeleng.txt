@@ -1,0 +1,2 @@
+$ eyeleng --data data.ttl set_twice.srl
+eyeleng: error: rule#1 SET assigns ?r, but that variable is already bound

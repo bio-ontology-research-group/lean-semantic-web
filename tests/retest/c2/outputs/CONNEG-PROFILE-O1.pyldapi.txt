@@ -1,0 +1,14 @@
+# O1: fresh connections, no earlier request in this 'session'. Token prof-y on resource a, then on resource b
+-- GET /resource/a?_profile=prof-y&_mediatype=text/turtle
+HTTP/1.1 200 OK
+link: <http://example.org/profiles/y>; rel="profile"
+content-type: text/turtle
+representation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle
+-- GET /resource/b?_profile=prof-y&_mediatype=text/turtle
+HTTP/1.1 200 OK
+link: <urn:example:profile:other-y>; rel="profile"
+content-type: text/turtle
+representation of http://localhost:18801/resource/b as profile=prof-y (urn:example:profile:other-y) mediatype=text/turtle
+-- Accept-Profile with URI instead of token, resource a: GET -H 'Accept-Profile: <http://example.org/profiles/y>'
+HTTP/1.1 200 OK
+representation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle

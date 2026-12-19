@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+# two formulas: {?a q ?b} (two variables) and {?e q ?e} (one variable). A bijective renaming cannot map one to the other.
+:s :holds { ?a :q ?b . } .
+:s :holds { ?e :q ?e . } .

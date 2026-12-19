@@ -1,0 +1,3 @@
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+# dimensions used by a metric but never declared as dqv:Dimension
+SELECT ?m ?d WHERE { ?m a dqv:Metric ; dqv:inDimension ?d . FILTER NOT EXISTS { ?d a dqv:Dimension } }

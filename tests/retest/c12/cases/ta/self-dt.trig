@@ -1,0 +1,3 @@
+@prefix ex: <http://example.org/> .
+@prefix : <http://example.org/r1/> .
+:g { : ex:p "v"^^:dt . : ex:q :other . }

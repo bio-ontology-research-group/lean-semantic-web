@@ -1,0 +1,13 @@
+@prefix acp: <http://www.w3.org/ns/solid/acp#> .
+@prefix acl: <http://www.w3.org/ns/auth/acl#> .
+@prefix ex: <http://example.org/> .
+[
+  acp:resource ex:X ;
+  acp:accessControl [
+    acp:apply ex:policyA ;
+  ]
+] .
+ex:policyA
+  acp:allOf ex:matcherB, ex:matcherC ;
+  acp:anyOf ex:matcherD, matcherE ;
+  acp:noneOf ex:matcherF, ex:matcherG .

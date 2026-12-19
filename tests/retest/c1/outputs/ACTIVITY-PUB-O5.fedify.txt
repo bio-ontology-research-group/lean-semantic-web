@@ -1,0 +1,10 @@
+valid Create to /users/alice/inbox -> HTTP 202
+same activity delivered again -> HTTP 202
+body that is not an activity -> HTTP 400
+valid activity, Content-Type text/plain -> HTTP 202
+recipient does not exist (/users/nobody/inbox) -> HTTP 404
+valid Create to the shared inbox /inbox -> HTTP 202
+activities handed to the application: ["Create https://remote.example/s/1","Create https://remote.example/s/2","Create https://remote.example/s/4"]
+Update of object whose id is on ANOTHER origin than the actor (https://victim.example/o/1) -> HTTP 202
+Transient Update with no id -> HTTP 202
+activities handed to the application: ["Create https://remote.example/s/1","Create https://remote.example/s/2","Create https://remote.example/s/4","Update https://remote.example/s/u1","Update (no id)"]

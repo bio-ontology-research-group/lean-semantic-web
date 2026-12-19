@@ -1,0 +1,7 @@
+base58btc: b'z2NEpo7TZRRrLZSi2U'
+base58btc: b'z11Ldp'
+base58btc: b'z'
+base58btc: b'z111'
+decode 'z2NEpo7TZRRrLZSi2U': base58btc -> hex 48656c6c6f20576f726c6421 text b'Hello World!'
+decode 'zYAjKoNbau5KiqmHPmSxYCvn66dA1vLmwbt': base58btc -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text b'Multibase is awesome! \\o/'
+decode 'z112bP': base58btc -> hex 000014ee text b'\x00\x00\x14\xee'

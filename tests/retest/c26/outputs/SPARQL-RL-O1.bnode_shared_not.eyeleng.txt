@@ -1,0 +1,2 @@
+$ eyeleng --data data.ttl bnode_shared_not.srl
+eyeleng: error: rule#1 uses blank node _:b in more than one triple pattern block

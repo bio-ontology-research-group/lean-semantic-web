@@ -1,0 +1,5 @@
+_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+_:g4740 <http://schema.org/additionalType> <http://xmlns.com/foaf/0.1/Person> .
+_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+_:g4740 <http://schema.org/email> <mailto:mail@gmail.com> .
+_:g4740 <http://xmlns.com/foaf/0.1/mbox> <mailto:mail@gmail.com> .

@@ -1,0 +1,4 @@
+digraph "./cases/gen/ndg10.graph.dot" {
+0 [id=0, label="A", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+1 [id=1, label="B", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+}

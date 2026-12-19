@@ -1,0 +1,5 @@
+## lynx -dump (Lynx 2.9.2) of the saved VCALM 1.0 page
+lines containing 'MUST be a undefined': 11
+credentials. Each item in the acceptedCryptosuites array MUST be a undefined:
+an acceptable cryptosuite. Each item in the acceptedEnvelopes array MUST be a undefined:
+enveloped credentials. Each item in the acceptedCryptosuites array MUST be a undefined:

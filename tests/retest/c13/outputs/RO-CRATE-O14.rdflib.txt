@@ -1,0 +1,6 @@
+### cases/o14-spec
+  mentions object: Literal 'txc:Annotation'
+  mentions object: Literal 'txc:CollectionEvent'
+### cases/o14-fixed
+  mentions object: URIRef 'https://purl.archive.org/language-data-commons/terms#Annotation'
+  mentions object: URIRef 'https://purl.archive.org/language-data-commons/terms#CollectionEvent'

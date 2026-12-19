@@ -1,0 +1,6 @@
+== cases/RDFXML-X1.a_node_type_attr.rdf
+<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .
+exit 0
+== cases/RDFXML-X1.b_node_bnode_type_attr.rdf
+_:B85c4e10eb2437e3e75392c2a5c431405 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .
+exit 0

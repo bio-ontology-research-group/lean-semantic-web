@@ -1,0 +1,11 @@
+Reading file file://<work>/cases/o22b.dol
+Analyzing library o22b
+logic OWL serialization Manchester
+Analyzing spec A
+Analyzing spec G
+Analyzing spec B
+Writing file: <work>/cases/gen/o22b.pp.dol
+Writing file: <work>/cases/gen/o22b_A.th
+Writing file: <work>/cases/gen/o22b_B.th
+Writing file: <work>/cases/gen/o22b_G.th
+exit=0

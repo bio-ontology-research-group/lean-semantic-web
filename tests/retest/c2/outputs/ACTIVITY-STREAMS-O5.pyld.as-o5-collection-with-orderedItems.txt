@@ -1,0 +1,18 @@
+# PyLD + rdflib for as-o5-collection-with-orderedItems
+PyLD n-quads:
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Collection> .
+_:b0 <https://www.w3.org/ns/activitystreams#items> _:b3 .
+_:b0 <https://www.w3.org/ns/activitystreams#name> "Object history" .
+_:b0 <https://www.w3.org/ns/activitystreams#totalItems> "2"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Create> .
+_:b1 <https://www.w3.org/ns/activitystreams#actor> <http://www.test.example/sally> .
+_:b1 <https://www.w3.org/ns/activitystreams#object> <http://example.org/foo> .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Like> .
+_:b2 <https://www.w3.org/ns/activitystreams#actor> <http://www.test.example/joe> .
+_:b2 <https://www.w3.org/ns/activitystreams#object> <http://example.org/foo> .
+_:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b1 .
+_:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b4 .
+_:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b2 .
+_:b4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+
+rdflib literal '2' http://www.w3.org/2001/XMLSchema#nonNegativeInteger -> python 2 ill_typed= False

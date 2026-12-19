@@ -1,0 +1,5 @@
+{ "@context": [
+   {"@base": "arcp://uuid,d6be5c9b-132a-4a93-9837-3e02e06c08e6/"},
+   "https://w3id.org/ro/crate/1.1/context"
+  ]  
+}

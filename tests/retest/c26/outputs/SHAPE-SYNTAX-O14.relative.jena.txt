@@ -1,0 +1,12 @@
+PREFIX ex:  <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<urn:x-base:default>  a  <http://www.w3.org/2002/07/owl#Ontology> .
+
+ex:S    a       <http://www.w3.org/ns/shacl#NodeShape>;
+        <http://www.w3.org/ns/shacl#property>
+                [ <http://www.w3.org/ns/shacl#class>
+                          <file://./cases/rel/C>;
+                  <http://www.w3.org/ns/shacl#path>
+                          ex:p
+                ] .

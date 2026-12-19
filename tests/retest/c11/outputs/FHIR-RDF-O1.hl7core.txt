@@ -1,0 +1,29 @@
+## HL7 core 7.0.10 (R5 Turtle writer): JSON -> Turtle
+<http://hl7.org/fhir/Observation/o1> a fhir:Observation ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "o1"] ; # 
+  fhir:status [ fhir:v "final"] ; # 
+  fhir:code [
+     fhir:coding ( [
+       a loinc:29463-7 ;
+       fhir:system [ fhir:v "http://loinc.org"^^xsd:anyURI ] ;
+       fhir:code [ fhir:v "29463-7" ]
+     ] )
+  ] ; # 
+  fhir:subject [
+     fhir:link <http://hl7.org/fhir/Patient/example> ;
+     fhir:reference [ fhir:v "Patient/example" ]
+  ] ; # 
+  fhir:effective [
+     a fhir:dateTime ;
+     fhir:v "2020-01-01"^^xsd:date
+  ] . # 
+<http://hl7.org/fhir/Patient/example> a fhir:Patient .
+## HL7 core: parse template-form (Turtle -> JSON)
+{
+  "resourceType" : "Observation"
+}
+## HL7 core: parse type-in-object (Turtle -> JSON)
+{
+  "resourceType" : "Observation"
+}

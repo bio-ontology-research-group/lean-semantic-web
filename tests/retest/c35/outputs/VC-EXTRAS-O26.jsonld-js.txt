@@ -1,0 +1,4 @@
+bsl_ex4_validFrom jsonld.js safe=false: expanded; date-like keys in result: ["https://www.w3.org/2018/credentials#validFrom"] (total keys 6)
+bsl_ex4_validFrom jsonld.js safe=true: expanded; date-like keys in result: ["https://www.w3.org/2018/credentials#validFrom"] (total keys 6)
+bsl_ex6_issuanceDate jsonld.js safe=false: expanded; date-like keys in result: ["https://www.w3.org/ns/credentials/examples#issuanceDate"] (total keys 6)
+bsl_ex6_issuanceDate jsonld.js safe=true: expanded; date-like keys in result: ["https://www.w3.org/ns/credentials/examples#issuanceDate"] (total keys 6)

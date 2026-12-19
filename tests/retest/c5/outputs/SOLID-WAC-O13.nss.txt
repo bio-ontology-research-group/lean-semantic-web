@@ -1,0 +1,18 @@
+@prefix : <#>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix stat: <http://www.w3.org/ns/posix/stat#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix tur: <http://www.w3.org/ns/iana/media-types/text/turtle#>.
+
+<>
+    a ldp:BasicContainer, ldp:Container;
+    dct:modified "2026-12-19T08:56:51Z"^^xsd:dateTime;
+    ldp:contains <c1.ttl>;
+    stat:mtime 1797670611.051;
+    stat:size 4096 .
+<c1.ttl>
+    a tur:Resource, ldp:Resource;
+    dct:modified "2026-12-19T08:56:51Z"^^xsd:dateTime;
+    stat:mtime 1797670611.011;
+    stat:size 29 .

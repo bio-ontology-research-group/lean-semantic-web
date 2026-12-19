@@ -1,0 +1,6 @@
+Dec 19, 2026 11:58:06 AM com.apicatalog.jsonld.deseralization.JsonLdToRdf from
+WARNING: Non well-formed subject [/alice/notes/] has been skipped.
+Dec 19, 2026 11:58:06 AM com.apicatalog.jsonld.deseralization.JsonLdToRdf from
+WARNING: Non well-formed subject [/alice/notes/shoppinglist.txt] has been skipped.
+_:b0 <http://purl.org/dc/terms/format> "text/plain" .
+_:b0 <http://schema.org/size> "34"^^<http://www.w3.org/2001/XMLSchema#long> .

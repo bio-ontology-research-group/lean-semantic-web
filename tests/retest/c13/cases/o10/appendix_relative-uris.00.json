@@ -1,0 +1,6 @@
+{ "@context": [
+   {"@base": "https://about.workflowhub.eu/Workflow-RO-Crate/1.0/ro-crate-metadata.json"},
+   "https://w3id.org/ro/crate/1.1/context"
+  ]
+}
+

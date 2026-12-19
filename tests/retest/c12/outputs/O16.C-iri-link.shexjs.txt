@@ -1,0 +1,8 @@
+# shex-validate (ShEx.js) schema=cases/fhir/patient.shex data=cases/O16-C-iri-link.ttl node=<http://example.org/fhir/Patient/1> shape=Patient
+Failure node http://example.org/fhir/Patient/1 shape Patient
+TypeMismatch on link http://example.org/fhir/Patient/2
+  Failure
+    ClosedShapeViolation 22-rdf-syntax-ns#type http://hl7.org/fhir/Patient
+    MissingProperty 22-rdf-syntax-ns#first
+    MissingProperty 22-rdf-syntax-ns#rest
+ClosedShapeViolation link http://example.org/fhir/Patient/2

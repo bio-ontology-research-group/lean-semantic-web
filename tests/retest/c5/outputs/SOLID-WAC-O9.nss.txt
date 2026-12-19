@@ -1,0 +1,11 @@
+NSS 6.0.0 as admin
+--- GET/HEAD container /o9/c (no slash)
+HTTP/1.1 301 Moved Permanently
+X-Powered-By: solid-server/6.0.0
+Vary: Accept, Authorization, Origin
+Access-Control-Allow-Credentials: true
+--- POST to URI with no representation
+POST /o9/none -> 404
+POST /o9/none/ -> 404
+POST /o9/c -> 201
+POST /o9/c/ -> 201

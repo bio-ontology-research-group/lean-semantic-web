@@ -1,0 +1,2 @@
+JS spec regex on {{A}} and {{B}} -> ["{{A}} and {{B}}"]
+Python spec regex on {{A}} and {{B}} -> ['{{A}} and {{B}}']

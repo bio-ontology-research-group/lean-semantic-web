@@ -1,0 +1,4 @@
+O8-ex22-as-printed.td.json node-wot td-tools 0.9.0: actions=[] ; unknown member "action"=["on","off"]
+O8-ex22-corrected.td.json node-wot td-tools 0.9.0: actions=["on","off"] ; unknown member "action"=absent
+O8-ex23-as-printed.td.json node-wot td-tools 0.9.0: actions=[] ; unknown member "action"=["on","off"]
+O8-ex23-corrected.td.json node-wot td-tools 0.9.0: actions=["on","off"] ; unknown member "action"=absent

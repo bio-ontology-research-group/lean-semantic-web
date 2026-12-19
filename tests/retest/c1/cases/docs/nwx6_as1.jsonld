@@ -1,0 +1,9 @@
+{
+ "@context": "https://www.w3.org/ns/activitystreams",
+ "id": "https://a.example/n2",
+ "displayName": "Alice",
+ "verb": "post",
+ "objectType": "person",
+ "title": "T",
+ "name": "ok"
+}

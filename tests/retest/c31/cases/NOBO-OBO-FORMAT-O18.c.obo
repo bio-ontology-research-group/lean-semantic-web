@@ -1,0 +1,6 @@
+format_version: 1.4
+ontology: t18
+
+[Term]
+id: T:0000001
+name: x

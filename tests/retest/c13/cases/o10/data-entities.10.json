@@ -1,0 +1,13 @@
+ {
+    "@id": "traj.trr",
+    "@type": "File",
+    "name": "Trajectory",
+    "description": "Trajectory of molecular dynamics simulation using GROMACS",
+    "contentSize": "45512",
+    "encodingFormat": {"@id": "https://manual.gromacs.org/documentation/2021/reference-manual/file-formats.html#trr"}
+  },
+  {
+    "@id": "https://manual.gromacs.org/documentation/2021/reference-manual/file-formats.html#trr",
+    "@type": "WebPageElement",
+    "name": "GROMACS trajectory of a simulation (trr)"
+  }

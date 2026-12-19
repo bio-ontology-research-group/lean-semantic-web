@@ -1,0 +1,5 @@
+f=http://example.org/ApplicationSchema#A d="0.0e0"^^xsd:double 
+f=http://example.org/ApplicationSchema#E d="9185.806202243013e0"^^xsd:double 
+f=http://example.org/ApplicationSchema#D d="11119.507973436243e0"^^xsd:double 
+f=http://example.org/ApplicationSchema#F d="18349.709272614633e0"^^xsd:double 
+f=http://example.org/ApplicationSchema#B d="18371.610183017314e0"^^xsd:double 

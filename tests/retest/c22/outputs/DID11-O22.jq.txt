@@ -1,0 +1,3 @@
+## jq
+jq: parse error: Expected another array element at line 39, column 3
+jq-1.7

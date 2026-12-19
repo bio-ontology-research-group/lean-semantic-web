@@ -1,0 +1,9 @@
+#curie_map:
+#  ex: http://example.org/
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+#extension_definitions:
+#  - slot_name: myext
+#    property: ex:myprop
+subject_id	predicate_id	object_id	mapping_justification	myext
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration	hello

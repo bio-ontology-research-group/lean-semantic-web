@@ -1,0 +1,21 @@
+id: http://example.org/inl
+name: inl
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: http://example.org/inl/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Container:
+    tree_root: true
+    attributes:
+      item:
+        range: Item
+        inlined: true
+  Item:
+    attributes:
+      id: {identifier: true}
+      label: {}
+

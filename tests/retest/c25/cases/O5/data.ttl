@@ -1,0 +1,2 @@
+@prefix ex: <http://example.com/ns#> .
+ex:hans a ex:Person ; ex:bornIn ex:Germany .

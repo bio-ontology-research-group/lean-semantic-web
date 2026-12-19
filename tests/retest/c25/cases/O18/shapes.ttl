@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.com/ns#> .
+ex:Lib a sh:JSLibrary ; sh:jsLibraryURL "file://./cases/O18/lib.js"^^xsd:anyURI .
+ex:SString a sh:NodeShape ; sh:targetNode ex:nString ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retString)" ; sh:jsFunctionName "retString" ; sh:jsLibrary ex:Lib ] .
+ex:SFalse a sh:NodeShape ; sh:targetNode ex:nFalse ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retFalse)" ; sh:jsFunctionName "retFalse" ; sh:jsLibrary ex:Lib ] .
+ex:STrue a sh:NodeShape ; sh:targetNode ex:nTrue ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retTrue)" ; sh:jsFunctionName "retTrue" ; sh:jsLibrary ex:Lib ] .
+ex:SUndefined a sh:NodeShape ; sh:targetNode ex:nUndefined ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retUndefined)" ; sh:jsFunctionName "retUndefined" ; sh:jsLibrary ex:Lib ] .
+ex:SNull a sh:NodeShape ; sh:targetNode ex:nNull ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retNull)" ; sh:jsFunctionName "retNull" ; sh:jsLibrary ex:Lib ] .
+ex:SNumber a sh:NodeShape ; sh:targetNode ex:nNumber ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retNumber)" ; sh:jsFunctionName "retNumber" ; sh:jsLibrary ex:Lib ] .
+ex:SEmptyArray a sh:NodeShape ; sh:targetNode ex:nEmptyArray ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retEmptyArray)" ; sh:jsFunctionName "retEmptyArray" ; sh:jsLibrary ex:Lib ] .
+ex:SObject a sh:NodeShape ; sh:targetNode ex:nObject ; sh:js [ a sh:JSConstraint ; sh:message "constraint says: violation reported (retObject)" ; sh:jsFunctionName "retObject" ; sh:jsLibrary ex:Lib ] .

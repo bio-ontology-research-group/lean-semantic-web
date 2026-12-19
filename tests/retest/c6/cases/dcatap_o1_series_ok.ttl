@@ -1,0 +1,4 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/> .
+ex:series a dcat:DatasetSeries ; dct:title "Series"@en ; dct:description "A series"@en .

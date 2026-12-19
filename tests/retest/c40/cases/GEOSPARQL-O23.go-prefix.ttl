@@ -1,0 +1,8 @@
+@prefix eg: <http://example.com/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix gml: <http://www.opengis.net/ont/gml#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+eg:x a geo:Feature ;
+    geo:hasGeometry [
+        geo:asGML """<gml:Polygon srsName="http://www.opengis.net/def/crs/EPSG/0/4326"><gml:exterior><gml:LinearRing><gml:posList>0 0 0 1 1 1 0 0</gml:posList></gml:LinearRing></gml:exterior></gml:Polygon>"""^^go:gmlLiteral
+    ] .

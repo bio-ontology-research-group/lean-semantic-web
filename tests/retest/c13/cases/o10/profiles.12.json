@@ -1,0 +1,9 @@
+{
+   "@id": "https://w3id.org/ro/bagit/profile/0.3",
+   "@type": "Profile",
+   "name":  "BagIt profile for RO-Crate in ZIP",
+   "encodingFormat": [
+        "application/json", 
+        {"@id": "https://bagit-profiles.github.io/bagit-profiles-specification/"}
+   ]   
+}

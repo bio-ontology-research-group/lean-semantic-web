@@ -1,0 +1,7 @@
+@prefix : <http://example.org/> .
+# same subject, so equal (isomorphic) formulas would collapse into one triple
+:s :holds { ?a :q ?b . } .
+:s :holds { ?c :q ?d . } .
+:s :holds { ?e :q ?e . } .
+:s :holds { @forAll :x . ?z :q :x . } .
+:s :holds { @forAll :w . :w :q :w . } .

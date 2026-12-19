@@ -1,0 +1,1 @@
+{"op":"toRdf","input":"in.jsonld","base":"https://app.example/id","docs":{"https://www.w3.org/ns/solid/oidc-context.jsonld":"ctx.jsonld"}}

@@ -1,0 +1,10 @@
+== N3-O9_shadow.n3
+Syntax error in ./cases/N3-O9_shadow.n3:5:14: Unknown directive @forAll
+:g1 :holds { @forAll :x . ?z :q :x . } .
+             ^
+exit 1
+== N3-O9_shadow_rules.n3
+Syntax error in ./cases/N3-O9_shadow_rules.n3:3:14: Unknown directive @forAll
+:g1 :holds { @forAll :x . :zc :q :x . } .
+             ^
+exit 1

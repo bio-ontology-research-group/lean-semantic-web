@@ -1,0 +1,7 @@
+xs:date(xs:dateTime("2000-01-01T00:00:00-00:30"))
+xs:date(xs:dateTime("2000-01-01T00:00:00+00:30"))
+xs:date(xs:dateTime("2000-01-01T00:00:00-01:30"))
+timezone-from-dateTime(xs:dateTime("2000-01-01T00:00:00-00:30"))
+timezone-from-date(xs:date(xs:dateTime("2000-01-01T00:00:00-00:30")))
+xs:time(xs:dateTime("2000-01-01T10:00:00-00:30"))
+xs:gYear(xs:dateTime("2000-01-01T00:00:00-00:30"))

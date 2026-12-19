@@ -1,0 +1,11 @@
+jsonschema 4.26.0 jsonschema_rs 0.66.1
+== ex9 + Example 11 VC: schema=ex9_schema.json instance=ex11_vc.json
+  jsonschema(py) default [Draft202012Validator] valid
+  jsonschema(py) +format_checker           INVALID ["'not an email' is not a 'email'"]
+  jsonschema_rs default                    valid
+  jsonschema_rs validate_formats=True      INVALID
+== control: ex9 + Example 10 VC: schema=ex9_schema.json instance=ex10_vc.json
+  jsonschema(py) default [Draft202012Validator] valid
+  jsonschema(py) +format_checker           valid
+  jsonschema_rs default                    valid
+  jsonschema_rs validate_formats=True      valid

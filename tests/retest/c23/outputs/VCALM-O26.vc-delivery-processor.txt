@@ -1,0 +1,7 @@
+   stored under result = "x"
+result = "x" => response to client has credential: false | exchange variables: {"results":{},"globals":{"workflow":{"id":"https://example.com/workflows/w1"},"exchange":{"id":"ex1"},"localExchangeId":"ex1","exchangeId":"https://example.com/workflows/w1/exchanges/ex1","exchanger":{"id":"https://example.com/workflows/w1"}},"x":{"id":"urn:vc:1"}}
+   stored under result = "/x"
+result = "/x" => response to client has credential: false | exchange variables: {"results":{},"globals":{"workflow":{"id":"https://example.com/workflows/w1"},"exchange":{"id":"ex1"},"localExchangeId":"ex1","exchangeId":"https://example.com/workflows/w1/exchanges/ex1","exchanger":{"id":"https://example.com/workflows/w1"}},"x":{"id":"urn:vc:1"}}
+result = "" => response to client has credential: true | exchange variables: {"results":{},"globals":{"workflow":{"id":"https://example.com/workflows/w1"},"exchange":{"id":"ex1"},"localExchangeId":"ex1","exchangeId":"https://example.com/workflows/w1/exchanges/ex1","exchanger":{"id":"https://example.com/workflows/w1"}}}
+   storing under "/" failed: Invalid variable name "/".
+result = "/" => ERROR NotSupportedError Invalid variable name "/".

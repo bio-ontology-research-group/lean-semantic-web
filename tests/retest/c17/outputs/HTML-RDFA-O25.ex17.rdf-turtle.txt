@@ -1,0 +1,7 @@
+ERROR [line 9]    blankNodePropertyList: Expected closing ']': 
+FATAL [line 9]    recovery:   blankNodePropertyList: "]"
+FATAL [line 9]    recovery:   triples: ["."]
+FATAL [line 9]    recovery:   statement: ["."]
+ERROR [line 17]  Expected '.' following triple: {:production=>:statement, :token=>","}: 
+FATAL [line 17]  recovery:   statement: ["."]
+ERROR RDF::ReaderError: Errors found during processing

@@ -1,0 +1,13 @@
+Reading file file://<work>/cases/o18d-SingleDomain.dol
+### file name 'file://<work>/cases/o18d-SingleDomain.dol' does not match library name 'o18d_SingleDomain'
+Analyzing library o18d_SingleDomain
+logic OWL serialization Manchester
+Analyzing spec O1
+Analyzing spec O2
+Analyzing alignment AL
+Writing file: ./o18d-SingleDomain_O1.th
+Writing file: ./o18d-SingleDomain_O2.th
+Writing file: ./o18d-SingleDomain_gn_n2.th
+Writing file: ./o18d-SingleDomain_gn_n3.th
+Writing file: ./o18d-SingleDomain_gn_n4.th
+exit=0

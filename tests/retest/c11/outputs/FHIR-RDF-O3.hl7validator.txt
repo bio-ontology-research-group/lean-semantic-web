@@ -1,0 +1,7 @@
+### value value="1e5"/><unit
+Success: 0 errors, 0 warnings, 1 notes
+### value value="1e5}"/><unit
+*FAILURE*: 1 errors, 0 warnings, 0 notes
+  Error @ Observation.value.ofType(Quantity).value (line 1, col147): The value '1e5}' is not a valid decimal, validating against Base FHIR Standard
+### value value="1.5e10"/><unit
+Success: 0 errors, 0 warnings, 1 notes

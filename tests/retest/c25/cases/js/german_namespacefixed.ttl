@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.com/ns#> .
+ex:LanguageExampleShape
+	a sh:NodeShape ;
+	sh:targetClass ex:Country ;
+	sh:js [
+		a sh:JSConstraint ;
+		sh:message "Values are literals with German language tag." ;
+		sh:jsLibrary [  sh:jsLibraryURL "file://./cases/js/germanLabel_fixed.js" ] ;
+		sh:jsFunctionName "validateGermanLabel" ;
+	] .

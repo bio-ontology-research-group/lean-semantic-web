@@ -1,0 +1,10 @@
+statusSize 4, one message written "0xa": ACCEPTED, messages read as numbers [10]
+statusSize 4, one message written "0xA" (upper case): ACCEPTED, messages read as numbers [10]
+statusSize 4, one message written "0x0a" (leading zero): ACCEPTED, messages read as numbers [10]
+statusSize 4, one message written "0x000000a" (many zeros): ACCEPTED, messages read as numbers [10]
+statusSize 4, one message written "a" (no 0x prefix): REJECTED: missing `0x` prefix
+statusSize 4, one message written "0X1" (capital X): REJECTED: missing `0x` prefix
+statusSize 1, two messages "0x1" and "0x1" (duplicate value): ACCEPTED, messages read as numbers [1, 1]
+statusSize 1, two messages "0x0" and "0x00" (same number): ACCEPTED, messages read as numbers [0, 0]
+statusSize 4, only 3 messages (16 needed): ACCEPTED, messages read as numbers [0, 1, 2]
+statusSize 1, message value 0x2 (outside 0..1): ACCEPTED, messages read as numbers [0, 2]

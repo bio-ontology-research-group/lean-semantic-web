@@ -1,0 +1,10 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<#ImageLogicalSource> rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "images.json" ] ; rml:iterator "$.Images[*]" ; rml:referenceFormulation rml:JSONPath .
+<#AlbumLogicalSource> rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "album.json" ] ; rml:iterator "$.Album" ; rml:referenceFormulation rml:JSONPath .
+<#AlbumTriplesMap> rml:logicalSource <#AlbumLogicalSource> ;
+ rml:subjectMap [ rml:template "http://data.example.com/album/{$.ID}" ] ;
+ rml:predicateObjectMap [ rml:predicate ex:createdOn ;
+  rml:objectMap [ rml:reference "$.CreatedDate" ; rml:datatypeMap [ rml:template "http://www.w3.org/2001/XMLSchema#{$.DateFormat}" ] ] ] .

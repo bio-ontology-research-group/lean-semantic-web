@@ -1,0 +1,8 @@
+document
+  default <http://example.org/d/>
+  prefix ex <http://example.org/>
+  prefix tr <http://www.w3.org/TR/>
+  entity(e)
+  activity(a)
+  wasGeneratedBy(ex:g1; e, a, tr:WD-prov-dm-20111215)
+endDocument

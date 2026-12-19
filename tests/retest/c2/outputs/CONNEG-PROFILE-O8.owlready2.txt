@@ -1,0 +1,3 @@
+rdflib: domain line removed -> parsed 16 triples
+owlready2 0.51: dcterms:format -> ObjectPropertyClass | is ObjectProperty: False
+owlready2 0.51: ex:defaultFormat -> DataTypeProperty | is DataProperty: False | is_a: [owl.DataTypeProperty]

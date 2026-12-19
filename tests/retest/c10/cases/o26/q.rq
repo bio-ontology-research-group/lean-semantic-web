@@ -1,0 +1,11 @@
+PREFIX duv: <http://www.w3.org/ns/duv#>
+PREFIX oa: <http://www.w3.org/ns/oa#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?check ?s ?o WHERE {
+  { ?s oa:hasBody ?o FILTER(isLiteral(?o)) BIND("Ex4: oa:hasBody is a plain literal (not an oa:TextualBody)" AS ?check) }
+  UNION { ?s duv:hasRating ?o BIND("any duv:hasRating triple" AS ?check) }
+  UNION { ?s a duv:RatingFeedback ; oa:hasBody ?o BIND("Ex5: RatingFeedback uses oa:hasBody for the rating" AS ?check) }
+  UNION { ?s duv:refersTo ?o . ?o a ?t FILTER(?t = dcat:Distribution) BIND("Ex6: duv:refersTo points to a dcat:Distribution" AS ?check) }
+  UNION { ?o dct:identifier ?i . ?o a duv:UsageTool BIND(?o AS ?s) BIND("Ex6: UsageTool carries a dct:identifier" AS ?check) }
+}

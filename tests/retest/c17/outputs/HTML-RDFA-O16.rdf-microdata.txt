@@ -1,0 +1,12 @@
+_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://microformats.org/profile/hcard> .
+_:g4740 <http://microformats.org/profile/hcard#fn> "Princeton" .
+_:g4840 <http://microformats.org/profile/hcard#street-address> "Avenue Q" .
+_:g4740 <http://microformats.org/profile/hcard#adr> _:g4840 .
+_:g4860 <http://microformats.org/profile/hcard#given-name> "Princeton" .
+_:g4740 <http://microformats.org/profile/hcard#n> _:g4860 .
+_:g4900 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://microformats.org/profile/hcard> .
+_:g4900 <http://microformats.org/profile/hcard#fn> "Trekkie" .
+_:g4840 <http://microformats.org/profile/hcard#street-address> "Avenue Q" .
+_:g4900 <http://microformats.org/profile/hcard#adr> _:g4840 .
+_:g4940 <http://microformats.org/profile/hcard#given-name> "Trekkie" .
+_:g4900 <http://microformats.org/profile/hcard#n> _:g4940 .

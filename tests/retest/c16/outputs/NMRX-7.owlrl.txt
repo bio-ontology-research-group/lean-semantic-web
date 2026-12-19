@@ -1,0 +1,2 @@
+owlrl prov:wasGeneratedAtTime | term has a statement in PROV-O: False | inferred ex:e a prov:Entity: False
+owlrl prov:generatedAtTime | term has a statement in PROV-O: True | inferred ex:e a prov:Entity: True

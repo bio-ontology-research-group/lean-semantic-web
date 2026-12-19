@@ -1,0 +1,4 @@
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+# measurements put into the Data Cube dataset in Appendix E that are never described (no type, no dqv:value)
+SELECT ?m WHERE { ?m qb:dataSet ?ds . FILTER NOT EXISTS { ?m dqv:value ?v } } ORDER BY ?m

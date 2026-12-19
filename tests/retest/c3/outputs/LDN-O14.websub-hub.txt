@@ -1,0 +1,2 @@
+websub-hub 0.0.9 (hyperid 1.4.1) examples: uU7ZTF7lT86TjSy3Pzh8fg/0  uU7ZTF7lT86TjSy3Pzh8fg/1  uU7ZTF7lT86TjSy3Pzh8fg/2
+  20000 challenges; outside intended set: 0 ; distinct chars used: /0123456789FPSTUZfghjluyz

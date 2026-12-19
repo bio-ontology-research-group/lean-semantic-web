@@ -1,0 +1,5 @@
+@dwk/ldn 1.0.0-beta.2 valid JSON-LD => accepted, 1 triple(s)
+@dwk/ldn 1.0.0-beta.2 text/turtle => accepted, 1 triple(s)
+@dwk/ldn 1.0.0-beta.2 not parsable JSON => rejected, status 400
+@dwk/ldn 1.0.0-beta.2 text/plain => rejected, status 415
+@dwk/ldn 1.0.0-beta.2 JSON-LD with no triples => accepted, 0 triple(s)

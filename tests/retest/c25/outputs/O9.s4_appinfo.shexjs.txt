@@ -1,0 +1,8 @@
+Error: file://./cases/sm9(1): Parse error on line 1:
+...chema.example/S2> $ "appinfo": {"k": 1}
+-----------------------^
+Expecting 'APPINFO_COLON', 'APPINFO_SPACE_COLON', got 'STRING_LITERAL2_COLON'
+
+    at <work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:623:30
+    at Generator.next (<anonymous>)
+    at fulfilled (<work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:73:58)

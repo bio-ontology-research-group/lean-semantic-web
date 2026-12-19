@@ -1,0 +1,10 @@
+=== example-bee-population-dataset-series-api
+ERROR BadSyntax at line 20 of <>:
+Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in:
+"...b'ample-ds:BeePopulation2022 .\n\nexample-dist:BeePopulation2023'^b'/biojson a dcat:Distribution .\n\nexample-dist:BeePopulation20'..."
+=== example-bee-population-dataset-series-combined
+ERROR BadSyntax at line 32 of <>:
+Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in:
+"...b'ample-ds:BeePopulation2022 .\n\nexample-dist:BeePopulation2023'^b'/biojson a dcat:Distribution .\n\nexample-dist:BeePopulation20'..."
+=== example-bee-population
+parsed 4 triples

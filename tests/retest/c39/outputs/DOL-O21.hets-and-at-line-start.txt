@@ -1,0 +1,6 @@
+Reading file file://<work>/cases/o21c.dol
+Analyzing library o21c
+logic OWL serialization Manchester
+Analyzing spec P
+Writing file: <work>/cases/gen/o21c_P.th
+exit=0

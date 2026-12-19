@@ -1,0 +1,4 @@
+== O15: errors raised for unparseable input and for dropped data
+- secured document without a proof: verified=false | error name=VerificationError message=No matching proofs found in the given document.
+- proof is not a map (a string): verified=false | error name=VerificationError message=Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).
+- document with an undefined term: signing raised error name=jsonld.ValidationError code=undefined message=Safe mode validation error.

@@ -1,0 +1,33 @@
+=== policy A1noassignee (request names party_1)
+a report:ConstraintReport;
+    report:satisfactionState report:Satisfied.
+a report:PolicyReport;
+a report:PermissionReport;
+a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+report:activationState report:Active.
+=== policy A1 (request names party_1)
+a report:ConstraintReport;
+    report:satisfactionState report:Satisfied.
+a report:PolicyReport;
+a report:PermissionReport;
+a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+report:activationState report:Active.
+=== policy A1otherparty (request names party_1)
+a report:ConstraintReport;
+    report:satisfactionState report:Satisfied.
+a report:PolicyReport;
+a report:PermissionReport;
+a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+report:activationState report:Inactive.
+report:satisfactionState report:Unsatisfied.

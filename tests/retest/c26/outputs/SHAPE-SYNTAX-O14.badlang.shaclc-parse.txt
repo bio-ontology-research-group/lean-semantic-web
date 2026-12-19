@@ -1,0 +1,9 @@
+-
+NamedNode:http://example.org/S http://www.w3.org/1999/02/22-rdf-syntax-ns#type NamedNode:http://www.w3.org/ns/shacl#NodeShape
+NamedNode:http://example.org/S http://www.w3.org/ns/shacl#property BlankNode:g_0
+BlankNode:g_0 http://www.w3.org/ns/shacl#path NamedNode:http://example.org/q
+BlankNode:g_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#first Literal:x^^http://www.w3.org/1999/02/22-rdf-syntax-ns#langString@en-us
+BlankNode:g_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#rest NamedNode:http://www.w3.org/1999/02/22-rdf-syntax-ns#nil
+BlankNode:g_0 http://www.w3.org/ns/shacl#in BlankNode:g_1
+NamedNode:urn:x-base:default http://www.w3.org/1999/02/22-rdf-syntax-ns#type NamedNode:http://www.w3.org/2002/07/owl#Ontology
+-- 7 triples

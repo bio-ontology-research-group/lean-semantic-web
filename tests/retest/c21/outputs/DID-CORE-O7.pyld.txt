@@ -1,0 +1,2 @@
+pyld 3.3.0 expand ok; top-level keys: [['@id', 'https://w3id.org/security#keyAgreementMethod']]
+[{"@id": "did:example:123456789abcdefghi", "https://w3id.org/security#keyAgreementMethod": [{"@id": "did:example:123456789abcdefghi#keys-1"}, {"https://w3id.org/security#controller": [{"@id": "did:example:123"}], "@id": "did:example:123#zC9ByQ8aJs8vrNXyDhPHHNNMSHPcaSgNpjjsBYpMMjsTdS", "@type": ["http://example.org/base/X25519KeyAgreementKey2019"]}]}]

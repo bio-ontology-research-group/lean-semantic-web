@@ -1,0 +1,585 @@
+{
+ "NRDX-5": {
+  "effect": "untestable",
+  "reason": "The passage is about entailment between datasets under the Note's named-graph-pair semantics. I looked at Jena, pyoxigraph, rdflib and RDF4J: they store and query datasets as sets of quads and none implements dataset entailment or interprets graph names as pairs, so no input can reach the passage.",
+  "input": {
+   "label": "none (a semantic statement)",
+   "text": null,
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source software implements the dataset-entailment semantics of this Note, so the vacuous truth for blank-named graph pairs cannot be observed; it was checked by hand and in the formal model only."
+ },
+ "NRDX-6": {
+  "effect": "untestable",
+  "reason": "The passage defines when a named graph is true under an offline dereferencing function in the Note's dataset semantics. Jena, pyoxigraph, rdflib and RDF4J do no such semantic evaluation (graph names are plain labels, nothing is dereferenced for truth conditions), so there is no implementation to run.",
+  "input": {
+   "label": "none (derivable by hand)",
+   "text": null,
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source software evaluates the Note's truth condition for named graphs, so the clash between the formal relation and the examples cannot be observed in software."
+ },
+ "NRDX-10": {
+  "effect": "untestable",
+  "reason": "The defect is that the log satisfaction relation is a system of conditions, not a structural recursion. EYE and Eyeling implement proof search for rules, not the satisfaction relation of the semantics report, and no input is known on which two relations satisfying the conditions would differ (a self-referential graph that would make them differ was not found).",
+  "input": {
+   "label": "none",
+   "text": null,
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The definition is not a structural recursion, but no N3 reasoner implements this relation and no input is known on which any difference would show."
+ },
+ "NRDX-9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "rule whose conclusion has a nested graph that re-quantifies the substituted variable (depth 2), plus a control without re-quantification",
+   "text": "@prefix : <http://example.org/> .\n@forAll :v .\n:a :p :b .\n# Outer rule instantiates :v := :b.  The conclusion contains a graph term that itself\n# quantifies :v (depth 2).  Capture-avoiding application keeps the inner :v; a literal\n# reading of the recursion would replace it by :b.\n{ :a :p :v } => { :r :out { @forAll :v . { :v :q :c } => { :v :s :d } } } .",
+   "file": "cases/NRDX-9.shadow.n3"
+  },
+  "impls": [
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Applied the outer rule; the nested graph that re-quantifies the variable was left alone (variable kept), while in the control without re-quantification the variable was replaced.",
+    "output": "NRDX-9.shadow.n3 OK\n            ?U_0 :q :c.\n        } => {\n            ?U_0 :s :d.\n--- control ---\n            :b :q :c.\n            :b :s :d.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Eyeling",
+    "version": "2.35.31",
+    "behaviour": "Refused the input: it does not know the @forAll directive (so it could not be tested; unrelated to the defect).",
+    "output": "Syntax error in ./cases/NRDX-9.shadow.n3:2:1: Unknown directive @forAll\n@forAll :v .",
+    "cluster": "-"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "EYE applied the rule without capturing the inner, re-quantified variable, so it behaves as intended rather than as the literal recursion would; only one reasoner could parse the input, and it implements rules rather than the formal substitution."
+ },
+ "NRDX-22": {
+  "effect": "untestable",
+  "reason": "No open-source HDT implementation reads or writes the media types in question: I searched hdt-java 3.0.10 (core, API, CLI and Jena jars) for the strings plain/text, text/plain and octetstream and found none, and the files it writes carry no media type.",
+  "input": {
+   "label": "none (editorial: inconsistent media type names)",
+   "text": null,
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The inconsistent and unregistered media type names occur only in the prose; the only HDT implementation tried (hdt-java) uses no media types at all."
+ },
+ "HDT-O2": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "the graph of the specification's Example 1 (7 triples, three labels)",
+   "text": "<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> \"Label1\"@en .\n<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> \"Label2\"@en .\n<http://dbpedia.org/resource/page1> <http://www.w3.org/2004/02/skos/core#subject> <http://dbpedia.org/resource/page2> .\n<http://dbpedia.org/resource/page1> <http://dbpedia.org/property/reference> <http://example.org/example1> .\n<http://dbpedia.org/resource/page2> <http://www.w3.org/2000/01/rdf-schema#label> \"Label3\"@en .\n<http://dbpedia.org/resource/page2> <http://www.w3.org/2004/02/skos/core#broader> <http://dbpedia.org/resource/page3> .\n<http://dbpedia.org/resource/page4> <http://www.w3.org/2004/02/skos/core#broader> <http://dbpedia.org/resource/page3> .",
+   "file": "cases/HDT-O2.example1.nt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Counted six distinct objects and read all seven triples back, including the third label; so the dictionary holds the object missing from the printed Example 3.",
+    "output": "Different objects ..... 6\n<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> \"Label1\"@en .\n<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> \"Label2\"@en .\n<http://dbpedia.org/resource/page2> <http://www.w3.org/2000/01/rdf-schema#label> \"Label3\"@en .\nb'9\\xd8\\xadR\"Label1\"@en\\x00\\x862\"@en\\x00\\x863\"@en\\x00\\x80htt'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "hdt-java keeps all six objects including the third label, as Examples 2 and 4 need; only the printed dictionary text in Example 3 lacks it, so the slip is purely in the example."
+ },
+ "HDT-O5": {
+  "effect": "untestable",
+  "reason": "The 4-bit version number encoding of section 3.2.2 is not implemented by the open-source HDT writer I could run: hdt-java 3.0.10 starts a file with the cookie, a type byte and the format IRI string (<http://purl.org/HDT/hdt#HDTv1>), with no summed 4-bit version field. I did not find another open-source HDT implementation installable here (no Python package, no wheel for rdflib-hdt).",
+  "input": {
+   "label": "HDT file written by hdt-java from the Example 1 graph",
+   "text": null,
+   "file": "hdt/ex1.hdt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Wrote the format as the text string <http://purl.org/HDT/hdt#HDTv1> after the $HDT cookie; no 4-bit version field exists to test.",
+    "output": "$HDT\n<http://purl.org/HDT/hdt#HDTv1>",
+    "cluster": "-"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The version encoding of section 3.2.2 is not used by hdt-java, which marks the format with a text IRI, so the non-unique encoding cannot be observed."
+ },
+ "HDT-O10": {
+  "effect": "untestable",
+  "reason": "The default dictionary of section 3.3.2 (dictionaryPlain with a separator '\\2') cannot be produced or read by hdt-java 3.0.10: it writes only front-coded dictionaries (dictionaryFour/Mult), whose strings end in a zero byte, and the plain dictionary appears only as a vocabulary constant. No other open-source HDT implementation was found.",
+  "input": {
+   "label": "HDT file written by hdt-java from the Example 1 graph",
+   "text": null,
+   "file": "hdt/ex1.hdt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Its (different, front-coded) dictionary ends each string with a zero byte, not the character with code 2; the plain dictionary of the text is not offered.",
+    "output": "<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> \"Label1\"@en .\nb'9\\xd8\\xadR\"Label1\"@en\\x00\\x862\"@en\\x00\\x863\"@en\\x00\\x80htt'  (bytes of the object section)",
+    "cluster": "-"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "hdt-java does not implement the plain dictionary that uses the separator, so how '\\2' is read cannot be tested; its own front-coded dictionary uses a zero byte."
+ },
+ "HDT-O11": {
+  "effect": "untestable",
+  "reason": "The passage ranks out-of-band information against the Header and the default codification. hdt-java 3.0.10 has no interface for out-of-band codification information (it takes the codification from the Control Information in the file), so the two readings cannot be told apart in software.",
+  "input": {
+   "label": "none",
+   "text": null,
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tried HDT software accepts out-of-band codification information, so the unstated priority against the Header never matters in practice."
+ },
+ "RDF12-SYNTAX-O2": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "blank node label containing a colon, valid in RDF 1.1 N-Triples",
+   "text": "_:a:b <http://a/p> <http://a/o> .",
+   "file": "cases/RDF12-SYNTAX-O2.colon_bnode.nt"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Rejected the line as a syntax error (RDF 1.2 grammar).",
+    "output": "13:06:44 ERROR riot            :: [line: 1, col: 4 ] Expected IRI: Got: [PREFIXED_NAME::b]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Rejected the line as a syntax error (RDF 1.2 grammar).",
+    "output": "ERROR SyntaxError Parser error at line 1 between columns 4 and 6: The predicate of a triple must be an IRI (line 1)",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejected the line as a syntax error.",
+    "output": "ERROR Unexpected \":b\" on line 1.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepted the line and parsed it to one triple (RDF 1.1 grammar).",
+    "output": "_:Na68109cd168f4928a3ed78854b589d9c <http://a/p> <http://a/o> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Accepted the line and parsed it to one triple (RDF 1.1 grammar).",
+    "output": "_:a:b <http://a/p> <http://a/o> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Tools built on the RDF 1.2 grammar reject the label with a colon that RDF 1.1 tools accept, so an RDF 1.1 document does not always parse in RDF 1.2.",
+  "summary": "A document that is valid RDF 1.1 N-Triples is rejected by the RDF 1.2 parsers (Jena, Oxigraph, N3.js) and accepted by the RDF 1.1 parsers (rdflib, Raptor), so the 'fully backward compatible' sentence is not true; the same line in N-Quads behaved the same for the tools that ran it."
+ },
+ "RDF12-SYNTAX-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "N-Quads lines with triple terms, extra white space and a tab",
+   "text": "_:a <http://a/p> <<( <http://a/s> <http://a/q> \"x\" )>> <http://a/g> .\n<http://a/s2>   <http://a/p>\t<<(_:b <http://a/q> <http://a/o>)>> .",
+   "file": "cases/RDF12-SYNTAX-O5.nq"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Wrote the triple term as '<<( ' and ' )>>' with one space inside, the N-Triples rule, though N-Quads literally allows white space only after subject, predicate, object and graph.",
+    "output": "_:B89496e5d43045e119290bf129f671c3b <http://a/p> <<( <http://a/s> <http://a/q> \"x\" )>> <http://a/g> .\n<http://a/s2> <http://a/p> <<( _:Ba1d1d022491d34002dab9f19e9fcbb4f <http://a/q> <http://a/o> )>> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same output form: one space inside the triple term delimiters.",
+    "output": "    <http://a/s2> <http://a/p> <<( _:b <http://a/q> <http://a/o> )>>\nnquads-out: _:a <http://a/p> <<( <http://a/s> <http://a/q> \"x\" )>> <http://a/g> .\n<http://a/s2> <http://a/p> <<( _:b <http://a/q> <http://a/o> )>> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Jena and Oxigraph both write triple terms in N-Quads with a single space inside the delimiters, following the N-Triples canonical rule rather than the literal N-Quads sentence; neither claims a separate canonical mode, and rdflib cannot read triple terms."
+ },
+ "RDF12-SYNTAX-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "IRIs with a non-ASCII character written natively and as UCHAR escape",
+   "text": "<http://a/s\\u00e9> <http://a/p> <http://a/é\\u00E9€> .\n<http://a/sé> <http://a/p> <http://a/é€> .",
+   "file": "cases/RDF12-SYNTAX-O6.uchar.nt"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Wrote the characters natively in IRIs.",
+    "output": "<http://a/sé> <http://a/p> <http://a/éé€> .\n<http://a/sé> <http://a/p> <http://a/é€> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Wrote the characters natively in IRIs.",
+    "output": "nquads-out: <http://a/sé> <http://a/p> <http://a/éé€> .\nnquads-out: <http://a/sé> <http://a/p> <http://a/é€> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Wrote the characters natively in IRIs.",
+    "output": "<http://a/sé> <http://a/p> <http://a/éé€> .\n<http://a/sé> <http://a/p> <http://a/é€> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Wrote every non-ASCII character in an IRI as a UCHAR escape.",
+    "output": "<http://a/s\\u00E9> <http://a/p> <http://a/\\u00E9\\u00E9\\u20AC> .\n<http://a/s\\u00E9> <http://a/p> <http://a/\\u00E9\\u20AC> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Raptor writes non-ASCII characters of an IRI as escapes while the others write them natively, since the text fixes no form for IRIs.",
+  "summary": "Which form an N-Triples writer uses for non-ASCII IRI characters differs between tools (escapes in Raptor, native characters in Jena, Oxigraph, rdflib), as the canonical-form text leaves IRIs open; none of them claims to produce the canonical form, so this shows the gap rather than a violation."
+ },
+ "RDF12-SYNTAX-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "literals whose language tag is @version, @base or @prefix",
+   "text": "<http://a/s> <http://a/p1> \"A\"@base .\n<http://a/s> <http://a/p2> \"B\"@version .\n<http://a/s> <http://a/p3> \"C\"@prefix .",
+   "file": "cases/RDF12-SYNTAX-O9.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepted all three as language tags.",
+    "output": "<http://a/s> <http://a/p1> \"A\"@version .\n<http://a/s> <http://a/p1> \"A\"@base .\n<http://a/s> <http://a/p1> \"A\"@prefix .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Accepted all three as language tags.",
+    "output": "nquads-out: <http://a/s> <http://a/p1> \"A\"@version .\nnquads-out: <http://a/s> <http://a/p1> \"A\"@base .\nnquads-out: <http://a/s> <http://a/p1> \"A\"@prefix .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepted all three as language tags.",
+    "output": "<http://a/s> <http://a/p1> \"A\"@version .\n<http://a/s> <http://a/p1> \"A\"@base .\n<http://a/s> <http://a/p1> \"A\"@prefix .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Accepted @version, rejected @base and @prefix as syntax errors.",
+    "output": "<http://a/s> <http://a/p1> \"A\"@version .\nrapper: Error - URI RDF12-SYNTAX-O9.base.ttl:0 - syntax error, unexpected @base, expecting .\nrapper: Error - URI RDF12-SYNTAX-O9.prefix.ttl:0 - syntax error, unexpected @prefix, expecting .",
+    "cluster": "B"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejected @version, accepted @base and @prefix as language tags.",
+    "output": "ERROR Expected punctuation to follow \"\"A\"\" on line 1.\nOK 1\n    http://a/s | http://a/p1 | Literal \"A\" base http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\nOK 1\n    http://a/s | http://a/p1 | Literal \"A\" prefix http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Tools split three ways on which of the three keywords may follow a quoted literal as a language tag, which the grammar note leaves undefined.",
+  "summary": "Parsers disagree on whether \"A\"@base, \"A\"@prefix and \"A\"@version are valid Turtle, which the specification explicitly leaves open; the RDF 1.2 parsers (Jena, Oxigraph) accept all three."
+ },
+ "RDF12-SYNTAX-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "doubles with trailing dot before the exponent, leading plus and no fraction",
+   "text": "<http://a/s> <http://a/p1> 1.e3 .\n<http://a/s> <http://a/p2> +5e1 .\n<http://a/s> <http://a/p3> 5E-1 .\n<http://a/s> <http://a/p4> .5e0 .\n<http://a/s> <http://a/p5> +1.5e+2 .\n<http://a/s> <http://a/p6> -1.e-3 .",
+   "file": "cases/RDF12-SYNTAX-O11.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepted all six forms as xsd:double, keeping the written form.",
+    "output": "<http://a/s> <http://a/p1> \"1.e3\"^^<http://www.w3.org/2001/XMLSchema#double> .\n<http://a/s> <http://a/p2> \"+5e1\"^^<http://www.w3.org/2001/XMLSchema#double> .\n<http://a/s> <http://a/p6> \"-1.e-3\"^^<http://www.w3.org/2001/XMLSchema#double> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Accepted all six forms as xsd:double, keeping the written form.",
+    "output": "nquads-out: <http://a/s> <http://a/p1> \"1.e3\"^^<http://www.w3.org/2001/XMLSchema#double> .\nnquads-out: <http://a/s> <http://a/p2> \"+5e1\"^^<http://www.w3.org/2001/XMLSchema#double> .\nnquads-out: <http://a/s> <http://a/p3> \"5E-1\"^^<http://www.w3.org/2001/XMLSchema#double> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Accepted all six forms as xsd:double, keeping the written form.",
+    "output": "    http://a/s | http://a/p1 | Literal \"1.e3\"  http://www.w3.org/2001/XMLSchema#double\n    http://a/s | http://a/p2 | Literal \"+5e1\"  http://www.w3.org/2001/XMLSchema#double\n    http://a/s | http://a/p6 | Literal \"-1.e-3\"  http://www.w3.org/2001/XMLSchema#double",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepted all six forms as xsd:double, but rewrote them to normal numbers.",
+    "output": "<http://a/s> <http://a/p1> \"1000.0\"^^<http://www.w3.org/2001/XMLSchema#double> .\n<http://a/s> <http://a/p2> \"50.0\"^^<http://www.w3.org/2001/XMLSchema#double> .\n<http://a/s> <http://a/p5> \"150.0\"^^<http://www.w3.org/2001/XMLSchema#double> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Accepted all six forms as xsd:double, keeping the written form.",
+    "output": "<http://a/s> <http://a/p1> \"1.e3\"^^<http://www.w3.org/2001/XMLSchema#double> .\n<http://a/s> <http://a/p2> \"+5e1\"^^<http://www.w3.org/2001/XMLSchema#double> .\n<http://a/s> <http://a/p6> \"-1.e-3\"^^<http://www.w3.org/2001/XMLSchema#double> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five parsers accept `1.e3` and a leading plus, which the prose regular expressions miss but the grammar allows, so they follow the grammar; rdflib only differs in rewriting the lexical form, which is unrelated."
+ },
+ "RDF12-SYNTAX-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "data with a directional string, an rdf:JSON literal and a language string, then RDFS inference",
+   "text": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX ex: <http://example.org/>\nex:s ex:p \"x\"@en--ltr .\nex:s ex:q \"{}\"^^rdf:JSON .\nex:s ex:r \"plain\"@en .",
+   "file": "cases/RDF12-SYNTAX-O13.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Jena RDFS reasoner",
+    "version": "6.3.0",
+    "behaviour": "Did not infer that rdf:dirLangString, rdf:langString, rdf:JSON or rdf:HTML is a datatype or a subclass of rdfs:Literal; it only types rdf:XMLLiteral as a datatype.",
+    "output": " rdf:dirLangString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false\n rdf:JSON a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false\n rdf:XMLLiteral a rdfs:Datatype : true ; rdfs:subClassOf rdfs:Literal : false",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J RDFS inferencer",
+    "version": "5.1.3",
+    "behaviour": "Same for the new datatypes (not inferred); in addition it infers rdf:XMLLiteral as a subclass of rdfs:Literal.",
+    "output": " rdf:dirLangString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false\n rdf:JSON a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false\n rdf:XMLLiteral a rdfs:Datatype : true ; rdfs:subClassOf rdfs:Literal : true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither RDFS reasoner entails what RDF Schema 3.2 and 3.5 state for rdf:dirLangString and rdf:JSON, matching the Semantics document (which has no such axiom) rather than the Schema text."
+ },
+ "RDF12-SYNTAX-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "rdf:annotation and rdf:annotationNodeID on a property element with node content, and on a Collection property element",
+   "text": "<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" rdf:version=\"1.2\">\n  <rdf:Description rdf:about=\"http://example.org/s\">\n    <ex:p rdf:annotation=\"http://example.org/r1\"><rdf:Description rdf:about=\"http://example.org/o\"/></ex:p>\n  </rdf:Description>\n</rdf:RDF>\n<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" rdf:version=\"1.2\">\n  <rdf:Description rdf:about=\"http://example.org/s\">\n    <ex:p rdf:parseType=\"Collection\" rdf:annotation=\"http://example.org/r1\"><rdf:Description rdf:about=\"http://example.org/o\"/></ex:p>\n  </rdf:Description>\n</rdf:RDF>",
+   "file": "cases/RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepted annotation attributes in all four forms and produced the reifier triples, as the prose of 6.2.15 and 6.2.20 describes.",
+    "output": "<http://example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> <http://example.org/o> )>> .\n_:B039516a1b06c4149548fa56084387e2a <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> <http://example.org/o> )>> .\n<http://example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> _:Bb32994cf90a116085c6df4183bb6cfb2 )>> .\n_:B286571bb14f04657740944387a6673e0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> _:B41347ddc1ca4b0b5868724b708077010 )>> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Accepted annotation attributes in all four forms and produced the reifier triples.",
+    "output": "    <http://example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> <http://example.org/o> )>>\n    _:r1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> <http://example.org/o> )>>\n    <http://example.org/r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> _:d3321d7bcc0b273905a25aaeca75ebba )>>\n    _:r1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <http://example.org/s> <http://example.org/p> _:c81598966246957e782c96d88161ee4f )>>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The two RDF 1.2 RDF/XML parsers (Jena, Oxigraph) accept annotation attributes where the section 6.1 grammar does not list them and generate the reifier, following the later prose; rdflib and Raptor (RDF 1.1 only) refuse and were left out."
+ },
+ "RDF12-SYNTAX-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "rdf:type as attribute with rdf:resource or rdf:nodeID, and rdf:ID on an empty property element",
+   "text": "<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" xml:base=\"http://example.org/base/\">\n  <rdf:Description rdf:about=\"http://example.org/s\"><ex:p rdf:resource=\"http://example.org/o\" rdf:type=\"http://example.org/T\"/></rdf:Description>\n</rdf:RDF>\n<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" xml:base=\"http://example.org/base/\">\n  <rdf:Description rdf:about=\"http://example.org/s\"><ex:p rdf:nodeID=\"n2\" rdf:type=\"http://example.org/T\"/></rdf:Description>\n</rdf:RDF>\n<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" xml:base=\"http://example.org/base/\">\n  <rdf:Description rdf:about=\"http://example.org/s\"><ex:p rdf:ID=\"r1\" rdf:resource=\"http://example.org/o\"/></rdf:Description>\n</rdf:RDF>",
+   "file": "cases/RDF12-SYNTAX-O17.c_empty_prop_resource_type.rdf"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Produced the sensible triples: the type is the attribute value, the object resource gets the type, rdf:ID gives a reified statement.",
+    "output": "<http://example.org/o> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .\n_:Bb566e50ea5a92294b4bdbd6a8a779df1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same sensible triples.",
+    "output": "    <http://example.org/o> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T>\n    _:n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T>",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same sensible triples.",
+    "output": "    <http://example.org/o> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .\n    _:N625f1c716fd94122ae8d29c4beae84a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Same sensible triples.",
+    "output": "<http://example.org/o> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .\n_:n2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All four parsers read the slips in the RDF/XML algorithm (wrong variable name, missing words) as clearly intended: the type attribute's value becomes the class and rdf:ID reifies; none follows the literal wording."
+ },
+ "RDF12-SYNTAX-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "RDF/XML with its:dir direction and a plain xml:lang string",
+   "text": "<?xml version=\"1.0\" ?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" xmlns:its=\"http://www.w3.org/2005/11/its\" rdf:version=\"1.2\" its:version=\"2.0\" its:dir=\"rtl\" xml:lang=\"en\">\n  <rdf:Description rdf:about=\"http://example.org/joe\" ex:name=\"bar\" />\n</rdf:RDF>",
+   "file": "cases/RDF12-SYNTAX-O18.dir.rdf"
+  },
+  "impls": [
+   {
+    "tool": "Jena (SPARQL on parsed data)",
+    "version": "6.3.0",
+    "behaviour": "Gave the directional string the datatype rdf:dirLangString and the plain language string rdf:langString, as 5.1.9 says, not the datatype that 4.2 literally names for all language strings.",
+    "output": "| \"bar\"@en--rtl | <http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> | \"en\" | \"rtl\" |\n| \"bar\"@en | <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> | \"en\" | \"\" |",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same datatypes: rdf:dirLangString with direction, rdf:langString without.",
+    "output": "   object 'bar' lang en datatype http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString direction rtl\n   object 'bar' lang en datatype http://www.w3.org/1999/02/22-rdf-syntax-ns#langString direction None",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both RDF 1.2 parsers give directional literals the datatype rdf:dirLangString, so they follow section 5.1.9 and silently depart from the literal sentence in 4.2; the 'no substantive changes' status sentence is a statement about the document and cannot be tested."
+ },
+ "RDF12-SYNTAX-O19": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "TriG literal with \\uE000 (private use) and \\uFFFF, the range the typo makes empty",
+   "text": "<http://a/g> { <http://a/s> <http://a/p> \"x\\uE000y\\uFFFD\" . }\n<http://a/g> { <http://a/s> <http://a/p> \"x\\uF8FFy\\uFFFF\" . }",
+   "file": "cases/RDF12-SYNTAX-O19.a.trig"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Accepted \\uE000 and \\uFFFF (the range as in Turtle 6.4, not the empty printed one).",
+    "output": "<http://a/s> <http://a/p> \"xy\\uFFFD\" <http://a/g> .\n<http://a/s> <http://a/p> \"xy￿\" <http://a/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Accepted \\uE000 and \\uFFFF.",
+    "output": "nquads-out: <http://a/s> <http://a/p> \"xy�\" <http://a/g> .\nnquads-out: <http://a/s> <http://a/p> \"xy\\uFFFF\" <http://a/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepted \\uE000 and \\uFFFF.",
+    "output": "<http://a/s> <http://a/p> \"xy�\" <http://a/g> .\n<http://a/s> <http://a/p> \"xy￿\" <http://a/g> .\n<http://a/s> <http://a/p> \"x?y\" <http://a/g> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Accepted \\uE000 and \\uFFFF.",
+    "output": "    http://a/s | http://a/p | Literal \"xy�\"  http://www.w3.org/2001/XMLSchema#string\n    http://a/s | http://a/p | Literal \"xy￿\"  http://www.w3.org/2001/XMLSchema#string",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every parser accepts the escapes in the range 'U+E000 to U+FFFF', so none follows the misprinted 'U+E000 to U+D7FF'; a surrogate escape was refused by Jena, Oxigraph and N3.js but accepted by rdflib, a separate leniency."
+ },
+ "RDFXML-X1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "rdf:type as property attribute on a node element, with rdf:about and with rdf:nodeID",
+   "text": "<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" xml:base=\"http://example.org/base/\">\n  <rdf:Description rdf:about=\"http://example.org/s\" rdf:type=\"http://example.org/T\" ex:q=\"v\"/>\n</rdf:RDF>\n<?xml version=\"1.0\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:ex=\"http://example.org/\" xml:base=\"http://example.org/base/\">\n  <rdf:Description rdf:nodeID=\"n1\" rdf:type=\"http://example.org/T\"/>\n</rdf:RDF>",
+   "file": "cases/RDFXML-X1.a_node_type_attr.rdf"
+  },
+  "impls": [
+   {
+    "tool": "Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Made the node an instance of the attribute's value (http://example.org/T), not of itself.",
+    "output": "<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .\n_:B85c4e10eb2437e3e75392c2a5c431405 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: the type is the attribute's value.",
+    "output": "    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T>\n    _:n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T>",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same: the type is the attribute's value.",
+    "output": "    <http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .\n    _:Nd691353590754ec09425cc9e610feeed <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rapper (Raptor)",
+    "version": "2.0.16",
+    "behaviour": "Same: the type is the attribute's value.",
+    "output": "<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .\n_:n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All four parsers type the node with the attribute's value, not with the node's own identifier as the literal wording 'e.rdf-term' would give."
+ }
+}

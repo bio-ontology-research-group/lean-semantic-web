@@ -1,0 +1,10 @@
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Create> .
+_:b0 <https://www.w3.org/ns/activitystreams#actor> <http://sally.example.org> .
+_:b0 <https://www.w3.org/ns/activitystreams#object> _:b1 .
+_:b0 <https://www.w3.org/ns/activitystreams#summary> "Sally became a friend of Matt" .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Relationship> .
+_:b1 <https://www.w3.org/ns/activitystreams#object> <http://matt.example.org> .
+_:b1 <https://www.w3.org/ns/activitystreams#relationship> <http://purl.org/vocab/relationship/friendOf> .
+_:b1 <https://www.w3.org/ns/activitystreams#startTime> "2015-04-21T12:34:56"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:b1 <https://www.w3.org/ns/activitystreams#subject> <http://sally.example.org> .
+

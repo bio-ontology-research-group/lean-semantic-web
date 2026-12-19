@@ -1,0 +1,5 @@
+fastobo header clause: 'format-version: 1.4 '
+fastobo header clause: 'ontology: t36 '
+fastobo header clause: 'remark: a remark '
+fastobo header clause: 'default-namespace: ns1'
+pronto format_version: '1.4 ' ontology: 't36 ' remarks: {'a remark '} default_namespace: 'ns1'

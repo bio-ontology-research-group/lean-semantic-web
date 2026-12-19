@@ -1,0 +1,13 @@
+#curie_map:
+#  ex: http://example.org/
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification	confidence
+ex:sex:a1	skos:exactMatch	ex:o	semapv:ManualMappingCuration	1
+ex:sex:a2	skos:exactMatch	ex:o	semapv:ManualMappingCuration	1
+ex:sex:a3	skos:exactMatch	ex:o	semapv:ManualMappingCuration	0.5
+ex:sex:a4	skos:exactMatch	ex:o	semapv:ManualMappingCuration	0.5
+ex:sex:a5	skos:exactMatch	ex:o	semapv:ManualMappingCuration	0.123
+ex:sex:a6	skos:exactMatch	ex:o	semapv:ManualMappingCuration	0
+ex:sex:a7	skos:exactMatch	ex:o	semapv:ManualMappingCuration	0
+ex:sex:a8	skos:exactMatch	ex:o	semapv:ManualMappingCuration	1

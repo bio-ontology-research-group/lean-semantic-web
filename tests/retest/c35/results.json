@@ -1,0 +1,534 @@
+{
+ "VC-EXTRAS-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "JWT signed with a P-256 key, DID document with the key typed JsonWebKey or JsonWebKey2020; plus the text of Examples 11 and 13",
+   "text": "JWS header: {\"alg\":\"ES256\",\"kid\":\"did:example:vendor#key-1\",\"typ\":\"vc+jwt\"}\nDID document verificationMethod: {\"id\":\"did:example:vendor#key-1\",\"type\":\"JsonWebKey\" | \"JsonWebKey2020\",\"publicKeyJwk\":{...P-256 key...}}\n--- Example 11 text:\n{\n  \"alg\": \"ES384\",\n  \"kid\": \"https://university.example/issuers/565049#key-123\n}",
+   "file": "cases/jose_ex11.txt; node/o13_didjwt.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-jwt (key lookup in a DID document)",
+    "version": "9.0.3",
+    "behaviour": "Rejected the key when the verification method had the type the specification demands (JsonWebKey) and accepted it when the type was JsonWebKey2020, the type used in Example 17.",
+    "output": "verification method type \"JsonWebKey\": REJECTED: no_suitable_keys: DID document for did:example:vendor does not have public keys for ES256\nverification method type \"JsonWebKey2020\": VERIFIED (signer did:example:vendor#key-1, type JsonWebKey2020)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python json",
+    "version": "3.12.12",
+    "behaviour": "Refused the header of Example 11 (the same text as Example 13) because the string for kid has no closing quote.",
+    "output": "cases/jose_ex11.txt JSONDecodeError Invalid control character at: line 3 column 60 (char 79)",
+    "cluster": "B"
+   },
+   {
+    "tool": "Node JSON.parse",
+    "version": "20.19.2",
+    "behaviour": "Refused the header of Example 11 for the same reason.",
+    "output": "node v20.19.2 jose_ex11 Bad control character in string literal in JSON at position 79",
+    "cluster": "B"
+   },
+   {
+    "tool": "jq",
+    "version": "1.7",
+    "behaviour": "Refused the header of Example 11 for the same reason.",
+    "output": "jq: parse error: Unfinished string at EOF at line 5, column 0",
+    "cluster": "B"
+   },
+   {
+    "tool": "jose (JOSE library)",
+    "version": "6.3.1",
+    "behaviour": "Could not read a token whose protected header is the text of Example 11.",
+    "output": "jose undefined Invalid Token or Protected Header formatting",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The two clusters test two separate defects (the key type, the missing quote), not the same behaviour; within each defect the tools agree.",
+  "summary": "The only key-lookup library tested (did-jwt) does the opposite of the text: it rejects the key type the text requires (JsonWebKey) and accepts JsonWebKey2020, which Example 17 uses; no second library that checks the type was found. Four JSON readers all reject Examples 11 and 13 as printed because of the missing closing quote."
+ },
+ "VC-EXTRAS-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "malformed DID documents and an unsupported accept value given to two resolvers; source search for the two error names",
+   "text": "DID document {id: 'did:example:123', service: 42} (malformed)\nDID document {id: 123} (malformed)\nresolution option accept = application/did+cbor, method only returns JSON-LD\nsearch of both code bases for INVALID_DID_DOCUMENT and REPRESENTATION_NOT_SUPPORTED",
+   "file": "node/o14_16_18_dud.mjs; node/o14_didresolver.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer (GoPlausible, commit 64bae9c)",
+    "version": "0.1.0",
+    "behaviour": "Never raised either error: both malformed documents were accepted, and the unsupported accept value was passed on to the resolver and ignored. The two names do not occur in its code.",
+    "output": "resolver returns malformed DID doc (service is the number 42)      -> dereferenced (ok)\nresolver returns doc whose id is a number                          -> dereferenced (ok)\naccept=application/did+cbor requested, resolver ignores it         -> dereferenced (ok)",
+    "cluster": "A"
+   },
+   {
+    "tool": "did-resolver (DIF)",
+    "version": "6.0.0",
+    "behaviour": "Returned the malformed documents and the JSON-LD document for the unsupported accept value without any error; it only knows invalidDid, notFound and unsupportedDidMethod.",
+    "output": "malformed doc (service is the number 42)                         -> {\"contentType\":\"application/did+ld+json\",\"hasDoc\":true}\nmalformed doc (id is a number)                                   -> {\"contentType\":\"application/did+ld+json\",\"hasDoc\":true}\naccept=application/did+cbor, method returns JSON-LD              -> {\"contentType\":\"application/did+ld+json\",\"hasDoc\":true}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As the text literally says, no algorithm raises INVALID_DID_DOCUMENT or REPRESENTATION_NOT_SUPPORTED: neither tested resolver or dereferencer ever produces them, and malformed documents and unsupported accept values pass silently."
+ },
+ "VC-EXTRAS-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "six kinds of resolver answer given to the dereferencer",
+   "text": "resolver returns: an error (notFound); no error and no document; deactivated with no document; deactivated with a document; document plus an error entry; an exception",
+   "file": "node/o14_16_18_dud.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer (GoPlausible, commit 64bae9c)",
+    "version": "0.1.0",
+    "behaviour": "In all six cases it stopped with the resolution error; it never decided that a partial answer was 'enough information' and carried on, so it reads 'if appropriate' as 'whenever something is wrong'.",
+    "output": "resolver returns an error (notFound)                               -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause=\"notFound\"\nresolver returns no error but no document                          -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR\nresolver returns a deactivated DID (document null)                 -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={\"deactivated\":true,\"didDocumentMetadata\":{\"deactivated\":true}}\nresolver returns document AND deactivated=true                     -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={\"deactivated\":true,\"didDocumentMetadata\":{\"deactivated\":true}}\nresolver returns doc but error metadata also present               -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause=\"internalError\"\nresolver throws                                                    -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={\"unavailable\":true,\"detail\":\"boom\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one dereferencer found (it is the only open-source implementation of DID URL dereferencing available) resolves the vague 'if appropriate ... otherwise continue' by always raising the resolution error; no second implementation exists to compare."
+ },
+ "VC-EXTRAS-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "two PathHandler services whose paths are prefixes of each other, DID URLs whose path continues without a slash",
+   "text": "services: PathHandler /a and PathHandler /ab\nDID URL path: /abc\nservices: PathHandler /image and /images; DID URL path /imagesx",
+   "file": "node/o14_16_18_dud.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer (GoPlausible, commit 64bae9c)",
+    "version": "0.1.0",
+    "behaviour": "Compares character by character: /ab wins for /abc and /images wins for /imagesx, although neither is a whole path segment of the DID URL. Same in its literal and its strict mode.",
+    "output": "[literal] paths /a and /ab; DID URL path /abc                      -> not-fetched https://example.com/AB/c\n[literal] paths /image and /images; DID URL path /imagesx          -> not-fetched https://example.com/IMAGES/x\n[strict] paths /a and /ab; DID URL path /abc                       -> not-fetched https://example.com/AB/c",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only implementation found reads 'longest complete match from the beginning of the path' as a character prefix, so a service with path /ab is chosen for the DID URL path /abc; the whole-segment reading is not what it does."
+ },
+ "VC-EXTRAS-O19": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a resolver endpoint reachable only over plain http (no TLS)",
+   "text": "local server on http://127.0.0.1:<port>/1.0/identifiers answering a DID resolution result\nclients: HTTP(S) binding client GET <endpoint>/did%3Aexample%3A123",
+   "file": "node/o19_http.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer httpBindingResolver",
+    "version": "0.1.0",
+    "behaviour": "Used the plain http:// endpoint without complaint and returned the DID document.",
+    "output": "[did-url-dereferencer httpBindingResolver] over http:// -> resolved, didDocument.id=did:example:123",
+    "cluster": "A"
+   },
+   {
+    "tool": "@sphereon/did-uni-client UniResolver",
+    "version": "0.6.4",
+    "behaviour": "Also used the plain http:// endpoint and returned the DID document.",
+    "output": "[@sphereon/did-uni-client UniResolver] over http:// -> resolved, didDocument.id=did:example:123",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both HTTP binding clients tested talk to an endpoint over plain http without any refusal, so in practice 'HTTP(S) binding' is read as allowing http and the TLS requirement is not enforced by the clients."
+ },
+ "VC-EXTRAS-O21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "resolution option noCache sent through the GET binding",
+   "text": "resolve('did:example:123', {noCache:'true', accept:'application/did+ld+json', option1:'value1'}) against a local server that logs the request",
+   "file": "node/o19_http.mjs"
+  },
+  "impls": [
+   {
+    "tool": "did-url-dereferencer httpBindingResolver",
+    "version": "0.1.0",
+    "behaviour": "Sent noCache as the query text true, exactly like any other option; in a query string there is no difference between a quoted string and a boolean.",
+    "output": "GET /1.0/identifiers/did%3Aexample%3A123?noCache=true&option1=value1  Accept: application/did-resolution",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Over the GET binding noCache is always plain text in the query string, so the quoted values in the text cause no visible difference; a difference could only show in a JSON (POST) request, and no open-source client for the POST binding was found (the other client, did-uni-client, sends no options at all)."
+ },
+ "VC-EXTRAS-O22": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "signed JWT claim sets of a VC 2.0 credential: plain, with a claim named vc, with an unknown claim",
+   "text": "A: credential only (plus iss)\nB: A plus a JWT claim named vc\nC: A plus an unknown claim foo\nheader {alg: ES256, kid, typ: vc+jwt, cty: vc}",
+   "file": "node/o22_vcclaim.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@transmute/verifiable-credentials",
+    "version": "0.3.4",
+    "behaviour": "Accepted all three, including the one with a vc claim; it neither rejects the forbidden claim nor treats unknown claims differently, so the rule is not enforced whether the section is read as normative or not.",
+    "output": "@transmute/verifiable-credentials verify: ACCEPTED, claims seen: iss,@context,type,issuer,validFrom,credentialSubject,vc",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one library that implements the 2.0 JOSE binding (transmute) does not enforce the vc/vp rule at all, so the 'non-normative' label has no visible effect; the other library tried (did-jwt-vc) only handles the older VC 1.1 JWT format and rejected everything for unrelated reasons, so it is left out."
+ },
+ "VC-EXTRAS-O24": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a credential with a status entry, and a status list credential for the same list",
+   "text": "credentialStatus: {type: BitstringStatusListEntry, statusPurpose: revocation, statusListIndex: 42, statusListCredential: https://issuer.example/status/1}\nlist: 131072 bits (16 KB), bit 42 set",
+   "file": "node/o24_bsl.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@4sure-tech/vc-bitstring-status-lists",
+    "version": "0.1.0",
+    "behaviour": "Takes the credential that carries the status entry (as step 1 says) and returns a small result with the status (here: not verified, status 1); handing it the status list credential itself fails.",
+    "output": "[4sure] checkStatus(vc) returned: {\"verified\":false,\"status\":1}\n[4sure] checkStatus(statusListCredential) returned: THREW No credentialStatus found in credential",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/vc-bitstring-status-list",
+    "version": "2.0.1",
+    "behaviour": "Also takes the credential that carries the entry and returns a result object (status true for bit 42); handing it the status list credential itself is refused.",
+    "output": "[digitalbazaar] checkStatus(vc) returned: {\"verified\":true,\"results\":[{\"verified\":true,\"credentialStatus\":{\"id\":\"https://issuer.example/status/1#42\",\"type\":\"BitstringStatusListEntry\",\"statusPurpose\":\"revocation\",\"statusListIndex\":\"42\",\"statusListCredential\":\"https://issuer.example/status/1\"},\"status\":true}]}\n[digitalbazaar] checkStatus(statusListCredential) returned: {\"verified\":false,\"error\":\"Error: \\\"credentialStatus.type\\\" must be \\\"BitstringStatusListEntry\\\".\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both libraries follow the steps, not the opening sentence: input is the credential with the status entry and output is a status result, never a status list credential."
+ },
+ "VC-EXTRAS-O26": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 6 with issuanceDate (and Example 4 with validFrom as control); the COSE example's protected header",
+   "text": "VC context + examples vocabulary; \"issuanceDate\": \"2021-04-05T14:27:42Z\" (Example 6/7)\nCOSE_Sign1 of Bitstring Status List Example 4: protected header {1: -9}, no typ (16), no content type (3)",
+   "file": "cases/bsl_ex6_issuanceDate.json; cases/bsl_ex4_cose.hex"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expanded Example 6 without complaint, even in safe mode; issuanceDate became a term in the examples vocabulary, not the credentials vocabulary where validFrom lives.",
+    "output": "bsl_ex6_issuanceDate jsonld.js safe=true: expanded; date-like keys in result: [\"https://www.w3.org/ns/credentials/examples#issuanceDate\"] (total keys 6)\nbsl_ex4_validFrom jsonld.js safe=true: expanded; date-like keys in result: [\"https://www.w3.org/2018/credentials#validFrom\"] (total keys 6)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Gave the same expansion: issuanceDate is an examples-vocabulary term.",
+    "output": "bsl_ex6_issuanceDate PyLD expand: date-like keys: ['https://www.w3.org/ns/credentials/examples#issuanceDate']",
+    "cluster": "A"
+   },
+   {
+    "tool": "@auth0/cose",
+    "version": "1.0.2",
+    "behaviour": "Decoded the COSE example and just reported algorithm -9, no typ and no content type; it does not look the algorithm up when decoding.",
+    "output": "@auth0/cose Sign1.decode: OK; protected headers: [[1,-9]]\nalgorithm header (1): -9  typ(16): undefined  content type(3): undefined",
+    "cluster": "A"
+   },
+   {
+    "tool": "pycose (with cbor2 5.9.0)",
+    "version": "1.1.0",
+    "behaviour": "Refused the COSE example because it does not know algorithm -9 (ES256 is -7); the same message with -7 decoded fine.",
+    "output": "protected header (decoded): {1: -9}\npycose CoseAlgorithm.from_id(-9) -> CoseException: Unknown COSE attribute with value: [CoseAlgorithm - -9]\npycose Sign1Message.decode -> CoseException Unknown COSE attribute with value: [CoseAlgorithm - -9]\nspec message with alg changed to -7 decodes: OK, alg: Es256",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "pycose rejects the printed COSE example because the example says -9 where the panel says ES256 (-7); the other readers accept it as printed.",
+  "summary": "The wrong algorithm number in the COSE example is visible: one COSE library rejects the example as printed and another only decodes it; the stray issuanceDate does not fail anywhere, JSON-LD processors silently read it as a made-up term instead of validFrom."
+ },
+ "VC-SCHEMA-BARCODES-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 5 and Example 6 text of the JSON Schema specification, as printed",
+   "text": "... \"credentialSchema\": {\n    \"id\": \"https://www.w3.org/ns/credentials/json-schema/v2.json\",\n    \"type\": \"JsonSchema\",\n  },   <- trailing comma (Examples 5 and 6)\n  ...\n  \"type\": \"string\"\n  \"enum\": [...]   <- missing comma (Example 5)",
+   "file": "cases/ex5_literal.txt, cases/ex6_literal.txt"
+  },
+  "impls": [
+   {
+    "tool": "Python json",
+    "version": "3.12.12",
+    "behaviour": "Refused both examples at the trailing comma; Example 5 with that comma removed is refused at the missing comma.",
+    "output": "cases/ex5_literal.txt JSONDecodeError Expecting property name enclosed in double quotes: line 13 column 3 (char 438)\ncases/ex5_trailing_comma_fixed.txt JSONDecodeError Expecting ',' delimiter: line 29 column 15 (char 1029)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node JSON.parse",
+    "version": "20.19.2",
+    "behaviour": "Refused both examples at the trailing comma and the repaired Example 5 at the missing comma.",
+    "output": "node v20.19.2 ex5_literal Expected double-quoted property name in JSON at position 438\nnode v20.19.2 Expected ',' or '}' after property value in JSON at position 1029",
+    "cluster": "A"
+   },
+   {
+    "tool": "jq",
+    "version": "1.7",
+    "behaviour": "Refused both examples.",
+    "output": "jq: parse error: Expected another key-value pair at line 13, column 3\njq: parse error: Expected separator between values at line 29, column 20",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby JSON",
+    "version": "json 2.7.2 (Ruby 3.3.8)",
+    "behaviour": "Refused both examples.",
+    "output": "cases/ex5_literal.txt JSON::ParserError: unexpected token at '{",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Four independent JSON parsers all reject Examples 5 and 6 as printed (trailing comma in both, missing comma in Example 5), so a reader who copies them gets invalid JSON."
+ },
+ "VC-SCHEMA-BARCODES-O3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 9 schema applied to the Example 11 credential (emailAddress: 'not an email')",
+   "text": "schema: type object; properties.credentialSubject.properties.emailAddress = {type: string, format: email}\ninstance: credentialSubject.emailAddress = \"not an email\"",
+   "file": "cases/ex9_schema.json, cases/ex11_vc.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Python), default",
+    "version": "4.26.0",
+    "behaviour": "Reported valid, i.e. Success, not the Failure the text promises.",
+    "output": "jsonschema(py) default [Draft202012Validator] valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema_rs (Rust), default",
+    "version": "0.66.1",
+    "behaviour": "Reported valid.",
+    "output": "jsonschema_rs default                    valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Hyperjump JSON Schema, default",
+    "version": "1.18.1",
+    "behaviour": "Reported valid (format is only an annotation).",
+    "output": "hyperjump (default)                      valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ajv 2020 without the formats add-on",
+    "version": "8.20.0",
+    "behaviour": "Reported valid.",
+    "output": "ajv 2020 (formats off)                   valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema (Python) with its format checker switched on",
+    "version": "4.26.0",
+    "behaviour": "Reported invalid: the text's Failure.",
+    "output": "jsonschema(py) +format_checker           INVALID [\"'not an email' is not a 'email'\"]",
+    "cluster": "B"
+   },
+   {
+    "tool": "jsonschema_rs with format validation switched on",
+    "version": "0.66.1",
+    "behaviour": "Reported invalid.",
+    "output": "jsonschema_rs validate_formats=True      INVALID",
+    "cluster": "B"
+   },
+   {
+    "tool": "Ajv 2020 with ajv-formats added",
+    "version": "8.20.0 / 3.0.1",
+    "behaviour": "Reported invalid; this add-on makes Ajv check formats by default.",
+    "output": "ajv 2020 +ajv-formats                    INVALID [\"/credentialSubject/emailAddress must match format \\\"email\\\"\"]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The text's Failure appears only when format checking is switched on (or an add-on does so by default, as ajv-formats); with the 2020-12 default all validators report Success.",
+  "summary": "Example 11 only fails when the validator is told to treat format as an assertion; Python jsonschema, jsonschema_rs and Hyperjump report Success by default, while Ajv with its formats add-on reports Failure."
+ },
+ "VC-SCHEMA-BARCODES-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 14 schema applied to a credential with a normal validUntil date-time string",
+   "text": "schema: properties.validUntil = {type: object}, required [validUntil, evidence]\ninstance: \"validUntil\": \"2030-01-01T00:00:00Z\", \"evidence\": {...}",
+   "file": "cases/ex14_schema.json, cases/ex14_vc_ok.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Python)",
+    "version": "4.26.0",
+    "behaviour": "Rejected the credential: the date string is not an object; accepted only a validUntil that is an object.",
+    "output": "jsonschema(py) default [Draft202012Validator] INVALID [\"'2030-01-01T00:00:00Z' is not of type 'object'\"]\njsonschema(py) default [Draft202012Validator] valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema_rs",
+    "version": "0.66.1",
+    "behaviour": "Same: rejected the real-looking credential, accepted the object.",
+    "output": "jsonschema_rs default                    INVALID\njsonschema_rs default                    valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ajv 2020",
+    "version": "8.20.0",
+    "behaviour": "Same.",
+    "output": "ajv 2020 (formats off)                   INVALID [\"/validUntil must be object\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Hyperjump JSON Schema",
+    "version": "1.18.1",
+    "behaviour": "Same.",
+    "output": "hyperjump (BASIC output)                 INVALID [\"#/validUntil https://json-schema.org/keyword/type\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All four validators do what the example schema says and reject every credential whose validUntil is the date-time string the Data Model prescribes; only a validUntil that is a JSON object passes."
+ },
+ "VC-SCHEMA-BARCODES-O5": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 15 schema; a credential with an extra name member, and one with a member literally named additionalProperties",
+   "text": "properties: {firstName, lastName, \"additionalProperties\": false}\ninstance 1: name = {firstName, lastName, middleName}\ninstance 2: name = {firstName, lastName, additionalProperties: \"...\"}",
+   "file": "cases/ex15_schema.json, cases/ex15_vc_extra.json, cases/ex15_vc_additionalProperties_member.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Python)",
+    "version": "4.26.0",
+    "behaviour": "The extra member middleName was accepted; only a member literally called additionalProperties was rejected.",
+    "output": "jsonschema(py) default [Draft202012Validator] valid\njsonschema(py) default [Draft202012Validator] INVALID [\"False schema does not allow 'a member literally named additionalProperties'\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema_rs",
+    "version": "0.66.1",
+    "behaviour": "Same.",
+    "output": "jsonschema_rs default                    valid\njsonschema_rs default                    INVALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ajv 2020",
+    "version": "8.20.0",
+    "behaviour": "Same.",
+    "output": "ajv 2020 (formats off)                   valid\najv 2020 (formats off)                   INVALID [\"/credentialSubject/name/additionalProperties boolean schema is false\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Hyperjump JSON Schema",
+    "version": "1.18.1",
+    "behaviour": "Same.",
+    "output": "hyperjump (default)                      valid\nhyperjump (default)                      INVALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Placed inside properties, additionalProperties: false is a rule for a property named additionalProperties, so all four validators let extra members through, which is the opposite of what the example is meant to forbid."
+ },
+ "VC-SCHEMA-BARCODES-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "schemas with no $schema (the Example 16 schema and the email schema without its $schema)",
+   "text": "{ \"allOf\": [ {\"$id\":\"name-schema\",\"$schema\":\"https://json-schema.org/draft/2020-12/schema\", ...}, {\"$id\":\"email-schema-1.0\", ...} ] }   <- no top-level $schema or $id (Example 16)",
+   "file": "cases/ex16_schema.json, cases/noschema_email.json"
+  },
+  "impls": [
+   {
+    "tool": "Hyperjump JSON Schema",
+    "version": "1.18.1",
+    "behaviour": "Refused to process the schema: it could not determine a dialect without $schema, which is what 'MUST NOT be processed' asks for.",
+    "output": "hyperjump                                ERROR Error: Unable to determine a dialect for the schema. The dialect can be declared in a number of ways, but the recommended way is to use the '$schema' keyword",
+    "cluster": "B"
+   },
+   {
+    "tool": "jsonschema (Python)",
+    "version": "4.26.0",
+    "behaviour": "Processed the schema anyway (assumed the newest draft) and returned a verdict.",
+    "output": "jsonschema(py) default [Draft202012Validator] valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema_rs",
+    "version": "0.66.1",
+    "behaviour": "Processed it anyway.",
+    "output": "jsonschema_rs default                    valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ajv 2020",
+    "version": "8.20.0",
+    "behaviour": "Processed it anyway (its 2020 class assumes the dialect).",
+    "output": "ajv 2020 (formats off)                   valid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Hyperjump refuses a schema without $schema; Python jsonschema, jsonschema_rs and Ajv silently process it with their default dialect.",
+  "summary": "Example 16 breaks the 'schemas without $schema MUST NOT be processed' rule, and the validators split: Hyperjump refuses such a schema, three others process it without comment."
+ },
+ "VC-SCHEMA-BARCODES-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 16 schema (with a top-level $schema added so every validator will run it) applied to Example 17 and to a worse credential",
+   "text": "credentialSubject: {firstName, lastName, emailAddress}  (Example 17)\nworse: credentialSubject: {emailAddress: \"this is not an email\"}  (no names, bad e-mail)\nthe sub-schemas look at credentialSubject.name.* and credentialSubject.email.emailAddress",
+   "file": "cases/ex16_with_toplevel_schema.json, cases/ex17_vc.json, cases/ex17_vc_bad.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Python)",
+    "version": "4.26.0",
+    "behaviour": "Reported both credentials valid, also with its format checker on; no property of the subject was checked.",
+    "output": "jsonschema(py) +format_checker           valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema_rs",
+    "version": "0.66.1",
+    "behaviour": "Same: both valid, even with format validation on.",
+    "output": "jsonschema_rs validate_formats=True      valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ajv 2020 (+ ajv-formats)",
+    "version": "8.20.0 / 3.0.1",
+    "behaviour": "Same: both valid.",
+    "output": "ajv 2020 +ajv-formats                    valid",
+    "cluster": "A"
+   },
+   {
+    "tool": "Hyperjump JSON Schema",
+    "version": "1.18.1",
+    "behaviour": "Same: both valid.",
+    "output": "hyperjump (default)                      valid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All four validators accept even a credential with a bad e-mail and no names, because the Example 16 sub-schemas look under name and email while Example 17 puts the values directly in the subject, so the example does not validate 'every property' as claimed (the Example 16 schema as printed has no $schema, so Hyperjump refuses it and this run adds one)."
+ }
+}

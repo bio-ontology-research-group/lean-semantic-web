@@ -1,0 +1,3 @@
+A. one issue request, no result => response sent to client {"verifiablePresentation":{"@context":["https://www.w3.org/ns/credentials/v2"],"type":["VerifiablePresentation"],"verifiableCredential":[{"id":"urn:vc:delivered"}]}} | stored in exchange variables: null
+B. one issue request with result "stored" => response sent to client {} | stored in exchange variables: {"id":"urn:vc:stored"}
+C. two issue requests, one of them with result "stored" => response sent to client {"verifiablePresentation":{"@context":["https://www.w3.org/ns/credentials/v2"],"type":["VerifiablePresentation"],"verifiableCredential":[{"id":"urn:vc:delivered"}]}} | stored in exchange variables: {"id":"urn:vc:stored"}

@@ -1,0 +1,3 @@
+<( <http://a/s does not look like a valid URI, trying to serialize this will break.
+== RDF12-SYNTAX-O5.nq
+ERROR ParserError Invalid line (Failed to eat [ \t]*\.[ \t]*(#.*)? at  "x" )>> <http://a/g> .): '_:a <http://a/p> <<( <http://a/s> <http://a/q> "x" )>> <http://a/g> .'

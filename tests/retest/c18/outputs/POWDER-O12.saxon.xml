@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:wdrs="http://www.w3.org/2007/05/powder-s#">
+   <owl:Class rdf:nodeID="iriset_1"><!--xsl:template match=wdr:iriset[not(ancestor::wdr:ol)]-->
+      <owl:equivalentClass>
+         <owl:Class>
+            <owl:intersectionOf rdf:parseType="Collection">
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+                  <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com)(\:([0-9]+))?\/</owl:hasValue>
+               </owl:Restriction>
+            </owl:intersectionOf>
+         </owl:Class>
+      </owl:equivalentClass>
+   </owl:Class>
+   <owl:Class rdf:nodeID="tagset_1">
+      <rdfs:label>Tags for the London landmark</rdfs:label>
+      <rdfs:comment>Tags are linked to specific resources that contextualize them</rdfs:comment>
+      <rdfs:seeAlso rdf:resource="http://encyclopaedia.example.com/gherkin.html"/>
+      <rdfs:seeAlso rdf:resource="http://photo.example.com/gherkin.jpg"/>
+      <rdfs:subClassOf>
+         <owl:Class>
+            <owl:intersectionOf rdf:parseType="Collection">
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#tag"/>
+                  <owl:hasValue>London</owl:hasValue>
+               </owl:Restriction>
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#tag"/>
+                  <owl:hasValue>Swiss Re</owl:hasValue>
+               </owl:Restriction>
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#tag"/>
+                  <owl:hasValue>gherkin</owl:hasValue>
+               </owl:Restriction>
+            </owl:intersectionOf>
+         </owl:Class>
+      </rdfs:subClassOf>
+   </owl:Class>
+   <owl:Class rdf:nodeID="iriset_1"><!--xsl:template match=wdr:iriset mode=build-rdf-description-->
+      <rdfs:subClassOf rdf:nodeID="tagset_1"/>
+   </owl:Class>
+</rdf:RDF>

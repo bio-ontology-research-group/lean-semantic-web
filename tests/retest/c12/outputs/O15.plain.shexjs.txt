@@ -1,0 +1,16 @@
+# shex-validate (ShEx.js) schema=cases/fhir/obs.shex data=cases/O15-obs-plain.ttl node=<http://example.org/fhir/Observation/Obs123> shape=Observation
+Failure node http://example.org/fhir/Observation/Obs123 shape Observation
+TypeMismatch on code _:n3-2
+  Failure
+    TypeMismatch on coding _:n3-3
+      Failure
+        TypeMismatch on 22-rdf-syntax-ns#first _:n3-4
+          Failure
+            TypeMismatch on system _:n3-5
+              Failure
+                TypeMismatch on v {'value': 'http://loinc.org'}
+                  NodeConstraintViolation
+                    DatatypeMismatch
+                ClosedShapeViolation v {'value': 'http://loinc.org'}
+            ClosedShapeViolation system _:n3-5
+    ClosedShapeViolation coding _:n3-3

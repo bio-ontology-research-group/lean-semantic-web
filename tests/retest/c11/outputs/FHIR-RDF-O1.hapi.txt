@@ -1,0 +1,15 @@
+## HAPI FHIR 8.10.0 RDFParser (R5 model): JSON -> Turtle
+<http://hl7.org/fhir/Observation/o1>
+        rdf:type                  fhir:Observation;
+        fhir:Observation.code     [ fhir:CodeableConcept.coding  [ fhir:Coding.code    [ fhir:value  "29463-7" ];
+                                                                   fhir:Coding.system  [ fhir:value  "http://loinc.org"^^xsd:anyURI ];
+                                                                   fhir:index          0
+                                                                 ]
+                                  ];
+        fhir:Observation.effectiveDateTime
+                [ fhir:value  "2020-01-01"^^xsd:date ];
+        fhir:Observation.status   [ fhir:value  "final" ];
+        fhir:Observation.subject  [ fhir:Reference.reference  [ fhir:value  "Patient/example" ]
+                                  ];
+        fhir:Resource.id          [ fhir:value  "o1" ];
+        fhir:nodeRole             fhir:treeRoot .

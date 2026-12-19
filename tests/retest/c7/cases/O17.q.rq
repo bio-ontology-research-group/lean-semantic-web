@@ -1,0 +1,2 @@
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT (COUNT(*) AS ?classConstraints) WHERE { ?s sh:class ?c }

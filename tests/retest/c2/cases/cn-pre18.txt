@@ -1,0 +1,37 @@
+# A client makes a request for Resource A not knowing if any Content
+# Negotiation by Profile is supported. It supplies an Accept-Profile
+# header just in case. For extra efficiency, the client could have
+# made a HEAD request instead of a GET
+
+GET /resource/a HTTP/1.1
+Accept-Profile: <http://example.org/profile/x>
+
+# The server does not understand the HTTP Get Resource By Profile
+# request (doesn't support the HTTP Headers Functional Profile) but is
+# able to supply an HTTP Link header indicating alternate resource
+# representations. It can be seen from the Link header that keys other
+# than _profile & _mediatype are in use - view & format - thus this is
+# QSA Alt, not a QSA Functional Profile-conformant system
+
+# The resource representations available conform to profile-x & profile-y.
+# The profile-x-conformant representation is available in HTML & Turtle,
+# the profile-y-conformant representation is available only in XML
+
+HTTP/1.1 200 OK
+Link:
+  <http://example.org/resource/a?view=profile-x&format=text/html>;
+          rel="canonical";
+          type="text/html";
+          formats="http://otherexample.org/profile/x",
+  <http://example.org/resource/a?view=profile-x&format=text/turtle>;
+          rel="alternate";
+          type="text/turtle";
+          formats="http://otherexample.org/profile/x",
+  <http://example.org/resource/a?view=profile-y&format=application/xml>;
+          rel="alternate";
+          type="application/xml";
+          formats="http://otherexample.org/profile/y"
+
+# Note that here the server does not directly indicate the profile served
+# (there is no Link header with rel="profile" present) but this can be inferred
+# by the link header with rel="canonical"

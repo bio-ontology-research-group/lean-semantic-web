@@ -1,0 +1,8 @@
+ERROR JSError TypeError: cannot read property 'object' of null
+    at [anon] (duk_hobject_props.c:2621) internal
+    at getProperty (eval:11)
+    at computeArea (eval:3)
+    at eval (eval:2) preventsyield
+<http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Class>
+<http://www.w3.org/2002/07/owl#DatatypeProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
+pyshacl 0.40.2 rdflib 7.6.0

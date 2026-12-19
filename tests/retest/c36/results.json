@@ -1,0 +1,275 @@
+{
+ "VC-SCHEMA-BARCODES-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 17 credential, whose credentialSchema id and credential id are not absolute IRIs",
+   "text": "{\n    \"@context\": [\"https://www.w3.org/ns/credentials/v2\"],\n    \"id\": \"4995c86c-851f-43a6-9dd2-03dc891091fd\",\n    \"type\": [\"VerifiableCredential\"],\n    \"issuer\": \"did:example:1234\",\n    \"validFrom\": \"2023-01-01T05:05:05Z\",\n    \"credentialSubject\": {\n        \"firstName\": \"Alice\",\n        \"lastName\": \"Bobertson\",\n        \"emailAddress\": \"alice@bobertson.com\"\n    },\n    \"credentialSchema\": {\n        \"id\": \"multiple-credential-schema-test\",\n        \"type\": \"JsonSchemaCredential\"\n    }\n}",
+   "file": "cases/vcjs_example17.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js (jsonld)",
+    "version": "9.0.0",
+    "behaviour": "Drops every statement that has the relative identifier; the RDF output is empty (the blank first line below), and the expanded credentialSchema node keeps the bare string as its identifier.",
+    "output": "\n--- expanded credentialSchema node:\n[\n {\n  \"@id\": \"multiple-credential-schema-test\",\n  \"@type\": [\n   \"https://www.w3.org/2018/credentials#JsonSchemaCredential\"\n  ]",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Invents an absolute identifier by prefixing a built-in base address (http://example.org/base/) to the bare string.",
+    "output": "<http://example.org/base/4995c86c-851f-43a6-9dd2-03dc891091fd> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#VerifiableCredential> .\n<http://example.org/base/4995c86c-851f-43a6-9dd2-03dc891091fd> <https://www.w3.org/2018/credentials#credentialSchema> <http://example.org/base/multiple-credential-schema-test> .\n<http://example.org/base/multiple-credential-schema-test> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#JsonSchemaCredential> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Turns the bare string into a file address under the current working directory.",
+    "output": "<file://./4995c86c-851f-43a6-9dd2-03dc891091fd> <https://www.w3.org/2018/credentials#credentialSchema> <file://./multiple-credential-schema-test> .\n<file://./multiple-credential-schema-test> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#JsonSchemaCredential> .",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Three processors give three different RDF graphs (none, an invented example.org address, a local file address) because the schema id is not an absolute URL.",
+  "summary": "Example 17's credentialSchema id is not a URL, and JSON-LD tools disagree on what it means: one discards all the statements, one makes up an example.org address, one makes a local file address."
+ },
+ "VC-SCHEMA-BARCODES-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "credentialSchema id of Example 18 and $id of Example 19",
+   "text": "Example 18: \"credentialSchema\": {\"id\": \"https://example.org/examples/email.json\", \"type\": \"JsonSchema\"}\nExample 19: \"$id\": \"https://example.com/schemas/email.json\"",
+   "file": "cases/vcjs_example18.json, cases/vcjs_example19.json"
+  },
+  "impls": [
+   {
+    "tool": "ajv (Ajv2020)",
+    "version": "8.20.0",
+    "behaviour": "Finds the Example 19 schema under its own $id but not under the id named in the credential.",
+    "output": "ajv Ajv2020 getSchema(credentialSchema.id): not found\najv getSchema($id)                : found",
+    "cluster": "A"
+   },
+   {
+    "tool": "@cfworker/json-schema",
+    "version": "4.1.9",
+    "behaviour": "Cannot resolve a reference to the credential's schema id; works when the reference uses the schema's $id.",
+    "output": "cfworker validate via $ref to credentialSchema.id: threw Unresolved $ref \"https://example.org/examples/email.json\".\ncfworker validate via $ref to $id of Example 19: valid = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "python referencing + jsonschema",
+    "version": "0.37.0 / 4.26.0",
+    "behaviour": "Lookup of the credential's schema id fails; lookup of the $id succeeds and then validation passes.",
+    "output": "python referencing: lookup of https://example.org/examples/email.json -> NoSuchResource\npython referencing: lookup of https://example.com/schemas/email.json -> found\njsonschema validate via $ref to credentialSchema.id: raised _WrappedReferencingError\njsonschema validate via $ref to $id of Example 19: errors = 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With the ids exactly as printed in Examples 18 and 19, every JSON Schema library finds the schema only under its own $id, so the schema named in the credential cannot be found."
+ },
+ "VC-SCHEMA-BARCODES-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "JsonSchemaCredential (Example 4) with type read as in the examples and read literally",
+   "text": "\"type\": [\"VerifiableCredential\", \"JsonSchemaCredential\"]   (as in Example 4)\n\"type\": \"JsonSchemaCredential\"                              (literal reading of the table)\n\"type\": [\"JsonSchemaCredential\"]",
+   "file": "cases/vcjs_example4.json, cases/o10_type.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/vc (credential check)",
+    "version": "7.3.0",
+    "behaviour": "Accepts the type list of the examples; rejects a type that is only JsonSchemaCredential because VerifiableCredential is missing.",
+    "output": "@digitalbazaar/vc 7.3.0 | type as in the spec examples: [\"VerifiableCredential\",\"JsonSchemaCredential\"]: accepted\n@digitalbazaar/vc 7.3.0 | type read literally: \"JsonSchemaCredential\" only: REJECTED: \"type\" must include `VerifiableCredential`.\n@digitalbazaar/vc 7.3.0 | type read literally, as array: [\"JsonSchemaCredential\"]: REJECTED: \"type\" must include `VerifiableCredential`.",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalcredentials/vc (credential check; a fork of the first library)",
+    "version": "10.0.2",
+    "behaviour": "Same: accepts the examples' type list, rejects JsonSchemaCredential alone.",
+    "output": "@digitalcredentials/vc 10.0.2 | type as in the spec examples: [\"VerifiableCredential\",\"JsonSchemaCredential\"]: accepted\n@digitalcredentials/vc 10.0.2 | type read literally: \"JsonSchemaCredential\" only: REJECTED: \"type\" must include `VerifiableCredential`.\n@digitalcredentials/vc 10.0.2 | type read literally, as array: [\"JsonSchemaCredential\"]: REJECTED: \"type\" must include `VerifiableCredential`.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Credential libraries only accept the reading in which the credential's type list includes JsonSchemaCredential next to VerifiableCredential, so they quietly repair the table's \"MUST be JsonSchemaCredential\"; the two libraries are forks of each other, so this is weak evidence."
+ },
+ "VC-SCHEMA-BARCODES-O11": {
+  "effect": "untestable",
+  "reason": "No implementation of the VC JSON Schema validation outcomes (Success, Failure, Indeterminate) exists: searches of npm and PyPI found only ajv-style generic validators and @dsnp/verifiable-credentials 0.0.3, whose source (read, not run) just calls ajv and has no $schema check and no three-outcome result.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: no open-source processor implements the three validation outcomes or the rule that schemas without $schema must not be processed."
+ },
+ "VC-SCHEMA-BARCODES-O12": {
+  "effect": "untestable",
+  "reason": "No open-source processor checks digestSRI or the securing of a schema credential before evaluation: the only JsonSchemaCredential verifier found (@dsnp/verifiable-credentials 0.0.3, source read, not run) never looks at digestSRI, and no other implementation exists on npm or PyPI.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: no implementation of the pre-evaluation integrity check exists to show what happens when the digest fails."
+ },
+ "VC-SCHEMA-BARCODES-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "PDF417 bytes of Example 21 with protectedComponentIndex uggAg",
+   "text": "bytes(@\\n\\x1e\\rANSI 000000090002DL00410234ZZ02750202DLDAQF987654321\\nDCSSMITH ... (Example 21, 481 bytes)\ncomponentIndex: uggAg\nExample 26 prints: canonicalizedData = 'DACJOHN\\nDAQ987654321\\nDCSSMITH\\n'",
+   "file": "cases/example21.bin, cases/o17_canon.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/pdf417-dl-canonicalizer (with Node crypto SHA-256)",
+    "version": "1.2.1",
+    "behaviour": "Produces the string with the F in the licence number (Example 8's string); its SHA-256 equals the bytes printed in Examples 8 and 26, while the SHA-256 of the string printed in Example 26 does not.",
+    "output": "canonicalizer output for the scanned PDF417 : \"DACJOHN\\nDAQF987654321\\nDCSSMITH\\n\"\nExample 8 string                            : \"DACJOHN\\nDAQF987654321\\nDCSSMITH\\n\"  equal: true\nExample 26 string                           : \"DACJOHN\\nDAQ987654321\\nDCSSMITH\\n\"  equal: false\nlibrary hash == printed bytes (Ex 8 and 26) : true\nSHA-256 of Example 8 string  == printed bytes: true\nSHA-256 of Example 26 string == printed bytes: false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The canonicalizer gives the string with the F (as in Example 8), and the printed hash matches that string, not the shortened one printed in Example 26, so the example string is a typo that software silently does not follow; only one implementation of the canonicalization exists."
+ },
+ "VC-SCHEMA-BARCODES-O18": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "ZZA payload of Example 13 (printed as base64url) against Example 21",
+   "text": "Example 13 payload ends: ...G107uT/9bSteuPasCXFQKuPdSdF+xmUoFkA0yRJoW4ERvATNyewT263ZHMGOQYrA==\nExample 21 payload ends: ...G107uT_9bSteuPasCXFQKuPdSdF-xmUoFkA0yRJoW4ERvATNyewT263ZHMGOQYrA==",
+   "file": "cases/example13.bin, cases/example21.bin"
+  },
+  "impls": [
+   {
+    "tool": "multiformats base64url / base64urlpad",
+    "version": "14.0.8",
+    "behaviour": "Refuses Example 13's text (it contains + and /) and accepts Example 21's.",
+    "output": "multiformats base64url.baseDecode (no padding) | Ex13: ERROR Non-base64url character\nmultiformats base64url.baseDecode (no padding) | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac\nmultiformats base64urlpad.baseDecode (with padding) | Ex13: ERROR Non-base64urlpad character\nmultiformats base64urlpad.baseDecode (with padding) | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Buffer 'base64url'",
+    "version": "v20.19.2",
+    "behaviour": "Accepts both texts and returns the same 148 bytes.",
+    "output": "node Buffer.from(s, \"base64url\") | Ex13: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac\nnode Buffer.from(s, \"base64url\") | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac",
+    "cluster": "B"
+   },
+   {
+    "tool": "npm base64url",
+    "version": "3.0.1",
+    "behaviour": "Accepts both texts and returns the same 148 bytes.",
+    "output": "npm base64url package toBuffer | Ex13: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac\nnpm base64url package toBuffer | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac",
+    "cluster": "B"
+   },
+   {
+    "tool": "Python base64.urlsafe_b64decode",
+    "version": "3.12",
+    "behaviour": "Accepts both texts and returns the same 148 bytes.",
+    "output": "python base64.urlsafe_b64decode Ex13: ok 148 bytes\npython base64.urlsafe_b64decode Ex21: ok 148 bytes\nsame bytes decoded from Ex13 and Ex21 text (python lenient): True",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Strict base64url decoders reject Example 13's text because of + and /, while lenient decoders accept it and give the same bytes as Example 21.",
+  "summary": "Example 13 is labelled base64url but uses + and /; a strict decoder refuses it and three lenient decoders read it as the same bytes as the correct Example 21."
+ },
+ "VC-SCHEMA-BARCODES-O19": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "PDF417 bytes of Example 21: header says ZZ at offset 0275, length 0202; the subfile is 206 bytes to its CR",
+   "text": "bytes(@\\n\\x1e\\rANSI 000000090002DL00410234ZZ02750202DLDAQF987654321\\n ... \\nDDAN\\rZZZZA2csdgh...ZHMGOQYrA==\\r)  (481 bytes)",
+   "file": "cases/example21.bin, cases/o19_zz_length.cjs"
+  },
+  "impls": [
+   {
+    "tool": "aamvajs",
+    "version": "0.1.1",
+    "behaviour": "Honours the declared length: the ZZ field ends before the last characters of the payload, so the base64url data is cut short.",
+    "output": "Header says: ZZ offset 0275, length 0202. Actual bytes from offset 275 to the final CR: 206\nText cut at the declared length (275..477): last 12 chars \"T263ZHMGOQYr\"\naamvajs subfile ZZ offset 275 length 202 fields 1\n  aamvajs ZZ field: length 199, last 12 chars \"wT263ZHMGOQY\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/pdf417-dl-canonicalizer",
+    "version": "1.2.1",
+    "behaviour": "Reads the subfile up to its terminator and ignores the declared length, so the full payload up to the final A== is kept.",
+    "output": "Header says: ZZ offset 0275, length 0202. Actual bytes from offset 275 to the final CR: 206\nText cut at the declared length (275..477): last 12 chars \"T263ZHMGOQYr\"\npdf417-dl-canonicalizer subfile ZZ fields 1\n  canonicalizer ZZ field ZZA: length 200, last 12 chars \"3ZHMGOQYrA==\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "A reader that obeys the header length loses the end of the payload (aamvajs also drops one more character), a reader that scans to the terminator keeps it.",
+  "summary": "With the length 0202 printed in the header, a length-honouring reader cuts off the end of the compressed credential, while the one library used for these credentials ignores the length and works."
+ },
+ "VC-SCHEMA-BARCODES-O23": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the Barcodes encode algorithm (3.2.1) exists: the npm registry has only the JSON-LD context package @digitalbazaar/vc-barcodes-context and the PDF417 canonicalizer (3.2.3.4); @digitalbazaar/vc-barcodes is not published and nothing is on PyPI.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: no software implements the step that builds the unsigned OpticalBarcodeCredential."
+ },
+ "VC-SCHEMA-BARCODES-O25": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of Verifiable Credential Forgery Defense exists: npm and PyPI searches (vc forgery defense, WitnessListCredential, witness list credential, vc-forgery-defense) and package lookups returned nothing.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: there is no implementation of the Forgery Defense algorithms."
+ },
+ "VC-SCHEMA-BARCODES-O29": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of Verifiable Credential Forgery Defense exists: npm and PyPI searches (vc forgery defense, WitnessListCredential, witness list credential, vc-forgery-defense) and package lookups returned nothing.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: there is no implementation of the Forgery Defense data model."
+ },
+ "VC-SCHEMA-BARCODES-O30": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of Verifiable Credential Forgery Defense exists: npm and PyPI searches (vc forgery defense, WitnessListCredential, witness list credential, vc-forgery-defense) and package lookups returned nothing.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: there is no implementation of the witness-list encoding; only generic base64 libraries exist, which would test those libraries rather than the specification."
+ },
+ "VC-SCHEMA-BARCODES-X1": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of Verifiable Credential Forgery Defense exists: npm and PyPI searches (vc forgery defense, WitnessListCredential, witness list credential, vc-forgery-defense) and package lookups returned nothing.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not testable: there is no implementation of Generate Witness List to show the off-by-one offset."
+ },
+ "VC-EXTRAS-X1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "2-bit status list, entries 5 and 6 set",
+   "text": "statusSize 2; setStatus(5, 3); setStatus(6, 1); encode; decode; read raw bits",
+   "file": "cases/vcx/vc_extras_x1_size.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@4sure-tech/vc-bitstring-status-lists",
+    "version": "0.1.0",
+    "behaviour": "Uses statusSize as the multiplier: entry 5 sits at bits 10-11 and entry 6 at bits 12-13, and reads them back correctly.",
+    "output": "4sure: statusSize 2; set index 5 -> 3, index 6 -> 1\n  getStatus(5) = 3\n  getStatus(6) = 1\n  first 24 bits of the expanded bitstring: 000000000011010000000000\n  bits 10-11 (index 5 x 2): 11   bits 12-13 (index 6 x 2): 01",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one library that supports multi-bit entries multiplies the index by statusSize, so the undefined word 'size' in step 10 is silently read as statusSize; the two other status-list libraries tried have no statusSize support at all."
+ }
+}

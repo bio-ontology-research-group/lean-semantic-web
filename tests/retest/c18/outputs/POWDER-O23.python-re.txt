@@ -1,0 +1,7 @@
+http://example.org/  True
+http://www.example.org/  True
+http://a.b.example.org/  True
+http://badexample.org/  False
+http://example.org.evil.net/  False
+http://evil.net/?r=://example.org/  True
+http://example.org:8080/  True

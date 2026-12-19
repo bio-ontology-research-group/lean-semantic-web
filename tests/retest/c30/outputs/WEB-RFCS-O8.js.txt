@@ -1,0 +1,8 @@
+[O8] HEADER <http://example.org/t>; rel="x"; rev="made"
+   http-link-header 2.0.0: [{"uri":"http://example.org/t","rel":"x","rev":"made"}]
+   parse-link-header 2.0.0: {"x":{"rel":"x","rev":"made","url":"http://example.org/t"}}
+   li: {"x":"http://example.org/t"}
+[O8] HEADER <http://example.org/t>; rev="made"
+   http-link-header 2.0.0: [{"uri":"http://example.org/t","rev":"made"}]
+   parse-link-header 2.0.0: {}
+   li: {}

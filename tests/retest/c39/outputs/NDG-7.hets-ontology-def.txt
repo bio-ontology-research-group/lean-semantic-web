@@ -1,0 +1,9 @@
+Reading file file://<work>/cases/ndg7b.dol
+Analyzing library ndg7b
+logic Propositional
+Analyzing spec O1
+file://<work>/cases/ndg7b.dol:4.3-4.23:
+### Warning:
+signature difference could not be computed using full one
+Writing file: ./ndg7b_O1.th
+exit=0

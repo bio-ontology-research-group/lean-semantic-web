@@ -1,0 +1,8 @@
+input bytes: 'Hello World!' (expected base58 2NEpo7TZRRrLZSi2U)
+multiformats base58btc.baseEncode: 2NEpo7TZRRrLZSi2U
+base58-universal encode: 2NEpo7TZRRrLZSi2U
+leading zeros [0,0,1,2,3]: multiformats: 11Ldp  base58-universal: 11Ldp
+DECODE 2NEpo7TZRRrLZSi2U multiformats base58btc.baseDecode -> 48656c6c6f20576f726c6421
+DECODE 2NEpo7TZRRrLZSi2U base58-universal decode -> 48656c6c6f20576f726c6421
+DECODE 2NEpo7TZRRrLZ0i2U multiformats base58btc.baseDecode -> throws Error: Non-base58btc character
+DECODE 2NEpo7TZRRrLZ0i2U base58-universal decode -> throws TypeError: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined

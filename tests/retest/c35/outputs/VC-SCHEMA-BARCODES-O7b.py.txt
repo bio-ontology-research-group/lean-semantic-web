@@ -1,0 +1,11 @@
+jsonschema 4.26.0 jsonschema_rs 0.66.1
+== ex16 + top-level $schema added, Example 17 VC: schema=ex16_with_toplevel_schema.json instance=ex17_vc.json
+  jsonschema(py) default [Draft202012Validator] valid
+  jsonschema(py) +format_checker           valid
+  jsonschema_rs default                    valid
+  jsonschema_rs validate_formats=True      valid
+== same schema, Example 17 VC with bad email, no names: schema=ex16_with_toplevel_schema.json instance=ex17_vc_bad.json
+  jsonschema(py) default [Draft202012Validator] valid
+  jsonschema(py) +format_checker           valid
+  jsonschema_rs default                    valid
+  jsonschema_rs validate_formats=True      valid

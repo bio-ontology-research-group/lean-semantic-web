@@ -1,0 +1,19 @@
+== N3-O9_noninjective.n3
+exit 0
+== N3-O9_noninjective_eyeling.n3
+@prefix : <http://example.org/> .
+
+:s :holds {
+    ?a :q ?b .
+} .
+exit 0
+== N3-O9_noninjective_eyeling_rev.n3
+@prefix : <http://example.org/> .
+
+:s :holds {
+    ?e :q ?e .
+} .
+:s :holds {
+    ?a :q ?b .
+} .
+exit 0

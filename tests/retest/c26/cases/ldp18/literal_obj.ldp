@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> .
+UpdateList ex:a ex:list 0..1 ( "X" ) .

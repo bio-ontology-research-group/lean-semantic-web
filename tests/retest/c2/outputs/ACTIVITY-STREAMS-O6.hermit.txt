@@ -1,0 +1,19 @@
+== HermiT (owlready2 0.51) as-o6-ctrl-mention-nosummary
+data individuals: 1
+loaded
+REASONER hermit result: consistent
+== HermiT (owlready2 0.51) as-o6-ex58
+data individuals: 1
+loaded
+REASONER hermit result: OwlReadyInconsistentOntologyError 
+== HermiT (owlready2 0.51) as-o6-ex80
+data individuals: 3
+loaded
+REASONER hermit result: OwlReadyInconsistentOntologyError 
+== owlrl as-o6-ctrl-mention-nosummary
+OWLRL closure computed; triples: 7137
+inconsistency messages: 1
+    Lexical value of the literal '0.0' does not match its datatype (http://www.w3.org/2001/XMLSchema#float)
+== rdfs as-o6-ctrl-mention-nosummary
+RDFS closure computed; triples: 1622
+inconsistency messages: 0

@@ -1,0 +1,5 @@
+@prefix ex: <http://example.org/>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+ex:good rdfs:label ex:o1 .  ex:o1 rdfs:comment "found" .
+ex:bad  rdfs:label ex:o2 .
+ex:onlycomment rdfs:comment "c" .

@@ -1,0 +1,6 @@
+<http://example.org/mI> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z";
+    <http://example.org/from> "page I itself (I used as view)".
+
+<http://example.org/mA4> <http://purl.org/dc/terms/created> "2024-01-02T00:00:00Z";
+    <http://example.org/from> "view vA (I used as collection)".
+

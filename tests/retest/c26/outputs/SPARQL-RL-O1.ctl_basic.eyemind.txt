@@ -1,0 +1,6 @@
+$ eyemind ctl_basic.srl data.ttl
+PREFIX : <http://example.org/>
+
+:a :ok 1 .
+:b :ok 2 .
+:c :ok 2 .

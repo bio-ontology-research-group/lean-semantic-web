@@ -1,0 +1,42 @@
+prov 3.3.1
+## cases/PROV-N-O4.ex44_default.provn
+-- PROV-N out
+document
+  default <http://example.org/default/>
+  prefix ex <http://example.org/1/>
+  
+  entity(ex:e001)
+  bundle b
+    entity(ex:001)
+  endBundle
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:001 a prov:Entity .
+
+ex:e001 a prov:Entity .
+
+
+## cases/PROV-N-O4.ex44_prefixed_bundle.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/1/>
+  
+  entity(ex:e001)
+  bundle ex:b
+    entity(ex:001)
+  endBundle
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:001 a prov:Entity .
+
+ex:e001 a prov:Entity .
+
+
+## cases/PROV-N-O4.ex44.provn
+ERROR ProvNSyntaxError line 4, column 10: the qualified name 'b' does not resolve, because it has no prefix and no default namespace is declared

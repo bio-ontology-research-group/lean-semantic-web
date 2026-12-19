@@ -1,0 +1,5 @@
+ajv-draft07 compile ERROR NOT SUPPORTED: keyword "id", use "$id" for schema ID
+../cases/OBO-GRAPHS-O13.node_version.json ajv-draft04 VALID
+../cases/OBO-GRAPHS-O13.badtype.json ajv-draft04 INVALID {"instancePath":"/graphs/0/nodes/0/meta/version","schemaPath":"#/properties/version/type","keyword":"type","params":{"ty
+../cases/OBO-GRAPHS-O14.empty_edge.json ajv-draft04 VALID
+../cases/OBO-GRAPHS-O14.bad_meta.json ajv-draft04 INVALID {"instancePath":"/graphs/0/nodes/0/meta/comments","schemaPath":"#/properties/comments/type","keyword":"type","params":{"

@@ -1,0 +1,3 @@
+<http://www.w3.org/2007/05/powder-s#logo> <http://authority.example.org/icon.png>
+<http://www.w3.org/2007/05/powder-s#text> "Everything on example.com is red and square"
+rows: 2

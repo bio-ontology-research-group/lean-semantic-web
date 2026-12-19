@@ -1,0 +1,21 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX ex: <http://example.org/>
+CONSTRUCT{
+   ?document a  prov:Entity.
+
+   _:activity a prov:Activity, prov:Create;
+
+   # The “output”
+   _:createdEntity a prov:Entity;
+      prov:specializationOf ?document;
+      prov:wasGeneratedBy _:activity;
+      prov:wasGeneratedAtTime ?date;
+      prov:qualifiedGeneration [
+         a prov:Generation;
+         prov:atTime ?date;
+         prov:activity _:activity.
+      ].
+} WHERE {
+   ?document dct:created ?date.
+}

@@ -1,0 +1,7 @@
+rdflib 7.6.0 rfc3987 1.3.8
+rdflib parsed: doi:10.1111/29463-7
+rdflib parsed: urn:loinc.org:29463-7
+rdflib parsed: http://loinc.org/rdf/29463-7
+rfc3987 doi:10.1111/             valid IRI; authority=None
+rfc3987 urn:loinc.org:           valid IRI; authority=None
+rfc3987 http://loinc.org/rdf/    valid IRI; authority='loinc.org'

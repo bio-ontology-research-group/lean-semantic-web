@@ -1,0 +1,1 @@
+node v20.19.2 JSON.parse of the same text: SyntaxError: Expected ',' or ']' after array element in JSON at position 104

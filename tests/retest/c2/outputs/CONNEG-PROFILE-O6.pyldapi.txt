@@ -1,0 +1,26 @@
+# O6: GET vs HEAD with profile preference
+-- get headers (names sorted, date removed)
+
+access-control-allow-origin: *
+content-language: en
+content-length: 92
+content-type: text/turtle
+HTTP/1.1 200 OK
+link: <http://example.org/profiles/y>; rel="profile" ... 
+server: uvicorn
+-- head headers (names sorted, date removed)
+
+access-control-allow-origin: *
+content-language: en
+content-length: 92
+content-type: text/turtle
+HTTP/1.1 200 OK
+link: <http://example.org/profiles/y>; rel="profile" ... 
+server: uvicorn
+-- diff GET vs HEAD:
+(identical: HEAD returns exactly the GET header set, including content-length and the full Link header)
+-- status lines:
+HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+-- HEAD body bytes:
+0

@@ -1,0 +1,5 @@
+ldf-server 2.2.5 serving 5 triples; two self-loops: a p a, b q b
+[
+{"s":"http://example.org/a","p":"http://example.org/p"},
+{"s":"http://example.org/b","p":"http://example.org/q"}
+]

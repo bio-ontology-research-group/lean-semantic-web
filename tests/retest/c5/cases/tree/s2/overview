@@ -1,0 +1,3 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> .
+<http://localhost:3157/s2/collA> a ldes:EventStream ; tree:view <http://localhost:3157/s2/vA> .
+<http://localhost:3157/s2/collB> a ldes:EventStream ; tree:view <http://localhost:3157/s2/vB> .

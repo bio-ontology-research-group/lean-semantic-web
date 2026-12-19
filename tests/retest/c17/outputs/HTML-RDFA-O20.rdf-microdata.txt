@@ -1,0 +1,5 @@
+_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://a.example/v/T> .
+_:g4740 <http://a.example/v/p> "item of vocabulary a, name p" .
+_:g4740 <http://b.example/w/q> "item of vocabulary a, name p" .
+_:g4820 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://b.example/w/T> .
+_:g4820 <http://b.example/w/q> "item of vocabulary b, name q" .

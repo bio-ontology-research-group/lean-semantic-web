@@ -1,0 +1,8 @@
+@prefix st: <https://w3id.org/shapetrees#> .
+@prefix ex: <http://www.example/ns/ex#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://ex.org/> .
+<#shape-no-focus> a st:Assignment ; st:assigns ex:T ; st:manages <http://ex.org/m> ; st:hasRootAssignment <#shape-no-focus> ; st:shape ex:S .
+<#focus-no-shape> a st:Assignment ; st:assigns ex:T ; st:manages <http://ex.org/m> ; st:hasRootAssignment <#focus-no-shape> ; st:focusNode <http://ex.org/m#x> .
+<#both> a st:Assignment ; st:assigns ex:T ; st:manages <http://ex.org/m> ; st:hasRootAssignment <#both> ; st:focusNode <http://ex.org/m#x> ; st:shape ex:S .
+<#neither> a st:Assignment ; st:assigns ex:T ; st:manages <http://ex.org/m> ; st:hasRootAssignment <#neither> .

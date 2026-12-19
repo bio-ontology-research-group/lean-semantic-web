@@ -1,0 +1,3 @@
+rdflib error: BadSyntax at line 14 of <>:
+Bad syntax (expected directive or statement) at ^ in:
+"...b'rator "$.Album" ;\n rml:referenceFormulation rml:JSONPath ;\n '^b'] ;\n rml:subjectMap [\n rml:template "{$.ID}" ;\n rml:class ex'..."

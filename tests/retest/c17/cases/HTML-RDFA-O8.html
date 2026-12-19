@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><body>
+<div vocab="http://schema.org/">
+  <div typeof="Person">
+    <link property="rdfa:copy" href="#lennon"/>
+    <link property="rdfa:copy" href="#band"/>
+  </div>
+  <p resource="#lennon" typeof="rdfa:Pattern"> 
+    Name: <span property="name">John Lennon</span>
+  <p>
+  <div resource="#band" typeof="rdfa:Pattern">
+    <div property="band" typeof="MusicGroup">
+      <link property="rdfa:copy" href="#beatles"/>
+    </div>
+  </div>
+  <div resource="#beatles" typeof="rdfa:Pattern">
+    <p>Band: <span property="name">The Beatles</span></p>
+    <p>Size: <span property="size">4</span> players</p>
+  </div>
+</div>
+</body></html>

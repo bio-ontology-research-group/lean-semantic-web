@@ -1,0 +1,41 @@
+PREFIX altr: <http://www.w3.org/ns/dx/connegp/altr#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# This Resource A has 5 Representations, the 3rd of which is the default.
+# Some of the Representations conform to the same Standard but are formatted
+# according to different Media Types. Some Representations contain no Media
+# Type information.
+<http://example.org/resource/a>
+    a rdfs:Resource ;
+    rdfs:label "Resources A" ;
+    altr:hasRepresentation :rep-1 , :rep-2 , :rep-3 , :rep-4 , :rep-5 ;
+    altr:hasDefaultRepresentation :rep-3 .
+
+:rep-1
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/x> ;
+    dcterms:format "application/xml" .
+
+:rep-2
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/y> .
+
+# This representation is the default for the set of representations
+# that conform to <http://otherexample.org/profile/z>
+:rep-3
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/z> .
+    dcterms:format "text/html" ;
+    ex:isProfilesDefault "true" .
+
+:rep-4
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/z> ;
+    dcterms:format "text/turtle" .
+
+:rep-5
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/z> ;
+    dcterms:format "application/ld+json" .

@@ -1,0 +1,36 @@
+## cases/PROV-N-O6.int.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1,[ex:a = "1234" %% xsd:int, ex:b = "1234" %% xsd:integer, ex:c = "1234" %% xsd:int, ex:d = "abc" %% xsd:string, ex:e = 'ex:value'])
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : {
+      "ex:a" : {
+        "$" : "1234",
+        "type" : "xsd:int"
+      },
+      "ex:b" : {
+        "$" : "1234",
+        "type" : "xsd:integer"
+      },
+      "ex:c" : {
+        "$" : "1234",
+        "type" : "xsd:int"
+      },
+      "ex:d" : "abc",
+      "ex:e" : {
+        "$" : "ex:value",
+        "type" : "prov:QUALIFIED_NAME"
+      }
+    }
+  }
+}

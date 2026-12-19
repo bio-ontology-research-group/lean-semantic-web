@@ -1,0 +1,6 @@
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# the vCard 3 example (Turtle), reduced to the e-mail address
+vcard:hasEmail a owl:ObjectProperty .   # repeated here because the OWL API reads each file on its own
+<http://example.com/me/corky> a vcard:Individual ;
+    vcard:hasEmail <mailto:corky@example.com> .

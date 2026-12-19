@@ -1,0 +1,7 @@
+_:Nc32defccbad946d9aa6172ad0b08ad6f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicGroup> .
+_:N199cc431c9ad4874af6e969ed51dd7a8 <http://schema.org/band> _:Nc32defccbad946d9aa6172ad0b08ad6f .
+_:N199cc431c9ad4874af6e969ed51dd7a8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+_:Nc32defccbad946d9aa6172ad0b08ad6f <http://schema.org/size> "4" .
+_:N199cc431c9ad4874af6e969ed51dd7a8 <http://schema.org/name> "John Lennon" .
+_:Nc32defccbad946d9aa6172ad0b08ad6f <http://schema.org/name> "The Beatles" .

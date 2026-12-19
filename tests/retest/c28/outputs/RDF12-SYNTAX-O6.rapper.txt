@@ -1,0 +1,4 @@
+== cases/RDF12-SYNTAX-O6.uchar.nt
+<http://a/s\u00E9> <http://a/p> <http://a/\u00E9\u00E9\u20AC> .
+== cases/RDF12-SYNTAX-O6.native.nt
+<http://a/s\u00E9> <http://a/p> <http://a/\u00E9\u20AC> .

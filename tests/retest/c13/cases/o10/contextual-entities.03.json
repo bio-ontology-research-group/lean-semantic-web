@@ -1,0 +1,27 @@
+{
+  "@id": "./",
+  "@type": "Dataset",
+  "...": "...",
+  "author": {
+    "@id": "https://orcid.org/0000-0001-6121-5409"
+  }
+},
+{
+  "@id": "https://orcid.org/0000-0001-6121-5409",
+  "@type": "Person",
+  "contactPoint": {
+    "@id": "mailto:tim.luckett@uts.edu.au"
+  },
+  "familyName": "Luckett",
+  "givenName": "Tim",
+  "identifier": "https://orcid.org/0000-0001-6121-5409",
+  "name": "Tim Luckett"
+},
+{
+  "@id": "mailto:tim.luckett@uts.edu.au",
+  "@type": "ContactPoint",
+  "contactType": "customer service",
+  "email": "tim.luckett@uts.edu.au",
+  "identifier": "tim.luckett@uts.edu.au",
+  "url": "https://orcid.org/0000-0001-6121-5409"
+}

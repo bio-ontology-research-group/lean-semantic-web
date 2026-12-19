@@ -1,0 +1,11 @@
+N3-O9_shadow.n3 OK 5
+    (rdflib.term.URIRef('http://example.org/g1'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula2 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (rdflib.term.URIRef('http://example.org/g2'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula3 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (rdflib.term.URIRef('http://example.org/g3'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula4 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (rdflib.term.URIRef('http://example.org/g4'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula5 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (rdflib.term.URIRef('http://example.org/g5'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula6 (<class 'rdflib.graph.QuotedGraph'>)>)
+N3-O9_shadow_rules.n3 OK 4
+    (rdflib.term.URIRef('http://example.org/g1'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula8 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (rdflib.term.URIRef('http://example.org/g2'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula9 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (rdflib.term.URIRef('http://example.org/g3'), rdflib.term.URIRef('http://example.org/holds'), <Graph identifier=_:Formula10 (<class 'rdflib.graph.QuotedGraph'>)>)
+    (<Graph identifier=_:Formula11 (<class 'rdflib.graph.QuotedGraph'>)>, rdflib.term.URIRef('http://www.w3.org/2000/10/swap/log#implies'), <Graph identifier=_:Formula13 (<class 'rdflib.graph.QuotedGraph'>)>)

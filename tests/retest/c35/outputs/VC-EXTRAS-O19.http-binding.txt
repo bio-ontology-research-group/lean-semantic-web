@@ -1,0 +1,6 @@
+plain-HTTP (no TLS) resolver endpoint: http://127.0.0.1:23273/1.0/identifiers
+[did-url-dereferencer httpBindingResolver] over http:// -> resolved, didDocument.id=did:example:123
+[@sphereon/did-uni-client UniResolver] over http:// -> resolved, didDocument.id=did:example:123
+requests the server saw:
+  GET /1.0/identifiers/did%3Aexample%3A123?noCache=true&option1=value1  Accept: application/did-resolution
+  GET /1.0/identifiers/did:example:123  Accept: */*

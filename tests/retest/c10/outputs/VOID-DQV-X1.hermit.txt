@@ -1,0 +1,10 @@
+##### HermiT: void vocabulary + printed.ttl
+loaded void-vocab.n3
+loaded printed.ttl
+merged axioms=174 logical=66
+hermit consistent=true
+##### HermiT: void vocabulary + intended.ttl
+loaded void-vocab.n3
+loaded intended.ttl
+merged axioms=175 logical=67
+hermit consistent=true

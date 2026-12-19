@@ -1,0 +1,575 @@
+{
+ "NDX-1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "six quads in the default graph, interleaved by subject and predicate",
+   "text": "<http://ex/a> <http://ex/p> \"1\" .\n<http://ex/b> <http://ex/q> \"2\" .\n<http://ex/a> <http://ex/q> \"3\" .\n<http://ex/b> <http://ex/p> \"4\" .\n<http://ex/a> <http://ex/p> \"5\" .\n<http://ex/b> <http://ex/r> <http://ex/a> .",
+   "file": "cases/NDX-1.shuffled.nq"
+  },
+  "impls": [
+   {
+    "tool": "jsonld-streaming-serializer",
+    "version": "4.0.0",
+    "behaviour": "Streaming serializer took the interleaved order without any complaint and wrote one node object per quad, repeating the same @id several times; it never checks for a 'streaming RDF dataset form'.",
+    "output": "[\n {\n  \"@id\": \"http://ex/a\",\n  \"http://ex/p\": [\n   {\n    \"@value\": \"1\"\n   }\n  ]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD (non-streaming)",
+    "version": "7.6.0",
+    "behaviour": "Read the streaming output back as exactly the same six quads; its own non-streaming serializer groups the quads by subject instead.",
+    "output": "rdflib 7.6.0\nquads in nq input: 6  quads after parsing streaming-serializer JSON-LD: 6\nsame dataset: True",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The tools differ only in how they lay out the JSON-LD, not in whether they accept the dataset; no tool tests membership of the 'streaming form'.",
+  "summary": "The only streaming serializer found accepts a deliberately badly ordered dataset (which counts as 'streaming form' under the literal definition anyway) and still produces correct JSON-LD, so the vacuous definition changes nothing in practice."
+ },
+ "NDX-7": {
+  "effect": "untestable",
+  "reason": "Section 4 codec identifiers are only used through a processingModel registry entry, and no open-source CBOR-LD implementation reads one: I inspected @digitalbazaar/cborld 8.1.0 (JavaScript) and cborld 1.0.0 on PyPI (Python), and neither contains the string processingModel or any codec identifier such as xsd-date; both choose the codec from the value type in code. The defect is also editorial (the sentence says 'defined in this specification' where 'not defined' is meant), so no input can show it.",
+  "input": {
+   "label": "none possible",
+   "text": "",
+   "file": "outputs/NDX-7.cborld-js-and-py.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither of the two CBOR-LD libraries I could install handles processing-model codec identifiers at all (codecs are fixed in code), so the 'MUST be identified with an IRI' sentence cannot be exercised; it is an editorial slip."
+ },
+ "NDX-14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "concept IRIs built from the page's own authority-less stems doi:10.1111/ and urn:loinc.org:",
+   "text": "# Concept IRIs built from the page's own \"valid IRI stems\" (stem + code 29463-7) used as rdf:type of a Coding\n<http://ex/c1> a <doi:10.1111/29463-7> .\n<http://ex/c2> a <urn:loinc.org:29463-7> .\n<http://ex/c3> a <http://loinc.org/rdf/29463-7> .",
+   "file": "cases/NDX-14.stems.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Accepted all three IRIs, including the two without an authority.",
+    "output": "rdflib parsed: doi:10.1111/29463-7\nrdflib parsed: urn:loinc.org:29463-7",
+    "cluster": "A"
+   },
+   {
+    "tool": "rfc3987 (Python IRI parser)",
+    "version": "1.3.8",
+    "behaviour": "Reports both authority-less stems as valid RFC 3987 IRIs with no authority.",
+    "output": "rfc3987 doi:10.1111/             valid IRI; authority=None\nrfc3987 urn:loinc.org:           valid IRI; authority=None",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Accepted all three IRIs.",
+    "output": "N3.js parsed: doi:10.1111/29463-7\nN3.js parsed: urn:loinc.org:29463-7",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor (rapper)",
+    "version": "2.0.16",
+    "behaviour": "Accepted all three IRIs and wrote them out unchanged.",
+    "output": "<http://ex/c1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <doi:10.1111/29463-7> .\n<http://ex/c2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:loinc.org:29463-7> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every IRI parser accepts stems without an authority, as the page's own examples need; none enforces the 'followed by an authority' clause (the page's rule demanding an authority is simply ignored)."
+ },
+ "NDX-19": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "shape tree with only st:expectedType, and one with st:expectsType st:Resource",
+   "text": "statusCode: 200\ndelay: 0\nheaders:\n  - 'Content-type:text/turtle'\nbody: >\n  PREFIX st: <http://www.w3.org/ns/shapetrees#>\n\n  <#ContainerTree> a st:ShapeTree ; st:expectsType st:Container ; st:contains <#ChildTree> .\n\n  <#ChildTree> a st:ShapeTree ; st:expectsType st:Resource .\n\n  <#OtherTree> a st:ShapeTree ; st:expectsType st:Container .\n\n  <#EmptyParent> a st:ShapeTree ; st:expectsType st:Container .\n\n  <#TypoTree> a st:ShapeTree ; st:expectedType st:Container .",
+   "file": "cases/NDX-19-20.trees-ttl.yaml"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (Janeiro Digital)",
+    "version": "0.9.12-SNAPSHOT",
+    "behaviour": "Reads the property st:expectsType, as the vocabulary defines it; a tree that has only st:expectedType is refused as having no expected type, and the type check uses st:expectsType. This library implements an earlier edition of the algorithms; no implementation of the current text exists.",
+    "output": "C11 NDX-19 tree with st:expectedType only: ShapeTreeException: Shape Tree :expectsType not found\nC11 NDX-19 tree with st:expectsType st:Resource, resource offered is a Container: valid=false message=Resource type CONTAINER is invalid. Expected http://www.w3.org/ns/shapetrees#Resource\nC11 NDX-19 same tree, resource offered is a Resource: valid=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only available shape-tree implementation (an earlier edition of the algorithms) uses st:expectsType and ignores the misspelt st:expectedType, so it repairs the slip; I could test only one implementation."
+ },
+ "NDX-20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "parent tree with st:contains [ChildTree]; target tree OtherTree has no st:contains and is not listed in the parent",
+   "text": "statusCode: 200\ndelay: 0\nheaders:\n  - 'Content-type:text/turtle'\nbody: >\n  PREFIX st: <http://www.w3.org/ns/shapetrees#>\n\n  <#ContainerTree> a st:ShapeTree ; st:expectsType st:Container ; st:contains <#ChildTree> .\n\n  <#ChildTree> a st:ShapeTree ; st:expectsType st:Resource .\n\n  <#OtherTree> a st:ShapeTree ; st:expectsType st:Container .\n\n  <#EmptyParent> a st:ShapeTree ; st:expectsType st:Container .\n\n  <#TypoTree> a st:ShapeTree ; st:expectedType st:Container .",
+   "file": "cases/NDX-19-20.trees-ttl.yaml"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (Janeiro Digital)",
+    "version": "0.9.12-SNAPSHOT",
+    "behaviour": "Looks at the st:contains of the parent (container) tree, not of the target tree: the unlisted target tree is rejected, a parent without st:contains accepts, a listed target tree is accepted. Literal reading of the text (target tree has no st:contains, so accept) would have accepted the first case. Earlier edition of the algorithm; only one implementation found.",
+    "output": "C11 NDX-20 parent contains=[ChildTree]; target tree OtherTree (no st:contains, not listed in parent): valid=false message=Failed to validate [<host>/trees#OtherTree]\nC11 NDX-20 parent without st:contains, target ChildTree: valid=true\nC11 NDX-20 parent contains=[ChildTree]; target ChildTree: valid=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one implementation checks the parent tree's st:contains (the evident intent), and rejects a target tree that the parent does not list, instead of accepting it as the literal wording would."
+ },
+ "NDX-21": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "plant a tree on /data/projects/ that already holds a project, milestone, tasks, issues and attachments (the project's own test hierarchy)",
+   "text": "plant(client, context, <host>/data/projects/, <host>/static/shapetrees/project/shapetree#ProjectCollectionTree, null)   -- fixtures served by a local mock server",
+   "file": "cases/C11RecordingTests.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (Janeiro Digital)",
+    "version": "0.9.12-SNAPSHOT",
+    "behaviour": "Walked down into every contained resource, depth first, and wrote a manager resource for each of the nine resources; it terminates. Reading the call literally (recursing on the same resource) would never reach the children.",
+    "output": "# derived from the C11-PUT lines of the Maven test log: one line per manager resource written, in the order sent\nPUT project-1/milestone-3/task-48/attachment-48.shapetree tree AttachmentTree focus node -\nPUT project-1/milestone-3/task-48/random.png.shapetree   tree AttachmentTree focus node -\nPUT project-1/milestone-3/task-48/.shapetree             tree TaskTree focus node project-1/milestone-3/task-48/#task\nPUT project-1/milestone-3/task-6/.shapetree              tree TaskTree focus node project-1/milestone-3/task-6/#task\nPUT project-1/milestone-3/issue-3.shapetree              tree IssueTree focus node project-1/milestone-3/issue-3#issue\nPUT project-1/milestone-3/issue-2.shapetree              tree IssueTree focus node project-1/milestone-3/issue-2#issue\nPUT project-1/milestone-3/.shapetree                     tree MilestoneTree focus node project-1/milestone-3/#milestone",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Planting a shape tree on a nested hierarchy in the one implementation reaches every contained resource and ends, so it recurses on the contained resource as intended, not on the primary resource as the text literally says."
+ },
+ "NDX-23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "same nested hierarchy; the non-root branch validates each contained resource against its parent tree",
+   "text": "plant(client, context, <host>/data/projects/, <host>/static/shapetrees/project/shapetree#ProjectCollectionTree, null)   -- fixtures served by a local mock server",
+   "file": "cases/C11RecordingTests.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (Janeiro Digital)",
+    "version": "0.9.12-SNAPSHOT",
+    "behaviour": "Contained resources are validated against the parent tree without any caller-supplied target tree or focus node (its source calls the one-argument form); each resource still gets its own matching tree and focus node, so the two unset inputs behave as empty. Earlier edition of the algorithm.",
+    "output": "# derived from the C11-PUT lines of the Maven test log: one line per manager resource written, in the order sent\nPUT project-1/milestone-3/task-48/attachment-48.shapetree tree AttachmentTree focus node -\nPUT project-1/milestone-3/task-48/random.png.shapetree   tree AttachmentTree focus node -\nPUT project-1/milestone-3/task-48/.shapetree             tree TaskTree focus node project-1/milestone-3/task-48/#task\nPUT project-1/milestone-3/task-6/.shapetree              tree TaskTree focus node project-1/milestone-3/task-6/#task\nPUT project-1/milestone-3/issue-3.shapetree              tree IssueTree focus node project-1/milestone-3/issue-3#issue\nPUT project-1/milestone-3/issue-2.shapetree              tree IssueTree focus node project-1/milestone-3/issue-2#issue\nPUT project-1/milestone-3/.shapetree                     tree MilestoneTree focus node project-1/milestone-3/#milestone",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "In the one implementation the matching tree and focus node of a contained resource are found by the parent tree, never taken from unset values, which is the intended reading of the two undefined inputs; the evidence is partly the source and partly the run."
+ },
+ "FHIR-RDF-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Observation with effectiveDateTime and subject (JSON), plus the template's Turtle form fed back to the parsers",
+   "text": "{\"resourceType\":\"Observation\",\"id\":\"o1\",\"status\":\"final\",\"code\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"29463-7\"}]},\"subject\":{\"reference\":\"Patient/example\"},\"effectiveDateTime\":\"2020-01-01\"}",
+   "file": "cases/FHIR-RDF-O1.obs.json"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Writes the choice element as fhir:effective with the type stated on the object (a fhir:dateTime node), and the reference as fhir:subject with fhir:reference holding the string; this follows the prose of 2.1.6.6.3.4 and not the template's fhir:effectiveDateTime.",
+    "output": "  fhir:subject [\n     fhir:reference [ fhir:v \"Patient/example\" ]\n  fhir:effective [\n     a fhir:dateTime ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR",
+    "version": "8.10.0",
+    "behaviour": "Writes the older R4-style form, with the class in the predicate (fhir:Observation.effectiveDateTime); this differs from the template too, because HAPI implements the older RDF format, not because of this flaw.",
+    "output": "        fhir:Observation.effectiveDateTime\n        fhir:Observation.subject  [ fhir:Reference.reference  [ fhir:value  \"Patient/example\" ]",
+    "cluster": "B"
+   },
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) parser",
+    "version": "7.0.10",
+    "behaviour": "Reading the template's form (fhir:effectiveDateTime) or the prose form (fhir:effective) gives only the bare resource type back; the content is silently dropped.",
+    "output": "## HL7 core: parse template-form (Turtle -> JSON)\n  \"resourceType\" : \"Observation\"",
+    "cluster": "C"
+   },
+   {
+    "tool": "HAPI FHIR (read)",
+    "version": "8.10.0",
+    "behaviour": "Crashes with a null-pointer error on both the template form and the prose form.",
+    "output": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"org.apache.jena.rdf.model.Statement.getObject()\" because \"resourceTypeStatement\" is null",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The tools do not write the template's predicate names; the R5 writer uses the prose rule, HAPI the older style, and both readers fail on the page's forms.",
+  "summary": "The only R5 writer follows the prose rule (fhir:effective plus a typed object), so the template is the odd one out; HAPI writes yet another (older) style, and neither reader accepts the page's Turtle."
+ },
+ "FHIR-RDF-O2": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the page's example, ending with 'an owl:Ontology'",
+   "text": "PREFIX fhir: <http://hl7.org/fhir/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\n<http://example.org/fhir/Observation/Obs123> a fhir:Observation;\n  fhir:nodeRole fhir:treeRoot;\n  fhir:id [ fhir:v \"Obs123\" ];\n  fhir:status [ fhir:v \"final\" ].\n<http://example.org/fhir/Observation/Obs123.ttl> an owl:Ontology;\n  owl:imports fhir:fhir.ttl;\n  owl:versionIRI <http://example.org/fhir/Observation/Obs123.ttl>.",
+   "file": "cases/FHIR-RDF-O2.page-example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Refuses the example with a syntax error at 'an'.",
+    "output": "rdflib 7.6.0 ERROR: BadSyntax at line 8 of <>:",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Refuses the example: unexpected 'an' on line 8.",
+    "output": "N3.js ERROR: Unexpected \"an\" on line 8.",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor (rapper)",
+    "version": "2.0.16",
+    "behaviour": "Refuses the example with a syntax error and reads only 6 triples.",
+    "output": "rapper: Error - URI file://./cases/FHIR-RDF-O2.page-example.ttl:7 - syntax error at 'n'\nrapper: Parsing returned 6 triples",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three Turtle parsers reject the page's example because 'an' is not Turtle (with 'a' in its place all three parse it), so the typo makes the printed example unusable."
+ },
+ "FHIR-RDF-O3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "the page's decimal regex and six test values",
+   "text": "-?(0|[1-9][0-9]{0,17})(\\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?\n1 1.5 1e5 1E+5 1e5} 1.5e10}",
+   "file": "cases/FHIR-RDF-O3.regex.txt"
+  },
+  "impls": [
+   {
+    "tool": "Python re",
+    "version": "3.12.12",
+    "behaviour": "Does what the regex says: 1e5 does not match, 1e5} matches.",
+    "output": "  1e5      fullmatch: False\n  1e5}     fullmatch: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "JavaScript RegExp (Node)",
+    "version": "20.19.2",
+    "behaviour": "Same: 1e5 does not match, 1e5} matches.",
+    "output": "  1e5      full match: false\n  1e5}     full match: true",
+    "cluster": "A"
+   },
+   {
+    "tool": "java.util.regex",
+    "version": "21.0.11",
+    "behaviour": "Same: 1e5 does not match, 1e5} matches.",
+    "output": "  1e5      matches(): false\n  1e5}     matches(): true",
+    "cluster": "A"
+   },
+   {
+    "tool": "PCRE (grep -P, ugrep 7.8.4)",
+    "version": "7.8.4",
+    "behaviour": "Same: 1e5 does not match, 1e5} matches.",
+    "output": "  1e5      no-match\n  1e5}     match",
+    "cluster": "A"
+   },
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) validator",
+    "version": "7.0.10",
+    "behaviour": "Does not use the printed regex: it accepts 1e5 and 1.5e10 as valid decimals and rejects 1e5}.",
+    "output": "### value value=\"1e5\"/><unit\nSuccess: 0 errors, 0 warnings, 1 notes\n### value value=\"1e5}\"/><unit\n*FAILURE*: 1 errors, 0 warnings, 0 notes\n  Error @ Observation.value.ofType(Quantity).value (line 1, col147): The value '1e5}' is not a valid decimal, validating against Base FHIR Standard\n### value value=\"1.5e10\"/><unit",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Regular-expression engines apply the printed pattern literally (exponent needs a closing brace), while the HL7 validator uses its own decimal check and ignores the stray brace.",
+  "summary": "The stray brace works as written in every regex engine (1e5 is refused, 1e5} accepted), but the FHIR validator does not use this pattern and handles decimals sensibly, so only people who copy the regex are hit."
+ },
+ "FHIR-RDF-O4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Observation with subject reference; and Turtle using fhir:subjectReference (page), fhir:subject (R5), R4-style subject",
+   "text": "@prefix fhir: <http://hl7.org/fhir/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://hl7.org/fhir/Observation/o4> a fhir:Observation ; fhir:nodeRole fhir:treeRoot ; fhir:Resource.id [ fhir:value \"o4\" ] ; fhir:Observation.status [ fhir:value \"final\" ] ; fhir:Observation.code [ fhir:CodeableConcept.text [ fhir:value \"x\" ] ] ; fhir:subjectReference [ fhir:reference [ fhir:v \"Patient/example\" ] ; fhir:display [ fhir:v \"Example Patient\" ] ] .",
+   "file": "cases/FHIR-RDF-O4.a-page-subjectReference.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Names the predicate after the element, fhir:subject, never fhir:subjectReference.",
+    "output": "  fhir:subject [\n     fhir:link <http://hl7.org/fhir/Patient/example> ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR writer",
+    "version": "8.10.0",
+    "behaviour": "Writes fhir:Observation.subject (older style); never fhir:subjectReference.",
+    "output": "        fhir:Observation.subject  [ fhir:Reference.reference  [ fhir:value  \"Patient/example\" ]",
+    "cluster": "A"
+   },
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) parser",
+    "version": "7.0.10",
+    "behaviour": "Turtle with fhir:subjectReference gives back an Observation without a subject (silently dropped).",
+    "output": "### HL7 core parse a-page-subjectReference\n  \"resourceType\" : \"Observation\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR (read)",
+    "version": "8.10.0",
+    "behaviour": "Same: fhir:subjectReference is ignored, no subject in the result.",
+    "output": "### HAPI parse a-page-subjectReference\n  \"resourceType\": \"Observation\",",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither writer ever produces fhir:subjectReference and neither parser reads it (the subject is dropped), so the example's predicate name exists only on the page."
+ },
+ "FHIR-RDF-O6": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Quantity values 1.5e10, 1.5E10 and 185 as XML",
+   "text": "<Observation xmlns=\"http://hl7.org/fhir\"><id value=\"o6\"/><status value=\"final\"/><code><text value=\"x\"/></code><valueQuantity><value value=\"1.5E10\"/><unit value=\"kg\"/></valueQuantity></Observation>",
+   "file": "cases/FHIR-RDF-O6.obs-upper.xml"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Writes values with an exponent as xsd:double (bare Turtle literal) and 185 as xsd:decimal, i.e. it follows the paragraph about 'e' and treats the list without double as merely incomplete.",
+    "output": "HL7 core: fhir:value [ fhir:v 1.5E10 ] ;\nHL7 core: fhir:value [ fhir:v \"185\"^^xsd:decimal ] ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR",
+    "version": "8.10.0",
+    "behaviour": "Writes every decimal, even one with an exponent, as xsd:decimal (older format; it never writes xsd:double).",
+    "output": "HAPI:     fhir:Quantity.value  [ fhir:value  \"1.5E10\"^^xsd:decimal ]\nHAPI:     fhir:Quantity.value  [ fhir:value  \"185\"^^xsd:decimal ]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The reference writer emits xsd:double for exponent values while HAPI keeps xsd:decimal; the list's missing 'double' is not the cause of the difference.",
+  "summary": "The reference implementation writes xsd:double for values with an exponent, as the paragraph says, so the type list's omission of double is just an incomplete list; HAPI (older format) writes xsd:decimal for everything."
+ },
+ "FHIR-RDF-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Observation narrative <div> (JSON), and four Turtle shapes of Narrative.div checked against the schema's <xhtml> shape",
+   "text": "{\"resourceType\":\"Observation\",\"id\":\"n1\",\"text\":{\"status\":\"generated\",\"div\":\"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">weight 185 lbs</div>\"},\"status\":\"final\",\"code\":{\"coding\":[{\"system\":\"http://loinc.org\",\"code\":\"29463-7\"}]}}",
+   "file": "cases/FHIR-RDF-O8.obs-narrative.json"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Writes the div as a node with fhir:v holding an rdf:XMLLiteral (not an escaped xsd:string).",
+    "output": "     fhir:div [ fhir:v \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">weight 185 lbs</div>\"^^rdf:XMLLiteral ]",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR",
+    "version": "8.10.0",
+    "behaviour": "Writes the div as a plain string literal directly on fhir:Narrative.div, with no fhir:v node.",
+    "output": "        fhir:DomainResource.text  [ fhir:Narrative.div     \"<div xmlns=\\\"http://www.w3.org/1999/xhtml\\\">weight 185 lbs</div>\";",
+    "cluster": "B"
+   },
+   {
+    "tool": "ShEx.js (shex-validate)",
+    "version": "@shexjs/cli 1.0.0-alpha.33",
+    "behaviour": "Using the schema's own <xhtml> CLOSED { } shape: refuses a div node carrying fhir:v, both the reference writer's form and the form the page describes (escaped xsd:string); accepts a bare literal or an empty node.",
+    "output": "a-hl7core-style: FAIL (TypeMismatch on predicate http://hl7.org/fhir/div)\nb-page-text: FAIL (TypeMismatch on predicate http://hl7.org/fhir/div)\nc-hapi-style: PASS\nd-empty-node: PASS",
+    "cluster": "C"
+   },
+   {
+    "tool": "rudof (ShEx)",
+    "version": "0.3.45",
+    "behaviour": "Accepted all four shapes, including the ones ShEx.js refuses; it does pass a wrong status in a control case, so the difference lies in how it handles the closed empty shape, not in this flaw.",
+    "output": "a-hl7core-style: │ <http://ex/n1> │ <Narrative> │ OK │\nb-page-text: │ <http://ex/n1> │ <Narrative> │ OK │\ncontrol (status \"bogus\"): │ <http://ex/n1> │ <Narrative> │ FAIL │",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The text, the reference writer and the schema give three different forms for the xhtml div, so the writer's output does not validate against the official ShEx and HAPI writes yet another form.",
+  "summary": "The two writers disagree on how the div is carried, and the form the page describes (fhir:v with an escaped string) fails the schema's empty xhtml shape in ShEx.js, so the page and schema cannot both be followed."
+ },
+ "FHIR-RDF-O9": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Observation with Codings from seven code systems (LOINC, SNOMED CT, UCUM, two MeSH URIs, ICD-10, an unregistered one), and the HL7 terminology package's stem registry",
+   "text": "{\"resourceType\":\"Observation\",\"id\":\"s1\",\"status\":\"final\",\"code\":{\"coding\":[\n {\"system\":\"http://loinc.org\",\"code\":\"29463-7\"},\n {\"system\":\"http://snomed.info/sct\",\"code\":\"27113001\"},\n {\"system\":\"http://unitsofmeasure.org\",\"code\":\"kg\"},\n {\"system\":\"https://www.nlm.nih.gov/mesh\",\"code\":\"D001241\"},\n {\"system\":\"http://id.nlm.nih.gov/mesh\",\"code\":\"D001241\"},\n {\"system\":\"http://hl7.org/fhir/sid/icd-10\",\"code\":\"A00\"},\n {\"system\":\"http://example.org/own-system\",\"code\":\"X1\"}]}}",
+   "file": "cases/FHIR-RDF-O9.stems.json"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Uses a fixed built-in table (one stem each for LOINC, SNOMED CT and MeSH); it does not read the registry, so two stems per system cannot occur.",
+    "output": "@prefix loinc: <https://loinc.org/rdf/> .\n@prefix mesh: <http://id.nlm.nih.gov/mesh/> .\n@prefix sct: <http://snomed.info/id/> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR",
+    "version": "8.10.0",
+    "behaviour": "Writes no concept IRIs at all.",
+    "output": "PREFIX sct:  <http://snomed.info/id#>",
+    "cluster": "B"
+   },
+   {
+    "tool": "HL7 terminology package 7.5.0 (registry data, counted with a script)",
+    "version": "7.5.0",
+    "behaviour": "Of 705 registered naming systems only two have an IRI stem, each exactly one; so no system has two stems.",
+    "output": "NamingSystem MeSH     systems=['https://www.nlm.nih.gov/mesh', 'http://terminology.hl7.org/CodeSystem/MSH']  iri-stems=['http://id.nlm.nih.gov/mesh/'] (count 1)\nNamingSystem LOINC    systems=['http://loinc.org']  iri-stems=['http://loinc.org/rdf/'] (count 1)\nNamingSystems in package: 705 ; with at least one iri-stem: 2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "I could not produce two stems for one system: the published registry has one stem each for its two entries and the only writer uses a built-in table, so the missing 'at most one' rule has no visible effect today."
+ },
+ "FHIR-RDF-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the page's first non-modifier-extension example, verbatim, with prefixes added",
+   "text": "@prefix fhir: <http://hl7.org/fhir/> .\n@prefix sct: <http://snomed.info/id/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/fhir/MedicationRequest/MR321> a fhir:Observation;\n  fhir:nodeRole fhir:treeRoot;\n  fhir:extension (\n    [ fhir:url [ fhir:v \"http://example.org/fhir/StructureDefinition/observation-bodyPosition\"^^xsd:anyURI ] ;\n      fhir:value [\n        fhir:coding (\n          a sct:33586001;\n          fhir:system [ fhir:v \"http://snomed.info/sct\" ];\n          fhir:code [ fhir:v \"33586001\" ];\n          fhir:display [ fhir:v \"Sitting position (finding)\" ]\n        ) ] ]\n    [ fhir:url [ fhir:v \"http://example.org/fhir/StructureDefinition/observation-delta\"^^xsd:anyURI ] ;\n      fhir:value [\n        fhir:coding (\n          a sct:1250004;\n          fhir:system [ fhir:v \"http://snomed.info/sct\" ];\n          fhir:code [ fhir:v \"1250004\" ];\n          fhir:display [ fhir:v \"Decreased (qualifier value)\" ]\n        ) ] ]\n  ) .",
+   "file": "cases/FHIR-RDF-O11.page-example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Refuses the example (list item 'a sct:...' without brackets).",
+    "output": "rdflib 7.6.0 ERROR: BadSyntax at line 10 of <>:\nBad syntax (expected item in list or ')') at ^ in:",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Refuses the example on line 10.",
+    "output": "N3.js ERROR: Expected entity but got abbreviation on line 10.",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor (rapper)",
+    "version": "2.0.16",
+    "behaviour": "Refuses the example: syntax error, unexpected 'a', 0 triples.",
+    "output": "rapper: Error - URI file://./cases/FHIR-RDF-O11.page-example.ttl:9 - syntax error, unexpected a\nrapper: Parsing returned 0 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "For the same kind of data it writes the corrected form: the list item is in brackets, the type is the resource's own (fhir:MedicationRequest) and the value says a fhir:CodeableConcept.",
+    "output": "<http://hl7.org/fhir/MedicationRequest/MR321> a fhir:MedicationRequest ;\n       a fhir:CodeableConcept ;\n         a sct:33586001 ;",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Parsers take the printed example literally and fail; the reference writer produces the corrected structure.",
+  "summary": "The printed example is not valid Turtle (three parsers refuse it), and the reference writer's real output shows the intended form: bracketed list item, the right resource type and an explicit CodeableConcept."
+ },
+ "FHIR-RDF-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Observation whose valueQuantity carries a modifierExtension (as in the page's example), and a MedicationRequest and an Observation.component with one",
+   "text": "{\"resourceType\":\"Observation\",\"id\":\"q1\",\"status\":\"final\",\"code\":{\"text\":\"x\"},\"valueQuantity\":{\"value\":185,\"unit\":\"lbs\",\"modifierExtension\":[{\"url\":\"http://example.org/fhir/StructureDefinition/anti-observation\",\"valueBoolean\":true}]}}",
+   "file": "cases/FHIR-RDF-O12.quantity-modext.json"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) validator",
+    "version": "7.0.10",
+    "behaviour": "Rejects a modifierExtension on a Quantity as an unrecognised property, so the page's example is not valid FHIR.",
+    "output": "*FAILURE*: 1 errors, 0 warnings, 0 notes\n  Error @ Observation.value[x] (line 1, col232): Unrecognized property 'modifierExtension'",
+    "cluster": "A"
+   },
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Silently drops the modifierExtension on the Quantity and writes plain fhir:value, never fhir:_value (it writes the underscore form only for resources and BackboneElements).",
+    "output": "  fhir:value [\n     a fhir:Quantity ;\n     fhir:unit [ fhir:v \"lbs\" ]",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR",
+    "version": "8.10.0",
+    "behaviour": "Ignores the unknown element with a warning and writes plain Quantity without modifier extension.",
+    "output": "[main] WARN ca.uhn.fhir.parser.LenientErrorHandler - Unknown element 'modifierExtension' found while parsing\n        fhir:Observation.valueQuantity  [ fhir:Quantity.unit   [ fhir:value  \"lbs\" ];",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool can produce or accept the page's fhir:_value with a Quantity modifier extension: the validator calls it unrecognised and both writers drop it, so the example illustrates something FHIR cannot express."
+ },
+ "FHIR-RDF-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Observation with two components, only the second carrying a modifierExtension",
+   "text": "{\"resourceType\":\"Observation\",\"id\":\"c1\",\"status\":\"final\",\"code\":{\"text\":\"x\"},\"component\":[{\"code\":{\"text\":\"first\"}},{\"code\":{\"text\":\"second\"},\"modifierExtension\":[{\"url\":\"http://example.org/fhir/StructureDefinition/anti-component\",\"valueBoolean\":true}]}]}",
+   "file": "cases/FHIR-RDF-O13.component-modext.json"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Splits the repeating element into two lists: unmodified items under fhir:component and modified items under the underscore predicate fhir:_component, so the original order across the two is lost.",
+    "output": "  fhir:component ( [\n  fhir:_component ( [\n     fhir:modifierExtension ( [",
+    "cluster": "A"
+   },
+   {
+    "tool": "HAPI FHIR",
+    "version": "8.10.0",
+    "behaviour": "Writes each component as a separate fhir:Observation.component statement with an index, no underscore prefix and no list; the modifier extension appears under the odd predicate fhir:null.modifierExtension.",
+    "output": "        fhir:Observation.component  [ fhir:Observation.component.code\n                                      fhir:null.modifierExtension  [ fhir:Extension.url           [ fhir:value\n                                      fhir:index                   1;",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The reference writer splits a repeating BackboneElement into a plain and an underscore-prefixed list, which the page never describes, while HAPI uses neither lists nor prefixes.",
+  "summary": "For a repeating element the reference writer invents a rule the text does not state (two lists, one with the underscore prefix) and HAPI does something else entirely, so the page's silence on this case matters."
+ },
+ "FHIR-RDF-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "LOINC code 29463-7: stem used by the reference writer, by the HL7 terminology registry, and by the page's three places",
+   "text": "# stems: HL7 core writer (built-in prefixes) / HL7 terminology registry / page example\nHL7 core writer: @prefix loinc: <https://loinc.org/rdf/> .\nNamingSystem LOINC    systems=['http://loinc.org']  iri-stems=['http://loinc.org/rdf/'] (count 1)\npage 2.1.6.6.2 example: a <http://loinc.org/rdf#29463-7> ; page 2.1.6.6.3.10: stem http://loinc.org/rdf/ ; page Appendix 1 table: https://loinc.org/rdf/",
+   "file": "outputs/FHIR-RDF-O14.stems.txt"
+  },
+  "impls": [
+   {
+    "tool": "HL7 Java reference (org.hl7.fhir.core) writer",
+    "version": "7.0.10",
+    "behaviour": "Writes LOINC concept IRIs with the https stem, https://loinc.org/rdf/ (the Appendix 1 table's version).",
+    "output": "HL7 core writer: @prefix loinc: <https://loinc.org/rdf/> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "HL7 terminology package 7.5.0 (published registry)",
+    "version": "7.5.0",
+    "behaviour": "Registers http://loinc.org/rdf/ (http, the version in the page's prose) as the one LOINC stem, so a lookup gives a different IRI from the writer's.",
+    "output": "NamingSystem LOINC    systems=['http://loinc.org']  iri-stems=['http://loinc.org/rdf/'] (count 1)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The writer and the registry give different LOINC concept IRIs (https against http), and neither gives the page's example form http://loinc.org/rdf#.",
+  "summary": "Real software and the published registry disagree on the LOINC stem (https versus http), and the page's own example uses a third form, so a concept IRI for one LOINC code can come out three ways."
+ }
+}

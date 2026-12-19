@@ -1,0 +1,6 @@
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix : <http://example.org/> .
+# names exactly as printed in vCard section 2.7
+:org1 a vcard:Organization ;
+    vcard:organization-name "KAUST" ;
+    vcard:organizational-unit "Computer Science" .

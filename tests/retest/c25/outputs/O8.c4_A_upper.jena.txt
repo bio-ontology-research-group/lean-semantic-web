@@ -1,0 +1,12 @@
+org.apache.jena.shex.parser.ShexParseException: Lexical error at line 1, column 9.  Encountered: '32' (32), after prefix "A"
+	at org.apache.jena.shex.parser.ShExC.parseShapeMap$(ShExC.java:281)
+	at org.apache.jena.shex.parser.ShExC.parseShapeMap(ShExC.java:145)
+	at org.apache.jena.shex.Shex.readShapeMap(Shex.java:212)
+	at org.apache.jena.shex.Shex.readShapeMap(Shex.java:202)
+	at org.apache.jena.shex.Shex.readShapeMap(Shex.java:191)
+	at shex.shex_validate.exec(shex_validate.java:145)
+	at org.apache.jena.cmd.CmdMain.mainMethod(CmdMain.java:110)
+	at org.apache.jena.cmd.CmdMain.mainRun(CmdMain.java:73)
+	at org.apache.jena.cmd.CmdMain.mainRun(CmdMain.java:61)
+	at shex.shex_validate.main(shex_validate.java:64)
+	at shex.shex.main(shex.java:76)

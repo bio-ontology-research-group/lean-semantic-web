@@ -1,0 +1,12 @@
+fastobo header after load: ['format-version: 1.4', 'ontology: t39', 'owl-axioms: SubClassOf(:T_0000001', 'owl-axioms: :T_0000002)']
+--- fastobo dumps (header):
+format-version: 1.4
+ontology: t39
+owl-axioms: SubClassOf(:T_0000001
+owl-axioms: :T_0000002)
+--- pronto metadata.owl_axioms: ['SubClassOf(:T_0000001', ':T_0000002)']
+--- pronto dump (header):
+format-version: 1.4
+ontology: t39
+owl-axioms: SubClassOf(:T_0000001
+owl-axioms: :T_0000002)

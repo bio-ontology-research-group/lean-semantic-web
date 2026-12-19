@@ -1,0 +1,15 @@
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py:125: NotImplementedWarning: cannot handle OBO instances
+  result = (True, func(*args, **kwds))
+== jsonschema 4.26.0 (obographs-schema.json): VALID
+== obographs-python 0.1.0:
+  document context: None
+  graph id: http://example.org/g | graph context attr: None
+  nodes: ['http://example.org/C', 'http://example.org/D', 'http://example.org/i', 'type']
+  edges: [('http://example.org/i', 'type', 'http://example.org/D'), ('http://example.org/C', 'type', 'http://example.org/D')]
+== fastobo 0.14.2 load_graph:
+  raw: []
+  ERROR: NotImplementedError AbstractEntityFrame.raw_tag
+== pronto 2.7.4:
+  terms: ['http://example.org/C', 'http://example.org/D'] rels: ['type']
+    http://example.org/C superclasses: []
+    http://example.org/D superclasses: []

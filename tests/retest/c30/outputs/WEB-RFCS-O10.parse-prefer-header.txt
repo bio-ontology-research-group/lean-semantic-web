@@ -1,0 +1,5 @@
+"return=minimal, return=representation" -> {"return":"minimal"}
+"return=representation, return=minimal" -> {"return":"representation"}
+"handling=strict, handling=lenient" -> {"handling":"strict"}
+"return=minimal" -> {"return":"minimal"}
+"wait=10, wait=20" -> {"wait":"10"}

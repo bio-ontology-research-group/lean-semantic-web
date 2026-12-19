@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> .
+A { ex:a ex:q "v" } .

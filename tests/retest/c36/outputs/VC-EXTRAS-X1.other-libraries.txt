@@ -1,0 +1,2 @@
+grep -c statusSize in BitstringStatusList.js of @interop/vc-bitstring-status-list 3.4.1: 0
+grep -c statusSize in lib/*.js of @digitalbazaar/vc-bitstring-status-list 2.0.1: 0

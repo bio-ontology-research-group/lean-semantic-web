@@ -1,0 +1,482 @@
+{
+ "NVX-2": {
+  "effect": "untestable",
+  "reason": "PROV-SEM defines a model theory (structures, interpretation functions) for PROV; no open-source software implements that model theory. I looked at ProvToolbox prov-validation 2.5.0 and prov-model (Maven), the Python prov 3.3.1 package, and searched PyPI and Maven Central for other PROV validators; all of them implement the PROV-DM/PROV-CONSTRAINTS rules, not the formulas of the Note.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software implements the PROV-SEM semantic clauses, so the wrong 'at least one of' cannot be observed; it is a slip in a non-normative Note."
+ },
+ "NVX-3": {
+  "effect": "untestable",
+  "reason": "The attribution clause is a formula of the PROV-SEM model theory (identifier denotes an element of Associations vs Attributions); no open-source software implements that model theory (looked at ProvToolbox prov-validation 2.5.0, Python prov 3.3.1, PyPI/Maven searches). The PROV-CONSTRAINTS validator I ran does not exercise this clause (it does not check the disjointness of attribution and association identifiers at all: the same identifier used for both statements passes), so it cannot show the slip.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The clause belongs to a model theory that no software implements; a PROV-CONSTRAINTS validator never evaluates it."
+ },
+ "NVX-4": {
+  "effect": "untestable",
+  "reason": "The set Influences is a definition inside the PROV-SEM model theory (structure of sets and functions); no open-source software implements that structure (looked at ProvToolbox prov-validation 2.5.0, Python prov 3.3.1, PyPI/Maven searches), and PROV-CONSTRAINTS validators do not construct such a set.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Software has no counterpart of the PROV-SEM set Influences, so the missing Attributions cannot be observed."
+ },
+ "NVX-5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "PROV-N: a derivation whose source e1 is an activity",
+   "text": "document\n  prefix ex <http://example.org/>\n  activity(ex:e1)\n  entity(ex:e2)\n  wasDerivedFrom(ex:d1; ex:e2, ex:e1)\nendDocument",
+   "file": "cases/nvx5_source_activity.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox prov-validation (PROV-CONSTRAINTS validator)",
+    "version": "2.5.0",
+    "behaviour": "Accepts a derivation whose source is an entity. When the source is declared as an activity it reports a type overlap: the derivation source is typed as an entity as well as an activity, which makes the document invalid, as PROV-CONSTRAINTS (Recommendation) says. It does not apply the Note's printed rule that the source must be an activity.",
+    "output": "== cases/nvx5_ok.provn\ntypeOverlap: 0\n== cases/nvx5_source_activity.provn\ntypeOverlap: 1\n  overlap key=http://example.org/e1 types=[http://openprovenance.org/validation/type/Entity, http://openprovenance.org/validation/type/Activity]\n== cases/nvx5_source_entity_and_activity.provn\ntypeOverlap: 1\n  overlap key=http://example.org/e1 types=[http://openprovenance.org/validation/type/Entity, http://openprovenance.org/validation/type/Activity]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only available checker of the typing rule (ProvToolbox) types the derivation source as an entity, as the Recommendation does, and flags a source declared as an activity; the Note's printed 'activity' is not what software does."
+ },
+ "NVX-6": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "PROV-N: one activity with two end events at different times",
+   "text": "document\n  prefix ex <http://example.org/>\n  activity(ex:act)\n  entity(ex:trig1)\n  entity(ex:trig2)\n  wasEndedBy(ex:end1; ex:act, ex:trig1, -, 2012-01-01T10:00:00)\n  wasEndedBy(ex:end2; ex:act, ex:trig2, -, 2012-01-01T11:00:00)\nendDocument",
+   "file": "cases/nvx6_two_ends.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox prov-validation (PROV-CONSTRAINTS validator)",
+    "version": "2.5.0",
+    "behaviour": "Two end events of the same activity with different times fail: the validator infers the end time of the activity from each event and cannot merge the two activity records. The same input with equal end times passes. Two start events with different times fail in the same way, so the checker treats start and end alike.",
+    "output": "== cases/nvx6_two_ends.provn\nfailedMerge: 1\n  failed merge key=http://example.org/act\n== cases/nvx6_two_starts.provn\nfailedMerge: 1\n  failed merge key=http://example.org/act\n== cases/nvx6_two_ends_with_activity_stmt.provn\nfailedMerge: 1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The one open-source validator of PROV-CONSTRAINTS rejects two end events with different times, as the Note's end clause literally forces, but it rejects two start events the same way, so the asymmetry between start and end is not visible in software."
+ },
+ "NVX-18": {
+  "effect": "untestable",
+  "reason": "The behaviour input (open/closed/default treatment of missing information) of the ODRL Formal Semantics draft has no counterpart in the only open-source implementation I found, odrl-evaluator 0.6.0 (npm, EYE reasoner in WebAssembly): its code and README contain no behaviour setting. No other open-source implementation of the document exists (npm and GitHub searched).",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Searched for a behaviour setting: none exists; the evaluator takes only a policy, a request and a state of the world.",
+    "output": "(no match)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only ODRL evaluator available has no behaviour input, so the 'three values, two listed' slip cannot be observed in software."
+ },
+ "NVX-19": {
+  "effect": "untestable",
+  "reason": "The only open-source implementation of the report model, odrl-evaluator 0.6.0, produces a ProhibitionReport with target, party, action and constraint reports but never any conditionReport or duty report (neither for permissions with a duty nor for prohibitions with a remedy), so the passage is not implemented anywhere; no other implementation exists.",
+  "input": {
+   "label": "ODRL prohibition with a remedy, evaluated by odrl-evaluator",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy a odrl:Agreement ;\n  odrl:uid ex:policy ;\n  odrl:prohibition ex:proh .\nex:proh a odrl:Prohibition ;\n  odrl:action odrl:distribute ; odrl:target ex:asset2 ; odrl:assignee ex:alice ; odrl:assigner ex:bob ;\n  odrl:constraint [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lt ; odrl:rightOperand \"2030-01-01T00:00:00Z\"^^xsd:dateTime ] ;\n  odrl:remedy [ a odrl:Duty ; odrl:action odrl:delete ] .",
+   "file": "cases/nvx19b_policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Writes a ProhibitionReport with four premise reports (target, party, action, constraint); no condition or duty report exists for the prohibition or for a permission with a duty.",
+    "output": "<urn:uuid:74472f7e-e7e2-e83f-66c1-66d49a57181a> a cr:ConstraintReport;\n<urn:uuid:7f34d876-545e-b645-7a46-9f920214dd5a> a cr:ProhibitionReport;\n<urn:uuid:56f3c83f-c84e-580d-73ff-6d418c6a4853> a cr:TargetReport;\n<urn:uuid:1db0e994-d135-653d-1f7b-a19adc4408ea> a cr:PartyReport;\n<urn:uuid:9d53de30-1ebc-2145-6ed5-b079ea76073e> a cr:ActionReport;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The evaluator does not produce condition reports at all, so the copied 'of the Permission' wording in the ProhibitionReport cannot be observed."
+ },
+ "NVX-20": {
+  "effect": "untestable",
+  "reason": "The word 'violated' is part of the report model of the draft (controlState, deonticState); odrl-evaluator 0.6.0, the only open-source implementation, never emits a violated or fulfilled state: for a requested prohibited action it only reports attempted, active and satisfied. No other implementation exists.",
+  "input": {
+   "label": "ODRL prohibition and a request for the prohibited action",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy a odrl:Agreement ;\n  odrl:uid ex:policy ;\n  odrl:prohibition ex:proh .\nex:proh a odrl:Prohibition ;\n  odrl:action odrl:distribute ; odrl:target ex:asset2 ; odrl:assignee ex:alice ; odrl:assigner ex:bob ;\n  odrl:constraint [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lt ; odrl:rightOperand \"2030-01-01T00:00:00Z\"^^xsd:dateTime ] ;\n  odrl:remedy [ a odrl:Duty ; odrl:action odrl:delete ] .",
+   "file": "cases/nvx19b_policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Reports the prohibition as attempted and active; there is no violated, fulfilled, controlState or deonticState in its rules or output.",
+    "output": "cr:activationState cr:Active\ncr:attemptState cr:Attempted\n# (no controlState, deonticState, violated or fulfilled in the rule set)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only ODRL evaluator has no notion of a violated state, so it cannot show whether the definition in the draft is missing."
+ },
+ "SCHEMA-ORG-O3": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "TypeScript objects: PropertyValue with (name, identifier) and with (propertyID, value)",
+   "text": "import type { Thing, PropertyValue, WithContext } from \"schema-dts\";\n// reading 1 of \"a PropertyValue pair ('name','identifier')\": properties name + identifier\nconst r1: WithContext<PropertyValue> = { \"@context\": \"https://schema.org\", \"@type\": \"PropertyValue\", name: \"doi\", identifier: \"10.1000/182\" };\n// reading 2: the PropertyValue's own properties propertyID + value\nconst r2: WithContext<PropertyValue> = { \"@context\": \"https://schema.org\", \"@type\": \"PropertyValue\", propertyID: \"doi\", value: \"10.1000/182\" };\n// as value of Thing.identifier, both readings\nconst t1: WithContext<Thing> = { \"@context\": \"https://schema.org\", \"@type\": \"Thing\", identifier: { \"@type\": \"PropertyValue\", name: \"doi\", identifier: \"10.1000/182\" } };\nconst t2: WithContext<Thing> = { \"@context\": \"https://schema.org\", \"@type\": \"Thing\", identifier: { \"@type\": \"PropertyValue\", propertyID: \"doi\", value: \"10.1000/182\" } };\n// a mixture and a nonsense property\nconst t3: WithContext<Thing> = { \"@context\": \"https://schema.org\", \"@type\": \"Thing\", identifier: { \"@type\": \"PropertyValue\", name: \"doi\", value: \"10.1000/182\" } };\nconst bad: WithContext<PropertyValue> = { \"@context\": \"https://schema.org\", \"@type\": \"PropertyValue\", pair: \"doi\" };",
+   "file": "cases/ts/o3.ts"
+  },
+  "impls": [
+   {
+    "tool": "schema-dts (TypeScript types generated from schema.org) with tsc",
+    "version": "schema-dts 2.1.0, tsc 7.1.2",
+    "behaviour": "Accepts a PropertyValue with name plus identifier, with propertyID plus value, and a mixture of both, even as the value of identifier; rejects only an unknown property.",
+    "output": "o3.ts(11,103): error TS2353: Object literal may only specify known properties, and 'pair' does not exist in type 'PropertyValueLeaf & { \"@context\": \"https://schema.org\"; }'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "On the schema.org vocabulary file, PropertyValue lists propertyID and value among its properties, name belongs to Thing, and PropertyValue is in the range of identifier, so both readings are legal.",
+    "output": "schema:propertyID | domain PropertyValue\nschema:value | domain PropertyValue\nschema:Thing | domain of name\nschema:PropertyValue | range of identifier",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same answers as rdflib on the same vocabulary file.",
+    "output": "| schema:propertyID           | \"domain PropertyValue\" |\n| schema:Thing                | \"domain of name\"       |\n| schema:PropertyValue        | \"range of identifier\"  |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool accepts both readings of the (name, identifier) pair, so the unclear sentence changes nothing for software."
+ },
+ "SCHEMA-ORG-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "JSON-LD: the same Boolean written four ways",
+   "text": "{\"@context\": {\"@vocab\": \"https://schema.org/\"},\n \"@graph\": [\n  {\"@id\": \"http://example.org/p1\", \"@type\": \"Product\", \"isFamilyFriendly\": true},\n  {\"@id\": \"http://example.org/p2\", \"@type\": \"Product\", \"isFamilyFriendly\": {\"@id\": \"https://schema.org/True\"}},\n  {\"@id\": \"http://example.org/p3\", \"@type\": \"Product\", \"isFamilyFriendly\": \"https://schema.org/True\"},\n  {\"@id\": \"http://example.org/p4\", \"@type\": \"Product\", \"isFamilyFriendly\": \"True\"}\n ]}",
+   "file": "cases/o4_bool.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "schema-dts with tsc",
+    "version": "schema-dts 2.1.0, tsc 7.1.2",
+    "behaviour": "Treats the JSON boolean true, the strings \"True\" and \"https://schema.org/True\" as valid Boolean values; rejects \"true\", \"yes\", the http form and numbers.",
+    "output": "o4.ts(5,42): error TS2820: Type '\"http://schema.org/True\"' is not assignable to type 'SchemaValue<Boolean, \"isFamilyFriendly\"> | undefined'. Did you mean '\"https://schema\no4.ts(6,42): error TS2820: Type '\"true\"' is not assignable to type 'SchemaValue<Boolean, \"isFamilyFriendly\"> | undefined'. Did you mean '\"True\"'?\no4.ts(7,42): error TS2322: Type '\"yes\"' is not assignable to type 'SchemaValue<Boolean, \"isFamilyFriendly\"> | undefined'.\no4.ts(8,42): error TS2322: Type 'number' is not assignable to type 'SchemaValue<Boolean, \"isFamilyFriendly\"> | undefined'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Turns the four spellings into four different RDF terms: an xsd:boolean literal, an IRI, a plain string with the URL and a plain string True; none equals another.",
+    "output": "p1 rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean'))\np2 rdflib.term.URIRef('https://schema.org/True')\np3 rdflib.term.Literal('https://schema.org/True')\np4 rdflib.term.Literal('True')",
+    "cluster": "B"
+   },
+   {
+    "tool": "Apache Jena riot JSON-LD",
+    "version": "3.13.1",
+    "behaviour": "Same four different RDF terms as rdflib.",
+    "output": "p1> <schema:isFamilyFriendly> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\np2> <schema:isFamilyFriendly> <schema:True> .\np3> <schema:isFamilyFriendly> \"https://schema.org/True\" .\np4> <schema:isFamilyFriendly> \"True\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The type checker accepts several spellings as one Boolean, while the RDF processors keep them as unrelated values; the spec does not say which spelling is the Boolean.",
+  "summary": "With no lexical form given, the type checker treats true, \"True\" and the schema.org URL as the same Boolean, while JSON-LD processors turn them into four unrelated RDF values."
+ },
+ "SCHEMA-ORG-O5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Time values to cast as xsd:time",
+   "text": "08:00:00.5Z\n24:00:00\n08:00\n25:61:99 (schema-dts)",
+   "file": "cases/xsd_probe.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib (xsd:time literal)",
+    "version": "7.6.0",
+    "behaviour": "Accepts fractional seconds and a time without seconds (08:00); rejects 24:00:00.",
+    "output": "xsd:time     '08:00:00.5Z'        well-formed=yes value=datetime.time(8, 0, 0, 500000, tzinfo=datetime.timezone.utc)\nxsd:time     '24:00:00'           well-formed=NO  value=None\nxsd:time     '08:00'              well-formed=yes value=datetime.time(8, 0)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ (xsd:time cast)",
+    "version": "3.13.1",
+    "behaviour": "Accepts fractional seconds and 24:00:00; rejects a time without seconds (08:00).",
+    "output": "| \"time\"    | \"08:00\"            |                              |\n| \"time\"    | \"08:00:00.5Z\"      | \"08:00:00.5Z\"^^xsd:time      |\n| \"time\"    | \"24:00:00\"         | \"24:00:00\"^^xsd:time         |",
+    "cluster": "B"
+   },
+   {
+    "tool": "schema-dts with tsc",
+    "version": "schema-dts 2.1.0, tsc 7.1.2",
+    "behaviour": "Time is just a string: 08:00:00.5Z, 24:00:00, 25:61:99 and free text are all accepted; only a number is rejected.",
+    "output": "o5.ts(7,78): error TS2322: Type 'number' is not assignable to type 'SchemaValue<string, \"closes\"> | undefined'.",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Tools that read the 'see XML schema' pointer disagree on 24:00:00 and on a time without seconds, and the type generator checks nothing.",
+  "summary": "Following the pointer to XML Schema, rdflib and Jena disagree on whether 24:00:00 and 08:00 are times, and schema-dts accepts any string, so the loose pattern is not applied uniformly."
+ },
+ "SCHEMA-ORG-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Date values to cast as xsd:date",
+   "text": "2020-W05-5\n2020-031\n20200131\n2020-02-31\nnext Tuesday (schema-dts)",
+   "file": "cases/xsd_probe.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib (xsd:date literal)",
+    "version": "7.6.0",
+    "behaviour": "Accepts the ISO week date 2020-W05-5 as a date (value 2020-01-31); rejects the ordinal date 2020-031, the basic form 20200131 and 2020-02-31.",
+    "output": "xsd:date     '2020-02-31'         well-formed=NO  value=None\nxsd:date     '2020-031'           well-formed=NO  value=None\nxsd:date     '20200131'           well-formed=NO  value=None\nxsd:date     '2020-W05-5'         well-formed=yes value=datetime.date(2020, 1, 31)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ (xsd:date cast)",
+    "version": "3.13.1",
+    "behaviour": "Rejects all four of those ISO 8601 forms and accepts only the XML Schema form (2020-01-31).",
+    "output": "| \"date\"    | \"2020-031\"         |                              |\n| \"date\"    | \"2020-W05-5\"       |                              |\n| \"date\"    | \"20200131\"         |                              |\n| \"date\"    | \"2020-01-31\"       | \"2020-01-31\"^^xsd:date       |",
+    "cluster": "B"
+   },
+   {
+    "tool": "schema-dts with tsc",
+    "version": "schema-dts 2.1.0, tsc 7.1.2",
+    "behaviour": "Date is a string: week dates, ordinal dates, the impossible 2020-02-31 and 'next Tuesday' are all accepted; only a JavaScript Date object is rejected.",
+    "output": "o6.ts(8,40): error TS2322: Type 'Date' is not assignable to type 'SchemaValue<string, \"birthDate\"> | undefined'.",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Which ISO 8601 date forms count as a date differs: rdflib takes the week date, Jena does not, and the type generator takes anything.",
+  "summary": "Because the text says only 'ISO 8601 date format', tools disagree on which forms are dates: rdflib accepts a week date, Jena rejects it, schema-dts accepts any string."
+ },
+ "SCHEMA-ORG-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Number values: sign, exponent, leading point",
+   "text": "-10.50\n+10.50\n1.05e1\n.5\n0x10\n1,000.50",
+   "file": "cases/ts/o7.ts"
+  },
+  "impls": [
+   {
+    "tool": "schema-dts with tsc",
+    "version": "schema-dts 2.1.0, tsc 7.1.2",
+    "behaviour": "Accepts signs, an exponent, a leading point and even 0x10 as Number strings; rejects 1,000.50 and 'ten'.",
+    "output": "o7.ts(7,62): error TS2322: Type '\"1,000.50\"' is not assignable to type 'SchemaValue<Number, \"minValue\"> | undefined'.\no7.ts(8,62): error TS2322: Type '\"ten\"' is not assignable to type 'SchemaValue<Number, \"minValue\"> | undefined'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (xsd:decimal literal)",
+    "version": "7.6.0",
+    "behaviour": "Accepts the exponent form 1.05e1 and INF as decimals; rejects 1,000.50 and 0x10.",
+    "output": "xsd:decimal  '1.05e1'             well-formed=yes value=Decimal('10.5')\nxsd:decimal  '0x10'               well-formed=NO  value=None\nxsd:decimal  'INF'                well-formed=yes value=Decimal('Infinity')",
+    "cluster": "B"
+   },
+   {
+    "tool": "Apache Jena ARQ (xsd:decimal cast)",
+    "version": "3.13.1",
+    "behaviour": "Rejects 1.05e1 and INF as decimals (the exponent needs xsd:double); accepts +10.50 and .5.",
+    "output": "| \"decimal\" | \"1.05e1\"           |                              |\n| \"decimal\" | \"INF\"              |                              |\n| \"decimal\" | \"+10.50\"           | +10.50                       |",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Whether an exponent (and other non-digit forms) is a valid number differs between the type generator, rdflib and Jena.",
+  "summary": "The usage guideline does not mention signs or exponents, and the tools disagree: schema-dts and rdflib accept 1.05e1 where Jena's decimal rejects it."
+ },
+ "SCHEMA-ORG-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Values for properties of different range: URL string, IRI node reference, Role",
+   "text": "import type { Book, Person, Role, Thing } from \"schema-dts\";\n// Role as value of a property, carrying the qualified property\nconst a: Book = { \"@type\": \"Book\", author: { \"@type\": \"Role\", roleName: \"editor\", author: { \"@type\": \"Person\", name: \"A\" } } };\n// Role used with a property that is not defined for Role: isbn belongs to Book\nconst b: Role = { \"@type\": \"Role\", isbn: \"123\" };\n// Role as value of a property whose range is Text (name), and a node reference\nconst c: Thing = { \"@type\": \"Thing\", name: { \"@type\": \"Role\", roleName: \"x\" } };\nconst d: Thing = { \"@type\": \"Thing\", name: { \"@id\": \"https://example.org/x\" } };\n// URL where Text is expected / IRI reference where URL is expected\nconst e: Thing = { \"@type\": \"Thing\", url: \"https://example.org/x\" };\nconst f: Thing = { \"@type\": \"Thing\", url: { \"@id\": \"https://example.org/x\" } };\nconst g: Thing = { \"@type\": \"Thing\", url: \"relative/path#frag\" };\nconst h: Thing = { \"@type\": \"Thing\", url: \"not an iri at all\" };\n// Role as value of url\nconst i: Thing = { \"@type\": \"Thing\", url: { \"@type\": \"Role\", url: \"https://example.org/x\" } };\n// URL / IRI-reference value for properties whose range is not Text/URL\nimport type { Offer, Book as Bk } from \"schema-dts\";\nconst j: Offer = { \"@type\": \"Offer\", seller: \"https://example.org/org1\" };\nconst k: Offer = { \"@type\": \"Offer\", seller: { \"@id\": \"https://example.org/org1\" } };\nconst l: Bk = { \"@type\": \"Book\", numberOfPages: \"https://example.org/x\" };\nconst m: Bk = { \"@type\": \"Book\", numberOfPages: { \"@id\": \"https://example.org/x\" } };\nconst n: Bk = { \"@type\": \"Book\", numberOfPages: { \"@type\": \"Role\", numberOfPages: 3, roleName: \"x\" } };",
+   "file": "cases/ts/o8.ts"
+  },
+  "impls": [
+   {
+    "tool": "schema-dts with tsc",
+    "version": "schema-dts 2.1.0, tsc 7.1.2",
+    "behaviour": "Does not let a URL be used with all properties: a URL string is rejected for numberOfPages (an Integer property); an IRI node reference {\"@id\"} is rejected for the Text/URL properties name and url; a Role is accepted as a value only when it repeats the qualified property inside it.",
+    "output": "o8.ts(5,36): error TS2353: Object literal may only specify known properties, and 'isbn' does not exist in type 'RoleLeaf<never, never>'.\no8.ts(7,38): error TS2322: Type '{ \"@type\": \"Role\"; roleName: string; }' is not assignable to type 'SchemaValue<Text, \"name\"> | undefined'.\no8.ts(8,38): error TS2322: Type '{ \"@id\": string; }' is not assignable to type 'SchemaValue<Text, \"name\"> | undefined'.\no8.ts(11,38): error TS2322: Type '{ \"@id\": string; }' is not assignable to type 'SchemaValue<string, \"url\"> | undefined'.\no8.ts(20,34): error TS2322: Type '\"https://example.org/x\"' is not assignable to type 'SchemaValue<Integer, \"numberOfPages\"> | undefined'.\no8.ts(21,34): error TS2322: Type '{ \"@id\": string; }' is not assignable to type 'SchemaValue<Integer, \"numberOfPages\"> | undefined'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "On the vocabulary file url has range URL and name has range Text only; Role has just four properties of its own, none of which is the qualified property.",
+    "output": "property with domain Role | schema:endDate\nproperty with domain Role | schema:namedPosition\nproperty with domain Role | schema:roleName\nproperty with domain Role | schema:startDate",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same ranges and Role properties as rdflib.",
+    "output": "| \"property with domain Role\" | schema:endDate       |\n| \"property with domain Role\" | schema:namedPosition |\n| \"property with domain Role\" | schema:roleName      |\n| \"property with domain Role\" | schema:startDate     |\n| \"range of name\"             | schema:Text          |\n| \"range of url\"              | schema:URL           |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool lets URL or Role be used with all properties as the conformance text literally says: a URL string or an IRI reference is refused where the range is a number or text."
+ },
+ "SCHEMA-ORG-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "SPARQL over the schema.org vocabulary: is each term typed DataType?",
+   "text": "PREFIX schema: <https://schema.org/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT ?term ?isClass ?isDataTypeDirect ?underText WHERE {\n VALUES ?term { schema:Text schema:URL schema:Number schema:Integer schema:Boolean schema:Time }\n BIND(EXISTS{?term a rdfs:Class} AS ?isClass)\n BIND(EXISTS{?term a schema:DataType} AS ?isDataTypeDirect)\n BIND(EXISTS{?term rdfs:subClassOf+ schema:Text} AS ?underText)\n} ORDER BY ?term\n",
+   "file": "cases/q_o11.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Text, Number, Boolean and Time are typed DataType; URL is only a class below Text and is not typed DataType, which matches its page heading 'A Schema.org Type'.",
+    "output": "term | isClass | isDataTypeDirect | underText\nschema:Number | true | true | false\nschema:Text | true | true | false\nschema:URL | true | false | true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same: URL is not typed DataType, only a subclass of Text.",
+    "output": "| term           | isClass | isDataTypeDirect | underText |\n| schema:Number  | true    | true             | false     |\n| schema:Text    | true    | true             | false     |\n| schema:URL     | true    | false            | true      |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The vocabulary data itself leaves URL out of the DataType class, so the 'Type' heading of its page is what tools read, even though URL sits below the data type Text."
+ },
+ "DC-TERMS-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "FOAF RDF/XML vocabulary and the HTML specification",
+   "text": "SPARQL: ?p rdfs:range rdfs:Literal\nHTML: look for a 'Range:' row in each property table",
+   "file": "cases/run_foaf.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Reads range rdfs:Literal for 22 FOAF properties; none of their tables in the HTML specification has a Range row, while all 33 properties with a class range have one.",
+    "output": "properties with rdfs:range rdfs:Literal: 22\nof these, HTML section shows a Range row: 0\ncontrol: of 33 properties with a non-Literal range, HTML shows a Range row for 33",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Also finds 22 properties with range rdfs:Literal in the vocabulary.",
+    "output": "| 22            | 55        |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both RDF tools read a Literal range for the 22 properties, which the HTML tables silently leave out."
+ },
+ "DCAT-AP-O1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "DCAT-AP data: a Dataset Series with no title or description",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.org/> .\n# a Dataset Series with none of its mandatory properties (title, description)\nex:series a dcat:DatasetSeries .",
+   "file": "cases/dcatap_o1_series_missing_title.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "With the official DCAT-AP 3.0 shapes, an empty Dataset Series and an empty Checksum are reported as violations of their mandatory properties, although the provider list does not name these classes; a series with title and description conforms.",
+    "output": "Conforms: False\n\tResult Path: dc:description\n\tResult Path: dc:title\n\tResult Path: <http://spdx.org/rdf/terms#algorithm>\n\tMessage: Less than 1 values on ex:cs-><http://spdx.org/rdf/terms#algorithm>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same violations for the series and the checksum, and conforms for the complete series.",
+    "output": "  sh:conforms  false;\n                 sh:resultPath                 dc:description;\n                 sh:resultPath                 dc:title;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same violations for the series and the checksum, and conforms for the complete series.",
+    "output": "  sh:conforms  false;\n                 sh:resultPath                 dct:title;\n                 sh:resultPath                 dct:description;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The official shapes check the mandatory properties of Dataset Series and Checksum anyway, so leaving them out of the provider list has no effect on validation."
+ },
+ "DCAT-AP-O2": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "The two files of the examples both numbered 11",
+   "text": "cases/dcatap_o2_example11a_modified.ttl (Example 11 - modification date)\ncases/dcatap_o2_example11b_api.ttl (Example 11 - new format)",
+   "file": "cases/dcatap_o2_example11b_api.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "The first Example 11 file loads and gives violations of mandatory properties; the second one cannot be parsed as Turtle at all (an unescaped slash in a prefixed name).",
+    "output": "Conforms: False\nResults (9):\nBad syntax (expected '.' or '}' or ']' at end of statement) at ^ in:",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: the first loads (9 violations), the second fails to parse.",
+    "output": "  sh:conforms  false;\n12:01:03 ERROR riot            :: [line: 20, col: 31] Not a valid token for an RDF term: [SLASH]",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same: the first loads (9 violations), the second fails to parse.",
+    "output": "  sh:conforms  false;\nException in thread \"main\" org.apache.jena.riot.RiotException: [line: 20, col: 31] Not a valid token for an RDF term: [SLASH]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The duplicate number has no effect on software; running the two files only showed that the second Example 11 is not valid Turtle (a separate flaw)."
+ }
+}

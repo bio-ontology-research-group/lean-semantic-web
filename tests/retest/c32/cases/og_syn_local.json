@@ -1,0 +1,1 @@
+{"graphs": [{"id": "http://example.org/g", "nodes": [{"id": "http://example.org/A", "type": "CLASS", "lbl": "a", "meta": {"synonyms": [{"pred": "hasExactSynonym", "val": "alpha", "synonymType": "http://example.org/mysyn"}]}}]}]}

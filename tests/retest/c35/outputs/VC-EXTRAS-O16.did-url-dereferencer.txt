@@ -1,0 +1,20 @@
+== O14: do the two error types of section 8 ever come out of an algorithm?
+resolver returns malformed DID doc (service is the number 42)      -> dereferenced (ok)
+resolver returns doc whose id is a number                          -> dereferenced (ok)
+resolver itself reports INVALID_DID_DOCUMENT                       -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={"type":"https://www.w3.org/ns/did#INVALID_DID_DOCUMENT","title":"malformed"}
+   options passed to the resolver: {"accept":"application/did+cbor"}
+accept=application/did+cbor requested, resolver ignores it         -> dereferenced (ok)
+== O16: step 2 "if appropriate ... raise RESOLUTION_ERROR; otherwise continue if the response provided enough information"
+resolver returns an error (notFound)                               -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause="notFound"
+resolver returns no error but no document                          -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR
+resolver returns a deactivated DID (document null)                 -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={"deactivated":true,"didDocumentMetadata":{"deactivated":true}}
+resolver returns document AND deactivated=true                     -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={"deactivated":true,"didDocumentMetadata":{"deactivated":true}}
+resolver returns doc but error metadata also present               -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause="internalError"
+resolver throws                                                    -> failed DEREFERENCING_ERROR_RESOLUTION_ERROR cause={"unavailable":true,"detail":"boom"}
+== O18: longest complete match of the PathHandler path (character prefix vs whole segments)
+[literal] paths /a and /ab; DID URL path /abc                      -> not-fetched https://example.com/AB/c
+[literal] paths /image and /images; DID URL path /images/x.png     -> not-fetched https://example.com/IMAGES//x.png
+[literal] paths /image and /images; DID URL path /imagesx          -> not-fetched https://example.com/IMAGES/x
+[strict] paths /a and /ab; DID URL path /abc                       -> not-fetched https://example.com/AB/c
+[strict] paths /image and /images; DID URL path /images/x.png      -> not-fetched https://example.com/IMAGES//x.png
+[strict] paths /image and /images; DID URL path /imagesx           -> not-fetched https://example.com/IMAGES/x

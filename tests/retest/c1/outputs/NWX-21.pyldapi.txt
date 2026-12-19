@@ -1,0 +1,20 @@
+QSA fixed keywords: ?_profile=dcat&_mediatype=application/ld+json
+  -> profile=dcat mediatype=application/ld+json error=None
+QSA alternate keyword: ?_view=dcat
+  -> profile=dcat mediatype=text/turtle error=None
+QSA list profiles: ?_profile=alt
+  -> profile=alt mediatype=text/html error=None
+Response headers of a plain request (this is where a client could discover the key):
+  Link: <http://example.org/profile/page>; rel="profile"
+  Link: <http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="dcat"; anchor=<http://example.org/profile/dcat>
+  Link: <http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="html"; anchor=<http://example.org/profile/page>
+  Link: <http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="alt"; anchor=<http://www.w3.org/ns/dx/conneg/altr>
+  Link: <http://example.org/thing/1?_profile=dcat&_mediatype=text/turtle>; rel="alternate"; type="text/turtle"; profile="http://example.org/profile/dcat"
+  Link: <http://example.org/thing/1?_profile=dcat&_mediatype=application/ld+json>; rel="alternate"; type="application/ld+json"; profile="http://example.org/profile/dcat"
+  Link: <http://example.org/thing/1?_profile=html&_mediatype=text/html>; rel="self"; type="text/html"; profile="http://example.org/profile/page"
+  Link: <http://example.org/thing/1?_profile=alt&_mediatype=text/html>; rel="alternate"; type="text/html"; profile="http://www.w3.org/ns/dx/conneg/altr"
+  Link: <http://example.org/thing/1?_profile=alt&_mediatype=application/json>; rel="alternate"; type="application/json"; profile="http://www.w3.org/ns/dx/conneg/altr"
+  Link: <http://example.org/thing/1?_profile=alt&_mediatype=text/turtle>; rel="alternate"; type="text/turtle"; profile="http://www.w3.org/ns/dx/conneg/altr"
+  Link: <http://example.org/thing/1?_profile=alt&_mediatype=application/rdf+xml>; rel="alternate"; type="application/rdf+xml"; profile="http://www.w3.org/ns/dx/conneg/altr"
+  Link: <http://example.org/thing/1?_profile=alt&_mediatype=application/ld+json>; rel="alternate"; type="application/ld+json"; profile="http://www.w3.org/ns/dx/conneg/altr"
+  Link: <http://example.org/thing/1?_profile=alt&_mediatype=application/n-triples>; rel="alternate"; type="application/n-triples"; profile="http://www.w3.org/ns/dx/conneg/altr"

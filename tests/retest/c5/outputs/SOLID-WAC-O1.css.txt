@@ -1,0 +1,20 @@
+PUT /groups/o1-groups.ttl -> 201
+PUT /groups/.acl -> 201
+PUT /o1/r-hasMember.txt -> 201
+PUT /o1/r-hasMember.txt.acl -> 201
+PUT /o1/r-member.txt -> 201
+PUT /o1/r-member.txt.acl -> 201
+PUT /o1/r-untyped.txt -> 201
+PUT /o1/r-untyped.txt.acl -> 201
+group #hasMember: GET /o1/r-hasMember.txt as alice -> 200
+group #hasMember: GET /o1/r-hasMember.txt as bob -> 403
+group #hasMember: GET /o1/r-hasMember.txt as carol -> 403
+group #hasMember: GET /o1/r-hasMember.txt as anonymous -> 401
+group #member: GET /o1/r-member.txt as alice -> 403
+group #member: GET /o1/r-member.txt as bob -> 403
+group #member: GET /o1/r-member.txt as carol -> 403
+group #member: GET /o1/r-member.txt as anonymous -> 401
+group #untyped: GET /o1/r-untyped.txt as alice -> 403
+group #untyped: GET /o1/r-untyped.txt as bob -> 403
+group #untyped: GET /o1/r-untyped.txt as carol -> 200
+group #untyped: GET /o1/r-untyped.txt as anonymous -> 401

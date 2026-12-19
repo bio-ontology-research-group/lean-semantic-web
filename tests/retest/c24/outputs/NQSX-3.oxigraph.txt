@@ -1,0 +1,12 @@
+query=tt12 content-type='application/sparql-query' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=tt12 content-type='application/sparql-query;version=1.1' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=tt12 content-type='application/sparql-query;version=1.2' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=tt12 content-type='application/sparql-query;version=9.9' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir11 content-type='application/sparql-query' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir11 content-type='application/sparql-query;version=1.1' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir11 content-type='application/sparql-query;version=1.2' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir11 content-type='application/sparql-query;version=9.9' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir12 content-type='application/sparql-query' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir12 content-type='application/sparql-query;version=1.1' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir12 content-type='application/sparql-query;version=1.2' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}
+query=dir12 content-type='application/sparql-query;version=9.9' -> HTTP 200 {"head":{"vars":["o","p","r","s"]},"results":{"bindings":[]}}

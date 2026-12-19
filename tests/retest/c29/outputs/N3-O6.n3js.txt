@@ -1,0 +1,15 @@
+N3-O6_prefix_in_formula.n3 OK 6
+    <s> <p> <o>
+    <s> <urn:seen> <p>
+    _:n3-0 <http://www.w3.org/2000/10/swap/log#implies> _:n3-1
+    <http://b.example/x> <http://b.example/y> <http://b.example/z>
+    <http://a.example/s> <http://a.example/says> _:n3-2
+    <http://a.example/after> <http://a.example/p> <http://a.example/q>
+N3-O6_prefix_inside_only.n3 ERROR Undefined prefix "q:" on line 4.
+N3-O6_base_in_formula.n3 OK 6
+    <s> <p> <o>
+    <s> <urn:seen> <p>
+    _:n3-6 <http://www.w3.org/2000/10/swap/log#implies> _:n3-7
+    <http://b.example/other/x> <http://b.example/other/y> <http://b.example/other/z>
+    <http://a.example/dir/s> <http://a.example/dir/says> _:n3-8
+    <http://a.example/dir/after> <http://a.example/dir/p> <http://a.example/dir/q>

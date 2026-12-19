@@ -1,0 +1,21 @@
+[O6] TEMPLATE {x,}  VARS {"x":"1"}
+   url-template     : "1"
+   uri-templates    : "1"
+   uri-template-lite: "1"
+[O6] TEMPLATE {x,,y}  VARS {"x":"1","y":"2"}
+   url-template     : "1,2"
+   uri-templates    : "1,2"
+   uri-template-lite: "{x,,y}"
+[O6] TEMPLATE {,x}  VARS {"x":"1"}
+   url-template     : "1"
+   uri-templates    : "1"
+   uri-template-lite: "{,x}"
+[O6] TEMPLATE {}  VARS {"x":"1"}
+   url-template     : "{}"
+   uri-templates    : ""
+   uri-template-lite: "{}"
+[O6] TEMPLATE {x,y,}  VARS {"x":"1","y":"2"}
+   url-template     : "1,2"
+   uri-templates    : "1,2"
+   uri-template-lite: "1,2"
+

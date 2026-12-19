@@ -1,0 +1,8 @@
+[pred='hasExactSynonym']
+  obographs-python standardized synonym: predicate= prefix='oboInOwl' identifier='hasExactSynonym' type= prefix='EX' identifier='mysyn' text= alpha
+  fastobo: ['[Term] / id: http://example.org/A / name: a / synonym: "alpha" EXACT [] / ']
+[pred='http://www.geneontology.org/formats/oboInOwl#hasExactSynonym']
+  obographs-python standardize ERROR: ValidationError 1 validation error for GraphDocument
+graphs.0.nodes.0.meta.synonyms.0.pred
+  Input should be 'hasExactSynonym', 'hasNarrowSynonym', 'hasBroadSynonym' or 'hasRelatedSynonym' [type=literal_error, input_
+  fastobo ERROR: ValueError invalid synonym type: "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym"

@@ -1,0 +1,4 @@
+(a) SD-JWT library, credential -> ERROR: Verification of this credential requires proof of posession from the holder. Key binding token is expected based on claims, but was not found.
+(a) SD-JWT library, presentation with key binding -> VERIFIED, typ header = application/vc-ld+sd-jwt , claimset.type = ["VerifiableCredential"]
+(b) VC-JOSE-COSE layer, holder-secured presentation as application/vp-ld+sd-jwt -> VERIFIED, type = ["VerifiablePresentation"]
+(b) same presentation as application/vc-ld+sd-jwt (the only type 5.2 accepts) -> VERIFIED, type = ["VerifiablePresentation"]

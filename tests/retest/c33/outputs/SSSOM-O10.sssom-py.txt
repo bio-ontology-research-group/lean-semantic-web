@@ -1,0 +1,12 @@
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+No attr for subject_id  subject_label   predicate_id    object_id   object_label    mapping_justification   author_id   confidence  comment [4 instances]
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied
+No attr for subject_id  subject_label   predicate_id    object_id   object_label    mapping_justification   author_id   confidence  comment [4 instances]
+

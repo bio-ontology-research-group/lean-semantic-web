@@ -1,0 +1,5 @@
+malformed doc (service is the number 42)                         -> {"contentType":"application/did+ld+json","hasDoc":true}
+malformed doc (id is a number)                                   -> {"contentType":"application/did+ld+json","hasDoc":true}
+accept=application/did+cbor, method returns JSON-LD              -> {"contentType":"application/did+ld+json","hasDoc":true}
+bad DID syntax                                                   -> {"error":"invalidDid","hasDoc":false}
+unregistered method                                              -> {"error":"unsupportedDidMethod","hasDoc":false}

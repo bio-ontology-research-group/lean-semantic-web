@@ -1,0 +1,4 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> .
+<http://localhost:3157/s2/vB> a tree:Node .
+<http://localhost:3157/s2/collB> tree:member ex:mB .
+ex:mB dct:created "2024-01-02T00:00:00Z" ; ex:from "collB" .

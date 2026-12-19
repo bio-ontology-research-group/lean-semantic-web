@@ -1,0 +1,8 @@
+N3-O13_path_rule.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :john :pathExpandedAsWalkthrough true.
+    _:e_1 :father :john.
+    _:e_1 :mother _:e_2.
+    _:e_2 a :Person.
+    

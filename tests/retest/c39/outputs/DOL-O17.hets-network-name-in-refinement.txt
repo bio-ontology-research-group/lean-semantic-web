@@ -1,0 +1,17 @@
+Reading file file://<work>/cases/o17-netname.dol
+### file name 'file://<work>/cases/o17-netname.dol' does not match library name 'o17c'
+Analyzing library o17c
+logic CASL
+Analyzing spec A
+Analyzing spec B
+Analyzing spec C
+Analyzing network Net
+Analyzing ref spec R1
+### Warning: ignoring missing spec Net
+Analyzing ref spec R2
+Writing file: <work>/cases/gen/o17-netname.graph.dot
+Writing file: <work>/cases/gen/o17-netname_A.th
+Writing file: <work>/cases/gen/o17-netname_B.th
+Writing file: <work>/cases/gen/o17-netname_C.th
+Writing file: <work>/cases/gen/o17-netname_gn_n3.th
+exit=0

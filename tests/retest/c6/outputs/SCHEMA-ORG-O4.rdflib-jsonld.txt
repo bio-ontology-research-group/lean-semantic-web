@@ -1,0 +1,5 @@
+rdflib 7.6.0
+p1 rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean'))
+p2 rdflib.term.URIRef('https://schema.org/True')
+p3 rdflib.term.Literal('https://schema.org/True')
+p4 rdflib.term.Literal('True')

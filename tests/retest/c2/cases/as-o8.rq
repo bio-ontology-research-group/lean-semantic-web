@@ -1,0 +1,7 @@
+PREFIX as: <https://www.w3.org/ns/activitystreams#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?term ?domain ?range ?label (EXISTS{?term a owl:FunctionalProperty} AS ?functional) WHERE {
+ VALUES ?term { as:altitude as:replies as:formerType as:closed as:anyOf as:accuracy as:hreflang as:relationship as:url }
+ OPTIONAL{?term rdfs:domain ?domain} OPTIONAL{?term rdfs:range ?range} OPTIONAL{?term rdfs:label ?label} }
+ORDER BY ?term

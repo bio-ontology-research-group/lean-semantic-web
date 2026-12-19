@@ -1,0 +1,7 @@
+PREFIX st: <https://w3id.org/shapetrees#>
+# how many trees named by an assignment are described as shape trees in the same data, and how many shapes of assignments are shapes of trees
+SELECT (COUNT(DISTINCT ?t) AS ?assignedTrees) (COUNT(DISTINCT ?known) AS ?assignedTreesDefinedInData) (COUNT(DISTINCT ?sh) AS ?assignmentShapes) (COUNT(DISTINCT ?shKnown) AS ?assignmentShapesUsedByATree) WHERE {
+  ?a st:assigns ?t ; st:shape ?sh .
+  OPTIONAL { ?t a st:ShapeTree . BIND(?t AS ?known) }
+  OPTIONAL { ?tree a st:ShapeTree ; st:shape ?sh . BIND(?sh AS ?shKnown) }
+}

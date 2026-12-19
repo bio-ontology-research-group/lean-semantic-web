@@ -1,0 +1,9 @@
+# node-solid-server (solid-server) 6.0.0; one server run per user via --force-user; ACLs in cases/nss
+== alice: O2 acl:Access-only/Read: GET /o2/r.txt as alice -> 403
+== alice: O2 acl:Access-only/Write: PUT /o2/r.txt as alice -> 403
+== bob: O2 acl:Access-only/Read: GET /o2/r.txt as bob -> 200
+== bob: O2 acl:Access-only/Write: PUT /o2/r.txt as bob -> 403
+== anonymous: O2 acl:Access-only/Read: GET /o2/r.txt as anonymous -> 401
+== anonymous: O2 acl:Access-only/Write: PUT /o2/r.txt as anonymous -> 401
+== admin: O2 acl:Access-only/Read: GET /o2/r.txt as admin -> 200
+== admin: O2 acl:Access-only/Write: PUT /o2/r.txt as admin -> 204

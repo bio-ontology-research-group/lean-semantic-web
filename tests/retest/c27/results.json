@@ -1,0 +1,382 @@
+{
+ "SPARQL12-O25": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "ORDER BY with EXISTS / NOT EXISTS in the sort condition",
+   "text": "d.ttl: :a :p 1 ; :flag :yes . :b :p 2 . :c :p 3 ; :flag :yes .\nPREFIX : <http://example.org/>\nSELECT ?s WHERE { ?s :p ?v } ORDER BY DESC(EXISTS { ?s :flag :yes }) ?v",
+   "file": "cases/SPARQL12-O25/orderby_exists.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Evaluates EXISTS per row in the sort condition against the dataset and active graph; sorts a, c, b.",
+    "output": "orderby_exists.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/c>, s=<http://example.org/b>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Same order a, c, b.",
+    "output": "orderby_exists.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/c>, s=<http://example.org/b>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same order a, c, b.",
+    "output": "orderby_exists.rq: rows(3)=['s=<http://example.org/a>', 's=<http://example.org/c>', 's=<http://example.org/b>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite",
+    "version": "5.5.1",
+    "behaviour": "Same order a, c, b.",
+    "output": "orderby_exists.rq: rows(3)=[\"s=<http://example.org/a>\",\"s=<http://example.org/c>\",\"s=<http://example.org/b>\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Crashes with an internal error on any EXISTS inside ORDER BY (an rdflib limitation, not related to the passage).",
+    "output": "orderby_exists.rq: ERROR Exception: What do I do with this CompValue? GroupGraphPatternSub_GroupGraphPatternSub_{'part': [TriplesBlock_{'triples': [[rdflib.term",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Although the OrderBy definition has no dataset or active graph argument, four engines evaluate EXISTS in ORDER BY conditions against the dataset and give the same order; rdflib fails on EXISTS in ORDER BY for an unrelated reason, so the missing arguments are silently supplied."
+ },
+ "SPARQL12-O26": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "FILTER over an ill-typed integer, negated",
+   "text": "data: :a :p \"abc\"^^xsd:integer .\nSELECT ?s WHERE { ?s :p ?v FILTER(!?v) }",
+   "file": "cases/SPARQL12-O26/not_bad_int.rq"
+  },
+  "impls": [
+   {
+    "tool": "RDF4J",
+    "version": "5.3.2",
+    "behaviour": "Treats the ill-typed integer as having effective boolean value false (SPARQL 1.1 rule), so its negation is true and the row is kept.",
+    "output": "bad_int.rq: rows(0)=[]\nnot_bad_bool.rq: rows(1)=[s=<http://example.org/a>]\nnot_bad_int.rq: rows(1)=[s=<http://example.org/a>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Raises an error for the invalid lexical form (SPARQL 1.2 rule); the filter drops the row.",
+    "output": "bad_int.rq: rows(0)=[]\nnot_bad_bool.rq: rows(0)=[]\nnot_bad_int.rq: rows(0)=[]",
+    "cluster": "B"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Raises an error; the row is dropped.",
+    "output": "bad_int.rq: rows(0)=[]\nnot_bad_bool.rq: rows(0)=[]\nnot_bad_int.rq: rows(0)=[]",
+    "cluster": "B"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite",
+    "version": "5.5.1",
+    "behaviour": "Raises an error; the row is dropped.",
+    "output": "bad_int.rq: rows(0)=[]\nnot_bad_bool.rq: rows(0)=[]\nnot_bad_int.rq: rows(0)=[]",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Mixed: error for the ill-typed integer (row dropped) but old behaviour for the ill-typed boolean (negation true).",
+    "output": "bad_int.rq: rows(0)=[]\nnot_bad_bool.rq: rows(1)=['s=<http://example.org/a>']\nnot_bad_int.rq: rows(0)=[]",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "RDF4J still applies the SPARQL 1.1 rule (invalid lexical form has effective boolean value false), while Jena, Oxigraph and Comunica apply the 1.2 rule (error), and rdflib does a mix.",
+  "summary": "The silent change from 'false' to 'error' for invalid lexical forms is visible: under negation the same query keeps the row in RDF4J and drops it in Jena, Oxigraph and Comunica."
+ },
+ "SPARQL12-O27": {
+  "effect": "untestable",
+  "reason": "Purely editorial: a stale section number (22 instead of 21) and references to the SPARQL 1.1 result-format titles; no input to a SPARQL processor can show it. Checked against the saved specification text: the Internet Media Type section is numbered 21, and the conformance text says 'See section 22'.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Wrong cross-reference and outdated document titles in the conformance section; no software behaviour depends on them."
+ },
+ "SPARQL12-O29": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Triple terms with plain, xsd:string, language and integer objects, serialised as JSON results",
+   "text": "PREFIX : <http://example.org/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT ?plain ?str ?t1 ?t2 ?t3 ?t4 WHERE {\n  BIND(\"x\" AS ?plain)\n  BIND(\"x\"^^xsd:string AS ?str)\n  BIND(TRIPLE(:a, :p, \"x\") AS ?t1)\n  BIND(TRIPLE(:a, :q, \"y\"^^xsd:string) AS ?t2)\n  BIND(TRIPLE(:a, :r, \"z\"@en) AS ?t3)\n  BIND(TRIPLE(:a, :s, 5) AS ?t4)\n}",
+   "file": "cases/SPARQL12-O29/q.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena",
+    "version": "6.3.0",
+    "behaviour": "Writes triple terms as nested objects (type triple, value with subject, predicate, object as full term objects); a string literal object has no datatype member, as in the table.",
+    "output": "        \"str\": { \"type\": \"literal\" , \"value\": \"x\" } ,\n            \"object\":   { \"type\": \"literal\" , \"value\": \"y\" }",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: nested term objects, no datatype member for xsd:string.",
+    "output": "\"str\":{\"type\":\"literal\",\"value\":\"x\"},\"t1\" ... \"t2\":{\"type\":\"triple\",\"value\":{\"subject\":{\"type\":\"uri\",\"value\":\"http://example.org/a\"},\"predicate\":{\"type\":\"uri\",\"value\":\"http://example.org/q\"},\"object\":{\"type\":\"literal\",\"value\":\"y\"}}}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines that can write triple terms in SPARQL results JSON encode the parts recursively as full term objects and, like the table, leave out the datatype for xsd:string literals, unlike example 5.2 which prints it; RDF4J 5.3.2 was left out because it still writes triple terms as urn:rdf4j:triple URIs, an unrelated older design."
+ },
+ "XPATH-FUNCTIONS-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "cosine of negative zero",
+   "text": "math:cos(0e0)\nmath:cos(0)\nmath:cos(-0.0e0)\nmath:cos(xs:double('-0'))\n1 div math:cos(-0.0e0)\nmath:cos(xs:double('INF'))\nmath:sin(-0.0e0)\n1 div math:sin(-0.0e0)",
+   "file": "cases/XPATH-FUNCTIONS-O1/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "math:cos of positive or negative zero returns 1 (IEEE cosine), not the argument.",
+    "output": "math:cos(0e0)  =>  1\nmath:cos(-0.0e0)  =>  1\n1 div math:cos(-0.0e0)  =>  1",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: returns 1.0.",
+    "output": "math:cos(0e0)  =>  1.0\nmath:cos(-0.0e0)  =>  1.0\n1 div math:cos(-0.0e0)  =>  1.0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines return 1 for math:cos(-0.0e0), as the examples and IEEE say, not the argument value that the Notes claim, so the Notes sentence is silently ignored."
+ },
+ "XPATH-FUNCTIONS-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "dayTimeDuration divided by dayTimeDuration and by a number",
+   "text": "xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')\nxs:dayTimeDuration('P1D') div xs:dayTimeDuration('PT8H')\nxs:dayTimeDuration('PT10H') div 2\nxs:dayTimeDuration('PT10H') * 2\n(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:decimal\n(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:dayTimeDuration\n(xs:dayTimeDuration('PT10H') div 2) instance of xs:dayTimeDuration\nxs:dayTimeDuration('PT1S') div xs:dayTimeDuration('PT3S')",
+   "file": "cases/XPATH-FUNCTIONS-O3/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Duration div duration gives an xs:decimal (5), duration div number gives a duration (PT5H).",
+    "output": "xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')  =>  5\nxs:dayTimeDuration('PT10H') div 2  =>  PT5H\n(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:decimal  =>  true\n(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:dayTimeDuration  =>  false\n(xs:dayTimeDuration('PT10H') div 2) instance of xs:dayTimeDuration  =>  true",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same.",
+    "output": "xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')  =>  Decimal('5')\nxs:dayTimeDuration('PT10H') div 2  =>  DayTimeDuration(seconds=18000)\n(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:decimal  =>  True\n(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:dayTimeDuration  =>  False\n(xs:dayTimeDuration('PT10H') div 2) instance of xs:dayTimeDuration  =>  True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Dividing two day-time durations returns a decimal in both engines, matching the function signature and not the 'returns a duration' wording of the summary and rules."
+ },
+ "XPATH-FUNCTIONS-O5": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "the gYearMonth-equal example, and comparison with an explicit time zone",
+   "text": "implicit-timezone()\nxs:gYearMonth(\"1986-02\") eq xs:gYearMonth(\"1986-03\")\nxs:gYearMonth(\"1986-03\") eq xs:gYearMonth(\"1986-03-05:00\")\nxs:gYearMonth(\"1986-03\") eq xs:gYearMonth(\"1986-03-04:00\")\nxs:gYearMonth(\"1986-03\") eq xs:gYearMonth(\"1986-03Z\")\nxs:gYearMonth(\"1986-02\") ne xs:gYearMonth(\"1986-03-05:00\")",
+   "file": "cases/XPATH-FUNCTIONS-O5/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "With implicit time zone set to -05:00: the example returns false; 1986-03 equals 1986-03-05:00 (so the second instant carries the implicit zone).",
+    "output": "implicit-timezone()  =>  -PT5H\nxs:gYearMonth(\"1986-02\") eq xs:gYearMonth(\"1986-03\")  =>  false\nxs:gYearMonth(\"1986-03\") eq xs:gYearMonth(\"1986-03-05:00\")  =>  true",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "The example also returns false, but elementpath ignores the implicit time zone here: 1986-03 equals 1986-03Z and not 1986-03-05:00 even with the zone set to -05:00 (its own flaw, not related to the passage).",
+    "output": "# context implicit timezone -05:00\nxs:gYearMonth(\"1986-02\") eq xs:gYearMonth(\"1986-03\")  =>  False\nxs:gYearMonth(\"1986-03\") eq xs:gYearMonth(\"1986-03-05:00\")  =>  False\nxs:gYearMonth(\"1986-03\") eq xs:gYearMonth(\"1986-03Z\")  =>  True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The example's result (false) is the same in both engines; the missing time zone on the second printed instant is only a slip in the explanation, and elementpath's different handling of the implicit time zone is an unrelated bug."
+ },
+ "XPATH-FUNCTIONS-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "dateTime, date and time subtraction",
+   "text": "xs:dateTime(\"2000-10-30T06:12:00-05:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")\nxs:date(\"2000-10-30\") - xs:date(\"1999-11-28\")\nxs:time(\"11:12:00\") - xs:time(\"21:30:00-05:00\")\nxs:dateTime(\"2000-01-01T00:00:00Z\") - xs:dateTime(\"2001-01-01T00:00:00Z\")\nxs:dateTime(\"2001-01-01T00:00:00Z\") - xs:dateTime(\"2000-01-01T00:00:00Z\")",
+   "file": "cases/XPATH-FUNCTIONS-O6/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Computes first argument minus second: positive when the first is later (P366D, P337DT2H12M).",
+    "output": "xs:dateTime(\"2000-10-30T06:12:00-05:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")  =>  P337DT2H12M\nxs:dateTime(\"2001-01-01T00:00:00Z\") - xs:dateTime(\"2000-01-01T00:00:00Z\")  =>  P366D",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same, in seconds (31622400 = 366 days).",
+    "output": "xs:dateTime(\"2000-10-30T06:12:00-05:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")  =>  DayTimeDuration(seconds=29124720)\nxs:dateTime(\"2001-01-01T00:00:00Z\") - xs:dateTime(\"2000-01-01T00:00:00Z\")  =>  DayTimeDuration(seconds=31622400)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines subtract the second argument's instant from the first's, the obvious reading, although the table and the summary literally say 'starting instant of $arg2 and the starting instant of $arg2'."
+ },
+ "XPATH-FUNCTIONS-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "dateTime subtraction across zones, month lengths and year 0",
+   "text": "xs:dateTime(\"2000-10-30T06:12:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")\nxs:dateTime(\"2000-03-01T00:00:00Z\") - xs:dateTime(\"2000-02-01T00:00:00Z\")\nxs:dateTime(\"2001-03-01T00:00:00Z\") - xs:dateTime(\"2001-02-01T00:00:00Z\")\nxs:dateTime(\"2000-01-01T00:00:00-14:00\") - xs:dateTime(\"2000-01-01T00:00:00+14:00\")\nxs:dateTime(\"2000-01-01T24:00:00Z\") - xs:dateTime(\"2000-01-01T00:00:00Z\")\nxs:dateTime(\"-0001-01-01T00:00:00Z\") - xs:dateTime(\"0001-01-01T00:00:00Z\")\nxs:dateTime(\"0000-01-01T00:00:00Z\") - xs:dateTime(\"-0001-01-01T00:00:00Z\")\nxs:dateTime(\"2000-01-01T00:00:00.5Z\") - xs:dateTime(\"1999-12-31T23:59:59.25Z\")\n(xs:dateTime(\"2000-03-01T00:00:00Z\") - xs:dateTime(\"2000-02-01T00:00:00Z\")) + xs:dateTime(\"2000-02-01T00:00:00Z\")",
+   "file": "cases/XPATH-FUNCTIONS-O8/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Gives the plain elapsed time between the two instants (P29D, P28D, P1DT4H); year -0001 handled as XSD 1.1 (P-731D).",
+    "output": "xs:dateTime(\"2000-03-01T00:00:00Z\") - xs:dateTime(\"2000-02-01T00:00:00Z\")  =>  P29D\nxs:dateTime(\"2001-03-01T00:00:00Z\") - xs:dateTime(\"2001-02-01T00:00:00Z\")  =>  P28D\nxs:dateTime(\"2000-01-01T00:00:00-14:00\") - xs:dateTime(\"2000-01-01T00:00:00+14:00\")  =>  P1DT4H\nxs:dateTime(\"-0001-01-01T00:00:00Z\") - xs:dateTime(\"0001-01-01T00:00:00Z\")  =>  -P731D\nxs:dateTime(\"0000-01-01T00:00:00Z\") - xs:dateTime(\"-0001-01-01T00:00:00Z\")  =>  P365D\n(xs:dateTime(\"2000-03-01T00:00:00Z\") - xs:dateTime(\"2000-02-01T00:00:00Z\")) + xs:dateTime(\"2000-02-01T00:00:00Z\")  =>  2000-03-01T00:00:00Z",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same elapsed times (2505600 s = 29 days, 2419200 s, 100800 s); year -0001 handled as XSD 1.0 (366 days), a difference of year numbering, not of the algorithm.",
+    "output": "xs:dateTime(\"2000-03-01T00:00:00Z\") - xs:dateTime(\"2000-02-01T00:00:00Z\")  =>  DayTimeDuration(seconds=2505600)\nxs:dateTime(\"2001-03-01T00:00:00Z\") - xs:dateTime(\"2001-02-01T00:00:00Z\")  =>  DayTimeDuration(seconds=2419200)\nxs:dateTime(\"2000-01-01T00:00:00-14:00\") - xs:dateTime(\"2000-01-01T00:00:00+14:00\")  =>  DayTimeDuration(seconds=100800)\nxs:dateTime(\"-0001-01-01T00:00:00Z\") - xs:dateTime(\"0001-01-01T00:00:00Z\")  =>  DayTimeDuration(seconds=-31622400)\nxs:dateTime(\"0000-01-01T00:00:00Z\") - xs:dateTime(\"-0001-01-01T00:00:00Z\")  =>  ERROR ElementPathValueError: 'xs:dateTime' constructor function at line 1, column 4: [err:FORG0001] year '0000' is an illegal value for XSD 1.0\n(xs:dateTime(\"2000-03-01T00:00:00Z\") - xs:dateTime(\"2000-02-01T00:00:00Z\")) + xs:dateTime(\"2000-02-01T00:00:00Z\")  =>  ERROR ElementPathTypeError: '+' operator at line 1, column 77: [err:XPTY0004] cannot add <class 'elementpath.datatypes.datetime.DateTime10'> to <class 'elementpath.datatypes.date",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Appendix E only defines adding a duration, but both engines return the same elapsed time for ordinary dates and zones; only dates before year 1 differ, because of XSD 1.0 versus 1.1 year numbering."
+ },
+ "XPATH-FUNCTIONS-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "cast dateTime with zone -00:30 to date, and the recipe run as XQuery",
+   "text": "xs:date(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))\nxs:date(xs:dateTime(\"2000-01-01T00:00:00+00:30\"))\nxs:date(xs:dateTime(\"2000-01-01T00:00:00-01:30\"))\ntimezone-from-dateTime(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))\ntimezone-from-date(xs:date(xs:dateTime(\"2000-01-01T00:00:00-00:30\")))\nxs:time(xs:dateTime(\"2000-01-01T10:00:00-00:30\"))\nxs:gYear(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))\n--- recipe.xq run in Saxon: -PT30M gives +00:30",
+   "file": "cases/XPATH-FUNCTIONS-O12/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Casting keeps the zone -00:30. The recipe from the specification, run as a query, gives +00:30 for -PT30M.",
+    "output": "xs:date(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))  =>  2000-01-01-00:30\ntimezone-from-dateTime(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))  =>  -PT30M\ntimezone-from-date(xs:date(xs:dateTime(\"2000-01-01T00:00:00-00:30\")))  =>  -PT30M\n-PT30M => +00:30 PT30M => +00:30 -PT1H30M => -01:30 PT0S => +00:00",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Casting keeps the zone -00:30 (-1800 seconds).",
+    "output": "xs:date(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))  =>  Date10(2000, 1, 1, tzinfo=Timezone(datetime.timedelta(days=-1, seconds=84600)))\ntimezone-from-dateTime(xs:dateTime(\"2000-01-01T00:00:00-00:30\"))  =>  DayTimeDuration(seconds=-1800)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The recipe in the specification really does turn -00:30 into +00:30 when run, but neither engine casts that way: both keep the correct zone -00:30."
+ },
+ "XPATH-FUNCTIONS-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "the distinct-values example as printed and with balanced parentheses",
+   "text": "distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001', xs:double( '1.00000000001'))\ndistinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001')))\ncount(distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001'))))",
+   "file": "cases/XPATH-FUNCTIONS-O13/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "The printed expression is a syntax error; the corrected one returns two distinct values.",
+    "output": "distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001', xs:double( '1.00000000001'))  =>  Static error near {....00000000001'))) return str...} at char 128 of file:./    XPST0003  expected \")\", found \"return\" Static error(s) in quer\ncount(distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001'))))  =>  2",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: the printed expression is rejected, the corrected one gives two values.",
+    "output": "distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001', xs:double( '1.00000000001'))  =>  ERROR ElementPathTypeError: 'xs:decimal' constructor function at line 1, column 39: [err:XPST0017] Too many arguments: expected at most 1 argument\ncount(distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001'))))  =>  2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The printed example does not parse in either engine; with the parenthesis fixed both return two distinct values, so the slip is purely typographic."
+ },
+ "XPATH-FUNCTIONS-O14": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "union type V and its restriction W with a pattern, cast both ways (schema-aware)",
+   "text": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\" elementFormDefault=\"qualified\">\n  <xs:simpleType name=\"V\"><xs:union memberTypes=\"xs:short xs:negativeInteger\"/></xs:simpleType>\n  <xs:simpleType name=\"W\"><xs:restriction base=\"t:V\"><xs:pattern value=\"-?\\d\\d\"/></xs:restriction></xs:simpleType>\n  <xs:element name=\"r\" type=\"xs:string\"/>\n</xs:schema>\n\"12\" cast as t:V\n\"123\" cast as t:V\n\"-123\" cast as t:V\n\"-100000\" cast as t:V\n\"12\" cast as t:W\n\"123\" cast as t:W\n\"123\" castable as t:V\n\"123\" castable as t:W",
+   "file": "cases/XPATH-FUNCTIONS-O14/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "elementpath with xmlschema",
+    "version": "5.1.4 / 4.3.2",
+    "behaviour": "\"123\" cast as V succeeds (123); \"123\" cast as W fails on the pattern, as the example intends for W.",
+    "output": "\"123\" cast as t:V  =>  123\n\"123\" cast as t:W  =>  ERROR ElementPathValueError: 'cast' expression at line 1, column 7: [err:FORG0001] failed validating '123' with XsdPa\n\"123\" castable as t:V  =>  True\n\"123\" castable as t:W  =>  False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Only one schema-aware engine was available (Saxon-HE has no user-defined schema types); it confirms that the error in the example belongs to W and not V, so the example's wrong type name is a typo."
+ },
+ "XPATH-FUNCTIONS-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "xs:date with time zone +8:00 versus +08:00",
+   "text": "xs:date(\"2005-02-28+8:00\")\nxs:date(\"2005-02-28+08:00\")\ntimezone-from-date(xs:date(\"2005-02-28+08:00\"))\nxs:date(\"2005-02-28+8:00\") castable as xs:date\nxs:date(\"2005-02-28+08:00\") castable as xs:date",
+   "file": "cases/XPATH-FUNCTIONS-O15/exprs.txt"
+  },
+  "impls": [
+   {
+    "tool": "Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Rejects 2005-02-28+8:00 as invalid (zone hour needs two digits), accepts +08:00 and gives PT8H.",
+    "output": "xs:date(\"2005-02-28+8:00\")  =>  Warning on line 1 column 32 of file:./:   SXWN9027  Evaluation will always throw a dynamic error: Invalid date \"2005-02-28+8:00\"   (Timezone hour must be two digits) \nxs:date(\"2005-02-28+08:00\")  =>  2005-02-28+08:00\ntimezone-from-date(xs:date(\"2005-02-28+08:00\"))  =>  PT8H",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "5.1.4",
+    "behaviour": "Same: rejects +8:00, accepts +08:00, zone 28800 seconds.",
+    "output": "xs:date(\"2005-02-28+8:00\")  =>  ERROR ElementPathValueError: 'xs:date' constructor function at line 1, column 4: [err:FORG0001] Invalid datetime string '2005-02-28+8:00' for <class 'elementpath.datatypes.datetim\nxs:date(\"2005-02-28+08:00\")  =>  Date10(2005, 2, 28, tzinfo=Timezone(datetime.timedelta(seconds=28800)))\ntimezone-from-date(xs:date(\"2005-02-28+08:00\"))  =>  DayTimeDuration(seconds=28800)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines reject the example's lexical form 2005-02-28+8:00 and accept +08:00, so only the printed example is wrong."
+ }
+}

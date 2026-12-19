@@ -1,0 +1,6 @@
+A. exchange waiting for client input, 3 POSTs with nothing new (call 1) => response {} | state active step a sequence 1
+A. exchange waiting for client input, 3 POSTs with nothing new (call 2) => response {} | state active step a sequence 2
+A. exchange waiting for client input, 3 POSTs with nothing new (call 3) => response {} | state active step a sequence 3
+B. step that completes immediately, then a 2nd POST to the completed exchange (call 1) => response {} | state complete step a sequence 1
+B. step that completes immediately, then a 2nd POST to the completed exchange (call 2) => ERROR NotAllowedError "Exchange is complete" httpStatus 403
+C. two steps, no input needed (a->b), single POST (call 1) => response {} | state complete step b sequence 2

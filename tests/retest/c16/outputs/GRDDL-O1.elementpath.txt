@@ -1,0 +1,4 @@
+== cases/GRDDL-O1.xpath.txt
+elementpath 4.8.0 ERROR ElementPathSyntaxError '(end)' end at line 3, column 34: [err:XPST0003] unexpected end of source
+== cases/GRDDL-O1.xpath.repaired.txt
+elementpath 4.8.0 OK 2 elements

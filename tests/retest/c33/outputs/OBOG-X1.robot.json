@@ -1,0 +1,39 @@
+{
+  "graphs" : [ {
+    "id" : "http://example.org/g",
+    "nodes" : [ {
+      "id" : "http://example.org/C",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://example.org/D",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://example.org/P",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "http://example.org/I",
+      "type" : "INDIVIDUAL"
+    }, {
+      "id" : "http://example.org/J",
+      "type" : "INDIVIDUAL"
+    } ],
+    "edges" : [ {
+      "sub" : "http://example.org/I",
+      "pred" : "type",
+      "obj" : "http://example.org/C"
+    }, {
+      "sub" : "http://example.org/I",
+      "pred" : "http://example.org/P",
+      "obj" : "http://example.org/J"
+    } ],
+    "domainRangeAxioms" : [ {
+      "predicateId" : "http://example.org/P",
+      "allValuesFromEdges" : [ {
+        "sub" : "http://example.org/C",
+        "pred" : "http://example.org/P",
+        "obj" : "http://example.org/D"
+      } ]
+    } ]
+  } ]
+}

@@ -1,0 +1,78 @@
+== data a-2first  patch ul-all
+RESULT: applied OK
+_:Nebb5043d9ac04b96bc679a78c1641867 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:f7c6e5efd809542338784cfe127e74bd4b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+== data a-2first  patch ul-0
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:first
+== data a-2first  patch ul-end
+RESULT: applied OK
+_:N5f7ac46d535542f08375a37369a31e7b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:f991843dc01c145769ca3e7369094b9adb1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N5f7ac46d535542f08375a37369a31e7b .
+== data b-2rest  patch ul-all
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:rest
+== data b-2rest  patch ul-0
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:rest
+== data b-2rest  patch ul-end
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:rest
+== data c-extratype  patch ul-all
+RESULT: applied OK
+_:f1e25530d07454e05bbbaf406347a902bb1 <http://example.org/note> "x" .
+_:f1e25530d07454e05bbbaf406347a902bb1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+== data c-extratype  patch ul-0
+RESULT: applied OK
+_:f2f642838f64b4ce3a44a14a74a2a5539b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:f2f642838f64b4ce3a44a14a74a2a5539b1 <http://example.org/note> "x" .
+== data c-extratype  patch ul-end
+RESULT: applied OK
+_:N4813ed7724364ed3a1706e22cbcc4719 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:f617823215a3545929526b1b1b6069175b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:N4813ed7724364ed3a1706e22cbcc4719 .
+== data d-cycle  patch ul-all
+TIMEOUT after 20 s (no result, loops forever)
+== data d-cycle  patch ul-0
+RESULT: applied OK
+_:N7ad43998dc984c1eafefcb05de2febc8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:f7a25f128a90f4f2ba6d2b8a6be3926e3b1 .
+_:N7ad43998dc984c1eafefcb05de2febc8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+== data d-cycle  patch ul-end
+RESULT: FAILED: MalformedListError Item 1 has not exactly one rdf:rest
+== data e-notlist  patch ul-all
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:rest
+== data e-notlist  patch ul-0
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:first
+== data e-notlist  patch ul-end
+RESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:rest
+== data f-iritail  patch ul-all
+RESULT: FAILED: MalformedListError Item 1 has not exactly one rdf:rest
+== data f-iritail  patch ul-0
+RESULT: applied OK
+_:N4b16622f35ef4983994d33f2e7847f9b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/s> <http://example.org/p> _:N4b16622f35ef4983994d33f2e7847f9b .
+== data f-iritail  patch ul-end
+RESULT: FAILED: MalformedListError Item 1 has not exactly one rdf:first
+== data g-nil  patch ul-all
+RESULT: applied OK
+_:N32a2811dc1214838b01335dd5263049e <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:N32a2811dc1214838b01335dd5263049e <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+== data g-nil  patch ul-0
+RESULT: FAILED: OutOfBoundUpdateListError imax (0) is greater than the length (0)
+== data g-nil  patch ul-end
+RESULT: FAILED: OutOfBoundUpdateListError imin (1) is greater than the length (0)
+== data h-wellformed  patch ul-all
+RESULT: applied OK
+_:f0bb5fddfd6d94eebb99c6940a90e0bd0b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:f0bb5fddfd6d94eebb99c6940a90e0bd0b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:f0bb5fddfd6d94eebb99c6940a90e0bd0b3 .
+== data h-wellformed  patch ul-0
+RESULT: applied OK
+_:N906e1469fc454fe6b9a4e1b6d3d413f7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/s> <http://example.org/p> _:N906e1469fc454fe6b9a4e1b6d3d413f7 .
+== data h-wellformed  patch ul-end
+RESULT: applied OK
+<http://example.org/s> <http://example.org/p> _:f003fe9cef953427d9ebd7f639c0e5686b1 .
+_:N827caab0ffdc4640a28cd4c005d7e68b <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+== data i-literal-rest  patch ul-all
+RESULT: FAILED: MalformedListError Item 1 has not exactly one rdf:rest
+== data i-literal-rest  patch ul-0
+RESULT: applied OK
+_:N210ca02547a74f2ea6ff5349378a8ac7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/s> <http://example.org/p> _:N210ca02547a74f2ea6ff5349378a8ac7 .
+== data i-literal-rest  patch ul-end
+RESULT: FAILED: MalformedListError Item 1 has not exactly one rdf:first

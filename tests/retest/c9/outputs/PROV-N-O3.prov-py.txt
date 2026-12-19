@@ -1,0 +1,68 @@
+prov 3.3.1
+## cases/PROV-N-O3.default_first.provn
+-- PROV-N out
+document
+  default <http://example.org/default/>
+  prefix ex <http://example.org/>
+  
+  entity(ex:foo)
+  entity(bar)
+endDocument
+-- Turtle out
+@prefix : <http://example.org/default/> .
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+:bar a prov:Entity .
+
+ex:foo a prov:Entity .
+
+
+## cases/PROV-N-O3.ex37.provn
+-- PROV-N out
+document
+  default <http://example.org/default>
+  prefix ex <http://example.org/>
+  
+  entity(ex:foo?a\=1)
+  entity(ex:\-)
+  entity(ex:?fred\=fish%20soup)
+  used(a1, e1, -)
+  used(\-; a1, e1, -)
+endDocument
+-- Turtle out
+@prefix : <http://example.org/default> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<http://example.org/-> a prov:Entity .
+
+<http://example.org/?fred=fish%20soup> a prov:Entity .
+
+:a1 prov:qualifiedUsage :- ;
+    prov:used :e1 .
+
+<http://example.org/foo?a=1> a prov:Entity .
+
+:- a prov:Usage ;
+    prov:entity :e1 .
+
+
+## cases/PROV-N-O3.prefix_first.provn
+-- PROV-N out
+document
+  default <http://example.org/default/>
+  prefix ex <http://example.org/>
+  
+  entity(ex:foo)
+  entity(bar)
+endDocument
+-- Turtle out
+@prefix : <http://example.org/default/> .
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+:bar a prov:Entity .
+
+ex:foo a prov:Entity .
+
+

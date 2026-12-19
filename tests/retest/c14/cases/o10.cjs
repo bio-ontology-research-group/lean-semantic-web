@@ -1,0 +1,10 @@
+const urlTemplate = require('url-template'), UriTemplate = require('uri-templates');
+const Ajv = require('<work>/newdefects/new-data/ajv/node_modules/ajv');
+const fs=require('fs'); const ver = n => JSON.parse(fs.readFileSync(__dirname+'/node_modules/'+n+'/package.json')).version;
+console.log('node url-template', ver('url-template'), '| uri-templates', ver('uri-templates'), '| ajv', require('<work>/newdefects/new-data/ajv/node_modules/ajv/package.json').version);
+const t32 = 'http://example.org/weather/{?lat,long}', t40 = 'https://mything.example.com/properties{?unitSystem}';
+console.log('Ex32 lat=35,long=139 ->', urlTemplate.parseTemplate(t32).expand({lat:35,long:139}), '| uri-templates:', new UriTemplate(t32).fill({lat:35,long:139}));
+console.log('Ex32 lat=35,lon=139  ->', urlTemplate.parseTemplate(t32).expand({lat:35,lon:139}), '| uri-templates:', new UriTemplate(t32).fill({lat:35,lon:139}));
+console.log('Ex40 unitSystem=metric ->', urlTemplate.parseTemplate(t40).expand({unitSystem:'metric'}), '| uri-templates:', new UriTemplate(t40).fill({unitSystem:'metric'}));
+const v = new Ajv().compile({type:'string', enum:['metric_value','imperial_value','uscustomary_value']});
+for (const x of ['metric','metric_value']) console.log('Ex40 value', JSON.stringify(x), 'against the uriVariables schema:', v(x) ? 'VALID' : 'INVALID (' + v.errors[0].message + ')');

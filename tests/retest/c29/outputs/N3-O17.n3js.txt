@@ -1,0 +1,2 @@
+N3-O17_diagnosis_example.n3 ERROR Undefined prefix ":" on line 5.
+N3-O17_semantics_example.n3 ERROR Undefined prefix ":" on line 1.

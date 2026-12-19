@@ -1,0 +1,12 @@
+### HL7 validator 7.0.10 on Observation whose valueQuantity carries a modifierExtension
+*FAILURE*: 1 errors, 0 warnings, 0 notes
+  Error @ Observation.value[x] (line 1, col232): Unrecognized property 'modifierExtension'
+### HAPI writer on same input
+[main] WARN ca.uhn.fhir.parser.LenientErrorHandler - Unknown element 'modifierExtension' found while parsing
+        fhir:Observation.valueQuantity  [ fhir:Quantity.unit   [ fhir:value  "lbs" ];
+                                          fhir:Quantity.value  [ fhir:value  "185"^^xsd:decimal ]
+### HAPI writer on component-modext
+        fhir:Observation.component  [ fhir:Observation.component.code
+                                      fhir:null.modifierExtension  [ fhir:Extension.url           [ fhir:value
+                                                                                       "http://example.org/fhir/StructureDefinition/anti-component"^^xsd:anyURI ];
+        fhir:Observation.component  [ fhir:Observation.component.code

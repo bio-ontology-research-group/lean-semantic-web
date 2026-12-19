@@ -1,0 +1,6 @@
+rdflib 7.6.0 triples 631
+properties with rdfs:range rdfs:Literal: 22
+term sections in HTML: 75
+of these, HTML section shows a Range row: 0
+HTML shows no Range row for 22 : accountName, age, aimChatID, birthday, dnaChecksum, familyName, family_name, firstName, geekcode, gender, icqChatID, jabberID, lastName, mbox_sha1sum, msnChatID, myersBriggs, name, plan, skypeID, status, surname, yahooChatID
+control: of 33 properties with a non-Literal range, HTML shows a Range row for 33

@@ -1,0 +1,6 @@
+What 29 not a dcterms property: []
+Who 4 not a dcterms property: []
+When 9 not a dcterms property: []
+How 12 not a dcterms property: []
+listed in Table 2: 54 plus dct:provenance = 55 ; dcterms properties in the saved DCMI file: 55
+properties not in Table 2: ['provenance']

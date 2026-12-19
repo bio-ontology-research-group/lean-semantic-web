@@ -1,0 +1,235 @@
+PREFIX fhir: <http://hl7.org/fhir/> 
+PREFIX fhirvs: <http://hl7.org/fhir/ValueSet/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+<Element> EXTENDS @<Base> CLOSED {   
+
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:id @<string>?; 
+    fhir:extension @<OneOrMore_Extension>?; 
+}  
+# Definition of an element in a resource or extension
+<OneOrMore_Coding> CLOSED {
+    rdf:first @<Coding>  ;
+    rdf:rest [rdf:nil] OR @<OneOrMore_Coding> 
+}
+
+<Meta> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:Meta]?;
+
+    fhir:versionId @<id>?; 
+    fhir:lastUpdated @<instant>?; 
+    fhir:source @<uri>?; 
+    fhir:profile @<OneOrMore_canonical>?; 
+    fhir:security @<OneOrMore_Coding>?; 
+    fhir:tag @<OneOrMore_Coding>?; 
+}  
+# Common Interface declaration for definitional resources
+<DataType> EXTENDS @<Element> CLOSED {   
+
+
+}  
+# Clinical issue with action
+<id> EXTENDS @<string> CLOSED {   
+
+    a [fhir:id]?;
+
+}  
+# Primitive Type instant
+<string> EXTENDS @<PrimitiveType> CLOSED {   
+
+    a [fhir:string]?;
+
+    fhir:v xsd:string MAXLENGTH 1048576?; 
+}  
+# Primitive Type time
+<PrimitiveType> EXTENDS @<DataType> CLOSED {   
+
+
+}  
+# An action that is being or was performed on an individual or entity
+<decimal> EXTENDS @<PrimitiveType> CLOSED {   
+
+    a [fhir:decimal]?;
+
+    fhir:v xsd:decimal OR xsd:double?; 
+}  
+# Primitive Type id
+<uri> EXTENDS @<PrimitiveType> CLOSED {   
+
+    a [fhir:uri]?;
+
+    fhir:v xsd:anyURI?; 
+}  
+# Primitive Type url
+<code> EXTENDS @<string> CLOSED {   
+
+    a [fhir:code]?;
+
+}  
+# Primitive Type date
+<Quantity> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:Quantity]?;
+
+    fhir:value @<decimal>?; 
+    fhir:comparator @<code> AND
+    	{fhir:v @fhirvs:quantity-comparator}?; 
+    fhir:unit @<string>?; 
+    fhir:system @<uri>?; 
+    fhir:code @<code>?; 
+}  
+# A structured set of questions
+<CodeableConcept> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:CodeableConcept]?;
+
+    a NONLITERAL*;
+    fhir:coding @<OneOrMore_Coding>?; 
+    fhir:text @<string>?; 
+}  
+# Reference to a resource or a concept
+<Coding> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:Coding]?;
+
+    a NONLITERAL?;
+    fhir:system @<uri>?; 
+    fhir:version @<string>?; 
+    fhir:code @<code>?; 
+    fhir:display @<string>?; 
+    fhir:userSelected @<boolean>?; 
+}  
+# A clinical or business level record of information being transmitted or shared
+<Observation> EXTENDS @<DomainResource> CLOSED {   
+
+    a [fhir:Observation]?;
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:identifier @<OneOrMore_Identifier>?; 
+    fhir:instantiates (@<canonical>  AND {fhir:link @<ObservationDefinition> })  OR 
+    			(@<Reference>  AND {fhir:link @<ObservationDefinition> })  ?; 
+    fhir:basedOn @<OneOrMore_Reference_CarePlan_OR_DeviceRequest_OR_ImmunizationRecommendation_OR_MedicationRequest_OR_NutritionOrder_OR_ServiceRequest>?; 
+    fhir:triggeredBy @<OneOrMore_Observation.triggeredBy>?; 
+    fhir:partOf @<OneOrMore_Reference_GenomicStudy_OR_ImagingStudy_OR_Immunization_OR_MedicationAdministration_OR_MedicationDispense_OR_MedicationStatement_OR_Procedure>?; 
+    fhir:status @<code> AND
+    	{fhir:v @fhirvs:observation-status}; 
+    fhir:category @<OneOrMore_CodeableConcept>?; 
+    fhir:code @<CodeableConcept>; 
+    fhir:subject @<Reference> AND {fhir:link 
+    			@<BiologicallyDerivedProduct> OR 
+    			@<Device> OR 
+    			@<Group> OR 
+    			@<Location> OR 
+    			@<Medication> OR 
+    			@<NutritionProduct> OR 
+    			@<Organization> OR 
+    			@<Patient> OR 
+    			@<Practitioner> OR 
+    			@<Procedure> OR 
+    			@<Substance> ? }?; 
+    fhir:focus @<OneOrMore_Reference_Resource>?; 
+    fhir:encounter @<Reference> AND {fhir:link 
+    			@<Encounter> ? }?; 
+    fhir:effective @<dateTime>  OR 
+    			@<Period>  OR 
+    			@<Timing>  OR 
+    			@<instant>  ?; 
+    fhir:issued @<instant>?; 
+    fhir:performer @<OneOrMore_Reference_CareTeam_OR_Organization_OR_Patient_OR_Practitioner_OR_PractitionerRole_OR_RelatedPerson>?; 
+    fhir:value @<Quantity>  OR 
+    			@<CodeableConcept>  OR 
+    			@<string>  OR 
+    			@<boolean>  OR 
+    			@<integer>  OR 
+    			@<Range>  OR 
+    			@<Ratio>  OR 
+    			@<SampledData>  OR 
+    			@<time>  OR 
+    			@<dateTime>  OR 
+    			@<Period>  OR 
+    			@<Attachment>  OR 
+    			(@<Reference>  AND {fhir:link @<MolecularSequence> })  ?; 
+    fhir:dataAbsentReason @<CodeableConcept>?; 
+    fhir:interpretation @<OneOrMore_CodeableConcept>?; 
+    fhir:note @<OneOrMore_Annotation>?; 
+    fhir:bodySite @<CodeableConcept>?; 
+    fhir:bodyStructure @<Reference> AND {fhir:link 
+    			@<BodyStructure> ? }?; 
+    fhir:method @<CodeableConcept>?; 
+    fhir:specimen @<Reference> AND {fhir:link 
+    			@<Group> OR 
+    			@<Specimen> ? }?; 
+    fhir:device @<Reference> AND {fhir:link 
+    			@<Device> OR 
+    			@<DeviceMetric> ? }?; 
+    fhir:referenceRange @<OneOrMore_Observation.referenceRange>?; 
+    fhir:hasMember @<OneOrMore_Reference_MolecularSequence_OR_Observation_OR_QuestionnaireResponse>?; 
+    fhir:derivedFrom @<OneOrMore_Reference_DocumentReference_OR_GenomicStudy_OR_ImagingSelection_OR_ImagingStudy_OR_MolecularSequence_OR_Observation_OR_QuestionnaireResponse>?; 
+    fhir:component @<OneOrMore_Observation.component>?; 
+}  
+# Definition of an observation
+<DomainResource> EXTENDS @<ResourceBase> CLOSED {   
+
+    a [fhir:DomainResource]?;
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:text @<Narrative>?; 
+    fhir:contained @<OneOrMore_Resource>?; 
+    fhir:extension @<OneOrMore_Extension>?; 
+    fhir:modifierExtension @<OneOrMore_Extension>?; 
+}  
+# How the medication is/was taken or should be taken
+<Base> {}
+<ResourceBase> EXTENDS @<Base> CLOSED { fhir:id @<id>?; fhir:meta @<Meta>?; fhir:implicitRules @<uri>?; fhir:language @<code>? }
+# stubs
+<Attachment> {}
+<BiologicallyDerivedProduct> {}
+<BodyStructure> {}
+<Device> {}
+<DeviceMetric> {}
+<Encounter> {}
+<Group> {}
+<Location> {}
+<Medication> {}
+<MolecularSequence> {}
+<Narrative> {}
+<NutritionProduct> {}
+<ObservationDefinition> {}
+<OneOrMore_Annotation> {}
+<OneOrMore_CodeableConcept> {}
+<OneOrMore_Extension> {}
+<OneOrMore_Identifier> {}
+<OneOrMore_Observation.component> {}
+<OneOrMore_Observation.referenceRange> {}
+<OneOrMore_Observation.triggeredBy> {}
+<OneOrMore_Reference_CarePlan_OR_DeviceRequest_OR_ImmunizationRecommendation_OR_MedicationRequest_OR_NutritionOrder_OR_ServiceRequest> {}
+<OneOrMore_Reference_CareTeam_OR_Organization_OR_Patient_OR_Practitioner_OR_PractitionerRole_OR_RelatedPerson> {}
+<OneOrMore_Reference_DocumentReference_OR_GenomicStudy_OR_ImagingSelection_OR_ImagingStudy_OR_MolecularSequence_OR_Observation_OR_QuestionnaireResponse> {}
+<OneOrMore_Reference_GenomicStudy_OR_ImagingStudy_OR_Immunization_OR_MedicationAdministration_OR_MedicationDispense_OR_MedicationStatement_OR_Procedure> {}
+<OneOrMore_Reference_MolecularSequence_OR_Observation_OR_QuestionnaireResponse> {}
+<OneOrMore_Reference_Resource> {}
+<OneOrMore_Resource> {}
+<OneOrMore_canonical> {}
+<Organization> {}
+<Patient> {}
+<Period> {}
+<Practitioner> {}
+<Procedure> {}
+<Range> {}
+<Ratio> {}
+<Reference> {}
+<SampledData> {}
+<Specimen> {}
+<Substance> {}
+<Timing> {}
+<boolean> {}
+<canonical> {}
+<dateTime> {}
+fhirvs:observation-status {}
+fhirvs:quantity-comparator {}
+<instant> {}
+<integer> {}
+<time> {}

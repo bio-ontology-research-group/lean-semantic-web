@@ -1,0 +1,15 @@
+FILE ../cases/O13_dup_root_key.json
+  http://e/s http://e/p "one" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  http://e/s http://e/p "two" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  triples=2
+FILE ../cases/O13_dup_pred_key.json
+  http://e/s http://e/p "one" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  http://e/s http://e/p "two" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  triples=2
+FILE ../cases/O13_empty_lang.json
+  http://e/s http://e/p "x" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  triples=1
+FILE ../cases/O13_uppercase_keys.json
+  ERROR RDFParseException: Unrecognised JSON field name for object: subject=http://e/s predicate=http://e/p fieldname=TYPE [line 1, column 43]
+FILE ../cases/O13_object_not_array.json
+  ERROR RDFParseException: Expected predicate value to start with an array [line 1, column 33]

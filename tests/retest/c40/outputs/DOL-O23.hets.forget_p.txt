@@ -1,0 +1,8 @@
+Reading file file://./cases/DOL-O23.forget_p.dol
+### file name 'file://./cases/DOL-O23.forget_p.dol' does not match library name 'Lforgetp'
+Analyzing library Lforgetp
+logic CASL
+Analyzing spec Both
+Analyzing spec K
+*** Error: AnalysisStructured: Both forget p
+hets-server: user error (Stopped due to errors)

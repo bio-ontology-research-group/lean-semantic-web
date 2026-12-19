@@ -1,0 +1,4 @@
+PREFIX duv: <http://www.w3.org/ns/duv#>
+SELECT ?p (BOUND(?t) AS ?declared_in_file) WHERE {
+  VALUES ?p { duv:performedBy duv:hasFeedback duv:hasRating duv:hasUsage duv:refersTo duv:hasDistributor duv:hasUsageTool }
+  OPTIONAL { ?p a ?t } }

@@ -1,0 +1,505 @@
+{
+ "HTML-RDFA-O8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "HTML+RDFa Example 10 as printed, with the unclosed paragraph",
+   "text": "<!DOCTYPE html>\n<html><body>\n<div vocab=\"http://schema.org/\">\n  <div typeof=\"Person\">\n    <link property=\"rdfa:copy\" href=\"#lennon\"/>\n    <link property=\"rdfa:copy\" href=\"#band\"/>\n  </div>\n  <p resource=\"#lennon\" typeof=\"rdfa:Pattern\"> \n    Name: <span property=\"name\">John Lennon</span>\n  <p>\n  <div resource=\"#band\" typeof=\"rdfa:Pattern\">\n    <div property=\"band\" typeof=\"MusicGroup\">\n      <link property=\"rdfa:copy\" href=\"#beatles\"/>\n    </div>\n  </div>\n  <div resource=\"#beatles\" typeof=\"rdfa:Pattern\">\n    <p>Band: <span property=\"name\">The Beatles</span></p>\n    <p>Size: <span property=\"size\">4</span> players</p>\n  </div>\n</div>\n</body></html>",
+   "file": "cases/HTML-RDFA-O8.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Read the page and produced the graph that Example 11 prints (a Person named John Lennon with a band, a MusicGroup named The Beatles of size 4); the stray second paragraph element changed nothing, and the rdfa:copy chain was followed.",
+    "output": "_:Nc32defccbad946d9aa6172ad0b08ad6f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicGroup> .\n_:N199cc431c9ad4874af6e969ed51dd7a8 <http://schema.org/band> _:Nc32defccbad946d9aa6172ad0b08ad6f .\n_:N199cc431c9ad4874af6e969ed51dd7a8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .\n_:Nc32defccbad946d9aa6172ad0b08ad6f <http://schema.org/size> \"4\" .\n_:N199cc431c9ad4874af6e969ed51dd7a8 <http://schema.org/name> \"John Lennon\" .\n_:Nc32defccbad946d9aa6172ad0b08ad6f <http://schema.org/name> \"The Beatles\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Read the page and produced the graph that Example 11 prints (a Person named John Lennon with a band, a MusicGroup named The Beatles of size 4); the stray second paragraph element changed nothing, and the rdfa:copy chain was followed.",
+    "output": "_:df_0_0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .\n_:df_0_0 <http://schema.org/name> \"John Lennon\" .\n_:df_0_1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicGroup> .\n_:df_0_0 <http://schema.org/band> _:df_0_1 .\n_:df_0_1 <http://schema.org/name> \"The Beatles\" .\n_:df_0_1 <http://schema.org/size> \"4\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Read the page and produced the graph that Example 11 prints (a Person named John Lennon with a band, a MusicGroup named The Beatles of size 4); the stray second paragraph element changed nothing, and the rdfa:copy chain was followed.",
+    "output": "_:g4760 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .\n_:g4760 <http://schema.org/name> \"John Lennon\" .\n_:g4760 <http://schema.org/band> _:g4860 .\n_:g4860 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicGroup> .\n_:g4860 <http://schema.org/name> \"The Beatles\" .\n_:g4860 <http://schema.org/size> \"4\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Three RDFa processors, run on Example 10 exactly as printed (unclosed paragraph included), all produce the graph of Example 11 (plus the vocabulary-usage triple the example leaves out), so the typo has no effect."
+ },
+ "HTML-RDFA-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "body element with property and typeof, no resource, under a html element with resource",
+   "text": "<!DOCTYPE html>\n<html vocab=\"http://schema.org/\" resource=\"http://example.org/doc\">\n<head><title>t</title></head>\n<body property=\"about\" typeof=\"Thing\">\n<span property=\"name\">N</span>\n</body>\n</html>",
+   "file": "cases/HTML-RDFA-O9.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Made the typed resource a fresh blank node, so the page IRI is the subject of schema:about pointing to a blank node that has the type and the name.",
+    "output": "_:Nbe58e5ac4cb84952bd914264b29e7fcd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Thing> .\n<http://example.org/doc> <http://schema.org/about> _:Nbe58e5ac4cb84952bd914264b29e7fcd .\n_:Nbe58e5ac4cb84952bd914264b29e7fcd <http://schema.org/name> \"N\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Took the typed resource to be the new subject (the page IRI): the page itself gets the type, the name and is its own value of schema:about.",
+    "output": "<http://example.org/doc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Thing> .\n<http://example.org/doc> <http://schema.org/about> <http://example.org/doc> .\n<http://example.org/doc> <http://schema.org/name> \"N\" .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same as the JavaScript parser: the page IRI itself is the typed resource.",
+    "output": "<http://example.org/doc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Thing> .\n<http://example.org/doc> <http://schema.org/about> <http://example.org/doc> .\n<http://example.org/doc> <http://schema.org/name> \"N\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One processor makes a blank node the typed resource on a head or body element, the other two use the new subject (the parent object), because the passage speaks only of the new subject.",
+  "summary": "Where a body element has property and typeof but no resource, the two readings of the passage give different graphs: one processor invents a blank node, two use the page IRI."
+ },
+ "HTML-RDFA-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "time element with datatype XMLLiteral or HTML and a datetime attribute",
+   "text": "<!DOCTYPE html>\n<html vocab=\"http://schema.org/\">\n<body>\n<div resource=\"http://example.org/e1\">\n<time property=\"a\" datatype=\"rdf:XMLLiteral\" datetime=\"2013-03-03\">March <b>3rd</b></time>\n<time property=\"b\" datatype=\"rdf:HTML\" datetime=\"2013-03-03\">March <b>3rd</b></time>\n<time property=\"c\" datetime=\"2013-03-03\">March <b>3rd</b></time>\n</div>\n</body>\n</html>",
+   "file": "cases/HTML-RDFA-O11.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Used the datetime value as the literal even though the datatype is rdf:XMLLiteral / rdf:HTML (the lexical form is just the date).",
+    "output": "<http://example.org/e1> <http://schema.org/a> \"2013-03-03\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .\n<http://example.org/e1> <http://schema.org/b> \"2013-03-03\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Same: the datetime attribute value became the XMLLiteral / HTML literal.",
+    "output": "<http://example.org/e1> <http://schema.org/a> \"2013-03-03\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .\n<http://example.org/e1> <http://schema.org/b> \"2013-03-03\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Serialised the element content (\"March <b>3rd</b>\") as the XMLLiteral / HTML literal and ignored datetime.",
+    "output": "<http://example.org/e1> <http://schema.org/a> \"March <b>3rd</b>\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .\n<http://example.org/e1> <http://schema.org/b> \"March <b>3rd</b>\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Two processors let datetime override the content for XMLLiteral and HTML literals, one serialises the children; the text does not say which.",
+  "summary": "With a datatype of rdf:XMLLiteral or rdf:HTML plus a datetime attribute, two processors give the date as the literal and one gives the serialised children."
+ },
+ "HTML-RDFA-O12": {
+  "effect": "untestable",
+  "reason": "Purely editorial: wrong cross-references and inconsistent step numbers in running text. No processor behaviour depends on them; the saved text confirms that the references point to non-existing section numbers (the sections are 5.4.1 and 5.5.1).",
+  "input": {
+   "label": "check of the saved specification text",
+   "text": "Extraction of the cross-references and section headings from the saved HTML+RDFa text (see outputs/editorial-checks.txt): references say \"section 4.4.1\" and \"section 4.5.1\"; the headings are 5.4.1 and 5.5.1; one passage says \"Step #4 through Step #9\", the other \"Step #3 through Step #9\".",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The wrong section numbers (4.4.1, 4.5.1, Section 5.5, Step 3 versus Step 4) are in the saved text, but they are wrong cross-references and no RDFa input can show them."
+ },
+ "HTML-RDFA-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "nested item without itemtype inside an item with itemtype",
+   "text": "<!DOCTYPE html>\n<html><body>\n<div itemscope itemtype=\"http://example.org/vocab/Outer\">\n  <div itemprop=\"child\" itemscope itemtype=\"http://example.org/vocab/Inner\"><span itemprop=\"a\">1</span></div>\n  <div itemprop=\"child2\" itemscope><span itemprop=\"b\">2</span></div>\n</div>\n</body></html>",
+   "file": "cases/HTML-RDFA-O15.html"
+  },
+  "impls": [
+   {
+    "tool": "microdata-rdf-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Treated the nested item without itemtype as having no type of its own and resolved its property b with the outer vocabulary; no type triple for it.",
+    "output": "df_0_0 http://example.org/vocab/child2 df_0_2\ndf_0_2 http://example.org/vocab/b 2 ^^http://www.w3.org/2001/XMLSchema#string",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-microdata (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same result: no type for the untyped nested item, property b resolved in the outer vocabulary.",
+    "output": "_:g4880 <http://example.org/vocab/b> \"2\" .\n_:g4740 <http://example.org/vocab/child2> _:g4880 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both Microdata parsers apply the \"otherwise take the type from the context\" step only when the item has no itemtype, which is the sensible reading although step 4 has no condition for \"Otherwise\" to refer to."
+ },
+ "HTML-RDFA-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Microdata Example 14: one address item reached by itemref from two items",
+   "text": "<!DOCTYPE html>\n<html><body><p>\n Both\n <span itemscope itemtype=\"http://microformats.org/profile/hcard\" itemref=\"home\">\n   <span itemprop=\"fn\"\n       ><span itemprop=\"n\" itemscope\n       ><span itemprop=\"given-name\">Princeton</span></span></span>\n  </span>\n and\n <span itemscope itemtype=\"http://microformats.org/profile/hcard\" itemref=\"home\">\n   <span itemprop=\"fn\"\n     ><span itemprop=\"n\" itemscope\n       ><span itemprop=\"given-name\">Trekkie</span></span></span>\n  </span>\n live at\n <span id=\"home\" itemprop=\"adr\" itemscope>\n   <span itemprop=\"street-address\">Avenue Q</span>.\n </span>\n</p></body></html>",
+   "file": "cases/HTML-RDFA-O16.html"
+  },
+  "impls": [
+   {
+    "tool": "microdata-rdf-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Gave the address one shared blank node used by both hcards, as Example 15 shows (the output file also has a street-address IRI that is resolved against the document base, an unrelated quirk).",
+    "output": "df_0_4 http://example.org/base#street-address Avenue Q ^^http://www.w3.org/2001/XMLSchema#string\ndf_0_0 http://microformats.org/profile/hcard#adr df_0_4\ndf_0_2 http://microformats.org/profile/hcard#adr df_0_4",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-microdata (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Gave the address one shared blank node used by both hcards, as Example 15 shows.",
+    "output": "_:g4840 <http://microformats.org/profile/hcard#street-address> \"Avenue Q\" .\n_:g4740 <http://microformats.org/profile/hcard#adr> _:g4840 .\n_:g4840 <http://microformats.org/profile/hcard#street-address> \"Avenue Q\" .\n_:g4900 <http://microformats.org/profile/hcard#adr> _:g4840 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both parsers share the memory between the two items (one blank node for the address), matching Example 15 and not the literal \"copy of the evaluation context\"."
+ },
+ "HTML-RDFA-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Microdata Example 12 (the input of Example 13)",
+   "text": "<!DOCTYPE html>\n<html><body>\n<dl itemscope\n    itemtype=\"http://purl.org/vocab/frbr/core#Work\"\n    itemid=\"http://books.example.com/works/45U8QJGZSQKDH8N\"\n    lang=\"en\">\n <dt>Title</dt>\n <dd><cite itemprop=\"http://purl.org/dc/terms/title\">Just a Geek</cite></dd>\n <dt>By</dt>\n <dd><span itemprop=\"http://purl.org/dc/terms/creator\">Wil Wheaton</span></dd>\n <dt>Format</dt>\n <dd itemprop=\"http://purl.org/vocab/frbr/core#realization\"\n     itemscope\n     itemtype=\"http://purl.org/vocab/frbr/core#Expression\"\n     itemid=\"http://books.example.com/products/9780596007683.BOOK\">\n  <link itemprop=\"http://purl.org/dc/terms/type\" href=\"http://books.example.com/product-types/BOOK\">\n  Print\n </dd>\n</dl>\n</body></html>",
+   "file": "cases/HTML-RDFA-O18.html"
+  },
+  "impls": [
+   {
+    "tool": "microdata-rdf-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Produced the triples of Example 13 but no rdfa:usesVocabulary triple (6 triples).",
+    "output": "http://books.example.com/works/45U8QJGZSQKDH8N http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://purl.org/vocab/frbr/core#Work\nhttp://books.example.com/works/45U8QJGZSQKDH8N http://purl.org/vocab/frbr/core#realization http://books.example.com/products/9780596007683.BOOK\n(no line with usesVocabulary)",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-microdata (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Produced the triples of Example 13 but no rdfa:usesVocabulary triple.",
+    "output": "<http://books.example.com/works/45U8QJGZSQKDH8N> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Work> .\n<http://books.example.com/works/45U8QJGZSQKDH8N> <http://purl.org/vocab/frbr/core#realization> <http://books.example.com/products/9780596007683.BOOK> .\n(no line with usesVocabulary)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither Microdata parser emits the \"<> rdfa:usesVocabulary frbr:\" triple that Example 13 prints; the algorithm has no step for it."
+ },
+ "HTML-RDFA-O19": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Microdata Example 7 (schema:additionalType, registry subPropertyOf)",
+   "text": "<!DOCTYPE html>\n<html><body>\n<div itemscope itemtype=\"http://schema.org/Person\">\n  <link itemprop=\"additionalType\" href=\"http://xmlns.com/foaf/0.1/Person\"/>\n  <a itemprop=\"email http://xmlns.com/foaf/0.1/mbox\" href=\"mailto:mail@gmail.com\">\n    mail@gmail.com\n  </a>\n</div>\n</body></html>",
+   "file": "cases/HTML-RDFA-O19.html"
+  },
+  "impls": [
+   {
+    "tool": "microdata-rdf-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Added the instance triple (item rdf:type foaf:Person) for the registry rule; it did not generate any triple \"additionalType subPropertyOf type\" about the properties themselves.",
+    "output": "df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.org/Person\ndf_0_0 http://schema.org/additionalType http://xmlns.com/foaf/0.1/Person\ndf_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://xmlns.com/foaf/0.1/Person",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-microdata (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same: instance-level rdf:type triple, no schema-level subPropertyOf triple.",
+    "output": "_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .\n_:g4740 <http://schema.org/additionalType> <http://xmlns.com/foaf/0.1/Person> .\n_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both parsers follow step 9.6 and Example 9 (extra instance triples) and not the Section 4 sentence about triples relating the two properties with subPropertyOf or equivalentProperty."
+ },
+ "HTML-RDFA-O20": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "registry rule p equivalentProperty q (registry-O20.json), items of vocabulary a (name p) and b (name q)",
+   "text": "<!DOCTYPE html>\n<html><body>\n<div itemscope itemtype=\"http://a.example/v/T\"><span itemprop=\"p\">item of vocabulary a, name p</span></div>\n<div itemscope itemtype=\"http://b.example/w/T\"><span itemprop=\"q\">item of vocabulary b, name q</span></div>\n</body></html>",
+   "file": "cases/HTML-RDFA-O20.html"
+  },
+  "impls": [
+   {
+    "tool": "microdata-rdf-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Emitted the extra triple with the equivalent property IRI for the item using p; the item using q got no p triple, because q has no rule of its own.",
+    "output": "df_0_0 http://a.example/v/p item of vocabulary a, name p ^^http://www.w3.org/2001/XMLSchema#string\ndf_0_0 http://b.example/w/q item of vocabulary a, name p ^^http://www.w3.org/2001/XMLSchema#string\ndf_0_1 http://b.example/w/q item of vocabulary b, name q ^^http://www.w3.org/2001/XMLSchema#string",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-microdata (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same: p is expanded to q; q is not expanded back, as no rule exists for q.",
+    "output": "_:g4740 <http://a.example/v/p> \"item of vocabulary a, name p\" .\n_:g4740 <http://b.example/w/q> \"item of vocabulary a, name p\" .\n_:g4820 <http://b.example/w/q> \"item of vocabulary b, name q\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both parsers look up rules by property name in the item vocabulary and the equivalence works in one direction only unless the registry gives q its own rule, which is what the Note asks registries to do; the IRI-versus-name wording causes no difference."
+ },
+ "HTML-RDFA-O21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "rel values nofollow, next, stylesheet and a vocabulary term in RDFa Lite style markup",
+   "text": "<!DOCTYPE html>\n<html>\n<head><title>t</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body vocab=\"http://schema.org/\" typeof=\"Person\" resource=\"http://example.org/p\">\n<a rel=\"nofollow\" href=\"http://example.org/x\">plain HTML usage</a>\n<a rel=\"next\" href=\"http://example.org/page2\">next</a>\n<a rel=\"knows\" href=\"http://example.org/q\">schema term</a>\n</body>\n</html>",
+   "file": "cases/HTML-RDFA-O21.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Treated every rel value (nofollow, next, knows) as an RDFa property; no processor leaves rel alone as \"non-RDFa usage\". The link rel=stylesheet gave no triple.",
+    "output": "<http://example.org/p> <http://schema.org/next> <http://example.org/page2> .\n<http://example.org/p> <http://schema.org/knows> <http://example.org/q> .\n<http://example.org/p> <http://schema.org/nofollow> <http://example.org/x> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Treated every rel value (nofollow, next, knows) as an RDFa property; no processor leaves rel alone as \"non-RDFa usage\". The link rel=stylesheet gave no triple.",
+    "output": "<http://example.org/p> <http://schema.org/nofollow> <http://example.org/x> .\n<http://example.org/p> <http://schema.org/next> <http://example.org/page2> .\n<http://example.org/p> <http://schema.org/knows> <http://example.org/q> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Treated every rel value (nofollow, next, knows) as an RDFa property; no processor leaves rel alone as \"non-RDFa usage\". The link rel=stylesheet gave no triple.",
+    "output": "<http://example.org/p> <http://schema.org/nofollow> <http://example.org/x> .\n<http://example.org/p> <http://schema.org/next> <http://example.org/page2> .\n<http://example.org/p> <http://schema.org/knows> <http://example.org/q> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The SHOULD concerns authors and no host language defines the non-RDFa patterns; all three processors read every rel value as RDFa, so nothing differs between them."
+ },
+ "HTML-RDFA-O23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "XHTML+RDFa page with xml:lang=\"en\" and a property without datatype",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" version=\"XHTML+RDFa 1.1\" xml:lang=\"en\" vocab=\"http://schema.org/\">\n<head><title>t</title></head>\n<body resource=\"http://example.org/s\">\n<span property=\"name\">x</span>\n</body>\n</html>",
+   "file": "cases/HTML-RDFA-O23.xhtml"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Gave a language-tagged plain literal \"x\"@en, as RDFa Core step 11 says, not an xsd:string literal.",
+    "output": "<http://example.org/s> <http://schema.org/name> \"x\"@en .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Gave a language-tagged literal \"x\"@en (the printer of my wrapper adds the datatype rdf:langString to it).",
+    "output": "<http://example.org/s> <http://schema.org/name> \"x\"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Gave \"x\"@en, a language-tagged plain literal.",
+    "output": "<http://example.org/s> <http://schema.org/name> \"x\"@en .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three processors give a language-tagged literal and not an xsd:string literal, i.e. they ignore the table note \"default value is string\"."
+ },
+ "HTML-RDFA-O25": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "registry exactly as printed in Example 1 (hcard nested inside the schema.org object); item with the hcard itemtype",
+   "text": "<!DOCTYPE html>\n<html><body>\n<div itemscope itemtype=\"http://microformats.org/profile/hcard\"><span itemprop=\"fn\">Jane</span></div>\n</body></html>",
+   "file": "cases/HTML-RDFA-O25.html"
+  },
+  "impls": [
+   {
+    "tool": "microdata-rdf-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Ignored the nested hcard entry (not at top level): the vocabulary became http://microformats.org/profile/ and the property fn went to .../profile/fn; with the hcard entry at top level it gives .../hcard#fn.",
+    "output": "df_0_0 http://microformats.org/profile/fn Jane ^^http://www.w3.org/2001/XMLSchema#string\n(top-level registry:) df_0_0 http://microformats.org/profile/hcard#fn Jane ^^http://www.w3.org/2001/XMLSchema#string",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-microdata (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Same: with the registry as printed the property is .../profile/fn; with hcard at top level it is .../hcard#fn.",
+    "output": "_:g4740 <http://microformats.org/profile/fn> \"Jane\" .\n(top-level registry:) _:g4740 <http://microformats.org/profile/hcard#fn> \"Jane\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejected Example 17 (missing comma in byArtist \"Lynard Skynard\" \"AC/DC\").",
+    "output": "ERROR BadSyntax at line 9 of <>:\nBad syntax (']' expected) at ^ in:\n\"...b'\"Classic Rock Playlist\";\\n  schema:byArtist \"Lynard Skynard\" '^b'\"AC/DC\";\\n  schema:numTracks \"2\";\\n  schema:tracks [\\n    a sch'...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "n3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejected Example 17 at the same place.",
+    "output": "ERROR Expected punctuation to follow \"\"Lynard Skynard\"\" on line 9.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-turtle (Ruby)",
+    "version": "3.3.1",
+    "behaviour": "Rejected Example 17 (error on line 9, and on line 17 for the doubled semicolon).",
+    "output": "ERROR [line 9]    blankNodePropertyList: Expected closing ']': \nFATAL [line 9]    recovery:   blankNodePropertyList: \"]\"\nFATAL [line 9]    recovery:   triples: [\".\"]\nFATAL [line 9]    recovery:   statement: [\".\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Two tests of the entry (the Example 1 registry in two Microdata parsers, the Example 17 Turtle in three Turtle parsers) both show the parsers doing what the printed text literally says: registries are read literally, so the nested hcard entry of Example 1 is not found and gives different property IRIs than the prose promises, and the Turtle of Example 17 is rejected by three Turtle parsers."
+ },
+ "HTML-RDFA-O26": {
+  "effect": "untestable",
+  "reason": "Purely editorial: a duplicated table row with identical content. No algorithm step uses the table of prefixes, so no processor input depends on it (checked in the saved text, outputs/editorial-checks.txt).",
+  "input": {
+   "label": "prefix table of the saved Microdata to RDF text",
+   "text": "rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\nrdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The prefix table lists the same rdf: row twice with the identical IRI; it is a duplicated line that no input can show."
+ },
+ "OWL-RL-RIF-O1": {
+  "effect": "untestable",
+  "reason": "The claim is about entailment of RIF-RDF combinations; no open-source RIF engine exists (searched PyPI and npm; the only RIF software found is unrelated), so neither semantics can be compared on the RIF side. owlrl implements the OWL RL rules, not RIF, and a comparison of its output with a Direct Semantics reasoner would not test the theorem as stated.",
+  "input": {
+   "label": "Theorem 1 of the saved text",
+   "text": "Then, O1 entails O2 under the OWL 2 RDF-Based semantics [OWL2-RDF-Semantics] if and only if the RIF-RDF combination of R(O1) and RDF(O1) entails the generalized RDF graph RDF(O2) ...",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The theorem names the RDF-Based semantics where the Profiles theorem it is taken from names the Direct Semantics (confirmed in the saved texts), but checking the claim needs a RIF engine, which does not exist as open source."
+ },
+ "OWL-RL-RIF-O2": {
+  "effect": "untestable",
+  "reason": "RIF presentation syntax: no open-source RIF parser or engine exists on PyPI, npm or in the tool installs of the earlier rounds (searched pip for rif, pyRIF [an unrelated rotamer package], rif-bld, rif-parser, rifbld, ruleml; npm for rif-bld, rif-parser, rifjs); the passage cannot be run, and the defect is also editorial. The saved-text check confirms the passage.",
+  "input": {
+   "label": "Section 4.4.3 of the saved text",
+   "text": "Type membership (* <#dt-type2> *) Group ( Forall ?lt ( rif:error() :- ... is-literal-not-PlainLiteral ...",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The mislabelled group in 4.4.3 is confirmed in the text, but it is a label error in a RIF rule listing that no tool can read."
+ },
+ "OWL-RL-RIF-O3": {
+  "effect": "untestable",
+  "reason": "RIF presentation syntax: no open-source RIF parser or engine exists on PyPI, npm or in the tool installs of the earlier rounds (searched pip for rif, pyRIF [an unrelated rotamer package], rif-bld, rif-parser, rifbld, ruleml; npm for rif-bld, rif-parser, rifjs); the passage cannot be run, and the defect is also editorial. The saved-text check confirms the passage.",
+  "input": {
+   "label": "Section 4.3.5 of the saved text",
+   "text": "where the _member predicate was defined earlier. (only 1 occurrence of _member in the whole text; 39 uses of pred:list-contains)",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The text mentions a _member predicate that is defined nowhere (confirmed in the saved text: one occurrence); this is an undefined term, and no RIF tool exists to run the rules."
+ },
+ "OWL-RL-RIF-O5": {
+  "effect": "untestable",
+  "reason": "RIF presentation syntax: no open-source RIF parser or engine exists on PyPI, npm or in the tool installs of the earlier rounds (searched pip for rif, pyRIF [an unrelated rotamer package], rif-bld, rif-parser, rifbld, ruleml; npm for rif-bld, rif-parser, rifjs); the passage cannot be run, and the defect is also editorial. The saved-text check confirms the passage.",
+  "input": {
+   "label": "Appendix 7 of the saved text",
+   "text": "Forall ?x ?y ?c ?u ?c (",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The repeated ?c in the quantifier of prp-key is confirmed in the saved text; only a RIF-BLD parser would reject it and none is available as open source."
+ },
+ "OWL-RL-RIF-O9": {
+  "effect": "untestable",
+  "reason": "RIF presentation syntax: no open-source RIF parser or engine exists on PyPI, npm or in the tool installs of the earlier rounds (searched pip for rif, pyRIF [an unrelated rotamer package], rif-bld, rif-parser, rifbld, ruleml; npm for rif-bld, rif-parser, rifjs); the passage cannot be run, and the defect is also editorial. The saved-text check confirms the passage.",
+  "input": {
+   "label": "Appendix 7 of the saved text",
+   "text": "(* <#cax-dw> *) occurs 4 times in the saved text (twice in the simple triple rules)",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The duplicated cax-dw label is confirmed in the saved text; it is a duplicated identifier in a rule listing and no input can show it."
+ },
+ "OWL-RL-RIF-O10": {
+  "effect": "untestable",
+  "reason": "RIF presentation syntax: no open-source RIF parser or engine exists on PyPI, npm or in the tool installs of the earlier rounds (searched pip for rif, pyRIF [an unrelated rotamer package], rif-bld, rif-parser, rifbld, ruleml; npm for rif-bld, rif-parser, rifjs); the passage cannot be run, and the defect is also editorial. The saved-text check confirms the passage.",
+  "input": {
+   "label": "Section 4.4.2 of the saved text",
+   "text": "Forall ?l1 ?l2 ( ?l1[owl:sameAs->l2] :- ?l1 = ?l2 )",
+   "file": "outputs/editorial-checks.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The missing \"?\" before l2 is confirmed in both renderings in the saved text; a RIF parser would show it, but none is available as open source."
+ },
+ "OWL-RL-RIF-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "PROV-DC section 3.3.1.3 query as printed (publisher); also 3.3.1.4",
+   "text": "PREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX dct: <http://purl.org/dc/terms/>\nCONSTRUCT {\n   ?document a prov:Entity;\n      prov:wasAttributedTo ?agent.\n   ?agent a prov:Agent.\n   _:usedEntity a prov:Entity;\n      prov:specializationOf ?document.\n   _:activity a prov:Activity, prov:Publish;\n      prov:used _:usedEntity;\n      prov:wasAssociatedWith ?agent;\n      prov:qualifiedAssociation [\n         a prov:Association;\n         prov:agent ?agent;\n         prov:hadRole [a prov:Publisher].\n      ].\n   _:resultingEntity a prov:Entity;\n      prov:specializationOf ?document;\n      prov:wasDerivedFrom _:usedEntity\n      prov:wasGeneratedBy _:activity;\n      prov:wasAttributedTo ?agent.\n} WHERE {\n   ?document dct:publisher ?agent.\n}",
+   "file": "cases/OWL-RL-RIF-O22.publisher.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejected both printed queries at the first error (the stray \".\" before \"]\"); after removing only that dot it still rejects at the line after the missing \";\" (prov:wasGeneratedBy); with the dot removed and \";\" added it parses.",
+    "output": "OWL-RL-RIF-O22.publisher.bothfixed.rq OK parsed\nOWL-RL-RIF-O22.publisher.dotfixed.rq ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 624), (line:20, col:7)\nOWL-RL-RIF-O22.publisher.rq ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 369), (line:12, col:7)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same three results: rejected as printed, rejected with only the dot removed (expected \",\" \".\" \";\" before prov:wasGeneratedBy), accepted with both repaired.",
+    "output": "OWL-RL-RIF-O22.publisher.bothfixed.rq OK parsed\nOWL-RL-RIF-O22.publisher.dotfixed.rq ERROR SyntaxError error at 20:7: expected one of \",\", \".\", \";\", \"{|\", \"}\", \"~\"\nOWL-RL-RIF-O22.publisher.rq ERROR SyntaxError error at 15:41: expected one of \",\", \";\", \"]\", \"{|\", \"~\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena qparse",
+    "version": "3.13.1",
+    "behaviour": "Same: parse error as printed and with only the dot removed (at line 20, prov:wasGeneratedBy), accepted when both are repaired.",
+    "output": "== OWL-RL-RIF-O22.publisher.bothfixed.rq\n== OWL-RL-RIF-O22.publisher.dotfixed.rq\nEncountered \" <PNAME_LN> \"prov:wasGeneratedBy \"\" at line 20, column 7.\n== OWL-RL-RIF-O22.publisher.rq\nEncountered \" \".\" \". \"\" at line 15, column 41.\nEncountered \" <PNAME_LN> \"prov:wasGeneratedBy \"\" at line 20, column 7.\nEncountered \" \".\" \". \"\" at line 15, column 44.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three SPARQL parsers reject the printed queries, and still reject them after removing the stray dot (the missing semicolon after wasDerivedFrom is a separate error); only with both repaired do they parse."
+ }
+}

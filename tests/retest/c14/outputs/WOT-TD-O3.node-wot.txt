@@ -1,0 +1,15 @@
+O3-ex4-tab1-op-omitted.td.json
+  subscribe via form op=undefined
+  subscribeEvent ok
+  unsubscribe via form op=undefined
+  stop (unsubscribe) ok
+O3-ex4-tab2-op-string.td.json
+  subscribe via form op="subscribeevent"
+  subscribeEvent ok
+  unsubscribe via form op="subscribeevent"
+  stop (unsubscribe) ok
+O3-event-op-array.td.json
+  subscribe via form op=["subscribeevent","unsubscribeevent"]
+  subscribeEvent ok
+  unsubscribe via form op=["subscribeevent","unsubscribeevent"]
+  stop (unsubscribe) ok

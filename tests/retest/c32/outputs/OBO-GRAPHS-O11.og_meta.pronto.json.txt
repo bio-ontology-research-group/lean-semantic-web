@@ -1,0 +1,92 @@
+{
+ "graphs": [
+  {
+   "nodes": [
+    {
+     "id": "http://purl.obolibrary.org/obo/T_0000001",
+     "meta": {
+      "definition": null,
+      "comments": [],
+      "subsets": [],
+      "xrefs": [
+       {
+        "pred": null,
+        "val": "http://purl.obolibrary.org/obo/X_1",
+        "xrefs": [],
+        "meta": null,
+        "lbl": null
+       }
+      ],
+      "synonyms": [],
+      "basicPropertyValues": [],
+      "version": null,
+      "deprecated": false
+     },
+     "type": "CLASS",
+     "lbl": "a"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/T_0000002",
+     "meta": {
+      "definition": null,
+      "comments": [],
+      "subsets": [],
+      "xrefs": [],
+      "synonyms": [],
+      "basicPropertyValues": [],
+      "version": null,
+      "deprecated": false
+     },
+     "type": "CLASS",
+     "lbl": "b"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/ogmeta.owl#part_of",
+     "meta": null,
+     "type": "PROPERTY",
+     "lbl": "part of"
+    }
+   ],
+   "edges": [
+    {
+     "sub": "http://purl.obolibrary.org/obo/T_0000002",
+     "pred": "is_a",
+     "obj": "http://purl.obolibrary.org/obo/T_0000001",
+     "meta": null
+    },
+    {
+     "sub": "http://purl.obolibrary.org/obo/T_0000002",
+     "pred": "http://purl.obolibrary.org/obo/ogmeta.owl#part_of",
+     "obj": "http://purl.obolibrary.org/obo/T_0000001",
+     "meta": null
+    }
+   ],
+   "id": "http://purl.obolibrary.org/obo/ogmeta.owl",
+   "lbl": null,
+   "meta": {
+    "definition": null,
+    "comments": [
+     "ontology level remark"
+    ],
+    "subsets": [],
+    "xrefs": [],
+    "synonyms": [],
+    "basicPropertyValues": [
+     {
+      "pred": "http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion",
+      "val": "1.4",
+      "xrefs": [],
+      "meta": null
+     }
+    ],
+    "version": null,
+    "deprecated": false
+   },
+   "equivalentNodesSets": [],
+   "logicalDefinitionAxioms": [],
+   "domainRangeAxioms": [],
+   "propertyChainAxioms": []
+  }
+ ],
+ "meta": null
+}

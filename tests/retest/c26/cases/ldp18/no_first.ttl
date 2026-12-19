@@ -1,0 +1,2 @@
+@prefix ex: <http://example.org/> .
+ex:a ex:list _:l1 . _:l1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> ( "b" ) .

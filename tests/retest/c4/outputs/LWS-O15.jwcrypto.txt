@@ -1,0 +1,1 @@
+jwcrypto signature: VERIFIED, header {'typ': 'JWT', 'kid': '12dbe73a', 'kty': 'EC', 'alg': 'ES256', 'crv': 'P-256'}

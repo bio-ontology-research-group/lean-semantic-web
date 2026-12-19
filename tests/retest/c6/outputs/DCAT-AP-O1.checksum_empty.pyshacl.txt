@@ -1,0 +1,22 @@
+Validation Report
+Conforms: False
+Results (3):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dcat:DistributionShape/653804840386e33525b3d39d205c174780be414b>
+	Focus Node: ex:dist
+	Value Node: ex:data
+	Result Path: dcat:accessURL
+	Message: Value does not have class rdfs:Resource
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#spdx:ChecksumShape/b3831d3cf6e8caed0030a127020e18b940a718c3>
+	Focus Node: ex:cs
+	Result Path: <http://spdx.org/rdf/terms#algorithm>
+	Message: Less than 1 values on ex:cs-><http://spdx.org/rdf/terms#algorithm>
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: shacl:Violation
+	Source Shape: <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#spdx:ChecksumShape/c0f60a484249a358c0632ef47551529f01cd5833>
+	Focus Node: ex:cs
+	Result Path: <http://spdx.org/rdf/terms#checksumValue>
+	Message: Less than 1 values on ex:cs-><http://spdx.org/rdf/terms#checksumValue>

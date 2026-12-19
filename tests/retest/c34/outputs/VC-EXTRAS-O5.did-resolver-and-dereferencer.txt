@@ -1,0 +1,3 @@
+[did-resolver] resolve did:nosuchmethod:abc -> {"didResolutionMetadata":{"error":"unsupportedDidMethod"},"didDocument":null,"didDocumentMetadata":{}}
+[did-url-dereferencer] dereference did:nosuchmethod:abc#key-1 -> {"status":"failed","error":{"name":"DEREFERENCING_ERROR_RESOLUTION_ERROR"},"trace":["5.1.1 Prepare for Resolution","5.1.2 Resolve the DID"]}
+[did-url-dereferencer] dereference did:nosuchmethod:abc/some/path -> {"status":"failed","error":{"name":"DEREFERENCING_ERROR_RESOLUTION_ERROR"},"trace":["5.1.1 Prepare for Resolution","5.1.2 Resolve the DID"]}

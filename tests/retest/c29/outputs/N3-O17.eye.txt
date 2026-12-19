@@ -1,0 +1,5 @@
+N3-O17_diagnosis_example.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_document(after_line(6))
+N3-O17_semantics_example.n3 OK
+    <file:///data_0.n3s#s> <file:///data_0.n3s#q> <file:///data_0.n3s#o>.
+    <file:///data_0.n3s#s> <file:///data_0.n3s#p> <file:///data_0.n3s#o>.
+    

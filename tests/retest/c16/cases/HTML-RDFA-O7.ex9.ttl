@@ -1,0 +1,14 @@
+@prefix schema: <http://schema.org/> .
+@prefix xsd: http://www.w3.org/2001/XMLSchema#> .
+
+[] a schema:MusicEvent;
+   schema:image <Muse1.jpg>, <Muse2.jpg>, <Muse3.jpg>;
+   schema:name "Muse";
+   schema:startDate "2013-03-03"^^xsd:date;
+   schema:location <#united> .
+
+[] a schema:MusicEvent;
+   schema:image <Muse1.jpg>, <Muse2.jpg>, <Muse3.jpg>;
+   schema:name "Muse";
+   schema:startDate "2013-03-07"^^xsd:date;
+   schema:location <#target> .

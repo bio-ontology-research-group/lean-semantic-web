@@ -1,0 +1,3 @@
+JWS header: {"alg":"ES256","kid":"did:example:vendor#key-1","typ":"vc+jwt"} (signed with a fresh P-256 key)
+verification method type "JsonWebKey": REJECTED: no_suitable_keys: DID document for did:example:vendor does not have public keys for ES256
+verification method type "JsonWebKey2020": VERIFIED (signer did:example:vendor#key-1, type JsonWebKey2020)

@@ -1,0 +1,5 @@
+O10_ex21_printed.trig ERROR Undefined prefix "rdfex:" on line 6.
+O10_ex21_rdf.trig OK 3
+    <http://example.org/voc#a> <http://example.org/voc#b> _:b
+    <http://example.org/voc#b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
+    <http://example.org/voc#g> <http://example.org/voc#quotes> "ex:a  ex:b  []"^^<http://example.org/voc#turtle>

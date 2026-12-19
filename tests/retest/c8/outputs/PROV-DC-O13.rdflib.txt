@@ -1,0 +1,9 @@
+## subsections of 3.3.1 in the specification text (line number: heading)
+1198:3.3.1.1  dct:creator
+238:3.3.1.2 dct:contributor
+239:3.3.1.3 dct:publisher
+240:3.3.1.4 dct:rightsHolder
+237:3.3 Complex Mappings3.3.1 Entity-Agent mappings (Who)3.3.1.1  dct:creator
+
+## Table 2, Who row (rdflib script)
+Who 4 not a dcterms property: []

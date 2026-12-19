@@ -1,0 +1,6 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.com/ns#> .
+ex:Lib a sh:JSLibrary ; sh:jsLibraryURL "file://./cases/O21/lib.js"^^xsd:anyURI .
+ex:S1 a sh:NodeShape ; sh:targetNode ex:n1 ; sh:js [ a sh:JSConstraint ; sh:jsFunctionName "viaValue" ; sh:jsLibrary ex:Lib ] .
+ex:S2 a sh:NodeShape ; sh:targetNode ex:n2 ; sh:js [ a sh:JSConstraint ; sh:jsFunctionName "viaLex" ; sh:jsLibrary ex:Lib ] .

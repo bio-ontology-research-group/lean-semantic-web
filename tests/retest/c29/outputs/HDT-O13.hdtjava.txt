@@ -1,0 +1,20 @@
+=== ex1 (global CI: 1 <http://purl.org/HDT/hdt#HDTv1> ''|header CI: 2 ntriples 'length=2056;'|dictionary CI: 3 <http://purl.org/HDT/hdt#dictionaryFour> 'elements=12;'|)
+>> Query: |http://dbpedia.org/resource/page2| |?| |?|
+http://dbpedia.org/resource/page2 http://www.w3.org/2000/01/rdf-schema#label "Label3"@en
+http://dbpedia.org/resource/page2 http://www.w3.org/2004/02/skos/core#broader http://dbpedia.org/resource/page3
+Iterated 2 triples in 14 ms 351 us
+=== p1 (global CI: 1 <http://purl.org/HDT/hdt#HDTv1> ''|header CI: 2 ntriples 'length=2056;'|dictionary CI: 3 <http://purl.org/HDT/hdt#dictionaryFour> 'elements=12;$dictprop=1;'|)
+>> Query: |http://dbpedia.org/resource/page2| |?| |?|
+http://dbpedia.org/resource/page2 http://www.w3.org/2000/01/rdf-schema#label "Label3"@en
+http://dbpedia.org/resource/page2 http://www.w3.org/2004/02/skos/core#broader http://dbpedia.org/resource/page3
+Iterated 2 triples in 15 ms 37 us
+=== p2 (global CI: 1 <http://purl.org/HDT/hdt#HDTv1> ''|header CI: 2 ntriples 'length=2056;'|dictionary CI: 3 <http://purl.org/HDT/hdt#dictionaryFour> 'elements=12;$$$wrongdict=1;'|)
+>> Query: |http://dbpedia.org/resource/page2| |?| |?|
+http://dbpedia.org/resource/page2 http://www.w3.org/2000/01/rdf-schema#label "Label3"@en
+http://dbpedia.org/resource/page2 http://www.w3.org/2004/02/skos/core#broader http://dbpedia.org/resource/page3
+Iterated 2 triples in 14 ms 904 us
+=== p3 (global CI: 1 <http://purl.org/HDT/hdt#HDTv1> '$g1=1;$$g2=2;$$$g3=3;'|header CI: 2 ntriples 'length=2056;'|dictionary CI: 3 <http://purl.org/HDT/hdt#dictionaryFour> 'elements=12;'|)
+>> Query: |http://dbpedia.org/resource/page2| |?| |?|
+http://dbpedia.org/resource/page2 http://www.w3.org/2000/01/rdf-schema#label "Label3"@en
+http://dbpedia.org/resource/page2 http://www.w3.org/2004/02/skos/core#broader http://dbpedia.org/resource/page3
+Iterated 2 triples in 14 ms 763 us

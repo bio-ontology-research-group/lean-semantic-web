@@ -1,0 +1,17 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/fhir/Observation/Obs123> a fhir:Observation;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:id [ fhir:v "Obs123" ];
+  fhir:status [ fhir:v "final" ];
+  fhir:code [
+    fhir:coding (
+      [ fhir:system [ fhir:v "http://loinc.org"^^xsd:anyURI ];
+        fhir:code [ fhir:v "29463-7" ] ]
+    )
+  ];
+  fhir:value [ a fhir:Quantity;
+    fhir:value [ fhir:v "185"^^xsd:decimal ];
+    fhir:unit [ fhir:v "lbs" ];
+    fhir:system [ fhir:v "http://unitsofmeasure.org"^^xsd:anyURI ];
+    fhir:code [ fhir:v "[lb_av]" ] ].

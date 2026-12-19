@@ -1,0 +1,1 @@
+{"graphs": [{"id": "http://example.org/g", "nodes": [{"id": "http://example.org/A", "type": "CLASS"}, {"id": "http://example.org/B", "type": "CLASS"}], "equivalentNodesSets": [{"representativeNodeId": "http://example.org/A", "nodeIds": ["http://example.org/A", "http://example.org/B"]}]}]}

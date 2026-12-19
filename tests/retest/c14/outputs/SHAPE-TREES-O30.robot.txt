@@ -1,0 +1,4 @@
+== ROBOT 1.9.11 (OWL API + HermiT)
+ClassAssertion(:DescriptionSet data:project-en)
+ClassAssertion(owl:Thing data:resource)
+ObjectPropertyAssertion(:describedBy data:resource data:project-en)

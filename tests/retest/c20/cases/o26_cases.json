@@ -1,0 +1,24 @@
+{
+ "same_key": {
+  "id": "did:example:123#k1",
+  "type": "Multikey",
+  "controller": "did:example:123",
+  "publicKeyMultibase": "z6Mkk7ooKAEpGSZvPtBBkxHSrgfNnmnFZUYvishGXwPydmFh",
+  "publicKeyJwk": {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "x": "VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ"
+  }
+ },
+ "different_keys": {
+  "id": "did:example:123#k1",
+  "type": "Multikey",
+  "controller": "did:example:123",
+  "publicKeyMultibase": "z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu",
+  "publicKeyJwk": {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "x": "VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:targetClass ex:T ;
+  sh:deactivated [ shnex:pathValues ex:skip ] ;
+  sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:inferred ; sh:object "yes" ] .
+ex:Chk a sh:NodeShape ; sh:targetClass ex:T ; sh:property [ sh:path ex:inferred ; sh:minCount 1 ] .

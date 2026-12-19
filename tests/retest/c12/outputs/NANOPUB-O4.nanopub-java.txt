@@ -1,0 +1,6 @@
+nanopub-java 1.109.0 O4-prov-assertion-as-object.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion
+nanopub-java 1.109.0 O4-prov-no-assertion.trig -> MalformedNanopubException: Provenance does not refer to assertion: http://example.org/pub1/provenance
+nanopub-java 1.109.0 O4-prov-one-of-two.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion
+nanopub-java 1.109.0 O4-pubinfo-nanopub-as-object.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion
+nanopub-java 1.109.0 O4-pubinfo-no-nanopub.trig -> MalformedNanopubException: Publication info does not refer to nanopublication URI: http://example.org/pub1/pubinfo
+nanopub-java 1.109.0 O4-pubinfo-one-of-two.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion

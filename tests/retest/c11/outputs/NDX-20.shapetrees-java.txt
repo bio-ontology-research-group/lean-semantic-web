@@ -1,0 +1,3 @@
+C11 NDX-20 parent contains=[ChildTree]; target tree OtherTree (no st:contains, not listed in parent): valid=false message=Failed to validate [<host>/trees#OtherTree]
+C11 NDX-20 parent without st:contains, target ChildTree: valid=true
+C11 NDX-20 parent contains=[ChildTree]; target ChildTree: valid=true

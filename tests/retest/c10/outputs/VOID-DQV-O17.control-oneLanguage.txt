@@ -1,0 +1,3 @@
+loaded asprinted_one.ttl
+merged axioms=15 logical=11
+hermit consistent=true

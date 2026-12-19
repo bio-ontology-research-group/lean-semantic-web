@@ -1,0 +1,2 @@
+A. one step with verifiablePresentationRequest and redirectUrl, client input needed (call 1) => response {"verifiablePresentationRequest":{"query":[{"type":"DIDAuthentication"}],"challenge":"c1"}} | state active step a sequence 1
+B. same step, no client input needed (call 1) => response {"redirectUrl":"https://example.com/done"} | state complete step a sequence 1

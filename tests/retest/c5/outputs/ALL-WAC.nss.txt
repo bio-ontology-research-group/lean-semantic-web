@@ -1,0 +1,55 @@
+PUT /groups/o1-groups.ttl -> 201
+PUT /groups/.acl -> 201
+PUT /o1/r-hasMember.txt -> 201
+PUT /o1/r-hasMember.txt.acl -> 201
+PUT /o1/r-member.txt -> 201
+PUT /o1/r-member.txt.acl -> 201
+PUT /o1/r-untyped.txt -> 201
+PUT /o1/r-untyped.txt.acl -> 201
+PUT /o2/r.txt -> 201
+PUT /o2/r.txt.acl -> 201
+PUT /o3/c1.ttl -> 201
+PUT /o3/.acl -> 201
+PUT /o11/x.txt -> 201
+PUT /.acl -> 204
+create container /o9/c/: 201
+== alice
+O1 group #hasMember: GET /o1/r-hasMember.txt as alice -> 200
+O1 group #member: GET /o1/r-member.txt as alice -> 403
+O1 group #untyped: GET /o1/r-untyped.txt as alice -> 403
+O2 acl:Access-only/Read: GET /o2/r.txt as alice -> 403
+O2 acl:Access-only/Write: PUT /o2/r.txt as alice -> 403
+O3 container itself: GET /o3/ as alice -> 200
+O3 member by inheritance: GET /o3/c1.ttl as alice -> 403
+O11 DELETE storage root: DELETE / as alice -> 500
+O11 DELETE root ACL: DELETE /.acl as alice -> 403
+== bob
+O1 group #hasMember: GET /o1/r-hasMember.txt as bob -> 403
+O1 group #member: GET /o1/r-member.txt as bob -> 403
+O1 group #untyped: GET /o1/r-untyped.txt as bob -> 403
+O2 acl:Access-only/Read: GET /o2/r.txt as bob -> 200
+O2 acl:Access-only/Write: PUT /o2/r.txt as bob -> 403
+O3 container itself: GET /o3/ as bob -> 403
+O3 member by inheritance: GET /o3/c1.ttl as bob -> 200
+O11 DELETE storage root: DELETE / as bob -> 500
+O11 DELETE root ACL: DELETE /.acl as bob -> 403
+== anonymous
+O1 group #hasMember: GET /o1/r-hasMember.txt as anonymous -> 401
+O1 group #member: GET /o1/r-member.txt as anonymous -> 401
+O1 group #untyped: GET /o1/r-untyped.txt as anonymous -> 401
+O2 acl:Access-only/Read: GET /o2/r.txt as anonymous -> 401
+O2 acl:Access-only/Write: PUT /o2/r.txt as anonymous -> 401
+O3 container itself: GET /o3/ as anonymous -> 401
+O3 member by inheritance: GET /o3/c1.ttl as anonymous -> 401
+O11 DELETE storage root: DELETE / as anonymous -> 500
+O11 DELETE root ACL: DELETE /.acl as anonymous -> 401
+== admin
+O1 group #hasMember: GET /o1/r-hasMember.txt as admin -> 200
+O1 group #member: GET /o1/r-member.txt as admin -> 200
+O1 group #untyped: GET /o1/r-untyped.txt as admin -> 200
+O2 acl:Access-only/Read: GET /o2/r.txt as admin -> 200
+O2 acl:Access-only/Write: PUT /o2/r.txt as admin -> 204
+O3 container itself: GET /o3/ as admin -> 200
+O3 member by inheritance: GET /o3/c1.ttl as admin -> 200
+O11 DELETE storage root: DELETE / as admin -> 500
+O11 DELETE root ACL: DELETE /.acl as admin -> 405

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><powder xmlns="http://www.w3.org/2007/05/powder#">
+ <dr>
+  <iriset><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com)(\:([0-9]+))?\/</includeregex></iriset>
+  <tagset>
+    <label>Tags for the London landmark</label>
+    <tag>London</tag>
+    <tag>Swiss Re</tag>
+    <tag>gherkin</tag>
+    <seealso src="http://encyclopaedia.example.com/gherkin.html"/>
+    <seealso src="http://photo.example.com/gherkin.jpg"/>
+    <comment>Tags are linked to specific resources that contextualize them</comment>
+  </tagset>
+ </dr>
+</powder>

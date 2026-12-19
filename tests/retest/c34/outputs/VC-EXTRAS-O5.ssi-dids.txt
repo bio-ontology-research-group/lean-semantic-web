@@ -1,0 +1,3 @@
+resolve did:nosuchmethod:abc -> Err("DID method `nosuchmethod` not supported")
+dereference did:nosuchmethod:abc#key-1 -> Err("DID resolution failed: DID method `nosuchmethod` not supported")
+control: dereference a did:key URL -> Ok("resource")

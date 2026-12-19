@@ -1,0 +1,6 @@
+credentialSchema.id in Example 18: https://example.org/examples/email.json
+$id in Example 19                 : https://example.com/schemas/email.json
+python referencing: lookup of https://example.org/examples/email.json -> NoSuchResource
+python referencing: lookup of https://example.com/schemas/email.json -> found
+jsonschema validate via $ref to credentialSchema.id: raised _WrappedReferencingError
+jsonschema validate via $ref to $id of Example 19: errors = 0

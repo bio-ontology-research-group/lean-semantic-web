@@ -1,0 +1,3 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?p ?range WHERE { ?p rdfs:range ?range . FILTER(?range = rdfs:Literal) } ORDER BY ?p

@@ -1,0 +1,1 @@
+v="{\"type\":\"Point\",\"coordinates\":[]}"^^http://www.opengis.net/ont/geosparql#geoJSONLiteral 

@@ -1,0 +1,4 @@
+# ldes-client 0.6.2 --only-default-graph
+<http://example.org/m1> <http://example.org/inDefaultGraph> "d" .
+
+2026-12-19T09:03:02.016Z {ldes-client} [Client] info: Client has been gracefully closed

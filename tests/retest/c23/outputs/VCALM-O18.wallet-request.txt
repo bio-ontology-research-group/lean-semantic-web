@@ -1,0 +1,8 @@
+== VCALM-O18.ex32vpr.json
+queriesOf: kept 2 of 2 queries
+classifyRequest -> didAuth = true , credential queries = 1
+credentialQueriesOf -> array of 1 detail object(s)
+== VCALM-X1.query.json
+queriesOf: kept 1 of 1 queries
+classifyRequest -> didAuth = false , credential queries = 1
+credentialQueriesOf -> array of 1 detail object(s)

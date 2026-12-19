@@ -1,0 +1,49 @@
+### HL7 core writer: mr-modext
+<http://hl7.org/fhir/MedicationRequest/MR321> a fhir:_MedicationRequest ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "MR321"] ; # 
+  fhir:modifierExtension ( [
+     fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/anti-prescription"^^xsd:anyURI ] ;
+     fhir:value [
+       a fhir:boolean ;
+       fhir:v true
+     ]
+  ] ) . # 
+### HL7 core writer: quantity-modext
+<http://hl7.org/fhir/Observation/q1> a fhir:Observation ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "q1"] ; # 
+  fhir:status [ fhir:v "final"] ; # 
+  fhir:code [
+     fhir:text [ fhir:v "x" ]
+  ] ; # 
+  fhir:value [
+     a fhir:Quantity ;
+     fhir:value [ fhir:v "185"^^xsd:decimal ] ;
+     fhir:unit [ fhir:v "lbs" ]
+  ] . # 
+### HL7 core writer: component-modext
+<http://hl7.org/fhir/Observation/c1> a fhir:Observation ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "c1"] ; # 
+  fhir:status [ fhir:v "final"] ; # 
+  fhir:code [
+     fhir:text [ fhir:v "x" ]
+  ] ; # 
+  fhir:component ( [
+     fhir:code [
+       fhir:text [ fhir:v "first" ]
+     ]
+  ] ) ; # 
+  fhir:_component ( [
+     fhir:modifierExtension ( [
+       fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/anti-component"^^xsd:anyURI ] ;
+       fhir:value [
+         a fhir:boolean ;
+         fhir:v true
+       ]
+     ] ) ;
+     fhir:code [
+       fhir:text [ fhir:v "second" ]
+     ]
+  ] ) . # 

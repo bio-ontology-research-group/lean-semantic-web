@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#">
+<iriset><includeiripattern>http://example.org</includeiripattern><excludeiripattern>search.example.com:81</excludeiripattern></iriset>
+</powder>

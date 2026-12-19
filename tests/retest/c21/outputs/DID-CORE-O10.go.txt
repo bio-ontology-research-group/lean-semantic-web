@@ -1,0 +1,6 @@
+go json.Number i = 1000 ; Int64() ok: true
+go json.Number f = 1000.0 ; Int64() ok: false
+go json.Number e = 1e3 ; Int64() ok: false
+go json.Number e2 = 1E+3 ; Int64() ok: false
+go json.Number frac = 1.5 ; Int64() ok: false
+go json.Number big = 12345678901234567890 ; Int64() ok: false

@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"noEmit":true,"module":"esnext","moduleResolution":"bundler","target":"es2020","skipLibCheck":true,"types":[],"typeRoots":[],"paths":{"schema-dts":["../../tools/st/node_modules/schema-dts"]}},"files":["o3.ts","o4.ts","o5.ts","o6.ts","o7.ts","o8.ts"]}

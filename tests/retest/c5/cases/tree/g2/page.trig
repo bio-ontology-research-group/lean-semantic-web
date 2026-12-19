@@ -1,0 +1,9 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> .
+<http://localhost:3157/g2/page.trig> a tree:Node .
+# the tree:member statement is in named graph G1
+<http://example.org/graphG1> {
+  <http://localhost:3157/g2/coll> tree:member ex:m1 .
+  ex:m1 dct:created "2024-01-01T00:00:00Z" ; ex:inGraphG1 "g1" .
+}
+<http://example.org/graphG2> { ex:m1 ex:inGraphG2 "g2" . }
+ex:m1 ex:inDefaultGraph "d" .

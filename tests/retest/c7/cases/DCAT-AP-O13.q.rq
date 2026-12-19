@@ -1,0 +1,10 @@
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?ds ?issued ?matchesProse ?seriesIssuedAfterFirstDataset WHERE {
+  ?ser a dcat:DatasetSeries ; dct:issued ?serIssued .
+  ?ds dcat:inSeries ?ser ; dct:issued ?issued .
+  FILTER(?ds = <https://data.gov.gr/id/dataset/BeePopulation2022>)
+  BIND(?issued = "2022-04-01"^^xsd:date AS ?matchesProse)
+  BIND(?serIssued > ?issued AS ?seriesIssuedAfterFirstDataset)
+}

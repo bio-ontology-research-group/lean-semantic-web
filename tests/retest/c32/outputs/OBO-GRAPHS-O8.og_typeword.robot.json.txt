@@ -1,0 +1,4 @@
+nodes: [('http://purl.obolibrary.org/obo/T_0000001', 'CLASS'), ('http://purl.obolibrary.org/obo/T_0000002', 'CLASS'), ('http://purl.obolibrary.org/obo/ogw#inverseOf', 'PROPERTY'), ('http://purl.obolibrary.org/obo/ogw#type', 'PROPERTY'), ('http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion', 'PROPERTY'), ('http://www.geneontology.org/formats/oboInOwl#id', 'PROPERTY'), ('http://www.w3.org/2000/01/rdf-schema#label', 'PROPERTY')]
+edges:
+   {'sub': 'http://purl.obolibrary.org/obo/T_0000001', 'pred': 'http://purl.obolibrary.org/obo/ogw#inverseOf', 'obj': 'http://purl.obolibrary.org/obo/T_0000002'}
+   {'sub': 'http://purl.obolibrary.org/obo/T_0000001', 'pred': 'http://purl.obolibrary.org/obo/ogw#type', 'obj': 'http://purl.obolibrary.org/obo/T_0000002'}

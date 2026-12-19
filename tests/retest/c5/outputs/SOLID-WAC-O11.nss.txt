@@ -1,0 +1,9 @@
+# node-solid-server (solid-server) 6.0.0; one server run per user via --force-user; ACLs in cases/nss
+== alice: O11 DELETE storage root: DELETE / as alice -> 500
+== alice: O11 DELETE root ACL: DELETE /.acl as alice -> 403
+== bob: O11 DELETE storage root: DELETE / as bob -> 500
+== bob: O11 DELETE root ACL: DELETE /.acl as bob -> 403
+== anonymous: O11 DELETE storage root: DELETE / as anonymous -> 500
+== anonymous: O11 DELETE root ACL: DELETE /.acl as anonymous -> 401
+== admin: O11 DELETE storage root: DELETE / as admin -> 500
+== admin: O11 DELETE root ACL: DELETE /.acl as admin -> 405

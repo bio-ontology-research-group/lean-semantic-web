@@ -1,0 +1,29 @@
+##### d_int: f: 5 d: 5 m: 5 
+--- linkml-validate
+No issues found
+##### d_dec: f: 1.5 d: 2.5 m: 3.25 
+--- linkml-validate
+No issues found
+##### d_exp: f: 1.0e3 d: 1.0e-3 m: 1.0e3 
+--- linkml-validate
+[ERROR] [d_exp.yaml/0] '1.0e3' is not of type 'number', 'null' in /f
+[ERROR] [d_exp.yaml/0] '1.0e3' is not of type 'number', 'null' in /m
+##### d_str: f: "1.5f" d: "abc" m: "abc" 
+--- linkml-validate
+[ERROR] [d_str.yaml/0] '1.5f' is not of type 'number', 'null' in /f
+[ERROR] [d_str.yaml/0] 'abc' is not of type 'number', 'null' in /d
+[ERROR] [d_str.yaml/0] 'abc' is not of type 'number', 'null' in /m
+--- python dataclass loader on d_int
+loaded f= 5.0 d= 5.0 m= Decimal('5')
+--- python dataclass loader on d_dec
+loaded f= 1.5 d= 2.5 m= Decimal('3.25')
+--- python dataclass loader on d_exp
+loaded f= 1000.0 d= 0.001 m= Decimal('1.0E+3')
+--- python dataclass loader on d_str
+             ^^^^^^^^^^^^^
+ValueError: could not convert string to float: '1.5f'
+
+##### d_exp.json (exponent written in JSON): {"f": 1e3, "d": 1e-3, "m": 5}
+No issues found
+--- python dataclass loader
+loaded f= 1000.0 d= 0.001 m= Decimal('5')

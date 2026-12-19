@@ -1,0 +1,9 @@
+PREFIX schema: <https://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?term ?isClass ?isDataTypeDirect ?underText WHERE {
+ VALUES ?term { schema:Text schema:URL schema:Number schema:Integer schema:Boolean schema:Time }
+ BIND(EXISTS{?term a rdfs:Class} AS ?isClass)
+ BIND(EXISTS{?term a schema:DataType} AS ?isDataTypeDirect)
+ BIND(EXISTS{?term rdfs:subClassOf+ schema:Text} AS ?underText)
+} ORDER BY ?term

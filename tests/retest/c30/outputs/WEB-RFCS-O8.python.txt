@@ -1,0 +1,9 @@
+requests 2.34.2 | LinkHeader 0.4.3 | httpx 0.29.0
+[O8] HEADER <http://example.org/t>; rel="x"; rev="made"
+   requests.parse_header_links: [{"url": "http://example.org/t", "rel": "x", "rev": "made"}]
+   LinkHeader.parse           : [['http://example.org/t', [['rel', 'x'], ['rev', 'made']]]]
+   httpx Response.links       : {"x": {"url": "http://example.org/t", "rel": "x", "rev": "made"}}
+[O8] HEADER <http://example.org/t>; rev="made"
+   requests.parse_header_links: [{"url": "http://example.org/t", "rev": "made"}]
+   LinkHeader.parse           : [['http://example.org/t', [['rev', 'made']]]]
+   httpx Response.links       : {"http://example.org/t": {"url": "http://example.org/t", "rev": "made"}}

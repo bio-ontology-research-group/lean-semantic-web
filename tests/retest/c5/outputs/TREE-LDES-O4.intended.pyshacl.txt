@@ -1,0 +1,5 @@
+# pyshacl 0.40.2, path intended
+conforms: True
+Validation Report
+Conforms: True
+

@@ -1,0 +1,4 @@
+did-io (comma repaired) look up https://controller.example/123#key-1 (authentication) -> undefined, no verification method with that id in the document
+did-io (comma repaired) look up https://controller.example/123#key-2 (assertionMethod) -> undefined, no verification method with that id in the document
+did-io (comma repaired) look up https://controller.example/123#key-3 (assertionMethod) -> undefined, no verification method with that id in the document
+did-io look up the real method id https://multikey.example/issuer/123#key-1 -> found

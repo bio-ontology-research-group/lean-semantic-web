@@ -1,0 +1,8 @@
+== RDF12-SYNTAX-O9.version.ttl
+ERROR Expected punctuation to follow ""A"" on line 1.
+== RDF12-SYNTAX-O9.base.ttl
+OK 1
+    http://a/s | http://a/p1 | Literal "A" base http://www.w3.org/1999/02/22-rdf-syntax-ns#langString
+== RDF12-SYNTAX-O9.prefix.ttl
+OK 1
+    http://a/s | http://a/p1 | Literal "A" prefix http://www.w3.org/1999/02/22-rdf-syntax-ns#langString

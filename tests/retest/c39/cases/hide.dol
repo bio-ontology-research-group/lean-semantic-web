@@ -1,0 +1,5 @@
+logic CASL
+
+spec Both = sort s pred p,q : s end
+spec H = Both hide p
+spec V = Both reveal q

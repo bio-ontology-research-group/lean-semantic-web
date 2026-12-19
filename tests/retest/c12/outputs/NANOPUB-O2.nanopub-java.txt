@@ -1,0 +1,2 @@
+nanopub-java 1.109.0 O2-dot.trig -> MalformedNanopubException: No nanopub URI found
+nanopub-java 1.109.0 O2-hash.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion

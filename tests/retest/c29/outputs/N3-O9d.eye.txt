@@ -1,0 +1,28 @@
+N3-O9_dedup.n3 OK
+    @prefix : <http://example.org/>.
+    @prefix var: <http://www.w3.org/2000/10/swap/var#>.
+    
+    :s :holds {
+        _:sk_0 :q _:sk_1.
+    }.
+    :s :holds {
+        _:sk_2 :q _:sk_2.
+    }.
+    :s :holds {
+        _:sk_3 :q var:qu_2.
+    }.
+    
+N3-O9_dedup_eyeling.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        _:sk_0 :q _:sk_1.
+    }.
+    :s :holds {
+        _:sk_2 :q _:sk_3.
+    }.
+    :s :holds {
+        _:sk_4 :q _:sk_4.
+    }.
+    :go a :Go.
+    

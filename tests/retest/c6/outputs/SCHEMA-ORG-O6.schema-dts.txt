@@ -1,0 +1,12 @@
+# schema-dts 2.1.0, tsc 7.1.2, file cases/ts/o6.ts (lines without an error line are accepted)
+     1	import type { Person } from "schema-dts";
+     2	const a: Person = { "@type": "Person", birthDate: "2020-01-31" };
+     3	const b: Person = { "@type": "Person", birthDate: "2020-W05-5" };
+     4	const c: Person = { "@type": "Person", birthDate: "2020-031" };
+     5	const d: Person = { "@type": "Person", birthDate: "20200131" };
+     6	const e: Person = { "@type": "Person", birthDate: "2020-02-31" };
+     7	const f: Person = { "@type": "Person", birthDate: "next Tuesday" };
+     8	const g: Person = { "@type": "Person", birthDate: new Date() };
+# tsc output:
+o6.ts(8,40): error TS2322: Type 'Date' is not assignable to type 'SchemaValue<string, "birthDate"> | undefined'.
+# (end; exit as above)

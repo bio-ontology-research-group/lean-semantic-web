@@ -1,0 +1,12 @@
+== ok
+RESULT: applied OK
+triples before: 3 after: 4
+first statement applied to graph: true
+== undeclared
+RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 3] undefined prefix "foaf"
+triples before: 3 after: 3
+first statement applied to graph: false
+== unbound
+RESULT: FAILED: LD::Patch::Error: Operand uses unbound pattern #<RDF::Query::Pattern:0x94c(?v <http://example.org/p> "x" .)>
+triples before: 3 after: 3
+first statement applied to graph: false

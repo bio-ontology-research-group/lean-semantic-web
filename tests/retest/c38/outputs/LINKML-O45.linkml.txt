@@ -1,0 +1,15 @@
+### linkml-validate (data uses both deprecated slots)
+No issues found
+### linkml-lint
+./cases/o45/s.yaml
+  error    In classes > C > attributes > old_bool > deprecated: True is not of type 'string', 'null'  (valid-schema)
+
+✖ Found 1 problem in 1 schema
+### SchemaView: stored value of deprecated
+old_text 'use new instead since 2020'
+old_bool 'True'
+fine None
+### gen-owl owl:deprecated
+### gen-pydantic / gen-json-schema mention of deprecation
+    old_text: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'deprecated': 'use new instead since 2020', 'domain_of': ['C']} })
+    old_bool: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'deprecated': 'True', 'domain_of': ['C']} })

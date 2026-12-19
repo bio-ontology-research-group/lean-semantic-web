@@ -1,0 +1,56 @@
+== cases/O19-single-as-printed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+{
+  "type": "Failure",
+  "node": "https://storage.example/data/.shapetree",
+  "shape": "https://w3id.org/shapetrees#ManagerShape",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "https://storage.example/data/.shapetree",
+        "predicate": "https://w3id.org/shapetrees#hasAssignment",
+        "object": "https://storage.example/data/.shapetree#assignment1"
+(exit 1)
+== cases/O19-single-typed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+{
+  "type": "ShapeTest",
+  "node": "https://storage.example/data/.shapetree",
+  "shape": "https://w3id.org/shapetrees#ManagerShape",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+(exit 0)
+== cases/O19-multiple-as-printed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+{
+  "type": "Failure",
+  "node": "https://storage.example/data/.shapetree",
+  "shape": "https://w3id.org/shapetrees#ManagerShape",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "https://storage.example/data/.shapetree",
+        "predicate": "https://w3id.org/shapetrees#hasAssignment",
+        "object": "https://storage.example/data/.shapetree#assignment1"
+(exit 1)
+== cases/O19-multiple-typed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+{
+  "type": "ShapeTest",
+  "node": "https://storage.example/data/.shapetree",
+  "shape": "https://w3id.org/shapetrees#ManagerShape",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+(exit 0)

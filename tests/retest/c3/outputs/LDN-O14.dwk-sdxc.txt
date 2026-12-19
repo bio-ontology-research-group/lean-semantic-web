@@ -1,0 +1,10 @@
+@dwk/websub 1.0.0-beta.2 generateChallenge example: c744d32578002ec7a63ab0a8957a5e03b1e7408242d4179b | inside intended set: true
+@sdxc/websub 2026.12.15 subscriber, plain ok => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, uses + - . / = _ => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, space => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, tilde => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, hash sign => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, colon => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, question mark => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, non-ASCII => accepted, status 200 , echoed body equals challenge: true
+@sdxc/websub 2026.12.15 subscriber, very long (5000 chars) => accepted, status 200 , echoed body equals challenge: true

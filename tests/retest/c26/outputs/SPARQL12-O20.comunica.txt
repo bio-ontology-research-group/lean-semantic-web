@@ -1,0 +1,5 @@
+plain_unknown_dt.rq: rows(1)=["r=\"ERROR\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+triple_all_known.rq: rows(1)=["r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]
+triple_same_unknown_dt.rq: rows(1)=["r=\"ERROR\"^^<http://www.w3.org/2001/XMLSchema#string>"]
+triple_samevalue_ne.rq: rows(1)=["r=\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]
+triple_unknown_dt.rq: rows(1)=["r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>"]

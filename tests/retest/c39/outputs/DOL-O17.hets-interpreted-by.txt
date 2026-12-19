@@ -1,0 +1,7 @@
+Reading file file://<work>/cases/o17-interp.dol
+*** Error:
+file://<work>/cases/o17-interp.dol:5.31:
+unexpected 'b'
+expecting "%", "and", "end", "extract", "fit", "forget", "hide", "keep", "reject", "remove", "reveal", "select", "then", "with", "within", "of", "for", "to", "intersect", "arch", "from", "logic", "newlogic", "refinement", "spec", "unit", "view", "ontology", "alignment", "network", "equivalence", "newcomorphism", "interpretation", "entailment", "}", "[", "]" or end of input
+for Hets usage, use: hets -h
+exit=2

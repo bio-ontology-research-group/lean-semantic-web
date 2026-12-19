@@ -1,0 +1,3 @@
+n3 2.13.12
+./cases/HTML-RDFA-O7.ex9.ttl ERROR Unexpected "http://www.w3.org/2001/XMLSchema#>" on line 2.
+./cases/HTML-RDFA-O7.ex9.repaired.ttl OK 14 triples

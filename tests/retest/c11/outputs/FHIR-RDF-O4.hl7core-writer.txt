@@ -1,0 +1,5 @@
+## HL7 core writer, Observation.subject reference (JSON -> Turtle)
+  fhir:subject [
+     fhir:link <http://hl7.org/fhir/Patient/example> ;
+     fhir:reference [ fhir:v "Patient/example" ]
+  ] ; # 

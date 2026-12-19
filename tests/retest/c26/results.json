@@ -1,0 +1,494 @@
+{
+ "SHAPE-SYNTAX-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "ShEx schema with a blank-node shape label, and a compact ShapeMap naming it",
+   "text": "<http://data.example/n1>@_:S, <http://data.example/n2>@_:S",
+   "file": "cases/SHAPE-SYNTAX-O10/shapemap_bnode.txt"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (@shexjs/cli)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "Rejects the compact ShapeMap: the grammar has no place for a blank-node shape label, so it stops at `_:S`.",
+    "output": "Error: file://./cases/SHAPE-SYNTAX-O10(1): Parse error on line 1:\n...://data.example/n1>@_:S, <http://data.ex\n-----------------------^\nExpecting 'START', 'GT_NOT', 'GT_OPT', 'APPINFO_COLON', 'IRIREF', 'PNAME_LN', 'PNAME_NS', got 'BLANK_NODE_LABEL'\n",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Accepts `_:S` as a shape label in the compact ShapeMap and validates: the first node passes, the second fails.",
+    "output": "│ Node  │ Shape │ Status │ Summary                                             │\n│ ex:n1 │ _:_:S │ OK     │ Shape passed ex:n1@_:S                              │\n│ ex:n2 │ _:_:S │ FAIL   │ ex:n2 does not conform to _:S: property ex:name: e… │\nex:n2@_:_:S FAIL\n  ex:n2 does not conform to _:S: property ex:name: expected exactly 1 value, found 0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "shex.js follows the printed grammar (only an IRI or START as label) while rudof also accepts a blank-node label, which the ShapeMap data model permits.",
+  "summary": "A blank-node shape label that the ShapeMap data model allows cannot be written in the compact syntax in shex.js, but rudof accepts it; the schema (ShExJ) with a blank-node shape id and the ShapeMap text are in the saved case files."
+ },
+ "SHAPE-SYNTAX-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SHACLC document without BASE (parsed with and without a load-time base IRI)",
+   "text": "PREFIX ex: <http://example.org/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nshape ex:S {\n\tex:p ex:C .\n}",
+   "file": "cases/SHAPE-SYNTAX-O13.nobase.shaclc"
+  },
+  "impls": [
+   {
+    "tool": "shaclc-parse 2.0.0 (npm)",
+    "version": "2.0.0",
+    "behaviour": "Without BASE and without a supplied base the ontology triple is for urn:x-base:default; when the same text is loaded with a base IRI option the ontology triple is for that base IRI instead.",
+    "output": "NamedNode:urn:x-base:default http://www.w3.org/1999/02/22-rdf-syntax-ns#type NamedNode:http://www.w3.org/2002/07/owl#Ontology\nNamedNode:http://other.example/loaded http://www.w3.org/1999/02/22-rdf-syntax-ns#type NamedNode:http://www.w3.org/2002/07/owl#Ontology",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena 6.3.0 (shacl parse)",
+    "version": "6.3.0",
+    "behaviour": "Always writes the ontology triple for urn:x-base:default; the base given on the command line is not used for it.",
+    "output": "<urn:x-base:default>  a  <http://www.w3.org/2002/07/owl#Ontology> .\n<urn:x-base:default>  a  <http://www.w3.org/2002/07/owl#Ontology> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The rule says the base used for the ontology triple starts from a base given by the loader; shaclc-parse does that, Jena ignores the loader's base.",
+  "summary": "Both parsers add an owl:Ontology triple even when the document has no BASE, but only shaclc-parse lets the load-time base decide which IRI it is, so the same text gives different graphs depending on how it is loaded."
+ },
+ "SHAPE-SYNTAX-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SHACLC with a malformed language tag in a value list",
+   "text": "PREFIX ex: <http://example.org/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nshape ex:S {\n\tex:q in=[\"x\"@en-US-] .\n}",
+   "file": "cases/SHAPE-SYNTAX-O14.badlang.shaclc"
+  },
+  "impls": [
+   {
+    "tool": "shaclc-parse 2.0.0 (npm)",
+    "version": "2.0.0",
+    "behaviour": "Accepts the malformed tag `en-US-` and emits it lower-cased as a language-tagged literal. (A relative IRI is also accepted and glued onto urn:x-base:default.)",
+    "output": "BlankNode:g_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#first Literal:x^^http://www.w3.org/1999/02/22-rdf-syntax-ns#langString@en-us",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena 6.3.0 (shacl parse)",
+    "version": "6.3.0",
+    "behaviour": "Rejects the document with a syntax error at the malformed tag. (A relative IRI is accepted and resolved against the file location.)",
+    "output": "Encountered \" \"-\" \"- \"\" at line 4, column 20.\nWas expecting one of:\n    \"true\" ...",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Because the text never says what an ill-formed node is, one parser lets a malformed language tag through while the other refuses it; an ill-typed literal \"abc\"^^xsd:integer passes in both.",
+  "summary": "The two SHACLC parsers disagree on what counts as an ill-formed node: a malformed language tag is accepted by shaclc-parse and rejected by Jena, an ill-typed integer literal is accepted by both, and relative IRIs are resolved to different places."
+ },
+ "SHAPE-SYNTAX-O15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SHACLC with an IRI containing `=` (query string)",
+   "text": "PREFIX ex: <http://example.org/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nshape ex:S {\n\tex:p <http://x/?a=b> .\n}",
+   "file": "cases/SHAPE-SYNTAX-O15.eq.shaclc"
+  },
+  "impls": [
+   {
+    "tool": "shaclc-parse 2.0.0 (npm)",
+    "version": "2.0.0",
+    "behaviour": "Rejects the IRI because `=` is not allowed in the printed IRIREF rule (error mentions an unknown prefix `http`). The escaped spelling `\\u003D` is accepted but kept as the six characters, not as `=`.",
+    "output": "ERROR: Unknown prefix: http\nBlankNode:g_0 http://www.w3.org/ns/shacl#class NamedNode:http://x/?a\\u003Db",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena 6.3.0 (shacl parse)",
+    "version": "6.3.0",
+    "behaviour": "Accepts the IRI with `=` and writes it unchanged (as it also does for the escaped spelling).",
+    "output": "                          <http://x/?a=b>;\n                          <http://x/?a=b>;",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "shaclc-parse implements the printed rule that excludes `=` from IRIs; Jena allows `=` as Turtle and SPARQL do.",
+  "summary": "An IRI with a query string such as `<http://x/?a=b>` is refused by shaclc-parse, as the printed grammar says, but accepted by Jena, so the grammar and the usual Turtle/SPARQL IRI rule really differ in software."
+ },
+ "SHAPE-SYNTAX-O18": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "SHACLC with a prefixed name containing a character outside the Basic Multilingual Plane",
+   "text": "PREFIX ex: <http://example.org/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nshape ex:S {\n\tex:p ex:𐀀A .\n}",
+   "file": "cases/SHAPE-SYNTAX-O18.nonbmp.shaclc"
+  },
+  "impls": [
+   {
+    "tool": "shaclc-parse 2.0.0 (npm)",
+    "version": "2.0.0",
+    "behaviour": "Fails on the prefixed name `ex:𐀀A`; the same character inside a full <IRI> and an accented BMP letter in a prefixed name are both fine.",
+    "output": "ERROR: Encountered extended SHACLC syntax; but extended parsing is disabled",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena 6.3.0 (shacl parse)",
+    "version": "6.3.0",
+    "behaviour": "Accepts the prefixed name and writes it out as `ex:𐀀A`.",
+    "output": "                          ex:𐀀A;",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "shaclc-parse stops at the BMP limit printed in the ANTLR grammar; Jena accepts characters up to U+EFFFF like Turtle and SPARQL.",
+  "summary": "A prefixed name with a character beyond the Basic Multilingual Plane is refused by shaclc-parse (as the printed grammar says) but accepted by Jena, so the missing range is observable."
+ },
+ "SPARQL-RL-O1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "SRL rule with a FILTER that uses a variable bound only later in the body",
+   "text": "PREFIX : <http://example.org/>\nRULE { ?x :ok ?w } WHERE { ?x :p ?v . FILTER(?w > 1) ?x :q ?w }",
+   "file": "cases/SPARQL-RL-O1/filter_before_bind.srl"
+  },
+  "impls": [
+   {
+    "tool": "eyeleng",
+    "version": "2.0.13",
+    "behaviour": "Reads the rule text into its own rule structure and refuses the FILTER that uses ?w before it is bound; the same rule with the FILTER last runs. Other grammar-edge cases (SUM(DISTINCT), nested NOT, a blank node shared across blocks, two SETs on one variable) were refused in the same way.",
+    "output": "$ eyeleng --data data.ttl filter_before_bind.srl\neyeleng: error: rule#1 FILTER uses ?w before it is bound\n$ eyeleng --data data.ttl filter_after_bind.srl\n:a :ok 5 .\n:c :ok 7 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyemind (SRL front end)",
+    "version": "1.0.15",
+    "behaviour": "Gives the same answers and refuses the same inputs on all nine inputs (only the wording of one error message differs).",
+    "output": "$ eyemind filter_before_bind.srl data.ttl\neyemind: rule#1 FILTER uses ?w before it is bound\n$ eyemind filter_after_bind.srl data.ttl\nPREFIX : <http://example.org/>\n\n:a :ok 5 .\n:c :ok 7 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Two SPARQL 1.2 RL engines (from the same author, so not fully independent) read nine grammar edge cases the same way, so the missing grammar-to-abstract-syntax mapping showed no disagreement on these inputs."
+ },
+ "SPARQL-RL-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "LD Patch with a lower-case keyword `add` (and upper-case `ADD`, `@PREFIX`, a `#` comment)",
+   "text": "@prefix ex: <http://example.org/> .\nadd { ex:a ex:q \"v\" } .",
+   "file": "cases/ldp14/lower.ldp"
+  },
+  "impls": [
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Treats the quoted keywords literally: `Add` and `A` work, `add` and `ADD` are syntax errors, `@PREFIX` and a SPARQL-style `PREFIX` are errors, `bind` is an error. `#` comments are accepted.",
+    "output": "ERROR LD::Patch::ParseError: ERROR [line: 2] Finished processing before end of file (found \"a\")\nERROR LD::Patch::ParseError: ERROR [line: 2] Unexpected (found \"D\"), production = \"{\"\n<http://example.org/a> <http://example.org/p> <http://example.org/b> .\n<http://example.org/a> <http://example.org/q> \"v\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The one LD Patch implementation that could be run reads the quoted keywords case-sensitively and accepts `#` comments, so the grammar's silence on case and comments is settled by the implementation (a second implementation could not be installed: the Python one is Python 2 code)."
+ },
+ "SPARQL-RL-O16": {
+  "effect": "untestable",
+  "reason": "The defect is duplicated production numbers ([17], [18], [166s]) in the printed LD Patch grammar; production labels are not part of any input and no parser behaviour depends on them. Looked at the Ruby ld-patch gem, whose grammar tables are written in its own numbering.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Editorial numbering slip in the grammar; no input can show it, so it was not run."
+ },
+ "SPARQL-RL-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "LD Patch UpdateList on a list whose cell has two rdf:first values",
+   "text": "@prefix ex: <http://example.org/> .\nUpdateList ex:a ex:list 0..1 ( \"X\" ) .",
+   "file": "cases/ldp18/two_first.ldp"
+  },
+  "impls": [
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Applies a strict definition of a well-formed collection: it refuses a cycle, a cell with two rdf:first or none, a list not ending in rdf:nil, a cell named by an IRI, and a plain literal; a cell that merely has extra properties is accepted.",
+    "output": "ERROR LD::Patch::Error: Invalid list\nERROR LD::Patch::Error: Invalid list\nERROR LD::Patch::Error: Invalid list\n<http://example.org/a> <http://example.org/list> _:l1 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Only one LD Patch implementation could be run (the Python one is Python 2 code); it picks a strict meaning of well-formed collection (for example it also rejects list cells named by IRIs), so the undefined term is settled by the tool, but nothing could be compared."
+ },
+ "SPARQL12-O2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "SPARQL query `{ ?s :p1 ?v1 OPTIONAL { ?s :p2 ?v2 } }`",
+   "text": "PREFIX : <http://example.org/>\nSELECT * { ?s :p1 ?v1 OPTIONAL { ?s :p2 ?v2 } }",
+   "file": "cases/SPARQL12-O2/optional.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0 (qparse --print=op)",
+    "version": "6.3.0",
+    "behaviour": "Prints LeftJoin of two basic graph patterns with no Join(Z, ...) around them, as in the printed example of 18.3.3.",
+    "output": "(prefix ((: <http://example.org/>))\n  (leftjoin\n    (bgp (triple ?s :p1 ?v1))\n    (bgp (triple ?s :p2 ?v2))))",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J 5.3.2 (parsed query tree)",
+    "version": "5.3.2",
+    "behaviour": "Builds a LeftJoin of two statement patterns with no join against an empty solution.",
+    "output": "      LeftJoin\n         StatementPattern\n         StatementPattern",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib 7.6.0 (algebra)",
+    "version": "7.6.0",
+    "behaviour": "Builds LeftJoin(BGP, BGP, TrueFilter) directly, again without Join(Z, ...).",
+    "output": "        p = LeftJoin(\n            p1 = BGP(\n            p2 = BGP(\n            expr = TrueFilter(",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three engines give the simplified algebra shown in the examples of 18.3.3 and never the Join(Z, ...) form that the translation algorithm of 18.3.2.7 literally produces; the results are the same either way."
+ },
+ "SPARQL12-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Query with a blank node inside a triple term, over data containing the triple term",
+   "text": "PREFIX : <http://example.org/>\nSELECT ?x { ?x :q <<( _:b :p :o )>> }",
+   "file": "cases/SPARQL12-O3/nested_bnode.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0",
+    "version": "6.3.0",
+    "behaviour": "Treats the blank node inside the triple term as a variable and finds :a, not :a2.",
+    "output": "nested_bnode.rq: rows(1)=[x=<http://example.org/a>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph 0.5.14",
+    "version": "0.5.14",
+    "behaviour": "Same: the nested blank node matches like a variable.",
+    "output": "nested_bnode.rq: rows(1)=['x=<http://example.org/a>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite 5.5.1",
+    "version": "5.5.1",
+    "behaviour": "Same.",
+    "output": "nested_bnode.rq: rows(1)=[\"x=<http://example.org/a>\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every engine that supports triple terms treats a blank node nested in a triple term as a pattern variable, as it does at the top level, although the 'free of blank nodes' wording would count such a pattern as free of them (RDF4J and rdflib cannot load triple terms, so they were left out)."
+ },
+ "SPARQL12-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "STRDT(\"hello\", rdf:langString)",
+   "text": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT ?l (datatype(?l) AS ?dt) (lang(?l) AS ?lang) (isLiteral(?l) AS ?isLit) (str(?l) AS ?s) { ?a ?p ?o . BIND(STRDT(\"hello\", rdf:langString) AS ?l) }",
+   "file": "cases/SPARQL12-O10/strdt_rdf_langString.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0",
+    "version": "6.3.0",
+    "behaviour": "Silently builds a literal with datatype rdf:langString and no language tag (an ill-formed literal).",
+    "output": "strdt_rdf_langString.rq: rows(1)=[l=\"hello\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> dt=<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> lang=\"\"^^<http://www.w3.org/2001/XMLSchema#string> isLit=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> s=\"hello\"^^<http://www.w3.org/2001/XMLSchema#string>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph 0.5.14",
+    "version": "0.5.14",
+    "behaviour": "Same as Jena.",
+    "output": "strdt_rdf_langString.rq: rows(1)=['l=\"hello\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> dt=<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> lang=\"\"^^<http://www.w3.org/2001/XMLSchema#string> isLit=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> s=\"hello\"^^<http://www.w3.org/2001/XMLSchema#string>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib 7.6.0 (RDF 1.1 library)",
+    "version": "7.6.0",
+    "behaviour": "Same as Jena.",
+    "output": "strdt_rdf_langString.rq: rows(1)=['l=\"hello\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> dt=<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> lang=\"\"^^<http://www.w3.org/2001/XMLSchema#string> isLit=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> s=\"hello\"^^<http://www.w3.org/2001/XMLSchema#string>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J 5.3.2",
+    "version": "5.3.2",
+    "behaviour": "Raises an error for rdf:langString (reserved datatype) but returns a literal for rdf:dirLangString.",
+    "output": "strdt_rdf_dirLangString.rq: rows(1)=[l=\"hello\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> dt=<http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString> lang=\"\"^^<http://www.w3.org/2001/XMLSchema#string> isLit=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> s=\"hello\"^^<http://www.w3.org/2001/XMLSchema#string>]\nstrdt_rdf_langString.rq: ERROR IllegalArgumentException: reserved datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>",
+    "cluster": "B"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite 5.5.1",
+    "version": "5.5.1",
+    "behaviour": "Returns a literal whose datatype is rdf:langString even when rdf:dirLangString was requested.",
+    "output": "strdt_rdf_dirLangString.rq: rows(1)=[\"l=\\\"hello\\\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> dt=<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> lang=\\\"\\\"^^<http://www.w3.org/2001/XMLSchema#string> isLit=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean> s=\\\"hello\\\"^^<http://www.w3.org/2001/XMLSchema#strin",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "'Should not be called' leaves the result open: three engines build an ill-formed literal, RDF4J raises an error for one of the two datatypes, and Comunica silently changes the datatype.",
+  "summary": "Calling STRDT with rdf:langString or rdf:dirLangString gives three different outcomes (ill-formed literal, error, or a changed datatype) across five engines, because the text only says it 'should not' be done."
+ },
+ "SPARQL12-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Query that starts with VERSION \"1.2-basic\" (an RDF label) and uses a triple term",
+   "text": "VERSION \"1.2-basic\"\nPREFIX : <http://example.org/>\nSELECT (isTRIPLE(?t) AS ?r) { BIND(<<( :a :p :x )>> AS ?t) }",
+   "file": "cases/SPARQL12-O13/basic_with_tt.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0",
+    "version": "6.3.0",
+    "behaviour": "Ignores the version label: \"1.2-basic\", \"1.1\" and even \"9.9\" are accepted and the triple term works.",
+    "output": "basic_with_tt.rq: rows(1)=[r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>]\nbogus_label.rq: rows(1)=[s=<http://example.org/a>]\nrdf_only_label.rq: rows(1)=[s=<http://example.org/a>]\nv11_with_tt.rq: rows(1)=[r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>]\nv12_with_tt.rq: rows(1)=[r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph 0.5.14",
+    "version": "0.5.14",
+    "behaviour": "Same.",
+    "output": "basic_with_tt.rq: rows(1)=['r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>']\nbogus_label.rq: rows(1)=['s=<http://example.org/a>']\nrdf_only_label.rq: rows(1)=['s=<http://example.org/a>']\nv11_with_tt.rq: rows(1)=['r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>']\nv12_with_tt.rq: rows(1)=['r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite 5.5.1",
+    "version": "5.5.1",
+    "behaviour": "Same.",
+    "output": "basic_with_tt.rq: rows(1)=[\"r=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean>\"]\nbogus_label.rq: rows(1)=[\"s=<http://example.org/a>\"]\nrdf_only_label.rq: rows(1)=[\"s=<http://example.org/a>\"]\nv11_with_tt.rq: rows(1)=[\"r=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean>\"]\nv12_with_tt.rq: rows(1)=[\"r=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean>\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Engines that read the VERSION directive ignore which label set it comes from (even an unknown \"9.9\" passes), so the two conflicting references have no visible effect; the HTTP version parameter could not be tested because no local server implementing it was available, and RDF4J and rdflib do not parse VERSION at all."
+ },
+ "SPARQL12-O19": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Query with two different VERSION directives and a triple term",
+   "text": "VERSION \"1.1\"\nVERSION \"1.2\"\nPREFIX : <http://example.org/>\nSELECT (isTRIPLE(?t) AS ?r) { BIND(<<( :a :p :x )>> AS ?t) }",
+   "file": "cases/SPARQL12-O19/two_diff_tt.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0",
+    "version": "6.3.0",
+    "behaviour": "Accepts any number of VERSION directives in either order and runs the query the same way; the triple term works whichever label comes last.",
+    "output": "two_diff.rq: rows(1)=[s=<http://example.org/a>]\ntwo_diff_tt.rq: rows(1)=[r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>]\ntwo_diff_tt_rev.rq: rows(1)=[r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph 0.5.14",
+    "version": "0.5.14",
+    "behaviour": "Same.",
+    "output": "two_diff.rq: rows(1)=['s=<http://example.org/a>']\ntwo_diff_tt.rq: rows(1)=['r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>']\ntwo_diff_tt_rev.rq: rows(1)=['r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite 5.5.1",
+    "version": "5.5.1",
+    "behaviour": "Same.",
+    "output": "two_diff.rq: rows(1)=[\"s=<http://example.org/a>\"]\ntwo_diff_tt.rq: rows(1)=[\"r=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean>\"]\ntwo_diff_tt_rev.rq: rows(1)=[\"r=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean>\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Engines accept repeated and conflicting VERSION directives without complaint and use no version-dependent behaviour, so 'which one counts' cannot be observed (RDF4J and rdflib do not parse VERSION at all and were left out)."
+ },
+ "SPARQL12-O20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Equality of two triple terms whose objects have an unknown datatype",
+   "text": "PREFIX : <http://example.org/>\nPREFIX my: <http://example.org/my#>\nSELECT ?r { ?a :p ?o . BIND(COALESCE(!(<<( :s :p \"i\"^^my:roman )>> = <<( :t :p \"ii\"^^my:roman )>>), \"ERROR\") AS ?r) }",
+   "file": "cases/SPARQL12-O20/triple_unknown_dt.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0",
+    "version": "6.3.0",
+    "behaviour": "The comparison gives false (not an error), as the table in 17.3 says: `!(...)` is true and no error fallback is used. With the same subject on both sides it gives an error.",
+    "output": "triple_same_unknown_dt.rq: rows(1)=[r=\"ERROR\"^^<http://www.w3.org/2001/XMLSchema#string>]\ntriple_unknown_dt.rq: rows(1)=[r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph 0.5.14",
+    "version": "0.5.14",
+    "behaviour": "Same.",
+    "output": "triple_same_unknown_dt.rq: rows(1)=['r=\"ERROR\"^^<http://www.w3.org/2001/XMLSchema#string>']\ntriple_unknown_dt.rq: rows(1)=['r=\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite 5.5.1",
+    "version": "5.5.1",
+    "behaviour": "Same.",
+    "output": "triple_same_unknown_dt.rq: rows(1)=[\"r=\\\"ERROR\\\"^^<http://www.w3.org/2001/XMLSchema#string>\"]\ntriple_unknown_dt.rq: rows(1)=[\"r=\\\"true\\\"^^<http://www.w3.org/2001/XMLSchema#boolean>\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three engines that support triple terms follow the table in 17.3 (false wins over an error) and not the sameValue wording in 17.4.2.2, which would give an error; RDF4J and rdflib cannot parse triple terms."
+ },
+ "SPARQL12-O24": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Aggregates with and without DISTINCT over duplicated values",
+   "text": "PREFIX : <http://example.org/>\nSELECT (COUNT(?v) AS ?c) (COUNT(DISTINCT ?v) AS ?cd) (SUM(?v) AS ?s) (SUM(DISTINCT ?v) AS ?sd) (AVG(DISTINCT ?v) AS ?ad) { ?x :v ?v }",
+   "file": "cases/SPARQL12-O24/distinct_count.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena 6.3.0",
+    "version": "6.3.0",
+    "behaviour": "Applies DISTINCT correctly: 5 values, 3 distinct, sum 9 vs 6.",
+    "output": "distinct_count.rq: rows(1)=[c=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer> cd=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer> s=\"9\"^^<http://www.w3.org/2001/XMLSchema#integer> sd=\"6\"^^<http://www.w3.org/2001/XMLSchema#integer> ad=\"2.0\"^^<http://www.w3.org/2001/XMLSchema#decimal>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "RDF4J 5.3.2",
+    "version": "5.3.2",
+    "behaviour": "Same.",
+    "output": "distinct_count.rq: rows(1)=[c=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer> cd=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer> s=\"9\"^^<http://www.w3.org/2001/XMLSchema#integer> sd=\"6\"^^<http://www.w3.org/2001/XMLSchema#integer> ad=\"2\"^^<http://www.w3.org/2001/XMLSchema#decimal>]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph 0.5.14",
+    "version": "0.5.14",
+    "behaviour": "Same.",
+    "output": "distinct_count.rq: rows(1)=['c=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer> cd=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer> s=\"9\"^^<http://www.w3.org/2001/XMLSchema#integer> sd=\"6\"^^<http://www.w3.org/2001/XMLSchema#integer> ad=\"2\"^^<http://www.w3.org/2001/XMLSchema#decimal>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib 7.6.0",
+    "version": "7.6.0",
+    "behaviour": "Same.",
+    "output": "distinct_count.rq: rows(1)=['c=\"5\"^^<http://www.w3.org/2001/XMLSchema#integer> cd=\"3\"^^<http://www.w3.org/2001/XMLSchema#integer> s=\"9\"^^<http://www.w3.org/2001/XMLSchema#integer> sd=\"6\"^^<http://www.w3.org/2001/XMLSchema#integer> ad=\"2\"^^<http://www.w3.org/2001/XMLSchema#decimal>']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Comunica query-sparql-rdfjs-lite 5.5.1",
+    "version": "5.5.1",
+    "behaviour": "Same.",
+    "output": "distinct_count.rq: rows(1)=[\"c=\\\"5\\\"^^<http://www.w3.org/2001/XMLSchema#integer> cd=\\\"3\\\"^^<http://www.w3.org/2001/XMLSchema#integer> s=\\\"9\\\"^^<http://www.w3.org/2001/XMLSchema#integer> sd=\\\"6\\\"^^<http://www.w3.org/2001/XMLSchema#integer> ad=\\\"2.0\\\"^^<http://www.w3.org/2001/XMLSchema#decimal>\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five engines honour DISTINCT in aggregates, which the evaluation formula in 18.6.2 (it drops that argument) cannot express, so the formula is a typing slip that software silently repairs."
+ }
+}

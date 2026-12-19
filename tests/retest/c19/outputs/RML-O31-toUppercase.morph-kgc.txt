@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 86, in <module>
+    main()
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 79, in main
+    num_triples = materialize_pipeline(config, output="file")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 397, in materialize_pipeline
+    results = executor.run(
+              ^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/executor.py", line 96, in run
+    results.append(materialize_fn(group, rml_mapping, config, **kwargs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 261, in materialize_group_to_file
+    triples = materialize_group_to_set(group, rml_mapping, config, python_source)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 245, in materialize_group_to_set
+    triples |= materialize_rule(rule, rml_mapping, config, python_source)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 126, in materialize_rule
+    return _materialize(rule, rml_mapping, config, python_source, nest_level, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 226, in _materialize
+    data = materialize_terms(data, rule, rml_mapping, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/stages/terms.py", line 427, in materialize_terms
+    data = _write_object_term(
+           ^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/stages/terms.py", line 372, in _write_object_term
+    data = _write_term(
+           ^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/stages/terms.py", line 229, in _write_term
+    return _apply_fnml(
+           ^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/stages/terms.py", line 185, in _apply_fnml
+    data = execute_fnml(data, execution, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/functions/executor.py", line 40, in execute_fnml
+    registered = FunctionRegistry.get(execution.function_iri, config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/functions/registry.py", line 67, in get
+    raise KeyError(
+KeyError: "Function 'http://users.ugent.be/~bjdmeest/function/grel.ttl#toUppercase' is not a built-in function and was not found in the UDFs file."
+exit 1

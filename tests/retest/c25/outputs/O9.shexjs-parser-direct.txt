@@ -1,0 +1,16 @@
+INPUT: <http://d/n1>@<http://s/S>
+[{"node":"http://d/n1","shape":"http://s/S","status":"conformant"}]
+INPUT: <http://d/n1>@<http://s/S> !
+ERROR http://base.example/(1): Parse error on line 1: | .../d/n1>@<http://s/S> ! | -----------------------^
+INPUT: <http://d/n1>@<http://s/S>!
+ERROR http://base.example/(1): Parse error on line 1: | ...//d/n1>@<http://s/S>! | -----------------------^
+INPUT: <http://d/n1>@<http://s/S> ?
+ERROR http://base.example/(1): Parse error on line 1: | .../d/n1>@<http://s/S> ? | -----------------------^
+INPUT: <http://d/n1>@<http://s/S> / "a reason"
+[{"node":"http://d/n1","shape":"http://s/S","status":"conformant","reason":{"@value":"a reason"}}]
+INPUT: <http://d/n1>@<http://s/S> ! / "a reason"
+ERROR http://base.example/(1): Parse error on line 1: | .../d/n1>@<http://s/S> ! / "a reason" | -----------------------^
+INPUT: <http://d/n1>@<http://s/S> $ "appinfo": {"k":1}
+ERROR http://base.example/(1): Parse error on line 1: | .../n1>@<http://s/S> $ "appinfo": {"k":1} | -----------------------^
+INPUT: <http://d/n1>@<http://s/S> $ "appinfo": {"k":1}
+ERROR http://base.example/(1): Parse error on line 1: | .../n1>@<http://s/S> $ "appinfo": {"k":1} | -----------------------^

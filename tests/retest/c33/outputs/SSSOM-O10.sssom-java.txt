@@ -1,0 +1,1 @@
+sssom-cli: Cannot load SSSOM data in file cases/SSSOM-O10.verbatim.sssom.tsv: Invalid mapping: Missing justification, Missing predicate, Missing subject, Missing object

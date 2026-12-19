@@ -1,0 +1,2 @@
+{ "http://e/s": {"http://e/p": [ {"type":"literal","value":"one"} ],
+                 "http://e/p": [ {"type":"literal","value":"two"} ]} }

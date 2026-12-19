@@ -1,0 +1,21 @@
+{
+  "@context": "https://www.w3.org/2022/wot/td/v1.1",
+  "title": "MyThing",
+  "securityDefinitions": {
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": "nosec_sc",
+  "properties": {
+    "p": {
+      "type": "string",
+      "forms": [
+        {
+          "href": "https://example.com/p"
+        }
+      ]
+    }
+  },
+  "links": {}
+}

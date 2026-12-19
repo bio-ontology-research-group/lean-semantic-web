@@ -1,0 +1,16 @@
+# CSS 7.3.1 authorization endpoint, client_id = local Client ID Document (redirect_uris [callback], scope 'openid webid', response_types [code])
+## A: all parameters equal to the document
+HTTP/1.1 303 See Other
+Location: http://localhost:3125/.account/
+## B: redirect_uri not in the document
+HTTP/1.1 400 Bad Request
+{"name":"InvalidRedirectUri","message":"invalid_redirect_uri","statusCode":400,"errorCode":"H400","details":{},"error":"invalid_redirect_uri","error_description":"redirect_uri did not match any of the client's registered redirect_uris","state":"s","iss":"http://localhost:3125/"}
+## C: scope contains profile (not in the document)
+HTTP/1.1 303 See Other
+Location: http://localhost:18090/callback?error=invalid_scope&error_description=requested+scope+is+not+allowed&scope=profile&state=s&iss=http%3A%2F%2Flocalhost%3A3125%2F
+## D: scope contains offline_access (not in the document)
+HTTP/1.1 303 See Other
+Location: http://localhost:3125/.account/
+## E: response_type=id_token (not in the document)
+HTTP/1.1 303 See Other
+Location: http://localhost:18090/callback#error=invalid_request&error_description=requested+response_type+is+not+allowed+for+this+client&state=s&iss=http%3A%2F%2Flocalhost%3A3125%2F

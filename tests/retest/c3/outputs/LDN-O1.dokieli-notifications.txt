@@ -1,0 +1,4 @@
+@dokieli/notifications discoverInbox http://localhost:3831/doc-linkonly => http://localhost:3831/inbox/
+@dokieli/notifications discoverInbox http://localhost:3831/doc-linkonly#frag => null
+SERVER saw: HEAD /doc-linkonly Accept=*/*
+SERVER saw: GET /doc-linkonly Accept=application/ld+json, application/activity+json;q=0.9

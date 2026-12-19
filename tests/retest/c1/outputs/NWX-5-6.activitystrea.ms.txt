@@ -1,0 +1,20 @@
+## NWX-5 context only
+input : {"@context":"https://www.w3.org/ns/activitystreams"}
+parsed: type=undefined id=undefined name=null
+output: {}
+## NWX-5 totally empty object
+input : {}
+parsed: type=undefined id=undefined name=null
+output: {}
+## NWX-5 only an id
+input : {"@context":"https://www.w3.org/ns/activitystreams","id":"http://example.org/foo"}
+parsed: type=undefined id="http://example.org/foo" name=null
+output: {"id":"http://example.org/foo"}
+## NWX-5 foreign vocabulary only, no Activity Vocabulary term
+input : {"@context":{"ex":"http://example.org/"},"ex:foo":"bar"}
+parsed: type=undefined id=undefined name=null
+output: {}
+## NWX-6 AS1 terms
+input : {"@context":"https://www.w3.org/ns/activitystreams","id":"https://a.example/n2","displayName":"Alice","verb":"post","objectType":"person","title":"T","name":"ok"}
+parsed: type=undefined id="https://a.example/n2" name=[["en-us","ok"]]
+output: {"id":"https://a.example/n2","name":{}}

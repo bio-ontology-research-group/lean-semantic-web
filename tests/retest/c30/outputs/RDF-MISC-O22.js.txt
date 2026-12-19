@@ -1,0 +1,4 @@
+[O22] HEADER <http://example.org/netWorth/nw1/assetContainer/?pageSortOrder>; rel="prev"
+   http-link-header 2.0.0: [{"uri":"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder","rel":"prev"}]
+   parse-link-header 2.0.0: {"prev":{"pageSortOrder":"","rel":"prev","url":"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder"}}
+   li: {"prev":"http://example.org/netWorth/nw1/assetContainer/?pageSortOrder"}

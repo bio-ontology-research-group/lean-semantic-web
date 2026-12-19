@@ -1,0 +1,6 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> . @prefix ex: <http://example.org/> .
+ex:n a tree:Node ; tree:search ex:tileZeroInteger, ex:tileFloat, ex:tileNegative, ex:tileString .
+ex:tileZeroInteger tree:zoom 0 ; tree:longitudeTile 0 ; tree:latitudeTile 0 .
+ex:tileFloat tree:zoom "0.5"^^xsd:float ; tree:longitudeTile "1.0"^^xsd:float ; tree:latitudeTile "1.0"^^xsd:float .
+ex:tileNegative tree:zoom -3 ; tree:longitudeTile -1 ; tree:latitudeTile -1 .
+ex:tileString tree:zoom "abc" ; tree:longitudeTile "x" ; tree:latitudeTile "y" .

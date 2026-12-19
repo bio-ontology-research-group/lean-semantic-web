@@ -1,0 +1,7 @@
+## ROBOT reason --reasoner hermit on bfo-core.ofn plus: a != b, a precedes b, b precedes a, a precedes a
+exit 0
+## ROBOT reason --reasoner elk on bfo-core.ofn plus: a != b, a precedes b, b precedes a, a precedes a
+exit 0
+## control: same file plus a typed as continuant (BFO_0000002), which BFO declares disjoint from occurrent
+2026-12-19 13:20:38,856 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+exit 1

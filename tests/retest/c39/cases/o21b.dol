@@ -1,0 +1,19 @@
+library o21b
+logic OWL serialization Manchester
+ontology P1 =
+  Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Person
+  Class: Female
+end
+ontology P2 =
+  Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Woman
+    EquivalentTo: Person and Female
+and
+  Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Man
+    EquivalentTo: Person and not Female
+end

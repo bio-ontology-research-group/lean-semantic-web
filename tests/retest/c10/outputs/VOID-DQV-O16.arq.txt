@@ -1,0 +1,21 @@
+### Jena ARQ 3.13.1
+# q1_undefined_metric
+-------------------------------------------------------
+| m                                                   |
+=======================================================
+| <http://example.org/numOfConceptsWithMissingValues> |
+-------------------------------------------------------
+# q2_mismatch
+--------------------------------------------------------------------------------------------------------------------------------
+| holder                                     | m                                 | computedOn                                  |
+================================================================================================================================
+| <http://example.org/myDatasetDistribution> | <http://example.org/measurement1> | <http://example.org/myControlledVocabulary> |
+| <http://example.org/myDatasetDistribution> | <http://example.org/measurement2> | <http://example.org/myControlledVocabulary> |
+--------------------------------------------------------------------------------------------------------------------------------
+# q3_datatypes
+------------------------------------------------------------------------------------------------------------------
+| metric                                                           | dt                                          |
+==================================================================================================================
+| <http://example.org/numOfConceptsWithIncompleteLanguageCoverage> | <http://www.w3.org/2001/XMLSchema#interger> |
+| <http://example.org/numOfConceptsWithLabelConflicts>             | <http://www.w3.org/2001/XMLSchema#interger> |
+------------------------------------------------------------------------------------------------------------------

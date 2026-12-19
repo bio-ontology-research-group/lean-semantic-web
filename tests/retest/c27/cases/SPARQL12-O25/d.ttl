@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+:a :p 1 ; :flag :yes .
+:b :p 2 .
+:c :p 3 ; :flag :yes .

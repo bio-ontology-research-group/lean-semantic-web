@@ -1,0 +1,5 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+<http://ex.org/ds-http-sws>  a dcat:Dataset ; dct:spatial <http://sws.geonames.org/734077> .
+<http://ex.org/ds-https-sws> a dcat:Dataset ; dct:spatial <https://sws.geonames.org/734077> .
+<http://ex.org/ds-https-www> a dcat:Dataset ; dct:spatial <https://www.geonames.org/734077> .

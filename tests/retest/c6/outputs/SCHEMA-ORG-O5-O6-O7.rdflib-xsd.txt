@@ -1,0 +1,40 @@
+rdflib 7.6.0
+xsd:time     '08:00:00'           well-formed=yes value=datetime.time(8, 0)
+xsd:time     '08:00:00Z'          well-formed=yes value=datetime.time(8, 0, tzinfo=datetime.timezone.utc)
+xsd:time     '08:00:00+03:00'     well-formed=yes value=datetime.time(8, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=10800)))
+xsd:time     '08:00:00.5'         well-formed=yes value=datetime.time(8, 0, 0, 500000)
+xsd:time     '08:00:00.5Z'        well-formed=yes value=datetime.time(8, 0, 0, 500000, tzinfo=datetime.timezone.utc)
+xsd:time     '24:00:00'           well-formed=NO  value=None
+xsd:time     '24:00:00Z'          well-formed=NO  value=None
+xsd:time     '25:00:00'           well-formed=NO  value=None
+xsd:time     '08:00'              well-formed=yes value=datetime.time(8, 0)
+xsd:time     '8:00:00'            well-formed=NO  value=None
+xsd:date     '2020-01-31'         well-formed=yes value=datetime.date(2020, 1, 31)
+xsd:date     '2020-02-31'         well-formed=NO  value=None
+xsd:date     '2020-031'           well-formed=NO  value=None
+xsd:date     '20200131'           well-formed=NO  value=None
+xsd:date     '2020-W05-5'         well-formed=yes value=datetime.date(2020, 1, 31)
+xsd:date     '2020-01'            well-formed=NO  value=None
+xsd:date     '2020'               well-formed=NO  value=None
+xsd:date     '2020-01-31Z'        well-formed=yes value=datetime.date(2020, 1, 31)
+xsd:date     '2020-01-31+03:00'   well-formed=yes value=datetime.date(2020, 1, 31)
+xsd:date     '-0044-03-15'        well-formed=NO  value=None
+xsd:date     '+2020-01-31'        well-formed=NO  value=None
+xsd:decimal  '10.50'              well-formed=yes value=Decimal('10.50')
+xsd:decimal  '-10.50'             well-formed=yes value=Decimal('-10.50')
+xsd:decimal  '+10.50'             well-formed=yes value=Decimal('10.50')
+xsd:decimal  '1.05e1'             well-formed=yes value=Decimal('10.5')
+xsd:decimal  '.5'                 well-formed=yes value=Decimal('0.5')
+xsd:decimal  '5.'                 well-formed=yes value=Decimal('5')
+xsd:decimal  '1,000.50'           well-formed=NO  value=None
+xsd:decimal  '0x10'               well-formed=NO  value=None
+xsd:decimal  'INF'                well-formed=yes value=Decimal('Infinity')
+xsd:double   '10.50'              well-formed=yes value=10.5
+xsd:double   '-10.50'             well-formed=yes value=-10.5
+xsd:double   '+10.50'             well-formed=yes value=10.5
+xsd:double   '1.05e1'             well-formed=yes value=10.5
+xsd:double   '.5'                 well-formed=yes value=0.5
+xsd:double   '5.'                 well-formed=yes value=5.0
+xsd:double   '1,000.50'           well-formed=NO  value=None
+xsd:double   '0x10'               well-formed=NO  value=None
+xsd:double   'INF'                well-formed=yes value=inf

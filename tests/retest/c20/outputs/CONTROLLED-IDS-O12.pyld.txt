@@ -1,0 +1,5 @@
+pyld load_document 200 valid        -> returned document of type dict
+pyld load_document 404              -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co
+pyld load_document 200 broken JSON  -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co
+pyld load_document 200 HTML         -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co
+pyld load_document unreachable port -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co

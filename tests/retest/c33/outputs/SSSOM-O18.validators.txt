@@ -1,0 +1,6 @@
+cases/SSSOM-O18.readme_subj.json Draft4 VALID
+cases/SSSOM-O18.readme_subj.json Draft7 VALID
+cases/SSSOM-O18.readme_subj.json 2020-12 VALID
+cases/SSSOM-O18.readme_subj.json fastjsonschema VALID
+ajv-draft07 compile ERROR NOT SUPPORTED: keyword "id", use "$id" for schema ID
+../cases/SSSOM-O18.readme_subj.json ajv-draft04 VALID

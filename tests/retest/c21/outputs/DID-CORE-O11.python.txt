@@ -1,0 +1,2 @@
+python json.loads: id = did:example:222
+pydid on that: id = did:example:222

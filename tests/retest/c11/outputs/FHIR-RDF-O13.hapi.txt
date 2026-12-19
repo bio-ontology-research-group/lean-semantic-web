@@ -1,0 +1,21 @@
+## HAPI: same input
+        fhir:Observation.component  [ fhir:Observation.component.code
+                                              [ fhir:CodeableConcept.text  [ fhir:value  "second" ]
+                                              ];
+                                      fhir:index                   1;
+                                      fhir:null.modifierExtension  [ fhir:Extension.url           [ fhir:value
+                                                                                       "http://example.org/fhir/StructureDefinition/anti-component"^^xsd:anyURI ];
+                                                                     fhir:Extension.valueBoolean  [ fhir:value
+                                                                                       true ];
+                                                                     fhir:index                   0
+                                                                   ]
+                                    ];
+        fhir:Observation.component  [ fhir:Observation.component.code
+                                              [ fhir:CodeableConcept.text  [ fhir:value  "first" ]
+                                              ];
+                                      fhir:index  0
+                                    ];
+        fhir:Observation.status     [ fhir:value  "final" ];
+        fhir:Resource.id            [ fhir:value  "c1" ];
+        fhir:nodeRole               fhir:treeRoot .
+

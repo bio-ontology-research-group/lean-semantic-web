@@ -1,0 +1,5 @@
+Dec 19, 2026 11:58:08 AM com.apicatalog.jsonld.deseralization.JsonLdToRdf from
+WARNING: Non well-formed subject [ec4dcc48-6581-4232-81c9-584525a98693] has been skipped.
+<https://storage.example/alice/notes/shopping.txt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#DataResource> .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Notification> .
+_:b0 <https://www.w3.org/ns/lws#storage> <https://storage.example/> .

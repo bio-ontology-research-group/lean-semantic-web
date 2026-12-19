@@ -1,0 +1,3 @@
+@prefix ex: <http://data.example/> .
+ex:n1 ex:name "Alice" .
+ex:n2 ex:age 3 .

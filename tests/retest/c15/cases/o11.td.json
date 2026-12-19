@@ -1,0 +1,2 @@
+{"@context":"https://www.w3.org/2022/wot/td/v1.1","title":"Electric Drive","securityDefinitions":{"nosec_sc":{"scheme":"nosec"}},"security":"nosec_sc",
+ "links":[{"rel":"item","href":"coaps://motor1.example.com","type":" application/td+json"},{"rel":"item","href":"coaps://motor2.example.com","type":" application/td+json"}]}

@@ -1,0 +1,6 @@
+O5-ex9-completed.td.json node-wot td-tools 0.9.0: parsed; titles = {"en":"MyThing","de":"MeinDing","ja":"私の物","zh-Hans":"我的东西","zh-Hant":"我的東西"}
+O5-titles-map-of-maps.td.json node-wot td-tools 0.9.0: parsed; titles = {"en":{"de":"MeinDing"},"de":{"en":"MyThing"}}
+O6-ex34-completed.td.json node-wot td-tools 0.9.0: parsed; properties.weather.uriVariables = {"city":{"type":"string","description":"City name to find the weather information for"},"unit":{"type":"string","enum":["fahrenheit_value","celsius_value"],"description":"Desired unit for the temperature val
+O7-bare-term-as-dataschema.td.json node-wot td-tools 0.9.0: REJECTED: Cannot create property 'readOnly' on string 'unit'
+O7-control-ok.td.json node-wot td-tools 0.9.0: parsed; properties = {"p":{"type":"string","forms":[{"href":"https://example.com/p"}],"readOnly":false,"writeOnly":false,"observable":false}}
+O7-empty-object-as-array.td.json node-wot td-tools 0.9.0: parsed; links = {}

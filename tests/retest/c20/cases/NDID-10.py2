@@ -1,0 +1,11 @@
+import didkit,asyncio,json
+async def main():
+    for s in ["did:example:123","did:example:123#keys-1","#key-1"]:
+        try:
+            r=await didkit.resolve_did(s,"{}")
+            print(repr(s),"resolve_did:",r[:100])
+        except Exception as e: print(repr(s),"resolve_did error:",str(e)[:120])
+        try:
+            r=await didkit.dereference_did_url(s,"{}"); print(repr(s),"dereference_did_url:",r[:100])
+        except Exception as e: print(repr(s),"dereference_did_url error:",str(e)[:120])
+asyncio.run(main())

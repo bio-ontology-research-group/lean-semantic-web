@@ -1,0 +1,3 @@
+## O23_allonly: fastobo+pronto
+fastobo OK: frames= 5 header= ['format-version: 1.4', 'ontology: t23']
+pronto OK: terms= ['T:0000001', 'T:0000002'] rels= ['has_part', 'overlaps', 'part_of']

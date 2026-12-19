@@ -1,0 +1,30 @@
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "<work>/newdefects/sparql-query/venv/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "<work>/newdefects/sparql-query/venv/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+<work>/newdefects/sparql-query/venv/lib/python3.12/site-packages/rdflib/term.py:1862: UserWarning: Parsing weird boolean, rdflib.term.Literal('yes') does not map to True or False
+  warnings.warn(
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "<work>/newdefects/sparql-query/venv/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+Failed to convert Literal lexical form to value. Datatype=http://www.w3.org/2001/XMLSchema#integer, Converter=<class 'int'>
+Traceback (most recent call last):
+  File "<work>/newdefects/sparql-query/venv/lib/python3.12/site-packages/rdflib/term.py", line 2262, in _castLexicalToPython
+    return conv_func(lexical)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'abc'
+bad_int.rq: rows(0)=[]
+not_bad_bool.rq: rows(1)=['s=<http://example.org/a>']
+not_bad_int.rq: rows(0)=[]
+or_false.rq: rows(0)=[]

@@ -1,0 +1,13 @@
+== sssom-py validate nover_derived
+exit 0
+== sssom-java nover_derived
+subject_id	predicate_id	object_id	mapping_justification
+== sssom-py validate v10_derived
+exit 0
+== sssom-java v10_derived
+subject_id	predicate_id	object_id	mapping_justification
+== sssom-py validate v11_derived
+exit 0
+== sssom-java v11_derived
+#sssom_version: "1.1"
+subject_id	predicate_id	object_id	mapping_justification	derived_from

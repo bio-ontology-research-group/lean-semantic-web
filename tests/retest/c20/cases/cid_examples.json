@@ -1,0 +1,177 @@
+[
+ {
+  "n": 1,
+  "title": ": Controlled Identifier Document in JSON-LD format using Multikey",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"authentication\": [{\n      \"id\": \"https://controller.example#authn-key-123\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }]\n}"
+ },
+ {
+  "n": 2,
+  "title": ": Controlled Identifier Document in JSON format using JsonWebKey",
+  "code": "{\n  \"id\": \"https://controller.example/101\",\n  \"verificationMethod\": [{\n    \"id\": \"https://controller.example/101#key-20240828\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://controller.example/101\",\n    \"publicKeyJwk\": {\n      \"kid\": \"key-20240828\",\n      \"kty\": \"EC\",\n      \"crv\": \"P-256\",\n      \"alg\": \"ES256\",\n      \"x\": \"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\n      \"y\": \"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\"\n    }\n  }],\n  \"authentication\": [\"#key-20240828\"]\n}"
+ },
+ {
+  "n": 3,
+  "title": ": Usage of the `id` property",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"authentication\": [{\n      \"id\": \"https://controller.example#authn-key-123\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }]\n}"
+ },
+ {
+  "n": 4,
+  "title": ": Controlled identifier document with a controller property",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controllerA.example\",\n  \"controller\": \"https://controllerB.example/abc\",\n  \"authentication\": [{\n      \"id\": \"https://controllerA.example#authn-key-123\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controllerA.example\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }]\n}"
+ },
+ {
+  "n": 5,
+  "title": ": Controlled identifier document using an alsoKnownAs property",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"alsoKnownAs\": [\n    \"https://someOtherIdentifier.example/xyz\",\n    \"https://yetAnotherIdentifier.example/987\"\n  ],\n  \"authentication\": [{\n      \"id\": \"https://controller.example#authn-key-123\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }]\n}"
+ },
+ {
+  "n": 6,
+  "title": ": Usage of the service property",
+  "code": "{\n  \"id\": \"https://controller.example\",\n  \"authentication\": [{\n      \"id\": \"https://controller.example#authn-key-123\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }],\n  \"service\": [{\n    \"type\": \"https://social.example/ExampleSocialMediaService\",\n    \"serviceEndpoint\": \"https://warbler.example/sal674\"\n  }]\n}"
+ },
+ {
+  "n": 7,
+  "title": ": Example verification method structure",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"verificationMethod\": [{\n    \"id\": \"https://controller.example#authn-key-123\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://controller.example\",\n    \"expires\": \"2025-12-01T00:00:00Z\",\n    \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }, {\n    \"id\": \"https://controller.example/101#key-20240828\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://controller.example/101\",\n    \"revoked\": \"2024-12-10T15:28:32Z\",\n    \"publicKeyJwk\": {\n      \"kid\": \"key-20240828\",\n      \"kty\": \"EC\",\n      \"crv\": \"P-256\",\n      \"alg\": \"ES256\",\n      \"x\": \"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\n      \"y\": \"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\"\n    }\n  }]\n}"
+ },
+ {
+  "n": 8,
+  "title": ": Verification methods using publicKeyJwk and publicKeyMultibase",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"verificationMethod\": [{\n    \"id\": \"https://controller.example#authn-key-123\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://controller.example\",\n    \"expires\": \"2025-12-01T00:00:00Z\",\n    \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }, {\n    \"id\": \"https://controller.example/101#key-20240828\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://controller.example/101\",\n    \"revoked\": \"2024-12-10T15:28:32Z\",\n    \"publicKeyJwk\": {\n      \"kid\": \"key-20240828\",\n      \"kty\": \"EC\",\n      \"crv\": \"P-256\",\n      \"alg\": \"ES256\",\n      \"x\": \"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\n      \"y\": \"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\"\n    }\n  }]\n}"
+ },
+ {
+  "n": 9,
+  "title": ": Multikey encoding of a Ed25519 public key",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123456789abcdefghi#keys-1\",\n  \"type\": \"Multikey\",\n  \"controller\": \"https://controller.example/123456789abcdefghi\",\n  \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n}"
+ },
+ {
+  "n": 10,
+  "title": ": JSON Web Key encoding of a secp384r1 (P-384) public key",
+  "code": "{\n  \"id\": \"https://controller.example/123456789abcdefghi#key-1\",\n  \"type\": \"JsonWebKey\",\n  \"controller\": \"https://controller.example/123456789abcdefghi\",\n  \"publicKeyJwk\": {\n      \"kid\": \"key-1\",\n      \"kty\": \"EC\",\n      \"crv\": \"P-384\",\n      \"alg\": \"ES384\",\n      \"x\": \"1F14JSzKbwxO-Heqew5HzEt-0NZXAjCu8w-RiuV8_9tMiXrSZdjsWqi4y86OFb5d\",\n      \"y\": \"dnd8yoq-NOJcBuEYgdVVMmSxonXg-DU90d7C4uPWb_Lkd4WIQQEH0DyeC2KUDMIU\"\n    }\n}"
+ },
+ {
+  "n": 11,
+  "title": ": JSON Web Key encoding of a secp384r1 (P-384) secret key",
+  "code": "{\n  \"id\": \"https://controller.example/123456789abcdefghi#key-1\",\n  \"type\": \"JsonWebKey\",\n  \"controller\": \"https://controller.example/123456789abcdefghi\",\n  \"secretKeyJwk\": {\n      \"id\": \"secret-1\",\n      \"kty\": \"EC\",\n      \"crv\": \"P-384\",\n      \"alg\": \"ES384\",\n      \"d\": \"fGwges0SX1mj4eZamUCL4qtZijy9uT15fI4gKTuRvre4Kkoju2SHM4rlFOeKVraH\",\n      \"x\": \"1F14JSzKbwxO-Heqew5HzEt-0NZXAjCu8w-RiuV8_9tMiXrSZdjsWqi4y86OFb5d\",\n      \"y\": \"dnd8yoq-NOJcBuEYgdVVMmSxonXg-DU90d7C4uPWb_Lkd4WIQQEH0DyeC2KUDMIU\"\n    }\n}"
+ },
+ {
+  "n": 12,
+  "title": ": Embedding and referencing verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"authentication\": [\n    \n    \n    \"https://controllerB.example/123456789abcdefghi#keys-1\",\n    \n    {\n      \"id\": \"https://controllerA.example/123456789abcdefghi#keys-2\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n    }\n  ]\n}"
+ },
+ {
+  "n": 13,
+  "title": ": Authentication property\n                          containing three verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123456789abcdefghi\",\n  \n  \"authentication\": [\n    \n    \"https://controller.example/123456789abcdefghi#keys-1\",\n    \n    \n    {\n      \"id\": \"https://controller.example/123456789abcdefghi#keys-2\",\n      \"type\": \"JsonWebKey\",\n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyJwk\": {\n        \"crv\": \"Ed25519\",\n        \"x\": \"VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ\",\n        \"kty\": \"OKP\",\n        \"kid\": \"_Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\"\n      }\n    },\n    {\n      \"id\": \"https://controller.example/123456789abcdefghi#keys-3\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n    }\n  ]\n  \n}"
+ },
+ {
+  "n": 14,
+  "title": ": Assertion method property\n                        containing two verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123456789abcdefghi\",\n  \n  \"assertionMethod\": [\n    \n    \"https://controller.example/123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n      \"id\": \"https://controller.example/123456789abcdefghi#keys-2\",\n      \"type\": \"Multikey\", \n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n    }\n  ]\n  \n}"
+ },
+ {
+  "n": 15,
+  "title": ": Key agreement property\n                          containing two verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123456789abcdefghi\",\n  \n  \"keyAgreement\": [\n    \"https://controller.example/123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n      \"id\": \"https://controller.example/123#keys-2\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example/123\",\n      \"publicKeyMultibase\": \"zDnaerx9CtbPJ1q36T5Ln5wYt3MQYeGRG5ehnPAmxcf5mDZpv\"\n    },\n    {\n      \"id\": \"https://controller.example/123#keys-3\",\n      \"type\": \"JsonWebKey\",\n      \"controller\": \"https://controller.example/123\",\n      \"publicKeyJwk\": {\n        \"kty\": \"OKP\",\n        \"crv\": \"X25519\",\n        \"x\": \"W_Vcc7guviK-gPNDBmevVw-uJVamQV5rMNQGUwCqlH0\"\n      }\n    }\n  ]\n  \n}"
+ },
+ {
+  "n": 16,
+  "title": ": Capability invocation property\n                          containing two verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123456789abcdefghi\",\n  \n  \"capabilityInvocation\": [\n    \n    \"https://controller.example/123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n    \"id\": \"https://controller.example/123456789abcdefghi#keys-2\",\n    \"type\": \"Multikey\", \n    \"controller\": \"https://controller.example/123456789abcdefghi\",\n    \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n    }\n  ]\n  \n}"
+ },
+ {
+  "n": 17,
+  "title": ": Capability Delegation property\n                          containing two verification methods",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123456789abcdefghi\",\n  \n  \"capabilityDelegation\": [\n    \n    \"https://controller.example/123456789abcdefghi#keys-1\",\n    \n    \n    \n    {\n      \"id\": \"https://controller.example/123456789abcdefghi#keys-2\",\n      \"type\": \"JsonWebKey\", \n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyJwk\": {\n        \"kty\": \"OKP\",\n        \"crv\": \"Ed25519\",\n        \"x\": \"O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik\"\n      }\n    },\n    {\n      \"id\": \"https://controller.example/123456789abcdefghi#keys-3\",\n      \"type\": \"Multikey\", \n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n    }\n  ]\n  \n}"
+ },
+ {
+  "n": 18,
+  "title": ": An implementation of the general base-encoding algorithm above in Javascript",
+  "code": "function baseEncode(bytes, targetBase, baseAlphabet) {\n  let zeroes = 0;\n  let length = 0;\n  let begin = 0;\n  let end = bytes.length;\n\n  // count the number of leading bytes that are zero\n  while(begin !== end && bytes[begin] === 0) {\n    begin++;\n    zeroes++;\n  }\n\n  // allocate enough space to store the target base value\n  const baseExpansionFactor = Math.log(256) / Math.log(targetBase);\n  let size = Math.floor((end - begin) * baseExpansionFactor + 1);\n  let baseValue = new Uint8Array(size);\n\n  // process the entire input byte array\n  while(begin !== end) {\n    let carry = bytes[begin];\n\n    // for each byte in the array, perform base-expansion\n    let i = 0;\n    for(let basePosition = size - 1;\n        (carry !== 0 || i < length) && (basePosition !== -1);\n        basePosition--, i++) {\n      carry += Math.floor(256 * baseValue[basePosition]);\n      baseValue[basePosition] = Math.floor(carry % targetBase);\n      carry = Math.floor(carry / targetBase);\n    }\n\n    length = i;\n    begin++;\n  }\n\n  // skip leading zeroes in base-encoded result\n  let baseEncodingPosition = size - length;\n  while(baseEncodingPosition !== size &&\n        baseValue[baseEncodingPosition] === 0) {\n    baseEncodingPosition++;\n  }\n\n  // convert the base value to the base encoding\n  let baseEncoding = baseAlphabet.charAt(0).repeat(zeroes)\n  for(; baseEncodingPosition < size; ++baseEncodingPosition) {\n    baseEncoding += baseAlphabet.charAt(baseValue[baseEncodingPosition])\n  }\n\n  return baseEncoding;\n}"
+ },
+ {
+  "n": 19,
+  "title": ": An implementation of the general base-decoding algorithm above in Javascript",
+  "code": "function baseDecode(sourceEncoding, sourceBase, baseAlphabet) {\n  // build the base-alphabet to integer value map\n  baseMap = {};\n  for(let i = 0; i < baseAlphabet.length; i++) {\n    baseMap[baseAlphabet[i]] = i;\n  }\n\n  // skip and count zero-byte values in the sourceEncoding\n  let sourceOffset = 0;\n  let zeroes = 0;\n  let decodedLength = 0;\n  while(sourceEncoding[sourceOffset] === baseAlphabet[0]) {\n    zeroes++;\n    sourceOffset++;\n  }\n\n  // allocate the decoded byte array\n  const baseContractionFactor = Math.log(sourceBase) / Math.log(256);\n  let decodedSize = Math.floor((\n    (sourceEncoding.length - sourceOffset) * baseContractionFactor) + 1);\n  let decodedBytes = new Uint8Array(decodedSize);\n\n  // perform base-conversion on the source encoding\n  while(sourceEncoding[sourceOffset]) {\n    // process each base-encoded number\n    let carry = baseMap[sourceEncoding[sourceOffset]];\n\n    // convert the base-encoded number by performing base-expansion\n    let i = 0\n    for(let byteOffset = decodedSize - 1;\n      (carry !== 0 || i < decodedLength) && (byteOffset !== -1);\n      byteOffset--, i++) {\n      carry += Math.floor(sourceBase * decodedBytes[byteOffset]);\n      decodedBytes[byteOffset] = Math.floor(carry % 256);\n      carry = Math.floor(carry / 256);\n    }\n\n    decodedLength = i;\n    sourceOffset++;\n  }\n\n  // skip leading zeros in the decoded byte array\n  let decodedOffset = decodedSize - decodedLength;\n  while(decodedOffset !== decodedSize && decodedBytes[decodedOffset] === 0) {\n    decodedOffset++;\n  }\n\n  // create the final byte array that has been base-decoded\n  let finalBytes = new Uint8Array(zeroes + (decodedSize - decodedOffset));\n  let j = zeroes;\n  while(decodedOffset !== decodedSize) {\n    finalBytes[j++] = decodedBytes[decodedOffset++];\n  }\n\n  return finalBytes;\n}"
+ },
+ {
+  "n": 20,
+  "title": ": Minimum conformant controlled identifier document",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123\",\n  \"verificationMethod\": [{\n    \"id\": \"https://controller.example/123#key-456\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://controller.example/123\",\n    \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n  }],\n  \"authentication\": [\"https://controller.example/123#key-456\"]\n}"
+ },
+ {
+  "n": 21,
+  "title": ": Referencing an external verification method for `capabilityInvocation`",
+  "code": "{\n  \"id\": \"https://controller.example/123\",\n  \"capabilityInvocation\": [\"https://external.example/xyz#key-789\"]\n}"
+ },
+ {
+  "n": 22,
+  "title": ": A controlled identifier document without an @context property",
+  "code": "{\n  \n  \"id\": \"https://controller.example/101\",\n  \"verificationMethod\": [{\n    \"id\": \"https://controller.example/101#key-203947\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://controller.example/101\",\n    \"publicKeyJwk\": {\n      \"kid\": \"key-203947\",\n      \"kty\": \"EC\",\n      \"crv\": \"P-256\",\n      \"alg\": \"ES256\",\n      \"x\": \"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU\",\n      \"y\": \"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0\"\n    }\n  }],\n  \"authentication\": [\"#key-203947\"]\n}"
+ },
+ {
+  "n": 23,
+  "title": ": Statement about the name of https://controller.example/abc as RDF Triples",
+  "code": "<https://controller.example/abc>\n  <https://schema.org/name>\n    \"Bob Smith\" ."
+ },
+ {
+  "n": 24,
+  "title": ": Legal statements the convicted status of https://controller.example/abc as RDF Triples",
+  "code": "<https://controller.example/abc>\n  <http://law.example/convicted>\n    <http://calaw.example/PenalCode647b> ."
+ },
+ {
+  "n": 25,
+  "title": ": A P-256 public key encoded as a Multikey",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://multikey.example/issuer/123#key-0\",\n  \"type\": \"Multikey\",\n  \"controller\": \"https://multikey.example/issuer/123\",\n  \"publicKeyMultibase\": \"zDnaerx9CtbPJ1q36T5Ln5wYt3MQYeGRG5ehnPAmxcf5mDZpv\"\n}"
+ },
+ {
+  "n": 26,
+  "title": ": A P-384 public key encoded as a Multikey",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://multikey.example/issuer/123#key-0\",\n  \"type\": \"Multikey\",\n  \"controller\": \"https://multikey.example/issuer/123\",\n  \"publicKeyMultibase\": \"z82LkvCwHNreneWpsgPEbV3gu1C6NFJEBg4srfJ5gdxEsMGRJUz2sG9FE42shbn2xkZJh54\"\n}"
+ },
+ {
+  "n": 27,
+  "title": ": An Ed25519 public key encoded as a Multikey",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://multikey.example/issuer/123#key-0\",\n  \"type\": \"Multikey\",\n  \"controller\": \"https://multikey.example/issuer/123\",\n  \"publicKeyMultibase\": \"z6Mkf5rGMoatrSj1f4CyvuHBeXJELe9RPdzo2PKGNCKVtZxP\"\n}"
+ },
+ {
+  "n": 28,
+  "title": ": A BLS12-381 G2 group public key, encoded as a Multikey",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://multikey.example/issuer/123#key-0\",\n  \"type\": \"Multikey\",\n  \"controller\": \"https://multikey.example/issuer/123\",\n  \"publicKeyMultibase\": \"zUC7EK3ZakmukHhuncwkbySmomv3FmrkmS36E4Ks5rsb6VQSRpoCrx6Hb8e2Nk6UvJFSdyw9NK1scFXJp21gNNYFjVWNgaqyGnkyhtagagCpQb5B7tagJu3HDbjQ8h5ypoHjwBb\"\n}"
+ },
+ {
+  "n": 29,
+  "title": ": Multiple public keys encoded as Multikeys in a controlled identifier document",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123\",\n  \"verificationMethod\": [{\n    \"id\": \"https://multikey.example/issuer/123#key-1\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://multikey.example/issuer/123\",\n    \"publicKeyMultibase\": \"zDnaerx9CtbPJ1q36T5Ln5wYt3MQYeGRG5ehnPAmxcf5mDZpv\"\n  }, {\n    \"id\": \"https://multikey.example/issuer/123#key-2\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://multikey.example/issuer/123\",\n    \"publicKeyMultibase\": \"z6Mkf5rGMoatrSj1f4CyvuHBeXJELe9RPdzo2PKGNCKVtZxP\"\n  }, {\n    \"id\": \"https://multikey.example/issuer/123#key-3\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://multikey.example/issuer/123\",\n    \"publicKeyMultibase\": \"zUC7EK3ZakmukHhuncwkbySmomv3FmrkmS36E4Ks5rsb6VQSRpoCrx6Hb8e2Nk6UvJFSdyw9NK1scFXJp21gNNYFjVWNgaqyGnkyhtagagCpQb5B7tagJu3HDbjQ8h5ypoHjwBb\"\n  }],\n  \"authentication\": [\n    \"https://controller.example/123#key-1\"\n  ],\n  \"assertionMethod\": [\n    \"https://controller.example/123#key-2\"\n    \"https://controller.example/123#key-3\"\n  ],\n  \"capabilityDelegation\": [\n    \"https://controller.example/123#key-2\"\n  ],\n  \"capabilityInvocation\": [\n    \"https://controller.example/123#key-2\"\n  ]\n}"
+ },
+ {
+  "n": 30,
+  "title": ": An SM2 public key encoded as a Multikey",
+  "code": "{\n  \"id\": \"https://multikey.example/issuer/123#key-0\",\n  \"type\": \"Multikey\",\n  \"controller\": \"https://multikey.example/issuer/123\",\n  \"publicKeyMultibase\": \"zEPJc1vCfbG2aoZn8f3U8ggYRL4ZFfF63ZA3qFSk81WJxnCQr\"\n}"
+ },
+ {
+  "n": 31,
+  "title": ": A P-256 public key encoded as a JsonWebKey",
+  "code": "{\n  \"id\": \"https://jsonwebkey.example/issuer/123#key-0\",\n  \"type\": \"JsonWebKey\",\n  \"controller\": \"https://jsonwebkey.example/issuer/123\",\n  \"publicKeyJwk\": {\n    \"kty\": \"EC\",\n    \"crv\": \"P-256\",\n    \"x\": \"Ums5WVgwRkRTVVFnU3k5c2xvZllMbEcwM3NPRW91ZzN\",\n    \"y\": \"nDQW6XZ7b_u2Sy9slofYLlG03sOEoug3I0aAPQ0exs4\"\n  }\n}"
+ },
+ {
+  "n": 32,
+  "title": ": A P-384 public key encoded as a JsonWebKey",
+  "code": "{\n  \"id\": \"https://jsonwebkey.example/issuer/123#key-0\",\n  \"type\": \"JsonWebKey\",\n  \"controller\": \"https://jsonwebkey.example/issuer/123\",\n  \"publicKeyJwk\": {\n    \"kty\": \"EC\",\n    \"crv\": \"P-384\",\n    \"x\": \"VUZKSlUwMGdpSXplekRwODhzX2N4U1BYdHVYWUZsaXVDR25kZ1U0UXA4bDkxeHpE\",\n    \"y\": \"jq4QoAHKiIzezDp88s_cxSPXtuXYFliuCGndgU4Qp8l91xzD1spCmFIzQgVjqvcP\"\n  }\n}"
+ },
+ {
+  "n": 33,
+  "title": ": An Ed25519 public key encoded as a JsonWebKey",
+  "code": "{\n  \"id\": \"https://jsonwebkey.example/issuer/123#key-0\",\n  \"type\": \"JsonWebKey\",\n  \"controller\": \"https://jsonwebkey.example/issuer/123\",\n  \"publicKeyJwk\": {\n    \"kty\": \"OKP\",\n    \"crv\": \"Ed25519\",\n    \"x\": \"VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ\"\n  }\n}"
+ },
+ {
+  "n": 34,
+  "title": ": A BLS12-381 G2 group public key, encoded as a JsonWebKey",
+  "code": "{\n  \"id\": \"https://jsonwebkey.example/issuer/123#key-0\",\n  \"type\": \"JsonWebKey\",\n  \"controller\": \"https://jsonwebkey.example/issuer/123\",\n  \"publicKeyJwk\": {\n    \"kty\": \"EC\",\n    \"crv\": \"BLS12381G2\",\n    \"x\": \"Ajs8lstTgoTgXMF6QXdyh3m8k2ixxURGYLMaYylVK_x0F8HhE8zk0YWiGV3CHwpQEa2sH4PBZLaYCn8se-1clmCORDsKxbbw3Js_Alu4OmkV9gmbJsy1YF2rt7Vxzs6S\",\n    \"y\": \"BVkkrVEib-P_FMPHNtqxJymP3pV-H8fCdvPkoWInpFfM9tViyqD8JAmwDf64zU2hBV_vvCQ632ScAooEExXuz1IeQH9D2o-uY_dAjZ37YHuRMEyzh8Tq-90JHQvicOqx\"\n  }\n}"
+ },
+ {
+  "n": 35,
+  "title": ": Multiple public keys encoded as JsonWebKey in a controlled identifier document",
+  "code": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123\",\n  \"verificationMethod\": [{\n    \"id\": \"https://jsonwebkey.example/issuer/123#key-1\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://jsonwebkey.example/issuer/123\",\n    \"publicKeyJwk\": {\n      \"kty\": \"EC\",\n      \"crv\": \"P-256\",\n      \"x\": \"fyNYMN0976ci7xqiSdag3buk-ZCwgXU4kz9XNkBlNUI\",\n      \"y\": \"hW2ojTNfH7Jbi8--CJUo3OCbH3y5n91g-IMA9MLMbTU\"\n    }\n  }, {\n    \"id\": \"https://jsonwebkey.example/issuer/123#key-2\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://jsonwebkey.example/issuer/123\",\n    \"publicKeyJwk\": {\n      \"kty\": \"EC\",\n      \"crv\": \"P-521\",\n      \"x\": \"ASUHPMyichQ0QbHZ9ofNx_l4y7luncn5feKLo3OpJ2nSbZoC7mffolj5uy7s6KSKXFmnNWxGJ42IOrjZ47qqwqyS\",\n      \"y\": \"AW9ziIC4ZQQVSNmLlp59yYKrjRY0_VqO-GOIYQ9tYpPraBKUloEId6cI_vynCzlZWZtWpgOM3HPhYEgawQ703RjC\"\n    }\n  }, {\n    \"id\": \"https://jsonwebkey.example/issuer/123#key-3\",\n    \"type\": \"JsonWebKey\",\n    \"controller\": \"https://jsonwebkey.example/issuer/123\",\n    \"publicKeyJwk\": {\n      \"kty\": \"OKP\",\n      \"crv\": \"Ed25519\",\n      \"x\": \"_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8\"\n    }\n  }],\n  \"authentication\": [\n    \"https://controller.example/123#key-1\"\n  ],\n  \"assertionMethod\": [\n    \"https://controller.example/123#key-2\"\n    \"https://controller.example/123#key-3\"\n  ],\n  \"capabilityDelegation\": [\n    \"https://controller.example/123#key-2\"\n  ],\n  \"capabilityInvocation\": [\n    \"https://controller.example/123#key-2\"\n  ]\n}"
+ }
+]

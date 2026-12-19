@@ -1,0 +1,3 @@
+<http://example.com/p/1> <http://example.com/ns#name> "Alice" .
+<http://example.com/p/2> <http://example.com/ns#name> "Bob" .
+exit 0

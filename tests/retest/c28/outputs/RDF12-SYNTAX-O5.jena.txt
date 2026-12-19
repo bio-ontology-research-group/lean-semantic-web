@@ -1,0 +1,4 @@
+== cases/RDF12-SYNTAX-O5.nq
+_:B89496e5d43045e119290bf129f671c3b <http://a/p> <<( <http://a/s> <http://a/q> "x" )>> <http://a/g> .
+<http://a/s2> <http://a/p> <<( _:Ba1d1d022491d34002dab9f19e9fcbb4f <http://a/q> <http://a/o> )>> .
+exit 0

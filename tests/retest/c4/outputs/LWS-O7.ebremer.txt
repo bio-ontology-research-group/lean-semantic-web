@@ -1,0 +1,12 @@
+$ POST container notes
+HTTP/1.1 201 Created
+Date: Sat, 19 Dec 2026 08:56:41 GMT
+ETag: "97fc324ea5549a24"
+$ POST resource
+HTTP/1.1 201 Created
+Date: Sat, 19 Dec 2026 08:56:47 GMT
+ETag: "45514ceecad27e2d"
+$ GET container
+{"@context":"https://www.w3.org/ns/lws/v1","id":"http://localhost:8080/notes/","type":"Container","totalItems":1,"items":[{"type":"DataResource","id":"http://localhost:8080/notes/list.txt","representations":[{"format":"text/plain","size":9}],"modified":"2026-12-19T08:56:48.002070162Z"}]}
+$ GET root
+{"@context":"https://www.w3.org/ns/lws/v1","id":"http://localhost:8080/","type":"Container","totalItems":1,"items":[{"type":"Container","id":"http://localhost:8080/notes/","modified":"2026-12-19T08:56:48.002070162Z"}]}

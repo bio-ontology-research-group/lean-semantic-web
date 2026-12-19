@@ -1,0 +1,10 @@
+==== ACTIVITY-PUB-O12: Block ====
+ before block: Like from bob in alice inbox -> 200 | alice inbox items: 1
+ alice posts Block of bob -> 201
+ after block: Like of alice note -> HTTP 200; alice inbox items 0->0
+ after block: reply (Create with inReplyTo alice note) -> HTTP 200; alice inbox items 0->0
+ after block: Announce of alice note -> HTTP 200; alice inbox items 0->0
+ likes collection of the alice Create after block: {"totalItems":1}
+ what blocked bob still can do: GET alice note as anonymous -> 200 (server has no rule against reading public objects)
+
+(bob is blocked by alice from here on, so dave is the sender)

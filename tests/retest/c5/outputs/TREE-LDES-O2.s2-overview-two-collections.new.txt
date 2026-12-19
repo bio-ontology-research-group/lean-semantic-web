@@ -1,0 +1,6 @@
+2026-12-19T09:02:29.089Z {ldes-client} [Client] error: Did not find exactly one applicable tree:view predicate, which is required to interpret the LDES. If you are targeting a tree:view directly, use the '--url-is-view' option.
+2026-12-19T09:02:29.091Z {ldes-client} [Client] info: Client has been gracefully closed
+Error: No applicable tree:view found
+    at Client.init (file://<work>/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/client.js:193:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.start (file://<work>/newdefects/new-web/ldes/node_modules/ldes-client/dist/lib/client.js:424:21)

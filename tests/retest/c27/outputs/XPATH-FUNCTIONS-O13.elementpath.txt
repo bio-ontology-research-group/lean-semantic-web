@@ -1,0 +1,4 @@
+elementpath 5.1.4
+distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001', xs:double( '1.00000000001'))  =>  ERROR ElementPathTypeError: 'xs:decimal' constructor function at line 1, column 39: [err:XPST0017] Too many arguments: expected at most 1 argument
+distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001')))  =>  [1.0, Decimal('1.0000000000100000000001')]
+count(distinct-values( (xs:float('1.0'), xs:decimal('1.0000000000100000000001'), xs:double( '1.00000000001'))))  =>  2

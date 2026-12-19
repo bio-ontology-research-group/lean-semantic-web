@@ -1,0 +1,5 @@
+## HL7 core, XML value=1.5E10 and 185 -> Turtle
+  fhir:value [
+     fhir:value [ fhir:v 1.5E10 ] ;
+     fhir:value [
+       fhir:value [ fhir:v "185"^^xsd:decimal ] ;

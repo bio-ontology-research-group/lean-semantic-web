@@ -1,0 +1,10 @@
+Example 13 payload has "+" or "/": true ; has "-" or "_": false
+Example 21 payload has "+" or "/": false ; has "-" or "_": true
+multiformats base64url.baseDecode (no padding) | Ex13: ERROR Non-base64url character
+multiformats base64url.baseDecode (no padding) | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac
+multiformats base64urlpad.baseDecode (with padding) | Ex13: ERROR Non-base64urlpad character
+multiformats base64urlpad.baseDecode (with padding) | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac
+node Buffer.from(s, "base64url") | Ex13: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac
+node Buffer.from(s, "base64url") | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac
+npm base64url package toBuffer | Ex13: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac
+npm base64url package toBuffer | Ex21: ok, 148 bytes, sha-prefix d9cb1d821864a601...18e418ac

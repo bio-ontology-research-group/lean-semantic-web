@@ -1,0 +1,4 @@
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+<http://example.org/e1> <http://schema.org/a> "2013-03-03"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+<http://example.org/e1> <http://schema.org/b> "2013-03-03"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .
+<http://example.org/e1> <http://schema.org/c> "2013-03-03"^^<http://www.w3.org/2001/XMLSchema#date> .

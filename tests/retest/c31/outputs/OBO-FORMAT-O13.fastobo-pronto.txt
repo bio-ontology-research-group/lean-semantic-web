@@ -1,0 +1,25 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t13
+
+[Term]
+id: T:0000001
+name: x
+is_a: T:0000002 {alpha="1", beta="2"}
+is_a: T:0000003 {gamma="3", delta="4"}
+
+[Term]
+id: T:0000002
+name: y
+
+[Term]
+id: T:0000003
+name: z
+
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': set(), 'unreserved': {}}
+ term 'T:0000001' name= 'x' def= None xrefs= [] superclasses= ['T:0000002', 'T:0000003']
+ term 'T:0000002' name= 'y' def= None xrefs= [] superclasses= []
+ term 'T:0000003' name= 'z' def= None xrefs= [] superclasses= []
+fastobo is_a T:0000002 [('alpha', '1'), ('beta', '2')]
+fastobo is_a T:0000003 [('gamma', '3'), ('delta', '4')]

@@ -1,0 +1,3 @@
+_:http_3A_2F_2Fexample_2Ecom_2Fp_2F1 <http://example.com/ns#name> "Alice" .
+_:http_3A_2F_2Fexample_2Ecom_2Fp_2F2 <http://example.com/ns#name> "Bob" .
+exit 0

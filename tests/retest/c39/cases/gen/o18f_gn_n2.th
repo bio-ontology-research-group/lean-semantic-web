@@ -1,0 +1,8 @@
+%prefix(: <file://./cases/o18f.dol?>)%
+logic OWL.ELQLRL-ALC
+spec gn_n2 =
+Ontology:
+
+Class: <file://o18f.dol?Person_source>
+
+Class: <file://o18f.dol?Woman_source>

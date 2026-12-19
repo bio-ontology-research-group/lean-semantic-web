@@ -1,0 +1,2 @@
+# pyshacl 0.40.2, path written
+EXCEPTION: ReportableRuntimeError List of SHACL alternate paths must have at least two path items.

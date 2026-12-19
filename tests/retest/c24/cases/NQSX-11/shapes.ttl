@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <http://example.org/> .
+ex:instanceCount
+	a sh:ListParameterExpressionFunction ;
+	rdfs:subClassOf sh:ListParameterExpression ;
+	sh:bodyExpression [ shnex:count [ shnex:instancesOf [ shnex:arg 0 ] ] ] ;
+	sh:parameter [ a sh:Parameter ; sh:path shnex:arg0 ; sh:name "class" ; sh:nodeKind sh:IRI ] .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:sparql [ sh:prefixes ex: ; sh:message "instanceCount(ex:Thing) = 2" ;
+    sh:select """SELECT $this WHERE { FILTER (<http://example.org/instanceCount>(<http://example.org/Thing>) = 2) }""" ] .

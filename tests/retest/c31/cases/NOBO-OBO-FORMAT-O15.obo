@@ -1,0 +1,10 @@
+format-version: 1.4
+remark: header remark ! trailing text
+custom-header-tag: custom value ! more
+default-namespace: myns ! ns comment
+ontology: t15
+
+[Term]
+id: T:0000001 ! an id comment
+name: x ! a name comment
+comment: stanza comment ! with bang

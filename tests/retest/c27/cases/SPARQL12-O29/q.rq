@@ -1,0 +1,10 @@
+PREFIX : <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?plain ?str ?t1 ?t2 ?t3 ?t4 WHERE {
+  BIND("x" AS ?plain)
+  BIND("x"^^xsd:string AS ?str)
+  BIND(TRIPLE(:a, :p, "x") AS ?t1)
+  BIND(TRIPLE(:a, :q, "y"^^xsd:string) AS ?t2)
+  BIND(TRIPLE(:a, :r, "z"@en) AS ?t3)
+  BIND(TRIPLE(:a, :s, 5) AS ?t4)
+}

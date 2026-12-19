@@ -1,0 +1,5 @@
+decode "F4D756C74696261736520697320617765736F6D6521205C6F2F": base16upper -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+decode "BJV2WY5DJMJQXGZJANFZSAYLXMVZW63LFEEQFY3ZP": base32upper -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+decode "zYAjKoNbau5KiqmHPmSxYCvn66dA1vLmwbt": base58btc -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+decode "MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==": base64pad -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+known prefixes (count 21 )

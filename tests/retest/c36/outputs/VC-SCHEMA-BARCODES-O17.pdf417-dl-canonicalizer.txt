@@ -1,0 +1,7 @@
+canonicalizer output for the scanned PDF417 : "DACJOHN\nDAQF987654321\nDCSSMITH\n"
+Example 8 string                            : "DACJOHN\nDAQF987654321\nDCSSMITH\n"  equal: true
+Example 26 string                           : "DACJOHN\nDAQ987654321\nDCSSMITH\n"  equal: false
+library hash == printed bytes (Ex 8 and 26) : true
+SHA-256 of Example 8 string  == printed bytes: true
+SHA-256 of Example 26 string == printed bytes: false
+SHA-256 of Example 26 string                 : [67,65,68,192,254,140,183,62,182,166,18,231,93,19,158,223,94,84,158,13,116,155,255,214,161,155,179,37,89,76,70,141]

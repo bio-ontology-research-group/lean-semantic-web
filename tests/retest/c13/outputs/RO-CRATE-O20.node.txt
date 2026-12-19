@@ -1,0 +1,5 @@
+url-relative: from http://example.com/crate255/ro-crate-metadata.json to http://example.com/crate255/other.txt => other.txt
+   node URL resolve of that result against from => http://example.com/crate255/other.txt
+url-relative: from http://example.com/crate123/ro-crate-metadata.json to http://example.com/crate255/other.txt => ../crate255/other.txt
+   node URL resolve of that result against from => http://example.com/crate255/other.txt
+node URL: resolving the printed text ../create255/other.txt against http://example.com/crate123/ro-crate-metadata.json => http://example.com/create255/other.txt

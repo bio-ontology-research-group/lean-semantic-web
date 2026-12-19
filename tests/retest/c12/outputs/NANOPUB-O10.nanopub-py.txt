@@ -1,0 +1,2 @@
+nanopub-py 2.3.0 CheckFile(empty.FA47DEQpj8HBSa-\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) -> KeyError: '_T'
+nanopub-py 2.3.0 CheckFile(empty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) -> Correct hash: FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU

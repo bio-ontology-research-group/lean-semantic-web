@@ -1,0 +1,4 @@
+$ eyemind group_nokey.srl data.ttl
+PREFIX : <http://example.org/>
+
+:all :n 3 .

@@ -1,0 +1,148 @@
+prov 3.3.1
+## cases/PROV-N-O9.comment_inside.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1, [ex:p="v"])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    ex:p "v" .
+
+
+## cases/PROV-N-O9.comment_nospace.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity .
+
+
+## cases/PROV-N-O9.literal_spacing.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1, [ex:p="a  b"])
+  entity(ex:e2, [ex:p="x"])
+  entity(ex:e3, [ex:p="x"])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    ex:p "a  b" .
+
+ex:e2 a prov:Entity ;
+    ex:p "x" .
+
+ex:e3 a prov:Entity ;
+    ex:p "x" .
+
+
+## cases/PROV-N-O9.newline_in_args.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity .
+
+
+## cases/PROV-N-O9.one_line.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity .
+
+
+## cases/PROV-N-O9.space_after_time.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+  wasGeneratedBy(ex:e1, -, 2011-11-16T16:00:00)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:e1 a prov:Entity ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:atTime "2011-11-16T16:00:00"^^xsd:dateTime ] .
+
+
+## cases/PROV-N-O9.space_before_paren.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity .
+
+
+## cases/PROV-N-O9.space_in_name.provn
+ERROR ProvNSyntaxError line 3, column 14: expected ')', found 'e1'
+## cases/PROV-N-O9.space_in_percent.provn
+ERROR ProvNSyntaxError line 3, column 29: unexpected character '%'
+## cases/PROV-N-O9.spaces_commas.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  wasGeneratedBy(ex:e1, ex:a1, -)
+  wasGeneratedBy(ex:e2, ex:a1, -)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 prov:wasGeneratedBy ex:a1 .
+
+ex:e2 prov:wasGeneratedBy ex:a1 .
+
+
+## cases/PROV-N-O9.split_prefix_decl.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity .
+
+

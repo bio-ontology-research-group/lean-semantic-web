@@ -1,0 +1,13 @@
+@prefix : <http://example.org/o9#> .
+@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://example.org/o9> a owl:Ontology .
+synsem:OntoMap a owl:Class . ontolex:LexicalSense a owl:Class .
+# as printed in section 4.2: Domain OntoMap, Range LexicalSense, Functional, InverseFunctional
+synsem:ontoMapping a owl:ObjectProperty, owl:FunctionalProperty, owl:InverseFunctionalProperty ; rdfs:domain synsem:OntoMap ; rdfs:range ontolex:LexicalSense .
+:ExactlyOneSense owl:equivalentClass [ a owl:Restriction ; owl:onProperty synsem:ontoMapping ; owl:qualifiedCardinality 1 ; owl:onClass ontolex:LexicalSense ] .
+
+:m1 a synsem:OntoMap .
+:s0 a ontolex:LexicalSense .

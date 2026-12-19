@@ -1,0 +1,37 @@
+lwsd 0.0.7 on http://localhost:3811/lws/ (storage URI = root container)
+=== GET /lws/ Accept: []
+HTTP/1.1 200 OK
+vary: Accept
+content-type: application/lws+cid
+link: <http://localhost:3811/lws/>; rel="https://www.w3.org/ns/lws#storage"
+{"@context":["https://www.w3.org/ns/cid/v1","https://www.w3.org/ns/lws/v1"],"id":"http://localhost:3811/lws/","type":"Storage","verificationMethod":[{"id":"http://localhost:3811/lws/#key-mxu6sfwz","ty
+=== GET /lws/ Accept: [*/*]
+HTTP/1.1 200 OK
+vary: Accept
+content-type: application/lws+cid
+link: <http://localhost:3811/lws/>; rel="https://www.w3.org/ns/lws#storage"
+{"@context":["https://www.w3.org/ns/cid/v1","https://www.w3.org/ns/lws/v1"],"id":"http://localhost:3811/lws/","type":"Storage","verificationMethod":[{"id":"http://localhost:3811/lws/#key-mxu6sfwz","ty
+=== GET /lws/ Accept: [application/lws+cid]
+HTTP/1.1 200 OK
+vary: Accept
+content-type: application/lws+cid
+link: <http://localhost:3811/lws/>; rel="https://www.w3.org/ns/lws#storage"
+{"@context":["https://www.w3.org/ns/cid/v1","https://www.w3.org/ns/lws/v1"],"id":"http://localhost:3811/lws/","type":"Storage","verificationMethod":[{"id":"http://localhost:3811/lws/#key-mxu6sfwz","ty
+=== GET /lws/ Accept: [application/lws+json]
+HTTP/1.1 200 OK
+link: <http://localhost:3811/lws/-/meta/>; rel="linkset"; type="application/linkset+json", <https://www.w3.org/ns/lws#Container>; rel="type", <http://localhost:3811/lws/>; rel="https://www.w3.org/ns/lws#storage"
+vary: Accept
+content-type: application/lws+json; charset=utf-8
+{"@context":"https://www.w3.org/ns/lws/v1","id":"/lws/","type":"Container","totalItems":0,"items":[]}
+=== GET /lws/ Accept: [application/lws+cid, application/lws+json]
+HTTP/1.1 200 OK
+vary: Accept
+content-type: application/lws+cid
+link: <http://localhost:3811/lws/>; rel="https://www.w3.org/ns/lws#storage"
+{"@context":["https://www.w3.org/ns/cid/v1","https://www.w3.org/ns/lws/v1"],"id":"http://localhost:3811/lws/","type":"Storage","verificationMethod":[{"id":"http://localhost:3811/lws/#key-mxu6sfwz","ty
+=== GET /lws/ Accept: [application/ld+json]
+HTTP/1.1 200 OK
+link: <http://localhost:3811/lws/-/meta/>; rel="linkset"; type="application/linkset+json", <https://www.w3.org/ns/lws#Container>; rel="type", <http://localhost:3811/lws/>; rel="https://www.w3.org/ns/lws#storage"
+vary: Accept
+content-type: application/ld+json; charset=utf-8
+{"@context":"https://www.w3.org/ns/lws/v1","id":"/lws/","type":"Container","totalItems":0,"items":[]}

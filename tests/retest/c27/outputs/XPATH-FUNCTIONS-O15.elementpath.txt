@@ -1,0 +1,6 @@
+elementpath 5.1.4
+xs:date("2005-02-28+8:00")  =>  ERROR ElementPathValueError: 'xs:date' constructor function at line 1, column 4: [err:FORG0001] Invalid datetime string '2005-02-28+8:00' for <class 'elementpath.datatypes.datetim
+xs:date("2005-02-28+08:00")  =>  Date10(2005, 2, 28, tzinfo=Timezone(datetime.timedelta(seconds=28800)))
+timezone-from-date(xs:date("2005-02-28+08:00"))  =>  DayTimeDuration(seconds=28800)
+xs:date("2005-02-28+8:00") castable as xs:date  =>  ERROR ElementPathValueError: 'xs:date' constructor function at line 1, column 4: [err:FORG0001] Invalid datetime string '2005-02-28+8:00' for <class 'elementpath.datatypes.datetim
+xs:date("2005-02-28+08:00") castable as xs:date  =>  True

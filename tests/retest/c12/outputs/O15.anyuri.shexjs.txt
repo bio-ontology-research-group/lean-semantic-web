@@ -1,0 +1,2 @@
+# shex-validate (ShEx.js) schema=cases/fhir/obs.shex data=cases/O15-obs-anyuri.ttl node=<http://example.org/fhir/Observation/Obs123> shape=Observation
+ShapeTest node http://example.org/fhir/Observation/Obs123 shape Observation

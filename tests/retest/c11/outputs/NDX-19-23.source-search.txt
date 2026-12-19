@@ -1,0 +1,34 @@
+## shapetrees-java
+-- expectedType:
+-- expectsType (files):
+shapetrees-java/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/comparators/ShapeTreeContainsPriority.java
+shapetrees-java/shapetrees-java-core/src/test/java/com/janeirodigital/shapetrees/tests/ShapeTreeParsingTests.java
+shapetrees-java/shapetrees-java-core/src/test/resources/fixtures/parsing/references/references-1-ttl.yaml
+-- hasRootAssignment / st:assigns / manages:
+shapetrees-java/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/vocabularies/ShapeTreeVocabulary.java
+shapetrees-java/shapetrees-java-core/src/test/resources/fixtures/project/random-png-manager.yaml
+shapetrees-java/shapetrees-java-core/src/main/java/com/janeirodigital/shapetrees/core/validation/ShapeTreeRequestProcessor.java
+## shapetrees-js
+-- expectedType:
+-- expectsType (files):
+shapetrees-js/packages/core/src/ShapeTreeFactory.ts
+shapetrees-js/packages/core/src/vocabularies/ShapeTreeVocabulary.ts
+shapetrees-js/packages/core/src/comparators/ShapeTreeContainsPriority.ts
+-- hasRootAssignment / st:assigns / manages:
+shapetrees-js/packages/core/src/ShapeTreeRequestHandler.ts
+shapetrees-js/packages/core/src/vocabularies/ShapeTreeVocabulary.ts
+shapetrees-js/packages/core/src/methodhandlers/ValidatingPutMethodHandler.ts
+## js
+-- expectedType:
+-- expectsType (files):
+js/src/core/vocabularies/ShapeTreeVocabulary.ts
+js/src/core/ShapeTreeFactory.ts
+js/tests/fixtures/shapetrees/github-deep-shapetree-ttl.yaml
+-- hasRootAssignment / st:assigns / manages:
+js/README.md
+js/src/client/fetch/FetchShapeTreeClient.ts
+js/src/core/methodhandlers/ValidatingPostMethodHandler.ts
+## test-suite
+-- expectedType:
+-- expectsType (files):
+-- hasRootAssignment / st:assigns / manages:

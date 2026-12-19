@@ -1,0 +1,11 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wv: <http://vocab.org/waiver/terms/> .
+@prefix : <#> .
+
+:Example a void:Dataset ;
+    dcterms:license <http://www.opendatacommons.org/odc-public-domain-dedication-and-licence/>;
+    wv:norms <http://www.opendatacommons.org/norms/odc-by-sa/>;
+    wv:waiver """To the extent possible under law, The Example Organisation has waived all
+          copyright and related or neighboring rights to The Example Dataset.""";
+    .

@@ -1,0 +1,8 @@
+== cases/O22-trees.ttl node=<http://ex.org/#Parent> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+pyshex 0.9.0 O22-trees.ttl conforms=True 
+== cases/O22-trees.ttl node=<http://ex.org/#Bad> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+pyshex 0.9.0 O22-trees.ttl conforms=False   Testing <http://ex.org/#Bad> against shape https://w3id.org/shapetrees#ShapeTreeShape        No matching triples found for predicate rdf:type
+== cases/O22-trees.ttl node=<http://ex.org/#ParentReserved> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+pyshex 0.9.0 O22-trees.ttl conforms=True 
+== cases/O22-trees.ttl node=<http://ex.org/#ParentLiteral> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+pyshex 0.9.0 O22-trees.ttl conforms=False   Testing <http://ex.org/#ParentLiteral> against shape https://w3id.org/shapetrees#ShapeTreeShape     Testing "just a string" against shape https://w3

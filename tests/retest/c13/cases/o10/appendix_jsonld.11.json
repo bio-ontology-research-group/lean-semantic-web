@@ -1,0 +1,6 @@
+{
+    "@id": "http://purl.archive.org/textcommons/terms#participant",
+    "@type": "DefinedTerm",
+    "name": "participant",
+    "description": "This role is intended for minor participants such as audience members or other peripherally-involved participants in the event…"
+}

@@ -1,0 +1,4 @@
+_:Nbe58e5ac4cb84952bd914264b29e7fcd <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Thing> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+<http://example.org/doc> <http://schema.org/about> _:Nbe58e5ac4cb84952bd914264b29e7fcd .
+_:Nbe58e5ac4cb84952bd914264b29e7fcd <http://schema.org/name> "N" .

@@ -1,0 +1,5 @@
+python base64.urlsafe_b64decode Ex13: ok 148 bytes
+python strict base64url alphabet check Ex13: FAIL, characters outside A-Z a-z 0-9 - _ : ['+', '/']
+python base64.urlsafe_b64decode Ex21: ok 148 bytes
+python strict base64url alphabet check Ex21: pass
+same bytes decoded from Ex13 and Ex21 text (python lenient): True

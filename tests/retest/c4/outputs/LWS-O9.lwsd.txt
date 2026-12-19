@@ -1,0 +1,15 @@
+$ DELETE /lws/ (storage root, non-empty)
+HTTP/1.1 409 Conflict
+$ DELETE /lws/ with Depth: infinity
+HTTP/1.1 204 No Content
+$ GET root after
+{"type":"about:blank","title":"Not Found","status":404}
+$ Create empty container and root check after cleanup
+$ POST to /lws/ after root deleted
+HTTP/1.1 404 Not Found
+$ GET /lws/
+HTTP/1.1 404 Not Found
+$ now empty root: DELETE
+HTTP/1.1 404 Not Found
+HTTP/1.1 404 Not Found
+HTTP/1.1 404 Not Found

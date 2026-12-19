@@ -1,0 +1,11 @@
+12:55:32.119 [main] ERROR be.ugent.rml.cli.Main               .run(442) - Cannot invoke "be.ugent.rml.functions.SingleRecordFunctionExecutor.execute(be.ugent.idlab.knows.dataio.record.Record)" because "this.functionExecutor" is null
+12:55:32.122 [main] ERROR be.ugent.rml.cli.Main               .run(478) - Cannot invoke "be.ugent.rml.functions.SingleRecordFunctionExecutor.execute(be.ugent.idlab.knows.dataio.record.Record)" because "this.functionExecutor" is null
+java.lang.NullPointerException: Cannot invoke "be.ugent.rml.functions.SingleRecordFunctionExecutor.execute(be.ugent.idlab.knows.dataio.record.Record)" because "this.functionExecutor" is null
+	at be.ugent.rml.termgenerator.NamedNodeGenerator.generate(NamedNodeGenerator.java:40)
+	at be.ugent.rml.Executor.generatePredicateObjectsForSubjects(Executor.java:504)
+	at be.ugent.rml.Executor.executeWithFunction(Executor.java:175)
+	at be.ugent.rml.Executor.execute(Executor.java:155)
+	at be.ugent.rml.cli.Main.run(Main.java:440)
+	at be.ugent.rml.cli.Main.main(Main.java:49)
+java.lang.NullPointerException: Cannot invoke "be.ugent.rml.functions.SingleRecordFunctionExecutor.execute(be.ugent.idlab.knows.dataio.record.Record)" because "this.functionExecutor" is null
+exit 1

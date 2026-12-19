@@ -1,0 +1,19 @@
+rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O7-offline passed = False
+   REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"
+   RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+   RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+   RECOMMENDED | ro-crate-1.2_57.1 | Entity "./" property "hasPart" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+   RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+   RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+   RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+   RECOMMENDED | ro-crate-1.2_83.1 | License entities SHOULD have a name
+   RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description
+   RECOMMENDED | ro-crate-1.2_84.0 | A License entity SHOULD have `CreativeWork` in its `@type`
+   RECOMMENDED | ro-crate-1.2_90.1 | An Organization's contactPoint SHOULD reference a ContactPoint contextual entity
+   RECOMMENDED | ro-crate-1.2_93.0 | At least one author or publisher Person/Organization SHOULD have a contactPoint property
+rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O7-fixed passed = False
+   REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"
+   RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+   RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+   RECOMMENDED | ro-crate-1.2_90.1 | An Organization's contactPoint SHOULD reference a ContactPoint contextual entity
+   RECOMMENDED | ro-crate-1.2_93.0 | At least one author or publisher Person/Organization SHOULD have a contactPoint property

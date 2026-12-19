@@ -1,0 +1,6 @@
+{
+    "@id": "./",
+    "@type": "Dataset",
+    "…": "…",
+    "hasPart": [ {"@id": "data.csv"} ]
+}

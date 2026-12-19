@@ -1,0 +1,5 @@
+2026-12-19T09:02:34.257Z {ldes-client} [Client] warn: Found 2 applicable tree:view statements; the command-line client is taking the first one. This fallback is not specification compliant.
+<http://example.org/m3> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z" .
+<http://example.org/m3> <http://example.org/from> "page s3/view" .
+
+2026-12-19T09:02:34.277Z {ldes-client} [Client] info: Client has been gracefully closed

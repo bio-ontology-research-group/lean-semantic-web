@@ -1,0 +1,6 @@
+requests 2.34.2 | LinkHeader 0.4.3 | httpx 0.29.0
+[O23] HEADER <http://example.org/customer-relations?resumebefore=GlenWSmith>; rel="next"
+   requests.parse_header_links: [{"url": "http://example.org/customer-relations?resumebefore=GlenWSmith", "rel": "next"}]
+   LinkHeader.parse           : [['http://example.org/customer-relations?resumebefore=GlenWSmith', [['rel', 'next']]]]
+   httpx Response.links       : {"next": {"url": "http://example.org/customer-relations?resumebefore=GlenWSmith", "rel": "next"}}
+

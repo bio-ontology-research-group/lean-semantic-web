@@ -1,0 +1,3 @@
+== O18: relationship used when retrieving the verification method
+- proofPurpose=assertionMethod, key listed only under authentication -> verified=false | Verification method "https://example.edu/issuers/9#key-1" not authorized by controller for proof purpose "assertionMethod".
+- proofPurpose=authentication, same key listed under authentication -> verified=true

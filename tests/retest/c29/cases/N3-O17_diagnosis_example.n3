@@ -1,0 +1,12 @@
+            @prefix ex: <http://example.org/> .
+            @base <http://example.org/> .
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            ex:Christine
+              a       :Person ;
+              :hasDiagnosis _:Diagnosis_Relation_1 .
+
+            _:Diagnosis_Relation_1
+              :diagnosisProbability :HIGH ;
+              :diagnosisValue :Breast_Tumor_Christine ;
+              :diagnosisDate ""
+            

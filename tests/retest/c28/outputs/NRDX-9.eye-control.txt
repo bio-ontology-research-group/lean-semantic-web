@@ -1,0 +1,12 @@
+NRDX-9.control_noshadow.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :r :out {
+        {
+            :b :q :c.
+        } => {
+            :b :s :d.
+        }.
+    }.
+    :a :p :b.
+    

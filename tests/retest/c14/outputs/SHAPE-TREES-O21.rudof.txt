@@ -1,0 +1,36 @@
+== cases/O21-assignments.ttl node=<http://ex.org/#shape-no-focus> shape=<https://w3id.org/shapetrees#AssignmentShape>
+╭─────────────────────────────────┬────────────────────┬────────┬──────────────────────╮
+│ Node                            │ Shape              │ Status │ Summary              │
+├─────────────────────────────────┼────────────────────┼────────┼──────────────────────┤
+│ <http://ex.org/#shape-no-focus> │ st:AssignmentShape │ FAIL   │ property st:focusNo… │
+╰─────────────────────────────────┴────────────────────┴────────┴──────────────────────╯
+
+<http://ex.org/#shape-no-focus>@st:AssignmentShape FAIL
+  <http://ex.org/#shape-no-focus> does not conform to st:AssignmentShape: property st:focusNode: expected exactly 1 value, found 0 (at @st:AssignmentShape~st:focusNode)
+== cases/O21-assignments.ttl node=<http://ex.org/#focus-no-shape> shape=<https://w3id.org/shapetrees#AssignmentShape>
+╭─────────────────────────────────┬────────────────────┬────────┬─────────────────────╮
+│ Node                            │ Shape              │ Status │ Summary             │
+├─────────────────────────────────┼────────────────────┼────────┼─────────────────────┤
+│ <http://ex.org/#focus-no-shape> │ st:AssignmentShape │ FAIL   │ property st:shape:… │
+╰─────────────────────────────────┴────────────────────┴────────┴─────────────────────╯
+
+<http://ex.org/#focus-no-shape>@st:AssignmentShape FAIL
+  <http://ex.org/#focus-no-shape> does not conform to st:AssignmentShape: property st:shape: expected exactly 1 value, found 0 (at @st:AssignmentShape~st:shape)
+== cases/O21-assignments.ttl node=<http://ex.org/#both> shape=<https://w3id.org/shapetrees#AssignmentShape>
+╭───────────────────────┬────────────────────┬────────┬────────────────────────╮
+│ Node                  │ Shape              │ Status │ Summary                │
+├───────────────────────┼────────────────────┼────────┼────────────────────────┤
+│ <http://ex.org/#both> │ st:AssignmentShape │ OK     │ Shape passed <http://… │
+╰───────────────────────┴────────────────────┴────────┴────────────────────────╯
+
+<http://ex.org/#both>@st:AssignmentShape OK
+  Shape passed <http://ex.org/#both>@st:AssignmentShape
+== cases/O21-assignments.ttl node=<http://ex.org/#neither> shape=<https://w3id.org/shapetrees#AssignmentShape>
+╭──────────────────────────┬────────────────────┬────────┬──────────────────────╮
+│ Node                     │ Shape              │ Status │ Summary              │
+├──────────────────────────┼────────────────────┼────────┼──────────────────────┤
+│ <http://ex.org/#neither> │ st:AssignmentShape │ OK     │ Shape passed <http:… │
+╰──────────────────────────┴────────────────────┴────────┴──────────────────────╯
+
+<http://ex.org/#neither>@st:AssignmentShape OK
+  Shape passed <http://ex.org/#neither>@st:AssignmentShape

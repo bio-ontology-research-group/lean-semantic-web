@@ -1,0 +1,24 @@
+[
+  {
+    "@id": "http://example.org/graph1",
+    "@graph": [
+      {
+        "@id": "https://www.rubensworks.net/#me",
+        "http://schema.org/name": "Ruben Taelman",
+        "http://schema.org/url": { "@id": "https://www.rubensworks.net/" }
+      }
+    ],
+    "name": "Graph 1"
+  },
+  {
+    "@id": "http://example.org/graph2",
+    "@graph": [
+      {
+        "@id": "https://greggkellogg.net/foaf#me",
+        "http://schema.org/name": "Gregg Kellogg",
+        "http://schema.org/url": { "@id": "https://greggkellogg.net/" }
+      }
+    ],
+    "name": "Graph 2"
+  }
+]

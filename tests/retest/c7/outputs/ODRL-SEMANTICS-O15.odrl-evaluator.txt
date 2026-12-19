@@ -1,0 +1,8 @@
+policy A1 (right operand xsd:date 2018-01-01), current time 2017-12-19:
+right operand "2018-01-01"^^<http://www.w3.org/2001/XMLSchema#date> | left 2017-12-19T15:00:00+00:00 | constraint state: Satisfied
+policy A1dt (right operand xsd:dateTime 2018-01-01T00:00:00Z), current time 2017-12-19:
+right operand "2018-01-01T00:00:00+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> | left 2017-12-19T15:00:00+00:00 | constraint state: Satisfied
+policy A1 (right operand xsd:date 2018-01-01), current time 2018-06-01:
+right operand None | left 2018-06-01T12:00:00+00:00 | constraint state: Unsatisfied
+policy A1dt (right operand xsd:dateTime 2018-01-01T00:00:00Z), current time 2018-06-01:
+right operand None | left 2018-06-01T12:00:00+00:00 | constraint state: Unsatisfied

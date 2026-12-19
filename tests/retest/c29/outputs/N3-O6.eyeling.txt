@@ -1,0 +1,23 @@
+== N3-O6_prefix_in_formula.n3
+@prefix : <http://b.example/> .
+
+<http://a.example/s> <urn:seen> <http://a.example/says> .
+:after <urn:seen> :p .
+<http://a.example/s> <urn:seen> <urn:seen> .
+:after <urn:seen> <urn:seen> .
+exit 0
+== N3-O6_prefix_inside_only.n3
+@prefix : <http://a.example/> .
+@prefix q: <http://b.example/> .
+
+:s <urn:seen> :says .
+:after <urn:seen> q:p .
+:s <urn:seen> <urn:seen> .
+:after <urn:seen> <urn:seen> .
+exit 0
+== N3-O6_base_in_formula.n3
+<http://a.example/dir/s> <urn:seen> <http://a.example/dir/says> .
+<http://b.example/other/after> <urn:seen> <http://b.example/other/p> .
+<http://a.example/dir/s> <urn:seen> <urn:seen> .
+<http://b.example/other/after> <urn:seen> <urn:seen> .
+exit 0

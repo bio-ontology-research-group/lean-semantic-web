@@ -1,0 +1,3 @@
+@prefix ex: <http://example.org/> .
+# a comment line
+Add { ex:a ex:q "v" } . # trailing comment

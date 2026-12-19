@@ -1,0 +1,2 @@
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+SELECT ?s ?p ?o WHERE { ?s vcard:organization-name ?o . BIND(vcard:organization-name AS ?p) } ORDER BY ?s ?o

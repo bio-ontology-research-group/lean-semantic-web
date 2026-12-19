@@ -1,0 +1,32 @@
+### o24-hasRole-as-in-examples
+validator passed: False
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_46.1 | The Root Data Entity SHOULD have a `conformsTo` property if the RO-Crate conforms to profiles
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description
+### o24-identifier-as-in-prose
+validator passed: False
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_46.1 | The Root Data Entity SHOULD have a `conformsTo` property if the RO-Crate conforms to profiles
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description

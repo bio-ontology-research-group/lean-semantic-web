@@ -1,0 +1,22 @@
+## apo11_ex11.jsonld
+N-Quads:
+<urn:x:like> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Like> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#actor> <https://dustycloud.org/chris/> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#cc> <https://e14n.com/evan> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#name> "Chris liked 'Minimal ActivityPub update client'"@en .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#object> <https://rhiaro.co.uk/2016/05/minimal-activitypub> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#to> <https://dustycloud.org/followers> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#to> <https://rhiaro.co.uk/#amy> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#to> <https://rhiaro.co.uk/followers/> .
+expanded: [{"https://www.w3.org/ns/activitystreams#actor":[{"@id":"https://dustycloud.org/chris/"}],"https://www.w3.org/ns/activitystreams#cc":[{"@id":"https://e14n.com/evan"}],"@id":"urn:x:like","https://www.w3.org/ns/activitystreams#name":[{"@language":"en","@value":"Chris liked 'Minimal ActivityPub update client'"}],"https://www.w3.org/ns/activitystreams#object":[{"@id":"https://rhiaro.co.uk/2016/05/minimal-activitypub"}],"https://www.w3.org/ns/activitystreams#to":[{"@id":"https://rhiaro.co.uk/#amy"},{"@id":"https://dustycloud.org/followers"},{"@id":"https://rhiaro.co.uk/followers/"}],"@type":["https://www.w3.org/ns/activitystreams#Like"]}]
+## apo11_ex14.jsonld
+N-Quads:
+<urn:x:like> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Like> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#actor> <https://dustycloud.org/chris/> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#cc> <https://e14n.com/evan> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#object> <https://rhiaro.co.uk/2016/05/minimal-activitypub> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#summary> "Chris liked 'Minimal ActivityPub update client'"@en .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#to> <https://dustycloud.org/followers> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#to> <https://rhiaro.co.uk/#amy> .
+<urn:x:like> <https://www.w3.org/ns/activitystreams#to> <https://rhiaro.co.uk/followers/> .
+expanded: [{"https://www.w3.org/ns/activitystreams#actor":[{"@id":"https://dustycloud.org/chris/"}],"https://www.w3.org/ns/activitystreams#cc":[{"@id":"https://e14n.com/evan"}],"@id":"urn:x:like","https://www.w3.org/ns/activitystreams#object":[{"@id":"https://rhiaro.co.uk/2016/05/minimal-activitypub"}],"https://www.w3.org/ns/activitystreams#summary":[{"@language":"en","@value":"Chris liked 'Minimal ActivityPub update client'"}],"https://www.w3.org/ns/activitystreams#to":[{"@id":"https://rhiaro.co.uk/#amy"},{"@id":"https://dustycloud.org/followers"},{"@id":"https://rhiaro.co.uk/followers/"}],"@type":["https://www.w3.org/ns/activitystreams#Like"]}]

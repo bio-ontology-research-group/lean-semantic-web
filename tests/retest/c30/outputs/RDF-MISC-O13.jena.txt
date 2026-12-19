@@ -1,0 +1,17 @@
+== O13_dup_root_key.json
+<http://e/s> <http://e/p> "one" .
+<http://e/s> <http://e/p> "two" .
+exit=0
+== O13_dup_pred_key.json
+<http://e/s> <http://e/p> "one" .
+<http://e/s> <http://e/p> "two" .
+exit=0
+== O13_empty_lang.json
+<http://e/s> <http://e/p> "x" .
+exit=0
+== O13_uppercase_keys.json
+13:12:19 ERROR riot            :: [line: 1, col: 35] Unexpected Property Name TYPE encountered, expected one of value, type, lang or datatype
+exit=1
+== O13_object_not_array.json
+13:12:20 ERROR riot            :: [line: 1, col: 32] Expected a [ character to start a JSON Array for the Object List but got [LBRACE]
+exit=1

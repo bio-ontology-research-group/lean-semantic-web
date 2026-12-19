@@ -1,0 +1,20 @@
+{
+ "Album": {
+  "ID": 43,
+  "Title": "City Views",
+  "Description": "A collection of stunning cityscape images.",
+  "CreatedDate": "2023-10-01",
+  "DateFormat": "date",
+  "Author": "Zoë Krüger",
+  "Images": [
+   {
+    "ID": 116,
+    "Reference": "http://www.example.com/image/481989943"
+   },
+   {
+    "ID": 117,
+    "Reference": "http://www.example.com/image/481989944"
+   }
+  ]
+ }
+}

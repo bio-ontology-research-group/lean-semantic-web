@@ -1,0 +1,8 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .
+@prefix ex: <http://example.org/> .
+ex:C a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:property [ sh:path ex:copy ; sh:minCount 1 ; sh:values [ shnex:pathValues ex:derived ] ] .
+ex:PD a sh:PropertyShape ; sh:path ex:derived ; sh:values "v" .
+
+ex:N a sh:NodeShape ; sh:targetNode ex:other ; sh:property ex:PD .

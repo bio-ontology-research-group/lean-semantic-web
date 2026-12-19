@@ -1,0 +1,7 @@
+df_0_0 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://example.org/vocab/Outer
+df_0_1 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://example.org/vocab/Inner
+df_0_0 http://example.org/vocab/child df_0_1
+df_0_1 http://example.org/vocab/a 1 ^^http://www.w3.org/2001/XMLSchema#string
+df_0_0 http://example.org/vocab/child2 df_0_2
+df_0_2 http://example.org/vocab/b 2 ^^http://www.w3.org/2001/XMLSchema#string
+END triples=6

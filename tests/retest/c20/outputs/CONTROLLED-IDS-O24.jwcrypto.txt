@@ -1,0 +1,4 @@
+jwcrypto RFC 7638 SHA-256 thumbprint: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A
+kid in example: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A
+kid equals thumbprint: True
+id contains kid: False

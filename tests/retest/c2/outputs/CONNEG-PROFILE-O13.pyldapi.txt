@@ -1,0 +1,17 @@
+# O13: what counts as a QSA token? connegp 0.2 ProfileQsaParser (parser library used by pyLDAPI) and the pyLDAPI server
+'prof-x' -> valid=True profiles= [('prof-x', 1.0)]
+'Prof-X' -> valid=True profiles= [('Prof-X', 1.0)]
+'prof_x' -> valid=True profiles= [('prof_x', 1.0)]
+'prof x' -> valid=True profiles= [('prof x', 1.0)]
+'prof-x,prof-y' -> valid=True profiles= [('prof-x', 1.0), ('prof-y', 1.0)]
+'prof-x;q=0.5,prof-y' -> valid=True profiles= [('prof-y', 1.0), ('prof-x;q=0.5', 0.5)]
+'prof-x;q=abc' -> EXCEPTION ValueError could not convert string to float: 'abc'
+'prof:x' -> valid=True profiles= [('prof:x', 1.0)]
+'' -> valid=True profiles= [('', 1.0)]
+-- server: GET /resource/a?_profile=<token>&_mediatype=text/turtle -> which profile was chosen
+prof-y           representation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle
+PROF-Y           representation of http://localhost:18801/resource/a as profile=prof-x mediatype=text/turtle
+prof%20y         representation of http://localhost:18801/resource/a as profile=prof-x mediatype=text/turtle
+prof-y;q=0.5     representation of http://localhost:18801/resource/a as profile=prof-x mediatype=text/turtle
+prof-y,prof-x    representation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle
+prof:y           representation of http://localhost:18801/resource/a as profile=prof-x mediatype=text/turtle

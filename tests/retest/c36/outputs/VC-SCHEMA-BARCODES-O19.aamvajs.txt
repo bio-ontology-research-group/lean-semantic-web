@@ -1,0 +1,5 @@
+Header says: ZZ offset 0275, length 0202. Actual bytes from offset 275 to the final CR: 206
+Text cut at the declared length (275..477): last 12 chars "T263ZHMGOQYr"
+aamvajs subfile DL offset 41 length 234 fields 25
+aamvajs subfile ZZ offset 275 length 202 fields 1
+  aamvajs ZZ field: length 199, last 12 chars "wT263ZHMGOQY"

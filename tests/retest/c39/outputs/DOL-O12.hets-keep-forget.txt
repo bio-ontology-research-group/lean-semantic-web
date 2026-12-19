@@ -1,0 +1,8 @@
+Reading file file://<work>/cases/o12a.dol
+Analyzing library o12a
+logic OWL serialization Manchester
+Analyzing spec O
+Analyzing spec K
+*** Error: AnalysisStructured: O keep A, B
+hets-server: user error (Stopped due to errors)
+exit=1

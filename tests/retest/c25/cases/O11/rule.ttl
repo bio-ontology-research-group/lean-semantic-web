@@ -1,0 +1,20 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:n a ex:Thing .
+
+# shape deactivated, rule not deactivated
+ex:DeactivatedShape a sh:NodeShape ; sh:deactivated true ; sh:targetNode ex:n ;
+  sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:fromDeactivatedShape ; sh:object "ran" ] .
+
+# control: active shape, rule explicitly deactivated
+ex:ActiveShape a sh:NodeShape ; sh:targetNode ex:n ;
+  sh:rule [ a sh:TripleRule ; sh:deactivated true ; sh:subject sh:this ; sh:predicate ex:fromDeactivatedRule ; sh:object "ran" ] ,
+          [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:fromActiveRule ; sh:object "ran" ] .
+
+# graph in which conditions are evaluated: condition sees a triple inferred by another shape's rule?
+ex:MakerShape a sh:NodeShape ; sh:targetNode ex:n ; sh:order 0 ;
+  sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:flag ; sh:object ex:Yes ] .
+ex:NeedsFlag a sh:NodeShape ; sh:property [ sh:path ex:flag ; sh:hasValue ex:Yes ] .
+ex:ConditionShape a sh:NodeShape ; sh:targetNode ex:n ; sh:order 1 ;
+  sh:rule [ a sh:TripleRule ; sh:order 1 ; sh:condition ex:NeedsFlag ; sh:subject sh:this ; sh:predicate ex:fromCondition ; sh:object "saw flag" ] .

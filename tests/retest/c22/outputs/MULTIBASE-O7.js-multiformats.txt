@@ -1,0 +1,7 @@
+base58btc: "z2NEpo7TZRRrLZSi2U"  (prefix bytes in UTF-8: 1)
+base58btc: "z11Ldp"  (prefix bytes in UTF-8: 1)
+base58btc: "z"  (prefix bytes in UTF-8: 1)
+base58btc: "z111"  (prefix bytes in UTF-8: 1)
+draft example z2NEpo7TZRRrLZSi2U => base58btc -> hex 48656c6c6f20576f726c6421 text "Hello World!"
+draft B.3 => base58btc -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text "Multibase is awesome! \\o/"
+leading ones: base58btc -> hex 000014ee text "\u0000\u0000\u0014�"

@@ -1,0 +1,22 @@
+id: http://example.org/organization
+name: organization
+prefixes:
+  linkml: https://w3id.org/linkml/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  org: http://example.org/organization/
+  schema: http://schema.org/
+default_prefix: org
+default_range: string
+types:
+  string:
+    uri: xsd:string
+    base: str
+classes:
+  Person:
+    class_uri: schema:Person
+    attributes:
+      id:
+        identifier: true
+        slot_uri: schema:identifier
+      name:
+        slot_uri: schema:name

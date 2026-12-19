@@ -1,0 +1,3 @@
+['other.txt', 'ro-crate-metadata.json']
+{"@id": "other.txt", "@type": "File", "contentUrl": "http://127.0.0.1:21908/other.txt", "encodingFormat": "text/plain", "name": "Web file"}
+file content present: hello from the web

@@ -1,0 +1,6 @@
+node url-template 3.3.0 | uri-templates 0.2.0 | ajv 8.20.0
+Ex32 lat=35,long=139 -> http://example.org/weather/?lat=35&long=139 | uri-templates: http://example.org/weather/?lat=35&long=139
+Ex32 lat=35,lon=139  -> http://example.org/weather/?lat=35 | uri-templates: http://example.org/weather/?lat=35
+Ex40 unitSystem=metric -> https://mything.example.com/properties?unitSystem=metric | uri-templates: https://mything.example.com/properties?unitSystem=metric
+Ex40 value "metric" against the uriVariables schema: INVALID (must be equal to one of the allowed values)
+Ex40 value "metric_value" against the uriVariables schema: VALID

@@ -1,0 +1,14 @@
+# context implicit timezone -05:00
+implicit-timezone()  =>  DayTimeDuration(seconds=-18000)
+xs:gYearMonth("1986-02") eq xs:gYearMonth("1986-03")  =>  False
+xs:gYearMonth("1986-03") eq xs:gYearMonth("1986-03-05:00")  =>  False
+xs:gYearMonth("1986-03") eq xs:gYearMonth("1986-03-04:00")  =>  False
+xs:gYearMonth("1986-03") eq xs:gYearMonth("1986-03Z")  =>  True
+xs:gYearMonth("1986-02") ne xs:gYearMonth("1986-03-05:00")  =>  True
+# context implicit timezone +00:00
+implicit-timezone()  =>  DayTimeDuration(seconds=0)
+xs:gYearMonth("1986-02") eq xs:gYearMonth("1986-03")  =>  False
+xs:gYearMonth("1986-03") eq xs:gYearMonth("1986-03-05:00")  =>  False
+xs:gYearMonth("1986-03") eq xs:gYearMonth("1986-03-04:00")  =>  False
+xs:gYearMonth("1986-03") eq xs:gYearMonth("1986-03Z")  =>  True
+xs:gYearMonth("1986-02") ne xs:gYearMonth("1986-03-05:00")  =>  True

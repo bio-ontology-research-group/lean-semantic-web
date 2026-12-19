@@ -1,0 +1,14 @@
+N3-O4_comment_x.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :a :seen :c.
+    :d :seen :f.
+    :a :b :c.
+    :d :e :f.
+    
+N3-O4_comment_plain.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :a :seen :c.
+    :a :b :c.
+    

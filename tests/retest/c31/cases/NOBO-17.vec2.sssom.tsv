@@ -1,0 +1,11 @@
+#curie_map:
+#  kf: https://kewl-foodie.ince/food/
+#  FOODON: http://purl.obolibrary.org/obo/FOODON_
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  semapv: https://w3id.org/semapv/vocab/
+#  wd: https://www.wikidata.org/wiki/
+#  foodon: http://purl.obolibrary.org/obo/foodon/
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification	subject_source	object_source	object_source_version	mapping_date	confidence
+kf:F001	skos:exactMatch	FOODON:00002473	semapv:ManualMappingCuration	kf:DB	wd:Q55118395	http://purl.obolibrary.org/obo/foodon/releases/2022-02-01/foodon.owl	2022-05-02	0.95

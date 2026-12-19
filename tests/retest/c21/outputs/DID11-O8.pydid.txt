@@ -1,0 +1,6 @@
+'did:example:123' -> accepted
+'DID:example:123' -> rejected: Unable to parse DID DID:example:123
+'Did:example:123' -> rejected: Unable to parse DID Did:example:123
+'did:EXAMPLE:123' -> rejected: Unable to parse DID did:EXAMPLE:123
+'did:example:ABC' -> accepted
+'DID:example:123#k' -> rejected: DID:example:123#k is not a valid absolute or relative DID UR

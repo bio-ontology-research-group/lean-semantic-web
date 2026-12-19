@@ -1,0 +1,1 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> . @prefix : <http://example.org/> . :s :p _:l . _:l rdf:first 1, 2 ; rdf:rest rdf:nil .

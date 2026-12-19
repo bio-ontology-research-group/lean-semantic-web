@@ -1,0 +1,6 @@
+OWL-RL-RIF-O22.publisher.bothfixed.rq OK parsed
+OWL-RL-RIF-O22.publisher.dotfixed.rq ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 624), (line:20, col:7)
+OWL-RL-RIF-O22.publisher.rq ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 369), (line:12, col:7)
+OWL-RL-RIF-O22.rightsHolder.bothfixed.rq OK parsed
+OWL-RL-RIF-O22.rightsHolder.dotfixed.rq ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 651), (line:20, col:7)
+OWL-RL-RIF-O22.rightsHolder.rq ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 388), (line:12, col:7)

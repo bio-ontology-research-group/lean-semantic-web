@@ -1,0 +1,14 @@
+Jena ARQ 3.13.1 on foaf-index.rdf
+-----------------------------
+| literalRanged | allRanged |
+=============================
+| 22            | 55        |
+-----------------------------
+-----------------------------------------------------------
+| p                                        | range        |
+===========================================================
+| foaf:accountName  | rdfs:Literal |
+| foaf:age          | rdfs:Literal |
+| foaf:aimChatID    | rdfs:Literal |
+| foaf:birthday     | rdfs:Literal |
+| foaf:dnaChecksum  | rdfs:Literal |

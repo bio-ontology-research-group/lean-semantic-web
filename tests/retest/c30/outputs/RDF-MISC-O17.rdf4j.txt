@@ -1,0 +1,8 @@
+FILE ../cases/O17_extra_key.json
+  ERROR RDFParseException: Unrecognised JSON field name for object: subject=http://e/s predicate=http://e/p fieldname=comment [line 1, column 75]
+FILE ../cases/O17_no_value.json
+  ERROR RDFParseException: No value for object: subject=http://e/s predicate=http://e/p [line 1, column 52]
+FILE ../cases/O17_no_type.json
+  ERROR RDFParseException: No type for object: subject=http://e/s predicate=http://e/p [line 1, column 47]
+FILE ../cases/O17_lang_on_uri.json
+  ERROR RDFParseException: Language was attached to a uri object: subject=http://e/s predicate=http://e/p [line 1, column 81]

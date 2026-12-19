@@ -1,0 +1,6 @@
+nanopub-py 2.3.0 O4-prov-assertion-as-object.trig is_valid -> MalformedNanopubError: The provenance graph should contain at least one triple with the assertion graph URI as subject: <http://examp
+nanopub-py 2.3.0 O4-prov-no-assertion.trig is_valid -> MalformedNanopubError: The provenance graph should contain at least one triple with the assertion graph URI as subject: <http://examp
+nanopub-py 2.3.0 O4-prov-one-of-two.trig is_valid -> True
+nanopub-py 2.3.0 O4-pubinfo-nanopub-as-object.trig is_valid -> MalformedNanopubError: The pubinfo graph should contain at least one triple that has the nanopub URI as subject: None
+nanopub-py 2.3.0 O4-pubinfo-no-nanopub.trig is_valid -> MalformedNanopubError: The pubinfo graph should contain at least one triple that has the nanopub URI as subject: None
+nanopub-py 2.3.0 O4-pubinfo-one-of-two.trig is_valid -> True

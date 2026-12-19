@@ -1,0 +1,45 @@
+2026-12-19T09:06:32.020Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find pod http://localhost:3124/pod/
+2026-12-19T09:06:32.031Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"http://localhost:3124/pod/profile/card#me"}} has no read permissions
+2026-12-19T09:06:32.075Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find pod http://localhost:3124/pod/
+2026-12-19T09:06:32.080Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"http://localhost:3124/pod/profile/card#me"}} has no read permissions
+2026-12-19T09:06:44.553Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:06:53.938Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/.acr
+2026-12-19T09:06:53.989Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/.acr
+2026-12-19T09:06:54.027Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/.acr. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:06:57.090Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/.acr
+2026-12-19T09:06:57.123Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/.acr
+2026-12-19T09:06:57.161Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/.acr. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:06:57.184Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/.acr
+2026-12-19T09:06:57.203Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://nobody.example/#me"}} has no read permissions
+2026-12-19T09:07:17.995Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o2.txt.acr
+2026-12-19T09:07:18.115Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o2.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:18.190Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o2.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:18.262Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o2b.txt.acr
+2026-12-19T09:07:18.345Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o2b.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:18.415Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o2b.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:18.481Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o3.txt.acr
+2026-12-19T09:07:18.562Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o3.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:18.681Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o3.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:18.742Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o3b.txt.acr
+2026-12-19T09:07:18.796Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:07:18.828Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://alice.example/#me"}} has no read permissions
+2026-12-19T09:07:18.894Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o7.txt.acr
+2026-12-19T09:07:18.947Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:07:18.979Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://alice.example/#me"}} has no read permissions
+2026-12-19T09:07:19.039Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o10a.txt.acr
+2026-12-19T09:07:19.091Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:07:19.158Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o10a.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:19.220Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o10b.txt.acr
+2026-12-19T09:07:19.479Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:07:19.528Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://alice.example/#me"}} has no read permissions
+2026-12-19T09:07:19.611Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o11a.txt.acr
+2026-12-19T09:07:19.705Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o11a.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:19.786Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o11a.txt. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:07:19.857Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o11b.txt.acr
+2026-12-19T09:07:19.929Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:07:19.962Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://alice.example/#me"}} has no read permissions
+2026-12-19T09:07:20.031Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o14.txt.acr
+2026-12-19T09:07:20.085Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Unauthenticated agent has no read permissions
+2026-12-19T09:07:20.116Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://alice.example/#me"}} has no read permissions
+2026-12-19T09:07:25.999Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3124/o7b.txt.acr
+2026-12-19T09:07:26.096Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3124/o7b.txt. The storage/location import in the server configuration is probably wrong.

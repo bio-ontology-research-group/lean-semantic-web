@@ -1,0 +1,39 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.2/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      },
+      "description": "RO-Crate Metadata Descriptor (this file)"
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "description": "The RO-Crate Root Data Entity",
+      "hasPart": [
+        {
+          "@id": "data1.txt"
+        },
+        {
+          "@id": "subfolder/"
+        }
+      ],
+      "name": "Example RO-Crate"
+    },
+    {
+      "@id": "data1.txt",
+      "@type": "File",
+      "description": "One of hopefully many Data Entities"
+    },
+    {
+      "@id": "subfolder/",
+      "@type": "Dataset"
+    }
+  ]
+}

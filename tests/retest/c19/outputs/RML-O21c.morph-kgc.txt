@@ -1,0 +1,11 @@
+2026-12-19 12:55:11 - morph_kgc - INFO | Parsing and normalising mapping rules.
+2026-12-19 12:55:11 - morph_kgc - INFO | 1 mapping rules retrieved.
+2026-12-19 12:55:11 - morph_kgc - INFO | Mapping partition with 1 groups generated.
+2026-12-19 12:55:11 - morph_kgc - INFO | Maximum number of rules within mapping group: 1.
+2026-12-19 12:55:11 - morph_kgc - INFO | 1 mapping group(s) to materialize.
+2026-12-19 12:55:11 - morph_kgc - INFO | 2 triples written to file.
+2026-12-19 12:55:11 - morph_kgc - INFO | Number of triples generated in total: 2.
+2026-12-19 12:55:11 - morph_kgc - INFO | Materialization finished in 0.785 seconds.
+exit 0
+<http://example.org/person2> <http://example.com/ns#firstName> "Terry" .
+<http://example.org/person1> <http://example.com/ns#firstName> "Mary" .

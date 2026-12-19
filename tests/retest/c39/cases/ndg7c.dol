@@ -1,0 +1,15 @@
+library ndg7c
+logic Propositional
+spec Base = props p . p end
+spec Mc = Base then %mcons
+  props q . not p end
+spec Df = Base then %def
+  props q . q end
+spec Inc = Base then %inconsistent
+  props r . r end
+spec Nc = Base then %notccons
+  props r . r end
+spec Nm = Base then %notmcons
+  props r . r end
+spec Un = Base then %unsatisfiable
+  props r . r end

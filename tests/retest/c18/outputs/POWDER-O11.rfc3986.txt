@@ -1,0 +1,10 @@
+http://example.com/staff/Fran%c3%a7ois  ->  http://example.com/staff/Fran%C3%A7ois
+http://example.com/my%20doc.doc  ->  http://example.com/my%20doc.doc
+http://www.example.com/foo/his%2Fhers  ->  http://www.example.com/foo/his%2Fhers
+www.example.com  ->  www.example.com
+http://www.example.com  ->  http://www.example.com
+HTTPS://WWW.EXAMPLE.COM/FOO  ->  https://www.example.com/FOO
+http://www.example.com./foo  ->  http://www.example.com./foo
+http://www.example.com:80/foo  ->  http://www.example.com:80/foo
+http://sigmaσ.example.org/  ->  http:/
+http://sigmaσ.example.org  ->  http:

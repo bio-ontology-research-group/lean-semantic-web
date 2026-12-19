@@ -1,0 +1,3 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?v WHERE { BIND(geof:relate("POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral,"POLYGON((0 0,2 0,2 2,0 2,0 0))"^^geo:wktLiteral,"T*F**F**1") AS ?v) }

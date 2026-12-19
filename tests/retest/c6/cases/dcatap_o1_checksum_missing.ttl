@@ -1,0 +1,6 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix ex: <http://example.org/> .
+# a Checksum without spdx:algorithm and spdx:checksumValue (mandatory)
+ex:dist a dcat:Distribution ; dcat:accessURL <http://example.org/data> ; spdx:checksum ex:cs .
+ex:cs a spdx:Checksum .

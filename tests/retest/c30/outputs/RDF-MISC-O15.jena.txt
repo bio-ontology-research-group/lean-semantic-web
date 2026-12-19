@@ -1,0 +1,42 @@
+== O15_bnode_labels.json
+_:B25cc380abbf5e41df482152c72a45191 <http://e/p> _:B40418c0eb5b6697e4d31f46fb7e2f0fd .
+_:B25cc380abbf5e41df482152c72a45191 <http://e/p> _:B5dad274a65a79ffe52c7f86433ca5558 .
+_:B25cc380abbf5e41df482152c72a45191 <http://e/p> _:B50d83d9a6de2a825266134a4fe16d5b8 .
+_:B25cc380abbf5e41df482152c72a45191 <http://e/p> _:B72a5aac3b13ed67bf45d44adf0e5ca89 .
+exit=0
+== O15_bnode_no_prefix.json
+java.lang.StringIndexOutOfBoundsException: Range [2, 1) out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckFromToIndex(Preconditions.java:112)
+	at java.base/jdk.internal.util.Preconditions.checkFromToIndex(Preconditions.java:349)
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4855)
+	at java.base/java.lang.String.substring(String.java:2823)
+	at java.base/java.lang.String.substring(String.java:2796)
+	at org.apache.jena.riot.lang.LangRDFJSON.tryParseObject(LangRDFJSON.java:366)
+	at org.apache.jena.riot.lang.LangRDFJSON.tryParseObjectList(LangRDFJSON.java:228)
+	at org.apache.jena.riot.lang.LangRDFJSON.tryParsePredicateObjectList(LangRDFJSON.java:175)
+	at org.apache.jena.riot.lang.LangRDFJSON.tryParseTriples(LangRDFJSON.java:127)
+	at org.apache.jena.riot.lang.LangRDFJSON.tryParseGraph(LangRDFJSON.java:77)
+	at org.apache.jena.riot.lang.LangRDFJSON.runParser(LangRDFJSON.java:67)
+	at org.apache.jena.riot.lang.LangBase.parse(LangBase.java:49)
+	at org.apache.jena.riot.lang.RiotParsers$ReaderRIOT_RDFJSON.read(RiotParsers.java:198)
+	at org.apache.jena.riot.RDFParser.read(RDFParser.java:431)
+	at org.apache.jena.riot.RDFParser.parseURI(RDFParser.java:400)
+	at org.apache.jena.riot.RDFParser.parse(RDFParser.java:357)
+	at riotcmd.CmdLangParse.parseRIOT(CmdLangParse.java:397)
+	at riotcmd.CmdLangParse.parseFile(CmdLangParse.java:335)
+	at riotcmd.CmdLangParse.exec$(CmdLangParse.java:224)
+	at riotcmd.CmdLangParse.exec(CmdLangParse.java:165)
+	at org.apache.jena.cmd.CmdMain.mainMethod(CmdMain.java:110)
+	at org.apache.jena.cmd.CmdMain.mainRun(CmdMain.java:73)
+	at org.apache.jena.cmd.CmdMain.mainRun(CmdMain.java:61)
+	at riotcmd.riot.main(riot.java:32)
+exit=2
+== O15_bnode_bad_label.json
+_:Bf38eac08fcfd8778a5bdeb01bcf5cf32 <http://e/p> _:Ba1b62a84f2517245ac1e03f8e4ee722d .
+_:Bf38eac08fcfd8778a5bdeb01bcf5cf32 <http://e/p> _:Bcd201164931b412315875d252072b36c .
+exit=0

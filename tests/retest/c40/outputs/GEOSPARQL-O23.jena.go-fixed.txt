@@ -1,0 +1,4 @@
+PARSED OK, triples=3
+<http://example.com/x> <http://www.opengis.net/ont/geosparql#hasGeometry> _:B012d187e3a2fd7200e410799280a9e9b .
+<http://example.com/x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.opengis.net/ont/geosparql#Feature> .
+_:B012d187e3a2fd7200e410799280a9e9b <http://www.opengis.net/ont/geosparql#asGML> "<gml:Polygon srsName=\"http://www.opengis.net/def/crs/EPSG/0/4326\"><gml:exterior><gml:LinearRing><gml:posList>0 0 0 1 1 1 0 0</gml:posList></gml:LinearRing></gml:exter

@@ -1,0 +1,6 @@
+@prefix : <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<< :a :p "x" >> :src :s1 .
+<< :a :q "y"^^xsd:string >> :src :s2 .
+<< :a :r "z"@en >> :src :s3 .
+<< :a :s 5 >> :src :s4 .

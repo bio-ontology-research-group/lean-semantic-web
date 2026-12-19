@@ -1,0 +1,52 @@
+{
+  "head" : {
+    "vars" : [
+      "t",
+      "src"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "src" : {
+          "type" : "uri",
+          "value" : "http://example.org/s1"
+        },
+        "t" : {
+          "type" : "uri",
+          "value" : "urn:rdf4j:triple:PDw8aHR0cDovL2V4YW1wbGUub3JnL2E-IDxodHRwOi8vZXhhbXBsZS5vcmcvcD4gIngiPj4="
+        }
+      },
+      {
+        "src" : {
+          "type" : "uri",
+          "value" : "http://example.org/s2"
+        },
+        "t" : {
+          "type" : "uri",
+          "value" : "urn:rdf4j:triple:PDw8aHR0cDovL2V4YW1wbGUub3JnL2E-IDxodHRwOi8vZXhhbXBsZS5vcmcvcT4gInkiPj4="
+        }
+      },
+      {
+        "src" : {
+          "type" : "uri",
+          "value" : "http://example.org/s3"
+        },
+        "t" : {
+          "type" : "uri",
+          "value" : "urn:rdf4j:triple:PDw8aHR0cDovL2V4YW1wbGUub3JnL2E-IDxodHRwOi8vZXhhbXBsZS5vcmcvcj4gInoiQGVuPj4="
+        }
+      },
+      {
+        "src" : {
+          "type" : "uri",
+          "value" : "http://example.org/s4"
+        },
+        "t" : {
+          "type" : "uri",
+          "value" : "urn:rdf4j:triple:PDw8aHR0cDovL2V4YW1wbGUub3JnL2E-IDxodHRwOi8vZXhhbXBsZS5vcmcvcz4gIjUiXl48aHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEjaW50ZWdlcj4-Pg=="
+        }
+      }
+    ]
+  }
+}

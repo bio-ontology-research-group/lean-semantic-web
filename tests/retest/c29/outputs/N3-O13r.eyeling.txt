@@ -1,0 +1,5 @@
+== N3-O13_path_rule.n3
+@prefix : <http://example.org/> .
+
+:john :pathExpandedAsWalkthrough true .
+exit 0

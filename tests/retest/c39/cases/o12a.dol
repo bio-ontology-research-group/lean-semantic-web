@@ -1,0 +1,11 @@
+library o12a
+logic OWL serialization Manchester
+ontology O =
+  Prefix: : <http://example.org/o12#>
+  Ontology:
+  Class: A
+  Class: B SubClassOf: A
+  Class: C SubClassOf: not A
+end
+ontology K = O keep A, B
+ontology F = O forget C

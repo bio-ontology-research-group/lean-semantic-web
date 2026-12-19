@@ -1,0 +1,10 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/fhir/Observation/o1> a fhir:Observation;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:id [ fhir:v "o1" ];
+  fhir:status [ fhir:v "final" ];
+  fhir:code [ fhir:coding ( [ fhir:system [ fhir:v "http://loinc.org"^^xsd:anyURI ]; fhir:code [ fhir:v "29463-7" ] ] ) ];
+  fhir:effectiveDateTime [ fhir:v "2020-01-01"^^xsd:date ] .

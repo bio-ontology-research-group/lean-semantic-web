@@ -1,0 +1,3 @@
+== cases/RDF12-SYNTAX-O19.a.ttl
+<http://a/s> <http://a/p> "xy\uFFFD" .
+exit 0

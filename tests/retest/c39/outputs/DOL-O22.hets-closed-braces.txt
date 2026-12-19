@@ -1,0 +1,11 @@
+Reading file file://<work>/cases/o22d.dol
+Analyzing library o22d
+logic CASL
+Analyzing spec S1
+Analyzing spec C
+Analyzing spec D
+Writing file: ./o22d_C.th
+Writing file: ./o22d_D.th
+Writing file: ./o22d_S1.th
+Writing file: ./o22d_gn_n2.th
+exit=0

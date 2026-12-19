@@ -1,0 +1,76 @@
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix : <http://example.org/#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix iso: <http://example.org/iso#> .
+@prefix ex: <http://example.org/ex#> .
+:myDataset 
+    a dcat:Dataset ;
+    dcterms:title "My dataset" ; 
+    dcat:distribution :myCSVDatasetDistribution, :mySPARQLDatasetDistribution
+    .
+
+:myCSVDatasetDistribution
+    a dcat:Distribution ;
+    dcat:downloadURL <http://www.example.org/files/mydataset.csv> ;
+    dcterms:title "CSV distribution of dataset" ;
+    dcat:mediaType "text/csv" ;
+    dcat:byteSize "87120"^^xsd:decimal 
+    .
+
+:mySPARQLDatasetDistribution
+    a dcat:Distribution ;
+    dcat:accessURL <http://www.example.org/sparql>
+    dcterms:title "SPARQL access to the dataset" ;
+    dcat:mediaType "application/sparql-results+json"  
+    .
+
+# definition of dimensions and metrics
+:availability
+    a dqv:Dimension ;
+    skos:prefLabel "Availability"@en ;
+    skos:definition "Availability of a dataset is the extent to which data (or some
+    portion of it) is present, obtainable and ready for use."@en ; 
+    dqv:inCategory :accessibility
+    .
+
+:downloadURLAvailabilityMetric 
+    a dqv:Metric ;
+    skos:definition "Checks if dcat:downloadURL is available and if its value
+    is dereferenceable."@en ;
+    dqv:expectedDataType xsd:boolean ;
+    dqv:inDimension :availability
+    .
+
+:SPARQLAvailabilityMetric 
+    a dqv:Metric ;
+    skos:definition "Checks if an URL specified in dcat:accessURL is available
+    and if at that URL a SPARQL endpoint is active."@en ;
+    dqv:expectedDataType xsd:boolean ;
+    dqv:inDimension :availability
+    .
+
+ :datasetAvailabilityMetric 
+    a dqv:Metric ;
+    prov:wasDerivedFrom :downloadURLAvailabilityMetric, :SPARQLAvailabilityMetric;
+    skos:definition "Checks the availabitity of the specified distributions."@en ;
+    dqv:expectedDataType xsd:boolean ;
+    dqv:inDimension :availability
+    .
+

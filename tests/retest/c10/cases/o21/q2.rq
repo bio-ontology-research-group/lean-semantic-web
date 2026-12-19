@@ -1,0 +1,4 @@
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+# measurements of 6.10 that are not in any Data Cube dataset
+SELECT ?m WHERE { ?m a dqv:QualityMeasurement . FILTER NOT EXISTS { ?m qb:dataSet ?ds } } ORDER BY ?m

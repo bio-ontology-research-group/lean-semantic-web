@@ -1,0 +1,14 @@
+id: https://example.org/o27
+name: o27
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o27/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  A: {}
+  B:
+    is_a: A
+class_references:
+  - name: A

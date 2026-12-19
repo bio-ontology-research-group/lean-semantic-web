@@ -1,0 +1,28 @@
+### O8-ex22-as-printed.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 51
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=False violations=18
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+### O8-ex22-corrected.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 56
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=False violations=24
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+### O8-ex23-as-printed.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 28
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=False violations=6
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+### O8-ex23-corrected.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 31
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=False violations=6
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+     Value does not conform to Shape :DataSchemaShape. See details for more information.

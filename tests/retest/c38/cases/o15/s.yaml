@@ -1,0 +1,25 @@
+id: https://example.org/o15
+name: o15
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o15/
+default_prefix: ex
+imports:
+  - linkml:types
+types:
+  NonXsdType:
+    typeof: string
+    uri: ex:MyOwnDatatype
+  NoUriType:
+    typeof: integer
+  ShexType:
+    base: str
+    uri: shex:iri
+classes:
+  C:
+    attributes:
+      a: {range: NonXsdType}
+      b: {range: NoUriType}
+      c: {range: ShexType}
+      d: {range: objectidentifier}
+      e: {range: date_or_datetime}

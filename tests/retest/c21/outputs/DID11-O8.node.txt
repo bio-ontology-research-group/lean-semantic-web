@@ -1,0 +1,10 @@
+did-resolver 6.0.0 @web5/dids 1.2.0
+"did:example:123"      did-resolver: {"did":"did:example:123","method":"example","id":"123","didUrl":"did:example:123"}           web5: {"method":"example","id":"123"}
+"DID:example:123"      did-resolver: null                                                                                         web5: THROWS Cannot read properties of null (reading 'method')
+"Did:example:123"      did-resolver: null                                                                                         web5: THROWS Cannot read properties of null (reading 'method')
+"did:EXAMPLE:123"      did-resolver: null                                                                                         web5: THROWS Cannot read properties of null (reading 'method')
+"did:example:ABC"      did-resolver: {"did":"did:example:ABC","method":"example","id":"ABC","didUrl":"did:example:ABC"}           web5: {"method":"example","id":"ABC"}
+"did:example:"         did-resolver: null                                                                                         web5: THROWS Cannot read properties of null (reading 'method')
+"did:example:a:b:"     did-resolver: null                                                                                         web5: THROWS Cannot read properties of null (reading 'method')
+"did:example:a#frag"   did-resolver: {"did":"did:example:a","method":"example","id":"a","didUrl":"did:example:a#frag","fragment   web5: {"method":"example","id":"a"}
+"DID:example:123#k"    did-resolver: null                                                                                         web5: THROWS Cannot read properties of null (reading 'method')

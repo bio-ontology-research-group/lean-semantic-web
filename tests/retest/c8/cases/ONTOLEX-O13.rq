@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/o13#>
+SELECT ?set ?p (15/30 AS ?formulaFigure7) WHERE { ?set <http://www.w3.org/ns/lemon/lime#percentage> ?p }

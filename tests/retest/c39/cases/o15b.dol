@@ -1,0 +1,5 @@
+library o15b
+logic CASL
+spec A = logic Propositional : { props p . p }
+then sort s
+end

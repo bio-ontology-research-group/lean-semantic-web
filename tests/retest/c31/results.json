@@ -1,0 +1,455 @@
+{
+ "NOBO-12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OBO file with has-subclass and is_a header macros",
+   "text": "format-version: 1.4\nontology: t12\ntreat-xrefs-as-has-subclass: HP\ntreat-xrefs-as-is_a: MA\n\n[Term]\nid: T:0000001\nname: parent\nxref: HP:0000009\n\n[Term]\nid: T:0000002\nname: other\nxref: MA:0000007\n\n[Term]\nid: HP:0000009\nname: hp9\n\n[Term]\nid: MA:0000007\nname: ma7\n",
+   "file": "cases/NOBO-12.obo"
+  },
+  "impls": [
+   {
+    "tool": "OWL API XrefExpander (in ROBOT's bundled oboformat library)",
+    "version": "4.5.29",
+    "behaviour": "Expands the macro by adding the is_a clause to the frame of the prefixed identifier (HP:0000009 gets is_a T:0000001), that is the prefix sits on the subclass B, not on the frame A as printed.",
+    "output": "term frame: Frame(HP:0000009 is_a( T:0000001))\nterm frame: Frame(T:0000002 is_a( MA:0000007))",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only tested software that expands header macros (the OWL API's xref expander) puts the new is_a clause on the prefixed term, as the name 'has-subclass' implies, and not on the other identifier as the table prints; ROBOT's convert command and pronto do not expand the macro at all (pronto warns it cannot)."
+ },
+ "NOBO-17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "SSSOM mapping from the specification's hashing example",
+   "text": "#curie_map:\n#  FBbt: http://purl.obolibrary.org/obo/FBbt_\n#  UBERON: http://purl.obolibrary.org/obo/UBERON_\n#  skos: http://www.w3.org/2004/02/skos/core#\n#  semapv: https://w3id.org/semapv/vocab/\n#  orcid: https://orcid.org/\n#mapping_set_id: http://example.org/set\n#license: https://creativecommons.org/publicdomain/zero/1.0/\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\tcreator_id\nFBbt:00001234\tskos:exactMatch\tUBERON:0005678\tsemapv:ManualMappingCuration\torcid:0000-0000-1234-5678|orcid:0000-0000-5678-1234\n",
+   "file": "cases/NOBO-17.ex1.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "SSSOM-Java (sssom-cli, hash extractor)",
+    "version": "1.13.2",
+    "behaviour": "Writes the 64-bit hash as eight bytes with the least significant byte first, giving 0A442FB005783031 for the specification example and 97170EB542E9AE8F for its second test vector.",
+    "output": "0A442FB005783031\n97170EB542E9AE8F",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "SSSOM-Java produces the little-endian byte order that the specification's examples show, even though writing the hash number in hexadecimal directly would give 31307805B02F440A; no other SSSOM implementation with hashing was available (sssom-py 0.4.23 has none)."
+ },
+ "OBO-FORMAT-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Term whose name value contains two form feed characters",
+   "text": "format-version: 1.4\nontology: t3\n\n[Term]\nid: T:0000001\nname: first\fsecond line\fname: third\n\n[Term]\nid: T:0000002\nname: ok\n",
+   "file": "cases/NOBO-OBO-FORMAT-O3.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Treats the form feed as an ordinary character; the name stays one value containing two form feeds.",
+    "output": "name: first\\fsecond line\\fname: third",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Treats the form feed as an ordinary character inside the name.",
+    "output": " term 'T:0000001' name= 'first\\x0csecond line\\x0cname: third' def= None xrefs= [] superclasses= []",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Treats the form feed as an ordinary character; the label keeps both form feeds.",
+    "output": "AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> \"first\\x0csecond line\\x0cname: third\")\\n",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The grammar lists U+000C (form feed) as a line break, but all three parsers keep it inside the value instead of ending the line, so the printed rule is silently not applied."
+ },
+ "OBO-FORMAT-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Name and definition using escapes \\n \\t \\W \\, \\\\ and \\q",
+   "text": "format-version: 1.4\nontology: t4\n\n[Term]\nid: T:0000001\nname: a\\nb\\tc\\Wd\\,e\\\\f\\qg\ndef: \"line1\\nline2\\ttab\\Wsp \\\"q\\\" colon\\: bang\\! comma\\, backslash\\\\ q\\q\" []\n",
+   "file": "cases/NOBO-OBO-FORMAT-O4.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Decodes \\W to a space (as the guide table says) and \\n to a line break, \\t to a tab.",
+    "output": "AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> \"a\\nb\\tc d,e\\\\\\\\fqg\")\\n\\n\\n)",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Decodes \\t and \\, but turns \\W into the letter W (no space); \\q becomes q.",
+    "output": "NameClause 'a\\nb\\tcWd,e\\\\fqg'",
+    "cluster": "B"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Same as fastobo: \\W becomes the letter W.",
+    "output": " term 'T:0000001' name= 'a\\nb\\tcWd,e\\\\fqg' def= 'line1\\nline2\\ttabWsp \"q\" colon: bang! comma, backslash\\\\ qq' xrefs= [] superclasses= []",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The grammar never says what an escape means, and ROBOT follows the guide's table (\\W is a space) while fastobo and pronto drop the backslash and keep the letter W.",
+  "summary": "Because the syntax document gives no meaning for backslash escapes, the tools disagree on \\W: ROBOT reads it as a space, fastobo and pronto as the letter W."
+ },
+ "OBO-FORMAT-O5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Header date that does not exist (31 February)",
+   "text": "format-version: 1.4\nontology: t5\ndate: 31:02:2024 10:30\n\n[Term]\nid: T:0000001\nname: x\n",
+   "file": "cases/NOBO-OBO-FORMAT-O5.e.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Accepts the date and keeps it unchanged.",
+    "output": "date: 31:02:2024 10:30",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Rejects the file: day out of range for the month.",
+    "output": "pronto ERROR: ValueError day is out of range for month",
+    "cluster": "B"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Accepts the date and silently moves it to 2 March 2024.",
+    "output": "Annotation(<http://www.geneontology.org/formats/oboInOwl#date> \"02:03:2024 10:30\")",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "DD:MM:YYYY is never defined, so one tool keeps an impossible date, one rejects it and one rolls it over to a real date.",
+  "summary": "Since the date format is left undefined, the three parsers give three results for 31:02:2024 10:30; an ISO 8601 date-time such as 2024-12-19T10:30:00Z is rejected by all three."
+ },
+ "OBO-FORMAT-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Term with an empty id value",
+   "text": "format-version: 1.4\nontology: t9\n\n[Term]\nid: \nname: empty id term\n",
+   "file": "cases/NOBO-OBO-FORMAT-O9.a.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Rejects the empty identifier with a syntax error.",
+    "output": "fastobo ERROR: SyntaxError expected Id (<stdin>, line 5)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Rejects the empty identifier with a syntax error.",
+    "output": "pronto ERROR: SyntaxError expected Id (NOBO-OBO-FORMAT-O9.a.obo, line 5)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Refuses to load the file as an ontology.",
+    "output": "INVALID ONTOLOGY FILE ERROR Could not load a valid ontology from file: NOBO-OBO-FORMAT-O9.a.obo",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The grammar allows an identifier of zero characters, but all three parsers reject an empty id (and an empty is_a target), so they silently repair the rule; an empty synonym cross-reference list `EXACT []` is accepted because it is not an identifier."
+ },
+ "OBO-FORMAT-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Identifiers http:thing and http://... used as is_a targets",
+   "text": "format-version: 1.4\nontology: t11\n\n[Term]\nid: http://example.org/x\nname: url term\nis_a: https://example.org/y\nis_a: http:thing\nis_a: http://example.org/a:b\n\n[Term]\nid: https://example.org/y\nname: y\n\n[Term]\nid: http:thing\nname: prefixed-looking http id\n\n[Term]\nid: http://example.org/a:b\nname: ab\n",
+   "file": "cases/NOBO-OBO-FORMAT-O11.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Reads http:thing as a URL identifier and turns it into the IRI <http:thing>.",
+    "output": "SubClassOf(<http://example.org/x> <http:thing>)",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Classifies http:thing as a prefixed identifier (prefix http), while http://... is a URL.",
+    "output": "  is_a PrefixedIdent http:thing\n  is_a Url https://example.org/y",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The grammar lets http:thing be both a URL and a prefixed identifier; ROBOT takes it as a URL while fastobo needs the two slashes for a URL and takes it as prefixed.",
+  "summary": "For an identifier like http:thing that fits both URL-as-ID and a prefixed ID, ROBOT makes the IRI <http:thing> and fastobo classes it as prefixed, so the two readings are really chosen differently by software."
+ },
+ "OBO-FORMAT-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "is_a clauses with two qualifiers, with and without a space after the comma",
+   "text": "format-version: 1.4\nontology: t13\n\n[Term]\nid: T:0000001\nname: x\nis_a: T:0000002 {alpha=\"1\", beta=\"2\"}\nis_a: T:0000003 {gamma=\"3\",delta=\"4\"}\n\n[Term]\nid: T:0000002\nname: y\n\n[Term]\nid: T:0000003\nname: z\n",
+   "file": "cases/NOBO-OBO-FORMAT-O13.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Reads two qualifiers in each list, also when there is no space after the comma.",
+    "output": "fastobo is_a T:0000002 [('alpha', '1'), ('beta', '2')]\nfastobo is_a T:0000003 [('gamma', '3'), ('delta', '4')]",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Produces two separate annotations (gamma and delta) on the subclass axiom, never one odd qualifier.",
+    "output": "SubClassOf(Annotation(<http://www.geneontology.org/formats/oboInOwl#delta> \"4\") Annotation(<http://www.geneontology.org/formats/oboInOwl#gamma> \"3\") <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000003>)\\n",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Although the grammar also allows {gamma=\"3\",delta=\"4\"} to be one qualifier whose name contains a comma and quotes, both tools split it into two qualifiers, the sensible reading."
+ },
+ "OBO-FORMAT-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Unquoted values followed by trailing spaces or a tab",
+   "text": "format-version: 1.4\nontology: t14\n\n[Term]\nid: T:0000001  \nname: foo   \ncomment: bar\t\nis_a: T:0000002   \n\n[Term]\nid: T:0000002\nname: y\n",
+   "file": "cases/NOBO-OBO-FORMAT-O14.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Keeps the trailing spaces as part of the value.",
+    "output": "name: foo   ",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Keeps the trailing spaces as part of the value.",
+    "output": " term 'T:0000001' name= 'foo   ' def= None xrefs= [] superclasses= ['T:0000002']",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Strips the trailing white space from the value.",
+    "output": "AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> \"foo\")",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Where an unquoted value ends is not defined precisely: fastobo and pronto keep trailing blanks, ROBOT removes them.",
+  "summary": "With trailing blanks after an unquoted value, fastobo and pronto return 'foo   ' while ROBOT returns 'foo', so the unclear end of UnquotedString does show up in software."
+ },
+ "OBO-FORMAT-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Header lines and stanza lines containing ' ! text'",
+   "text": "format-version: 1.4\nremark: header remark ! trailing text\ncustom-header-tag: custom value ! more\ndefault-namespace: myns ! ns comment\nontology: t15\n\n[Term]\nid: T:0000001 ! an id comment\nname: x ! a name comment\ncomment: stanza comment ! with bang\n",
+   "file": "cases/NOBO-OBO-FORMAT-O15.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Cuts the header value at the exclamation mark.",
+    "output": "remark: header remark ",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Cuts the header values at the exclamation mark.",
+    "output": "pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': {'header remark '}, 'unreserved': {'custom-header-tag': {'custom value '}}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Cuts the header value at the exclamation mark.",
+    "output": "Annotation(rdfs:comment \"header remark\")\\n",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three parsers treat '!' as the start of a hidden comment in header lines too, instead of keeping it as part of the value as the grammar for header values literally allows."
+ },
+ "OBO-FORMAT-O16": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Two [Term] frames with the same id, equal clauses with different qualifiers",
+   "text": "format-version: 1.4\nontology: t16\n\n[Term]\nid: T:0000001\nname: x\nis_a: T:0000002 {src=\"one\"}\nsynonym: \"ex\" EXACT [] {note=\"first\"}\n\n[Term]\nid: T:0000001\nis_a: T:0000002 {src=\"two\"}\nsynonym: \"ex\" EXACT [] {note=\"second\"}\n\n[Term]\nid: T:0000002\nname: y\n",
+   "file": "cases/NOBO-OBO-FORMAT-O16.obo"
+  },
+  "impls": [
+   {
+    "tool": "OWL API oboformat parser (via ROBOT)",
+    "version": "4.5.29",
+    "behaviour": "Combines the frames but keeps every clause with its own qualifiers, so both synonym and both is_a clauses survive.",
+    "output": "  synonym [ex, EXACT] qualifiers=[{note=first}]\n  synonym [ex, EXACT] qualifiers=[{note=second}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Ends with one synonym; it does not model qualifiers at all.",
+    "output": "pronto synonyms [('ex',)] n frames terms 2",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "pronto shows one synonym only because it keeps no qualifiers, so the difference is not caused by the unclear merge rule.",
+  "summary": "The only tool that keeps qualifiers (OWL API/ROBOT) keeps both clauses side by side, so qualifiers count as part of the value; pronto's single synonym comes from ignoring qualifiers, and fastobo does not merge frames at all."
+ },
+ "OBO-FORMAT-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Two genus-differentia macros that both apply to one frame",
+   "text": "format-version: 1.4\nontology: t17\ntreat-xrefs-as-genus-differentia: HP part_of UBERON:0000001\ntreat-xrefs-as-genus-differentia: MA has_part UBERON:0000002\n\n[Term]\nid: T:0000001\nname: both\nxref: HP:0000009\nxref: MA:0000007\n\n[Term]\nid: HP:0000009\nname: hp9\n\n[Term]\nid: MA:0000007\nname: ma7\n\n[Term]\nid: UBERON:0000001\nname: u1\n\n[Term]\nid: UBERON:0000002\nname: u2\n\n[Typedef]\nid: part_of\nname: part_of\n\n[Typedef]\nid: has_part\nname: has_part\n",
+   "file": "cases/NOBO-OBO-FORMAT-O17.obo"
+  },
+  "impls": [
+   {
+    "tool": "OWL API XrefExpander (in ROBOT's bundled oboformat library)",
+    "version": "4.5.29",
+    "behaviour": "Checks every rule against the original frame, so both rules fire and the frame ends with four intersection_of clauses (two genus lines, two differentia lines).",
+    "output": "term frame: Frame(T:0000001 intersection_of( HP:0000009)intersection_of( part_of UBERON:0000001)intersection_of( MA:0000007)intersection_of( has_part UBERON:0000002))",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both macros see the 'no intersection_of yet' condition as true on the input, so the output mixes two unrelated intersections in one frame; only the OWL API implements these macros, and ROBOT's convert and pronto do not expand them."
+ },
+ "OBO-FORMAT-O18": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Header with two format-version lines, and the same with format_version",
+   "text": "format-version: 1.4\nformat-version: 1.2\nontology: t18\n\n[Term]\nid: T:0000001\nname: x\n",
+   "file": "cases/NOBO-OBO-FORMAT-O18.a.obo"
+  },
+  "impls": [
+   {
+    "tool": "fastobo",
+    "version": "0.14.2",
+    "behaviour": "Accepts two format-version header lines; format_version (underscore) is accepted as an unknown tag.",
+    "output": "format-version: 1.2",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Accepts two format-version lines and keeps the last; a file whose only version tag is format_version is not recognised as OBO.",
+    "output": "pronto OK. metadata: {'format_version': '1.2', 'date': None, 'remarks': set(), 'unreserved': {}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Accepts two format-version lines and keeps both as annotations; format_version is kept as an unknown header tag.",
+    "output": "Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> \"1.2\")\nAnnotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> \"1.4\")\\n",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tested tool enforces the 'zero or one' rule for the version tag under either spelling, and the underscore spelling printed in the table is treated as a different, unknown tag, so the misprint has no visible effect."
+ },
+ "BFO-O1": {
+  "effect": "untestable",
+  "reason": "The mismatch is between a comment ('temporal region ... is a part of') and the formula printed under it in a CLIF file; the only runnable form of BFO, the OWL file, has no exists-at or temporal-projection relation at all, and no CLIF consumer was found (a theorem prover would only test a hand translation of the axioms, not an implementation of the text). Looked at: bfo-core.ofn with ROBOT/HermiT/ELK, Z3, cvc5.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The comment and formula mismatch in the CLIF file is purely editorial and cannot be observed in any available software."
+ },
+ "BFO-O2": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The printed precedes formula plus the question whether something may precede itself",
+   "text": "; order.cl, comment 'precedes is antisymmetric [hew-1]', formula as printed:\n;   (forall (a b) (if (precedes a b) (not (precedes b a))))\n(set-logic UF)\n(declare-sort U 0)\n(declare-fun precedes (U U) Bool)\n(declare-const c U)\n(assert (forall ((a U) (b U)) (=> (precedes a b) (not (precedes b a)))))\n; probe: does the axiom allow something to precede itself (allowed by antisymmetry, forbidden by asymmetry)?\n(push)\n(assert (precedes c c))\n(echo \"printed formula + (precedes c c):\")\n(check-sat)\n(pop)",
+   "file": "cases/BFO-O2.printed.smt2"
+  },
+  "impls": [
+   {
+    "tool": "Z3",
+    "version": "5.5.0",
+    "behaviour": "Applies the printed formula as written (asymmetry): something preceding itself is impossible; under the 'antisymmetric' wording the same probe is satisfiable.",
+    "output": "# z3 Z3 version 5.5.0 - 64 bit on cases/BFO-O2.printed.smt2\nunsat\n# z3 Z3 version 5.5.0 - 64 bit on cases/BFO-O2.antisym.smt2\nsat",
+    "cluster": "A"
+   },
+   {
+    "tool": "cvc5",
+    "version": "1.5.0",
+    "behaviour": "Same: no model exists when the printed formula holds and c precedes c; the antisymmetric reading has a model.",
+    "output": "# cvc5 1.5.0 (finite model finding) on cases/BFO-O2.printed.smt2\nunsat\n# cvc5 1.5.0 (finite model finding) on cases/BFO-O2.antisym.smt2\nsat",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT with HermiT and ELK on the BFO 2020 OWL file",
+    "version": "ROBOT 1.9.11 (OWL API oboformat 4.5.29)",
+    "behaviour": "Accepts a cycle a precedes b, b precedes a, a precedes a, because the OWL file only declares precedes transitive, so it enforces neither asymmetry nor antisymmetry.",
+    "output": "## ROBOT reason --reasoner hermit on bfo-core.ofn plus: a != b, a precedes b, b precedes a, a precedes a\nexit 0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The solvers apply the stronger asymmetric formula; the OWL implementation is weaker than both the formula and the comment (an unrelated difference, since the OWL file lacks the axiom).",
+  "summary": "Read by SMT solvers, the printed formula is asymmetry (it also forbids a precedes a), not the antisymmetry its comment names; the OWL file of BFO states neither."
+ },
+ "BFO-O7": {
+  "effect": "untestable",
+  "reason": "The defect is a wrong publication year (2020 instead of 2021) in a README sentence about the ISO standard; no software reads or checks it, and the ontology files contain no ISO year to compare (checked bfo-core.ofn for the year).",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A wrong year in a README sentence is purely editorial and no input can show it."
+ }
+}

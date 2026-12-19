@@ -1,0 +1,31 @@
+id: http://example.org/organization
+name: organization
+prefixes:
+  linkml: https://w3id.org/linkml/
+  org: http://example.org/organization/
+default_prefix: org
+imports:
+  - linkml:types
+classes:
+  Person:
+    slots:
+        - id
+        - name
+        - height
+        - age
+        - knows
+        - job
+  Organization:
+    slots:
+        - id
+slots:
+  id:
+     identifier: true
+     range: string
+  name:
+     range: string
+  occupation: {}
+  date_of_birth: {}
+  knows:
+     range: Person
+     multivalued: true

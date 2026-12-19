@@ -1,0 +1,9 @@
+{
+    "@id": "workflow/retropath.knime",  
+    "@type": ["File", "SoftwareSourceCode", "ComputationalWorkflow"],
+    "author": {"@id": "#thomas"},
+    "name": "RetroPath Knime workflow",
+    "description": "Retrosynthesis workflow calculating chemical reactions",
+    "license": { "@id": "https://spdx.org/licenses/CC-BY-NC-SA-4.0"},
+    "programmingLanguage": {"@id": "#knime"}
+}

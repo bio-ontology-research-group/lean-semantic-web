@@ -1,0 +1,54 @@
+{
+    "@id": "#history-01",
+    "@type": "CreateAction",
+    "object": { "@id": "https://doi.org/10.5281/zenodo.1009240" },
+    "name": "RO-Crate created",
+    "endTime": "2018-08-31",
+    "agent": { "@id": "https://orcid.org/0000-0001-5152-5307" },
+    "instrument": { "@id": "https://stash.research.uts.edu.au" },
+    "actionStatus":  { "@id": "http://schema.org/CompletedActionStatus" }
+},
+
+{
+    "@id": "#history-02",
+    "@type": "UpdateAction",
+    "object": { "@id": "https://doi.org/10.5281/zenodo.1009240" },
+    "name": "RO-Crate published",
+    "endTime": "2018-09-10",
+    "agent": { "@id": "https://orcid.org/0000-0001-5152-5307" },
+    "instrument": { "@id": "https://stash.research.uts.edu.au" },
+    "actionStatus":  {"@id":" http://schema.org/CompletedActionStatus" }
+},
+
+{ 
+    "@id": "#history-03",
+    "@type": "CreateAction",
+    "object": { "@id": "metadata.xml.v0.1" },
+    "result": { "@id": "metadata.xml" },
+    "name": "metadata update",
+    "endTime": "2018-09-12",
+    "agent": { "@id": "https://orcid.org/0000-0001-5152-5307" },
+    "instrument": { "@id": "https://stash.research.uts.edu.au" },
+    "actionStatus": { "@id": "http://schema.org/CompletedActionStatus" }
+},
+
+{
+    "@id": "#history-04",
+    "@type": "UpdateAction",
+    "object": { "@id": "https://doi.org/10.5281/zenodo.1009240" },
+    "name": "RO-Crate published",
+    "endTime": "2018-09-13",
+    "agent": { "@id": "https://orcid.org/0000-0001-5152-5307" },
+    "instrument": { "@id": "https://stash.research.uts.edu.au" },
+    "actionStatus": { "@id": "http://schema.org/FailedActionStatus" },
+    "error": "Record is already published"
+},
+
+
+{
+    "@id": "https://stash.research.uts.edu.au",
+    "@type": "IndividualProduct",
+    "name": "Stash",
+    "description": "UTS Research Data Catalogue",
+    "identifier": "https://stash.research.uts.edu.au"
+}

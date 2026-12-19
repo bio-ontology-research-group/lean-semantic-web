@@ -1,0 +1,7 @@
+== O5: is the document context part of the canonical proof configuration?
+- document context defines myTerm as https://example.org/a#myTerm:
+    canonical proof configuration line: _:c14n0 <https://example.org/a#myTerm> "x" .
+- document context defines myTerm as https://example.org/b#myTerm:
+    canonical proof configuration line: _:c14n0 <https://example.org/b#myTerm> "x" .
+- document context does not define myTerm:
+    ERROR: Safe mode validation error.

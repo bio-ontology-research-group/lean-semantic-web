@@ -1,0 +1,4 @@
+@prefix : <http://a.example/> .
+{ ?s ?p ?o } => { ?s <urn:seen> ?p } .
+:s :says { @prefix q: <http://b.example/> . q:x :y :z . } .
+:after q:p :q .

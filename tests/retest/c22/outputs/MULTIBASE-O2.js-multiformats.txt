@@ -1,0 +1,8 @@
+identity: "\u0000hi"  (prefix bytes in UTF-8: 1)
+base256emoji: "🚀😴🌟"  (prefix bytes in UTF-8: 4)
+base16: "f6869"  (prefix bytes in UTF-8: 1)
+decode identity of "\u0000hi": identity -> hex 6869 text "hi"
+decode emoji: base256emoji -> hex 6869 text "hi"
+emoji string length (UTF-16 units): 6, UTF-8 bytes of whole string: 12
+prefix field of base256emoji object: "🚀" (UTF-8 bytes 4)
+prefix field of identity object: "\u0000"

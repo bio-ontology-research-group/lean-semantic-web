@@ -1,0 +1,4 @@
+owlrl 7.6.2 rdflib 7.6.0 triples before/after 155 426
+assignment1 inferred types: ['https://w3id.org/shapetrees#Assignment', 'https://w3id.org/shapetrees#Manager', 'https://w3id.org/shapetrees#ShapeTree']
+descSet inferred types: ['https://w3id.org/shapetrees#ShapeTreeDecoratorIndex']
+TreeB inferred types: ['https://w3id.org/shapetrees#ShapeTree']

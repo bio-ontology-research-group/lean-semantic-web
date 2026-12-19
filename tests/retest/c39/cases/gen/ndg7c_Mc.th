@@ -1,0 +1,8 @@
+%prefix(: <file://./cases/ndg7c.dol?>)%
+logic Propositional.HornClause
+spec Mc =
+prop p, q
+
+. not p %(Ax_0)%
+
+. p %(Ax_0_2)%

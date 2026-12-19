@@ -1,0 +1,3 @@
+O9-ex20-security-only.td.json ajv 8.20.0 VALID
+O9-ex20-with-uriVariables.td.json ajv 8.20.0 VALID
+O9-ex21-security-only.td.json ajv 8.20.0 VALID

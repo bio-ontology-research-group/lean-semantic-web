@@ -1,0 +1,22 @@
+@prefix ex: <http://example.org/vocab#> .
+@prefix profile: <http://ogp.me/ns/profile#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema1: <http://schema.org/> .
+
+<http://example.org/timbl#> a schema1:Person ;
+    ex:preferredLanguages ( "en" "fr-CH" ) ;
+    profile:first_name "Timothy" ;
+    profile:image <https://example.org/timbl.jpg> ;
+    profile:last_name "Berners-Lee" ;
+    schema1:alternateName "TimBL" ;
+    schema1:performerIn [ a schema1:Event ;
+            schema1:name "F2F5 - Linked Data Platform" ;
+            schema1:url <https://www.w3.org/2012/ldp/wiki/F2F5> ],
+        [ a schema1:Event ;
+            schema1:location [ schema1:geo [ schema1:latitude "33.7817" ;
+                            schema1:longitude "-118.2054" ] ;
+                    schema1:name "Long Beach, California" ] ;
+            schema1:name "TED 2009" ;
+            schema1:url <http://conferences.ted.com/TED2009/> ] .
+
+

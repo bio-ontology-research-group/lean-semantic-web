@@ -1,0 +1,12 @@
+N3-O16_impliedBy.n3 OK 11
+    <http://example.org/rex> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Poodle>
+    <http://example.org/fifi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Poodle>
+    <x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Dog>
+    <x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Poodle>
+    _:n3-1 <http://www.w3.org/2000/10/swap/log#implies> _:n3-0
+    <x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Animal>
+    <x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Dog>
+    _:n3-2 <http://www.w3.org/2000/10/swap/log#impliedBy> _:n3-3
+    <x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Dog>
+    <x> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Loved>
+    _:n3-4 <http://www.w3.org/2000/10/swap/log#implies> _:n3-5

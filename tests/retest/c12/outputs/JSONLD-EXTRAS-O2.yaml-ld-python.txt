@@ -1,0 +1,4 @@
+## cases/yaml/O2-i18n.yamlld
+ERROR ConstructorError: could not determine a constructor for the tag 'https://www.w3.org/ns/i18n#en-US'   in "<file>", line 9, column 5
+## cases/yaml/O2-other-tags.yamlld
+ERROR ConstructorError: could not determine a constructor for the tag 'http://www.w3.org/2001/XMLSchema#integer'   in "<file>", line 10, column 10

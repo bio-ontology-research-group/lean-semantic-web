@@ -1,0 +1,9 @@
+# node-solid-server (solid-server) 6.0.0; one server run per user via --force-user; ACLs in cases/nss
+== alice: O3 container itself: GET /o3/ as alice -> 200
+== alice: O3 member by inheritance: GET /o3/c1.ttl as alice -> 403
+== bob: O3 container itself: GET /o3/ as bob -> 403
+== bob: O3 member by inheritance: GET /o3/c1.ttl as bob -> 200
+== anonymous: O3 container itself: GET /o3/ as anonymous -> 401
+== anonymous: O3 member by inheritance: GET /o3/c1.ttl as anonymous -> 401
+== admin: O3 container itself: GET /o3/ as admin -> 200
+== admin: O3 member by inheritance: GET /o3/c1.ttl as admin -> 200

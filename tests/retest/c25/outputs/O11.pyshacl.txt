@@ -1,0 +1,7 @@
+<http://example.org/n> <http://example.org/flag> <http://example.org/Yes>
+<http://example.org/n> <http://example.org/fromActiveRule> "ran"
+<http://example.org/n> <http://example.org/fromCondition> "saw flag"
+<http://example.org/n> <http://example.org/fromDeactivatedShape> "ran"
+<http://www.w3.org/2002/07/owl#Class> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2000/01/rdf-schema#Class>
+<http://www.w3.org/2002/07/owl#DatatypeProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>
+pyshacl 0.40.2 rdflib 7.6.0

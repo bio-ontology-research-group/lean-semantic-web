@@ -1,0 +1,18 @@
+### first ABNF block (Requirement 35) as printed
+dggsLiteral ::= iri-and-whitespace dggs-geomety-data
+iri-and-whitespace = "<" IRI ">" LWSP
+-> REJECTED: ParseError Concatenation(Alternation(ABNFGrammarRule('rule'), Concatenation(Repetition(Repeat(0, None), ABNFGrammarRule('c-wsp')), ABNFGrammarRule('c-nl')))): 0
+### second ABNF block (Requirement 36) as printed
+dggsLiteral ::= iri-and-space dggs-geometry-data
+iri-and-whitespace = "<" IRI ">" LWSP / ""
+-> REJECTED: ParseError Concatenation(Alternation(ABNFGrammarRule('rule'), Concatenation(Repetition(Repeat(0, None), ABNFGrammarRule('c-wsp')), ABNFGrammarRule('c-nl')))): 0
+### first block, ::= read as =
+dggsLiteral = iri-and-whitespace dggs-geomety-data
+iri-and-whitespace = "<" IRI ">" LWSP
+-> accepted as ABNF
+   rule names used but not defined (LWSP and IRI come from RFC 5234/3987): ['dggs-geomety-data']
+### second block, ::= read as =
+dggsLiteral = iri-and-space dggs-geometry-data
+iri-and-whitespace = "<" IRI ">" LWSP / ""
+-> accepted as ABNF
+   rule names used but not defined (LWSP and IRI come from RFC 5234/3987): ['dggs-geometry-data', 'iri-and-space']

@@ -1,0 +1,2 @@
+$ eyemind set_twice.srl data.ttl
+eyemind: rule#1 SET assigns ?r, but that variable is already bound

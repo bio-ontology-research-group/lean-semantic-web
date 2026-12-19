@@ -1,0 +1,16 @@
+{
+  "@context": "https://www.w3.org/ns/cid/v1",
+  "id": "https://controller.example",
+  "authentication": [
+    
+    
+    "https://controllerB.example/123456789abcdefghi#keys-1",
+    
+    {
+      "id": "https://controllerA.example/123456789abcdefghi#keys-2",
+      "type": "Multikey",
+      "controller": "https://controller.example/123456789abcdefghi",
+      "publicKeyMultibase": "z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu"
+    }
+  ]
+}

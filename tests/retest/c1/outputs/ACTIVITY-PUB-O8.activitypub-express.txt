@@ -1,0 +1,6 @@
+==== ACTIVITY-PUB-O8 / O9: which addressed collections count (forwarding in the inbox; delivery of outbox activities) ====
+ O8 case 1: inbox gets reply (inReplyTo = alice local object) addressed to alice's followers collection -> forwarded deliveries: [{"type":"Create","addrs":["https://localhost/inbox/carol"]}]
+ O8 case 2: same, but addressed to a collection of a remote server -> forwarded deliveries: []
+ O8 case 3: addressed to the followers collection of ANOTHER local actor (bob) -> forwarded deliveries: []
+ O9: alice (C2S) addresses a Like to bob's followers collection (a collection NOT owned by alice) -> deliveries queued: [{"type":"Update","addrs":["https://localhost/inbox/carol"]}]
+ O9 control: addressed to alice's own followers collection (owned by alice) -> deliveries queued: [{"type":"Like","addrs":["https://localhost/inbox/carol"]},{"type":"Update","addrs":["https://localhost/inbox/carol"]}]

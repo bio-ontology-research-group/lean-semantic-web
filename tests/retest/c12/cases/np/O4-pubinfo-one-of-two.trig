@@ -1,0 +1,24 @@
+@prefix : <http://example.org/pub1/> .
+@prefix ex: <http://example.org/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix orcid: <https://orcid.org/> .
+:Head {
+  : a np:Nanopublication .
+  : np:hasAssertion :assertion .
+  : np:hasProvenance :provenance .
+  : np:hasPublicationInfo :pubinfo .
+}
+:assertion {
+  ex:trastuzumab ex:is-indicated-for ex:breast-cancer .
+}
+:provenance {
+  :assertion prov:wasDerivedFrom :experiment .
+  :assertion prov:wasAttributedTo orcid:0000-0003-3934-0072 .
+}
+:pubinfo {
+  : dct:creator orcid:0000-0003-0183-6910 .
+  :other dct:creator orcid:0000-0003-0183-6910 .
+}

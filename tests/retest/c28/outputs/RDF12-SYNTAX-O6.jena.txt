@@ -1,0 +1,6 @@
+== cases/RDF12-SYNTAX-O6.uchar.nt
+<http://a/sé> <http://a/p> <http://a/éé€> .
+exit 0
+== cases/RDF12-SYNTAX-O6.native.nt
+<http://a/sé> <http://a/p> <http://a/é€> .
+exit 0

@@ -1,0 +1,12 @@
+{
+  "@id": "scripts/analyse_csv.py",
+  "@type": ["File", "SoftwareSourceCode"],
+  "name": "Analyze CSV files",
+  "programmingLanguage": {"@id": "https://www.python.org/downloads/release/python-380/"}
+},
+{
+  "@id": "https://www.python.org/downloads/release/python-380/",
+  "@type": ["ComputerLanguage", "SoftwareApplication"],
+  "name": "Python 3.8.0",
+  "version": "3.8.0"
+}

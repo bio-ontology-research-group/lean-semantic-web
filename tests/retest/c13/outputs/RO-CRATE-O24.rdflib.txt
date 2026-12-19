@@ -1,0 +1,10 @@
+### o24-hasRole-as-in-examples
+<http://example.org/crate/#hasSpecification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dx/prof/ResourceDescriptor> .
+<http://example.org/crate/#hasSpecification> <http://www.w3.org/ns/dx/prof/hasArtifact> <http://example.org/crate/index.html> .
+<http://example.org/crate/#hasSpecification> <http://www.w3.org/ns/dx/prof/hasRole> <http://www.w3.org/ns/dx/prof/role/specification> .
+<http://example.org/crate/> <http://www.w3.org/ns/dx/prof/hasResource> <http://example.org/crate/#hasSpecification> .
+### o24-identifier-as-in-prose
+<http://example.org/crate/#hasSpecification> <http://schema.org/identifier> "http://www.w3.org/ns/dx/prof/role/specification" .
+<http://example.org/crate/#hasSpecification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dx/prof/ResourceDescriptor> .
+<http://example.org/crate/#hasSpecification> <http://www.w3.org/ns/dx/prof/hasArtifact> <http://example.org/crate/index.html> .
+<http://example.org/crate/> <http://www.w3.org/ns/dx/prof/hasResource> <http://example.org/crate/#hasSpecification> .

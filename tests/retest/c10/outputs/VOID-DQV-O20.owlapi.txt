@@ -1,0 +1,10 @@
+##### hermit
+loaded inv_sub.ttl
+merged axioms=5 logical=3
+hermit entailed op http://example.org/dim1 http://purl.org/eis/vocab/daq#hasMetric http://example.org/m1 = false
+hermit entailed op http://example.org/m2 http://www.w3.org/ns/dqv#inDimension http://example.org/dim2 = true
+##### jfact
+loaded inv_sub.ttl
+merged axioms=5 logical=3
+jfact entailed op http://example.org/dim1 http://purl.org/eis/vocab/daq#hasMetric http://example.org/m1 = false
+jfact entailed op http://example.org/m2 http://www.w3.org/ns/dqv#inDimension http://example.org/dim2 = true

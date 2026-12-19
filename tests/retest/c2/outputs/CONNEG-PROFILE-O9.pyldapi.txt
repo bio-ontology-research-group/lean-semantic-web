@@ -1,0 +1,11 @@
+# O9: Link header produced by pyLDAPI 4.2; attributes per entry
+<http://localhost:18801/resource/a?_profile=prof-x&_mediatype=text/turtle>; rel="self"; type="text/turtle"; profile="urn:example:profile:x"
+<http://localhost:18801/resource/a?_profile=prof-x&_mediatype=application/xml>; rel="alternate"; type="application/xml"; profile="urn:example:profile:x"
+<http://localhost:18801/resource/a?_profile=prof-x&_mediatype=text/html>; rel="alternate"; type="text/html"; profile="urn:example:profile:x"
+<http://localhost:18801/resource/a?_profile=prof-y&_mediatype=text/turtle>; rel="alternate"; type="text/turtle"; profile="http://example.org/profiles/y"
+-- number of Link entries that use a 'formats' attribute:
+0
+-- number that use a 'profile' attribute:
+11
+-- the specification's own Example 9, run through the connegp parser (connegp.LinkHeaderParser): attributes it exposes for the first entry
+True {'uri': 'urn:example:profile:x', 'rel': 'canonical', 'type': 'text/turtle', 'formats': 'urn:example:profile:x'}

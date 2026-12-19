@@ -1,0 +1,11 @@
+### o22-bagit
+validator passed: False
+  REQUIRED | ro-crate-1.2_4.7 | Entity "Example file" of RO-Crate "ro-crate-metadata.json" file descriptor does not contain the @type attribute
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_62.1 | Data Entities SHOULD have a `name` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_68.1 | Local Dataset Data Entities SHOULD list their contents via `hasPart`
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description

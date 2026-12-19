@@ -1,0 +1,53 @@
+{
+  "securityDefinitions": {
+    "apikey_body": {
+      "scheme": "apikey",
+      "in": "body",
+      "name": "/auth/key"
+    }
+  },
+  "security": "apikey_body",
+  "properties": {
+    "color": {
+      "type": "object",
+      "properties": {
+        "brightness": {
+          "type": "number"
+        },
+        "rgb": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "brightness",
+        "rgb"
+      ],
+      "forms": [
+        {
+          "href": "https://example.com/color"
+        }
+      ]
+    }
+  },
+  "action": {
+    "on": {
+      "required": [
+        "auth"
+      ],
+      "forms": [
+        {
+          "href": "https://example.com/on"
+        }
+      ]
+    },
+    "off": {
+      "forms": [
+        {
+          "href": "https://example.com/off"
+        }
+      ]
+    }
+  },
+  "@context": "https://www.w3.org/2022/wot/td/v1.1",
+  "title": "Ex23"
+}

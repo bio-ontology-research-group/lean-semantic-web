@@ -1,0 +1,8 @@
+--- ROBOT functional-syntax output (axioms and annotations only; line breaks and control characters inside values shown escaped) ---
+Annotation(<http://www.geneontology.org/formats/oboInOwl#custom-header-tag> "custom value")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#default-namespace> "myns")
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")
+Annotation(rdfs:comment "header remark")\n
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasOBONamespace> <http://purl.obolibrary.org/obo/T_0000001> "myns")
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/T_0000001> "stanza comment")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "x")\n\n\n)

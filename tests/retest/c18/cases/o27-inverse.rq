@@ -1,0 +1,18 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+# the replaces query of 3.3.3.1 (punctuation repaired), with the roles of document and document2 swapped as the sentence says
+CONSTRUCT{
+   ?document a prov:Entity.
+   ?document2 a prov:Entity.
+   _:activity a prov:Activity, prov:Replace;
+      prov:used _:oldEntity.
+   _:oldEntity a prov:Entity;
+      prov:specializationOf ?document.
+   _:newEntity a prov:Entity;
+      prov:specializationOf ?document2;
+      prov:wasGeneratedBy _:activity;
+      prov:wasDerivedFrom _:oldEntity;
+      prov:alternateOf _:oldEntity.
+} WHERE {
+   ?document dct:isReplacedBy ?document2.
+}

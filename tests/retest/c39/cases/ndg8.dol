@@ -1,0 +1,27 @@
+library ndg8
+logic Propositional
+spec Base = props p . p end
+spec Sc = Base then %cons
+  props q . q end
+spec Sm = Base then %mcons
+  props q . q end
+spec Scc = Base then %ccons
+  props q . q end
+spec Sd = Base then %def
+  props q . q <=> p end
+spec Sw = Base then %wdef
+  props q . q end
+spec Smono = Base then %mono
+  props q . q end
+spec Snm = Base then %notmcons
+  props q . q end
+spec Snc = Base then %notccons
+  props q . q end
+spec Sim = Base then %implied
+  props p . p end
+spec Sn = Base then %(MyLink)%
+  props q . q end
+spec Sdn = Base then %def %(MyDefLink)%
+  props q . q <=> p end
+spec Scn = Base then %cons %(MyConsLink)%
+  props q . q end

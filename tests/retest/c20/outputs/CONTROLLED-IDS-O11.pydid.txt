@@ -1,0 +1,6 @@
+== CIDO11.json authentication= ['#key-1'] VM id= did:example:123#key-1
+pydid dereference '#key-1' -> Multikey did:example:123#key-1
+pydid dereference 'did:example:123#key-1' -> Multikey did:example:123#key-1
+== CIDO11b.json authentication= ['#key-1'] VM id= #key-1
+pydid dereference '#key-1' -> Multikey #key-1
+pydid dereference 'did:example:123#key-1' -> Multikey #key-1

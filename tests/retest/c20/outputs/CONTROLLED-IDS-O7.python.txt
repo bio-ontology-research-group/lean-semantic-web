@@ -1,0 +1,9 @@
+python base58 b58encode: 2NEpo7TZRRrLZSi2U
+py-multibase encode: b'z2NEpo7TZRRrLZSi2U'
+python multiformats encode: z2NEpo7TZRRrLZSi2U
+DECODE 2NEpo7TZRRrLZSi2U python base58 b58decode -> 48656c6c6f20576f726c6421
+DECODE 2NEpo7TZRRrLZSi2U py-multibase decode -> 48656c6c6f20576f726c6421
+DECODE 2NEpo7TZRRrLZSi2U python multiformats decode -> 48656c6c6f20576f726c6421
+DECODE 2NEpo7TZRRrLZ0i2U python base58 b58decode -> raises ValueError: Invalid character '0'
+DECODE 2NEpo7TZRRrLZ0i2U py-multibase decode -> raises DecodingError: Failed to decode multibase data: substring not found
+DECODE 2NEpo7TZRRrLZ0i2U python multiformats decode -> raises NonAlphabeticCharError: Invalid character '0' encountered for alphabet StringAlphabet('123456789ABCDEFGHJKLMNPQRSTUVWXYZabcd

@@ -1,0 +1,7 @@
+{
+  "@id": "workflow/workflow.svg",
+  "@type": ["File", "ImageObject"],
+  "encodingFormat":  ["image/svg+xml"],
+  "name": "Diagram of an ad hoc workflow",
+  "about": {"@id": "./"}
+}

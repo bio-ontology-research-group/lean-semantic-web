@@ -1,0 +1,484 @@
+{
+ "OBO-GRAPHS-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "graph and node meta objects both carrying a version",
+   "text": "{\"graphs\":[{\"id\":\"http://example.org/g\",\"meta\":{\"version\":\"http://example.org/g/1.0\"},\n \"nodes\":[{\"id\":\"http://example.org/A\",\"type\":\"CLASS\",\"meta\":{\"version\":\"http://example.org/g/1.0/A-version\"}}],\n \"edges\":[{\"sub\":\"http://example.org/A\",\"pred\":\"is_a\",\"obj\":\"http://example.org/A\",\"meta\":{\"version\":\"edge-version\"}}]}]}",
+   "file": "cases/OBO-GRAPHS-O13.node_version.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Draft 4 mode)",
+    "version": "4.26.0",
+    "behaviour": "Accepts a version in the node and edge meta objects as well as in the graph meta.",
+    "output": "cases/OBO-GRAPHS-O13.node_version.json Draft4 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv (draft-04 mode)",
+    "version": "8.20.0 / ajv-draft-04 1.0.0",
+    "behaviour": "Accepts version in node and edge meta; rejects a non-string version in a node meta.",
+    "output": "../cases/OBO-GRAPHS-O13.node_version.json ajv-draft04 VALID\n../cases/OBO-GRAPHS-O13.badtype.json ajv-draft04 INVALID {\"instancePath\":\"/graphs/0/nodes/0/meta/version\",\"schemaPath\":\"#/properties/version/type\",\"keyword\":\"type\",\"params\":{\"ty",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs (Python)",
+    "version": "0.1.0",
+    "behaviour": "Reads and keeps the version of a node's meta object.",
+    "output": "graph meta version='http://example.org/g/1.0'; node meta version='http://example.org/g/1.0/A-version'",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Writes version only in the graph meta (from the ontology version IRI); a version annotation on a class comes out as an ordinary property value.",
+    "output": "      \"version\" : \"http://example.org/g/1.0\"\n          \"pred\" : \"http://www.w3.org/2002/07/owl#versionInfo\",\n          \"val\" : \"classversion\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every checker accepts a version in node and edge meta objects, and ROBOT only ever writes one at graph level, so the README's 'graph level' wording narrows nothing in practice."
+ },
+ "OBO-GRAPHS-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "edge {} and node without id, plus a node meta with a wrongly typed field",
+   "text": "{\"graphs\":[{\"edges\":[{}],\"nodes\":[{\"type\":\"CLASS\"}]}]}\n{\"graphs\":[{\"nodes\":[{\"id\":\"x\",\"type\":\"CLASS\",\"meta\":{\"comments\":\"notanarray\",\"version\":5}}]}]}",
+   "file": "cases/OBO-GRAPHS-O14.empty_edge.json, cases/OBO-GRAPHS-O14.bad_meta.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema (Draft 4 mode)",
+    "version": "4.26.0",
+    "behaviour": "Resolves the schema's old-style id references and validates; accepts the empty edge, rejects the wrongly typed meta field.",
+    "output": "cases/OBO-GRAPHS-O14.empty_edge.json Draft4 VALID\ncases/OBO-GRAPHS-O14.bad_meta.json Draft4 INVALID: 'notanarray' is not of type 'array'",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv (draft-04 mode)",
+    "version": "8.20.0 / ajv-draft-04 1.0.0",
+    "behaviour": "Same as draft-04 jsonschema: empty edge valid, bad meta field invalid.",
+    "output": "../cases/OBO-GRAPHS-O14.empty_edge.json ajv-draft04 VALID\n../cases/OBO-GRAPHS-O14.bad_meta.json ajv-draft04 INVALID {\"instancePath\":\"/graphs/0/nodes/0/meta/comments\",\"schemaPath\":\"#/properties/comments/type\",\"keyword\":\"type\",\"params\":{\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "fastjsonschema",
+    "version": "2.22.3",
+    "behaviour": "Same: empty edge valid, bad meta field invalid.",
+    "output": "cases/OBO-GRAPHS-O14.empty_edge.json fastjsonschema VALID\ncases/OBO-GRAPHS-O14.bad_meta.json fastjsonschema INVALID data.graphs[0].nodes[0].meta.comments must be array",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema (default, no draft declared)",
+    "version": "4.26.0",
+    "behaviour": "Picks the newest draft, cannot resolve the id-based references and fails on any meta object (the empty edge passes only because it never reaches one).",
+    "output": "cases/OBO-GRAPHS-O14.bad_meta.json Draft7 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta\ncases/OBO-GRAPHS-O14.bad_meta.json 2020-12 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta",
+    "cluster": "B"
+   },
+   {
+    "tool": "ajv (default)",
+    "version": "8.20.0",
+    "behaviour": "Refuses to compile the schema because it uses the old keyword 'id'.",
+    "output": "ajv-draft07 compile ERROR NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID",
+    "cluster": "B"
+   },
+   {
+    "tool": "obographs (Python)",
+    "version": "0.1.0",
+    "behaviour": "Requires the id and sub fields that the schema leaves optional: rejects the empty edge and node.",
+    "output": "cases/OBO-GRAPHS-O14.empty_edge.json obographs-py REJECTED: ValidationError 4 validation errors for GraphDocument | graphs.0.nodes.0.id |   Field required [type=missing, input_value={'type': 'CLASS'}, input_type=dict] |     For further information visit https://errors.pydantic.dev/2.14/v/missing | graphs.0.edges.0.sub |   Field requir",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Because the schema declares no draft, validators that assume draft 4 accept it and validate meta objects, while validators that assume a newer draft cannot load it or cannot follow its references; no validator requires an edge or node to have any field, but the Python library does.",
+  "summary": "The same schema file validates under draft-4 validators, fails to resolve its references under jsonschema's default draft and does not compile in ajv's default mode, and an empty edge is valid everywhere the schema loads."
+ },
+ "OBO-GRAPHS-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OWL with equivalence, genus-differentia, domain/range and property chain axioms",
+   "text": "Prefix(:=<http://example.org/>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nOntology(<http://example.org/g>\nDeclaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:G))\nDeclaration(ObjectProperty(:p)) Declaration(ObjectProperty(:q)) Declaration(ObjectProperty(:r))\nObjectPropertyDomain(:p :A)\nObjectPropertyRange(:p :B)\nSubObjectPropertyOf(ObjectPropertyChain(:p :q) :r)\nEquivalentClasses(:C ObjectIntersectionOf(:G ObjectSomeValuesFrom(:p :B)))\nEquivalentClasses(:A :B)\n)",
+   "file": "cases/OBO-GRAPHS-O15.axioms.ofn"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Emits four kinds of axiom pattern, not two: equivalent node sets, logical definitions, domain/range axioms and property chain axioms.",
+    "output": "{'id': '...', 'nodes': 7, 'equivalentNodesSets': 1, 'logicalDefinitionAxioms': 1, 'domainRangeAxioms': 1, 'propertyChainAxioms': 1}",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs (Python)",
+    "version": "0.1.0",
+    "behaviour": "Its Graph model has fields for all four patterns.",
+    "output": "obographs-py Graph fields: ['id', 'meta', 'nodes', 'edges', 'equivalentNodesSets', 'logicalDefinitionAxioms', 'domainRangeAxioms', 'propertyChainAxioms']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both the reference converter and the Python library handle four axiom patterns, so the README's 'two axiom patterns' is simply out of date."
+ },
+ "OBOF-X1": {
+  "effect": "untestable",
+  "reason": "No open-source tool expands the treat-xrefs-as-* header macros: ROBOT 1.9.11 (OWLAPI OBO parser) only keeps the header line as an annotation and adds no is_a axiom, pronto 2.7.4 warns it cannot process the macro, and fastobo 0.14.2 only parses it; the jar contains the tag names but no expansion code. Without an expander the swapped A/B and X:B notation in the table cannot be shown on software.",
+  "input": {
+   "label": "xref with treat-xrefs-as-has-subclass header",
+   "text": "format-version: 1.4\nontology: t\ntreat-xrefs-as-has-subclass: HP\n\n[Term]\nid: T:0000001\nname: local A\nxref: HP:0000009\n\n[Term]\nid: HP:0000009\nname: hp B",
+   "file": "cases/OBOF-X1.hassub.obo"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Keeps the header as an annotation and adds no subclass axiom for the xref.",
+    "output": "Annotation(<http://www.geneontology.org/formats/oboInOwl#treat-xrefs-as-has-subclass> \"HP\")\nAnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> <http://purl.obolibrary.org/obo/T_0000001> \"HP:0000009\")",
+    "cluster": "A"
+   },
+   {
+    "tool": "pronto",
+    "version": "2.7.4",
+    "behaviour": "Warns that it cannot process the macro and adds no parent.",
+    "output": "<work>/newdefects/new-obo/venv/lib/python3.12/site-packages/pronto/parsers/_fastobo.py:49: NotImplementedWarning: cannot process `treat-xrefs-as-has-subclass: HP` macro\n<work>/newdefects/new-obo/venv/lib/python3.12/site-packages/pronto/parsers/_fastobo.py:49: NotImplementedWarning: cannot process `treat-xrefs-as-is_a: HP` macro",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of the available OBO tools carries out the xref macros, so the swapped letters in the translation table could not be observed."
+ },
+ "OBOG-X1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "OWL class with an 'only' (universal) restriction, an object property assertion and a value restriction",
+   "text": "Prefix(:=<http://example.org/>)\nOntology(<http://example.org/g>\nDeclaration(Class(:C)) Declaration(Class(:D)) Declaration(ObjectProperty(:P))\nDeclaration(NamedIndividual(:I)) Declaration(NamedIndividual(:J))\nSubClassOf(:C ObjectAllValuesFrom(:P :D))\nSubClassOf(:C ObjectHasValue(:P :J))\nClassAssertion(:C :I)\nObjectPropertyAssertion(:P :I :J)\nClassAssertion(ObjectSomeValuesFrom(:P :D) :I)\n)",
+   "file": "cases/OBOG-X1.universal.ofn"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Writes the edge of the universal restriction with the key sub, exactly as the README's allValuesFromEdges example does; the other README examples use subj, which ROBOT never writes.",
+    "output": "graph keys: ['id', 'nodes', 'edges', 'domainRangeAxioms']\nedges: [{\"sub\": \"http://example.org/I\", \"pred\": \"type\", \"obj\": \"http://example.org/C\"}, {\"sub\": \"http://example.org/I\", \"pred\": \"http://example.org/P\", \"obj\": \"http://example.org/J\"}]\ndomainRangeAxioms: [{\"predicateId\": \"http://example.org/P\", \"allValuesFromEdges\": [{\"sub\": \"http://example.org/C\", \"pred\": \"http://example.org/P\", \"obj\": \"http://example.org/D\"}]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs (Python)",
+    "version": "0.1.0",
+    "behaviour": "Requires sub on edges and rejects edges written with subj (see SSSOM-O18).",
+    "output": "cases/SSSOM-O18.readme_subj.json obographs-py REJECTED: ValidationError 1 validation error for GraphDocument | graphs.0.edges.0.sub |   Field required [type=missing, input_value={'subj': 'UBERON:0002102'...'obj': 'UBERON:0002101'}, input_type=dict] |     For further information visit https://errors.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The 'sub: C' in the allValuesFromEdges example is the key the schema and the tools really use; it is the other README examples that write subj, and the schema does not use subj as the audit entry says."
+ },
+ "SSSOM-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "set-level mapping_tool and mapping_tool_id, records without them",
+   "text": "#curie_map:\n#  ex: http://example.org/\n#  semapv: https://w3id.org/semapv/vocab/\n#  skos: http://www.w3.org/2004/02/skos/core#\n#mapping_set_id: http://example.org/set\n#license: https://creativecommons.org/publicdomain/zero/1.0/\n#sssom_version: \"1.1\"\n#mapping_tool: mytool\n#mapping_tool_id: ex:tool1\n#mapping_tool_version: \"2.0\"\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\nex:a\tskos:exactMatch\tex:b\tsemapv:ManualMappingCuration\nex:c\tskos:exactMatch\tex:d\tsemapv:ManualMappingCuration",
+   "file": "cases/SSSOM-O1.set.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Treats mapping_tool_id as propagatable: copies it into every record, although the page's list omits it; its own list of propagatable slots has 20 entries.",
+    "output": "subject_id\tpredicate_id\tobject_id\tmapping_justification\tmapping_tool\tmapping_tool_id\tmapping_tool_version\nex:a\tskos:exactMatch\tex:b\tsemapv:ManualMappingCuration\tmytool\tex:tool1\t2.0\nex:c\tskos:exactMatch\tex:d\tsemapv:ManualMappingCuration\tmytool\tex:tool1\t2.0",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "Also propagates mapping_tool_id into every record.",
+    "output": "subject_id\tpredicate_id\tobject_id\tmapping_justification\tmapping_tool\tmapping_tool_id\tmapping_tool_version\nex:a\tskos:exactMatch\tex:b\tsemapv:ManualMappingCuration\tmytool\tex:tool1\t2.0\nex:c\tskos:exactMatch\tex:d\tsemapv:ManualMappingCuration\tmytool\tex:tool1\t2.0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations propagate mapping_tool_id like the 19 listed slots, so they follow the schema's list of 20 and not the incomplete list on the page."
+ },
+ "SSSOM-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "extension definition under the plural name (schema) and the singular name (text)",
+   "text": "#curie_map:\n#  ex: http://example.org/\n#  semapv: https://w3id.org/semapv/vocab/\n#  skos: http://www.w3.org/2004/02/skos/core#\n#mapping_set_id: http://example.org/set\n#license: https://creativecommons.org/publicdomain/zero/1.0/\n#sssom_version: \"1.1\"\n#extension_definition:\n#  - slot_name: myext\n#    property: ex:myprop\n#    type_hint: xsd:string\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\tmyext\nex:a\tskos:exactMatch\tex:b\tsemapv:ManualMappingCuration\thello",
+   "file": "cases/SSSOM-O3.extension_definition.sssom.tsv (and .extension_definitions.)"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Keeps the plural 'extension_definitions' as set metadata; for the singular name from the text it warns that the key is not a standard field and drops it.",
+    "output": "# extension_definitions:\n# - property: ex:myprop\nMetadata key 'extension_definition' is not a standard SSSOM mapping set metadata field. See https://mapping-commons.github.io/sssom/spec-model/#non-standard-slots on how to specify additional, non-standard fields in a SSSOM file.",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "With extra metadata accepted, reads the plural name and keeps the extension column; with the singular name it ignores the definition and drops the extension column.",
+    "output": "== java extension_definitions --accept-extra-metadata=DEFINED\n#extension_definitions:\n#  - slot_name: myext\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\tmyext\n== java extension_definition --accept-extra-metadata=DEFINED",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations only understand the plural slot name of the schema and treat the singular name written in the text as unknown."
+ },
+ "SSSOM-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "confidence values 1, 1.0, 0.5, 0.50, 0.12345, 0, 0.0",
+   "text": "subject_id\tpredicate_id\tobject_id\tmapping_justification\tconfidence\nex:sex:a1\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t1\nex:sex:a2\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t1.0\nex:sex:a3\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.5\nex:sex:a4\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.50\nex:sex:a5\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.12345\nex:sex:a6\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0\nex:sex:a7\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.0\nex:sex:a8\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t1e0",
+   "file": "cases/SSSOM-O7.conf.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Always writes at least one decimal: 1 becomes 1.0, 0 becomes 0.0; keeps all given decimals (0.12345).",
+    "output": "subject_id\tpredicate_id\tobject_id\tmapping_justification\tconfidence\nex:sex:a1\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t1.0\nex:sex:a5\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.12345\nex:sex:a6\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.0",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "Writes whole numbers without a fractional part (1, 0) and rounds to three decimals (0.123).",
+    "output": "subject_id\tpredicate_id\tobject_id\tmapping_justification\tconfidence\nex:sex:a1\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t1\nex:sex:a5\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0.123\nex:sex:a6\tskos:exactMatch\tex:o\tsemapv:ManualMappingCuration\t0",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "sssom-py writes a whole-number confidence as 1.0 and does not limit decimals, while sssom-java writes it as 1 (as in the FOODON example) and cuts to three decimals.",
+  "summary": "The sentence about 'up to three digits' leaves whole numbers open, and the two writers differ: one prints 1.0, the other 1."
+ },
+ "SSSOM-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the first TSV example, copied as printed (runs of spaces)",
+   "text": "6-1779   0.95    \"We could map to FOODON:03310788 instead to cover sliced apples, but only \"\"whole\"\" apple types exist.\"\nKF_FOOD:F002    gala    skos:exactMatch FOODON:00003348 Gala apple (whole)  semapv:ManualMappingCuration    orcid:0000-0002-7356-1779   1   \nKF_FOOD:F003    pink    skos:exactMatch FOODON:00004186 Pink apple (whole)  semapv:ManualMappingCuration    orcid:0000-0002-7356-1779   0.9 \"We could map to FOODON:00004187 instead which more specifically refers to \"\"raw\"\" Pink apples. Decided against to be consistent with other mapping choices.\"\nKF_FOOD:F004    braeburn    skos:broadMatch FOODON:00002473 apple (whole)   semapv:ManualMappingCuration    orcid:0000-0002-7356-1779   1   ",
+   "file": "cases/SSSOM-O10.verbatim.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Cannot split the example into columns (the whole header becomes one column name) and drops every mapping as malformed.",
+    "output": "One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied\nOne mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_date': datetime.date(2022, 5, 2), 'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "Refuses to load the example.",
+    "output": "sssom-cli: Cannot load SSSOM data in file cases/SSSOM-O10.verbatim.sssom.tsv: Invalid mapping: Missing justification, Missing predicate, Missing subject, Missing object",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools reject the example exactly as printed, because the format requires tabs; in the printed example some columns are separated by a single space, so the example cannot be rebuilt reliably from the page."
+ },
+ "SSSOM-O12": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "the extension example of the RDF page, as TSV and as Turtle",
+   "text": "#curie_map:\n#  EXT: https://example.org/properties/\n#  FOODON: http://purl.obolibrary.org/obo/FOODON_\n#  KF_FOOD: https://kewl-foodie.inc/food/\n#  ORCID: https://orcid.org/\n#mapping_set_id: https://example.org/sample-set\n#mapping_set_description: Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON). Intended to be used for ontological analysis and grouping of KEWL FOODIE INC related data.\n#license: https://creativecommons.org/licenses/by/4.0/\n#mapping_date: 2025-07-14\n#extension_definitions:\n#  - slot_name: ext_fooable\n#    property: EXT:isFooable\n#    type_hint: xsd:boolean\nsubject_id\tsubject_label\tpredicate_id\tobject_id\tobject_label\tmapping_justification\tauthor_id\tconfidence\text_fooable",
+   "file": "cases/SSSOM-O12.spec_example.sssom.tsv, cases/SSSOM-O12.spec_example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Writes the extension definition with the type triple 'a sssom:ExtensionDefinition' and slot_name as a plain string.",
+    "output": "    sssom:extension_definitions [ a sssom:ExtensionDefinition ;\n            sssom:slot_name \"ext_fooable\" ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "Writes the extension definition without any type triple, as in the page's example, with slot_name as a plain string; reads the page's Turtle (without the type) back to TSV with the extension intact.",
+    "output": "  sssom:extension_definitions [\n      sssom:property EXT:isFooable;\n      sssom:slot_name \"ext_fooable\";\n      sssom:type_hint xsd:boolean",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "sssom-py adds the rdf:type sssom:ExtensionDefinition triple that the normative text asks for, sssom-java omits it like the page's example does.",
+  "summary": "Both write slot_name as a plain literal, but only sssom-py includes the required type triple, so the example and the normative text really do disagree in practice."
+ },
+ "SSSOM-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "mappings with narrow, broad, exact, cross-species, negated, owl:equivalentClass and rdfs:subClassOf predicates",
+   "text": "subject_id\tpredicate_id\tpredicate_modifier\tobject_id\tmapping_justification\nex:a\tskos:narrowMatch\t\tex:b\tsemapv:ManualMappingCuration\nex:c\tskos:broadMatch\t\tex:d\tsemapv:ManualMappingCuration\nex:e\tsemapv:crossSpeciesExactMatch\t\tex:f\tsemapv:ManualMappingCuration\nex:g\tskos:exactMatch\t\tex:h\tsemapv:ManualMappingCuration\nex:i\tskos:narrowMatch\tNot\tex:j\tsemapv:ManualMappingCuration\nex:k\towl:equivalentClass\t\tex:l\tsemapv:ManualMappingCuration\nex:m\trdfs:subClassOf\t\tex:n\tsemapv:ManualMappingCuration",
+   "file": "cases/SSSOM-O14.chain.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Its inversion adds the inverse of narrow/broad and of symmetric predicates (cross-species exact included) and skips the negated mapping; its code uses owl:equivalentClass and rdfs:subClassOf, the name 'equivalentTo' does not occur.",
+    "output": "ex:b\tskos:broadMatch\t\tex:a\nex:d\tskos:narrowMatch\t\tex:c\nex:f\tsemapv:crossSpeciesExactMatch\t\tex:e\nex:h\tskos:exactMatch\t\tex:g\nex:l\towl:equivalentClass\t\tex:k\n143:OWL_EQUIVALENT_CLASS = \"owl:equivalentClass\"\n146:RDFS_SUBCLASS_OF = \"rdfs:subClassOf\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "sssom-py uses the proper OWL/RDFS terms (not the 'owl:equivalentTo' of the text), applies the listed inverse rules, and leaves negated mappings out of inversion although the rules do not mention negation; sssom-java has no built-in chaining rules, so only one tool could be tested."
+ },
+ "SSSOM-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "empty mapping set (no records) with a set-level mapping_tool",
+   "text": "#curie_map:\n#  ex: http://example.org/\n#mapping_set_id: http://example.org/set\n#license: https://creativecommons.org/publicdomain/zero/1.0/\n#sssom_version: \"1.1\"\n#mapping_tool: settool\nsubject_id\tpredicate_id\tobject_id\tmapping_justification",
+   "file": "cases/SSSOM-O15.empty_with_tool.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Condensing the empty set sets no slot value; set-level mapping_tool is gone from the output (lost when propagating to zero records); it also invents one empty mapping that it then discards with a warning.",
+    "output": "One mapping in the mapping set is not well-formed, and therfore not included in the mapping set ({'mapping_justification': 'semapv:UnspecifiedMatching'}). Error: predicate_id must be supplied\n# mapping_set_id: http://example.org/set\n# sssom_version: '1.1'",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "Condensing the empty set sets no slot value either; set-level mapping_tool is gone from the output.",
+    "output": "#mapping_set_id: http://example.org/set\n#license: https://creativecommons.org/publicdomain/zero/1.0/\nsubject_id\tpredicate_id\tobject_id\tmapping_justification",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither tool invents values for the vacuous case, but both lose a set-level propagatable value on an empty set, which is a related effect of the same rules."
+ },
+ "SSSOM-O16": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "set using derived_from (added in 1.1) with no sssom_version",
+   "text": "#curie_map:\n#  ex: http://example.org/\n#  semapv: https://w3id.org/semapv/vocab/\n#  skos: http://www.w3.org/2004/02/skos/core#\n#mapping_set_id: http://example.org/set\n#license: https://creativecommons.org/publicdomain/zero/1.0/\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\tderived_from\nex:a\tskos:exactMatch\tex:b\tsemapv:ManualMappingCuration\tex:rec1",
+   "file": "cases/SSSOM-O16.nover_derived.sssom.tsv"
+  },
+  "impls": [
+   {
+    "tool": "sssom-py",
+    "version": "0.4.23",
+    "behaviour": "Accepts the column without any complaint, with no version, 1.0 or 1.1, and keeps it.",
+    "output": "== sssom-py convert nover_derived\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\tderived_from\n== sssom-py convert v10_derived",
+    "cluster": "A"
+   },
+   {
+    "tool": "sssom-java",
+    "version": "1.13.2",
+    "behaviour": "Without sssom_version (or with 1.0) treats the set as version 1.0 and silently drops the derived_from column; with version 1.1 or --assume-version=1.1 it keeps it.",
+    "output": "== sssom-java nover_derived\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\nsubject_id\tpredicate_id\tobject_id\tmapping_justification\n#sssom_version: \"1.1\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "sssom-py ignores the declared version and keeps a 1.1 slot, while sssom-java assumes version 1.0 when none is given and drops the 1.1 slot.",
+  "summary": "The spec's own examples omit the version they need, and the effect is real: sssom-java silently drops derived_from from such a file, sssom-py keeps it."
+ },
+ "SSSOM-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "logicalDefinitionAxioms placed under the graph (schema, example file) or inside the graph's meta (README text)",
+   "text": "graph level: {\"graphs\":[{\"id\":...,\"meta\":{...},\"nodes\":[...],\"edges\":[...],\"logicalDefinitionAxioms\":[...]}]}\nmeta level: same, with logicalDefinitionAxioms inside \"meta\"",
+   "file": "cases/SSSOM-O17.lda_in_graph.json, cases/SSSOM-O17.lda_in_meta.json"
+  },
+  "impls": [
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Writes logicalDefinitionAxioms as a key of the graph, beside nodes and edges, not inside meta.",
+    "output": "ROBOT graph keys: ['id', 'nodes', 'equivalentNodesSets', 'logicalDefinitionAxioms', 'domainRangeAxioms', 'propertyChainAxioms'] | graph meta: None | logicalDefinitionAxioms at graph level: 1",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs (Python)",
+    "version": "0.1.0",
+    "behaviour": "Reads the graph-level array (1 axiom) and finds nothing when it is inside meta (0 axioms).",
+    "output": "lda_in_graph.json: graph-level logicalDefinitionAxioms read: 1\nlda_in_meta.json: graph-level logicalDefinitionAxioms read: 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonschema (Draft 4) / ajv (draft-04) / fastjsonschema",
+    "version": "4.26.0 / 8.20.0 / 2.22.3",
+    "behaviour": "Accept both placements, since the schema allows extra keys.",
+    "output": "cases/SSSOM-O17.lda_in_graph.json Draft4 VALID\ncases/SSSOM-O17.lda_in_meta.json Draft4 VALID\n../cases/SSSOM-O17.lda_in_graph.json ajv-draft04 VALID\n../cases/SSSOM-O17.lda_in_meta.json ajv-draft04 VALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All tools put the logical definitions at graph level, as the schema and example file do, and ignore the placement under meta that the README text describes."
+ },
+ "SSSOM-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "README example graph with edges written as subj",
+   "text": "{\"graphs\":[{\"id\":\"http://example.org/g\",\"nodes\":[{\"id\":\"UBERON:0002102\",\"lbl\":\"forelimb\",\"type\":\"CLASS\"},{\"id\":\"UBERON:0002101\",\"lbl\":\"limb\",\"type\":\"CLASS\"}],\n\"edges\":[{\"subj\":\"UBERON:0002102\",\"pred\":\"is_a\",\"obj\":\"UBERON:0002101\"}]}]}",
+   "file": "cases/SSSOM-O18.readme_subj.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonschema / ajv / fastjsonschema",
+    "version": "4.26.0 / 8.20.0 / 2.22.3",
+    "behaviour": "Accept the README example (the schema requires nothing and allows unknown keys), so its edges silently have no subject.",
+    "output": "cases/SSSOM-O18.readme_subj.json Draft4 VALID\ncases/SSSOM-O18.readme_subj.json fastjsonschema VALID\n../cases/SSSOM-O18.readme_subj.json ajv-draft04 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "obographs (Python)",
+    "version": "0.1.0",
+    "behaviour": "Rejects the README example: the sub field is required.",
+    "output": "cases/SSSOM-O18.readme_subj.json obographs-py REJECTED: ValidationError 1 validation error for GraphDocument | graphs.0.edges.0.sub |   Field required [type=missing, input_value={'subj': 'UBERON:0002102'...'obj': 'UBERON:0002101'}, input_type=dict] |     For further information visit https://errors.",
+    "cluster": "B"
+   },
+   {
+    "tool": "ROBOT",
+    "version": "1.9.11",
+    "behaviour": "Writes sub on every edge and puts allValuesFromEdges inside domainRangeAxioms, as the schema does, not at top level as the mapping README says; value restrictions and 'some' class assertions produce no edge (matching the UNIMPLEMENTED notes).",
+    "output": "graph keys: ['id', 'nodes', 'edges', 'domainRangeAxioms']\nedges: [{\"sub\": \"http://example.org/I\", \"pred\": \"type\", \"obj\": \"http://example.org/C\"}, {\"sub\": \"http://example.org/I\", \"pred\": \"http://example.org/P\", \"obj\": \"http://example.org/J\"}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Schema validators accept the README's subj edges, the Python library rejects them.",
+  "summary": "Tools write sub, not subj, and nest allValuesFromEdges under domainRangeAxioms, so the README examples are not what real software produces; schema validators still let the subj version pass."
+ },
+ "SSSOM-X1": {
+  "effect": "untestable",
+  "reason": "The defect is a copied and misspelt heading ('Predicates applicable in transitity rules') in the role-chains section of the chaining-rules page; it is purely editorial and no input to any tool can show it.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely a heading typo in the documentation, which no software can reveal."
+ }
+}

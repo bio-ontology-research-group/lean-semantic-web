@@ -1,0 +1,32 @@
+ {
+    "@id": "https://w3id.org/cpm/ro-crate",
+    "@type": "Dataset",
+    "identifier": "https://w3id.org/cpm/ro-crate",
+    "name": "Common Provenance Model RO-Crate profiles and vocabulary",
+    "hasPart": [
+      { "@id": "https://w3id.org/cpm/ro-crate#" }
+    ],
+    "hasResource": [
+        { "@id": "#hasCPMVocabulary" }
+    ]
+  },
+  { 
+    "@id": "#hasCPMVocabulary",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary" },
+    "hasArtifact": {"@id": "https://w3id.org/cpm/ro-crate#"}
+  },  
+  {
+    "@id": "https://w3id.org/cpm/ro-crate#",
+    "@type": "DefinedTermSet",
+    "name": "Namespace for Common Provenance Model RO-Crate model",
+    "hasDefinedTerm": [
+      { "@id": "https://w3id.org/cpm/ro-crate#CPMProvenanceFile" },
+      { "@id": "https://w3id.org/cpm/ro-crate#CPMMetaProvenanceFile" }
+    ]
+  },
+  { 
+    "@id": "https://w3id.org/cpm/ro-crate#CPMProvenanceFile",
+    "@type": "DefinedTerm",
+    "…" : ""
+  }

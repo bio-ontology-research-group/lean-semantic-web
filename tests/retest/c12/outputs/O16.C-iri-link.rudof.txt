@@ -1,0 +1,2 @@
+# rudof 0.3.45 schema=cases/fhir/patient.shex data=cases/O16-C-iri-link.ttl node=<http://example.org/fhir/Patient/1> shape=Patient
+│ <http://example.org/fhir/Patient/1> │ <Patient> │ FAIL   │ Partition failed <h… │

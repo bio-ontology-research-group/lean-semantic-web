@@ -1,0 +1,14 @@
+##### OWL API 4.5.29 profile check: vcard_file.ttl
+merged axioms=694 logical=103
+OWL 2 DL: inProfile=false violations=2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:gYear [DataPropertyRange(<http://www.w3.org/2006/vcard/ns#anniversary> DataUnionOf(xsd:dateTime xsd:gYear)) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:gYear [DataPropertyRange(<http://www.w3.org/2006/vcard/ns#bday> DataUnionOf(xsd:dateTime xsd:dateTimeStamp xsd:gYear)) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=20
+OWL 2 RL: inProfile=false violations=10
+##### OWL API 4.5.29 profile check: vcard_noorg.ttl
+merged axioms=694 logical=103
+OWL 2 DL: inProfile=false violations=2
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:gYear [DataPropertyRange(<http://www.w3.org/2006/vcard/ns#anniversary> DataUnionOf(xsd:dateTime xsd:gYear)) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+   - UseOfUndeclaredDatatype: Use of undeclared datatype: xsd:gYear [DataPropertyRange(<http://www.w3.org/2006/vcard/ns#bday> DataUnionOf(xsd:dateTime xsd:dateTimeStamp xsd:gYear)) in OntologyID(OntologyIRI(<urn:merged>) VersionIRI(<null>))]
+OWL 2 EL: inProfile=false violations=20
+OWL 2 RL: inProfile=false violations=10

@@ -1,0 +1,16 @@
+@prefix : <http://example.org/o10#> .
+@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .
+@prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://example.org/o10> a owl:Ontology .
+decomp:Component a owl:Class . synsem:SyntacticFrame a owl:Class . synsem:SyntacticArgument a owl:Class . ontolex:LexicalEntry a owl:Class .
+# decomp:correspondsTo as printed in the module description: Domain Component, Range LexicalEntry or SyntacticArgument
+decomp:correspondsTo a owl:ObjectProperty ; rdfs:domain decomp:Component ; rdfs:range [ a owl:Class ; owl:unionOf ( ontolex:LexicalEntry synsem:SyntacticArgument ) ] .
+:EntryOrArgument owl:equivalentClass [ a owl:Class ; owl:unionOf ( ontolex:LexicalEntry synsem:SyntacticArgument ) ] .
+# section 5.3 example, the relevant lines
+:know_frame a synsem:SyntacticFrame .
+:know_root a decomp:Component ; decomp:correspondsTo :know_frame .
+
+synsem:SyntacticFrame owl:disjointWith ontolex:LexicalEntry, synsem:SyntacticArgument .

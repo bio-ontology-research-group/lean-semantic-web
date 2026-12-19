@@ -1,0 +1,10 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# an instance of the class "Catalogued Record" (dcat:CatalogRecord), which the usage note calls abstract
+<http://ex.org/rec1> a dcat:CatalogRecord ; dct:modified "2026-01-01"^^xsd:date ; foaf:primaryTopic <http://ex.org/ds1> .
+<http://ex.org/ds1> a dcat:Dataset ; dct:title "t"@en ; dct:description "d"@en .
+# an instance of the abstract class "Catalogued Resource" (dcat:Resource) used directly
+<http://ex.org/res1> a dcat:Resource ; dct:title "t"@en ; dct:description "d"@en .
+<http://ex.org/rec2> a dcat:CatalogRecord ; dct:modified "2026-01-01"^^xsd:date ; foaf:primaryTopic <http://ex.org/res1> .

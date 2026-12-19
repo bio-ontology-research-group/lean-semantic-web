@@ -1,0 +1,32 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t12
+treat-xrefs-as-has-subclass: HP
+treat-xrefs-as-is_a: MA
+
+[Term]
+id: T:0000001
+name: parent
+xref: HP:0000009
+
+[Term]
+id: T:0000002
+name: other
+xref: MA:0000007
+
+[Term]
+id: HP:0000009
+name: hp9
+
+[Term]
+id: MA:0000007
+name: ma7
+
+pronto WARNING: cannot process `treat-xrefs-as-has-subclass: HP` macro
+pronto WARNING: cannot process `treat-xrefs-as-is_a: MA` macro
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': set(), 'unreserved': {}}
+ term 'HP:0000009' name= 'hp9' def= None xrefs= [] superclasses= []
+ term 'MA:0000007' name= 'ma7' def= None xrefs= [] superclasses= []
+ term 'T:0000001' name= 'parent' def= None xrefs= ['HP:0000009'] superclasses= []
+ term 'T:0000002' name= 'other' def= None xrefs= ['MA:0000007'] superclasses= []

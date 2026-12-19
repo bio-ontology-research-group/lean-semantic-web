@@ -1,0 +1,12 @@
+rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O8-commas-bad passed = False
+   REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"
+   RECOMMENDED | ro-crate-1.2_42.1 | Entity @id 'ro-crate-preview.html' of type 'CreativeWork' is a local identifier that does not start with '#'; named local entities SHOULD use a '#'-prefixed @id (e.g. '#alice') or an absolute URI (per
+   RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+   RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+   RECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.
+rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O8-commas-good passed = False
+   REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"
+   RECOMMENDED | ro-crate-1.2_42.1 | Entity @id 'ro-crate-preview.html' of type 'CreativeWork' is a local identifier that does not start with '#'; named local entities SHOULD use a '#'-prefixed @id (e.g. '#alice') or an absolute URI (per
+   RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+   RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+   RECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.

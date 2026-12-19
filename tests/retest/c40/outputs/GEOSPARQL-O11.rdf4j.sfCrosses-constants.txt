@@ -1,0 +1,4 @@
+# javap of RDF4J 5.3.1 JtsSpatialAlgebra.sfCrosses: DE-9IM pattern constants
+      69: ldc           #99                 // String T*T***T**
+      90: ldc           #101                // String 0*T***T**
+       3: ldc           #103                // String T*F**F***

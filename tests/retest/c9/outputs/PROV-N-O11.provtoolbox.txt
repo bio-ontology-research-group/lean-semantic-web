@@ -1,0 +1,30 @@
+## cases/PROV-N-O11.big.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:28 token recognition error at: '"x\U'; line 3:41 token recognition error at: '"])\n'; line 3:32 mismatched input '0001F600y' expecting {STRING_LITERAL_LONG2, STRING_LITERAL, QUALIFIED_NAME_LITERAL, DIGITS, NEGATIVE_INT}; line 4:0 mismatched input 'endDocument' expecting '('
+## cases/PROV-N-O11.name.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:15 token recognition error at: '\u'; line 3:17 extraneous input '00e9' expecting ')'
+## cases/PROV-N-O11.name_upper.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:15 token recognition error at: '\u'; line 3:17 extraneous input '00E9' expecting ')'
+## cases/PROV-N-O11.raw.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/>
+entity(ex:e1,[ex:label = "café" %% xsd:string])
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:e1" : {
+      "ex:label" : "café"
+    }
+  }
+}
+## cases/PROV-N-O11.str.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:28 token recognition error at: '"caf\u'; line 3:38 token recognition error at: '"])\n'; line 3:34 mismatched input '00e9' expecting {STRING_LITERAL_LONG2, STRING_LITERAL, QUALIFIED_NAME_LITERAL, DIGITS, NEGATIVE_INT}; line 4:0 mismatched input 'endDocument' expecting '('
+## cases/PROV-N-O11.str_upper.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:28 token recognition error at: '"caf\u'; line 3:38 token recognition error at: '"])\n'; line 3:34 mismatched input '00E9' expecting {STRING_LITERAL_LONG2, STRING_LITERAL, QUALIFIED_NAME_LITERAL, DIGITS, NEGATIVE_INT}; line 4:0 mismatched input 'endDocument' expecting '('

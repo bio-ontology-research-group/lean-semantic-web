@@ -1,0 +1,517 @@
+{
+ "FHIR-RDF-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Observation as in the page example, with and without xsd:anyURI on the system value",
+   "text": "@prefix fhir: <http://hl7.org/fhir/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/fhir/Observation/Obs123> a fhir:Observation;\n  fhir:nodeRole fhir:treeRoot;\n  fhir:id [ fhir:v \"Obs123\" ];\n  fhir:status [ fhir:v \"final\" ];\n  fhir:code [\n    fhir:coding (\n      [ fhir:system [ fhir:v \"http://loinc.org\" ];\n        fhir:code [ fhir:v \"29463-7\" ] ]\n    )\n  ];\n  fhir:value [ a fhir:Quantity;\n    fhir:value [ fhir:v \"185\"^^xsd:decimal ];\n    fhir:unit [ fhir:v \"lbs\" ];\n    fhir:system [ fhir:v \"http://unitsofmeasure.org\" ];\n    fhir:code [ fhir:v \"[lb_av]\" ] ].",
+   "file": "cases/O15-obs-plain.ttl (and cases/O15-obs-anyuri.ttl, schema cases/fhir/obs.shex, shapes copied verbatim from the FHIR R5 ShEx file)"
+  },
+  "impls": [
+   {
+    "tool": "ShEx.js (shex-validate)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "Accepts the example with ^^xsd:anyURI (2.1.6.6.2 form) and rejects the same example written without a datatype (2.1.6.6.3.9 and .11 form): the datatype of the string does not match.",
+    "output": "ShapeTest node http://example.org/fhir/Observation/Obs123 shape Observation\nFailure node http://example.org/fhir/Observation/Obs123 shape Observation\n  Failure\n      Failure",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Same split: accepts the anyURI form, fails the plain-string form.",
+    "output": "│ <http://example.org/fhir/Observation/Obs123> │ <Observation> │ OK     │ Extends passed (<ht… │\n│ <http://example.org/fhir/Observation/Obs123> │ <Observation> │ FAIL   │ Partition failed <h… │",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both ShEx validators accept the page's first example (with xsd:anyURI) and reject its second form (plain string) against the published FHIR ShEx schema, so the examples on the page do not all validate (a stand-in base shape was used because the schema's base file could not be fetched)."
+ },
+ "FHIR-RDF-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Patient with a Patient.link element and a Reference that also uses fhir:link",
+   "text": "@prefix fhir: <http://hl7.org/fhir/> .\n<http://example.org/fhir/Patient/1> a fhir:Patient;\n  fhir:nodeRole fhir:treeRoot;\n  fhir:link ( [ fhir:other [ fhir:reference [ fhir:v \"Patient/2\" ]; fhir:link <http://example.org/fhir/Patient/2> ];\n                fhir:type [ fhir:v \"seealso\" ] ] ).\n<http://example.org/fhir/Patient/2> a fhir:Patient .",
+   "file": "cases/O16-B-element-link.ttl, cases/O16-C-iri-link.ttl, schema cases/fhir/patient.shex"
+  },
+  "impls": [
+   {
+    "tool": "ShEx.js (shex-validate)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "Accepts fhir:link used as a list of Patient.link elements (with a Reference inside that uses fhir:link to an IRI) and rejects fhir:link used directly as an IRI on the Patient: same predicate, two incompatible uses, told apart only by the node kind.",
+    "output": "ShapeTest node http://example.org/fhir/Patient/1 shape Patient\nFailure node http://example.org/fhir/Patient/1 shape Patient\nTypeMismatch on link http://example.org/fhir/Patient/2\nClosedShapeViolation link http://example.org/fhir/Patient/2",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Same: element form passes, IRI-valued fhir:link on a Patient fails.",
+    "output": "│ <http://example.org/fhir/Patient/1> │ <Patient> │ OK     │ Extends passed (<ht… │\n│ <http://example.org/fhir/Patient/1> │ <Patient> │ FAIL   │ Partition failed <h… │",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (SPARQL)",
+    "version": "7.6.0",
+    "behaviour": "A plain query for fhir:link returns both uses mixed (a blank-node element and an IRI target); the predicate alone does not say which meaning it has. rdflib does not validate, so this only shows the overload.",
+    "output": "n78447bfe4f584bc2b200114a5448ee3ab2 fhir:link http://example.org/fhir/Patient/2\nhttp://example.org/fhir/Patient/1 fhir:link n78447bfe4f584bc2b200114a5448ee3ab5",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The validators tell the two meanings of fhir:link apart only by the shape of the object node; a plain query cannot.",
+  "summary": "fhir:link really is used for both the Reference shortcut and the Patient.link element in the published schema; validators cope through the node's shape, a plain query returns both mixed (the schema's base shape was a stand-in)."
+ },
+ "FHIR-RDF-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "MedicationRequest typed fhir:_MedicationRequest with a modifier extension, as the page prescribes",
+   "text": "@prefix fhir: <http://hl7.org/fhir/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/fhir/MedicationRequest/MR321> a fhir:_MedicationRequest;\n  fhir:nodeRole fhir:treeRoot;\n  fhir:status [ fhir:v \"active\" ];\n  fhir:intent [ fhir:v \"order\" ];\n  fhir:subject [ fhir:link <http://example.org/fhir/Patient/1> ];\n  fhir:medication [ ];\n  fhir:modifierExtension ( [ fhir:url [ fhir:v \"http://example.org/fhir/StructureDefinition/anti-prescription\"^^xsd:anyURI ]; fhir:value [ a fhir:boolean; fhir:v true ] ] ) .",
+   "file": "cases/O18-B-underscore-class.ttl, cases/O18-D-underscore-value.ttl, schema cases/fhir/mod.shex"
+  },
+  "impls": [
+   {
+    "tool": "ShEx.js (shex-validate)",
+    "version": "1.0.0-alpha.33",
+    "behaviour": "Rejects the page's form: the class fhir:_MedicationRequest is not allowed by the shape, and the predicate fhir:_value is an unexpected triple in the closed Observation shape. The same data with ordinary class and predicate names is accepted.",
+    "output": "Failure node http://example.org/fhir/MedicationRequest/MR321 shape MedicationRequest\nTypeMismatch on 22-rdf-syntax-ns#type http://hl7.org/fhir/_MedicationRequest\nClosedShapeViolation 22-rdf-syntax-ns#type http://hl7.org/fhir/_MedicationRequest\nClosedShapeViolation _value _:n3-6\nShapeTest node http://example.org/fhir/MedicationRequest/MR321 shape MedicationRequest",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Same: underscore forms fail, ordinary names with the same extension pass.",
+    "output": "│ <http://example.org/fhir/MedicationRequest/MR321> │ <MedicationRequest> │ FAIL   │ Partition failed <h… │\n│ <http://example.org/fhir/Observation/Obs123> │ <Observation> │ FAIL   │ Closed shape <Obser… │\n│ <http://example.org/fhir/MedicationRequest/MR321> │ <MedicationRequest> │ OK     │ Extends passed (<ht… │",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Resources written the way the page prescribes for modifier extensions (underscore class and predicate names) do not match the published closed FHIR ShEx shapes in either validator, while the same data without underscores does."
+ },
+ "JSONLD-EXTRAS-O1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "YAML-LD with a non-Core tag on a mapping (and scalar, sequence, !!set, !!omap variants)",
+   "text": "\"@context\": {\"@vocab\": \"http://example.com/\"}\n\"@id\": http://example.org/s\np: !foo {\"@id\": \"http://example.org/o\", q: 1}",
+   "file": "cases/yaml/O1-A..F-*.yamlld"
+  },
+  "impls": [
+   {
+    "tool": "yaml-ld (Python)",
+    "version": "1.1.22 (PyLD 2.0.4)",
+    "behaviour": "Raises a generic YAML ConstructorError for a local tag on a scalar, mapping or sequence; accepts !!omap, and crashes on !!set with a TypeError. No JSON-LD error code.",
+    "output": "ERROR ConstructorError: could not determine a constructor for the tag '!foo'   in \"<file>\", line 3, column 4\nERROR ConstructorError: could not determine a constructor for the tag '!foo'   in \"<file>\", line 3, column 4\nERROR TypeError: float() argument must be a string or a real number, not 'set'\nexpanded OK: [{\"@id\": \"http://example.org/s\", \"http://example.com/p\": [{\"http://example.com/a\": [{\"@value\": 1}], \"http://example.com/b\": [{\"@value\": 2}]}]}]\nERROR ConstructorError: could not determine a constructor for the tag '!bar'   in \"<file>\", line 3, column 4",
+    "cluster": "A"
+   },
+   {
+    "tool": "yaml-ld (Ruby gem)",
+    "version": "0.0.3 (json-ld 3.3.2)",
+    "behaviour": "Ignores every tag, including a non-Core tag on a scalar where the text demands an error; !!set silently becomes an empty node.",
+    "output": "expanded OK: %YAML 1.2 --- - \"@id\": http://example.org/s   http://example.com/p:   - \"@value\": bar\nexpanded OK: %YAML 1.2 --- - \"@id\": http://example.org/s   http://example.com/p:   - \"@id\": http://example.org/o     http://example.com/q:     - \"@value\": 1\nexpanded OK: %YAML 1.2 --- - \"@id\": http://example.org/s   http://example.com/p:   - {}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The Python library rejects non-Core tags on every node kind while the Ruby gem ignores them everywhere; the second difference exists even for scalars, where the text is clear, so it does not come from the gap.",
+  "summary": "The rule's silence on mapping and sequence tags leaves behaviour open and the two libraries differ there, but each acts the same way on scalars as on collections, so the gap itself shows no distinct effect."
+ },
+ "JSONLD-EXTRAS-O2": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "The test-suite input cir-scalar-other-1 (scalars with xsd tags)",
+   "text": "%TAG !xsd! http://www.w3.org/2001/XMLSchema%23\n---\n\"@context\":\n  \"@vocab\": http://example.com/\nyint: 123\nyfloat: 123.45\nystring: string\nynull: null\nybool: true\ninteger: !xsd!integer 123\ndecimal: !xsd!decimal 123.456\ndouble: !xsd!double 123.456e78\nbool: !xsd!boolean true\ndate: !xsd!date \"2022-08-08\"\ntime: !xsd!time \"12:00:00.000\"\ndateTime: !xsd!dateTime \"2022-08-08T12:00:00.000\"",
+   "file": "cases/yaml/O2-other-tags.yamlld, cases/yaml/O2-i18n.yamlld"
+  },
+  "impls": [
+   {
+    "tool": "yaml-ld (Python)",
+    "version": "1.1.22",
+    "behaviour": "Refuses the document because of the non-Core tags (what the text demands), so it does not reproduce the positive test's expected output; same for the i18n test.",
+    "output": "ERROR ConstructorError: could not determine a constructor for the tag 'https://www.w3.org/ns/i18n#en-US'   in \"<file>\", line 9, column 5\nERROR ConstructorError: could not determine a constructor for the tag 'http://www.w3.org/2001/XMLSchema#integer'   in \"<file>\", line 10, column 10",
+    "cluster": "A"
+   },
+   {
+    "tool": "yaml-ld (Ruby gem)",
+    "version": "0.0.3",
+    "behaviour": "Accepts and drops the tags, keeping the values: exactly the expected output of the two positive tests.",
+    "output": "expanded OK: %YAML 1.2 --- - \"@id\": http://example.org/test#example   http://example.com/values:   - \"@value\": Plain String   - \"@value\": String in US English   - \"@value\": String in US English and Left to Right   - \"@value\": Plain String Right to Left\nexpanded OK: %YAML 1.2 --- - http://example.com/yint:   - \"@value\": 123   http://example.com/yfloat:   - \"@value\": 123.45   http://example.com/ystring:   - \"@value\": string   http://example.com/ybool:   - \"@value\": true   http://example.com/integer:   - \"@value\": 123   http://example.com/decimal:   - \"@value\": 123.456   http://example.com/double:   - \"@value\": 123.456e78   http://example.com/bool:",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "One library follows the specification text (error), the other follows the positive test files (tags ignored).",
+  "summary": "The two available YAML-LD processors split exactly along the contradiction: the Python one rejects the tagged scalars as the text says, the Ruby one ignores the tags as the test suite expects."
+ },
+ "JSONLD-EXTRAS-O4": {
+  "effect": "untestable",
+  "reason": "Purely editorial: 'without loss of semantic information' is an undefined phrase in the conformance section, and no input can make two processors disagree about an undefined notion; the only YAML-LD processors found (Python yaml-ld 1.1.22, Ruby yaml-ld 0.0.3) state no such criterion.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "An undefined term in the conformance clause; there is no input on which software could show it, so it was not run."
+ },
+ "JSONLD-EXTRAS-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Streaming Example 15 as printed, converted to RDF (compare Example 12/13)",
+   "text": "[\n  {\n    \"@id\": \"https://www.rubensworks.net/#me\",\n    \"http://schema.org/name\": \"Ruben Taelman\"\n  },\n  {\n    \"@id\": \"https://www.rubensworks.net/#me\",\n    \"http://schema.org/name\": \"Gregg Kellogg\"\n  },\n  {\n    \"@id\": \"https://greggkellogg.net/foaf#me\",\n    \"http://schema.org/url\": { \"@id\": \"https://www.rubensworks.net/\" }\n  },\n  {\n    \"@id\": \"https://greggkellogg.net/foaf#me\",\n    \"http://schema.org/url\": { \"@id\": \"https://greggkellogg.net/\" }\n  }\n]",
+   "file": "cases/stream/ex15.jsonld, cases/stream/ex12.ttl"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Converts the printed Example 15 to RDF: Gregg Kellogg becomes the name of the Rubensworks subject, and the Rubensworks URL becomes the url of the greggkellogg subject, i.e. a dataset different from Example 13.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> .\n<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://www.rubensworks.net/> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Gregg Kellogg\" .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Converts the printed Example 15 to RDF: Gregg Kellogg becomes the name of the Rubensworks subject, and the Rubensworks URL becomes the url of the greggkellogg subject, i.e. a dataset different from Example 13.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> .\n<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://www.rubensworks.net/> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Gregg Kellogg\" .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (JSON-LD parser)",
+    "version": "7.6.0",
+    "behaviour": "Converts the printed Example 15 to RDF: Gregg Kellogg becomes the name of the Rubensworks subject, and the Rubensworks URL becomes the url of the greggkellogg subject, i.e. a dataset different from Example 13.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/>  .\n<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://www.rubensworks.net/>  .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Gregg Kellogg\"  .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\"  .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Converts the printed Example 15 to RDF: Gregg Kellogg becomes the name of the Rubensworks subject, and the Rubensworks URL becomes the url of the greggkellogg subject, i.e. a dataset different from Example 13.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> .\n<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://www.rubensworks.net/> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Gregg Kellogg\" .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Four JSON-LD processors turn Example 15 into a different graph than Examples 12 and 13 (Gregg Kellogg named on the wrong subject, wrong URL on the other), so the example does not show the same data."
+ },
+ "JSONLD-EXTRAS-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Streaming Examples 23 and 25 as printed, converted to RDF (compare Examples 22 and 24)",
+   "text": "[\n  {\n    \"@id\": \"http://example.org/graph1\",\n    \"@graph\": [\n      {\n        \"@id\": \"https://www.rubensworks.net/#me\",\n        \"http://schema.org/name\": \"Ruben Taelman\",\n        \"http://schema.org/url\": { \"@id\": \"https://www.rubensworks.net/\" }\n      }\n    ],\n    \"name\": \"Graph 1\"\n  },\n  {\n    \"@id\": \"http://example.org/graph2\",\n    \"@graph\": [\n      {\n        \"@id\": \"https://greggkellogg.net/foaf#me\",\n        \"http://schema.org/name\": \"Gregg Kellogg\",\n        \"http://schema.org/url\": { \"@id\": \"https://greggkellogg.net/\" }\n      }\n    ],\n    \"name\": \"Graph 2\"\n...",
+   "file": "cases/stream/ex22.trig, ex23.jsonld, ex24.ttl, ex25.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Example 23 gives no 'Graph 1'/'Graph 2' name triples because the bare key name is not an IRI and is dropped; Example 25 gives schema:name for Gregg Kellogg where Example 24 has schema:knows.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" <http://example.org/graph2> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" <http://example.org/graph1> .\n<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .\n<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" .\n<https://www.rubensworks.net/#me> <http://schema.org/knows> <https://greggkellogg.net/foaf#me> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Example 23 gives no 'Graph 1'/'Graph 2' name triples because the bare key name is not an IRI and is dropped; Example 25 gives schema:name for Gregg Kellogg where Example 24 has schema:knows.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" <http://example.org/graph2> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" <http://example.org/graph1> .\n<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .\n<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" .\n<https://www.rubensworks.net/#me> <http://schema.org/knows> <https://greggkellogg.net/foaf#me> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (JSON-LD parser)",
+    "version": "7.6.0",
+    "behaviour": "Example 23 gives no 'Graph 1'/'Graph 2' name triples because the bare key name is not an IRI and is dropped; Example 25 gives schema:name for Gregg Kellogg where Example 24 has schema:knows.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" <http://example.org/graph2> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" <http://example.org/graph1> .\n<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .\n<http://example.org/graph1> <http://schema.org/name> \"Graph 1\"  .\n<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" <http://example.org/graph2> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Example 23 gives no 'Graph 1'/'Graph 2' name triples because the bare key name is not an IRI and is dropped; Example 25 gives schema:name for Gregg Kellogg where Example 24 has schema:knows.",
+    "output": "<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" <http://example.org/graph2> .\n<https://www.rubensworks.net/#me> <http://schema.org/name> \"Ruben Taelman\" <http://example.org/graph1> .\n<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .\n<https://greggkellogg.net/foaf#me> <http://schema.org/name> \"Gregg Kellogg\" .\n<https://www.rubensworks.net/#me> <http://schema.org/knows> <https://greggkellogg.net/foaf#me> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All four processors drop the two graph-name triples of Example 23 (no context) and read Example 25 as name where Example 24 says knows, so the printed JSON-LD does not encode the printed dataset."
+ },
+ "NANOPUB-O2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "The page's example nanopublication with np: bound to the # namespace and to the '.' namespace",
+   "text": "@prefix : <http://example.org/pub1/> .\n@prefix ex: <http://example.org/> .\n@prefix np: <http://www.nanopub.org/nschema.> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix orcid: <https://orcid.org/> .\n:Head {",
+   "file": "cases/np/O2-hash.trig, cases/np/O2-dot.trig"
+  },
+  "impls": [
+   {
+    "tool": "nanopub-py",
+    "version": "2.3.0",
+    "behaviour": "Accepts the nanopublication with the # namespace and finds no nanopublication when the namespace ends with a dot.",
+    "output": "nanopub-py 2.3.0 O2-dot.trig is_valid -> MalformedNanopubError: No nanopublication has been found in the provided RDF. It should contain a np:Nanopublication object in a Head\nnanopub-py 2.3.0 O2-hash.trig is_valid -> True",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-java",
+    "version": "1.109.0",
+    "behaviour": "Same: accepts the # form, rejects the dot form ('No nanopub URI found').",
+    "output": "nanopub-java 1.109.0 O2-dot.trig -> MalformedNanopubException: No nanopub URI found\nnanopub-java 1.109.0 O2-hash.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both nanopublication libraries use the namespace with a hash sign, as the code in the guidelines does, and do not recognise the dot form that the prose states."
+ },
+ "NANOPUB-O3": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The Nanopublication Ontology exactly as printed, then with declarations added",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.\n@prefix rdfg: <http://www.w3.org/2004/03/trix/rdfg-1/>.\n@prefix owl: <http://www.w3.org/2002/07/owl#>.\n@prefix np: <http://www.nanopub.org/nschema#>.\n\nnp:Nanopublication rdf:type owl:Class.\nnp:Assertion rdfs:subClassOf rdfg:Graph.\nnp:Provenance rdfs:subClassOf rdfg:Graph.\nnp:PublicationInfo rdfs:subClassOf rdfg:Graph.\n\nnp:hasAssertion a owl:FunctionalProperty.\nnp:hasAssertion rdfs:domain np:Nanopublication.\nnp:hasAssertion rdfs:range np:Assertion.\n\nnp:hasProvenance a owl:FunctionalProperty.\nnp:hasProvenance rdfs:domain np:Nanopublication.\nnp:hasProvenance rdfs:range np:Provenance.\n\nnp:hasPublicationInfo a owl:FunctionalProperty.\nnp:hasPublicationInfo rdfs:domain np:Nanopublication.\nnp:hasPublicationInfo rdfs:range np:PublicationInfo. ",
+   "file": "cases/owl/O3-as-printed.ttl, O3-declared.ttl, O3-fully-declared.ttl"
+  },
+  "impls": [
+   {
+    "tool": "OWL API (profile checker)",
+    "version": "5.5.1",
+    "behaviour": "The ontology as printed is not OWL 2 DL: the graph classes and the three properties are undeclared. With the class declarations added only the property declarations are still reported; with all added it is in OWL 2 DL.",
+    "output": "OWL API 5.5.1 O3-as-printed.ttl: axioms=12 in OWL2_DL=false violations=18\n   UseOfUndeclaredClass Use of undeclared class: Assertion\n   UseOfUndeclaredClass Use of undeclared class: Graph\n   UseOfUndeclaredClass Use of undeclared class: Provenance\n   UseOfUndeclaredClass Use of undeclared class: PublicationInfo\n   UseOfUndeclaredObjectProperty Use of undeclared object property: hasAssertion\n   UseOfUndeclaredObjectProperty Use of undeclared object property: hasProvenance\n   UseOfUndeclaredObjectProperty Use of undeclared object property: hasPublicationInfo\nOWL API 5.5.1 O3-declared.ttl: axioms=12 in OWL2_DL=false violations=9\n   UseOfUndeclaredObjectProperty Use of undeclared object property: hasAssertion\n   UseOfUndeclaredObjectProperty Use of undeclared object property: hasProvenance\n   UseOfUndeclaredObjectProperty Use of undeclared object property: hasPublicationInfo\nOWL API 5.5.1 O3-fully-declared.ttl: axioms=12 in OWL2_DL=true violations=0",
+    "cluster": "A"
+   },
+   {
+    "tool": "ROBOT validate-profile (OWL API 4)",
+    "version": "1.9.11",
+    "behaviour": "Same findings: undeclared classes (Assertion, Provenance, PublicationInfo, Graph) and undeclared object properties; no violations once everything is declared.",
+    "output": "## robot 1.9.11 validate-profile --profile DL O3-as-printed.ttl\nPROFILE VIOLATION ERROR null violates profile DL\nviolations: 18\nUse of undeclared class: Assertion\nUse of undeclared class: Graph\nUse of undeclared class: Provenance\nUse of undeclared class: PublicationInfo\nUse of undeclared object property: hasAssertion",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both profile checkers confirm that the ontology printed in the guidelines is not valid OWL 2 DL as it stands: the four graph classes and, in addition, the three has... properties lack declarations."
+ },
+ "NANOPUB-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Nanopublications whose provenance graph mentions the assertion only as an object",
+   "text": "@prefix : <http://example.org/pub1/> .\n@prefix ex: <http://example.org/> .\n@prefix np: <http://www.nanopub.org/nschema#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix orcid: <https://orcid.org/> .\n:Head {\n  : a np:Nanopublication .\n  : np:hasAssertion :assertion .\n  : np:hasProvenance :provenance .\n  : np:hasPublicationInfo :pubinfo .\n}\n:assertion {\n  ex:trastuzumab ex:is-indicated-for ex:breast-cancer .\n}\n:provenance {\n  :experiment prov:wasUsedIn :assertion .\n}\n:pubinfo {\n  : dct:creator orcid:0000-0003-0183-6910 .\n  : dct:created \"2020-07-10T10:20:22.382+02:00\"^^xsd:dateTime  .\n}",
+   "file": "cases/np/O4-*.trig"
+  },
+  "impls": [
+   {
+    "tool": "nanopub-py",
+    "version": "2.3.0",
+    "behaviour": "Requires the assertion (or nanopublication) URI to be the subject of a triple in the provenance (publication info) graph; a mention only as object is rejected. One matching triple among several is enough.",
+    "output": "nanopub-py 2.3.0 O4-prov-assertion-as-object.trig is_valid -> MalformedNanopubError: The provenance graph should contain at least one triple with the assertion graph URI as subject: <http://examp\nnanopub-py 2.3.0 O4-prov-no-assertion.trig is_valid -> MalformedNanopubError: The provenance graph should contain at least one triple with the assertion graph URI as subject: <http://examp\nnanopub-py 2.3.0 O4-prov-one-of-two.trig is_valid -> True\nnanopub-py 2.3.0 O4-pubinfo-nanopub-as-object.trig is_valid -> MalformedNanopubError: The pubinfo graph should contain at least one triple that has the nanopub URI as subject: None\nnanopub-py 2.3.0 O4-pubinfo-no-nanopub.trig is_valid -> MalformedNanopubError: The pubinfo graph should contain at least one triple that has the nanopub URI as subject: None\nnanopub-py 2.3.0 O4-pubinfo-one-of-two.trig is_valid -> True",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-java",
+    "version": "1.109.0",
+    "behaviour": "Accepts any reference to the URI, in subject or object position; rejects only when the graph does not mention it at all. One matching triple among several is enough.",
+    "output": "nanopub-java 1.109.0 O4-prov-assertion-as-object.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion\nnanopub-java 1.109.0 O4-prov-no-assertion.trig -> MalformedNanopubException: Provenance does not refer to assertion: http://example.org/pub1/provenance\nnanopub-java 1.109.0 O4-prov-one-of-two.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion\nnanopub-java 1.109.0 O4-pubinfo-nanopub-as-object.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion\nnanopub-java 1.109.0 O4-pubinfo-no-nanopub.trig -> MalformedNanopubException: Publication info does not refer to nanopublication URI: http://example.org/pub1/pubinfo\nnanopub-java 1.109.0 O4-pubinfo-one-of-two.trig -> accepted, uri=http://example.org/pub1/ assertion=http://example.org/pub1/assertion",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Whether an object-position mention counts as a 'reference' or 'link': the Python library says no, the Java library says yes.",
+  "summary": "The two nanopublication libraries disagree on the same nanopublication: a provenance triple that only has the assertion as its object is accepted by the Java library and rejected by the Python one; both agree the requirement is per graph, not per triple."
+ },
+ "NANOPUB-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Empty file named with the printed FA suffix, with and without the backslash",
+   "text": "empty.FA47DEQpj8HBSa-\\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU   (as printed)\nempty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU    (without backslash)",
+   "file": "cases/fa/"
+  },
+  "impls": [
+   {
+    "tool": "trustyuri (Java)",
+    "version": "1.24.1",
+    "behaviour": "The printed string (with backslash) is not a potential trusty URI; the string without the backslash is, and verifies as the hash of an empty file.",
+    "output": "trustyuri-java 1.24.1 isPotentialTrustyUri(empty.FA47DEQpj8HBSa-\\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) = false\ntrustyuri-java 1.24.1 CheckFile(empty.FA47DEQpj8HBSa-\\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) -> TrustyUriException: ERROR: Not a trusty URI or unknown module\ntrustyuri-java 1.24.1 isPotentialTrustyUri(empty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) = true\ntrustyuri-java 1.24.1 CheckFile(empty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) = correct hash",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-py (bundled trustyuri port)",
+    "version": "2.3.0",
+    "behaviour": "The printed string with the backslash crashes with a KeyError; the one without the backslash verifies.",
+    "output": "nanopub-py 2.3.0 CheckFile(empty.FA47DEQpj8HBSa-\\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) -> KeyError: '_T'\nnanopub-py 2.3.0 CheckFile(empty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) -> Correct hash: FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both trusty-URI implementations treat the backslash as invalid and verify the empty file only under the string without it, so the printed example is a typo."
+ },
+ "NANOPUB-O11": {
+  "effect": "untestable",
+  "reason": "Purely editorial: 'identifier part' in Definition 4 is an undefined term (Definition 2 defines 'module identifier'), and the verification code of the Java trustyuri library and of nanopub-py's port does not depend on how the term is read, so no input can show it.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A terminology slip in a definition; both trusty-URI implementations verify the same way whatever the term means, so there is nothing to observe."
+ },
+ "NANOPUB-O12": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "The nine trusty-URI test files of the specification, plus a probe with a self-referencing URI",
+   "text": "nanopub1.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8.nq (and eight more)\nnormalised form shows the artifact code replaced by one space (0x20)",
+   "file": "outputs/NANOPUB-O14.* (probe), spec test suite"
+  },
+  "impls": [
+   {
+    "tool": "trustyuri (Java)",
+    "version": "1.24.1",
+    "behaviour": "Replaces the artifact code with a single space and reproduces the hash of all nine test files.",
+    "output": "trustyuri-java 1.24.1 datatype-int1.RA5fsw7Zno_l__3D_bb-fPTz52CAhAWlknPvEqblNt1zk.ttl -> correct hash\ntrustyuri-java 1.24.1 datatype-string1.RA8B9vxcgh9IgnoVKPAlErVDFS2r_bRG4eYrWNS-R5MvA.ttl -> correct hash\ntrustyuri-java 1.24.1 duplicates1.RAFuESz5mmMo_eMyGvVvXTFjhPFrR2x5lbNBlUS-s10q0.ttl -> correct hash\ntrustyuri-java 1.24.1 file2.FAT-NmyX72cnFIf9aCx-TvoSIzgnLBLfZgA638PsbAZK8.txt -> correct hash\nuri-object preprocessed: http://example.org/r1.<20><0a>http://example.org/r1.<20>#a<0a>http://example.org/p<0a>http://example.org/o.<20><0a>",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-py (bundled trustyuri port)",
+    "version": "2.3.0",
+    "behaviour": "Also a single space; reproduces the two N-Quads test files (its command line reads only N-Quads, so the Turtle files could not be read and are not counted).",
+    "output": "nanopub-py 2.3.0 file2.FAT-NmyX72cnFIf9aCx-TvoSIzgnLBLfZgA638PsbAZK8.txt -> Correct hash: FAT-NmyX72cnFIf9aCx-TvoSIzgnLBLfZgA638PsbAZK8\nnanopub-py 2.3.0 nanopub1.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8.nq -> Correct hash: RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8\nnanopub-py 2.3.0 sorting1.RAJ8oOBI5SUieR_rIlCJRU5p2PtcSQS_jNmeYJwlfQVu0.nq -> Correct hash: RAJ8oOBI5SUieR_rIlCJRU5p2PtcSQS_jNmeYJwlfQVu0\nuri-object normalized: http://example.org/r1.<20>|http://example.org/r1.<20>#a|http://example.org/p|http://example.org/o.<20>|",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The wording 'blank character' is open, but both implementations use a plain space and agree with the specification's own test files, so the ambiguity causes no divergence in practice."
+ },
+ "NANOPUB-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "A literal whose datatype URI contains the artifact code, preprocessed and normalised",
+   "text": "graph  http://example.org/r1.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8\nsubject <graph>#a  predicate http://example.org/p\nobject \"v\"^^<http://example.org/dt.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8>",
+   "file": "java/Probe.java, scripts/probe_py.py, cases/ta/self-dt.trig"
+  },
+  "impls": [
+   {
+    "tool": "trustyuri (Java)",
+    "version": "1.24.1",
+    "behaviour": "Replaces the code in graph, subject, predicate and object URIs but leaves it in the datatype URI; a transformation of a file with a datatype under the base leaves the datatype untouched and the result verifies.",
+    "output": "datatype-with-code preprocessed statement: http://example.org/r1. |http://example.org/r1. #a|http://example.org/p|^http://example.org/dt.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8 v|\nuri-object preprocessed: http://example.org/r1.<20><0a>http://example.org/r1.<20>#a<0a>http://example.org/p<0a>http://example.org/o.<20><0a>\ntrustyuri-java 1.24.1 RA9iO-fVDXQ_VdGuuK7aZO9iW6ZLNnVHXHFCig6vhu70c.trig -> correct hash",
+    "cluster": "A"
+   },
+   {
+    "tool": "nanopub-py (bundled trustyuri port)",
+    "version": "2.3.0",
+    "behaviour": "Same normalised text: the datatype URI keeps the code, the other URIs get the blank. (Its transformation command crashes for unrelated reasons and was not used.)",
+    "output": "datatype-with-code normalized: http://example.org/r1.<20>|http://example.org/r1.<20>#a|http://example.org/p|^http://example.org/dt.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8<20>v|",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations hash datatype URIs unchanged, while the general sentence says all URIs get the code replaced; they agree with each other and with the serialisation paragraph."
+ },
+ "RO-CRATE-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The running example of the introduction (one-element hasPart, undescribed CC0 licence)",
+   "text": "{\n  \"@context\": \"https://w3id.org/ro/crate/1.2/context\",\n  \"@graph\": [\n    {\n      \"@id\": \"ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"conformsTo\": {\"@id\": \"https://w3id.org/ro/crate/1.2\"},\n      \"about\": {\"@id\": \"./\"}\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"name\": \"Example dataset for RO-Crate specification\",\n      \"description\": \"Official rainfall readings for Katoomba, NSW 2022, Australia\",\n      \"datePublished\": \"2022-12-01\",\n      \"publisher\": {\"@id\": \"https://ror.org/04dkp1p98\"},\n      \"license\": {\"@id\": \"http://spdx.org/licenses/CC0-1.0\"},\n      \"hasPart\": [\n        {\"@id\": \"data.csv\"}\n      ]\n    },\n    {",
+   "file": "cases/rc/O7-running (offline copy O7-offline with the saved context inlined; O7-fixed)"
+  },
+  "impls": [
+   {
+    "tool": "rocrate-validator",
+    "version": "0.14.0",
+    "behaviour": "Flags the example itself: hasPart should be a single value, and the undescribed licence entity lacks name, description and CreativeWork type. After fixing both, only an unrelated context message (caused by inlining the context for the offline run) remains.",
+    "output": "   RECOMMENDED | ro-crate-1.2_57.1 | Entity \"./\" property \"hasPart\" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation\n   RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property\n   RECOMMENDED | ro-crate-1.2_83.1 | License entities SHOULD have a name\n   RECOMMENDED | ro-crate-1.2_84.0 | A License entity SHOULD have `CreativeWork` in its `@type`",
+    "cluster": "A"
+   },
+   {
+    "tool": "ro-crate-py",
+    "version": "0.17.0",
+    "behaviour": "Loads and rewrites the crate without any remark and keeps the one-element array; it does not check recommendations.",
+    "output": "ro-crate-py (rocrate) 0.17.0\ncases/rc/O7-running | hasPart as loaded: [{\"@id\": \"data.csv\"}]\ncases/rc/O7-running | entity http://spdx.org/licenses/CC0-1.0 present in crate: False | license value: {\"@id\": \"http://spdx.org/licenses/CC0-1.0\"}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Only the validator checks the recommendations; the writer library does not check anything.",
+  "summary": "The validator, which implements the SHOULD rules, reports the specification's own running example for the unpacked-array and undescribed-licence recommendations; the other library is not a checker."
+ },
+ "RO-CRATE-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The three objects of the website example as printed, and the invalid endTime",
+   "text": "{\n      \"@id\": \"ro-crate-preview.html\",\n      \"@type\": \"CreativeWork\",\n      \"about\": {\"@id\": \"./\"}\n}\n\n{\n      \"@id\": \"https://www.npmjs.com/package/ro-crate-html-js\",\n      \"@type\": \"SoftwareApplication\",\n      \"url\": \"https://www.npmjs.com/package/ro-crate-html-js\",\n      \"name\": \"ro-crate-html-js\",\n      \"version\": \"1.4.19\"\n}\n\n{\n      \"@id\": \"#ro-crate-preview-generation\",\n      \"@type\": \"CreateAction\",\n      \"name\": \"Create HTML summary\",\n      \"endTime\": \"2022-10-019T17:01:07+10:00\",\n      \"instrument\": {\n        \"@id\": \"https://www.npmjs.com/package/ro-crate-html-js\"\n      },\n      \"object\": {\n        \"@id\": \"ro-crate-metadata.json\"\n      },\n      \"result\": {\n        \"@id\": \"ro-crate-preview.html\"\n      }\n}",
+   "file": "cases/rc/O8-as-printed/block.txt, O8-commas-bad, O8-commas-good"
+  },
+  "impls": [
+   {
+    "tool": "Python json",
+    "version": "3.12.12",
+    "behaviour": "The block as printed is not valid JSON (missing commas between the objects).",
+    "output": "python 3.12.12 json.loads of the three objects as printed (inside a @graph array, commas as printed):\n  JSONDecodeError: Expecting ',' delimiter: line 7 column 1 (char 104)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node JSON.parse",
+    "version": "20.19.2",
+    "behaviour": "Same parse error.",
+    "output": "node v20.19.2 JSON.parse of the same text: SyntaxError: Expected ',' or ']' after array element in JSON at position 104",
+    "cluster": "A"
+   },
+   {
+    "tool": "rocrate-validator",
+    "version": "0.14.0",
+    "behaviour": "With commas added, accepts endTime 2022-10-019T17:01:07+10:00 without remark: the findings are identical for the invalid and the corrected date.",
+    "output": "rocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O8-commas-bad passed = False\nrocrate-validator 0.14.0 (profile ro-crate-1.2) cases/rc/O8-commas-good passed = False",
+    "cluster": "B"
+   },
+   {
+    "tool": "ro-crate-py",
+    "version": "0.17.0",
+    "behaviour": "Loads both crates and keeps the invalid date string as it is.",
+    "output": "ro-crate-py (rocrate) 0.17.0\nO8-commas-bad | loaded without complaint | endTime = \"2022-10-019T17:01:07+10:00\"\nO8-commas-good | loaded without complaint | endTime = \"2022-10-19T17:01:07+10:00\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "JSON parsers reject the example text; the RO-Crate tools take the wrong date without any message.",
+  "summary": "The printed block cannot be parsed as JSON, and once commas are added the malformed date passes both RO-Crate tools unnoticed."
+ },
+ "RO-CRATE-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The minimal example with datePublished \"2017\"",
+   "text": "{\n \"@context\": \"https://w3id.org/ro/crate/1.2/context\",\n \"@graph\": [\n  {\n   \"@id\": \"ro-crate-metadata.json\",\n   \"@type\": \"CreativeWork\",\n   \"about\": {\n    \"@id\": \"./\"\n   },\n   \"conformsTo\": {\n    \"@id\": \"https://w3id.org/ro/crate/1.2\"\n   }\n  },\n  {\n   \"@id\": \"./\",\n   \"@type\": \"Dataset\",\n   \"identifier\": {\n    \"@id\": \"https://doi.org/10.4225/59/59672c09f4a4b\"\n   },\n   \"cite-as\": \"https://doi.org/10.4225/59/59672c09f4a4b\",",
+   "file": "cases/rc/O9-2017, O9-day"
+  },
+  "impls": [
+   {
+    "tool": "rocrate-validator",
+    "version": "0.14.0",
+    "behaviour": "Reports the minimal example for the recommendation that datePublished be given to the day; the same crate with 2017-07-13 does not get that finding.",
+    "output": "   RECOMMENDED | ro-crate-1.2_55.1 | The Root Data Entity SHOULD specify datePublished to at least the precision of a day (YYYY-MM-DD)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ro-crate-py",
+    "version": "0.17.0",
+    "behaviour": "Loads both crates and keeps 2017 as it is; no check.",
+    "output": "ro-crate-py (rocrate) 0.17.0\nO9-2017 | loaded without complaint | datePublished = \"2017\"\nO9-day | loaded without complaint | datePublished = \"2017-07-13\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Only the validator checks the day-precision recommendation.",
+  "summary": "The validator flags the specification's own minimal example for violating the day-precision recommendation, confirming the example contradicts the text."
+ }
+}

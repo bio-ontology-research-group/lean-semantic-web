@@ -1,0 +1,4 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+<#o> a acl:Authorization; acl:agent <http://example.org/admin#me>; acl:accessTo <http://localhost:3155/o2/r.txt>; acl:mode acl:Read, acl:Write, acl:Control.
+<#a> a acl:Authorization; acl:agent <http://example.org/alice#me>; acl:accessTo <http://localhost:3155/o2/r.txt>; acl:mode acl:Access.
+<#b> a acl:Authorization; acl:agent <http://example.org/bob#me>;   acl:accessTo <http://localhost:3155/o2/r.txt>; acl:mode acl:Read.

@@ -1,0 +1,9 @@
+nanopub-py 2.3.0 datatype-int1.RA5fsw7Zno_l__3D_bb-fPTz52CAhAWlknPvEqblNt1zk.ttl -> *** INCORRECT HASH ***
+nanopub-py 2.3.0 datatype-string1.RA8B9vxcgh9IgnoVKPAlErVDFS2r_bRG4eYrWNS-R5MvA.ttl -> *** INCORRECT HASH ***
+nanopub-py 2.3.0 duplicates1.RAFuESz5mmMo_eMyGvVvXTFjhPFrR2x5lbNBlUS-s10q0.ttl -> *** INCORRECT HASH ***
+nanopub-py 2.3.0 file2.FAT-NmyX72cnFIf9aCx-TvoSIzgnLBLfZgA638PsbAZK8.txt -> Correct hash: FAT-NmyX72cnFIf9aCx-TvoSIzgnLBLfZgA638PsbAZK8
+nanopub-py 2.3.0 language-de1.RAalZIsk4BTDcuA_hvKuCo6s6MFkDyX7210Z9epifEw9s.ttl -> *** INCORRECT HASH ***
+nanopub-py 2.3.0 literals1.RAmlIKbud0SUy-7wuH9zwuuQSaGp8Doyd1RM4N3RoPoEk.ttl -> *** INCORRECT HASH ***
+nanopub-py 2.3.0 nanopub1.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8.nq -> Correct hash: RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8
+nanopub-py 2.3.0 sorting1.RAJ8oOBI5SUieR_rIlCJRU5p2PtcSQS_jNmeYJwlfQVu0.nq -> Correct hash: RAJ8oOBI5SUieR_rIlCJRU5p2PtcSQS_jNmeYJwlfQVu0
+nanopub-py 2.3.0 whitespace.RA9GZZpn3DbLz2UK3vbJbSUY_-p1K-wc-2CVEAvDv2ZRA.ttl -> *** INCORRECT HASH ***

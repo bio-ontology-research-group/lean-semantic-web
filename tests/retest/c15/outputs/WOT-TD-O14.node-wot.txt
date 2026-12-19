@@ -1,0 +1,76 @@
+validateThingModel: {"valid":true}
+[resolver] fetch http://example.com/LampTM.tm.jsonld
+[resolver] fetch http://example.com/LampWithDimmingTM.tm.jsonld
+[resolver] fetch http://example.com/BasicOnOffTM
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Smart Lamp Control",
+  "links": [
+   {
+    "rel": "extends",
+    "href": "http://example.com/BasicOnOffTM",
+    "type": "application/tm+json"
+   },
+   {
+    "rel": "type",
+    "href": "./SmartLampControl.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ],
+  "properties": {
+   "status": {
+    "description": "Shows the current status of the lamp",
+    "type": "string",
+    "readOnly": true
+   },
+   "dimming": {
+    "title": "Dimming level",
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 100
+   }
+  }
+ }
+]
+== same with tm:extends
+validateThingModel: {"valid":true}
+[resolver] fetch http://example.com/BasicOnOffTM
+[resolver] fetch http://example.com/LampTM.tm.jsonld
+[resolver] fetch http://example.com/LampWithDimmingTM.tm.jsonld
+[resolver] fetch http://example.com/BasicOnOffTM
+[
+ {
+  "@context": [
+   "https://www.w3.org/2022/wot/td/v1.1"
+  ],
+  "@type": "Thing",
+  "title": "Smart Lamp Control",
+  "properties": {
+   "status": {
+    "description": "Shows the current status of the lamp",
+    "type": "string",
+    "readOnly": true
+   },
+   "dimming": {
+    "title": "Dimming level",
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 100
+   },
+   "onOff": {
+    "type": "boolean"
+   }
+  },
+  "links": [
+   {
+    "rel": "type",
+    "href": "./SmartLampControl.tm.jsonld",
+    "type": "application/tm+json"
+   }
+  ]
+ }
+]

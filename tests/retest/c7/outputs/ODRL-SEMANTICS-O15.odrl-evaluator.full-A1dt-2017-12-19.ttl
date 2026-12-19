@@ -1,0 +1,29 @@
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix sotw: <https://w3id.org/force/sotw#>.
+@prefix ex: <http://example.com/>.
+
+<urn:uuid:e5e737c7-e62f-3d8a-d75f-3ce436b076d0> a report:ConstraintReport;
+    report:constraint ex:constraint_A1;
+    report:constraintLeftOperand "2017-12-19T15:00:00.000Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:constraintOperator odrl:lt;
+    report:constraintRightOperand "2018-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:99787e63-13cd-3bd9-27a5-6a1159d19680> a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2017-12-19T15:00:00.000Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:policy_A1;
+    report:policyRequest <urn:uuid:e7c42683-b852-41f9-9774-b3e06da276b9>;
+    report:ruleReport <urn:uuid:38848a91-c4c2-4728-43f5-cfd3562614ef>.
+<urn:uuid:38848a91-c4c2-4728-43f5-cfd3562614ef> a report:PermissionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:rule_A1;
+    report:ruleRequest <urn:uuid:128f63bc-89f9-48c4-a3e9-284783890b71>;
+    report:premiseReport <urn:uuid:e5e737c7-e62f-3d8a-d75f-3ce436b076d0>, <urn:uuid:c3c4db05-e011-8124-0233-2b11049c43a8>, <urn:uuid:6fcc6fa9-fffa-0137-780e-b3c739b4bf74>, <urn:uuid:6a034e21-b80a-91dd-9d62-62fc654115ee>.
+<urn:uuid:c3c4db05-e011-8124-0233-2b11049c43a8> a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:6fcc6fa9-fffa-0137-780e-b3c739b4bf74> a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:6a034e21-b80a-91dd-9d62-62fc654115ee> a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+<urn:uuid:38848a91-c4c2-4728-43f5-cfd3562614ef> report:activationState report:Active.
+

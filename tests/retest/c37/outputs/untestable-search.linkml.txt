@@ -1,0 +1,9 @@
+# grep in linkml 1.12.1 and linkml-runtime 1.12.1 sources (spec markdown excluded) for the functional instance syntax and the path accessor syntax
+## pattern: InstanceOfClass|InstanceOfReference|InstanceOfCollection|InstanceOfType|InstanceOfEnum
+(end)
+## pattern: PathComponent|VariableName
+(end)
+## pattern: Decimal\^|Integer\^|String\^
+(end)
+## pattern: NT>List|NTList
+(end)

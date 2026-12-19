@@ -1,0 +1,4 @@
+presentationSchema = {type: JsonSchema, jsonSchema: {...}}                     -> ACCEPTED
+presentationSchema = {type: AlternateFormat, other: ...} (no jsonSchema)       -> REJECTED
+presentationSchema = {type: AlternateFormat} only                              -> REJECTED
+presentationSchema = {type: JsonSchema} without jsonSchema                     -> REJECTED

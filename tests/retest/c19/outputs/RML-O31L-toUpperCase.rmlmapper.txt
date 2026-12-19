@@ -1,0 +1,3 @@
+12:55:46.642 [main] ERROR b.u.r.f.DynamicMultipleRecordsFunctionExecutor.execute(87) - Function 'http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase' failed to execute with Cannot invoke "String.toUpperCase()" because "s" is null
+12:55:46.650 [main] ERROR b.u.r.f.DynamicMultipleRecordsFunctionExecutor.execute(87) - Function 'http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase' failed to execute with Cannot invoke "String.toUpperCase()" because "s" is null
+exit 0

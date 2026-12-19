@@ -1,0 +1,8 @@
+== ok: type = DataIntegrityProof | cryptosuite = ecdsa-rdfc-2019
+verification result: Ok(())
+== type_wrong: type = SomethingElseProof | cryptosuite = ecdsa-rdfc-2019
+verification error: unsupported cryptographic suite SomethingElseProof
+== suite_wrong: type = DataIntegrityProof | cryptosuite = ecdsa-rdfc-2099
+verification error: unsupported cryptographic suite DataIntegrityProof (ecdsa-rdfc-2099)
+== both_wrong: type = SomethingElseProof | cryptosuite = ecdsa-rdfc-2099
+verification error: unsupported cryptographic suite SomethingElseProof

@@ -1,0 +1,7 @@
+rapper: Parsing URI file://./cases/ttl/SOLID-AUTH-O4.acp-4.4.1-last-example.ttl with parser turtle and base URI https://bob.example.org/acl
+rapper: Serializing with serializer ntriples and base URI https://bob.example.org/acl
+rapper: Error - URI https://bob.example.org/acl:8 - syntax error, unexpected [, expecting .
+rapper: Failed to parse file cases/ttl/SOLID-AUTH-O4.acp-4.4.1-last-example.ttl turtle content
+rapper: Parsing returned 2 triples
+_:genid1 <http://www.w3.org/ns/solid/acp#client> <http://www.w3.org/ns/solid/acp#PublicClient> .
+_:genid2 <http://www.w3.org/ns/solid/acp#client> <http://example.org/clientC> .

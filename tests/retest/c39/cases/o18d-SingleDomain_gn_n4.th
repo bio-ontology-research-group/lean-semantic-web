@@ -1,0 +1,12 @@
+%prefix(: <file://./cases/o18d-SingleDomain.dol?>)%
+logic OWL.ELQL-ALC
+spec gn_n4 =
+Ontology:
+
+Class: <file://o18d-SingleDomain.dol?A1>
+	EquivalentTo:
+		<file://o18d-SingleDomain.dol?B2>
+
+Class: <file://o18d-SingleDomain.dol?B2>
+	EquivalentTo:
+		<file://o18d-SingleDomain.dol?A1>

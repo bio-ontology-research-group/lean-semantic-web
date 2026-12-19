@@ -1,0 +1,6 @@
+FILE ../cases/O14_ex7_literal.json
+  ERROR RDFParseException: Expected predicate value to start with an array [line 5, column 15]
+FILE ../cases/O14_ex7_fixed.json
+  http://example.org/about http://purl.org/dc/terms/creator _:genid-30ba188353b5418c8697d715752925da5-anna
+  _:genid-30ba188353b5418c8697d715752925da5-anna http://xmlns.com/foaf/0.1/name "Anna" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  triples=2

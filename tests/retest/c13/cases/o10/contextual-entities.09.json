@@ -1,0 +1,35 @@
+{
+  "@id": "https://doi.org/10.5281/zenodo.1009240",
+  "@type": "Dataset",
+  "funder": {
+    "@id": "https://ror.org/038sjwq14"
+  }
+},
+{
+  "@id": "https://eresearch.uts.edu.au/projects/provisioner",
+  "@type": "Organization",
+  "description": "The University of Technology Sydney Provisioner project is ...",
+  "funder": [
+    {
+      "@id": "https://ror.org/03f0f6041"
+    },
+    {
+      "@id": "https://ands.org.au"
+    }
+  ],
+  "identifier": "https://eresearch.uts.edu.au/projects/provisioner",
+  "name": "Provisioner"
+},
+{
+  "@id": "https://ror.org/03f0f6041",
+  "@type": "Organization",
+  "identifier": "https://ror.org/03f0f6041",
+  "name": "University of Technology Sydney"
+},
+{
+  "@id": "https://ands.org.au",
+  "@type": "Organization",
+  "description": "The core purpose of the Australian National Data Service (ANDS) is ...",
+  "identifier": "https://ands.org.au",
+  "name": "Australian National Data Service"
+}

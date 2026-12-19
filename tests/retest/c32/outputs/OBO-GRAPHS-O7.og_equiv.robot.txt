@@ -1,0 +1,22 @@
+## ROBOT 1.9.11 json: og_equiv_a (EquivalentClasses written as: EquivalentClasses(:T_Z :T_A :T_B))
+[
+ {
+  "representativeNodeId": "http://purl.obolibrary.org/obo/T_A",
+  "nodeIds": [
+   "http://purl.obolibrary.org/obo/T_A",
+   "http://purl.obolibrary.org/obo/T_B",
+   "http://purl.obolibrary.org/obo/T_Z"
+  ]
+ }
+]
+## ROBOT 1.9.11 json: og_equiv_b (EquivalentClasses written as: EquivalentClasses(:T_B :T_Z :T_A))
+[
+ {
+  "representativeNodeId": "http://purl.obolibrary.org/obo/T_A",
+  "nodeIds": [
+   "http://purl.obolibrary.org/obo/T_A",
+   "http://purl.obolibrary.org/obo/T_B",
+   "http://purl.obolibrary.org/obo/T_Z"
+  ]
+ }
+]

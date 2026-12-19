@@ -1,0 +1,6 @@
+== VCALM-X1.query.json
+queriesOf: kept 1 of 1 queries
+classifyRequest -> didAuth = false , credential queries = 1
+== VCALM-X1.arraytype.json
+queriesOf: kept 0 of 1 queries
+classifyRequest -> didAuth = false , credential queries = 0

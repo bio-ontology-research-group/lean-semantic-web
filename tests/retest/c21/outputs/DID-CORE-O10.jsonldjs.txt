@@ -1,0 +1,14 @@
+node JS typeof: {
+  i: 'integer-valued number',
+  f: 'integer-valued number',
+  e: 'integer-valued number',
+  e2: 'integer-valued number',
+  frac: 'non-integer number',
+  big: 'integer-valued number'
+}
+jsonld.js big -> [{"@value":12345678901234567000}]
+jsonld.js e -> [{"@value":1000}]
+jsonld.js e2 -> [{"@value":1000}]
+jsonld.js f -> [{"@value":1000}]
+jsonld.js frac -> [{"@value":1.5}]
+jsonld.js i -> [{"@value":1000}]

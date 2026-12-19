@@ -1,0 +1,6 @@
+== O10_ex21_printed.trig
+  ERROR BadSyntax at line 6 of <>: Bad syntax (Prefix "rdfex:" not bound) at ^ in: "...b'tes  "ex:a  ex:b  []"^^ex:turtle . }\nex:g { ex:b  rdf:type  '^b'rdfex:Property .\n  ex:a  ex:b  _:x . }\n'"
+== O10_ex21_rdf.trig
+   <http://example.org/voc#a> <http://example.org/voc#b> _:n44b8ce91382b4e7a8e3ced7182142fe4b1 http://example.org/voc#g
+   <http://example.org/voc#b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> http://example.org/voc#g
+   <http://example.org/voc#g> <http://example.org/voc#quotes> "ex:a  ex:b  []"^^<http://example.org/voc#turtle> urn:x-rdflib:default

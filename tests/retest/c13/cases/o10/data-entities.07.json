@@ -1,0 +1,13 @@
+  {
+    "@id": "lots_of_little_files/",
+    "@type": "Dataset",
+    "name": "Too many files",
+    "description": "This directory contains many small files, that we're not going to describe in detail.",
+    "distribution": {"@id": "http://example.com/downloads/2020/lots_of_little_files.zip"}
+  },
+  {
+    "@id": "http://example.com/downloads/2020/lots_of_little_files.zip",
+    "@type": "DataDownload",
+    "encodingFormat": ["application/zip", {"@id": "https://www.nationalarchives.gov.uk/PRONOM/x-fmt/263"}],
+    "contentSize": "82818928"
+  }

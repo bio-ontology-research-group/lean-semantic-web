@@ -1,0 +1,2 @@
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+<http://example.org/s> <http://schema.org/name> "x"@en^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> .

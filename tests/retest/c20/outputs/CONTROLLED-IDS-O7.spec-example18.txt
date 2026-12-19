@@ -1,0 +1,3 @@
+spec Example 18 baseEncode: 2NEpo7TZRRrLZSi2U
+spec Example 19 baseDecode 2NEpo7TZRRrLZSi2U -> 48656c6c6f20576f726c6421
+spec Example 19 baseDecode 2NEpo7TZRRrLZ0i2U -> 021b19

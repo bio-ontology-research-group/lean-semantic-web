@@ -1,0 +1,2 @@
+$ eyemind not_nested.srl data.ttl
+eyemind: NOT is not allowed inside NOT blocks by the SRL grammar at cases/SPARQL-RL-O1/not_nested.srl:2:60

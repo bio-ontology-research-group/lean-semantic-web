@@ -1,0 +1,9 @@
+N3-O10_iterate.n3 OK 8
+    (rdflib.term.BNode('f33c294db18144a14a77084746d904c81b1'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), rdflib.term.URIRef('http://example.org/flash'))
+    (rdflib.term.BNode('f33c294db18144a14a77084746d904c81b1'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), rdflib.term.BNode('f33c294db18144a14a77084746d904c81b2'))
+    (rdflib.term.BNode('f33c294db18144a14a77084746d904c81b2'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), rdflib.term.URIRef('http://example.org/superman'))
+    (rdflib.term.BNode('f33c294db18144a14a77084746d904c81b2'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), rdflib.term.BNode('f33c294db18144a14a77084746d904c81b3'))
+    (rdflib.term.BNode('f33c294db18144a14a77084746d904c81b3'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'), rdflib.term.URIRef('http://example.org/spiderman'))
+    (rdflib.term.BNode('f33c294db18144a14a77084746d904c81b3'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))
+    (rdflib.term.URIRef('http://example.org/race'), rdflib.term.URIRef('http://example.org/finalists'), rdflib.term.BNode('f33c294db18144a14a77084746d904c81b1'))
+    (<Graph identifier=_:Formula2 (<class 'rdflib.graph.QuotedGraph'>)>, rdflib.term.URIRef('http://www.w3.org/2000/10/swap/log#implies'), <Graph identifier=_:Formula3 (<class 'rdflib.graph.QuotedGraph'>)>)

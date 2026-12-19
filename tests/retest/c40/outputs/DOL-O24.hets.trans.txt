@@ -1,0 +1,8 @@
+Reading file file://./cases/DOL-O24.trans.dol
+### file name 'file://./cases/DOL-O24.trans.dol' does not match library name 'LO24'
+Analyzing library LO24
+logic CASL
+Analyzing spec S
+Analyzing spec T
+Writing file: cases/DOL-O24.trans_S.th
+Writing file: cases/DOL-O24.trans_T.th

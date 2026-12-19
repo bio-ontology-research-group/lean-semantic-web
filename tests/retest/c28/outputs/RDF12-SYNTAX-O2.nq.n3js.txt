@@ -1,0 +1,2 @@
+== RDF12-SYNTAX-O2.colon_bnode.nq
+ERROR Unexpected ":b" on line 1.

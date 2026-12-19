@@ -1,0 +1,56 @@
+PREFIX fhir: <http://hl7.org/fhir/> 
+PREFIX fhirvs: <http://hl7.org/fhir/ValueSet/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+
+
+<DataType> EXTENDS @<Element> CLOSED {   
+
+
+}  
+# Clinical issue with action
+<Element> EXTENDS @<Base> CLOSED {   
+
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:id @<string>?; 
+    fhir:extension @<OneOrMore_Extension>?; 
+}  
+# Definition of an element in a resource or extension
+<Narrative> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:Narrative]?;
+
+    fhir:status @<code> AND
+    	{fhir:v @fhirvs:narrative-status}; 
+    fhir:div @<xhtml>; 
+}  
+# Record of food or fluid being taken by a patient
+<PrimitiveType> EXTENDS @<DataType> CLOSED {   
+
+
+}  
+# An action that is being or was performed on an individual or entity
+<code> EXTENDS @<string> CLOSED {   
+
+    a [fhir:code]?;
+
+}  
+# Primitive Type date
+<string> EXTENDS @<PrimitiveType> CLOSED {   
+
+    a [fhir:string]?;
+
+    fhir:v xsd:string MAXLENGTH 1048576?; 
+}  
+# Primitive Type time
+<xhtml> CLOSED {
+}
+# A specific 2D region in a DICOM image / frame
+fhirvs:narrative-status ["generated" "extensions" "additional" "empty"]
+
+# The presentation types of notes.
+
+<Base> {}  # stub: not defined in the saved fhir.shex
+
+<OneOrMore_Extension> {}  # stub: not defined in the saved fhir.shex

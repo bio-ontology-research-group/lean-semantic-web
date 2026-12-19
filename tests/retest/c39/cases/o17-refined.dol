@@ -1,0 +1,7 @@
+library o17a
+logic CASL
+spec A = sort s end
+spec B = sort s pred p : s end
+spec C = sort s pred p : s . forall x : s . p(x) end
+refinement R1 = A refined to B end
+refinement R2 = A refined to B refined to C end

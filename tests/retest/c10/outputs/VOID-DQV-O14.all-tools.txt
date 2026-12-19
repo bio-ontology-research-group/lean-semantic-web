@@ -1,0 +1,72 @@
+##### dqv04.s2.ttl  (block: 6.1 Express a quality assessment with quality metrics)
+--- rdflib
+ERROR at line 22 of <>: Bad syntax (Prefix "xsd:" not bound) at ^ in: "...b'\n    dcat:mediaType "text/csv" ;\n    dcat:byteSize "87120"^^'^b'xsd:decimal \n    .\n'"
+--- jena-riot
+12:15:00 ERROR riot                 :: [line: 22, col: 28] Undefined prefix: xsd
+exit 1
+--- raptor
+rapper: Error -  - The namespace prefix in "xsd:decimal" was not declared.
+rapper: Error - URI file://./cases/o14/dqv04.s2.ttl:21 - Failed to convert qname xsd:decimal to URI
+##### dqv04.full.ttl  (block: 6.1 Express a quality assessment with quality metrics)
+--- rdflib
+OK 8 triples
+--- jena-riot
+exit 0
+--- raptor
+##### dqv08.s2.ttl  (block: 6.5 Express that a dataset received an ODI certificate)
+--- rdflib
+OK 6 triples
+--- jena-riot
+exit 0
+--- raptor
+##### dqv08.full.ttl  (block: 6.5 Express that a dataset received an ODI certificate)
+--- rdflib
+OK 6 triples
+--- jena-riot
+exit 0
+--- raptor
+##### dqv19.s2.ttl  (block: 6.10 Express the quality of a linkset)
+--- rdflib
+ERROR at line 12 of <>: Bad syntax (Prefix "qb:" not bound) at ^ in: "...b're#> .\n@prefix : <http://example.org/#> .\n:onLanguage\n    a '^b'qb:DimensionProperty, owl:DataProperty ;\n    rdfs:comment   '..."
+--- jena-riot
+12:15:04 ERROR riot                 :: [line: 12, col: 7 ] Undefined prefix: qb
+exit 1
+--- raptor
+rapper: Error -  - The namespace prefix in "qb:DimensionProperty" was not declared.
+rapper: Error - URI file://./cases/o14/dqv19.s2.ttl:11 - Failed to convert qname qb:DimensionProperty to URI
+##### dqv19.full.ttl  (block: 6.10 Express the quality of a linkset)
+--- rdflib
+OK 12 triples
+--- jena-riot
+exit 0
+--- raptor
+##### dqv23.s2.ttl  (block: 6.13 Express dataset precision and accuracy)
+--- rdflib
+ERROR at line 16 of <>: Bad syntax (Prefix "xsd:" not bound) at ^ in: "...b'ementOf :spatialResolutionAsDistance ;\n   dqv:value "1000"^^'^b'xsd:decimal ;\n   sdmx-attribute:unitMeasure  <http://www.wur'..."
+--- jena-riot
+12:15:05 ERROR riot                 :: [line: 16, col: 22] Undefined prefix: xsd
+exit 1
+--- raptor
+rapper: Error -  - The namespace prefix in "xsd:decimal" was not declared.
+rapper: Error - URI file://./cases/o14/dqv23.s2.ttl:15 - Failed to convert qname xsd:decimal to URI
+##### dqv23.full.ttl  (block: 6.13 Express dataset precision and accuracy)
+--- rdflib
+OK 11 triples
+--- jena-riot
+exit 0
+--- raptor
+##### dqv37.s2.ttl  (block: E. Compatibility with RDF Data Cube)
+--- rdflib
+ERROR at line 12 of <>: Bad syntax (Prefix "qb:" not bound) at ^ in: "...b'etQualityMeasurements a dqv:QualityMeasurementDataset ;\n    '^b'qb:structure  ex:dsd .\n\t\t    \nex:dsd a qb:DataStructureDefin'..."
+--- jena-riot
+12:15:07 ERROR riot                 :: [line: 12, col: 5 ] Undefined prefix: qb
+exit 1
+--- raptor
+rapper: Error -  - The namespace prefix in "qb:structure" was not declared.
+rapper: Error - URI file://./cases/o14/dqv37.s2.ttl:11 - Failed to convert qname qb:structure to URI
+##### dqv37.full.ttl  (block: E. Compatibility with RDF Data Cube)
+--- rdflib
+OK 18 triples
+--- jena-riot
+exit 0
+--- raptor

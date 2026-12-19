@@ -1,0 +1,12 @@
+FILE ../cases/O16_datatype_variants.json
+  http://e/s http://e/p "plain" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  http://e/s http://e/p "explicit" [dt=http://www.w3.org/2001/XMLSchema#string lang=-]
+  http://e/s http://e/p "hi"@en [dt=http://www.w3.org/1999/02/22-rdf-syntax-ns#langString lang=en]
+  http://e/s http://e/p "42"^^<http://www.w3.org/2001/XMLSchema#integer> [dt=http://www.w3.org/2001/XMLSchema#integer lang=-]
+  triples=4
+FILE ../cases/O16_lang_and_datatype.json
+  http://e/s http://e/p "hi"@en [dt=http://www.w3.org/1999/02/22-rdf-syntax-ns#langString lang=en]
+  triples=1
+FILE ../cases/O16_lang_and_integer.json
+  http://e/s http://e/p "hi"@en [dt=http://www.w3.org/1999/02/22-rdf-syntax-ns#langString lang=en]
+  triples=1

@@ -1,0 +1,3 @@
+asserted types of resource a: ['http://www.w3.org/2000/01/rdf-schema#Resource']
+owlrl 7.6.2 RDFS closure, inferred types of resource a: ['altr:Representation', 'http://www.w3.org/2000/01/rdf-schema#Resource']
+resource a is an altr:Representation: True

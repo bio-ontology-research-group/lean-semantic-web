@@ -1,0 +1,36 @@
+##### hermit asprinted.ttl
+loaded asprinted.ttl
+merged axioms=16 logical=12
+hermit consistent=false
+hermit ERROR in 'type http://example.org/mTwo http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+hermit ERROR in 'subcl http://example.org/MeasurementWithLanguageParameter http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+##### hermit repaired_dp_only.ttl
+loaded repaired_dp_only.ttl
+merged axioms=16 logical=11
+hermit consistent=false
+hermit ERROR in 'type http://example.org/mTwo http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+hermit ERROR in 'subcl http://example.org/MeasurementWithLanguageParameter http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+##### hermit repaired.ttl
+loaded repaired.ttl
+merged axioms=16 logical=11
+hermit consistent=false
+hermit ERROR in 'type http://example.org/mTwo http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+hermit ERROR in 'subcl http://example.org/MeasurementWithLanguageParameter http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+##### jfact asprinted.ttl
+loaded asprinted.ttl
+merged axioms=16 logical=12
+jfact consistent=false
+jfact ERROR in 'type http://example.org/mTwo http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+jfact ERROR in 'subcl http://example.org/MeasurementWithLanguageParameter http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+##### jfact repaired_dp_only.ttl
+loaded repaired_dp_only.ttl
+merged axioms=16 logical=11
+jfact consistent=false
+jfact ERROR in 'type http://example.org/mTwo http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+jfact ERROR in 'subcl http://example.org/MeasurementWithLanguageParameter http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+##### jfact repaired.ttl
+loaded repaired.ttl
+merged axioms=16 logical=11
+jfact consistent=false
+jfact ERROR in 'type http://example.org/mTwo http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology
+jfact ERROR in 'subcl http://example.org/MeasurementWithLanguageParameter http://www.w3.org/ns/dqv#QualityMeasurement': InconsistentOntologyException: Inconsistent ontology

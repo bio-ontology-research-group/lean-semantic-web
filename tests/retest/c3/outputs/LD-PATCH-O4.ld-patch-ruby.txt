@@ -1,0 +1,54 @@
+== data a-2first  patch ul-all
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data a-2first  patch ul-0
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data a-2first  patch ul-end
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data b-2rest  patch ul-all
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data b-2rest  patch ul-0
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data b-2rest  patch ul-end
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data c-extratype  patch ul-all
+RESULT: applied OK
+== data c-extratype  patch ul-0
+RESULT: applied OK
+== data c-extratype  patch ul-end
+RESULT: applied OK
+== data d-cycle  patch ul-all
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data d-cycle  patch ul-0
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data d-cycle  patch ul-end
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data e-notlist  patch ul-all
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data e-notlist  patch ul-0
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data e-notlist  patch ul-end
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data f-iritail  patch ul-all
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data f-iritail  patch ul-0
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data f-iritail  patch ul-end
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data g-nil  patch ul-all
+RESULT: applied OK
+== data g-nil  patch ul-0
+RESULT: FAILED: LD::Patch::Error: UpdateList out of bounds 0..1}
+== data g-nil  patch ul-end
+RESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 1..0}
+== data h-wellformed  patch ul-all
+RESULT: applied OK
+== data h-wellformed  patch ul-0
+RESULT: applied OK
+== data h-wellformed  patch ul-end
+RESULT: applied OK
+== data i-literal-rest  patch ul-all
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data i-literal-rest  patch ul-0
+RESULT: FAILED: LD::Patch::Error: Invalid list
+== data i-literal-rest  patch ul-end
+RESULT: FAILED: LD::Patch::Error: Invalid list

@@ -1,0 +1,18 @@
+== OWL-RL-RIF-O22.publisher.bothfixed.rq
+PREFIX  dct:  <http://purl.org/dc/terms/>
+PREFIX  prov: <http://www.w3.org/ns/prov#>
+== OWL-RL-RIF-O22.publisher.dotfixed.rq
+Encountered " <PNAME_LN> "prov:wasGeneratedBy "" at line 20, column 7.
+Was expecting one of:
+== OWL-RL-RIF-O22.publisher.rq
+Encountered " "." ". "" at line 15, column 41.
+Was expecting one of:
+== OWL-RL-RIF-O22.rightsHolder.bothfixed.rq
+PREFIX  dct:  <http://purl.org/dc/terms/>
+PREFIX  prov: <http://www.w3.org/ns/prov#>
+== OWL-RL-RIF-O22.rightsHolder.dotfixed.rq
+Encountered " <PNAME_LN> "prov:wasGeneratedBy "" at line 20, column 7.
+Was expecting one of:
+== OWL-RL-RIF-O22.rightsHolder.rq
+Encountered " "." ". "" at line 15, column 44.
+Was expecting one of:

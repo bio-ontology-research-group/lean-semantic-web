@@ -1,0 +1,3 @@
+degA :: sfCrosses="false"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0********)="true"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0*T***T**)="false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+degB :: sfCrosses="false"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0********)="true"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0*T***T**)="false"^^<http://www.w3.org/2001/XMLSchema#boolean>
+realcross :: sfCrosses="true"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0********)="true"^^<http://www.w3.org/2001/XMLSchema#boolean>  relate(0*T***T**)="true"^^<http://www.w3.org/2001/XMLSchema#boolean>

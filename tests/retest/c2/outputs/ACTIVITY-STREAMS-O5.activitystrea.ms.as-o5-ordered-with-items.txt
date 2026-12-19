@@ -1,0 +1,5 @@
+# activitystrea.ms as-o5-ordered-with-items
+type https://www.w3.org/ns/activitystreams#OrderedCollection
+items count via .items: 2 types https://www.w3.org/ns/activitystreams#Create,https://www.w3.org/ns/activitystreams#Like
+orderedItems: (no orderedItems accessor)
+{"@context":"https://www.w3.org/ns/activitystreams","type":"OrderedCollection","items":[{"type":"Create","actor":"http://www.test.example/sally","object":"http://example.org/foo"},{"type":"Like","actor":"http://www.test.example/joe","object":"http://example.org/foo"}],"name":"Object history","totalItems":2}

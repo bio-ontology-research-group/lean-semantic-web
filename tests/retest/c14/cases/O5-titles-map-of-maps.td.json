@@ -1,0 +1,36 @@
+{
+  "@context": "https://www.w3.org/2022/wot/td/v1.1",
+  "title": "MyThing",
+  "securityDefinitions": {
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": "nosec_sc",
+  "titles": {
+    "en": {
+      "de": "MeinDing"
+    },
+    "de": {
+      "en": "MyThing"
+    }
+  },
+  "descriptions": {
+    "en": "Human readable information.",
+    "de": "Menschenlesbare Informationen."
+  },
+  "properties": {
+    "on": {
+      "titles": {
+        "en": "On/Off",
+        "de": "An/Aus"
+      },
+      "type": "boolean",
+      "forms": [
+        {
+          "href": "https://example.com/on"
+        }
+      ]
+    }
+  }
+}

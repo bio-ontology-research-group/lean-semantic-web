@@ -1,0 +1,65 @@
+@prefix biro: <http://purl.org/spar/biro/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix disco: <http://rdf-vocabulary.ddialliance.org/discovery#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/> .
+:stops-2015-05-05 
+        a dcat:Dataset ;
+        dct:title "Bus stops of MyCity" ;
+        dct:identifier "http://dx.doi.org/10.0902/1975.16"^^xsd:anyURI   ;
+        dct:issued "2015-05-05"^^xsd:date ;
+        pav:version "1.0" ;
+        dct:publisher :transport-agency-mycity ;
+        dct:creator :bus-association-mycity ;
+        duv:hasDistributor :transport-agency-mycity ; 
+        disco:fundedBy :bus-association-mycity ;
+        dct:created "2015-05-05"^^xsd:date ;
+        dcat:distribution :stops-2015-05-05.csv ;
+        duv:hasFeedback :comment1 
+        .
+
+:stops-2015-05-05.csv
+        a dcat:Distribution ;
+        dcat:downloadURL <http://data.mycity.example.com/transport/dataset/bus/stops-2015-05-05.csv>   ;
+        dct:title "CSV distribution of stops-2015-05-05 dataset" ;
+        dct:description "CSV distribution of the bus stops dataset of MyCity" ;
+        dcat:mediaType "text/csv;charset=UTF-8" ;
+        dct:license <http://creativecommons.org/licenses/by-sa/3.0/>   ;
+        duv:hasFeedback :comment2 
+        .
+
+:comment1
+        a duv:UserFeedback ;
+        oa:hasBody "This list is missing stop 3"^^xsd:string ;
+        oa:hasTarget :stops-2015-05-05 ;
+        oa:motivatedBy oa:editing;
+        dct:creator :localresident 
+        .
+
+:comment2
+        a duv:UserFeedback ;
+        oa:hasTarget :stops-2015-05-05.csv;
+        oa:hasBody "Are tab delimited formats also available?"^^xsd:string ;
+        oa:motivatedBy oa:questioning;
+        dct:creator :localresident 
+        .
+
+:localresident
+        a foaf:Person  ;
+        foaf:Name "Alan Law"^^xsd:string  
+        .
+
+      

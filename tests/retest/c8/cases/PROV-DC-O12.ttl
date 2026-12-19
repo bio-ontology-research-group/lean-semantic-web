@@ -1,0 +1,6 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:plain dct:created "2012-02-28" .                         # as in Example 1 of the text
+ex:dateonly dct:created "2012-02-28"^^xsd:date .
+ex:typed dct:created "2012-02-28T10:00:00Z"^^xsd:dateTime .

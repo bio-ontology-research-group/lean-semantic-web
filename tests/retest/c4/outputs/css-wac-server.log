@@ -1,0 +1,18 @@
+2026-12-19T09:08:05.347Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3125/.acl
+2026-12-19T09:08:05.402Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3125/.acl
+2026-12-19T09:08:05.459Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3125/.acl. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:08:15.409Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3125/friends.acl
+2026-12-19T09:08:15.463Z [StreamUtil] {W-???} [33mwarn[39m: Piped stream errored with Expected predicate but got ; on line 2.
+2026-12-19T09:08:15.495Z [OwnerPermissionReader] {Primary} [31merror[39m: Unable to find root storage for http://localhost:3125/friends.acl
+2026-12-19T09:08:15.676Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3125/friends. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:08:15.711Z [PermissionBasedAuthorizer] {Primary} [33mwarn[39m: Agent {"agent":{"webId":"https://example.edu/p/Alice#MSc"}} has no read permissions
+2026-12-19T09:08:15.787Z [StorageDescriptionAdvertiser] {Primary} [31merror[39m: Unable to find storage root: Invalid identifier http://localhost:3125/friends. The storage/location import in the server configuration is probably wrong.
+2026-12-19T09:08:48.041Z [HandlerServerConfigurator] {Primary} [31merror[39m: Request error: aborted
+2026-12-19T09:09:33.639Z [HandlerServerConfigurator] {Primary} [31merror[39m: Request error: aborted
+2026-12-19T09:09:33.646Z [HandlerServerConfigurator] {Primary} [31merror[39m: Request error: aborted
+2026-12-19T09:09:33.649Z [HandlerServerConfigurator] {Primary} [31merror[39m: Request error: aborted
+2026-12-19T09:09:33.701Z [IdentityProviderFactory] {Primary} [33mwarn[39m: OIDC request failed: invalid_redirect_uri - redirect_uri did not match any of the client's registered redirect_uris
+2026-12-19T09:09:33.709Z [IdentityProviderFactory] {Primary} [33mwarn[39m: OIDC request failed: invalid_redirect_uri - redirect_uri did not match any of the client's registered redirect_uris
+2026-12-19T09:09:39.647Z [IdentityProviderFactory] {Primary} [33mwarn[39m: OIDC request failed: invalid_redirect_uri - redirect_uri did not match any of the client's registered redirect_uris
+2026-12-19T09:09:39.676Z [IdentityProviderFactory] {Primary} [33mwarn[39m: OIDC request failed: invalid_redirect_uri - redirect_uri did not match any of the client's registered redirect_uris
+2026-12-19T09:09:46.397Z [IdentityProviderFactory] {Primary} [33mwarn[39m: OIDC request failed: invalid_redirect_uri - redirect_uri did not match any of the client's registered redirect_uris

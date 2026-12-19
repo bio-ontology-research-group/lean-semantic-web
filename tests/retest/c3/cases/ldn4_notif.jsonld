@@ -1,0 +1,6 @@
+{
+  "@context": {"ex": "http://example.org/", "actor": {"@id": "ex:actor", "@type": "@id"}},
+  "@id": "",
+  "@type": "ex:Like",
+  "actor": "http://example.org/alice#me"
+}

@@ -1,0 +1,9 @@
+o23_3.3.2.1_date.rq: triples(0)=[]
+o23_3.3.2.2_created.rq: ERROR SyntaxError: error at 10:4: expected one of "$", ".", ":", ";", "<", "?", "a", "}", ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='\u{00D6}' | '\u{00D8}'..='\u{00F6}' | '\u{00F8}'..='\u{02FF}' | '\u{0370}'..='\u{037D}
+o23_3.3.2.3_issued.rq: ERROR SyntaxError: error at 12:39: expected ['0'..='9']
+o23_3.3.2.4_modified.rq: ERROR SyntaxError: error at 12:36: expected ['0'..='9']
+o23_3.3.2.5_dateAccepted.rq: ERROR SyntaxError: error at 12:39: expected ['0'..='9']
+o23_3.3.2.6_dateCopyrighted.rq: ERROR SyntaxError: error at 9:4: expected one of "$", ".", ":", ";", "<", "?", "a", "}", ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='\u{00D6}' | '\u{00D8}'..='\u{00F6}' | '\u{00F8}'..='\u{02FF}' | '\u{0370}'..='\u{037D}'
+o23_3.3.2.7_dateSubmitted.rq: ERROR SyntaxError: error at 12:39: expected ['0'..='9']
+o23_3.3.3.1_replaces.rq: ERROR SyntaxError: error at 16:4: expected one of "$", ".", ":", ";", "<", "?", "a", "}", ['A' ..= 'Z' | 'a' ..= 'z' | '\u{00C0}'..='\u{00D6}' | '\u{00D8}'..='\u{00F6}' | '\u{00F8}'..='\u{02FF}' | '\u{0370}'..='\u{037D}
+o23_3.4_cleanup.rq: ERROR SyntaxError: error at 9:33: expected one of ",", ".", ";", "{|", "}", "~"

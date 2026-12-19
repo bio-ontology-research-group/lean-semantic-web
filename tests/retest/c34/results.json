@@ -1,0 +1,339 @@
+{
+ "NVCX-14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "an SD-JWT-secured presentation (holder-signed, wrapping an SD-JWT credential) handed to the SD-JWT verifier",
+   "text": "1. issue an SD-JWT credential (vc+sd-jwt)\n2. wrap it in a presentation secured as SD-JWT by the holder (vp+sd-jwt)\n3. verify the presentation token, once under its own presentation media type and once under the credential media type, the only input type that section 5.2 names",
+   "file": "cases/nvcx14_sdjwt.mjs, rs/src/bin/nvcx14.rs"
+  },
+  "impls": [
+   {
+    "tool": "@transmute/verifiable-credentials with @transmute/vc-jwt-sd (JavaScript)",
+    "version": "0.3.4 / 0.1.4",
+    "behaviour": "Verifies an SD-JWT-secured presentation. Its verifier accepts the presentation whether it is labelled as a presentation or as a credential (both labels go through the same SD-JWT check). Note: it follows an earlier draft with media types written vc-ld+sd-jwt / vp-ld+sd-jwt.",
+    "output": "(b) VC-JOSE-COSE layer, holder-secured presentation as application/vp-ld+sd-jwt -> VERIFIED, type = [\"VerifiablePresentation\"]\n(b) same presentation as application/vc-ld+sd-jwt (the only type 5.2 accepts) -> VERIFIED, type = [\"VerifiablePresentation\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-vc-jose-cose (Rust, Spruce)",
+    "version": "ssi 0.16.0, ssi-vc-jose-cose 0.7.0",
+    "behaviour": "Has a separate presentation type with media type application/vp+sd-jwt and verifies the presentation successfully; its credential decoder refuses a presentation token, so a presentation really is handled through a second input type, not the one that section 5.2 names.",
+    "output": "media type constants in the library: application/vc+sd-jwt and application/vp+sd-jwt\nverify credential token as SdJwtVc -> Ok(())\npresentation SD-JWT header: {\"alg\":\"ES256\"}\nverify presentation token as SdJwtVp (media type application/vp+sd-jwt) -> Ok(())\nverify presentation token as SdJwtVc (the only type 5.2 names) -> decoding fails: expected required `VerifiableCredential` type",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both real VC-JOSE-COSE implementations verify SD-JWT-secured presentations (one through a separate vp+sd-jwt input type, one with no media-type gate), so they silently repair the algorithm that, read literally, only accepts vc+sd-jwt."
+ },
+ "NVCX-20": {
+  "effect": "untestable",
+  "reason": "No implementation of VC Forgery Defense 1.0 (witness lists, implicit mode) exists: searched npm, PyPI and crates.io for the package names and by keyword, and the only GitHub repositories with that name hold the specification text itself (HTML). Status-list libraries (digitalbazaar, interop, 4sure, ssi-status) do not implement witnesses, so the index-0 versus witness-index-1 clash cannot be run.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Nothing implements the VC Forgery Defense specification yet (only the specification repositories exist), so the zero-based status index against one-based witness index clash could not be run."
+ },
+ "VC-DATA-INTEGRITY-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "proof options with an extra term that only the document's @context defines; plus the W3C ecdsa-rdfc-2019 example document",
+   "text": "document @context: [credentials/v2, {\"myTerm\": \"https://example.org/a#myTerm\"}]   (variants: .../b#myTerm, or no definition)\nproof options: {type: DataIntegrityProof, cryptosuite: ecdsa-rdfc-2019, created, verificationMethod, proofPurpose, myTerm: \"x\"}\nquestion: is the document's @context used when the proof configuration is canonicalized (step 4), although the algorithm lists only the options as input?",
+   "file": "cases/di_o5_o6_o15_o18.mjs, cases/ssi_ecdsa_rdfc_2019_p256_signature.json"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/data-integrity + ecdsa-rdfc-2019-cryptosuite (JavaScript)",
+    "version": "2.5.0 / 1.3.0",
+    "behaviour": "Copies the document's @context into the proof configuration before canonicalizing it: the extra term takes its meaning from the document's context, and with no definition there it fails.",
+    "output": "- document context defines myTerm as https://example.org/a#myTerm:\n    canonical proof configuration line: _:c14n0 <https://example.org/a#myTerm> \"x\" .\n- document context defines myTerm as https://example.org/b#myTerm:\n    canonical proof configuration line: _:c14n0 <https://example.org/b#myTerm> \"x\" .\n- document context does not define myTerm:\n    ERROR: Safe mode validation error.",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-data-integrity (Rust, Spruce)",
+    "version": "ssi 0.16.0, ssi-data-integrity 0.4.0",
+    "behaviour": "Signing the W3C example document reproduces the specification's example proofValue exactly, which is only possible if the proof configuration is built with the document's @context.",
+    "output": "proofValue produced by ssi: z4KKHqaD4F7GHyLA6f3wK9Eh...  (first character 'z', length 89)\nproofValue in the specification's example: z4KKHqaD4F7GHyLA6f3wK9Eh...\nwhole signed document identical to the specification's example output: true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations pass the document (its @context) into proof configuration, as step 4 needs, although the stated inputs list only the options."
+ },
+ "VC-DATA-INTEGRITY-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a signed credential whose proof.type or proof.cryptosuite is changed, one at a time and both",
+   "text": "proof.type = SomethingElseProof, proof.cryptosuite = ecdsa-rdfc-2019   (type wrong only)\nproof.type = DataIntegrityProof, proof.cryptosuite = ecdsa-rdfc-2099   (cryptosuite wrong only)\nboth wrong\nThe text of 3.2.3 step 1 raises an error only if BOTH are wrong (\"type is not ... and cryptosuite is not ...\").",
+   "file": "cases/di_o5_o6_o15_o18.mjs, cases/ssi_o6_type_wrong.json, cases/ssi_o6_suite_wrong.json"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/data-integrity + jsonld-signatures (JavaScript)",
+    "version": "2.5.0 / 11.6.0",
+    "behaviour": "Rejects the proof when either the type or the cryptosuite is wrong, not only when both are.",
+    "output": "== O6: proof whose type is wrong but cryptosuite right (and the reverse): rejected or accepted?\n- both right (control): proof.type=DataIntegrityProof, proof.cryptosuite=ecdsa-rdfc-2019 -> verified=true\n- type wrong only: proof.type=SomethingElseProof, proof.cryptosuite=ecdsa-rdfc-2019 -> verified=false | Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).\n- cryptosuite wrong only: proof.type=DataIntegrityProof, proof.cryptosuite=ecdsa-rdfc-2099 -> verified=false | Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-data-integrity (Rust, Spruce)",
+    "version": "ssi 0.16.0, ssi-data-integrity 0.4.0",
+    "behaviour": "Rejects the secured document when either the type or the cryptosuite is unknown to it.",
+    "output": "== ok: type = DataIntegrityProof | cryptosuite = ecdsa-rdfc-2019\nverification result: Ok(())\n== type_wrong: type = SomethingElseProof | cryptosuite = ecdsa-rdfc-2019\nverification error: unsupported cryptographic suite SomethingElseProof\n== suite_wrong: type = DataIntegrityProof | cryptosuite = ecdsa-rdfc-2099\nverification error: unsupported cryptographic suite DataIntegrityProof (ecdsa-rdfc-2099)\n== both_wrong: type = SomethingElseProof | cryptosuite = ecdsa-rdfc-2099\nverification error: unsupported cryptographic suite SomethingElseProof",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations reject a proof as soon as either the type or the cryptosuite is wrong (the intended 'or'), not only when both are wrong as the literal 'and' would have it."
+ },
+ "VC-DATA-INTEGRITY-O9": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "base-58 and base-64url encoding of byte strings of every length 0 to 600 (ff-filled, leading zeros, pseudo-random)",
+   "text": "bytes: 0xff repeated n times; 0x000000 then 0xff...; pseudo-random bytes; n = 0..600\nencode with the JavaScript printed with the specification (it computes the buffer size with Math.log, i.e. floating point) and with a library",
+   "file": "cases/cid_vectors.mjs, cases/cid_base.cjs"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript) against the JavaScript printed in CID 1.0",
+    "version": "multiformats 14.0.8",
+    "behaviour": "Produces exactly the same text for all 3606 inputs; the floating-point size estimate was never too small for any length from 1 to 1000 bytes in base 16, 58 or 64.",
+    "output": "compared 3606 encodings, differing: 0\nlengths 1..1000 where the floating-point size is SMALLER than the digits needed: 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The floating-point size formula in the text, although the document demands integer arithmetic, never allocated too little space and gave the same encodings as the library for every tested length."
+ },
+ "VC-DATA-INTEGRITY-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "base-58 decoding of strings with leading '1' characters (leading zero bytes)",
+   "text": "decode 1, 11, 112, 115T, 12VfUX, 5Q, 1LQX (bytes 00, 0000, 000001, 00000102, 0001020304, ff, 00ff00)\nthe text says copy decodedBytes starting at an offset of (number of zeroes + 1)",
+   "file": "cases/cid_vectors.mjs, cases/cid_py.py"
+  },
+  "impls": [
+   {
+    "tool": "multiformats and base58-universal (JavaScript), with the JavaScript printed in CID 1.0",
+    "version": "14.0.8 / 2.0.0",
+    "behaviour": "Return exactly the original bytes including all leading zero bytes; nothing is skipped.",
+    "output": "bytes 0000       enc 11       spec-JS-decode 0000       multiformats 0000       base58-universal 0000\nbytes 000001     enc 112      spec-JS-decode 000001     multiformats 000001     base58-universal 000001\nbytes 00000102   enc 115T     spec-JS-decode 00000102   multiformats 00000102   base58-universal 00000102\nbytes 00ff00     enc 1LQX     spec-JS-decode 00ff00     multiformats 00ff00     base58-universal 00ff00",
+    "cluster": "A"
+   },
+   {
+    "tool": "base58 and py-multibase (Python)",
+    "version": "2.2.0 / 2.1.0",
+    "behaviour": "Return exactly the original bytes including all leading zero bytes.",
+    "output": "bytes 0000       base58 11       base58.b58decode 0000       py-multibase decode 0000\nbytes 000001     base58 112      base58.b58decode 000001     py-multibase decode 000001\nbytes 00000102   base58 115T     base58.b58decode 00000102   py-multibase decode 00000102\nbytes 00ff00     base58 1LQX     base58.b58decode 00ff00     py-multibase decode 00ff00",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every decoder, and the JavaScript printed with the algorithm, keeps all leading zero bytes; a literal 'plus 1' offset would drop one, so the text's 'plus 1' is simply wrong and implementations ignore it."
+ },
+ "VC-DATA-INTEGRITY-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "a secured document without a proof, with a non-map proof, and a document with a term that JSON-LD would drop",
+   "text": "(1) secured document with the proof removed\n(2) \"proof\": \"not-a-proof\"\n(3) credential with an extra property undefinedTermXyz that no @context defines\nthe text wants error type PARSING_ERROR for (1)/(2) and DATA_LOSS_DETECTION_ERROR for (3), neither of which is in the error list of 4.7",
+   "file": "cases/di_o5_o6_o15_o18.mjs, cases/ssi_o15_noproof.json, cases/ssi_o15_stringproof.json, cases/ssi_o15_undefined_sign.json"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/data-integrity + jsonld-signatures (JavaScript)",
+    "version": "2.5.0 / 11.6.0",
+    "behaviour": "Reports its own error names (VerificationError, jsonld.ValidationError); never uses the names PARSING_ERROR or DATA_LOSS_DETECTION_ERROR. It does refuse to sign a document whose term would be dropped.",
+    "output": "- secured document without a proof: verified=false | error name=VerificationError message=No matching proofs found in the given document.\n- proof is not a map (a string): verified=false | error name=VerificationError message=Did not verify any proofs; insufficient proofs matched the acceptable suite(s) and required purpose(s).\n- document with an undefined term: signing raised error name=jsonld.ValidationError code=undefined message=Safe mode validation error.",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-data-integrity (Rust, Spruce)",
+    "version": "ssi 0.16.0, ssi-data-integrity 0.4.0",
+    "behaviour": "Reports its own error values (Proof(Missing), a parse failure); never uses the two names. Unrelated to the flaw: it signs the document with the undefined term without any error.",
+    "output": "== noproof\nverification result: Err(Proof(Missing))\ninput could not be read as a Data Integrity secured document: invalid type: string \"not-a-proof\", expected Data-Integrity proof\nverification result: Err(Proof(Signature))\nproofValue produced by ssi: zDwk3rnpc5pLYyg2rHbCFBpZ...  (first character 'z', length 88)\nwhole signed document identical to the specification's example output: false",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The tools differ in whether dropped data is detected at all (not about the error names); neither conveys either of the two error types named in the text.",
+  "summary": "No tested implementation uses the error types PARSING_ERROR or DATA_LOSS_DETECTION_ERROR, so the missing entries in the error list have no visible effect; one tool does not even detect dropped data, which is a separate matter."
+ },
+ "VC-DATA-INTEGRITY-O16": {
+  "effect": "untestable",
+  "reason": "Proof chains (previousProof) are not implemented in the software found: jsonld-signatures 11.6.0 with @digitalbazaar/data-integrity 2.5.0 only carries the term in a JSON-LD context file, ssi 0.16.0 (ssi-data-integrity 0.4.0) has no code for it, and trustbloc vc-go 1.3.5 only declares a PreviousProof struct field; none of them runs Add Proof Set/Chain or the check in step 5. The flaw is also wording only (elements are ids, not maps).",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software implements verifying proof chains, so the wording slip about previousProof elements could not be run."
+ },
+ "VC-DATA-INTEGRITY-O17": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the Context Validation algorithm of section 4.6 (validated/validatedDocument, recompact) was found: searched the source of @digitalbazaar/data-integrity 2.5.0, ecdsa suites, @digitalbazaar/vc 7.3.0, ssi 0.16.0 and trustbloc vc-go 1.3.5 for it (no match). The text also never names an error type, which no input can show.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software implements the context validation algorithm, so its subtree and result-name slips could not be run."
+ },
+ "VC-DATA-INTEGRITY-O19": {
+  "effect": "untestable",
+  "reason": "Purely editorial wrong cross-reference (Section 4.1 instead of 4.2); no input can show it. Checked against the saved texts: 4.1 is Processing Model, 4.2 is Add Proof (evidence in the saved output).",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The section number points to 4.1 where Add Proof is 4.2; a purely editorial cross-reference that no software input can show."
+ },
+ "VC-DATA-INTEGRITY-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a credential signed by a key that its controller lists only under 'authentication', verified as 'assertionMethod'",
+   "text": "controller document: {\"id\": ..#9, \"authentication\": [\"..#9#key-1\"]}   (no assertionMethod)\nproof.proofPurpose = assertionMethod  -> verify\nproof.proofPurpose = authentication   -> verify\nquestion: which verification relationship does 'Retrieve Verification Method' use?",
+   "file": "cases/di_o5_o6_o15_o18.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/data-integrity + jsonld-signatures (JavaScript)",
+    "version": "2.5.0 / 11.6.0",
+    "behaviour": "Takes the verification relationship from the proof's own proofPurpose: the key is refused for assertionMethod and accepted for authentication.",
+    "output": "- proofPurpose=assertionMethod, key listed only under authentication -> verified=false | Verification method \"https://example.edu/issuers/9#key-1\" not authorized by controller for proof purpose \"assertionMethod\".\n- proofPurpose=authentication, same key listed under authentication -> verified=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one implementation that checks the controller document uses the proof's proofPurpose as the missing relationship (only one such implementation was tested; the Rust library takes keys from a supplied table and does not check relationships)."
+ },
+ "VC-DATA-INTEGRITY-O26": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "an ecdsa-sd-2023 base proof and a derived proof; the W3C example input and key",
+   "text": "sign the W3C vc-di-ecdsa example credential with ecdsa-sd-2023, then (JavaScript) derive a proof\nlook at proofValue: one multibase layer ('u' + base64url of the CBOR) or the text's 'base64-url-encoded Multibase value' applied once more on top of 3.6.5's already u-prefixed string",
+   "file": "cases/di_o26_o27.mjs, cases/ssi_ecdsa_sd_2023_signature.json"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/ecdsa-sd-2023-cryptosuite (JavaScript)",
+    "version": "3.4.1",
+    "behaviour": "proofValue is a single 'u' multibase string; decoding it once gives the CBOR bytes (d95d00 / d95d01), nothing is encoded twice; the derived proof verifies.",
+    "output": "O26 base proof (3.5.2): proofValue starts \"u2V0AhVh\", first char \"u\"; decoded once the bytes start d95d00 (CBOR tag d95d00 = base, d95d01 = derived); second char of proofValue after decoding once is not \"u\": true\nO26 derived proof (3.6.1): proofValue starts \"u2V0BhVh\", first char \"u\"; decoded once the bytes start d95d01 (CBOR tag d95d00 = base, d95d01 = derived); second char of proofValue after decoding once is not \"u\": true\nO26 derived proof verifies (single multibase layer): true",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-data-integrity-suites, ecdsa-sd-2023 (Rust, Spruce)",
+    "version": "ssi 0.16.0, suites 0.4.0",
+    "behaviour": "Produces a single-layer proofValue, byte for byte the same as the specification's own example document.",
+    "output": "== ssi_ecdsa_sd_2023_signature\nproofValue produced by ssi: u2V0AhVhAkWKMO8zpRmfcUMk...  (first character 'u', length 1596)\nproofValue in the specification's example: u2V0AhVhAkWKMO8zpRmfcUMk...\nwhole signed document identical to the specification's example output: true\nproofValue produced by ssi: z4KKHqaD4F7GHyLA6f3wK9Eh...  (first character 'z', length 89)\nproofValue in the specification's example: z4KKHqaD4F7GHyLA6f3wK9Eh...\nwhole signed document identical to the specification's example output: true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both implementations encode proofValue once (and one reproduces the specification's example exactly), so step 6 is silently read as 'use the string from 3.6.5'."
+ },
+ "VC-DATA-INTEGRITY-O27": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "a graph with one subject and six blank-node objects, HMAC-relabelled with the same key",
+   "text": "<https://example.org/s> <https://example.org/v#p> _:b0 .  ... _:b5\n_:b0 <https://example.org/v#q> \"a\" .  ... \"f\"\nHMAC key: 32 bytes of 0x07; relabel as in ECDSA 3.4.1 (createHmacIdLabelMapFunction), then 'produce the canonical N-Quads as an array of N-Quad strings'",
+   "file": "cases/di_o26_o27.mjs, rs/src/bin/o27.rs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/di-sd-primitives (JavaScript)",
+    "version": "3.3.0",
+    "behaviour": "Relabels, then sorts the N-Quad strings as text: all the lines starting with the subject IRI come before the lines starting with a blank node.",
+    "output": "O27 library output after relabelling, in the order returned:\n<https://example.org/s> <https://example.org/v#p> _:u6JH2rvNyRZ_5MU7-vAqQ_UEz0qy\n<https://example.org/s> <https://example.org/v#p> _:uRJcc11cdzN0LZV7gXRKPC9pakpe\n<https://example.org/s> <https://example.org/v#p> _:uh6TOgXUJ7o5ef_XiEO_nWrahE8h\n_:u6JH2rvNyRZ_5MU7-vAqQ_UEz0qy8KlcDGh8nMfNlops <https://example.org/v#q> \"b\" .\n_:uRJcc11cdzN0LZV7gXRKPC9pakpejGBz5UI5cg3e1zi0 <https://example.org/v#q> \"c\" .\nO27 library output is sorted after relabelling: true",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-di-sd-primitives (Rust, Spruce)",
+    "version": "0.3.0",
+    "behaviour": "Also relabels and re-sorts, but by its internal quad ordering: the lines with a blank-node subject come first, then the lines with the IRI subject, the opposite order.",
+    "output": "output of label_replacement_canonicalize_nquads, in the order returned:\n_:u6JH2rvNyRZ_5MU7-vAqQ_UEz0qy8KlcDGh8nMfNlops <https://example.org/v#q> \"b\"\n_:uRJcc11cdzN0LZV7gXRKPC9pakpejGBz5UI5cg3e1zi0 <https://example.org/v#q> \"c\"\n_:uh6TOgXUJ7o5ef_XiEO_nWrahE8hSzu7Fg2Xf4F2Qewk <https://example.org/v#q> \"d\"\n<https://example.org/s> <https://example.org/v#p> _:u6JH2rvNyRZ_5MU7-vAqQ_UEz0qy8KlcDGh8nMfNlops\n<https://example.org/s> <https://example.org/v#p> _:uRJcc11cdzN0LZV7gXRKPC9pakpejGBz5UI5cg3e1zi0\noutput is sorted (as text) after relabelling: false",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Same labels, same lines, but the array comes out in a different order (IRI-subject lines first versus blank-node-subject lines first), because the text does not say whether or how the relabelled N-Quads are sorted.",
+  "summary": "With an identical HMAC key the two implementations produce the same relabelled N-Quads in a different order, since the specification never says how to sort after relabelling; the order changes the hashes that are signed."
+ },
+ "VC-EXTRAS-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "dereferencing and resolving a DID URL whose method has no resolver configured",
+   "text": "did:nosuchmethod:abc\ndid:nosuchmethod:abc#key-1\ndid:nosuchmethod:abc/some/path\nresolver set: empty (or only did:key)",
+   "file": "cases/did_nomethod.mjs, rs/src/bin/didr.rs"
+  },
+  "impls": [
+   {
+    "tool": "did-resolver (DIF, JavaScript)",
+    "version": "6.0.0",
+    "behaviour": "Returns an error result 'unsupportedDidMethod' with no DID document.",
+    "output": "[did-resolver] resolve did:nosuchmethod:abc -> {\"didResolutionMetadata\":{\"error\":\"unsupportedDidMethod\"},\"didDocument\":null,\"didDocumentMetadata\":{}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "did-url-dereferencer (GoPlausible, JavaScript)",
+    "version": "commit 64bae9c",
+    "behaviour": "Dereferencing fails with DEREFERENCING_ERROR_RESOLUTION_ERROR after step 5.1.1.",
+    "output": "[did-url-dereferencer] dereference did:nosuchmethod:abc#key-1 -> {\"status\":\"failed\",\"error\":{\"name\":\"DEREFERENCING_ERROR_RESOLUTION_ERROR\"},\"trace\":[\"5.1.1 Prepare for Resolution\",\"5.1.2 Resolve the DID\"]}",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-dids (Rust, Spruce)",
+    "version": "0.5.0",
+    "behaviour": "Resolving and dereferencing fail with 'DID method not supported'.",
+    "output": "resolve did:nosuchmethod:abc -> Err(\"DID method `nosuchmethod` not supported\")\ndereference did:nosuchmethod:abc#key-1 -> Err(\"DID resolution failed: DID method `nosuchmethod` not supported\")",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three tools fail with an unsupported-method error when no resolver exists for the DID's method, supplying the outcome the step leaves open."
+ },
+ "VC-EXTRAS-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "statusMessage lists with 0xA / 0xa / 0x0A, leading zeros, duplicates and the wrong number of entries",
+   "text": "statusSize 4, status value 10, entry written \"0xa\" / \"0xA\" / \"0x0a\"\nstatusSize 1, entries \"0x1\" and \"0x1\" (duplicate), or \"0x0\" and \"0x00\"\nstatusSize 4 with only 3 messages (16 needed)",
+   "file": "cases/bsl_o11_4sure.mjs, rs/src/bin/bsl.rs"
+  },
+  "impls": [
+   {
+    "tool": "@4sure-tech/vc-bitstring-status-lists (JavaScript)",
+    "version": "0.1.0",
+    "behaviour": "Finds a message only by exact text match with the lower-case, unpadded form: '0xA' and '0x0a' find nothing; duplicates: the first wins; too few entries accepted. (It reads the property named 'id' rather than the specification's 'status', an unrelated difference.)",
+    "output": "value 10, entry written \"0xa\"                                      status value 10 -> statusMessage: {\"id\":\"0xa\",\"message\":\"lower\"}\nvalue 10, entry written \"0xA\" (upper case hex digit)               status value 10 -> statusMessage: undefined\nvalue 10, entry written \"0x0a\" (leading zero)                      status value 10 -> statusMessage: undefined\nvalue 1, two entries \"0x1\" and \"0x1\" (duplicate), first wins?      status value 1 -> statusMessage: {\"id\":\"0x1\",\"message\":\"first\"}\nvalue 1, only 3 entries for statusSize 4 (needs 16): accepted?     status value 1 -> statusMessage: {\"id\":\"0x1\",\"message\":\"b\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "ssi-status (Rust, Spruce)",
+    "version": "0.8.1",
+    "behaviour": "Reads each status as a number, so '0xa', '0xA', '0x0a' and '0x000000a' are the same value; accepts duplicates and the wrong number of entries; refuses a missing 0x prefix.",
+    "output": "statusSize 4, one message written \"0xA\" (upper case): ACCEPTED, messages read as numbers [10]\nstatusSize 4, one message written \"0x0a\" (leading zero): ACCEPTED, messages read as numbers [10]\nstatusSize 4, one message written \"a\" (no 0x prefix): REJECTED: missing `0x` prefix\nstatusSize 1, two messages \"0x1\" and \"0x1\" (duplicate value): ACCEPTED, messages read as numbers [1, 1]\nstatusSize 4, only 3 messages (16 needed): ACCEPTED, messages read as numbers [0, 1, 2]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "For the same message written '0xA' or '0x0a' one tool treats it as the same status as '0xa', the other as a different, unmatched one, because the text does not say whether hex digits are case-insensitive or may have leading zeros.",
+  "summary": "One library matches status messages as exact text and the other as numbers, so '0xA' or '0x0a' is found by one and missed by the other; neither checks for duplicate or missing values."
+ }
+}

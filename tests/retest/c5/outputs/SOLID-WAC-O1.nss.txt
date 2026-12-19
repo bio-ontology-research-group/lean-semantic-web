@@ -1,0 +1,13 @@
+# node-solid-server (solid-server) 6.0.0; one server run per user via --force-user; ACLs in cases/nss
+== alice: O1 group #hasMember: GET /o1/r-hasMember.txt as alice -> 200
+== alice: O1 group #member: GET /o1/r-member.txt as alice -> 403
+== alice: O1 group #untyped: GET /o1/r-untyped.txt as alice -> 403
+== bob: O1 group #hasMember: GET /o1/r-hasMember.txt as bob -> 403
+== bob: O1 group #member: GET /o1/r-member.txt as bob -> 403
+== bob: O1 group #untyped: GET /o1/r-untyped.txt as bob -> 403
+== anonymous: O1 group #hasMember: GET /o1/r-hasMember.txt as anonymous -> 401
+== anonymous: O1 group #member: GET /o1/r-member.txt as anonymous -> 401
+== anonymous: O1 group #untyped: GET /o1/r-untyped.txt as anonymous -> 401
+== admin: O1 group #hasMember: GET /o1/r-hasMember.txt as admin -> 200
+== admin: O1 group #member: GET /o1/r-member.txt as admin -> 200
+== admin: O1 group #untyped: GET /o1/r-untyped.txt as admin -> 200

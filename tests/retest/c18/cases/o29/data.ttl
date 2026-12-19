@@ -1,0 +1,5 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ex: <http://example.org/> .
+ex:doc dct:provenance ex:statement .
+ex:book dct:isFormatOf ex:original .

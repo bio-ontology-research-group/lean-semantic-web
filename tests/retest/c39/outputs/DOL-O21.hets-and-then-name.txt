@@ -1,0 +1,10 @@
+Reading file file://<work>/cases/o21e.dol
+Analyzing library o21e
+logic OWL serialization Manchester
+Analyzing spec P1
+Analyzing spec P5
+file://<work>/cases/o21e.dol:9.3-15.1:
+*** Error:
+unknown Class: 'P1'
+hets-server: user error (Stopped due to errors)
+exit=1

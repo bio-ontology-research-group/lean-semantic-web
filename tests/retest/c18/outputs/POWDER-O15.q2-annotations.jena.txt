@@ -1,0 +1,2 @@
+( ?p = <http://www.w3.org/2007/05/powder-s#logo> ) ( ?o = <http://authority.example.org/icon.png> )
+( ?p = <http://www.w3.org/2007/05/powder-s#text> ) ( ?o = "Everything on example.com is red and square" )

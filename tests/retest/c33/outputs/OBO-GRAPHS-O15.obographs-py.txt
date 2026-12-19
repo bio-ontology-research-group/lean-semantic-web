@@ -1,0 +1,1 @@
+obographs-py Graph fields: ['id', 'meta', 'nodes', 'edges', 'equivalentNodesSets', 'logicalDefinitionAxioms', 'domainRangeAxioms', 'propertyChainAxioms']

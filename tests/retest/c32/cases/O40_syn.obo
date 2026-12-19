@@ -1,0 +1,20 @@
+format-version: 1.4
+ontology: t40
+
+[Term]
+id: T:0000001
+name: heart
+
+[Term]
+id: T:0000002
+name: cardiac organ
+synonym: "heart" EXACT []
+
+[Term]
+id: T:0000003
+name: lung
+synonym: "pulmo" EXACT []
+
+[Term]
+id: T:0000004
+name: pulmo

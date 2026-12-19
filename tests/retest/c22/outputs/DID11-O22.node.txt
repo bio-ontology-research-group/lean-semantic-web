@@ -1,0 +1,2 @@
+## node JSON.parse
+SyntaxError: Unexpected token ']', ..."

@@ -1,0 +1,10 @@
+Reading file file://<work>/cases/o21d.dol
+Analyzing library o21d
+logic OWL serialization Manchester
+Analyzing spec P1
+Analyzing spec P2
+Analyzing spec P3
+Writing file: <work>/cases/gen/o21d_P1.th
+Writing file: <work>/cases/gen/o21d_P2.th
+Writing file: <work>/cases/gen/o21d_P3.th
+exit=0

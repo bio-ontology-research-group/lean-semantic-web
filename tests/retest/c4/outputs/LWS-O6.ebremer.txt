@@ -1,0 +1,11 @@
+$ POST resource with BOTH type links
+HTTP/1.1 409 Conflict
+Date: Sat, 19 Dec 2026 08:56:50 GMT
+Allow: GET, HEAD, OPTIONS, POST, PUT, DELETE
+$ GET container
+{"@context":"https://www.w3.org/ns/lws/v1","id":"http://localhost:8080/notes/","type":"Container","totalItems":1,"items":[{"type":"DataResource","id":"http://localhost:8080/notes/list.txt","representations":[{"format":"text/plain","size":9}],"modified":"2026-12-19T08:56:48.002070162Z"}]}
+Cache-Control: private, no-store
+Content-Type: application/problem+json;charset=utf-8
+Content-Length: 215
+
+{"type":"about:blank","title":"Conflict","status":409,"detail":"A container's representation is its membership and is managed by this storage; POST or PUT the members instead: http://localhost:8080/notes/both.txt/"}

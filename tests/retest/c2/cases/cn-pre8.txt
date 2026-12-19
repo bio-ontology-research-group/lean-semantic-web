@@ -1,0 +1,34 @@
+HEAD /resource/a HTTP/1.1
+Accept: text/turtle
+[more request headers]
+
+---
+
+HTTP/1.1 200 OK
+Content-Type: text/turtle
+Content-Location: http://example.org/resource/a.prof1.ttl
+Link: <urn:example:profile:x>; rel="profile"
+Link:
+  <http://example.org/resource/a.prof1.ttl>;
+          rel="canonical";
+          type="text/turtle";
+          formats="urn:example:profile:x",
+  <http://example.org/resource/a>;
+          rel="alternate";
+          type="text/turtle";
+          formats="urn:example:profile:y",
+  <http://example.org/resource/a.prof1.xml>;
+          rel="alternate";
+          type="application/xml";
+          formats="urn:example:profile:x",
+  <http://example.org/resource/a>;
+          rel="alternate";
+          type="application/xml";
+          formats="urn:example:profile:y",
+  <http://example.org/resource/a>;
+          rel="alternate";
+          type="text/html"
+[more response headers]
+
+[In the Link header, Content-Location URIs are only used as context
+URIs for resources conforming to profile urn:example:profile:x]

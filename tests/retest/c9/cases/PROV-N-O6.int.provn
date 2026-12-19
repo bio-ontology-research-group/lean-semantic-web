@@ -1,0 +1,4 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:e1, [ex:a = 1234, ex:b = "1234" %% xsd:integer, ex:c = "1234" %% xsd:int, ex:d = "abc", ex:e = 'ex:value'])
+endDocument

@@ -1,0 +1,1 @@
+ROBOT graph keys: ['id', 'nodes', 'equivalentNodesSets', 'logicalDefinitionAxioms', 'domainRangeAxioms', 'propertyChainAxioms'] | graph meta: None | logicalDefinitionAxioms at graph level: 1

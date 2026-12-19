@@ -1,0 +1,499 @@
+{
+ "NQSX-3": {
+  "effect": "untestable",
+  "reason": "The conflict needs a server that reads the version media-type parameter or the VERSION directive; none does. Apache Jena Fuseki 6.3.0 and Oxigraph server 0.5.14 (the open-source servers that accept the 1.2 triple-term syntax) answer all 12 combinations of directive (none, 1.1, 1.2) and parameter (none, 1.1, 1.2, 9.9) identically with HTTP 200 and the same result; RDF4J server and rdflib do not parse the VERSION directive at all.",
+  "input": {
+   "label": "query with VERSION directive plus Content-Type version parameter",
+   "text": "VERSION \"1.1\"\nSELECT * WHERE { ?r <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( ?s ?p ?o )>> }\n# sent with Content-Type: application/sparql-query;version=1.2 (also none, 1.1, 9.9); same with VERSION \"1.2\"",
+   "file": "cases/NQSX-3.dir11.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena Fuseki",
+    "version": "6.3.0",
+    "behaviour": "Accepted every combination of VERSION directive and version parameter, including the made-up version 9.9, and ran the query; the version was never looked at.",
+    "output": "query=dir11 content-type='application/sparql-query;version=1.2' -> HTTP 200 { \"head\": { \"vars\": [ \"r\" , \"s\" , \"p\" , \"o\" ] } , \"results\": { \"bindings\": [ ] }}\nquery=dir11 content-type='application/sparql-query;version=9.9' -> HTTP 200 { \"head\": { \"vars\": [ \"r\" , \"s\" , \"p\" , \"o\" ] } , \"results\": { \"bindings\": [ ] }}\nquery=dir12 content-type='application/sparql-query;version=1.1' -> HTTP 200 { \"head\": { \"vars\": [ \"r\" , \"s\" , \"p\" , \"o\" ] } , \"results\": { \"bindings\": [ ] }}",
+    "cluster": "A"
+   },
+   {
+    "tool": "Oxigraph server",
+    "version": "0.5.14",
+    "behaviour": "Same: every combination returned HTTP 200 and the same result; neither the directive nor the parameter changed anything.",
+    "output": "query=dir11 content-type='application/sparql-query;version=1.2' -> HTTP 200 {\"head\":{\"vars\":[\"o\",\"p\",\"r\",\"s\"]},\"results\":{\"bindings\":[]}}\nquery=dir11 content-type='application/sparql-query;version=9.9' -> HTTP 200 {\"head\":{\"vars\":[\"o\",\"p\",\"r\",\"s\"]},\"results\":{\"bindings\":[]}}\nquery=dir12 content-type='application/sparql-query;version=1.1' -> HTTP 200 {\"head\":{\"vars\":[\"o\",\"p\",\"r\",\"s\"]},\"results\":{\"bindings\":[]}}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No server we could run reads the version parameter or the VERSION directive, so the opposite precedence rules of the Query and Protocol drafts cannot be observed."
+ },
+ "NQSX-4": {
+  "effect": "untestable",
+  "reason": "The defect is in a media-type registration form (\"Optional parameters: None\") and has no software behaviour of its own; the only observable part, whether servers use a version parameter on the JSON results type, shows nothing because neither open-source server that was run (Jena Fuseki 6.3.0, Oxigraph 0.5.14) reads it.",
+  "input": {
+   "label": "request for JSON results with a version parameter in Accept",
+   "text": "Accept: application/sparql-results+json;version=1.2\n(also version=9.9, and no parameter) on POST of SELECT * WHERE { ?s ?p ?o }",
+   "file": "cases/NQSX-3.plain11.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena Fuseki",
+    "version": "6.3.0",
+    "behaviour": "Ignored the version parameter; answered with the plain JSON results type (plus a charset parameter) for every request.",
+    "output": "Accept: application/sparql-results+json;version=1.2\nContent-Type: application/sparql-results+json; charset=utf-8",
+    "cluster": "A"
+   },
+   {
+    "tool": "Oxigraph server",
+    "version": "0.5.14",
+    "behaviour": "Ignored the version parameter; answered with the plain JSON results type for every request.",
+    "output": "Accept: application/sparql-results+json;version=1.2\nHTTP/1.1 200 OK",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The registration text cannot be tested on software: the servers neither offer nor reject a version parameter on the JSON results type."
+ },
+ "NQSX-5": {
+  "effect": "untestable",
+  "reason": "The defective definition belongs to the SPARQL 1.2 Entailment Regimes document; no open-source implementation of those regimes with triple terms exists (looked at: Apache Jena inference models, RDF4J RDFS inferencer, Corese, Oxigraph, rdflib/owlrl: they offer reasoners, not the 1.2 entailment regimes). Only the Query-level side could be run: Fuseki and Oxigraph accept a literal subject and variables inside a triple term, both of which lie outside the set in the Entailment document.",
+  "input": {
+   "label": "triple patterns outside the Entailment set",
+   "text": "SELECT * WHERE { \"lit\" ?p ?o }\nSELECT * WHERE { ?r <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( ?s <http://ex/p> ?o )>> }",
+   "file": "cases/NQSX-5.nested.rq"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena Fuseki",
+    "version": "6.3.0",
+    "behaviour": "Accepted both patterns as ordinary SPARQL 1.2 queries (no entailment involved).",
+    "output": "fuseki litsubj -> HTTP 200 { \"head\": { \"vars\": [ \"p\" , \"o\" ] } , \"results\": { \"bindings\": [ ] }}\nfuseki nested -> HTTP 200 { \"head\": { \"vars\": [ \"r\" , \"s\" , \"o\" ] } , \"results\": { \"bindings\": [ ] }}",
+    "cluster": "A"
+   },
+   {
+    "tool": "Oxigraph server",
+    "version": "0.5.14",
+    "behaviour": "Accepted both patterns as ordinary SPARQL 1.2 queries (no entailment involved).",
+    "output": "oxigraph litsubj -> HTTP 200 {\"head\":{\"vars\":[\"o\",\"p\"]},\"results\":{\"bindings\":[]}}\noxigraph nested -> HTTP 200 {\"head\":{\"vars\":[\"o\",\"r\",\"s\"]},\"results\":{\"bindings\":[]}}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The entailment-regime definition itself could not be tested because no implementation exists; the SPARQL engines run exactly the patterns that the Entailment document's set leaves out, which fits the document's own rule that the Query definitions win."
+ },
+ "NQSX-9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "LD Patch Example 1 graph with a Bind of ?event followed by an Add of a marker triple",
+   "text": "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix schema: <http://schema.org/> .\n@prefix ex: <http://example.org/vocab#> .\nBind ?event <#> / schema:performerIn [ / schema:url = <https://www.w3.org/2012/ldp/wiki/F2F5> ]  .\nAdd { ?event ex:probe \"this is the node ?event is bound to\" } .",
+   "file": "cases/NQSX-9/probe.ldp"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python reference implementation, run after mechanical Python 3 fixes)",
+    "version": "0.9, rdflib 7.6.0",
+    "behaviour": "Bound ?event to the node whose url is the F2F5 page, which is _:b1 in Example 1, not _:b2 as the prose says; the marker triple landed on the F2F5 node and the TED node was left alone.",
+    "output": "performerIn node with name ['F2F5 - Linked Data Platform'] -> [('ex:probe', 'this is the node ?event is bound to')]\nperformerIn node with name ['TED 2009'] -> [('rdf:type', 'http://schema.org/Event'), ('schema1:startDate', '2009-02-04')]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only LD Patch implementation we could run (the 2015 reference code, which needed Python 3 syntax fixes first) binds ?event to the F2F5 node as the examples do, so the prose naming _:b2 is simply wrong; it was the only implementation found."
+ },
+ "NQSX-11": {
+  "effect": "untestable",
+  "reason": "Custom list-parameter functions (sh:ListParameterExpressionFunction) used from SPARQL are implemented nowhere: the only SHACL 1.2 engine found, semops-wasm 0.35.0, stops with 'custom function ... is not supported'; Jena SHACL 6.3.0, pySHACL 0.40.2 and TopBraid SHACL 1.5.0 have no node-expression functions (class and source search).",
+  "input": {
+   "label": "function declared with sh:bodyExpression and called in a SPARQL constraint",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix ex: <http://example.org/> .\nex:instanceCount\n\ta sh:ListParameterExpressionFunction ;\n\trdfs:subClassOf sh:ListParameterExpression ;\n\tsh:bodyExpression [ shnex:count [ shnex:instancesOf [ shnex:arg 0 ] ] ] ;\n\tsh:parameter [ a sh:Parameter ; sh:path shnex:arg0 ; sh:name \"class\" ; sh:nodeKind sh:IRI ] .\nex:S a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:sparql [ sh:prefixes ex: ; sh:message \"instanceCount(ex:Thing) = 2\" ;\n    sh:select \"\"\"SELECT $this WHERE { FILTER (<http://example.org/instanceCount>(<http://example.org/Thing>) = 2) }\"\"\" ] .",
+   "file": "cases/NQSX-11/shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm",
+    "version": "0.35.0",
+    "behaviour": "Refused to run the shapes: the custom function call is reported as not supported.",
+    "output": "ERROR SPARQL error: The custom function <http://example.org/instanceCount> is not supported",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Nobody implements these SHACL 1.2 custom functions yet, so whether the evaluation starts from the function resource or its body cannot be observed."
+ },
+ "SHACL12-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "class declared only as sh:ShapeClass, with and without the vocabulary's subclass triples",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:Person a sh:ShapeClass ;\n  sh:property [ sh:path ex:name ; sh:minCount 1 ] .",
+   "file": "cases/SHACL12-O1/shapes-bare.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Treated ex:Person as a shape with an implicit class target even though the graph has no subclass triples, and reported ex:alice (no name).",
+    "output": "semops-wasm 0.35.0 shapeCount 2\nconforms false results 1\n{\"focusNode\":\"http://example.org/alice\",\"path\":\"http://example.org/name\",\"severity\":\"http://www.w3.org/ns/shacl#Violation\",\"sourceShape\":\"_:0_b0\",\"com",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Did not see a shape (does not know sh:ShapeClass); conforms. With the subclass triples added it does validate and reports ex:alice.",
+    "output": "    sh:conforms true .",
+    "cluster": "B"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Conforms (no shape) with the class alone, and also with the subclass triples added; only an explicit rdfs:Class plus sh:NodeShape typing makes it validate.",
+    "output": "  sh:conforms  true",
+    "cluster": "B"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Conforms (no shape) with the class alone; with the subclass triples added it validates and reports ex:alice.",
+    "output": "  sh:conforms  true",
+    "cluster": "B"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Stops with 'No SHACL shapes found' for the class alone.",
+    "output": "Error: No SHACL shapes found in the input file(s).",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The one SHACL 1.2 engine adds the vocabulary's subclass triples itself and so treats a bare sh:ShapeClass as a shape; the SHACL 1.0 engines (which lack the 1.2 class) see no shape unless the triples are present.",
+  "summary": "Read literally, a graph that only says 'a sh:ShapeClass' without the subclass triples defines no shape, but the only SHACL 1.2 engine we found silently supplies those triples and validates; the 1.0 engines simply do not know the class (and Jena ignores even the explicit subclass triples)."
+ },
+ "SHACL12-O2": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "where target whose shape has no triples at all, versus an explicitly declared empty shape",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ;\n  sh:targetWhere ex:Empty ;\n  sh:property [ sh:path ex:name ; sh:minCount 1 ] .",
+   "file": "cases/SHACL12-O2/shapes-empty-iri.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "The undeclared (no-triples) where shape produced no targets at all, for an IRI and for an empty blank node; once the same IRI is declared as sh:NodeShape it targets every node of the data graph (5 results).",
+    "output": "=== cases/SHACL12-O2/shapes-empty-iri.ttl\nconforms true results 0\n=== cases/SHACL12-O2/shapes-explicit-empty.ttl\nconforms false results 5",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only SHACL 1.2 engine does what the literal text implies: a value of sh:targetWhere that has no triples is not a shape and selects nothing, while an explicitly declared empty shape selects every node, so the omission in the list of shapes matters in practice."
+ },
+ "SHACL12-O4": {
+  "effect": "untestable",
+  "reason": "The only SHACL 1.2 engine found (semops-wasm 0.35.0) does not carry out the passage: a path-values expression over an IRI never adds sh:values of other property shapes, whichever way the property shape is attached (own target, parent target, nested sh:node), so no reading of 'has n as a focus node' is exercised. No other implementation of node expressions exists.",
+  "input": {
+   "label": "path-values expression over ex:derived with derived values given by sh:values at another property shape",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .\n@prefix ex: <http://example.org/> .\nex:C a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:property [ sh:path ex:copy ; sh:minCount 1 ; sh:values [ shnex:pathValues ex:derived ] ] .\nex:PD a sh:PropertyShape ; sh:path ex:derived ; sh:values \"v\" .\n\nex:N a sh:NodeShape ; sh:targetNode ex:a ; sh:property ex:PD .",
+   "file": "cases/SHACL12-O4/shapes-parent-target.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Reported a missing value for ex:copy in every configuration (property shape on a targeted parent, with its own target, nested via sh:node, unrelated), i.e. never included the derived value; constant sh:values and path values over real data triples did work.",
+    "output": "=== cases/SHACL12-O4/shapes-parent-target.ttl (data.ttl: only ex:a a ex:Thing)\nconforms false results 1\n=== control: constant sh:values on the checked property itself\n=== control: pathValues over a real data triple (data-p.ttl has ex:a ex:derived \"real\")",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The engine ignores the derived-value step of path-values expressions altogether, so the unclear notion of a property shape 'having n as a focus node' never comes into play."
+ },
+ "SHACL12-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "sh:sparql constraint with severity Warning inside and severity Info on the reifier of the sh:sparql triple",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:sparql [ sh:severity sh:Warning ;\n    sh:message \"sparql constraint fires\" ;\n    sh:select \"\"\"SELECT $this WHERE { $this a <http://example.org/Thing> }\"\"\" ] {| sh:severity sh:Info |} .",
+   "file": "cases/SHACL12-O5/shapes-both.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "With both present the result severity was Warning (the SPARQL constraint's own); the reifier's severity was ignored for sh:sparql (reifier alone gave the default Violation), although the same engine honours a reifier severity on Core constraints such as sh:minCount (Info).",
+    "output": "=== cases/SHACL12-O5/shapes-both.ttl\n{\"focusNode\":\"http://example.org/a\",\"value\":\"http://example.org/a\",\"severity\":\"http://www.w3.org/ns/shacl#Warning\",\"sourceShape\":\"http://exa\n=== cases/SHACL12-O5/shapes-reifier.ttl\n=== cases/SHACL12-O5/ctrl-core-reifier.ttl",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Ignored both severities (SHACL 1.0 engine) and reported Violation.",
+    "output": "  sh:conforms  false;\n                 sh:resultSeverity             sh:Violation;",
+    "cluster": "B"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Ignored both severities (SHACL 1.0 engine) and reported Violation.",
+    "output": "  sh:conforms  false;\n                 sh:resultSeverity             sh:Violation;",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only SHACL 1.2 engine silently resolves the clash in favour of the SPARQL constraint's own severity and drops the reifier's, so one of the two MUST rules is not applied; pySHACL cannot read the 1.2 syntax and Corese printed nothing."
+ },
+ "SHACL12-O7": {
+  "effect": "untestable",
+  "reason": "The passage concerns a failure inside the conformance check of a list member, and the only SHACL 1.2 engine with sh:memberShape (semops-wasm 0.35.0) has no failure channel: it reports an evaluation failure as an ordinary violation, exactly as for non-conformance, in sh:memberShape, sh:node and sh:not alike (although the text demands a failure for sh:node and sh:not). Invalid regexes and queries are rejected when the shapes graph is loaded, and recursion is accepted as conforming, so no runtime failure inside a member check could be produced otherwise.",
+  "input": {
+   "label": "member shape whose check fails to evaluate (node expression with two focus nodes), in sh:memberShape, sh:node, sh:not",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:property [ sh:path ex:l ; sh:memberShape ex:Bad ] .\nex:Bad a sh:NodeShape ;\n  sh:expression [ shnex:pathValues ex:q ; shnex:focusNode ( ex:x ex:y ) ] .",
+   "file": "cases/SHACL12-O7/shapes-fail-member.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "A failing member check gave a plain violation in sh:memberShape and in sh:node, and no result in sh:not; the same plain violation appeared for an expression that is merely false, so failure and non-conformance are not told apart.",
+    "output": "=== cases/SHACL12-O7/shapes-fail-member.ttl\n{\"focusNode\":\"http://example.org/a\",\"path\":\"http://example.org/l\",\"value\":\"_:1_b4\",\"severity\":\"http://www.w3.org/ns/shacl#Violation\",\"sourceShape\":\"_:\n=== cases/SHACL12-O7/top-fail.ttl\n=== cases/SHACL12-O7/top-false.ttl",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The engine cannot distinguish a failure from non-conformance anywhere, so whether sh:memberShape should turn a failure into a failure is not observable."
+ },
+ "SHACL12-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "triple term as value of a property checked with sh:minLength 1 / sh:pattern \"^$\" / sh:singleLine",
+   "text": "@prefix ex: <http://example.org/> .\nex:tt ex:p <<( ex:s ex:q ex:o )>> .\nex:bn ex:p [ ex:z 1 ] .\nex:lit ex:p \"abc\" .\n# shapes: ex:S sh:targetSubjectsOf ex:p ; sh:property [ sh:path ex:p ; sh:minLength 1 ]  (also sh:minLength 0, sh:pattern \"^$\", sh:singleLine true)",
+   "file": "cases/SHACL12-O8/data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Always reports the triple term as a violation: minLength 1, minLength 0, the pattern and even sh:singleLine (which the text limits to literals).",
+    "output": "=== cases/SHACL12-O8/shapes-minLength0.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p \"abc\")\n{\"focusNode\":\"http://example.org/tt\",\"path\":\"http://example.org/p\",\"value\":\"<<( <http://example.org/s> <http://example.org/q> <http://example.org/o> )",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Uses a text form like << <s> <q> <o> >>: no result for minLength 1 or 0 and for singleLine, but a result for the pattern ^$ (the text is not empty).",
+    "output": "=== cases/SHACL12-O8/shapes-minLength0.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p \"abc\")\n sh:resultMessage \"MinLengthConstraint[0]: Blank node: _:Bff5ad7f6a88705da9efafe188717ae10\";\n=== cases/SHACL12-O8/shapes-patternEmpty.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p \"abc\")\n sh:resultMessage \"Pattern[^$]: Does not match: '<< <http://example.org/s> <http://example.org/q> <http://example.org/o> >>'\";",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0 (n3 2.13.12)",
+    "behaviour": "Treats the triple term as an empty string: a result for minLength 1 only, none for minLength 0, none for the pattern ^$ (it matches the empty text); no support for sh:singleLine.",
+    "output": "http://example.org/tt http://www.w3.org/ns/shacl#MinLengthConstraintComponent Quad \nERROR Error: Cannot find validator for constraint component http://www.w3.org/ns/shacl#SingleLineConstraintComponent",
+    "cluster": "C"
+   },
+   {
+    "tool": "shacl-engine",
+    "version": "1.1.6",
+    "behaviour": "Same as rdf-validate-shacl: a result for minLength 1 only, none for minLength 0 or the pattern ^$.",
+    "output": "http://example.org/tt http://www.w3.org/ns/shacl#MinLengthConstraintComponent Quad ",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One engine rejects every triple term, one compares against a printed form of the triple term, two compare against an empty string.",
+  "summary": "Because the text defines length and pattern through the string form of a value and a triple term has none (SPARQL STR is an error), four engines give three different answers for the same triple-term value."
+ },
+ "SHACL12-O11": {
+  "effect": "untestable",
+  "reason": "Dynamic SHACL (node expressions as values of list-taking parameters) is not implemented: the only SHACL 1.2 engine found, semops-wasm 0.35.0, rejects an expression as the value of sh:in ('sh:in is not a well-formed list'), and the SHACL 1.0 engines have no Dynamic SHACL. All four engines treat sh:in () in the Core way and reject rdf:nil.",
+  "input": {
+   "label": "empty sh:in list checked against the value rdf:nil",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetSubjectsOf ex:p ;\n  sh:property [ sh:path ex:p ; sh:in () ] .\n@prefix ex: <http://example.org/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\nex:nilval ex:p rdf:nil .\nex:strval ex:p \"a\" .",
+   "file": "cases/SHACL12-O11/shapes-empty-in.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Rejects rdf:nil (and every other value) for sh:in () as Core says.",
+    "output": "    sh:conforms false ;\n            sh:focusNode ex:nilval ;\n            sh:value () ],",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Rejects rdf:nil and every other value, as Core says.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  ex:nilval;\n                 sh:value                      ()",
+    "cluster": "A"
+   },
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Rejects rdf:nil as Core says; an expression as sh:in value is refused as a malformed list.",
+    "output": "ERROR invalid shapes graph: sh:in is not a well-formed list",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No implementation does Dynamic SHACL for list parameters, so the empty-list difference between Core and Dynamic SHACL cannot be observed."
+ },
+ "SHACL12-O12": {
+  "effect": "untestable",
+  "reason": "The only SHACL 1.2 engine with SHACL rules (semops-wasm 0.35.0) supports only the constants true and false for sh:deactivated: a node expression that is true for some focus nodes is simply never treated as deactivating, in plain validation as well as in rules. No other implementation of 1.2 rules or per-focus deactivation exists (srl-engine does SRL rules only).",
+  "input": {
+   "label": "rule on a shape whose sh:deactivated is a node expression that is true for ex:a only",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetClass ex:T ;\n  sh:deactivated [ shnex:pathValues ex:skip ] ;\n  sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:inferred ; sh:object \"yes\" ] .",
+   "file": "cases/SHACL12-O12/rules-per-focus.ttl"
+  },
+  "impls": [
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Constant sh:deactivated true switched the rule off (2 missing inferred triples reported); the expression form never deactivated anything: the rule ran for both ex:a and ex:b, and the same shape with a path constraint reported both nodes.",
+    "output": "=== rules shapes+check: tmp/o12-const-true.ttl (rule file cases/SHACL12-O12/rules-const-true.ttl plus cases/SHACL12-O12/check.ttl), inference=rules\nconforms false results 2\n=== rules shapes+check: tmp/o12-per-focus.ttl (rule file cases/SHACL12-O12/rules-per-focus.ttl plus cases/SHACL12-O12/check.ttl), inference=rules\n=== plain validation, per-focus deactivation (validation-per-focus.ttl)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Expression-valued deactivation is not implemented, so the clash between per-focus deactivation and finding the rule's focus nodes cannot be observed."
+ },
+ "SHACL-AF-O2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "sh:expression at a property shape with two value nodes, only one of which has ex:ok true",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:property [ sh:path ex:friend ; sh:expression [ sh:path ex:ok ] ] .\n@prefix ex: <http://example.org/> .\nex:a ex:ok true ; ex:friend ex:f1, ex:f2 .\nex:f1 ex:ok true .\nex:f2 ex:ok false .",
+   "file": "cases/SHACL-AF-O2/shapes-prop.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (advanced mode)",
+    "version": "0.40.2",
+    "behaviour": "Evaluated the expression once per value node with that node as focus node: reported only ex:f2.",
+    "output": "    sh:conforms false ;\n            sh:focusNode ex:a ;\n            sh:value ex:f2 ] .",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same: reported only the value ex:f2.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  ex:a;\n                 sh:value                      ex:f2",
+    "cluster": "A"
+   },
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Same: reported only the value ex:f2.",
+    "output": "semops-wasm 0.35.0 shapeCount 3\nconforms false results 1\n{\"focusNode\":\"http://example.org/a\",\"path\":\"http://example.org/friend\",\"value\":\"http://example.org/f2\",\"severity\":\"http://www.w3.org/ns/shacl#Violation\",\"sourceShape\":\"_:0_b0\",\"component\":\"h",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "No support for sh:expression; conforms.",
+    "output": "  sh:conforms  true",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three engines that implement sh:expression read the garbled sentence the same sensible way, evaluating it for each value node as focus node; Jena and Corese lack the feature."
+ },
+ "SHACL-AF-O3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "the AF example's prefix declaration, with the namespace written as an IRI",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.com/ns#> .\nex: sh:declare [ sh:prefix \"ex\" ; sh:namespace <http://example.com/ns#> ] .\nex:S a sh:NodeShape ; sh:targetNode ex:alice ;\n  sh:sparql [ sh:prefixes ex: ; sh:message \"constraint query ran and found a Person\" ;\n    sh:select \"\"\"SELECT $this WHERE { $this a ex:Person }\"\"\" ] .",
+   "file": "cases/SHACL-AF-O3/shapes-iri.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Accepted the IRI as namespace, resolved ex: and ran the SPARQL constraint.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  ex:alice;\n                 sh:resultMessage              \"constraint query ran and found a Person\";",
+    "cluster": "A"
+   },
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Accepted the IRI as namespace and ran the constraint.",
+    "output": "semops-wasm 0.35.0 shapeCount 1\nconforms false results 1\n{\"focusNode\":\"http://example.com/ns#alice\",\"value\":\"http://example.com/ns#alice\",\"severity\":\"http://www.w3.org/ns/shacl#Violation\",\"sourceShape\":\"http://example.com/ns#S\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Collected no mapping: the constraint could not be built ('Unresolved prefixed name: ex:Person'), reported as a failure result.",
+    "output": "                 sh:resultMessage              \"Failed to create validator: Invalid SPARQL constraint (Line 1, column 30: Unresolved prefixed name: ex:Person):\\nSELECT $this WHERE { $this a ex:Person ",
+    "cluster": "B"
+   },
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Crashed with an AttributeError because the namespace is not a literal.",
+    "output": "AttributeError: 'URIRef' object has no attribute 'datatype'",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "With the namespace written as in the document's example, two engines accept it and run the query, while TopBraid and pySHACL do not read it as a prefix declaration.",
+  "summary": "The example's IRI-valued sh:namespace works in Jena and the SHACL 1.2 engine but is refused or crashes elsewhere (the same declaration with an xsd:anyURI or plain string literal works in all four); Corese printed nothing for any SPARQL constraint."
+ },
+ "SHACL-AF-O4": {
+  "effect": "untestable",
+  "reason": "No implementation supports sh:resultAnnotation at all: pySHACL 0.40.2, Jena SHACL 6.3.0, TopBraid SHACL 1.5.0, Corese 4.6.2 and semops-wasm 0.35.0 add no annotation to results even in the unambiguous case where the variable is bound (and rdf-validate-shacl/shacl-engine have no SHACL-SPARQL result annotations).",
+  "input": {
+   "label": "result annotation with sh:annotationValue and an annotation property IRI with an empty local name",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix ex: <http://example.org/> .\nex:S a sh:NodeShape ; sh:targetNode ex:a ;\n  sh:sparql [ sh:message \"fires\" ;\n    sh:resultAnnotation [ sh:annotationProperty <http://example.org/ns#> ; sh:annotationValue \"DEFAULT\" ] ;\n    sh:select \"\"\"SELECT $this ?note WHERE { $this a <http://example.org/Thing> OPTIONAL { $this <http://example.org/nothing> ?note } }\"\"\" ] .",
+   "file": "cases/SHACL-AF-O4/shapes-emptylocal.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Result without any annotation (no ex:note value), in the bound control case as well.",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"fires\";\n                 sh:value                      ex:a",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Result without any annotation, in the bound control case as well.",
+    "output": "  sh:conforms  false;\n                 sh:resultMessage              \"fires\";\n                 sh:value                      ex:a",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Result without any annotation; the annotation declaration only appears as an echo of the shapes graph inside sh:sourceConstraint.",
+    "output": "    sh:conforms false ;\n            sh:resultMessage \"fires\" ;\n            sh:value ex:a ] .",
+    "cluster": "A"
+   },
+   {
+    "tool": "semops-wasm (SHACL 1.2)",
+    "version": "0.35.0",
+    "behaviour": "Result object without any annotation field, in the bound control case as well.",
+    "output": "semops-wasm 0.35.0 shapeCount 1\nconforms false results 1\n{\"focusNode\":\"http://example.org/a\",\"value\":\"http://example.org/a\",\"severity\":\"http://www.w3.org/ns/shacl#Violation\",\"sourceShape\":\"http://example.org/S\",\"component\":\"http://www.w3.org/ns/shacl#SPARQLConstraintComponent\",\"message\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Result annotations are not implemented anywhere, so what happens to sh:annotationValue when no variable name can be determined cannot be observed."
+ }
+}

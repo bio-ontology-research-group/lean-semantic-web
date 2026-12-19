@@ -1,0 +1,6 @@
+== /literal: status 200; Link header seen by the HTTP client: null
+   body starts: "Link: </feed-de.json>; rel=\"self\"\r\nLink: <https://hub.exampl"
+   @pubmahub/feeds 0.1.1 discoverHubs => {"hubs":[],"source":"none"}
+== /fixed: status 200; Link header seen by the HTTP client: "</feed-de.json>; rel=\"self\", <https://hub.example.com/>; rel=\"hub\""
+   body starts: "{\n  \"items\": [...]\n}\n"
+   @pubmahub/feeds 0.1.1 discoverHubs => {"self":"http://localhost:3851/feed-de.json","hubs":["https://hub.example.com/"],"source":"header"}

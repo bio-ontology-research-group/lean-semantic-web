@@ -1,0 +1,13 @@
+did-method-key 5.3.0 key-did-resolver 4.0.0 @web5/dids 1.2.0
+== key-did-resolver (decentralized-identity)
+  verificationMethod ids: ["z6MkhaXgBZDv.. Ed25519VerificationKey2018"]
+  keyAgreement: ["EMBEDDED z6LSj72tK8br.. X25519KeyAgreementKey2019"]
+  @context: undefined
+== @digitalbazaar/did-method-key (encryption derivation on)
+  verificationMethod ids: ["z6MkhaXgBZDv.. Multikey"]
+  keyAgreement: []
+  @context: ["https://www.w3.org/ns/did/v1","https://w3id.org/security/multikey/v1"]
+== @web5/dids DidKey.resolve
+  verificationMethod ids: ["z6MkhaXgBZDv.. JsonWebKey2020"]
+  keyAgreement: []
+  @context: ["https://www.w3.org/ns/did/v1","https://w3id.org/security/suites/jws-2020/v1"]

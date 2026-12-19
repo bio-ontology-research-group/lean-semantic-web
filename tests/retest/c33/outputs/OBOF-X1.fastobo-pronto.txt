@@ -1,0 +1,10 @@
+<work>/newdefects/new-obo/venv/lib/python3.12/site-packages/pronto/parsers/_fastobo.py:49: NotImplementedWarning: cannot process `treat-xrefs-as-has-subclass: HP` macro
+  process_clause_header(clause, metadata, self.ont)
+<work>/newdefects/new-obo/venv/lib/python3.12/site-packages/pronto/parsers/_fastobo.py:49: NotImplementedWarning: cannot process `treat-xrefs-as-is_a: HP` macro
+  process_clause_header(clause, metadata, self.ont)
+cases/OBOF-X1.hassub.obo fastobo header: ['treat-xrefs-as-has-subclass: HP']
+cases/OBOF-X1.hassub.obo pronto T:0000001 superclasses: []
+cases/OBOF-X1.hassub.obo pronto HP:0000009 superclasses: []
+cases/OBOF-X1.is_a.obo fastobo header: ['treat-xrefs-as-is_a: HP']
+cases/OBOF-X1.is_a.obo pronto T:0000001 superclasses: []
+cases/OBOF-X1.is_a.obo pronto HP:0000009 superclasses: []

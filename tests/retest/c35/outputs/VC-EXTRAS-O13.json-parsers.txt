@@ -1,0 +1,14 @@
+# JOSE/COSE Example 11 (Example 13 is identical text)
+python 3.12.12
+cases/jose_ex11.txt JSONDecodeError Invalid control character at: line 3 column 60 (char 79)
+cases/jose_ex13.txt JSONDecodeError Invalid control character at: line 3 column 60 (char 79)
+node v20.19.2 jose_ex11 Bad control character in string literal in JSON at position 79
+node v20.19.2 jose_ex13 Bad control character in string literal in JSON at position 79
+# jq 1.7
+jq: parse error: Unfinished string at EOF at line 5, column 0
+ruby 3.3.8 json 2.7.2
+cases/jose_ex11.txt JSON::ParserError: unexpected token at '{
+  "alg": "ES384",
+  "kid": "https://university.example/issuers/565049#key-123
+# jose 6.3.1 decodeProtectedHeader on a token whose header is this text
+jose undefined Invalid Token or Protected Header formatting

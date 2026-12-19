@@ -1,0 +1,3 @@
+Syntax error in ./cases/NRDX-9.shadow.n3:2:1: Unknown directive @forAll
+@forAll :v .
+^

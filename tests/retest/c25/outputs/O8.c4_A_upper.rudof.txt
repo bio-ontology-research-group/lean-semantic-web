@@ -1,0 +1,19 @@
+Error: ShEx error: Failed to parse ShapeMap from './cases/sm8/c4_A_upper.sm': Parsing error: Parse error on line 1, column 1: Expected ShapeMap association
+at "{FOCUS A <http://schema.example/T>}@START"
+----^
+Context:
+  Parse error on line 1, column 1: Expected node selector specification
+  at "{FOCUS A <http://schema.example/T>}@START"
+  ----^
+  Context:
+    Parse error on line 1, column 1: Syntax error: Alternative
+    at "{FOCUS A <http://schema.example/T>}@START"
+    ----^
+    Context:
+      Parse error on line 1, column 1: Expected "SPARQL"
+      at "{FOCUS A <http://schema.example/T>}@START"
+      ----^
+      Context:
+        Parse error on line 1, column 1: Syntax error: Tag
+        at "{FOCUS A <http://schema.example/T>}@START"
+        ----^

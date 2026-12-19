@@ -1,0 +1,20 @@
+{
+ "$id": "https://example.com/schemas/email.json",
+ "title": "EmailCredential",
+ "description": "EmailCredential using JsonSchema",
+ "type": "object",
+ "properties": {
+  "credentialSubject": {
+   "type": "object",
+   "properties": {
+    "emailAddress": {
+     "type": "string",
+     "format": "email"
+    }
+   },
+   "required": [
+    "emailAddress"
+   ]
+  }
+ }
+}

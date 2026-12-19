@@ -1,0 +1,1 @@
+java URI.getFragment(): "key-456" -> doc id + fragment = https://controller.example/123key-456

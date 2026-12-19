@@ -1,0 +1,10 @@
+http://example.com/staff/Fran%c3%a7ois
+http://example.com/my%20doc.doc
+http://www.example.com/foo/his%2Fhers
+www.example.com
+http://www.example.com
+HTTPS://WWW.EXAMPLE.COM/FOO
+http://www.example.com./foo
+http://www.example.com:80/foo
+http://sigmaσ.example.org/
+http://sigmaσ.example.org

@@ -1,0 +1,21 @@
+=== rules shapes+check: tmp/o12-none.ttl (rule file cases/SHACL12-O12/rules-none.ttl plus cases/SHACL12-O12/check.ttl), inference=rules
+semops-wasm 0.35.0 shapeCount 3
+conforms true results 0
+=== rules shapes+check: tmp/o12-const-true.ttl (rule file cases/SHACL12-O12/rules-const-true.ttl plus cases/SHACL12-O12/check.ttl), inference=rules
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 2
+{"focusNode":"http://example.org/a","path":"http://example.org/inferred","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:
+{"focusNode":"http://example.org/b","path":"http://example.org/inferred","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:
+=== rules shapes+check: tmp/o12-per-focus.ttl (rule file cases/SHACL12-O12/rules-per-focus.ttl plus cases/SHACL12-O12/check.ttl), inference=rules
+semops-wasm 0.35.0 shapeCount 3
+conforms true results 0
+=== plain validation, per-focus deactivation (validation-per-focus.ttl)
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 2
+{"focusNode":"http://example.org/a","path":"http://example.org/name","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b1
+{"focusNode":"http://example.org/b","path":"http://example.org/name","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b1
+=== validation-list-true.ttl: sh:deactivated ( true ) -- a list expression whose only output is true
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 2
+{"focusNode":"http://example.org/a","path":"http://example.org/name","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b1
+{"focusNode":"http://example.org/b","path":"http://example.org/name","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b1

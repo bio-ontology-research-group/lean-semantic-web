@@ -1,0 +1,11 @@
+# O16: Link header token mapping as sent by pyLDAPI (same shape as Examples 11/21) and the RDF it publishes about the same profile
+<http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="prof-x"; anchor=<urn:example:profile:x>
+-- RDF from GET /resource/a?_profile=alt&_mediatype=text/turtle (profile URI urn:example:profile:x):
+
+<urn:example:profile:x> a prof:Profile ;
+    rdfs:label "Profile X"^^xsd:string ;
+    rdfs:comment "x"^^xsd:string .
+
+<http://www.w3.org/ns/dx/conneg/altr> a prof:Profile ;
+-- is the profile typed dcterms:Standard anywhere?
+0

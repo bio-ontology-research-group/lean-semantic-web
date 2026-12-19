@@ -1,0 +1,23 @@
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix cr: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:a15ec291-b098-4e3b-9b4d-532bf78b4faa> a cr:PolicyReport;
+    <http://purl.org/dc/terms/created> "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:policy ex:policy;
+    cr:policyRequest ex:request;
+    cr:ruleReport <urn:uuid:26df2773-5385-4d05-9a6d-9541b8df262b>.
+<urn:uuid:26df2773-5385-4d05-9a6d-9541b8df262b> a cr:PermissionReport;
+    cr:attemptState cr:Attempted;
+    cr:rule ex:perm;
+    cr:ruleRequest ex:reqPerm, ex:reqProh;
+    cr:premiseReport <urn:uuid:594210f1-5cf2-4a71-b250-fd612a872e77>, <urn:uuid:bd1ef3a6-8612-4e3b-a8f6-8ee45d0ac5e9>, <urn:uuid:a0553dd9-fd50-4f7c-9750-4d93d862d66c>;
+    cr:activationState cr:Active.
+<urn:uuid:594210f1-5cf2-4a71-b250-fd612a872e77> a cr:TargetReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:bd1ef3a6-8612-4e3b-a8f6-8ee45d0ac5e9> a cr:PartyReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:a0553dd9-fd50-4f7c-9750-4d93d862d66c> a cr:ActionReport;
+    cr:satisfactionState cr:Satisfied, cr:Unsatisfied.
+

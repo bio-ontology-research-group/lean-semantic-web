@@ -1,0 +1,5 @@
+[O23] HEADER <http://example.org/customer-relations?resumebefore=GlenWSmith>; rel="next"
+   http-link-header 2.0.0: [{"uri":"http://example.org/customer-relations?resumebefore=GlenWSmith","rel":"next"}]
+   parse-link-header 2.0.0: {"next":{"resumebefore":"GlenWSmith","rel":"next","url":"http://example.org/customer-relations?resumebefore=GlenWSmith"}}
+   li: {"next":"http://example.org/customer-relations?resumebefore=GlenWSmith"}
+

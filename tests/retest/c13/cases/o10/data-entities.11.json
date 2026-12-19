@@ -1,0 +1,14 @@
+ {
+    "@id": "some-file.some_extension",
+    "@type": "File",
+    "name": "Some file",
+    "description": "A file in a non-standard format",
+    "contentSize": "120",
+    "encodingFormat": ["text/plain", {"@id": "some_extension.md"}]
+  },
+  {
+    "@id": "some_extension.md",
+    "@type": ["File", "CreativeWork"],
+    "name": "Description of some_extension text-based file format",
+    "encodingFormat": "text/markdown"
+  }

@@ -1,0 +1,15 @@
+INPUT http://example.com/a/%2E%2E/b
+  Jena IRIx.normalize : http://example.com/b
+  java.net.URI.normalize : http://example.com/a/%2E%2E/b
+INPUT http://example.com/a/%2e/b
+  Jena IRIx.normalize : http://example.com/a/b
+  java.net.URI.normalize : http://example.com/a/%2e/b
+INPUT http://example.com/a/b/%2E%2E/%2E%2E/c
+  Jena IRIx.normalize : http://example.com/c
+  java.net.URI.normalize : http://example.com/a/b/%2E%2E/%2E%2E/c
+INPUT http://example.com/a/%2E%2E%2Fb
+  Jena IRIx.normalize : http://example.com/a/..%2Fb
+  java.net.URI.normalize : http://example.com/a/%2E%2E%2Fb
+INPUT http://example.com/a/../b
+  Jena IRIx.normalize : http://example.com/b
+  java.net.URI.normalize : http://example.com/b

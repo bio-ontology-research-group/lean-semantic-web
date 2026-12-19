@@ -1,0 +1,429 @@
+{
+ "SHACL-AF-O5": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "target type declared as PeopleBornInCountryTarget, shape uses BornInCountryTarget",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.com/ns#> .\n\nex:PeopleBornInCountryTarget\n\ta sh:SPARQLTargetType ;\n\trdfs:subClassOf sh:Target ;\n\tsh:parameter [ sh:path ex:country ; sh:nodeKind sh:IRI ] ;\n\tsh:prefixes ex: ;\n\tsh:select \"\"\"\n\t\tSELECT ?this\n\t\tWHERE {\n\t\t\t?this a ex:Person .\n\t\t\t?this ex:bornIn $country .\n\t\t}\n\t\t\"\"\" .\nex: sh:declare [ sh:prefix \"ex\" ; sh:namespace \"http://example.com/ns#\"^^xsd:anyURI ] .\n\nex:GermanCitizenShape\n\ta sh:NodeShape ;\n\tsh:target [ a ex:BornInCountryTarget ; ex:country ex:Germany ] ;\n\tsh:property [ sh:path ex:name ; sh:minCount 1 ] .\n@prefix ex: <http://example.com/ns#> .\nex:hans a ex:Person ; ex:bornIn ex:Germany .",
+   "file": "cases/O5/shapes.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Refuses to load the shapes: reports that the target's type matches no declared target type.",
+    "output": "Validator encountered a Shape Load Error:\nNone of these types match a TargetType: http://example.com/ns#BornInCountryTarget\nFor reference, see https://www.w3.org/TR/shacl-af/#SPARQLTargetType",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Crashes with a null-pointer error because it finds no target language for the unknown type.",
+    "output": "ERROR java.lang.NullPointerException: Cannot invoke \"org.topbraid.shacl.targets.CustomTargetLanguage.createTarget(org.apache.jena.rdf.model.Resource, org.topbraid.shacl.model.SHParameterizableTarget)\" because \"language\" is null",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Stops with an exception saying the target extension is unknown.",
+    "output": "org.apache.jena.shacl.ShaclException: Unknown target extension",
+    "cluster": "A"
+   },
+   {
+    "tool": "Corese",
+    "version": "4.6.2",
+    "behaviour": "Ignores the unknown target silently: no focus nodes, report says the data conforms (it also ignores the correctly named target type, so this is lack of support, not a reading of the text).",
+    "output": "  sh:conforms true .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Where target types are supported (pySHACL, TopBraid, Jena) the example as printed is rejected with an error; only Corese, which has no target types, quietly produces no targets.",
+  "summary": "The example as printed does not work: no tool produces any target nodes from it, and the three tools that implement target types stop with an error; after fixing the type name pySHACL and TopBraid validate it and report the violation (Jena fails on the fixed version too, for a separate reason about parameters)."
+ },
+ "SHACL-AF-O6": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "rule whose object is the node expression [ sh:nodes ex:children ; sh:path rdfs:label ]",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\nex:alice a ex:Parent ; ex:children ex:bob ; rdfs:label \"Alice\" .\nex:bob rdfs:label \"Bob\" .\nex:children rdfs:label \"the property itself\" .\n\nex:S a sh:NodeShape ; sh:targetNode ex:alice ;\n  sh:rule\n   # as printed in 6.5: sh:nodes with the bare IRI ex:children\n   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:asWritten ;\n     sh:object [ sh:nodes ex:children ; sh:path rdfs:label ] ] ,\n   # repaired: sh:nodes is a path expression\n   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:repaired ;\n     sh:object [ sh:nodes [ sh:path ex:children ] ; sh:path rdfs:label ] ] .",
+   "file": "cases/O6/rule.ttl"
+  },
+  "impls": [
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Reads ex:children as a constant, as section 6.2 says: the 'as printed' expression gives the label of the property ex:children itself; with sh:nodes [ sh:path ex:children ] it gives the children's labels as the example intends.",
+    "output": "        <http://example.org/asWritten>  \"the property itself\";\n        <http://example.org/repaired>   \"Bob\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Does not implement sh:nodes in path expressions: both variants give the label of the focus node itself.",
+    "output": "<http://example.org/alice> <http://example.org/asWritten> \"Alice\"\n<http://example.org/alice> <http://example.org/repaired> \"Alice\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "TopBraid evaluates the printed expression as a label lookup on the property node ex:children; pySHACL ignores sh:nodes altogether (a missing feature, not a reading of the text).",
+  "summary": "Run as printed, the path-expression example gives the label of ex:children itself rather than the labels of the children, exactly as section 6.2 implies; only the form with a nested path expression produces the result the example claims (TopBraid)."
+ },
+ "SHACL-AF-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "function expression with one extra non-list triple, and with two list triples",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\nex:n ex:v 21 .\n\nex:double a sh:SPARQLFunction ;\n  sh:parameter [ sh:path ex:x ; sh:order 0 ] ;\n  sh:returnType xsd:integer ;\n  sh:select \"SELECT ($x * 2 AS ?r) WHERE {}\" .\n\nex:S a sh:NodeShape ; sh:targetNode ex:n ;\n  sh:rule\n   # control: exactly one triple, its object is a list\n   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out_one_triple ;\n     sh:object [ ex:double ( [ sh:path ex:v ] ) ] ] ,\n   # two triples, only one of which has a list as object (second reading: still a function expression)\n   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out_extra_literal ;\n     sh:object [ ex:double ( [ sh:path ex:v ] ) ; ex:note \"extra triple\" ] ] ,\n   # two triples with list objects (both readings: not a function expression)\n   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:out_two_lists ;\n     sh:object [ ex:double ( [ sh:path ex:v ] ) ; ex:double ( [ sh:path ex:v ] 1 ) ] ] .",
+   "file": "cases/O8/rule.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Accepts the expression with an extra non-list triple (second reading), and for two list triples warns and silently uses the first.",
+    "output": "./venv/lib/python3.12/site-packages/pyshacl/helper/expression_helper.py:237: Warning: More than one FunctionExpression found. Using the first one.\n  warn(Warning(\"More than one FunctionExpression found. Using the first one.\"))\n<http://example.org/n> <http://example.org/out_extra_literal> \"42\"^^<http://www.w3.org/2001/XMLSchema#decimal>\n<http://example.org/n> <http://example.org/out_one_triple> \"42\"^^<http://www.w3.org/2001/XMLSchema#decimal>\n<http://example.org/n> <http://example.org/out_two_lists> \"42\"^^<http://www.w3.org/2001/XMLSchema#decimal>",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same results: extra non-list triple is ignored, two list triples give the same value without complaint.",
+    "output": "        <http://example.org/out_extra_literal>\n                42;\n        <http://example.org/out_one_triple>\n                42;\n        <http://example.org/out_two_lists>\n                42 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools read the sentence as 'exactly one triple with a list as object' (ignoring other triples) and neither rejects an expression with two list triples, which fits neither reading of the text."
+ },
+ "SHACL-AF-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "rules in a deactivated shape; condition that depends on a triple inferred by another shape",
+   "text": "@prefix ex: <http://example.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n\nex:n a ex:Thing .\n\n# shape deactivated, rule not deactivated\nex:DeactivatedShape a sh:NodeShape ; sh:deactivated true ; sh:targetNode ex:n ;\n  sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:fromDeactivatedShape ; sh:object \"ran\" ] .\n\n# control: active shape, rule explicitly deactivated\nex:ActiveShape a sh:NodeShape ; sh:targetNode ex:n ;\n  sh:rule [ a sh:TripleRule ; sh:deactivated true ; sh:subject sh:this ; sh:predicate ex:fromDeactivatedRule ; sh:object \"ran\" ] ,\n          [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:fromActiveRule ; sh:object \"ran\" ] .\n\n# graph in which conditions are evaluated: condition sees a triple inferred by another shape's rule?\nex:MakerShape a sh:NodeShape ; sh:targetNode ex:n ; sh:order 0 ;\n  sh:rule [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:flag ; sh:object ex:Yes ] .\nex:NeedsFlag a sh:NodeShape ; sh:property [ sh:path ex:flag ; sh:hasValue ex:Yes ] .\nex:ConditionShape a sh:NodeShape ; sh:targetNode ex:n ; sh:order 1 ;\n  sh:rule [ a sh:TripleRule ; sh:order 1 ; sh:condition ex:NeedsFlag ; sh:subject sh:this ; sh:predicate ex:fromCondition ; sh:object \"saw flag\" ] .",
+   "file": "cases/O11/rule.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Runs the rule of the deactivated shape, and the later shape's condition sees the triple inferred by the earlier shape (fromCondition is produced).",
+    "output": "<http://example.org/n> <http://example.org/flag> <http://example.org/Yes>\n<http://example.org/n> <http://example.org/fromActiveRule> \"ran\"\n<http://example.org/n> <http://example.org/fromCondition> \"saw flag\"\n<http://example.org/n> <http://example.org/fromDeactivatedShape> \"ran\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Skips the rule of the deactivated shape, and conditions are checked against the original data only, so the condition rule does not fire.",
+    "output": "<http://example.org/n>\n        <http://example.org/flag>  <http://example.org/Yes>;\n        <http://example.org/fromActiveRule>\n                \"ran\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "pySHACL runs rules of deactivated shapes and lets conditions see earlier inferences; TopBraid does neither.",
+  "summary": "On the same rules, the two engines disagree both on whether a deactivated shape's rules run and on which graph the conditions are checked against, because the pseudo-code names neither."
+ },
+ "SHACL-AF-O13": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "JS rule without the 'optional' rdf:type sh:JSRule triple",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.com/ns#> .\nex:RectangleShape\n\ta sh:NodeShape ;\n\tsh:targetClass ex:Rectangle ;\n\tsh:rule [\n\t\t\n\t\tsh:jsFunctionName \"computeArea\" ;\n\t\tsh:jsLibrary [ sh:jsLibraryURL \"file://./cases/js/rect.js\"^^xsd:anyURI ] ;\n    ] .",
+   "file": "cases/js/rule_untyped.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "With the type triple the rule runs and infers the area (56) once the namespace slip is fixed; without it the rule is rejected as having no known rule type.",
+    "output": "ERROR RuleLoadError when using sh:rule, the Rule must be defined as either a TripleRule or SPARQLRule.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Dropping the 'optional' type triple, as the SHACL-JS example says one may, makes pySHACL refuse the rule, as SHACL-AF 8.2 and 8.4 require; TopBraid 1.5.0 has no JavaScript support and fails on both variants, so it says nothing about this point."
+ },
+ "SHACL-AF-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "jsLibrary blank node without rdf:type, URL as plain string (as in SHACL-JS 6.1)",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.com/ns#> .\nex:LanguageExampleShape\n\ta sh:NodeShape ;\n\tsh:targetClass ex:Country ;\n\tsh:js [\n\t\ta sh:JSConstraint ;\n\t\tsh:message \"Values are literals with German language tag.\" ;\n\t\tsh:jsLibrary [  sh:jsLibraryURL \"file://./cases/js/germanLabel_fixed.js\" ] ;\n\t\tsh:jsFunctionName \"validateGermanLabel\" ;\n\t] .",
+   "file": "cases/js/german_namespacefixed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "Accepts the untyped library node and the plain-string URL without complaint and runs the function; the result is the same as with a typed library and an xsd:anyURI literal.",
+    "output": "    sh:conforms false ;\n            sh:focusNode ex:InvalidCountry ;\n            sh:value \"Spain\"@en ] .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "pySHACL (the only open-source tool here that runs sh:js; TopBraid 1.5.0 has no JavaScript and shacl-js 0.0.1 does not support sh:js) silently accepts the ill-formed library declarations from the example."
+ },
+ "SHACL-AF-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "6.1 function with namespace http://example.org/ns# against data in http://example.com/ns#",
+   "text": "function validateGermanLabel($this) {\n\tvar results = [];\n\tvar p = TermFactory.namedNode(\"http://example.org/ns#germanLabel\");\n\tvar s = $data.find($this, p, null);\n\tfor(var t = s.next(); t; t = s.next()) {\n\t\tvar object = t.object;\n\t\tif(!object.isLiteral() || !object.language.startsWith(\"de\")) {\n\t\t\tresults.push({\n\t\t\t\tvalue : object\n\t\t\t});\n\t\t}\n\t}\n\treturn results;\n}\n@prefix ex: <http://example.com/ns#> .\nex:ValidCountry a ex:Country ; ex:germanLabel \"Spanien\"@de .\nex:InvalidCountry a ex:Country ; ex:germanLabel \"Spain\"@en .",
+   "file": "cases/js/germanLabel.js"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "With the function as printed it finds no values and reports that the data conforms; with the namespace fixed it reports the English label of ex:InvalidCountry as a violation.",
+    "output": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n[] a sh:ValidationReport ;\n    sh:conforms true .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Run exactly as printed, the example function looks up the wrong property and reports nothing, so the validation report shown in the document is not produced; only the corrected namespace gives it."
+ },
+ "SHACL-AF-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "rectangle rule with namespace http://datashapes.org/js/tests/rules/rectangle.test#",
+   "text": "var NS = \"http://datashapes.org/js/tests/rules/rectangle.test#\";\nfunction computeArea($this) {\n\tvar width = getProperty($this, \"width\");\n\tvar height = getProperty($this, \"height\");\n\tvar area = TermFactory.literal(width.lex * height.lex, width.datatype);\n\tvar areaProperty = TermFactory.namedNode(NS + \"area\");\n\treturn [ [$this, areaProperty, area] ]; \n}\nfunction getProperty($this, name) {\n\tvar it = $data.find($this, TermFactory.namedNode(NS + name), null);\n\tvar result = it.next().object;\n\tit.close();\n\treturn result;\n}\n@prefix ex: <http://example.com/ns#> .\nex:ExampleRectangle a ex:Rectangle ; ex:width 7 ; ex:height 8 .",
+   "file": "cases/js/rect_printed.js"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "As printed, the script throws 'cannot read property object of null' and the rule fails; with the namespace changed to the data's it infers ex:area 56.",
+    "output": "ERROR JSError TypeError: cannot read property 'object' of null\n    at getProperty (eval:11)\n    at computeArea (eval:3)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As printed, the area rule fails with a script error because it looks up properties in a namespace the data does not use; with the matching namespace it infers an area of 56."
+ },
+ "SHACL-AF-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "library A depends on library B and reads B's variable when it is loaded",
+   "text": "var fromA = (typeof fromB === \"undefined\") ? \"library A ran BEFORE the library it depends on\" : \"library A ran AFTER the library it depends on\";\nvar fromB = \"B\";\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.com/ns#> .\nex:LibA a sh:JSLibrary ; sh:jsLibraryURL \"file://./cases/O17/libA.js\"^^xsd:anyURI ; sh:jsLibrary ex:LibB .\nex:LibB a sh:JSLibrary ; sh:jsLibraryURL \"file://./cases/O17/libB.js\"^^xsd:anyURI .\nex:LibFn a sh:JSLibrary ; sh:jsLibraryURL \"file://./cases/O17/fn.js\"^^xsd:anyURI .\nex:S a sh:NodeShape ; sh:targetNode ex:n ;\n  sh:js [ a sh:JSConstraint ; sh:jsFunctionName \"check\" ; sh:jsLibrary ex:LibA , ex:LibFn ] .",
+   "file": "cases/O17/libA.js"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "Executes the depending library A before its dependency B, so A's top-level code does not see B's variable.",
+    "output": "\tMessage: library A ran BEFORE the library it depends on",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "pySHACL runs a library before the library it references, so a library that uses its dependency while loading fails; the specification text does not say which order is right (only one JavaScript-capable engine was available)."
+ },
+ "SHACL-AF-O18": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "functions returning a string, false, true, undefined, null, a number, [] and an object",
+   "text": "function retString($this) { return \"a string\"; }\nfunction retFalse($this) { return false; }\nfunction retTrue($this) { return true; }\nfunction retUndefined($this) { return undefined; }\nfunction retNull($this) { return null; }\nfunction retNumber($this) { return 42; }\nfunction retEmptyArray($this) { return []; }\nfunction retObject($this) { return { message: \"an object\" }; }",
+   "file": "cases/O18/lib.js"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "A string, an object and false give a violation; true, undefined, null, a number and an empty array give no result.",
+    "output": "            sh:focusNode ex:nString ;\n            sh:resultMessage \"a string\",\n            sh:focusNode ex:nObject ;\n            sh:resultMessage \"an object\",\n            sh:focusNode ex:nFalse ;\n            sh:resultMessage \"constraint says: violation reported (retFalse)\" ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The unlisted return values (true, undefined, null, numbers) are all treated as 'no violation' by pySHACL, which is the sensible reading, so the gap has no visible effect there."
+ },
+ "SHACL-AF-O20": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "6.1 example validated: function returns only { value : object }",
+   "text": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.com/ns#> .\nex:LanguageExampleShape\n\ta sh:NodeShape ;\n\tsh:targetClass ex:Country ;\n\tsh:js [\n\t\ta sh:JSConstraint ;\n\t\tsh:message \"Values are literals with German language tag.\" ;\n\t\tsh:jsLibrary [ a sh:JSLibrary ; sh:jsLibraryURL \"file://./cases/js/germanLabel_fixed.js\"^^xsd:anyURI ] ;\n\t\tsh:jsFunctionName \"validateGermanLabel\" ;\n\t] .\n@prefix ex: <http://example.com/ns#> .\nex:ValidCountry a ex:Country ; ex:germanLabel \"Spanien\"@de .\nex:InvalidCountry a ex:Country ; ex:germanLabel \"Spain\"@en .",
+   "file": "cases/js/german_typed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "The report has the focus node, message and value but no resultPath, following 6.3 and not the example report that prints sh:resultPath ex:germanLabel.",
+    "output": "            sh:focusNode ex:InvalidCountry ;\n            sh:resultMessage \"Values are literals with German language tag.\" ;\n            sh:value \"Spain\"@en ] .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "pySHACL follows the rule in 6.3 and leaves out the sh:resultPath that the example report prints, so the example report is not what a tool produces."
+ },
+ "SHACL-AF-O21": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "getEnglishLabel from 3.3 returning label.value, and the same with label.lex",
+   "text": "function getEnglishLabel(resource) {\n\tvar labelProperty = TermFactory.namedNode(\"http://www.w3.org/2000/01/rdf-schema#label\");\n\tvar labels = $data.find(resource, labelProperty, null);\n\tfor(;;) {\n\t\tvar labelTriple = labels.next();\n\t\tif(!labelTriple) {\n\t\t\treturn null;\n\t\t}\n\t\tvar label = labelTriple.object;\n\t\tif(label.isLiteral() && label.language.startsWith(\"en\")) {\n\t\t\tlabels.close();\n\t\t\treturn label.value;\n\t\t}\n\t}\n}\nfunction getEnglishLabelLex(resource) {\n\tvar labelProperty = TermFactory.namedNode(\"http://www.w3.org/2000/01/rdf-schema#label\");\n\tvar labels = $data.find(resource, labelProperty, null);\n\tfor(;;) {\n\t\tvar labelTriple = labels.next();\n\t\tif(!labelTriple) { return null; }\n\t\tvar label = labelTriple.object;\n\t\tif(label.isLiteral() && label.language.startsWith(\"en\")) {\n\t\t\tlabels.close();\n\t\t\treturn label.lex;\n\t\t}\n\t}\n}\nfunction viaValue($this)  { var l = getEnglishLabel($this);    return { message: \"label.value gave: \" + l + \" (typeof \" + (typeof l) + \")\" }; }\nfunction viaLex($this)    { var l = getEnglishLabelLex($this); return { message: \"label.lex gave: \" + l + \" (typeof \" + (typeof l) + \")\" }; }\n@prefix ex: <http://example.com/ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:n1 rdfs:label \"Hello\"@en .\nex:n2 rdfs:label \"Hello\"@en .",
+   "file": "cases/O21/lib.js"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL (with JS)",
+    "version": "0.40.2",
+    "behaviour": "label.value is undefined on a literal object, label.lex gives the text 'Hello'.",
+    "output": "            sh:resultMessage \"label.lex gave: Hello (typeof string)\" ;\n            sh:resultMessage \"label.value gave: undefined (typeof undefined)\" ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The 3.3 example returns undefined instead of the label, because the literal object has the attribute lex and no attribute value."
+ },
+ "SHAPE-SYNTAX-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 1 JSON ShapeMap exactly as printed",
+   "text": "[\n  { \"nodeSelector\": \"<http://data.example/node1>,\n    \"shapeLabel\": \"<http://schema.example/Shape2>,\n    \"status\": \"nonconformant\" },\n  { \"nodeSelector\": \"<http://data.example/node1>,\n    \"shapeLabel\": \"<http://schema.example/Shape2> }\n]",
+   "file": "cases/sm1/ex1a_verbatim.json"
+  },
+  "impls": [
+   {
+    "tool": "Python json",
+    "version": "3.12.12",
+    "behaviour": "Rejects both printed texts: a string is not closed before the line ends. Accepts them once the closing quotes are added.",
+    "output": "json.decoder.JSONDecodeError: Invalid control character at: line 2 column 50 (char 51)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node.js JSON.parse",
+    "version": "22.24.0",
+    "behaviour": "Rejects both printed texts for the same reason; accepts the versions with quotes added.",
+    "output": "ERROR Bad control character in string literal in JSON at position 51 (line 2 column 50)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The two JSON texts of Example 1 are not JSON as printed (every string lacks its closing quote); the JSON parsers reject them, and no ShapeMap tool available here reads the document's JSON form, so the duplicate-pair rule itself could not be exercised."
+ },
+ "SHAPE-SYNTAX-O3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 2 ShapeMap as printed, ending with a comma",
+   "text": "# a simple nodeSelector/shapeLabel pair\n<http://data.example/#n1> @ <http://schema.example/S2>,",
+   "file": "cases/sm/ex2_verbatim.sm"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (shex-validate, shape-map 1.1.0)",
+    "version": "@shexjs/cli 1.0.0-alpha.33",
+    "behaviour": "Accepts the trailing comma and validates the node.",
+    "output": "http://data.example/#n1@http://schema.example/S2",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Accepts the trailing comma and validates the node (result OK).",
+    "output": "│ <http://data.example/#n1> │ <http://schema.example/S2> │ OK     │ Shape passed <http:… │\n<http://data.example/#n1>@<http://schema.example/S2> OK",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ShEx",
+    "version": "6.3.0",
+    "behaviour": "Rejects the text with a parse error at the end of input, as the grammar requires an association after each comma.",
+    "output": "org.apache.jena.shex.parser.ShexParseException: Encountered \"<EOF>\" at line 2, column 56.\nWas expecting one of:",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Jena follows the printed grammar and rejects the trailing comma; shex.js and rudof accept it.",
+  "summary": "Example 2 as printed is not valid under the grammar of section 6: Jena rejects it, while shex.js and rudof tolerate the trailing comma."
+ },
+ "SHAPE-SYNTAX-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "ShapeMaps varying the case of FOCUS, START, a and true",
+   "text": "{focus a <http://schema.example/T>}@START\n{FOCUS a <http://schema.example/T>}@start\n{FOCUS A <http://schema.example/T>}@START\n{FOCUS <http://data.example/flag> TRUE}@START",
+   "file": "cases/sm8/c2_focus_lower.sm"
+  },
+  "impls": [
+   {
+    "tool": "shex.js (shape-map 1.1.0)",
+    "version": "@shexjs/cli 1.0.0-alpha.33",
+    "behaviour": "Accepts lower-case focus and start; rejects upper-case A and TRUE (parse errors).",
+    "output": "Error: file://./cases/sm8(1): Parse error on line 1:\n.../data.example/flag> TRUE}@START",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Same as shex.js: lower-case focus and start accepted; A and TRUE rejected.",
+    "output": "at \"{FOCUS <http://data.example/flag> TRUE}@START\"\n  at \"{FOCUS <http://data.example/flag> TRUE}@START\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ShEx",
+    "version": "6.3.0",
+    "behaviour": "Accepts lower-case focus and start and also upper-case TRUE (it prints it back as true); rejects upper-case A.",
+    "output": "{ FOCUS <http://data.example/flag> true } @ START :: Focus = <http://data.example/n1>, Status = conformant",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "For the object keyword true, Jena is case-insensitive while shex.js and rudof require lower case; all three accept focus and start in any case and reject an upper-case A.",
+  "summary": "The grammar does not say whether keywords are case-sensitive and the tools disagree: all accept lower-case focus and start, all reject upper-case A, but only Jena accepts TRUE (shex.js additionally crashes on lower-case true, a separate fault)."
+ },
+ "SHAPE-SYNTAX-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "compact ShapeMaps with status, reason and appinfo members",
+   "text": "<http://data.example/#n1>@<http://schema.example/S2>!\n<http://data.example/#n1>@<http://schema.example/S2> / \"a reason\"\n<http://data.example/#n1>@<http://schema.example/S2> $ \"appinfo\": {\"k\": 1}",
+   "file": "cases/sm9/s1_status_nonconformant.sm"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena ShEx",
+    "version": "6.3.0",
+    "behaviour": "Rejects '!', '/ reason' and '$ appinfo' after a shape label; only plain node@shape is parsed.",
+    "output": "org.apache.jena.shex.parser.ShexParseException: Encountered \" \"/\" \"/ \"\" at line 1, column 54.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rudof",
+    "version": "0.3.45",
+    "behaviour": "Rejects all three; but its JSON result output does carry status, reason and appInfo, while its compact output shows only node, shape and OK/FAIL.",
+    "output": "Error: ShEx error: Failed to parse ShapeMap from './cases/sm9/s3_reason.sm': Parsing error: Parse error on line 1, column 1: Expected ShapeMap association",
+    "cluster": "A"
+   },
+   {
+    "tool": "shex.js (shape-map 1.1.0)",
+    "version": "1.1.0",
+    "behaviour": "Rejects '!' and '$ appinfo', but accepts '/ \"reason\"' and stores it as a reason member, beyond the printed grammar.",
+    "output": "INPUT: <http://d/n1>@<http://s/S> / \"a reason\"\n[{\"node\":\"http://d/n1\",\"shape\":\"http://s/S\",\"status\":\"conformant\",\"reason\":{\"@value\":\"a reason\"}}]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The grammar has no status, reason or appInfo syntax: Jena and rudof reject them, shex.js alone accepts a reason.",
+  "summary": "Result ShapeMaps with status, reason or appInfo cannot be written in the compact syntax: Jena and rudof reject such text, shex.js accepts only a reason, and rudof can output them only as JSON."
+ }
+}

@@ -1,0 +1,5 @@
+ajv 8.20.0 ; schema = VerifiablePresentationRequest component of the VCALM OpenAPI (VC API) description
+VCALM-O16.ex10.json -> INVALID: data/query/0/type must be array
+VCALM-O17.ex9.json -> INVALID: data/query/0/type must be array
+[query type: string] VCALM-O16.ex10.json -> VALID
+[query type: string] VCALM-O17.ex9.json -> VALID

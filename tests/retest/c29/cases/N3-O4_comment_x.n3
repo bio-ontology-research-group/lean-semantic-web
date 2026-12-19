@@ -1,0 +1,7 @@
+@prefix : <http://example.org/> .
+#x this comment starts with #x
+:a :b :c . #xA also with hex-like text
+#xyz
+:d :e :f .
+#x
+{ ?x ?p ?y } => { ?x :seen ?y } .

@@ -1,0 +1,5 @@
+N3-O13_path.n3 OK 3
+    _:n3-0 <http://example.org/father> <http://example.org/john>
+    _:n3-0 <http://example.org/mother> _:n3-1
+    _:n3-1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person>
+N3-O13_path_as_printed.n3 ERROR Unexpected "john^:father!:mother" on line 2.

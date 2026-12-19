@@ -1,0 +1,8 @@
+{
+    "@id": "https://w3id.org/ro/terms/test#runsOn",
+    "@type": "DefinedTerm",
+    "termCode": "runsOn",
+    "name": "Runs on",
+    "description": "Service where the test instance is executed",
+    "url": "https://lifemonitor.eu/workflow_testing_ro_crate#test-instance"
+}

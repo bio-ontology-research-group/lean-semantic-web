@@ -1,0 +1,35 @@
+== cases/nvx6_two_ends.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 1
+  failed merge key=http://example.org/act
+    org.openprovenance.prov.vanilla.WasEndedBy@1ebea008[id='ex:{{http://example.org/}}end1',activity='ex:{{http://example.org/}}act',trigger='ex:{{http://example.org/}}trig1',ender='ex:{{http://example.org/}}trig1',time=2012-01-01T10:00:00.000+03:00,attributes={}]
+    org.openprovenance.prov.vanilla.Activity@7de62196[startTime=<null>,endTime=2012-01-01T11:00:00.000+03:00,attributes={},id='ex:{{http://example.org/}}act']
+    org.openprovenance.prov.vanilla.Activity@7de62196[startTime=<null>,endTime=2012-01-01T11:00:00.000+03:00,attributes={},id='ex:{{http://example.org/}}act']
+cycles: 0 nonStrictCycles: 2
+specializationReport: none
+== cases/nvx6_two_starts.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 1
+  failed merge key=http://example.org/act
+    org.openprovenance.prov.vanilla.WasStartedBy@64ec96c6[id='ex:{{http://example.org/}}end1',activity='ex:{{http://example.org/}}act',trigger='ex:{{http://example.org/}}trig1',starter='ex:{{http://example.org/}}trig1',time=2012-01-01T10:00:00.000+03:00,attributes={}]
+    org.openprovenance.prov.vanilla.Activity@77659b30[startTime=2012-01-01T11:00:00.000+03:00,endTime=<null>,attributes={},id='ex:{{http://example.org/}}act']
+    org.openprovenance.prov.vanilla.Activity@77659b30[startTime=2012-01-01T11:00:00.000+03:00,endTime=<null>,attributes={},id='ex:{{http://example.org/}}act']
+cycles: 0 nonStrictCycles: 2
+specializationReport: none
+== cases/nvx6_two_ends_with_activity_stmt.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 1
+  failed merge key=http://example.org/act
+    org.openprovenance.prov.vanilla.WasEndedBy@452e19ca[id='ex:{{http://example.org/}}end2',activity='ex:{{http://example.org/}}act',trigger='ex:{{http://example.org/}}trig2',ender='ex:{{http://example.org/}}trig2',time=2012-01-01T11:00:00.000+03:00,attributes={}]
+    org.openprovenance.prov.vanilla.Activity@6b0d80ed[startTime=2012-01-01T09:00:00.000+03:00,endTime=2012-01-01T10:00:00.000+03:00,attributes={},id='ex:{{http://example.org/}}act']
+cycles: 0 nonStrictCycles: 2
+specializationReport: none
+== cases/nvx6_two_ends_same_time.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 0
+cycles: 0 nonStrictCycles: 2
+specializationReport: none

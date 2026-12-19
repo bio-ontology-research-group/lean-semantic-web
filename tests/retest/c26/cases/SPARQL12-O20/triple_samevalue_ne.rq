@@ -1,0 +1,3 @@
+PREFIX : <http://example.org/>
+PREFIX my: <http://example.org/my#>
+SELECT ?r { ?a :p ?o . BIND(COALESCE(!(<<( :s :p "i"^^my:roman )>> != <<( :t :p "ii"^^my:roman )>>), "ERROR") AS ?r) }

@@ -1,0 +1,8 @@
+== ex16 + Example 17 VC: schema=ex16_schema.json instance=ex17_vc.json
+  ajv 2020 (formats off)                   valid
+  ajv 2020 +ajv-formats                    valid
+  hyperjump                                ERROR Error: Unable to determine a dialect for the schema. The dialect can be declared in a number of ways, but the recommended way is to use the '$schema' keyword
+== ex16 + Example 17 VC with bad email, no names: schema=ex16_schema.json instance=ex17_vc_bad.json
+  ajv 2020 (formats off)                   valid
+  ajv 2020 +ajv-formats                    valid
+  hyperjump                                ERROR Error: Unable to determine a dialect for the schema. The dialect can be declared in a number of ways, but the recommended way is to use the '$schema' keyword

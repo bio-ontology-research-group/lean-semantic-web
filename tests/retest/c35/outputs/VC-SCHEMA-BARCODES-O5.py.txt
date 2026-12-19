@@ -1,0 +1,11 @@
+jsonschema 4.26.0 jsonschema_rs 0.66.1
+== ex15 + extra member: schema=ex15_schema.json instance=ex15_vc_extra.json
+  jsonschema(py) default [Draft202012Validator] valid
+  jsonschema(py) +format_checker           valid
+  jsonschema_rs default                    valid
+  jsonschema_rs validate_formats=True      valid
+== ex15 + member named additionalProperties: schema=ex15_schema.json instance=ex15_vc_additionalProperties_member.json
+  jsonschema(py) default [Draft202012Validator] INVALID ["False schema does not allow 'a member literally named additionalProperties'"]
+  jsonschema(py) +format_checker           INVALID ["False schema does not allow 'a member literally named additionalProperties'"]
+  jsonschema_rs default                    INVALID
+  jsonschema_rs validate_formats=True      INVALID

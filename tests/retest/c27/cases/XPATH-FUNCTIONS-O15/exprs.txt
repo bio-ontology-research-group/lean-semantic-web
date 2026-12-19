@@ -1,0 +1,5 @@
+xs:date("2005-02-28+8:00")
+xs:date("2005-02-28+08:00")
+timezone-from-date(xs:date("2005-02-28+08:00"))
+xs:date("2005-02-28+8:00") castable as xs:date
+xs:date("2005-02-28+08:00") castable as xs:date

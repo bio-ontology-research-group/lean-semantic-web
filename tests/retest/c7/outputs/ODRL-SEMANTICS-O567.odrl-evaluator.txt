@@ -1,0 +1,21 @@
+=== policy C1 (permission with a payment duty/condition), no payment in the state of the world
+
+a report:PolicyReport;
+    <http://purl.org/dc/terms/created> "2017-12-19T15:00:00.000Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    report:policy ex:policy_C1;
+    report:policyRequest <urn:uuid:639c17fe-7adf-4b1c-b4a1-dbeca5bb73cf>;
+    report:ruleReport <urn:uuid:bf29e949-59d1-5888-cf19-1a88f4c04717>.
+a report:PermissionReport;
+    report:attemptState report:Attempted;
+    report:rule ex:rule_C1;
+    report:ruleRequest <urn:uuid:1f8e634d-fc87-4bc1-955a-14ccf0f75fc8>;
+    report:premiseReport <urn:uuid:71f775f4-8049-5c93-3e53-8c2dfbfef7d3>, <urn:uuid:7120c4a3-99e6-c87b-e51a-e12d741ef6de>, <urn:uuid:2d01da74-d538-fa44-b345-33b708a720f5>.
+a report:TargetReport;
+    report:satisfactionState report:Satisfied.
+a report:PartyReport;
+    report:satisfactionState report:Satisfied.
+a report:ActionReport;
+    report:satisfactionState report:Satisfied.
+report:activationState report:Active.
+
+=== reports mentioning duty, condition or refinement:

@@ -1,0 +1,18 @@
+admin: Read Write Append Control on root; alice: Read only; anonymous and bob: nothing
+DELETE storage root: DELETE / as admin -> 403
+DELETE storage root: DELETE / as alice -> 403
+DELETE storage root: DELETE / as bob -> 403
+DELETE storage root: DELETE / as anonymous -> 401
+--- control: an ordinary resource (alice has no Write, bob nothing)
+PUT /o11/x.txt -> 201
+DELETE /o11/x.txt: DELETE /o11/x.txt as alice -> 403
+DELETE /o11/x.txt: DELETE /o11/x.txt as bob -> 403
+DELETE /o11/x.txt: DELETE /o11/x.txt as anonymous -> 401
+DELETE /o11/x.txt: DELETE /o11/x.txt as admin -> 205
+--- root ACL (admin has Control)
+DELETE root ACL: DELETE /.acl as alice -> 403
+DELETE root ACL: DELETE /.acl as bob -> 403
+DELETE root ACL: DELETE /.acl as anonymous -> 401
+DELETE root ACL: DELETE /.acl as admin -> 205
+GET /.acl as admin afterwards: GET /.acl as admin -> 403
+GET / as admin afterwards: GET / as admin -> 200

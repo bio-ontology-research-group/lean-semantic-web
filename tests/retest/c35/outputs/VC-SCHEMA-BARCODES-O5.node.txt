@@ -1,0 +1,10 @@
+== ex15 + extra member: schema=ex15_schema.json instance=ex15_vc_extra.json
+  ajv 2020 (formats off)                   valid
+  ajv 2020 +ajv-formats                    valid
+  hyperjump (default)                      valid
+  hyperjump (BASIC output)                 valid
+== ex15 + member named additionalProperties: schema=ex15_schema.json instance=ex15_vc_additionalProperties_member.json
+  ajv 2020 (formats off)                   INVALID ["/credentialSubject/name/additionalProperties boolean schema is false"]
+  ajv 2020 +ajv-formats                    INVALID ["/credentialSubject/name/additionalProperties boolean schema is false"]
+  hyperjump (default)                      INVALID
+  hyperjump (BASIC output)                 INVALID ["#/credentialSubject/name/additionalProperties https://json-schema.org/evaluation/validate"]

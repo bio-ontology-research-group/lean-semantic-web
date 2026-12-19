@@ -1,0 +1,10 @@
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix cr: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:22969055-b678-49d9-b2f4-bdd0be07ccec> a cr:PolicyReport;
+    <http://purl.org/dc/terms/created> "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:policy ex:policy;
+    cr:policyRequest ex:request.
+

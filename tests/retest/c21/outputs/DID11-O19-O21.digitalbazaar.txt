@@ -1,0 +1,16 @@
+@digitalbazaar/did-method-web 1.0.1
+#### O19
+did:web:example.com                ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+did:web:example.com:user:alice     ACCEPTED id=did:web:example.com:user:alice; url=https://example.com/user/alice/did.json
+did:web:example.com:               ACCEPTED id=did:web:example.com:; url=https://example.com//did.json
+did:web:example.com::alice         ACCEPTED id=did:web:example.com::alice; url=https://example.com//alice/did.json
+did:web:example.com:..:secret      ACCEPTED id=did:web:example.com:..:secret; url=https://example.com/secret/did.json
+#### O20
+only DID 1.0 context       ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+only DID 1.1 context       ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+unrelated context only     ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+no @context                ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+#### O21
+absolute (control)             ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+relative authentication '#k'   ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json
+relative vm id '#k'            ACCEPTED id=did:web:example.com; url=https://example.com/.well-known/did.json

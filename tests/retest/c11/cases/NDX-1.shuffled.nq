@@ -1,0 +1,6 @@
+<http://ex/a> <http://ex/p> "1" .
+<http://ex/b> <http://ex/q> "2" .
+<http://ex/a> <http://ex/q> "3" .
+<http://ex/b> <http://ex/p> "4" .
+<http://ex/a> <http://ex/p> "5" .
+<http://ex/b> <http://ex/r> <http://ex/a> .

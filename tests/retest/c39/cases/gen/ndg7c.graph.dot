@@ -1,0 +1,15 @@
+digraph "./cases/gen/ndg7c.graph.dot" {
+0 [id=0, label="Base", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+1 [id=1, label="Mc", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+2 [id=2, label="Df", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+3 [id=3, label="Inc", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+4 [id=4, label="Nc", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+5 [id=5, label="Nm", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+6 [id=6, label="Un", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+0 -> 1 [id=0, arrowsize=0.5];
+0 -> 2 [id=1, fontname=Helvetica, fontsize=10, label="Def?", arrowsize=0.5];
+0 -> 3 [id=2, arrowsize=0.5];
+0 -> 4 [id=3, arrowsize=0.5];
+0 -> 5 [id=4, arrowsize=0.5];
+0 -> 6 [id=5, arrowsize=0.5];
+}

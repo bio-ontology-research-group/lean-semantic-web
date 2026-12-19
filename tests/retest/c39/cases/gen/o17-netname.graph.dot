@@ -1,0 +1,8 @@
+digraph "./cases/gen/o17-netname.graph.dot" {
+0 [id=0, label="A", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+1 [id=1, label="B", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+2 [id=2, label="C", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+3 [id=3, label="R1_source1", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+0 -> 2 [id=1, arrowsize=0.5, color=red];
+3 -> 2 [id=0, arrowsize=0.5, color=red];
+}

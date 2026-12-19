@@ -1,0 +1,11 @@
+ { 
+  "@id": "attributes.csv",
+  "@type": "File",
+  "encodingFormat": ["text/csv", {"@id": "https://www.nationalarchives.gov.uk/PRONOM/x-fmt/18"}],
+  "conformsTo": {"@id": "https://docs.ropensci.org/dataspice/#create-spice"}
+ },
+ {
+  "@id": "https://docs.ropensci.org/dataspice/#create-spice",
+  "@type": ["CreativeWork", "Profile"],
+  "name": "dataspice CSV profile"
+ }

@@ -1,0 +1,46 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+PREFIX cnpr: <http://www.w3.org/ns/dx/connegp/profile/>
+
+<https://www.w3.org/TR/dx-connegp/> a dcterms:Standard ;
+    rdfs:label "Content Negotiation by Profile" ;
+    rdfs:comment "W3C Recommendation (a standard) for Content Negotiation by Profile"@en .
+
+cnpr:http a prof:Profile ;
+    prof:isProfileOf <https://www.w3.org/TR/dx-connegp/> ;
+    rdfs:label "HTTP Headers Functional Profile" ;
+    rdfs:comment "For conformance with the functional profile of Content Negotiation by
+                  Profile presented in § 7.2 Hypertext Transfer Protocol Headers."@en ;
+    skos:scopeNote "To be used if a resource conforms to the HTTP Headers functional profile"@en .
+
+cnpr:qsa a prof:Profile ;
+    prof:isProfileOf cnpr:qsa-alt ;
+    rdfs:label "QSA Functional Profile"@en ;
+    rdfs:comment "For conformance with the functional profile of Content Negotiation by
+                  Profile presented in § 7.3 URL Query String Arguments."@en ;
+    skos:scopeNote "To be used if a resource conforms to the QSA Functional Profile using
+                    the Query String Arguments _profile and _mediatype as per the
+                    recommendations in § 7.3 URL Query String Arguments."@en .
+
+cnpr:qsa-alt a prof:Profile ;
+    prof:isProfileOf <https://www.w3.org/TR/dx-connegp/> ;
+    rdfs:label "QSA Alternate Keywords Functional Profile" ;
+    rdfs:comment "For conformance with the functional profile of Content Negotiation by
+                  Profile presented in § 7.3 URL Query String Arguments."@en ;
+    skos:scopeNote "To be used if a resource conforms to the QSA Functional Profile but
+                    uses alternate keywords for the Query String Arguments _profile and
+                    _mediatype, as allowed by the recommendations in § 7.3 URL Query
+                    String Arguments."@en .
+
+cnpr:rrd a prof:Profile ;
+    prof:isProfileOf <https://www.w3.org/TR/dx-connegp/> ;
+    rdfs:label "Resource Representation Description Profile"@en ;
+    rdfs:comment "For conformance with Content Negotiation by Profile § 6.3.2 get
+                  resource by profile."@en ;
+    skos:scopeNote "To be used if a resource representation is able to indicate which
+                    profile(s) it conforms to, in its appropriate functional profile,
+                    as per the abstract specification in § 6.3.2 get resource by
+                    profile."@en .

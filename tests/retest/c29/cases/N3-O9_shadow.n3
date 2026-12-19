@@ -1,0 +1,9 @@
+@prefix : <http://example.org/> .
+# G1: outer variable ?z, inner quantified variable ?x:    for all ?z . :s :says { for all ?x . ?z :q ?x }
+# G2: outer variable ?w, inner quantified variable ?w:    for all ?w . :s :says { for all ?w . ?w :q ?w }
+# Under the printed definition G1 and G2 are isomorphic (M: z->w, P: x->w, M.P is not injective).
+:g1 :holds { @forAll :x . ?z :q :x . } .
+:g2 :holds { @forAll :w . :w :q :w . } .
+:g3 :holds { ?a :q ?b . } .
+:g4 :holds { ?c :q ?d . } .
+:g5 :holds { ?e :q ?e . } .

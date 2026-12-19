@@ -1,0 +1,3 @@
+%prefix(: <file://./cases/o22d.dol?>)%
+logic CASL.Eq
+spec gn_n2 = sorts t

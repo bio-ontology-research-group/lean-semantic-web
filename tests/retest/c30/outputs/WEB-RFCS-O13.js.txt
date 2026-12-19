@@ -1,0 +1,21 @@
+[O13] HEADER <http://example.org/t>
+   http-link-header 2.0.0: [{"uri":"http://example.org/t"}]
+   parse-link-header 2.0.0: {}
+   li: {}
+[O13] HEADER <http://example.org/t>; rel=""
+   http-link-header 2.0.0: [{"uri":"http://example.org/t","rel":""}]
+   parse-link-header 2.0.0: {}
+   li: {}
+[O13] HEADER <http://example.org/t>; rel="   "
+   http-link-header 2.0.0: [{"uri":"http://example.org/t","rel":""},{"uri":"http://example.org/t","rel":""},{"uri":"http://example.org/t","rel":""},{"uri":"http://example.org/t","rel":""}]
+   parse-link-header 2.0.0: {"":{"rel":"","url":"http://example.org/t"}}
+   li: {"":"http://example.org/t"}
+[O13] HEADER <http://example.org/t>; title="no relation"
+   http-link-header 2.0.0: [{"uri":"http://example.org/t","title":"no relation"}]
+   parse-link-header 2.0.0: {}
+   li: {}
+[O13] HEADER <http://example.org/t>; rel="next  prev"
+   http-link-header 2.0.0: [{"uri":"http://example.org/t","rel":"next"},{"uri":"http://example.org/t","rel":""},{"uri":"http://example.org/t","rel":"prev"}]
+   parse-link-header 2.0.0: {"next":{"rel":"next","url":"http://example.org/t"},"prev":{"rel":"prev","url":"http://example.org/t"}}
+   li: {"next":"http://example.org/t","prev":"http://example.org/t"}
+

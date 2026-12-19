@@ -1,0 +1,7 @@
+{"@context": {"@vocab": "https://schema.org/"},
+ "@graph": [
+  {"@id": "http://example.org/p1", "@type": "Product", "isFamilyFriendly": true},
+  {"@id": "http://example.org/p2", "@type": "Product", "isFamilyFriendly": {"@id": "https://schema.org/True"}},
+  {"@id": "http://example.org/p3", "@type": "Product", "isFamilyFriendly": "https://schema.org/True"},
+  {"@id": "http://example.org/p4", "@type": "Product", "isFamilyFriendly": "True"}
+ ]}

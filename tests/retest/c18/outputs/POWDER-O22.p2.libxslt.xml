@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:wdrs="http://www.w3.org/2007/05/powder-s#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <owl:Ontology rdf:about="">
+    <wdrs:issuedby rdf:resource="http://books.example.com/company.rdf#me"/>
+    <wdrs:issued>2008-03-03T00:00:00</wdrs:issued>
+  </owl:Ontology>
+  <owl:Class rdf:nodeID="iriset_1">
+    <!--xsl:template match=wdr:iriset[not(ancestor::wdr:ol)]-->
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+            <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(books\.example\.com)(\:([0-9]+))?\/</owl:hasValue>
+          </owl:Restriction>
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+            <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?(\/robin\/)</owl:hasValue>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:nodeID="descriptorset_1">
+    <!--xsl:template match=wdr:descriptorset[not(ancestor::wdr:ol)]-->
+    <owl:equivalentClass rdf:resource="http://education.example.org/powder1.xml#ks1"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </owl:Class>
+  <owl:Class rdf:nodeID="iriset_1">
+    <!--xsl:template match=wdr:iriset mode=build-rdf-description-->
+    <rdfs:subClassOf rdf:nodeID="descriptorset_1"/>
+  </owl:Class>
+  <owl:Class rdf:nodeID="iriset_2">
+    <!--xsl:template match=wdr:iriset[not(ancestor::wdr:ol)]-->
+    <owl:equivalentClass>
+      <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+            <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(books\.example\.com)(\:([0-9]+))?\/</owl:hasValue>
+          </owl:Restriction>
+          <owl:Restriction>
+            <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+            <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]*)(\:([0-9]+))?(\/starling\/)</owl:hasValue>
+          </owl:Restriction>
+        </owl:intersectionOf>
+      </owl:Class>
+    </owl:equivalentClass>
+  </owl:Class>
+  <owl:Class rdf:nodeID="descriptorset_2">
+    <!--xsl:template match=wdr:descriptorset[not(ancestor::wdr:ol)]-->
+    <owl:equivalentClass rdf:resource="http://education.example.org/powder1.xml#ks2"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </owl:Class>
+  <owl:Class rdf:nodeID="iriset_2">
+    <!--xsl:template match=wdr:iriset mode=build-rdf-description-->
+    <rdfs:subClassOf rdf:nodeID="descriptorset_2"/>
+  </owl:Class>
+</rdf:RDF>

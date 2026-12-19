@@ -1,0 +1,8 @@
+== cases/RDF12-SYNTAX-O9.version.ttl
+<http://a/s> <http://a/p1> "A"@version .
+== cases/RDF12-SYNTAX-O9.base.ttl
+rapper: Error - URI RDF12-SYNTAX-O9.base.ttl:0 - syntax error, unexpected @base, expecting .
+rapper: Failed to parse file cases/RDF12-SYNTAX-O9.base.ttl turtle content
+== cases/RDF12-SYNTAX-O9.prefix.ttl
+rapper: Error - URI RDF12-SYNTAX-O9.prefix.ttl:0 - syntax error, unexpected @prefix, expecting .
+rapper: Failed to parse file cases/RDF12-SYNTAX-O9.prefix.ttl turtle content

@@ -1,0 +1,4 @@
+## ruby JSON
+/usr/lib/ruby/3.3.0/json/common.rb:220:in `parse': unexpected token at '], (JSON::ParserError)
+  "authentication": [
+ruby 3.3.8 (2025-04-09 revision b200bad6cd) [x86_64-linux-gnu]

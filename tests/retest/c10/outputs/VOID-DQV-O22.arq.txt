@@ -1,0 +1,7 @@
+### Jena ARQ 3.13.1
+# q1
+?d
+<http://example.org/completenessGain>
+# q2
+?m	?d
+<http://example.org/importingForPropertyPercentage>	<http://example.org/completeness>

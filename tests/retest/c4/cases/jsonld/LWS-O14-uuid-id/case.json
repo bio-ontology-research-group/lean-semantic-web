@@ -1,0 +1,1 @@
+{"op":"toRdf","input":"in.jsonld","docs":{"https://www.w3.org/ns/lws/v1":"lws.jsonld","https://www.w3.org/ns/activitystreams":"as2.jsonld"}}

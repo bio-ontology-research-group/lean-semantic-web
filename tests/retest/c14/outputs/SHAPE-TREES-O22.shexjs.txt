@@ -1,0 +1,56 @@
+== cases/O22-trees.ttl node=<http://ex.org/#Parent> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+{
+  "type": "ShapeTest",
+  "node": "http://ex.org/#Parent",
+  "shape": "https://w3id.org/shapetrees#ShapeTreeShape",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+(exit 0)
+== cases/O22-trees.ttl node=<http://ex.org/#Bad> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+{
+  "type": "Failure",
+  "node": "http://ex.org/#Bad",
+  "shape": "https://w3id.org/shapetrees#ShapeTreeShape",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.org/#Bad",
+        "predicate": "https://w3id.org/shapetrees#contains",
+        "object": {
+(exit 1)
+== cases/O22-trees.ttl node=<http://ex.org/#ParentReserved> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+{
+  "type": "ShapeTest",
+  "node": "http://ex.org/#ParentReserved",
+  "shape": "https://w3id.org/shapetrees#ShapeTreeShape",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+(exit 0)
+== cases/O22-trees.ttl node=<http://ex.org/#ParentLiteral> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+{
+  "type": "Failure",
+  "node": "http://ex.org/#ParentLiteral",
+  "shape": "https://w3id.org/shapetrees#ShapeTreeShape",
+  "errors": [
+    {
+      "type": "TypeMismatch",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.org/#ParentLiteral",
+        "predicate": "https://w3id.org/shapetrees#contains",
+        "object": {
+(exit 1)

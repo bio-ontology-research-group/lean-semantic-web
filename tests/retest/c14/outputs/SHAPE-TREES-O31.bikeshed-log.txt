@@ -1,0 +1,22 @@
+LINE 202:35: No 'dfn' refs found for 'rdf'.
+LINE 577:3: No 'dfn' refs found for 'root shape tree'.
+LINE 579:1: No 'dfn' refs found for 'root shape trees'.
+LINE 721:1: No 'dfn' refs found for 'resource server'.
+LINE 1204:65: No 'dfn' refs found for 'target resurce'.
+LINE 1860:15: No 'dfn' refs found for 'instance root' that are marked for export.
+  (Possible specs this could be from: svg2)
+LINE 351:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 426:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 471:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 684:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 695:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 706:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 816:1: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 933:1: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 1779:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 1827:3: 'turtle' isn't a known syntax-highlighting language. Provide a TextMate grammar via 'Highlight Grammar' or '<pre class=highlight-grammar>', or see https://speced.github.io/bikeshed/#missing-languages.
+LINE 293:41: Unexported dfn for 'in-scope' that's not referenced locally - did you mean to export it?
+LINE 446:52: Unexported dfn for 'static resource' that's not referenced locally - did you mean to export it?
+LINE 1855:5: Unexported dfn for 'Focus Node' that's not referenced locally - did you mean to export it?
+LINE 1862:5: Unexported dfn for 'Non-RDF Source' that's not referenced locally - did you mean to export it?
+ ✔  Successfully generated, but fatal errors were suppressed

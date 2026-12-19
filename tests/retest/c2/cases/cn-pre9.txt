@@ -1,0 +1,48 @@
+# Link headers from previous example with one altered to show Blank Node v.
+# absolute URIs for altr:Representation class instance
+# (<http://example.org/resource/a>; → <http://example.org/resource/different>;)
+Link:
+  <http://example.org/resource/a>;
+          rel="canonical";
+          type="text/turtle";
+          formats="urn:example:profile:x",
+  <http://example.org/resource/a>;
+          rel="alternate";
+          type="text/turtle";
+          formats="urn:example:profile:y",
+  <http://example.org/resource/a>;
+          rel="alternate";
+          type="application/xml";
+          formats="urn:example:profile:x",
+  <http://example.org/resource/different>;
+          rel="alternate";
+          type="application/xml";
+          formats="urn:example:profile:y",
+  <http://example.org/resource/a>;
+          rel="alternate";
+          type="text/html"
+
+# Link headers above represented in Alternate Profiles Data Model
+# as an OWL ontology
+<http://example.org/resource/a>
+    altr:hasDefaultRepresentation [
+        dcterms:format "text/turtle" ;
+        dcterms:conformsTo <urn:example:profile:x> ;
+    ] ;
+    altr:hasRepresentation [
+        dcterms:format "text/turtle" ;
+        dcterms:conformsTo <urn:example:profile:y> ;
+    ] ,
+    [
+        dcterms:format "application/xml" ;
+        dcterms:conformsTo <urn:example:profile:x> ;
+    ] ,
+    <http://example.org/resource/different> ,
+    [
+        dcterms:format "text/html" ;
+    ] 
+.
+
+<http://example.org/resource/different>
+    dcterms:format "application/xml" ;
+    dcterms:conformsTo <urn:example:profile:y> .

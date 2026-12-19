@@ -1,0 +1,101 @@
+prov 3.3.1
+## cases/PROV-N-O7.t1.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e)
+  activity(ex:a, -, -)
+  used(ex:a, ex:e, 2011-11-16T16:00:00)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:a a prov:Activity ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2011-11-16T16:00:00"^^xsd:dateTime ;
+            prov:entity ex:e ] .
+
+ex:e a prov:Entity .
+
+
+## cases/PROV-N-O7.t2.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e)
+  activity(ex:a, -, -)
+  used(ex:a, ex:e, 2011-11-16T16:00:00+00:00)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:a a prov:Activity ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2011-11-16T16:00:00+00:00"^^xsd:dateTime ;
+            prov:entity ex:e ] .
+
+ex:e a prov:Entity .
+
+
+## cases/PROV-N-O7.t3.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e)
+  activity(ex:a, -, -)
+  used(ex:a, ex:e, 2011-11-16T16:00:00.123456+03:00)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:a a prov:Activity ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2011-11-16T16:00:00.123456+03:00"^^xsd:dateTime ;
+            prov:entity ex:e ] .
+
+ex:e a prov:Entity .
+
+
+## cases/PROV-N-O7.t4.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e)
+  activity(ex:a, -, -)
+  used(ex:a, ex:e, 2011-11-17T00:00:00)
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:a a prov:Activity ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2011-11-17T00:00:00"^^xsd:dateTime ;
+            prov:entity ex:e ] .
+
+ex:e a prov:Entity .
+
+
+## cases/PROV-N-O7.t5.provn
+ERROR ProvNSyntaxError line 5, column 20: invalid xsd:dateTime '12011-11-16T16:00:00'
+## cases/PROV-N-O7.t6.provn
+ERROR ProvNSyntaxError line 5, column 20: invalid xsd:dateTime '-0001-11-16T16:00:00'
+## cases/PROV-N-O7.t7.provn
+ERROR ProvNSyntaxError line 5, column 33: unexpected ':' inside a qualified name
+## cases/PROV-N-O7.t8.provn
+ERROR ProvNSyntaxError line 5, column 20: expected a time for prov:time, found '2011-11-16'
+## cases/PROV-N-O7.t9.provn
+ERROR ProvNSyntaxError line 5, column 20: invalid xsd:dateTime '2011-13-45T16:00:00'
+## cases/PROV-N-O7.t10.provn
+ERROR ProvNSyntaxError line 5, column 20: invalid xsd:dateTime '2011-02-30T16:00:00'

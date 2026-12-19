@@ -1,0 +1,8 @@
+format-version: 1.4 ! version comment
+ontology: t36 ! ontology comment
+remark: a remark ! trailing text
+default-namespace: ns1 ! the ns
+
+[Term]
+id: T:0000001 ! term id comment
+name: a

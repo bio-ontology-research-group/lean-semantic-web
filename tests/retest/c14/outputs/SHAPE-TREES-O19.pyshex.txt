@@ -1,0 +1,8 @@
+== cases/O19-single-as-printed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+pyshex 0.9.0 O19-single-as-printed.ttl conforms=False   Testing <https://storage.example/data/.shapetree> against shape https://w3id.org/shapetrees#ManagerShape     Testing <https://storage.example/data/.
+== cases/O19-single-typed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+pyshex 0.9.0 O19-single-typed.ttl conforms=True 
+== cases/O19-multiple-as-printed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+pyshex 0.9.0 O19-multiple-as-printed.ttl conforms=False   Testing <https://storage.example/data/.shapetree> against shape https://w3id.org/shapetrees#ManagerShape     Testing <https://storage.example/data/.
+== cases/O19-multiple-typed.ttl node=<https://storage.example/data/.shapetree> shape=<https://w3id.org/shapetrees#ManagerShape>
+pyshex 0.9.0 O19-multiple-typed.ttl conforms=True 

@@ -1,0 +1,3 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT ?sfOverlaps ?withDefinitionPattern WHERE { BIND(geof:sfOverlaps("LINESTRING(0 0,2 2)"^^geo:wktLiteral,"LINESTRING(0 2,2 0)"^^geo:wktLiteral) AS ?sfOverlaps) BIND(geof:relate("LINESTRING(0 0,2 2)"^^geo:wktLiteral,"LINESTRING(0 2,2 0)"^^geo:wktLiteral,"T*T***T**") AS ?withDefinitionPattern) }

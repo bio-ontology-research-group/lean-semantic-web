@@ -1,0 +1,4 @@
+## nwx6_as1.jsonld
+N-Quads:
+<https://a.example/n2> <https://www.w3.org/ns/activitystreams#name> "ok" .
+expanded: [{"_:displayName": [{"@value": "Alice"}], "@id": "https://a.example/n2", "https://www.w3.org/ns/activitystreams#name": [{"@value": "ok"}], "_:objectType": [{"@value": "person"}], "_:title": [{"@value": "T"}], "_:verb": [{"@value": "post"}]}]

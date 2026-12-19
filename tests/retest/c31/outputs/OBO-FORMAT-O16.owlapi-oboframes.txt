@@ -1,0 +1,24 @@
+## O16
+frame T:0000002
+  id [T:0000002] qualifiers=[]
+  name [y] qualifiers=[]
+frame T:0000001
+  id [T:0000001] qualifiers=[]
+  name [x] qualifiers=[]
+  is_a [T:0000002] qualifiers=[{src=one}]
+  synonym [ex, EXACT] qualifiers=[{note=first}]
+  id [T:0000001] qualifiers=[]
+  is_a [T:0000002] qualifiers=[{src=two}]
+  synonym [ex, EXACT] qualifiers=[{note=second}]
+## O16.same
+frame T:0000002
+  id [T:0000002] qualifiers=[]
+  name [y] qualifiers=[]
+frame T:0000001
+  id [T:0000001] qualifiers=[]
+  name [x] qualifiers=[]
+  is_a [T:0000002] qualifiers=[{src=one}]
+  synonym [ex, EXACT] qualifiers=[{note=first}]
+  id [T:0000001] qualifiers=[]
+  is_a [T:0000002] qualifiers=[{src=one}]
+  synonym [ex, EXACT] qualifiers=[{note=first}]

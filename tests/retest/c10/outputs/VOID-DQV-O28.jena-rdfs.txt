@@ -1,0 +1,6 @@
+### Jena infer (RDFS) data_printed
+<http://example.org/org1> <http://www.w3.org/2006/vcard/ns#organization-name> "KAUST" .
+<http://example.org/org1> <http://www.w3.org/2006/vcard/ns#organizational-unit> "Computer Science" .
+### Jena infer (RDFS) data_file
+<http://example.org/org2> <http://www.w3.org/2006/vcard/ns#organization-unit> "Computer Science" .
+<http://example.org/org2> <http://www.w3.org/2006/vcard/ns#organization-name> "Computer Science" .

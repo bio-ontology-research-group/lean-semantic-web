@@ -1,0 +1,13 @@
+{
+  "@id": "workflow/workflow.knime",  
+  "@type": ["File", "SoftwareSourceCode", "ComputationalWorkflow"],
+  "name": "RetroPath2.0 workflow",
+  "image": {"@id": "workflow/workflow.svg" } 
+},
+{
+  "@id": "workflow/workflow.svg",
+  "@type": ["File", "ImageObject"],
+  "encodingFormat":  "image/svg+xml",
+  "name": "Diagram of RetroPath2.0 workflow",
+  "about": {"@id": "workflow/workflow.knime"}
+}

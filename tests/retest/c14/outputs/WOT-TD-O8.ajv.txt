@@ -1,0 +1,4 @@
+O8-ex22-as-printed.td.json ajv 8.20.0 VALID
+O8-ex22-corrected.td.json ajv 8.20.0 VALID
+O8-ex23-as-printed.td.json ajv 8.20.0 VALID
+O8-ex23-corrected.td.json ajv 8.20.0 VALID

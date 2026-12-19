@@ -1,0 +1,7 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:property ex:P .
+ex:P sh:path ex:name ; sh:minCount 1 ~ ex:r1 .
+ex:r1 sh:severity sh:Info .

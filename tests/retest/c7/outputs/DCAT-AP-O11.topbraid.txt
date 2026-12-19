@@ -1,0 +1,12 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://ex.org/ds1>;
+                 sh:resultMessage              "Value does not have shape :DataThemeRestriction";
+                 sh:resultPath                 dcat:theme;
+                 sh:resultSeverity             sh:Warning;
+                 sh:sourceConstraintComponent  sh:NodeConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      <http://ex.org/themes/NOT-EU-THEME>
+               ]
+] .

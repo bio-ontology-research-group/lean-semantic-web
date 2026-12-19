@@ -1,0 +1,32 @@
+[O4] TEMPLATE X{.k*}  VARS {"k":{"p":""}}
+   url-template     : "X.p="
+   uri-templates    : "X.p="
+   uri-template-lite: "X.p="
+[O4] TEMPLATE X{/k*}  VARS {"k":{"p":""}}
+   url-template     : "X/p="
+   uri-templates    : "X/p="
+   uri-template-lite: "X/p="
+[O4] TEMPLATE X{k*}  VARS {"k":{"p":""}}
+   url-template     : "Xp="
+   uri-templates    : "Xp="
+   uri-template-lite: "Xp="
+[O4] TEMPLATE X{+k*}  VARS {"k":{"p":""}}
+   url-template     : "Xp="
+   uri-templates    : "Xp="
+   uri-template-lite: "Xp="
+[O4] TEMPLATE X{#k*}  VARS {"k":{"p":""}}
+   url-template     : "X#p="
+   uri-templates    : "X#p="
+   uri-template-lite: "X#p="
+[O4] TEMPLATE X{;k*}  VARS {"k":{"p":""}}
+   url-template     : "X;p="
+   uri-templates    : "X;p="
+   uri-template-lite: "X;p="
+[O4] TEMPLATE X{?k*}  VARS {"k":{"p":""}}
+   url-template     : "X?p="
+   uri-templates    : "X?p="
+   uri-template-lite: "X?p="
+[O4] TEMPLATE X{.k*}  VARS {"k":{"p":"","q":"1"}}
+   url-template     : "X.p=.q=1"
+   uri-templates    : "X.p=.q=1"
+   uri-template-lite: "X.p=,q=1"

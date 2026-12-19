@@ -1,0 +1,3 @@
+owlrl 7.6.2 rdflib 7.6.0 triples before/after 147 405
+resource inferred types: []
+project-en inferred types: ['https://w3id.org/shapetrees#DescriptionSet']

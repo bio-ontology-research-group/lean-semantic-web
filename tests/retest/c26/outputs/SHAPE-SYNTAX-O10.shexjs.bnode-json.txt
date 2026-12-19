@@ -1,0 +1,3 @@
+Term argument error: file://./cases/SHAPE-SYNTAX-O10/_:S not found in
+  _:S
+

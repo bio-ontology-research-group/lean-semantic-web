@@ -1,0 +1,16 @@
+== patch ok
+RESULT: applied OK
+triples in graph after patch: 4
+http://example.org/aAb http://example.org/p http://example.org/o
+== patch space
+RESULT: applied OK
+triples in graph after patch: 4
+http://example.org/a b http://example.org/p http://example.org/o
+== patch gt
+RESULT: applied OK
+triples in graph after patch: 4
+http://example.org/a>b http://example.org/p http://example.org/o
+== patch lt-U
+RESULT: applied OK
+triples in graph after patch: 4
+http://example.org/a<b http://example.org/p http://example.org/o

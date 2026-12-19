@@ -1,0 +1,21 @@
+### HL7 core parse a-page-subjectReference
+{
+  "resourceType" : "Observation",
+### HAPI parse a-page-subjectReference
+  "resourceType": "Observation",
+### HL7 core parse b-r5-subject
+{
+  "resourceType" : "Observation",
+### HAPI parse b-r5-subject
+  "resourceType": "Observation",
+### HL7 core parse c-r4-style-subject
+{
+  "resourceType" : "Observation",
+  "subject" : {
+    "reference" : "Patient/example",
+    "display" : "Example Patient"
+### HAPI parse c-r4-style-subject
+  "resourceType": "Observation",
+  "subject": {
+    "reference": "Patient/example",
+    "display": "Example Patient"

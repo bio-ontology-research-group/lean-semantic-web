@@ -1,0 +1,13 @@
+# machine time zone: +03
+== as-o4-example146
+type https://www.w3.org/ns/activitystreams#Create | object type https://www.w3.org/ns/activitystreams#Relationship
+startTime -> Date 2015-04-21T09:34:56.000Z
+{"@context":"https://www.w3.org/ns/activitystreams","type":"Create","actor":"http://sally.example.org","object":{"type":"Relationship","object":"http://matt.example.org","relationship":"http://purl.or
+== as-o4-control-Z
+type https://www.w3.org/ns/activitystreams#Create | object type https://www.w3.org/ns/activitystreams#Relationship
+startTime -> Date 2015-04-21T12:34:56.000Z
+{"@context":"https://www.w3.org/ns/activitystreams","type":"Create","actor":"http://sally.example.org","object":{"type":"Relationship","object":"http://matt.example.org","relationship":"http://purl.or
+== as-o4-control-baddate
+type https://www.w3.org/ns/activitystreams#Create | object type https://www.w3.org/ns/activitystreams#Relationship
+ERROR Invalid time value
+startTime -> Date 2015-04-21T12:34:56.000Z

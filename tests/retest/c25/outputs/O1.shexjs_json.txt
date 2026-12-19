@@ -1,0 +1,12 @@
+##### shex.js -M ex1a_quotes_added.json
+Term argument error: file://./cases/sm1/undefined not found in
+  http://schema.example/S2
+  http://schema.example/Shape2
+
+##### shex.js -M ex1a_verbatim.json
+Error: ./cases/sm1/ex1a_verbatim.json(1): Parse error on line 1:
+[  { "nodeSelector"
+^
+Expecting 'EOF', 'IT_SPARQL', 'EXTENSION_NAME', 'BLANK_NODE_LABEL', 'GT_LCURLEY', 'APPINFO_COLON', 'IT_false', 'IT_true', 'INTEGER', 'DECIMAL', 'DOUBLE', 'STRING_LITERAL2', 'STRING_LITERAL1', 'STRING_
+
+    at <work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:623:30

@@ -1,0 +1,5 @@
+[O7] PUT o7.txt.acr -> HTTP 201
+[O7] GET /o7.txt as anonymous -> HTTP 401
+[O7] GET /o7.txt as https://alice.example/#me -> HTTP 403
+[O7-control] PUT o7b.txt.acr -> HTTP 201
+[O7-control] GET /o7b.txt as anonymous -> HTTP 200

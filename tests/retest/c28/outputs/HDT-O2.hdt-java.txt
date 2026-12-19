@@ -1,0 +1,15 @@
+# rdf2hdt of the Example 1 graph (7 triples); distinct counts reported:
+Different subjects .... 3
+Different predicates .. 4
+Different objects ..... 6
+Common Subject/Object . 1
+# hdt2rdf (read back from the HDT file, sorted):
+<http://dbpedia.org/resource/page1> <http://dbpedia.org/property/reference> <http://example.org/example1> .
+<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> "Label1"@en .
+<http://dbpedia.org/resource/page1> <http://www.w3.org/2000/01/rdf-schema#label> "Label2"@en .
+<http://dbpedia.org/resource/page1> <http://www.w3.org/2004/02/skos/core#subject> <http://dbpedia.org/resource/page2> .
+<http://dbpedia.org/resource/page2> <http://www.w3.org/2000/01/rdf-schema#label> "Label3"@en .
+<http://dbpedia.org/resource/page2> <http://www.w3.org/2004/02/skos/core#broader> <http://dbpedia.org/resource/page3> .
+<http://dbpedia.org/resource/page4> <http://www.w3.org/2004/02/skos/core#broader> <http://dbpedia.org/resource/page3> .
+# raw dictionary bytes (python repr), object section:
+b'9\xd8\xadR"Label1"@en\x00\x862"@en\x00\x863"@en\x00\x80htt'

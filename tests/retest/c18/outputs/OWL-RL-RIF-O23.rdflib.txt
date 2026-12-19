@@ -1,0 +1,9 @@
+o23_3.3.2.1_date.rq: triples(0)=[]
+o23_3.3.2.2_created.rq: ERROR ParseException: Expected ConstructQuery, found '_'  (at char 222), (line:10, col:4)
+o23_3.3.2.3_issued.rq: ERROR ParseException: Expected ConstructQuery, found 'prov'  (at char 285), (line:12, col:7)
+o23_3.3.2.4_modified.rq: ERROR ParseException: Expected ConstructQuery, found 'prov'  (at char 303), (line:12, col:25)
+o23_3.3.2.5_dateAccepted.rq: ERROR ParseException: Expected ConstructQuery, found 'prov'  (at char 285), (line:12, col:7)
+o23_3.3.2.6_dateCopyrighted.rq: ERROR ParseException: Expected ConstructQuery, found '_'  (at char 223), (line:9, col:4)
+o23_3.3.2.7_dateSubmitted.rq: ERROR ParseException: Expected ConstructQuery, found 'prov'  (at char 284), (line:12, col:7)
+o23_3.3.3.1_replaces.rq: ERROR ParseException: Expected ConstructQuery, found '_'  (at char 368), (line:16, col:4)
+o23_3.4_cleanup.rq: ERROR ParseException: Expected ConstructQuery, found '['  (at char 267), (line:9, col:33)

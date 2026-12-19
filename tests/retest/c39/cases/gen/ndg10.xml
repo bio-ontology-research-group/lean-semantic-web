@@ -1,0 +1,26 @@
+<?xml version='1.0' ?>
+<DGraph filename="file://./cases/ndg10.dol" mime-type="text/dol" libname="ndg10" dgnodes="2" dgedges="0" nextlinkid="0">
+  <Global>
+    <Annotation>%prefix(: &lt;file://./cases/ndg10.dol?&gt;)%</Annotation>
+  </Global>
+  <DGNode name="A" range="file://./cases/ndg10.dol:3.1-3.28" id="0" internal="false" reference="false" logic="Propositional" refname="A" relxpath="/">
+    <Declarations>
+      <Symbol kind="prop" name="a" iri="a" range="file://./cases/ndg10.dol:3.20">a</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg10.dol:3.24">
+        <Text>. a</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="B" range="file://./cases/ndg10.dol:4.1-4.28" id="1" internal="false" reference="false" logic="Propositional" refname="B" relxpath="/">
+    <Declarations>
+      <Symbol kind="prop" name="b" iri="b" range="file://./cases/ndg10.dol:4.20">b</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg10.dol:4.24">
+        <Text>. b</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+</DGraph>

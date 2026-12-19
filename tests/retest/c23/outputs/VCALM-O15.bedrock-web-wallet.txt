@@ -1,0 +1,18 @@
+wallet holds credentials of type: AlumniCredential
+group "g1": AlumniCredential: 1 match(es) -> group satisfied: true
+group "g2": LibraryCardCredential: 0 match(es) -> group satisfied: false
+group (undefined, i.e. no group value): EmployeeCredential: 0 match(es) -> group satisfied: false
+groups handled separately: g1, g2, undefined | group returned as the default result: EmployeeCredential
+
+wallet holds credentials of type: EmployeeCredential
+group "g1": AlumniCredential: 0 match(es) -> group satisfied: false
+group "g2": LibraryCardCredential: 0 match(es) -> group satisfied: false
+group (undefined, i.e. no group value): EmployeeCredential: 1 match(es) -> group satisfied: true
+groups handled separately: g1, g2, undefined | group returned as the default result: EmployeeCredential
+
+wallet holds credentials of type: AlumniCredential, EmployeeCredential
+group "g1": AlumniCredential: 1 match(es) -> group satisfied: true
+group "g2": LibraryCardCredential: 0 match(es) -> group satisfied: false
+group (undefined, i.e. no group value): EmployeeCredential: 1 match(es) -> group satisfied: true
+groups handled separately: g1, g2, undefined | group returned as the default result: EmployeeCredential
+

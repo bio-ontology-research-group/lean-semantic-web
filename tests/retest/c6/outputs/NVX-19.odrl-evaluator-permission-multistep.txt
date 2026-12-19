@@ -1,0 +1,35 @@
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix cr: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:8e157a1c-3b27-85d5-749d-80e343820dca> a cr:ConstraintReport;
+    cr:constraint _:b3_e_n3_MINUS_0_1;
+    cr:constraintLeftOperand "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:constraintOperator odrl:lt;
+    cr:constraintRightOperand "2030-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:0a53e3b4-ec15-b13f-8d7a-6ea0ec699a6a> a cr:ConstraintReport;
+    cr:constraint _:b3_e_n3_MINUS_2_1;
+    cr:constraintLeftOperand "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:constraintOperator odrl:lt;
+    cr:constraintRightOperand "2030-06-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:55d8d15b-4d7b-a842-9fe9-68fc80710438> a cr:PolicyReport;
+    <http://purl.org/dc/terms/created> "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:policy ex:policy;
+    cr:policyRequest ex:request;
+    cr:ruleReport <urn:uuid:fc54706d-ac02-2ed9-8827-501b2fd5e479>.
+<urn:uuid:fc54706d-ac02-2ed9-8827-501b2fd5e479> a cr:PermissionReport;
+    cr:attemptState cr:Attempted;
+    cr:rule ex:perm;
+    cr:ruleRequest ex:reqPerm;
+    cr:premiseReport <urn:uuid:8e157a1c-3b27-85d5-749d-80e343820dca>, <urn:uuid:acb3a55c-a306-48f4-742c-7f78dddf336e>, <urn:uuid:6ffa6331-0ba1-9c03-ac29-ddb218a978a7>, <urn:uuid:b0038069-55d7-b1fa-15c6-41f9f1e2e8c7>.
+<urn:uuid:acb3a55c-a306-48f4-742c-7f78dddf336e> a cr:TargetReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:6ffa6331-0ba1-9c03-ac29-ddb218a978a7> a cr:PartyReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:b0038069-55d7-b1fa-15c6-41f9f1e2e8c7> a cr:ActionReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:fc54706d-ac02-2ed9-8827-501b2fd5e479> cr:activationState cr:Active.
+

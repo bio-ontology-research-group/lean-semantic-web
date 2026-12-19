@@ -1,0 +1,15 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+remark: header remark 
+custom-header-tag: custom value 
+default-namespace: myns
+ontology: t15
+
+[Term]
+id: T:0000001
+name: x  ! a name comment
+comment: stanza comment  ! with bang
+
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': {'header remark '}, 'unreserved': {'custom-header-tag': {'custom value '}}}
+ term 'T:0000001' name= 'x ' def= None xrefs= [] superclasses= []

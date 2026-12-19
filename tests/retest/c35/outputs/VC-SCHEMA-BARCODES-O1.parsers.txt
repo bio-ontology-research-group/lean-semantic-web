@@ -1,0 +1,27 @@
+# python json
+python 3.12.12
+cases/ex5_literal.txt JSONDecodeError Expecting property name enclosed in double quotes: line 13 column 3 (char 438)
+cases/ex6_literal.txt JSONDecodeError Expecting property name enclosed in double quotes: line 13 column 3 (char 438)
+# node JSON.parse
+node v20.19.2 ex5_literal Expected double-quoted property name in JSON at position 438
+node v20.19.2 ex6_literal Expected double-quoted property name in JSON at position 438
+# jq 1.7
+-- ex5_literal
+jq: parse error: Expected another key-value pair at line 13, column 3
+-- ex6_literal
+jq: parse error: Expected another key-value pair at line 13, column 3
+# ruby json
+ruby 3.3.8 json 2.7.2
+cases/ex5_literal.txt JSON::ParserError: unexpected token at '{
+  "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://
+cases/ex6_literal.txt JSON::ParserError: unexpected token at '{
+  "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://
+# Example 5 with only the trailing comma removed (missing comma after "string" remains)
+python 3.12.12
+cases/ex5_trailing_comma_fixed.txt JSONDecodeError Expecting ',' delimiter: line 29 column 15 (char 1029)
+node v20.19.2 Expected ',' or '}' after property value in JSON at position 1029
+jq: parse error: Expected separator between values at line 29, column 20

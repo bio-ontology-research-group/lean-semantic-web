@@ -1,0 +1,5 @@
+pattern TFFFTFFFT -> v="true"^^xsd:boolean 
+pattern T*F**F*** -> v="true"^^xsd:boolean 
+pattern 2FFF1FFF2 -> v="true"^^xsd:boolean 
+pattern 2******** -> v="true"^^xsd:boolean 
+pattern T*F**F**1 -> v="false"^^xsd:boolean 

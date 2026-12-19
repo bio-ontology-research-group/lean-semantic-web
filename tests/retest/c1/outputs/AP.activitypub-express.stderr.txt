@@ -1,0 +1,63 @@
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+error during signature verification TypeError: Cannot read properties of undefined (reading '0')
+    at Function.actorIdFromActivity (./apx/node_modules/activitypub-express/pub/utils.js:84:31)
+    at verifySignature (./apx/node_modules/activitypub-express/net/security.js:52:51)
+    at Layer.handleRequest (./apx/node_modules/router/lib/layer.js:169:33)
+    at next (./apx/node_modules/router/lib/route.js:163:13)
+    at ./apx/node_modules/activitypub-express/net/validators.js:232:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+TypeError: Invalid URL
+    at new URL (node:internal/url:806:29)
+    at Function.resolveObject (./apx/node_modules/activitypub-express/pub/object.js:18:17)
+    at activityObject (./apx/node_modules/activitypub-express/net/validators.js:40:19)
+    at Layer.handleRequest (./apx/node_modules/router/lib/layer.js:169:33)
+    at next (./apx/node_modules/router/lib/route.js:163:13)
+    at actor (./apx/node_modules/activitypub-express/net/validators.js:59:66)
+    at Layer.handleRequest (./apx/node_modules/router/lib/layer.js:169:33)
+    at next (./apx/node_modules/router/lib/route.js:163:13)
+    at ./apx/node_modules/activitypub-express/net/validators.js:232:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  code: 'ERR_INVALID_URL',
+  input: '[object Object]'
+}
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing
+Delivery error AggregateError, requeuing

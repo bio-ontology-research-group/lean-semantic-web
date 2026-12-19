@@ -1,0 +1,58 @@
+### cases/SHACL-AF-O2/shapes-prop.ttl
+##### pyshacl
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:a ;
+            sh:resultMessage "Expression evaluation generated constraint did not return true." ;
+            sh:resultPath ex:friend ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:path ex:ok ] ;
+            sh:sourceConstraintComponent sh:ExpressionConstraintComponent ;
+            sh:sourceShape [ sh:expression [ sh:path ex:ok ] ;
+                    sh:path ex:friend ] ;
+            sh:value ex:f2 ] .
+##### jena
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  true
+] .
+##### topbraid
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:a;
+                 sh:resultMessage              "Expression does not evaluate to true";
+                 sh:resultPath                 ex:friend;
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:ExpressionConstraintComponent;
+                 sh:sourceShape                [] ;
+                 sh:value                      ex:f2
+               ]
+] .
+##### corese
+@prefix xsh: <http://www.w3.org/ns/shacl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+_:b2 a sh:ValidationReport ;
+  sh:conforms true .
+##### semops
+semops-wasm 0.35.0 shapeCount 3
+conforms false results 1
+{"focusNode":"http://example.org/a","path":"http://example.org/friend","value":"http://example.org/f2","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b0","component":"http://www.w3.org/ns/shacl#ExpressionConstraintComponent","message":""}

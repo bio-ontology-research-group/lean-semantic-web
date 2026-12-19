@@ -1,0 +1,3 @@
+rdflib 7.6.0 ERROR: BadSyntax at line 12 of <>:
+Bad syntax (objectList expected) at ^ in:
+"...b'x:policyA\n  acp:allOf ex:matcherB, ex:matcherC ;\n  acp:anyOf'^b' ex:matcherD, matcherE ;\n  acp:noneOf ex:matcherF, ex:matche'..."

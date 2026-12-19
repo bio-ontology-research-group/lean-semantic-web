@@ -1,0 +1,12 @@
+== N3-O9_dedup.n3
+Syntax error in ./cases/N3-O9_dedup.n3:6:13: Unknown directive @forAll
+:s :holds { @forAll :x . ?z :q :x . } .
+            ^
+exit 1
+== N3-O9_dedup_eyeling.n3
+@prefix : <http://example.org/> .
+
+:s :holds {
+    ?a :q ?b .
+} .
+exit 0

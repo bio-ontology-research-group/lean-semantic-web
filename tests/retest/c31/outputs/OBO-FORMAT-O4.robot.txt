@@ -1,0 +1,4 @@
+--- ROBOT functional-syntax output (axioms and annotations only; line breaks and control characters inside values shown escaped) ---
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")\n
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/T_0000001> "line1\nline2\ttab sp \\"q\\" colon: bang! comma, backslash\\\\ qq")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "a\nb\tc d,e\\\\fqg")\n\n\n)

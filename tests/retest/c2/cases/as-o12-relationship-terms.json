@@ -1,0 +1,6 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "type": ["Relationship", "IsFollowing", "IsContact", "IsMember", "IsFriendOf"],
+  "subject": "http://sally.example.org",
+  "object": "http://matt.example.org"
+}

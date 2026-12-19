@@ -1,0 +1,20 @@
+=== cases/SHACL12-O8/shapes-minLength.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 2
+{"focusNode":"http://example.org/tt","path":"http://example.org/p","value":"<<( <http://example.org/s> <http://example.org/q> <http://example.org/o> )>>",
+{"focusNode":"http://example.org/bn","path":"http://example.org/p","value":"_:1_b1",
+=== cases/SHACL12-O8/shapes-minLength0.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 2
+{"focusNode":"http://example.org/tt","path":"http://example.org/p","value":"<<( <http://example.org/s> <http://example.org/q> <http://example.org/o> )>>",
+{"focusNode":"http://example.org/bn","path":"http://example.org/p","value":"_:1_b1",
+=== cases/SHACL12-O8/shapes-patternEmpty.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 3
+{"focusNode":"http://example.org/tt","path":"http://example.org/p","value":"<<( <http://example.org/s> <http://example.org/q> <http://example.org/o> )>>",
+{"focusNode":"http://example.org/bn","path":"http://example.org/p","value":"_:1_b1",
+{"focusNode":"http://example.org/lit","path":"http://example.org/p","value":"abc",
+=== cases/SHACL12-O8/shapes-singleLine.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+semops-wasm 0.35.0 shapeCount 2
+conforms false results 1
+{"focusNode":"http://example.org/tt","path":"http://example.org/p","value":"<<( <http://example.org/s> <http://example.org/q> <http://example.org/o> )>>",

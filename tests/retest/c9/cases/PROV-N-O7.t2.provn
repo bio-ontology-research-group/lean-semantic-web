@@ -1,0 +1,6 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:e)
+  activity(ex:a)
+  used(ex:a, ex:e, 2011-11-16T16:00:00Z)
+endDocument

@@ -1,0 +1,3 @@
+<http://example.org/alice>
+        <http://example.org/asWritten>  "the property itself";
+        <http://example.org/repaired>   "Bob" .

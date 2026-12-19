@@ -1,0 +1,9 @@
+# CSS 7.3.1 with Web Access Control (debug WebID auth header)
+PUT /friends.acl with Example 6 verbatim (invalid Turtle):
+{"name":"BadRequestHttpError","message":"Expected predicate but got ; on line 2.","statusCode":400,"errorCode":"H400","details":{}}
+ -> HTTP 400
+PUT /friends.acl with Example 6 made valid (only '<#FriendsOnly> ;' replaced by '<#FriendsOnly> a acl:Authorization ;'):
+ -> HTTP 201
+GET /friends as http://example.edu/p/Alice#Msc -> HTTP 200
+GET /friends as https://example.edu/p/Alice#MSc -> HTTP 403
+GET /friends as http://example.com/people/Mary/card#me -> HTTP 200

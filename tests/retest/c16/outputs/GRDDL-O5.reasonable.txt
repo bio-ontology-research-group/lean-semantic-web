@@ -1,0 +1,1 @@
+reasonable xsltProp owl:sameAs otherProp: True

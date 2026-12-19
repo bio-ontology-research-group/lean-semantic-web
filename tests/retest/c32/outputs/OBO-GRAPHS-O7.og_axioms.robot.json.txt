@@ -1,0 +1,111 @@
+{
+ "graphs": [
+  {
+   "id": "http://purl.obolibrary.org/obo/ogt.owl",
+   "meta": {
+    "basicPropertyValues": [
+     {
+      "pred": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "val": "ontology level comment"
+     }
+    ]
+   },
+   "nodes": [
+    {
+     "id": "http://purl.obolibrary.org/obo/T_C",
+     "lbl": "C",
+     "type": "CLASS",
+     "meta": {
+      "comments": [
+       "node comment"
+      ]
+     }
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/T_D",
+     "lbl": "D",
+     "type": "CLASS",
+     "meta": {
+      "synonyms": [
+       {
+        "synonymType": "http://purl.obolibrary.org/obo/mysyn",
+        "pred": "hasExactSynonym",
+        "val": "dee"
+       }
+      ]
+     }
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/T_E",
+     "type": "CLASS"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/T_F",
+     "type": "CLASS"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/P",
+     "lbl": "P",
+     "type": "PROPERTY",
+     "propertyType": "OBJECT"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/Q",
+     "type": "PROPERTY",
+     "propertyType": "OBJECT"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/I",
+     "type": "INDIVIDUAL"
+    },
+    {
+     "id": "http://purl.obolibrary.org/obo/J",
+     "type": "INDIVIDUAL"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    },
+    {
+     "id": "http://www.geneontology.org/formats/oboInOwl#hasSynonymType",
+     "type": "PROPERTY",
+     "propertyType": "ANNOTATION"
+    }
+   ],
+   "edges": [
+    {
+     "sub": "http://purl.obolibrary.org/obo/T_E",
+     "pred": "http://purl.obolibrary.org/obo/P",
+     "obj": "http://purl.obolibrary.org/obo/T_D"
+    },
+    {
+     "sub": "http://purl.obolibrary.org/obo/I",
+     "pred": "http://purl.obolibrary.org/obo/P",
+     "obj": "http://purl.obolibrary.org/obo/J"
+    }
+   ],
+   "equivalentNodesSets": [
+    {
+     "representativeNodeId": "http://purl.obolibrary.org/obo/T_C",
+     "nodeIds": [
+      "http://purl.obolibrary.org/obo/T_C",
+      "http://purl.obolibrary.org/obo/T_E"
+     ]
+    }
+   ],
+   "domainRangeAxioms": [
+    {
+     "predicateId": "http://purl.obolibrary.org/obo/P",
+     "allValuesFromEdges": [
+      {
+       "sub": "http://purl.obolibrary.org/obo/T_C",
+       "pred": "http://purl.obolibrary.org/obo/P",
+       "obj": "http://purl.obolibrary.org/obo/T_D"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

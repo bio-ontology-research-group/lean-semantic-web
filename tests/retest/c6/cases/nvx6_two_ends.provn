@@ -1,0 +1,8 @@
+document
+  prefix ex <http://example.org/>
+  activity(ex:act)
+  entity(ex:trig1)
+  entity(ex:trig2)
+  wasEndedBy(ex:end1; ex:act, ex:trig1, -, 2012-01-01T10:00:00)
+  wasEndedBy(ex:end2; ex:act, ex:trig2, -, 2012-01-01T11:00:00)
+endDocument

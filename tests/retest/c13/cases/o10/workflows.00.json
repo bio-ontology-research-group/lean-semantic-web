@@ -1,0 +1,6 @@
+{
+  "@id": "scripts/analyse_csv.py",
+  "@type": ["File", "SoftwareSourceCode"],
+  "name": "Analyze CSV files",
+  "programmingLanguage": {"@id": "https://www.python.org/downloads/release/python-380/"}
+}

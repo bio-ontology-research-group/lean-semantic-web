@@ -1,0 +1,12 @@
+== O16_datatype_variants.json
+<http://e/s> <http://e/p> "plain" .
+<http://e/s> <http://e/p> "explicit" .
+<http://e/s> <http://e/p> "hi"@en .
+<http://e/s> <http://e/p> "42"^^<http://www.w3.org/2001/XMLSchema#integer> .
+exit=0
+== O16_lang_and_datatype.json
+13:12:25 ERROR riot            :: [line: 2, col: 46] Encountered the datatype property on an Object when lang/datatype has already been specified
+exit=1
+== O16_lang_and_integer.json
+13:12:26 ERROR riot            :: [line: 2, col: 46] Encountered the datatype property on an Object when lang/datatype has already been specified
+exit=1

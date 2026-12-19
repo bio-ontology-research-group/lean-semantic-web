@@ -1,0 +1,41 @@
+######## cases/SHACL12-O11/shapes-empty-in.ttl (data.ttl: ex:nilval ex:p rdf:nil ; ex:strval ex:p "a")
+##### pyshacl
+    sh:conforms false ;
+            sh:focusNode ex:nilval ;
+            sh:value () ],
+            sh:focusNode ex:strval ;
+            sh:value "a" ] .
+##### jena
+  sh:conforms  false;
+                 sh:focusNode                  ex:nilval;
+                 sh:value                      ()
+                 sh:focusNode                  ex:strval;
+                 sh:value                      "a"
+##### topbraid
+  sh:conforms  false;
+                 sh:focusNode                  ex:nilval;
+                 sh:value                      ()
+                 sh:focusNode                  ex:strval;
+                 sh:value                      "a"
+##### semops
+conforms false results 2
+{"focusNode":"http://example.org/nilval","path":"http://example.org/p","value":"http://www.w3.org/1999/02/22-rdf-syntax-ns#nil","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b0"
+{"focusNode":"http://example.org/strval","path":"http://example.org/p","value":"a","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b0","component":"http://www.w3.org/ns/shacl#InCo
+######## cases/SHACL12-O11/shapes-nonempty-in.ttl (data.ttl: ex:nilval ex:p rdf:nil ; ex:strval ex:p "a")
+##### pyshacl
+    sh:conforms false ;
+            sh:focusNode ex:nilval ;
+            sh:value () ] .
+##### jena
+  sh:conforms  false;
+                 sh:focusNode                  ex:nilval;
+                 sh:value                      ()
+##### topbraid
+  sh:conforms  false;
+                 sh:focusNode                  ex:nilval;
+                 sh:value                      ()
+##### semops
+conforms false results 1
+{"focusNode":"http://example.org/nilval","path":"http://example.org/p","value":"http://www.w3.org/1999/02/22-rdf-syntax-ns#nil","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"_:0_b0"
+######## expression as sh:in value (Dynamic SHACL), semops:
+ERROR invalid shapes graph: sh:in is not a well-formed list

@@ -1,0 +1,4 @@
+library ndg7b
+logic Propositional
+ontology O1 = %inconsistent
+  props r . r . not r end

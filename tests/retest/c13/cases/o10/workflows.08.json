@@ -1,0 +1,7 @@
+{
+  "@id": "#36aadbd4-4a2d-4e33-83b4-0cbf6a6a8c5b",
+  "@type": "FormalParameter",
+  "conformsTo": 
+    {"@id": "https://bioschemas.org/profiles/FormalParameter/1.0-RELEASE"},
+  "..": ""
+}

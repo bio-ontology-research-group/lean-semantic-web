@@ -1,0 +1,8 @@
+i                                  -> namespace(id='SSN:123', height=namespace(value=180, unit='cm'), relationships=[namespace(related_to='SSN:456'), namespace(related_to='SSN:789')])
+i.id                               -> SSN:123
+i.height                           -> namespace(value=180, unit='cm')
+i.height.unit                      -> cm
+i.relationships[0]                 -> namespace(related_to='SSN:456')
+i.relationships[0].related_to      -> SSN:456
+i.relationships["SSN:456"]         -> ERROR TypeError: list indices must be integers or slices, not str
+i.relationships.related_to         -> ['SSN:456', 'SSN:789']

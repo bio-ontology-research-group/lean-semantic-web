@@ -1,0 +1,5 @@
+xs:date("2005-02-28+8:00")  =>  Warning on line 1 column 32 of file:./:   SXWN9027  Evaluation will always throw a dynamic error: Invalid date "2005-02-28+8:00"   (Timezone hour must be two digits) 
+xs:date("2005-02-28+08:00")  =>  2005-02-28+08:00
+timezone-from-date(xs:date("2005-02-28+08:00"))  =>  PT8H
+xs:date("2005-02-28+8:00") castable as xs:date  =>  Warning on line 1 column 32 of file:./:   SXWN9027  Evaluation will always throw a dynamic error: Invalid date "2005-02-28+8:00"   (Timezone hour must be two digits) 
+xs:date("2005-02-28+08:00") castable as xs:date  =>  true

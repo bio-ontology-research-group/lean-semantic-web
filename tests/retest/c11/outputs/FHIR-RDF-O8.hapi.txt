@@ -1,0 +1,14 @@
+## HAPI 8.10.0: JSON -> Turtle
+<http://hl7.org/fhir/Observation/n1>
+        rdf:type                  fhir:Observation;
+        fhir:DomainResource.text  [ fhir:Narrative.div     "<div xmlns=\"http://www.w3.org/1999/xhtml\">weight 185 lbs</div>";
+                                    fhir:Narrative.status  [ fhir:value  "generated" ]
+                                  ];
+        fhir:Observation.code     [ fhir:CodeableConcept.coding  [ fhir:Coding.code    [ fhir:value  "29463-7" ];
+                                                                   fhir:Coding.system  [ fhir:value  "http://loinc.org"^^xsd:anyURI ];
+                                                                   fhir:index          0
+                                                                 ]
+                                  ];
+        fhir:Observation.status   [ fhir:value  "final" ];
+        fhir:Resource.id          [ fhir:value  "n1" ];
+        fhir:nodeRole             fhir:treeRoot .

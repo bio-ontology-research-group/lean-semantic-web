@@ -1,0 +1,37 @@
+id: https://w3id.org/linkml/examples/person
+name: person
+prefixes:
+  person: https://w3id.org/linkml/examples/person
+  linkml: https://w3id.org/linkml/
+default_prefix: person
+imports:
+  - linkml:types
+  - core
+
+classes:
+  Person:
+    is_a: NamedThing
+    description: >-
+      A person, living or dead
+    slots:
+      - age_in_years
+      - vital_status
+
+slots:
+    age_in_years:
+      description: >-
+        The age of a person in years
+      range: integer
+      multivalued: false
+    vital_status:
+      description: >-
+        The vital status of a person
+      range: VitalStatusEnum
+
+enums:
+  VitalStatusEnum:
+    description: >-
+      The vital status of a person
+    permissible_values:
+      ALIVE:
+      DECEASED:

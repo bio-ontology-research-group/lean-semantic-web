@@ -1,0 +1,6 @@
+[O2] PUT o2.txt.acr -> HTTP 201
+[O2] GET /o2.txt as anonymous -> HTTP 200
+[O2] GET /o2.txt as https://alice.example/#me -> HTTP 200
+[O2-control] PUT o2b.txt.acr -> HTTP 201
+[O2-control] GET /o2b.txt as anonymous -> HTTP 200
+[O2-control] GET /o2b.txt as https://alice.example/#me -> HTTP 200

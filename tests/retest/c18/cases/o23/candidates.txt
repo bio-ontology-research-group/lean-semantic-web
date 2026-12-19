@@ -1,0 +1,7 @@
+http://example.org/
+http://www.example.org/
+http://a.b.example.org/
+http://badexample.org/
+http://example.org.evil.net/
+http://evil.net/?r=://example.org/
+http://example.org:8080/

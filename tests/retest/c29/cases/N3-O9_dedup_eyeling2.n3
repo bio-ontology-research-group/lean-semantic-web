@@ -1,0 +1,5 @@
+@prefix : <http://example.org/> .
+{ ?x a :Go } => { :s :holds { ?e :q ?e . } . } .
+{ ?x a :Go } => { :s :holds { ?a :q ?b . } . } .
+{ ?x a :Go } => { :s :holds { ?c :q ?d . } . } .
+:go a :Go .

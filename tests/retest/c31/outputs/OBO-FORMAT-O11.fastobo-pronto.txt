@@ -1,0 +1,36 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t11
+
+[Term]
+id: http://example.org/x
+name: url term
+is_a: https://example.org/y
+is_a: http:thing
+is_a: http://example.org/a:b
+
+[Term]
+id: https://example.org/y
+name: y
+
+[Term]
+id: http:thing
+name: prefixed-looking http id
+
+[Term]
+id: http://example.org/a:b
+name: ab
+
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': set(), 'unreserved': {}}
+ term 'http://example.org/a:b' name= 'ab' def= None xrefs= [] superclasses= []
+ term 'http://example.org/x' name= 'url term' def= None xrefs= [] superclasses= ['http://example.org/a:b', 'http:thing', 'https://example.org/y']
+ term 'http:thing' name= 'prefixed-looking http id' def= None xrefs= [] superclasses= []
+ term 'https://example.org/y' name= 'y' def= None xrefs= [] superclasses= []
+frame Url http://example.org/x
+  is_a Url https://example.org/y
+  is_a PrefixedIdent http:thing
+  is_a Url http://example.org/a:b
+frame Url https://example.org/y
+frame PrefixedIdent http:thing
+frame Url http://example.org/a:b

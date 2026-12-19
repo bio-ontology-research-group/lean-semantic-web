@@ -1,0 +1,15 @@
+@prefix : <http://example.org/o18#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://example.org/o18> a owl:Ontology .
+synsem:OntoMap a owl:Class .
+synsem:submap a owl:ObjectProperty ; rdfs:domain synsem:OntoMap ; rdfs:range synsem:OntoMap .
+synsem:ontoMapping a owl:ObjectProperty ; rdfs:domain synsem:OntoMap ; rdfs:range ontolex:LexicalSense .
+synsem:subjOfProp a owl:ObjectProperty . synsem:objOfProp a owl:ObjectProperty . ontolex:sense a owl:ObjectProperty . ontolex:reference a owl:ObjectProperty .
+:HasSomeReference owl:equivalentClass [ a owl:Restriction ; owl:onProperty ontolex:reference ; owl:someValuesFrom owl:Thing ] .
+:launch a ontolex:LexicalEntry ; ontolex:sense :launch_sense_ontomap .
+:launch_sense_ontomap a ontolex:LexicalSense, synsem:OntoMap ; synsem:ontoMapping :launch_sense_ontomap ; synsem:submap :launch_submap1, :launch_submap2 .
+:launch_submap1 ontolex:reference <http://dbpedia.org/ontology/product> ; synsem:subjOfProp :arg1 ; synsem:objOfProp :arg2 .
+:launch_submap2 ontolex:reference <http://dbpedia.org/ontology/launchDate> ; synsem:subjOfProp :arg2 ; synsem:objOfProp :arg3 .

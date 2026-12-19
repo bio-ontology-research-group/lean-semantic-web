@@ -1,0 +1,2 @@
+orderby_exists.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/c>, s=<http://example.org/b>]
+orderby_notexists_graph.rq: rows(3)=[s=<http://example.org/a>, s=<http://example.org/c>, s=<http://example.org/b>]

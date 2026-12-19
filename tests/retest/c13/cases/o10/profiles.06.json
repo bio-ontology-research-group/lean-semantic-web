@@ -1,0 +1,54 @@
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/constraints",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Constraints", 
+    "description": "Descriptions of obligations, limitations or extensions that the profile defines"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/example",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Example", 
+    "description": "Sample instance data conforming to the profile"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/guidance",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Guidance", 
+    "description": "Documents, in human-readable form, how to use the profile"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/mapping",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Mapping", 
+    "description": "Describes conversions between two specifications"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/schema",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Schema", 
+    "description": "Machine-readable structural descriptions of data defined by the profile"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/specification",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Specification", 
+    "description": "Defining the profile in human-readable form"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/validation",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Validation", 
+    "description": "Supplies instructions about how to verify conformance of data to the profile"
+},
+{
+    "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Vocabulary", 
+    "description": "Defines terms used in the profile specification"
+},
+{
+    "@id": "http://purl.org/dc/terms/conformsTo",
+    "@type": ["DefinedTerm", "ResourceRole"],
+    "name": "Conforms to", 
+    "description": "Suggestion of additional profile to conform to"
+}

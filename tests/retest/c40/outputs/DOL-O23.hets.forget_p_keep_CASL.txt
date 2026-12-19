@@ -1,0 +1,8 @@
+Reading file file://./cases/DOL-O23.forget_p_keep_CASL.dol
+### file name 'file://./cases/DOL-O23.forget_p_keep_CASL.dol' does not match library name 'LforgetpkeepCASL'
+Analyzing library LforgetpkeepCASL
+logic CASL
+Analyzing spec Both
+Analyzing spec K
+*** Error: AnalysisStructured: Both forget p with CASL
+hets-server: user error (Stopped due to errors)

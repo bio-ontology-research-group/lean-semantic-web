@@ -1,0 +1,40 @@
+rdflib 7.6.0
+quads in nq input: 6  quads after parsing streaming-serializer JSON-LD: 6
+same dataset: True
+--- rdflib own JSON-LD serializer on the same input (not streaming; groups by subject):
+[
+ {
+  "@id": "http://ex/a",
+  "http://ex/p": [
+   {
+    "@value": "1"
+   },
+   {
+    "@value": "5"
+   }
+  ],
+  "http://ex/q": [
+   {
+    "@value": "3"
+   }
+  ]
+ },
+ {
+  "@id": "http://ex/b",
+  "http://ex/p": [
+   {
+    "@value": "4"
+   }
+  ],
+  "http://ex/q": [
+   {
+    "@value": "2"
+   }
+  ],
+  "http://ex/r": [
+   {
+    "@id": "http://ex/a"
+   }
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+=== example-bee-population-dataset-series-api
+12:18:19 ERROR riot            :: [line: 20, col: 31] Not a valid token for an RDF term: [SLASH]
+=== example-bee-population-dataset-series-combined
+12:18:20 ERROR riot            :: [line: 32, col: 31] Not a valid token for an RDF term: [SLASH]
+=== example-bee-population

@@ -1,0 +1,4 @@
+@prefix schema: <http://schema.org/> .
+<https://www.rubensworks.net/#me> schema:name "Ruben Taelman" .
+<https://www.rubensworks.net/#me> schema:knows <https://greggkellogg.net/foaf#me> .
+<https://greggkellogg.net/foaf#me> schema:knows "Gregg Kellogg" .

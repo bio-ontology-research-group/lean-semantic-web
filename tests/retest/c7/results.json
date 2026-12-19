@@ -1,0 +1,512 @@
+{
+ "DCAT-AP-O3": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Query for shapes aimed at dct:MediaType, run on the profile's generated shapes file",
+   "text": "PREFIX sh: <http://www.w3.org/ns/shacl#>\nPREFIX dct: <http://purl.org/dc/terms/>\nSELECT ?shape (COUNT(?p) AS ?constraints) WHERE {\n  ?shape sh:targetClass dct:MediaType .\n  OPTIONAL { ?shape sh:property ?p }\n} GROUP BY ?shape\n@prefix dct: <http://purl.org/dc/terms/> .\n<http://ex.org/mt1> a dct:MediaType .",
+   "file": "cases/DCAT-AP-O3.q.rq, cases/DCAT-AP-O3.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Finds two separate shapes for the class, one spelled with a small m and one with a capital M, both with no constraints.",
+    "output": "https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dct:MediaTypeShape 0\nhttps://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dct:mediaTypeShape 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Finds the same two shapes, both with no constraints.",
+    "output": "| <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dct:mediaTypeShape> | 0           |\n| <https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl#dct:MediaTypeShape> | 0           |",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Validates a media type node against the shapes file and reports it as conforming.",
+    "output": "Validation Report\nConforms: True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The shapes file really contains two separate, empty shapes for the same class that differ only in the capital letter; they match the same nodes and constrain nothing, so validation results are identical and the duplicate has no effect."
+ },
+ "DCAT-AP-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Catalogues with and without the data-theme vocabulary in their theme taxonomy",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n<http://ex.org/cat1> a dcat:Catalog ;\n  dct:title \"Cat without data-theme\" ;\n  dcat:themeTaxonomy <http://ex.org/my-theme-scheme> .\n<http://ex.org/cat2> a dcat:Catalog ;\n  dct:title \"Cat with data-theme\" ;\n  dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> .\n<http://ex.org/cat3> a dcat:Catalog ;\n  dct:title \"Cat without themeTaxonomy\" .",
+   "file": "cases/O7.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Gives a warning for the catalogue whose taxonomy lacks data-theme and also for the catalogue with no taxonomy at all; the one with data-theme passes.",
+    "output": "    sh:conforms false ;\n            sh:focusNode <http://ex.org/cat1> ;\n            sh:resultSeverity sh:Warning ;\n            sh:focusNode <http://ex.org/cat3> ;\n            sh:resultSeverity sh:Warning ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same two warnings, none for the catalogue with data-theme.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/cat1>;\n                 sh:resultSeverity             sh:Warning;\n                 sh:focusNode                  <http://ex.org/cat3>;\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same two warnings, none for the catalogue with data-theme.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/cat1>;\n                 sh:resultSeverity             sh:Warning;\n                 sh:focusNode                  <http://ex.org/cat3>;\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three validators enforce the \"must have data-theme\" note as a warning, and because the check is a has-value test they also warn about a catalogue with no theme taxonomy at all, which the table lists as optional (0..*)."
+ },
+ "DCAT-AP-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Datasets using :PUBLIC (read with the shapes' own prefix), the EU concept with and without NAL data, and a foreign value",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix : <http://data.europa.eu/r5r#> .\n@prefix ar: <http://publications.europa.eu/resource/authority/access-right/> .\n# d1: the literal reading of the usage note: values :PUBLIC (prefix : of the DCAT-AP shapes)\n<http://ex.org/d1> a dcat:Dataset ; dct:accessRights :PUBLIC .\n# d2: the EU access-right NAL concept, NAL data not loaded\n<http://ex.org/d2> a dcat:Dataset ; dct:accessRights ar:PUBLIC .\n# d3: the same concept, with the NAL membership statement loaded\n<http://ex.org/d3> a dcat:Dataset ; dct:accessRights ar:RESTRICTED .\nar:RESTRICTED skos:inScheme <http://publications.europa.eu/resource/authority/access-right> .\n# d4: a value not in the list of the usage note\n<http://ex.org/d4> a dcat:Dataset ; dct:accessRights <http://ex.org/rights/CONFIDENTIAL> .",
+   "file": "cases/O8.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Rejects the :PUBLIC value, the EU PUBLIC IRI when the list is not loaded, and the foreign value; accepts only the EU concept that is declared as part of the access-right list.",
+    "output": "    sh:conforms false ;\n            sh:focusNode <http://ex.org/d2> ;\n            sh:focusNode <http://ex.org/d1> ;\n                    sh:focusNode <http://ex.org/rights/CONFIDENTIAL> ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: violations for the first, second and fourth dataset, none for the third.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/d1>;\n                 sh:resultMessage              \"Node[<http://data.europa.eu/r5r#AccessRightRestriction>] at focusNode <http://data.europa.eu/r5r#PUBLIC>\";\n                 sh:focusNode                  <http://ex.org/d2>;\n                 sh:resultMessage              \"Node[<http://data.europa.eu/r5r#AccessRightRestriction>] at focusNode <http://publications.europa.eu/resource/authority/access-right/PUBLIC>\";\n                 sh:focusNode                  <http://ex.org/d4>;\n                 sh:resultMessage              \"Node[<http://data.europa.eu/r5r#AccessRightRestriction>] at focusNode <http://ex.org/rights/CONFIDENTIAL>\";",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same: violations for the first, second and fourth dataset, none for the third.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/d1>;\n                 sh:focusNode                  <http://ex.org/d2>;\n                 sh:focusNode                  <http://ex.org/d4>;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The usage note says to use :PUBLIC, :RESTRICTED or :NON_PUBLIC, but the shapes accept only concepts that belong to the EU access-right list, so a value written as the note literally reads is rejected by every validator."
+ },
+ "DCAT-AP-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 11/13 Turtle files from the profile, saved unchanged (first lines shown)",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix example-ds: <https://data.gov.gr/id/dataset/> .\n@prefix example-ser: <https://data.gov.gr/id/datasetseries/> .\n@prefix example-dist: <https://data.gov.gr/id/distribution/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\nexample-ds:BeePopulation2023 a dcat:Dataset;\n  dct:title \"Bee population 2023 in the region of Thessaloniki and Athens\"@en;\n  dct:issued \"2023-03-21\"^^xsd:date;\n  dct:modified \"2023-03-21\"^^xsd:date;\n  dct:spatial <https://sws.geonames.org/734077>,\n    <https://sws.geonames.org/264371>;\n  dcat:distribution <example-dist:BeePopulation2023/csv>,\n    <example-dist:BeePopulation2023/biojson>;\n  dcat:inSeries example-ser:BeePopulation;\n  dcat:prev example-ds:BeePopulation2022 .\n\nexample-dist:BeePopulation2023/biojson a dcat:Distribution .\n\nexample-dist:BeePopulation2023/csv a dcat:Distribution .",
+   "file": "cases/ex/example-bee-population-dataset-series-api.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Refuses to read both example files with a syntax error at the slash in the prefixed name; the plain example file loads.",
+    "output": "=== example-bee-population-dataset-series-api\nERROR BadSyntax at line 20 of <>:\n=== example-bee-population-dataset-series-combined\nERROR BadSyntax at line 32 of <>:\n=== example-bee-population\nparsed 4 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Refuses both files with an error at the slash; the plain example is accepted.",
+    "output": "=== example-bee-population-dataset-series-api\n12:18:19 ERROR riot            :: [line: 20, col: 31] Not a valid token for an RDF term: [SLASH]\n=== example-bee-population-dataset-series-combined\n12:18:20 ERROR riot            :: [line: 32, col: 31] Not a valid token for an RDF term: [SLASH]\n=== example-bee-population",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor rapper",
+    "version": "2.0.16",
+    "behaviour": "Refuses both files with a syntax error at the slash; the plain example parses.",
+    "output": "=== example-bee-population-dataset-series-api\nrapper: Error - URI file://./cases/ex/example-bee-population-dataset-series-api.ttl:19 - syntax error at '/'\nrapper: Failed to parse file ex/example-bee-population-dataset-series-api.ttl turtle content\n=== example-bee-population-dataset-series-combined\nrapper: Error - URI file://./cases/ex/example-bee-population-dataset-series-combined.ttl:31 - syntax error at '/'\nrapper: Failed to parse file ex/example-bee-population-dataset-series-combined.ttl turtle content\n=== example-bee-population",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The printed examples are not valid Turtle: three independent parsers all stop at the slash in the prefixed name, so the example files cannot be loaded as published."
+ },
+ "DCAT-AP-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "A catalogue and a dataset, both with a theme outside the EU data-theme list",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n<http://ex.org/cat1> a dcat:Catalog ; dcat:theme <http://ex.org/themes/NOT-EU-THEME> ;\n  dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> .\n<http://ex.org/ds1> a dcat:Dataset ; dcat:theme <http://ex.org/themes/NOT-EU-THEME> .",
+   "file": "cases/O11.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Warns about the dataset's theme only; the catalogue's dcat:theme is not checked.",
+    "output": "    sh:conforms false ;\n                    sh:focusNode <http://ex.org/themes/NOT-EU-THEME> ;\n                    sh:focusNode <http://ex.org/themes/NOT-EU-THEME> ;\n            sh:focusNode <http://ex.org/ds1> ;\n            sh:resultSeverity sh:Warning ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Warns about the dataset's theme only.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/ds1>;\n                 sh:resultMessage              \"Node[<http://data.europa.eu/r5r#DataThemeRestriction>] at focusNode <http://ex.org/themes/NOT-EU-THEME>\";\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Warns about the dataset's theme only.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/ds1>;\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The vocabulary table lists catalogues as users of dcat:theme with a controlled vocabulary, but the shapes only check it on datasets, so a catalogue with an unlisted theme passes in all three validators."
+ },
+ "DCAT-AP-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Datasets whose place is given in the three Geonames forms of the document",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n<http://ex.org/ds-http-sws>  a dcat:Dataset ; dct:spatial <http://sws.geonames.org/734077> .\n<http://ex.org/ds-https-sws> a dcat:Dataset ; dct:spatial <https://sws.geonames.org/734077> .\n<http://ex.org/ds-https-www> a dcat:Dataset ; dct:spatial <https://www.geonames.org/734077> .",
+   "file": "cases/O12.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Gives a warning for the http://sws form (the one in the table) and for the www form (the one in the examples); the https://sws form passes.",
+    "output": "    sh:conforms false ;\n            sh:focusNode <http://ex.org/ds-https-www> ;\n            sh:resultSeverity sh:Warning ;\n            sh:focusNode <http://ex.org/ds-http-sws> ;\n            sh:resultSeverity sh:Warning ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same two warnings.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/ds-https-www>;\n                 sh:resultMessage              \"Node[_:b0] at focusNode <https://www.geonames.org/734077>\";\n                 sh:resultSeverity             sh:Warning;\n                 sh:focusNode                  <http://ex.org/ds-http-sws>;\n                 sh:resultMessage              \"Node[_:b0] at focusNode <http://sws.geonames.org/734077>\";\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same two warnings.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/ds-https-www>;\n                 sh:resultSeverity             sh:Warning;\n                 sh:focusNode                  <http://ex.org/ds-http-sws>;\n                 sh:resultSeverity             sh:Warning;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The shape accepts only https://sws.geonames.org, so the form linked in the document's own table and the form used in its examples are both flagged by every validator."
+ },
+ "DCAT-AP-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 9 Turtle (dataset and series issue dates) with a query comparing them to the prose",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix example-ds: <https://data.gov.gr/id/dataset/> .\n@prefix example-ser: <https://data.gov.gr/id/datasetseries/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n\nexample-ds:BeePopulation2022 a dcat:Dataset;\n  dct:title \"Bee population 2022 in the region of Thessaloniki\"@en;\n  dct:issued \"2022-03-01\"^^xsd:date;\n  dct:spatial <https://sws.geonames.org/734077>;\n  dcat:inSeries example-ser:BeePopulation;\n  dcat:prev example-ds:BeePopulation2000 .\n\nexample-ds:BeePopulation2023 a dcat:Dataset;\n  dct:title \"Bee population 2023 in the region of Thessaloniki and Athens\"@en;\n  dct:issued \"2023-03-21\"^^xsd:date;\n  dct:spatial <https://sws.geonames.org/734077>,\n    <https://sws.geonames.org/264371>;\n  dcat:inSeries example-ser:BeePopulation;\n  dcat:prev example-ds:BeePopulation2022 .\n\nexample-ser:BeePopulation a dcat:DatasetSeries;\n  dct:title \"Bee population\"@en;\n  dct:issued \"2022-04-01\"^^xsd:date;\n  dct:spatial <https://sws.geonames.org/734077>,\n    <https://sws.geonames.org/264371>;\n  dcat:last example-ds:BeePopulation2023 .\nPREFIX dcat: <http://www.w3.org/ns/dcat#>\nPREFIX dct: <http://purl.org/dc/terms/>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT ?ds ?issued ?matchesProse ?seriesIssuedAfterFirstDataset WHERE {\n  ?ser a dcat:DatasetSeries ; dct:issued ?serIssued .\n  ?ds dcat:inSeries ?ser ; dct:issued ?issued .\n  FILTER(?ds = <https://data.gov.gr/id/dataset/BeePopulation2022>)\n  BIND(?issued = \"2022-04-01\"^^xsd:date AS ?matchesProse)\n  BIND(?serIssued > ?issued AS ?seriesIssuedAfterFirstDataset)\n}",
+   "file": "cases/ex/example-bee-population-dataset-series-issued.ttl, cases/DCAT-AP-O13.q.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Reads the dataset as issued 2022-03-01, which does not match the 2022-04-01 of the prose; the series date is later than the dataset date.",
+    "output": "https://data.gov.gr/id/dataset/BeePopulation2022 2022-03-01 false true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Same: dataset 2022-03-01, prose date does not match, series is issued after the dataset.",
+    "output": "------------------------------------------------------------------------------------------------------------------------------\n| ds                                                 | issued                 | matchesProse | seriesIssuedAfterFirstDataset |\n==============================================================================================================================\n| <https://data.gov.gr/id/dataset/BeePopulation2022> | \"2022-03-01\"^^xsd:date | false        | true                          |\n------------------------------------------------------------------------------------------------------------------------------",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The tools simply read the Turtle: the dataset is dated 2022-03-01, not the 2022-04-01 the text claims, while the series date 2022-04-01 does fit the sentence about the series coming shortly after."
+ },
+ "DCAT-AP-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Catalogue records pointing to a Dataset and to an unrelated class, checked against the first shapes file alone",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://ex.org/rec1> a dcat:CatalogRecord ; dct:modified \"2026-01-01\"^^xsd:date ; foaf:primaryTopic <http://ex.org/ds1> .\n<http://ex.org/ds1> a dcat:Dataset .\n<http://ex.org/rec2> a dcat:CatalogRecord ; dct:modified \"2026-01-01\"^^xsd:date ; foaf:primaryTopic <http://ex.org/thing> .\n<http://ex.org/thing> a <http://ex.org/Teapot> .",
+   "file": "cases/O17.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "With the first file alone it still flags the topic that has no allowed class (an \"or\" of class tests).",
+    "output": "    sh:conforms false ;\n                    sh:focusNode <http://ex.org/thing> ;\n                    sh:sourceConstraintComponent sh:OrConstraintComponent ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Flags the record whose topic is of the wrong class.",
+    "output": "  sh:conforms  false;\n                 sh:sourceConstraintComponent  sh:NodeConstraintComponent;",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Flags the record whose topic is of the wrong class.",
+    "output": "  sh:conforms  false;\n                 sh:sourceConstraintComponent  sh:NodeConstraintComponent;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Counting class constraints in that file gives four.",
+    "output": "| 4                |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The first shapes file does contain class membership checks (four sh:class tests) and all validators apply them, although the text says class membership is not in that file."
+ },
+ "DCAT-AP-O22": {
+  "effect": "untestable",
+  "reason": "The defect is which vocabulary file imports.ttl points to (the DCAT 2 file at www.w3.org); showing an effect needs resolving that remote document, which the rules of this round forbid (no network except package downloads), and no local copy exists in the audit files or in the package registries searched (a Zazuko vocabularies npm package only fetches vocabularies at install time; rdflib has no DCAT 2 file). Jena and pySHACL do not follow owl:imports offline.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": ""
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Could not be tested offline: the import target is a remote vocabulary file."
+ },
+ "DCAT-AP-O25": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Catalogue records, one pointing to a Dataset and one to an instance of the abstract resource class",
+   "text": "@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n# an instance of the class \"Catalogued Record\" (dcat:CatalogRecord), which the usage note calls abstract\n<http://ex.org/rec1> a dcat:CatalogRecord ; dct:modified \"2026-01-01\"^^xsd:date ; foaf:primaryTopic <http://ex.org/ds1> .\n<http://ex.org/ds1> a dcat:Dataset ; dct:title \"t\"@en ; dct:description \"d\"@en .\n# an instance of the abstract class \"Catalogued Resource\" (dcat:Resource) used directly\n<http://ex.org/res1> a dcat:Resource ; dct:title \"t\"@en ; dct:description \"d\"@en .\n<http://ex.org/rec2> a dcat:CatalogRecord ; dct:modified \"2026-01-01\"^^xsd:date ; foaf:primaryTopic <http://ex.org/res1> .",
+   "file": "cases/O25.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Accepts the Catalogue Record instance (no complaint about it being \"abstract\"); rejects the node typed only as the abstract resource class.",
+    "output": "    sh:conforms false ;\n                    sh:focusNode <http://ex.org/res1> ;\n            sh:focusNode <http://ex.org/rec2> ;\n                    sh:focusNode <http://ex.org/res1> ;\n            sh:focusNode <http://ex.org/rec2> ;",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena SHACL",
+    "version": "6.3.0",
+    "behaviour": "Same: only the record pointing at the plain resource is flagged.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/rec2>;\n                 sh:resultMessage              \"Node[<https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/range.ttl#DcatResource_Shape>] at focusNode <http://ex.org/res1>\";\n                 sh:focusNode                  <http://ex.org/rec2>;\n                 sh:resultMessage              \"Node[<https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#DcatResource_Shape>] at focusNode <http://ex.org/res1>\";",
+    "cluster": "A"
+   },
+   {
+    "tool": "TopBraid SHACL",
+    "version": "1.5.0",
+    "behaviour": "Same: only the record pointing at the plain resource is flagged.",
+    "output": "  sh:conforms  false;\n                 sh:focusNode                  <http://ex.org/rec2>;\n                 sh:focusNode                  <http://ex.org/rec2>;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Validators treat the Catalogued Resource class as the one that must not be used directly and have no rule against instances of Catalogue Record, so the usage note's wording \"Catalogued Record\" is a slip for \"Catalogued Resource\" that the shapes silently correct."
+ },
+ "ODRL-SEMANTICS-O4": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Spec policy A1 (no assignee) with a request naming a party, and variants with a matching and a different assignee",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_A1 a odrl:Set ;\n  odrl:uid ex:policy_A1 ;\n  odrl:permission ex:rule_A1 .\nex:rule_A1 a odrl:Permission ;\n  odrl:target ex:document_1234 ;\n  odrl:assigner ex:party_16 ;\n  odrl:action odrl:distribute ;\n  odrl:constraint ex:constraint_A1 .\nex:constraint_A1 a odrl:Constraint ;\n  odrl:leftOperand odrl:dateTime ;\n  odrl:operator odrl:lt ;\n  odrl:rightOperand \"2018-01-01\"^^xsd:date .\n{\"assignee\":\"http://example.com/party_1\",\"resource\":\"http://example.com/document_1234\",\"action\":\"http://www.w3.org/ns/odrl/2/distribute\",\"context\":[]}",
+   "file": "cases/ODRL-A1noassignee.policy.ttl, cases/ODRL-A1.request.json"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Reports party checks as \"satisfied\" or \"unsatisfied\" (or leaves the party report out when the policy names no party); it never writes true, false, \"-\" or \"not-checked\".",
+    "output": "=== policy A1noassignee (request names party_1)\nreport:activationState report:Active.\n=== policy A1 (request names party_1)\na report:PartyReport;\nreport:activationState report:Active.\n=== policy A1otherparty (request names party_1)\nreport:activationState report:Inactive.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only open-source ODRL evaluator uses its own satisfied/unsatisfied vocabulary and omits the party report when the policy names no party, so none of the three notations in the draft (true/false, \"-\", report:not-checked) is what software produces."
+ },
+ "ODRL-SEMANTICS-O5": {
+  "effect": "untestable",
+  "reason": "The defect concerns the evaluation tables for Conditions (duties) and refinements. The only open-source implementation of the draft's evaluation report (npm odrl-evaluator 0.6.0, which uses the same compliance-report model) does not implement conditions or refinements: a permission with a payment duty is evaluated without any duty or refinement report. Other searched packages (odrl-validator, odrl-atomizer, policy-conflict-resolver) validate or rewrite policies and do not produce this evaluation; nothing on PyPI matched.",
+  "input": {
+   "label": "Permission with a payment duty (policy C1), evaluated",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_C1 a odrl:Agreement ;\n  odrl:uid ex:policy_C1 ;\n  odrl:permission ex:rule_C1 .\nex:rule_C1 a odrl:Permission ;\n  odrl:assigner ex:party_sony ;\n  odrl:assignee ex:party_billie ;\n  odrl:target ex:music_1999 ;\n  odrl:action odrl:play ;\n  odrl:duty ex:condition_1 .\nex:condition_1 a odrl:Duty ;\n  odrl:action ex:action_1 .\nex:action_1 rdf:value odrl:compensate ;\n  odrl:refinement ex:refinement_1 .\nex:refinement_1 odrl:leftOperand odrl:payAmount ;\n  odrl:operator odrl:eq ;\n  odrl:rightOperand \"5.00\"^^xsd:decimal ;\n  odrl:unit <https://dbpedia.org/resource/Euro> .",
+   "file": "cases/ODRL-C1.policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Ignores the duty (condition) completely: the permission is simply \"active\" and no condition, duty or refinement report is produced.",
+    "output": "=== policy C1 (permission with a payment duty/condition), no payment in the state of the world\na report:PermissionReport;\nreport:activationState report:Active.\n=== reports mentioning duty, condition or refinement:",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The open-source ODRL evaluator does not evaluate conditions, so the draft tables for C1-2 and C2-3 (conditions without target or assignee) cannot be checked."
+ },
+ "ODRL-SEMANTICS-O6": {
+  "effect": "untestable",
+  "reason": "The defect concerns the evaluation tables for Conditions (duties) and refinements. The only open-source implementation of the draft's evaluation report (npm odrl-evaluator 0.6.0, which uses the same compliance-report model) does not implement conditions or refinements: a permission with a payment duty is evaluated without any duty or refinement report. Other searched packages (odrl-validator, odrl-atomizer, policy-conflict-resolver) validate or rewrite policies and do not produce this evaluation; nothing on PyPI matched.",
+  "input": {
+   "label": "Permission with a payment duty (policy C1), evaluated",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_C1 a odrl:Agreement ;\n  odrl:uid ex:policy_C1 ;\n  odrl:permission ex:rule_C1 .\nex:rule_C1 a odrl:Permission ;\n  odrl:assigner ex:party_sony ;\n  odrl:assignee ex:party_billie ;\n  odrl:target ex:music_1999 ;\n  odrl:action odrl:play ;\n  odrl:duty ex:condition_1 .\nex:condition_1 a odrl:Duty ;\n  odrl:action ex:action_1 .\nex:action_1 rdf:value odrl:compensate ;\n  odrl:refinement ex:refinement_1 .\nex:refinement_1 odrl:leftOperand odrl:payAmount ;\n  odrl:operator odrl:eq ;\n  odrl:rightOperand \"5.00\"^^xsd:decimal ;\n  odrl:unit <https://dbpedia.org/resource/Euro> .",
+   "file": "cases/ODRL-C1.policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Ignores the duty (condition) completely: the permission is simply \"active\" and no condition, duty or refinement report is produced.",
+    "output": "=== policy C1 (permission with a payment duty/condition), no payment in the state of the world\na report:PermissionReport;\nreport:activationState report:Active.\n=== reports mentioning duty, condition or refinement:",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The open-source ODRL evaluator does not evaluate conditions, so the draft tables for C1-1 and C2-2 (refinement cell with no payment) cannot be checked."
+ },
+ "ODRL-SEMANTICS-O7": {
+  "effect": "untestable",
+  "reason": "The defect concerns the evaluation tables for Conditions (duties) and refinements. The only open-source implementation of the draft's evaluation report (npm odrl-evaluator 0.6.0, which uses the same compliance-report model) does not implement conditions or refinements: a permission with a payment duty is evaluated without any duty or refinement report. Other searched packages (odrl-validator, odrl-atomizer, policy-conflict-resolver) validate or rewrite policies and do not produce this evaluation; nothing on PyPI matched.",
+  "input": {
+   "label": "Permission with a payment duty (policy C1), evaluated",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_C1 a odrl:Agreement ;\n  odrl:uid ex:policy_C1 ;\n  odrl:permission ex:rule_C1 .\nex:rule_C1 a odrl:Permission ;\n  odrl:assigner ex:party_sony ;\n  odrl:assignee ex:party_billie ;\n  odrl:target ex:music_1999 ;\n  odrl:action odrl:play ;\n  odrl:duty ex:condition_1 .\nex:condition_1 a odrl:Duty ;\n  odrl:action ex:action_1 .\nex:action_1 rdf:value odrl:compensate ;\n  odrl:refinement ex:refinement_1 .\nex:refinement_1 odrl:leftOperand odrl:payAmount ;\n  odrl:operator odrl:eq ;\n  odrl:rightOperand \"5.00\"^^xsd:decimal ;\n  odrl:unit <https://dbpedia.org/resource/Euro> .",
+   "file": "cases/ODRL-C1.policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Ignores the duty (condition) completely: the permission is simply \"active\" and no condition, duty or refinement report is produced.",
+    "output": "=== policy C1 (permission with a payment duty/condition), no payment in the state of the world\na report:PermissionReport;\nreport:activationState report:Active.\n=== reports mentioning duty, condition or refinement:",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The open-source ODRL evaluator does not evaluate conditions, so the draft tables for the deontic state of an inactive Condition cannot be checked."
+ },
+ "ODRL-SEMANTICS-O12": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Spec policy A1 and requests with the party or the target left out",
+   "text": "{\"assignee\":\"http://example.com/party_1\",\"resource\":\"http://example.com/document_1234\",\"action\":\"http://www.w3.org/ns/odrl/2/distribute\",\"context\":[]}\n@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_A1 a odrl:Set ;\n  odrl:uid ex:policy_A1 ;\n  odrl:permission ex:rule_A1 .\nex:rule_A1 a odrl:Permission ;\n  odrl:target ex:document_1234 ;\n  odrl:assigner ex:party_16 ;\n  odrl:assignee ex:party_1 ;\n  odrl:action odrl:distribute ;\n  odrl:constraint ex:constraint_A1 .\nex:constraint_A1 a odrl:Constraint ;\n  odrl:leftOperand odrl:dateTime ;\n  odrl:operator odrl:lt ;\n  odrl:rightOperand \"2018-01-01\"^^xsd:date .",
+   "file": "cases/ODRL-A1.request.json, cases/ODRL-A1.policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Accepts a request without a party: a policy that names no assignee stays active; a policy with an assignee becomes inactive. Leaving out the target makes the rule inactive.",
+    "output": "=== policy A1noassignee ; request triple dropped: none\nreport:activationState report:Active.\n=== policy A1noassignee ; request triple dropped: assignee\nreport:activationState report:Active.\n=== policy A1noassignee ; request triple dropped: target\nreport:activationState report:Inactive.\n=== policy A1 ; request triple dropped: none\nreport:activationState report:Active.",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A request without a party is accepted and handled sensibly (the party check is simply not done or the rule stays inactive), so the \"may contain\" wording and the examples without a party cause no problem in the one open-source evaluator."
+ },
+ "ODRL-SEMANTICS-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Namespaces used by a real evaluator run, versus those in the draft ontology",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_A1 a odrl:Set ;\n  odrl:uid ex:policy_A1 ;\n  odrl:permission ex:rule_A1 .\nex:rule_A1 a odrl:Permission ;\n  odrl:target ex:document_1234 ;\n  odrl:assigner ex:party_16 ;\n  odrl:assignee ex:party_1 ;\n  odrl:action odrl:distribute ;\n  odrl:constraint ex:constraint_A1 .\nex:constraint_A1 a odrl:Constraint ;\n  odrl:leftOperand odrl:dateTime ;\n  odrl:operator odrl:lt ;\n  odrl:rightOperand \"2018-01-01\"^^xsd:date .",
+   "file": "cases/ODRL-A1.policy.ttl"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "Writes the report in the force/compliance-report and force/sotw namespaces; the odrl-fs namespace of the draft ontology appears nowhere in the tool.",
+    "output": "=== namespaces used in the generated report (ODRL evaluator 0.6.0)\n      1 http://example.com/\n      1 http://purl.org/dc/terms/\n      1 https://w3id.org/force/compliance-report#\n      1 https://w3id.org/force/sotw#\n      3 http://www.w3.org/2001/XMLSchema#\n      1 http://www.w3.org/ns/odrl/2/\n=== occurrences of the odrl-fs namespace in the evaluator's rules and code:",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The evaluator uses the test-suite namespaces and never the odrl-fs one, so the unset prefix has no effect on running software; it only means documents and tools disagree on the names."
+ },
+ "ODRL-SEMANTICS-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Policy A1 evaluated with and without a current time in the state of the world",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_A1 a odrl:Set ;\n  odrl:uid ex:policy_A1 ;\n  odrl:permission ex:rule_A1 .\nex:rule_A1 a odrl:Permission ;\n  odrl:target ex:document_1234 ;\n  odrl:assigner ex:party_16 ;\n  odrl:assignee ex:party_1 ;\n  odrl:action odrl:distribute ;\n  odrl:constraint ex:constraint_A1 .\nex:constraint_A1 a odrl:Constraint ;\n  odrl:leftOperand odrl:dateTime ;\n  odrl:operator odrl:lt ;\n  odrl:rightOperand \"2018-01-01\"^^xsd:date .\n{\"assignee\":\"http://example.com/party_1\",\"resource\":\"http://example.com/document_1234\",\"action\":\"http://www.w3.org/ns/odrl/2/distribute\",\"context\":[]}",
+   "file": "cases/ODRL-A1.policy.ttl, cases/ODRL-A1.request.json"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator",
+    "version": "0.6.0",
+    "behaviour": "The request cannot carry the time of the action; the tool takes it from a \"current time\" in the state of the world, and without it the time constraint comes out unsatisfied and no policy report is made.",
+    "output": "=== request without any instant, state of the world empty\na report:ConstraintReport;\n    report:constraint ex:constraint_A1;\n    report:satisfactionState report:Unsatisfied.\n=== same request, state of the world with current time 2017-12-19T15:00:00Z\na report:ConstraintReport;\n    report:satisfactionState report:Satisfied.\n    <http://purl.org/dc/terms/created> \"2017-12-19T15:00:00.000Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime>;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The evaluation request has no place for the time of the action, so the one evaluator fills the gap with a current time in the state of the world and silently fails the constraint if it is missing."
+ },
+ "ODRL-SEMANTICS-O15": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Policy A1 (date right operand) and a SPARQL comparison of a dateTime with a date",
+   "text": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix ex: <http://example.com/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:policy_A1 a odrl:Set ;\n  odrl:uid ex:policy_A1 ;\n  odrl:permission ex:rule_A1 .\nex:rule_A1 a odrl:Permission ;\n  odrl:target ex:document_1234 ;\n  odrl:assigner ex:party_16 ;\n  odrl:assignee ex:party_1 ;\n  odrl:action odrl:distribute ;\n  odrl:constraint ex:constraint_A1 .\nex:constraint_A1 a odrl:Constraint ;\n  odrl:leftOperand odrl:dateTime ;\n  odrl:operator odrl:lt ;\n  odrl:rightOperand \"2018-01-01\"^^xsd:date .\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT ?lt ?gt ?eq WHERE {\n  BIND(\"2017-12-19T15:00:00\"^^xsd:dateTime AS ?a)\n  BIND(\"2018-01-01\"^^xsd:date AS ?b)\n  BIND(?a < ?b AS ?lt)\n  BIND(?a > ?b AS ?gt)\n  BIND(?a = ?b AS ?eq)\n}",
+   "file": "cases/ODRL-A1.policy.ttl, cases/ODRL-SEMANTICS-O15.q.rq"
+  },
+  "impls": [
+   {
+    "tool": "odrl-evaluator (EYE rules)",
+    "version": "0.6.0",
+    "behaviour": "Treats \"2017-12-19T15:00\" as earlier than the date 2018-01-01 and later as not earlier, as the document table says.",
+    "output": "policy A1 (right operand xsd:date 2018-01-01), current time 2017-12-19:\nright operand \"2018-01-01\"^^<http://www.w3.org/2001/XMLSchema#date> | left 2017-12-19T15:00:00+00:00 | constraint state: Satisfied\npolicy A1dt (right operand xsd:dateTime 2018-01-01T00:00:00Z), current time 2017-12-19:\nright operand \"2018-01-01T00:00:00+00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> | left 2017-12-19T15:00:00+00:00 | constraint state: Satisfied\npolicy A1 (right operand xsd:date 2018-01-01), current time 2018-06-01:\nright operand None | left 2018-06-01T12:00:00+00:00 | constraint state: Unsatisfied\npolicy A1dt (right operand xsd:dateTime 2018-01-01T00:00:00Z), current time 2018-06-01:\nright operand None | left 2018-06-01T12:00:00+00:00 | constraint state: Unsatisfied",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0 (and 3.13.1 gives the same)",
+    "behaviour": "Comparison with < or > is an error (no value); only = answers, with false.",
+    "output": "-------------------\n| lt | gt | eq    |\n===================\n|    |    | false |\n-------------------",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Answers the comparison with a wrong result: dateTime in 2017 is \"greater\" than the 2018 date.",
+    "output": "{'lt': rdflib.term.Literal('false', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean')), 'gt': rdflib.term.Literal('true', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean')), 'eq': rdflib.term.Literal('false', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#boolean'))}\nrdflib 7.6.0",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The ODRL evaluator orders date against dateTime as the example expects, Jena gives no answer, and rdflib returns an incorrect order.",
+  "summary": "The draft compares a date with a dateTime; XML Schema does not order these, and software disagrees: the ODRL evaluator orders them as intended, Jena refuses, and rdflib gives a wrong answer."
+ }
+}

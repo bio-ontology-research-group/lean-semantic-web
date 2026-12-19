@@ -1,0 +1,29 @@
+{
+      "@id": "ro-crate-preview.html",
+      "@type": "CreativeWork",
+      "about": {"@id": "./"}
+}
+
+{
+      "@id": "https://www.npmjs.com/package/ro-crate-html-js",
+      "@type": "SoftwareApplication",
+      "url": "https://www.npmjs.com/package/ro-crate-html-js",
+      "name": "ro-crate-html-js",
+      "version": "1.4.19"
+}
+
+{
+      "@id": "#ro-crate-preview-generation",
+      "@type": "CreateAction",
+      "name": "Create HTML summary",
+      "endTime": "2022-10-019T17:01:07+10:00",
+      "instrument": {
+        "@id": "https://www.npmjs.com/package/ro-crate-html-js"
+      },
+      "object": {
+        "@id": "ro-crate-metadata.json"
+      },
+      "result": {
+        "@id": "ro-crate-preview.html"
+      }
+}

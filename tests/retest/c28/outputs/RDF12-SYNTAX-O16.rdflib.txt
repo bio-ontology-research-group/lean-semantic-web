@@ -1,0 +1,17 @@
+== cases/RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf
+RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf ERROR ParserError file://./cases/RDF12-SYNTAX-O16.a_resourcePropertyElt.rdf:4:100: Repeat node-elements inside property elements: http://www.w3.org/1999/02/22-rdf-synta
+== cases/RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf
+RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf ERROR ParserError file://./cases/RDF12-SYNTAX-O16.b_resourcePropertyElt_nodeid.rdf:4:87: Repeat node-elements inside property elements: http://www.w3.org/1999/02/22-rdf
+== cases/RDF12-SYNTAX-O16.c_collection.rdf
+RDF12-SYNTAX-O16.c_collection.rdf ERROR ParserError file://./cases/RDF12-SYNTAX-O16.c_collection.rdf:4:4: Property attr 'http://www.w3.org/1999/02/22-rdf-syntax-ns#annotation' now allowed here
+== cases/RDF12-SYNTAX-O16.d_collection_nodeid.rdf
+RDF12-SYNTAX-O16.d_collection_nodeid.rdf ERROR ParserError file://./cases/RDF12-SYNTAX-O16.d_collection_nodeid.rdf:4:4: Property attr 'http://www.w3.org/1999/02/22-rdf-syntax-ns#annotationNodeID' now allowed h
+== cases/RDF12-SYNTAX-O16.e_collection_id.rdf
+RDF12-SYNTAX-O16.e_collection_id.rdf OK 7
+    <file://./cases/RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> _:N06b46eeeb14949b399c9373228f0f087 .
+    <file://./cases/RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/p> .
+    <file://./cases/RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <file://./cases/RDF12-SYNTAX-O16.e_collection_id.rdf#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/s> <http://example.org/p> _:N06b46eeeb14949b399c9373228f0f087 .
+    _:N06b46eeeb14949b399c9373228f0f087 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/o> .
+    _:N06b46eeeb14949b399c9373228f0f087 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .

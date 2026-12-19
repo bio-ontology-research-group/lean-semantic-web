@@ -1,0 +1,9 @@
+data_printed.ttl organization-name values after OWL RL closure: [('org1', 'KAUST')]
+   term vcard:organizational-unit declared in vcard.ttl: False
+   term vcard:organization-unit declared in vcard.ttl: True
+   term vcard:hasHonorifixSuffix declared in vcard.ttl: False
+   term vcard:hasHonorificSuffix declared in vcard.ttl: True
+   term vcard:hasOrganizationalUnit declared in vcard.ttl: False
+   term vcard:hasOrganizationUnit declared in vcard.ttl: True
+
+data_file.ttl organization-name values after OWL RL closure: [('org2', 'Computer Science')]

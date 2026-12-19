@@ -1,0 +1,17 @@
+format-version: 1.4
+ontology: t16
+
+[Term]
+id: T:0000001
+name: x
+is_a: T:0000002 {src="one"}
+synonym: "ex" EXACT [] {note="first"}
+
+[Term]
+id: T:0000001
+is_a: T:0000002 {src="two"}
+synonym: "ex" EXACT [] {note="second"}
+
+[Term]
+id: T:0000002
+name: y

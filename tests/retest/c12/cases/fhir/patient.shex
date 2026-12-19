@@ -1,0 +1,129 @@
+PREFIX fhir: <http://hl7.org/fhir/> 
+PREFIX fhirvs: <http://hl7.org/fhir/ValueSet/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+<Meta> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:Meta]?;
+
+    fhir:versionId @<id>?; 
+    fhir:lastUpdated @<instant>?; 
+    fhir:source @<uri>?; 
+    fhir:profile @<OneOrMore_canonical>?; 
+    fhir:security @<OneOrMore_Coding>?; 
+    fhir:tag @<OneOrMore_Coding>?; 
+}  
+# Common Interface declaration for definitional resources
+<DataType> EXTENDS @<Element> CLOSED {   
+
+
+}  
+# Clinical issue with action
+<Element> EXTENDS @<Base> CLOSED {   
+
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:id @<string>?; 
+    fhir:extension @<OneOrMore_Extension>?; 
+}  
+# Definition of an element in a resource or extension
+<Reference> EXTENDS @<DataType> CLOSED {   
+
+    a [fhir:Reference]?;
+
+    fhir:link IRI?;
+    fhir:reference @<string>?; 
+    fhir:type @<uri>?; 
+    fhir:identifier @<Identifier>?; 
+    fhir:display @<string>?; 
+}  
+# Regulatory approval, clearance or licencing related to a regulated product, treatment, facility or activity e.g. Market Authorization for a Medicinal Product
+<OneOrMore_Patient.link> CLOSED {
+    rdf:first @<Patient.link>  ;
+    rdf:rest [rdf:nil] OR @<OneOrMore_Patient.link> 
+}
+
+<Patient.link> EXTENDS @<BackboneElement> CLOSED {   
+    fhir:other @<Reference> AND {fhir:link 
+    			@<Patient> OR 
+    			@<RelatedPerson> ? }; 
+    fhir:type @<code> AND
+    	{fhir:v @fhirvs:link-type}; 
+}  
+
+# Benefits list
+<BackboneElement> EXTENDS @<Element> CLOSED {   
+
+
+    fhir:modifierExtension @<OneOrMore_Extension>?; 
+}  
+# Base for datatypes that can carry modifier extensions
+<Patient> EXTENDS @<DomainResource> CLOSED {   
+
+    a [fhir:Patient]?;
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:identifier @<OneOrMore_Identifier>?; 
+    fhir:active @<boolean>?; 
+    fhir:name @<OneOrMore_HumanName>?; 
+    fhir:telecom @<OneOrMore_ContactPoint>?; 
+    fhir:gender @<code> AND
+    	{fhir:v @fhirvs:administrative-gender}?; 
+    fhir:birthDate @<date>?; 
+    fhir:deceased @<boolean>  OR 
+    			@<dateTime>  ?; 
+    fhir:address @<OneOrMore_Address>?; 
+    fhir:maritalStatus @<CodeableConcept>?; 
+    fhir:multipleBirth @<boolean>  OR 
+    			@<integer>  ?; 
+    fhir:photo @<OneOrMore_Attachment>?; 
+    fhir:contact @<OneOrMore_Patient.contact>?; 
+    fhir:communication @<OneOrMore_Patient.communication>?; 
+    fhir:generalPractitioner @<OneOrMore_Reference_Organization_OR_Practitioner_OR_PractitionerRole>?; 
+    fhir:managingOrganization @<Reference> AND {fhir:link 
+    			@<Organization> ? }?; 
+    fhir:link @<OneOrMore_Patient.link>?; 
+}  
+# PaymentNotice request
+<DomainResource> EXTENDS @<ResourceBase> CLOSED {   
+
+    a [fhir:DomainResource]?;
+    fhir:nodeRole [fhir:treeRoot]?;
+
+    fhir:text @<Narrative>?; 
+    fhir:contained @<OneOrMore_Resource>?; 
+    fhir:extension @<OneOrMore_Extension>?; 
+    fhir:modifierExtension @<OneOrMore_Extension>?; 
+}  
+# How the medication is/was taken or should be taken
+<Base> {}
+<ResourceBase> EXTENDS @<Base> CLOSED { fhir:id @<id>?; fhir:meta @<Meta>?; fhir:implicitRules @<uri>?; fhir:language @<code>? }
+# stubs
+<CodeableConcept> {}
+<Identifier> {}
+<Narrative> {}
+<OneOrMore_Address> {}
+<OneOrMore_Attachment> {}
+<OneOrMore_Coding> {}
+<OneOrMore_ContactPoint> {}
+<OneOrMore_Extension> {}
+<OneOrMore_HumanName> {}
+<OneOrMore_Identifier> {}
+<OneOrMore_Patient.communication> {}
+<OneOrMore_Patient.contact> {}
+<OneOrMore_Reference_Organization_OR_Practitioner_OR_PractitionerRole> {}
+<OneOrMore_Resource> {}
+<OneOrMore_canonical> {}
+<Organization> {}
+<RelatedPerson> {}
+<boolean> {}
+<code> {}
+<date> {}
+<dateTime> {}
+fhirvs:administrative-gender {}
+fhirvs:link-type {}
+<id> {}
+<instant> {}
+<integer> {}
+<string> {}
+<uri> {}

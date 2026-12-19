@@ -1,0 +1,3 @@
+<http://data.example.com/image/116> <http://example.com/ns#height> "600" .
+<http://data.example.com/image/116> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ns#Image> .
+exit 0

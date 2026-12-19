@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+# an ordinary comment
+:a :b :c .
+{ ?x ?p ?y } => { ?x :seen ?y } .

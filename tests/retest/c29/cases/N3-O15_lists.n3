@@ -1,0 +1,8 @@
+@prefix : <http://example.org/> .
+# formulas containing lists; equal under variable renaming only if every element, first to last, corresponds
+:s :holds { :a :q ( ?x ?y ) . } .
+:s :holds { :a :q ( ?u ?v ) . } .
+:s :holds { :a :q ( ?x ?x ) . } .
+:s :holds { :a :q ( ?x ?y ?z ) . } .
+:s :holds { :a :q ( ?u ?v ?w ) . } .
+:s :holds { :a :q ( ) . } .

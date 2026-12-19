@@ -1,0 +1,15 @@
+### Jena ARQ 3.13.1 (results)
+# q1
+?m
+<http://example.org/measurement_exactMatchAltLabelEnDataset1>
+<http://example.org/measurement_exactMatchAltLabelEnDataset2>
+<http://example.org/measurement_exactMatchAltLabelItDataset1>
+<http://example.org/measurement_exactMatchAltLabelItDataset2>
+<http://example.org/measurement_exactMatchPrefLabelItDataset1>
+<http://example.org/measurement_exactMatchprefLabelItDataset2>
+# q2
+?m
+<http://example.org/measurement_exactMatchAltLabelEn>
+<http://example.org/measurement_exactMatchAltLabelIt>
+<http://example.org/measurement_exactMatchPrefLabelEn>
+<http://example.org/measurement_exactMatchPrefLabelIt>

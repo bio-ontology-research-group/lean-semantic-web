@@ -1,0 +1,4 @@
+A. step with nextStep and redirectUrl (call 1) => ERROR DataError "Only the last step of a workflow can use \"redirectUrl\"." httpStatus 500
+B. two steps pointing at each other (a->b->a), nothing waits for the client (call 1) => ERROR DataError "Maximum step count exceeded." httpStatus 500
+C. nextStep names a step that does not exist (call 1) => response {} | state complete step nowhere sequence 2
+D. templated step that chooses nextStep from a variable (go="b") (call 1) => response {} | state complete step b sequence 2

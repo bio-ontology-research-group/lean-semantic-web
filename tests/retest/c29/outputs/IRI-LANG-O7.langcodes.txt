@@ -1,0 +1,8 @@
+langcodes 3.5.1
+zh-cmn-Hans -> zh-Hans    (langcodes.Language.get: zh-Hans )
+zh-cmn-Hans-CN -> zh-Hans-CN    (langcodes.Language.get: zh-Hans-CN )
+sgn-BE-FR -> sfb    (langcodes.Language.get: sfb )
+sgn-BE-FR-x-test -> ERROR This territory subtag, 'fr', is out of place. Expected variant, extension, or end of string.
+zh-min-nan -> nan    (langcodes.Language.get: nan )
+zh-min-nan-TW -> nan-nan-TW-x-zh-min    (langcodes.Language.get: nan-nan-TW-x-zh-min )
+i-klingon -> tlh    (langcodes.Language.get: tlh )

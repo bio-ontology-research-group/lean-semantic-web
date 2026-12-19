@@ -1,0 +1,21 @@
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://ex.org/ds-https-www>;
+                 sh:resultMessage              "Value does not have shape _:c7a6fd85fc1f775abaedd7b5a933ddad";
+                 sh:resultPath                 dct:spatial;
+                 sh:resultSeverity             sh:Warning;
+                 sh:sourceConstraintComponent  sh:NodeConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      <https://www.geonames.org/734077>
+               ];
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://ex.org/ds-http-sws>;
+                 sh:resultMessage              "Value does not have shape _:c7a6fd85fc1f775abaedd7b5a933ddad";
+                 sh:resultPath                 dct:spatial;
+                 sh:resultSeverity             sh:Warning;
+                 sh:sourceConstraintComponent  sh:NodeConstraintComponent;
+                 sh:sourceShape                _:b0;
+                 sh:value                      <http://sws.geonames.org/734077>
+               ]
+] .

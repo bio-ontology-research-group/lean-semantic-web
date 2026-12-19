@@ -1,0 +1,568 @@
+{
+ "NDID-5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "fragment of Example 20 method id, taken with five URL libraries",
+   "text": "https://controller.example/123#key-456   (document id: https://controller.example/123)",
+   "file": "cases/NDID-5.*"
+  },
+  "impls": [
+   {
+    "tool": "Node.js URL",
+    "version": "20.19.2",
+    "behaviour": "The hash property keeps the # sign, so appending it to the document id gives a correct full id.",
+    "output": "node URL.hash: \"#key-456\" -> doc id + fragment = https://controller.example/123#key-456",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python urllib.parse",
+    "version": "3.12.12",
+    "behaviour": "The fragment has no # sign, so appending gives an id with the # missing.",
+    "output": "python urllib fragment: 'key-456' -> doc id + fragment = https://controller.example/123key-456",
+    "cluster": "B"
+   },
+   {
+    "tool": "Java java.net.URI",
+    "version": "21.0.11",
+    "behaviour": "The fragment has no # sign, so appending gives an id with the # missing.",
+    "output": "java URI.getFragment(): \"key-456\" -> doc id + fragment = https://controller.example/123key-456",
+    "cluster": "B"
+   },
+   {
+    "tool": "Go net/url",
+    "version": "1.24.4",
+    "behaviour": "The fragment has no # sign, so appending gives an id with the # missing.",
+    "output": "go url.Fragment: \"key-456\" -> doc id + fragment = https://controller.example/123key-456",
+    "cluster": "B"
+   },
+   {
+    "tool": "Ruby URI",
+    "version": "3.3.8",
+    "behaviour": "The fragment has no # sign, so appending gives an id with the # missing.",
+    "output": "ruby URI#fragment: \"key-456\" -> doc id + fragment = https://controller.example/123key-456",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The browser-style URL object includes the hash sign in its fragment value and the RFC 3986 style libraries leave it out, so step 3 'append the fragment to the document id' only works with the first kind.",
+  "summary": "Widely used URL libraries disagree on whether the fragment includes the hash sign, so the spec's 'append the fragment to the document id' gives the right id with Node and a broken one with Python, Java, Go and Ruby; no independent implementation of the retrieval algorithm itself exists, so this tests the ambiguous input step only."
+ },
+ "NDID-10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "DID document whose authentication list holds a DID URL, a bare DID and a relative reference",
+   "text": "authentication: [\"did:example:123#keys-1\"]  /  [\"did:example:123\"]  /  [\"#keys-1\"]",
+   "file": "cases/NDID-10.py"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepts DID URLs (including relative ones) in authentication and fails on a bare DID, i.e. treats the entries as DID URLs, not as plain DIDs.",
+    "output": "'did:example:123' DID.is_valid: <re.Match object; span=(0, 15), match='did:example:123'> | DIDUrl.is_valid: False\n'did:example:123#keys-1' DID.is_valid: None | DIDUrl.is_valid: True\n'#key-1' DID.is_valid: None | DIDUrl.is_valid: True\nauthentication ['did:example:123#keys-1'] -> accepted, parsed as ['DIDUrl:did:example:123#keys-1']\nauthentication ['did:example:123'] -> REJECTED: AttributeError 'str' object has no attribute '__dict__'\nauthentication ['#keys-1'] -> accepted, parsed as ['DIDUrl:#keys-1']",
+    "cluster": "A"
+   },
+   {
+    "tool": "did-resolver parse",
+    "version": "6.0.0",
+    "behaviour": "Its parser takes both a plain DID and a DID URL with fragment, so a DID URL is a normal value for a DID reference.",
+    "output": "\"did:example:123\" did-resolver parse -> {\"did\":\"did:example:123\"}\n\"did:example:123#keys-1\" did-resolver parse -> {\"did\":\"did:example:123\",\"fragment\":\"keys-1\"}\n\"#key-1\" did-resolver parse -> null (not a DID / DID URL)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only validator found for these fields (pydid) accepts DID URLs and even rejects a bare DID there, so software silently uses DID URL syntax instead of the DID syntax the table names; only one tool checks the field, so this is thin evidence."
+ },
+ "NDID-17": {
+  "effect": "untestable",
+  "reason": "No implementation of a VCALM holder service is installable: npm and pip hold only client libraries, and the Digital Bazaar Bedrock modules (vc-delivery, vc-issuer) need a MongoDB server, which is not installed and may not be added here; the passage is a conformance sentence whose conflict with the endpoint table needs a running service to observe.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Could not be tested: no open-source holder service of the VCALM draft could be installed or run here."
+ },
+ "NDID-18": {
+  "effect": "untestable",
+  "reason": "The conflict is between a conformance sentence and a note inside the same document, and no status service implementing the VCALM draft is installable (npm and pip hold only client libraries; the Bedrock server modules need MongoDB, not available); no input can show it.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Could not be tested: it is a contradiction inside the text and no VCALM status service could be run."
+ },
+ "NDID-19": {
+  "effect": "untestable",
+  "reason": "The passage defines an authorization action name for a VCALM server; no VCALM server is installable here (only client libraries on npm/pip; the Bedrock modules need MongoDB), and the zcap libraries only compare action strings without any mapping from HTTP methods.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Could not be tested: no VCALM server could be run, so whether 'read' lets a DELETE through cannot be observed."
+ },
+ "CONTROLLED-IDS-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "bytes of 'Hello World!' and [0,0,1,2,3] encoded to base58",
+   "text": "bytes 'Hello World!' -> expected 2NEpo7TZRRrLZSi2U; bytes [0,0,1,2,3] -> 11Ldp",
+   "file": "node/b58.mjs, cases/b58.py"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JS)",
+    "version": "14.0.8",
+    "behaviour": "Encodes correctly, first digit included, nothing read past the end.",
+    "output": "multiformats base58btc.baseEncode: 2NEpo7TZRRrLZSi2U\nleading zeros [0,0,1,2,3]: multiformats: 11Ldp  base58-universal: 11Ldp",
+    "cluster": "A"
+   },
+   {
+    "tool": "base58-universal",
+    "version": "2.0.0",
+    "behaviour": "Same correct result.",
+    "output": "base58-universal encode: 2NEpo7TZRRrLZSi2U",
+    "cluster": "A"
+   },
+   {
+    "tool": "python base58",
+    "version": "2.2.0",
+    "behaviour": "Same correct result.",
+    "output": "python base58 b58encode: 2NEpo7TZRRrLZSi2U",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase",
+    "version": "2.1.0",
+    "behaviour": "Same correct result.",
+    "output": "py-multibase encode: b'z2NEpo7TZRRrLZSi2U'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All four independent base58 encoders produce the full correct string with its first digit, so none follows the 'increment before reading' wording of step 7; the specification's own Example 18 code gives the same correct result."
+ },
+ "CONTROLLED-IDS-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "base58 string with a character outside the alphabet ('0')",
+   "text": "2NEpo7TZRRrLZ0i2U",
+   "file": "node/b58.mjs, cases/b58.py"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JS)",
+    "version": "14.0.8",
+    "behaviour": "Refuses with an error saying the character is not in the alphabet.",
+    "output": "DECODE 2NEpo7TZRRrLZ0i2U multiformats base58btc.baseDecode -> throws Error: Non-base58btc character",
+    "cluster": "A"
+   },
+   {
+    "tool": "base58-universal",
+    "version": "2.0.0",
+    "behaviour": "Refuses, but with a confusing type error because the decoded value is undefined.",
+    "output": "DECODE 2NEpo7TZRRrLZ0i2U base58-universal decode -> throws TypeError: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined",
+    "cluster": "A"
+   },
+   {
+    "tool": "python base58",
+    "version": "2.2.0",
+    "behaviour": "Refuses with an invalid-character error.",
+    "output": "DECODE 2NEpo7TZRRrLZ0i2U python base58 b58decode -> raises ValueError: Invalid character '0'",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase",
+    "version": "2.1.0",
+    "behaviour": "Refuses with a decoding error.",
+    "output": "DECODE 2NEpo7TZRRrLZ0i2U py-multibase decode -> raises DecodingError: Failed to decode multibase data: substring not found",
+    "cluster": "A"
+   },
+   {
+    "tool": "python multiformats",
+    "version": "0.3.1",
+    "behaviour": "Refuses with an error naming the bad character.",
+    "output": "DECODE 2NEpo7TZRRrLZ0i2U python multiformats decode -> raises NonAlphabeticCharError: Invalid character '0' encountered for alphabet StringAlphabet('123456789ABCDEFGHJKLMNPQRSTUVWXYZabcd",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five independent decoders reject a character outside the alphabet with an error, which the specification's step 5.1 does not say; the specification's own Example 19 code instead silently returns wrong bytes (021b19) for the same input."
+ },
+ "CONTROLLED-IDS-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "DID document with a relative reference '#key-1' in authentication",
+   "text": "{\"@context\":\"https://www.w3.org/ns/did/v1\",\"id\":\"did:example:123\",\n \"verificationMethod\":[{\"id\":\"did:example:123#key-1\",\"type\":\"Multikey\",\"controller\":\"did:example:123\",\"publicKeyMultibase\":\"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"}],\n \"authentication\":[\"#key-1\"]}",
+   "file": "cases/CIDO11.json, cases/CIDO11b.json"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/did-io findVerificationMethod",
+    "version": "2.2.0",
+    "behaviour": "Compares strings only: the relative '#key-1' is never made absolute, so the method is not found by the relative reference.",
+    "output": "== CIDO11.json authentication= [\"#key-1\"] VM id= did:example:123#key-1\ndid-io findVerificationMethod {\"methodId\":\"#key-1\"} -> undefined\ndid-io findVerificationMethod {\"purpose\":\"authentication\"} -> undefined\ndid-io findVerificationMethod {\"methodId\":\"#key-1\"} -> found id=#key-1\ndid-io findVerificationMethod {\"purpose\":\"authentication\"} -> found id=#key-1",
+    "cluster": "A"
+   },
+   {
+    "tool": "pydid dereference",
+    "version": "0.5.3",
+    "behaviour": "Resolves a relative '#key-1' against the document's DID and finds the method.",
+    "output": "== CIDO11.json authentication= ['#key-1'] VM id= did:example:123#key-1\npydid dereference '#key-1' -> Multikey did:example:123#key-1\npydid dereference '#key-1' -> Multikey #key-1",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One tool treats the reference as a plain string and finds nothing, the other resolves it against the document's own identifier and finds the key.",
+  "summary": "Because no base is specified for relative values, two real libraries handle the same '#key-1' reference differently: one does not find the key, the other does by using the document's identifier as base."
+ },
+ "CONTROLLED-IDS-O12": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "fetching a document from a local server: valid, 404, broken JSON, HTML, unreachable",
+   "text": "/ok/did.json (valid)  /missing/did.json (404)  /bad/did.json ('{\"id\": ')  /html/did.json (text/html)  closed port",
+   "file": "cases/srv/server.mjs, cases/o12.mjs, cases/o12.py"
+  },
+  "impls": [
+   {
+    "tool": "web-did-resolver (via did-resolver)",
+    "version": "3.2.0 / 6.0.0",
+    "behaviour": "Does not throw: returns an empty document plus an error code and message for 404, broken JSON, HTML and unreachable.",
+    "output": "web-did-resolver 200 valid        -> document returned | error: none | \nweb-did-resolver 404              -> didDocument null | error: notFound | DID document request failed with HTTP 404 Not Found\nweb-did-resolver 200 broken JSON  -> didDocument null | error: resolutionError | DID document is not valid JSON: Unexpected end of JSON input\nweb-did-resolver 200 HTML         -> didDocument null | error: resolutionError | DID document is not valid JSON: Unexpected token '<', \"<html>not \"... \nweb-did-resolver unreachable port -> didDocument null | error: resolutionError | Unable to retrieve DID document: fetch failed",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js document loader",
+    "version": "9.0.0",
+    "behaviour": "Throws an error for 404, broken JSON and unreachable; returns a document for the HTML page.",
+    "output": "jsonld.js documentLoader 200 valid        -> returned document, type object\njsonld.js documentLoader 404              -> THROWS jsonld.InvalidUrl: URL \"http://127.0.0.1:22283/missing/did.json\" could not be dereferenced\njsonld.js documentLoader 200 broken JSON  -> THROWS jsonld.LoadDocumentError: URL could not be dereferenced, an error occurred.\njsonld.js documentLoader 200 HTML         -> returned document, type object\njsonld.js documentLoader unreachable port -> THROWS jsonld.LoadDocumentError: URL could not be dereferenced, an error occurred.",
+    "cluster": "B"
+   },
+   {
+    "tool": "PyLD document loader",
+    "version": "3.3.0",
+    "behaviour": "Throws one generic load error for all four failures, including the HTML page.",
+    "output": "pyld load_document 200 valid        -> returned document of type dict\npyld load_document 404              -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co\npyld load_document 200 broken JSON  -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co\npyld load_document 200 HTML         -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co\npyld load_document unreachable port -> raises JsonLdError: ('Could not retrieve a JSON-LD document from the URL.',) Type: jsonld.LoadDocumentError Co",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "A resolver returns an error value, while the JSON-LD loaders throw exceptions, and they even disagree on whether an HTML page counts as a failure.",
+  "summary": "With no step for a failed dereference, real software that fetches a controller document signals failure in different ways (error value versus exception, and HTML accepted or not); these are document fetchers, not implementations of section 3.3 itself, which does not exist as software."
+ },
+ "CONTROLLED-IDS-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Multikey verification method without any key material",
+   "text": "{\"@context\":[\"https://www.w3.org/ns/cid/v1\"],\"id\":\"https://controller.example/123\",\n \"verificationMethod\":[{\"id\":\"https://controller.example/123#key-1\",\"type\":\"Multikey\",\"controller\":\"https://controller.example/123\"}],\n \"authentication\":[\"https://controller.example/123#key-1\"]}",
+   "file": "cases/CIDO13.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Rejects the method: key material is expected.",
+    "output": "pydid deserialize: REJECTED ValueError Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot verificationMethod.0   Value error, Key material expected, found: ['id', 'type', 'controller'] [type=value_error,",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/ed25519-multikey",
+    "version": "1.3.1",
+    "behaviour": "Refuses to load it, saying publicKeyMultibase is required (a key-loading library, so it needs the key anyway).",
+    "output": "ed25519-multikey from(): throws TypeError: The \"publicKeyMultibase\" property is required.",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-io",
+    "version": "2.2.0",
+    "behaviour": "Finds and returns the method without complaint.",
+    "output": "did-io findVerificationMethod: found method with keys [\"id\",\"type\",\"controller\"]",
+    "cluster": "B"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expands the document without complaint.",
+    "output": "jsonld.js expand: accepted; verificationMethod node properties: controller, @id, @type",
+    "cluster": "B"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Expands the document without complaint.",
+    "output": "pyld expand: accepted; verificationMethod properties: controller",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "A DID validator and a key loader demand key material (the MUST in section 2.2), while lookup tools and JSON-LD processors accept its absence (the OPTIONAL in 2.2.2).",
+  "summary": "A verification method with no key material is rejected by the validator and key loader and accepted by lookup and JSON-LD tools, which mirrors the conflict between 'MUST include' and 'OPTIONAL'; the key loader differs partly because it is a different kind of tool."
+ },
+ "CONTROLLED-IDS-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 12 of Controlled Identifiers: one referenced and one embedded method in authentication",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example\",\n  \"authentication\": [\n    \"https://controllerB.example/123456789abcdefghi#keys-1\",\n    {\n      \"id\": \"https://controllerA.example/123456789abcdefghi#keys-2\",\n      \"type\": \"Multikey\",\n      \"controller\": \"https://controller.example/123456789abcdefghi\",\n      \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\"\n    }\n  ]\n}",
+   "file": "cases/CID-example12.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts the mixed list and keeps both entries (one reference, one embedded method).",
+    "output": "jsonld.js expand: accepted; authentication entries: 2 -> https://controllerB.example/123456789abcdefghi#keys-1 (reference only) | https://controllerA.example/123456789abcdefghi#keys-2 (embedded node with 3 more properties)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Accepts the mixed list and keeps both entries.",
+    "output": "pyld expand: accepted; authentication entries: 2 -> https://controllerB.example/123456789abcdefghi#keys-1 (reference only) | https://controllerA.example/123456789abcdefghi#keys-2 (embedded node)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepts the mixed list (same shape with did: identifiers).",
+    "output": "pydid (same shape with did: ids): accepted; ['DIDUrl:did:example:controllerB#keys-1', 'Multikey:did:example:controllerA#keys-2']",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-io",
+    "version": "2.2.0",
+    "behaviour": "Finds the embedded method; the referenced one is not in this document.",
+    "output": "did-io findVerificationMethod https://controllerA.example/123456789abcdefghi#keys-2 -> found embedded method (type Multikey)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool accepts a list that mixes referenced and embedded methods, so the table's wording 'a set of strings, or a set of maps' is silently read as 'each entry may be either', as section 2.3 and Example 12 intend."
+ },
+ "CONTROLLED-IDS-O20": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 29 as printed (missing comma in assertionMethod)",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/cid/v1\",\n  \"id\": \"https://controller.example/123\",\n  \"verificationMethod\": [{\n    \"id\": \"https://multikey.example/issuer/123#key-1\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://multikey.example/issuer/123\",\n    \"publicKeyMultibase\": \"zDnaerx9CtbPJ1q36T5Ln5wYt3MQYeGRG5ehnPAmxcf5mDZpv\"\n  }, {\n    \"id\": \"https://multikey.example/issuer/123#key-2\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://multikey.example/issuer/123\",\n    \"publicKeyMultibase\": \"z6Mkf5rGMoatrSj1f4CyvuHBeXJELe9RPdzo2PKGNCKVtZxP\"\n  }, {\n    \"id\": \"https://multikey.example/issuer/123#key-3\",\n    \"type\": \"Multikey\",\n    \"controller\": \"https://multikey.example/issuer/123\",\n    \"publicKeyMultibase\": \"zUC7EK3ZakmukHhuncwkbySmomv3FmrkmS36E4Ks5rsb6VQSRpoCrx6Hb8e2Nk6UvJFSdyw9NK1scFXJp21gNNYFjVWNgaqyGnkyhtagagCpQb5B7tagJu3HDbjQ8h5ypoHjwBb\"\n  }],\n  \"authentication\": [\n    \"https://controller.example/123#key-1\"\n  ],\n  \"assertionMethod\": [\n    \"https://controller.example/123#key-2\"\n    \"https://controller.example/123#key-3\"\n  ],\n  \"capabilityDelegation\": [\n    \"https://controller.example/123#key-2\"\n  ],\n  \"capabilityInvocation\": [\n    \"https://controller.example/123#key-2\"\n  ]\n}",
+   "file": "cases/CID-example29.json, cases/CID-example35.json"
+  },
+  "impls": [
+   {
+    "tool": "Python json",
+    "version": "3.12.12",
+    "behaviour": "Rejects Examples 29 and 35 as printed: missing comma.",
+    "output": "python json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 25 column 5 (char 1004)\npython json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 39 column 5 (char 1290)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node.js JSON.parse",
+    "version": "20.19.2",
+    "behaviour": "Rejects both as printed.",
+    "output": "node JSON.parse: Expected ',' or ']' after array element in JSON at position 1004\nnode JSON.parse: Expected ',' or ']' after array element in JSON at position 1290",
+    "cluster": "A"
+   },
+   {
+    "tool": "jq",
+    "version": "1.7",
+    "behaviour": "Rejects both as printed.",
+    "output": "jq: jq: parse error: Expected separator between values at line 25, column 42\njq: jq: parse error: Expected separator between values at line 39, column 42",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/did-io (comma repaired)",
+    "version": "2.2.0",
+    "behaviour": "Even with the comma added, the relationship references (controller.example/123#key-N) match no method id in the document, so nothing is found.",
+    "output": "did-io (comma repaired) look up https://controller.example/123#key-1 (authentication) -> undefined, no verification method with that id in the document\ndid-io (comma repaired) look up https://controller.example/123#key-2 (assertionMethod) -> undefined, no verification method with that id in the document\ndid-io (comma repaired) look up https://controller.example/123#key-3 (assertionMethod) -> undefined, no verification method with that id in the document\ndid-io look up the real method id https://multikey.example/issuer/123#key-1 -> found",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Four JSON parsers all reject the printed Examples 29 and 35, and after adding the comma a lookup tool finds none of the referenced methods, so the example errors are observable exactly as printed."
+ },
+ "CONTROLLED-IDS-O21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 12: embedded method on controllerA, controller field differs from the document id",
+   "text": "id: https://controller.example ; embedded method id: https://controllerA.example/123456789abcdefghi#keys-2 ; its controller: https://controller.example/123456789abcdefghi",
+   "file": "cases/CID-example12.json"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/did-io",
+    "version": "2.2.0",
+    "behaviour": "Finds the embedded method by its id and does not check where it came from.",
+    "output": "did-io findVerificationMethod https://controllerA.example/123456789abcdefghi#keys-2 -> found embedded method (type Multikey)",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expands it without complaint.",
+    "output": "jsonld.js expand: accepted; authentication entries: 2 -> https://controllerB.example/123456789abcdefghi#keys-1 (reference only) | https://controllerA.example/123456789abcdefghi#keys-2 (embedded node with 3 more properties)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Expands it without complaint.",
+    "output": "pyld expand: accepted; authentication entries: 2 -> https://controllerB.example/123456789abcdefghi#keys-1 (reference only) | https://controllerA.example/123456789abcdefghi#keys-2 (embedded node)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Accepts the same shape with did: identifiers.",
+    "output": "pydid (same shape with did: ids): accepted; ['DIDUrl:did:example:controllerB#keys-1', 'Multikey:did:example:controllerA#keys-2']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool checks that an embedded method's id or controller matches its document; they all accept Example 12, so the mismatch has no visible effect, and section 3.3 itself has no implementation to run."
+ },
+ "CONTROLLED-IDS-O24": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "JWK of Example 13 with its kid and method id",
+   "text": "id: https://controller.example/123456789abcdefghi#keys-2\nkid: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A  (key: OKP Ed25519, x=VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ)",
+   "file": "cases/CID-example13.json"
+  },
+  "impls": [
+   {
+    "tool": "jose",
+    "version": "6.3.1",
+    "behaviour": "The RFC 7638 thumbprint equals the example's kid; the id does not contain the kid.",
+    "output": "jose RFC 7638 SHA-256 thumbprint of the key: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\nkid equals thumbprint: true\nid contains kid: false",
+    "cluster": "A"
+   },
+   {
+    "tool": "jwcrypto",
+    "version": "1.6.4",
+    "behaviour": "Same: kid is the thumbprint, id does not contain it.",
+    "output": "jwcrypto RFC 7638 SHA-256 thumbprint: _Qq0UL2Fq651Q0Fjd6TvnYE-faHiOpRlPVQcY_-tA4A\nkid equals thumbprint: True\nid contains kid: False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Two JWK libraries confirm the kid in Example 13 is the correct thumbprint, and a plain string check shows the id does not contain it, so the example satisfies the first recommendation and misses the second; no software enforces either."
+ },
+ "CONTROLLED-IDS-O26": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Multikey method carrying both publicKeyMultibase and publicKeyJwk (same key, and two different keys)",
+   "text": "{\n \"same_key\": {\n  \"id\": \"did:example:123#k1\",\n  \"type\": \"Multikey\",\n  \"controller\": \"did:example:123\",\n  \"publicKeyMultibase\": \"z6Mkk7ooKAEpGSZvPtBBkxHSrgfNnmnFZUYvishGXwPydmFh\",\n  \"publicKeyJwk\": {\n   \"kty\": \"OKP\",\n   \"crv\": \"Ed25519\",\n   \"x\": \"VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ\"\n  }\n },\n \"different_keys\": {\n  \"id\": \"did:example:123#k1\",\n  \"type\": \"Multikey\",\n  \"controller\": \"did:example:123\",\n  \"publicKeyMultibase\": \"z6MkmM42vxfqZQsv4ehtTjFFxQ4sQKS2w6WR7emozFAn5cxu\",\n  \"publicKeyJwk\": {\n   \"kty\": \"OKP\",\n   \"crv\": \"Ed25519\",\n   \"x\": \"VCpo2LMLhn6iWku8MKvSLg2ZAoC-nlOyPVQaO3FxVeQ\"\n  }\n }\n}",
+   "file": "cases/o26_cases.json"
+  },
+  "impls": [
+   {
+    "tool": "pydid",
+    "version": "0.5.3",
+    "behaviour": "Rejects any method with two key-material properties, even for the same key.",
+    "output": "pydid same_key -> REJECTED: Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot verificationMethod.0   Value error, Found properties ; only one is allowed [type=value_error, input_value={'id': 'did:exam\npydid different_keys -> REJECTED: Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot verificationMethod.0   Value error, Found properties ; only one is allowed [type=value_error, input_value={'id': 'did:",
+    "cluster": "A"
+   },
+   {
+    "tool": "@digitalbazaar/ed25519-multikey",
+    "version": "1.3.1",
+    "behaviour": "Accepts both, silently uses the multibase value and ignores the JWK, even when the two keys differ.",
+    "output": "ed25519-multikey from() same_key -> accepted, uses publicKeyMultibase z6Mkk7ooKAEp...\ned25519-multikey from() different_keys -> accepted, uses publicKeyMultibase z6MkmM42vxfq...",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One tool reads 'same material' as 'any key material' and rejects both cases; the other accepts both, so it never notices two conflicting keys.",
+  "summary": "Since 'same material' is undefined, a validator rejects even identical keys given twice, while a key loader accepts two different keys and just picks one; the key loader is a different kind of tool, so the contrast is partly about role."
+ },
+ "DID-CORE-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "DID strings with upper-case prefix or method name",
+   "text": "did:example:123 / DID:example:123 / did:EXAMPLE:123 / Did:example:123",
+   "file": "node/c1.mjs, cases/c1.py"
+  },
+  "impls": [
+   {
+    "tool": "did-resolver parse",
+    "version": "6.0.0",
+    "behaviour": "Accepts only the lower-case form; 'DID:' prefix and upper-case method are rejected.",
+    "output": "\"did:example:123\"  did-resolver parse -> accepted (method=example)\n\"DID:example:123\"  did-resolver parse -> null (rejected)\n\"did:EXAMPLE:123\"  did-resolver parse -> null (rejected)\n\"Did:example:123\"  did-resolver parse -> null (rejected)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pydid DID.is_valid",
+    "version": "0.5.3",
+    "behaviour": "Accepts only the lower-case form.",
+    "output": "'did:example:123'  pydid DID.is_valid -> True\n'DID:example:123'  pydid DID.is_valid -> False\n'did:EXAMPLE:123'  pydid DID.is_valid -> False\n'Did:example:123'  pydid DID.is_valid -> False",
+    "cluster": "A"
+   },
+   {
+    "tool": "didkit resolve_did",
+    "version": "0.3.3",
+    "behaviour": "Treats 'DID:' and 'Did:' as an invalid DID (a lower-case 'did:' is required); an upper-case method name passes the syntax check (method not supported).",
+    "output": "'did:example:123'  didkit resolve_did -> methodNotSupported\n'DID:example:123'  didkit resolve_did -> invalidDid\n'did:EXAMPLE:123'  didkit resolve_did -> methodNotSupported\n'Did:example:123'  didkit resolve_did -> invalidDid",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three DID parsers require a lower-case 'did:' prefix, although a literal reading of the ABNF would allow 'DID:'; they treat the rule as case-sensitive, as the rest of the specification intends (didkit differs only for an upper-case method name, which is a separate matter)."
+ },
+ "DID-CORE-O2": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "DID Core Example 1 as printed (no comma after the @context array)",
+   "text": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/did/v1\",\n    \"https://w3id.org/security/suites/ed25519-2020/v1\"\n  ]\n  \"id\": \"did:example:123456789abcdefghi\",\n  \"authentication\": [{\n    \n    \"id\": \"did:example:123456789abcdefghi#keys-1\",\n    \"type\": \"Ed25519VerificationKey2020\",\n    \"controller\": \"did:example:123456789abcdefghi\",\n    \"publicKeyMultibase\": \"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV\"",
+   "file": "cases/DIDCORE-example{1,9,11,12,13}.json"
+  },
+  "impls": [
+   {
+    "tool": "Python json",
+    "version": "3.12.12",
+    "behaviour": "Rejects Examples 1, 9, 11, 12 and 13 as printed.",
+    "output": "python json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 6 column 3 (char 115)\npython json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 6 column 3 (char 115)\npython json: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 5 column 1 (char 141)\npython json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 5 column 5 (char 109)\npython json: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 7 column 3 (char 167)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node.js JSON.parse",
+    "version": "20.19.2",
+    "behaviour": "Rejects all five as printed.",
+    "output": "node JSON.parse: Expected ',' or '}' after property value in JSON at position 115\nnode JSON.parse: Expected ',' or '}' after property value in JSON at position 115\nnode JSON.parse: Expected double-quoted property name in JSON at position 141\nnode JSON.parse: Expected ',' or ']' after array element in JSON at position 109\nnode JSON.parse: Expected ',' or '}' after property value in JSON at position 167",
+    "cluster": "A"
+   },
+   {
+    "tool": "jq",
+    "version": "1.7",
+    "behaviour": "Rejects all five as printed.",
+    "output": "jq: jq: parse error: Expected separator between values at line 6, column 6\njq: jq: parse error: Expected separator between values at line 6, column 6\njq: jq: parse error: Expected another key-value pair at line 5, column 1\njq: jq: parse error: Expected separator between values at line 5, column 54\njq: jq: parse error: Expected separator between values at line 7, column 6",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby JSON",
+    "version": "3.3.8",
+    "behaviour": "Rejects all five as printed.",
+    "output": "ruby JSON.parse: unexpected token at '{\nruby JSON.parse: unexpected token at '{\nruby JSON.parse: unexpected token at '{\nruby JSON.parse: unexpected token at '\"https://w3id.org/security/suites/ed25519-2020/v1\"\nruby JSON.parse: unexpected token at '{",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Four JSON parsers all reject DID Core Examples 1, 9, 11, 12 and 13 as printed (missing commas and a trailing comma), so the example errors are real; the examples were extracted from the saved specification with printed comments removed."
+ }
+}

@@ -1,0 +1,21 @@
+## robot 1.9.11 validate-profile --profile DL O3-as-printed.ttl
+PROFILE VIOLATION ERROR null violates profile DL
+violations: 18
+Use of undeclared class: Assertion
+Use of undeclared class: Graph
+Use of undeclared class: Provenance
+Use of undeclared class: PublicationInfo
+Use of undeclared object property: hasAssertion
+Use of undeclared object property: hasProvenance
+Use of undeclared object property: hasPublicationInfo
+OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+## robot 1.9.11 validate-profile --profile DL O3-declared.ttl
+PROFILE VIOLATION ERROR null violates profile DL
+violations: 9
+Use of undeclared object property: hasAssertion
+Use of undeclared object property: hasProvenance
+Use of undeclared object property: hasPublicationInfo
+OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+## robot 1.9.11 validate-profile --profile DL O3-fully-declared.ttl
+violations: 0
+OWL 2 DL Profile Report: [Ontology and imports closure in profile]

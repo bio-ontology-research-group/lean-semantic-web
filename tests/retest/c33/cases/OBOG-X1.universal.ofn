@@ -1,0 +1,10 @@
+Prefix(:=<http://example.org/>)
+Ontology(<http://example.org/g>
+Declaration(Class(:C)) Declaration(Class(:D)) Declaration(ObjectProperty(:P))
+Declaration(NamedIndividual(:I)) Declaration(NamedIndividual(:J))
+SubClassOf(:C ObjectAllValuesFrom(:P :D))
+SubClassOf(:C ObjectHasValue(:P :J))
+ClassAssertion(:C :I)
+ObjectPropertyAssertion(:P :I :J)
+ClassAssertion(ObjectSomeValuesFrom(:P :D) :I)
+)

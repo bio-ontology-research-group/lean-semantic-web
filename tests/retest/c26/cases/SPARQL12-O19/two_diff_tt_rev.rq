@@ -1,0 +1,4 @@
+VERSION "1.2"
+VERSION "1.1"
+PREFIX : <http://example.org/>
+SELECT (isTRIPLE(?t) AS ?r) { BIND(<<( :a :p :x )>> AS ?t) }

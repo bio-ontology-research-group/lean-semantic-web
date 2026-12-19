@@ -1,0 +1,2 @@
+@prefix ex: <http://example.com/ns#> .
+ex:ExampleRectangle a ex:Rectangle ; ex:width 7 ; ex:height 8 .

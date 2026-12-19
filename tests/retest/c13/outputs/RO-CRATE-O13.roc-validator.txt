@@ -1,0 +1,43 @@
+### o13-spec
+validator passed: False
+  REQUIRED | ro-crate-1.2_33.1 | If present, `thumbnail` MUST reference a File data entity
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.0 | RO-Crate Metadata Entity SHOULD include at least one Schema.org type
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "https://omeka.example.org/items/383" property "name" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "https://omeka.example.org/items/383" property "thumbnail" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_62.1 | Data Entities SHOULD have a `name` property
+  RECOMMENDED | ro-crate-1.2_62.1 | Data Entities SHOULD have a `name` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description
+### o13-fixed
+validator passed: False
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_43.1 | Entities SHOULD have a human-readable name
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "https://omeka.example.org/items/383" property "name" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "https://omeka.example.org/items/383" property "thumbnail" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_62.1 | Data Entities SHOULD have a `name` property
+  RECOMMENDED | ro-crate-1.2_62.1 | Data Entities SHOULD have a `name` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description

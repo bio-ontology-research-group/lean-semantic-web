@@ -1,0 +1,3 @@
+A. POST to an exchange whose "expires" is one hour in the past (processor level) (call 1) => response {} | state complete step a sequence 1
+B. same, exchange needs client input (call 1) => response {} | state active step a sequence 1
+C. control: "expires" one hour in the future (call 1) => response {} | state complete step a sequence 1

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:wdrs="http://www.w3.org/2007/05/powder-s#">
+   <owl:Ontology rdf:about="">
+      <wdrs:issuedby rdf:resource="http://authority.example.org/company.rdf#me"/>
+      <wdrs:issued>2007-12-14T00:00:00</wdrs:issued>
+   </owl:Ontology>
+   <owl:Class rdf:nodeID="iriset_1"><!--xsl:template match=wdr:iriset[not(ancestor::wdr:ol)]-->
+      <owl:equivalentClass>
+         <owl:Class>
+            <owl:intersectionOf rdf:parseType="Collection">
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://www.w3.org/2007/05/powder-s#matchesregex"/>
+                  <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.com)(\:([0-9]+))?\/</owl:hasValue>
+               </owl:Restriction>
+            </owl:intersectionOf>
+         </owl:Class>
+      </owl:equivalentClass>
+   </owl:Class>
+   <owl:Class rdf:nodeID="descriptorset_1"><!--xsl:template match=wdr:descriptorset[not(ancestor::wdr:ol)]-->
+      <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+      <rdfs:subClassOf>
+         <owl:Class>
+            <owl:intersectionOf rdf:parseType="Collection">
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://example.org/vocab#color"/>
+                  <owl:hasValue>red</owl:hasValue>
+               </owl:Restriction>
+               <owl:Restriction>
+                  <owl:onProperty rdf:resource="http://example.org/vocab#shape"/>
+                  <owl:hasValue>square</owl:hasValue>
+               </owl:Restriction>
+            </owl:intersectionOf>
+         </owl:Class>
+      </rdfs:subClassOf>
+      <wdrs:text>Everything on example.com is red and square</wdrs:text>
+      <wdrs:logo rdf:resource="http://authority.example.org/icon.png"/>
+   </owl:Class>
+   <owl:Class rdf:nodeID="iriset_1"><!--xsl:template match=wdr:iriset mode=build-rdf-description-->
+      <rdfs:subClassOf rdf:nodeID="descriptorset_1"/>
+   </owl:Class>
+</rdf:RDF>

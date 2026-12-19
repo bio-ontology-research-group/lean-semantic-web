@@ -1,0 +1,5 @@
+{'id': '...', 'nodes': 7, 'equivalentNodesSets': 1, 'logicalDefinitionAxioms': 1, 'domainRangeAxioms': 1, 'propertyChainAxioms': 1}
+equivalentNodesSets [{"representativeNodeId": "http://example.org/A", "nodeIds": ["http://example.org/A", "http://example.org/B"]}]
+logicalDefinitionAxioms [{"definedClassId": "http://example.org/C", "genusIds": ["http://example.org/G"], "restrictions": [{"propertyId": "http://example.org/p", "fillerId": "http://example.org/B"}]}]
+domainRangeAxioms [{"predicateId": "http://example.org/p", "domainClassIds": ["http://example.org/A"], "rangeClassIds": ["http://example.org/B"]}]
+propertyChainAxioms [{"predicateId": "http://example.org/r", "chainPredicateIds": ["http://example.org/p", "http://example.org/q"]}]

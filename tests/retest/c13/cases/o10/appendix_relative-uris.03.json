@@ -1,0 +1,9 @@
+  {
+      "@id": "https://about.workflowhub.eu/Workflow-RO-Crate/1.0/ro-crate-metadata.json#include-ComputationalWorkflow",
+      "@type": "Recommendation",
+      "category": "MUST",
+      "name": "Include Main Workflow",
+      "itemReviewed": {
+        "@id": "https://bioschemas.org/ComputationalWorkflow"
+      }
+    }

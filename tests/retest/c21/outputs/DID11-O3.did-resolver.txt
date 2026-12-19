@@ -1,0 +1,4 @@
+"did:example:123" did-resolver parse -> {"did":"did:example:123","method":"example","id":"123","didUrl":"did:example:123"}
+"example:123" did-resolver parse -> null
+"DID:example:123" did-resolver parse -> null
+"did:Example:123" did-resolver parse -> null

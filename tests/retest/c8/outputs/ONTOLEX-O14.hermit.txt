@@ -1,0 +1,14 @@
+### case as-printed
+loaded cases/ontolex-core.owl
+loaded cases/ONTOLEX-O14-as-printed.ttl
+merged axioms=535 logical=83
+hermit consistent=true
+hermit entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true
+hermit entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = false
+### case corrected
+loaded cases/ontolex-core.owl
+loaded cases/ONTOLEX-O14-corrected.ttl
+merged axioms=535 logical=83
+hermit consistent=true
+hermit entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true
+hermit entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true

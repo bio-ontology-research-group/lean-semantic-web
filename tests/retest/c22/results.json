@@ -1,0 +1,473 @@
+{
+ "DID11-O22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "first example document of the did:web page",
+   "text": "      \"controller\": \"did:web:example.com\",\n      \"publicKeyJwk\": {\n        \"kty\": \"EC\",\n        \"crv\": \"P-256\",\n        \"x\": \"38M1FDts7Oea7urmseiugGW7tWc3mLpJh6rKe7xINZ8\",\n        \"y\": \"nDQW6XZ7b_u2Sy9slofYLlG03sOEoug3I0aAPQ0exs4\"\n      }\n    },\n  ],\n  \"authentication\": [",
+   "file": "cases/DID11-O22.did-web-example1.json (lines 31-40 shown; the comma is on line 39)"
+  },
+  "impls": [
+   {
+    "tool": "Python json (stdlib)",
+    "version": "3.12.12",
+    "behaviour": "Refuses the document: unexpected value at the closing bracket on line 39.",
+    "output": "json.decoder.JSONDecodeError: Expecting value: line 39 column 3 (char 1029)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node.js JSON.parse",
+    "version": "20.19.2",
+    "behaviour": "Refuses the document with a syntax error at the closing bracket.",
+    "output": "SyntaxError: Unexpected token ']', ...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "jq",
+    "version": "1.7",
+    "behaviour": "Refuses the document: expected another array element at line 39.",
+    "output": "jq: parse error: Expected another array element at line 39, column 3",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby JSON",
+    "version": "3.3.8",
+    "behaviour": "Refuses the document with an unexpected-token error at the closing bracket.",
+    "output": "/usr/lib/ruby/3.3.0/json/common.rb:220:in `parse': unexpected token at '], (JSON::ParserError)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Go encoding/json",
+    "version": "1.24.4",
+    "behaviour": "Refuses the document: invalid character at the closing bracket.",
+    "output": "ERROR: invalid character ']' looking for beginning of value",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All five JSON parsers reject the first did:web example as printed, because of the comma after the last array element, so the example cannot be used as a copy-and-paste test document."
+ },
+ "MULTIBASE-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "draft test value B.4 and its sibling test values",
+   "text": "MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==\nF4D756C74696261736520697320617765736F6D6521205C6F2F\nBJV2WY5DJMJQXGZJANFZSAYLXMVZW63LFEEQFY3ZP\nzYAjKoNbau5KiqmHPmSxYCvn66dA1vLmwbt",
+   "file": "cases/mbtests.py, node/mbtests.mjs, gomb/main.go (test O1)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Decodes B.4 (prefix M) as base64 with padding and gets \"Multibase is awesome! \\o/\"; it knows 24 prefixes, not only the 9 of the draft table. A decoder cut down to the draft table's rows refuses it.",
+    "output": "\"MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==\" => base64pad -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text \"Multibase is awesome! \\\\o/\"\ndecoder restricted to the 9 rows of the draft Table 1, input \"zYAjKoNb\"...: decoded \"Multibase is awesome! \\\\o/\"\ndecoder restricted to the 9 rows of the draft Table 1, input \"MTXVsdGl\"...: prefix \"M\" has no row in the draft table -> cannot decode",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Decodes B.4 as base64pad and gets the same text.",
+    "output": "decode 'MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==': base64pad -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text b'Multibase is awesome! \\\\o/'",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Decodes B.4 as base64pad and gets the same text.",
+    "output": "decode \"MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==\": base64pad -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text \"Multibase is awesome! \\\\o/\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three libraries decode the draft's own test value B.4 because they use the longer registry (the external table), not the draft's table, in which the prefix M does not exist; a decoder limited to the draft's table cannot decode it."
+ },
+ "MULTIBASE-O2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "encode 'hi' with identity and base256emoji",
+   "text": "identity (prefix U+0000), base256emoji (prefix U+1F680, four bytes in UTF-8)",
+   "file": "cases/mbtests.py, node/mbtests.mjs, gomb/main.go (test O2)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Treats the prefix as one character: the emoji base has a prefix that takes four bytes in UTF-8 and is still decoded as a single prefix.",
+    "output": "base256emoji: \"🚀😴🌟\"  (prefix bytes in UTF-8: 4)\ndecode emoji: base256emoji -> hex 6869 text \"hi\"\nprefix field of base256emoji object: \"🚀\" (UTF-8 bytes 4)\nprefix field of identity object: \"\\u0000\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Same: the emoji prefix is the four bytes f0 9f 9a 80, handled as one prefix, so the first character, not the first byte, selects the base.",
+    "output": "base256emoji: b'\\xf0\\x9f\\x9a\\x80\\xf0\\x9f\\x98\\xb4\\xf0\\x9f\\x8c\\x9f'\ndecode '🚀😴🌟': base256emoji -> hex 6869 text b'hi'\ndecode b'\\xf0\\x9f\\x9a\\x80\\xf0\\x9f\\x98\\xb4\\xf0\\x9f\\x8c\\x9f': base256emoji -> hex 6869 text b'hi'\nidentity code: [b'\\x00'] emoji code: [b'\\xf0\\x9f\\x9a\\x80']",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Same: the prefix is a single character (U+1F680, four bytes in UTF-8) and decoding works.",
+    "output": "base256emoji: \"🚀😴🌟\"\ndecode \"🚀😴🌟\": base256emoji -> hex 6869 text \"hi\"\nemoji prefix as Go constant: 128640 (U+1F680), UTF-8 bytes of encoded prefix: 4",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three libraries treat the prefix as one character, not as the first byte, which is the only way the emoji base can work; nobody follows the draft's literal 'first byte'."
+ },
+ "MULTIBASE-O3": {
+  "effect": "untestable",
+  "reason": "Unresolved cross-reference ('(#mb-registry)') in the plain-text draft. The only saved copy is the plain-text rendering, in which the link is printed literally; no HTML or source version with anchors is available and no implementation of the format reads such links, so no input can show it.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely editorial (dangling link text in the draft); not testable on software."
+ },
+ "MULTIBASE-O4": {
+  "effect": "untestable",
+  "reason": "Wrong table caption ('Multihash Algorithms Registry' instead of the multibase registry). Purely editorial; none of the multibase libraries (JavaScript, Python, Go) uses or checks a caption, so no input can show it.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely editorial wrong caption; no software behaviour depends on it."
+ },
+ "MULTIBASE-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "same bytes in base32/base32upper and base64/base64url",
+   "text": "bytes fb ff fe 3e fb -> base64, base64url; bytes 'hello' -> base32, base32upper; decode with upper/lower-case data",
+   "file": "cases/mbtests.py (test O5)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Tells the rows apart by name: base32 gives lower-case letters, base32upper upper-case; base64 uses + and /, base64url uses - and _. Both 32-rows decode data in either letter case; the base64 rows reject the other row's alphabet.",
+    "output": "base64: \"m+//+Pvs\"  (prefix bytes in UTF-8: 1)\nbase64url: \"u-__-Pvs\"  (prefix bytes in UTF-8: 1)\nbase32: \"bnbswy3dp\"  (prefix bytes in UTF-8: 1)\nbase32upper: \"BNBSWY3DP\"  (prefix bytes in UTF-8: 1)\ndecode base32 \"bnbswy3dp\": hex 68656c6c6f text \"hello\"\ndecode base32 \"bNBSWY3DP\": hex 68656c6c6f text \"hello\"\ndecode base32upper \"BNBSWY3DP\": hex 68656c6c6f text \"hello\"\ndecode base32upper \"Bnbswy3dp\": hex 68656c6c6f text \"hello\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Same encodings; both 32-rows decode either letter case; base64 refuses the other alphabet.",
+    "output": "base64: b'm+//+Pvs'\nbase64url: b'u-__-Pvs'\nbase32: b'bnbswy3dp'\nbase32upper: b'BNBSWY3DP'\ndecode 'bnbswy3dp': base32 -> hex 68656c6c6f text b'hello'\ndecode 'bNBSWY3DP': base32 -> hex 68656c6c6f text b'hello'\ndecode 'BNBSWY3DP': base32upper -> hex 68656c6c6f text b'hello'\ndecode 'Bnbswy3dp': base32upper -> hex 68656c6c6f text b'hello'",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Same encodings; both 32-rows decode either letter case; base64 refuses the other alphabet.",
+    "output": "base64: \"m+//+Pvs\"\nbase64url: \"u-__-Pvs\"\nbase32: \"bnbswy3dp\"\nbase32upper: \"BNBSWY3DP\"\ndecode \"bnbswy3dp\": base32 -> hex 68656c6c6f text \"hello\"\ndecode \"bNBSWY3DP\": base32 -> hex 68656c6c6f text \"hello\"\ndecode \"BNBSWY3DP\": base32upper -> hex 68656c6c6f text \"hello\"\ndecode \"Bnbswy3dp\": base32upper -> hex 68656c6c6f text \"hello\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The identical 'Specification' texts do not matter in practice: all three libraries give base32 lower case and base32upper upper case, use the standard alphabet for base64 and the URL-safe one for base64url, and accept either case when decoding base32."
+ },
+ "MULTIBASE-O6": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "encode bytes with identity; decode prefix U+0000",
+   "text": "identity: bytes 'hi' -> U+0000 'hi'; bytes 00 01 ff",
+   "file": "cases/mbtests.py (test O6)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Supports identity with prefix U+0000 as the draft table says (the external table calls that prefix reserved, no encoding).",
+    "output": "identity: \"\\u0000hi\"  (prefix bytes in UTF-8: 1)\nidentity: \"\\u0000\\u0000\\u0001ÿ\"  (prefix bytes in UTF-8: 1)\ndecode: identity -> hex 6869 text \"hi\"\n\"identity\" present in registry of library: true",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Supports identity with prefix 0x00; encodes and decodes.",
+    "output": "identity: b'\\x00hi'\nidentity: b'\\x00\\x00\\x01\\xff'\ndecode '\\x00hi': identity -> hex 6869 text b'hi'\nidentity in registry: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Supports identity with prefix 0x00; encodes and decodes.",
+    "output": "identity: \"\\x00hi\"\nidentity: \"\\x00\\x00\\x01\\xff\"\ndecode \"\\x00hi\": identity -> hex 6869 text \"hi\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three libraries implement identity with prefix 0x00 as the draft's table says, although the external table the draft calls most up to date marks that prefix as reserved with no encoding."
+ },
+ "MULTIBASE-O7": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "draft example for base58btc and leading zero bytes",
+   "text": "'Hello World!' -> z2NEpo7TZRRrLZSi2U; bytes 00 00 01 02 03; empty input; draft B.3",
+   "file": "cases/mbtests.py (test O7)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Gives exactly the draft example z2NEpo7TZRRrLZSi2U, decodes B.3, writes leading zero bytes as 1.",
+    "output": "base58btc: \"z2NEpo7TZRRrLZSi2U\"  (prefix bytes in UTF-8: 1)\ndraft example z2NEpo7TZRRrLZSi2U => base58btc -> hex 48656c6c6f20576f726c6421 text \"Hello World!\"\nleading ones: base58btc -> hex 000014ee text \"\\u0000\\u0000\\u0014�\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Same result for the draft example and B.3; leading zero bytes become 1.",
+    "output": "base58btc: b'z2NEpo7TZRRrLZSi2U'\nbase58btc: b'z11Ldp'\ndecode 'z2NEpo7TZRRrLZSi2U': base58btc -> hex 48656c6c6f20576f726c6421 text b'Hello World!'",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Same result for the draft example and B.3; leading zero bytes become 1.",
+    "output": "base58btc: \"z2NEpo7TZRRrLZSi2U\"\nbase58btc: \"z11Ldp\"\ndecode \"z2NEpo7TZRRrLZSi2U\": base58btc -> hex 48656c6c6f20576f726c6421 text \"Hello World!\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The missing reference for base58 has no effect in practice: all three libraries agree with each other and with the draft's own example and test value, including how leading zero bytes are written."
+ },
+ "MULTIBASE-O8": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "base64pad: long input and input with MIME line breaks",
+   "text": "encode 100 bytes with base64pad (M); decode 'M' + base64 text broken by CR LF every 8 characters",
+   "file": "cases/mbtests.py (test O8)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Does not insert line breaks when encoding; refuses input that contains line breaks.",
+    "output": "base64pad of 100 bytes: length 137, contains newline: false\ndecode MIME-wrapped (CRLF every 8 chars): base64pad -> ERROR Non-base64pad character",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Does not insert line breaks when encoding; refuses input that contains line breaks.",
+    "output": "base64pad of 100 bytes: length 137 contains newline: False\ndecode 'MaGVsbG8g\\r\\naGVsbG8g\\r\\naGVsbG8g\\r\\naGVsbG8=': ERROR DecodingError: Failed to decode multibase data: substring not found",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Does not insert line breaks when encoding; accepts input with line breaks and decodes it (the Go standard decoder skips them).",
+    "output": "base64pad of 100 bytes: length 137, contains newline: false\ndecode \"MaGVsbG8g\\r\\naGVsbG8g\\r\\naGVsbG8g\\r\\naGVsbG8=\": base64pad -> hex 68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f text \"hello hello hello hello\"",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Go accepts MIME-style line breaks inside an M value, JavaScript and Python reject them; nobody writes them.",
+  "summary": "No library produces the MIME line breaks the name 'MIME-encoding' suggests, but they disagree on reading them: the Go library accepts a wrapped value, the JavaScript and Python libraries refuse it (the Go behaviour comes from its standard base64 decoder, so it is partly a library accident)."
+ },
+ "MULTIBASE-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "bytes 00 00 ff 01 in base2, base8, base10; cross-decoding",
+   "text": "encode [00 00 ff 01] in base2/base8/base10 and decode each library's output with the others",
+   "file": "cases/mbtests.py (test O9)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Encodes base2 and base8 in bit groups, one 8-bit group per byte (base2 gives 32 bits after the prefix); reads the Python-style base8 string as different bytes (00 ff 01) and refuses the Python-style base2 string.",
+    "output": "round trip 00 00 ff 01 via base2: 000000000000000001111111100000001 -> 0000ff01\nround trip 00 00 ff 01 via base8: 700000377002 -> 0000ff01\nround trip 00 00 ff 01 via base10: 90065281 -> 0000ff01\ndecode base2 \"0001111111100000001\": ERROR Unexpected end of data\ndecode base8 \"700177401\": hex 00ff01 text \"\\u0000�\\u0001\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "base2 uses the same 8-bit-group form as JavaScript; it reads the Python-style base2 string as bytes 00 ff 01 (JavaScript refuses it); base8 and base10 are not supported at all.",
+    "output": "[00 00 ff 01] base2: \"000000000000000001111111100000001\"\n[00 00 ff 01] base8: NOT SUPPORTED by this library\ndecode \"000000000000000001111111100000001\": base2 -> hex 0000ff01 text \"\\x00\\x00\\xff\\x01\"\ndecode \"000000000000000001111111100000001\": base2 -> hex 0000ff01 text \"\\x00\\x00\\xff\\x01\"\ndecode \"0001111111100000001\": base2 -> hex 00ff01 text \"\\x00\\xff\\x01\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Encodes base2 and base8 as a number with each leading zero byte written as one zero digit (base2 gives 18 bits after the prefix); decodes the bit-group strings of the other libraries into different bytes (for example 16 zero bytes more).",
+    "output": "[00 00 ff 01] base2: b'0001111111100000001'\nround trip 00 00 ff 01 via base2 : b'0001111111100000001' -> 0000ff01\ndecode '000000000000000001111111100000001': base2 -> hex 00000000000000000000000000000000ff01 text b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xff\\x01'\ndecode '700000377002': base8 -> hex 000000000001fe02 text b'\\x00\\x00\\x00\\x00\\x00\\x01\\xfe\\x02'\ndecode '0000000001': base2 -> hex 000000000000000001 text b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01'",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The libraries write the same bytes as different base2/base8 strings, so a value made by one is decoded to other bytes by another; base10 agrees.",
+  "summary": "Because the registry does not say how base2, base8 and base10 are computed, the JavaScript and Go libraries (bit groups) and the Python library (a number plus one zero digit per leading zero byte) write the same bytes differently and silently decode each other's strings to wrong bytes."
+ },
+ "MULTIBASE-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "base36 and base36upper of 'Hello'; decode upper and lower case data under K",
+   "text": "'Hello' -> k3yud78mn / K3YUD78MN; decode KFSBYC3Z5, Kfsbyc3z5 under prefix K",
+   "file": "cases/mbtests.py (test O10)"
+  },
+  "impls": [
+   {
+    "tool": "multiformats (JavaScript)",
+    "version": "14.0.8",
+    "behaviour": "Writes base36upper in upper-case letters (not the lower-case alphabet the table row lists); decoding under prefix K accepts upper-case and lower-case data.",
+    "output": "base36upper: \"K3YUD78MN\"  (prefix bytes in UTF-8: 1)\ndecode base36upper \"KFSBYC3Z5\": hex 01200b008d21 text \"\\u0001 \\u000b\\u0000�!\"\ndecode base36upper \"Kfsbyc3z5\": hex 01200b008d21 text \"\\u0001 \\u000b\\u0000�!\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "go-multibase (Go)",
+    "version": "v0.3.0",
+    "behaviour": "Writes upper-case letters under K; decoding under K accepts upper-case and lower-case data.",
+    "output": "base36upper: \"K3YUD78MN\"\ndecode \"KFSBYC3Z5\": base36upper -> hex 01200b008d21 text \"\\x01 \\v\\x00\\x8d!\"\ndecode \"Kfsbyc3z5\": base36upper -> hex 01200b008d21 text \"\\x01 \\v\\x00\\x8d!\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "py-multibase (Python)",
+    "version": "2.1.0",
+    "behaviour": "Writes upper-case letters under K but refuses lower-case data under K (and upper-case data under k).",
+    "output": "base36upper: b'K3YUD78MN'\ndecode 'KFSBYC3Z5': base36upper -> hex 01200b008d21 text b'\\x01 \\x0b\\x00\\x8d!'\ndecode 'Kfsbyc3z5': ERROR DecodingError: Failed to decode multibase data: substring not found\ndecode 'kfsbyc3z5': base36 -> hex 01200b008d21 text b'\\x01 \\x0b\\x00\\x8d!'\ndecode 'kFSBYC3Z5': ERROR DecodingError: Failed to decode multibase data: substring not found",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "Under prefix K the JavaScript and Go libraries accept any letter case ('case-insensitive'), the Python library accepts only upper case.",
+  "summary": "All three libraries write base36upper in upper case although the registry row lists the lower-case alphabet, and they differ on decoding: JavaScript and Go follow the row's 'case-insensitive', Python insists on upper case under K."
+ },
+ "MULTIBASE-O13": {
+  "effect": "untestable",
+  "reason": "The Status value 'default' is an undefined term in a registry column. The multibase libraries (JavaScript, Python, Go) carry no status field and no behaviour depends on it, so no input can show it.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely editorial (undefined status word); no software uses the column."
+ },
+ "VCALM-O4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "capability for .../exchanges invoked on sibling-looking targets",
+   "text": "base: https://vcalm-instances.example.com/workflows/w1/exchanges ; targets: /abc, /abc/request, ?state=x, -archive, 2, X/1",
+   "file": "zc/o4.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@digitalbazaar/zcap (JavaScript)",
+    "version": "9.0.3",
+    "behaviour": "Its target check accepts the same path, sub-paths and query additions, but refuses \".../exchanges-archive\", \".../exchanges2\" and \".../exchangesX/1\": the prefix must end at a / or ? boundary, not just as a string prefix.",
+    "output": "\"(same)\"               zcap isValidTarget (attenuation allowed): true    plain string-prefix reading: true\n\"/abc\"                 zcap isValidTarget (attenuation allowed): true    plain string-prefix reading: true\n\"-archive\"             zcap isValidTarget (attenuation allowed): false   plain string-prefix reading: true\n\"2\"                    zcap isValidTarget (attenuation allowed): false   plain string-prefix reading: true\n\"X/1\"                  zcap isValidTarget (attenuation allowed): false   plain string-prefix reading: true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one runnable implementation of the capability check (the zcap library of the VCALM reference stack) uses a path-boundary prefix, not a plain string prefix; only this one library could be run, and the matching OAuth-scope code of the same stack needs its whole server framework, so it was only read, not run."
+ },
+ "VCALM-O6": {
+  "effect": "untestable",
+  "reason": "The omission is a missing row in a spec table (section 3.1 does not list GET .../request). The only open-source implementation found, @bedrock/vc-delivery 7.22.0 from npm, does register that route (source read), but it needs the Bedrock framework and MongoDB to run, which are not available here; no other implementation was found.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Editorial table omission; the one implementation found serves the endpoint anyway but could not be run."
+ },
+ "VCALM-O7": {
+  "effect": "untestable",
+  "reason": "The defect is a conformance sentence that read literally also requires the callback endpoint. The only open-source implementation found, @bedrock/vc-delivery 7.22.0, registers no callback route (source read) but cannot be run here (needs the Bedrock framework and MongoDB); no conformance test suite or other implementation was found.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Conformance wording issue; the one implementation found could not be run, so nothing was tested."
+ },
+ "VCALM-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "verifiable presentation request of Example 15 against the spec's own OpenAPI schema",
+   "text": "      \"verifiablePresentationRequest\": {\n        \"query\": {\n          \"type\": \"DIDAuthentication\",\n          \"acceptedMethods\": [\n            {\n              \"method\": \"key\"\n            },\n            {\n              \"method\": \"web\"\n            }\n          ],\n          \"acceptedCryptosuites\": [\n            {\n              \"cryptosuite\": \"eddsa-rdfc-2022\"\n            },\n            {\n              \"cryptosuite\": \"ed25519-2020\"\n            }\n          ]\n        },",
+   "file": "cases/VCALM-O10.example15-vpr.json"
+  },
+  "impls": [
+   {
+    "tool": "openapi-schema-validator (Python)",
+    "version": "0.9.0",
+    "behaviour": "Rejects Example 15 as printed: query must be an array; after wrapping query in an array it still rejects type as a string; valid only with an array query and an array type.",
+    "output": "OAS30Validator: Example 15 as printed (query is an object, type is a string) -> INVALID: {'type': 'DIDAuthentication', 'acceptedMethods': [{'method': 'key'}, {'method': 'web'}], 'acceptedCryptosuites (at query)\nOAS30Validator: query wrapped in an array, type still a string -> INVALID: 'DIDAuthentication' is not of type 'array' (at query/0/type)\nOAS30Validator: query array and type array (what the printed table asks for) -> VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "ajv (JavaScript)",
+    "version": "8.20.0",
+    "behaviour": "Same three results: rejects the printed example (query not an array), rejects a string type, accepts only the fully array form.",
+    "output": "ajv: Example 15 as printed (query is an object, type is a string) -> INVALID: data/query must be array\najv: query wrapped in an array, type still a string -> INVALID: data/query/0/type must be array\najv: query array and type array (what the printed table asks for) -> VALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both validators, given the spec's own OpenAPI schema, reject Example 15 (query is an object and its type a string where the printed tables say arrays), so the example does not match the tables."
+ },
+ "VCALM-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the VCALM 1.0 page rendered as text",
+   "text": "saved vcalm-1.0.html, section 3.6.x tables",
+   "file": "outputs/VCALM-O14.lynx.txt"
+  },
+  "impls": [
+   {
+    "tool": "Lynx",
+    "version": "2.9.2",
+    "behaviour": "Shows the broken sentence 11 times: \"... array MUST be a undefined:\" followed by nothing.",
+    "output": "lines containing 'MUST be a undefined': 11\ncredentials. Each item in the acceptedCryptosuites array MUST be a undefined:\nenveloped credentials. Each item in the acceptedCryptosuites array MUST be a undefined:",
+    "cluster": "A"
+   },
+   {
+    "tool": "html2text (Python)",
+    "version": "2025.4.15",
+    "behaviour": "Same: 11 occurrences of \"MUST be a undefined\" in the text version.",
+    "output": "occurrences of \"MUST be a undefined\": 11\n' credentials. Each item in the `acceptedCryptosuites` array MUST be a undefined:'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Two independent HTML-to-text tools show the gap exactly as printed (11 times 'MUST be a undefined:' with no item description), so the page itself, not a reader's browser, carries the defect."
+ }
+}

@@ -1,0 +1,4 @@
+lwsd 0.0.7: GET http://localhost:3811/lws/ (Accept: application/lws+cid), selected fields
+@context = ["https://www.w3.org/ns/cid/v1", "https://www.w3.org/ns/lws/v1"]
+type = Storage
+service types = ['StorageRoot', 'NotificationService', 'TypeIndexService', 'TypeSearchService', 'AccessRequestService', 'AccessGrantService']

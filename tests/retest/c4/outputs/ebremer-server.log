@@ -1,0 +1,32 @@
+2026-12-19T11:56:17.844+03:00  INFO 1277914 --- [lws-server] [           main] com.ebremer.lws.server.LwsServer         : Starting LwsServer using Java 25.0.5.1 with PID 1277914 (./tools/ebremer_lws-server/target/lws-server.jar started by user in ./javarun)
+2026-12-19T11:56:17.848+03:00  INFO 1277914 --- [lws-server] [           main] com.ebremer.lws.server.LwsServer         : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T11:56:29.239+03:00  INFO 1277914 --- [lws-server] [           main] c.e.l.server.notifications.WebhookKeys   : Generated webhook signing key at ./lws-data/keys/webhook-ed25519.key
+2026-12-19T11:56:29.479+03:00  INFO 1277914 --- [lws-server] [           main] c.e.lws.server.oauth.AccessTokenKeys     : Generated access-token signing key at ./lws-data/keys/oauth-es256.jwk
+2026-12-19T11:56:29.672+03:00  INFO 1277914 --- [lws-server] [           main] c.e.lws.server.core.ResourceService      : Initialized storage root http://localhost:8080/
+2026-12-19T11:56:32.154+03:00  INFO 1277914 --- [lws-server] [           main] com.ebremer.lws.server.LwsComponents     : LWS components ready: LwsConfiguration{baseUri=http://localhost:8080, dataDir=./lws-data, rdfBackend=TDB2, accessControl=OWNER, owners=[], openMode=true, devOpen=true, oidcLogin=false, behindProxy=false}
+2026-12-19T11:56:32.157+03:00  WARN 1277914 --- [lws-server] [           main] com.ebremer.lws.server.LwsComponents     : Running in OPEN mode (no owners configured): all reads and writes are permitted. Set 'lws.owners' to secure the storage.
+2026-12-19T11:56:32.599+03:00  INFO 1277914 --- [lws-server] [           main] o.s.b.w.e.j.JettyServletWebServerFactory : Server initialized with port: 8080
+2026-12-19T11:56:32.608+03:00  INFO 1277914 --- [lws-server] [           main] org.eclipse.jetty.server.Server          : jetty-12.0.33; built: 2026-03-04T02:20:03.326Z; git: 1bd927df90579c8e6420c8d59c4cdb152c4ae0c0; jvm 25.0.5.1+2-LTS
+2026-12-19T11:56:32.759+03:00  INFO 1277914 --- [lws-server] [           main] o.e.j.s.h.ContextHandler.application     : Initializing Spring embedded WebApplicationContext
+2026-12-19T11:56:32.760+03:00  INFO 1277914 --- [lws-server] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 14769 ms
+2026-12-19T11:56:32.971+03:00  INFO 1277914 --- [lws-server] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter hstsFilter was not registered (disabled)
+2026-12-19T11:56:32.972+03:00  INFO 1277914 --- [lws-server] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter corsFilter was not registered (disabled)
+2026-12-19T11:56:32.972+03:00  INFO 1277914 --- [lws-server] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter basePathRedirectFilter was not registered (disabled)
+2026-12-19T11:56:32.972+03:00  INFO 1277914 --- [lws-server] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter pac4jSecurityFilter was not registered (disabled)
+2026-12-19T11:56:32.972+03:00  INFO 1277914 --- [lws-server] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter pac4jCallbackFilter was not registered (disabled)
+2026-12-19T11:56:33.039+03:00  INFO 1277914 --- [lws-server] [           main] o.e.j.session.DefaultSessionIdManager    : Session workerName=node0
+2026-12-19T11:56:33.055+03:00  INFO 1277914 --- [lws-server] [           main] o.e.jetty.server.handler.ContextHandler  : Started osbwej.JettyEmbeddedWebAppContext@3a88f6fb{application,/,b=file:./tmp/jetty-docbase.8080.1216850675197537750/,a=AVAILABLE,h=oeje10s.SessionHandler@7b451bf4{STARTED}}
+2026-12-19T11:56:33.056+03:00  INFO 1277914 --- [lws-server] [           main] o.e.j.e.servlet.ServletContextHandler    : Started osbwej.JettyEmbeddedWebAppContext@3a88f6fb{application,/,b=file:./tmp/jetty-docbase.8080.1216850675197537750/,a=AVAILABLE,h=oeje10s.SessionHandler@7b451bf4{STARTED}}
+2026-12-19T11:56:33.083+03:00  INFO 1277914 --- [lws-server] [           main] org.eclipse.jetty.server.Server          : Started oejs.Server@563317c1{STARTING}[12.0.33,sto=0] @17581ms
+2026-12-19T11:56:33.509+03:00  INFO 1277914 --- [lws-server] [           main] org.apache.wicket.Application            : [wicket] init: Wicket core library initializer
+2026-12-19T11:56:33.530+03:00  INFO 1277914 --- [lws-server] [           main] o.a.wicket.protocol.http.WebApplication  : [wicket] Started Wicket version 10.8.0 in DEPLOYMENT mode
+2026-12-19T11:56:33.653+03:00  INFO 1277914 --- [lws-server] [           main] o.e.jetty.server.AbstractConnector       : Started ServerConnector@6bf0f70a{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+2026-12-19T11:56:33.659+03:00  INFO 1277914 --- [lws-server] [           main] o.s.b.web.embedded.jetty.JettyWebServer  : Jetty started on port 8080 (http/1.1) with context path '/'
+2026-12-19T11:56:33.672+03:00  INFO 1277914 --- [lws-server] [           main] com.ebremer.lws.server.LwsServer         : Started LwsServer in 17.141 seconds (process running for 18.171)
+2026-12-19T11:59:56.687+03:00  INFO 1277914 --- [lws-server] [ionShutdownHook] o.s.b.w.embedded.jetty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-19T11:59:56.689+03:00  INFO 1277914 --- [lws-server] [ jetty-shutdown] o.s.b.w.embedded.jetty.GracefulShutdown  : Graceful shutdown complete
+2026-12-19T11:59:56.694+03:00  INFO 1277914 --- [lws-server] [ionShutdownHook] o.e.jetty.server.AbstractConnector       : Stopped ServerConnector@6bf0f70a{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+2026-12-19T11:59:56.697+03:00  INFO 1277914 --- [lws-server] [ionShutdownHook] com.ebremer.lws.server.LwsComponents     : LWS components closed
+2026-12-19T11:59:56.698+03:00  INFO 1277914 --- [lws-server] [ionShutdownHook] org.eclipse.jetty.server.Server          : Stopped oejs.Server@563317c1{STOPPING}[12.0.33,sto=0]
+2026-12-19T11:59:56.712+03:00  INFO 1277914 --- [lws-server] [ionShutdownHook] org.apache.wicket.Application            : [wicket] destroy: Wicket core library initializer
+2026-12-19T11:59:56.885+03:00  INFO 1277914 --- [lws-server] [ionShutdownHook] o.e.j.e.servlet.ServletContextHandler    : Stopped osbwej.JettyEmbeddedWebAppContext@3a88f6fb{application,/,b=file:./tmp/jetty-docbase.8080.1216850675197537750/,a=AVAILABLE,h=oeje10s.SessionHandler@7b451bf4{STOPPED}}

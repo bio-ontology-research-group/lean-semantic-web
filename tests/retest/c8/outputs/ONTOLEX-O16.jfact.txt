@@ -1,0 +1,7 @@
+loaded cases/ontolex-core.owl
+loaded cases/ONTOLEX-O16.ttl
+merged axioms=527 logical=78
+jfact consistent=true
+jfact types(http://example.org/o16#financial_assets)=[http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/lemon/ontolex#LexicalConcept]
+jfact types(http://example.org/o16#financial_assets_lex)=[http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Expression, http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/ontolex#LexicalEntry, http://www.w3.org/ns/lemon/ontolex#LexicalSense]
+jfact entailed type http://example.org/o16#financial_assets_lex http://www.w3.org/ns/lemon/ontolex#LexicalSense = true

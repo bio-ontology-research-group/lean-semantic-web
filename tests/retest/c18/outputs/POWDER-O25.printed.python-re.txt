@@ -1,0 +1,4 @@
+urn:isan:1881-66C7-3420-0000  True
+urn:isan:1881-66C7-3421-0000  True
+http://example.org/x?id=1881-66C7-3421  True
+urn:isan:0000-0000-0000  False

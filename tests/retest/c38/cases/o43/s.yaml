@@ -1,0 +1,18 @@
+id: https://example.org/o43
+name: o43
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o43/
+  schema: http://schema.org/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Person:
+    class_uri: schema:Person
+    attributes:
+      id: {identifier: true}
+      age: {range: integer, slot_uri: schema:age}
+      friend: {range: Person, slot_uri: schema:knows, inlined: true}
+      boss: {range: Person, slot_uri: schema:employer, inlined: false}

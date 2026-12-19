@@ -1,0 +1,44 @@
+rdflib 7.6.0 triples 17515
+## cases/q_o11.rq
+term | isClass | isDataTypeDirect | underText
+schema:Boolean | true | true | false
+schema:Integer | true | false | false
+schema:Number | true | true | false
+schema:Text | true | true | false
+schema:Time | true | true | false
+schema:URL | true | false | true
+## cases/q_o4.rq
+member | type
+schema:True | schema:Boolean
+schema:False | schema:Boolean
+## cases/q_o4b.rq
+cls | sup
+schema:DayOfWeek | schema:Enumeration
+schema:BookFormatType | schema:Enumeration
+## cases/q_o3.rq
+p | role
+schema:maxValue | domain PropertyValue
+schema:measurementMethod | domain PropertyValue
+schema:measurementTechnique | domain PropertyValue
+schema:minValue | domain PropertyValue
+schema:propertyID | domain PropertyValue
+schema:unitCode | domain PropertyValue
+schema:unitText | domain PropertyValue
+schema:value | domain PropertyValue
+schema:valueGroup | domain PropertyValue
+schema:valueReference | domain PropertyValue
+schema:Thing | domain of name
+schema:PropertyValue | range of identifier
+schema:Text | range of identifier
+schema:URL | range of identifier
+## cases/q_o8.rq
+what | val
+property with domain Role | schema:endDate
+property with domain Role | schema:namedPosition
+property with domain Role | schema:roleName
+property with domain Role | schema:startDate
+range of author | schema:Organization
+range of author | schema:Person
+range of name | schema:Text
+range of url | schema:URL
+superclass of Role | schema:Intangible

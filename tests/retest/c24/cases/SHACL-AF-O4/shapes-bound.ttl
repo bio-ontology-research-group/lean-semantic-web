@@ -1,0 +1,6 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:sparql [ sh:message "fires" ;
+    sh:resultAnnotation [ sh:annotationProperty ex:note ; sh:annotationValue "DEFAULT" ] ;
+    sh:select """SELECT $this ?note WHERE { $this a <http://example.org/Thing> BIND("BOUND-VALUE" AS ?note) }""" ] .

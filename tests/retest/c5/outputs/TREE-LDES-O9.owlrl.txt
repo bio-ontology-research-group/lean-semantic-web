@@ -1,0 +1,6 @@
+# rdflib 7.6.0 + owlrl 7.6.2, RDFS closure of vocabulary file + TREE example
+vocabulary file: domain of tree:remainingItems = [rdflib.term.URIRef('https://w3id.org/tree#Node')]
+vocabulary file: range of tree:zoom = ['http://www.w3.org/2001/XMLSchema#float']
+after RDFS entailment, types of ex:rel (a relation, per TREE 8.2.2): ['tree:GreaterThanRelation', 'tree:Node', 'tree:Relation']
+is ex:rel inferred a tree:Node?  True
+literal 3 (xsd:integer) as value of tree:zoom; range xsd:float is not violated by RDFS (no datatype check)

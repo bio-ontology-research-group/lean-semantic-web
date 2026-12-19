@@ -1,0 +1,11 @@
+==== ACTIVITY-PUB-O13: Update received in the inbox, same-origin check ====
+ Update of same-origin object (id https://localhost/o/o13, attributedTo dave) -> HTTP 200
+ Update of object whose id is on ANOTHER origin (https://victim.example/o/1) but claims attributedTo dave -> HTTP 200
+ Transient Update: no id on the Update itself -> HTTP 400
+ Update with object attributed to someone else (alice) -> HTTP 403
+ store: https://localhost/o/o13 (v1 original, v2 same-origin update, v3 transient update): {"content":["v2"],"attributedTo":["https://localhost/u/dave"]}
+ store: https://localhost/o/o13b (object attributed to alice, sent by dave): not in store
+ store: https://victim.example/o/1 (foreign origin id): {"content":["forged"],"attributedTo":["https://localhost/u/dave"]}
+
+followers of alice: ["https://localhost/u/carol"] | followers of bob: ["https://localhost/u/dave"]
+

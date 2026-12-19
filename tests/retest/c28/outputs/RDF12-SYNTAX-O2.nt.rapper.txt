@@ -1,0 +1,2 @@
+== cases/RDF12-SYNTAX-O2.colon_bnode.nt
+_:a:b <http://a/p> <http://a/o> .

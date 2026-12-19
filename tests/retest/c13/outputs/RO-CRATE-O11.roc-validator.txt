@@ -1,0 +1,11 @@
+### o11-web-example
+validator passed: False
+  REQUIRED | ro-crate-1.2_13.1 | The Root Data Entity MUST have a `name` property (as specified by schema.org)
+  REQUIRED | ro-crate-1.2_13.2 | The Root Data Entity MUST have a `description` property (as specified by schema.org)
+  REQUIRED | ro-crate-1.2_13.3 | The Root Data Entity MUST have a `license` property (as specified by schema.org).
+  REQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date
+  REQUIRED | ro-crate-1.2_18.1 | The RO-Crate does not include the Data Entity 'survey-responses-2019.csv' as part of its payload
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_69.1 | File Data Entity 'survey-responses-2019.csv' is not present in the RO-Crate payload and does not declare a `localPath` property; consider adding `localPath` to indicate where the file can be found locally
+  RECOMMENDED | ro-crate-1.2_76.2 | Web-based Data Entities SHOULD have a `sdDatePublished` property to indicate when the absolute URL was accessed

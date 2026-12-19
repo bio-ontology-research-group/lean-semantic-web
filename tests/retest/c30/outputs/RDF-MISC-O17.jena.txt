@@ -1,0 +1,12 @@
+== O17_extra_key.json
+13:12:27 ERROR riot            :: [line: 1, col: 64] Unexpected Property Name comment encountered, expected one of value, type, lang or datatype
+exit=1
+== O17_no_value.json
+13:12:28 ERROR riot            :: [line: 1, col: 53] Unable to parse the Object for a Triple from a JSON Object as the required 'value' property is not present
+exit=1
+== O17_no_type.json
+13:12:29 ERROR riot            :: [line: 1, col: 48] Unable to parse the Object for a Triple from a JSON Object as the required 'type' property is not present
+exit=1
+== O17_lang_on_uri.json
+<http://e/s> <http://e/p> <http://e/o> .
+exit=0

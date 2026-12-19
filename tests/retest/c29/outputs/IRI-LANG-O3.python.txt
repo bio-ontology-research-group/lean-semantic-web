@@ -1,0 +1,9 @@
+INPUT http://example.com/p%EE%80%80q?x=a%EE%80%80b#f%EE%80%80g
+  django.uri_to_iri  : 'http://example.com/p\ue000q?x=a\ue000b#f\ue000g'   valid IRI per rfc3987 library: False
+  werkzeug.uri_to_iri: 'http://example.com/p\ue000q?x=a\ue000b#f\ue000g'   valid IRI per rfc3987 library: False
+INPUT http://example.com/p%E2%80%8Eq?x=a%E2%80%8Eb
+  django.uri_to_iri  : 'http://example.com/p\u200eq?x=a\u200eb'   valid IRI per rfc3987 library: True
+  werkzeug.uri_to_iri: 'http://example.com/p\u200eq?x=a\u200eb'   valid IRI per rfc3987 library: True
+INPUT http://example.com/p%C3%A9q?x=a%C3%A9b
+  django.uri_to_iri  : 'http://example.com/p\xe9q?x=a\xe9b'   valid IRI per rfc3987 library: True
+  werkzeug.uri_to_iri: 'http://example.com/p\xe9q?x=a\xe9b'   valid IRI per rfc3987 library: True

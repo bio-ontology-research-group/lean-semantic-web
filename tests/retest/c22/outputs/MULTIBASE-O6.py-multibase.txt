@@ -1,0 +1,4 @@
+identity: b'\x00hi'
+identity: b'\x00\x00\x01\xff'
+decode '\x00hi': identity -> hex 6869 text b'hi'
+identity in registry: True

@@ -1,0 +1,9 @@
+== cases/RDF12-SYNTAX-O19.a.trig
+<http://a/s> <http://a/p> "xy\uFFFD" <http://a/g> .
+exit 0
+== cases/RDF12-SYNTAX-O19.b.trig
+<http://a/s> <http://a/p> "xy￿" <http://a/g> .
+exit 0
+== cases/RDF12-SYNTAX-O19.c.trig
+13:07:32 ERROR riot            :: [line: 1, col: 50] Surrogate codepoint from Unicode \u escape sequence: 0xD800
+exit 1

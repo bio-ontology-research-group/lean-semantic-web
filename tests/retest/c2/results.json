@@ -1,0 +1,595 @@
+{
+ "ACTIVITY-STREAMS-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Vocab Example 146: startTime without time offset",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/activitystreams\",\n  \"summary\": \"Sally became a friend of Matt\",\n  \"type\": \"Create\",\n  \"actor\": \"http://sally.example.org\",\n  \"object\": {\n    \"type\": \"Relationship\",\n    \"subject\": \"http://sally.example.org\",\n    \"relationship\": \"http://purl.org/vocab/relationship/friendOf\",\n    \"object\": \"http://matt.example.org\",\n    \"startTime\": \"2015-04-21T12:34:56\"\n  }\n}",
+   "file": "cases/as-o4-example146.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts the value and keeps it as a date-time literal with no offset; no check against the Core date syntax.",
+    "output": "_:b1 <https://www.w3.org/ns/activitystreams#startTime> \"2015-04-21T12:34:56\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD + rdflib",
+    "version": "PyLD 3.3.0 / rdflib 7.6.0",
+    "behaviour": "Same literal; rdflib reads it as a date-time without a time zone and does not call it ill-typed.",
+    "output": "rdflib literal '2015-04-21T12:34:56' http://www.w3.org/2001/XMLSchema#dateTime -> python datetime.datetime(2015, 4, 21, 12, 34, 56) ill_typed= False",
+    "cluster": "A"
+   },
+   {
+    "tool": "activitystrea.ms",
+    "version": "4.1.3",
+    "behaviour": "Accepts the example too, but turns the offset-less time into a point in time by assuming the machine's local zone (+03 here: 09:34:56Z); a made-up date is rejected, so it does parse dates.",
+    "output": "# machine time zone: +03\nstartTime -> Date 2015-04-21T09:34:56.000Z",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Two tools keep the value as a plain zone-less date-time; one reads it as local time, so the same document means different instants on different machines.",
+  "summary": "None of the three tools enforces the Core rule that a time offset is required, and they accept the Vocabulary's own example; the one library that turns the value into a point in time guesses the local time zone."
+ },
+ "ACTIVITY-STREAMS-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "OrderedCollection with items; Collection with orderedItems",
+   "text": "{\n  \"@context\": \"http://www.w3.org/ns/activitystreams\",\n  \"name\": \"Object history\",\n  \"type\": \"OrderedCollection\",\n  \"totalItems\": 2,\n  \"items\": [\n    {\n      \"type\": \"Create\",\n      \"actor\": \"http://www.test.example/sally\",\n      \"object\": \"http://example.org/foo\"\n    },\n    {\n      \"type\": \"Like\",\n      \"actor\": \"http://www.test.example/joe\",\n      \"object\": \"http://example.org/foo\"\n    }\n  ]\n}\n---\n{\n  \"@context\": \"http://www.w3.org/ns/activitystreams\",\n  \"name\": \"Object history\",\n  \"type\": \"Collection\",\n  \"totalItems\": 2,\n  \"orderedItems\": [\n    {\n      \"type\": \"Create\",\n      \"actor\": \"http://www.test.example/sally\",\n      \"object\": \"http://example.org/foo\"\n    },\n    {\n      \"type\": \"Like\",\n      \"actor\": \"http://www.test.example/joe\",\n      \"object\": \"http://example.org/foo\"\n    }\n  ]\n}",
+   "file": "cases/as-o5-ordered-with-items.json, cases/as-o5-collection-with-orderedItems.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts both documents (the two the test suite rejects). `items` on an OrderedCollection becomes an unordered set of triples; `orderedItems` on a Collection becomes an rdf:List stored under the same `items` property.",
+    "output": "_:b0 <https://www.w3.org/ns/activitystreams#items> _:b1 .\n_:b0 <https://www.w3.org/ns/activitystreams#items> _:b2 .\n_:b0 <https://www.w3.org/ns/activitystreams#items> _:b3 .\n_:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:b1 .\n_:b3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b4 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same as jsonld.js: both documents accepted, same triples.",
+    "output": "_:b0 <https://www.w3.org/ns/activitystreams#items> _:b1 .\n_:b0 <https://www.w3.org/ns/activitystreams#items> _:b2 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "activitystrea.ms",
+    "version": "4.1.3",
+    "behaviour": "Accepts both; reads the two Create/Like entries through `items` in both cases and writes the original property name back out.",
+    "output": "# activitystrea.ms as-o5-collection-with-orderedItems\nitems count via .items: 2 types https://www.w3.org/ns/activitystreams#Create,https://www.w3.org/ns/activitystreams#Like\norderedItems: (no orderedItems accessor)\n{\"@context\":\"https://www.w3.org/ns/activitystreams\",\"type\":\"Collection\",\"orderedItems\":[{\"type\":\"Create\",\"actor\":\"http://www.test.example/sally\",\"object\":\"http://example.org/foo\"},{\"type\":\"Like\",\"actor\":\"http://www.test.example/joe\",\"object\":\"http://example.org/foo\"}],\"name\":\"Object history\",\"totalItems\":2}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Every tool accepts both documents that the W3C test suite marks as invalid, so the unstated \"items for Collection, orderedItems for OrderedCollection\" rule is not enforced; in RDF the two spellings only differ in set versus list."
+ },
+ "ACTIVITY-STREAMS-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Vocab Examples 58 and 80 (properties used outside their domain) against owl.ttl",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/activitystreams\",\n  \"summary\": \"Mention of Joe by Carrie in her note\",\n  \"type\": \"Mention\",\n  \"href\": \"http://example.org/joe\",\n  \"name\": \"Joe\"\n}",
+   "file": "cases/as-o6-ex58.json, cases/as-o6-ex80.json"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RDFS closure) on owl.ttl + example",
+    "version": "owlrl, rdflib 7.6.0",
+    "behaviour": "Treats the domain as inference: the Mention just gets extra types; no error for Example 58 or 80.",
+    "output": "=== rdfs as-o6-ex58\ninconsistency messages: 0\n=== rdfs as-o6-ex80\ninconsistency messages: 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "owlrl (OWL-RL closure)",
+    "version": "owlrl, rdflib 7.6.0",
+    "behaviour": "Infers Object from the summary domain and reports that Link and Object are disjoint with a common individual (Examples 58 and 80).",
+    "output": "    Disjoint classes https://www.w3.org/ns/activitystreams#Link and https://www.w3.org/ns/activitystreams#Object have a common individual N8c8e9f1942f44885b7bd2177e3d242a9\n    Disjoint classes https://www.w3.org/ns/activitystreams#Link and https://www.w3.org/ns/activitystreams#Object have a common individual Nf567a21f13884e6baa80ba639632614a",
+    "cluster": "B"
+   },
+   {
+    "tool": "HermiT via owlready2",
+    "version": "owlready2 0.51",
+    "behaviour": "Reports the ontology plus Example 58 (and 80) inconsistent; the same ontology plus the corrected example without summary is consistent.",
+    "output": "== HermiT (owlready2 0.51) as-o6-ctrl-mention-nosummary\nREASONER hermit result: consistent\n== HermiT (owlready2 0.51) as-o6-ex58\nREASONER hermit result: OwlReadyInconsistentOntologyError \n== HermiT (owlready2 0.51) as-o6-ex80\nREASONER hermit result: OwlReadyInconsistentOntologyError ",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "RDFS-style tools read \"Domain\" as inference and see nothing wrong; OWL reasoners combine that inference with Link/Object disjointness and reject the very examples the errata call \"not allowed\".",
+  "summary": "Whether a property outside its domain is an error depends on the tool: RDFS inference accepts it, OWL reasoners (with the ontology's disjointness of Link and Object) call the same data inconsistent."
+ },
+ "ACTIVITY-STREAMS-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Vocab Example 60: formerType \"Image\" (term coerced to @id)",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/activitystreams\",\n  \"type\": \"OrderedCollection\",\n  \"totalItems\": 3,\n  \"name\": \"Vacation photos 2016\",\n  \"orderedItems\": [\n    {\n      \"type\": \"Image\",\n      \"id\": \"http://image.example/1\"\n    },\n    {\n      \"type\": \"Tombstone\",\n      \"formerType\": \"Image\",\n      \"id\": \"http://image.example/2\",\n      \"deleted\": \"2016-03-17T00:00:00Z\"\n    },\n    {\n      \"type\": \"Image\",\n      \"id\": \"http://image.example/3\"\n    }\n  ]\n}",
+   "file": "cases/as-o7-ex60.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Expands \"Image\" to a relative IRI; with no base IRI the triple is silently dropped when converting to RDF.",
+    "output": "# jsonld.js 9.0.0, no base\nexpand formerType: \"https://www.w3.org/ns/activitystreams#formerType\":[{\"@id\":\"Image\"}]\ntoRDF formerType triples: (none: triple dropped)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Resolves it against its built-in made-up default base, giving http://example.org/base/Image.",
+    "output": "<http://image.example/2> <https://www.w3.org/ns/activitystreams#formerType> <http://example.org/base/Image> .",
+    "cluster": "B"
+   },
+   {
+    "tool": "activitystrea.ms",
+    "version": "4.1.3",
+    "behaviour": "Keeps the bare string \"Image\" as the value; no IRI resolution.",
+    "output": "formerType of http://image.example/2 -> [\"Image\"]\n\"formerType\":\"Image\"",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The same example yields no triple, a made-up example.org IRI, or an unresolved string, depending on the library.",
+  "summary": "The example's formerType \"Image\" is a relative IRI reference, and the three tools treat it three different ways (dropped, resolved against an invented base, kept as text)."
+ },
+ "ACTIVITY-STREAMS-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "owl.ttl read by tools, compared with the Vocab tables",
+   "text": "PREFIX as: <https://www.w3.org/ns/activitystreams#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?term ?domain ?range ?label (EXISTS{?term a owl:FunctionalProperty} AS ?functional) WHERE {\n VALUES ?term { as:altitude as:replies as:formerType as:closed as:anyOf as:accuracy as:hreflang as:relationship as:url }\n OPTIONAL{?term rdfs:domain ?domain} OPTIONAL{?term rdfs:range ?range} OPTIONAL{?term rdfs:label ?label} }\nORDER BY ?term",
+   "file": "cases/as-o8.rq, cases/as-o8b.rq; o8_check.py"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena arq",
+    "version": "6.3.0",
+    "behaviour": "Reading owl.ttl gives exactly the differences from the tables: Page under Object, altitude domain Place, replies not functional, formerType functional, anyOf labelled \"oneOf\", closed absent.",
+    "output": "| as:Object |\n| as:altitude     | as:Place        | <http://www.w3.org/2001/XMLSchema#float>              | \"altitude\"@en     | true       |\n| as:anyOf        | as:Question     | _:b1                                                  | \"oneOf\"@en        | false      |\n| as:closed       |                 |                                                       |                   | false      |\n| as:formerType   | as:Tombstone    | as:Object                                             | \"formerType\"@en   | true       |\n| as:replies      | as:Object       | as:Collection                                         | \"replies\"@en      | false      |\n| as:url          | as:Object       | _:b2                                                  | \"url\"@en          | false      |",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same findings, compared automatically with the parsed Vocab tables (Vocab: Page extends Document, altitude domain Object, replies functional, formerType not functional).",
+    "output": " vocab Extends: Document\n owl.ttl subClassOf: ['as:Object']\n owl.ttl domain: ['as:Place'] range: ['http://www.w3.org/2001/XMLSchema#float'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['altitude']\n owl.ttl domain: ['as:Object'] range: ['as:Collection'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty'] label: ['replies']\n owl.ttl domain: ['as:Tombstone'] range: ['as:Object'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['formerType']\n owl.ttl domain: ['as:Place'] range: ['na519580cbeca41e68d609acac156b528b121'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['accuracy']\n owl.ttl domain: ['as:Link'] range: ['http://www.w3.org/2001/XMLSchema#language'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['hreflang']\n owl.ttl domain: ['union(as:Link | as:Object)'] range: ['http://www.w3.org/2001/XMLSchema#string'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['mediaType']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Two independent RDF tools read the ontology as published, so the mismatch with the normative tables is real and visible to anyone who uses the ontology."
+ },
+ "ACTIVITY-STREAMS-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "namemap-as-name (known bad) vs simple0011 (accepted): name with an object value",
+   "text": "{\n  \"@context\": \"http://www.w3.org/ns/activitystreams\",\n  \"type\": \"Object\",\n  \"name\": {\n    \"en\": \"This is the title\",\n    \"fr\": \"C'est le titre\",\n    \"sp\": \"Este es el titulo\"\n  }\n}\n---\n{\n  \"@context\": \"http://www.w3.org/ns/activitystreams\",\n  \"id\": \"http://example.org/foo\",\n  \"type\": \"Note\",\n  \"name\": {\n    \"en\": \"Plain < Text & Name\"\n  }\n}",
+   "file": "cases/as-o9-fail-namemap-as-name.json, cases/as-o9-simple0011.json, cases/as-o9-simple0012.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Treats the \"known bad\" file and the two accepted files identically: `name` becomes an empty blank node and the language strings are silently lost.",
+    "output": "== as-o9-fail-namemap-as-name\n_:b0 <https://www.w3.org/ns/activitystreams#name> _:b1 .\n== as-o9-simple0011\n<http://example.org/foo> <https://www.w3.org/ns/activitystreams#name> _:b0 .\n== as-o9-simple0012\n<http://example.org/foo> <https://www.w3.org/ns/activitystreams#name> _:b0 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same result for both kinds of file.",
+    "output": "== as-o9-fail-namemap-as-name\n_:b0 <https://www.w3.org/ns/activitystreams#name> _:b1 .\n== as-o9-simple0011\n<http://example.org/foo> <https://www.w3.org/ns/activitystreams#name> _:b0 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "activitystrea.ms",
+    "version": "4.1.3",
+    "behaviour": "Accepts all three, finds no usable name text (get() is undefined), and writes the object back out unchanged.",
+    "output": "== as-o9-fail-namemap-as-name\nname.get() -> undefined\n== as-o9-simple0011\nname.get() -> undefined\n== as-o9-simple0012\nname.get() -> undefined",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool distinguishes the file the suite calls bad from the two it accepts; all three accept and ignore the object form of `name` (nameMap is the only mapped form), so the suite's verdicts are not reproducible by the tools."
+ },
+ "ACTIVITY-STREAMS-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "type values IsFollowing, IsContact, IsMember (removed from the vocabulary)",
+   "text": "{\n  \"@context\": \"https://www.w3.org/ns/activitystreams\",\n  \"type\": [\"Relationship\", \"IsFollowing\", \"IsContact\", \"IsMember\", \"IsFriendOf\"],\n  \"subject\": \"http://sally.example.org\",\n  \"object\": \"http://matt.example.org\"\n}",
+   "file": "cases/as-o12-relationship-terms.json"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "The removed terms still expand to activitystreams IRIs (IsFollowing, IsContact, IsMember), while an undefined term (IsFriendOf) becomes a blank node.",
+    "output": "_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsContact> .\n_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsFollowing> .\n_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsMember> .\n_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Relationship> .\n_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:b0 .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same expansion as jsonld.js.",
+    "output": "_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsContact> .\n_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsFollowing> .\n_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#IsMember> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The published context still defines the four values the changelog says were removed, and processors dutifully expand them, so documents using them are treated as valid vocabulary terms."
+ },
+ "ACTIVITY-STREAMS-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Core 4.7.2 row 5: HTML value with \">/p>\"",
+   "text": "<p dir=\"rtl\">HTML היא שפת סימון>/p>",
+   "file": "cases/as-o13-value.html"
+  },
+  "impls": [
+   {
+    "tool": "html5lib",
+    "version": "1.1",
+    "behaviour": "Closes the paragraph itself; \">/p>\" becomes visible text inside it.",
+    "output": " html5lib 1.1: body = <body><p dir=\"rtl\">HTML היא שפת סימון&gt;/p&gt;</p></body>",
+    "cluster": "A"
+   },
+   {
+    "tool": "lxml",
+    "version": "6.2.1",
+    "behaviour": "Same recovery, same visible stray text.",
+    "output": " lxml (6, 2, 1, 0): <div><p dir=\"rtl\">HTML היא שפת סימון&gt;/p&gt;</p></div>",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse5",
+    "version": "8.1.1",
+    "behaviour": "Same recovery: one paragraph containing the text \">/p>\".",
+    "output": "  top-level nodes: 1 ; <p> text child: [\"HTML היא שפת סימון>/p>\"] ; serialized: <p dir=\"rtl\">HTML היא שפת סימון&gt;/p&gt;</p>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python html.parser",
+    "version": "3.12",
+    "behaviour": "Reports a start tag, then the text \">/p>\", and never an end tag.",
+    "output": "   html.parser start p [('dir', 'rtl')]\n   html.parser data 'HTML היא שפת סימון>/p>'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All HTML parsers silently repair the broken closing tag but show \">/p>\" as visible text, so the printed value is not the intended paragraph."
+ },
+ "CONNEG-PROFILE-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Token resolved on fresh requests, same token on two resources",
+   "text": "GET /resource/a?_profile=prof-y&_mediatype=text/turtle   (no earlier request)\nGET /resource/b?_profile=prof-y&_mediatype=text/turtle   (same token, other resource)\nresource a: prof-y = <http://example.org/profiles/y>; resource b: prof-y = <urn:example:profile:other-y>",
+   "file": "srv/app.py; outputs/CONNEG-PROFILE-O1.pyldapi.txt"
+  },
+  "impls": [
+   {
+    "tool": "pyLDAPI (with connegp 0.2)",
+    "version": "pyLDAPI 4.2 on FastAPI 0.168 / uvicorn 0.58",
+    "behaviour": "Accepts a token on the very first request with no preceding \"list profiles\" exchange and no session, and resolves it separately for every resource (the same token means different profiles on a and b). So the scope is \"the current resource\", which is only what section 9.1 says; it is not the request/response pair or session of 7.3.1, 7.3.2 and 8.3.1.1.",
+    "output": "link: <http://example.org/profiles/y>; rel=\"profile\"\nrepresentation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle\nlink: <urn:example:profile:other-y>; rel=\"profile\"\nrepresentation of http://localhost:18801/resource/b as profile=prof-y (urn:example:profile:other-y) mediatype=text/turtle",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only open-source implementation found treats a token as valid per resource, without any session, which agrees with section 9.1 and contradicts the \"message pair\" and \"session\" wording elsewhere; no other implementation of the specification was found to compare."
+ },
+ "CONNEG-PROFILE-O5": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Get-resource-by-profile request with Accept-Profile",
+   "text": "GET /resource/a HTTP/1.1\nAccept: text/turtle\nAccept-Profile: <http://example.org/profiles/y>",
+   "file": "outputs/CONNEG-PROFILE-O5.pyldapi.txt"
+  },
+  "impls": [
+   {
+    "tool": "pyLDAPI (with connegp 0.2)",
+    "version": "pyLDAPI 4.2",
+    "behaviour": "Returns a normal representation of the resource (a document in the requested format) and names the chosen profile in a Link header; it never returns \"a profile\". So the wording \"responds with a specific data profile\" is just loose language for \"a representation conforming to the profile\".",
+    "output": "HTTP/1.1 200 OK\nlink: <http://example.org/profiles/y>; rel=\"profile\" ... (more Link entries)\ncontent-type: text/turtle\nrepresentation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A real server answers with a representation plus a Link header naming the profile, so the sloppy sentence does no harm; the only implementation found behaves sensibly."
+ },
+ "CONNEG-PROFILE-O6": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "GET and HEAD with the same Accept-Profile / Accept headers",
+   "text": "GET  /resource/a  with  Accept-Profile: <http://example.org/profiles/y>, Accept: text/turtle\nHEAD /resource/a  with the same headers",
+   "file": "outputs/CONNEG-PROFILE-O6.pyldapi.txt"
+  },
+  "impls": [
+   {
+    "tool": "pyLDAPI (with connegp 0.2)",
+    "version": "pyLDAPI 4.2 on FastAPI/uvicorn",
+    "behaviour": "HEAD returns exactly the GET header set (status, Link, Content-Type, Content-Language, Content-Length) with an empty body; it omits nothing, so the \"MAY omit late headers\" allowance is never used and the lower-case \"should\" has no effect here.",
+    "output": "HTTP/1.1 200 OK\nHTTP/1.1 200 OK\n-- diff GET vs HEAD:\n(identical: HEAD returns exactly the GET header set, including content-length and the full Link header)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "On the one server found, HEAD mirrors GET fully, so the unclear mix of \"should\" and \"MAY omit\" cannot be observed; the defect only matters for servers that compute headers late."
+ },
+ "CONNEG-PROFILE-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "altr:hasDefaultRepresentation with a resource as subject (Code Listing 3 + Example 23)",
+   "text": "PREFIX : <http://example.org/>\nPREFIX altr: <http://www.w3.org/ns/dx/connegp/altr#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# This Resource A has 3 Representations, the 3rd of which is the default\n<http://example.org/resource/a>\n    a rdfs:Resource ;\n    rdfs:label \"Resources A\" ;\n    altr:hasRepresentation :rep-1 , :rep-2 , :rep-3 ;\n    altr:hasDefaultRepresentation :rep-3 .\n\n# Each Representation and the Standard each conforms to, X, Y & Z\n:rep-1\n    a altr:Representation ;\n    dcterms:conformsTo <http://otherexample.org/profile/x> .\n\n:rep-2\n    a altr:Representation ;\n    dcterms:conformsTo <http://otherexample.org/profile/y> .\n\n:rep-3",
+   "file": "cases/cn-codelisting3-altr.ttl, cases/cn-example23-prefixed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RDFS closure) with rdflib",
+    "version": "owlrl 7.6.2 / rdflib 7.6.0",
+    "behaviour": "From the domain altr:Representation of hasDefaultRepresentation it concludes that the resource http://example.org/resource/a is itself an altr:Representation.",
+    "output": "owlrl 7.6.2 RDFS closure, inferred types of resource a: ['altr:Representation', 'http://www.w3.org/2000/01/rdf-schema#Resource']\nresource a is an altr:Representation: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "HermiT via owlready2",
+    "version": "owlready2 0.51",
+    "behaviour": "Reaches the same conclusion: after classification resource a is also an instance of Representation.",
+    "output": "* Owlready * Reparenting resource.a: {rdf-schema.Resource} => {rdf-schema.Resource, o7.Representation}\nHermiT: resource a is an altr:Representation: True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both reasoners, given the specification's own ontology and its own Example 23, conclude that the described resource is a \"Representation\", which is the unintended result the review predicted."
+ },
+ "CONNEG-PROFILE-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Code Listing 4 and Example 22 given to Turtle parsers",
+   "text": "ex:defaultFormat\n    a owl:DataTypeProperty ;\n    rdfs:label \"default format\" ;\n    rdfs:domain\n    rdfs:range xsd:boolean ;\n...\n:rep-3\n    a altr:Representation ;\n    dcterms:conformsTo <http://otherexample.org/profile/z> .\n    dcterms:format \"text/html\" ;\n    ex:isProfilesDefault \"true\" .",
+   "file": "cases/cn-codelisting4-ext.ttl, cases/cn-codelisting4-ext-joined.ttl, cases/cn-example22.ttl, cases/cn-example22-prefixed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects both listings as printed. After repairing only the layout (joined wrapped strings, declared the missing prefixes) it still stops at the empty rdfs:domain line and at the stray \".\" in :rep-3.",
+    "output": "# rdflib 7.6.0\ncases/cn-codelisting4-ext-joined.ttl : ERROR BadSyntax at line 21 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: \"...b'he specified Standard.\"@en ;\\n    rdfs:domain\\n    rdfs:range '^b'xsd:boolean ;\\n    skos:scopeNote \"Use this property to indic'...\"\ncases/cn-example22-prefixed.ttl : ERROR BadSyntax at line 32 of <>: Bad syntax (objectList expected) at ^ in: \"...b'otherexample.org/profile/z> .\\n    dcterms:format \"text/html\"'^b' ;\\n    ex:isProfilesDefault \"true\" .\\n\\n:rep-4\\n    a altr:Repr'...\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Same two failures at the same places.",
+    "output": "../cases/cn-codelisting4-ext-joined.ttl : ERROR Expected dot to follow quad on line 21.\n../cases/cn-example22-prefixed.ttl : ERROR Unexpected literal on line 32.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena riot",
+    "version": "6.3.0",
+    "behaviour": "Same two failures (\"Triples not terminated by DOT\", \"Expected IRI for predicate\").",
+    "output": "12:00:57 ERROR riot            :: [line: 21, col: 16] Triples not terminated by DOT\n12:00:58 ERROR riot            :: [line: 32, col: 20] Expected IRI for predicate: got: [STRING:text/html]",
+    "cluster": "A"
+   },
+   {
+    "tool": "owlready2 (ontology loaded with the domain line removed)",
+    "version": "0.51",
+    "behaviour": "With that single line deleted the file loads, but owl:DataTypeProperty is not an OWL term: ex:defaultFormat is not a data property, while dcterms:format is a real object property.",
+    "output": "owlready2 0.51: dcterms:format -> ObjectPropertyClass | is ObjectProperty: False\nowlready2 0.51: ex:defaultFormat -> DataTypeProperty | is DataProperty: False | is_a: [owl.DataTypeProperty]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Every parser rejects the listings exactly where the review said they are broken, and the misspelled OWL term is silently not treated as a property declaration."
+ },
+ "CONNEG-PROFILE-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Link headers produced by a conneg-by-profile server",
+   "text": "GET /resource/a   (server: pyLDAPI)\nExpected from table 8.2.1.1: target attribute \"profile\"\nExpected from Examples 8-10, 12, 19, 20, 24: attribute \"formats\"",
+   "file": "outputs/CONNEG-PROFILE-O9.pyldapi.txt"
+  },
+  "impls": [
+   {
+    "tool": "pyLDAPI (with connegp 0.2)",
+    "version": "pyLDAPI 4.2",
+    "behaviour": "Writes the profile of every alternate representation in a `profile=\"...\"` target attribute (11 entries) and never uses `formats` (0 entries), i.e. it follows the mapping table and not the examples.",
+    "output": "<http://localhost:18801/resource/a?_profile=prof-x&_mediatype=text/turtle>; rel=\"self\"; type=\"text/turtle\"; profile=\"urn:example:profile:x\"\n<http://localhost:18801/resource/a?_profile=prof-x&_mediatype=application/xml>; rel=\"alternate\"; type=\"application/xml\"; profile=\"urn:example:profile:x\"\n<http://localhost:18801/resource/a?_profile=prof-x&_mediatype=text/html>; rel=\"alternate\"; type=\"text/html\"; profile=\"urn:example:profile:x\"\n<http://localhost:18801/resource/a?_profile=prof-y&_mediatype=text/turtle>; rel=\"alternate\"; type=\"text/turtle\"; profile=\"http://example.org/profiles/y\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only implementation found (pyLDAPI) follows the table (attribute \"profile\"), so a client written to the spec's examples (attribute \"formats\") will not find the profiles in its Link headers; no second implementation was found."
+ },
+ "CONNEG-PROFILE-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Link attribute values that are neither token nor quoted-string",
+   "text": "<http://example.org/r/a.ttl>; rel=\"alternate\"; profile=urn:example:profile:x\n<http://example.org/r/a.ttl>; rel=\"alternate\"; profile=\"urn:example:profile:x\"\n<http://example.org/r/a.ttl>; rel=\"alternate\"; profile=http://example.org/profile/x\n<http://www.w3.org/ns/dx/prof/Profile>; rel=\"type\"; token=igsn-r1; anchor=<http://schema.igsn.org/description/1.0>\n<http://www.w3.org/ns/dx/prof/Profile>; rel=\"type\"; token=\"igsn r1\"; anchor=\"http://schema.igsn.org/description/1.0\"",
+   "file": "cases/cn-o10-links.txt"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header",
+    "version": "2.0.0",
+    "behaviour": "Accepts every line, including the unquoted URI profile=urn:example:profile:x (colons and slashes are not allowed in a token) and anchor=<...> in angle brackets; keeps the value as is.",
+    "output": " http-link-header 2.0.0: [{\"uri\":\"http://example.org/r/a.ttl\",\"rel\":\"alternate\",\"profile\":\"urn:example:profile:x\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header",
+    "version": "2.0.0",
+    "behaviour": "Same: accepts all lines unchanged.",
+    "output": " parse-link-header: {\"alternate\":{\"rel\":\"alternate\",\"profile\":\"urn:example:profile:x\",\"url\":\"http://example.org/r/a.ttl\"}}",
+    "cluster": "A"
+   },
+   {
+    "tool": "requests",
+    "version": "2.34.2",
+    "behaviour": "Same: accepts all lines unchanged.",
+    "output": " requests 2.34.2: [{\"url\": \"http://example.org/r/a.ttl\", \"rel\": \"alternate\", \"profile\": \"urn:example:profile:x\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "httpx",
+    "version": "0.29.0",
+    "behaviour": "Same.",
+    "output": " httpx 0.29.0: [{\"url\": \"http://example.org/r/a.ttl\", \"rel\": \"alternate\", \"profile\": \"urn:example:profile:x\"}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "connegp (parser library used by pyLDAPI)",
+    "version": "0.2",
+    "behaviour": "Same; it does not check the grammar either.",
+    "output": " connegp 0.2: [{\"uri\": \"http://example.org/r/a.ttl\", \"rel\": \"alternate\", \"profile\": \"urn:example:profile:x\"}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All five Link parsers accept values that break the stated \"token / quoted-string\" rule, so the rule is not enforced anywhere; the text in section 9.1 also names the wrong attribute (profile, not token)."
+ },
+ "CONNEG-PROFILE-O12": {
+  "effect": "untestable",
+  "reason": "Purely editorial: a wrong specification URI and three wrong section numbers in a code listing, and two spellings of a test-suite name. The listing is a description for humans; no software reads the URI or the section numbers, and the test suite named has no implementation or content (its README says it is under development). I looked for an implementation of the Profiles Vocabulary check and found none.",
+  "input": {
+   "label": "Code Listing 1 URI and section references",
+   "text": "<https://www.w3.org/TR/dx-connegp/> a dcterms:Standard ; ... \"presented in § 7.2 Hypertext Transfer Protocol Headers\" ... \"§ 6.3.2 get resource by profile\"",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Wrong URI, stale section numbers and an inconsistent test-suite name are editorial; there is no input on which software can show them."
+ },
+ "CONNEG-PROFILE-O13": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "QSA token strings given to the connegp parser and to a server",
+   "text": "_profile=prof-y | PROF-Y | prof%20y | prof-y;q=0.5 | prof-y,prof-x | prof:y\n(tokens configured on the server: prof-x, prof-y)",
+   "file": "outputs/CONNEG-PROFILE-O13.pyldapi.txt"
+  },
+  "impls": [
+   {
+    "tool": "pyLDAPI (with connegp 0.2)",
+    "version": "connegp 0.2 / pyLDAPI 4.2",
+    "behaviour": "No token syntax is enforced: any string is a token, but \",\" and \";\" act as separators, matching is case-sensitive, and \"prof-y;q=0.5\" is kept as one unknown token so the server silently falls back to the default profile; \"prof-x;q=abc\" crashes the parser.",
+    "output": "'prof-x;q=abc' -> EXCEPTION ValueError could not convert string to float: 'abc'\nPROF-Y           representation of http://localhost:18801/resource/a as profile=prof-x mediatype=text/turtle\nprof-y;q=0.5     representation of http://localhost:18801/resource/a as profile=prof-x mediatype=text/turtle\nprof-y,prof-x    representation of http://localhost:18801/resource/a as profile=prof-y mediatype=text/turtle",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With no syntax defined, the only implementation found invents one (separators, case, weights), so tokens containing those characters behave in surprising ways."
+ },
+ "CONNEG-PROFILE-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 20 Link header (missing comma, application/html)",
+   "text": "<http://example.org/resource/a?view=profile-x&format=text/html>; rel=\"canonical\"; type=\"application/html\"; formats=\"http://otherexample.org/profile/x\", <http://example.org/resource/a?view=profile-x&format=text/turtle>; rel=\"alternate\"; type=\"text/turtle\"; formats=\"http://otherexample.org/profile/x\", <http://example.org/resource/a?view=profile-y&format=application/xml>; rel=\"alternate\"; type=\"application/xml\"; formats=\"http://otherexample.org/profile/y\" <http://example.org/resource/a?view=altrep&format=application/ld+json>; rel=\"alternate\"; type=\"application/ld+json\"; formats=\"http://www.w3.org/ns/dx/connegp/altr\"",
+   "file": "cases/cn-o14-example20-link.txt, cases/cn-o14-example20-link-corrected.txt"
+  },
+  "impls": [
+   {
+    "tool": "http-link-header",
+    "version": "2.0.0",
+    "behaviour": "Reports 3 links; the missing comma glues the 4th link onto the 3rd, giving it two \"formats\" values and a garbage attribute.",
+    "output": "http-link-header 2.0.0: OK, links = 3\n   {\"uri\":\"http://example.org/resource/a?view=profile-y&format=application/xml\",\"rel\":\"alternate\",\"type\":\"application/xml\",\"formats\":[\"http://otherexample.org/profile/y\",\"http://www.w3.org/ns/dx/connegp/altr\"],\"http://example.org/resource/a?view\":\"altrep&format=application/ld+json>\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "parse-link-header",
+    "version": "2.0.0",
+    "behaviour": "Collapses links by relation and produces garbled attribute names from the glued text.",
+    "output": "parse-link-header: result = object with rels [\"canonical\",\"alternate\"]\n   alternate {\"view\":\"profile-y\",\"format\":\"application/xml\",\"rel\":\"alternate\",\"type\":\"application/ld+json\",\"formats=\\\"http://otherexample.org/profile/y\\\" <http://example.org/resource/a?view=altrep&format\":\"application/ld+json>\",\"formats\":\"http://www.w3.org/ns/dx/connegp/altr\",\"url\":\"http://example.org/resource/a?view=profile-y&format=application/xml\"}",
+    "cluster": "B"
+   },
+   {
+    "tool": "requests",
+    "version": "2.34.2",
+    "behaviour": "Reports 3 links; the 3rd has no \"formats\" attribute and the 4th link is silently lost.",
+    "output": "requests 2.34.2 parse_header_links: 3 links\n   {\"url\": \"http://example.org/resource/a?view=profile-y&format=application/xml\", \"rel\": \"alternate\", \"type\": \"application/xml\"}",
+    "cluster": "C"
+   },
+   {
+    "tool": "connegp (parser library used by pyLDAPI)",
+    "version": "0.2",
+    "behaviour": "Same as requests: 3 links, the 4th lost, the 3rd without \"formats\".",
+    "output": "connegp 0.2 LinkHeaderParser (parser library used by pyLDAPI): 3 links\n   {\"uri\": \"http://example.org/resource/a?view=profile-y&format=application/xml\", \"rel\": \"alternate\", \"type\": \"application/xml\"}",
+    "cluster": "C"
+   },
+   {
+    "tool": "httpx",
+    "version": "0.29.0",
+    "behaviour": "Reports only 2 links (it also does that for the corrected header, because it indexes links by relation); the 3rd/4th links are lost.",
+    "output": "httpx 0.29.0 Response.links: 2 links",
+    "cluster": "D"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Four different readings of the same broken header; the corrected header (comma added) gives 4 links in http-link-header, requests and connegp.",
+  "summary": "The missing comma in Example 20 makes the header unreadable in a tool-dependent way: every tool loses the 4th link, but each damages the others differently."
+ },
+ "CONNEG-PROFILE-O15": {
+  "effect": "untestable",
+  "reason": "Purely editorial: a duplicated requirement label (R.3.2.b) and a missing label (R.3.3.b) in a numbered list in Appendix A.1.3. The labels are not used by any protocol field or file format; no software consumes them, and no implementation tracks requirement IDs.",
+  "input": {
+   "label": "Requirement IDs in A.1.3",
+   "text": "R.3.2.b used twice, no R.3.3.b",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A duplicated list label cannot be observed in software."
+ },
+ "CONNEG-PROFILE-O16": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Link header with rel=\"type\" (Examples 11/21) and the RDF a server publishes for the same profile",
+   "text": "# The profile URI in the \"anchor\" element is linked to the token \"igsn-r1\"\n\n# Further, the relation \"type\" is used to inform\n# that the anchor resource is of type \"dcterms:Standard\"\n\nLink: <http://www.w3.org/ns/dx/prof/Profile>;\n  rel=\"type\";\n  token=\"igsn-r1\";\n  anchor=<http://schema.igsn.org/description/1.0>",
+   "file": "cases/cn-pre20.txt; outputs/CONNEG-PROFILE-O16.pyldapi.txt"
+  },
+  "impls": [
+   {
+    "tool": "pyLDAPI (with connegp 0.2)",
+    "version": "pyLDAPI 4.2",
+    "behaviour": "Sends the same Link header shape (target prof:Profile, rel=\"type\", token, anchor) and in its RDF output types the anchor as prof:Profile, never as dcterms:Standard (0 mentions of \"Standard\"). The wrong comment in the example is just a comment.",
+    "output": "<http://www.w3.org/ns/dx/prof/Profile>; rel=\"type\"; token=\"prof-x\"; anchor=<urn:example:profile:x>\n<urn:example:profile:x> a prof:Profile ;\n<http://www.w3.org/ns/dx/conneg/altr> a prof:Profile ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation follows the link target (Profile) and ignores the incorrect \"Standard\" comment, so the example text does no harm; only one implementation found."
+ }
+}

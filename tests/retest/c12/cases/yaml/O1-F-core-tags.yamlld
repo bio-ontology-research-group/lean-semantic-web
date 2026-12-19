@@ -1,0 +1,4 @@
+"@context": {"@vocab": "http://example.com/"}
+"@id": http://example.org/s
+p: !!seq [1, 2]
+q: !!map {"@id": "http://example.org/o"}

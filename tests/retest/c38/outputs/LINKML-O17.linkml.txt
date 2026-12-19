@@ -1,0 +1,20 @@
+##### type slot written as 'uri:'
+--- gen-shacl
+_:c14n1 sh:datatype xsd:integer ;
+--- SchemaView type MyInt
+uri = xsd:integer
+keys: ['uri']
+--- linkml-lint (errors only)
+##### type slot written as 'type_uri:'
+--- gen-shacl
+TypeError: TypeDefinition.__init__() got an unexpected keyword argument 'type_uri'
+--- SchemaView type MyInt
+    order_up(key, slot_type(**as_dict(raw_obj)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: TypeDefinition.__init__() got an unexpected keyword argument 'type_uri'
+--- linkml-lint (errors only)
+  error    In types > MyInt: Additional properties are not allowed ('type_uri' was unexpected)  (valid-schema)
+##### metamodel: slot name and alias of type_uri
+type_uri alias = uri | domain = type_definition
+TypeDefinition.slots has type_uri: True
+induced slot names of type_definition containing "uri": ['type_uri', 'definition_uri']

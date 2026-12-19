@@ -1,0 +1,10 @@
+digraph "./cases/gen/o22a.graph.dot" {
+0 [id=0, label="S1", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+1 [id=1, label="G", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+2 [id=2, label="B", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+3 [id=3, label="", height=0.1, width=0.2, style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+4 [id=4, label="C", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/green"];
+0 -> 1 [id=0, arrowsize=0.5];
+0 -> 4 [id=1, arrowsize=0.5];
+3 -> 4 [id=2, arrowsize=0.5];
+}

@@ -1,0 +1,8 @@
+#sssom_version: "1.1"
+#curie_map:
+#  ex: http://example.org/
+#mapping_set_id: http://example.org/set
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	predicate_id	object_id	mapping_justification	mapping_tool	mapping_tool_id	mapping_tool_version
+ex:a	skos:exactMatch	ex:b	semapv:ManualMappingCuration	mytool	ex:tool1	2.0
+ex:c	skos:exactMatch	ex:d	semapv:ManualMappingCuration	mytool	ex:tool1	2.0

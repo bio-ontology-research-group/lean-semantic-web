@@ -1,0 +1,13 @@
+shapetrees-java 0.9.11 (janeirodigital), JDK 21, local mock server; test source cases/shapetrees-java-probes/Probe3Test.java
+PROBE A (tree has empty st:contains): POST /data/projects/ slug=stray (no target shape tree) -> HTTP 404
+PROBE   request: GET /data/projects/
+PROBE   request: GET /data/projects/.shapetree
+PROBE   request: GET /data/projects/stray/
+PROBE   request: GET /static/shapetrees/project/shapetree
+PROBE   request: POST /data/projects/
+PROBE B (tree contains DataCollectionTree): POST /data/ slug=stray (no target shape tree) -> HTTP 422
+PROBE   request: GET /data/
+PROBE   request: GET /data/.shapetree
+PROBE   request: GET /data/stray/
+PROBE   request: GET /static/shapetrees/project/shapetree
+PROBE   request: GET /static/shex/project/shex

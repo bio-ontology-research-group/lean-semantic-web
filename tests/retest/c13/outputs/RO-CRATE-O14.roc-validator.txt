@@ -1,0 +1,20 @@
+### o14-spec
+validator passed: False
+  REQUIRED | ro-crate-1.2_13.3 | The Root Data Entity MUST have a `license` property (as specified by schema.org).
+  REQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.
+  RECOMMENDED | ro-crate-1.2_79.0 | Contextual entities SHOULD be referenced by other entities.
+### o14-fixed
+validator passed: False
+  REQUIRED | ro-crate-1.2_13.3 | The Root Data Entity MUST have a `license` property (as specified by schema.org).
+  REQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.
+  RECOMMENDED | ro-crate-1.2_78.1 | Contextual entities that are referenced by other entities SHOULD be described in the same @graph, with at least an RDF type specified.

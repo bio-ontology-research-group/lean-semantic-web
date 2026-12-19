@@ -1,0 +1,19 @@
+Accept-Profile: <http://www.w3.org/ns/dx/conneg/altr>
+  -> profile=alt mediatype=text/turtle error=None
+Accept-Profile: <http://www.w3.org/ns/dx/connegp/altr>
+  -> profile=html mediatype=text/html error=None
+Link header advertised by server:
+  <http://www.w3.org/ns/dx/conneg/altr>; rel="profile", <http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="dcat"; anchor=<http://example.org/profile/dcat>, <http://www.w3.org/ns/dx/prof/Profile>
+Alternates RDF (excerpt):
+@prefix altr: <http://www.w3.org/ns/dx/conneg/altr#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/thing/1> altr:hasDefaultRepresentation _:N8596ee2718c14a7799124db3953115ce ;
+    altr:hasRepresentation [ a altr:Representation ;
+            dct:conformsTo <http://www.w3.org/ns/dx/conneg/altr> ;
+            dct:format "application/rdf+xml" ;
+            prof:hasToken "alt"^^xsd:token ],
+        [ a altr:Representation ;

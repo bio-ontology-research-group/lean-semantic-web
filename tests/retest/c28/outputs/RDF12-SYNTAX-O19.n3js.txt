@@ -1,0 +1,8 @@
+== RDF12-SYNTAX-O19.a.trig
+OK 1
+    http://a/s | http://a/p | Literal "xy�"  http://www.w3.org/2001/XMLSchema#string
+== RDF12-SYNTAX-O19.b.trig
+OK 1
+    http://a/s | http://a/p | Literal "xy￿"  http://www.w3.org/2001/XMLSchema#string
+== RDF12-SYNTAX-O19.c.trig
+ERROR Unexpected ""x\uD800y"" on line 1.

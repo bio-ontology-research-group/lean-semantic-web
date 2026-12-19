@@ -1,0 +1,22 @@
+uri-template 1.3.0 | uritemplate 4.2.0
+[O5] TEMPLATE {?k*}  VARS {"k": {"a/b": "1"}}
+   uri_template  : '?a/b=1'
+   uritemplate   : '?a%2Fb=1'
+[O5] TEMPLATE {.k*}  VARS {"k": {"a/b": "1"}}
+   uri_template  : '.a/b=1'
+   uritemplate   : '.a%2Fb=1'
+[O5] TEMPLATE {/k*}  VARS {"k": {"a/b": "1"}}
+   uri_template  : '/a/b=1'
+   uritemplate   : '/a%2Fb=1'
+[O5] TEMPLATE {k*}  VARS {"k": {"a/b": "1"}}
+   uri_template  : 'a/b=1'
+   uritemplate   : 'a%2Fb=1'
+[O5] TEMPLATE {+k*}  VARS {"k": {"a/b": "1"}}
+   uri_template  : 'a/b=1'
+   uritemplate   : 'a/b=1'
+[O5] TEMPLATE {;k*}  VARS {"k": {"a/b": "1"}}
+   uri_template  : ';a/b=1'
+   uritemplate   : ';a%2Fb=1'
+[O5] TEMPLATE {?k*}  VARS {"k": {"a b": "1"}}
+   uri_template  : '?a%20b=1'
+   uritemplate   : '?a%20b=1'

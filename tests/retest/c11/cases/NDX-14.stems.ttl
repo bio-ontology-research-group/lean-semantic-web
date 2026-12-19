@@ -1,0 +1,4 @@
+# Concept IRIs built from the page's own "valid IRI stems" (stem + code 29463-7) used as rdf:type of a Coding
+<http://ex/c1> a <doi:10.1111/29463-7> .
+<http://ex/c2> a <urn:loinc.org:29463-7> .
+<http://ex/c3> a <http://loinc.org/rdf/29463-7> .

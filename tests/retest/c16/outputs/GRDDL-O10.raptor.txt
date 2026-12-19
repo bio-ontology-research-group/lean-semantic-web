@@ -1,0 +1,19 @@
+## two-transforms
+rapper: Parsing URI http://127.0.0.1:37480/td/two-transforms with parser grddl
+rapper: Serializing with serializer ntriples
+rapper: Parsing returned 2 triples
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "one" .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "two" .
+## sq2.xml
+rapper: Parsing URI http://127.0.0.1:37480/td/sq2.xml with parser grddl
+rapper: Serializing with serializer ntriples
+rapper: Parsing returned 1 triple
+<http://127.0.0.1:37480/td/sq2.xml> <http://purl.org/dc/elements/1.1/description> "an sq1 document" .
+## server requests
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/two-transforms HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/two-transforms-ns HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/one HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/two HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/sq2.xml HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/sq2ns HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:36:25] "GET /td/sq1t.xsl HTTP/1.1" 200 -

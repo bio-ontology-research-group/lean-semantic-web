@@ -1,0 +1,4 @@
+trustyuri-java 1.24.1 isPotentialTrustyUri(empty.FA47DEQpj8HBSa-\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) = false
+trustyuri-java 1.24.1 CheckFile(empty.FA47DEQpj8HBSa-\_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) -> TrustyUriException: ERROR: Not a trusty URI or unknown module
+trustyuri-java 1.24.1 isPotentialTrustyUri(empty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) = true
+trustyuri-java 1.24.1 CheckFile(empty.FA47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU) = correct hash

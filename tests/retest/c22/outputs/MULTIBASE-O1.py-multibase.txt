@@ -1,0 +1,5 @@
+decode 'F4D756C74696261736520697320617765736F6D6521205C6F2F': base16upper -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text b'Multibase is awesome! \\o/'
+decode 'BJV2WY5DJMJQXGZJANFZSAYLXMVZW63LFEEQFY3ZP': base32upper -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text b'Multibase is awesome! \\o/'
+decode 'zYAjKoNbau5KiqmHPmSxYCvn66dA1vLmwbt': base58btc -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text b'Multibase is awesome! \\o/'
+decode 'MTXVsdGliYXNlIGlzIGF3ZXNvbWUhIFxvLw==': base64pad -> hex 4d756c74696261736520697320617765736f6d6521205c6f2f text b'Multibase is awesome! \\o/'
+known prefixes: [b'\x00', b'0', b'7', b'9', b'f', b'F', b'v', b'V', b't', b'T', b'b', b'B', b'c', b'C', b'h', b'k', b'K', b'Z', b'z', b'm', b'M', b'u', b'U', b'\xf0\x9f\x9a\x80']

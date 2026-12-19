@@ -1,0 +1,19 @@
+=== namespaces used in the generated report (ODRL evaluator 0.6.0)
+      1 http://example.com/
+      1 http://purl.org/dc/terms/
+      1 https://w3id.org/force/compliance-report#
+      1 https://w3id.org/force/sotw#
+      3 http://www.w3.org/2001/XMLSchema#
+      1 http://www.w3.org/ns/odrl/2/
+=== occurrences of the odrl-fs namespace in the evaluator's rules and code:
+0
+=== namespaces of the specification's own ontology file:
+1:@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+2:@prefix odrl-fs: <https://w3id.org/odrl-fs#> .
+3:@prefix owl: <http://www.w3.org/2002/07/owl#> .
+4:@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+5:@prefix report: <https://w3id.org/force/compliance-report#> .
+6:@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+7:@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+2:@prefix odrl-fs: <https://w3id.org/odrl-fs#> .
+5:@prefix report: <https://w3id.org/force/compliance-report#> .

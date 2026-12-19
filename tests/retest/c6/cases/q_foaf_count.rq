@@ -1,0 +1,2 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT (COUNT(DISTINCT ?p) AS ?literalRanged) (COUNT(DISTINCT ?q) AS ?allRanged) WHERE { { ?p rdfs:range rdfs:Literal } UNION { ?q rdfs:range ?r } }

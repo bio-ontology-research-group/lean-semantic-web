@@ -1,0 +1,5 @@
+{"@context":"https://www.w3.org/2022/wot/td/v1.1","title":"DefaultOps","securityDefinitions":{"nosec_sc":{"scheme":"nosec"}},"security":"nosec_sc",
+ "properties":{
+  "rw":{"type":"string","forms":[{"href":"http://example.com/rw"}]},
+  "ro":{"type":"string","readOnly":true,"forms":[{"href":"http://example.com/ro"}]},
+  "wo":{"type":"string","writeOnly":true,"forms":[{"href":"http://example.com/wo"}]}}}

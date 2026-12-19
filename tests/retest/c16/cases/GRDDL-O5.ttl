@@ -1,0 +1,10 @@
+@prefix dv:  <http://www.w3.org/2003/g/data-view#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:  <http://example.org/> .
+# what the markup class "-owl-FunctionalProperty" on the entry for dv:transformationProperty says:
+dv:transformationProperty a owl:FunctionalProperty ;
+    rdfs:domain dv:Transformation ; rdfs:range dv:TransformationProperty .
+# a transformation described by two different transformation properties (e.g. an XSLT and an XProc property):
+ex:t a dv:Transformation ;
+    dv:transformationProperty ex:xsltProp , ex:otherProp .

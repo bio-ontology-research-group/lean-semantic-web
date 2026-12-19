@@ -1,0 +1,6 @@
+== xpath.txt
+Static error near {... or local-name() = "link") ...} at char 126 of file:./ 
+  XPST0003  expected "]", found ")"
+Static error(s) in query
+== xpath.repaired.txt
+2

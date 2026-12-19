@@ -1,0 +1,5 @@
+jsonschema 4.26.0 (Draft 2020-12 validator); schema = VerifiablePresentationRequest component of the VCALM OpenAPI description
+VCALM-X1.query.json -> INVALID: 'QueryByExample' is not of type 'array' at /query/0/type
+VCALM-X1.arraytype.json -> VALID
+VCALM-O17.ex9.json -> INVALID: 'DIDAuthentication' is not of type 'array' at /query/0/type
+VCALM-O18.ex32vpr.json -> INVALID: 'DIDAuthentication' is not of type 'array' at /query/0/type; 'QueryByExample' is not of type 'array' at /query/1/type; [{'reason': 'We require a verifiable credential to pass this test', 'example': {'@context': ['https://www.w3.org/ns/credentials/v2', 'https://www.w3.org/ns/credentials/examples/v2'], 'type': 'UniversityDegreeCredential'}}] is not of type 'object' at /query/1/credentialQuery

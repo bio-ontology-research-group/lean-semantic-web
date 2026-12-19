@@ -1,0 +1,7 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+ASK
+WHERE {
+    ?g geo:hasMetricArea ?a ;
+       geo:dimension ?d .
+    FILTER (?d < 2)
+}

@@ -1,0 +1,25 @@
+N3-O9_noninjective.n3 OK 4
+    <a> <http://example.org/q> <b>
+    <http://example.org/s> <http://example.org/holds> _:n3-0
+    <e> <http://example.org/q> <e>
+    <http://example.org/s> <http://example.org/holds> _:n3-1
+N3-O9_noninjective_eyeling.n3 OK 9
+    <g> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Go>
+    <a> <http://example.org/q> <b>
+    <http://example.org/s> <http://example.org/holds> _:n3-4
+    _:n3-2 <http://www.w3.org/2000/10/swap/log#implies> _:n3-3
+    <g> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Go>
+    <e> <http://example.org/q> <e>
+    <http://example.org/s> <http://example.org/holds> _:n3-7
+    _:n3-5 <http://www.w3.org/2000/10/swap/log#implies> _:n3-6
+    <http://example.org/go> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Go>
+N3-O9_noninjective_eyeling_rev.n3 OK 9
+    <g> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Go>
+    <e> <http://example.org/q> <e>
+    <http://example.org/s> <http://example.org/holds> _:n3-10
+    _:n3-8 <http://www.w3.org/2000/10/swap/log#implies> _:n3-9
+    <g> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Go>
+    <a> <http://example.org/q> <b>
+    <http://example.org/s> <http://example.org/holds> _:n3-13
+    _:n3-11 <http://www.w3.org/2000/10/swap/log#implies> _:n3-12
+    <http://example.org/go> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Go>

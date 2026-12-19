@@ -1,0 +1,6 @@
+IRI http://example.com/p\uE000q
+  Jena IRIx.create: rejected: <http://example.com/pq> : [Posn 21] Bad character in IRI path: '' (U+E000)
+IRI http://example.com/p?x=a\uE000b
+  Jena IRIx.create: accepted, http://example.com/p?x=a\uE000b
+IRI http://example.com/p#f\uE000g
+  Jena IRIx.create: rejected: <http://example.com/p#fg> : Bad character in fragment component: (U+E000)

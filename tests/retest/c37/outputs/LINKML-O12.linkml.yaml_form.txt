@@ -1,0 +1,67 @@
+# python o12_run.py o12_yaml_form.yaml
+class Person slots: ['id', 'name', 'height', 'date_of_birth', 'occupation', 'knows']
+all_slots: ['date_of_birth', 'height', 'id', 'knows', 'name', 'occupation']
+class_slots(Person): ['id', 'name', 'height', 'date_of_birth', 'occupation', 'knows']
+  id defined
+  name defined
+  height defined
+  date_of_birth defined
+  occupation defined
+  knows defined
+exit: 0
+# linkml-lint o12_yaml_form.yaml
+./cases/o12_yaml_form.yaml
+  warning  Schema maps prefix 'org' to namespace 'http://example.org/organization/' instead of namespace 'http://www.w3.org/ns/org#'  (canonical_prefixes)
+  warning  Slot 'id' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'name' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'date_of_birth' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'height' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'occupation' does not have recommended slot 'description'  (recommended)
+  warning  Slot 'knows' does not have recommended slot 'description'  (recommended)
+  warning  Enum 'JobCode' does not have recommended slot 'description'  (recommended)
+  warning  Permissible value of Enum 'JobCode' has name 'ForkliftDriver'  (standard_naming)
+
+✖ Found 9 problems in 1 schema
+exit: 1
+# gen-json-schema o12_yaml_form.yaml
+{
+    "$defs": {
+        "JobCode": {
+            "description": "",
+            "enum": [
+                "ForkliftDriver"
+            ],
+            "title": "JobCode",
+            "type": "string"
+        },
+        "Person": {
+            "additionalProperties": false,
+exit: 0
+# gen-python o12_yaml_form.yaml
+# Auto generated from o12_yaml_form.yaml by pythongen.py version: 0.0.1
+# Schema: organization
+#
+# id: http://example.org/organization
+# description:
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+
+import dataclasses
+import re
+from dataclasses import dataclass
+from datetime import (
+    date,
+exit: 0
+# gen-pydantic o12_yaml_form.yaml
+from __future__ import annotations
+
+import re
+import sys
+from datetime import (
+    date,
+    datetime,
+    time
+)
+from decimal import Decimal
+from enum import Enum
+from typing import (
+exit: 0

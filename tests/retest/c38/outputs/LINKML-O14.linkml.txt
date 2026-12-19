@@ -1,0 +1,24 @@
+##### schema capital: a:{range:Integer} b:{range:Boolean} c:{range:String} 
+--- linkml-validate
+No issues found
+--- gen-json-schema (types of a,b,c)
+{'a': {}, 'b': {}, 'c': {}}
+--- gen-pydantic
+##### schema lower: a:{range:integer} b:{range:boolean} c:{range:string} 
+--- linkml-validate
+No issues found
+--- gen-json-schema (types of a,b,c)
+{'a': ['integer', 'null'], 'b': ['boolean', 'null'], 'c': ['string', 'null']}
+--- gen-pydantic
+    a: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['C']} })
+    b: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['C']} })
+    c: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['C']} })
+##### schema unlisted: a:{range:curie} b:{range:date_or_datetime} c:{range:jsonpointer} 
+--- linkml-validate
+No issues found
+--- gen-json-schema (types of a,b,c)
+{'a': ['string', 'null'], 'b': ['string', 'null'], 'c': ['string', 'null']}
+--- gen-pydantic
+    a: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['C']} })
+    b: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['C']} })
+    c: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['C']} })

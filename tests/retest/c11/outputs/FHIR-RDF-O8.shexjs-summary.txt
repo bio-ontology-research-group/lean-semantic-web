@@ -1,0 +1,5 @@
+ShEx.js (shex-validate), schema = verbatim Narrative/xhtml shapes of the saved fhir.shex; shape Narrative on node http://ex/n1
+a-hl7core-style: FAIL (TypeMismatch on predicate http://hl7.org/fhir/div)
+b-page-text: FAIL (TypeMismatch on predicate http://hl7.org/fhir/div)
+c-hapi-style: PASS
+d-empty-node: PASS

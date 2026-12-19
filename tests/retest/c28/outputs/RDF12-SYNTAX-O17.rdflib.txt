@@ -1,0 +1,18 @@
+== cases/RDF12-SYNTAX-O17.c_empty_prop_resource_type.rdf
+RDF12-SYNTAX-O17.c_empty_prop_resource_type.rdf OK 2
+    <http://example.org/o> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .
+    <http://example.org/s> <http://example.org/p> <http://example.org/o> .
+== cases/RDF12-SYNTAX-O17.d_empty_prop_nodeid_type.rdf
+RDF12-SYNTAX-O17.d_empty_prop_nodeid_type.rdf OK 2
+    <http://example.org/s> <http://example.org/p> _:N625f1c716fd94122ae8d29c4beae84a4 .
+    _:N625f1c716fd94122ae8d29c4beae84a4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/T> .
+== cases/RDF12-SYNTAX-O17.e_empty_prop_id_reify.rdf
+RDF12-SYNTAX-O17.e_empty_prop_id_reify.rdf OK 5
+    <http://example.org/base/#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <http://example.org/o> .
+    <http://example.org/base/#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://example.org/p> .
+    <http://example.org/base/#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <http://example.org/s> .
+    <http://example.org/base/#r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .
+    <http://example.org/s> <http://example.org/p> <http://example.org/o> .
+== cases/RDF12-SYNTAX-O17.f_nodeid_in_collection_prop.rdf
+RDF12-SYNTAX-O17.f_nodeid_in_collection_prop.rdf OK 1
+    <http://example.org/s> <http://example.org/p> _:N202ac30acc04475f8397124abf5456cf .

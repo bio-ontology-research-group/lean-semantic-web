@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT ?x { ?x :q <<( _:b :p :o )>> }

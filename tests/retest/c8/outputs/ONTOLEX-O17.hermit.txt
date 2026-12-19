@@ -1,0 +1,13 @@
+### as-printed
+loaded cases/ONTOLEX-O17-as-printed.ttl
+merged axioms=15 logical=6
+hermit consistent=true
+hermit entailed op http://example.org/o17#own_ontomap http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/owner = false
+hermit types(http://example.org/o17#own_ontomap)=[http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#OntoMap]
+### with-reference (map and sense are one resource)
+loaded cases/ontolex-core.owl
+loaded cases/ONTOLEX-O17-with-reference.ttl
+merged axioms=535 logical=81
+hermit consistent=true
+hermit entailed op http://example.org/o17#own_sense http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/owner = true
+hermit entailed op http://example.org/o17#own_lex http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/ontology/owner = true

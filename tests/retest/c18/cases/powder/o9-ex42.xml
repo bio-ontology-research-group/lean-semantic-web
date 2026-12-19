@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#">
+<iriset><includehosts>example.org</includehosts><includequerycontains>id=123456&amp;group=abcdefg</includequerycontains></iriset>
+</powder>

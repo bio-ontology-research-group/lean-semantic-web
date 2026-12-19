@@ -1,0 +1,2 @@
+$ eyemind bnode_shared_not.srl data.ttl
+eyemind: the blank node _:b is used in two triple pattern blocks of the rule body at cases/SPARQL-RL-O1/bnode_shared_not.srl:2:64

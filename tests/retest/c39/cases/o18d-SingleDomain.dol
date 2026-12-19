@@ -1,0 +1,16 @@
+library o18d_SingleDomain
+logic OWL serialization Manchester
+ontology O1 =
+  Prefix: : <http://example.org/o1#>
+  Ontology:
+  Class: A1
+end
+ontology O2 =
+  Prefix: : <http://example.org/o2#>
+  Ontology:
+  Class: B2
+end
+alignment AL : O1 to O2 =
+  A1 = B2
+  assuming SingleDomain
+end

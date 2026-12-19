@@ -1,0 +1,14 @@
+12:57:08.722 [main] ERROR be.ugent.rml.cli.Main               .run(287) - Unable to parse mapping rules as Turtle. Does the file exist and is it valid Turtle?
+org.eclipse.rdf4j.rio.RDFParseException: Expected '.', found ']' [line 14]
+	at org.eclipse.rdf4j.rio.helpers.RDFParserHelper.reportFatalError(RDFParserHelper.java:347)
+	at org.eclipse.rdf4j.rio.helpers.AbstractRDFParser.reportFatalError(AbstractRDFParser.java:698)
+	at org.eclipse.rdf4j.rio.turtle.TurtleParser.reportFatalError(TurtleParser.java:1309)
+	at org.eclipse.rdf4j.rio.turtle.TurtleParser.verifyCharacterOrFail(TurtleParser.java:1154)
+	at org.eclipse.rdf4j.rio.turtle.TurtleParser.parseStatement(TurtleParser.java:205)
+	at org.eclipse.rdf4j.rio.turtle.TurtleParser.parse(TurtleParser.java:165)
+	at org.eclipse.rdf4j.rio.turtle.TurtleParser.parse(TurtleParser.java:128)
+	at be.ugent.rml.store.RDF4JStore.read(RDF4JStore.java:147)
+	at be.ugent.rml.cli.Main.run(Main.java:284)
+	at be.ugent.rml.cli.Main.main(Main.java:49)
+java.lang.IllegalArgumentException: Unable to parse mapping rules as Turtle. Does the file exist and is it valid Turtle?
+exit 1

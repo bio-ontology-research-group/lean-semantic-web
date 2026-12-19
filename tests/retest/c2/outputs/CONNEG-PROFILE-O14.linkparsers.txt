@@ -1,0 +1,43 @@
+##### cn-o14-example20-link
+input: <http://example.org/resource/a?view=profile-x&format=text/html>; rel="canonical"; type="application/html"; formats="http...
+http-link-header 2.0.0: OK, links = 3
+   {"uri":"http://example.org/resource/a?view=profile-x&format=text/html","rel":"canonical","type":"application/html","formats":"http://otherexample.org/profile/x"}
+   {"uri":"http://example.org/resource/a?view=profile-x&format=text/turtle","rel":"alternate","type":"text/turtle","formats":"http://otherexample.org/profile/x"}
+   {"uri":"http://example.org/resource/a?view=profile-y&format=application/xml","rel":"alternate","type":"application/xml","formats":["http://otherexample.org/profile/y","http://www.w3.org/ns/dx/connegp/altr"],"http://example.org/resource/a?view":"altrep&format=application/ld+json>"}
+parse-link-header: result = object with rels ["canonical","alternate"]
+   canonical {"view":"profile-x","format":"text/html","rel":"canonical","type":"application/html","formats":"http://otherexample.org/profile/x","url":"http://example.org/resource/a?view=profile-x&format=text/html"}
+   alternate {"view":"profile-y","format":"application/xml","rel":"alternate","type":"application/ld+json","formats=\"http://otherexample.org/profile/y\" <http://example.org/resource/a?view=altrep&format":"application/ld+json>","formats":"http://www.w3.org/ns/dx/connegp/altr","url":"http://example.org/resource/a?view=profile-y&format=application/xml"}
+requests 2.34.2 parse_header_links: 3 links
+   {"url": "http://example.org/resource/a?view=profile-x&format=text/html", "rel": "canonical", "type": "application/html", "formats": "http://otherexample.org/profile/x"}
+   {"url": "http://example.org/resource/a?view=profile-x&format=text/turtle", "rel": "alternate", "type": "text/turtle", "formats": "http://otherexample.org/profile/x"}
+   {"url": "http://example.org/resource/a?view=profile-y&format=application/xml", "rel": "alternate", "type": "application/xml"}
+httpx 0.29.0 Response.links: 2 links
+   {"url": "http://example.org/resource/a?view=profile-x&format=text/html", "rel": "canonical", "type": "application/html", "formats": "http://otherexample.org/profile/x"}
+   {"url": "http://example.org/resource/a?view=profile-y&format=application/xml", "rel": "alternate", "type": "application/xml"}
+connegp 0.2 LinkHeaderParser (parser library used by pyLDAPI): 3 links
+   {"uri": "http://example.org/resource/a?view=profile-x&format=text/html", "rel": "canonical", "type": "application/html", "formats": "http://otherexample.org/profile/x"}
+   {"uri": "http://example.org/resource/a?view=profile-x&format=text/turtle", "rel": "alternate", "type": "text/turtle", "formats": "http://otherexample.org/profile/x"}
+   {"uri": "http://example.org/resource/a?view=profile-y&format=application/xml", "rel": "alternate", "type": "application/xml"}
+##### cn-o14-example20-link-corrected
+input: <http://example.org/resource/a?view=profile-x&format=text/html>; rel="canonical"; type="text/html"; formats="http://othe...
+http-link-header 2.0.0: OK, links = 4
+   {"uri":"http://example.org/resource/a?view=profile-x&format=text/html","rel":"canonical","type":"text/html","formats":"http://otherexample.org/profile/x"}
+   {"uri":"http://example.org/resource/a?view=profile-x&format=text/turtle","rel":"alternate","type":"text/turtle","formats":"http://otherexample.org/profile/x"}
+   {"uri":"http://example.org/resource/a?view=profile-y&format=application/xml","rel":"alternate","type":"application/xml","formats":"http://otherexample.org/profile/y"}
+   {"uri":"http://example.org/resource/a?view=altrep&format=application/ld+json","rel":"alternate","type":"application/ld+json","formats":"http://www.w3.org/ns/dx/connegp/altr"}
+parse-link-header: result = object with rels ["canonical","alternate"]
+   canonical {"view":"profile-x","format":"text/html","rel":"canonical","type":"text/html","formats":"http://otherexample.org/profile/x","url":"http://example.org/resource/a?view=profile-x&format=text/html"}
+   alternate {"view":"altrep","format":"application/ld json","rel":"alternate","type":"application/ld+json","formats":"http://www.w3.org/ns/dx/connegp/altr","url":"http://example.org/resource/a?view=altrep&format=application/ld+json"}
+requests 2.34.2 parse_header_links: 4 links
+   {"url": "http://example.org/resource/a?view=profile-x&format=text/html", "rel": "canonical", "type": "text/html", "formats": "http://otherexample.org/profile/x"}
+   {"url": "http://example.org/resource/a?view=profile-x&format=text/turtle", "rel": "alternate", "type": "text/turtle", "formats": "http://otherexample.org/profile/x"}
+   {"url": "http://example.org/resource/a?view=profile-y&format=application/xml", "rel": "alternate", "type": "application/xml", "formats": "http://otherexample.org/profile/y"}
+   {"url": "http://example.org/resource/a?view=altrep&format=application/ld+json", "rel": "alternate", "type": "application/ld+json", "formats": "http://www.w3.org/ns/dx/connegp/altr"}
+httpx 0.29.0 Response.links: 2 links
+   {"url": "http://example.org/resource/a?view=profile-x&format=text/html", "rel": "canonical", "type": "text/html", "formats": "http://otherexample.org/profile/x"}
+   {"url": "http://example.org/resource/a?view=altrep&format=application/ld+json", "rel": "alternate", "type": "application/ld+json", "formats": "http://www.w3.org/ns/dx/connegp/altr"}
+connegp 0.2 LinkHeaderParser (parser library used by pyLDAPI): 4 links
+   {"uri": "http://example.org/resource/a?view=profile-x&format=text/html", "rel": "canonical", "type": "text/html", "formats": "http://otherexample.org/profile/x"}
+   {"uri": "http://example.org/resource/a?view=profile-x&format=text/turtle", "rel": "alternate", "type": "text/turtle", "formats": "http://otherexample.org/profile/x"}
+   {"uri": "http://example.org/resource/a?view=profile-y&format=application/xml", "rel": "alternate", "type": "application/xml", "formats": "http://otherexample.org/profile/y"}
+   {"uri": "http://example.org/resource/a?view=altrep&format=application/ld+json", "rel": "alternate", "type": "application/ld+json", "formats": "http://www.w3.org/ns/dx/connegp/altr"}

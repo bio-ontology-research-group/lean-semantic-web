@@ -1,0 +1,8 @@
+value expires 2027-06-30T16:45:73Z
+  Date.parse -> NaN
+  ajv-formats date-time -> INVALID
+  @bedrock/validation w3cDateTime schema -> INVALID
+value created 2026-06-30T16:45:73Z
+  Date.parse -> NaN
+  ajv-formats date-time -> INVALID
+  @bedrock/validation w3cDateTime schema -> INVALID

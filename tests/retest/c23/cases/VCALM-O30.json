@@ -1,0 +1,4 @@
+[["presentationSchema = {type: JsonSchema, jsonSchema: {...}}", {"presentationSchema":{"type":"JsonSchema","jsonSchema":{"type":"object"}}}],
+ ["presentationSchema = {type: AlternateFormat, other: ...} (no jsonSchema)", {"presentationSchema":{"type":"AlternateFormat","other":{"x":1}}}],
+ ["presentationSchema = {type: AlternateFormat} only", {"presentationSchema":{"type":"AlternateFormat"}}],
+ ["presentationSchema = {type: JsonSchema} without jsonSchema", {"presentationSchema":{"type":"JsonSchema"}}]]

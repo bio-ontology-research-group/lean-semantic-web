@@ -1,0 +1,12 @@
+FILE ../cases/O15_bnode_labels.json
+  _:genid-c810215e4a97462d85a26dc5651542bc2-A1 http://e/p _:genid-c810215e4a97462d85a26dc5651542bc2-1b
+  _:genid-c810215e4a97462d85a26dc5651542bc2-A1 http://e/p _:genid-c810215e4a97462d85a26dc5651542bc2-a.b
+  _:genid-c810215e4a97462d85a26dc5651542bc2-A1 http://e/p _:genid-c810215e4a97462d85a26dc5651542bc2-a-b
+  _:genid-c810215e4a97462d85a26dc5651542bc2-A1 http://e/p _:genid-c810215e4a97462d85a26dc5651542bc2-é
+  triples=4
+FILE ../cases/O15_bnode_no_prefix.json
+  ERROR StringIndexOutOfBoundsException: Range [2, 1) out of bounds for length 1
+FILE ../cases/O15_bnode_bad_label.json
+  _:genid-c810215e4a97462d85a26dc5651542bc8-s http://e/p _:genid-c810215e4a97462d85a26dc5651542bc8-a b
+  _:genid-c810215e4a97462d85a26dc5651542bc8-s http://e/p _:genid-c810215e4a97462d85a26dc5651542bc8-a.
+  triples=2

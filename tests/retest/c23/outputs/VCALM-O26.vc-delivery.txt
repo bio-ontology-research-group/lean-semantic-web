@@ -1,0 +1,7 @@
+"x" => variables = {"x":"V"}
+"/x" => variables = {"x":"V"}
+"" => variables = {"":"V"}
+"/" => ERROR NotSupportedError Invalid variable name "/".
+"x/y" => variables = {"x/y":"V"}
+"/a/b" => variables = {"a":{"b":"V"}}
+"/a/0" => variables = {"a":["V"]}

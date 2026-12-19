@@ -1,0 +1,4 @@
+== ./cases/HTML-RDFA-O6.ex1.html
+_:N8ec8c554e20c4045908c7b9e0fc3ca85 <http://schema.org/url> <http://example.org/> .
+_:N8ec8c554e20c4045908c7b9e0fc3ca85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Blog> .
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .

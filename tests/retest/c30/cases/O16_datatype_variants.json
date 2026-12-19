@@ -1,0 +1,5 @@
+{ "http://e/s": {"http://e/p": [
+  {"type":"literal","value":"plain"},
+  {"type":"literal","value":"explicit","datatype":"http://www.w3.org/2001/XMLSchema#string"},
+  {"type":"literal","value":"hi","lang":"en"},
+  {"type":"literal","value":"42","datatype":"http://www.w3.org/2001/XMLSchema#integer"} ]} }

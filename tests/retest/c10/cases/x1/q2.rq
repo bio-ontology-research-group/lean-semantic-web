@@ -1,0 +1,2 @@
+PREFIX void: <http://rdfs.org/ns/void#>
+SELECT ?whole ?part WHERE { ?whole a void:Linkset ; void:subset ?part }

@@ -1,0 +1,15 @@
+library o21f
+logic OWL serialization Manchester
+ontology P1 =
+  Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Female
+end
+ontology P5 =
+  { Prefix: : <http://example.org/o21#>
+  Ontology:
+  Class: Person
+  Class: Woman
+    SubClassOf: Person }
+and P1
+end

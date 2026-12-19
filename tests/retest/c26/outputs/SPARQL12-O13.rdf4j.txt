@@ -1,0 +1,5 @@
+basic_with_tt.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+bogus_label.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+rdf_only_label.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+v11_with_tt.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"
+v12_with_tt.rq: ERROR MalformedQueryException: Lexical error at line 1, column 8.  Encountered: '32' (32), after prefix "VERSION"

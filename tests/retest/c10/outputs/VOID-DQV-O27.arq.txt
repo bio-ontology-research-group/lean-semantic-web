@@ -1,0 +1,4 @@
+### Jena ARQ 3.13.1: same ASK query
+Example 4: Ask => No
+Example 5: Ask => No
+Example 6: Ask => Yes

@@ -1,0 +1,5 @@
+{
+  "@id": "https://pid.example.com/another-crate/",
+  "@type": "Dataset",
+  "conformsTo": { "@id": "https://w3id.org/ro/crate" }
+}

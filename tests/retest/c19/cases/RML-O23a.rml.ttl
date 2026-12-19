@@ -1,0 +1,10 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+<#M> rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "names.csv" ] ; rml:referenceFormulation rml:CSV ] ; rml:subjectMap [ rml:template "http://example.com/person/{id}" ] ;
+ rml:predicateObjectMap [ rml:predicate ex:title ; rml:objectMap [
+   rml:condition [ rml:functionExecution <#Cond> ; rml:return rml-fn:boolOut ] ;
+   rml:constant "[Default Title]" ] ] .
+<#Cond> rml:function rml-fn:isNotNull ; rml:input [ rml:parameter rml-fn:param ; rml:inputValueMap [ rml:reference "name" ] ] .

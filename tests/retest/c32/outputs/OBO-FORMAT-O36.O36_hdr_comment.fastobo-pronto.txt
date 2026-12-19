@@ -1,0 +1,3 @@
+## O36_hdr_comment: fastobo+pronto
+fastobo OK: frames= 1 header= ['format-version: 1.4 ', 'ontology: t36 ', 'remark: a remark ', 'default-namespace: ns1']
+pronto OK: terms= ['T:0000001'] rels= []

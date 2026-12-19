@@ -1,0 +1,16 @@
+{
+  "@context": {"UB": "http://example.org/ub/", "rel": "http://example.org/rel/"},
+  "graphs": [
+    {
+      "id": "UB:graph1",
+      "nodes": [
+        {"id": "UB:1", "lbl": "one", "type": "CLASS"},
+        {"id": "UB:2", "lbl": "two", "type": "CLASS"}
+      ],
+      "edges": [
+        {"sub": "UB:1", "pred": "is_a", "obj": "UB:2"},
+        {"sub": "UB:1", "pred": "rel:part_of", "obj": "UB:2"}
+      ]
+    }
+  ]
+}

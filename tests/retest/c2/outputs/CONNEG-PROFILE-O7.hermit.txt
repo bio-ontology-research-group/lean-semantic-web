@@ -1,0 +1,9 @@
+* Owlready2 * Running HermiT...
+    java -Xmx2000M -cp ./v/lib/python3.12/site-packages/owlready2/hermit:./v/lib/python3.12/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///./tmp/tmpztrvjv8z
+* Owlready2 * HermiT took 0.4752044677734375 seconds
+* Owlready * Reparenting o7.hasDefaultRepresentation: {owl.ObjectProperty, o7.hasRepresentation} => {o7.hasRepresentation}
+* Owlready * Reparenting resource.a: {rdf-schema.Resource} => {rdf-schema.Resource, o7.Representation}
+* Owlready * (NB: only changes on entities loaded in Python are shown, other changes are done but not listed)
+before reasoning: resource a is a ['rdf-schema.Resource']
+HermiT: resource a is a ['rdf-schema.Resource', 'o7.Representation']
+HermiT: resource a is an altr:Representation: True

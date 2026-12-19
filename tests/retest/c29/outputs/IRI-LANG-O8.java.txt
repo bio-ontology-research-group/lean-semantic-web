@@ -1,0 +1,7 @@
+java.util.Locale.lookup (OpenJDK 21.0.11), candidates (language tags) [en, tlh, en-a, und] -> as Locale objects [en, tlh, en, ]
+range x-abc parsed [x-abc] -> lookup null
+range i-klingon parsed [i-klingon, tlh] -> lookup tlh
+range en-a-ext parsed [en-a-ext] -> lookup en
+range en-a-ext-b-ext2 parsed [en-a-ext-b-ext2] -> lookup en
+range en-US-x-priv parsed [en-us-x-priv] -> lookup en
+range zh-Latn-CN-variant1-a-extend1-x-wadegile-private1 parsed [zh-latn-cn-variant1-a-extend1-x-wadegile-private1] -> lookup null

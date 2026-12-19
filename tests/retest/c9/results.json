@@ -1,0 +1,447 @@
+{
+ "PROV-N-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 13 last line in a small document",
+   "text": "document\n  default <http://example.org/d/>\n  prefix ex <http://example.org/>\n  prefix tr <http://www.w3.org/TR/>\n  entity(e)\n  activity(a)\n  wasGeneratedBy(ex:g1; e, a, tr:WD-prov-dm-20111215)\nendDocument",
+   "file": "cases/PROV-N-O1.line.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Rejects the line: the third argument must be a time or a dash.",
+    "output": "ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 7:30 mismatched input 'tr:WD-prov-dm-20111215' expecting {DATETIME, '-'}",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Rejects the line: it expects a time in the third place.",
+    "output": "ERROR ProvNSyntaxError line 7, column 31: expected a time for prov:time, found 'tr:WD-prov-dm-20111215'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both parsers reject the printed example line because the grammar wants a time in third place, while both accept the same statement with a real date and time or with the entity moved to the front."
+ },
+ "PROV-N-O3": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Example 37 header: prefix first, then default",
+   "text": "document\n  prefix ex <http://example.org/>\n  default <http://example.org/default>\n\n  entity(ex:foo?a\\=1)\n  entity(ex:\\-)\n  entity(ex:?fred\\=fish%20soup)\n\n  used(-;a1,e1,-)\n  used(\\-;a1,e1,-)\nendDocument",
+   "file": "cases/PROV-N-O3.ex37.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Follows the grammar: a default declaration after a prefix declaration is a syntax error.",
+    "output": "ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:2 mismatched input 'default' expecting {'endDocument', 'bundle', 'entity', 'activity', 'wasGeneratedBy', 'used', 'wasStartedBy', 'wasEndedBy', 'wasInvalidatedBy', 'wasInformedBy', 'agent', 'wasAttributedTo', 'wasAssociatedWith', 'actedOnBehalfOf', 'wasDerivedFrom', 'wasInfluencedBy', 'alternateOf', 'specializationOf', 'mentionOf', 'prov:derivedByInsertionFrom(', 'prov:derivedByRemovalFrom(', 'prov:hadDictionaryMember(', 'hadMember', DIGITS, PREFX, QUALIFIED_NAME}",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Accepts the declarations in either order and reads Example 37 without complaint.",
+    "output": "  default <http://example.org/default>\n  prefix ex <http://example.org/>",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "One parser enforces the grammar rule that the default declaration comes first; the other accepts the printed order from Example 37.",
+  "summary": "Example 37 as printed (prefix before default) is rejected by ProvToolbox, which follows the grammar, and accepted by prov-py, which does not enforce the order."
+ },
+ "PROV-N-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 44 as printed",
+   "text": "document\n  prefix ex <http://example.org/1/>\n  entity(ex:e001)\n  bundle b\n    entity(ex:001)\n  endBundle\nendDocument",
+   "file": "cases/PROV-N-O4.ex44.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Fails on the bundle name b, which has no prefix while no default namespace exists.",
+    "output": "ERROR NullPointerException: Namespace.stringToQualifiedName(): Null namespace for parent b",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Rejects the bundle name b for the same reason; with a default declared added, ex:001 resolves to the IRI ending 1/001, not e001.",
+    "output": "ERROR ProvNSyntaxError line 4, column 10: the qualified name 'b' does not resolve, because it has no prefix and no default namespace is declared\n@prefix ex: <http://example.org/1/> .\nex:001 a prov:Entity .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools read the name exactly as written, so ex:001 is the IRI ending in 1/001 and the bundle called b is rejected without a default namespace; ProvToolbox's own RDF and XML writers crashed on every input, so only prov-py shows the IRI."
+ },
+ "PROV-N-O6": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Plain 1234 next to the two explicit integer forms",
+   "text": "document\n  prefix ex <http://example.org/>\n  entity(ex:e1, [ex:a = 1234, ex:b = \"1234\" %% xsd:integer, ex:c = \"1234\" %% xsd:int, ex:d = \"abc\", ex:e = 'ex:value'])\nendDocument",
+   "file": "cases/PROV-N-O6.int.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Reads the bare 1234 as xsd:int, so it is not the same value type as the explicit xsd:integer one.",
+    "output": "entity(ex:e1,[ex:a = \"1234\" %% xsd:int, ex:b = \"1234\" %% xsd:integer, ex:c = \"1234\" %% xsd:int, ex:d = \"abc\" %% xsd:string, ex:e = 'ex:value'])",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Same: bare 1234 becomes xsd:int, the explicit integer stays xsd:integer.",
+    "output": "    ex:a \"1234\"^^xsd:int ;\n    ex:b \"1234\"^^xsd:integer ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools follow Section 3.7.3 and treat a bare 1234 as xsd:int, so the two 'integer' forms of Example 38 do not give the same datatype."
+ },
+ "PROV-N-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "A time that is a valid xsd:dateTime with a five-digit year",
+   "text": "document\n  prefix ex <http://example.org/>\n  entity(ex:e)\n  activity(ex:a)\n  used(ex:a, ex:e, 12011-11-16T16:00:00)\nendDocument",
+   "file": "cases/PROV-N-O7.t5.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Rejects the five-digit year and the negative year, which are valid xsd:dateTime values; accepts the ordinary forms (and silently adds a local time zone).",
+    "output": "ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 5:33 token recognition error at: ':'; line 5:19 mismatched input '12011-11-16T16' expecting {DATETIME, '-'}; line 5:36 token recognition error at: ':'; line 5:34 missing '(' at '00'; line 5:37 extraneous input '00' expecting {')', ','}\nERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 5:19 mismatched input '-0001' expecting {DATETIME, '-'}; line 5:36 token recognition error at: ':'; line 5:37 missing '(' at '00'",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Rejects the same two values, saying they are not valid xsd:dateTime although they are valid in XSD 1.1.",
+    "output": "ERROR ProvNSyntaxError line 5, column 20: invalid xsd:dateTime '12011-11-16T16:00:00'\nERROR ProvNSyntaxError line 5, column 20: invalid xsd:dateTime '-0001-11-16T16:00:00'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools accept only the narrower date-time shape of the grammar file, not everything the normative text 'according to xsd:dateTime' allows, so the informative grammar decides in practice."
+ },
+ "PROV-N-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "xsd:int literal without declaring xsd",
+   "text": "document\n  prefix ex <http://example.org/>\n  entity(ex:e1, [ex:a = \"5\" %% xsd:int])\nendDocument",
+   "file": "cases/PROV-N-O8.xsd.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Uses the 2001 XML Schema namespace for xsd, not the one printed in Table 1.",
+    "output": "    \"xsd\" : \"http://www.w3.org/2001/XMLSchema#\",",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Same: the datatype comes out in the 2001 namespace.",
+    "output": "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools bind xsd to the correct 2001 XML Schema namespace and ignore the wrong 2000/10 address printed in Table 1."
+ },
+ "PROV-N-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Space between keyword and bracket",
+   "text": "document\n  prefix ex <http://example.org/>\n  entity (ex:e1)\nendDocument",
+   "file": "cases/PROV-N-O9.space_before_paren.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Accepts white space and comments between any tokens (inside brackets, across lines, one-line documents); refuses it inside a name or inside the double percent sign.",
+    "output": "entity(ex:e1)\nERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:13 extraneous input 'e1' expecting ')'",
+    "cluster": "A"
+   },
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Same rule: white space and comments between tokens are fine, not inside a name or the double percent sign.",
+    "output": "  entity(ex:e1)\nERROR ProvNSyntaxError line 3, column 14: expected ')', found 'e1'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The grammar says nothing about white space, and both tools fill the gap in the same way: free between tokens, never inside one."
+ },
+ "PROV-N-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Escape \\u00E9 inside a string value",
+   "text": "document\n  prefix ex <http://example.org/>\n  entity(ex:e1, [ex:label = \"caf\\u00E9\"])\nendDocument",
+   "file": "cases/PROV-N-O11.str_upper.provn"
+  },
+  "impls": [
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Turns the escape into the character while reading the string (so the output shows é); needs upper-case hex digits and does not allow escapes in names.",
+    "output": "  entity(ex:e1, [ex:label=\"café\"])\nERROR ProvNSyntaxError line 3, column 33: escape '\\u' needs four uppercase hex digits\nERROR ProvNSyntaxError line 3, column 16: unexpected character '\\\\'",
+    "cluster": "A"
+   },
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Does not support the escape at all; the parser reports a token error on the backslash-u.",
+    "output": "ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:28 token recognition error at: '\"caf\\u'; line 3:38 token recognition error at: '\"])\\n'; line 3:34 mismatched input '00E9' expecting {STRING_LITERAL_LONG2, STRING_LITERAL, QUALIFIED_NAME_LITERAL, DIGITS, NEGATIVE_INT}; line 4:0 mismatched input 'endDocument' expecting '('",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "One parser decodes the escape in string values, the other does not implement it, so the stage of processing cannot be compared.",
+  "summary": "Only prov-py handles the escapes (decoding them when reading a string, rejecting them in names and in lower-case hex), while ProvToolbox lacks them, so the unspecified processing stage shows up in one tool only."
+ },
+ "PROV-N-O14": {
+  "effect": "untestable",
+  "reason": "PROV-SEM is a model-theoretic semantics; the open-source PROV tools found (ProvToolbox 2.5.0 validator, prov-py 3.3.1) implement PROV-DM and PROV-CONSTRAINTS and do not execute the PROV-SEM components or axioms, so the mismatch between the associatedWith/used tuples cannot be seen in any software.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software implements the PROV-SEM axioms; the arity mismatch (associatedWith with two or three arguments, used with swapped argument order) lives only in the formal text."
+ },
+ "PROV-N-O18": {
+  "effect": "untestable",
+  "reason": "Axioms 32 and 33 of PROV-SEM have an unbound variable ag1 in a mathematical axiom; no open-source tool (ProvToolbox validator, prov-py) implements PROV-SEM axioms, so no input can show it.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The unbound variable is in a formal axiom that no tool executes, so it cannot be observed."
+ },
+ "PROV-N-O24": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 5 dictionary types written as strings",
+   "text": "document\n  default <http://example.org/>\n  entity(d0, [prov:type=\"prov:EmptyDictionary\"])\n  entity(e1)\n  entity(d1, [prov:type=\"prov:Dictionary\"])\n  prov:derivedByInsertionFrom(d1, d0, {(\"k1\", e1)})\nendDocument",
+   "file": "cases/PROV-N-O24.string_type.provn"
+  },
+  "impls": [
+   {
+    "tool": "prov (prov-py)",
+    "version": "3.3.1",
+    "behaviour": "Keeps the type as a plain string, so d0 is not typed as an empty dictionary; the same type written as a qualified name is typed prov:EmptyDictionary.",
+    "output": "        \"prov:EmptyDictionary\" .\n:d0 a prov:EmptyDictionary,",
+    "cluster": "A"
+   },
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Keeps the string and the qualified name as different values when it writes the document back.",
+    "output": "entity(d0,[prov:type = \"prov:EmptyDictionary\" %% xsd:string])\nentity(d0,[prov:type = 'prov:EmptyDictionary'])",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both tools treat the string form as a string, not as the dictionary type Section 4.1 requires, so Example 5 as printed does not mark d0 as an empty dictionary; ProvToolbox's other writers crashed for unrelated reasons."
+ },
+ "PROV-N-O25": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the PROV-Dictionary constraints D11 and D12 found: the ProvToolbox 2.5.0 validator, run on a document that violates both (two insertions, and two removals, into one dictionary from different sources), reports nothing; prov-py has no validator.",
+  "input": {
+   "label": "Two insertions into d2 from different dictionaries (D11)",
+   "text": "document\n  default <http://example.org/>\n  entity(d0, [prov:type='prov:EmptyDictionary'])\n  entity(d1, [prov:type='prov:EmptyDictionary'])\n  entity(d2, [prov:type='prov:Dictionary'])\n  entity(e1)\n  entity(e2)\n  prov:derivedByInsertionFrom(i1; d2, d0, {(\"k1\", e1)})\n  prov:derivedByInsertionFrom(i2; d2, d1, {(\"k2\", e2)})\nendDocument",
+   "file": "cases/PROV-N-O25.d11.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Validator accepts the document and reports no problem, so the constraint is not implemented.",
+    "output": "== cases/PROV-N-O25.d11.provn\nmalformed: 0\nfailedMerge: 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The validator ignores D11 and D12 altogether, so the undefined variable KV2 or K2 in their conclusions has no observable effect."
+ },
+ "PROV-N-O26": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of PROV-Dictionary constraint D9 found: the ProvToolbox 2.5.0 validator, run on a document that violates D9 (a key removed from a dictionary and still a member of it), reports nothing; prov-py has no validator.",
+  "input": {
+   "label": "Key k1 removed but still a member (D9)",
+   "text": "document\n  default <http://example.org/>\n  entity(d1, [prov:type='prov:Dictionary'])\n  entity(d2, [prov:type='prov:Dictionary'])\n  entity(e1)\n  prov:derivedByRemovalFrom(r1; d2, d1, {\"k1\"})\n  prov:hadDictionaryMember(d2, e1, \"k1\")\nendDocument",
+   "file": "cases/PROV-N-O26.d9.provn"
+  },
+  "impls": [
+   {
+    "tool": "ProvToolbox",
+    "version": "2.5.0",
+    "behaviour": "Validator accepts the violating document and reports no problem, so D9 is not implemented.",
+    "output": "== cases/PROV-N-O26.d9.provn\nfailedMerge: 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The validator does not check D9 at all, so the mix-up between a key set and a set of key-entity pairs cannot be seen."
+ },
+ "VOID-DQV-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example from 2.4 with the printed wv prefix",
+   "text": "@prefix void: <http://rdfs.org/ns/void#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix wv: <http://vocab.org/waiver/terms/norms> .\n@prefix : <#> .\n\n:Example a void:Dataset ;\n    dcterms:license <http://www.opendatacommons.org/odc-public-domain-dedication-and-licence/>;\n    wv:norms <http://www.opendatacommons.org/norms/odc-by-sa/>;\n    wv:waiver \"\"\"To the extent possible under law, The Example Organisation has waived all\n          copyright and related or neighboring rights to The Example Dataset.\"\"\";\n    .",
+   "file": "cases/VOID-DQV-O1.printed.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Takes the printed prefix literally, so wv:norms becomes the address ending normsnorms (and wv:waiver ends normswaiver).",
+    "output": "  predicate: http://vocab.org/waiver/terms/normsnorms\n  predicate: http://vocab.org/waiver/terms/normswaiver",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same wrong addresses.",
+    "output": "| <http://vocab.org/waiver/terms/normsnorms>  |\n| <http://vocab.org/waiver/terms/normswaiver> |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both parsers follow the printed prefix, so the example's properties get addresses that do not exist in the waiver vocabulary."
+ },
+ "VOID-DQV-O2": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example dataset with the license IRI from 2.4",
+   "text": "@prefix void: <http://rdfs.org/ns/void#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix : <#> .\n:Example a void:Dataset ;\n    dcterms:license <http://www.opendatacommons.org/odc-public-domain-dedication-and-licence/> .",
+   "file": "cases/VOID-DQV-O2.example.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Treats the IRI as an opaque name: a query for the listed PDDL address finds nothing, one for the example's address finds the dataset.",
+    "output": "query with the listed IRI: 0 result(s) []\nquery with the example IRI: 1 result(s) ['file://./cases/VOID-DQV-O2.example.ttl#Example']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same: no result for the listed address, a result for the example's address.",
+    "output": "## query with the listed IRI\n| <VOID-DQV-O2.example.ttl#Example> |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The two license addresses are simply different names to the tools, so anyone matching on the address listed in the text would miss the example's data."
+ },
+ "VOID-DQV-O3": {
+  "effect": "untestable",
+  "reason": "Purely editorial: the index of VoID points to Section 2.5 instead of 2.6; the index is page text and no software processes it, so no input can show the wrong cross-reference.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A wrong section number in a document index cannot be observed in any software."
+ },
+ "VOID-DQV-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "2022 VoID file plus one dataset using uriRegexPattern",
+   "text": "@prefix void: <http://rdfs.org/ns/void#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix : <http://example.org/> .\n:ds a void:Dataset ;\n    void:uriRegexPattern \"^http://example.org/.*\" .",
+   "file": "cases/VOID-DQV-O4.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Reads the declared type as the address rdf:DatatypeProperty, a term that the RDF vocabulary does not have (rdflib itself has no such term).",
+    "output": "rdflib RDF.DatatypeProperty -> AttributeError term 'DatatypeProperty' not in namespace 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'\n## cases/void-deri-2022.ttl types of void:uriRegexPattern: ['http://www.w3.org/1999/02/22-rdf-syntax-ns#DatatypeProperty']",
+    "cluster": "A"
+   },
+   {
+    "tool": "OWL API with HermiT",
+    "version": "4.5.29 / 1.4.5.456",
+    "behaviour": "Reads it as a class membership in the reserved rdf: vocabulary, so the property is not declared; it is then only an annotation property and the profile check complains. The repaired file (owl:DatatypeProperty) gives a real data property.",
+    "output": "AX ClassAssertion(rdf:DatatypeProperty <http://rdfs.org/ns/void#uriRegexPattern>)\nAX Declaration(DataProperty(<http://rdfs.org/ns/void#uriRegexPattern>))\nhermit: consistent=true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The 2022 file's declaration is silently ineffective: it names a term that does not exist in RDF, so OWL tools do not see a data property."
+ },
+ "VOID-DQV-O8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Linkset contained in DBpedia, written in the vocabulary's direction",
+   "text": "@prefix void: <http://rdfs.org/ns/void#> .\n@prefix : <http://example.org/> .\n# the linkset is contained in DBpedia; triple direction as the vocabulary defines void:subset (container -> part)\n:DBpedia a void:Dataset ; void:subset :DBpedia_Geonames .\n:DBpedia_Geonames a void:Linkset ; void:target :DBpedia, :Geonames .\n:Geonames a void:Dataset .",
+   "file": "cases/VOID-DQV-O8.data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "A query in the word order of the text (linkset void:subset D) finds nothing; one in the vocabulary's order (D void:subset linkset) finds the pair.",
+    "output": "query in word_order: []\nquery in vocab_order: [('DBpedia_Geonames', 'DBpedia')]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Same: nothing for the text's word order, the pair for the vocabulary's direction.",
+    "output": "## query in vocab_order\n| <http://example.org/DBpedia_Geonames> | <http://example.org/DBpedia> |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The tools only follow the triple direction in the data, so a reader or query built from the phrase 'linkset is a void:subset of D' gets the reverse of what the vocabulary means."
+ }
+}

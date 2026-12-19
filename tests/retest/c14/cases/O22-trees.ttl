@@ -1,0 +1,8 @@
+@prefix st: <https://w3id.org/shapetrees#> .
+@prefix ex: <http://www.example/ns/ex#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://ex.org/> .
+<#Parent> a st:ShapeTree ; st:expectsType st:Container ; st:contains <#Bad> .
+<#Bad> st:expectsType "banana" ; st:shape "not an IRI" ; st:contains 42 .
+<#ParentReserved> a st:ShapeTree ; st:expectsType st:Container ; st:contains st:ResourceTree .
+<#ParentLiteral> a st:ShapeTree ; st:expectsType st:Container ; st:contains "just a string" .

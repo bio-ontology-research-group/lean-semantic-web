@@ -1,0 +1,8 @@
+### rdflib 7.6.0 (property, declared in duv.ttl?)
+performedBy False
+hasFeedback True
+hasRating True
+hasUsage True
+refersTo True
+hasDistributor True
+hasUsageTool True

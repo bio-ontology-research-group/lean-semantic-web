@@ -1,0 +1,3 @@
+O3-ex4-tab1-op-omitted.td.json ajv 8.20.0 VALID
+O3-ex4-tab2-op-string.td.json ajv 8.20.0 VALID
+O3-event-op-array.td.json ajv 8.20.0 VALID

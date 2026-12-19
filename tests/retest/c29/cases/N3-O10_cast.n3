@@ -1,0 +1,5 @@
+@prefix string: <http://www.w3.org/2000/10/swap/string#> .
+@prefix : <http://example.org/> .
+{ ( "x=" :flash ) string:concatenation ?s } => { :r :text ?s } .
+{ ( "x=" :flash ) string:concatenation ?s . ?s string:contains "http://example.org/flash" } => { :r :hasFullIri true } .
+{ ( "x=" :flash ) string:concatenation ?s . ?s string:contains ":flash" } => { :r :hasColonFlash true } .

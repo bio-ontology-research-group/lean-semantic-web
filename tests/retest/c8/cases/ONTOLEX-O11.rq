@@ -1,0 +1,8 @@
+SELECT ?section72 ?trunc72 ?round72 ?section75 ?round75 ?trunc75 WHERE {
+  BIND (20/30 AS ?section72)
+  BIND (floor(20/30*100)/100 AS ?trunc72)
+  BIND (round(20/30*100)/100 AS ?round72)
+  BIND (206941/117659 AS ?section75)
+  BIND (round(206941/117659*100)/100 AS ?round75)
+  BIND (floor(206941/117659*100)/100 AS ?trunc75)
+}

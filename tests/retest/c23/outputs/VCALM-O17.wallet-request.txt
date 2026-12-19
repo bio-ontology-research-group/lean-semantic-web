@@ -1,0 +1,6 @@
+== VCALM-O17.ex9.json
+queriesOf: kept 1 of 1 queries
+classifyRequest -> didAuth = true , credential queries = 0
+didAuthMethodSupported with wallet DID methods ["key"] -> true
+didAuthMethodSupported with wallet DID methods ["web"] -> false
+didAuthMethodSupported with wallet DID methods ["key","web"] -> true

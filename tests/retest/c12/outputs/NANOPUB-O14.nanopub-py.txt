@@ -1,0 +1,3 @@
+nanopub-py 2.3.0 (bundled trustyuri port)
+datatype-with-code normalized: http://example.org/r1.<20>|http://example.org/r1.<20>#a|http://example.org/p|^http://example.org/dt.RAC__rNHIdWuEBi0QWf7FaCcNzfbUyXfz98ds_b8Ho3D8<20>v|
+uri-object normalized: http://example.org/r1.<20>|http://example.org/r1.<20>#a|http://example.org/p|http://example.org/o.<20>|

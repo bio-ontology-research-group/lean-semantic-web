@@ -1,0 +1,10 @@
+elementpath 5.1.4
+xs:dateTime("2000-10-30T06:12:00") - xs:dateTime("1999-11-28T09:00:00Z")  =>  DayTimeDuration(seconds=29106720)
+xs:dateTime("2000-03-01T00:00:00Z") - xs:dateTime("2000-02-01T00:00:00Z")  =>  DayTimeDuration(seconds=2505600)
+xs:dateTime("2001-03-01T00:00:00Z") - xs:dateTime("2001-02-01T00:00:00Z")  =>  DayTimeDuration(seconds=2419200)
+xs:dateTime("2000-01-01T00:00:00-14:00") - xs:dateTime("2000-01-01T00:00:00+14:00")  =>  DayTimeDuration(seconds=100800)
+xs:dateTime("2000-01-01T24:00:00Z") - xs:dateTime("2000-01-01T00:00:00Z")  =>  DayTimeDuration(seconds=86400)
+xs:dateTime("-0001-01-01T00:00:00Z") - xs:dateTime("0001-01-01T00:00:00Z")  =>  DayTimeDuration(seconds=-31622400)
+xs:dateTime("0000-01-01T00:00:00Z") - xs:dateTime("-0001-01-01T00:00:00Z")  =>  ERROR ElementPathValueError: 'xs:dateTime' constructor function at line 1, column 4: [err:FORG0001] year '0000' is an illegal value for XSD 1.0
+xs:dateTime("2000-01-01T00:00:00.5Z") - xs:dateTime("1999-12-31T23:59:59.25Z")  =>  DayTimeDuration(seconds=1.25)
+(xs:dateTime("2000-03-01T00:00:00Z") - xs:dateTime("2000-02-01T00:00:00Z")) + xs:dateTime("2000-02-01T00:00:00Z")  =>  ERROR ElementPathTypeError: '+' operator at line 1, column 77: [err:XPTY0004] cannot add <class 'elementpath.datatypes.datetime.DateTime10'> to <class 'elementpath.datatypes.date

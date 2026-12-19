@@ -1,0 +1,9 @@
+# The profile URI in the "anchor" element is linked to the token "igsn-r1"
+
+# Further, the relation "type" is used to inform
+# that the anchor resource is of type "dcterms:Standard"
+
+Link: <http://www.w3.org/ns/dx/prof/Profile>;
+  rel="type";
+  token="igsn-r1";
+  anchor=<http://schema.igsn.org/description/1.0>

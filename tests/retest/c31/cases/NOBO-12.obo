@@ -1,0 +1,22 @@
+format-version: 1.4
+ontology: t12
+treat-xrefs-as-has-subclass: HP
+treat-xrefs-as-is_a: MA
+
+[Term]
+id: T:0000001
+name: parent
+xref: HP:0000009
+
+[Term]
+id: T:0000002
+name: other
+xref: MA:0000007
+
+[Term]
+id: HP:0000009
+name: hp9
+
+[Term]
+id: MA:0000007
+name: ma7

@@ -1,0 +1,70 @@
+## cases/PROV-N-O4.ex44_default.provn
+-- PROV-N out
+document
+default <http://example.org/default/>
+prefix ex <http://example.org/1/>
+entity(ex:e001)
+bundle b
+
+entity(ex:001)
+endBundle
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "default" : "http://example.org/default/",
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/1/"
+  },
+  "entity" : {
+    "ex:e001" : { }
+  },
+  "bundle" : {
+    "b" : {
+      "prefix" : {
+        "xsd" : "http://www.w3.org/2001/XMLSchema#",
+        "prov" : "http://www.w3.org/ns/prov#"
+      },
+      "entity" : {
+        "ex:001" : { }
+      }
+    }
+  }
+}
+## cases/PROV-N-O4.ex44_prefixed_bundle.provn
+-- PROV-N out
+document
+prefix ex <http://example.org/1/>
+entity(ex:e001)
+bundle ex:b
+
+entity(ex:001)
+endBundle
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/1/"
+  },
+  "entity" : {
+    "ex:e001" : { }
+  },
+  "bundle" : {
+    "ex:b" : {
+      "prefix" : {
+        "xsd" : "http://www.w3.org/2001/XMLSchema#",
+        "prov" : "http://www.w3.org/ns/prov#"
+      },
+      "entity" : {
+        "ex:001" : { }
+      }
+    }
+  }
+}
+## cases/PROV-N-O4.ex44.provn
+ERROR NullPointerException: Namespace.stringToQualifiedName(): Null namespace for parent b

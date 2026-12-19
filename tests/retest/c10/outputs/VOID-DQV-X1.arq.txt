@@ -1,0 +1,11 @@
+### Jena ARQ 3.13.1
+# printed.ttl / q.rq (a dataset contains a linkset)
+?whole	?part
+# printed.ttl / q2.rq (a linkset contains something)
+?whole	?part
+<http://example.org/DBpedia_Geonames>	<http://example.org/DBpedia>
+# intended.ttl / q.rq (a dataset contains a linkset)
+?whole	?part
+<http://example.org/DBpedia>	<http://example.org/DBpedia_Geonames>
+# intended.ttl / q2.rq (a linkset contains something)
+?whole	?part

@@ -1,0 +1,6 @@
+media type constants in the library: application/vc+sd-jwt and application/vp+sd-jwt
+credential SD-JWT header: {"alg":"ES256"}
+verify credential token as SdJwtVc -> Ok(())
+presentation SD-JWT header: {"alg":"ES256"}
+verify presentation token as SdJwtVp (media type application/vp+sd-jwt) -> Ok(())
+verify presentation token as SdJwtVc (the only type 5.2 names) -> decoding fails: expected required `VerifiableCredential` type

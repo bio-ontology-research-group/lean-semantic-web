@@ -1,0 +1,9 @@
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix : <http://example.org/> .
+# what the sentence says: DBpedia contains the linkset
+:DBpedia a void:Dataset ; void:subset :DBpedia_Geonames .
+:DBpedia_Geonames a void:Linkset;
+    void:target :DBpedia;
+    void:target :Geonames;
+    void:triples 252000;
+    .

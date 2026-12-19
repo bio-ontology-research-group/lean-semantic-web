@@ -1,0 +1,13 @@
+loaded tmp/ex1.hdt; triples of the queried subject: 2
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2000/01/rdf-schema#label", "\"Label3\"@en"]
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2004/02/skos/core#broader", "http://dbpedia.org/resource/page3"]
+loaded tmp/p1.hdt; triples of the queried subject: 2
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2000/01/rdf-schema#label", "\"Label3\"@en"]
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2004/02/skos/core#broader", "http://dbpedia.org/resource/page3"]
+loaded tmp/p2.hdt; triples of the queried subject: 2
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2000/01/rdf-schema#label", "\"Label3\"@en"]
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2004/02/skos/core#broader", "http://dbpedia.org/resource/page3"]
+loaded tmp/p3.hdt; triples of the queried subject: 2
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2000/01/rdf-schema#label", "\"Label3\"@en"]
+  ["http://dbpedia.org/resource/page2", "http://www.w3.org/2004/02/skos/core#broader", "http://dbpedia.org/resource/page3"]
+ERROR loading tmp/bad.hdt: FourSectDict(ControlInfo(Error(InvalidChecksum)))

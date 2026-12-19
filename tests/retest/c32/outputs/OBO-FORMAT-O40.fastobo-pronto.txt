@@ -1,0 +1,5 @@
+## pronto 2.7.4 on the same file
+T:0000001 name= heart exact synonyms= [] equivalent_to= []
+T:0000002 name= cardiac organ exact synonyms= ['heart'] equivalent_to= []
+T:0000003 name= lung exact synonyms= ['pulmo'] equivalent_to= []
+T:0000004 name= pulmo exact synonyms= [] equivalent_to= []

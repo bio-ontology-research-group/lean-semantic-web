@@ -1,0 +1,15 @@
+== N3-O15_lists.n3
+exit 0
+== N3-O15_lists_eyeling.n3
+@prefix : <http://example.org/> .
+
+:s :holds {
+    :a :q (?x ?y) .
+} .
+:s :holds {
+    :a :q (?x ?y ?z) .
+} .
+:s :holds {
+    :a :q () .
+} .
+exit 0

@@ -1,0 +1,29 @@
+N3-O9_noninjective.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        _:sk_0 :q _:sk_1.
+    }.
+    :s :holds {
+        _:sk_2 :q _:sk_2.
+    }.
+    
+N3-O9_noninjective_eyeling.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        _:sk_0 :q _:sk_1.
+    }.
+    :s :holds {
+        _:sk_2 :q _:sk_2.
+    }.
+    :go a :Go.
+    
+N3-O9_noninjective_eyeling_rev.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        _:sk_0 :q _:sk_0.
+    }.
+    :go a :Go.
+    

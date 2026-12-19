@@ -1,0 +1,7 @@
+rdflib 7.6.0
+## cases/VOID-DQV-O1.printed.ttl
+  predicate: http://vocab.org/waiver/terms/normsnorms
+  predicate: http://vocab.org/waiver/terms/normswaiver
+## cases/VOID-DQV-O1.fixed.ttl
+  predicate: http://vocab.org/waiver/terms/norms
+  predicate: http://vocab.org/waiver/terms/waiver

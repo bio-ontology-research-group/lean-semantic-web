@@ -1,0 +1,552 @@
+{
+ "CONNEG-PROFILE-O17": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "_profile query value as token, as angle-bracket URI, encoded URI, bare URI",
+   "text": "_profile=prof-02\n_profile=<http://example.org/profile/two>\n_profile=%3Chttp%3A%2F%2Fexample.org%2Fprofile%2Ftwo%3E\n_profile=http://example.org/profile/two",
+   "file": "cases/o17_conneg.py"
+  },
+  "impls": [
+   {
+    "tool": "connegp (query-string parser used by pyldapi)",
+    "version": "0.2",
+    "behaviour": "Parses a token and also a URI in angle brackets as profile identifiers (a bare URI is declared invalid), so it does not stick to tokens only.",
+    "output": "== _profile value (token): prof-02\n   connegp.ProfileQsaParser: valid=True profiles=[{'profile': 'prof-02', 'q': 1.0}]\n== _profile value (uri in angle brackets): <http://example.org/profile/two>\n   connegp.ProfileQsaParser: valid=True profiles=[{'profile': '<http://example.org/profile/two>', 'q': 1.0}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyldapi (profile renderer)",
+    "version": "4.2",
+    "behaviour": "Honours a token. For a URI in angle brackets it crashes (a loop variable overwrites the profile record); for an encoded or bare URI it quietly falls back to the default profile.",
+    "output": "   pyldapi Renderer chose profile token: prof-02 (default is prof-01)\n   pyldapi Renderer: EXCEPTION TypeError 'Profile' object is not subscriptable\n== _profile value (uri without angle brackets): http://example.org/profile/two",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The parser library accepts URIs as profile identifiers as section 8.3.3 says, but the one renderer built on it handles only tokens correctly, so Appendix A's token-only wording and the body text give different behaviour in practice.",
+  "summary": "Both real implementations of the query-string profile mechanism try to accept a URI in _profile although Appendix A names only a token; the parser accepts it, the renderer built on it crashes on it (an unrelated bug)."
+ },
+ "LD-PATCH-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "UpdateList on lists that are not clean rdf:List chains (node with two rdf:first; cycle; non-list)",
+   "text": "data:  :s :p _:l . _:l rdf:first 1, 2 ; rdf:rest rdf:nil .\npatch: UL :s :p .. ( 9 ) .\n--\ndata:  :s :p _:l . _:l rdf:first 1 ; rdf:rest _:l .\npatch: UL :s :p .. ( 9 ) .",
+   "file": "cases/o4-a-2first.ttl, cases/o4-d-cycle.ttl, cases/o4-ul-all.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Checks the list only while walking along it: a node with two rdf:first values is accepted when the update appends at the end, and a cyclic list makes an append run forever (killed after 20 s). An update at the start of the same list is refused.",
+    "output": "== data a-2first  patch ul-all\nRESULT: applied OK\n== data a-2first  patch ul-0\nRESULT: FAILED: MalformedListError Item 0 has not exactly one rdf:first\n== data d-cycle  patch ul-all\nTIMEOUT after 20 s (no result, loops forever)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Checks the whole list first: two rdf:first, two rdf:rest, a cycle, a non-list and a list ending in a non-nil value are all refused ('Invalid list') whatever the slice.",
+    "output": "== data a-2first  patch ul-all\nRESULT: FAILED: LD::Patch::Error: Invalid list\n== data d-cycle  patch ul-all\nRESULT: FAILED: LD::Patch::Error: Invalid list\n== data f-iritail  patch ul-0\nRESULT: FAILED: LD::Patch::Error: Invalid list",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "One tool validates the entire collection up front and refuses every malformed list; the other validates only the part it touches, so it accepts a malformed list for an append and loops forever on a cycle.",
+  "summary": "Because 'well-formed collection' is not defined, the Python tool accepts a node with two rdf:first values for an append and hangs on a cycle, while the Ruby tool rejects both."
+ },
+ "LD-PATCH-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "slice starting before the start of a 5-element list",
+   "text": "data:  :s :p ( 1 2 3 4 5 ) .\npatch: UL :s :p -6.. ( 9 ) .\n(controls: -5.. and 6.. )",
+   "file": "cases/o7-list5.ttl, cases/o7-ul-m6_.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Refuses -6.. with an out-of-bounds error (a 422-type error), like 6.. ; accepts -5.. .",
+    "output": "== UL :s :p -6.. ( 9 ) .\nRESULT: FAILED: OutOfBoundUpdateListError imin too small\n== UL :s :p -5.. ( 9 ) .\nRESULT: applied OK\n== UL :s :p 6.. ( 9 ) .\nRESULT: FAILED: OutOfBoundUpdateListError imin (6) is greater than the length (5)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Refuses -6.. with an out-of-bounds error, like 6.. ; accepts -5.. .",
+    "output": "== UL :s :p -6.. ( 9 ) .\nRESULT: FAILED: LD::Patch::Error: UpdateList out of bounds -1..5}\n== UL :s :p -5.. ( 9 ) .\nRESULT: applied OK\n== UL :s :p 6.. ( 9 ) .\nRESULT: FAILED: LD::Patch::Error: UpdateList slice indexes out of order 6..5}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools treat a negative index before the start of the list as an error, just like an index past the end, although the text only names the second case."
+ },
+ "LD-PATCH-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the same variable bound twice",
+   "text": "@prefix : <http://example.org/> .\nBind ?x :a .\nBind ?x :c .\nAdd { ?x :seen \"yes\" } .",
+   "file": "cases/o8-rebind.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Accepts the second Bind; the variable means the last node bound (:c gets the new triple).",
+    "output": "== rebind\nRESULT: applied OK\n<http://example.org/c> <http://example.org/seen> \"yes\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Accepts the second Bind; the last value wins (:c gets the new triple).",
+    "output": "== rebind\nRESULT: applied OK\n<http://example.org/c> <http://example.org/seen> \"yes\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools let a later Bind override a variable and use the last value, ignoring the 'unique name' wording."
+ },
+ "LD-PATCH-O10": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 24 exactly as printed in the document (no @prefix lines)",
+   "text": "<#> foaf:name \"Alice\" ; foaf:knows _:b1, _:b2 .\n_:b1 a foaf:Person .\n_:b2 a foaf:Person ; schema:workLocation _:b3 .\n_:b3 schema:name \"W3C/MIT\" .",
+   "file": "cases/o10-example24.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "4.2.0",
+    "behaviour": "Refuses the example: prefix foaf not bound.",
+    "output": "ERROR: BadSyntax at line 1 of <>:\nBad syntax (Prefix \"foaf:\" not bound) at ^ in:",
+    "cluster": "A"
+   },
+   {
+    "tool": "n3.js",
+    "version": "2.13.12",
+    "behaviour": "Refuses the example: undefined prefix.",
+    "output": "ERROR: Undefined prefix \"foaf:\" on line 1.",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor (rapper)",
+    "version": "2.0.16",
+    "behaviour": "Refuses the example: prefix not declared, 0 triples.",
+    "output": "rapper: Error -  - The namespace prefix in \"foaf:name\" was not declared.\nrapper: Parsing returned 0 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-turtle (Ruby)",
+    "version": "3.3.1",
+    "behaviour": "Reports an undefined prefix and yields 0 triples.",
+    "output": "ERROR [line 1]      undefined prefix: {:production=>:pname, :token=>\"foaf\"}: \nPARSED 0",
+    "cluster": "A"
+   },
+   {
+    "tool": "ldpatch (Python), example text used in an Add statement",
+    "version": "0.9",
+    "behaviour": "A patch using foaf: without declaring it fails with an undefined-prefix error.",
+    "output": "RESULT: FAILED: UndefinedPrefixError foaf:name",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem), same patch",
+    "version": "3.3.1",
+    "behaviour": "The same patch fails with an undefined-prefix parse error.",
+    "output": "RESULT: FAILED: LD::Patch::ParseError: ERROR [line: 1] undefined prefix \"foaf\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The example is meant as a graph, not a patch, and every parser tried refuses it as printed because the prefixes are undeclared; the flaw only bites a reader who copies it."
+ },
+ "LD-PATCH-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "patches with a # comment and with the keyword in another case",
+   "text": "@prefix : <http://example.org/> .\n# a comment line\nAdd { :a :seen \"yes\" } . # trailing comment\n--\nadd { :a :seen \"yes\" } .",
+   "file": "cases/o12-comment.ldpatch, cases/o12-lowercase.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Accepts # comments (as Turtle does) although the grammar has none; keywords are case-sensitive: add, ADD, aDd and @PREFIX are refused.",
+    "output": "== comment\nRESULT: applied OK\n== lowercase\nRESULT: FAILED: ParserError Expected end of text, found 'add'  (at char 34), (line:2, col:1)\n== upper\nRESULT: FAILED: ParserError Expected end of text, found 'ADD'  (at char 34), (line:2, col:1)",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Same: comments accepted, lower- and upper-case keywords refused.",
+    "output": "== comment\nRESULT: applied OK\n== lowercase\nRESULT: FAILED: LD::Patch::ParseError: ERROR [line: 2] Finished processing before end of file (found \"a\")\n== upper\nRESULT: FAILED: LD::Patch::ParseError: ERROR [line: 2] Unexpected (found \"D\"), production = \"{\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools quietly accept # comments, which the grammar does not define, and both read keywords case-sensitively, so the gap in the text is closed the same way."
+ },
+ "LD-PATCH-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "IRI written with an escape that decodes to a forbidden character",
+   "text": "@prefix : <http://example.org/> .\nAdd { <http://example.org/a\\u0020b> :p :o } .\n(also \\u003E and \\U0000003C; control: \\u0041)",
+   "file": "cases/o13-space.ldpatch, cases/o13-gt.ldpatch, cases/o13-space.ttl"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Refuses the patch with an evaluation error saying the decoded IRI is not valid (the 422 that the test suite expects).",
+    "output": "== patch space\nhttp://example.org/a b does not look like a valid URI, trying to serialize this will break.\nRESULT: FAILED: PatchEvalError 'http://example.org/a b' is not a valid 'IRI'.",
+    "cluster": "A"
+   },
+   {
+    "tool": "n3.js (Turtle parser, same IRIREF rule)",
+    "version": "2.13.12",
+    "behaviour": "Refuses the Turtle file with the same escape.",
+    "output": "n3.js 2.13.12 ERROR: Unexpected \"<http://example.org/a\\u0020b>\" on line 1.",
+    "cluster": "A"
+   },
+   {
+    "tool": "raptor (rapper, Turtle)",
+    "version": "2.0.16",
+    "behaviour": "Refuses: illegal Unicode escape in URI.",
+    "output": "rapper 2.0.16 rapper: Error - URI http://example.org/:0 - Turtle URI error - illegal Unicode escape \\u0020 in URI.",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Applies the patch and puts the invalid IRI (with a space, > or <) into the graph; no error from the patch language itself.",
+    "output": "== patch space\nRESULT: applied OK\ntriples in graph after patch: 4\nhttp://example.org/a b http://example.org/p http://example.org/o",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib (Turtle parser)",
+    "version": "4.2.0",
+    "behaviour": "Accepts the Turtle file and builds the invalid IRI, with a warning only.",
+    "output": "rdflib 4.2.0 PARSED [('http://example.org/a b', 'http://example.org/p', 'http://example.org/o')]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "Some parsers refuse an IRI whose escapes decode to a forbidden character, others build the invalid IRI and apply the patch, because the grammar as written lets it through and 4.3.8 lists no error.",
+  "summary": "Tools disagree: the Python LD Patch tool and two Turtle parsers refuse an IRI with an escaped space or angle bracket, the Ruby LD Patch tool and rdflib accept it as the grammar literally allows."
+ },
+ "LD-PATCH-O14": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "patch whose second statement uses an undeclared prefix (or an unbound variable)",
+   "text": "@prefix : <http://example.org/> .\nAdd { :a :first \"applied\" } .\nAdd { :a foaf:name \"x\" } .\n--\n@prefix : <http://example.org/> .\nAdd { :a :first \"applied\" } .\nAdd { ?v :p \"x\" } .",
+   "file": "cases/o14-undeclared.ldpatch, cases/o14-unbound.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Applies the first statement to the graph, then fails on the second with a 400-type error: the patch is half applied (same for the unbound variable).",
+    "output": "== undeclared\nRESULT: FAILED: eval error UndefinedPrefixError status 400 foaf:name\ntriples before: 3 after: 4\nfirst statement applied to graph: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Reports an undefined prefix as a parse error before anything runs and leaves the graph unchanged; the unbound variable is also an error with the graph unchanged.",
+    "output": "== undeclared\nRESULT: FAILED: LD::Patch::ParseError: ERROR [line: 3] undefined prefix \"foaf\"\ntriples before: 3 after: 3\nfirst statement applied to graph: false",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The Ruby tool rejects the patch as a whole, as 'the parsing fails' suggests; the Python tool detects the error only while applying and leaves earlier statements applied.",
+  "summary": "The text says an undeclared prefix or unbound variable makes parsing fail, though the grammar allows both; the Ruby tool refuses the whole patch while the Python tool half-applies it before failing."
+ },
+ "LD-PATCH-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Bind without a path (the optional path in [4]) and a count of repeated production labels",
+   "text": "@prefix : <http://example.org/> .\nBind ?x :a .\nAdd { ?x :seen \"yes\" } .",
+   "file": "cases/o15-nopath.ldpatch"
+  },
+  "impls": [
+   {
+    "tool": "ldpatch (Python)",
+    "version": "0.9",
+    "behaviour": "Accepts Bind without a path; the repeated labels have no effect on parsing.",
+    "output": "label [17] occurs 2 times:\nlabel [18] occurs 2 times:\n== ldpatch-py: Bind without a path\nRESULT: applied OK\n<http://example.org/a> <http://example.org/seen> \"yes\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "ld-patch (Ruby gem)",
+    "version": "3.3.1",
+    "behaviour": "Same.",
+    "output": "== ld-patch ruby: Bind without a path\nRESULT: applied OK\nhttp://example.org/a http://example.org/seen yes",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The repeated labels [17], [18], [166s] are in the text (checked by counting) but both tools parse the language identically, so the defect is editorial only."
+ },
+ "LDN-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "target URL with a fragment; inbox only in a Link header, none in the body",
+   "text": "GET /doc-linkonly -> Link: <http://localhost:3831/inbox/>; rel=\"http://www.w3.org/ns/ldp#inbox\"; body has no inbox\ndiscoverInbox('.../doc-linkonly')\ndiscoverInbox('.../doc-linkonly#frag')",
+   "file": "cases/ldn1_server.mjs, cases/ldn1_client.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@dokieli/notifications (LDN sender/consumer)",
+    "version": "1.1.0",
+    "behaviour": "For a plain URL it reads the Link header and finds the inbox. For a URL with a fragment it skips the Link header altogether (the SHOULD) and, since the body has no inbox, returns nothing; it does not try the second step the MUST asks for.",
+    "output": "@dokieli/notifications discoverInbox http://localhost:3831/doc-linkonly => http://localhost:3831/inbox/\n@dokieli/notifications discoverInbox http://localhost:3831/doc-linkonly#frag => null\nSERVER saw: HEAD /doc-linkonly Accept=*/*\nSERVER saw: GET /doc-linkonly Accept=application/ld+json, application/activity+json;q=0.9",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only LDN client found obeys the 'omit the Link header for fragments' advice and so fails to find an inbox that only the Link header names, ignoring the sentence that the second method MUST be tried; no second client existed."
+ },
+ "LDN-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "POST of a notification; what the sender reads from the 201",
+   "text": "201 with 'Location: ...'   versus   201 with 'Link: <...>; rel=\"Location\"'",
+   "file": "cases/ldn3.mjs, cases/ldn3_mock.mjs"
+  },
+  "impls": [
+   {
+    "tool": "ldn-inbox-server (receiver)",
+    "version": "1.12.0",
+    "behaviour": "Answers 201 with an ordinary Location header and no Link header.",
+    "output": "HTTP/1.1 201 Created\nLocation: /inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld",
+    "cluster": "A"
+   },
+   {
+    "tool": "@dokieli/notifications (sender)",
+    "version": "1.1.0",
+    "behaviour": "Reads the new notification's address from the Location header; a response with it only in a Link header (rel Location) gives no location.",
+    "output": "@dokieli/notifications 1.1.0 sender, mock: 201 + Location header => {\"outcome\":\"created\",\"location\":\"http://localhost:3841/n/1\"}\n@dokieli/notifications 1.1.0 sender, mock: 201 + Link header rel=\"Location\" only => {\"outcome\":\"created\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both the receiver and the sender use the plain Location header, not a 'Location Link header' as 3.2 literally says."
+ },
+ "LDN-O4": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "notification posted with a relative id",
+   "text": "{\n  \"@context\": {\"ex\": \"http://example.org/\", \"actor\": {\"@id\": \"ex:actor\", \"@type\": \"@id\"}},\n  \"@id\": \"\",\n  \"@type\": \"ex:Like\",\n  \"actor\": \"http://example.org/alice#me\"\n}",
+   "file": "cases/ldn4_notif.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "ldn-inbox-server with jsonld.js",
+    "version": "1.12.0 / 9.0.0",
+    "behaviour": "Stores the body unchanged, so the id stays empty; read from the notification's own address it means that address, while read against the sender's POST target it would mean the inbox.",
+    "output": "stored @id field: \"\"\njsonld.js 9.0.0, sender view: base = Inbox URL (the POST target) -> @id = http://localhost:3821/inbox/\njsonld.js 9.0.0, consumer view: base = notification URL (the GET URL) -> @id = http://localhost:3821/inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld",
+    "cluster": "A"
+   },
+   {
+    "tool": "@dwk/ldn (receiver library)",
+    "version": "1.0.0-beta.2",
+    "behaviour": "Leaves the base to the caller: the subject becomes the inbox address or the notification address depending on the baseIRI passed in.",
+    "output": "@dwk/ldn 1.0.0-beta.2 parseNotification, baseIRI = inbox -> subject = {\"termType\":\"NamedNode\",\"value\":\"http://localhost:3821/inbox/\"}\n@dwk/ldn 1.0.0-beta.2 parseNotification, baseIRI = notification URL -> subject = {\"termType\":\"NamedNode\",\"value\":\"http://localhost:3821/inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld\"}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One receiver stores the relative id untouched (so each reader resolves it against a different base); the other library makes the caller pick the base, so the notification's subject differs with the choice.",
+  "summary": "The same posted notification gets a different identity (inbox URL or its own stored URL) depending on the base used, and the tools neither agree nor fix it."
+ },
+ "LDN-O5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "POST with Content-Type application/ld+json but a body that is not JSON",
+   "text": "POST /inbox/  Content-Type: application/ld+json\n\n{not json",
+   "file": "cases/ldn5.mjs"
+  },
+  "impls": [
+   {
+    "tool": "ldn-inbox-server",
+    "version": "1.12.0",
+    "behaviour": "'Accept' means store: valid JSON-LD gets 201, and so does the unparsable body {not json (and the array [1,2,3]); Turtle is refused with 400.",
+    "output": "=== valid JSON-LD, Content-Type application/ld+json\nHTTP/1.1 201 Created\n=== application/ld+json but not parsable JSON\nHTTP/1.1 201 Created\n=== text/turtle body\nHTTP/1.1 400 Bad Request",
+    "cluster": "A"
+   },
+   {
+    "tool": "@dwk/ldn (receiver library)",
+    "version": "1.0.0-beta.2",
+    "behaviour": "'Accept' means the media type is allowed and the body parses: unparsable JSON is refused with 400, text/plain with 415; Turtle is also accepted.",
+    "output": "@dwk/ldn 1.0.0-beta.2 valid JSON-LD => accepted, 1 triple(s)\n@dwk/ldn 1.0.0-beta.2 text/turtle => accepted, 1 triple(s)\n@dwk/ldn 1.0.0-beta.2 not parsable JSON => rejected, status 400\n@dwk/ldn 1.0.0-beta.2 text/plain => rejected, status 415",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One receiver stores any body sent as application/ld+json, the other checks that the body parses before accepting it.",
+  "summary": "'MUST accept' is read two ways: the inbox server accepts and stores everything labelled JSON-LD, the library validates the body and refuses unparsable JSON."
+ },
+ "LDN-O9": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "GET of the inbox, a stored notification and the server's home page with several Accept values",
+   "text": "GET /inbox/  Accept: application/ld+json | text/turtle | text/html | (none)\nGET /inbox/<notification>.jsonld  (same)\nGET /  (same)",
+   "file": "outputs/LDN-O9.ldn-inbox-server.txt"
+  },
+  "impls": [
+   {
+    "tool": "ldn-inbox-server",
+    "version": "1.12.0",
+    "behaviour": "The inbox and every stored notification are always served as application/ld+json whatever Accept says; the home page, which is neither inbox nor notification, is only HTML.",
+    "output": "=== GET /inbox/  Accept: [text/html]\nHTTP/1.1 200 OK\nContent-Type: application/ld+json\n=== GET /  Accept: [application/ld+json]\nHTTP/1.1 200 OK\nContent-Type: text/html",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The inbox server reads 'all resources' as the inbox and its notifications, not every resource it serves; only one HTTP implementation was installable, and it behaves sensibly."
+ },
+ "LDN-O11": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "WebSub Example 4 response sent byte for byte as printed (blank line before the Link lines)",
+   "text": "HTTP/1.1 200 OK\nContent-type: application/json\n\nLink: </feed-de.json>; rel=\"self\"\nLink: <https://hub.example.com/>; rel=\"hub\"\n\n{ \"items\": [...] }",
+   "file": "cases/ldn11_server.mjs"
+  },
+  "impls": [
+   {
+    "tool": "curl",
+    "version": "8.14.1",
+    "behaviour": "Shows the Link lines after the blank line, that is, as part of the body.",
+    "output": "== curl -si /literal\nContent-type: application/json^M$\nLink: </feed-de.json>; rel=\"self\"^M$",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node fetch with @pubmahub/feeds discoverHubs",
+    "version": "0.1.1",
+    "behaviour": "The HTTP client sees no Link header (the lines are in the body), so hub discovery finds no hub; the same response without the blank line yields the hub.",
+    "output": "== /literal: status 200; Link header seen by the HTTP client: null\n   @pubmahub/feeds 0.1.1 discoverHubs => {\"hubs\":[],\"source\":\"none\"}\n== /fixed: status 200; Link header seen by the HTTP client: \"</feed-de.json>; rel=\\\"self\\\", <https://hub.example.com/>; rel=\\\"hub\\\"\"\n   @pubmahub/feeds 0.1.1 discoverHubs => {\"self\":\"http://localhost:3851/feed-de.json\",\"hubs\":[\"https://hub.example.com/\"],\"source\":\"header\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Sent exactly as printed, Example 4 hides its Link lines in the body and a real hub-discovery library finds no hub; only the version without the blank line works."
+ },
+ "LDN-O13": {
+  "effect": "untestable",
+  "reason": "The defect is that section numbers in cross-references (Section 4.3, Section 3) point to the wrong sections; no input to a WebSub hub, subscriber or other software can show a wrong cross-reference, and the target behaviours (intent verification, discovery) are implemented as the text of those sections says.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Purely editorial wrong cross-reference numbers; no software behaviour depends on them, so no test was possible."
+ },
+ "LDN-O14": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "challenge strings inside and outside the listed character set",
+   "text": "hub.challenge = a+b-c.d/e=f_g | a b | a~b | a#b | a:b | a?b | aéb | 5000 x characters",
+   "file": "cases/ldn14.cjs, cases/ldn14b.mjs"
+  },
+  "impls": [
+   {
+    "tool": "websub-hub (hub)",
+    "version": "0.0.9 (hyperid 1.4.1)",
+    "behaviour": "Its challenges (20000 sampled) use only letters, digits and '/', all inside the intended set.",
+    "output": "  20000 challenges; outside intended set: 0 ; distinct chars used: /0123456789FPSTUZfghjluyz",
+    "cluster": "A"
+   },
+   {
+    "tool": "@dwk/websub (hub)",
+    "version": "1.0.0-beta.2",
+    "behaviour": "Generates hexadecimal challenges, inside the intended set.",
+    "output": "@dwk/websub 1.0.0-beta.2 generateChallenge example: c744d32578002ec7a63ab0a8957a5e03b1e7408242d4179b | inside intended set: true",
+    "cluster": "A"
+   },
+   {
+    "tool": "@sdxc/websub (subscriber)",
+    "version": "2026.12.15",
+    "behaviour": "Echoes any challenge back unchanged, including spaces, ~, #, non-ASCII and 5000 characters; it enforces no character set.",
+    "output": "@sdxc/websub 2026.12.15 subscriber, space => accepted, status 200 , echoed body equals challenge: true\n@sdxc/websub 2026.12.15 subscriber, tilde => accepted, status 200 , echoed body equals challenge: true\n@sdxc/websub 2026.12.15 subscriber, non-ASCII => accepted, status 200 , echoed body equals challenge: true\n@sdxc/websub 2026.12.15 subscriber, very long (5000 chars) => accepted, status 200 , echoed body equals challenge: true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The hubs stay inside the intended set whichever way the broken hex ranges are read, and the subscriber checks no set at all, so the typo has no visible effect."
+ },
+ "LWS-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "storage description as printed in Example 4 (lws/v1 context only, NotificationService only)",
+   "text": "{\n \"@context\": [\"https://www.w3.org/ns/lws/v1\"],\n \"id\": \"https://storage.example/\",\n \"type\": \"Storage\",\n \"service\": [{ \"type\": \"NotificationService\", ... }]\n}",
+   "file": "outputs/LWS-O1.lwsd.txt"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server)",
+    "version": "0.0.7",
+    "behaviour": "Its storage description follows the normative rules, not the example: context is cid/v1 then lws/v1 and a StorageRoot service is present (next to a NotificationService).",
+    "output": "@context = [\"https://www.w3.org/ns/cid/v1\", \"https://www.w3.org/ns/lws/v1\"]\ntype = Storage\nservice types = ['StorageRoot', 'NotificationService', 'TypeIndexService', 'TypeSearchService', 'AccessRequestService', 'AccessGrantService']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only LWS server with storage descriptions produces what 5.1.4 and 5.1.5 require and not what Example 4 prints; no validator exists, so this is the sole implementation evidence."
+ },
+ "LWS-O2": {
+  "effect": "untestable",
+  "reason": "No installable software consumes storage descriptions: the only implementation that produces them (lwsd 0.0.7) always writes the type as a single string, lws-server 0.0.4 has no storage description, and lws-test-suite 0.0.2 only tests servers and has no StorageRoot check; a JSON-LD processor would need the lws/v1 context, which is available only online.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Whether 'type equals StorageRoot' also covers a set of types could not be tested because no available tool reads storage descriptions."
+ },
+ "LWS-O5": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "GET of the storage URI, which is also the root container, with different Accept values",
+   "text": "GET /lws/  Accept: (none) | */* | application/lws+cid | application/lws+json | application/ld+json",
+   "file": "outputs/LWS-O5.lwsd.txt"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server)",
+    "version": "0.0.7",
+    "behaviour": "Chooses by content negotiation: no Accept, */* or lws+cid give the storage description; lws+json or ld+json give the container listing. It never returns both in one response.",
+    "output": "=== GET /lws/ Accept: []\nHTTP/1.1 200 OK\nvary: Accept\ncontent-type: application/lws+cid\n=== GET /lws/ Accept: [application/lws+json]\nHTTP/1.1 200 OK\nlink: <http://localhost:3811/lws/-/meta/>; rel=\"linkset\"; type=\"application/linkset+json\", <https://www.w3.org/ns/lws#Container>; rel=\"type\", <http://localhost:3811/lws/>; rel=\"https://www.w3.org/ns/lws#storage\"\nvary: Accept",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only server with both features lets content negotiation pick description or container, which the 'unless content negotiation requires a different format' clause allows, so the two requirements do not collide in practice."
+ }
+}

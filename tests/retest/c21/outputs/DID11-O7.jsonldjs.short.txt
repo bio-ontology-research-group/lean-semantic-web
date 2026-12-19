@@ -1,0 +1,1 @@
+{"alsoKnownAs":[{"@id":"did:example:456"}],"authentication":["did:example:123#k","did:example:123#k"],"controller":[{"@value":7}]}

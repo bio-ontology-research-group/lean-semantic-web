@@ -1,0 +1,7 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:sparql ex:Q ~ ex:r2 .
+ex:r2 sh:severity sh:Info .
+ex:Q sh:severity sh:Warning ; sh:message "sparql constraint fires" ;
+    sh:select """SELECT $this WHERE { $this a <http://example.org/Thing> }""" .

@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/> .
+ex:a ex:ok true ; ex:friend ex:f1, ex:f2 .
+ex:f1 ex:ok true .
+ex:f2 ex:ok false .

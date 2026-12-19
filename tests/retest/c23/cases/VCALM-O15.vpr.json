@@ -1,0 +1,8 @@
+{
+  "query": [
+    {"type": "QueryByExample", "group": "g1", "credentialQuery": {"example": {"@context": ["https://www.w3.org/ns/credentials/v2"], "type": "AlumniCredential"}}},
+    {"type": "QueryByExample", "group": "g2", "credentialQuery": {"example": {"@context": ["https://www.w3.org/ns/credentials/v2"], "type": "LibraryCardCredential"}}},
+    {"type": "QueryByExample", "credentialQuery": {"example": {"@context": ["https://www.w3.org/ns/credentials/v2"], "type": "EmployeeCredential"}}}
+  ],
+  "challenge": "c1", "domain": "example.com"
+}

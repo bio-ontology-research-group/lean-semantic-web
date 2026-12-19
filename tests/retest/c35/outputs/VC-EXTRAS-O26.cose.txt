@@ -1,0 +1,11 @@
+cbor2 5.9.0 pycose 1.1.0
+CBOR tag: 18 (18 = COSE_Sign1)
+protected header (decoded): {1: -9}
+unprotected header: {}
+payload bytes: 540 signature bytes: 64
+pycose CoseAlgorithm.from_id(-7) -> Es256
+pycose CoseAlgorithm.from_id(-9) -> CoseException: Unknown COSE attribute with value: [CoseAlgorithm - -9]
+pycose CoseAlgorithm.from_id(-35) -> Es384
+pycose Sign1Message.decode -> CoseException Unknown COSE attribute with value: [CoseAlgorithm - -9]
+control (pycose ES256 message) decodes: OK, alg: Es256
+spec message with alg changed to -7 decodes: OK, alg: Es256

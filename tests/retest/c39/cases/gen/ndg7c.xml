@@ -1,0 +1,107 @@
+<?xml version='1.0' ?>
+<DGraph filename="file://./cases/ndg7c.dol" mime-type="text/dol" libname="ndg7c" dgnodes="7" dgedges="6" nextlinkid="6">
+  <Global>
+    <Annotation>%prefix(: &lt;file://./cases/ndg7c.dol?&gt;)%</Annotation>
+  </Global>
+  <DGNode name="Base" range="file://./cases/ndg7c.dol:3.1-3.27" id="0" internal="false" reference="false" logic="Propositional" refname="Base" relxpath="/">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:3.23">
+        <Text>. p</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="Mc" range="file://./cases/ndg7c.dol:5.3-5.19" id="1" internal="false" reference="false" logic="Propositional" refname="Mc" relxpath="/Extension/Spec[2]">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+      <Symbol kind="prop" name="q" iri="q" range="file://./cases/ndg7c.dol:5.9">q</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:5.13-5.17">
+        <Text>. not p</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="Df" range="file://./cases/ndg7c.dol:7.3-7.15" id="2" internal="false" reference="false" logic="Propositional" refname="Df" relxpath="/Extension/Spec[2]">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+      <Symbol kind="prop" name="q" iri="q" range="file://./cases/ndg7c.dol:7.9">q</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:7.13">
+        <Text>. q</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="Inc" range="file://./cases/ndg7c.dol:9.3-9.15" id="3" internal="false" reference="false" logic="Propositional" refname="Inc" relxpath="/Extension/Spec[2]">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+      <Symbol kind="prop" name="r" iri="r" range="file://./cases/ndg7c.dol:9.9">r</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:9.13">
+        <Text>. r</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="Nc" range="file://./cases/ndg7c.dol:11.3-11.15" id="4" internal="false" reference="false" logic="Propositional" refname="Nc" relxpath="/Extension/Spec[2]">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+      <Symbol kind="prop" name="r" iri="r" range="file://./cases/ndg7c.dol:11.9">r</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:11.13">
+        <Text>. r</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="Nm" range="file://./cases/ndg7c.dol:13.3-13.15" id="5" internal="false" reference="false" logic="Propositional" refname="Nm" relxpath="/Extension/Spec[2]">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+      <Symbol kind="prop" name="r" iri="r" range="file://./cases/ndg7c.dol:13.9">r</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:13.13">
+        <Text>. r</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGNode name="Un" range="file://./cases/ndg7c.dol:15.3-15.15" id="6" internal="false" reference="false" logic="Propositional" refname="Un" relxpath="/Extension/Spec[2]">
+    <Declarations>
+      <Symbol kind="prop" name="p" iri="p" range="file://./cases/ndg7c.dol:3.19">p</Symbol>
+      <Symbol kind="prop" name="r" iri="r" range="file://./cases/ndg7c.dol:15.9">r</Symbol>
+    </Declarations>
+    <Axioms>
+      <Axiom name="Ax_0" range="file://./cases/ndg7c.dol:15.13">
+        <Text>. r</Text>
+      </Axiom>
+    </Axioms>
+  </DGNode>
+  <DGLink source="Base" target="Mc" linkid="0" id_source="0" id_target="1">
+    <Type>GlobalDefInc</Type>
+    <GMorphism name="id_Propositional.Prop" />
+  </DGLink>
+  <DGLink source="Base" target="Df" linkid="1" id_source="0" id_target="2">
+    <Type>GlobalDefInc</Type>
+    <ConsStatus>Def</ConsStatus>
+    <GMorphism name="id_Propositional.Prop" />
+  </DGLink>
+  <DGLink source="Base" target="Inc" linkid="2" id_source="0" id_target="3">
+    <Type>GlobalDefInc</Type>
+    <GMorphism name="id_Propositional.Prop" />
+  </DGLink>
+  <DGLink source="Base" target="Nc" linkid="3" id_source="0" id_target="4">
+    <Type>GlobalDefInc</Type>
+    <GMorphism name="id_Propositional.Prop" />
+  </DGLink>
+  <DGLink source="Base" target="Nm" linkid="4" id_source="0" id_target="5">
+    <Type>GlobalDefInc</Type>
+    <GMorphism name="id_Propositional.Prop" />
+  </DGLink>
+  <DGLink source="Base" target="Un" linkid="5" id_source="0" id_target="6">
+    <Type>GlobalDefInc</Type>
+    <GMorphism name="id_Propositional.Prop" />
+  </DGLink>
+</DGraph>

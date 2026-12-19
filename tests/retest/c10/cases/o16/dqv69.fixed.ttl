@@ -1,0 +1,92 @@
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix : <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix iso: <http://example.org/iso#> .
+@prefix ex: <http://example.org/ex#> .
+:myControlledVocabulary 
+    a dcat:Dataset ;
+    dcterms:title "My controlled vocabulary" 
+    .
+
+:myControlledVocabularyDistribution
+    a dcat:Distribution ;
+    dcat:downloadURL <http://www.example.org/files/myControlledVocabulary.ttl> ;
+    dcterms:title "SKOS/RDF distribution of my controlled vocabulary" ;
+    dcat:mediaType "text/turtle" ;
+    dcat:byteSize "190120"^^xsd:decimal 
+    .
+
+
+# definition of instances for some of the  metrics, dimensions and categories deployed
+# in qSKOS. 
+
+:numOfConceptsWithLabelConflicts 
+    a dqv:Metric;
+    skos:prefLabel "Conflicting concepts"@en ;
+    skos:definition "Number of concepts having conflicting labels"@en ;
+    dqv:expectedDataType xsd:interger ;
+    dqv:inDimension  :LabelConflicts 
+    .
+
+:numOfConceptsWithIncompleteLanguageCoverage
+    a dqv:Metric;
+    skos:prefLabel "Language incomplete concepts"@en ;
+    skos:definition "Number of concepts having an incomplete language coverage"@en ;
+    dqv:expectedDataType xsd:interger ;
+    dqv:inDimension  :incompleteLanguageCoverage .
+
+:LabelConflicts
+    a  dqv:Dimension;
+    skos:prefLabel "Label Conflicts"@en ;
+    skos:definition "Dimension corresponding to the label conflicts quality issue"@en ;
+    dqv:inCategory :labelingDocumentationIssues .
+
+:incompleteLanguageCoverage
+    a  dqv:Dimension;
+    skos:prefLabel "Incomplete Language Coverage"@en ;
+    skos:definition "Dimension corresponding to the incomplete language coverage      issue"@en ;
+    dqv:inCategory :labelingDocumentationIssues .
+
+:labelingDocumentationIssues
+    a  dqv:Category ;
+    skos:prefLabel "Labeling and Documentation Issues"@en ;
+    skos:definition "Category grouping labeling and documentation issues"@en 
+    . 
+
+
+:myDatasetDistribution
+    dqv:hasQualityMeasurement :measurement1, :measurement2
+    .
+
+:measurement1 
+    a dqv:QualityMeasurement ;
+    dqv:computedOn :myControlledVocabulary ;
+    dqv:isMeasurementOf :numOfConceptsWithMissingValues ;
+    dqv:value "1500"^^xsd:integer  
+    .
+
+:measurement2
+    a dqv:QualityMeasurement ;
+    dqv:computedOn :myControlledVocabulary ;
+    dqv:isMeasurementOf :numOfConceptsWithIncompleteLanguageCoverage ;
+    dqv:value "450"^^xsd:integer 
+    .
+
+

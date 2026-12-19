@@ -1,0 +1,24 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t16
+
+[Term]
+id: T:0000001
+name: x
+is_a: T:0000002 {src="one"}
+synonym: "ex" EXACT [] {note="first"}
+
+[Term]
+id: T:0000001
+is_a: T:0000002 {src="one"}
+synonym: "ex" EXACT [] {note="first"}
+
+[Term]
+id: T:0000002
+name: y
+
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': set(), 'unreserved': {}}
+ term 'T:0000001' name= 'x' def= None xrefs= [] superclasses= ['T:0000002']
+   synonym 'ex' EXACT None []
+ term 'T:0000002' name= 'y' def= None xrefs= [] superclasses= []

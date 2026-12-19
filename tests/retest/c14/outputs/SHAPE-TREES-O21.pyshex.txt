@@ -1,0 +1,8 @@
+== cases/O21-assignments.ttl node=<http://ex.org/#shape-no-focus> shape=<https://w3id.org/shapetrees#AssignmentShape>
+pyshex 0.9.0 O21-assignments.ttl conforms=False   Testing <http://ex.org/#shape-no-focus> against shape https://w3id.org/shapetrees#AssignmentShape     Triples:       <http://ex.org/#shape-no-focus>
+== cases/O21-assignments.ttl node=<http://ex.org/#focus-no-shape> shape=<https://w3id.org/shapetrees#AssignmentShape>
+pyshex 0.9.0 O21-assignments.ttl conforms=False   Testing <http://ex.org/#focus-no-shape> against shape https://w3id.org/shapetrees#AssignmentShape     Triples:       <http://ex.org/#focus-no-shape>
+== cases/O21-assignments.ttl node=<http://ex.org/#both> shape=<https://w3id.org/shapetrees#AssignmentShape>
+pyshex 0.9.0 O21-assignments.ttl conforms=True 
+== cases/O21-assignments.ttl node=<http://ex.org/#neither> shape=<https://w3id.org/shapetrees#AssignmentShape>
+pyshex 0.9.0 O21-assignments.ttl conforms=True 

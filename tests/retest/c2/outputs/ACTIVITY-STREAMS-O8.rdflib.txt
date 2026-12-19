@@ -1,0 +1,36 @@
+== Page: Vocab row vs owl.ttl
+ vocab Extends: Document
+ owl.ttl subClassOf: ['as:Object']
+== altitude
+ vocab: {'Domain': 'Object', 'Range': 'xsd:float', 'Functional': 'True'}
+ owl.ttl domain: ['as:Place'] range: ['http://www.w3.org/2001/XMLSchema#float'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['altitude']
+== replies
+ vocab: {'Domain': 'Object', 'Range': 'Collection', 'Functional': 'True'}
+ owl.ttl domain: ['as:Object'] range: ['as:Collection'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty'] label: ['replies']
+== formerType
+ vocab: {'Domain': 'Tombstone', 'Range': 'Object', 'Functional': 'False'}
+ owl.ttl domain: ['as:Tombstone'] range: ['as:Object'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['formerType']
+== accuracy
+ vocab: {'Domain': 'Place', 'Range': 'xsd:float [>= 0.0f, <= 100.0f]', 'Functional': 'True'}
+ owl.ttl domain: ['as:Place'] range: ['na519580cbeca41e68d609acac156b528b121'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['accuracy']
+== hreflang
+ vocab: {'Domain': 'Link', 'Range': '[BCP47] Language Tag', 'Functional': 'True'}
+ owl.ttl domain: ['as:Link'] range: ['http://www.w3.org/2001/XMLSchema#language'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['hreflang']
+== mediaType
+ vocab: {'Domain': 'Link | Object', 'Range': 'MIME Media Type', 'Functional': 'True'}
+ owl.ttl domain: ['union(as:Link | as:Object)'] range: ['http://www.w3.org/2001/XMLSchema#string'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty', 'http://www.w3.org/2002/07/owl#FunctionalProperty'] label: ['mediaType']
+== rel
+ vocab: {'Domain': 'Link', 'Range': '[RFC5988] or [HTML5] Link Relation'}
+ owl.ttl domain: ['as:Link'] range: ['http://www.w3.org/2001/XMLSchema#string'] types: ['http://www.w3.org/2002/07/owl#DatatypeProperty'] label: ['rel']
+== url
+ vocab: {'Domain': 'Object', 'Range': 'xsd:anyURI | Link'}
+ owl.ttl domain: ['as:Object'] range: ['union(as:Link | http://www.w3.org/2002/07/owl#Thing)'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty'] label: ['url']
+== relationship
+ vocab: {'Domain': 'Relationship', 'Range': 'Object'}
+ owl.ttl domain: ['as:Relationship'] range: ['http://www.w3.org/1999/02/22-rdf-syntax-ns#Property'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty'] label: ['relationship']
+== anyOf
+ vocab: {'Domain': 'Question', 'Range': 'Object | Link'}
+ owl.ttl domain: ['as:Question'] range: ['union(as:Object | as:Link)'] types: ['http://www.w3.org/2002/07/owl#ObjectProperty'] label: ['oneOf']
+== closed
+ vocab: {'Domain': 'Question', 'Range': 'Object | Link | xsd:dateTime | xsd:boolean'}
+ owl.ttl: term absent (no triples with subject as:closed)

@@ -1,0 +1,21 @@
+format-version: 1.4
+ontology: t11
+
+[Term]
+id: http://example.org/x
+name: url term
+is_a: https://example.org/y
+is_a: http:thing
+is_a: http://example.org/a:b
+
+[Term]
+id: https://example.org/y
+name: y
+
+[Term]
+id: http:thing
+name: prefixed-looking http id
+
+[Term]
+id: http://example.org/a:b
+name: ab

@@ -1,0 +1,35 @@
+N3-O9_shadow.n3 OK
+    @prefix : <http://example.org/>.
+    @prefix var: <http://www.w3.org/2000/10/swap/var#>.
+    
+    :g1 :holds {
+        _:sk_0 :q var:qu_2.
+    }.
+    :g2 :holds {
+        var:qu_4 :q var:qu_4.
+    }.
+    :g3 :holds {
+        _:sk_1 :q _:sk_2.
+    }.
+    :g4 :holds {
+        _:sk_3 :q _:sk_4.
+    }.
+    :g5 :holds {
+        _:sk_5 :q _:sk_5.
+    }.
+    
+N3-O9_shadow_rules.n3 OK
+    @prefix : <http://example.org/>.
+    @prefix var: <http://www.w3.org/2000/10/swap/var#>.
+    
+    :g3 :includesSelfLoop true.
+    :g1 :holds {
+        :zc :q var:qu_2.
+    }.
+    :g2 :holds {
+        var:qu_4 :q var:qu_4.
+    }.
+    :g3 :holds {
+        :zc :q :zc.
+    }.
+    

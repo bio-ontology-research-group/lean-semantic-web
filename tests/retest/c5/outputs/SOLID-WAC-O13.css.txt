@@ -1,0 +1,14 @@
+CSS 7.3.1: GET container /o2/ as text/turtle
+@prefix dc: <http://purl.org/dc/terms/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix posix: <http://www.w3.org/ns/posix/stat#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<> a ldp:Container, ldp:BasicContainer, ldp:Resource;
+    dc:modified "2026-12-19T08:53:43.503Z"^^xsd:dateTime;
+    posix:mtime 1797670423;
+    ldp:contains <r.txt>.
+<r.txt> a ldp:Resource, <http://www.w3.org/ns/iana/media-types/text/plain#Resource>;
+    dc:modified "2026-12-19T08:53:43.435Z"^^xsd:dateTime;
+    posix:mtime 1797670423;
+    posix:size 3.

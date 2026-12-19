@@ -1,0 +1,5 @@
+$ eyemind group_by_count.srl data.ttl
+PREFIX : <http://example.org/>
+
+1 :n 1 .
+2 :n 2 .

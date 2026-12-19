@@ -1,0 +1,6 @@
+== cases/O28-project-tree-javans.ttl
+VirtualIssueTree expects http://www.w3.org/ns/shapetrees#Container; plain RDF resource issue-1 -> valid=false message=Resource type RESOURCE is invalid. Expected http://www.w3.org/ns/shapetrees#Container
+VirtualTaskTree expects http://www.w3.org/ns/shapetrees#Resource; plain RDF resource issue-1 -> valid=true
+== cases/O28-project-tree-issue-as-resource.ttl
+VirtualIssueTree expects http://www.w3.org/ns/shapetrees#Resource; plain RDF resource issue-1 -> valid=true
+VirtualTaskTree expects http://www.w3.org/ns/shapetrees#Resource; plain RDF resource issue-1 -> valid=true

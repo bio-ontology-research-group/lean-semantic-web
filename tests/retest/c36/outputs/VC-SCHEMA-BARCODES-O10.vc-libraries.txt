@@ -1,0 +1,6 @@
+@digitalbazaar/vc 7.3.0 | type as in the spec examples: ["VerifiableCredential","JsonSchemaCredential"]: accepted
+@digitalcredentials/vc 10.0.2 | type as in the spec examples: ["VerifiableCredential","JsonSchemaCredential"]: accepted
+@digitalbazaar/vc 7.3.0 | type read literally: "JsonSchemaCredential" only: REJECTED: "type" must include `VerifiableCredential`.
+@digitalcredentials/vc 10.0.2 | type read literally: "JsonSchemaCredential" only: REJECTED: "type" must include `VerifiableCredential`.
+@digitalbazaar/vc 7.3.0 | type read literally, as array: ["JsonSchemaCredential"]: REJECTED: "type" must include `VerifiableCredential`.
+@digitalcredentials/vc 10.0.2 | type read literally, as array: ["JsonSchemaCredential"]: REJECTED: "type" must include `VerifiableCredential`.

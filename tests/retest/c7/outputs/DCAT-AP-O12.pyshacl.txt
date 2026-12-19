@@ -1,0 +1,52 @@
+@prefix : <http://data.europa.eu/r5r#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode <https://www.geonames.org/734077> ;
+                    sh:resultMessage "Node <https://www.geonames.org/734077> must conform to one or more shapes in :CountryRestriction , :PlaceRestriction , :ContinentRestriction , :GeoNamesRestrictionRegexURI" ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                    sh:sourceShape _:n5bdfffd850594e48a0cdc149a8706a1ab37 ;
+                    sh:value <https://www.geonames.org/734077> ] ;
+            sh:focusNode <http://ex.org/ds-https-www> ;
+            sh:resultMessage "Value does not conform to Shape [ rdf:type sh:NodeShape ; sh:or ( :CountryRestriction :PlaceRestriction :ContinentRestriction :GeoNamesRestrictionRegexURI ) ]. See details for more information." ;
+            sh:resultPath dct:spatial ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape _:n5bdfffd850594e48a0cdc149a8706a1ab36 ;
+            sh:value <https://www.geonames.org/734077> ],
+        [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode <http://sws.geonames.org/734077> ;
+                    sh:resultMessage "Node <http://sws.geonames.org/734077> must conform to one or more shapes in :CountryRestriction , :PlaceRestriction , :ContinentRestriction , :GeoNamesRestrictionRegexURI" ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                    sh:sourceShape _:n5bdfffd850594e48a0cdc149a8706a1ab37 ;
+                    sh:value <http://sws.geonames.org/734077> ] ;
+            sh:focusNode <http://ex.org/ds-http-sws> ;
+            sh:resultMessage "Value does not conform to Shape [ rdf:type sh:NodeShape ; sh:or ( :CountryRestriction :PlaceRestriction :ContinentRestriction :GeoNamesRestrictionRegexURI ) ]. See details for more information." ;
+            sh:resultPath dct:spatial ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape _:n5bdfffd850594e48a0cdc149a8706a1ab36 ;
+            sh:value <http://sws.geonames.org/734077> ] .
+_:N363b19b556a24207a6da4055edf82704 rdf:first :GeoNamesRestrictionRegexURI ;
+    rdf:rest () .
+_:N445eb049a3d44c5398035bb1af1b4ae9 rdf:first :ContinentRestriction ;
+    rdf:rest _:N363b19b556a24207a6da4055edf82704 .
+_:N452fdc17596d41ea9a7f3a7b7ddb8c9f rdf:first :CountryRestriction ;
+    rdf:rest ( :PlaceRestriction :ContinentRestriction :GeoNamesRestrictionRegexURI ) .
+_:N4deab99b09854a5f971c9c4f708e5599 a sh:NodeShape ;
+    sh:or ( :CountryRestriction :PlaceRestriction :ContinentRestriction :GeoNamesRestrictionRegexURI ) .
+_:n5bdfffd850594e48a0cdc149a8706a1ab36 sh:description "A non managed concept is used to indicate a spatial description, check if a corresponding exists" ;
+    sh:node _:N4deab99b09854a5f971c9c4f708e5599 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:spatial ;
+    sh:severity sh:Warning .
+_:n5bdfffd850594e48a0cdc149a8706a1ab37 a sh:NodeShape ;
+    sh:or _:N452fdc17596d41ea9a7f3a7b7ddb8c9f .

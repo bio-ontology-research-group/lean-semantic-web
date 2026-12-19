@@ -1,0 +1,16 @@
+# curie_map:
+#   FOODON: http://purl.obolibrary.org/obo/FOODON_
+#   KF_FOOD: https://kewl-foodie.inc/food/
+#   orcid: https://orcid.org/
+#   owl: http://www.w3.org/2002/07/owl#
+#   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+#   rdfs: http://www.w3.org/2000/01/rdf-schema#
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+# license: https://creativecommons.org/licenses/by/4.0/
+# mapping_set_description: Manually curated alignment of KEWL FOODIE INC internal food
+#   and nutrition database with Food Ontology (FOODON). Intended to be used for ontological
+#   analysis and grouping of KEWL FOODIE INC related data.
+# mapping_set_id: https://w3id.org/sssom/tutorial/example1.sssom.tsv
+

@@ -1,0 +1,16 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<#ImageLogicalSource>
+ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "images.json" ] ;
+ rml:iterator "$.Images[*]" ; rml:referenceFormulation rml:JSONPath .
+<#ImageTriplesMap>
+ rml:logicalSource <#ImageLogicalSource> ;
+ rml:subjectMap [ rml:template "http://data.example.com/image/{$.ID}" ] ;
+ rml:predicateObjectMap [ rml:predicate ex:hasThumbnail ;
+   rml:objectMap [ rml:parentTriplesMap <#ThumbnailTriplesMap> ] ] .
+<#ThumbnailTriplesMap>
+ rml:logicalSource <#ImageLogicalSource> ;
+ rml:subjectMap [ rml:reference "$.Thumbnail.Url" ; rml:termType rr:IRI ] .

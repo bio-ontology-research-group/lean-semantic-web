@@ -1,0 +1,16 @@
+== SOLID-AUTH-O2: policy with only allOf matchers, all of them satisfied
+library applyPolicy(allOf=[A,B], anyOf=[])      -> true
+6.4 bullets read literally (no anyOf -> false)  -> false
+== SOLID-AUTH-O10: IRI equality, case differs (clientApplicationY vs ClientApplicationY)
+matcher client ex:clientApplicationY -> true
+matcher client ex:ClientApplicationY -> false
+matcher issuer ex:IdentityProviderZ  -> false
+== SOLID-AUTH-O11: context with two clients (spec 3.1.1) and target attribute
+context.client = [c1,c2], matcher client c1 -> false
+context.client = [c1,c2], matcher client PublicClient -> true
+matcher with agent=PublicAgent plus a (non-library) target attribute naming another resource -> true
+matcher with ONLY a target attribute -> false
+== SOLID-AUTH-O14: acp:vc
+matcher vc [ex:FamilyMember], context.vc = [ex:FamilyMember] (a type IRI only, nothing verified) -> true
+matcher vc [ex:FamilyMember], context.vc = [ex:Other] -> false
+matcher vc [ex:FamilyMember], context.vc absent -> false

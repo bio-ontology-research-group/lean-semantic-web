@@ -1,0 +1,19 @@
+rdflib 7.6.0 pyoxigraph 0.5.14
+
+== original vs graph with remove _:b1
+  triples: 7 vs 5
+  rdflib isomorphic: False
+  [rdflib SPARQL] original entails reduced: True; reduced entails original: True; equivalent: True
+  [pyoxigraph SPARQL] original entails reduced: True; reduced entails original: True; equivalent: True
+
+== original vs graph with remove _:b2 (its triples only)
+  triples: 7 vs 4
+  rdflib isomorphic: False
+  [rdflib SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False
+  [pyoxigraph SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False
+
+== original vs graph with remove _:b2 and _:b3
+  triples: 7 vs 3
+  rdflib isomorphic: False
+  [rdflib SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False
+  [pyoxigraph SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False

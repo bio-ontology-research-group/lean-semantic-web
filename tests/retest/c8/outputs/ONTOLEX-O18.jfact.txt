@@ -1,0 +1,6 @@
+loaded cases/ontolex-core.owl
+loaded cases/ONTOLEX-O18.ttl
+merged axioms=543 logical=90
+jfact consistent=true
+jfact entailed type http://example.org/o18#launch_sense_ontomap http://example.org/o18#HasSomeReference = true
+jfact entailed op http://example.org/o18#launch_sense_ontomap http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/product = false

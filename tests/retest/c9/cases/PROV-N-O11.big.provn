@@ -1,0 +1,4 @@
+document
+  prefix ex <http://example.org/>
+  entity(ex:e1, [ex:label = "x\U0001F600y"])
+endDocument

@@ -1,0 +1,7 @@
+[["openId = {clientProfiles only}", {"openId":{"clientProfiles":{"p1":{"createAuthorizationRequest":"x"}}}}],
+ ["openId = {createAuthorizationRequest only}", {"openId":{"createAuthorizationRequest":"x"}}],
+ ["openId = {authorizationRequest only}", {"openId":{"authorizationRequest":{"client_id":"c"}}}],
+ ["openId = {createAuthorizationRequest and authorizationRequest}", {"openId":{"createAuthorizationRequest":"x","authorizationRequest":{"client_id":"c"}}}],
+ ["openId = {createAuthorizationRequest and clientProfiles}", {"openId":{"createAuthorizationRequest":"x","clientProfiles":{"p1":{"createAuthorizationRequest":"x"}}}}],
+ ["openId = {} (nothing)", {"openId":{}}],
+ ["openId = {unrelated: 1}", {"openId":{"unrelated":1}}]]

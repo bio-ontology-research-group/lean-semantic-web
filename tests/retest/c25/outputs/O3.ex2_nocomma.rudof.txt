@@ -1,0 +1,8 @@
+╭───────────────────────────┬────────────────────────────┬────────┬──────────────────────╮
+│ Node                      │ Shape                      │ Status │ Summary              │
+├───────────────────────────┼────────────────────────────┼────────┼──────────────────────┤
+│ <http://data.example/#n1> │ <http://schema.example/S2> │ OK     │ Shape passed <http:… │
+╰───────────────────────────┴────────────────────────────┴────────┴──────────────────────╯
+
+<http://data.example/#n1>@<http://schema.example/S2> OK
+  Shape passed <http://data.example/#n1>@<http://schema.example/S2>

@@ -1,0 +1,12 @@
+Reading file file://<work>/cases/o18e.dol
+Analyzing library o18e
+logic OWL serialization Manchester
+Analyzing spec Onto1
+Analyzing spec Onto2
+Analyzing alignment VAlignment
+Analyzing network N
+Analyzing spec VAlignedOntology
+hets-server: No entry for 1:Onto1
+CallStack (from HasCallStack):
+  error, called at ./Static/AnalysisStructured.hs:644:33 in main:Static.AnalysisStructured
+exit=1

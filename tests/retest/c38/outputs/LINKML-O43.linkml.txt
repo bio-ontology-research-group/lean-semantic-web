@@ -1,0 +1,19 @@
+### gen-jsonld-context (relevant keys)
+age -> {"@type": "xsd:integer", "@id": "schema:age"}
+friend -> {"@type": "@id", "@id": "schema:knows"}
+boss -> {"@type": "@id", "@id": "schema:employer"}
+Person -> {"@id": "schema:Person"}
+id -> "@id"
+### rdflib JSON-LD: instance + that context -> triples
+<https://example.org/o43/p1> <http://schema.org/age> "30"^^<http://www.w3.org/2001/XMLSchema#integer>
+<https://example.org/o43/p1> <http://schema.org/employer> <https://example.org/o43/p3>
+<https://example.org/o43/p1> <http://schema.org/knows> <https://example.org/o43/p2>
+<https://example.org/o43/p1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person>
+<https://example.org/o43/p2> <http://schema.org/age> "31"^^<http://www.w3.org/2001/XMLSchema#integer>
+### gen-rdf/linkml-convert (RDF from the same data)
+ex:p1 schema1:age 30 ;
+	schema1:employer ex:p3 ;
+	schema1:knows ex:p2 ;
+	a schema1:Person .
+ex:p2 schema1:age 31 ;
+	a schema1:Person .

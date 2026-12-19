@@ -1,0 +1,4 @@
+base64pad of 100 bytes: length 137 contains newline: False
+b'MeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA=='
+decode 'MaGVsbG8gaGVsbG8gaGVsbG8gaGVsbG8=': base64pad -> hex 68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f text b'hello hello hello hello'
+decode 'MaGVsbG8g\r\naGVsbG8g\r\naGVsbG8g\r\naGVsbG8=': ERROR DecodingError: Failed to decode multibase data: substring not found

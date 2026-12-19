@@ -1,0 +1,2 @@
+PREFIX duv: <http://www.w3.org/ns/duv#>
+ASK { { ?s duv:hasUsage ?o } UNION { ?s a duv:Usage } }

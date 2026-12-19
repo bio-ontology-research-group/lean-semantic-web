@@ -1,0 +1,12 @@
+{
+    "@id": "https://w3id.org/ro/terms/test#",
+    "@type": "DefinedTermSet",
+    "name": "Namespace for workflow testing metadata",
+    "url": "https://github.com/ResearchObject/ro-terms/tree/master/test",
+},
+{ 
+    "@id": "#hasTestVocabulary",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary" },
+    "hasArtifact": {"@id": "https://w3id.org/ro/terms/test#"}
+}

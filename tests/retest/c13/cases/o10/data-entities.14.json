@@ -1,0 +1,12 @@
+{
+  "@id": "http://example.com/another-crate/",
+  "@type": "Dataset",
+  "conformsTo": { "@id": "https://w3id.org/ro/crate" },
+  "subjectOf": { "@id": "http://example.com/another-crate/ro-crate-metadata.json" }
+},
+{
+  "@id": "http://example.com/another-crate/ro-crate-metadata.json",
+  "@type": "CreativeWork",
+  "encodingFormat": "application/ld+json",
+  "sdDatePublished": "2024-08-22T23:57:03+01:00"
+}

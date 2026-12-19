@@ -1,0 +1,6 @@
+# z3 Z3 version 5.5.0 - 64 bit on cases/BFO-O2.printed.smt2
+printed formula + (precedes c c):
+unsat
+# z3 Z3 version 5.5.0 - 64 bit on cases/BFO-O2.antisym.smt2
+antisymmetric reading + (precedes c c):
+sat

@@ -1,0 +1,36 @@
+Reading file file://<work>/cases/o22a.dol
+Analyzing library o22a
+logic CASL
+Analyzing spec S1
+Analyzing spec G
+Analyzing spec B
+Analyzing spec C
+Writing file: <work>/cases/gen/o22a.pp.dol
+Writing file: <work>/cases/gen/o22a.graph.dot
+Writing file: <work>/cases/gen/o22a_B.th
+Writing file: <work>/cases/gen/o22a_C.th
+Writing file: <work>/cases/gen/o22a_G.th
+Writing file: <work>/cases/gen/o22a_S1.th
+Writing file: <work>/cases/gen/o22a_gn_n3.th
+exit=0
+--- pretty-printed result
+library o22a
+
+logic CASL
+
+spec S1 =
+     sort  s
+end
+
+spec G =
+     S1
+end
+
+spec B =
+     sort  t
+end
+
+spec C =
+     S1
+and  sort  t
+end

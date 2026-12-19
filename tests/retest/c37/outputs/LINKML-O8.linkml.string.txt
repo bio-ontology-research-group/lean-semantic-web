@@ -1,0 +1,6 @@
+# schema o8_string.yaml : linkml gen-python + yaml_loader + json_dumper
+type of i.height.unit value: extended_str | str: cm | == 'cm': True
+json: {"value": 170.2, "unit": "cm"}
+# linkml-validate
+No issues found
+pydantic unit: 'cm' | dump: {'value': '170.2', 'unit': 'cm'}

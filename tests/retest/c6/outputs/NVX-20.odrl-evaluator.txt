@@ -1,0 +1,8 @@
+# odrl-evaluator 0.6.0: occurrences of 'violat' in the rule set and the vocabularies
+1652:	skos:definition "Failure is an abstract property that defines the violation (or unmet) relationship between Rules."@en ;
+2302:	skos:note "The remedy property expresses an agreed Duty that must be fulfilled in case that a Prohibition has been violated by being exercised."@en .
+# states it emits for a prohibition whose action is requested (see NVX-19 prohibition run):
+cr:activationState cr:Active
+cr:attemptState cr:Attempted
+cr:satisfactionState cr:Satisfied
+# (no controlState, deonticState, violated or fulfilled in the rule set)

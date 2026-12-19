@@ -1,0 +1,6 @@
+== N3-O16_impliedBy.n3
+@prefix : <http://example.org/> .
+
+:rex a :Loved .
+:fifi a :Loved .
+exit 0

@@ -1,0 +1,7 @@
+python json types: {'i': 'int', 'f': 'float', 'e': 'float', 'e2': 'float', 'frac': 'float', 'big': 'int'}
+pyld big -> [{"@value": 12345678901234567890}]
+pyld e -> [{"@value": 1000.0}]
+pyld e2 -> [{"@value": 1000.0}]
+pyld f -> [{"@value": 1000.0}]
+pyld frac -> [{"@value": 1.5}]
+pyld i -> [{"@value": 1000}]

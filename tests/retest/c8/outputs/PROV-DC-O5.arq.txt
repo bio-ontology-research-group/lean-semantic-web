@@ -1,0 +1,4 @@
+## arq, data PROV-DC-O5-data
+12
+## arq, data PROV-DC-O5-data-only-isReplacedBy
+0

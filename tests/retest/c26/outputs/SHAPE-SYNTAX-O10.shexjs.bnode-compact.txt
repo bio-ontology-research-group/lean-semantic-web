@@ -1,0 +1,8 @@
+Error: file://./cases/SHAPE-SYNTAX-O10(1): Parse error on line 1:
+...://data.example/n1>@_:S, <http://data.ex
+-----------------------^
+Expecting 'START', 'GT_NOT', 'GT_OPT', 'APPINFO_COLON', 'IRIREF', 'PNAME_LN', 'PNAME_NS', got 'BLANK_NODE_LABEL'
+
+    at <work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:623:30
+    at Generator.next (<anonymous>)
+    at fulfilled (<work>/newdefects/shex/npm/node_modules/@shexjs/cli/lib/validate.js:73:58)

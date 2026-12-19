@@ -1,0 +1,1 @@
+<http://example.org/s> <http://example.org/vocab#markup> "\n <span xmlns:ex='http://example.org/vocab#' xmlns:fb='http://www.facebook.com/2008/fbml' xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#' xmlns='http://www.w3.org/1999/xhtml'><fb:user uid='12345'>The User</fb:user></span>\n "^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .

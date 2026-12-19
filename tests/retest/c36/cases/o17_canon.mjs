@@ -1,0 +1,20 @@
+// VC-SCHEMA-BARCODES-O17: canonicalize Example 21's PDF417 with protectedComponentIndex "uggAg" and compare with Examples 8 and 26.
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {aamva} from '@digitalbazaar/pdf417-dl-canonicalizer';
+const bytes = new Uint8Array(fs.readFileSync(new URL('./example21.bin', import.meta.url)));
+const doc = await aamva.parse({data: bytes, selector: {componentIndex: 'uggAg'}});
+const canon = new TextDecoder().decode(aamva.canonicalize({document: doc}));
+const hash = await aamva.hash({document: doc});
+const sha = s => [...crypto.createHash('sha256').update(s).digest()];
+const ex8 = 'DACJOHN\nDAQF987654321\nDCSSMITH\n';
+const ex26 = 'DACJOHN\nDAQ987654321\nDCSSMITH\n';
+const spec = [188,38,200,146,227,213,90,250,50,18,126,254,47,177,91,23,64,129,104,223,136,81,116,67,136,125,137,165,117,63,152,207];
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+console.log('canonicalizer output for the scanned PDF417 :', JSON.stringify(canon));
+console.log('Example 8 string                            :', JSON.stringify(ex8), ' equal:', canon === ex8);
+console.log('Example 26 string                           :', JSON.stringify(ex26), ' equal:', canon === ex26);
+console.log('library hash == printed bytes (Ex 8 and 26) :', eq([...hash], spec));
+console.log('SHA-256 of Example 8 string  == printed bytes:', eq(sha(ex8), spec));
+console.log('SHA-256 of Example 26 string == printed bytes:', eq(sha(ex26), spec));
+console.log('SHA-256 of Example 26 string                 :', JSON.stringify(sha(ex26)));

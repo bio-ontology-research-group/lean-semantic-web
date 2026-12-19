@@ -1,0 +1,10 @@
+@prefix : <http://example.org/o16#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+<http://example.org/o16> a owl:Ontology .
+skos:Concept a owl:Class .
+ontolex:lexicalizedSense a owl:ObjectProperty . ontolex:evokes a owl:ObjectProperty . ontolex:canonicalForm a owl:ObjectProperty . ontolex:writtenRep a owl:DatatypeProperty .
+:financial_assets a skos:Concept ; ontolex:lexicalizedSense :financial_assets_lex .
+:financial_assets_lex a ontolex:LexicalEntry ; ontolex:evokes :financial_assets ; ontolex:canonicalForm :financial_assets_form .
+:financial_assets_form ontolex:writtenRep "financial assets" .

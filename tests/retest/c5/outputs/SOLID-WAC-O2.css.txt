@@ -1,0 +1,10 @@
+PUT /o2/r.txt -> 201
+PUT /o2/r.txt.acl -> 201
+Access-only user: GET /o2/r.txt as alice -> 403
+Access-only user: GET /o2/r.txt as bob -> 200
+Access-only user: PUT /o2/r.txt as alice -> 403
+Access-only user: GET /o2/r.txt.acl as alice -> 403
+-- WAC-Allow header for alice and bob:
+Access-Control-Expose-Headers: Accept-Patch,Accept-Post,Accept-Put,Allow,Content-Range,ETag,Last-Modified,Link,Location,Updates-Via,WAC-Allow,Www-Authenticate
+Access-Control-Expose-Headers: Accept-Patch,Accept-Post,Accept-Put,Allow,Content-Range,ETag,Last-Modified,Link,Location,Updates-Via,WAC-Allow,Www-Authenticate
+WAC-Allow: user="read"

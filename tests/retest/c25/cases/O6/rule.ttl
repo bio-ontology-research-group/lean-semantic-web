@@ -1,0 +1,16 @@
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:alice a ex:Parent ; ex:children ex:bob ; rdfs:label "Alice" .
+ex:bob rdfs:label "Bob" .
+ex:children rdfs:label "the property itself" .
+
+ex:S a sh:NodeShape ; sh:targetNode ex:alice ;
+  sh:rule
+   # as printed in 6.5: sh:nodes with the bare IRI ex:children
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:asWritten ;
+     sh:object [ sh:nodes ex:children ; sh:path rdfs:label ] ] ,
+   # repaired: sh:nodes is a path expression
+   [ a sh:TripleRule ; sh:subject sh:this ; sh:predicate ex:repaired ;
+     sh:object [ sh:nodes [ sh:path ex:children ] ; sh:path rdfs:label ] ] .

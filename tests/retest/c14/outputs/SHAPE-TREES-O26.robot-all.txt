@@ -1,0 +1,18 @@
+== shapetrees-vocab reasoner=HermiT
+(exit 0)
+== shapetrees-vocab reasoner=JFact
+(exit 0)
+== shapetrees-vocab reasoner=ELK
+(exit 0)
+== shapetrees-vocab reasoner=Whelk
+(exit 0)
+== O26-vocab-plus-distinct reasoner=HermiT
+2026-12-19 12:33:24,599 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+(exit 1)
+== O26-vocab-plus-distinct reasoner=JFact
+2026-12-19 12:33:25,805 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+(exit 1)
+== O26-vocab-plus-distinct reasoner=ELK
+(exit 0)
+== O26-vocab-plus-distinct reasoner=Whelk
+(exit 0)

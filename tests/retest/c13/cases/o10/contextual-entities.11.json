@@ -1,0 +1,19 @@
+{
+  "@type": "CreativeWork",
+  "@id": "ro-crate-metadata.json",
+  "identifier": "ro-crate-metadata.json",
+  "about": {
+    "@id": "./"
+  },
+  "license": {
+    "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+},
+{
+  "@id": "./",
+  "@type": "Dataset",
+  "...": "...",
+  "license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

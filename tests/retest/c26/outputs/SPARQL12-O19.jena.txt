@@ -1,0 +1,6 @@
+interleaved.rq: rows(1)=[s=<http://example.org/a>]
+one.rq: rows(1)=[s=<http://example.org/a>]
+two_diff.rq: rows(1)=[s=<http://example.org/a>]
+two_diff_tt.rq: rows(1)=[r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>]
+two_diff_tt_rev.rq: rows(1)=[r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>]
+two_same.rq: rows(1)=[s=<http://example.org/a>]

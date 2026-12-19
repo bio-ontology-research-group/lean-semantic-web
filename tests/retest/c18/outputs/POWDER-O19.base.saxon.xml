@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><powder xmlns="http://www.w3.org/2007/05/powder#" xmlns:ex="http://example.org/vocab#">
+<attribution>
+  <issuedby src="http://authority.example.org/company.rdf#me"/>
+  <aboutregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(example\.org)(\:([0-9]+))?\/</aboutregex>
+</attribution>
+<dr>
+  <iriset><includeregex>\:\/\/(([^\/\?\#]*)\@)?([^\:\/\?\#\@]+\.)?(square\.example\.org)(\:([0-9]+))?\/</includeregex></iriset>
+  <descriptorset><ex:shape>square</ex:shape></descriptorset>
+  <tagset><tag>box</tag></tagset>
+</dr>
+</powder>

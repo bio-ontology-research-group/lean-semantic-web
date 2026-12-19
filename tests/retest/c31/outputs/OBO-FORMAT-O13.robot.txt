@@ -1,0 +1,7 @@
+--- ROBOT functional-syntax output (axioms and annotations only; line breaks and control characters inside values shown escaped) ---
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")\n
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "x")
+SubClassOf(Annotation(<http://www.geneontology.org/formats/oboInOwl#alpha> "1") Annotation(<http://www.geneontology.org/formats/oboInOwl#beta> "2") <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000002>)
+SubClassOf(Annotation(<http://www.geneontology.org/formats/oboInOwl#delta> "4") Annotation(<http://www.geneontology.org/formats/oboInOwl#gamma> "3") <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000003>)\n
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000002> "y")\n
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000003> "z")\n\n\n)

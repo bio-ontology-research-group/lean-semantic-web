@@ -1,0 +1,10 @@
+format-version: 1.4
+ontology: t22
+
+[Term]
+id: T:0000001
+name: a
+def: "a definition" [X:1, X:2, X:3]
+xref: X:1 "first"
+xref: X:2
+xref: X:3 {source="s"}

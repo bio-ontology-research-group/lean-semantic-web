@@ -1,0 +1,51 @@
+# JS @digitalbazaar/cborld 8.1.0: occurrences of processingModel / codec identifier strings (xsd-date, xsd-date-time, multibase) in lib/
+(exit 0)
+# lib/codecs file names:
+Base58DidUrlDecoder.js
+Base58DidUrlEncoder.js
+CborldDecoder.js
+CborldEncoder.js
+ContextDecoder.js
+ContextEncoder.js
+DataUrlDecoder.js
+DataUrlEncoder.js
+HttpUrlDecoder.js
+HttpUrlEncoder.js
+MultibaseDecoder.js
+MultibaseEncoder.js
+UrlDecoder.js
+UrlEncoder.js
+UuidUrnDecoder.js
+UuidUrnEncoder.js
+ValueDecoder.js
+ValueEncoder.js
+XsdDateDecoder.js
+XsdDateEncoder.js
+XsdDateTimeDecoder.js
+XsdDateTimeEncoder.js
+
+# Python cborld 1.0.0:
+(exit 0)
+base58_did_url_decoder.py
+base58_did_url_encoder.py
+cborld_encoder.py
+context_decoder.py
+context_encoder.py
+data_url_decoder.py
+data_url_encoder.py
+http_url_decoder.py
+http_url_encoder.py
+__init__.py
+multibase_decoder.py
+multibase_encoder.py
+__pycache__
+url_decoder.py
+url_encoder.py
+uuid_urn_decoder.py
+uuid_urn_encoder.py
+value_decoder.py
+value_encoder.py
+xsd_date_decoder.py
+xsd_date_encoder.py
+xsd_date_time_decoder.py
+xsd_date_time_encoder.py

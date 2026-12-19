@@ -1,0 +1,6 @@
+# shex-validate (ShEx.js) schema=cases/fhir/mod.shex data=cases/O18-B-underscore-class.ttl node=<http://example.org/fhir/MedicationRequest/MR321> shape=MedicationRequest
+Failure node http://example.org/fhir/MedicationRequest/MR321 shape MedicationRequest
+TypeMismatch on 22-rdf-syntax-ns#type http://hl7.org/fhir/_MedicationRequest
+  NodeConstraintViolation
+    ValueSetMismatch
+ClosedShapeViolation 22-rdf-syntax-ns#type http://hl7.org/fhir/_MedicationRequest

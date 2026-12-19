@@ -1,0 +1,58 @@
+# python o12_run.py o12_functional_form.yaml
+class Person slots: ['id', 'name', 'height', 'age', 'knows', 'job']
+all_slots: ['date_of_birth', 'id', 'knows', 'name', 'occupation']
+class_slots(Person): ['id', 'name', 'height', 'age', 'knows', 'job']
+  id defined
+  name defined
+  height NOT defined
+  age NOT defined
+  knows defined
+  job NOT defined
+exit: 0
+# linkml-lint o12_functional_form.yaml
+Traceback (most recent call last):
+  File "<work>/newdefects/new-linkml/venv/bin/linkml-lint", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml/linter/cli.py", line 137, in main
+    for problem in report:
+                   ^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml/linter/linter.py", line 189, in lint
+    for problem in rule.check(schema_view, fix=fix):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml/linter/rules.py", line 275, in check
+    for slot in schema_view.class_induced_slots(class_name):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml_runtime/utils/schemaview.py", line 2025, in class_induced_slots
+    return [self.induced_slot(sn, class_name, imports=imports) for sn in self.class_slots(class_name)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml_runtime/utils/schemaview.py", line 1876, in induced_slot
+    raise ValueError(msg)
+ValueError: No such slot height as an attribute of Person ancestors or as a slot definition in the schema
+./cases/o12_functional_form.yaml
+  warning  Schema maps prefix 'org' to namespace 'http://example.org/organization/' instead of namespace 'http://www.w3.org/ns/org#'  (canonical_prefixes)
+  error    Slot 'height' from class 'Person' not found in schema 'slots' declaration.  (no_undeclared_slots)
+  error    Slot 'age' from class 'Person' not found in schema 'slots' declaration.  (no_undeclared_slots)
+  error    Slot 'job' from class 'Person' not found in schema 'slots' declaration.  (no_undeclared_slots)
+exit: 1
+# gen-json-schema o12_functional_form.yaml
+ValueError: No such slot height as an attribute of Person ancestors or as a slot definition in the schema
+exit: 1
+# gen-python o12_functional_form.yaml
+ValueError: File "o12_functional_form.yaml", line 14, col 11 Class "Person" - unknown slot: "height"
+exit: 1
+# gen-pydantic o12_functional_form.yaml
+ValueError: No such slot height as an attribute of Person ancestors or as a slot definition in the schema
+exit: 1

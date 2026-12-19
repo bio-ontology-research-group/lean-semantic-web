@@ -1,0 +1,3 @@
+http://example.com/p%EE%80%80q?x=a%EE%80%80b#f%EE%80%80g
+http://example.com/p%E2%80%8Eq?x=a%E2%80%8Eb
+http://example.com/p%C3%A9q?x=a%C3%A9b

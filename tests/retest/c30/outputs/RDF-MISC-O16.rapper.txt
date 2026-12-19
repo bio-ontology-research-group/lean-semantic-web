@@ -1,0 +1,20 @@
+== O16_datatype_variants.json
+<http://e/s> <http://e/p> "plain" .
+<http://e/s> <http://e/p> "explicit"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://e/s> <http://e/p> "hi"@en .
+<http://e/s> <http://e/p> "42"^^<http://www.w3.org/2001/XMLSchema#integer> .
+exit=0
+== O16_lang_and_datatype.json
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          w3.org/2001/XMLSchema#string"} ]} } 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O16_lang_and_datatype.json json content
+exit=1
+== O16_lang_and_integer.json
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+          3.org/2001/XMLSchema#integer"} ]} } 
+                     (right here) ------^
+rapper: Error - URI http://base/ - YAJL error: parse error: client cancelled parse via callback return value
+rapper: Failed to parse file O16_lang_and_integer.json json content
+exit=1

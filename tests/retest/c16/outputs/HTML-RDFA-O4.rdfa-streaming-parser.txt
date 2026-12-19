@@ -1,0 +1,1 @@
+<http://example.org/s> <http://example.org/drawing> "<span xmlns:ex=\"http://example.org/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">one</span><span xmlns:ex=\"http://example.org/\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">two</span>"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .

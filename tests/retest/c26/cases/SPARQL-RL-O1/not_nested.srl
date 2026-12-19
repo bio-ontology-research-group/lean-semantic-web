@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+RULE { ?x :nb ?v } WHERE { ?x :p ?v . NOT { ?x :q ?w . NOT { ?x :p 1 } } }

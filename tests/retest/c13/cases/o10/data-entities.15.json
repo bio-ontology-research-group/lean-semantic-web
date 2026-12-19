@@ -1,0 +1,13 @@
+{
+  "@id": "https://doi.org/10.48546/workflowhub.workflow.26.1",
+  "@type": "Dataset",
+  "conformsTo": [
+    { "@id": "https://w3id.org/ro/crate" },
+    { "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"}
+  ]
+},
+{ "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0",
+  "@type": ["CreativeWork", "Profile"],
+  "name": "Workflow RO-Crate Profile",
+  "version": "1.0"
+}

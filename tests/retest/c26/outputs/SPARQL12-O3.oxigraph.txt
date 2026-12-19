@@ -1,0 +1,3 @@
+nested_bnode.rq: rows(1)=['x=<http://example.org/a>']
+plain_bnode.rq: rows(2)=['x=<http://example.org/a2>', 'x=<http://example.org/a>']
+plain_var.rq: rows(1)=['x=<http://example.org/a>']

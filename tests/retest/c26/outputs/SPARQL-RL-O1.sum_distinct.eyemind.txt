@@ -1,0 +1,2 @@
+$ eyemind sum_distinct.srl data.ttl
+eyemind: Expected variable, got DISTINCT at cases/SPARQL-RL-O1/sum_distinct.srl:2:79

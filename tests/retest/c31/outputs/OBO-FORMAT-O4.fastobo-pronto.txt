@@ -1,0 +1,14 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t4
+
+[Term]
+id: T:0000001
+name: a\nb	cWd,e\\fqg
+def: "line1\nline2	tabWsp \"q\" colon: bang! comma, backslash\\ qq" []
+
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': set(), 'unreserved': {}}
+ term 'T:0000001' name= 'a\nb\tcWd,e\\fqg' def= 'line1\nline2\ttabWsp "q" colon: bang! comma, backslash\\ qq' xrefs= [] superclasses= []
+NameClause 'a\nb\tcWd,e\\fqg'
+DefClause 'line1\nline2\ttabWsp "q" colon: bang! comma, backslash\\ qq'

@@ -1,0 +1,29 @@
+@prefix report: <https://w3id.org/force/compliance-report#>.
+@prefix cr: <https://w3id.org/force/compliance-report#>.
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<urn:uuid:74472f7e-e7e2-e83f-66c1-66d49a57181a> a cr:ConstraintReport;
+    cr:constraint _:b3_e_n3_MINUS_0_1;
+    cr:constraintLeftOperand "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:constraintOperator odrl:lt;
+    cr:constraintRightOperand "2030-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:f6038c70-b070-c45b-2bf5-cc16e853ff6e> a cr:PolicyReport;
+    <http://purl.org/dc/terms/created> "2026-12-19T10:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+    cr:policy ex:policy;
+    cr:policyRequest ex:request;
+    cr:ruleReport <urn:uuid:7f34d876-545e-b645-7a46-9f920214dd5a>.
+<urn:uuid:7f34d876-545e-b645-7a46-9f920214dd5a> a cr:ProhibitionReport;
+    cr:attemptState cr:Attempted;
+    cr:rule ex:proh;
+    cr:ruleRequest ex:reqProh;
+    cr:premiseReport <urn:uuid:74472f7e-e7e2-e83f-66c1-66d49a57181a>, <urn:uuid:56f3c83f-c84e-580d-73ff-6d418c6a4853>, <urn:uuid:1db0e994-d135-653d-1f7b-a19adc4408ea>, <urn:uuid:9d53de30-1ebc-2145-6ed5-b079ea76073e>.
+<urn:uuid:56f3c83f-c84e-580d-73ff-6d418c6a4853> a cr:TargetReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:1db0e994-d135-653d-1f7b-a19adc4408ea> a cr:PartyReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:9d53de30-1ebc-2145-6ed5-b079ea76073e> a cr:ActionReport;
+    cr:satisfactionState cr:Satisfied.
+<urn:uuid:7f34d876-545e-b645-7a46-9f920214dd5a> cr:activationState cr:Active.
+

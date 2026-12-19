@@ -1,0 +1,23 @@
+Reading file file://<work>/cases/ndg10.dol
+Analyzing library ndg10
+logic Propositional
+Analyzing spec A
+file://<work>/cases/ndg10.dol:3.14-3.26:
+### Warning:
+signature difference could not be computed using full one
+Analyzing spec B
+file://<work>/cases/ndg10.dol:4.14-4.26:
+### Warning:
+signature difference could not be computed using full one
+Analyzing network N
+Writing file: <work>/cases/gen/ndg10.graph.dot
+Writing file: <work>/cases/gen/ndg10.xml
+Writing file: <work>/cases/gen/ndg10_A.th
+Writing file: <work>/cases/gen/ndg10_B.th
+exit=0
+--- nodes and edges
+0 [id=0, label="A", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/g
+1 [id=1, label="B", style=filled, fontsize=12, fontname=Helvetica, fillcolor="/g
+--- xml node names
+6:  <DGNode name="A" range="file://./cases/ndg10.dol:3.1-3.28" id="0" internal="false" ref
+16:  <DGNode name="B" range="file://./cases/ndg10.dol:4.1-4.28" id="1" internal="false" re

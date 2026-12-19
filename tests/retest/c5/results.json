@@ -1,0 +1,454 @@
+{
+ "SOLID-WAC-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "three groups (hasMember, member, untyped hasMember) used in acl:agentGroup",
+   "text": "@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.\n<#hasMember>  a vcard:Group; vcard:hasMember <http://example.org/alice#me>.\n<#member>     a vcard:Group; vcard:member    <http://example.org/bob#me>.\n<#untyped>    vcard:hasMember <http://example.org/carol#me>.",
+   "file": "cases/wac/o1-groups.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "Only the group that lists its people with vcard:hasMember gave access (alice 200); the group using vcard:member gave nobody access (bob 403); the group without a vcard:Group type still worked (carol 200).",
+    "output": "group #hasMember: GET /o1/r-hasMember.txt as alice -> 200\ngroup #member: GET /o1/r-member.txt as bob -> 403\ngroup #untyped: GET /o1/r-untyped.txt as carol -> 200",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server (solid-server)",
+    "version": "6.0.0",
+    "behaviour": "Same: only vcard:hasMember members get access; vcard:member is ignored; the vcard:Group type is not required.",
+    "output": "== alice: O1 group #hasMember: GET /o1/r-hasMember.txt as alice -> 200\n== bob: O1 group #member: GET /o1/r-member.txt as bob -> 403\nO1 group #untyped: GET /o1/r-untyped.txt as carol -> 200",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both servers read group members with vcard:hasMember, as WAC section 4.3 says, and ignore vcard:member, which the acl ontology comment names."
+ },
+ "SOLID-WAC-O2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Authorization with acl:mode acl:Access only, plus a control user with acl:Read",
+   "text": "@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#o> a acl:Authorization; acl:agent <http://example.org/admin#me>; acl:accessTo <http://localhost:3155/o2/r.txt>; acl:mode acl:Read, acl:Write, acl:Control.\n<#a> a acl:Authorization; acl:agent <http://example.org/alice#me>; acl:accessTo <http://localhost:3155/o2/r.txt>; acl:mode acl:Access.\n<#b> a acl:Authorization; acl:agent <http://example.org/bob#me>;   acl:accessTo <http://localhost:3155/o2/r.txt>; acl:mode acl:Read.",
+   "file": "cases/wac/o2-r.acl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "A user whose only mode is acl:Access can neither read nor write the resource; the user with acl:Read can read.",
+    "output": "Access-only user: GET /o2/r.txt as alice -> 403\nAccess-only user: PUT /o2/r.txt as alice -> 403\nAccess-only user: GET /o2/r.txt as bob -> 200",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server (solid-server)",
+    "version": "6.0.0",
+    "behaviour": "Same: acl:Access grants nothing, neither read nor write.",
+    "output": "== alice: O2 acl:Access-only/Read: GET /o2/r.txt as alice -> 403\n== alice: O2 acl:Access-only/Write: PUT /o2/r.txt as alice -> 403\n== bob: O2 acl:Access-only/Read: GET /o2/r.txt as bob -> 200",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both servers treat acl:Access as granting nothing, which agrees with the WAC note but not with the second ASK query of the evaluation algorithm, which would match it for every required mode."
+ },
+ "SOLID-WAC-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "container ACL: alice has acl:accessTo only, bob has acl:default only; child resource has no ACL",
+   "text": "@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#o> a acl:Authorization; acl:agent <http://example.org/admin#me>; acl:accessTo <http://localhost:3155/o3/>; acl:default <http://localhost:3155/o3/>; acl:mode acl:Read, acl:Write, acl:Control.\n<#a> a acl:Authorization; acl:agent <http://example.org/alice#me>; acl:accessTo <http://localhost:3155/o3/>; acl:mode acl:Read.\n<#b> a acl:Authorization; acl:agent <http://example.org/bob#me>;   acl:default  <http://localhost:3155/o3/>; acl:mode acl:Read.",
+   "file": "cases/wac/o3-dir.acl"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "acl:accessTo-only applies to the container itself and not to its members; acl:default-only applies to the members and not to the container.",
+    "output": "container itself: GET /o3/ as alice -> 200\nmember via inheritance: GET /o3/c1.ttl as alice -> 403\ncontainer itself: GET /o3/ as bob -> 403\nmember via inheritance: GET /o3/c1.ttl as bob -> 200",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server (solid-server)",
+    "version": "6.0.0",
+    "behaviour": "Same split: accessTo covers only the container, default covers only the members.",
+    "output": "== alice: O3 container itself: GET /o3/ as alice -> 200\n== alice: O3 member by inheritance: GET /o3/c1.ttl as alice -> 403\n== bob: O3 container itself: GET /o3/ as bob -> 403\n== bob: O3 member by inheritance: GET /o3/c1.ttl as bob -> 200",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both servers give the same answer where the text is silent: accessTo applies to the container only, default only to inherited members."
+ },
+ "SOLID-WAC-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "container /o9/c/ exists; request /o9/c (no slash) and POST to missing and to slash-less URIs",
+   "text": "PUT /o9/c/ (container)\nGET/HEAD /o9/c\nPOST /o9/none  (nothing there)\nPOST /o9/none/\nPOST /o9/c   (container URI without slash)\nPOST /o9/c/",
+   "file": "run-o9.sh"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "GET on the slash-less container URI gives 404 (no redirect); POST to a URI with nothing gives 404; yet POST to the slash-less container URI creates a resource (201).",
+    "output": "GET /o9/c (no slash) as admin:\nHTTP/1.1 404 Not Found\nPOST nonexistent /o9/none: POST /o9/none as admin -> 404\nPOST container /o9/c (no slash): POST /o9/c as admin -> 201",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server (solid-server)",
+    "version": "6.0.0",
+    "behaviour": "GET on the slash-less container URI gives a 301 redirect; POST to a URI with nothing gives 404; but POST to the slash-less container URI also creates a resource (201), not 404.",
+    "output": "HTTP/1.1 301 Moved Permanently\nPOST /o9/none -> 404\nPOST /o9/c -> 201",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Only the GET answer differs (404 versus the allowed 301); both accept a POST to the slash-less container URI although a resource without its own representation should give 404.",
+  "summary": "One server redirects the slash-less container URI and the other answers 404, and both nevertheless accept POST there with 201 instead of the 404 of section 5.3."
+ },
+ "SOLID-WAC-O11": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "storage root and root ACL; users with full control, read only, and nothing",
+   "text": "@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#o> a acl:Authorization; acl:agent <http://example.org/admin#me>; acl:accessTo </>; acl:default </>; acl:mode acl:Read, acl:Write, acl:Append, acl:Control.\n<#r> a acl:Authorization; acl:agent <http://example.org/alice#me>; acl:accessTo </>; acl:mode acl:Read.",
+   "file": "run-o11.sh"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "Never answers 405: DELETE of the root gives 403 even to the user with full control; DELETE of the root ACL by the user with control succeeds (205); others get 403 or 401.",
+    "output": "DELETE storage root: DELETE / as admin -> 403\nDELETE storage root: DELETE / as anonymous -> 401\nDELETE root ACL: DELETE /.acl as alice -> 403\nDELETE root ACL: DELETE /.acl as admin -> 205",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server (solid-server)",
+    "version": "6.0.0",
+    "behaviour": "Root ACL: the user with control gets 405, the others 403 or 401 (authorization checked before 405). DELETE of the root itself fails with 500 for every user, anonymous included.",
+    "output": "== alice: O11 DELETE root ACL: DELETE /.acl as alice -> 403\n== anonymous: O11 DELETE root ACL: DELETE /.acl as anonymous -> 401\n== admin: O11 DELETE root ACL: DELETE /.acl as admin -> 405\n== anonymous: O11 DELETE storage root: DELETE / as anonymous -> 500",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "B",
+  "difference": "The Community server deletes the root ACL and refuses the root with 403, while the Node server answers 405 to an authorized user and 403 or 401 to the others.",
+  "summary": "One server ignores the 405 rule for the root ACL and the other applies authorization first and 405 second, so the unstated order is visible (the root itself gave 500 in the Node server)."
+ },
+ "SOLID-WAC-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "container listing: which stat namespace the servers emit",
+   "text": "GET <container> with Accept: text/turtle",
+   "file": "outputs/SOLID-WAC-O13.css.txt"
+  },
+  "impls": [
+   {
+    "tool": "Community Solid Server",
+    "version": "7.3.1",
+    "behaviour": "Describes children with the namespace http://www.w3.org/ns/posix/stat# (with the hash), not the table's form without it.",
+    "output": "@prefix posix: <http://www.w3.org/ns/posix/stat#>.\n    posix:size 3.",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node Solid Server (solid-server)",
+    "version": "6.0.0",
+    "behaviour": "Same: uses the namespace with the trailing hash.",
+    "output": "@prefix stat: <http://www.w3.org/ns/posix/stat#>.\n    stat:size 29 .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both servers use the stat namespace with the hash, silently repairing the table of the Solid Protocol, which prints it without the hash."
+ },
+ "TREE-LDES-O2": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "overview page with two collections, each with one tree:view (client started on the overview URL)",
+   "text": "@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> .\n<http://localhost:3157/s2/collA> a ldes:EventStream ; tree:view <http://localhost:3157/s2/vA> .\n<http://localhost:3157/s2/collB> a ldes:EventStream ; tree:view <http://localhost:3157/s2/vB> .",
+   "file": "cases/tree/s2/overview"
+  },
+  "impls": [
+   {
+    "tool": "ldes-client (new)",
+    "version": "0.6.2",
+    "behaviour": "Stops with an error: no single applicable tree:view found.",
+    "output": "2026-12-19T09:02:29.089Z {ldes-client} [Client] error: Did not find exactly one applicable tree:view predicate, which is required to interpret the LDES. If you are targeting a tree:view directly, use the '--url-is-view' option.\nError: No applicable tree:view found",
+    "cluster": "A"
+   },
+   {
+    "tool": "@treecg/actor-init-ldes-client (older, Comunica based)",
+    "version": "4.0.9",
+    "behaviour": "Silently emits nothing and ends without an error (its result file is empty).",
+    "output": "",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One client reports an error, the other ends silently with nothing, so what to do with several collections in the starting document is not fixed.",
+  "summary": "A start document naming two collections is rejected with an error by one client and silently produces nothing in the other, so TREE section 3 leaves this case open."
+ },
+ "TREE-LDES-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "sequence path (rdfs:label [sh:alternativePath rdfs:comment]) as printed, against the intended list form",
+   "text": "@prefix ex: <http://example.org/>. @prefix sh: <http://www.w3.org/ns/shacl#>. @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.\nex:S a sh:NodeShape ; sh:targetNode ex:good, ex:bad ;\n  sh:property [ sh:path ( rdfs:label [ sh:alternativePath rdfs:comment ] ) ; sh:minCount 1 ] .",
+   "file": "cases/shacl/o4-written.ttl"
+  },
+  "impls": [
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Rejects the printed path with an error: an alternative path needs at least two items. The intended form with a list of two is accepted.",
+    "output": "EXCEPTION: ReportableRuntimeError List of SHACL alternate paths must have at least two path items.\nconforms: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-validate-shacl",
+    "version": "0.7.0",
+    "behaviour": "Also fails on the printed path (the object of sh:alternativePath is not a list); the list form validates.",
+    "output": "EXCEPTION: alternativePath.list is not a function or its return value is not iterable\nconforms: true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both SHACL validators refuse the tree:path example as printed and accept the list form, so the example is not a valid SHACL path."
+ },
+ "TREE-LDES-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "relations LessThan / GreaterThanOrEqualTo a zone-less xsd:dateTime 2024-01-01T10:00:00; client run with different process time zones",
+   "text": "@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://localhost:3157/t1/root> a tree:Node ;\n  tree:relation [ a tree:LessThanRelation ; tree:node <http://localhost:3157/t1/before> ; tree:path dct:created ; tree:value \"2024-01-01T10:00:00\"^^xsd:dateTime ] ,\n                [ a tree:GreaterThanOrEqualToRelation ; tree:node <http://localhost:3157/t1/after> ; tree:path dct:created ; tree:value \"2024-01-01T10:00:00\"^^xsd:dateTime ] .\n<http://localhost:3157/t1/coll> tree:member ex:m0 .\nex:m0 dct:created \"2023-06-01T00:00:00Z\"^^xsd:dateTime .",
+   "file": "cases/tree/t1/root"
+  },
+  "impls": [
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2 (TZ=Pacific/Kiritimati, UTC+14)",
+    "behaviour": "With --after 12:00Z it skips the 'before' page; with --before 08:00Z it fetches both pages and emits the member of both.",
+    "output": "## ldes-client 0.6.2 with process time zone TZ=Pacific/Kiritimati, option --after 2024-01-01T12:00:00Z; relations: LessThan / GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00\npages requested: /t1/coll /t1/root /t1/after ",
+    "cluster": "A"
+   },
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2 (TZ=UTC)",
+    "behaviour": "Same run with the machine zone UTC: --before 08:00Z now skips the 'after' page and emits only the old member.",
+    "output": "## ldes-client 0.6.2 with process time zone TZ=UTC, option --before 2024-01-01T08:00:00Z; relations: LessThan / GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00\npages requested: /t1/coll /t1/root /t1/before /t1/after ",
+    "cluster": "B"
+   },
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2 (TZ=Etc/GMT+12, UTC-12)",
+    "behaviour": "With --after 12:00Z it now fetches the 'before' page as well and emits members from both pages.",
+    "output": "## ldes-client 0.6.2 with process time zone TZ=Etc/GMT+12, option --after 2024-01-01T12:00:00Z; relations: LessThan / GreaterThanOrEqualTo the zone-less value 2024-01-01T10:00:00\npages requested: /t1/coll /t1/root /t1/before /t1/after ",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The same client on the same data fetches different pages and emits different members depending only on the time zone of the machine, because a dateTime without zone is read in local time.",
+  "summary": "A zone-less xsd:dateTime in a relation is read in the machine's own time zone by this client (the --default-timezone option does not touch it), so the pages followed change with the time zone; only one TREE client handles time values, so this is a single-tool result."
+ },
+ "TREE-LDES-O7": {
+  "effect": "untestable",
+  "reason": "No tool evaluates the relation: ldes-client 0.6.2 handles only equal/less/greater/in-between relations, @treecg/actor-init-ldes-client 4.0.9 with tree-metadata-extraction 1.2.1 only lists the relation name as a constant, and @comunica/actor-extract-links-tree 0.8.0 has no geospatial code (greps in the installs); no TREE geospatial client was found on npm.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source TREE client evaluates tree:GeospatiallyContainsRelation, so the argument order cannot be observed."
+ },
+ "TREE-LDES-O8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "tree:search blocks with zoom/tile values 0, float, negative and string",
+   "text": "@prefix tree: <https://w3id.org/tree#> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> . @prefix ex: <http://example.org/> .\nex:n a tree:Node ; tree:search ex:tileZeroInteger, ex:tileFloat, ex:tileNegative, ex:tileString .\nex:tileZeroInteger tree:zoom 0 ; tree:longitudeTile 0 ; tree:latitudeTile 0 .\nex:tileFloat tree:zoom \"0.5\"^^xsd:float ; tree:longitudeTile \"1.0\"^^xsd:float ; tree:latitudeTile \"1.0\"^^xsd:float .\nex:tileNegative tree:zoom -3 ; tree:longitudeTile -1 ; tree:latitudeTile -1 .\nex:tileString tree:zoom \"abc\" ; tree:longitudeTile \"x\" ; tree:latitudeTile \"y\" .",
+   "file": "cases/tree/o8-tiles.ttl"
+  },
+  "impls": [
+   {
+    "tool": "@treecg/tree-metadata-extraction (inside actor-init-ldes-client)",
+    "version": "1.2.1 / 4.0.9",
+    "behaviour": "Accepts and passes on every value unchanged: zero, floats, negatives and even text; it checks nothing about positive integers.",
+    "output": "       \"@value\": \"0\",\n       \"@value\": \"0.5\",\n       \"@value\": \"-3\",\n       \"@value\": \"abc\",",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only TREE library that reads tile parameters does no check, so zoom 0 is accepted and the conflict with 'positive integers' has no visible effect; no tile client was found."
+ },
+ "TREE-LDES-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "vocabulary file plus TREE 8.2.2 example (tree:remainingItems on a relation)",
+   "text": "@prefix tree: <https://w3id.org/tree#> . @prefix ex: <http://example.org/> .\n# the TREE 8.2.2 example shape: tree:remainingItems on a relation\nex:rel a tree:GreaterThanRelation ; tree:node ex:n2 ; tree:remainingItems 7 .\nex:n2 a tree:Node .\n# tiles: tree:zoom with an integer\nex:search tree:zoom 3 .",
+   "file": "cases/tree/o9-data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib + owlrl (RDFS closure)",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "Using the published vocabulary file, a relation with tree:remainingItems is inferred to be a tree:Node as well, because the file puts the domain on tree:Node, while the document puts it on tree:Relation.",
+    "output": "vocabulary file: domain of tree:remainingItems = [rdflib.term.URIRef('https://w3id.org/tree#Node')]\nvocabulary file: range of tree:zoom = ['http://www.w3.org/2001/XMLSchema#float']\nafter RDFS entailment, types of ex:rel (a relation, per TREE 8.2.2): ['tree:GreaterThanRelation', 'tree:Node', 'tree:Relation']\nis ex:rel inferred a tree:Node?  True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "A reasoner following the vocabulary file derives that a relation is a node, which the document's own text does not say."
+ },
+ "TREE-LDES-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "collection with two tree:shape statements and one member",
+   "text": "<coll> a ldes:EventStream ; tree:view <page> ; tree:shape <S1> , <S2> .\n<S1> a sh:NodeShape ; sh:property [ sh:path ex:a ] .\n<S2> a sh:NodeShape ; sh:property [ sh:path ex:b ] .",
+   "file": "cases/tree/sh2/coll"
+  },
+  "impls": [
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2",
+    "behaviour": "Logs an error that at most one shape is expected (matching TREE 'exactly one'), then still emits the member.",
+    "output": "2026-12-19T09:04:09.787Z {ldes-client} [getShape] error: Expected at most one shape id, found 2\n<http://example.org/m1> <http://example.org/a> \"A-value\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "@treecg/actor-init-ldes-client",
+    "version": "4.0.9",
+    "behaviour": "Accepts two shapes without complaint and emits the member.",
+    "output": "<http://example.org/m1> <http://example.org/a> \"A-value\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One client complains about the second tree:shape (TREE says exactly one), the other accepts it silently (LDES says combine them with sh:and); neither changes the emitted member quads.",
+  "summary": "Two tree:shape statements draw an error from one client and nothing from the other, and neither client combines them with sh:and, so the two documents are not reconciled in practice."
+ },
+ "TREE-LDES-O12": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "start page I is both a collection (I tree:view vA) and a view (other tree:view I)",
+   "text": "@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> .\n<http://localhost:3157/s4/i> a ldes:EventStream ; tree:view <http://localhost:3157/s4/vA> .\n<http://localhost:3157/s4/other> a ldes:EventStream ; tree:view <http://localhost:3157/s4/i> .\n<http://localhost:3157/s4/other> tree:member ex:mI .\nex:mI dct:created \"2024-01-01T00:00:00Z\" ; ex:from \"page I itself (I used as view)\" .",
+   "file": "cases/tree/s4/i"
+  },
+  "impls": [
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2",
+    "behaviour": "Uses the LDES order: takes I as the view first and reads only the member on page I; the view vA is not followed.",
+    "output": "<http://example.org/mI> <http://purl.org/dc/terms/created> \"2024-01-01T00:00:00Z\" .\n<http://example.org/mI> <http://example.org/from> \"page I itself (I used as view)\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "@treecg/actor-init-ldes-client",
+    "version": "4.0.9",
+    "behaviour": "Does both: reads the member on page I and also follows the view vA, emitting its member.",
+    "output": "<http://example.org/mI> <http://purl.org/dc/terms/created> \"2024-01-01T00:00:00Z\";\n<http://example.org/mA4> <http://purl.org/dc/terms/created> \"2024-01-02T00:00:00Z\";",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The new client stops at the first matching pattern, the older one follows both; a second test with two views of one collection also shows the new client warning and taking only the first.",
+  "summary": "When both initialization patterns of TREE 3 and LDES 3.1 match, one client emits only the page's own members and the other also follows the collection's view."
+ },
+ "TREE-LDES-O13": {
+  "effect": "untestable",
+  "reason": "Looked for software that evaluates ldes:fullLogDuration / ldes:startingFrom or a safe buffer: ldes-client 0.6.2 only lists the retention policies and flags empty ones, @treecg/actor-init-ldes-client 4.0.9 has no retention code (grep finds none of the terms in either install), and the Java LDES server needs a database and uses different retention terms, so was not installed.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No available client evaluates LDES retention policies or applies a safe buffer."
+ },
+ "TREE-LDES-O14": {
+  "effect": "untestable",
+  "reason": "Looked for software that evaluates ldes:fullLogDuration / ldes:startingFrom or a safe buffer: ldes-client 0.6.2 only lists the retention policies and flags empty ones, @treecg/actor-init-ldes-client 4.0.9 has no retention code (grep finds none of the terms in either install), and the Java LDES server needs a database and uses different retention terms, so was not installed.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No available client evaluates LDES retention policies or applies a safe buffer."
+ },
+ "TREE-LDES-O16": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "TPF server with two self-loop triples, query { ?s ?p ?s }",
+   "text": "@prefix ex: <http://example.org/>.\nex:a ex:p ex:a .\nex:a ex:p ex:b .\nex:b ex:q ex:b .\nex:b ex:q ex:c .\nex:c ex:p ex:a .",
+   "file": "cases/tpf/data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Comunica query-sparql (TPF client) against ldf-server",
+    "version": "5.6.0 / 2.2.5",
+    "behaviour": "Returns exactly the two self-loop triples, so the repeated variable is handled correctly (by filtering on the client).",
+    "output": "[\n{\"s\":\"http://example.org/a\",\"p\":\"http://example.org/p\"},\n{\"s\":\"http://example.org/b\",\"p\":\"http://example.org/q\"}\n]",
+    "cluster": "A"
+   },
+   {
+    "tool": "ldf-client against ldf-server",
+    "version": "2.0.5 / 2.2.5",
+    "behaviour": "Returns the same two answers.",
+    "output": "[\n{\"?s\":\"http://example.org/a\",\"?p\":\"http://example.org/p\"},\n{\"?s\":\"http://example.org/b\",\"?p\":\"http://example.org/q\"}\n]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both TPF clients answer the repeated-variable pattern { ?s ?p ?s } correctly against a real TPF server, so the open editor's note has no visible effect."
+ },
+ "TREE-LDES-O20": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "page (TriG) with tree:member in the default graph and member quads in two named graphs",
+   "text": "default graph: <coll> tree:member ex:m1 . ex:m1 ex:inDefaultGraph \"d\" .\nGRAPH ex:graphG1 { ex:m1 dct:created ... ; ex:inGraphG1 \"g1\" ; ex:rel ex:o1 . ex:o1 ex:objectInGraphG1 \"o1-g1\" }\nGRAPH ex:graphG2 { ex:m1 ex:inGraphG2 \"g2\" . ex:o1 ex:objectInGraphG2 \"o1-g2\" }",
+   "file": "cases/tree/g1/page.trig"
+  },
+  "impls": [
+   {
+    "tool": "ldes-client",
+    "version": "0.6.2",
+    "behaviour": "Emits only the default-graph quad of the member; quads about the member in other named graphs and about the object o1 are dropped (also when the tree:member statement itself is in a named graph).",
+    "output": "<http://example.org/m1> <http://example.org/inDefaultGraph> \"d\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "@treecg/actor-init-ldes-client",
+    "version": "4.0.9",
+    "behaviour": "Emits quads from all graphs: the member's quads and the object o1's quads, each with their graph.",
+    "output": "<http://example.org/m1> <http://example.org/inDefaultGraph> \"d\" .\n<http://example.org/m1> <http://example.org/inGraphG1> \"g1\" <http://example.org/graphG1> .\n<http://example.org/o1> <http://example.org/objectInGraphG1> \"o1-g1\" <http://example.org/graphG1> .\n<http://example.org/o1> <http://example.org/objectInGraphG2> \"o1-g2\" <http://example.org/graphG2> .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "One client keeps only default-graph quads for the member, the other keeps quads of every graph.",
+  "summary": "TREE 4 does not say which graph the member quads come from, and the two clients differ: one takes only the default graph, the other all graphs."
+ }
+}

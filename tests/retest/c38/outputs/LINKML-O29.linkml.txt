@@ -1,0 +1,23 @@
+--- gen-owl, class IRIs after parsing
+https://w3id.org/linkml/examples/personNamedThing
+https://w3id.org/linkml/examples/personPerson
+--- gen-jsonld-context (prefix and class term)
+   },
+   "@context": {
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "linkml": "https://w3id.org/linkml/",
+      "person": {
+         "@id": "https://w3id.org/linkml/examples/person",
+         "@prefix": true
+      },
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+         "@id": "vital_status"
+      },
+      "NamedThing": {
+         "@id": "NamedThing"
+      },
+      "Person": {
+--- gen-shacl
+2:@prefix person: <https://w3id.org/linkml/examples/person> .
+11:	sh:targetClass person:NamedThing .
+17:	sh:targetClass person:Person .

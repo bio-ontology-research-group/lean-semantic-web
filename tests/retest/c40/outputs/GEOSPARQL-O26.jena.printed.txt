@@ -1,0 +1,3 @@
+f=http://example.org/ApplicationSchema#A 
+f=http://example.org/ApplicationSchema#B 
+f=http://example.org/ApplicationSchema#D 

@@ -1,0 +1,1 @@
+v="{\"type\":\"Polygon\",\"coordinates\":[]}"^^http://www.opengis.net/ont/geosparql#geoJSONLiteral 

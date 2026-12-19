@@ -1,0 +1,15 @@
+xmlschema 4.3.2 elementpath 5.1.4
+"12" cast as t:V  =>  12
+"123" cast as t:V  =>  123
+"-123" cast as t:V  =>  -123
+"-100000" cast as t:V  =>  -100000
+"12" cast as t:W  =>  12
+"123" cast as t:W  =>  ERROR ElementPathValueError: 'cast' expression at line 1, column 7: [err:FORG0001] failed validating '123' with XsdPatternFacets(['-?\\d\\d']):
+
+Reason: value doesn't match any pattern of ['-?\\d\\d']
+
+Schema component:
+
+  <xs:pa
+"123" castable as t:V  =>  True
+"123" castable as t:W  =>  False

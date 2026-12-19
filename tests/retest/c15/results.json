@@ -1,0 +1,443 @@
+{
+ "WOT-TD-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 29 as a full Thing Description",
+   "text": "{\"@context\":\"https://www.w3.org/2022/wot/td/v1.1\",\"title\":\"Electric Drive\",\n\"securityDefinitions\":{\"nosec_sc\":{\"scheme\":\"nosec\"}},\"security\":\"nosec_sc\",\n\"links\":[{\"rel\":\"item\",\"href\":\"coaps://motor1.example.com\",\"type\":\" application/td+json\"},\n{\"rel\":\"item\",\"href\":\"coaps://motor2.example.com\",\"type\":\" application/td+json\"}]}",
+   "file": "cases/o11.td.json"
+  },
+  "impls": [
+   {
+    "tool": "TD JSON Schema with python-jsonschema",
+    "version": "4.26.0",
+    "behaviour": "Accepts the description as valid; the link type is only required to be a string.",
+    "output": "jsonschema 4.26.0\no11.td.json VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "TD JSON Schema with ajv",
+    "version": "8.20.0",
+    "behaviour": "Accepts it as valid.",
+    "output": "o11.td.json ajv 8.20.0 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot td-tools (parseTD)",
+    "version": "0.9.0",
+    "behaviour": "Parses it and hands the link type on unchanged, including the leading space.",
+    "output": "node-wot td-tools 0.9.0 parseTD link types: [\" application/td+json\",\" application/td+json\"]",
+    "cluster": "A"
+   },
+   {
+    "tool": "content-type (npm media type parser)",
+    "version": "1.0.5",
+    "behaviour": "Ignores the leading space and reads the type as application/td+json.",
+    "output": "content-type npm 1.0.5\n\" application/td+json\" -> {\"parameters\":{},\"type\":\"application/td+json\"}\n\"application/td+json\" -> {\"parameters\":{},\"type\":\"application/td+json\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python standard library email.message",
+    "version": "3.12.12",
+    "behaviour": "Ignores the leading space and reads the type as application/td+json.",
+    "output": "python stdlib email.message 3.12.12 ' application/td+json' -> get_content_type: application/td+json\npython stdlib email.message 3.12.12 'application/td+json' -> get_content_type: application/td+json",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The stray space in the examples is harmless: the schema validators accept the link, and the media type parsers strip the space; only a raw string comparison, which node-wot would pass on unchanged, would miss the match."
+ },
+ "WOT-TD-O13": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Three properties with one bare form each, no op",
+   "text": "{\"@context\":\"https://www.w3.org/2022/wot/td/v1.1\",\"title\":\"DefaultOps\",\"securityDefinitions\":{\"nosec_sc\":{\"scheme\":\"nosec\"}},\"security\":\"nosec_sc\",\n \"properties\":{\n  \"rw\":{\"type\":\"string\",\"forms\":[{\"href\":\"http://example.com/rw\"}]},\n  \"ro\":{\"type\":\"string\",\"readOnly\":true,\"forms\":[{\"href\":\"http://example.com/ro\"}]},\n  \"wo\":{\"type\":\"string\",\"writeOnly\":true,\"forms\":[{\"href\":\"http://example.com/wo\"}]}}}",
+   "file": "cases/o13.td.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot core (ProtocolHelpers.getPropertyOpValues)",
+    "version": "core 0.9.2 / td-tools 0.9.0",
+    "behaviour": "Derives the default operations of a form from the enclosing property's readOnly and writeOnly flags, not from the class and term name alone.",
+    "output": "property rw readOnly= false writeOnly= false -> default ops: [\"writeproperty\",\"readproperty\"]\nproperty ro readOnly= true writeOnly= false -> default ops: [\"readproperty\"]\nproperty wo readOnly= false writeOnly= true -> default ops: [\"writeproperty\"]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one implementation that computes default operations makes them depend on the enclosing property (read-write, read-only, write-only give different defaults), as Table 31 says and not as the plain 'class name and term' function of section 5.2 says; the default content type of additional responses is not implemented in node-wot, so only the Form part could be tested."
+ },
+ "WOT-TD-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 58 with rel extends, then with tm:extends",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"title\":\"Smart Lamp Control\",\"links\":[{\"rel\":\"extends\",\"href\":\"http://example.com/BasicOnOffTM\",\"type\":\"application/tm+json\"}],\"properties\":{\"status\":{\"tm:ref\":\"http://example.com/LampTM.tm.jsonld#/properties/status\"},\"dimming\":{\"tm:ref\":\"http://example.com/LampWithDimmingTM.tm.jsonld#/properties/dim\"}}}",
+   "file": "cases/ex58.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers.getPartialTDs)",
+    "version": "0.9.0",
+    "behaviour": "With the link relation extends nothing is inherited: the link stays a plain link and the onOff property of the extended model is missing. With tm:extends the property is inherited and the link is removed.",
+    "output": "    \"rel\": \"extends\",\n== same with tm:extends\n   \"onOff\": {",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As the audit says, Example 58 as printed does not extend Example 53: node-wot only treats tm:extends as an extension link, so the derived description has no onOff property, whereas the same model with tm:extends inherits it."
+ },
+ "WOT-TD-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 66 extending Example 54 (maximum 100 widened to 200)",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"links\":[{\"rel\":\"tm:extends\",\"href\":\"http://example.com/SmartControlLampTM\",\"type\":\"application/tm+json\"}],\"properties\":{\"dim\":{\"maximum\":200}}}",
+   "file": "cases/ex66.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers.getPartialTDs)",
+    "version": "0.9.0",
+    "behaviour": "Overwrites the maximum with 200 without any warning or error; it never checks the 'SHOULD NOT widen' rule.",
+    "output": "    \"title\": \"Dimming level\",\n    \"type\": \"integer\",\n    \"minimum\": 0,\n    \"maximum\": 200",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only Thing Model implementation found accepts Example 66 and silently widens the range, so the 'SHOULD NOT overwrite so that valid values become invalid' rule is not enforced and the contradiction with the example has no visible effect."
+ },
+ "WOT-TD-O16": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 66 derived to a Thing Description",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"links\":[{\"rel\":\"tm:extends\",\"href\":\"http://example.com/SmartControlLampTM\",\"type\":\"application/tm+json\"}],\"properties\":{\"dim\":{\"maximum\":200}}}",
+   "file": "cases/ex66.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers.getPartialTDs)",
+    "version": "0.9.0",
+    "behaviour": "The derived description keeps the inherited title 'Smart Lamp Control with Dimming' and the dim title 'Dimming level', unlike the printed Example 67.",
+    "output": "  \"title\": \"Smart Lamp Control with Dimming\",\n    \"title\": \"Dimming level\",",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Running the derivation gives different titles than the 'expected' Example 67 prints, so the printed example is not what the implementation produces."
+ },
+ "WOT-TD-O19": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 64 Thing Model and its placeholder map",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"title\":\"Thermostate No. {{THERMOSTATE_NUMBER}}\",\"version\":\"{{VERSION_INFO}}\",\"base\":\"mqtt://{{MQTT_BROKER_ADDRESS}}\",\"properties\":{\"temperature\":{\"description\":\"Shows the current temperature value\",\"type\":\"number\",\"minimum\":-20,\"maximum\":\"{{THERMOSTATE_TEMPERATURE_MAXIMUM}}\",\"observable\":\"{{THERMOSTATE_TEMPERATURE_OBSERVABLE}}\"}}}\n{\"THERMOSTATE_NUMBER\":4,\"MQTT_BROKER_ADDRESS\":\"192.168.178.72:1883\",\"THERMOSTATE_TEMPERATURE_MAXIMUM\":47.7,\"THERMOSTATE_TEMPERATURE_OBSERVABLE\":true,\"VERSION_INFO\":{\"instance\":\"1.0.1\",\"model\":\"2.0.0\"}}",
+   "file": "cases/ex64.tm.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers.getPartialTDs)",
+    "version": "0.9.0",
+    "behaviour": "Replaces the tm:ThingModel type by Thing (as the example prints) instead of just removing it; -20 stays -20 since a JSON parser cannot tell -20 from -20.0.",
+    "output": "  \"@type\": \"Thing\",\n  \"title\": \"Thermostate No. 4\",\n    \"maximum\": 47.7,\n    \"observable\": true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation produces the '@type': 'Thing' that the example shows, not the bare removal that section 9.4 literally asks for, and -20.0 versus -20 cannot be told apart after JSON parsing; the version member given as a placeholder was dropped, which is unrelated to this defect."
+ },
+ "WOT-TD-O20": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Thing Model title with two placeholders",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"title\":\"{{A}} and {{B}}\"}",
+   "file": "cases/o20.tm.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers.getPartialTDs)",
+    "version": "0.9.0",
+    "behaviour": "Treats {{A}} and {{B}} as two separate placeholders and replaces each by its value.",
+    "output": "  \"title\": \"first and second\",",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation uses a non-greedy pattern and substitutes both placeholders separately; the quoted pattern itself, run in the JavaScript and Python regular expression engines, matches the whole text as one placeholder named 'A}} and {{B' (kept in the saved regex output)."
+ },
+ "WOT-TD-O21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Both tabs of Example 68, forms pointed at a local CoAP server",
+   "text": "tab 1: property form {href}; action form {href}; event form {href, cov:methodName GET, subprotocol cov:observe}\ntab 2: property form {op, href, cov:methodName GET, contentType}; action form {href, cov:methodName POST, op, contentType}; event form {href, subprotocol cov:observe, op, contentType}",
+   "file": "cases/o21-coap.cjs"
+  },
+  "impls": [
+   {
+    "tool": "node-wot binding-coap client against a local coap 1.6.0 server",
+    "version": "0.9.2",
+    "behaviour": "Sends the identical requests (GET status, POST toggle, observe GET on the event) for both tabs, and also when cov:methodName is changed to DELETE, because it reads only the member cov:method.",
+    "output": "== tab \"MyLampThing\" (as printed first)\n  server received: GET /status\n  server received: POST /toggle\n  server received: GET /oh (Observe=0)\n== tab \"with Default Values\" (as printed second)\n  server received: GET /status\n  server received: POST /toggle\n  server received: GET /oh (Observe=0)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tabs make the CoAP client behave the same, so the added and dropped cov:methodName members have no effect; this client ignores cov:methodName altogether, and the test used plain coap on localhost instead of coaps."
+ },
+ "WOT-TD-O22": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 70 (without uriVariables) as a full Thing Description",
+   "text": "{\"@context\":\"https://www.w3.org/2022/wot/td/v1.1\",\"id\":\"urn:uuid:4778f80a-4c78-4cbb-a0e4-fa37b7d748df\",\"title\":\"WebhookThing\",\"description\":\"Webhook-based Event with subscription and unsubscribe form.\",\"securityDefinitions\":{\"nosec_sc\":{\"scheme\":\"nosec\"}},\"security\":[\"nosec_sc\"],\n \"events\":{\"temperature\":{\"description\":\"Provides periodic temperature value updates.\",\n  \"subscription\":{\"type\":\"object\",\"properties\":{\"callbackURL\":{\"type\":\"string\",\"format\":\"uri\",\"writeOnly\":true},\"subscriptionID\":{\"type\":\"string\",\"description\":\"Unique subscription ID for cancellation provided by WebhookThing.\",\"readOnly\":true}}},\n  \"data\":{\"type\":\"number\"},\n  \"cancellation\":{\"type\":\"object\",\"properties\":{\"subscriptionID\":{\"type\":\"integer\",\"description\":\"Required subscription ID to cancel subscription.\",\"writeOnly\":true}}},\n  \"forms\":[{\"op\":\"subscribeevent\",\"href\":\"http://192.168.0.124:8080/events/temp/subscribe\",\"contentType\":\"application/json\",\"htv:methodName\":\"POST\"},{\"op\":\"unsubscribeevent\",\"href\":\"http://192.168.0.124:8080/events/temp/cancel\",\"htv:methodName\":\"POST\"}]}}}",
+   "file": "cases/o22.td.json"
+  },
+  "impls": [
+   {
+    "tool": "TD JSON Schema with python-jsonschema",
+    "version": "4.26.0",
+    "behaviour": "Valid; no check relates the subscription id type to the cancellation id type.",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "TD JSON Schema with ajv",
+    "version": "8.20.0",
+    "behaviour": "Valid.",
+    "output": "o22.td.json ajv 8.20.0 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyshacl with the published TD shapes (main)",
+    "version": "0.40.2",
+    "behaviour": "Conforms. The older REC1.1 shapes report 9 violations, but identically after changing the integer to a string, so they are unrelated to this defect.",
+    "output": "pyshacl 0.40.2 td-validation(main) conforms=True violations=0 []\npyshacl 0.40.2 td-validation(REC1.1) conforms=False violations=9 ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'https://www.w3.org/2019/wot/json-schema#properties']",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot td-tools (parseTD)",
+    "version": "0.9.0",
+    "behaviour": "Accepts it.",
+    "output": "node-wot td-tools 0.9.0 parseTD: accepted, title = WebhookThing",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool compares the id type returned by the subscription with the one expected by the cancellation, so the string/integer mismatch in Example 70 goes unnoticed and the description is accepted exactly as printed."
+ },
+ "WOT-TD-O24": {
+  "effect": "untestable",
+  "reason": "The polarity of tm:optional (pointers to required or to optional definitions) is only a matter of meaning, and no open-source tool acts on it: node-wot td-tools 0.9.0 copies tm:optional and the listed event to the derived description unchanged, and the Thing Model JSON Schema only checks the syntax of the pointers (looked at: node-wot td-tools, @thingweb/thing-model, the W3C TM JSON Schema run with python-jsonschema).",
+  "input": {
+   "label": "Thing Model with tm:optional pointing to an event",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"title\":\"Lamp\",\"properties\":{\"status\":{\"type\":\"string\"}},\"events\":{\"overheating\":{\"data\":{\"type\":\"string\"}}},\"tm:optional\":[\"/events/overheating\"]}",
+   "file": "cases/o24.tm.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers.getPartialTDs)",
+    "version": "0.9.0",
+    "behaviour": "Keeps the event listed in tm:optional and leaves the tm:optional member in the derived description; it assigns no meaning to the list.",
+    "output": "    }\n   }\n  },\n  \"tm:optional\": [\n   \"/events/overheating\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "TM JSON Schema with python-jsonschema",
+    "version": "4.26.0",
+    "behaviour": "Valid; only the pointer syntax is checked.",
+    "output": "jsonschema 4.26.0\no24.tm.json VALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither tool gives tm:optional any meaning beyond its syntax, so whether it lists the required or the optional definitions cannot be observed."
+ },
+ "WOT-TD-O25": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Thing Model that does contain a base, security and an href",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\"],\"@type\":\"tm:ThingModel\",\"title\":\"Lamp\",\"base\":\"coaps://mylamp.example.com/\",\"securityDefinitions\":{\"basic_sc\":{\"scheme\":\"basic\",\"in\":\"header\"}},\"security\":[\"basic_sc\"],\"properties\":{\"status\":{\"type\":\"string\",\"forms\":[{\"href\":\"coaps://mylamp.example.com/status\"}]}}}",
+   "file": "cases/o25.tm-with-binding.json"
+  },
+  "impls": [
+   {
+    "tool": "node-wot td-tools (ThingModelHelpers)",
+    "version": "0.9.0",
+    "behaviour": "Accepts a Thing Model with instance-specific binding and security data as well as one without, and passes the data through.",
+    "output": "== TM with instance-specific binding and security data\nvalidateThingModel: {\"valid\":true}\n== TM without them\nvalidateThingModel: {\"valid\":true}",
+    "cluster": "A"
+   },
+   {
+    "tool": "TM JSON Schema with python-jsonschema",
+    "version": "4.26.0",
+    "behaviour": "Valid in both cases.",
+    "output": "jsonschema 4.26.0\no25.tm-with-binding.json VALID\no25.tm-without-binding.json VALID",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both tools accept Thing Models with and without binding and security information, so 'MAY NOT' is treated as a permission to omit and not as a prohibition; the wording has no visible effect."
+ },
+ "WOT-TD-O26": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "TD using an extension scheme ace:ACESecurityScheme",
+   "text": "{\"@context\":[\"https://www.w3.org/2022/wot/td/v1.1\",{\"ace\":\"http://www.example.org/ace-security#\"}],\n \"title\":\"AceThing\",\n \"securityDefinitions\":{\"ace_sc\":{\"scheme\":\"ace:ACESecurityScheme\",\"ace:as\":\"coaps://as.example.com/token\",\"ace:audience\":\"coaps://rs.example.com\"}},\n \"security\":[\"ace_sc\"],\n \"properties\":{\"status\":{\"type\":\"string\",\"forms\":[{\"href\":\"coaps://rs.example.com/status\"}]}}}",
+   "file": "cases/o26.td.json"
+  },
+  "impls": [
+   {
+    "tool": "TD JSON Schema with python-jsonschema",
+    "version": "4.26.0",
+    "behaviour": "Valid, for the ACE scheme and also for a made-up scheme 'ace:Banana'.",
+    "output": "python-jsonschema 4.26.0 TD JSON Schema: VALID\npython-jsonschema 4.26.0 TD JSON Schema: VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "TD JSON Schema with ajv",
+    "version": "8.20.0",
+    "behaviour": "Valid for both.",
+    "output": "o26.td.json ajv 8.20.0 VALID",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyshacl with the published TD shapes",
+    "version": "0.40.2",
+    "behaviour": "Conforms for both; nothing requires the scheme to be declared a subclass of SecurityScheme.",
+    "output": "pyshacl 0.40.2 td-validation(main) conforms=True violations=0 []\npyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0 []",
+    "cluster": "A"
+   },
+   {
+    "tool": "node-wot td-tools (parseTD)",
+    "version": "0.9.0",
+    "behaviour": "Accepts both.",
+    "output": "node-wot td-tools 0.9.0 parseTD: accepted, title = AceThing",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of the tools enforces that an additional security scheme is a subclass of SecurityScheme, so the stray MUST in the non-normative section has no effect on software."
+ },
+ "RO-CRATE-X1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Crate file entity written with contentURL as in the text (and with contentUrl)",
+   "text": "{\"@id\": \"survey-responses-2019.csv\", \"@type\": \"File\", \"name\": \"Survey responses\",\n \"encodingFormat\": \"text/csv\",\n \"contentURL\": \"http://example.com/downloads/2019/survey-responses-2019.csv\"}",
+   "file": "cases/rc-contentURL/ro-crate-metadata.json"
+  },
+  "impls": [
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Silently drops contentURL (not a term in the context); contentUrl becomes a schema.org triple.",
+    "output": "rdflib 7.6.0 rc-contentURL-inlinectx.json\n   <http://schema.org/name> \"Survey responses\"\n   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject>\n   <http://schema.org/encodingFormat> \"text/csv\"\nrdflib 7.6.0 rc-contentUrl-inlinectx.json\n   <http://schema.org/name> \"Survey responses\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Silently drops contentURL; contentUrl gives a triple.",
+    "output": "rc-contentURL-inlinectx.json\n   <http://example.org/crate/> <http://schema.org/hasPart> <http://example.org/crate/survey-responses-2019.csv> .\n   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/encodingFormat> \"text/csv\" .\n   <http://example.org/crate/survey-responses-2019.csv> <http://schema.org/name> \"Survey responses\" .\n   <http://example.org/crate/survey-responses-2019.csv> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject> .\nrc-contentUrl-inlinectx.json",
+    "cluster": "A"
+   },
+   {
+    "tool": "ro-crate-py",
+    "version": "0.17.0",
+    "behaviour": "Loads the crate and keeps contentURL only as an unknown key; contentUrl is None.",
+    "output": "rc-contentURL File contentUrl= None contentURL= http://example.com/downloads/2019/survey-responses-2019.csv sources of data entity: rc-contentURL/survey-responses-2019.csv\nrc-contentUrl File contentUrl= http://example.com/downloads/2019/survey-responses-2019.csv contentURL= None sources of data entity: rc-contentUrl/survey-responses-2019.csv",
+    "cluster": "A"
+   },
+   {
+    "tool": "roc-validator (profile ro-crate-1.2)",
+    "version": "0.14.0",
+    "behaviour": "Reports a REQUIRED error for the key contentURL because the context does not define it; the contentUrl crate passes.",
+    "output": "rc-contentURL roc-validator 0.14.0 profile ro-crate-1.2: passed = False ; issues: [('REQUIRED', 'The 1 occurrence of the JSON-LD key \"contentURL\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document')]\nrc-contentUrl roc-validator 0.14.0 profile ro-crate-1.2: passed = True ; issues: []",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "The parsers silently lose the misspelled property while the validator reports it as an undefined term (they do different jobs, so this is not a conflict between readings).",
+  "summary": "A crate written with the text's contentURL loses the download link in RDF terms (two JSON-LD processors drop it) and fails the RO-Crate validator, while the same crate with contentUrl is fine."
+ },
+ "SHAPE-TREES-X1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Plant ProjectCollectionTree over an existing hierarchy projects/ > project-1/ > milestone-3/",
+   "text": "PLANT /data/projects/ with ProjectCollectionTree (mock server with the project's own fixtures); inspect the manager written for each nested resource",
+   "file": "cases/shapetrees-java-probes/Probe2Test.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (janeirodigital, an earlier design of the same vocabulary)",
+    "version": "0.9.11",
+    "behaviour": "A nested assignment gets st:hasRootAssignment pointing at the root assignment, and only the root assignment points at itself.",
+    "output": "BASE/data/projects/project-1/milestone-3/.shapetree#dUgdNlCa @st:hasRootAssignment BASE/data/projects/.shapetree#GKNaR8Vw;\nBASE/data/projects/project-1/.shapetree#Q5fjPz4l @st:hasRootAssignment BASE/data/projects/.shapetree#GKNaR8Vw;\nBASE/data/projects/.shapetree#GKNaR8Vw @st:hasRootAssignment BASE/data/projects/.shapetree#GKNaR8Vw;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only implementation found (an older Shape Trees library, not the current algorithm text) sets the root assignment of nested resources to the root and not to themselves, as the section 5.1 example shows, so it does not do what step 5 literally says."
+ },
+ "SHAPE-TREES-X2": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Plant ProjectCollectionTree over an existing hierarchy projects/ > project-1/ > milestone-3/",
+   "text": "PLANT /data/projects/ with ProjectCollectionTree (mock server with the project's own fixtures); inspect the manager written for each nested resource",
+   "file": "cases/shapetrees-java-probes/Probe2Test.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (janeirodigital, an earlier design of the same vocabulary)",
+    "version": "0.9.11",
+    "behaviour": "The recursion over contained resources moves down: it visits projects/, then project-1/, then milestone-3/ and writes a manager for each; it does not repeat the parent.",
+    "output": "PROBE request: GET /data/projects/\nPROBE request: GET /data/projects/project-1/\nPROBE request: GET /data/projects/project-1/milestone-3/\nPROBE request: PUT /data/projects/project-1/milestone-3/.shapetree\nPROBE request: PUT /data/projects/project-1/.shapetree\nPROBE request: PUT /data/projects/.shapetree",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The implementation recurses into the contained resources and terminates, which the literal 'pass R instead of CR' loop could not; it is an older library, so this shows the intended behaviour, not conformance to the current text."
+ },
+ "SHAPE-TREES-X3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "POST a stray child container, no target shape tree, into a container whose tree has empty vs non-empty st:contains",
+   "text": "A: /data/projects/ managed by DataCollectionTree (no st:contains)\nB: /data/ managed by DataRepositoryTree (st:contains DataCollectionTree)",
+   "file": "cases/shapetrees-java-probes/Probe3Test.java"
+  },
+  "impls": [
+   {
+    "tool": "shapetrees-java (janeirodigital, an earlier design of the same vocabulary)",
+    "version": "0.9.11",
+    "behaviour": "Decides by the container's own tree: with an empty st:contains the request is passed on to the server (the mock answered 404 because it has no POST rule), with a non-empty one the unmatched child is rejected with 422.",
+    "output": "PROBE A (tree has empty st:contains): POST /data/projects/ slug=stray (no target shape tree) -> HTTP 404\nPROBE   request: POST /data/projects/\nPROBE B (tree contains DataCollectionTree): POST /data/ slug=stray (no target shape tree) -> HTTP 422",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "With no target tree provided the implementation tests the containing tree's st:contains (as the intended 'ST st:contains' reading), not a missing 'TST'; it is an older library, so this shows the intended reading only."
+ }
+}

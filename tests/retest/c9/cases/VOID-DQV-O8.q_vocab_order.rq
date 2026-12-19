@@ -1,0 +1,3 @@
+PREFIX void: <http://rdfs.org/ns/void#>
+# triple direction of the vocabulary: ?D void:subset ?linkset
+SELECT ?linkset ?D WHERE { ?linkset a void:Linkset . ?D void:subset ?linkset }

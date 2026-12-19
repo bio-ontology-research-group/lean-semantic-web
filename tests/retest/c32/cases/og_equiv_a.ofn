@@ -1,0 +1,5 @@
+Prefix(:=<http://purl.obolibrary.org/obo/>)
+Ontology(<http://purl.obolibrary.org/obo/eq.owl>
+Declaration(Class(:T_A)) Declaration(Class(:T_B)) Declaration(Class(:T_Z))
+EquivalentClasses(:T_Z :T_A :T_B)
+)

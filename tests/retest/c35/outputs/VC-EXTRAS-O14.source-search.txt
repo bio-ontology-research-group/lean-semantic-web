@@ -1,0 +1,9 @@
+# searching the sources for the two error names (no match means no code raises them)
+# did-url-dereferencer src (commit 64bae9c, 0.1.0)
+exit status 1 (1 = no match)
+# did-resolver 6.0.0 lib/index.mjs
+exit status 1 (1 = no match)
+# error codes did-resolver 6.0.0 does raise:
+error: 'invalidDid'
+error: 'notFound'
+error: 'unsupportedDidMethod'

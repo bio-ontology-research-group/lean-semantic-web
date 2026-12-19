@@ -1,0 +1,37 @@
+id: http://example.org/organization
+name: organization
+prefixes:
+  linkml: https://w3id.org/linkml/
+  org: http://example.org/organization/
+default_prefix: org
+imports:
+  - linkml:types
+classes:
+  Person:
+    description: a person
+    slots:
+       - id
+       - name
+       - height
+       - date_of_birth
+       - occupation
+       - knows
+slots:
+  id:
+     identifier: true
+     range: string
+  name:
+     range: string
+  date_of_birth:
+     range: date
+  height:
+     range: float
+  occupation:
+     range: JobCode
+  knows:
+     range: Person
+     multivalued: true
+enums:
+  JobCode:
+    permissible_values:
+      ForkliftDriver:

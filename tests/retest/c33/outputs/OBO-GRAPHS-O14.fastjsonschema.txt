@@ -1,0 +1,4 @@
+cases/OBO-GRAPHS-O13.node_version.json fastjsonschema VALID
+cases/OBO-GRAPHS-O13.badtype.json fastjsonschema INVALID data.graphs[0].nodes[0].meta.version must be string
+cases/OBO-GRAPHS-O14.empty_edge.json fastjsonschema VALID
+cases/OBO-GRAPHS-O14.bad_meta.json fastjsonschema INVALID data.graphs[0].nodes[0].meta.comments must be array

@@ -1,0 +1,12 @@
+NRDX-9.shadow.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :r :out {
+        {
+            ?U_0 :q :c.
+        } => {
+            ?U_0 :s :d.
+        }.
+    }.
+    :a :p :b.
+    

@@ -1,0 +1,6 @@
+== N3-O10_cast.n3
+@prefix : <http://example.org/> .
+
+:r :text "x=http://example.org/flash" .
+:r :hasFullIri true .
+exit 0

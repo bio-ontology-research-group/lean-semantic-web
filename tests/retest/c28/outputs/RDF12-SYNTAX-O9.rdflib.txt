@@ -1,0 +1,9 @@
+== RDF12-SYNTAX-O9.version.ttl
+OK 1
+<http://a/s> <http://a/p1> "A"@version .
+== RDF12-SYNTAX-O9.base.ttl
+OK 1
+<http://a/s> <http://a/p1> "A"@base .
+== RDF12-SYNTAX-O9.prefix.ttl
+OK 1
+<http://a/s> <http://a/p1> "A"@prefix .

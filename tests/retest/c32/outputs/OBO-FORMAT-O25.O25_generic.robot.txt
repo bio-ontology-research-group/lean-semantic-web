@@ -1,0 +1,75 @@
+## O25_generic: ROBOT 1.9.11 convert -> ofn
+
+
+Ontology(<http://purl.obolibrary.org/obo/t25.owl>
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")
+Annotation(rdfs:comment "header comment text")
+
+############################
+#   Annotation Properties
+############################
+
+# Annotation Property: <http://purl.obolibrary.org/obo/IAO_0100001> (term replaced by)
+
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0100001> "term replaced by")
+
+# Annotation Property: <http://purl.obolibrary.org/obo/t25#s1> (<http://purl.obolibrary.org/obo/t25#s1>)
+
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/t25#s1> "Subset one")
+SubAnnotationPropertyOf(<http://purl.obolibrary.org/obo/t25#s1> <http://www.geneontology.org/formats/oboInOwl#SubsetProperty>)
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#SubsetProperty> (subset_property)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#SubsetProperty> "subset_property")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#consider> (consider)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#consider> "consider")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#created_by> (created by)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#created_by> "created by")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#creation_date> (creation date)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#creation_date> "creation date")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> (has_obo_format_version)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "has_obo_format_version")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#id> (id)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#id> "id")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#inSubset> (in_subset)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#inSubset> "in_subset")
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://purl.obolibrary.org/obo/T_0000001> (a)
+
+AnnotationAssertion(<http://example.org/p> <http://purl.obolibrary.org/obo/T_0000001> "hello")
+AnnotationAssertion(<http://example.org/q> <http://purl.obolibrary.org/obo/T_0000001> <http://example.org/target>)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0100001> <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000002>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#consider> <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/T_0000002>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#created_by> <http://purl.obolibrary.org/obo/T_0000001> "someone")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#creation_date> <http://purl.obolibrary.org/obo/T_0000001> "2020-01-01T00:00:00Z")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/T_0000001> "T:0000001")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#inSubset> <http://purl.obolibrary.org/obo/T_0000001> <http://purl.obolibrary.org/obo/t25#s1>)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/T_0000001> "a term comment")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "a")
+AnnotationAssertion(owl:deprecated <http://purl.obolibrary.org/obo/T_0000001> "true"^^xsd:boolean)
+
+# Class: <http://purl.obolibrary.org/obo/T_0000002> (b)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/T_0000002> "T:0000002")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000002> "b")
+
+
+)

@@ -1,0 +1,34 @@
+%prefix(: <file://./cases/o18f.dol?>)%
+logic OWL.ELQL-ALC
+spec VAlignedOntology =
+Prefix: : <file://o18f.dol?>
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+
+Ontology:
+
+Class: Bank0
+
+Class: Bank1
+
+Class: HumanBeing_target
+	EquivalentTo:
+		Person_source
+
+Class: Person_source
+	EquivalentTo:
+		HumanBeing_target
+
+Class: Woman_source
+	SubClassOf:
+		Person_source
+	EquivalentTo:
+		Woman_target
+
+Class: Woman_target
+	SubClassOf:
+		HumanBeing_target
+	EquivalentTo:
+		Woman_source

@@ -1,0 +1,26 @@
+library o18f
+logic OWL serialization Manchester
+ontology Onto1 =
+  Prefix: : <http://example.org/m7#>
+  Ontology:
+  Class: Person
+  Class: Woman SubClassOf: Person
+  Class: Bank
+end
+ontology Onto2 =
+  Prefix: : <http://example.org/m7#>
+  Ontology:
+  Class: HumanBeing
+  Class: Woman SubClassOf: HumanBeing
+  Class: Bank
+end
+alignment VAlignment : Onto1 to Onto2 =
+  Person = HumanBeing,
+  Woman = Woman
+end
+network N =
+  Onto1, Onto2, VAlignment
+end
+ontology VAlignedOntology =
+  combine N
+end

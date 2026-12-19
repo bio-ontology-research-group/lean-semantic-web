@@ -1,0 +1,33 @@
+N3-O15_lists.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        :a :q (_:sk_0 _:sk_1).
+    }.
+    :s :holds {
+        :a :q (_:sk_2 _:sk_2).
+    }.
+    :s :holds {
+        :a :q (_:sk_3 _:sk_4 _:sk_5).
+    }.
+    :s :holds {
+        :a :q ().
+    }.
+    
+N3-O15_lists_eyeling.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        :a :q (_:sk_0 _:sk_1).
+    }.
+    :s :holds {
+        :a :q (_:sk_2 _:sk_2).
+    }.
+    :s :holds {
+        :a :q (_:sk_3 _:sk_4 _:sk_5).
+    }.
+    :s :holds {
+        :a :q ().
+    }.
+    :go a :Go.
+    

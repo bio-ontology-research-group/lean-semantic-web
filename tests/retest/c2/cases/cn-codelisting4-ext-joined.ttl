@@ -1,0 +1,29 @@
+PREFIX ex: <http://example.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+dcterms:format
+    a owl:ObjectProperty ;
+    rdfs:label "format" ;
+    skos:definition "The file format, physical medium, or dimensions of the resource."@en ;
+    dcterms:source dcterms:format ;
+    rdfs:range dcterms:MediaType ;
+    skos:scopeNote "Use this property to indicate an IANA Media Type of a resource's representation " .
+
+ex:defaultFormat
+    a owl:DataTypeProperty ;
+    rdfs:label "default format" ;
+    skos:definition "Indicates the default Representation of a Resource for the specified Standard."@en ;
+    rdfs:domain
+    rdfs:range xsd:boolean ;
+    skos:scopeNote "Use this property to indicate which of more than one resource representations that conforms to a profile is the default for get resource by profile requests." .
+
+dcterms:MediaType
+    a owl:Class ;
+    rdfs:label "Media Type" ;
+    skos:definition "A file format or physical medium."@en ;
+    dcterms:source "http://purl.org/dc/terms/MediaType" ;
+    skos:scopeNote "In the context of this mode, use this class to indicate the IANA Media Type of a resource's representation." .

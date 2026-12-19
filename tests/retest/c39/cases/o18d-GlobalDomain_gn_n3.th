@@ -1,0 +1,6 @@
+%prefix(: <file://./cases/o18d-GlobalDomain.dol?>)%
+logic OWL.ELQLRL-ALC
+spec gn_n3 =
+Ontology:
+
+Class: <file://o18d-GlobalDomain.dol?B2>

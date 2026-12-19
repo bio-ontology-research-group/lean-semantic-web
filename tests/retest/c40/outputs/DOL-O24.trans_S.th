@@ -1,0 +1,5 @@
+%prefix(: <file://./cases/DOL-O24.trans.dol?>)%
+logic CASL.Atom
+spec S =
+sorts s
+pred p : s

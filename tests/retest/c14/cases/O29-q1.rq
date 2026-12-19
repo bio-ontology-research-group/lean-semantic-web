@@ -1,0 +1,5 @@
+PREFIX st: <https://w3id.org/shapetrees#>
+SELECT DISTINCT ?namespace WHERE {
+  ?s ?p ?o . FILTER(isIRI(?o) && CONTAINS(STR(?o), "/ns/ex#"))
+  BIND(REPLACE(STR(?o), "#.*$", "#") AS ?namespace)
+} ORDER BY ?namespace

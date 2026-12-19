@@ -1,0 +1,96 @@
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix : <http://example.org/#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix iso: <http://example.org/iso#> .
+@prefix ex: <http://example.org/ex#> .
+	
+:downloadURLAvailabilityMetric
+    a dqv:Metric ;
+    skos:definition "It checks if dcat:downloadURL is available and if its value is
+    dereferenceable."@en ;
+    dqv:inDimension ldqd:availability ;
+    dqv:expectedDataType xsd:boolean
+    .
+
+:sparqlAvailabilityMetric
+    a dqv:Metric ;
+    skos:definition "It checks if a void:sparqlEndpoint is specified for a dataset and 
+    if the server responds to a SPARQL query."@en ;
+    dqv:inDimension ldqd:availability ;
+    dqv:expectedDataType xsd:boolean
+    .
+
+:misreportedContentTypeMetric
+    a dqv:Metric ;
+    skos:definition "It detects whether the HTTP response contains the header field 
+    stating the appropriate content type of the returned file, e.g. application/rdf+xml"@en ;
+    dqv:inDimension ldqd:availability ;
+    dqv:expectedDataType xsd:boolean
+    .
+
+:licensingMetric
+    a dqv:Metric ;
+    skos:definition "It detects the indication of a license in a the DCAT/VoID 
+    description or in the dataset of a license itself."@en ;
+    dqv:inDimension ldqd:licensing ;
+    dqv:expectedDataType xsd:boolean
+    .
+
+:highThroughput
+    a dqv:Metric ;
+    skos:definition "It represents the maximum number of answered HTTP-requests per
+    second."@en ;
+    dqv:inDimension ldqd:performance ;
+    dqv:expectedDataType xsd:integer  
+    .
+
+:sparqlScalability
+    a dqv:Metric ;
+    skos:definition "It detects  whether the time to answer an amount of ten requests 
+    divided by ten is not longer than the time it takes to answer one request."@en ;
+    dqv:inDimension ldqd:performance ;
+    dqv:expectedDataType xsd:boolean 
+    .
+
+:noRDFSyntaxError 
+    a dqv:Metric ;
+    skos:definition "It returns the number of syntax errors detected by an RDF
+    validator."@en ;
+    dqv:inDimension ldqd:syntacticValidity; 
+    dqv:expectedDataType xsd:integer 
+    .
+
+:noJSONSyntaxError 
+    a dqv:Metric ;
+    skos:definition "It returns the number of syntax errors detected by an JSON
+    validator."@en ;
+    dqv:inDimension ldqd:syntacticValidity; 
+    dqv:expectedDataType xsd:integer 
+    .
+
+:populationCompletenessMetric
+    a dqv:Metric ;
+    skos:definition "Ratio between the number of objects represented in the dataset and
+     the number of objects expected to be represented according to the declared dataset
+     scope."@en ;
+    dqv:inDimension ldqd:completeness ;
+    dqv:expectedDataType xsd:double
+    .
+

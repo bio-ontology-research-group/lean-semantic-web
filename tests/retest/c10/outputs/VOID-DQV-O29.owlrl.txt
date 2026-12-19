@@ -1,0 +1,2 @@
+vcard_file.ttl -> triples with vcard:org as predicate after OWL RL closure: [('o1', 'KAUST')]
+vcard_noorg.ttl -> triples with vcard:org as predicate after OWL RL closure: []

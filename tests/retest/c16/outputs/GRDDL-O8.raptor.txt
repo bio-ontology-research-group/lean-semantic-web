@@ -1,0 +1,7 @@
+5:<base href="https://www.w3.org/2001/sw/grddl-wg/td/xhtmlWithBaseElement" />
+4:  <rdf:Description rdf:about="http://www.w3.org/2001/sw/grddl-wg/td/xhtmlWithBaseElement">
+# rapper on local copy (base element https://www.w3.org/...):
+rapper: Parsing URI http://127.0.0.1:37480/o8/xhtmlWithBaseElement with parser grddl
+rapper: Serializing with serializer ntriples
+rapper: Parsing returned 1 triple
+<http://127.0.0.1:37480/o8/xhtmlWithBaseElement> <http://www.w3.org/2000/01/rdf-schema#comment> "Transformed by stylesheet from /2001/sw/grddl-wg/td/" .

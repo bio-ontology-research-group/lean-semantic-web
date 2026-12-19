@@ -1,0 +1,7 @@
+Reading file file://<work>/cases/o21b.dol
+*** Error:
+file://<work>/cases/o21b.dol:15.10:
+unexpected " "
+expecting "/", "%", digit, "?" or "#"
+for Hets usage, use: hets -h
+exit=2

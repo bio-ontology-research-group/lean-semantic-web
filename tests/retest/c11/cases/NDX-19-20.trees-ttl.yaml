@@ -1,0 +1,16 @@
+statusCode: 200
+delay: 0
+headers:
+  - 'Content-type:text/turtle'
+body: >
+  PREFIX st: <http://www.w3.org/ns/shapetrees#>
+
+  <#ContainerTree> a st:ShapeTree ; st:expectsType st:Container ; st:contains <#ChildTree> .
+
+  <#ChildTree> a st:ShapeTree ; st:expectsType st:Resource .
+
+  <#OtherTree> a st:ShapeTree ; st:expectsType st:Container .
+
+  <#EmptyParent> a st:ShapeTree ; st:expectsType st:Container .
+
+  <#TypoTree> a st:ShapeTree ; st:expectedType st:Container .

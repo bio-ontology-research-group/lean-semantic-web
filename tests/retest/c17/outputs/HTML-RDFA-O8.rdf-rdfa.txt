@@ -1,0 +1,7 @@
+<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .
+_:g4760 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+_:g4760 <http://schema.org/name> "John Lennon" .
+_:g4760 <http://schema.org/band> _:g4860 .
+_:g4860 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MusicGroup> .
+_:g4860 <http://schema.org/name> "The Beatles" .
+_:g4860 <http://schema.org/size> "4" .

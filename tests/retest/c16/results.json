@@ -1,0 +1,486 @@
+{
+ "NMRX-2": {
+  "effect": "untestable",
+  "reason": "No open-source RIF (Rule Interchange Format) rule engine exists to install: I looked at PyPI (only unrelated protein-design packages named rif/pyRIF), Maven Central and npm, and found none that reads RIF-BLD or the section 8.2 template language of the Note. The OWL 2 RL reasoners that exist (owlrl, reasonable) implement the Profiles table, not this Note, so running them would not exercise the defective passage. The defect (a list-valued func:index-of result compared with a numeric predicate) only shows in a RIF engine evaluating the Note's rules.",
+  "input": {
+   "label": "no runnable input",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not tested: no RIF engine is available, so the rules of the Note cannot be run and the list-versus-number mismatch cannot be observed."
+ },
+ "NMRX-3": {
+  "effect": "untestable",
+  "reason": "No open-source RIF (Rule Interchange Format) rule engine exists to install: I looked at PyPI (only unrelated protein-design packages named rif/pyRIF), Maven Central and npm, and found none that reads RIF-BLD or the section 8.2 template language of the Note. The OWL 2 RL reasoners that exist (owlrl, reasonable) implement the Profiles table, not this Note, so running them would not exercise the defective passage. Side check only: two OWL 2 RL reasoners differ on the nine built-in annotation properties, but for reasons unrelated to the Note's list of eight.",
+  "input": {
+   "label": "one-triple graph, ask which built-in annotation properties get typed",
+   "text": "# Closure of a one-triple graph under two OWL 2 RL implementations; which built-in annotation properties are typed owl:AnnotationProperty?\nimport sys, rdflib\nfrom rdflib import RDF, RDFS, OWL, Graph, URIRef, Literal\nprops=[RDFS.label,RDFS.comment,RDFS.seeAlso,RDFS.isDefinedBy,OWL.deprecated,OWL.versionInfo,OWL.priorVersion,OWL.backwardCompatibleWith,OWL.incompatibleWith]\ndef base():\n    g=Graph(); g.add((URIRef('http://example.org/a'),RDFS.label,Literal('a'))); return g\ntool=sys.argv[1]\ng=base()\nif tool=='owlrl':\n    import owlrl\n    owlrl.DeductiveClosure(owlrl.OWLRL_Semantics, axiomatic_triples=True, datatype_axioms=False).expand(g)\n    print('owlrl', owlrl.__version__ if hasattr(owlrl,'__version__') else '7.6.2', 'rdflib', rdflib.__version__)\nelse:\n    import reasonable\n    r=reasonable.PyReasoner(); r.from_graph(g); out=r.reason(); \n    g=Graph(); [g.add(t) for t in out]\n    print('reasonable', '0.4.4', 'closure size', len(g))\nfor p in props: print(p, (p,RDF.type,OWL.AnnotationProperty) in g)",
+   "file": "cases/NMRX-3.py"
+  },
+  "impls": [
+   {
+    "tool": "owlrl",
+    "version": "7.6.2 (rdflib 7.6.0)",
+    "behaviour": "Types all nine built-in annotation properties as annotation properties, including owl:versionInfo, following the Profiles table rather than the Note's list of eight.",
+    "output": "owlrl 7.6.2 rdflib 7.6.0\nhttp://www.w3.org/2000/01/rdf-schema#label True\nhttp://www.w3.org/2002/07/owl#versionInfo True",
+    "cluster": "A"
+   },
+   {
+    "tool": "reasonable",
+    "version": "0.4.4",
+    "behaviour": "Types none of the nine built-in annotation properties; it has no such rule, so it does not use the Note's list either.",
+    "output": "reasonable 0.4.4 closure size 6\nhttp://www.w3.org/2000/01/rdf-schema#label False\nhttp://www.w3.org/2002/07/owl#versionInfo False",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "owlrl types all nine, reasonable types none, but neither implements the Note's list of eight facts, so the difference is not caused by the missing owl:versionInfo fact.",
+  "summary": "Not testable as such: no RIF engine runs the Note's eight facts; as a side check, owlrl types all nine properties (versionInfo included) and reasonable types none, which says nothing about the Note."
+ },
+ "NMRX-4": {
+  "effect": "untestable",
+  "reason": "No open-source RIF (Rule Interchange Format) rule engine exists to install: I looked at PyPI (only unrelated protein-design packages named rif/pyRIF), Maven Central and npm, and found none that reads RIF-BLD or the section 8.2 template language of the Note. The OWL 2 RL reasoners that exist (owlrl, reasonable) implement the Profiles table, not this Note, so running them would not exercise the defective passage. The defect is in the generation algorithm of section 8.2 (the template variables written '!= x' and '!= ?X' in the eq-diff2 and eq-diff3 templates), which has no reference implementation.",
+  "input": {
+   "label": "no runnable input",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not tested: the template language of section 8.2 has no implementation, so the effect of the template variables written '!= x' and '!= ?X' in the eq-diff2 and eq-diff3 templates cannot be observed."
+ },
+ "NMRX-5": {
+  "effect": "untestable",
+  "reason": "No open-source RIF (Rule Interchange Format) rule engine exists to install: I looked at PyPI (only unrelated protein-design packages named rif/pyRIF), Maven Central and npm, and found none that reads RIF-BLD or the section 8.2 template language of the Note. The OWL 2 RL reasoners that exist (owlrl, reasonable) implement the Profiles table, not this Note, so running them would not exercise the defective passage. The defect is in the generation algorithm of section 8.2 (the single variable ?v shared by all key properties in the prp-key template), which has no reference implementation.",
+  "input": {
+   "label": "no runnable input",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not tested: the template language of section 8.2 has no implementation, so the effect of the single variable ?v shared by all key properties in the prp-key template cannot be observed."
+ },
+ "NMRX-6": {
+  "effect": "untestable",
+  "reason": "No open-source RIF (Rule Interchange Format) rule engine exists to install: I looked at PyPI (only unrelated protein-design packages named rif/pyRIF), Maven Central and npm, and found none that reads RIF-BLD or the section 8.2 template language of the Note. The OWL 2 RL reasoners that exist (owlrl, reasonable) implement the Profiles table, not this Note, so running them would not exercise the defective passage. The defect is in the generation algorithm of section 8.2 (the prp-adp and cax-adc templates that loop over the axiom node instead of its owl:members list), which has no reference implementation.",
+  "input": {
+   "label": "no runnable input",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not tested: the template language of section 8.2 has no implementation, so the effect of the prp-adp and cax-adc templates that loop over the axiom node instead of its owl:members list cannot be observed."
+ },
+ "NMRX-7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "PROV-O loaded plus one statement using each property, OWL 2 RL closure",
+   "text": "# Does a PROV-O-aware OWL 2 RL reasoner understand the property used in the PROV-DC \"When\" mappings?\nimport sys\nfrom rdflib import Graph, URIRef, Literal, RDF, XSD, Namespace\nPROV=Namespace('http://www.w3.org/ns/prov#'); EX=Namespace('http://example.org/')\ntool=sys.argv[1]\nfor prop in ['wasGeneratedAtTime','generatedAtTime']:\n    g=Graph(); g.parse('cases/prov-o.ttl',format='turtle')\n    defined=(PROV[prop],None,None) in g\n    g.add((EX.e, PROV[prop], Literal('2020-01-01T00:00:00Z',datatype=XSD.dateTime)))\n    if tool=='owlrl':\n        import owlrl; owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g)\n    else:\n        import reasonable; r=reasonable.PyReasoner(); r.from_graph(g); out=r.reason(); g=Graph(); [g.add(t) for t in out]\n    print(tool, 'prov:'+prop, '| term has a statement in PROV-O:', defined, '| inferred ex:e a prov:Entity:', (EX.e,RDF.type,PROV.Entity) in g)",
+   "file": "cases/NMRX-7.py"
+  },
+  "impls": [
+   {
+    "tool": "owlrl",
+    "version": "7.6.2 (rdflib 7.6.0)",
+    "behaviour": "PROV-O has no statement about prov:wasGeneratedAtTime and the reasoner infers nothing from it; with prov:generatedAtTime it infers the subject is a prov:Entity.",
+    "output": "owlrl prov:wasGeneratedAtTime | term has a statement in PROV-O: False | inferred ex:e a prov:Entity: False\nowlrl prov:generatedAtTime | term has a statement in PROV-O: True | inferred ex:e a prov:Entity: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "reasonable",
+    "version": "0.4.4",
+    "behaviour": "Same: no inference from prov:wasGeneratedAtTime, the prov:Entity type is inferred for prov:generatedAtTime.",
+    "output": "reasonable prov:wasGeneratedAtTime | term has a statement in PROV-O: False | inferred ex:e a prov:Entity: False\nreasonable prov:generatedAtTime | term has a statement in PROV-O: True | inferred ex:e a prov:Entity: True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both reasoners treat prov:wasGeneratedAtTime as an unknown term and draw none of the conclusions PROV-O gives prov:generatedAtTime, so a mapping that emits the misspelt term loses that information."
+ },
+ "NMRX-16": {
+  "effect": "untestable",
+  "reason": "No POWDER processor is available as open source: I searched PyPI, npm and Maven Central and found none; the only artefacts are the W3C reference XSLT stylesheets, which translate documents but do not evaluate matchesregex or notmatchesregex. The condition is a model-theoretic definition over resources with two IRIs, which no RDF or OWL tool evaluates.",
+  "input": {
+   "label": "no runnable input",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Not tested: no POWDER processor exists to evaluate the matching and not-matching classes for a resource that has two names."
+ },
+ "GRDDL-O1": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the mechanical rule's XPath as printed, run on a small XHTML page",
+   "text": ".//*[namespace-uri()=\"http://www.w3.org/1999/xhtml\" and\n        (local-name() = \"a\"\n         or local-name() = \"link\")",
+   "file": "cases/GRDDL-O1.xpath.txt"
+  },
+  "impls": [
+   {
+    "tool": "lxml (libxml2)",
+    "version": "6.2.1 (libxml2 2.14.6)",
+    "behaviour": "Rejects the expression as invalid; with the closing bracket added it finds the two elements.",
+    "output": "lxml (6, 2, 1, 0) libxml2 (2, 14, 6) ERROR XPathEvalError Invalid predicate\nlxml (6, 2, 1, 0) libxml2 (2, 14, 6) OK 2 elements",
+    "cluster": "A"
+   },
+   {
+    "tool": "elementpath",
+    "version": "4.8.0",
+    "behaviour": "Rejects the expression with a syntax error (unexpected end); with the bracket added it finds the two elements.",
+    "output": "elementpath 4.8.0 ERROR ElementPathSyntaxError '(end)' end at line 3, column 34: [err:XPST0003] unexpected end of source\nelementpath 4.8.0 OK 2 elements",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE (XQuery/XPath)",
+    "version": "12.5",
+    "behaviour": "Static error XPST0003: expected ']'; with the bracket added it returns a count of 2.",
+    "output": "== xpath.txt\nStatic error near {... or local-name() = \"link\") ...} at char 126 of file:./ \n  XPST0003  expected \"]\", found \")\"\nStatic error(s) in query\n== xpath.repaired.txt\n2",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The XPath printed in the rule is a syntax error in all three XPath engines and works once the missing closing bracket is added."
+ },
+ "GRDDL-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "XHTML page with a base element, a relative profile name and a relative transformation link",
+   "text": "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head profile=\"http://www.w3.org/2003/g/data-view prof.html\"><base href=\"http://127.0.0.1:37480/o3/b/\"/><title>d</title><link rel=\"transformation\" href=\"link.xsl\"/></head><body><p>x</p></body></html>",
+   "file": "cases/GRDDL-O3.doc.html"
+  },
+  "impls": [
+   {
+    "tool": "Raptor (rapper, GRDDL parser)",
+    "version": "2.0.16",
+    "behaviour": "Ignores the base element for both: the relative profile and the relative transformation link are resolved against the page's own address (directory a), so the two places agree.",
+    "output": "<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> \"profile-resolved-against-DOCUMENT-dir(a)\" .\n<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> \"link-resolved-against-DOCUMENT-dir(a)\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only installable GRDDL processor (Raptor) resolves both the profile name and the transformation link against the page address and ignores the base element, so it shows no difference between the two places; no second GRDDL processor exists to compare."
+ },
+ "GRDDL-O4": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "three links with rel transformation, Transformation, TRANSFORMATION",
+   "text": "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head profile=\"http://www.w3.org/2003/g/data-view\"><title>d</title></head><body>\n<a rel=\"transformation\" href=\"lower.xsl\">1</a>\n<a rel=\"Transformation\" href=\"cap.xsl\">2</a>\n<a rel=\"TRANSFORMATION\" href=\"upper.xsl\">3</a>\n</body></html>",
+   "file": "cases/GRDDL-O4.doc.html"
+  },
+  "impls": [
+   {
+    "tool": "Raptor (rapper, GRDDL parser)",
+    "version": "2.0.16",
+    "behaviour": "Applies only the link whose rel is exactly lower-case; the Transformation and TRANSFORMATION links are ignored.",
+    "output": "<http://example.org/s> <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> \"applied-lower\" .\n127.0.0.1 - - [19/Dec/2026 12:35:22] \"GET /o3/a/glean.xsl HTTP/1.1\" 200 -\n127.0.0.1 - - [19/Dec/2026 12:35:22] \"GET /o3/a/prof.xsl HTTP/1.1\" 200 -\n127.0.0.1 - - [19/Dec/2026 12:35:22] \"GET /o3/a/link.xsl HTTP/1.1\" 200 -\n127.0.0.1 - - [19/Dec/2026 12:35:37] \"GET /o4/doc.html HTTP/1.1\" 200 -",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Raptor, the only GRDDL processor available, matches the rel value case-sensitively and ignores 'Transformation' and 'TRANSFORMATION', which is what the mechanical rule gives although HTML treats rel values as case-insensitive."
+ },
+ "GRDDL-O5": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "vocabulary markup read as functional, plus a transformation with two transformation properties (built by hand: the namespace document's own GRDDL transformation is online only)",
+   "text": "@prefix dv:  <http://www.w3.org/2003/g/data-view#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix ex:  <http://example.org/> .\n# what the markup class \"-owl-FunctionalProperty\" on the entry for dv:transformationProperty says:\ndv:transformationProperty a owl:FunctionalProperty ;\n    rdfs:domain dv:Transformation ; rdfs:range dv:TransformationProperty .\n# a transformation described by two different transformation properties (e.g. an XSLT and an XProc property):\nex:t a dv:Transformation ;\n    dv:transformationProperty ex:xsltProp , ex:otherProp .",
+   "file": "cases/GRDDL-O5.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl",
+    "version": "7.6.2 (rdflib 7.6.0)",
+    "behaviour": "Concludes the two different transformation properties are the same individual (owl:sameAs).",
+    "output": "owlrl xsltProp owl:sameAs otherProp: True",
+    "cluster": "A"
+   },
+   {
+    "tool": "reasonable",
+    "version": "0.4.4",
+    "behaviour": "Same conclusion: the two properties are merged.",
+    "output": "reasonable xsltProp owl:sameAs otherProp: True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "If the markup class on transformationProperty is read as the vocabulary says, two OWL 2 RL reasoners merge the two values of a transformation's transformationProperty, which the prose (only the class TransformationProperty is functional) does not intend; the input was typed by hand."
+ },
+ "GRDDL-O6": {
+  "effect": "untestable",
+  "reason": "The defect is a garbled sentence in the prose ('in order to satisfy the premise of the rule in the section on and on GRDDL for HTML Profiles'); it is purely editorial and no input can show it. I confirmed the wording is present in the saved copy of the specification.",
+  "input": {
+   "label": "no runnable input",
+   "text": "",
+   "file": null
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Editorial wording slip with no input that could show it; not testable on software."
+ },
+ "GRDDL-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the saved loopy.xsl applied to the loopx test document",
+   "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!-- $Id: loopy.xsl,v 1.3 2007/03/28 14:17:58 jcarroll Exp $ -->\n<xsl:stylesheet\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n    xmlns:r=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:g=\"http://www.w3.org/2003/g/data-view#\"\n    version=\"1.0\">\n  <xsl:output method=\"xml\" media-type=\"application/rdf+xml\" indent=\"yes\"/>\n\n  <xsl:template match=\"/\">\n      <r:RDF>\n\t    <r:Description r:about=\"\">\n\t      <g:namespaceTransformation\n\t      r:resource=\"one\" />\n\t    </r:Description>\n\t  </r:RDF>\n  </xsl:template>\n\n</xsl:stylesheet>",
+   "file": "cases/GRDDL-O7.loopy.xsl"
+  },
+  "impls": [
+   {
+    "tool": "libxslt (via lxml)",
+    "version": "1.1.43 (lxml 6.2.1)",
+    "behaviour": "Emits r:resource=\"one\", not \"one.xsl\" as the expected output prints.",
+    "output": "# lxml/libxslt\nlibxslt (1, 1, 43)\n    <g:namespaceTransformation r:resource=\"one\"/>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE XSLT",
+    "version": "12.5",
+    "behaviour": "Emits r:resource=\"one\", not \"one.xsl\".",
+    "output": "      <g:namespaceTransformation r:resource=\"one\"/>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both XSLT engines turn the saved loopy.xsl into a link to 'one', never 'one.xsl' as the printed expected output says; Raptor on the same test does not follow the loop at all, so the printed expected output is not produced by any tool."
+ },
+ "GRDDL-O8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "test page with an https base element, served locally",
+   "text": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head profile='http://www.w3.org/2003/g/data-view'>\n<base href=\"https://www.w3.org/2001/sw/grddl-wg/td/xhtmlWithBaseElement\" />\n<title>XHTML document with a base element</title>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"https://www.w3.org/StyleSheets/base\" />\n</head>\n<body>\n<p><a href=\"/\" title=\"W3C\"><img height=\"48\" width=\"72\" alt=\"W3C\" src=\"https://www.w3.org/Icons/w3c_home\" /></a></p>\n\n<h1>XHTML document with a base element</h1>\n\n<p>This document has a  transform:\n<a rel='transformation' href=\"whichdir.xsl\">whichdir.xsl</a>.\n</p>\n\n</body>\n</html>",
+   "file": "cases/GRDDL-O8.xhtmlWithBaseElement.html"
+  },
+  "impls": [
+   {
+    "tool": "Raptor (rapper, GRDDL parser)",
+    "version": "2.0.16",
+    "behaviour": "Uses the address the page was fetched from as the subject (it ignores the base element), so neither the http nor the https spelling of the test material shows up.",
+    "output": "5:<base href=\"https://www.w3.org/2001/sw/grddl-wg/td/xhtmlWithBaseElement\" />\n4:  <rdf:Description rdf:about=\"http://www.w3.org/2001/sw/grddl-wg/td/xhtmlWithBaseElement\">\n# rapper on local copy (base element https://www.w3.org/...):\n<http://127.0.0.1:37480/o8/xhtmlWithBaseElement> <http://www.w3.org/2000/01/rdf-schema#comment> \"Transformed by stylesheet from /2001/sw/grddl-wg/td/\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The https base element in the saved test page and the http subject of the expected output do differ in the files, but Raptor ignores the base element, so the mismatch has no effect on what it outputs."
+ },
+ "GRDDL-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "namespace ending in '#', namespace document served without the fragment",
+   "text": "<!--\nsee Grddl Squirrel 6 test cases\n9 Mar 2006\nhttp://lists.w3.org/Archives/Public/public-rdf-in-xhtml-tf/2006Mar/0011.html\n-->\n<foo xmlns=\"http://127.0.0.1:37480/td/sq2ns#\"/>",
+   "file": "cases/GRDDL-O10.sq2.xml"
+  },
+  "impls": [
+   {
+    "tool": "Raptor (rapper, GRDDL parser)",
+    "version": "2.0.16",
+    "behaviour": "Fetches the namespace document without the '#' part and applies the transformation it names; both tests (two-transforms and sq2) give the expected triples.",
+    "output": "## two-transforms\n_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> \"one\" .\n_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> \"two\" .\n## sq2.xml\n<http://127.0.0.1:37480/td/sq2.xml> <http://purl.org/dc/elements/1.1/description> \"an sq1 document\" .\n## server requests",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Raptor silently drops the fragment when it fetches the namespace document and then works as the tests expect, so the 'information resource identified by NS' wording does no harm in practice; it is the only GRDDL processor available."
+ },
+ "HTML-RDFA-O1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "rdf:HTML, rdf:XMLLiteral and xsd:string datatypes on an element with child markup",
+   "text": "<!DOCTYPE html>\n<html>\n<head><title>t</title></head>\n<body prefix=\"ex: http://example.org/ rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\" about=\"http://example.org/s\">\n<p property=\"ex:html\" datatype=\"rdf:HTML\">Hello <b>bold</b> world</p>\n<p property=\"ex:xml\" datatype=\"rdf:XMLLiteral\">Hello <b>bold</b> world</p>\n<p property=\"ex:str\" datatype=\"http://www.w3.org/2001/XMLSchema#string\">Hello <b>bold</b> world</p>\n</body>\n</html>",
+   "file": "cases/HTML-RDFA-O1.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Keeps the markup in a literal of type rdf:HTML (the special rule applies).",
+    "output": "<http://example.org/s> <http://example.org/html> \"Hello <b>bold</b> world\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Keeps the markup in a literal of type rdf:HTML.",
+    "output": "<http://example.org/s> <http://example.org/html> \"Hello <b xmlns:ex=\\\"http://example.org/\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\">bold</b> world\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Keeps the markup in a literal of type rdf:HTML.",
+    "output": "<http://example.org/s> <http://example.org/html> \"Hello <b>bold</b> world\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three processors serialise the child markup for rdf:HTML as the rule intends, although read literally the typed-literal sub-step would catch rdf:HTML first and give plain text."
+ },
+ "HTML-RDFA-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 3 of the specification (svg with two rect elements, ex and rdf declared with xmlns:)",
+   "text": "<!DOCTYPE html>\n<html><head><title>t</title></head><body>\n<p xmlns:ex=\"http://example.org/vocab#\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" about=\"http://example.org/s\" prefix=\"ex: http://example.org/vocab# rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n Two rectangles (the example markup for them are stored in a triple):\n <svg xmlns=\"http://www.w3.org/2000/svg\" property=\"ex:markup\" datatype=\"rdf:XMLLiteral\">\n <rect width=\"300\" height=\"100\" style=\"fill:rgb(0,0,255);stroke-width:1; stroke:rgb(0,0,0)\"/>\n <rect width=\"50\" height=\"50\" style=\"fill:rgb(255,0,0);stroke-width:2;stroke:rgb(0,0,0)\"/></svg>\n</p></body></html>",
+   "file": "cases/HTML-RDFA-O4.ex3.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Puts the ex and rdf declarations on each rect, as the MUST sentence says (the example says they are dropped).",
+    "output": "<http://example.org/s> <http://example.org/vocab#markup> \"\\n <rect xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"300\\\" height=\\\"100\\\" style=\\\"fill:rgb(0,0,255);stroke-width:1; stroke:rgb(0,0,0)\\\"/>\\n <rect xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"50\\\" height=\\\"50\\\" style=\\\"fill:rgb(255,0,0);stroke-width:2;stroke:rgb(0,0,0)\\\"/>\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Puts ex and rdf declarations on each rect.",
+    "output": "<http://example.org/s> <http://example.org/vocab#markup> \"\\n <rect width=\\\"300\\\" height=\\\"100\\\" style=\\\"fill:rgb(0,0,255);stroke-width:1; stroke:rgb(0,0,0)\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\"></rect>\\n <rect width=\\\"50\\\" height=\\\"50\\\" style=\\\"fill:rgb(255,0,0);stroke-width:2;stroke:rgb(0,0,0)\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\"></rect>\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Puts ex and rdf declarations on each rect (but wrongly uses the XHTML namespace as the default instead of SVG, which is an unrelated slip).",
+    "output": "<http://example.org/s> <http://example.org/vocab#markup> \"\\n <rect xmlns:ex='http://example.org/vocab#' height='100' xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#' style='fill:rgb(0,0,255);stroke-width:1; stroke:rgb(0,0,0)' width='300' xmlns='http://www.w3.org/1999/xhtml'></rect>\\n <rect xmlns:ex='http://example.org/vocab#' height='50' xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#' style='fill:rgb(255,0,0);stroke-width:2;stroke:rgb(0,0,0)' width='50' xmlns='http://www.w3.org/1999/xhtml'></rect>\"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "On the specification's own Example 3 all three processors keep the unused ex and rdf declarations on the rect elements, as the MUST sentence says and unlike what Example 4 prints; when the same prefixes are declared with @prefix instead of xmlns:, pyRdfa3 and rdf-rdfa drop them and rdfa-streaming-parser keeps them."
+ },
+ "HTML-RDFA-O5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 5 (FBML user element with text)",
+   "text": "<!DOCTYPE html>\n<html><head><title>t</title></head><body>\n<p xmlns:ex=\"http://example.org/vocab#\" xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:fb=\"http://www.facebook.com/2008/fbml\" about=\"http://example.org/s\" prefix=\"ex: http://example.org/vocab# rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n This is how you markup a user in FBML:\n <span property=\"ex:markup\" datatype=\"rdf:XMLLiteral\">\n <span><fb:user uid=\"12345\">The User</fb:user></span>\n </span>\n</p></body></html>",
+   "file": "cases/HTML-RDFA-O5.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Keeps the text 'The User' inside fb:user.",
+    "output": "<http://example.org/s> <http://example.org/vocab#markup> \"\\n <span xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\" xmlns:fb=\\\"http://www.facebook.com/2008/fbml\\\"><fb:user uid=\\\"12345\\\">The User</fb:user></span>\\n \"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Keeps the text 'The User'.",
+    "output": "<http://example.org/s> <http://example.org/vocab#markup> \"\\n <span xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:fb=\\\"http://www.facebook.com/2008/fbml\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\"><fb:user uid=\\\"12345\\\" xmlns:ex=\\\"http://example.org/vocab#\\\" xmlns:fb=\\\"http://www.facebook.com/2008/fbml\\\" xmlns:rdf=\\\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\\\">The User</fb:user></span>\\n \"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Keeps the text 'The User'.",
+    "output": "<http://example.org/s> <http://example.org/vocab#markup> \"\\n <span xmlns:ex='http://example.org/vocab#' xmlns:fb='http://www.facebook.com/2008/fbml' xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#' xmlns='http://www.w3.org/1999/xhtml'><fb:user uid='12345'>The User</fb:user></span>\\n \"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three processors keep the element text, so none produces the empty fb:user element that Example 6 prints."
+ },
+ "HTML-RDFA-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Example 1 (the schema.org blog page using @vocab)",
+   "text": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Example Document</title>\n  </head>\n  <body vocab=\"http://schema.org/\">\n    <p typeof=\"Blog\">\n      Welcome to my <a property=\"url\" href=\"http://example.org/\">blog</a>.\n    </p>\n  </body>\n</html>",
+   "file": "cases/HTML-RDFA-O6.ex1.html"
+  },
+  "impls": [
+   {
+    "tool": "pyRdfa3",
+    "version": "3.6.5",
+    "behaviour": "Outputs the usesVocabulary triple in addition to the two triples the example lists.",
+    "output": "<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdfa-streaming-parser",
+    "version": "3.1.0",
+    "behaviour": "Outputs the usesVocabulary triple as well.",
+    "output": "<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdf-rdfa (Ruby)",
+    "version": "3.3.0",
+    "behaviour": "Outputs the usesVocabulary triple as well.",
+    "output": "<http://example.org/base> <http://www.w3.org/ns/rdfa#usesVocabulary> <http://schema.org/> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three processors add the rdfa:usesVocabulary triple that RDFa Core requires and that the printed output of the examples leaves out (checked on Example 1; the property-copying Example 8 behaves the same)."
+ },
+ "HTML-RDFA-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 9 Turtle exactly as printed",
+   "text": "@prefix schema: <http://schema.org/> .\n@prefix xsd: http://www.w3.org/2001/XMLSchema#> .\n\n[] a schema:MusicEvent;\n   schema:image <Muse1.jpg>, <Muse2.jpg>, <Muse3.jpg>;\n   schema:name \"Muse\";\n   schema:startDate \"2013-03-03\"^^xsd:date;\n   schema:location <#united> .\n\n[] a schema:MusicEvent;\n   schema:image <Muse1.jpg>, <Muse2.jpg>, <Muse3.jpg>;\n   schema:name \"Muse\";\n   schema:startDate \"2013-03-07\"^^xsd:date;\n   schema:location <#target> .",
+   "file": "cases/HTML-RDFA-O7.ex9.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects it as bad syntax (prefix 'http:' not bound); the version with '<' added parses to 14 triples.",
+    "output": "cases/HTML-RDFA-O7.ex9.ttl ERROR BadSyntax at line 2 of <>: Bad syntax (Prefix \"http:\" not bound) at ^ in: \"b'@prefix schema: <http://schema.org/> .\\n@prefix xsd:'^b' http://www.w3.org/2001/XMLSchema#> .\\n\\n[] a schema:MusicEven'...\"\ncases/HTML-RDFA-O7.ex9.repaired.ttl OK 14 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "Raptor (rapper, Turtle parser)",
+    "version": "2.0.16",
+    "behaviour": "Rejects it with a syntax error; with '<' added it gives 14 triples.",
+    "output": "rapper: Error -  - The namespace prefix in \"http:\" was not declared.\nrapper: Error - URI http://example.org/:1 - Failed to convert qname http: to URI\nrapper: Error - URI http://example.org/:1 - syntax error, unexpected end of file, expecting URI literal\nrapper: Parsing returned 14 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects it (unexpected IRI text on line 2); the repaired file parses to 14 triples.",
+    "output": "n3 2.13.12\n./cases/HTML-RDFA-O7.ex9.ttl ERROR Unexpected \"http://www.w3.org/2001/XMLSchema#>\" on line 2.\n./cases/HTML-RDFA-O7.ex9.repaired.ttl OK 14 triples",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The Turtle of Example 9 does not parse in any of three Turtle parsers and parses once the missing '<' is added."
+ }
+}

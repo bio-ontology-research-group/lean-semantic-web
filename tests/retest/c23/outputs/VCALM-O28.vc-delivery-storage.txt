@@ -1,0 +1,3 @@
+expires 1 hour ago => get() ERROR NotFoundError "Exchange not found." httpStatus 404
+expires in 1 hour => get() returns exchange ex1 state active
+expired, allowExpired:true => get() returns exchange ex1

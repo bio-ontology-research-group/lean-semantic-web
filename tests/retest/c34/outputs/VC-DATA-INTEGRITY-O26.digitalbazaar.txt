@@ -1,0 +1,3 @@
+O26 base proof (3.5.2): proofValue starts "u2V0AhVh", first char "u"; decoded once the bytes start d95d00 (CBOR tag d95d00 = base, d95d01 = derived); second char of proofValue after decoding once is not "u": true
+O26 derived proof (3.6.1): proofValue starts "u2V0BhVh", first char "u"; decoded once the bytes start d95d01 (CBOR tag d95d00 = base, d95d01 = derived); second char of proofValue after decoding once is not "u": true
+O26 derived proof verifies (single multibase layer): true

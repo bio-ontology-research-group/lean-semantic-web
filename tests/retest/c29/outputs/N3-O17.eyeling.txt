@@ -1,0 +1,8 @@
+== N3-O17_diagnosis_example.n3
+Syntax error in ./cases/N3-O17_diagnosis_example.n3:13:1: Expected '.', got Token(EOF@444)
+
+^
+exit 1
+== N3-O17_semantics_example.n3
+<:s> <:q> <:o> .
+exit 0

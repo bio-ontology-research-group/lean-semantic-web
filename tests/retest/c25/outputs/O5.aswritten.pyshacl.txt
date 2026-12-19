@@ -1,0 +1,3 @@
+Validator encountered a Shape Load Error:
+None of these types match a TargetType: http://example.com/ns#BornInCountryTarget
+For reference, see https://www.w3.org/TR/shacl-af/#SPARQLTargetType

@@ -1,0 +1,8 @@
+== O14_ex7_literal.json
+<http://example.org/about> <http://purl.org/dc/terms/creator> _:B1d5f2deee2a7d62dcb1befc90e76cf27 .
+13:12:14 ERROR riot            :: [line: 5, col: 14] Expected a [ character to start a JSON Array for the Object List but got [LBRACE]
+exit=1
+== O14_ex7_fixed.json
+<http://example.org/about> <http://purl.org/dc/terms/creator> _:B54f8e49df9cb8d75b06e59788ee9eea4 .
+_:B54f8e49df9cb8d75b06e59788ee9eea4 <http://xmlns.com/foaf/0.1/name> "Anna" .
+exit=0

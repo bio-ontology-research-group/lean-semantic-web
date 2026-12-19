@@ -1,0 +1,19 @@
+##### printed.yaml
+--- linkml-lint
+  error    In classes > Reviewable > slots: {'description': 'an expert review of a schema element', 'review': 'string'} is not of type 'array', 'null'  (valid-schema)
+--- SchemaView
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/newdefects/new-linkml/venv/lib/python3.12/site-packages/linkml_runtime/utils/schemaview.py", line 1876, in induced_slot
+    raise ValueError(msg)
+ValueError: No such slot JsonObj(description='an expert review of a schema element', review='string') as an attribute of Reviewable ancestors or as a slot definition in the schema
+--- gen-json-schema
+ValueError: No such slot JsonObj(description='an expert review of a schema element', review='string') as an attribute of Reviewable ancestors or as a slot definition in the schema
+##### attributes.yaml
+--- linkml-lint
+--- SchemaView
+Reviewable.slots = [] | attributes = ['review']
+induced slots: ['review']
+Person.instantiates = ['mymetamodel:Reviewable']
+--- gen-json-schema
+}
+

@@ -1,0 +1,4 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:C a sh:NodeShape ; sh:targetNode ex:a ;
+  sh:property [ sh:path ex:copy ; sh:minCount 1 ; sh:values "z" ] .

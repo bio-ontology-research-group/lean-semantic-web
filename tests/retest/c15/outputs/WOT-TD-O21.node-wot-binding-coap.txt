@@ -1,0 +1,12 @@
+== tab "MyLampThing" (as printed first)
+  server received: GET /status
+  server received: POST /toggle
+  server received: GET /oh (Observe=0)
+== tab "with Default Values" (as printed second)
+  server received: GET /status
+  server received: POST /toggle
+  server received: GET /oh (Observe=0)
+== variant: methodName set to DELETE on property and action
+  server received: GET /status
+  server received: POST /toggle
+  server received: GET /oh (Observe=0)

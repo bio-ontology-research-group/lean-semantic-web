@@ -1,0 +1,15 @@
+@prefix schema: <http://schema.org/> .
+<http://example.org/graph1> {
+  <https://www.rubensworks.net/#me> schema:name "Ruben Taelman" .
+}
+<http://example.org/graph1> {
+  <https://www.rubensworks.net/#me> schema:url <https://www.rubensworks.net/> .
+}
+<http://example.org/graph1> schema:name "Graph 1" .
+<http://example.org/graph2> {
+  <https://greggkellogg.net/foaf#me> schema:name "Gregg Kellogg" .
+}
+<http://example.org/graph2> {
+  <https://greggkellogg.net/foaf#me> schema:url <https://greggkellogg.net/> .
+}
+<http://example.org/graph2> schema:name "Graph 2" .

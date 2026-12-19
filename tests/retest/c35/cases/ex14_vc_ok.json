@@ -1,0 +1,1 @@
+{"@context":["https://www.w3.org/ns/credentials/v2"],"type":["VerifiableCredential"],"issuer":"did:example:1234","validFrom":"2023-01-01T05:05:05Z","validUntil":"2030-01-01T00:00:00Z","evidence":{"type":"DocumentVerification"},"credentialSubject":{"id":"did:example:5678"}}

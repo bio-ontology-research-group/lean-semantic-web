@@ -1,0 +1,12 @@
+== as-o9-fail-namemap-as-name
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Object> .
+_:b0 <https://www.w3.org/ns/activitystreams#name> _:b1 .
+
+== as-o9-simple0011
+<http://example.org/foo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Note> .
+<http://example.org/foo> <https://www.w3.org/ns/activitystreams#name> _:b0 .
+
+== as-o9-simple0012
+<http://example.org/foo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/activitystreams#Note> .
+<http://example.org/foo> <https://www.w3.org/ns/activitystreams#name> _:b0 .
+

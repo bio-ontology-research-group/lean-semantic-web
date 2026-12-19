@@ -1,0 +1,7 @@
+4sure: statusSize 2; set index 5 -> 3, index 6 -> 1
+  getStatus(4) = 0
+  getStatus(5) = 3
+  getStatus(6) = 1
+  getStatus(7) = 0
+  first 24 bits of the expanded bitstring: 000000000011010000000000
+  bits 10-11 (index 5 x 2): 11   bits 12-13 (index 6 x 2): 01

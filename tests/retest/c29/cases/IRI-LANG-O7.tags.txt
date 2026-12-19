@@ -1,0 +1,7 @@
+zh-cmn-Hans
+zh-cmn-Hans-CN
+sgn-BE-FR
+sgn-BE-FR-x-test
+zh-min-nan
+zh-min-nan-TW
+i-klingon

@@ -1,0 +1,3 @@
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?term ?comment WHERE { VALUES ?term { void:feature void:uriSpace void:TechnicalFeature } ?term rdfs:comment ?comment } ORDER BY ?term

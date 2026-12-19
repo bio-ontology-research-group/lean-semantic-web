@@ -1,0 +1,18 @@
+### cases/o13-spec
+  entity ro-crate-metadata.json CreativeWork
+  entity ./ Dataset
+  entity files/384/original.jpg File
+  entity files/384/thumbnail.jpg File
+  entity https://creativecommons.org/licenses/by/4.0/ CreativeWork
+  entity https://omeka.example.org/items/383 ['RepositoryObject', 'ImageObject']
+   https://omeka.example.org/items/383 thumbnail -> ['files/383/thumbnail.jpg']
+   https://omeka.example.org/items/383 hasFile -> ['files/383/original.jpg', 'files/383/thumbnail.jpg']
+### cases/o13-fixed
+  entity ro-crate-metadata.json CreativeWork
+  entity ./ Dataset
+  entity files/384/original.jpg File
+  entity files/384/thumbnail.jpg File
+  entity https://creativecommons.org/licenses/by/4.0/ CreativeWork
+  entity https://omeka.example.org/items/383 ['RepositoryObject', 'ImageObject']
+   https://omeka.example.org/items/383 thumbnail -> ['files/384/thumbnail.jpg']
+   https://omeka.example.org/items/383 hasFile -> ['files/384/original.jpg', 'files/384/thumbnail.jpg']

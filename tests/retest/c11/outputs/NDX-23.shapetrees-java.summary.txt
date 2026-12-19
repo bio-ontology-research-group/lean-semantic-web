@@ -1,0 +1,10 @@
+# derived from the C11-PUT lines of the Maven test log: one line per manager resource written, in the order sent
+PUT project-1/milestone-3/task-48/attachment-48.shapetree tree AttachmentTree focus node -
+PUT project-1/milestone-3/task-48/random.png.shapetree   tree AttachmentTree focus node -
+PUT project-1/milestone-3/task-48/.shapetree             tree TaskTree focus node project-1/milestone-3/task-48/#task
+PUT project-1/milestone-3/task-6/.shapetree              tree TaskTree focus node project-1/milestone-3/task-6/#task
+PUT project-1/milestone-3/issue-3.shapetree              tree IssueTree focus node project-1/milestone-3/issue-3#issue
+PUT project-1/milestone-3/issue-2.shapetree              tree IssueTree focus node project-1/milestone-3/issue-2#issue
+PUT project-1/milestone-3/.shapetree                     tree MilestoneTree focus node project-1/milestone-3/#milestone
+PUT project-1/.shapetree                                 tree ProjectTree focus node project-1/#project
+PUT .shapetree                                           tree DataCollectionTree focus node #collection

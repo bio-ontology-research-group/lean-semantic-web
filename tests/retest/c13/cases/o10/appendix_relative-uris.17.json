@@ -1,0 +1,5 @@
+{ "@context": [
+    {"@base": "http://example.com/crate415/"},
+     "https://w3id.org/ro/crate/1.2"
+  ]
+}

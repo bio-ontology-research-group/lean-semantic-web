@@ -1,0 +1,3 @@
+# shex-validate (ShEx.js) schema=cases/fhir/mod.shex data=cases/O18-D-underscore-value.ttl node=<http://example.org/fhir/Observation/Obs123> shape=Observation
+Failure node http://example.org/fhir/Observation/Obs123 shape Observation
+ClosedShapeViolation _value _:n3-6

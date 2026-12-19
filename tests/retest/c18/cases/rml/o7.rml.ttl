@@ -1,0 +1,8 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+<#Src> a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "o7.json" .
+<#LS> rml:source <#Src> ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.items[*]" .
+<#M> rml:logicalSource <#LS> ; rml:subjectMap [ rml:template "http://example.com/s/{id}" ] ;
+  rml:predicateObjectMap [ rml:predicate ex:cart ; rml:objectMap [ rml:template "http://example.com/o/{a[*]}-{b[*]}" ; rml:termType rml:IRI ] ] ,
+   [ rml:predicate ex:num ; rml:objectMap [ rml:template "http://example.com/n/{n}-{t}" ; rml:termType rml:IRI ] ] .

@@ -1,0 +1,8 @@
+{
+  "@context": [ 
+    "https://w3id.org/ro/crate/1.2/context",
+    {"education": "https://example.com/some-project/terms#education",
+     "interests": "https://w3id.org/ro/terms/some-project#interests"},
+  ],
+  "@graph": [ ... ]
+}

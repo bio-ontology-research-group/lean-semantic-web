@@ -1,0 +1,12 @@
+library Lkeepp
+
+logic CASL
+
+spec Both =
+     sort  s
+     preds p, q : s
+end
+
+spec K =
+     Both keep p
+end

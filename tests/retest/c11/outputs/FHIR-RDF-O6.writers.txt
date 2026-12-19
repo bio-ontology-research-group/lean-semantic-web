@@ -1,0 +1,12 @@
+## input value value="1.5e10"
+HL7 core: fhir:value [ fhir:v 1.5e10 ] ;
+HAPI:     fhir:Quantity.value  [ fhir:value  "1.5e10"^^xsd:decimal ]
+## input value value="1.5E10"
+HL7 core: fhir:value [ fhir:v 1.5E10 ] ;
+HAPI:     fhir:Quantity.value  [ fhir:value  "1.5E10"^^xsd:decimal ]
+## input value value="185"
+HL7 core: fhir:value [ fhir:v "185"^^xsd:decimal ] ;
+HAPI:     fhir:Quantity.value  [ fhir:value  "185"^^xsd:decimal ]
+## JSON input value 1.5e10 (number token), first Quantity.value
+HL7 core: fhir:value [ fhir:v 1.5e10 ] ;
+HAPI:     fhir:Quantity.value  [ fhir:value  "185"^^xsd:decimal ] fhir:Quantity.value  [ fhir:value  "15000000000"^^xsd:decimal ] 

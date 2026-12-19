@@ -1,0 +1,7 @@
+Reading file file://<work>/cases/o18d-singledomain.dol
+*** Error:
+file://<work>/cases/o18d-singledomain.dol:15.12:
+unexpected "s"
+expecting "%", "SingleDomain", "GlobalDomain" or "ContextualizedDomain"
+for Hets usage, use: hets -h
+exit=2

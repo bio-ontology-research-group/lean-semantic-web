@@ -1,0 +1,317 @@
+{
+ "LINKML-O14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "schema using Integer/Boolean/String vs integer/boolean/string, plus unlisted curie/date_or_datetime/jsonpointer",
+   "text": "id: https://example.org/capital\nname: capital\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/capital/\ndefault_prefix: ex\nimports:\n  - linkml:types\nclasses:\n  C:\n    attributes:\n      a: {range: Integer}\n      b: {range: Boolean}\n      c: {range: String}",
+   "file": "cases/o14/capital.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate (jsonschema)",
+    "version": "1.12.1",
+    "behaviour": "Does not know the capitalised names: the slot ranges become unconstrained, so 'not a number' passes as an integer and no warning is given. The lower-case names are enforced. The unlisted types curie, date_or_datetime and jsonpointer are accepted.",
+    "output": "##### capital with data_bad (a=not a number, b=maybe)\nNo issues found\n##### lower with data_bad (a=not a number, b=maybe)\n[ERROR] [data_bad.yaml/0] 'not a number' is not of type 'integer', 'null' in /a",
+    "cluster": "A"
+   },
+   {
+    "tool": "gen-pydantic",
+    "version": "1.12.1",
+    "behaviour": "Stops with an exception on the first capitalised range, while lower-case names and the unlisted types generate normal code.",
+    "output": "--- gen-pydantic capital.yaml (stdout+stderr)\nException: range: Integer",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "None of the tested LinkML tools accepts the capitalised names that Part 3 lists; they use the lower-case names (and five more) from the real types file, so the printed list cannot be used as written."
+ },
+ "LINKML-O15": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "types with a non-XSD URI, no URI, and the built-in shex:iri/linkml:DateOrDatetime types",
+   "text": "id: https://example.org/o15\nname: o15\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o15/\ndefault_prefix: ex\nimports:\n  - linkml:types\ntypes:\n  NonXsdType:\n    typeof: string\n    uri: ex:MyOwnDatatype\n  NoUriType:\n    typeof: integer\n  ShexType:\n    base: str\n    uri: shex:iri\nclasses:\n  C:\n    attributes:\n      a: {range: NonXsdType}\n      b: {range: NoUriType}\n      c: {range: ShexType}\n      d: {range: objectidentifier}\n      e: {range: date_or_datetime}",
+   "file": "cases/o15/s.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate / linkml-lint",
+    "version": "1.12.1",
+    "behaviour": "Accepts all three types without any complaint about the URI, including a type mapped to a made-up datatype and the built-in types mapped to shex:iri and linkml:DateOrDatetime.",
+    "output": "### linkml-validate\nNo issues found\n\u2716 Found 16 problems in 1 schema",
+    "cluster": "A"
+   },
+   {
+    "tool": "gen-shacl",
+    "version": "1.12.1",
+    "behaviour": "Passes the non-XSD URIs straight through as datatypes; a type without its own URI inherits the parent's XSD type.",
+    "output": "_:c14n0 sh:datatype ex:MyOwnDatatype ;\n_:c14n3 sh:datatype linkml:DateOrDatetime ;\n_:c14n4 sh:datatype xsd:integer ;",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The rule that every type must map to an XSD type is not enforced: a type with a made-up URI or none at all is accepted, and the default types the specification itself lists would fail the rule."
+ },
+ "LINKML-O17": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "same type written with `uri:` and with `type_uri:`",
+   "text": "id: https://example.org/o17\nname: o17\nprefixes:\n  linkml: https://w3id.org/linkml/\n  xsd: http://www.w3.org/2001/XMLSchema#\n  ex: https://example.org/o17/\ndefault_prefix: ex\nimports:\n  - linkml:types\ntypes:\n  MyInt:\n    base: int\n    type_uri: xsd:integer\nclasses:\n  C:\n    attributes:\n      a: {range: MyInt}",
+   "file": "cases/o17/s_type_uri.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml (SchemaView, gen-shacl, linkml-lint)",
+    "version": "1.12.1",
+    "behaviour": "Reads the type's URI under the key `uri` (as the Element URI table and the types file do) and uses it; the key `type_uri` that the metaslot table names is rejected as an unknown property.",
+    "output": "##### type slot written as 'uri:'\nuri = xsd:integer\n##### type slot written as 'type_uri:'\n  error    In types > MyInt: Additional properties are not allowed ('type_uri' was unexpected)  (valid-schema)\ntype_uri alias = uri | domain = type_definition",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Software accepts only `uri` as the key for a type's URI, even though the specification's own metaslot table calls the slot `type_uri` (the metamodel makes `uri` an alias of it)."
+ },
+ "LINKML-O27": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "schema with an asserted class_references key",
+   "text": "id: https://example.org/o27\nname: o27\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o27/\ndefault_prefix: ex\nimports:\n  - linkml:types\nclasses:\n  A: {}\n  B:\n    is_a: A\nclass_references:\n  - name: A",
+   "file": "cases/o27/s_refs.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-lint / gen-shacl / SchemaView",
+    "version": "1.12.1",
+    "behaviour": "Has no class_references slot, no ClassDefinitionReference class and no derivation of one; the key is rejected as unknown. References are resolved directly by name (an unknown parent class is an error, see the example tests).",
+    "output": "  error    In <root>: Additional properties are not allowed ('class_references' was unexpected)  (valid-schema)\nclass_references slot in metamodel: False\nclass_definition_reference class in metamodel: False\nderived (SchemaView) APIs with \"reference\": []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tested software derives or has anything called class references; the dangling concept in the text has no observable effect, since unresolved references are simply checked by name."
+ },
+ "LINKML-O28": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the person.yaml and core.yaml example exactly as printed (is_a: NameThing)",
+   "text": "id: https://w3id.org/linkml/examples/person\nname: person\nprefixes:\n  person: https://w3id.org/linkml/examples/person\n  linkml: https://w3id.org/linkml/\ndefault_prefix: person\nimports:\n  - linkml:types\n  - core\n\nclasses:\n  Person:\n    is_a: NameThing\n    description: >-\n      A person, living or dead\n    slots:\n      - age_in_years\n      - vital_status\n\nslots:",
+   "file": "cases/ex/person.yaml"
+  },
+  "impls": [
+   {
+    "tool": "SchemaView / gen-pydantic / linkml-lint",
+    "version": "1.12.1",
+    "behaviour": "The example as printed does not work: NameThing does not exist, so loading, lint and code generation all fail; with NamedThing, Person inherits id and name.",
+    "output": "Person.is_a = NameThing\nERROR ValueError No such class: \"NameThing\"\nPerson.is_a = NamedThing\ninduced slots of Person: ['age_in_years', 'vital_status', 'id', 'name']\nValueError: could not find suitable element in [ClassDefinition({",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The informative example fails in real LinkML tools as printed because of the NameThing typo; with the corrected name it loads and Person inherits id and name."
+ },
+ "LINKML-O29": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "core/person example with the prefix lacking a trailing slash",
+   "text": "id: https://w3id.org/linkml/examples/core\nname: person-core\nprefixes:\n  person: https://w3id.org/linkml/examples/person\n  linkml: https://w3id.org/linkml/\ndefault_prefix: person\nimports:\n  - linkml:types\n\nclasses:\n  NamedThing:\n    attributes:\n      id:\n        range: string\n        identifier: true\n      name:\n        range: string",
+   "file": "cases/ex/core.yaml"
+  },
+  "impls": [
+   {
+    "tool": "SchemaView / gen-owl / gen-shacl / gen-jsonld-context",
+    "version": "1.12.1",
+    "behaviour": "Simply concatenates prefix and name, so the class IRI is .../examples/personNamedThing; the prefix is kept without a slash in the Turtle and JSON-LD context.",
+    "output": "https://w3id.org/linkml/examples/personNamedThing\nhttps://w3id.org/linkml/examples/personPerson\n         \"@id\": \"https://w3id.org/linkml/examples/person\",\n2:@prefix person: <https://w3id.org/linkml/examples/person> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Generators produce the odd class address personNamedThing from the example's prefix exactly as the defective example implies."
+ },
+ "LINKML-O33": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "float, double and decimal slots given an integer, an exponent form, and non-numbers",
+   "text": "id: https://example.org/o33\nname: o33\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o33/\ndefault_prefix: ex\nimports:\n  - linkml:types\nclasses:\n  C:\n    attributes:\n      f: {range: float}\n      d: {range: double}\n      m: {range: decimal}",
+   "file": "cases/o33/s.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate (jsonschema)",
+    "version": "1.12.1",
+    "behaviour": "Accepts the integer 5 and the JSON exponent form 1e3 for float, double and decimal slots (read literally, the DecimalValue rule would reject both); rejects strings.",
+    "output": "##### d_int: f: 5 d: 5 m: 5 \nNo issues found\n[ERROR] [d_str.yaml/0] 'abc' is not of type 'number', 'null' in /d\n##### d_exp.json (exponent written in JSON): {\"f\": 1e3, \"d\": 1e-3, \"m\": 5}\nNo issues found",
+    "cluster": "A"
+   },
+   {
+    "tool": "generated Python classes + json_loader/yaml_loader",
+    "version": "1.12.1",
+    "behaviour": "Loads 5 as 5.0 (Decimal 5 for decimal) and 1e3 as 1000.0; refuses '1.5f'.",
+    "output": "loaded f= 5.0 d= 5.0 m= Decimal('5')\nloaded f= 1000.0 d= 0.001 m= Decimal('1.0E+3')\nValueError: could not convert string to float: '1.5f'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Tools accept any JSON number for float, double and decimal slots, not only the digits-dot-digits form the sentence literally names."
+ },
+ "LINKML-O38": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Reviewable class as printed (slots given as a map) vs written with attributes",
+   "text": "id: https://example.org/o38\nname: o38\nprefixes:\n  linkml: https://w3id.org/linkml/\n  mymetamodel: https://example.org/mymetamodel/\n  ex: https://example.org/o38/\ndefault_prefix: ex\nimports:\n  - linkml:types\n\nclasses:\n  Reviewable:\n    class_uri: mymetamodel:Reviewable\n    slots:\n      description: an expert review of a schema element\n      review: string\n  Person:\n    instantiates:\n      - mymetamodel:Reviewable\n    annotations:\n      review: A very useful class that is well defined",
+   "file": "cases/o38/printed.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-lint / SchemaView / gen-json-schema",
+    "version": "1.12.1",
+    "behaviour": "Rejects the printed form: slots must be a list, and the map is not understood. Written with attributes instead, it loads fine.",
+    "output": "  error    In classes > Reviewable > slots: {'description': 'an expert review of a schema element', 'review': 'string'} is not of type 'array', 'null'  (valid-schema)\nValueError: No such slot JsonObj(description='an expert review of a schema element', review='string') as an attribute of Reviewable ancestors or as a slot definition in the schema\nReviewable.slots = [] | attributes = ['review']\ninduced slots: ['review']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The annotation example as printed is rejected by LinkML's own schema check and generators; only the attributes form works."
+ },
+ "LINKML-O40": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the same two items as SimpleDict, CompactDict, ExpandedDict and List",
+   "text": "{\"items\": {\"i1\": \"x1\", \"i2\": \"x2\"}}\n{\"items\": {\"i1\": {\"v\": \"x1\"}, \"i2\": {\"v\": \"x2\"}}}\n{\"items\": {\"i1\": {\"id\": \"i1\", \"v\": \"x1\"}, \"i2\": {\"id\": \"i2\", \"v\": \"x2\"}}}",
+   "file": "cases/o40/simple.json"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate + generated Python loader",
+    "version": "1.12.1",
+    "behaviour": "Takes V of a SimpleDict to be the value of the one non-key slot (v), and gives the same objects for simple, compact and expanded dicts. For a class with two non-key slots the validator rejects a simple dict, while the loader still fills the first slot.",
+    "output": "##### simple.json: {\"items\": {\"i1\": \"x1\", \"i2\": \"x2\"}}\nloaded: {'i1': ('i1', 'x1'), 'i2': ('i2', 'x2')}\n##### simple3.json (class with id + two more slots): {\"items\": {\"i1\": \"x1\"}}\n[ERROR] [simple3.json/0] 'x1' is not valid under any of the given schemas in /items/i1\nloaded: {'i1': ('i1', 'x1', None)}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Software fills in the undefined V as 'the single non-key slot value', and normalises all three dictionary forms to the same objects."
+ },
+ "LINKML-O43": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "slots with inlined true and false, typed slot, and a class with class_uri",
+   "text": "id: https://example.org/o43\nname: o43\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o43/\n  schema: http://schema.org/\ndefault_prefix: ex\ndefault_range: string\nimports:\n  - linkml:types\nclasses:\n  Person:\n    class_uri: schema:Person\n    attributes:\n      id: {identifier: true}\n      age: {range: integer, slot_uri: schema:age}\n      friend: {range: Person, slot_uri: schema:knows, inlined: true}\n      boss: {range: Person, slot_uri: schema:employer, inlined: false}",
+   "file": "cases/o43/s.yaml"
+  },
+  "impls": [
+   {
+    "tool": "gen-jsonld-context + rdflib JSON-LD",
+    "version": "1.12.1",
+    "behaviour": "Inlined and non-inlined object slots get identical context entries, as the table's duplicated rows say; typed slots get their XSD type; the class entry uses its own class_uri.",
+    "output": "age -> {\"@type\": \"xsd:integer\", \"@id\": \"schema:age\"}\nfriend -> {\"@type\": \"@id\", \"@id\": \"schema:knows\"}\nboss -> {\"@type\": \"@id\", \"@id\": \"schema:employer\"}\nPerson -> {\"@id\": \"schema:Person\"}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The generated JSON-LD context treats inlined and non-inlined slots identically, as the duplicated table rows literally say, so the inlined condition does nothing."
+ },
+ "LINKML-O45": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "slots with deprecated as a string and as true, data using them",
+   "text": "id: https://example.org/o45\nname: o45\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o45/\ndefault_prefix: ex\ndefault_range: string\nimports:\n  - linkml:types\nclasses:\n  C:\n    attributes:\n      old_text: {deprecated: \"use new instead since 2020\"}\n      old_bool: {deprecated: true}\n      fine: {}",
+   "file": "cases/o45/s.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate / linkml-lint / SchemaView",
+    "version": "1.12.1",
+    "behaviour": "deprecated is a string field (reason text), not a Boolean: `true` is a schema error, and data using a deprecated slot is not reported at all.",
+    "output": "No issues found\n  error    In classes > C > attributes > old_bool > deprecated: True is not of type 'string', 'null'  (valid-schema)\nold_text 'use new instead since 2020'\nold_bool 'True'",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tested validator reports use of deprecated elements, and the metamodel makes `deprecated` a text string, so the specification's `deprecated=True` test cannot be satisfied as written."
+ },
+ "LINKML-O46": {
+  "effect": "untestable",
+  "reason": "The functional-style syntax in Part 3 is an abstract notation and no software reads it: linkml 1.12.1 and linkml-runtime 1.12.1 have only YAML, JSON, CSV/TSV and RDF loaders (no parser for it), and a Rust or other implementation could not be searched (the local Rust toolchain is not set up).",
+  "input": {
+   "label": "Prefix(prefix_prefix=Ncname(\"linkml\") ...) example from Part 3",
+   "text": "Prefix(prefix_prefix=Ncname(\"linkml\")\n       prefix_reference=Uri(\"https://w3id.org/linkml/\"))",
+   "file": null
+  },
+  "impls": [
+   {
+    "tool": "linkml-runtime loaders list",
+    "version": "1.12.1",
+    "behaviour": "No loader for the functional-style syntax exists.",
+    "output": "### loaders available in linkml-runtime\njson_loader.py\nyaml_loader.py",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The inconsistent notation in the functional-syntax examples cannot be run, because no software parses that syntax."
+ },
+ "LINKML-X1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "path expressions with one, two and three components",
+   "text": "from types import SimpleNamespace as NS\nfrom linkml_runtime.utils.eval_utils import eval_expr\ni = NS(id=\"SSN:123\", height=NS(value=180, unit=\"cm\"),\n       relationships=[NS(related_to=\"SSN:456\"), NS(related_to=\"SSN:789\")])\ntests = [\"i\", \"i.id\", \"i.height\", \"i.height.unit\", \"i.relationships[0]\", \"i.relationships[0].related_to\",\n         'i.relationships[\"SSN:456\"]', \"i.relationships.related_to\"]\nfor t in tests:\n    try: r = eval_expr(t, i=i)\n    except Exception as e: r = \"ERROR %s: %s\" % (type(e).__name__, str(e)[:80])\n    print(\"%-34s -> %s\" % (t, r))",
+   "file": "cases/x1/run.py"
+  },
+  "impls": [
+   {
+    "tool": "linkml_runtime eval_expr",
+    "version": "1.12.1",
+    "behaviour": "Evaluates paths of any length (i.height.unit, i.relationships[0].related_to), as the prose and examples say, not just one component. Indexing with an identifier key fails: only numeric list positions work.",
+    "output": "i.height.unit                      -> cm\ni.relationships[0].related_to      -> SSN:456\ni.relationships[\"SSN:456\"]         -> ERROR TypeError: list indices must be integers or slices, not str\ni.relationships.related_to         -> ['SSN:456', 'SSN:789']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only software with this path notation (the LinkML runtime's expression evaluator, a different job from the specification) accepts several components, so it ignores the grammar's one-component limit; it does not support identifier keys in brackets."
+ },
+ "LINKML-O47": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "minimum_value as integer, decimal and date on slots, and on a type",
+   "text": "id: https://example.org/o47\nname: o47\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o47/\ndefault_prefix: ex\nimports:\n  - linkml:types\nclasses:\n  C:\n    attributes:\n      x: {range: float, minimum_value: 2.5}\n---\nid: https://example.org/o47\nname: o47\nprefixes:\n  linkml: https://w3id.org/linkml/\n  ex: https://example.org/o47/\ndefault_prefix: ex\nimports:\n  - linkml:types\ntypes:\n  Small:\n    typeof: integer\n    minimum_value: 3\nclasses:\n  C:\n    attributes:\n      x: {range: Small}",
+   "file": "cases/o47/slot_dec.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-lint / linkml-validate / gen-json-schema",
+    "version": "1.12.1",
+    "behaviour": "Accepts minimum_value on slots as an integer, a decimal (2.5) or a date string, and also on a type definition; integer and decimal minimums are enforced, the date minimum is written out but not enforced (a date before it passes).",
+    "output": "##### slot_dec with data d24.yaml: x: 2.4 \n[ERROR] [d24.yaml/0] 2.4 is less than the minimum of 2.5 in /x\n##### slot_date with data dd.yaml: x: \"2019-05-05\" \nNo issues found\n                    \"minimum\": \"2020-01-01\",\n##### type_int with data d2.yaml: x: 2 \n[ERROR] [d2.yaml/0] 2 is less than the minimum of 3 in /x",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Tools follow the 'any value' range of the slot table, not the integer range the type table prints, so decimal minimums work and the three printed ranges are not all honoured."
+ }
+}

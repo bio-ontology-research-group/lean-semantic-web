@@ -1,0 +1,7 @@
+PUT /o3/c1.ttl -> 201
+PUT /o3/.acl -> 201
+alice: acl:accessTo only; bob: acl:default only (container /o3/ ACL; /o3/c1.ttl has no ACL of its own)
+container itself: GET /o3/ as alice -> 200
+member via inheritance: GET /o3/c1.ttl as alice -> 403
+container itself: GET /o3/ as bob -> 403
+member via inheritance: GET /o3/c1.ttl as bob -> 200

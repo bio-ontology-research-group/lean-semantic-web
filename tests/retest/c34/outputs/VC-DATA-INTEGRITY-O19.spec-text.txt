@@ -1,0 +1,11 @@
+# EdDSA A.2.1.1 cross-reference (saved specification text) and the section numbering of Data Integrity
+section also include the verification of such a data integrity proof.
+          A.2.1.1 Add Proof (Ed25519Signature2020)
+To generate a proof, the algorithm in
+Section 4.1: Add Proof in the Data Integrity
+[VC-DATA-INTEGRITY] specification MUST be executed.
+For that algorithm, the cryptographic suite specific
+transformation algorithm is defined in Section
+---
+      4.1 Processing Model
+      4.2 Add Proof

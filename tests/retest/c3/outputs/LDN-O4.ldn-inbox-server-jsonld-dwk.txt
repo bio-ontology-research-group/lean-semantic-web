@@ -1,0 +1,7 @@
+POST 201 Location: /inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld
+GET http://localhost:3821/inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld 200 application/ld+json
+stored @id field: ""
+jsonld.js 9.0.0, sender view: base = Inbox URL (the POST target) -> @id = http://localhost:3821/inbox/
+jsonld.js 9.0.0, consumer view: base = notification URL (the GET URL) -> @id = http://localhost:3821/inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld
+@dwk/ldn 1.0.0-beta.2 parseNotification, baseIRI = inbox -> subject = {"termType":"NamedNode","value":"http://localhost:3821/inbox/"}
+@dwk/ldn 1.0.0-beta.2 parseNotification, baseIRI = notification URL -> subject = {"termType":"NamedNode","value":"http://localhost:3821/inbox/ebbd3d8d23f75ced769c7ff4aaf3b996.jsonld"}

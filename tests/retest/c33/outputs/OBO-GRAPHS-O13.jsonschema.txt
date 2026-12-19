@@ -1,0 +1,6 @@
+cases/OBO-GRAPHS-O13.node_version.json Draft4 VALID
+cases/OBO-GRAPHS-O13.node_version.json Draft7 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/OBO-GRAPHS-O13.node_version.json 2020-12 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/OBO-GRAPHS-O13.badtype.json Draft4 INVALID: 5 is not of type 'string'
+cases/OBO-GRAPHS-O13.badtype.json Draft7 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/OBO-GRAPHS-O13.badtype.json 2020-12 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta

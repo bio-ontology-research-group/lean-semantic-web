@@ -1,0 +1,10 @@
+{
+    "@id": "workflow/analyze.cwl",  
+    "@type": ["File", "SoftwareSourceCode", "ComputationalWorkflow"],
+    "name": "CWL workflow to analyze CSV and make PNG",
+    "programmingLanguage": {"@id": "https://w3id.org/cwl/v1.1/"},
+    "hasPart": [
+      {"@id": "scripts/analyse_csv.py"},
+      {"@id": "https://www.imagemagick.org/"}
+    ]
+}

@@ -1,0 +1,4 @@
+"did:example:123"  did-resolver parse -> accepted (method=example)
+"DID:example:123"  did-resolver parse -> null (rejected)
+"did:EXAMPLE:123"  did-resolver parse -> null (rejected)
+"Did:example:123"  did-resolver parse -> null (rejected)

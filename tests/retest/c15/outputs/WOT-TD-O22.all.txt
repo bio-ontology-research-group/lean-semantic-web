@@ -1,0 +1,9 @@
+### o22.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0 []
+pyshacl 0.40.2 td-validation(REC1.1) conforms=False violations=9 ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'https://www.w3.org/2019/wot/json-schema#properties']
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+     Value does not conform to Shape :DataSchemaShape. See details for more information.
+o22.td.json ajv 8.20.0 VALID
+node-wot td-tools 0.9.0 parseTD: accepted, title = WebhookThing

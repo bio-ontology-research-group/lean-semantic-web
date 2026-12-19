@@ -1,0 +1,20 @@
+INPUT http://example.com/a/%2E%2E/b
+  rfc3986.normalize_uri : http://example.com/a/%2E%2E/b
+  yarl                  : http://example.com/b
+  hyperlink.normalize   : http://example.com/a/../b
+INPUT http://example.com/a/%2e/b
+  rfc3986.normalize_uri : http://example.com/a/%2E/b
+  yarl                  : http://example.com/a/b
+  hyperlink.normalize   : http://example.com/a/./b
+INPUT http://example.com/a/b/%2E%2E/%2E%2E/c
+  rfc3986.normalize_uri : http://example.com/a/b/%2E%2E/%2E%2E/c
+  yarl                  : http://example.com/c
+  hyperlink.normalize   : http://example.com/a/b/../../c
+INPUT http://example.com/a/%2E%2E%2Fb
+  rfc3986.normalize_uri : http://example.com/a/%2E%2E%2Fb
+  yarl                  : http://example.com/a/..%2Fb
+  hyperlink.normalize   : http://example.com/a/..%2Fb
+INPUT http://example.com/a/../b
+  rfc3986.normalize_uri : http://example.com/b
+  yarl                  : http://example.com/b
+  hyperlink.normalize   : http://example.com/b

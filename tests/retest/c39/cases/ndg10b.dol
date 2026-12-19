@@ -1,0 +1,6 @@
+library ndg10b
+logic Propositional
+ontology A = props a . a end
+network N =
+  A, Missing
+end

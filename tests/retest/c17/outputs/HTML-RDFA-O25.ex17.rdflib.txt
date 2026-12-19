@@ -1,0 +1,3 @@
+ERROR BadSyntax at line 9 of <>:
+Bad syntax (']' expected) at ^ in:
+"...b'"Classic Rock Playlist";\n  schema:byArtist "Lynard Skynard" '^b'"AC/DC";\n  schema:numTracks "2";\n  schema:tracks [\n    a sch'..."

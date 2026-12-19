@@ -1,0 +1,10 @@
+import type { QuantitativeValue } from "schema-dts";
+const a: QuantitativeValue = { "@type": "QuantitativeValue", minValue: 10.5 };
+const b: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "10.50" };
+const c: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "-10.50" };
+const d: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "+10.50" };
+const e: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "1.05e1" };
+const f: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "1,000.50" };
+const g: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "ten" };
+const h: QuantitativeValue = { "@type": "QuantitativeValue", minValue: "0x10" };
+const i: QuantitativeValue = { "@type": "QuantitativeValue", minValue: ".5" };

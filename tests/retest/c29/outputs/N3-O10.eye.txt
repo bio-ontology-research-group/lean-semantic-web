@@ -1,0 +1,8 @@
+N3-O10_iterate.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :race :entries "0. :flash".
+    :race :entries "1. :superman".
+    :race :entries "2. :spiderman".
+    :race :finalists (:flash :superman :spiderman).
+    

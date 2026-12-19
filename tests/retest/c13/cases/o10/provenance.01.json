@@ -1,0 +1,27 @@
+{
+  "@id": "#DataCapture_wcc02",
+  "@type": "CreateAction",
+  "agent": {
+    "@id": "https://orcid.org/0000-0002-1672-552X"
+  },
+  "instrument": {
+    "@id": "https://confluence.csiro.au/display/ASL/Hovermap"
+  },
+  "object": {
+    "@id": "#victoria_arch"
+  },
+  "result": [
+    {
+      "@id": "wcc02_arch.laz"
+    },
+    {
+      "@id": "wcc02_arch_traj.txt"
+    }
+  ]
+},
+{
+    "@id": "#victoria_arch",
+    "@type": "Place",
+    "address": "Wombeyan Caves, NSW 2580",
+    "name": "Victoria Arch"
+}

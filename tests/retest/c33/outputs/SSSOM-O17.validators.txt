@@ -1,0 +1,11 @@
+cases/SSSOM-O17.lda_in_graph.json Draft4 VALID
+cases/SSSOM-O17.lda_in_graph.json Draft7 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/SSSOM-O17.lda_in_graph.json 2020-12 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/SSSOM-O17.lda_in_meta.json Draft4 VALID
+cases/SSSOM-O17.lda_in_meta.json Draft7 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/SSSOM-O17.lda_in_meta.json 2020-12 ERROR _WrappedReferencingError Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Meta
+cases/SSSOM-O17.lda_in_graph.json fastjsonschema VALID
+cases/SSSOM-O17.lda_in_meta.json fastjsonschema VALID
+ajv-draft07 compile ERROR NOT SUPPORTED: keyword "id", use "$id" for schema ID
+../cases/SSSOM-O17.lda_in_graph.json ajv-draft04 VALID
+../cases/SSSOM-O17.lda_in_meta.json ajv-draft04 VALID

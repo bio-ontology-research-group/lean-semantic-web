@@ -1,0 +1,69 @@
+## cases/PROV-N-O1.control.provn
+-- PROV-N out
+document
+default <http://example.org/d/>
+prefix ex <http://example.org/>
+prefix tr <http://www.w3.org/TR/>
+entity(e)
+activity(a,-,-)
+wasGeneratedBy(ex:g1;e,a,2011-11-16T16:00:00.000+03:00)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "default" : "http://example.org/d/",
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "ex" : "http://example.org/",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "tr" : "http://www.w3.org/TR/"
+  },
+  "entity" : {
+    "e" : { }
+  },
+  "activity" : {
+    "a" : { }
+  },
+  "wasGeneratedBy" : {
+    "ex:g1" : {
+      "prov:entity" : "e",
+      "prov:activity" : "a",
+      "prov:time" : "2011-11-16T16:00:00.000+03:00"
+    }
+  }
+}
+## cases/PROV-N-O1.intended.provn
+-- PROV-N out
+document
+default <http://example.org/d/>
+prefix ex <http://example.org/>
+prefix tr <http://www.w3.org/TR/>
+entity(e)
+activity(a,-,-)
+wasGeneratedBy(ex:g1;tr:WD-prov-dm-20111215,a,-)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "default" : "http://example.org/d/",
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "ex" : "http://example.org/",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "tr" : "http://www.w3.org/TR/"
+  },
+  "entity" : {
+    "e" : { }
+  },
+  "activity" : {
+    "a" : { }
+  },
+  "wasGeneratedBy" : {
+    "ex:g1" : {
+      "prov:entity" : "tr:WD-prov-dm-20111215",
+      "prov:activity" : "a"
+    }
+  }
+}
+## cases/PROV-N-O1.line.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 7:30 mismatched input 'tr:WD-prov-dm-20111215' expecting {DATETIME, '-'}

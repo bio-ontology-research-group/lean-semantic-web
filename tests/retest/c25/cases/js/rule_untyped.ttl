@@ -1,0 +1,11 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.com/ns#> .
+ex:RectangleShape
+	a sh:NodeShape ;
+	sh:targetClass ex:Rectangle ;
+	sh:rule [
+		
+		sh:jsFunctionName "computeArea" ;
+		sh:jsLibrary [ sh:jsLibraryURL "file://./cases/js/rect.js"^^xsd:anyURI ] ;
+    ] .

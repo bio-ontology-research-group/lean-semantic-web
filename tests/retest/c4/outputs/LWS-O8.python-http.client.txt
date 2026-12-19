@@ -1,0 +1,2 @@
+3.12.12 status 200 bytes read 34
+b'milk\ncheese\nbread\nguacamole\nsoda\nc'

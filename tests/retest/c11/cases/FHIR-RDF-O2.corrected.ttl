@@ -1,0 +1,10 @@
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+<http://example.org/fhir/Observation/Obs123> a fhir:Observation;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:id [ fhir:v "Obs123" ];
+  fhir:status [ fhir:v "final" ].
+<http://example.org/fhir/Observation/Obs123.ttl> a owl:Ontology;
+  owl:imports fhir:fhir.ttl;
+  owl:versionIRI <http://example.org/fhir/Observation/Obs123.ttl>.

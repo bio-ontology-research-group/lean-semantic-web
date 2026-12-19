@@ -1,0 +1,7 @@
+library ndg10
+logic Propositional
+ontology A = props a . a end
+ontology B = props b . b end
+network N =
+  A, B
+end

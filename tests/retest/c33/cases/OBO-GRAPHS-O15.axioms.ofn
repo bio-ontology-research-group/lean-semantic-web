@@ -1,0 +1,11 @@
+Prefix(:=<http://example.org/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://example.org/g>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:G))
+Declaration(ObjectProperty(:p)) Declaration(ObjectProperty(:q)) Declaration(ObjectProperty(:r))
+ObjectPropertyDomain(:p :A)
+ObjectPropertyRange(:p :B)
+SubObjectPropertyOf(ObjectPropertyChain(:p :q) :r)
+EquivalentClasses(:C ObjectIntersectionOf(:G ObjectSomeValuesFrom(:p :B)))
+EquivalentClasses(:A :B)
+)

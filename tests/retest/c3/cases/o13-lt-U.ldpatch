@@ -1,0 +1,2 @@
+@prefix : <http://example.org/> .
+Add { <http://example.org/a\U0000003Cb> :p :o } .

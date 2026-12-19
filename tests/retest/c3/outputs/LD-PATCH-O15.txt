@@ -1,0 +1,13 @@
+# production labels in the grammar text of LD Patch section 6 that occur more than once:
+label [166s] occurs 2 times:
+  [166s]   VARNAME   ::=   ( PN_CHARS_U | [0-9] ) ( PN_CHARS_U | [0-9] | #x00B7 | [#x0300-#x036F] | [#x203F-#x2040] )* --   [166s]   PN_CHARS   ::=   PN_CHARS_U | '-' | [0-9] | #x00B7 | [#x0300-#x036F] | [#x203F-#x2040] 
+label [17] occurs 2 times:
+  [17]   INDEX   ::=   '-'? [0-9]+ --   [17]   String   ::=   STRING_LITERAL_QUOTE | STRING_LITERAL_SINGLE_QUOTE | STRING_LITERAL_LONG_SINGLE_QUOTE | STRING_LITERAL_LONG_QUOTE 
+label [18] occurs 2 times:
+  [18]   graph   ::=   triples ( '.' triples )* '.'? --   [18]   IRIREF   ::=   '<' ([^#x00-#x20<>"{}|^`\] | UCHAR)* '>' /* #x00=NULL #01-#x1F=control codes #x20=space */ 
+== ldpatch-py: Bind without a path
+RESULT: applied OK
+<http://example.org/a> <http://example.org/seen> "yes" .
+== ld-patch ruby: Bind without a path
+RESULT: applied OK
+http://example.org/a http://example.org/seen yes

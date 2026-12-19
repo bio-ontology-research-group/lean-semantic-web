@@ -1,0 +1,23 @@
+=== cases/SHACL12-O8/shapes-minLength.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+ sh:conforms false;
+ sh:focusNode ex:bn;
+ sh:resultMessage "MinLengthConstraint[1]: Blank node: _:Bc73c319e8a2588540a5c4c402f0cdff2";
+ sh:sourceConstraintComponent sh:MinLengthConstraintComponent;
+=== cases/SHACL12-O8/shapes-minLength0.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+ sh:conforms false;
+ sh:focusNode ex:bn;
+ sh:resultMessage "MinLengthConstraint[0]: Blank node: _:Bff5ad7f6a88705da9efafe188717ae10";
+ sh:sourceConstraintComponent sh:MinLengthConstraintComponent;
+=== cases/SHACL12-O8/shapes-patternEmpty.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+ sh:conforms false;
+ sh:focusNode ex:bn;
+ sh:resultMessage "Pattern[^$]: Blank node: _:B1c65e10bba71db0a1e6c56e0b92d2a68";
+ sh:sourceConstraintComponent sh:PatternConstraintComponent;
+ sh:focusNode ex:tt;
+ sh:resultMessage "Pattern[^$]: Does not match: '<< <http://example.org/s> <http://example.org/q> <http://example.org/o> >>'";
+ sh:sourceConstraintComponent sh:PatternConstraintComponent;
+ sh:focusNode ex:lit;
+ sh:resultMessage "Pattern[^$]: Does not match: 'abc'";
+ sh:sourceConstraintComponent sh:PatternConstraintComponent;
+=== cases/SHACL12-O8/shapes-singleLine.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+ sh:conforms true

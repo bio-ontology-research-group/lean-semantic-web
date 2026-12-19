@@ -1,0 +1,8 @@
+xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')  =>  5
+xs:dayTimeDuration('P1D') div xs:dayTimeDuration('PT8H')  =>  3
+xs:dayTimeDuration('PT10H') div 2  =>  PT5H
+xs:dayTimeDuration('PT10H') * 2  =>  PT20H
+(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:decimal  =>  true
+(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:dayTimeDuration  =>  false
+(xs:dayTimeDuration('PT10H') div 2) instance of xs:dayTimeDuration  =>  true
+xs:dayTimeDuration('PT1S') div xs:dayTimeDuration('PT3S')  =>  0.33333333333333333333

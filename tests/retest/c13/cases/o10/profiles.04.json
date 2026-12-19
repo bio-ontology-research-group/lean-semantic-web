@@ -1,0 +1,24 @@
+{
+    "@id": "ro-crate-metadata.json",
+    "@type": "CreativeWork",
+    "conformsTo": {"@id": "https://w3id.org/ro/crate/1.2"},
+    "about": {"@id": "http://example.com/my-crate-profile/0.1/"},
+},
+{
+    "@id": "http://example.com/my-crate-profile/0.1/",
+    "@type": ["Dataset", "Profile"],
+    "name": "My Crate Profile",
+    "version": "0.1.0",
+    "hasPart": [
+        {"@id": "http://example.com/my-crate-profile/0.1/shape.shex"}
+    ],
+    "hasResource": [
+        {"@id": "#hasShape"}
+    ]
+},
+{ 
+    "@id": "#hasShape",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://www.w3.org/ns/dx/prof/role/constraints" },
+    "hasArtifact": {"@id": "http://example.com/my-crate-profile/0.1/shape.shex"}
+}

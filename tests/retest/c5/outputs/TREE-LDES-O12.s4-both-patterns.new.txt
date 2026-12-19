@@ -1,0 +1,4 @@
+<http://example.org/mI> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z" .
+<http://example.org/mI> <http://example.org/from> "page I itself (I used as view)" .
+
+2026-12-19T09:02:40.320Z {ldes-client} [Client] info: Client has been gracefully closed

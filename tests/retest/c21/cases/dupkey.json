@@ -1,0 +1,1 @@
+{"@context":["https://www.w3.org/ns/did/v1"],"id":"did:example:111","id":"did:example:222","service":[{"id":"did:example:111#s","type":"X","serviceEndpoint":"https://a.example/"}]}

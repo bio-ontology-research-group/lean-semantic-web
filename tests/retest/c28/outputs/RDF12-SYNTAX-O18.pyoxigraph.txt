@@ -1,0 +1,4 @@
+== RDF12-SYNTAX-O18.dir.rdf
+   object 'bar' lang en datatype http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString direction rtl
+== RDF12-SYNTAX-O18.lang.rdf
+   object 'bar' lang en datatype http://www.w3.org/1999/02/22-rdf-syntax-ns#langString direction None

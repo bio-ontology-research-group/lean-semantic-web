@@ -1,0 +1,18 @@
+{
+  "graphs" : [ {
+    "id" : "http://example.org/g",
+    "meta" : {
+      "version" : "http://example.org/g/1.0"
+    },
+    "nodes" : [ {
+      "id" : "http://example.org/A",
+      "type" : "CLASS",
+      "meta" : {
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.w3.org/2002/07/owl#versionInfo",
+          "val" : "classversion"
+        } ]
+      }
+    } ]
+  } ]
+}

@@ -1,0 +1,3 @@
+## O35_one_blank_typedef: fastobo+pronto
+fastobo OK: frames= 2 header= ['format-version: 1.4', 'ontology: t35']
+pronto OK: terms= ['T:0000001'] rels= ['r1']

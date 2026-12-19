@@ -1,0 +1,2 @@
+$ eyemind filter_before_bind.srl data.ttl
+eyemind: rule#1 FILTER uses ?w before it is bound

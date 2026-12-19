@@ -1,0 +1,9 @@
+### o18-python
+validator passed: False
+  REQUIRED | ro-crate-1.2_32.2 | A SoftwareApplication or ComputerLanguage MUST have a `url` property
+  RECOMMENDED | ro-crate-1.2_56.1 | The Root Data Entity SHOULD have a `publisher` property (Organization or Person)
+  RECOMMENDED | ro-crate-1.2_57.1 | Entity "./" property "hasPart" SHOULD be represented as a single value, not a singleton array, according to the RO-Crate 1.2 JSON-LD recommendation
+  RECOMMENDED | ro-crate-1.2_62.2 | Data Entities SHOULD have a `description` property
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_64.1 | File Data Entities SHOULD have a `contentSize` property
+  RECOMMENDED | ro-crate-1.2_83.2 | License entities SHOULD have a description

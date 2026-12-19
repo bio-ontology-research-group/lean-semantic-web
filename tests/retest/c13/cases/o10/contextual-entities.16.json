@@ -1,0 +1,60 @@
+{
+  "@id": "https://omeka.uws.edu.au/farmstofreeways/api/items/383",
+  "@type": [
+    "RepositoryObject",
+    "ImageObject"
+  ],
+  "identifier": [
+    "ftf_photo_stapleton1"
+  ],
+  "description": [
+    "Photo of Eugenie Stapleton inside her home"
+  ],
+  "license": [
+    "Content in the Western Sydney Women's Oral History Project: From farms to freeways collection is licensed under a Creative Commons CC BY 3.0 AU licence (https://creativecommons.org/licenses/by/3.0/au/)."
+  ],
+  "publisher": [
+    "University of Western Sydney"
+  ],
+  "hasFile": [
+    {
+      "@id": "files/383/original_c0f1189ec13ca936e8f556161663d4ba.jpg"
+    },
+    {
+      "@id": "files/383/fullsize_c0f1189ec13ca936e8f556161663d4ba.jpg"
+    },
+    {
+      "@id": "files/383/thumbnail_c0f1189ec13ca936e8f556161663d4ba.jpg"
+    },
+    {
+      "@id": "files/383/square_thumbnail_c0f1189ec13ca936e8f556161663d4ba.jpg"
+    }
+  ],
+  "thumbnail": [
+    {
+      "@id": "files/383/thumbnail_c0f1189ec13ca936e8f556161663d4ba.jpg"
+    }
+  ],
+  "name": [
+    "Photo of Eugenie Stapleton 1"
+  ],
+  "copyrightHolder": [
+    { "@id": "https://westernsydney.edu.au"}
+  ],
+},
+{
+  "@type": "File",
+  "@id": "files/384/original_2ebbe681aa6ec138776343974ce8a3dd.jpg"
+},
+{
+  "@type": "File",
+  "@id": "files/384/fullsize_2ebbe681aa6ec138776343974ce8a3dd.jpg"
+},
+{
+  "@type": "File",
+  "@id": "files/384/thumbnail_2ebbe681aa6ec138776343974ce8a3dd.jpg"
+},
+{
+  "@type": "File",
+  "@id": "files/384/square_thumbnail_2ebbe681aa6ec138776343974ce8a3dd.jpg"
+}

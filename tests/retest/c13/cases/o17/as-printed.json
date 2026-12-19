@@ -1,0 +1,45 @@
+{
+    "@id": "https://w3id.org/ro/wfrun/workflow/0.4",
+    "@type": ["Dataset", "Profile"],
+    "name": "Workflow Run crate profile",
+    "description": "Profile for recording a workflow run. It is recommended to also conform to profiles Process Run Crate and Workflow RO-Crate",
+    "version": "0.4.0",
+    "isProfileOf": [
+        {"@id": "https://w3id.org/ro/crate/1.2"},
+    ],
+    "hasPart": [ 
+        { "@id": "https://w3id.org/ro/wfrun/process/0.4" },
+        { "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0" },
+        { "…": "" }
+    ],
+    "hasResource": [ 
+        { "@id": "#shouldConformToWorkflowROCrate" },
+        { "@id": "#shouldConformToProcess" }
+        { "…": "" }
+    ],
+    "…": ""
+},
+{
+    "@id": "https://w3id.org/ro/wfrun/process/0.4",
+    "@type": ["CreativeWork", "Profile"],
+    "name": "Process Run Crate profile",
+    "version": "0.4.0"
+},
+{
+    "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0",
+    "@type": ["CreativeWork", "Profile"],
+    "name": "Workflow RO-Crate profile",
+    "version": "1.0"
+},
+{ 
+    "@id": "#shouldConformToWorkflowROCrate",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://purl.org/dc/terms/conformsTo" },
+    "hasArtifact": {"@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"}
+},
+{ 
+    "@id": "#shouldConformToProcess",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://purl.org/dc/terms/conformsTo" },
+    "hasArtifact": {"@id": "https://w3id.org/ro/wfrun/process/0.4"}
+}

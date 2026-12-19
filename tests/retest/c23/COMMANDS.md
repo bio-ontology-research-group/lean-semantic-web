@@ -1,0 +1,7 @@
+# c23 commands (work dir = this directory; HOME=home, TMPDIR=tmp)
+Tools: Python 3.12 venv from newdefects/new-did (rdflib 7.6.0, python-dateutil 4.0.0 [as reported], isodate 0.7.2, jsonschema 4.26.0); Node 20.19.2 with ajv 8.20.0, ajv-formats 3.0.1, @bedrock/validation 7.4.1, @interop/wallet-request 0.7.0; OpenJDK 21.0.11; @bedrock/vc-delivery 7.22.0 and @bedrock/web-wallet 15.12.0 (npm pack, in pk/).
+VCALM-O20: venv/bin/python -I cases/VCALM-O20.py cases/VCALM-O20.zcap.json; (cd node && node o20.mjs ../cases/VCALM-O20.zcap.json); java -Xmx512m cases/O20Date.java
+Node scripts in node/ (cases copies in cases/): vprcheck.mjs, wr.mjs (wallet-request), vcdload.mjs/vcdstep1.mjs/vcdprof.mjs/vcdsteps.mjs (real vc-delivery schemas + @bedrock/validation compile()), o20.mjs, o21.mjs.
+vcdrun/ = npm install of @bedrock/vc-delivery 7.22.0 with its @bedrock peers (--ignore-scripts); run with `node oNN.mjs`; reg.mjs/hooks.mjs replace only the MongoDB storage module by an in-memory stub (memexchanges.mjs) for the processor runs; o28b.mjs runs the real storage get() with a fake one-record collection object. The `issue` handler passed to ExchangeProcessor is a stand-in for the zcap call to an issuer.
+vcdrun/ww/ = @bedrock/web-wallet 15.12.0 presentations.js + exchanges/util.js (original files) with stand-in modules for browser-only helpers; o15.mjs.
+Spec text: vcalm.txt (text of vcalm-1.0.html). Outputs: outputs/<id>.<tool>.txt.

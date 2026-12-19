@@ -62,5 +62,137 @@
  "OWLSTRUCT-3": [
   "uniform",
   "Three reasoners agree; the fourth gives a wrong answer because of a fault of its own."
+ ],
+ "NWX-6": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "ACTIVITY-STREAMS-O6": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "CONNEG-PROFILE-O17": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "SCHEMA-ORG-O4": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "SCHEMA-ORG-O5": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "SCHEMA-ORG-O6": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "SCHEMA-ORG-O7": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "ODRL-SEMANTICS-O15": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "VOID-DQV-O29": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "FHIR-RDF-O3": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "NDID-5": [
+  "none",
+  "The difference comes from how these tools generally treat such input, not from this defect."
+ ],
+ "CONTROLLED-IDS-O12": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "CONTROLLED-IDS-O13": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "CONTROLLED-IDS-O26": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "DID-CORE-O9": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "DID-CORE-O10": [
+  "none",
+  "The difference comes from how these tools generally treat such input, not from this defect."
+ ],
+ "DID11-O7": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "DID11-O18": [
+  "none",
+  "The difference comes from how these tools generally treat such input, not from this defect."
+ ],
+ "MULTIBASE-O8": [
+  "none",
+  "The difference comes from how these tools generally treat such input, not from this defect."
+ ],
+ "SHAPE-SYNTAX-O9": [
+  "none",
+  "The difference comes from how these tools generally treat such input, not from this defect."
+ ],
+ "RDF12-SYNTAX-O2": [
+  "none",
+  "The tools implement different versions of the specification; the difference is not an effect of this defect."
+ ],
+ "RDF12-SYNTAX-O6": [
+  "none",
+  "The difference comes from how these tools generally treat such input, not from this defect."
+ ],
+ "RDF12-SYNTAX-O9": [
+  "none",
+  "The tools implement different versions of the specification; the difference is not an effect of this defect."
+ ],
+ "VC-SCHEMA-BARCODES-O3": [
+  "none",
+  "The difference is a setting or mode of the tools, not an effect of this defect."
+ ],
+ "OBO-GRAPHS-O5": [
+  "none",
+  "The tools compared here do different jobs, so the difference between them is not an effect of this defect."
+ ],
+ "CONNEG-PROFILE-O14": [
+  "follows",
+  "The printed example is faulty; tools that read it strictly reject it and lenient ones accept it. That is a consequence of the faulty example, not a disagreement about the rule."
+ ],
+ "TREE-LDES-O6": [
+  "follows",
+  "One tool was tested; its result changes with the time zone of the machine, as the text allows."
+ ],
+ "FHIR-RDF-O14": [
+  "follows",
+  "The two sources compared are a writer and a registry, not two tools doing the same job; both differ from the page's example."
+ ],
+ "VCALM-O18": [
+  "follows",
+  "Schema validators follow the text and the applications follow the example; this shows the text and the example differ, not that like tools disagree."
+ ],
+ "VCALM-X1": [
+  "follows",
+  "Schema validators follow the printed type and the application follows the examples; this shows the text and the examples differ, not that like tools disagree."
+ ],
+ "VC-EXTRAS-O26": [
+  "follows",
+  "The printed example is faulty; tools that read it strictly reject it and lenient ones accept it. That is a consequence of the faulty example, not a disagreement about the rule."
+ ],
+ "VC-SCHEMA-BARCODES-O18": [
+  "follows",
+  "The printed example is faulty; tools that read it strictly reject it and lenient ones accept it. That is a consequence of the faulty example, not a disagreement about the rule."
+ ],
+ "OBO-GRAPHS-O14": [
+  "follows",
+  "The difference is a setting or mode of the tools, not an effect of this defect."
  ]
 }

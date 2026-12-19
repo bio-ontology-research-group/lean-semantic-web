@@ -1,0 +1,7 @@
+<file:///alice/notes/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#Container>  .
+<file:///alice/notes/> <https://www.w3.org/ns/lws#items> <file:///alice/notes/shoppinglist.txt>  .
+<file:///alice/notes/> <https://www.w3.org/ns/lws#totalItems> "1"^^<http://www.w3.org/2001/XMLSchema#integer>  .
+<file:///alice/notes/shoppinglist.txt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/ns/lws#DataResource>  .
+<file:///alice/notes/shoppinglist.txt> <https://www.w3.org/ns/lws#representations> _:N332e0692f289499db7540dac1ce7515d  .
+_:N332e0692f289499db7540dac1ce7515d <http://purl.org/dc/terms/format> "text/plain"  .
+_:N332e0692f289499db7540dac1ce7515d <http://schema.org/size> "34"^^<http://www.w3.org/2001/XMLSchema#long>  .

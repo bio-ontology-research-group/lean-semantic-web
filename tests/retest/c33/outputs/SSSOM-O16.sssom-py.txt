@@ -1,0 +1,8 @@
+== sssom-py convert nover_derived
+subject_id	predicate_id	object_id	mapping_justification	derived_from
+== sssom-py convert v10_derived
+# sssom_version: '1.0'
+subject_id	predicate_id	object_id	mapping_justification	derived_from
+== sssom-py convert v11_derived
+# sssom_version: '1.1'
+subject_id	predicate_id	object_id	mapping_justification	derived_from

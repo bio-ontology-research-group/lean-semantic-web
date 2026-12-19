@@ -1,0 +1,590 @@
+{
+ "OWL-RL-RIF-O23": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the printed construct queries of sections 3.3.2.2 to 3.4, copied verbatim, with prefixes added",
+   "text": "PREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX dct: <http://purl.org/dc/terms/>\nPREFIX ex: <http://example.org/>\nCONSTRUCT{\n   ?document a prov:Entity.\n\n   _:activity a prov:Activity, prov:Publish;\n      prov:used _:usedEntity.\n\n   # The “input”\n   _:usedEntity a prov:Entity.\n      prov:specializationOf ?document.\n\n   # The “output”\n   _:issEntity a prov:Entity;\n      prov:specializationOf ?document;\n      prov:wasGeneratedBy _:activity;\n      prov:wasGeneratedAtTime ?date;\n      prov:wasDerivedFrom _:usedEntity;\n      prov:qualifiedGeneration [\n         a prov:Generation;\n         prov:atTime ?date;\n         prov:activity _:activity.\n      ].\n} WHERE {\n   ?document dct:issued ?date.\n}",
+   "file": "cases/prov/o23_3.3.2.3_issued.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Rejects eight of the nine printed queries with a syntax error at the misplaced full stop, semicolon or missing semicolon.",
+    "output": "o23_3.3.2.2_created.rq: ERROR ParseException: Expected ConstructQuery, found '_'  (at char 222), (line:10, col:4)\no23_3.3.2.3_issued.rq: ERROR ParseException: Expected ConstructQuery, found 'prov'  (at char 285), (line:12, col:7)\no23_3.3.2.4_modified.rq: ERROR ParseException: Expected ConstructQuery, found 'prov'  (at char 303), (line:12, col:25)",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Rejects the same eight queries with a syntax error.",
+    "output": "o23_3.3.2.2_created.rq: ERROR SyntaxError: error at 10:4: expected one of \"$\", \".\", \":\", \";\", \"<\", \"?\", \"a\", \"}\", ['A' ..= 'Z' | 'a' ..= 'z' | '\\u{00C0}'..='\\u{00D6}' | '\\u{00D8}'..='\\u{00F6}' | '\\u{00F8}'..='\\u{02FF}' | '\\u{0370}\no23_3.3.2.3_issued.rq: ERROR SyntaxError: error at 12:39: expected ['0'..='9']\no23_3.3.2.4_modified.rq: ERROR SyntaxError: error at 12:36: expected ['0'..='9']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Rejects the same eight queries with a parse error.",
+    "output": "o23_3.3.2.2_created.rq: ERROR QueryParseException: Encountered \" <BLANK_NODE_LABEL> \"_:createdEntity \"\" at line 10, column 4. Was expecting one of:     <IRIref> ...     <PNAME_NS> ...     <PNAME_LN> ...     <VAR1> ...     <VAR2> .\no23_3.3.2.3_issued.rq: ERROR QueryParseException: Encountered \" \".\" \". \"\" at line 12, column 38. Was expecting one of:     <IRIref> ...     <PNAME_NS> ...     <PNAME_LN> ...     <BLANK_NODE_LABEL> ...     <VAR1> ...     <VAR2> ...\no23_3.3.2.4_modified.rq: ERROR QueryParseException: Encountered \" \".\" \". \"\" at line 12, column 35. Was expecting one of:     <IRIref> ...     <PNAME_NS> ...     <PNAME_LN> ...     <BLANK_NODE_LABEL> ...     <VAR1> ...     <VAR2> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three SPARQL engines reject the printed queries of sections 3.3.2.2 to 3.4 as invalid SPARQL (only the short dct:date query parses); with the punctuation repaired by hand the same queries run in all three."
+ },
+ "OWL-RL-RIF-O25": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the created-date query of 3.3.2.2 (punctuation repaired) on one plain-literal and one xsd:dateTime date",
+   "text": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix ex: <http://example.org/> .\nex:plain dct:created \"2012-02-28\" .\nex:typed dct:created \"2012-02-28T00:00:00Z\"^^xsd:dateTime .",
+   "file": "cases/o25-data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Maps both dates: the plain literal 2012-02-28 becomes the value of prov:atTime, with no check of the datatype.",
+    "output": "_:Na3ae845cccd4467abb6e7caaf625b8c5 <http://www.w3.org/ns/prov#atTime> \"2012-02-28\" .\n_:Nc9d77490a69643979bd023d5cbc8aee3 <http://www.w3.org/ns/prov#atTime> \"2012-02-28T00:00:00+00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: the plain-literal date is mapped to prov:atTime.",
+    "output": "_:b7b97973c569e3c34a3741150a4c8fbe <http://www.w3.org/ns/prov#atTime> \"2012-02-28T00:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n_:db1b4e5369aa22afe497601c19dc623e <http://www.w3.org/ns/prov#atTime> \"2012-02-28\" .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Same: the plain-literal date is mapped to prov:atTime.",
+    "output": "_:B342abe92X2Dc8b6X2D4e33X2D99b3X2D31f43e298cef <http://www.w3.org/ns/prov#atTime> \"2012-02-28T00:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n_:B5333597cX2D1d29X2D4091X2D8639X2D6099f61a02d7 <http://www.w3.org/ns/prov#atTime> \"2012-02-28\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The printed query has no datatype filter, so all three engines map plain-literal dates too, although the prose says the mapping is only valid for xsd:dateTime literals."
+ },
+ "OWL-RL-RIF-O27": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "one statement using dct:isReplacedBy, run through the printed replaces query and through the sentence's inverted version",
+   "text": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix ex: <http://example.org/> .\nex:old dct:isReplacedBy ex:new .",
+   "file": "cases/o27-data.ttl"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The printed (repaired) replaces query returns nothing for the isReplacedBy statement; the hand-inverted query returns 12 triples.",
+    "output": "published query: 0 triples\ninverse query: 12 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Same: nothing from the printed query, 12 triples from the inverted one.",
+    "output": "published query: 0 triples\ninverse query: 12 triples",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "Same: nothing from the printed query, 12 triples from the inverted one.",
+    "output": "published query: 0 triples\ninverse query: 12 triples",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The document gives no mapping for dct:isReplacedBy (the only query is for dct:replaces), so a processor using the printed queries produces nothing for it; the inverse mapping works only if the reader writes it from the one-sentence hint."
+ },
+ "OWL-RL-RIF-O29": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Table 8 row read two ways (subproperty as in the relation column, subclass as in the note), plus one Table 4 row",
+   "text": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n# Table 8 note read literally: \"dct:provenance is mapped as a subclass\"\ndct:provenance rdfs:subClassOf prov:has_provenance .\ndct:isFormatOf rdfs:subPropertyOf prov:wasDerivedFrom .",
+   "file": "cases/o29/sub-class-note.ttl"
+  },
+  "impls": [
+   {
+    "tool": "owlrl (RDFS closure)",
+    "version": "7.6.2",
+    "behaviour": "With subPropertyOf the dct:provenance statement is lifted to prov:has_provenance; with the note's subClassOf it is not.",
+    "output": "subPropertyOf:\n<http://example.org/doc> <http://www.w3.org/ns/prov#has_provenance> <http://example.org/statement> .\nsubClassOf (note):\n(no has_provenance triple)",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena RDFS reasoner",
+    "version": "6.3.0",
+    "behaviour": "Same result as the other reasoner in both readings.",
+    "output": "subPropertyOf:\n<http://example.org/doc> <http://www.w3.org/ns/prov#has_provenance> http://example.org/statement .\nsubClassOf (note):\n(no has_provenance triple)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both RDFS reasoners lift the statement only when the mapping is written as a subproperty (what the relation column says); the word 'subclass' in the note would give no inference if followed, so the typo matters only to someone who follows the note. The 'cdt:' typo is not observable in software."
+ },
+ "POWDER-O9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "POWDER inputs of Examples 4-2, 4-3, GROUP 2-5 and the first example of FORMAL 4.2",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\">\n<iriset><includehosts>example.org</includehosts><includequerycontains>id=123456&amp;group=abcdefg</includequerycontains></iriset>\n</powder>\n<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\">\n<iriset><includeiripattern>http://*.example.org:8080</includeiripattern></iriset>\n</powder>\n<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\">\n<iriset><includeiripattern>http://example.org</includeiripattern><excludeiripattern>search.example.com:81</excludeiripattern></iriset>\n</powder>",
+   "file": "cases/powder/o9-*.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER reference stylesheet, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Example 4-2: writes the delimiter escaped, as the printed example does and not as the template text says. Example 4-3: writes the port without a backslash, as printed. GROUP Example 2-5: writes a regular expression with an extra closing bracket.",
+    "output": "<iriset><includeregex>\\:\\/\\/(([^\\/\\?\\#]*)\\@)?([^\\:\\/\\?\\#\\@]+\\.)?(example\\.org)(\\:([0-9]+))?\\/</includeregex><includeregex>\\:\\/\\/(([^\\/\\?\\#]*)\\@)?([^\\:\\/\\?\\#\\@]*)(\\:([0-9]+))?\\/[^\\?\\#]*\\?([^\\#]*\\&amp;)?id=123456(\\&amp;|$)</includer\n<iriset><includeregex>^http:\\/\\/([^:/\\?#@]+\\.)+example.org:8080</includeregex></iriset>\n<iriset><includeregex>^http:\\/\\/([^:/\\?#@]+\\.)*)example.org:</includeregex><excluderegex>^[A-Za-z]+:\\/\\/([^:/\\?#@]+\\.)*)search.example.com(\\:[0-9]+)?</excluderegex></iriset>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python re on the Example 2-5 output",
+    "version": "3.12",
+    "behaviour": "Rejects both generated regular expressions of the Example 2-5 output as invalid (unbalanced bracket).",
+    "output": "python re: ERROR re.error: unbalanced parenthesis at position 25\npython re: ERROR re.error: unbalanced parenthesis at position 30",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The reference stylesheet reproduces the printed Examples 4-2 and 4-3 (not the template and algorithm text they contradict), but for the Example 2-5 input it emits a regular expression with an unbalanced bracket that Python's regex engine rejects (Saxon rejects it too, but already for the backslash escapes). Only one POWDER implementation (the W3C stylesheet) exists."
+ },
+ "POWDER-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "POWDER inputs of Examples 2-1, 2-2, 4-4, 4-6, run through the two W3C transformation stages",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\">\n <attribution>\n   <issuedby src=\"http://example.org/company.rdf#me\" />\n   <issued>2007-12-23T00:00:00</issued>\n   <validfrom>2008-01-01T00:00:00</validfrom>\n   <validuntil>2008-12-31T23:59:59</validuntil>\n   <certifiedby src=\"http://authority.example/powder.xml\" />\n   <supportedby src=\"http://service.example.com?id=abc\" />\n </attribution>\n</powder>",
+   "file": "cases/powder/o10-ex*.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER stylesheets, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Example 4-4 gives issued 2007-12-14T00:00:00 (document prints 2007-12-14) and the datatype XMLSchema#string (printed XMLSchema-datatypes#string); Example 2-2 keeps 2007-12-23; Example 2-1 loses ex:property1-3 entirely; Example 4-6 puts example.com (not example.net) in the about regex.",
+    "output": "      <wdrs:issued>2007-12-14T00:00:00</wdrs:issued>\n                  <owl:hasValue rdf:datatype=\"http://www.w3.org/2001/XMLSchema#string\">\\:\\/\\/(([^\\/\\?\\#]*)\\@)?([^\\:\\/\\?\\#\\@]+\\.)?(example\\.com|example\\.org)(\\:([0-9]+))?\\/</owl:hasValue>\n      <wdrs:issued>2007-12-23T00:00:00</wdrs:issued>\n      <wdrs:certfiedby rdf:resource=\"http://authority.example/powder.xml\"/>\n      <wdrs:issuedby rdf:resource=\"\"/>",
+    "cluster": "A"
+   },
+   {
+    "tool": "W3C POWDER stylesheet stage 2, libxslt (lxml)",
+    "version": "6.2.1 / libxml2 2.14.6",
+    "behaviour": "Identical output to the Saxon run for all four examples.",
+    "output": "    <wdrs:issued>2007-12-23T00:00:00</wdrs:issued>\n    <wdrs:certfiedby rdf:resource=\"http://authority.example/powder.xml\"/>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both XSLT processors running the W3C stylesheets produce the corrected values (dates unchanged, example.com, full datatype IRI), not the typos printed in the examples; they also expose further differences (certfiedby misspelt in the stylesheet, ex: properties of Example 2-1 dropped)."
+ },
+ "POWDER-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the input IRIs of Tables 5 and 6",
+   "text": "http://example.com/staff/Fran%c3%a7ois\nhttp://example.com/my%20doc.doc\nhttp://www.example.com/foo/his%2Fhers\nwww.example.com\nhttp://www.example.com\nHTTPS://WWW.EXAMPLE.COM/FOO\nhttp://www.example.com./foo\nhttp://www.example.com:80/foo\nhttp://sigmaσ.example.org/\nhttp://sigmaσ.example.org",
+   "file": "cases/o11/inputs.txt"
+  },
+  "impls": [
+   {
+    "tool": "url-normalize",
+    "version": "4.0.0",
+    "behaviour": "Keeps %20, adds no www; adds https:// to the bare host; appends / after the IDN host.",
+    "output": "http://example.com/my%20doc.doc  ->  http://example.com/my%20doc.doc\nwww.example.com  ->  https://www.example.com/\nhttp://sigmaσ.example.org/  ->  http://xn--sigma-kde.example.org/",
+    "cluster": "A"
+   },
+   {
+    "tool": "w3lib canonicalize_url",
+    "version": "2.6.0",
+    "behaviour": "Keeps %20, adds no www; leaves the bare host as it is.",
+    "output": "http://example.com/my%20doc.doc  ->  http://example.com/my%20doc.doc\nwww.example.com  ->  www.example.com\nhttp://sigmaσ.example.org/  ->  http://xn--sigma-kde.example.org/",
+    "cluster": "A"
+   },
+   {
+    "tool": "yarl",
+    "version": "1.25.1",
+    "behaviour": "Keeps %20, adds no www; leaves the bare host; no trailing slash for the IDN host without path.",
+    "output": "http://example.com/my%20doc.doc  ->  http://example.com/my%20doc.doc\nwww.example.com  ->  www.example.com\nhttp://sigmaσ.example.org/  ->  http://xn--sigma-kde.example.org/",
+    "cluster": "A"
+   },
+   {
+    "tool": "furl",
+    "version": "2.1.4",
+    "behaviour": "Keeps %20, adds no www.",
+    "output": "http://example.com/my%20doc.doc  ->  http://example.com/my%20doc.doc\nwww.example.com  ->  www.example.com\nhttp://sigmaσ.example.org/  ->  http://xn--sigma-kde.example.org/",
+    "cluster": "A"
+   },
+   {
+    "tool": "Node.js WHATWG URL",
+    "version": "20.19.2",
+    "behaviour": "Keeps %20, adds no www; rejects the bare host as invalid.",
+    "output": "http://example.com/my%20doc.doc  ->  http://example.com/my%20doc.doc\nwww.example.com  ->  ERROR ERR_INVALID_URL Invalid URL\nhttp://sigmaσ.example.org/  ->  http://xn--sigma-kde.example.org/",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No POWDER canonicaliser exists to install; five general URL normalisers all keep %20 encoded and none adds www., so Table 5's second row is not what any tool does (the other differences between them concern missing-scheme handling and are not related to the flaw)."
+ },
+ "POWDER-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the tag set of Example 3-12 inside a description resource",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\">\n <dr>\n  <iriset><includehosts>example.com</includehosts></iriset>\n  <tagset>\n    <label>Tags for the London landmark</label>\n    <tag>London</tag>\n    <tag>Swiss Re</tag>\n    <tag>gherkin</tag>\n    <seealso src=\"http://encyclopaedia.example.com/gherkin.html\" />\n    <seealso src=\"http://photo.example.com/gherkin.jpg\" />\n    <comment>Tags are linked to specific resources that contextualize them</comment>\n  </tagset>\n </dr>\n</powder>",
+   "file": "cases/powder/o12-ex312.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER stylesheets, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Uses the powder-s namespace for the tag property (as the prose says), not the powder namespace printed in the example.",
+    "output": "                  <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#matchesregex\"/>",
+    "cluster": "A"
+   },
+   {
+    "tool": "W3C POWDER stylesheet stage 2, libxslt",
+    "version": "6.2.1",
+    "behaviour": "Same.",
+    "output": "            <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#tag\"/>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both processors emit the wdrs (powder-s) tag property as the text says, so the powder-namespace property in the printed Example 3-12 is just a typo."
+ },
+ "POWDER-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "IRI sets with two excludepathcontains (and other repeated elements) validated against the POWDER schema",
+   "text": "<iriset xmlns=\"http://www.w3.org/2007/05/powder#\">\n <excludepathcontains>a</excludepathcontains><excludepathcontains>b</excludepathcontains>\n</iriset>",
+   "file": "cases/o14/two-excludepathcontains.xml"
+  },
+  "impls": [
+   {
+    "tool": "Xerces-J schema validator",
+    "version": "2.12.2",
+    "behaviour": "Accepts two excludepathcontains (and two excludequerycontains); rejects two includepathstartswith and two includeports.",
+    "output": "two-excludepathcontains.xml: VALID\ntwo-excludequerycontains.xml: VALID\ntwo-includepathcontains.xml: VALID\ntwo-includepathstartswith.xml: INVALID cvc-complex-type.2.4.a: … '{\"http://www.w3.org/2007/05/powder#\":includepathstartswith}'. One of '{\"http://www.w3.org/2007/05/powder#\":excludepath",
+    "cluster": "A"
+   },
+   {
+    "tool": "libxml2 schema validator",
+    "version": "2.14.6",
+    "behaviour": "Same verdicts.",
+    "output": "two-excludepathcontains.xml: VALID\ntwo-excludequerycontains.xml: VALID\ntwo-includepathcontains.xml: VALID\ntwo-includeports.xml: INVALID Element '{http://www.w3.org/2007/05/powder#}includeports': This element is not expected. Expected is one of ( {http://www.w3.org/2007/05/powder#}excludeports, {http://www.w3.org/2007/05/powder#}includ",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both validators accept two excludepathcontains elements, as the W3C schema allows, although the Table 3 footnote says only includepathcontains may repeat; the POWDER-BASE schema was replaced by a small stand-in because it is not available offline."
+ },
+ "POWDER-O15": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the POWDER-S form of DR Example 2-1 plus the two FORMAL 5 queries for http://www.example.com/ (membership and the two annotation-property declarations added by hand)",
+   "text": "PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?p ?o WHERE { <http://www.example.com/> rdf:type ?ds . ?ds ?p ?o . ?p rdf:type owl:AnnotationProperty . }",
+   "file": "cases/o15/q2-annotations.rq"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The query of FORMAL 5 for annotation properties returns wdrs:logo and wdrs:text of the descriptor set; the plain subject query returns only the type triple.",
+    "output": "<http://www.w3.org/2007/05/powder-s#logo> <http://authority.example.org/icon.png>\n<http://www.w3.org/2007/05/powder-s#text> \"Everything on example.com is red and square\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "The query of FORMAL 5 for annotation properties returns wdrs:logo and wdrs:text of the descriptor set; the plain subject query returns only the type triple.",
+    "output": "<http://www.w3.org/2007/05/powder-s#logo> <http://authority.example.org/icon.png>\n<http://www.w3.org/2007/05/powder-s#text> \"Everything on example.com is red and square\"",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena ARQ",
+    "version": "6.3.0",
+    "behaviour": "The query of FORMAL 5 for annotation properties returns wdrs:logo and wdrs:text of the descriptor set; the plain subject query returns only the type triple.",
+    "output": "( ?p = <http://www.w3.org/2007/05/powder-s#logo> ) ( ?o = <http://authority.example.org/icon.png> )\n( ?p = <http://www.w3.org/2007/05/powder-s#text> ) ( ?o = \"Everything on example.com is red and square\" )",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Executing the FORMAL 5 queries returns the text and logo annotations as well, which the describe output printed in DR Example 3-1 leaves out."
+ },
+ "POWDER-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "OWL 2 ontologies after FORMAL 4.6: a pattern datatype on xsd:anyURI, and a functional hasIRI with two names",
+   "text": "Prefix(:=<http://example.org/>)\nPrefix(owl:=<http://www.w3.org/2002/07/owl#>)\nPrefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)\nOntology(<http://example.org/o17>\nDeclaration(Class(:Set)) Declaration(DataProperty(:hasIRI)) Declaration(NamedIndividual(:x)) Declaration(NamedIndividual(:y))\nFunctionalDataProperty(:hasIRI) DataPropertyRange(:hasIRI xsd:anyURI)\nEquivalentClasses(:Set DataSomeValuesFrom(:hasIRI DatatypeRestriction(xsd:anyURI xsd:pattern \"example\\.org\")))\nClassAssertion(:Set :x)\nDataPropertyAssertion(:hasIRI :x \"http://www.example.org/p\"^^xsd:anyURI)\n)",
+   "file": "cases/o17/anchored.ofn"
+  },
+  "impls": [
+   {
+    "tool": "HermiT (OWL 2 reasoner)",
+    "version": "1.4.5.456",
+    "behaviour": "A resource whose IRI contains example.org in the middle is not in the pattern class (the pattern must match the whole string): inconsistent. Two resources with different IRIs declared the same: inconsistent. Both controls are consistent.",
+    "output": "anchored: Exception in thread \"main\" org.semanticweb.owlapi.reasoner.InconsistentOntologyException: Inconsistent ontolog\nanchored-control: (consistent)\ntwo-names: Exception in thread \"main\" org.semanticweb.owlapi.reasoner.InconsistentOntologyException: Inconsistent ontolog\ntwo-names-control: (consistent)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "HermiT treats xsd:pattern as matching the whole value and the functional hasIRI as forbidding two names, so the informative translation behaves differently from POWDER's search-style expressions; only one OWL 2 reasoner was run."
+ },
+ "POWDER-O18": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "an ordered list of two description resources, the first with includehosts and excludeports",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\" xmlns:ex=\"http://example.org/vocab#\">\n <attribution><issuedby src=\"http://example.org/me\"/></attribution>\n <ol>\n  <dr>\n   <iriset><includehosts>example.com</includehosts><excludeports>8080</excludeports></iriset>\n   <descriptorset><ex:shape>square</ex:shape></descriptorset>\n  </dr>\n  <dr>\n   <iriset><includehosts>example.org</includehosts></iriset>\n   <descriptorset><ex:shape>round</ex:shape></descriptorset>\n  </dr>\n </ol>\n</powder>",
+   "file": "cases/powder/o18-ol.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER stylesheets, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Builds the 'not' class as a union that puts the exclude regex under matchesregex (the complement of the exclusion), the include regex under notmatchesregex.",
+    "output": "                  <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#matchesregex\"/>\n                  <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#notmatchesregex\"/>\n                  <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#notmatchesregex\"/>",
+    "cluster": "A"
+   },
+   {
+    "tool": "W3C POWDER stage 2, libxslt",
+    "version": "6.2.1",
+    "behaviour": "Same.",
+    "output": "            <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#matchesregex\"/>\n            <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#notmatchesregex\"/>\n            <owl:onProperty rdf:resource=\"http://www.w3.org/2007/05/powder-s#notmatchesregex\"/>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Where the text is silent, both processors choose matchesregex for an exclude regex inside the not-class, which is the sensible reading."
+ },
+ "POWDER-O19": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "abouthosts plus a description resource with a descriptor set and a tag set",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\" xmlns:ex=\"http://example.org/vocab#\">\n<attribution>\n  <issuedby src=\"http://authority.example.org/company.rdf#me\" />\n  <abouthosts>example.org</abouthosts>\n</attribution>\n<dr>\n  <iriset><includehosts>square.example.org</includehosts></iriset>\n  <descriptorset><ex:shape>square</ex:shape></descriptorset>\n  <tagset><tag>box</tag></tagset>\n</dr>\n</powder>",
+   "file": "cases/powder/o19-about-tags.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER stylesheets, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "The descriptor-set class is made a subclass of the about class; the tag-set class is not.",
+    "output": "      <rdfs:subClassOf rdf:nodeID=\"aboutset\"/>\n   <owl:Class rdf:nodeID=\"tagset_1\">\n      <rdfs:subClassOf rdf:nodeID=\"tagset_1\"/>",
+    "cluster": "A"
+   },
+   {
+    "tool": "W3C POWDER stage 2, libxslt",
+    "version": "6.2.1",
+    "behaviour": "Same.",
+    "output": "    <rdfs:subClassOf rdf:nodeID=\"aboutset\"/>\n  <owl:Class rdf:nodeID=\"tagset_1\">\n    <rdfs:subClassOf rdf:nodeID=\"tagset_1\"/>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As the text only mentions descriptor sets, both processors leave tag sets outside the about restriction."
+ },
+ "POWDER-O20": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "a supportedby element inside a descriptor set",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\" xmlns:ex=\"http://example.org/vocab#\">\n<attribution><issuedby src=\"http://authority.example.org/company.rdf#me\" /></attribution>\n<dr>\n  <iriset><includehosts>example.org</includehosts></iriset>\n  <descriptorset>\n    <ex:shape>square</ex:shape>\n    <supportedby src=\"http://service.example.com/?id=abc\" />\n  </descriptorset>\n</dr>\n</powder>",
+   "file": "cases/powder/o20-supportedby.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER stylesheets, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Carries supportedby through stage 1 but the output has no trace of it; only the ex:shape restriction appears.",
+    "output": "    <supportedby src=\"http://service.example.com/?id=abc\"/>\n(no supportedby in the final output)",
+    "cluster": "A"
+   },
+   {
+    "tool": "W3C POWDER stage 2, libxslt",
+    "version": "6.2.1",
+    "behaviour": "Same: silently dropped.",
+    "output": "(no supportedby in the output)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "With no rendering defined in the formal document, the W3C stylesheet silently drops supportedby inside a descriptor set."
+ },
+ "POWDER-O22": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "powder1.xml and powder2.xml of DR Example 2-10 through the transformation",
+   "text": "<?xml version=\"1.0\"?>\n<powder xmlns=\"http://www.w3.org/2007/05/powder#\">\n  <attribution>\n    <issuedby src=\"http://books.example.com/company.rdf#me\" />\n    <issued>2008-03-03T00:00:00</issued>\n  </attribution>\n  <dr>\n    <iriset>\n      <includehosts>books.example.com</includehosts>\n      <includepathstartswith>/robin/</includepathstartswith>\n    </iriset>\n    <descriptorset src=\"http://education.example.org/powder1.xml#ks1\" />\n  </dr>\n  <dr>\n    <iriset>\n      <includehosts>books.example.com</includehosts>\n      <includepathstartswith>/starling/</includepathstartswith>\n    </iriset>\n    <descriptorset src=\"http://education.example.org/powder1.xml#ks2\" />\n  </dr>\n</powder>",
+   "file": "cases/powder/o22-powder2.xml"
+  },
+  "impls": [
+   {
+    "tool": "W3C POWDER stylesheets, Saxon-HE",
+    "version": "12.5",
+    "behaviour": "Uses rdf:ID=ks1 (as in 2-10, not ks_1 as in 2-11); for the src reference it states owl:equivalentClass to the external class on the descriptor-set class instead of a subclass link.",
+    "output": "   <owl:Class rdf:ID=\"ks1\"><!--xsl:template match=wdr:descriptorset mode=predefined-->\n   <owl:Class rdf:ID=\"ks2\"><!--xsl:template match=wdr:descriptorset mode=predefined-->\n      <owl:equivalentClass rdf:resource=\"http://education.example.org/powder1.xml#ks1\"/>\n      <rdfs:subClassOf rdf:resource=\"http://www.w3.org/2002/07/owl#Thing\"/>\n      <rdfs:subClassOf rdf:nodeID=\"descriptorset_1\"/>",
+    "cluster": "A"
+   },
+   {
+    "tool": "W3C POWDER stage 2, libxslt",
+    "version": "6.2.1",
+    "behaviour": "Same for the src reference.",
+    "output": "    <owl:equivalentClass>\n    </owl:equivalentClass>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both processors give ks1 and an equivalentClass link, so neither printed form (ks_1 in Example 2-11, a subClassOf link in the prose) is what the reference transform produces."
+ },
+ "POWDER-O23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "abouthosts example.org, tested against seven candidate IRIs",
+   "text": "http://example.org/\nhttp://www.example.org/\nhttp://a.b.example.org/\nhttp://badexample.org/\nhttp://example.org.evil.net/\nhttp://evil.net/?r=://example.org/\nhttp://example.org:8080/",
+   "file": "cases/o23/candidates.txt"
+  },
+  "impls": [
+   {
+    "tool": "java.util.regex",
+    "version": "21.0.11",
+    "behaviour": "The generated about regex matches example.org, www.example.org, a.b.example.org and an IRI with example.org only in its query string; not badexample.org.",
+    "output": "http://example.org/  true\nhttp://www.example.org/  true\nhttp://a.b.example.org/  true\nhttp://badexample.org/  false\nhttp://example.org.evil.net/  false\nhttp://evil.net/?r=://example.org/  true\nhttp://example.org:8080/  true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python re",
+    "version": "3.12",
+    "behaviour": "Same results.",
+    "output": "http://example.org/  True\nhttp://www.example.org/  True\nhttp://a.b.example.org/  True\nhttp://badexample.org/  False\nhttp://example.org.evil.net/  False\nhttp://evil.net/?r=://example.org/  True\nhttp://example.org:8080/  True",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines read the generated regex as 'host equals or is any subdomain of' (not just one label), so the two wordings agree in practice, but the unanchored match also accepts an IRI that mentions the host only in a query."
+ },
+ "POWDER-O25": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "the printed pattern and a grouped version, tested on four IRIs",
+   "text": "urn:isan:1881-66C7-3420-0000\nurn:isan:1881-66C7-3421-0000\nhttp://example.org/x?id=1881-66C7-3421\nurn:isan:0000-0000-0000",
+   "file": "cases/o25/candidates.txt"
+  },
+  "impls": [
+   {
+    "tool": "java.util.regex",
+    "version": "21.0.11",
+    "behaviour": "The printed pattern matches the third IRI, http://example.org/x?id=1881-66C7-3421, which is not a urn:isan IRI; the grouped version does not.",
+    "output": "http://example.org/x?id=1881-66C7-3421  true",
+    "cluster": "A"
+   },
+   {
+    "tool": "Python re",
+    "version": "3.12",
+    "behaviour": "The printed pattern matches the third IRI, http://example.org/x?id=1881-66C7-3421, which is not a urn:isan IRI; the grouped version does not.",
+    "output": "http://example.org/x?id=1881-66C7-3421  True",
+    "cluster": "A"
+   },
+   {
+    "tool": "Saxon-HE fn:matches",
+    "version": "12.5",
+    "behaviour": "The printed pattern matches the third IRI, http://example.org/x?id=1881-66C7-3421, which is not a urn:isan IRI; the grouped version does not.",
+    "output": "http://example.org/x?id=1881-66C7-3421  true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three regular-expression engines let the second alternative of the printed pattern match anywhere, so it accepts a non-urn IRI."
+ },
+ "RML-O4": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "an object map typed rml:RefObjectMap, typed rml:ReferencingObjectMap, and untyped (as in Example 15)",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n<#Src> a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"people.csv\" .\n<#LS> rml:source <#Src> ; rml:referenceFormulation rml:CSV .\n<#Parent> rml:logicalSource <#LS> ; rml:subjectMap [ rml:template \"http://example.com/p/{ID}\" ] .\n<#Child> rml:logicalSource <#LS> ; rml:subjectMap [ rml:template \"http://example.com/c/{ID}\" ] ;\n  rml:predicateObjectMap [ rml:predicate ex:parent ; rml:objectMap [ a rml:RefObjectMap ; rml:parentTriplesMap <#Parent> ] ] .",
+   "file": "cases/rml/o4-RefObjectMap.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Identical output for all three spellings: the class name is never looked at, the parent triples map decides.",
+    "output": "RefObjectMap:\n<http://example.com/c/1> <http://example.com/ns#parent> <http://example.com/p/1> .\n<http://example.com/c/2> <http://example.com/ns#parent> <http://example.com/p/2> .\nReferencingObjectMap: identical\nuntyped: identical",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The inconsistent class name makes no difference to RMLMapper, which treats an object map with a parent triples map as a referencing one however it is typed; morph-kgc did not finish within the time limit and was left out."
+ },
+ "RML-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "a template with two multi-valued references and a number/boolean",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n<#Src> a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"o7.json\" .\n<#LS> rml:source <#Src> ; rml:referenceFormulation rml:JSONPath ; rml:iterator \"$.items[*]\" .\n<#M> rml:logicalSource <#LS> ; rml:subjectMap [ rml:template \"http://example.com/s/{id}\" ] ;\n  rml:predicateObjectMap [ rml:predicate ex:cart ; rml:objectMap [ rml:template \"http://example.com/o/{a[*]}-{b[*]}\" ; rml:termType rml:IRI ] ] ,\n   [ rml:predicate ex:num ; rml:objectMap [ rml:template \"http://example.com/n/{n}-{t}\" ; rml:termType rml:IRI ] ] .",
+   "file": "cases/rml/o7.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "Builds the product of the value lists (1-x, 1-y, 2-x, 2-y) and writes numbers and booleans as 1.5 and true.",
+    "output": "<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/1-x> .\n<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/1-y> .\n<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/2-x> .\n<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/2-y> .\n<http://example.com/s/r1> <http://example.com/ns#num> <http://example.com/n/1.5-true> .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "RMLMapper does the evidently intended product of the value lists, not the literally written product of the reference expressions; only one implementation of the new RML-Core was available."
+ },
+ "RML-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Example 13 as printed (object map inside the image triples map on images.json) and the same object map in an album triples map",
+   "text": "@base <http://example.com/mapping/> .\n@prefix rml: <http://w3id.org/rml/> .\n@prefix ex: <http://example.com/ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<#ImageLogicalSource> rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"images.json\" ] ; rml:iterator \"$.Images[*]\" ; rml:referenceFormulation rml:JSONPath .\n<#AlbumLogicalSource> rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path \"album.json\" ] ; rml:iterator \"$.Album\" ; rml:referenceFormulation rml:JSONPath .\n<#ImageTriplesMap> rml:logicalSource <#ImageLogicalSource> ;\n rml:subjectMap [ rml:template \"http://data.example.com/image/{$.ID}\" ] ;\n rml:predicateObjectMap [ rml:predicate ex:createdOn ;\n  rml:objectMap [ rml:reference \"$.CreatedDate\" ; rml:datatypeMap [ rml:template \"http://www.w3.org/2001/XMLSchema#{$.DateFormat}\" ] ] ] .",
+   "file": "cases/rml/o10-printed.rml.ttl"
+  },
+  "impls": [
+   {
+    "tool": "RMLMapper",
+    "version": "8.1.0-r380",
+    "behaviour": "The example as printed produces no triple at all, because CreatedDate and DateFormat are not in images.json. Moved to the album source it produces one triple (without the xsd:date type, since this version ignores datatype maps).",
+    "output": "printed: (no output)\nalbum: <http://data.example.com/album/43> <http://example.com/ns#createdOn> \"2023-10-01\" .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Run as printed, Example 13 yields nothing rather than the triple shown, because the values live in the other source."
+ }
+}

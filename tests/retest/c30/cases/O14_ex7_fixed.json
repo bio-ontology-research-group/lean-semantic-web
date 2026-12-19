@@ -1,0 +1,9 @@
+{
+  "http://example.org/about" : {
+      "http://purl.org/dc/terms/creator" : [ { "value" : "_:anna", 
+                                               "type" : "bnode" } ] },
+  "_:anna" : {
+      "http://xmlns.com/foaf/0.1/name" : [ { "value" : "Anna", 
+                                             "type" : "literal" } ] 
+  }
+}

@@ -1,0 +1,13 @@
+## as-o13-value : <p dir="rtl">HTML היא שפת סימון>/p>
+ html5lib 1.1: body = <body><p dir="rtl">HTML היא שפת סימון&gt;/p&gt;</p></body>
+ lxml (6, 2, 1, 0): <div><p dir="rtl">HTML היא שפת סימון&gt;/p&gt;</p></div>
+ BeautifulSoup/html.parser: <p dir="rtl">HTML היא שפת סימון&gt;/p&gt;</p>
+   html.parser start p [('dir', 'rtl')]
+   html.parser data 'HTML היא שפת סימון>/p>'
+## as-o13-corrected : <p dir="rtl">HTML היא שפת סימון</p>
+ html5lib 1.1: body = <body><p dir="rtl">HTML היא שפת סימון</p></body>
+ lxml (6, 2, 1, 0): <div><p dir="rtl">HTML היא שפת סימון</p></div>
+ BeautifulSoup/html.parser: <p dir="rtl">HTML היא שפת סימון</p>
+   html.parser start p [('dir', 'rtl')]
+   html.parser data 'HTML היא שפת סימון'
+   html.parser end p

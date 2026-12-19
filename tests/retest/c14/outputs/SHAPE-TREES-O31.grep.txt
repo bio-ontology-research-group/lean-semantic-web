@@ -1,0 +1,25 @@
+== occurrences of 'instance root' (any case) in the specification source and in the shapetrees-java reference implementation
+1860:        be an [=Instance Root=] or hierarchically nested within the
+-- shapetrees-java:
+(end)
+== definitions (dfn) in the specification: 
+55:  a[data-link-type=dfn] {
+204:type-safety of resource hierarchies called <dfn>shape tree consistency</dfn>.
+236:A <dfn>shape tree</dfn> is a machine-readable template describing the 
+242:A <dfn>managed instance</dfn> is a resource assigned to 
+245:[=managed instance=] is called a <dfn>managed resource</dfn>.
+293:associated with it are considered to be <dfn>in-scope</dfn> of the containing 
+362:A <dfn>shape tree reference</dfn> 
+368:A <dfn>shape path</dfn> is a string that defines a traversal 
+446:    `R` in `STI` and it has the name `L`. `L` is a <dfn>static resource</dfn>.
+483:A <dfn>shape tree manager</dfn> associates a [=managed resource=] with 
+523:A <dfn>shape tree assignment</dfn> is used to associate a given [=shape tree=]
+527:hierarchy. A <dfn>root shape tree assignment</dfn> is set by the 
+1722:context is needed to make it human-friendly. A <dfn>Shape Tree Description</dfn> 
+1789:<dfn>Shape Tree Description Set</dfn>.
+1837:  * <dfn>triple</dfn> -- an [RDF triple](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-triple)
+1838:  * <dfn>RDF graph</dfn> -- an [RDF graph](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-triple)
+1842:  * <dfn>Client-side Agent</dfn> -- A software component interacting with a server.
+1846:  * <dfn>Container</dfn> -- the generalized notion of a collection of resources;
+1849:        ([ldp:Container](https://www.w3.org/TR/ldp/#dfn-linked-data-platform-container),
+1850:        [ldp:BasicContainer](https://www.w3.org/TR/ldp/#dfn-linked-data-platform-basic-container),

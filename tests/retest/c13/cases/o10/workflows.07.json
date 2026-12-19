@@ -1,0 +1,6 @@
+{ "@id": "workflow/alignment.knime",  
+  "@type": ["File", "SoftwareSourceCode", "ComputationalWorkflow"],
+  "conformsTo": 
+    {"@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE"},
+  "..": ""
+}

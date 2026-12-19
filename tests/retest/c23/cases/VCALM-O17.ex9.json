@@ -1,0 +1,9 @@
+{
+  "query": [{
+    "type": "DIDAuthentication",
+    "acceptedMethods": [{"method": "key"}],
+    "acceptedCryptosuites": [{"cryptosuite": "ecdsa-rdfc-2019"}]
+  }],
+  "challenge": "99612b24-63d9-11ea-b99f-4f66f3e4f81a",
+  "domain": "example.com"
+}

@@ -1,0 +1,4 @@
+{
+ "http://a.example/v/": {"properties": {"p": {"equivalentProperty": "http://b.example/w/q"}}},
+ "http://b.example/w/": {"properties": {"q": {}}}
+}

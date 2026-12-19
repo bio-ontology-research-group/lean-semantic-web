@@ -1,0 +1,533 @@
+{
+ "ODRL-SEMANTICS-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Request B11 of the test suite, converted to RDF",
+   "text": "{\n  \"@context\": [\n    \"http://www.w3.org/ns/odrl.jsonld\",\n    \"https://raw.githubusercontent.com/w3c/odrl/refs/heads/master/formal-semantics/ontology/evaluation_request.json\"\n  ],\n  \"@type\": \"EvaluationRequest\",\n  \"@id\":  \"http://example.com/policy/evaluationrequest/B11\",\n  \"evaluatedAction\": \"odrl:print\",\n  \"evaluatedTarget\": \"http://example.com/document/1234\",\n  \"requestParameters\" : {\n    \"@type\" : \"RequestParameter\",\n    \"value\" : { \"@id\" : \"1000\", \"@type\" : \"xsd:integer\" },\n    \"describesFeature\" : \"http://dbpedia.org/resource/Dots_per_inch\"\n    \n  }\n}\n",
+   "file": "cases/ODRL-O16-as-printed/"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Read the value as an IRI node typed as an integer class, not as a number: the object is <http://example.com/1000>, not the literal 1000.",
+    "output": "<http://example.com/1000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer> .\n_:b0 <https://w3id.org/force/sotw#value> <http://example.com/1000> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Read the value as an IRI node typed as an integer class, not as a number: the object is <http://example.com/1000>, not the literal 1000.",
+    "output": "<http://example.com/1000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer> .\n_:b0 <https://w3id.org/force/sotw#value> <http://example.com/1000> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Ruby json-ld",
+    "version": "3.3.2",
+    "behaviour": "Read the value as an IRI node typed as an integer class, not as a number: the object is <http://example.com/1000>, not the literal 1000.",
+    "output": "<http://example.com/1000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer> .\n_:b0 <https://w3id.org/force/sotw#value> <http://example.com/1000> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "Titanium JSON-LD",
+    "version": "1.7.0",
+    "behaviour": "Read the value as an IRI node typed as an integer class, not as a number: the object is <http://example.com/1000>, not the literal 1000.",
+    "output": "<http://example.com/1000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer> .\n_:b0 <https://w3id.org/force/sotw#value> <http://example.com/1000> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD parser",
+    "version": "7.6.0",
+    "behaviour": "Read the value as an IRI node typed as an integer class, not as a number: the object is <http://example.com/1000>, not the literal 1000.",
+    "output": "<http://example.com/1000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2001/XMLSchema#integer>  .\n_:N5cf611fd29224802b00ecc9e4d004e42 <https://w3id.org/force/sotw#value> <http://example.com/1000>  .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All five JSON-LD processors turn the printed request into an IRI node typed as an integer class instead of the number 1000, so the resolution value of the test requests B11 and B12 is not a number; with @value instead of @id all five give the typed literal 1000."
+ },
+ "ODRL-SEMANTICS-O17": {
+  "effect": "untestable",
+  "reason": "The only open-source ODRL evaluator found (odrl-evaluator 0.6.0 on npm; also searched PyPI and npm for others, which gave only validators, editors and atomizers) has no rule for duties/conditions or odrl:compensatedParty, so Example C1 cannot be evaluated; writing an evaluator myself is not allowed.",
+  "input": {
+   "label": "Example C1 (permission with a compensate duty)",
+   "text": "duty: action odrl:compensate, refinement payAmount eq 5.00 (no compensatedParty); permission assigner party:sony",
+   "file": "outputs/ODRL-SEMANTICS-O17.odrl-evaluator.txt"
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No open-source evaluator of the formal semantics that handles duties could be found; the only one, odrl-evaluator 0.6.0, has no rule for duties or compensation parties."
+ },
+ "ONTOLEX-O6": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "Entry with a direct denotation and no sense; entry with sense and reference",
+   "text": "@prefix : <http://example.org/o6#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n<http://example.org/o6> a owl:Ontology .\nontolex:denotes a owl:ObjectProperty . ontolex:sense a owl:ObjectProperty . ontolex:reference a owl:ObjectProperty .\n# a class that names \"has some sense\"; entailed for every entry with a denotation iff denotes is EQUIVALENT to the chain\n:HasSense owl:equivalentClass [ a owl:Restriction ; owl:onProperty ontolex:sense ; owl:someValuesFrom owl:Thing ] .\n# e1: only a direct denotation\n:e1 a ontolex:LexicalEntry ; ontolex:denotes :c1 .\n# e2: sense + reference, no direct denotation written\n:e2 a ontolex:LexicalEntry ; ontolex:sense :s2 . :s2 ontolex:reference :c2 .\n",
+   "file": "cases/ONTOLEX-O6.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "Derives denotes from sense plus reference, but does not derive a sense from a plain denotes.",
+    "output": "hermit consistent=true\nhermit entailed op http://example.org/o6#e2 http://www.w3.org/ns/lemon/ontolex#denotes http://example.org/o6#c2 = true\nhermit entailed type http://example.org/o6#e1 http://example.org/o6#HasSense = false\nhermit entailed type http://example.org/o6#e2 http://example.org/o6#HasSense = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Same: chain gives denotes; denotes alone gives no sense.",
+    "output": "jfact consistent=true\njfact entailed op http://example.org/o6#e2 http://www.w3.org/ns/lemon/ontolex#denotes http://example.org/o6#c2 = true\njfact entailed type http://example.org/o6#e1 http://example.org/o6#HasSense = false\njfact entailed type http://example.org/o6#e2 http://example.org/o6#HasSense = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "ELK",
+    "version": "ELK 0.6.0 (OWL API 4.5.29)",
+    "behaviour": "Same.",
+    "output": "elk consistent=true\nelk entailed op http://example.org/o6#e2 http://www.w3.org/ns/lemon/ontolex#denotes http://example.org/o6#c2 = true\nelk entailed type http://example.org/o6#e1 http://example.org/o6#HasSense = false\nelk entailed type http://example.org/o6#e2 http://example.org/o6#HasSense = true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three reasoners treat the chain as an inclusion only (sense then reference implies denotes), not as the equivalence the prose of 3.4 claims: an entry that only has a denotation is not given a sense."
+ },
+ "ONTOLEX-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "ontoMapping declared functional and inverse functional; four small cases",
+   "text": "@prefix : <http://example.org/o9#> .\n@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n<http://example.org/o9> a owl:Ontology .\nsynsem:OntoMap a owl:Class . ontolex:LexicalSense a owl:Class .\n# as printed in section 4.2: Domain OntoMap, Range LexicalSense, Functional, InverseFunctional\nsynsem:ontoMapping a owl:ObjectProperty, owl:FunctionalProperty, owl:InverseFunctionalProperty ; rdfs:domain synsem:OntoMap ; rdfs:range ontolex:LexicalSense .\n:ExactlyOneSense owl:equivalentClass [ a owl:Restriction ; owl:onProperty synsem:ontoMapping ; owl:qualifiedCardinality 1 ; owl:onClass ontolex:LexicalSense ] .\n\n:m1 a synsem:OntoMap .\n:s0 a ontolex:LexicalSense .\n",
+   "file": "cases/ONTOLEX-O9-*.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "Rejects two different maps for one sense and two different senses for one map, but accepts a map with no sense and does not require one.",
+    "output": "### case a-nosense\nhermit consistent=true\nhermit entailed type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense = false\n### case b-twomaps\nhermit consistent=false\n### case c-twosenses\nhermit consistent=false\n### case d-samesense\nhermit consistent=true\nhermit entailed type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Rejects two different maps for one sense and two different senses for one map, but accepts a map with no sense and does not require one.",
+    "output": "### case a-nosense\njfact consistent=true\njfact entailed type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense = false\n### case b-twomaps\njfact consistent=false\n### case c-twosenses\njfact consistent=false\n### case d-samesense\njfact consistent=true\njfact entailed type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense = true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both reasoners do exactly what 'functional and inverse functional' says (at most one partner each way) and accept a map without any sense, so the claimed 'exact 1:1 relationship' is not enforced."
+ },
+ "ONTOLEX-O10": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Component that correspondsTo a syntactic frame (example of 5.3)",
+   "text": "@prefix : <http://example.org/o10#> .\n@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .\n@prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n<http://example.org/o10> a owl:Ontology .\ndecomp:Component a owl:Class . synsem:SyntacticFrame a owl:Class . synsem:SyntacticArgument a owl:Class . ontolex:LexicalEntry a owl:Class .\n# decomp:correspondsTo as printed in the module description: Domain Component, Range LexicalEntry or SyntacticArgument\ndecomp:correspondsTo a owl:ObjectProperty ; rdfs:domain decomp:Component ; rdfs:range [ a owl:Class ; owl:unionOf ( ontolex:LexicalEntry synsem:SyntacticArgument ) ] .\n:EntryOrArgument owl:equivalentClass [ a owl:Class ; owl:unionOf ( ontolex:LexicalEntry synsem:SyntacticArgument ) ] .\n# section 5.3 example, the relevant lines\n:know_frame a synsem:SyntacticFrame .\n:know_root a decomp:Component ; decomp:correspondsTo :know_frame .\n\n",
+   "file": "cases/ONTOLEX-O10-*.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "Accepts a component that corresponds to a syntactic frame and treats the frame as 'a lexical entry or a syntactic argument'; becomes inconsistent once frames are declared disjoint from both.",
+    "output": "### case a-as-printed\nhermit consistent=true\nhermit types(http://example.org/o10#know_frame)=[http://example.org/o10#EntryOrArgument, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#SyntacticFrame]\n### case b-frame-disjoint\nhermit consistent=false\nhermit ERROR in 'types http://example.org/o10#know_frame': InconsistentOntologyException: Inconsistent ontology",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Accepts a component that corresponds to a syntactic frame and treats the frame as 'a lexical entry or a syntactic argument'; becomes inconsistent once frames are declared disjoint from both.",
+    "output": "### case a-as-printed\njfact consistent=true\njfact types(http://example.org/o10#know_frame)=[http://example.org/o10#EntryOrArgument, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#SyntacticFrame]\n### case b-frame-disjoint\njfact consistent=false\njfact ERROR in 'types http://example.org/o10#know_frame': InconsistentOntologyException: Inconsistent ontology",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The example is accepted and the frame is inferred to be a lexical entry or a syntactic argument (HermiT's direct yes/no check said no, though its list of types for the frame included it); adding the natural disjointness of frames makes the example inconsistent in both reasoners."
+ },
+ "ONTOLEX-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "The two divisions of the text, plain and rounded",
+   "text": "SELECT ?section72 ?trunc72 ?round72 ?section75 ?round75 ?trunc75 WHERE {\n  BIND (20/30 AS ?section72)\n  BIND (floor(20/30*100)/100 AS ?trunc72)\n  BIND (round(20/30*100)/100 AS ?round72)\n  BIND (206941/117659 AS ?section75)\n  BIND (round(206941/117659*100)/100 AS ?round75)\n  BIND (floor(206941/117659*100)/100 AS ?trunc75)\n}\n",
+   "file": "cases/ONTOLEX-O11.rq"
+  },
+  "impls": [
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Computes 20/30 as 0.666..., which rounds to 0.67 (0.66 only by cutting off); 206941/117659 rounds to 1.76 as printed in 7.5.",
+    "output": "| section72                  | trunc72 | round72 | section75                  | round75 | trunc75 |\n| 0.666666666666666666666666 | 0.66    | 0.67    | 1.758819979772053136606634 | 1.76    | 1.75    |",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same numbers.",
+    "output": "7.6.0\n['0.6666666666666666666666666667', '0.66', '0.67', '1.758819979772053136606634427', '1.76', '1.75']",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both SPARQL engines give 0.6667 for 20/30, i.e. 0.67 when rounded as the WordNet example of 7.5 is, not the printed 0.66."
+ },
+ "ONTOLEX-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "The Lexicon listing of 7.1, counted",
+   "text": "@prefix : <http://www.example.com/lexicon#> .\n@prefix lime: <http://www.w3.org/ns/lemon/lime#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix void: <http://rdfs.org/ns/void#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n:lexicon a lime:Lexicon;\n   lime:language \"en\";\n   dct:language <http://id.loc.gov/vocabulary/iso639-2/en>, <http://lexvo.org/id/iso639-1/eng> ;\n   lime:lexicalEntries \"4\"^^xsd:integer;\n   lime:linguisticCatalog <http://www.lexinfo.net/ontologies/2.0/lexinfo> ;\n   dct:description \"This is an example lexicon\"@en;\n   dct:description \"Questo è un lessico di esempio\"@it;\n   dct:creator <http://john.mccr.ae/>;\n   void:triples \"29\"^^xsd:integer ;\n   lime:entry :lex_high;\n   lime:entry :lex_cat;\n   lime:entry :lex_marry;\n   lime:entry :lex_intangible_assets.\n:lex_cat a ontolex:LexicalEntry, lexinfo:Noun;\n   ontolex:canonicalForm :form_cat.\n:form_cat ontolex:writtenRep \"cat\"@en.\n:lex_marry a ontolex:LexicalEntry, lexinfo:Verb;\n   ontolex:canonicalForm :form_marry.\n:form_marry ontolex:writtenRep \"marry\"@en .\n:lex_high a ontolex:LexicalEntry, lexinfo:Adjective;\n   ontolex:canonicalForm :form_high.\n:form_high ontolex:writtenRep \"high\"@en .\n:lex_intangible_assets a ontolex:LexicalEntry, lexinfo:Noun;\n  ontolex:canonicalForm :form_intangible_assets.\n:form_intangible_assets ontolex:writtenRep \"intangible assets\"@en.\n",
+   "file": "cases/ONTOLEX-O12-listing.ttl"
+  },
+  "impls": [
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Counts 30 triples in the listing, and 29 only without the void:triples statement.",
+    "output": "| allTriples |\n| 30         |\n| withoutVoidTriples |\n| 29                 |",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same counts.",
+    "output": "rdflib 7.6.0\nall triples: 30\nwithout void:triples: 29",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both parsers count 30 triples in the printed listing, so the stated void:triples 29 is only right if the statement itself is not counted; the language-code part of the flaw could not be tested without looking up the code lists online."
+ },
+ "ONTOLEX-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Three LexicalizationSets with percentage 0.5, 50 and 5000",
+   "text": "@prefix : <http://example.org/o13#> .\n@prefix lime: <http://www.w3.org/ns/lemon/lime#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n<http://example.org/o13> a owl:Ontology .\nlime:percentage a owl:DatatypeProperty . lime:LexicalizationSet a owl:Class .\n# ontology of 30 entities, 15 of them have a lexicalization (formula of Figure 7: 15/30 = 0.5)\n:ratioStyle a lime:LexicalizationSet ; lime:percentage \"0.5\"^^xsd:decimal .\n:percentStyle a lime:LexicalizationSet ; lime:percentage \"50\"^^xsd:decimal .\n:absurd a lime:LexicalizationSet ; lime:percentage \"5000\"^^xsd:decimal .\n",
+   "file": "cases/ONTOLEX-O13.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "Accepts all three values; the property only has the range xsd:decimal.",
+    "output": "hermit consistent=true\nhermit unsatisfiable classes=[]",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Same.",
+    "output": "jfact consistent=true\njfact unsatisfiable classes=[]",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Figure 7's formula on 15 of 30 entities gives 0.5, next to the stored values.",
+    "output": "---------------------------------------------------------------------------------------\n| set           | p                                                  | formulaFigure7 |\n=======================================================================================\n| :ratioStyle   | 0.5                                                | 0.5            |\n| :absurd       | \"5000\"^^<http://www.w3.org/2001/XMLSchema#decimal> | 0.5            |\n| :percentStyle | \"50\"^^<http://www.w3.org/2001/XMLSchema#decimal>   | 0.5            |\n---------------------------------------------------------------------------------------",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The ontology only requires a decimal, so ratio 0.5 and percentage 50 are both accepted by the reasoners and nothing can tell which unit is meant; the mismatch between the name and the formula has no machine-visible effect."
+ },
+ "ONTOLEX-O14": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Terminological-relation example of 6.1, as printed and with the typo fixed",
+   "text": "@prefix : <http://example.org/o14#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix vartrans: <http://www.w3.org/ns/lemon/vartrans#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n<http://example.org/o14> a owl:Ontology .\nontolex:reference a owl:ObjectProperty . ontolex:sense a owl:ObjectProperty . ontolex:denotes a owl:ObjectProperty . ontolex:lexicalForm a owl:ObjectProperty . vartrans:source a owl:ObjectProperty . vartrans:target a owl:ObjectProperty . vartrans:category a owl:ObjectProperty .\n:tuberculosis a ontolex:LexicalEntry ; ontolex:lexicalForm :tuberculosis_form ; ontolex:sense :tuberculosis_sense .\n:tuberculosis_sense ontolex:reference <http://dbpedia.org/resource/Tuberculosis> .\n:phthisis a ontolex:LexicalEntry ; ontolex:lexicalForm :phthisis_form ; ontolex:sense :phthisis_sense .\n:phtisis_sense ontolex:reference <http://dbpedia.org/resource/Tuberculosis> .\n:phtisis_diachronic_relation vartrans:source :phthisis_sense ; vartrans:target :tuberculosis_sense ; vartrans:category :diachronic .\n",
+   "file": "cases/ONTOLEX-O14-*.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "As printed, finds no denotation for 'phthisis' (the reference is on a different, misspelled sense); with the spelling corrected it derives that phthisis denotes Tuberculosis.",
+    "output": "### case as-printed\nhermit entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true\nhermit entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = false\n### case corrected\nhermit entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true\nhermit entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "As printed, finds no denotation for 'phthisis' (the reference is on a different, misspelled sense); with the spelling corrected it derives that phthisis denotes Tuberculosis.",
+    "output": "### case as-printed\njfact entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true\njfact entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = false\n### case corrected\njfact entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true\njfact entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "ELK",
+    "version": "ELK 0.6.0 (OWL API 4.5.29)",
+    "behaviour": "As printed, finds no denotation for 'phthisis' (the reference is on a different, misspelled sense); with the spelling corrected it derives that phthisis denotes Tuberculosis.",
+    "output": "### case as-printed\nelk entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true\nelk entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = false\n### case corrected\nelk entailed op http://example.org/o14#tuberculosis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true\nelk entailed op http://example.org/o14#phthisis http://www.w3.org/ns/lemon/ontolex#denotes http://dbpedia.org/resource/Tuberculosis = true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "All three reasoners take the example literally: the misspelled sense is a different node, so the word 'phthisis' does not denote tuberculosis until the typo is fixed."
+ },
+ "ONTOLEX-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "SKOS example of 10.1 with the OntoLex core ontology",
+   "text": "@prefix : <http://example.org/o16#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n<http://example.org/o16> a owl:Ontology .\nskos:Concept a owl:Class .\nontolex:lexicalizedSense a owl:ObjectProperty . ontolex:evokes a owl:ObjectProperty . ontolex:canonicalForm a owl:ObjectProperty . ontolex:writtenRep a owl:DatatypeProperty .\n:financial_assets a skos:Concept ; ontolex:lexicalizedSense :financial_assets_lex .\n:financial_assets_lex a ontolex:LexicalEntry ; ontolex:evokes :financial_assets ; ontolex:canonicalForm :financial_assets_form .\n:financial_assets_form ontolex:writtenRep \"financial assets\" .\n",
+   "file": "cases/ONTOLEX-O16.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "Accepts the example and infers that the lexical entry is also a lexical sense and the SKOS concept a lexical concept.",
+    "output": "hermit consistent=true\nhermit types(http://example.org/o16#financial_assets)=[http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/lemo\nhermit types(http://example.org/o16#financial_assets_lex)=[http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Expression, http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning, http://www.w3.org/2002/07/owl#Th\nhermit entailed type http://example.org/o16#financial_assets_lex http://www.w3.org/ns/lemon/ontolex#LexicalSense = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Accepts the example and infers that the lexical entry is also a lexical sense and the SKOS concept a lexical concept.",
+    "output": "jfact consistent=true\njfact types(http://example.org/o16#financial_assets)=[http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/2004/02/skos/core#Concept, http://www.w3.org/ns/lemon\njfact types(http://example.org/o16#financial_assets_lex)=[http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Expression, http://www.ontologydesignpatterns.org/cp/owl/semiotics.owl#Meaning, http://www.w3.org/2002/07/owl#Thi\njfact entailed type http://example.org/o16#financial_assets_lex http://www.w3.org/ns/lemon/ontolex#LexicalSense = true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both reasoners accept the printed example and silently draw the odd conclusion that the lexical entry is a lexical sense (and the concept a lexical concept); the missing language tag was not tested."
+ },
+ "ONTOLEX-O17": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "The own example of 4.2 (map without reference)",
+   "text": "@prefix : <http://example.org/o17#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix dbo: <http://dbpedia.org/ontology/> .\n<http://example.org/o17> a owl:Ontology .\nsynsem:OntoMap a owl:Class . ontolex:reference a owl:ObjectProperty . ontolex:denotes a owl:ObjectProperty . ontolex:sense a owl:ObjectProperty .\nsynsem:subjOfProp a owl:ObjectProperty . synsem:objOfProp a owl:ObjectProperty . synsem:synBehavior a owl:ObjectProperty . synsem:ontoMapping a owl:ObjectProperty .\ndbo:owner a owl:NamedIndividual .\n:own_lex a ontolex:LexicalEntry ; synsem:synBehavior :own_frame_transitive ; ontolex:denotes dbo:owner .\n:own_ontomap a synsem:OntoMap ; synsem:subjOfProp :own_obj ; synsem:objOfProp :own_subj .\n",
+   "file": "cases/ONTOLEX-O17-*.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "The map is not linked to dbo:owner in any way; it is just an OntoMap. With a reference on the map (same resource as the sense) the link is there.",
+    "output": "### as-printed\nhermit entailed op http://example.org/o17#own_ontomap http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/owner = false\nhermit types(http://example.org/o17#own_ontomap)=[http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#OntoMap]\n### with-reference (map and sense are one resource)\nloaded cases/ONTOLEX-O17-with-reference.ttl\nhermit entailed op http://example.org/o17#own_sense http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/owner = true",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Same.",
+    "output": "### as-printed\njfact entailed op http://example.org/o17#own_ontomap http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/owner = false\njfact types(http://example.org/o17#own_ontomap)=[http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#OntoMap]\n### with-reference (map and sense are one resource)\nloaded cases/ONTOLEX-O17-with-reference.ttl\njfact entailed op http://example.org/o17#own_sense http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/owner = true",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both reasoners find nothing that ties the printed map to dbo:owner; the reading is only available once the map carries a reference or is linked to a sense."
+ },
+ "ONTOLEX-O18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Complex sense of the launch example (no reference of its own)",
+   "text": "@prefix : <http://example.org/o18#> .\n@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n<http://example.org/o18> a owl:Ontology .\nsynsem:OntoMap a owl:Class .\nsynsem:submap a owl:ObjectProperty ; rdfs:domain synsem:OntoMap ; rdfs:range synsem:OntoMap .\nsynsem:ontoMapping a owl:ObjectProperty ; rdfs:domain synsem:OntoMap ; rdfs:range ontolex:LexicalSense .\nsynsem:subjOfProp a owl:ObjectProperty . synsem:objOfProp a owl:ObjectProperty . ontolex:sense a owl:ObjectProperty . ontolex:reference a owl:ObjectProperty .\n:HasSomeReference owl:equivalentClass [ a owl:Restriction ; owl:onProperty ontolex:reference ; owl:someValuesFrom owl:Thing ] .\n:launch a ontolex:LexicalEntry ; ontolex:sense :launch_sense_ontomap .\n:launch_sense_ontomap a ontolex:LexicalSense, synsem:OntoMap ; synsem:ontoMapping :launch_sense_ontomap ; synsem:submap :launch_submap1, :launch_submap2 .\n:launch_submap1 ontolex:reference <http://dbpedia.org/ontology/product> ; synsem:subjOfProp :arg1 ; synsem:objOfProp :arg2 .\n:launch_submap2 ontolex:reference <http://dbpedia.org/ontology/launchDate> ; synsem:subjOfProp :arg2 ; synsem:objOfProp :arg3 .\n",
+   "file": "cases/ONTOLEX-O18*.ttl"
+  },
+  "impls": [
+   {
+    "tool": "HermiT",
+    "version": "HermiT 1.4.5.456 (OWL API 4.5.29)",
+    "behaviour": "Consistent; derives that the sense has some reference, although none is named, and not the reference of its sub-maps.",
+    "output": "hermit consistent=true\nhermit entailed type http://example.org/o18#launch_sense_ontomap http://example.org/o18#HasSomeReference = true\nhermit entailed op http://example.org/o18#launch_sense_ontomap http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/product = false",
+    "cluster": "A"
+   },
+   {
+    "tool": "JFact",
+    "version": "JFact 4.0.4 (OWL API 4.5.29)",
+    "behaviour": "Same.",
+    "output": "jfact consistent=true\njfact entailed type http://example.org/o18#launch_sense_ontomap http://example.org/o18#HasSomeReference = true\njfact entailed op http://example.org/o18#launch_sense_ontomap http://www.w3.org/ns/lemon/ontolex#reference http://dbpedia.org/ontology/product = false",
+    "cluster": "A"
+   },
+   {
+    "tool": "pySHACL",
+    "version": "0.40.2",
+    "behaviour": "Reads 'reference exactly 1' as a constraint and reports the sense as violating it (less than 1 reference).",
+    "output": "Conforms: False\n\tFocus Node: :launch_sense_ontomap\n\tMessage: Less than 1 values on :launch_sense_ontomap->ontolex:reference",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The two clusters differ because OWL assumes the missing reference exists while SHACL checks that it is written; this is the same defect seen under two readings.",
+  "summary": "Under the OWL axiom as printed the reasoners stay consistent and invent an unnamed reference, while a closed-world check of the same cardinality (pySHACL, my own shape) flags the example, so the example is only valid under the open-world reading."
+ },
+ "PROV-DC-O1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Table 2 of the text against the DCMI Terms list",
+   "text": "# counts the terms listed per category in Table 2 of the PROV-DC text and checks them against the DCMI Terms property list (rdflib)\nimport re, rdflib\nlines = open('txt/prov-dc.txt').read().split('\\n')\nstart = next(i for i,l in enumerate(lines) if 'Categorization of the DC Terms' in l)\nend = next(i for i,l in enumerate(lines) if 'This leaves one very special term' in l)\nblock = [l.strip() for l in lines[start+1:end] if l.strip()]\ncats = {}; cur = None\nfor l in block:\n    if l in ('What','Who','When','How'): cur = l; cats[cur] = ''; continue\n    if cur: cats[cur] += ', ' + l\ng = rdflib.Graph(); g.parse('cases/dct-terms-saved.ttl')\nprops = {str(s).rsplit('/',1)[1] for s in g.subjects(rdflib.RDF.type, rdflib.RDF.Property) if str(s).startswith('http://purl.org/dc/terms/')}\ntotal = 0; listed = set()\nfor c, t in cats.items():\n    terms = [x.strip() for x in t.split(',') if x.strip() and x.strip() not in ('Provenance',)]\n    terms = [x for x in terms if re.fullmatch(r'[A-Za-z]+', x)]\n    total += len(terms); listed |= set(terms)\n    print(c, len(terms), 'not a dcterms property:', [x for x in terms if x not in props])\nprint('listed in Table 2:', total, 'plus dct:provenance =', total+1, '; dcterms properties in the saved DCMI file:', len(props))\nprint('properties not in Table 2:', sorted(props-listed))\n",
+   "file": "cases/PROV-DC-O1-count.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Table 2 lists 29 descriptive terms (and 4 + 9 + 12 others); with dct:provenance that is all 55 DCMI properties.",
+    "output": "What 29 not a dcterms property: []\nWho 4 not a dcterms property: []\nWhen 9 not a dcterms property: []\nHow 12 not a dcterms property: []\nlisted in Table 2: 54 plus dct:provenance = 55 ; dcterms properties in the saved DCMI file: 55\nproperties not in Table 2: ['provenance']",
+    "cluster": "A"
+   },
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Counts 55 properties in the DCMI Terms file.",
+    "output": "| 55                |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Counting the table gives 29 descriptive terms and 55 properties in all, matching the DCMI file; the '25 of 55' of the prose is a plain counting slip that no software depends on."
+ },
+ "PROV-DC-O5": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Data with dct:replaces and with only dct:isReplacedBy; the replaces query",
+   "text": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix ex: <http://example.org/> .\nex:newbook dct:replaces ex:oldbook .\nex:oldbook2 dct:isReplacedBy ex:newbook2 .\n",
+   "file": "cases/PROV-DC-O5-*"
+  },
+  "impls": [
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "The mapping query (punctuation repaired) gives 12 output lines for dct:replaces and 0 for a resource with only dct:isReplacedBy.",
+    "output": "## arq, data PROV-DC-O5-data\n12\n## arq, data PROV-DC-O5-data-only-isReplacedBy\n0",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same: 12 triples for dct:replaces, none for dct:isReplacedBy.",
+    "output": "rdflib 7.6.0\ndata PROV-DC-O5-data -> CONSTRUCT triples: 12\ndata PROV-DC-O5-data-only-isReplacedBy -> CONSTRUCT triples: 0",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "No query exists for dct:isReplacedBy, so a processor using the published mapping produces nothing for it; the text's remark has to be turned into a query by the reader."
+ },
+ "PROV-DC-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "All 13 CONSTRUCT queries printed in the document, cut out verbatim",
+   "text": "(13 files, one per printed query; e.g. 3.3.1.1: ... prov:hadRole [a prov:Creator]. ]. )",
+   "file": "cases/provdc-queries/"
+  },
+  "impls": [
+   {
+    "tool": "Jena qparse",
+    "version": "3.13.1",
+    "behaviour": "Rejects 12 of the 13 printed queries as syntax errors (only the one of 3.3.2.1 parses).",
+    "output": "Encountered \" \".\" \". \"\" at line 16, column 39.\nEncountered \" \".\" \". \"\" at line 16, column 43.\nEncountered \" \".\" \". \"\" at line 20, column 41.\nEncountered \" \".\" \". \"\" at line 20, column 44.\n## q06_sec3.3.2.2.rq\nEncountered \" <BLANK_NODE_LABEL> \"_:createdEntity \"\" at line 11, column 4.",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib prepareQuery",
+    "version": "7.6.0",
+    "behaviour": "Also rejects 12 of 13 and accepts only the one of 3.3.2.1.",
+    "output": "ERROR ParseException Expected ConstructQuery, found 'prov'  (at char 429), (line:13, col:7)\nERROR ParseException Expected ConstructQuery, found 'prov'  (at char 427), (line:13, col:7)\nERROR ParseException Expected ConstructQuery, found 'prov'  (at char 589), (line:17, col:7)\nERROR ParseException Expected ConstructQuery, found 'prov'  (at char 608), (line:17, col:7)\nPARSED OK\nERROR ParseException Expected ConstructQuery, found '_'  (at char 383), (line:11, col:4)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Both SPARQL parsers reject 12 of the 13 printed mapping queries, including those named in the flaw and the ones of 3.3.1.1 and 3.3.1.2, so the queries cannot be run as printed."
+ },
+ "PROV-DC-O11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "The official mapping file, queried for dct:provenance and dct:hasFormat",
+   "text": "PREFIX dct: <http://purl.org/dc/terms/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?p ?relation ?o WHERE { ?p ?relation ?o FILTER(?p = dct:provenance || ?p = dct:hasFormat) FILTER(?relation IN (rdfs:subClassOf, rdfs:subPropertyOf)) }\n",
+   "file": "cases/PROV-DC-O11.rq"
+  },
+  "impls": [
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "The mapping file declares dct:provenance a sub-property of prov:has_provenance, not a subclass.",
+    "output": "| dct:provenance | rdfs:subPropertyOf | <http://www.w3.org/ns/prov#has_provenance> |\n| dct:hasFormat  | rdfs:subPropertyOf | <http://www.w3.org/ns/prov#alternateOf>    |\n| dct:hasFormat  | rdfs:subPropertyOf | <http://www.w3.org/ns/prov#hadDerivation>  |",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib + owlrl",
+    "version": "7.6.0 / 7.6.2",
+    "behaviour": "RDFS reasoning treats dct:provenance as a sub-property: the statement becomes a prov:has_provenance link, not a type.",
+    "output": "after RDFS closure: ex:report prov:has_provenance ex:statement1 -> True\nafter RDFS closure: ex:report rdf:type prov:has_provenance (what a subclass reading would give) -> False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The published mapping and the table use a sub-property, which is what the software applies; the word 'subclass' in the rationale (and 'cdt:' for 'dct:') is a wording slip only."
+ },
+ "PROV-DC-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "dct:created with a plain, an xsd:date and an xsd:dateTime literal",
+   "text": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix ex: <http://example.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nex:plain dct:created \"2012-02-28\" .                         # as in Example 1 of the text\nex:dateonly dct:created \"2012-02-28\"^^xsd:date .\nex:typed dct:created \"2012-02-28T10:00:00Z\"^^xsd:dateTime .\n",
+   "file": "cases/PROV-DC-O12.*"
+  },
+  "impls": [
+   {
+    "tool": "Jena ARQ",
+    "version": "3.13.1",
+    "behaviour": "Copies every value to prov:atTime, including the plain string of Example 1 and the xsd:date.",
+    "output": "_:Ba5914188X2Da6d4X2D427fX2Da942X2D31d949fb91fe <http://www.w3.org/ns/prov#atTime> \"2012-02-28T10:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n_:Bc7098639X2D4b48X2D4144X2D8276X2D251ba2f05836 <http://www.w3.org/ns/prov#atTime> \"2012-02-28\" .\n_:Bc8da0e27X2Dfc56X2D43c0X2Da42bX2D206676570d9b <http://www.w3.org/ns/prov#atTime> \"2012-02-28\"^^<http://www.w3.org/2001/XMLSchema#date> .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Same (and it rewrites the time zone Z as +00:00, an unrelated change).",
+    "output": "_:N3397e378508e4cd1bda0c65c427f6690 <http://www.w3.org/ns/prov#atTime> \"2012-02-28T10:00:00+00:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime>\n_:N68efd02920764cfe939cbcd0801fd0ef <http://www.w3.org/ns/prov#atTime> \"2012-02-28\"\n_:Nb59c949327d54b3c95886d4ad816bf76 <http://www.w3.org/ns/prov#atTime> \"2012-02-28\"^^<http://www.w3.org/2001/XMLSchema#date>",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The printed query has no filter, so both engines produce prov:atTime values that are not xsd:dateTime, which the text says the mapping is not valid for."
+ },
+ "PROV-DC-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "The text of 3.3.1 and Table 2 (Who row)",
+   "text": "3.3.1 headings: creator, contributor, publisher, rightsHolder",
+   "file": "cases/PROV-DC-O1-count.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "The text has four subsections in 3.3.1 and the Who row of Table 2 lists four terms, all genuine DCMI properties.",
+    "output": "## subsections of 3.3.1 in the specification text (line number: heading)\n1198:3.3.1.1  dct:creator\n238:3.3.1.2 dct:contributor\n239:3.3.1.3 dct:publisher\n240:3.3.1.4 dct:rightsHolder\n237:3.3 Complex Mappings3.3.1 Entity-Agent mappings (Who)3.3.1.1  dct:creator\n## Table 2, Who row (rdflib script)\nWho 4 not a dcterms property: []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Counting shows four terms in the category (including dct:rightsHolder) against 'three' in the sentence; no software behaviour depends on the sentence."
+ }
+}

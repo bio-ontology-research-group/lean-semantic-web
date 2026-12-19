@@ -1,0 +1,506 @@
+{
+ "NWX-5": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "empty Activity Streams documents",
+   "text": "{}\n{\"@context\":\"https://www.w3.org/ns/activitystreams\"}\n{\"@context\":\"https://www.w3.org/ns/activitystreams\",\"id\":\"http://example.org/foo\"}\n{\"@context\":{\"ex\":\"http://example.org/\"},\"ex:foo\":\"bar\"}",
+   "file": "cases/docs/nwx5_empty.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts the empty document, the context-only document and the id-only document without any complaint; they yield no RDF triples.",
+    "output": "## nwx5_empty.jsonld\n(no triples)\n## nwx5_ctxonly.jsonld\n(no triples)\n## nwx5_idonly.jsonld\n(no triples)",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same: accepts all three and produces no triples.",
+    "output": "## nwx5_empty.jsonld\n(no triples)\n## nwx5_ctxonly.jsonld\n(no triples)\n## nwx5_idonly.jsonld\n(no triples)",
+    "cluster": "A"
+   },
+   {
+    "tool": "activitystrea.ms",
+    "version": "4.1.3",
+    "behaviour": "Parses `{}`, a context-only document and a document using only a foreign vocabulary into an object without any Activity Vocabulary property, and raises no error.",
+    "output": "## NWX-5 totally empty object\ninput : {}\nparsed: type=undefined id=undefined name=null\noutput: {}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three tools accept documents that contain no Activity Vocabulary property at all, so the sentence that conforming documents must include such properties is not enforced anywhere."
+ },
+ "NWX-6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Activity Streams 1 terms in an AS2 document",
+   "text": "{\"@context\":\"https://www.w3.org/ns/activitystreams\",\"id\":\"https://a.example/n2\",\"displayName\":\"Alice\",\"verb\":\"post\",\"objectType\":\"person\",\"title\":\"T\",\"name\":\"ok\"}",
+   "file": "cases/docs/nwx6_as1.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Accepts the document; the AS1 terms are kept as properties with blank-node names in the expanded form and only vanish when converting to RDF. Nothing is rejected.",
+    "output": "expanded: [{\"_:displayName\":[{\"@value\":\"Alice\"}],\"@id\":\"https://a.example/n2\",\"https://www.w3.org/ns/activitystreams#name\":[{\"@value\":\"ok\"}],\"_:objectType\":[{\"@value\":\"person\"}],\"_:title\":[{\"@value\":\"T\"}],\"_:verb\":[{\"@value\":\"post\"}]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same as jsonld.js: keeps the AS1 terms in the expanded form, no error.",
+    "output": "expanded: [{\"_:displayName\": [{\"@value\": \"Alice\"}], \"@id\": \"https://a.example/n2\", \"https://www.w3.org/ns/activitystreams#name\": [{\"@value\": \"ok\"}], \"_:objectType\": [{\"@value\": \"person\"}], \"_:title\": [{\"@value\": \"T\"}], \"_:verb\": [{\"@value\": \"post\"}]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "activitystrea.ms",
+    "version": "4.1.3",
+    "behaviour": "Accepts the document and its output contains none of the four AS1 terms; they are silently dropped. No error.",
+    "output": "## NWX-6 AS1 terms\nparsed: type=undefined id=\"https://a.example/n2\" name=[[\"en-us\",\"ok\"]]\noutput: {\"id\":\"https://a.example/n2\",\"name\":{}}",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "jsonld.js and PyLD keep displayName, verb, title and objectType as opaque properties, while activitystrea.ms drops them; no tool treats them as forbidden.",
+  "summary": "No tool rejects the AS1 terms, neither as a SHOULD NOT nor as a must not; they are either kept as unknown properties or silently dropped."
+ },
+ "NWX-7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "signed content distribution POST to a subscriber callback",
+   "text": "POST <callback>  Content-Type: application/json\nX-Hub-Signature: sha256=<HMAC of body with the subscription secret>\nbody: {\"hello\":\"world\"}\ncases: valid signature / wrong secret / header missing / subscription unknown",
+   "file": "cases/nwx7_t7.mjs"
+  },
+  "impls": [
+   {
+    "tool": "@sdxc/websub",
+    "version": "2026.12.15",
+    "behaviour": "Checks the signature but its documented reply is always the same 202 acknowledgement, also for a wrong or missing signature.",
+    "output": "WRONG signature (right algorithm, wrong secret): verifyDelivery ok=false error=WebSubSignatureError/mismatch -> HTTP 202 (recommended reply: received())\nsignature header missing: verifyDelivery ok=false error=WebSubSignatureError/missing -> HTTP 202 (recommended reply: received())",
+    "cluster": "A"
+   },
+   {
+    "tool": "@pubmahub/websub",
+    "version": "0.1.1",
+    "behaviour": "Answers 204 for a wrong or missing signature (and drops the content), but 410 for a delivery to a subscription that no longer exists.",
+    "output": "WRONG signature (right algorithm, wrong secret): HTTP 204, result={\"kind\":\"rejected\",\"reason\":\"signature\"}\nsignature header missing: HTTP 204, result={\"kind\":\"rejected\",\"reason\":\"signature\"}\ndelivery to an unknown/deleted subscription: HTTP 410, result={\"kind\":\"rejected\",\"reason\":\"unknown\"}",
+    "cluster": "B"
+   },
+   {
+    "tool": "websub (lolpants)",
+    "version": "0.7.1",
+    "behaviour": "Over real HTTP: answers 202 to a wrong signature (content dropped), but 403 when the signature header is missing.",
+    "output": "WRONG signature (right algorithm, wrong secret): HTTP 204, result={\"kind\":\"rejected\",\"reason\":\"signature\"}\nWRONG signature (right algorithm, wrong secret): HTTP 202\nsignature header missing: HTTP 403",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The libraries differ in the status they send for a bad or missing signature: always 2xx (A), 2xx for a bad signature but 410 for a deleted subscription (B), 2xx for a bad signature but 403 for a missing one (C).",
+  "summary": "Real WebSub subscriber libraries do not follow one rule: one always acknowledges with 2xx as the 2xx sentence says, the others use 410 or 403 for some invalid deliveries."
+ },
+ "NWX-9": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "LD Patch Example 24 graph, with _:b1 or _:b2 removed",
+   "text": "<#> foaf:name \"Alice\" ; foaf:knows _:b1, _:b2 .\n_:b1 a foaf:Person .\n_:b2 a foaf:Person ; schema:workLocation _:b3 .\n_:b3 schema:name \"W3C/MIT\" .\n(checked: simple equivalence = each graph entails the other, blank nodes as variables in an ASK query)",
+   "file": "cases/nwx9_equiv.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "Removing _:b1 gives an equivalent graph; removing _:b2 (alone or with _:b3) does not: the reduced graph no longer entails the original.",
+    "output": "== original vs graph with remove _:b1\n  [rdflib SPARQL] original entails reduced: True; reduced entails original: True; equivalent: True\n== original vs graph with remove _:b2 (its triples only)\n  [rdflib SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False\n== original vs graph with remove _:b2 and _:b3\n  [rdflib SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph (Oxigraph)",
+    "version": "0.5.14",
+    "behaviour": "Same results as rdflib in all three cases.",
+    "output": "== original vs graph with remove _:b1\n  [pyoxigraph SPARQL] original entails reduced: True; reduced entails original: True; equivalent: True\n== original vs graph with remove _:b2 (its triples only)\n  [pyoxigraph SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False\n== original vs graph with remove _:b2 and _:b3\n  [pyoxigraph SPARQL] original entails reduced: True; reduced entails original: False; equivalent: False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both engines show that removing _:b1 keeps the graph equivalent and removing _:b2, as the text says, does not, so the sentence in the Note is wrong."
+ },
+ "NWX-11": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "credential from a subject on the server's trusted-writer list, subject document reachable or not",
+   "text": "sub = http://127.0.0.1:18941/alice-<x>   (listed in the storage's trusted writers)\nCID document served at sub, key with kid c1f52577\nF: document reachable   G: document answers 404",
+   "file": "cases/nwx11_12_lwsd.mjs"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server with the CID authentication suite)",
+    "version": "0.0.7",
+    "behaviour": "Dereferences the subject document for every credential, also for a subject on its own trusted list: accepted when the document is reachable, refused (401) when it is not.",
+    "output": "F. trusted subject, CID document reachable, valid credential\n   -> HTTP 201\nG. trusted subject, CID document NOT reachable (404), otherwise valid credential\n   -> HTTP 401",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The only server found that implements the CID suite never skips the subject document: a trusted subject whose document cannot be fetched is refused, so the unspecified trust branch is resolved by always dereferencing."
+ },
+ "NWX-12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "kid values against a CID document whose method id is <subject>#c1f52577",
+   "text": "A kid = \"c1f52577\" (bare, as in the suite Example 1)\nB kid = <subject>#c1f52577 (full URL)\nC kid = \"unknown-key\"   D no kid\nE kid = \"c1f52577\", but document method is <subject>#other with jwk.kid zzz",
+   "file": "cases/nwx11_12_lwsd.mjs"
+  },
+  "impls": [
+   {
+    "tool": "lwsd (LWS server with the CID authentication suite)",
+    "version": "0.0.7",
+    "behaviour": "Accepts the bare non-URL kid (matches it against the method id, its fragment or the key's own kid) and the full URL; refuses unknown, missing and non-matching kids.",
+    "output": "A. kid = \"c1f52577\" (bare key id as in the suite Example 1, not a URL); method id is <subject>#c1f52577\n   -> HTTP 201\nB. kid = the full verification method URL <subject>#c1f52577\n   -> HTTP 201\nC. kid = \"unknown-key\"\n   -> HTTP 401\nE. kid = \"c1f52577\"; document has only method <subject>#other, whose key has jwk.kid = zzz\n   -> HTTP 401",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "A server implementing the suite accepts a bare, non-URL kid by matching it to the method fragment, which CID section 3.3 as cited does not allow; the gap in the text is filled by an ad-hoc rule."
+ },
+ "NWX-18": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "tree:SubstringRelation test on three members",
+   "text": "members: \"hello world\", \"yellow\", \"worm\"; value \"wor\"\nFILTER CONTAINS(?l,\"wor\")   (meaning of the description)\nFILTER SUBSTR(?l,1,3)=\"wor\" (SUBSTR as defined)\nFILTER SUBSTR(?l,\"wor\")     (value passed as the substring)",
+   "file": "cases/nwx18_substr.py"
+  },
+  "impls": [
+   {
+    "tool": "rdflib",
+    "version": "7.6.0",
+    "behaviour": "SPARQL SUBSTR is positional: it matches only the member that starts with the value, not the one that contains it; passing the value as second argument matches nothing.",
+    "output": "FILTER CONTAINS(?l, \"wor\")  (what the description means)\n  rdflib   : ['http://ex/m1', 'http://ex/m3']\nFILTER SUBSTR(?l, 1, 3) = \"wor\"  (SUBSTR as defined: start position, length)\n  rdflib   : ['http://ex/m3']\nFILTER SUBSTR(?l, \"wor\")  (value passed as the substring, as the TREE text suggests)\n  rdflib   : []",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph (Oxigraph)",
+    "version": "0.5.14",
+    "behaviour": "Identical to rdflib.",
+    "output": "FILTER CONTAINS(?l, \"wor\")  (what the description means)\n  oxigraph : ['http://ex/m1', 'http://ex/m3']\nFILTER SUBSTR(?l, 1, 3) = \"wor\"  (SUBSTR as defined: start position, length)\n  oxigraph : ['http://ex/m3']\nFILTER SUBSTR(?l, \"wor\")  (value passed as the substring, as the TREE text suggests)\n  oxigraph : []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "A SPARQL engine doing what SUBSTR literally means finds only members starting with the value, not those containing it; the TREE clients ldes-client 0.6.2 and Comunica extract-links-tree 0.8.0 have no code for this relation at all, so no TREE client could be run."
+ },
+ "NWX-20": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "resource with a text/html-only profile and a turtle-only profile, request for html plus the turtle profile",
+   "text": "profile 'html' (default): text/html only\nprofile 'dcat': text/turtle, application/ld+json\nrequest: Accept: text/html  +  Accept-Profile: <dcat profile>",
+   "file": "cases/nwx20_pyldapi.py"
+  },
+  "impls": [
+   {
+    "tool": "pyldapi (Python library for content negotiation by profile; uses connegp)",
+    "version": "4.2 (connegp 0.2)",
+    "behaviour": "Chooses the profile first and then only offers media types of that profile, so the Accept preference for text/html is overridden by the requested profile.",
+    "output": "1) Accept: text/html only (no profile asked)\n  -> profile=html mediatype=text/html error=None\n3) Accept: text/html AND Accept-Profile: dcat  (media type preference text/html q=1, profile dcat)\n  -> profile=dcat mediatype=text/turtle error=None\n4) Accept: text/turtle;q=0.1, text/html;q=1.0 AND Accept-Profile: dcat\n  -> profile=dcat mediatype=text/turtle error=None",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "In the one library found, the requested profile decides which media types are possible, so the dimensions are not independent, which is what section 8.2 describes and section 7.1 denies."
+ },
+ "NWX-21": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "QSA requests with fixed keys and an alternate key, and what the server exposes for discovery",
+   "text": "?_profile=dcat&_mediatype=application/ld+json\n?_view=dcat\n?_profile=alt\nplain request: look at the Link header",
+   "file": "cases/nwx21_pyldapi.py"
+  },
+  "impls": [
+   {
+    "tool": "pyldapi",
+    "version": "4.2 (connegp 0.2)",
+    "behaviour": "Understands both the fixed keys (_profile, _mediatype) and the alternate key _view, and its Link header lists URLs that show the keys, so it meets the extra discovery rule as well as the plain QSA profile.",
+    "output": "QSA fixed keywords: ?_profile=dcat&_mediatype=application/ld+json\n  -> profile=dcat mediatype=application/ld+json error=None\nQSA alternate keyword: ?_view=dcat\n  -> profile=dcat mediatype=text/turtle error=None\nQSA list profiles: ?_profile=alt\n  -> profile=alt mediatype=text/html error=None",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The one library found meets both QSA profiles at once, so a server that meets the narrower profile but lacks key discovery could not be observed; the claim stays a point about the profile description only."
+ },
+ "NWX-22": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Accept-Profile with the two spellings of the Alternate Profiles identifier",
+   "text": "Accept-Profile: <http://www.w3.org/ns/dx/conneg/altr>\nAccept-Profile: <http://www.w3.org/ns/dx/connegp/altr>",
+   "file": "cases/nwx22_pyldapi.py"
+  },
+  "impls": [
+   {
+    "tool": "pyldapi",
+    "version": "4.2 (connegp 0.2)",
+    "behaviour": "Uses the spelling conneg/altr from section 8.3.4 in its Link headers, alternates data and namespace; a request naming connegp/altr, the spelling used everywhere else in the document, is not recognised and gets the default profile.",
+    "output": "Accept-Profile: <http://www.w3.org/ns/dx/conneg/altr>\n  -> profile=alt mediatype=text/turtle error=None\nAccept-Profile: <http://www.w3.org/ns/dx/connegp/altr>\n  -> profile=html mediatype=text/html error=None",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The only implementation found uses the conneg/altr spelling of section 8.3.4 and does not recognise connegp/altr, so clients following the rest of the document would not be understood."
+ },
+ "ACTIVITY-PUB-O4": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Create submitted to the outbox with ids chosen by the client",
+   "text": "Create id=https://evil.example/forged-activity-1\n  object Note id=https://evil.example/forged-note-1\n    attachment Document id=https://evil.example/forged-nested-1\nLike id=https://evil.example/forged-like-1",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Ignores the supplied ids of the Create and of the wrapped Note and generates new ones, but keeps the id of a further nested object (the attachment) unchanged.",
+    "output": " stored Create id: https://localhost/s/6b264978db285c394ed5b2fe\n stored object id: \"https://localhost/o/6b264978db285c394ed5b2fc\"\n stored nested attachment id: \"https://evil.example/forged-nested-1\"\n Like submitted with id=https://evil.example/forged-like-1 -> status 201 stored id: https://localhost/s/6b264978db285c394ed5b302",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The server replaces the ids of the activity and of its direct object as required, and leaves ids of deeper embedded objects as the client sent them, which the text does not address."
+ },
+ "ACTIVITY-PUB-O5": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "signed-in-development POST of activities to an inbox",
+   "text": "valid Create from a remote actor\nthe same Create again\nbody that is not an activity\nCreate with Content-Type text/plain\nPOST to the inbox of a user that does not exist",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Answers a valid inbox POST with 200 OK, also for a repeated delivery.",
+    "output": " valid Create from dave -> HTTP 200\n same activity delivered again -> HTTP 200",
+    "cluster": "A"
+   },
+   {
+    "tool": "Fedify",
+    "version": "2.4.6",
+    "behaviour": "Answers a valid inbox POST with 202 Accepted, also for a repeated delivery.",
+    "output": "valid Create to /users/alice/inbox -> HTTP 202\nsame activity delivered again -> HTTP 202",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "activitypub-express answers a successful inbox POST with 200, Fedify with 202.",
+  "summary": "Because the text names no success status for inbox POSTs, the two servers differ: one says 200 and the other 202."
+ },
+ "ACTIVITY-PUB-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "the Example 15 note posted to an outbox",
+   "text": "{\"@context\":\"https://www.w3.org/ns/activitystreams\",\"type\":\"Note\",\"content\":\"This is a note\",\"published\":\"2015-02-10T15:04:55Z\",\"to\":[\"https://example.org/~john/\"],\"cc\":[\"https://example.com/~erik/followers\",\"https://www.w3.org/ns/activitystreams#Public\"]}",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Gives the Create and the Note ids on the same host, and stamps the Create with the current time instead of copying the note's published date, so its result differs from Example 16 in both points.",
+    "output": " Create id        : https://localhost/s/6b264978db285c394ed5b306\n object id        : https://localhost/o/6b264978db285c394ed5b304\n Create published : 2026-12-19T09:08:08.861Z | object published: 2015-02-10T15:04:55Z\n hosts of Create id and object id equal: true | actor id: https://localhost/u/alice",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server's wrapper differs from Example 16 (same host for both ids, new published time on the Create), so the example is not what a real server produces."
+ },
+ "ACTIVITY-PUB-O8": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "reply to a local object, addressed to different collections",
+   "text": "reply Create (inReplyTo = a local object of alice), received in alice's inbox, to:\n 1 alice's own followers collection\n 2 a collection on a remote server\n 3 the followers collection of another local user",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Forwards only when the addressed collection is a followers collection it can expand (case 1); nothing is forwarded for the remote collection or for another local user's followers collection, although the latter is also a collection owned by the server.",
+    "output": " O8 case 1: inbox gets reply (inReplyTo = alice local object) addressed to alice's followers collection -> forwarded deliveries: [{\"type\":\"Create\",\"addrs\":[\"https://localhost/inbox/carol\"]}]\n O8 case 2: same, but addressed to a collection of a remote server -> forwarded deliveries: []\n O8 case 3: addressed to the followers collection of ANOTHER local actor (bob) -> forwarded deliveries: []",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server reads 'a Collection owned by the server' narrowly (only collections it can expand, in practice followers) and silently does not forward in the other cases."
+ },
+ "ACTIVITY-PUB-O9": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "outbox activity addressed to a collection owned by someone else",
+   "text": "alice posts a Like with to: bob's followers collection\ncontrol: to: alice's own followers collection",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Delivers to alice's own followers collection but not to bob's followers collection: only collections owned by the actor are expanded (in the test setup bob's collection could not be resolved from the server, so the result may also reflect a resolution limit, not a policy).",
+    "output": "==== ACTIVITY-PUB-O8 / O9: which addressed collections count (forwarding in the inbox; delivery of outbox activities) ====\n O9: alice (C2S) addresses a Like to bob's followers collection (a collection NOT owned by alice) -> deliveries queued: [{\"type\":\"Update\",\"addrs\":[\"https://localhost/inbox/carol\"]}]\n O9 control: addressed to alice's own followers collection (owned by alice) -> deliveries queued: [{\"type\":\"Like\",\"addrs\":[\"https://localhost/inbox/carol\"]},{\"type\":\"Update\",\"addrs\":[\"https://localhost/inbox/carol\"]}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The server delivers only to collections owned by the sending actor, as 7.1.1 literally says, and not to another user's collection that the 6.1 prose treats as an addressee."
+ },
+ "ACTIVITY-PUB-O10": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "ids allocated for an object posted to an actor's outbox",
+   "text": "the Example 15 note posted to https://localhost/outbox/alice (actor https://localhost/u/alice)",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Reads 'the actor's namespace' as the server host: new ids look like https://localhost/s/<hex> and https://localhost/o/<hex>, not under the actor's own path.",
+    "output": " Create id        : https://localhost/s/6b264978db285c394ed5b306\n object id        : https://localhost/o/6b264978db285c394ed5b304\n hosts of Create id and object id equal: true | actor id: https://localhost/u/alice\n ids are under the actor path /u/alice: false false",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server allocates ids on its own host, not under the actor's path, so it silently picks the reading 'namespace = host' for the undefined term."
+ },
+ "ACTIVITY-PUB-O11": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Example 11 and Example 14 (the same Like) converted to RDF",
+   "text": "Ex. 11: ...\"name\": \"Chris liked 'Minimal ActivityPub update client'\"...\nEx. 14: ...\"summary\": \"Chris liked 'Minimal ActivityPub update client'\"...\n(all else identical; id added so the triples can be compared)",
+   "file": "cases/docs/apo11_ex11.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Example 11 gives the text as as:name, Example 14 as as:summary: two different RDF graphs.",
+    "output": "<urn:x:like> <https://www.w3.org/ns/activitystreams#name> \"Chris liked 'Minimal ActivityPub update client'\"@en .\nexpanded: [{\"https://www.w3.org/ns/activitystreams#actor\":[{\"@id\":\"https://dustycloud.org/chris/\"}],\"https://www.w3.org/ns/activitystreams#cc\":[{\"@id\":\"https://e14n.com/evan\"}],\"@id\":\"urn:x:like\",\"https://www.w3.org/ns/activitystreams#name\":[{\"@language\":\"en\",\"@value\":\"Chris liked 'Minimal ActivityPub update client'\"}],\"https://www.w3.org/ns/activitystreams#object\":[{\"@id\":\"https://rhiaro.co.uk/2016/05/minimal-activitypub\"}],\"https://www.w3.org/ns/activitystreams#to\":[{\"@id\":\"https://rhiaro.co.uk/#amy\"},{\"@id\":\"https://dustycloud.org/followers\"},{\"@id\":\"https://rhiaro.co.uk/followers/\"}],\"@type\":[\"https://www.w3.org/ns/activitystreams#Like\"]}]\n<urn:x:like> <https://www.w3.org/ns/activitystreams#summary> \"Chris liked 'Minimal ActivityPub update client'\"@en .\nexpanded: [{\"https://www.w3.org/ns/activitystreams#actor\":[{\"@id\":\"https://dustycloud.org/chris/\"}],\"https://www.w3.org/ns/activitystreams#cc\":[{\"@id\":\"https://e14n.com/evan\"}],\"@id\":\"urn:x:like\",\"https://www.w3.org/ns/activitystreams#object\":[{\"@id\":\"https://rhiaro.co.uk/2016/05/minimal-activitypub\"}],\"https://www.w3.org/ns/activitystreams#summary\":[{\"@language\":\"en\",\"@value\":\"Chris liked 'Minimal ActivityPub update client'\"}],\"https://www.w3.org/ns/activitystreams#to\":[{\"@id\":\"https://rhiaro.co.uk/#amy\"},{\"@id\":\"https://dustycloud.org/followers\"},{\"@id\":\"https://rhiaro.co.uk/followers/\"}],\"@type\":[\"https://www.w3.org/ns/activitystreams#Like\"]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Same: as:name versus as:summary.",
+    "output": "<urn:x:like> <https://www.w3.org/ns/activitystreams#name> \"Chris liked 'Minimal ActivityPub update client'\"@en .\nexpanded: [{\"https://www.w3.org/ns/activitystreams#actor\": [{\"@id\": \"https://dustycloud.org/chris/\"}], \"https://www.w3.org/ns/activitystreams#cc\": [{\"@id\": \"https://e14n.com/evan\"}], \"@id\": \"urn:x:like\", \"https://www.w3.org/ns/activitystreams#name\": [{\"@language\": \"en\", \"@value\": \"Chris liked 'Minimal ActivityPub update client'\"}], \"https://www.w3.org/ns/activitystreams#object\": [{\"@id\": \"https://rhiaro.co.uk/2016/05/minimal-activitypub\"}], \"https://www.w3.org/ns/activitystreams#to\": [{\"@id\": \"https://rhiaro.co.uk/#amy\"}, {\"@id\": \"https://dustycloud.org/followers\"}, {\"@id\": \"https://rhiaro.co.uk/followers/\"}], \"@type\": [\"https://www.w3.org/ns/activitystreams#Like\"]}]\n<urn:x:like> <https://www.w3.org/ns/activitystreams#summary> \"Chris liked 'Minimal ActivityPub update client'\"@en .\nexpanded: [{\"https://www.w3.org/ns/activitystreams#actor\": [{\"@id\": \"https://dustycloud.org/chris/\"}], \"https://www.w3.org/ns/activitystreams#cc\": [{\"@id\": \"https://e14n.com/evan\"}], \"@id\": \"urn:x:like\", \"https://www.w3.org/ns/activitystreams#object\": [{\"@id\": \"https://rhiaro.co.uk/2016/05/minimal-activitypub\"}], \"https://www.w3.org/ns/activitystreams#summary\": [{\"@language\": \"en\", \"@value\": \"Chris liked 'Minimal ActivityPub update client'\"}], \"https://www.w3.org/ns/activitystreams#to\": [{\"@id\": \"https://rhiaro.co.uk/#amy\"}, {\"@id\": \"https://dustycloud.org/followers\"}, {\"@id\": \"https://rhiaro.co.uk/followers/\"}], \"@type\": [\"https://www.w3.org/ns/activitystreams#Like\"]}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Both processors show the two examples are different graphs (name versus summary), so the examples really disagree on the property."
+ },
+ "ACTIVITY-PUB-O12": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "alice blocks bob, then bob sends a Like, a reply and an Announce",
+   "text": "POST Block {actor alice, object bob} to alice's outbox\nthen from bob to alice's inbox: Like, Create(inReplyTo), Announce\nalso anonymous GET of alice's public note",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Interprets 'interacting' as delivery into the blocker's inbox: bob's later Like, reply and Announce are acknowledged with 200 but not stored; the earlier Like stays counted, and public objects stay readable for everyone.",
+    "output": " after block: Like of alice note -> HTTP 200; alice inbox items 0->0\n after block: reply (Create with inReplyTo alice note) -> HTTP 200; alice inbox items 0->0\n after block: Announce of alice note -> HTTP 200; alice inbox items 0->0\n likes collection of the alice Create after block: {\"totalItems\":1}\n what blocked bob still can do: GET alice note as anonymous -> 200 (server has no rule against reading public objects)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The server silently picks a narrow reading of interacting with an object (inbox delivery only), leaving earlier likes and public reading untouched."
+ },
+ "ACTIVITY-PUB-O13": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Updates received in an inbox: cross-origin object and Update without id",
+   "text": "Update (actor on host A) whose object has an id on another host B and claims attributedTo the sender\nUpdate with no id of its own (transient)",
+   "file": "cases/ap_tests.cjs"
+  },
+  "impls": [
+   {
+    "tool": "activitypub-express",
+    "version": "4.4.2",
+    "behaviour": "Accepts and stores the object with the foreign-origin id (no same-origin check), but rejects an Update without an id with 400.",
+    "output": " Update of object whose id is on ANOTHER origin (https://victim.example/o/1) but claims attributedTo dave -> HTTP 200\n Transient Update: no id on the Update itself -> HTTP 400\n store: https://victim.example/o/1 (foreign origin id): {\"content\":[\"forged\"],\"attributedTo\":[\"https://localhost/u/dave\"]}",
+    "cluster": "A"
+   },
+   {
+    "tool": "Fedify",
+    "version": "2.4.6",
+    "behaviour": "Hands both the cross-origin Update and the Update without id to the application (HTTP 202); it leaves any origin check to the application.",
+    "output": "activities handed to the application: [\"Create https://remote.example/s/1\",\"Create https://remote.example/s/2\",\"Create https://remote.example/s/4\"]\nUpdate of object whose id is on ANOTHER origin than the actor (https://victim.example/o/1) -> HTTP 202\nTransient Update with no id -> HTTP 202\nactivities handed to the application: [\"Create https://remote.example/s/1\",\"Create https://remote.example/s/2\",\"Create https://remote.example/s/4\",\"Update https://remote.example/s/u1\",\"Update (no id)\"]",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "activitypub-express refuses an Update with no id and Fedify accepts it; neither enforces a same-origin rule by itself.",
+  "summary": "Neither library applies the same-origin check by itself, and they differ on whether an Update without an id is acceptable at all."
+ },
+ "ACTIVITY-STREAMS-O1": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Core Example 2 (inline context with @vocab) and an augmented normative context",
+   "text": "{\"@context\":{\"@vocab\":\"https://www.w3.org/ns/activitystreams\",\"ext\":\"https://canine-extension.example/terms/\",\"@language\":\"en\"},\"summary\":\"A note\",\"type\":\"Note\",\"content\":\"My dog has fleas.\",\"ext:nose\":0,\"ext:smell\":\"terrible\"}\nvs.  \"@context\":[\"https://www.w3.org/ns/activitystreams\",{\"@vocab\":\"http://override.example/\"}]",
+   "file": "cases/docs/aso1_example2.jsonld"
+  },
+  "impls": [
+   {
+    "tool": "jsonld.js",
+    "version": "9.0.0",
+    "behaviour": "Example 2 does not use the normative context: summary, content and type become properties glued to the namespace without '#' and Note is not a type. An extra @vocab placed after the normative context is applied silently (unknown terms move to the new vocabulary).",
+    "output": "_:b0 <https://www.w3.org/ns/activitystreamssummary> \"A note\"@en .\n_:b0 <https://www.w3.org/ns/activitystreamstype> \"Note\"@en .\nexpanded: [{\"https://www.w3.org/ns/activitystreamscontent\":[{\"@language\":\"en\",\"@value\":\"My dog has fleas.\"}],\"https://canine-extension.example/terms/nose\":[{\"@value\":0}],\"https://canine-extension.example/terms/smell\":[{\"@language\":\"en\",\"@value\":\"terrible\"}],\"https://www.w3.org/ns/activitystreamssummary\":[{\"@language\":\"en\",\"@value\":\"A note\"}],\"https://www.w3.org/ns/activitystreamstype\":[{\"@language\":\"en\",\"@value\":\"Note\"}]}]\n_:b0 <http://override.example/foo> \"bar\" .\nexpanded: [{\"https://www.w3.org/ns/activitystreams#content\":[{\"@value\":\"My dog has fleas.\"}],\"http://override.example/foo\":[{\"@value\":\"bar\"}],\"https://www.w3.org/ns/activitystreams#summary\":[{\"@value\":\"A note\"}],\"@type\":[\"https://www.w3.org/ns/activitystreams#Note\"]}]",
+    "cluster": "A"
+   },
+   {
+    "tool": "PyLD",
+    "version": "3.3.0",
+    "behaviour": "Identical results.",
+    "output": "_:b0 <https://www.w3.org/ns/activitystreamssummary> \"A note\"@en .\n_:b0 <https://www.w3.org/ns/activitystreamstype> \"Note\"@en .\nexpanded: [{\"https://www.w3.org/ns/activitystreamscontent\": [{\"@language\": \"en\", \"@value\": \"My dog has fleas.\"}], \"https://canine-extension.example/terms/nose\": [{\"@value\": 0}], \"https://canine-extension.example/terms/smell\": [{\"@language\": \"en\", \"@value\": \"terrible\"}], \"https://www.w3.org/ns/activitystreamssummary\": [{\"@language\": \"en\", \"@value\": \"A note\"}], \"https://www.w3.org/ns/activitystreamstype\": [{\"@language\": \"en\", \"@value\": \"Note\"}]}]\n_:b0 <http://override.example/foo> \"bar\" .\nexpanded: [{\"https://www.w3.org/ns/activitystreams#content\": [{\"@value\": \"My dog has fleas.\"}], \"http://override.example/foo\": [{\"@value\": \"bar\"}], \"https://www.w3.org/ns/activitystreams#summary\": [{\"@value\": \"A note\"}], \"@type\": [\"https://www.w3.org/ns/activitystreams#Note\"]}]",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Run as printed, Example 2 does not give Activity Streams terms at all, and neither processor objects to an @vocab override of the normative context."
+ }
+}

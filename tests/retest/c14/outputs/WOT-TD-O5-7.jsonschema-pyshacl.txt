@@ -1,0 +1,35 @@
+### O5-ex9-completed.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 19
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0
+### O5-titles-map-of-maps.td.json
+python-jsonschema 4.26.0 TD JSON Schema: INVALID: {'en': 'MyThing'} is not of type 'string'
+rdflib 7.6.0 JSON-LD triples: 16
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0
+### O6-ex34-completed.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 21
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0
+### O7-bare-term-as-dataschema.td.json
+python-jsonschema 4.26.0 TD JSON Schema: INVALID: 'unit' is not of type 'object'
+rdflib 7.6.0 JSON-LD triples: 7
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0
+### O7-control-ok.td.json
+python-jsonschema 4.26.0 TD JSON Schema: VALID
+rdflib 7.6.0 JSON-LD triples: 10
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0
+### O7-empty-object-as-array.td.json
+python-jsonschema 4.26.0 TD JSON Schema: INVALID: {} is not of type 'array'
+rdflib 7.6.0 JSON-LD triples: 11
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0
+### O7-empty-object-as-enum-array.td.json
+python-jsonschema 4.26.0 TD JSON Schema: INVALID: {} is not of type 'array'
+rdflib 7.6.0 JSON-LD triples: 11
+pyshacl 0.40.2 td-validation(main) conforms=True violations=0
+pyshacl 0.40.2 td-validation(REC1.1) conforms=True violations=0

@@ -1,0 +1,32 @@
+## cases/PROV-N-O24.qname_type.provn
+-- PROV-N out
+document
+default <http://example.org/>
+entity(d0,[prov:type = 'prov:EmptyDictionary'])
+entity(e1)
+entity(d1,[prov:type = 'prov:Dictionary'])
+prov:derivedByInsertionFrom(d1,d0,{("k1" %% xsd:string, e1)})
+endDocument
+
+-- PROV-JSON out
+ERROR PROV-JSON has no representation for PROV_DICTIONARY_INSERTION
+
+-- PROV-XML out
+ERROR Cannot invoke "Object.hashCode()" because "key" is null
+
+## cases/PROV-N-O24.string_type.provn
+-- PROV-N out
+document
+default <http://example.org/>
+entity(d0,[prov:type = "prov:EmptyDictionary" %% xsd:string])
+entity(e1)
+entity(d1,[prov:type = "prov:Dictionary" %% xsd:string])
+prov:derivedByInsertionFrom(d1,d0,{("k1" %% xsd:string, e1)})
+endDocument
+
+-- PROV-JSON out
+ERROR PROV-JSON has no representation for PROV_DICTIONARY_INSERTION
+
+-- PROV-XML out
+ERROR Cannot invoke "Object.hashCode()" because "key" is null
+

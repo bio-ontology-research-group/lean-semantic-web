@@ -1,0 +1,313 @@
+##### dqv03.full.ttl (turtle) 5. Note on documenting resources expressed with DQV
+--- rdflib
+ERROR at line 25 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'ualityMeasurement ;\n    dqv:value "false"^^xsd:boolean \n    '^b'dcterms:description \xe2\x80\x9cThe triples in the dataset are outdat'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:17 ERROR riot                 :: [line: 25, col: 5 ] Triples not terminated by DOT
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv03.full.ttl:24 - syntax error, unexpected QName, expecting .
+rapper: Failed to parse file dqv03.full.ttl turtle content
+##### dqv04.full.ttl (turtle) 6.1 Express a quality assessment with quality metrics
+--- rdflib
+OK 8 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv05.full.ttl (turtle) 6.1 Express a quality assessment with quality metrics
+--- rdflib
+ERROR at line 45 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'ailability of a dataset is the extent to which data (or some'^b'\n    portion of it) is present, obtainable and ready for use'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:18 ERROR riot                 :: [line: 46, col: 1 ] Broken token (newline): Availability of a dataset is the extent to which data (or some
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv05.full.ttl:44 - syntax error at '"'
+rapper: Failed to parse file dqv05.full.ttl turtle content
+##### dqv06.full.ttl (trig) 6.2 Document the provenance of the quality metadata
+--- rdflib
+OK 15 quads
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv07.full.ttl (turtle) 6.3 Document the provenance of single quality measurements
+--- rdflib
+ERROR at line 42 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'"Checks if dcat:downloadURL is available and if its value is'^b'\n    dereferenceable."@en ;\n    dqv:expectedDataType xsd:boo'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:20 ERROR riot                 :: [line: 43, col: 1 ] Broken token (newline): Checks if dcat:downloadURL is available and if its value is
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv07.full.ttl:41 - syntax error at '"'
+rapper: Failed to parse file dqv07.full.ttl turtle content
+##### dqv08.full.ttl (turtle) 6.5 Express that a dataset received an ODI certificate
+--- rdflib
+OK 6 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv09.full.ttl (turtle) 6.6 Express a question about dataset quality
+--- rdflib
+ERROR at line 35 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'ou please provide information about the completeness of your'^b'\n    dataset?" ;\n    dc:language "en" ; \n    dc:format "text'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:22 ERROR riot                 :: [line: 36, col: 1 ] Broken token (newline): Could you please provide information about the completeness of your
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv09.full.ttl:34 - syntax error at '"'
+rapper: Failed to parse file dqv09.full.ttl turtle content
+##### dqv10.full.ttl (turtle) 6.7 Express that a dataset fits in a quality classification
+--- rdflib
+ERROR at line 37 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'et available on the Web with structured machine-readable non'^b'\n   proprietary format. It uses URIs to denote things."@en .'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:23 ERROR riot                 :: [line: 38, col: 1 ] Broken token (newline): Dataset available on the Web with structured machine-readable non
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv10.full.ttl:36 - syntax error at '"'
+rapper: Failed to parse file dqv10.full.ttl turtle content
+##### dqv11.full.ttl (turtle) 6.8 Express derivation between quality metrics, measurements and annotations
+--- rdflib
+ERROR at line 40 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'on ;\n    dcat:accessURL <http://www.example.org/sparql>\n    '^b'dcterms:title "SPARQL access to the dataset" ;\n    dcat:medi'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:23 ERROR riot                 :: [line: 40, col: 5 ] Triples not terminated by DOT
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv11.full.ttl:39 - syntax error, unexpected QName, expecting .
+rapper: Failed to parse file dqv11.full.ttl turtle content
+##### dqv12.full.ttl (turtle) 6.8 Express derivation between quality metrics, measurements and annotations
+--- rdflib
+ERROR at line 35 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'URLAvailabilityMetric ;\n    dqv:value "true"^^xsd:boolean \n\n'^b':measurement2\n    a dqv:QualityMeasurement ;\n    dqv:compute'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:24 ERROR riot                 :: [line: 35, col: 1 ] Triples not terminated by DOT
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv12.full.ttl:34 - syntax error, unexpected QName, expecting .
+rapper: Failed to parse file dqv12.full.ttl turtle content
+##### dqv13.full.ttl (turtle) 6.8 Express derivation between quality metrics, measurements and annotations
+--- rdflib
+ERROR at line 39 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'ataset available on the Web with structured machine-readable'^b'\n   non proprietary format."@en \n   .\n\n'"
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:25 ERROR riot                 :: [line: 40, col: 1 ] Broken token (newline): Dataset available on the Web with structured machine-readable
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv13.full.ttl:38 - syntax error at '"'
+rapper: Failed to parse file dqv13.full.ttl turtle content
+##### dqv14.full.ttl (turtle) 6.9 Express quality of SKOS concept schemes
+--- rdflib
+OK 7 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv15.full.ttl (turtle) 6.9 Express quality of SKOS concept schemes
+--- rdflib
+ERROR at line 50 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'Dimension corresponding to the incomplete language coverage '^b'\n    issue"@en ;\n    dqv:inCategory :labelingDocumentationIs'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:26 ERROR riot                 :: [line: 51, col: 1 ] Broken token (newline): Dimension corresponding to the incomplete language coverage 
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv15.full.ttl:49 - syntax error at '"'
+rapper: Failed to parse file dqv15.full.ttl turtle content
+##### dqv16.full.ttl (turtle) 6.9 Express quality of SKOS concept schemes
+--- rdflib
+OK 10 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv17.full.ttl (turtle) 6.10 Express the quality of a linkset
+--- rdflib
+OK 10 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv18.full.ttl (turtle) 6.10 Express the quality of a linkset
+--- rdflib
+ERROR at line 27 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'nition "Ratio between novel preferred or alternative labels '^b'\n    gained from the object dataset via skos:exactMatch link'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:29 ERROR riot                 :: [line: 28, col: 1 ] Broken token (newline): Ratio between novel preferred or alternative labels 
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv18.full.ttl:26 - syntax error at '"'
+rapper: Failed to parse file dqv18.full.ttl turtle content
+##### dqv19.full.ttl (turtle) 6.10 Express the quality of a linkset
+--- rdflib
+OK 12 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv20.full.ttl (turtle) 6.10 Express the quality of a linkset
+--- rdflib
+OK 28 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv21.full.ttl (turtle) 6.11 Express the conformance of a dataset's metadata with a standard
+--- rdflib
+ERROR at line 31 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'oDCAT-AP is developed in the context of the Interoperability'^b'\n  Solutions for European Public Administrations (ISA) Progr'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:31 ERROR riot                 :: [line: 32, col: 1 ] Broken token (newline): GeoDCAT-AP is developed in the context of the Interoperability
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv21.full.ttl:30 - syntax error at '"'
+rapper: Failed to parse file dqv21.full.ttl turtle content
+##### dqv22.full.ttl (turtle) 6.12 Express the conformance of a dataset with a quality policy
+--- rdflib
+ERROR at line 26 of <>: Bad syntax (objectList expected) at ^ in: "...b' :myDatasetSparqlDistribution ;\n:myDatasetSparqlDistribution'^b' a dcat:Distribution .\n\n:policy1 a odrl:Offer, dqv:QualityPo'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:32 ERROR riot                 :: [line: 26, col: 30] Keyword 'a' not legal at this point
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv22.full.ttl:25 - syntax error, unexpected a
+rapper: Failed to parse file dqv22.full.ttl turtle content
+##### dqv23.full.ttl (turtle) 6.13 Express dataset precision and accuracy
+--- rdflib
+OK 11 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv24.full.ttl (turtle) 6.13 Express dataset precision and accuracy
+--- rdflib
+ERROR at line 32 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'atial resolution of a dataset expressed as equivalent scale,'^b'\n\t\t    by using a representative fraction (e.g., 1:1,000, 1:'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:33 ERROR riot                 :: [line: 33, col: 1 ] Broken token (newline): Spatial resolution of a dataset expressed as equivalent scale,
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv24.full.ttl:31 - syntax error at '"'
+rapper: Failed to parse file dqv24.full.ttl turtle content
+##### dqv25.full.ttl (turtle) 6.13 Express dataset precision and accuracy
+--- rdflib
+OK 10 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv26.full.ttl (turtle) 6.13 Express dataset precision and accuracy
+--- rdflib
+ERROR at line 26 of <>: Bad syntax (expected '.' or '}' or ']' at end of statement) at ^ in: "...b'tOf :spatialAccuracy ;\n   dqv:value "98.2"^^xsd:decimal \n   '^b'sdmx-attribute:unitMeasure <http://www.wurvoc.org/vocabulari'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:35 ERROR riot                 :: [line: 26, col: 4 ] Triples not terminated by DOT
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv26.full.ttl:25 - syntax error, unexpected QName, expecting .
+rapper: Failed to parse file dqv26.full.ttl turtle content
+##### dqv27.full.ttl (turtle) 7.2 Quality dimensions defined in ISO/IEC 25012
+--- rdflib
+ERROR at line 33 of <>: Bad syntax (objectList expected) at ^ in: "...b'Quality"@en.\n           skos:broader iso:inherentDataQuality'^b', iso:systemDependentDataQuality .\n\n# definition of ISO dime'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:35 ERROR riot                 :: [line: 33, col: 48] Unrecognized (expected an RDF Term): [COMMA]
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv27.full.ttl:32 - syntax error, unexpected ","
+rapper: Failed to parse file dqv27.full.ttl turtle content
+##### dqv28.full.ttl (turtle) 7.3 Quality dimensions defined for Linked Data
+--- rdflib
+ERROR at line 43 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'ailability of a dataset is the extent to which data (or some'^b'\n    portion of it) is present, obtainable and ready for use'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:36 ERROR riot                 :: [line: 44, col: 1 ] Broken token (newline): Availability of a dataset is the extent to which data (or some
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv28.full.ttl:42 - syntax error at '"'
+rapper: Failed to parse file dqv28.full.ttl turtle content
+##### dqv29.full.ttl (turtle) 7.3.1 Expressing relations between quality dimensions
+--- rdflib
+OK 16 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv30.full.ttl (turtle) 7.3.1 Expressing relations between quality dimensions
+--- rdflib
+OK 2 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv31.full.ttl (turtle) 7.4 Examples of metrics
+--- rdflib
+ERROR at line 26 of <>: Bad syntax (newline found in string literal) at ^ in: "...b' checks if dcat:downloadURL is available and if its value is'^b'\n    dereferenceable."@en ;\n    dqv:inDimension ldqd:availab'..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:38 ERROR riot                 :: [line: 27, col: 1 ] Broken token (newline): It checks if dcat:downloadURL is available and if its value is
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv31.full.ttl:25 - syntax error at '"'
+rapper: Failed to parse file dqv31.full.ttl turtle content
+##### dqv32.full.ttl (turtle) D.1 Modeling parameters
+--- rdflib
+OK 1 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv33.full.ttl (turtle) D.1 Modeling parameters
+--- rdflib
+OK 1 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv34.full.ttl (turtle) D.1 Modeling parameters
+--- rdflib
+ERROR at line 24 of <>: Bad syntax (newline found in string literal) at ^ in: "...b'os:definition "Ratio between novel Italian preferred labels '^b'\n    gained via skos:exactMatch links and Italian preferred '..."
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+12:14:41 ERROR riot                 :: [line: 25, col: 1 ] Broken token (newline): Ratio between novel Italian preferred labels 
+exit 1
+--- raptor
+rapper: Error - URI file://./cases/o15/dqv34.full.ttl:23 - syntax error at '"'
+rapper: Failed to parse file dqv34.full.ttl turtle content
+##### dqv35.full.ttl (turtle) D.2 Parameter constraints
+--- rdflib
+OK 8 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv36.full.ttl (turtle) D.2 Parameter constraints
+--- rdflib
+OK 13 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv37.full.ttl (turtle) E. Compatibility with RDF Data Cube
+--- rdflib
+OK 18 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv38.full.ttl (turtle) E. Compatibility with RDF Data Cube
+--- rdflib
+OK 6 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor
+##### dqv39.full.ttl (turtle) E. Compatibility with RDF Data Cube
+--- rdflib
+OK 8 triples
+--- jena-riot
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=./tmp
+exit 0
+--- raptor

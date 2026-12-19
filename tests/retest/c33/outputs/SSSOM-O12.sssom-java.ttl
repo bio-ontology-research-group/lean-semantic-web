@@ -1,0 +1,43 @@
+@prefix EXT: <https://example.org/properties/> .
+@prefix FOODON: <http://purl.obolibrary.org/obo/FOODON_> .
+@prefix KF_FOOD: <https://kewl-foodie.inc/food/> .
+@prefix ORCID: <https://orcid.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix semapv: <https://w3id.org/semapv/vocab/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sssom: <https://w3id.org/sssom/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/sample-set> a sssom:MappingSet;
+  dcterms:description "Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON). Intended to be used for ontological analysis and grouping of KEWL FOODIE INC related data.";
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
+  sssom:extension_definitions [
+      sssom:property EXT:isFooable;
+      sssom:slot_name "ext_fooable";
+      sssom:type_hint xsd:boolean
+    ];
+  sssom:mappings [ a owl:Axiom;
+      dcterms:created "2025-07-14"^^xsd:date;
+      pav:authoredBy ORCID:0000-0002-7356-1779;
+      owl:annotatedProperty skos:exactMatch;
+      owl:annotatedSource KF_FOOD:F001;
+      owl:annotatedTarget FOODON:00002473;
+      EXT:isFooable true;
+      sssom:confidence 9.5E-1;
+      sssom:mapping_justification semapv:ManualMappingCuration;
+      sssom:object_label "apple (whole)";
+      sssom:subject_label "apple"
+    ], [ a owl:Axiom;
+      dcterms:created "2025-07-14"^^xsd:date;
+      pav:authoredBy ORCID:0000-0002-7356-1779;
+      owl:annotatedProperty skos:exactMatch;
+      owl:annotatedSource KF_FOOD:F002;
+      owl:annotatedTarget FOODON:00003348;
+      EXT:isFooable false;
+      sssom:confidence 1.0E0;
+      sssom:mapping_justification semapv:ManualMappingCuration;
+      sssom:object_label "Gala apple (whole)";
+      sssom:subject_label "gala"
+    ] .

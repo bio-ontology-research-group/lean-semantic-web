@@ -1,0 +1,13 @@
+{
+    "@id": "https://w3id.org/ro/wfrun/process/0.4",
+    "@type": ["CreativeWork", "Profile"],
+    "name": "Process Run crate profile",
+    "version": "0.4.0",
+    "distribution": { "@id": "process-profile-0.1.zip" }
+},
+{ 
+    "@id": "process-profile-0.1.zip",
+    "@type": "DataDownload",
+    "encodingFormat": ["application/zip", {"@id": "https://www.nationalarchives.gov.uk/PRONOM/x-fmt/263"}],
+    "conformsTo": { "@id": "https://w3id.org/ro/crate" }
+}

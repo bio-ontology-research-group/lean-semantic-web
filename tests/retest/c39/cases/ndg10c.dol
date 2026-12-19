@@ -1,0 +1,8 @@
+library ndg10c
+logic CASL
+spec A = sort s end
+logic Propositional
+ontology A2 = props a . a end
+network N =
+  A, A2
+end

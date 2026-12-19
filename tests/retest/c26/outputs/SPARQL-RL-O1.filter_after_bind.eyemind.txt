@@ -1,0 +1,5 @@
+$ eyemind filter_after_bind.srl data.ttl
+PREFIX : <http://example.org/>
+
+:a :ok 5 .
+:c :ok 7 .

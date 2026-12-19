@@ -1,0 +1,2 @@
+$ eyeleng --data data.ttl sum_distinct.srl
+eyeleng: Expected variable, got DISTINCT at ./cases/SPARQL-RL-O1/sum_distinct.srl:2:79

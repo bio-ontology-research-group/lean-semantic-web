@@ -1,0 +1,3 @@
+%prefix(: <file://./cases/o18a.dol?>)%
+logic CASL.Eq
+spec unsatisfiable = sorts v

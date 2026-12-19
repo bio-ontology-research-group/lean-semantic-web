@@ -1,0 +1,10 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+<http://ex.org/cat1> a dcat:Catalog ;
+  dct:title "Cat without data-theme" ;
+  dcat:themeTaxonomy <http://ex.org/my-theme-scheme> .
+<http://ex.org/cat2> a dcat:Catalog ;
+  dct:title "Cat with data-theme" ;
+  dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> .
+<http://ex.org/cat3> a dcat:Catalog ;
+  dct:title "Cat without themeTaxonomy" .

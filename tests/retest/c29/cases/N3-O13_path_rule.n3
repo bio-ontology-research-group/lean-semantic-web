@@ -1,0 +1,3 @@
+@prefix : <http://example.org/> .
+{ ?b :father :john . ?b :mother ?m . ?m a :Person } => { :john :pathExpandedAsWalkthrough true } .
+:john^:father!:mother a :Person .

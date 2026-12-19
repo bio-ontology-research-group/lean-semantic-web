@@ -1,0 +1,3 @@
+<http://example.org/s> <http://example.org/html> "Hello <b>bold</b> world"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML> .
+<http://example.org/s> <http://example.org/xml> "Hello <b xmlns='http://www.w3.org/1999/xhtml'>bold</b> world"^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+<http://example.org/s> <http://example.org/str> "Hello bold world" .

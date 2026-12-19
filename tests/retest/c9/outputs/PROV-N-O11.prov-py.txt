@@ -1,0 +1,52 @@
+prov 3.3.1
+## cases/PROV-N-O11.big.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1, [ex:label="x😀y"])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    ex:label "x😀y" .
+
+
+## cases/PROV-N-O11.name.provn
+ERROR ProvNSyntaxError line 3, column 16: unexpected character '\\'
+## cases/PROV-N-O11.name_upper.provn
+ERROR ProvNSyntaxError line 3, column 16: unexpected character '\\'
+## cases/PROV-N-O11.raw.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1, [ex:label="café"])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    ex:label "café" .
+
+
+## cases/PROV-N-O11.str.provn
+ERROR ProvNSyntaxError line 3, column 33: escape '\u' needs four uppercase hex digits
+## cases/PROV-N-O11.str_upper.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1, [ex:label="café"])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:e1 a prov:Entity ;
+    ex:label "café" .
+
+

@@ -1,0 +1,102 @@
+# @treecg/tree-metadata-extraction 1.2.1 (inside @treecg/actor-init-ldes-client 4.0.9): tree:search blocks with zoom/tile values 0, float, negative, string
+[ 'collections', 'nodes', 'relations' ] {
+ "collections": {},
+ "nodes": {
+  "http://example.org/n": {
+   "@context": {
+    "@vocab": "https://w3id.org/tree#"
+   },
+   "@id": "http://example.org/n",
+   "@type": [
+    "https://w3id.org/tree#Node"
+   ],
+   "search": [
+    {
+     "@id": "http://example.org/tileZeroInteger",
+     "https://w3id.org/tree#zoom": [
+      {
+       "@value": "0",
+       "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     ],
+     "https://w3id.org/tree#longitudeTile": [
+      {
+       "@value": "0",
+       "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     ],
+     "https://w3id.org/tree#latitudeTile": [
+      {
+       "@value": "0",
+       "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     ]
+    },
+    {
+     "@id": "http://example.org/tileFloat",
+     "https://w3id.org/tree#zoom": [
+      {
+       "@value": "0.5",
+       "@type": "http://www.w3.org/2001/XMLSchema#float"
+      }
+     ],
+     "https://w3id.org/tree#longitudeTile": [
+      {
+       "@value": "1.0",
+       "@type": "http://www.w3.org/2001/XMLSchema#float"
+      }
+     ],
+     "https://w3id.org/tree#latitudeTile": [
+      {
+       "@value": "1.0",
+       "@type": "http://www.w3.org/2001/XMLSchema#float"
+      }
+     ]
+    },
+    {
+     "@id": "http://example.org/tileNegative",
+     "https://w3id.org/tree#zoom": [
+      {
+       "@value": "-3",
+       "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     ],
+     "https://w3id.org/tree#longitudeTile": [
+      {
+       "@value": "-1",
+       "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     ],
+     "https://w3id.org/tree#latitudeTile": [
+      {
+       "@value": "-1",
+       "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+     ]
+    },
+    {
+     "@id": "http://example.org/tileString",
+     "https://w3id.org/tree#zoom": [
+      {
+       "@value": "abc",
+       "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+     ],
+     "https://w3id.org/tree#longitudeTile": [
+      {
+       "@value": "x",
+       "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+     ],
+     "https://w3id.org/tree#latitudeTile": [
+      {
+       "@value": "y",
+       "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "relations": {}
+}

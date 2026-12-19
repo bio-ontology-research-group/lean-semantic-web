@@ -1,0 +1,5 @@
+INFO:rdflib:RDFLib Version: 4.2.0
+rdflib 4.2.0
+ERROR: BadSyntax at line 1 of <>:
+Bad syntax (Prefix "foaf:" not bound) at ^ in:
+"b'<#> '^b'foaf:name "Alice" ; foaf:knows _:b1, _:b2 .\n_:b1 a foaf:Pers'..."

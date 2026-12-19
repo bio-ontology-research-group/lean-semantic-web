@@ -1,0 +1,2 @@
+# shex-validate (ShEx.js) schema=cases/fhir/mod.shex data=cases/O18-C-unprefixed-class.ttl node=<http://example.org/fhir/MedicationRequest/MR321> shape=MedicationRequest
+ShapeTest node http://example.org/fhir/MedicationRequest/MR321 shape MedicationRequest

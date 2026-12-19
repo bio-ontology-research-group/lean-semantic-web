@@ -1,0 +1,8 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?lt ?gt ?eq WHERE {
+  BIND("2017-12-19T15:00:00"^^xsd:dateTime AS ?a)
+  BIND("2018-01-01"^^xsd:date AS ?b)
+  BIND(?a < ?b AS ?lt)
+  BIND(?a > ?b AS ?gt)
+  BIND(?a = ?b AS ?eq)
+}

@@ -1,0 +1,13 @@
+@prefix : <http://example.org/> .
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+daq:hasMetric a owl:ObjectProperty .
+dqv:inDimension a owl:ObjectProperty .
+# DQV 4.11, as in the vocabulary file: SubObjectPropertyOf(ObjectInverseOf(daq:hasMetric) dqv:inDimension)
+[ owl:inverseOf daq:hasMetric ] rdfs:subPropertyOf dqv:inDimension .
+# data: only the inDimension direction is asserted
+:m1 dqv:inDimension :dim1 .
+# data: only the hasMetric direction is asserted
+:dim2 daq:hasMetric :m2 .

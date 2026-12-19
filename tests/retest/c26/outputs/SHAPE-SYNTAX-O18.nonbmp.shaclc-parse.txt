@@ -1,0 +1,3 @@
+�
+�
+ERROR: Encountered extended SHACLC syntax; but extended parsing is disabled

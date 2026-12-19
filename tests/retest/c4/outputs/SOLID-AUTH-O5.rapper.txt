@@ -1,0 +1,8 @@
+rapper: Parsing URI file://./cases/ttl/SOLID-AUTH-O5.acp-6.4.1-example.ttl with parser turtle and base URI https://bob.example.org/acl
+rapper: Serializing with serializer ntriples and base URI https://bob.example.org/acl
+rapper: Error - URI https://bob.example.org/acl:11 - syntax error at 'm'
+rapper: Failed to parse file cases/ttl/SOLID-AUTH-O5.acp-6.4.1-example.ttl turtle content
+rapper: Parsing returned 3 triples
+_:genid1 <http://www.w3.org/ns/solid/acp#apply> <http://example.org/policyA> .
+_:genid2 <http://www.w3.org/ns/solid/acp#resource> <http://example.org/X> .
+_:genid2 <http://www.w3.org/ns/solid/acp#accessControl> _:genid1 .

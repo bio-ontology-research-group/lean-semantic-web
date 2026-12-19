@@ -1,0 +1,5 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://hl7.org/fhir/Observation/ex1> a fhir:Observation ; fhir:nodeRole fhir:treeRoot ; fhir:status [ fhir:v "final" ] ; fhir:id [ fhir:v "ex1" ] .

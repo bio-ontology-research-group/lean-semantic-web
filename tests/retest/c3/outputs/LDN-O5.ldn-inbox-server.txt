@@ -1,0 +1,11 @@
+ldn-inbox-server 1.12.0, public writable inbox
+=== valid JSON-LD, Content-Type application/ld+json
+HTTP/1.1 201 Created
+=== valid JSON-LD with profile parameter: application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+HTTP/1.1 201 Created
+=== text/turtle body
+HTTP/1.1 400 Bad Request
+=== application/ld+json but not parsable JSON
+HTTP/1.1 201 Created
+=== application/ld+json, JSON that is not JSON-LD (an array of numbers)
+HTTP/1.1 201 Created

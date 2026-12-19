@@ -1,0 +1,15 @@
+# schema-dts 2.1.0, tsc 7.1.2, file cases/ts/o3.ts (lines without an error line are accepted)
+     1	import type { Thing, PropertyValue, WithContext } from "schema-dts";
+     2	// reading 1 of "a PropertyValue pair ('name','identifier')": properties name + identifier
+     3	const r1: WithContext<PropertyValue> = { "@context": "https://schema.org", "@type": "PropertyValue", name: "doi", identifier: "10.1000/182" };
+     4	// reading 2: the PropertyValue's own properties propertyID + value
+     5	const r2: WithContext<PropertyValue> = { "@context": "https://schema.org", "@type": "PropertyValue", propertyID: "doi", value: "10.1000/182" };
+     6	// as value of Thing.identifier, both readings
+     7	const t1: WithContext<Thing> = { "@context": "https://schema.org", "@type": "Thing", identifier: { "@type": "PropertyValue", name: "doi", identifier: "10.1000/182" } };
+     8	const t2: WithContext<Thing> = { "@context": "https://schema.org", "@type": "Thing", identifier: { "@type": "PropertyValue", propertyID: "doi", value: "10.1000/182" } };
+     9	// a mixture and a nonsense property
+    10	const t3: WithContext<Thing> = { "@context": "https://schema.org", "@type": "Thing", identifier: { "@type": "PropertyValue", name: "doi", value: "10.1000/182" } };
+    11	const bad: WithContext<PropertyValue> = { "@context": "https://schema.org", "@type": "PropertyValue", pair: "doi" };
+# tsc output:
+o3.ts(11,103): error TS2353: Object literal may only specify known properties, and 'pair' does not exist in type 'PropertyValueLeaf & { "@context": "https://schema.org"; }'.
+# (end; exit as above)

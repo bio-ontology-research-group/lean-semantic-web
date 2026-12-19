@@ -1,0 +1,2 @@
+{ FOCUS rdf:type <http://schema.example/T> } @ START :: Focus = <http://data.example/n2>, Status = nonconformant, Reason = Cardinality violation (min=1): 0
+{ FOCUS rdf:type <http://schema.example/T> } @ START :: Focus = <http://data.example/n1>, Status = conformant

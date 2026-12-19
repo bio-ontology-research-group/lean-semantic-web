@@ -1,0 +1,70 @@
+Traceback (most recent call last):
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/formats/rml.py", line 83, in load_rml_graph
+    g.parse(file_path)
+  File "./v/lib/python3.12/site-packages/rdflib/graph.py", line 1551, in parse
+    raise se
+  File "./v/lib/python3.12/site-packages/rdflib/graph.py", line 1542, in parse
+    parser.parse(source, self, **args)
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 2020, in parse
+    p.loadStream(stream)
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 479, in loadStream
+    return self.loadBuf(stream.read())  # Not ideal
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 485, in loadBuf
+    self.feed(buf)
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 514, in feed
+    self.BadSyntax(s, j, "expected directive or statement")
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 1730, in BadSyntax
+    raise BadSyntax(self._thisDoc, self.lines, argstr, i, msg)
+rdflib.plugins.parsers.notation3.BadSyntax: at line 14 of <>:
+Bad syntax (expected directive or statement) at ^ in:
+"...b'rator "$.Album" ;\n rml:referenceFormulation rml:JSONPath ;\n '^b'] ;\n rml:subjectMap [\n rml:template "{$.ID}" ;\n rml:class ex'..."
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 86, in <module>
+    main()
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 79, in main
+    num_triples = materialize_pipeline(config, output="file")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 374, in materialize_pipeline
+    rml_mapping = _parse_mappings(config)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 286, in _parse_mappings
+    return parser.parse_mappings()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/parser.py", line 747, in parse_mappings
+    self._load_and_parse_all_sources()
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/parser.py", line 761, in _load_and_parse_all_sources
+    partial = self._parse_data_source_mapping_files(section_name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/parser.py", line 767, in _parse_data_source_mapping_files
+    g, declaring_files = self._load_mapping_graph(section_name)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/parser.py", line 794, in _load_mapping_graph
+    file_graph = load_rml_graph(f)
+                 ^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/formats/rml.py", line 86, in load_rml_graph
+    g.parse(file_path, format='turtle')
+  File "./v/lib/python3.12/site-packages/rdflib/graph.py", line 1551, in parse
+    raise se
+  File "./v/lib/python3.12/site-packages/rdflib/graph.py", line 1542, in parse
+    parser.parse(source, self, **args)
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 2020, in parse
+    p.loadStream(stream)
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 479, in loadStream
+    return self.loadBuf(stream.read())  # Not ideal
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 485, in loadBuf
+    self.feed(buf)
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 514, in feed
+    self.BadSyntax(s, j, "expected directive or statement")
+  File "./v/lib/python3.12/site-packages/rdflib/plugins/parsers/notation3.py", line 1730, in BadSyntax
+    raise BadSyntax(self._thisDoc, self.lines, argstr, i, msg)
+rdflib.plugins.parsers.notation3.BadSyntax: at line 14 of <>:
+Bad syntax (expected directive or statement) at ^ in:
+"...b'rator "$.Album" ;\n rml:referenceFormulation rml:JSONPath ;\n '^b'] ;\n rml:subjectMap [\n rml:template "{$.ID}" ;\n rml:class ex'..."
+exit 1

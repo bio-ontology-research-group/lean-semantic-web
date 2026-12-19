@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT * { ?s :p1 ?v1 OPTIONAL { ?s :p2 ?v2 } }

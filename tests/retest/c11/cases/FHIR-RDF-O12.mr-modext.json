@@ -1,0 +1,1 @@
+{"resourceType":"MedicationRequest","id":"MR321","modifierExtension":[{"url":"http://example.org/fhir/StructureDefinition/anti-prescription","valueBoolean":true}]}

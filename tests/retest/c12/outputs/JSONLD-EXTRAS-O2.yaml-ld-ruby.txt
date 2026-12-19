@@ -1,0 +1,4 @@
+## cases/yaml/O2-i18n.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/test#example   http://example.com/values:   - "@value": Plain String   - "@value": String in US English   - "@value": String in US English and Left to Right   - "@value": Plain String Right to Left 
+## cases/yaml/O2-other-tags.yamlld
+expanded OK: %YAML 1.2 --- - http://example.com/yint:   - "@value": 123   http://example.com/yfloat:   - "@value": 123.45   http://example.com/ystring:   - "@value": string   http://example.com/ybool:   - "@value": true   http://example.com/integer:   - "@value": 123   http://example.com/decimal:   - "@value": 123.456   http://example.com/double:   - "@value": 123.456e78   http://example.com/bool:

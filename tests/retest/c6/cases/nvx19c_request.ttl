@@ -1,0 +1,4 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix ex: <http://example.org/> .
+ex:request a odrl:Request ; odrl:uid ex:request ; odrl:permission ex:reqPerm .
+ex:reqPerm a odrl:Permission ; odrl:action odrl:use ; odrl:target ex:asset1 ; odrl:assignee ex:alice ; odrl:assigner ex:bob .

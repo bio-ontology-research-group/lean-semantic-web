@@ -1,0 +1,15 @@
+id: https://example.org/o45
+name: o45
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o45/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  C:
+    attributes:
+      old_text: {deprecated: "use new instead since 2020"}
+      old_bool: {deprecated: true}
+      fine: {}

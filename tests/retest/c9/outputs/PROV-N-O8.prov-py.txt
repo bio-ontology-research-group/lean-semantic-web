@@ -1,0 +1,19 @@
+prov 3.3.1
+## cases/PROV-N-O8.xsd.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1, [ex:a=5])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:e1 a prov:Entity ;
+    ex:a "5"^^xsd:int .
+
+
+## cases/PROV-N-O8.xsd_redecl.provn
+ERROR ProvNSyntaxError line 3, column 10: prefix 'xsd' is reserved for <http://www.w3.org/2001/XMLSchema#> and cannot be redeclared

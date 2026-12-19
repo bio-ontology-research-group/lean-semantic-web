@@ -1,0 +1,5 @@
+# conditionReport / duty reports in any report produced:
+outputs/NVX-19.odrl-evaluator-permission-and-prohibition-simple-engine.txt:0
+outputs/NVX-19.odrl-evaluator-permission-multistep.txt:0
+outputs/NVX-19.odrl-evaluator-prohibition-multistep.txt:0
+outputs/NVX-19.odrl-evaluator-prohibition.txt:0

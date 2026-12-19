@@ -1,0 +1,2 @@
+id as in the JSON boxes: did:example:123 -> ACCEPTED, id = did:example:123
+id as in the data model box: example:123 -> REJECTED: Failed to deserialize DIDDocumentRoot: | 1 validation error for DIDDocumentRoot | id |   Value error, Unable to parse DID example:123 [type=value_error, input_value='example:123', input_type=str] |   

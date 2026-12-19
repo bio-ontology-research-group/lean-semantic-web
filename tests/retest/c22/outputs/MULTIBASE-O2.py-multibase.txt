@@ -1,0 +1,7 @@
+identity: b'\x00hi'
+base256emoji: b'\xf0\x9f\x9a\x80\xf0\x9f\x98\xb4\xf0\x9f\x8c\x9f'
+base16: b'f6869'
+decode '\x00hi': identity -> hex 6869 text b'hi'
+decode '🚀😴🌟': base256emoji -> hex 6869 text b'hi'
+decode b'\xf0\x9f\x9a\x80\xf0\x9f\x98\xb4\xf0\x9f\x8c\x9f': base256emoji -> hex 6869 text b'hi'
+identity code: [b'\x00'] emoji code: [b'\xf0\x9f\x9a\x80']

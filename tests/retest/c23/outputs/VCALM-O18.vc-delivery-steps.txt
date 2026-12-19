@@ -1,0 +1,1 @@
+Example 32 "steps" object checked against vc-delivery steps() schema -> VALID 

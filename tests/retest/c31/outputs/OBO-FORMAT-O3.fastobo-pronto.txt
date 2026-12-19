@@ -1,0 +1,17 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t3
+
+[Term]
+id: T:0000001
+name: first\fsecond line\fname: third
+
+[Term]
+id: T:0000002
+name: ok
+
+pronto WARNING: unsound encoding, assuming Windows-1252 (5% confidence)
+pronto OK. metadata: {'format_version': '1.4', 'date': None, 'remarks': set(), 'unreserved': {}}
+ term 'T:0000001' name= 'first\x0csecond line\x0cname: third' def= None xrefs= [] superclasses= []
+ term 'T:0000002' name= 'ok' def= None xrefs= [] superclasses= []

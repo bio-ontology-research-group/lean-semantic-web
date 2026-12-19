@@ -1,0 +1,6 @@
+OWL-RL-RIF-O22.publisher.bothfixed.rq OK parsed
+OWL-RL-RIF-O22.publisher.dotfixed.rq ERROR SyntaxError error at 20:7: expected one of ",", ".", ";", "{|", "}", "~"
+OWL-RL-RIF-O22.publisher.rq ERROR SyntaxError error at 15:41: expected one of ",", ";", "]", "{|", "~"
+OWL-RL-RIF-O22.rightsHolder.bothfixed.rq OK parsed
+OWL-RL-RIF-O22.rightsHolder.dotfixed.rq ERROR SyntaxError error at 20:7: expected one of ",", ".", ";", "{|", "}", "~"
+OWL-RL-RIF-O22.rightsHolder.rq ERROR SyntaxError error at 15:44: expected one of ",", ";", "]", "{|", "~"

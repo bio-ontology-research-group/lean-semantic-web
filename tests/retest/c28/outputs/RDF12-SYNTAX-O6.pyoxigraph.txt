@@ -1,0 +1,8 @@
+== RDF12-SYNTAX-O6.uchar.nt
+OK 1
+    <http://a/sé> <http://a/p> <http://a/éé€>
+nquads-out: <http://a/sé> <http://a/p> <http://a/éé€> .
+== RDF12-SYNTAX-O6.native.nt
+OK 1
+    <http://a/sé> <http://a/p> <http://a/é€>
+nquads-out: <http://a/sé> <http://a/p> <http://a/é€> .

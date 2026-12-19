@@ -1,0 +1,4 @@
+clientProfiles: profile with createAuthorizationRequest only       -> ACCEPTED
+clientProfiles: profile with authorizationRequest only             -> ACCEPTED
+clientProfiles: profile with both                                  -> REJECTED
+clientProfiles: profile with neither                               -> REJECTED

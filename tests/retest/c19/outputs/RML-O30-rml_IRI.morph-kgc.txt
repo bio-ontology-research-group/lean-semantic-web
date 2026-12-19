@@ -1,0 +1,2 @@
+<http://example.com/p/1> <http://example.com/ns#link> <http://example.org/a> .
+exit 0

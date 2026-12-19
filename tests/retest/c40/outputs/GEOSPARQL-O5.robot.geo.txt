@@ -1,0 +1,19 @@
+OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483653) in OntologyID(OntologyIRI(<http://
+Use of reserved vocabulary for object property IRI: rdfs:member [SubClassOf(<http://www.opengis.net/ont/geosparql#SpatialObjectCollection> ObjectAllVa
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483654) in OntologyID(OntologyIRI(<http://
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483651) in OntologyID(OntologyIRI(<http://
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483652) in OntologyID(OntologyIRI(<http://
+Use of undeclared class: <https://schema.org/Organization> [ClassAssertion(<https://schema.org/Organization> _:genid2147483648) in OntologyID(Ontology
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483655) in OntologyID(OntologyIRI(<http://
+Use of reserved vocabulary for class IRI: rdfs:Container [SubClassOf(<http://www.opengis.net/ont/geosparql#SpatialObjectCollection> rdfs:Container) in
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483656) in OntologyID(OntologyIRI(<http://
+Use of reserved vocabulary for object property IRI: rdfs:member [SubClassOf(<http://www.opengis.net/ont/geosparql#FeatureCollection> ObjectAllValuesFr
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483649) in OntologyID(OntologyIRI(<http://
+Use of undeclared class: <https://schema.org/Person> [ClassAssertion(<https://schema.org/Person> _:genid2147483650) in OntologyID(OntologyIRI(<http://
+Use of reserved vocabulary for object property IRI: rdfs:member [SubClassOf(<http://www.opengis.net/ont/geosparql#GeometryCollection> ObjectAllValuesF
+
+PROFILE VIOLATION ERROR http://www.opengis.net/ont/geosparql violates profile DL
+For details see: http://robot.obolibrary.org/validate-profile#profile-violation-error
+Use the -vvv option to show the stack trace.
+Use the --help option to see usage information.

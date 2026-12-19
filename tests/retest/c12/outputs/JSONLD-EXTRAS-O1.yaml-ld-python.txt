@@ -1,0 +1,12 @@
+## cases/yaml/O1-A-scalar-local-tag.yamlld
+ERROR ConstructorError: could not determine a constructor for the tag '!foo'   in "<file>", line 3, column 4
+## cases/yaml/O1-B-mapping-local-tag.yamlld
+ERROR ConstructorError: could not determine a constructor for the tag '!foo'   in "<file>", line 3, column 4
+## cases/yaml/O1-C-set-tag.yamlld
+ERROR TypeError: float() argument must be a string or a real number, not 'set'
+## cases/yaml/O1-D-omap-seq-tag.yamlld
+expanded OK: [{"@id": "http://example.org/s", "http://example.com/p": [{"http://example.com/a": [{"@value": 1}], "http://example.com/b": [{"@value": 2}]}]}]
+## cases/yaml/O1-E-seq-local-tag.yamlld
+ERROR ConstructorError: could not determine a constructor for the tag '!bar'   in "<file>", line 3, column 4
+## cases/yaml/O1-F-core-tags.yamlld
+expanded OK: [{"@id": "http://example.org/s", "http://example.com/p": [{"@value": 1}, {"@value": 2}], "http://example.com/q": [{"@id": "http://example.org/o"}]}]

@@ -1,0 +1,15 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<#TriplesMap> a rml:TriplesMap;
+ rml:logicalSource [ a rml:LogicalSource; rml:source <#SourceAccess>; rml:referenceFormulation rml:JSONPath; rml:iterator "$.[*]" ];
+ rml:subjectMap [ a rml:SubjectMap; rml:template "http://example.org/{id}"; rml:logicalTarget <#TargetDump1>;
+   rml:graphMap [ rml:constant ex:Friends ] ];
+ rml:predicateObjectMap [ rml:predicateMap [ rml:constant foaf:name ]; rml:objectMap [ rml:reference "$.name" ] ] .
+<#SourceAccess> a rml:Source, rml:FilePath; rml:path "friends.json" .
+<#TargetDump1> a rml:LogicalTarget; rml:target <#Dump1>; rml:serialization formats:N-Triples .
+<#Dump1> a rml:Target, rml:FilePath; rml:path "O15b-dump1.nt" .

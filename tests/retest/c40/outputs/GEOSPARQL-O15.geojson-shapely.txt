@@ -1,0 +1,12 @@
+the object Requirement 27 gives : {"geometry": null} 
+   geojson library: parsed as a plain JSON dict, not a GeoJSON object (no 'type' member)
+   shapely.shape -> AttributeError: 'NoneType' object has no attribute 'lower'
+a GeoJSON Feature with null geometry : {"type":"Feature","geometry":null,"properties":{}} 
+   geojson.is_valid: True | errors: None 
+   shapely.shape -> AttributeError: 'NoneType' object has no attribute 'get'
+empty GeometryCollection : {"type":"GeometryCollection","geometries":[]} 
+   geojson.is_valid: True | errors: None 
+   shapely.shape -> GEOMETRYCOLLECTION EMPTY
+a point : {"type":"Point","coordinates":[1,1]} 
+   geojson.is_valid: True | errors: None 
+   shapely.shape -> POINT (1 1)

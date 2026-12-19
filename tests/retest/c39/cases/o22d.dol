@@ -1,0 +1,5 @@
+library o22d
+logic CASL
+spec S1 = sort s end
+spec C = closed-world { S1 }
+spec D = closed-world { sort t }

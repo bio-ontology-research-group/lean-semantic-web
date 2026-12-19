@@ -1,0 +1,11 @@
+## ROBOT obo->obo, remark clauses written out of alphabetical order
+format-version: 1.2
+remark: apple line two
+remark: mango line three
+remark: zebra line one
+ontology: t39
+
+[Term]
+id: T:0000001
+name: a
+

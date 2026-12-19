@@ -1,0 +1,5 @@
+<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/1-x> .
+<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/1-y> .
+<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/2-x> .
+<http://example.com/s/r1> <http://example.com/ns#cart> <http://example.com/o/2-y> .
+<http://example.com/s/r1> <http://example.com/ns#num> <http://example.com/n/1.5-true> .

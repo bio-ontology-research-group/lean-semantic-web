@@ -1,0 +1,7 @@
+library o18a
+logic CASL
+spec interpreted = sort s end
+spec by = sort t end
+spec satisfiable = sort u end
+spec unsatisfiable = sort v end
+spec X = interpreted and by

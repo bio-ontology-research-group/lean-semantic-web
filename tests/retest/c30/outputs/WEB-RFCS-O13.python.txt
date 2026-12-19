@@ -1,0 +1,22 @@
+requests 2.34.2 | LinkHeader 0.4.3 | httpx 0.29.0
+[O13] HEADER <http://example.org/t>
+   requests.parse_header_links: [{"url": "http://example.org/t"}]
+   LinkHeader.parse           : [['http://example.org/t', []]]
+   httpx Response.links       : {"http://example.org/t": {"url": "http://example.org/t"}}
+[O13] HEADER <http://example.org/t>; rel=""
+   requests.parse_header_links: [{"url": "http://example.org/t", "rel": ""}]
+   LinkHeader.parse           : [['http://example.org/t', [['rel', '']]]]
+   httpx Response.links       : {"http://example.org/t": {"url": "http://example.org/t", "rel": ""}}
+[O13] HEADER <http://example.org/t>; rel="   "
+   requests.parse_header_links: [{"url": "http://example.org/t", "rel": ""}]
+   LinkHeader.parse           : [['http://example.org/t', [['rel', '   ']]]]
+   httpx Response.links       : {"http://example.org/t": {"url": "http://example.org/t", "rel": ""}}
+[O13] HEADER <http://example.org/t>; title="no relation"
+   requests.parse_header_links: [{"url": "http://example.org/t", "title": "no relation"}]
+   LinkHeader.parse           : [['http://example.org/t', [['title', 'no relation']]]]
+   httpx Response.links       : {"http://example.org/t": {"url": "http://example.org/t", "title": "no relation"}}
+[O13] HEADER <http://example.org/t>; rel="next  prev"
+   requests.parse_header_links: [{"url": "http://example.org/t", "rel": "next  prev"}]
+   LinkHeader.parse           : [['http://example.org/t', [['rel', 'next  prev']]]]
+   httpx Response.links       : {"next  prev": {"url": "http://example.org/t", "rel": "next  prev"}}
+

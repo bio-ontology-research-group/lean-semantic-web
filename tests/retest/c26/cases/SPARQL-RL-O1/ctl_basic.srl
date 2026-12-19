@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+RULE { ?x :ok ?v } WHERE { ?x :p ?v }

@@ -1,0 +1,10 @@
+== ex14 + realistic VC (validUntil string): schema=ex14_schema.json instance=ex14_vc_ok.json
+  ajv 2020 (formats off)                   INVALID ["/validUntil must be object"]
+  ajv 2020 +ajv-formats                    INVALID ["/validUntil must be object"]
+  hyperjump (default)                      INVALID
+  hyperjump (BASIC output)                 INVALID ["#/validUntil https://json-schema.org/keyword/type"]
+== ex14 + VC with validUntil object: schema=ex14_schema.json instance=ex14_vc_obj.json
+  ajv 2020 (formats off)                   valid
+  ajv 2020 +ajv-formats                    valid
+  hyperjump (default)                      valid
+  hyperjump (BASIC output)                 valid

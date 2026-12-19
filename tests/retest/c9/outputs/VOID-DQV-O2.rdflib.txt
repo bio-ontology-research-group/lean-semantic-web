@@ -1,0 +1,3 @@
+rdflib 7.6.0
+query with the listed IRI: 0 result(s) []
+query with the example IRI: 1 result(s) ['file://./cases/VOID-DQV-O2.example.ttl#Example']

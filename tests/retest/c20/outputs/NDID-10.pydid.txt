@@ -1,0 +1,6 @@
+'did:example:123' DID.is_valid: <re.Match object; span=(0, 15), match='did:example:123'> | DIDUrl.is_valid: False
+'did:example:123#keys-1' DID.is_valid: None | DIDUrl.is_valid: True
+'#key-1' DID.is_valid: None | DIDUrl.is_valid: True
+authentication ['did:example:123#keys-1'] -> accepted, parsed as ['DIDUrl:did:example:123#keys-1']
+authentication ['did:example:123'] -> REJECTED: AttributeError 'str' object has no attribute '__dict__'
+authentication ['#keys-1'] -> accepted, parsed as ['DIDUrl:#keys-1']

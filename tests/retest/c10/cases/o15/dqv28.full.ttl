@@ -1,0 +1,65 @@
+@prefix daq: <http://purl.org/eis/vocab/daq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix duv: <http://www.w3.org/ns/duv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix : <http://example.org/#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix ldqd: <http://example.org/ldqd#> .
+@prefix iso: <http://example.org/iso#> .
+@prefix ex: <http://example.org/ex#> .
+# definition of categories from Zaveri et al
+
+ldqd:accessibilityDimensions a dqv:Category ; 
+   skos:prefLabel "Accessibility"@en. 
+
+ldqd:intrinsicDimensions a dqv:Category ; 
+   skos:prefLabel "Intrinsic dimensions"@en. 
+
+ldqd:contextualDimensions a dqv:Category ; 
+   skos:prefLabel "Contextual dimensions"@en. 
+
+ldqd:representationalDimensions a dqv:Category ; 
+   skos:prefLabel "Representational Dimensions"@en. 
+
+#definition of dimensions from Zaveri et al
+
+ldqd:availability
+    a dqv:Dimension ; 
+    dqv:inCategory ldqd:accessibilityDimensions ;
+    skos:prefLabel "Availability"@en;
+    skos:definition "Availability of a dataset is the extent to which data (or some
+    portion of it) is present, obtainable and ready for use."@en
+    .
+
+ldqd:licensing
+    a dqv:Dimension ; 
+    dqv:inCategory ldqd:accessibilityDimensions  ;
+    skos:prefLabel "Licensing"@en;
+    skos:definition "Licensing is defined as the granting of permission for a consumer to
+    re-use a dataset under defined conditions."@en
+    .
+
+ldqd:interlinking
+    a dqv:Dimension ; 
+    dqv:inCategory ldqd:accessibilityDimensions ;
+    skos:prefLabel "Consistency"@en;
+    skos:definition "Interlinking refers to the degree to which entities that represent
+    the same concept are linked to each other, be it within or between two or more data
+    sources."@en
+    .
+
+# ... etc ...
+

@@ -1,0 +1,100 @@
+{
+  "securityDefinitions": {
+    "apikey_body": {
+      "scheme": "apikey",
+      "in": "body",
+      "name": "/auth/key"
+    }
+  },
+  "security": "apikey_body",
+  "properties": {
+    "color": {
+      "type": "object",
+      "properties": {
+        "brightness": {
+          "type": "number"
+        },
+        "rgb": {
+          "type": "array"
+        },
+        "auth": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key"
+          ]
+        }
+      },
+      "required": [
+        "brightness",
+        "rgb",
+        "auth"
+      ],
+      "forms": [
+        {
+          "href": "https://example.com/color"
+        }
+      ]
+    }
+  },
+  "@context": "https://www.w3.org/2022/wot/td/v1.1",
+  "title": "Ex22",
+  "actions": {
+    "on": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "auth": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          }
+        },
+        "required": [
+          "auth"
+        ]
+      },
+      "forms": [
+        {
+          "href": "https://example.com/on"
+        }
+      ]
+    },
+    "off": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "auth": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          }
+        },
+        "required": [
+          "auth"
+        ]
+      },
+      "forms": [
+        {
+          "href": "https://example.com/off"
+        }
+      ]
+    }
+  }
+}

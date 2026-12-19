@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+:s :p :o .
+:a :q <<( :s :p :o )>> .
+:a2 :q <<( :s :p :other )>> .

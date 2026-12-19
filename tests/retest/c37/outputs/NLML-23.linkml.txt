@@ -1,0 +1,30 @@
+# linkml-validate -s n23_slot_inlined.yaml -C Container n23_data_ref.yaml
+[ERROR] [n23_data_ref.yaml/0] 'i1' is not valid under any of the given schemas in /item
+# linkml-validate -s n23_slot_inlined.yaml -C Container n23_data_obj.yaml
+No issues found
+# gen-json-schema n23_slot_inlined.yaml : Container.item
+{"anyOf": [{"$ref": "#/$defs/Item"}, {"type": "null"}]}
+# SchemaView.class_induced_slots / induced_slot item inlined
+slot item: range = Item inlined = True | class Item inlined metaslot: <no such metaslot>
+
+# linkml-validate -s n23_slot_notinlined.yaml -C Container n23_data_ref.yaml
+No issues found
+# linkml-validate -s n23_slot_notinlined.yaml -C Container n23_data_obj.yaml
+[ERROR] [n23_data_obj.yaml/0] {'id': 'i1', 'label': 'x'} is not of type 'string', 'null' in /item
+# gen-json-schema n23_slot_notinlined.yaml : Container.item
+{"type": ["string", "null"]}
+# SchemaView.class_induced_slots / induced_slot item inlined
+slot item: range = Item inlined = False | class Item inlined metaslot: <no such metaslot>
+
+# linkml-validate -s n23_class_inlined.yaml -C Container n23_data_ref.yaml
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ClassDefinition.__init__() got an unexpected keyword argument 'inlined'
+# linkml-validate -s n23_class_inlined.yaml -C Container n23_data_obj.yaml
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ClassDefinition.__init__() got an unexpected keyword argument 'inlined'
+# gen-json-schema n23_class_inlined.yaml : Container.item
+TypeError: ClassDefinition.__init__() got an unexpected keyword argument 'inlined'
+# SchemaView.class_induced_slots / induced_slot item inlined
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ClassDefinition.__init__() got an unexpected keyword argument 'inlined'
+

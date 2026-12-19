@@ -1,0 +1,21 @@
+@prefix ex: <http://example.com/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:n2 ;
+            sh:resultMessage "label.lex gave: Hello (typeof string)" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:JSConstraint ;
+            sh:sourceShape ex:S2 ;
+            sh:value ex:n2 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode ex:n1 ;
+            sh:resultMessage "label.value gave: undefined (typeof undefined)" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:JSConstraint ;
+            sh:sourceShape ex:S1 ;
+            sh:value ex:n1 ] .
+

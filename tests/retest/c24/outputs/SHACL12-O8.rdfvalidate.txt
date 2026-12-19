@@ -1,0 +1,13 @@
+=== cases/SHACL12-O8/shapes-minLength.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+conforms false results 2
+http://example.org/tt http://www.w3.org/ns/shacl#MinLengthConstraintComponent Quad 
+http://example.org/bn http://www.w3.org/ns/shacl#MinLengthConstraintComponent BlankNode n3-1
+=== cases/SHACL12-O8/shapes-minLength0.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+conforms false results 1
+http://example.org/bn http://www.w3.org/ns/shacl#MinLengthConstraintComponent BlankNode n3-1
+=== cases/SHACL12-O8/shapes-patternEmpty.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+conforms false results 2
+http://example.org/bn http://www.w3.org/ns/shacl#PatternConstraintComponent BlankNode n3-1
+http://example.org/lit http://www.w3.org/ns/shacl#PatternConstraintComponent Literal abc
+=== cases/SHACL12-O8/shapes-singleLine.ttl (data.ttl: ex:tt ex:p <<( ex:s ex:q ex:o )>> ; ex:bn ex:p [..] ; ex:lit ex:p "abc")
+ERROR Error: Cannot find validator for constraint component http://www.w3.org/ns/shacl#SingleLineConstraintComponent

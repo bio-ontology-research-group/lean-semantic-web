@@ -1,0 +1,7 @@
+fastobo load_graph frames (OBO text):
+   [Typedef] / id: type / 
+   [Term] / id: http://example.org/C / is_a: http://example.org/D / relationship: type http://example.org/D / 
+   [Term] / id: http://example.org/D / 
+pronto http://example.org/C is_a: ['http://example.org/D'] relationships: {'type': ['http://example.org/D']}
+pronto http://example.org/D is_a: [] relationships: {}
+pronto relationships: ['type']

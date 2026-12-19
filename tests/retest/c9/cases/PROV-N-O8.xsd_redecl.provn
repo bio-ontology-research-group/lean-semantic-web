@@ -1,0 +1,5 @@
+document
+  prefix ex <http://example.org/>
+  prefix xsd <http://www.w3.org/2000/10/XMLSchema#>
+  entity(ex:e1, [ex:a = "5" %% xsd:int])
+endDocument

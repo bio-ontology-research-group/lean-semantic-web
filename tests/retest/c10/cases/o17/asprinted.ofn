@@ -1,0 +1,78 @@
+Prefix(qb:=<http://purl.org/linked-data/cube#>)
+Prefix(dqv:=<http://www.w3.org/ns/dqv#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+
+Ontology(
+Declaration(Class(<http://example.org/MeasurementWithLanguageParameter>))
+Declaration(Class(qb:DimensionProperty))
+Declaration(Class(rdf:Property))
+Declaration(Class(owl:DataProperty))
+Declaration(Class(dqv:Measurement))
+Declaration(Class(dqv:QualityMeasurement))
+Declaration(ObjectProperty(<http://example.org/onProperty>))
+Declaration(DataProperty(<http://example.org/onLanguage>))
+Declaration(NamedIndividual(<http://example.org/mTwo>))
+Declaration(NamedIndividual(<http://example.org/onLanguage>))
+Declaration(NamedIndividual(<http://example.org/onProperty>))
+
+############################
+#   Object Properties
+############################
+
+# Object Property: <http://example.org/onProperty> (Label import assessment property)
+
+AnnotationAssertion(rdfs:comment <http://example.org/onProperty> "Property on which label importing is assessed."@en)
+AnnotationAssertion(rdfs:label <http://example.org/onProperty> "Label import assessment property"@en)
+ObjectPropertyDomain(<http://example.org/onProperty> dqv:QualityMeasurement)
+ObjectPropertyRange(<http://example.org/onProperty> rdf:Property)
+
+
+############################
+#   Data Properties
+############################
+
+# Data Property: <http://example.org/onLanguage> (Label import assessment language)
+
+AnnotationAssertion(rdfs:comment <http://example.org/onLanguage> "Language on which label importing is assessed."@en)
+AnnotationAssertion(rdfs:label <http://example.org/onLanguage> "Label import assessment language"@en)
+DataPropertyDomain(<http://example.org/onLanguage> dqv:QualityMeasurement)
+DataPropertyRange(<http://example.org/onLanguage> xsd:string)
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://example.org/MeasurementWithLanguageParameter> (<http://example.org/MeasurementWithLanguageParameter>)
+
+SubClassOf(<http://example.org/MeasurementWithLanguageParameter> dqv:Measurement)
+SubClassOf(<http://example.org/MeasurementWithLanguageParameter> DataExactCardinality(1 <http://example.org/onLanguage>))
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: <http://example.org/mTwo> (<http://example.org/mTwo>)
+
+ClassAssertion(<http://example.org/MeasurementWithLanguageParameter> <http://example.org/mTwo>)
+DataPropertyAssertion(<http://example.org/onLanguage> <http://example.org/mTwo> "en")
+DataPropertyAssertion(<http://example.org/onLanguage> <http://example.org/mTwo> "it")
+
+# Individual: <http://example.org/onLanguage> (Label import assessment language)
+
+ClassAssertion(qb:DimensionProperty <http://example.org/onLanguage>)
+ClassAssertion(owl:DataProperty <http://example.org/onLanguage>)
+
+# Individual: <http://example.org/onProperty> (Label import assessment property)
+
+ClassAssertion(qb:DimensionProperty <http://example.org/onProperty>)
+
+
+)

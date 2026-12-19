@@ -1,0 +1,4 @@
+## ex9
+{"authentication":[{"@id":"did:example:123456789abcdefghi#key-1"}],"vm_id":"did:example:123456789abcdefghi#key-1"}
+## ex15rel
+{"authentication":[{"@id":"did:example:123456789abcdefghi#key-1"}],"vm_id":"did:example:123456789abcdefghi#key-1"}

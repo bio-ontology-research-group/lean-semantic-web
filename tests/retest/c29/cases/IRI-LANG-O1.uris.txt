@@ -1,0 +1,5 @@
+http://example.com/a/%2E%2E/b
+http://example.com/a/%2e/b
+http://example.com/a/b/%2E%2E/%2E%2E/c
+http://example.com/a/%2E%2E%2Fb
+http://example.com/a/../b

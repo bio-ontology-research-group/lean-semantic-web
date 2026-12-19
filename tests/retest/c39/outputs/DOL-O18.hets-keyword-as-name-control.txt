@@ -1,0 +1,7 @@
+Reading file file://<work>/cases/o18b.dol
+*** Error:
+file://<work>/cases/o18b.dol:3.12:
+unexpected reject
+expecting "%", "?" or "#"
+for Hets usage, use: hets -h
+exit=2

@@ -1,0 +1,12 @@
+id: https://example.org/o47
+name: o47
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o47/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  C:
+    attributes:
+      x: {range: date, minimum_value: '2020-01-01'}

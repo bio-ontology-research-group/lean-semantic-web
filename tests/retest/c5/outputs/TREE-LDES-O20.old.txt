@@ -1,0 +1,9 @@
+# actor-init-ldes-client 4.0.9
+<http://example.org/m1> <http://example.org/inDefaultGraph> "d" .
+<http://example.org/m1> <http://purl.org/dc/terms/created> "2024-01-01T00:00:00Z" <http://example.org/graphG1> .
+<http://example.org/m1> <http://example.org/inGraphG1> "g1" <http://example.org/graphG1> .
+<http://example.org/m1> <http://example.org/rel> <http://example.org/o1> <http://example.org/graphG1> .
+<http://example.org/o1> <http://example.org/objectInGraphG1> "o1-g1" <http://example.org/graphG1> .
+<http://example.org/o1> <http://example.org/objectInGraphG2> "o1-g2" <http://example.org/graphG2> .
+<http://example.org/m1> <http://example.org/inGraphG2> "g2" <http://example.org/graphG2> .
+

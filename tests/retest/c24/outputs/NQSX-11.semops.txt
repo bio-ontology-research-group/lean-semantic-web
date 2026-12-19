@@ -1,0 +1,2 @@
+semops-wasm 0.35.0 shapeCount 2
+ERROR SPARQL error: The custom function <http://example.org/instanceCount> is not supported

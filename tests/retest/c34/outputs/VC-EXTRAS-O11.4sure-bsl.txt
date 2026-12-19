@@ -1,0 +1,10 @@
+(the library reads the message property called "id", the specification calls it "status")
+value 10, entry written "0xa"                                      status value 10 -> statusMessage: {"id":"0xa","message":"lower"}
+value 10, entry written "0xA" (upper case hex digit)               status value 10 -> statusMessage: undefined
+value 10, entry written "0x0a" (leading zero)                      status value 10 -> statusMessage: undefined
+value 1, entry written "0x1"                                       status value 1 -> statusMessage: {"id":"0x1","message":"plain"}
+value 1, entry written "0x01" (leading zero)                       status value 1 -> statusMessage: undefined
+value 1, two entries "0x1" and "0x1" (duplicate), first wins?      status value 1 -> statusMessage: {"id":"0x1","message":"first"}
+value 1, entries "0x01" and "0x1" (same number twice)              status value 1 -> statusMessage: {"id":"0x1","message":"second"}
+value 1, only 3 entries for statusSize 4 (needs 16): accepted?     status value 1 -> statusMessage: {"id":"0x1","message":"b"}
+value 1, entry written with the specification's property name "status" status value 1 -> statusMessage: undefined

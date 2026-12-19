@@ -1,0 +1,8 @@
+%prefix(: <file://./cases/ndg8.dol?>)%
+logic Propositional.Prop
+spec Sdn =
+prop p, q
+
+. p <=> q %(Ax_0)%
+
+. p %(Ax_0_2)%

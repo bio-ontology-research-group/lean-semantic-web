@@ -1,0 +1,6 @@
+elementpath 5.1.4
+xs:dateTime("2000-10-30T06:12:00-05:00") - xs:dateTime("1999-11-28T09:00:00Z")  =>  DayTimeDuration(seconds=29124720)
+xs:date("2000-10-30") - xs:date("1999-11-28")  =>  DayTimeDuration(seconds=29116800)
+xs:time("11:12:00") - xs:time("21:30:00-05:00")  =>  DayTimeDuration(seconds=-55080)
+xs:dateTime("2000-01-01T00:00:00Z") - xs:dateTime("2001-01-01T00:00:00Z")  =>  DayTimeDuration(seconds=-31622400)
+xs:dateTime("2001-01-01T00:00:00Z") - xs:dateTime("2000-01-01T00:00:00Z")  =>  DayTimeDuration(seconds=31622400)

@@ -1,0 +1,11 @@
+### rdflib 7.6.0
+# void-lov-2011-03-06.n3
+216 triples
+TechnicalFeature | A technical feature of a void:Dataset, such as a supported RDF serialization format.
+uriSpace | A URI that is a common string prefix of all the entity URIs in a void:Dataset.
+literals containing the typo "Datset": 0
+# void-deri-2022.ttl
+208 triples
+TechnicalFeature | A technical feature of a void:Dataset, such as a supported RDF serialization format.
+uriSpace | A URI that is a common string prefix of all the entity URIs in a void:Dataset.
+literals containing the typo "Datset": 0

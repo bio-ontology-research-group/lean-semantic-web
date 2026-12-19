@@ -1,0 +1,2 @@
+_:g4740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://microformats.org/profile/hcard> .
+_:g4740 <http://microformats.org/profile/hcard#fn> "Jane" .

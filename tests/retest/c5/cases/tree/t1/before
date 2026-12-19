@@ -1,0 +1,3 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://localhost:3157/t1/before> a tree:Node . <http://localhost:3157/t1/coll> tree:member ex:mBefore .
+ex:mBefore dct:created "2024-01-01T09:00:00"^^xsd:dateTime .

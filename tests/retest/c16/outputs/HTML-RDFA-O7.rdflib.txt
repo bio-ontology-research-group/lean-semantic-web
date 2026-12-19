@@ -1,0 +1,2 @@
+cases/HTML-RDFA-O7.ex9.ttl ERROR BadSyntax at line 2 of <>: Bad syntax (Prefix "http:" not bound) at ^ in: "b'@prefix schema: <http://schema.org/> .\n@prefix xsd:'^b' http://www.w3.org/2001/XMLSchema#> .\n\n[] a schema:MusicEven'..."
+cases/HTML-RDFA-O7.ex9.repaired.ttl OK 14 triples

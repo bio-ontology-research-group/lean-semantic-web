@@ -1,0 +1,4 @@
+node-wot td-tools 0.9.0 / core 0.9.2; all three forms are the same bare form {"href": ...} with no "op"
+property rw readOnly= false writeOnly= false -> default ops: ["writeproperty","readproperty"]
+property ro readOnly= true writeOnly= false -> default ops: ["readproperty"]
+property wo readOnly= false writeOnly= true -> default ops: ["writeproperty"]

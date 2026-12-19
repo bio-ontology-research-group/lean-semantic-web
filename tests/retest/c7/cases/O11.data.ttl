@@ -1,0 +1,6 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+<http://ex.org/cat1> a dcat:Catalog ; dcat:theme <http://ex.org/themes/NOT-EU-THEME> ;
+  dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> .
+<http://ex.org/ds1> a dcat:Dataset ; dcat:theme <http://ex.org/themes/NOT-EU-THEME> .

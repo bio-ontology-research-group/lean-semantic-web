@@ -1,0 +1,6 @@
+  {
+    "@id": "https://media.githubusercontent.com/media/biocompute-objects/bco-ro-example-chipseq/main/data/results/bwa/mergedLibrary/bigwig/SPT5_INPUT_R1.bigWig",
+    "@type": "File",
+    "name": "Normalized SPT5_INPUT_R1 bigWig for genome browsers",
+    "encodingFormat": {"@id": "http://edamontology.org/format_3006"}
+  }

@@ -1,0 +1,3 @@
+occurrences of "MUST be a undefined": 11
+' credentials. Each item in the `acceptedCryptosuites` array MUST be a undefined:'
+'ble cryptosuite. Each item in the `acceptedEnvelopes` array MUST be a undefined:'

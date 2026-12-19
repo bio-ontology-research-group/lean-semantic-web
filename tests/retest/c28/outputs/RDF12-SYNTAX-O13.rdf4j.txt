@@ -1,0 +1,6 @@
+== SchemaCachingRDFSInferencer
+ rdf:dirLangString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:JSON a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:HTML a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:XMLLiteral a rdfs:Datatype : true ; rdfs:subClassOf rdfs:Literal : true

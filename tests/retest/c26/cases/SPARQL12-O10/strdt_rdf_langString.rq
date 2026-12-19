@@ -1,0 +1,3 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?l (datatype(?l) AS ?dt) (lang(?l) AS ?lang) (isLiteral(?l) AS ?isLit) (str(?l) AS ?s) { ?a ?p ?o . BIND(STRDT("hello", rdf:langString) AS ?l) }

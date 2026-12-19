@@ -1,0 +1,23 @@
+format-version: 1.4
+ontology: t23
+
+[Term]
+id: T:0000001
+name: a
+relationship: part_of T:0000002 {all_only="true"}
+relationship: has_part T:0000002 {all_some="true"}
+relationship: overlaps T:0000002 {all_only="true", all_some="true"}
+
+[Term]
+id: T:0000002
+name: b
+
+[Typedef]
+id: part_of
+name: part of
+[Typedef]
+id: has_part
+name: has part
+[Typedef]
+id: overlaps
+name: overlaps

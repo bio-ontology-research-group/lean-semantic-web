@@ -1,0 +1,9 @@
+rdflib 7.6.0 rc-contentURL-inlinectx.json
+   <http://schema.org/name> "Survey responses"
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject>
+   <http://schema.org/encodingFormat> "text/csv"
+rdflib 7.6.0 rc-contentUrl-inlinectx.json
+   <http://schema.org/name> "Survey responses"
+   <http://schema.org/contentUrl> "http://example.com/downloads/2019/survey-responses-2019.csv"
+   <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/MediaObject>
+   <http://schema.org/encodingFormat> "text/csv"

@@ -1,0 +1,14 @@
+Reading file file://<work>/cases/o17-refined.dol
+### file name 'file://<work>/cases/o17-refined.dol' does not match library name 'o17a'
+Analyzing library o17a
+logic CASL
+Analyzing spec A
+Analyzing spec B
+Analyzing spec C
+Analyzing ref spec R1
+Analyzing ref spec R2
+Writing file: <work>/cases/gen/o17-refined.graph.dot
+Writing file: <work>/cases/gen/o17-refined_A.th
+Writing file: <work>/cases/gen/o17-refined_B.th
+Writing file: <work>/cases/gen/o17-refined_C.th
+exit=0

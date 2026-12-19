@@ -1,0 +1,59 @@
+## O23_allonly: ROBOT 1.9.11 convert -> ofn
+
+
+Ontology(<http://purl.obolibrary.org/obo/t23.owl>
+Annotation(<http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "1.4")
+
+############################
+#   Annotation Properties
+############################
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> (has_obo_format_version)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#hasOBOFormatVersion> "has_obo_format_version")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#id> (id)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#id> "id")
+
+
+############################
+#   Object Properties
+############################
+
+# Object Property: <http://purl.obolibrary.org/obo/t23#has_part> (has part)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/t23#has_part> "has_part")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/t23#has_part> "has part")
+
+# Object Property: <http://purl.obolibrary.org/obo/t23#overlaps> (overlaps)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/t23#overlaps> "overlaps")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/t23#overlaps> "overlaps")
+
+# Object Property: <http://purl.obolibrary.org/obo/t23#part_of> (part of)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/t23#part_of> "part_of")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/t23#part_of> "part of")
+
+
+
+############################
+#   Classes
+############################
+
+# Class: <http://purl.obolibrary.org/obo/T_0000001> (a)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/T_0000001> "T:0000001")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000001> "a")
+SubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectIntersectionOf(ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/t23#overlaps> <http://purl.obolibrary.org/obo/T_0000002>) ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/t23#overlaps> <http://purl.obolibrary.org/obo/T_0000002>)))
+SubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/t23#has_part> <http://purl.obolibrary.org/obo/T_0000002>))
+SubClassOf(<http://purl.obolibrary.org/obo/T_0000001> ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/t23#part_of> <http://purl.obolibrary.org/obo/T_0000002>))
+
+# Class: <http://purl.obolibrary.org/obo/T_0000002> (b)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/T_0000002> "T:0000002")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/T_0000002> "b")
+
+
+)

@@ -1,0 +1,15 @@
+# schema-dts 2.1.0, tsc 7.1.2, file cases/ts/o4.ts (lines without an error line are accepted)
+     1	import type { Thing, Product } from "schema-dts";
+     2	const a: Product = { "@type": "Product", isFamilyFriendly: true };
+     3	const b: Product = { "@type": "Product", isFamilyFriendly: "True" };
+     4	const c: Product = { "@type": "Product", isFamilyFriendly: "https://schema.org/True" };
+     5	const d: Product = { "@type": "Product", isFamilyFriendly: "http://schema.org/True" };
+     6	const e: Product = { "@type": "Product", isFamilyFriendly: "true" };
+     7	const f: Product = { "@type": "Product", isFamilyFriendly: "yes" };
+     8	const g: Product = { "@type": "Product", isFamilyFriendly: 1 };
+# tsc output:
+o4.ts(5,42): error TS2820: Type '"http://schema.org/True"' is not assignable to type 'SchemaValue<Boolean, "isFamilyFriendly"> | undefined'. Did you mean '"https://schema.org/True"'?
+o4.ts(6,42): error TS2820: Type '"true"' is not assignable to type 'SchemaValue<Boolean, "isFamilyFriendly"> | undefined'. Did you mean '"True"'?
+o4.ts(7,42): error TS2322: Type '"yes"' is not assignable to type 'SchemaValue<Boolean, "isFamilyFriendly"> | undefined'.
+o4.ts(8,42): error TS2322: Type 'number' is not assignable to type 'SchemaValue<Boolean, "isFamilyFriendly"> | undefined'.
+# (end; exit as above)

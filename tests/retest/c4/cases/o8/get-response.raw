@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 34
+ETag: "abc123456"
+Connection: close
+
+milk
+cheese
+bread
+guacamole
+soda
+chocolate bars
+hash
+eggs

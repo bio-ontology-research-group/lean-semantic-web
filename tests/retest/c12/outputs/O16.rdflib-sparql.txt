@@ -1,0 +1,3 @@
+rdflib 7.6.0
+n78447bfe4f584bc2b200114a5448ee3ab2 fhir:link http://example.org/fhir/Patient/2
+http://example.org/fhir/Patient/1 fhir:link n78447bfe4f584bc2b200114a5448ee3ab5

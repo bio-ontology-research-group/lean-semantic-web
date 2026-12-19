@@ -1,0 +1,8 @@
+N3-O13_path.n3 OK
+    @prefix : <http://example.org/>.
+    
+    _:e_1 :father :john.
+    _:e_1 :mother _:e_2.
+    _:e_2 a :Person.
+    
+N3-O13_path_as_printed.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_keyword(john,after_line(1))

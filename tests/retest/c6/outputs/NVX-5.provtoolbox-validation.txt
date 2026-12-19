@@ -1,0 +1,20 @@
+== cases/nvx5_ok.provn
+malformed: 0
+typeOverlap: 0
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none
+== cases/nvx5_source_activity.provn
+malformed: 0
+typeOverlap: 1
+  overlap key=http://example.org/e1 types=[http://openprovenance.org/validation/type/Entity, http://openprovenance.org/validation/type/Activity]
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none
+== cases/nvx5_source_entity_and_activity.provn
+malformed: 0
+typeOverlap: 1
+  overlap key=http://example.org/e1 types=[http://openprovenance.org/validation/type/Entity, http://openprovenance.org/validation/type/Activity]
+failedMerge: 0
+cycles: 0 nonStrictCycles: 0
+specializationReport: none

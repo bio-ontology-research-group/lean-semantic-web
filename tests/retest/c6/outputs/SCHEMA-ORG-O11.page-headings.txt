@@ -1,0 +1,6 @@
+# page headings in the saved schema.org term pages and the vocabulary file
+Text page: A Schema.org Data Type
+URL page: A Schema.org Type
+Number page: A Schema.org Data Type
+Integer page: A Schema.org Type
+Boolean page: A Schema.org Data Type

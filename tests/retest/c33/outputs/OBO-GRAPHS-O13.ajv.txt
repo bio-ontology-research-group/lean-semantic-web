@@ -1,0 +1,2 @@
+../cases/OBO-GRAPHS-O13.node_version.json ajv-draft04 VALID
+../cases/OBO-GRAPHS-O13.badtype.json ajv-draft04 INVALID {"instancePath":"/graphs/0/nodes/0/meta/version","schemaPath":"#/properties/version/type","keyword":"type","params":{"ty

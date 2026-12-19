@@ -1,0 +1,3 @@
+$ eyeleng --data data.ttl filter_after_bind.srl
+:a :ok 5 .
+:c :ok 7 .

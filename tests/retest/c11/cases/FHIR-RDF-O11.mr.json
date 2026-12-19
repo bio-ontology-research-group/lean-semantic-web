@@ -1,0 +1,1 @@
+{"resourceType":"MedicationRequest","id":"MR321","extension":[{"url":"http://example.org/fhir/StructureDefinition/observation-bodyPosition","valueCodeableConcept":{"coding":[{"system":"http://snomed.info/sct","code":"33586001","display":"Sitting position (finding)"}]}}]}

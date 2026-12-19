@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+SELECT (GROUP_CONCAT(?w; separator=",") AS ?g) (GROUP_CONCAT(DISTINCT ?w; separator=",") AS ?gd) (COUNT(DISTINCT *) AS ?cs) (COUNT(*) AS ?c) { ?x :w ?w }

@@ -1,0 +1,9 @@
+N3-O13_path_rule.n3 OK 8
+    <b> <http://example.org/father> <http://example.org/john>
+    <b> <http://example.org/mother> <m>
+    <m> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person>
+    <http://example.org/john> <http://example.org/pathExpandedAsWalkthrough> "true"^^<http://www.w3.org/2001/XMLSchema#boolean>
+    _:n3-0 <http://www.w3.org/2000/10/swap/log#implies> _:n3-1
+    _:n3-2 <http://example.org/father> <http://example.org/john>
+    _:n3-2 <http://example.org/mother> _:n3-3
+    _:n3-3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person>

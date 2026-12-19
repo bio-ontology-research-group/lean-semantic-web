@@ -1,0 +1,3 @@
+== cases/RDF12-SYNTAX-O2.colon_bnode.nq
+13:07:00 ERROR riot            :: [line: 1, col: 4 ] Expected IRI: Got: [PREFIXED_NAME::b]
+exit 1

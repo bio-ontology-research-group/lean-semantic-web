@@ -1,0 +1,9 @@
+== RDF12-SYNTAX-O19.a.trig
+OK 1
+<http://a/s> <http://a/p> "xy�" <http://a/g> .
+== RDF12-SYNTAX-O19.b.trig
+OK 1
+<http://a/s> <http://a/p> "xy￿" <http://a/g> .
+== RDF12-SYNTAX-O19.c.trig
+OK 1
+<http://a/s> <http://a/p> "x?y" <http://a/g> .

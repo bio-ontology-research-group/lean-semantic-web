@@ -1,0 +1,2 @@
+python urljoin ../crate255/other.txt => http://example.com/crate255/other.txt | rfc3987.resolve => http://example.com/crate255/other.txt
+python urljoin ../create255/other.txt => http://example.com/create255/other.txt | rfc3987.resolve => http://example.com/create255/other.txt

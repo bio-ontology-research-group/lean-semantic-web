@@ -1,0 +1,7 @@
+loaded cases/ontolex-core.owl
+loaded cases/ONTOLEX-O6.ttl
+merged axioms=527 logical=78
+hermit consistent=true
+hermit entailed op http://example.org/o6#e2 http://www.w3.org/ns/lemon/ontolex#denotes http://example.org/o6#c2 = true
+hermit entailed type http://example.org/o6#e1 http://example.org/o6#HasSense = false
+hermit entailed type http://example.org/o6#e2 http://example.org/o6#HasSense = true

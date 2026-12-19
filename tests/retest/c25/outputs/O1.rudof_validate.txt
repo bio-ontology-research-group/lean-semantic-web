@@ -1,0 +1,24 @@
+##### ex1a_verbatim
+-- rudof shex-validate --shapemap-format json
+
+thread 'main' (1484940) panicked at rudof_lib/src/api/shex/implementations/load_shapemap.rs:32:13:
+not yet implemented: ShapeMap format Json not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+##### ex1b_verbatim
+-- rudof shex-validate --shapemap-format json
+
+thread 'main' (1485097) panicked at rudof_lib/src/api/shex/implementations/load_shapemap.rs:32:13:
+not yet implemented: ShapeMap format Json not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+##### ex1a_quotes_added
+-- rudof shex-validate --shapemap-format json
+
+thread 'main' (1485116) panicked at rudof_lib/src/api/shex/implementations/load_shapemap.rs:32:13:
+not yet implemented: ShapeMap format Json not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+##### ex1b_quotes_added
+-- rudof shex-validate --shapemap-format json
+
+thread 'main' (1485119) panicked at rudof_lib/src/api/shex/implementations/load_shapemap.rs:32:13:
+not yet implemented: ShapeMap format Json not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

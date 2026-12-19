@@ -1,0 +1,7 @@
+document
+  default <http://example.org/>
+  entity(d0, [prov:type="prov:EmptyDictionary"])
+  entity(e1)
+  entity(d1, [prov:type="prov:Dictionary"])
+  prov:derivedByInsertionFrom(d1, d0, {("k1", e1)})
+endDocument

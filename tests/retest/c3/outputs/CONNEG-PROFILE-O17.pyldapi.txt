@@ -1,0 +1,16 @@
+connegp ?
+== _profile value (token): prof-02
+   connegp.ProfileQsaParser: valid=True profiles=[{'profile': 'prof-02', 'q': 1.0}]
+   pyldapi Renderer chose profile token: prof-02 (default is prof-01)
+== _profile value (uri in angle brackets): <http://example.org/profile/two>
+   connegp.ProfileQsaParser: valid=True profiles=[{'profile': '<http://example.org/profile/two>', 'q': 1.0}]
+   pyldapi Renderer: EXCEPTION TypeError 'Profile' object is not subscriptable
+== _profile value (uri in angle brackets, percent-encoded): %3Chttp%3A%2F%2Fexample.org%2Fprofile%2Ftwo%3E
+   connegp.ProfileQsaParser: valid=True profiles=[{'profile': '%3Chttp%3A%2F%2Fexample.org%2Fprofile%2Ftwo%3E', 'q': 1.0}]
+   pyldapi Renderer chose profile token: prof-01 (default is prof-01)
+== _profile value (uri without angle brackets): http://example.org/profile/two
+   connegp.ProfileQsaParser: valid=False profiles=[]
+   pyldapi Renderer chose profile token: prof-01 (default is prof-01)
+== _profile value (list: unknown token, then uri): nosuch,<http://example.org/profile/two>
+   connegp.ProfileQsaParser: valid=True profiles=[{'profile': 'nosuch', 'q': 1.0}, {'profile': '<http://example.org/profile/two>', 'q': 1.0}]
+   pyldapi Renderer: EXCEPTION TypeError 'Profile' object is not subscriptable

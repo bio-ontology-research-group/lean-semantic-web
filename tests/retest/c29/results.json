@@ -1,0 +1,585 @@
+{
+ "HDT-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "HDT file with extra property names in its control information",
+   "text": "hdt-java output for hdt_example1.nt, with these names added to the control-information property strings (CRC16 recomputed):\np1: dictionary '$dictprop=1;'  triples '$$trprop=2;'\np2: dictionary '$$$wrongdict=1;'  triples '$$$bothprop=2;$trdollar=3;'\np3: file-level (global) control info '$g1=1;$$g2=2;$$$g3=3;'",
+   "file": "cases/hdt_example1.nt, cases/p1.hdt, cases/p2.hdt, cases/p3.hdt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Loaded all three patched files and answered the query exactly as for the unpatched file; it never looks at the names of properties, so $-, $$- and $$$-names are accepted in any position.",
+    "output": "unpatched, p1, p2, p3 each: Iterated 2 triples in 14 ms 351 us | Iterated 2 triples in 15 ms 37 us | Iterated 2 triples in 14 ms 904 us | Iterated 2 triples in 14 ms 763 us",
+    "cluster": "A"
+   },
+   {
+    "tool": "hdt (Rust crate)",
+    "version": "0.8.0",
+    "behaviour": "Loaded the same patched files and returned the same two triples; it checks the checksum of the control information (a corrupted file is rejected) but not the naming rules.",
+    "output": "loaded tmp/ex1.hdt; triples of the queried subject: 2\nloaded tmp/p1.hdt; triples of the queried subject: 2\nloaded tmp/p2.hdt; triples of the queried subject: 2\nloaded tmp/p3.hdt; triples of the queried subject: 2\nERROR loading tmp/bad.hdt: FourSectDict(ControlInfo(Error(InvalidChecksum)))",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Neither HDT library enforces the property-naming table: names with one, two or three dollar signs are accepted in the dictionary, triples and file-level control information alike, so the open question of whether a combined stream may also use the shorter prefixes has no observable effect (neither library can write a single both-components control block, so that exact case could not be produced)."
+ },
+ "HDT-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "The seven-triple graph of Example 6 as N-Triples",
+   "text": "<http://e.org/s1> <http://e.org/p2> <http://e.org/o6> .\n<http://e.org/s1> <http://e.org/p3> <http://e.org/o2> .\n<http://e.org/s2> <http://e.org/p1> <http://e.org/o3> .\n<http://e.org/s2> <http://e.org/p2> <http://e.org/o4> .\n<http://e.org/s2> <http://e.org/p2> <http://e.org/o5> .\n<http://e.org/s2> <http://e.org/p4> <http://e.org/o1> .\n<http://e.org/s3> <http://e.org/p3> <http://e.org/o2> .",
+   "file": "cases/hdt_example6.nt"
+  },
+  "impls": [
+   {
+    "tool": "hdt-java",
+    "version": "3.0.10",
+    "behaviour": "Converted the graph; the stored predicate and object sequences are 2,3,1,2,4,3 and 6,2,3,4,5,1,2, and putting the zero separators back gives ...,1,0,2,0 for the objects, so the printed '2.0' can only mean '2,0'.",
+    "output": "same Sp: True  same So: True\nObjects stream rebuilt from hdt-java:    [6, 0, 2, 0, 3, 0, 4, 5, 0, 1, 0, 2, 0]\nprinted Objects stream: {6,0,2,0,3,0,4,5,0,1,0,2.0}; read as 2,0 -> [6, 0, 2, 0, 3, 0, 4, 5, 0, 1, 0, 2, 0]",
+    "cluster": "A"
+   },
+   {
+    "tool": "hdt (Rust crate)",
+    "version": "0.8.0",
+    "behaviour": "Reading the file written by hdt-java it returns the seven triples of Example 6 (subjects 1, 2, 3 with 2, 4 and 1 triples).",
+    "output": "loaded tmp/ex6.hdt; triples of the queried subject: 2\nloaded tmp/ex6.hdt; triples of the queried subject: 4\nloaded tmp/ex6.hdt; triples of the queried subject: 1",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The printed object list contains a typo ('2.0'); a real HDT writer produces the sequence that the example intends (...,2,0), so no software is misled by it."
+ },
+ "IRI-LANG-O1": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "URIs with an encoded dot segment",
+   "text": "http://example.com/a/%2E%2E/b\nhttp://example.com/a/%2e/b\nhttp://example.com/a/b/%2E%2E/%2E%2E/c",
+   "file": "cases/IRI-LANG-O1.uris.txt"
+  },
+  "impls": [
+   {
+    "tool": "Apache Jena IRIx",
+    "version": "6.3.0",
+    "behaviour": "Decodes %2E first and then removes dot segments, so a/%2E%2E/b becomes /b.",
+    "output": "  Jena IRIx.normalize : http://example.com/b\n  Jena IRIx.normalize : http://example.com/a/b\n  Jena IRIx.normalize : http://example.com/c",
+    "cluster": "A"
+   },
+   {
+    "tool": "yarl",
+    "version": "1.25.1",
+    "behaviour": "Also decodes first and then removes dot segments: /b.",
+    "output": "  yarl                  : http://example.com/b\n  yarl                  : http://example.com/a/b\n  yarl                  : http://example.com/c",
+    "cluster": "A"
+   },
+   {
+    "tool": "hyperlink",
+    "version": "21.0.0",
+    "behaviour": "Removes dot segments from the text as written (it does not see %2E as a dot), then decodes, leaving a dot segment in the result: /a/../b.",
+    "output": "  hyperlink.normalize   : http://example.com/a/../b\n  hyperlink.normalize   : http://example.com/a/./b\n  hyperlink.normalize   : http://example.com/a/b/../../c",
+    "cluster": "B"
+   },
+   {
+    "tool": "rfc3986 (Python)",
+    "version": "2.0.0",
+    "behaviour": "Only fixes the case of the percent code (%2e becomes %2E); it does not decode unreserved characters, so nothing is removed.",
+    "output": "  rfc3986.normalize_uri : http://example.com/a/%2E%2E/b\n  rfc3986.normalize_uri : http://example.com/a/%2E/b\n  rfc3986.normalize_uri : http://example.com/a/b/%2E%2E/%2E%2E/c",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Implementations that decode unreserved characters before removing dot segments give /b, one that decodes after removal leaves /a/../b, and one that never decodes leaves the encoded dots.",
+  "summary": "Because RFC 3986 does not fix the order of percent-decoding and dot-segment removal, an encoded dot segment such as a/%2E%2E/b is normalised to /b by some libraries and to /a/../b or left alone by others (the last group simply does not decode, a separate gap)."
+ },
+ "IRI-LANG-O3": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "URIs with percent-encoded private-use characters in path, query and fragment",
+   "text": "http://example.com/p%EE%80%80q?x=a%EE%80%80b#f%EE%80%80g   (U+E000 is private use)",
+   "file": "cases/IRI-LANG-O3.uris.txt"
+  },
+  "impls": [
+   {
+    "tool": "Django uri_to_iri",
+    "version": "6.1.4",
+    "behaviour": "Decodes the private-use character everywhere, including path and fragment, where an IRI may not contain it; its documentation says step 4 of the RFC is left out.",
+    "output": "  django.uri_to_iri  : 'http://example.com/p\\ue000q?x=a\\ue000b#f\\ue000g'   valid IRI per rfc3987 library: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "Werkzeug uri_to_iri",
+    "version": "3.1.9",
+    "behaviour": "Same result: decodes it in path, query and fragment, giving a string the RFC 3987 grammar rejects.",
+    "output": "  werkzeug.uri_to_iri: 'http://example.com/p\\ue000q?x=a\\ue000b#f\\ue000g'   valid IRI per rfc3987 library: False",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena IRIx (as checker)",
+    "version": "6.3.0",
+    "behaviour": "Shows the premise: a private-use character is rejected in a path and in a fragment but accepted in the query.",
+    "output": "IRI http://example.com/p\\uE000q\n  Jena IRIx.create: rejected: <http://example.com/pq> : [Posn 21] Bad character in IRI path: '' (U+E000)\nIRI http://example.com/p?x=a\\uE000b\n  Jena IRIx.create: accepted, http://example.com/p?x=a\\uE000b\nIRI http://example.com/p#f\\uE000g\n  Jena IRIx.create: rejected: <http://example.com/p#fg> : Bad character in fragment component: (U+E000)",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The two URI-to-IRI converters never re-encode private-use or bidirectional-control characters (step 4), whatever the component, and the converted text is then not a valid IRI in path and fragment, while a validator confirms that only the query may hold such characters; the per-component rule is not implemented anywhere."
+ },
+ "IRI-LANG-O7": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Language tags whose beginning is a redundant tag",
+   "text": "zh-cmn-Hans\nzh-cmn-Hans-CN\nsgn-BE-FR-x-test\nzh-min-nan-TW",
+   "file": "cases/IRI-LANG-O7.tags.txt"
+  },
+  "impls": [
+   {
+    "tool": "java.util.Locale",
+    "version": "OpenJDK 21.0.11",
+    "behaviour": "Replaces both the whole redundant tag and a redundant tag at the start of a longer tag (zh-cmn-Hans-CN becomes cmn-Hans-CN), but turns the other two prefix cases into odd results.",
+    "output": "zh-cmn-Hans -> cmn-Hans\nzh-cmn-Hans-CN -> cmn-Hans-CN\nsgn-BE-FR-x-test -> sgn-BE\nzh-min-nan-TW -> min-TW",
+    "cluster": "A"
+   },
+   {
+    "tool": "langcodes",
+    "version": "3.5.1",
+    "behaviour": "Maps zh-cmn-Hans-CN to zh-Hans-CN, rejects sgn-BE-FR-x-test, and rewrites zh-min-nan-TW to a different odd tag.",
+    "output": "zh-cmn-Hans -> zh-Hans    (langcodes.Language.get: zh-Hans )\nzh-cmn-Hans-CN -> zh-Hans-CN    (langcodes.Language.get: zh-Hans-CN )\nsgn-BE-FR-x-test -> ERROR This territory subtag, 'fr', is out of place. Expected variant, extension, or end of string.\nzh-min-nan-TW -> nan-nan-TW-x-zh-min    (langcodes.Language.get: nan-nan-TW-x-zh-min )",
+    "cluster": "B"
+   },
+   {
+    "tool": "bcp-47-normalize",
+    "version": "3.0.0",
+    "behaviour": "Shortens zh-cmn-Hans-CN to zh, returns an empty string for sgn-BE-FR-x-test, and leaves zh-min-nan-TW unchanged.",
+    "output": "zh-cmn-Hans -> zh\nzh-cmn-Hans-CN -> zh\nsgn-BE-FR-x-test ->\nzh-min-nan-TW -> zh-min-nan-TW",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "On tags that merely start with a redundant tag, one library replaces the prefix, another maps it through different data, and a third drops subtags or returns nothing.",
+  "summary": "RFC 5646 does not say what to do with a tag that only begins with a redundant tag, and the three libraries return three different answers on such tags (all of them use data other than the plain IANA Preferred-Value, so part of the spread has other causes); the plain full-tag replacement is not what any of them does on the prefix cases."
+ },
+ "IRI-LANG-O8": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Lookup of private-use and extension tags against a list of locales",
+   "text": "ranges: x-abc, i-klingon, en-a-ext, en-US-x-priv\ncandidates: en, tlh, en-a, und",
+   "file": "cases/IRI-LANG-O8.ranges.txt"
+  },
+  "impls": [
+   {
+    "tool": "java.util.Locale.lookup (RFC 4647 lookup)",
+    "version": "OpenJDK 21.0.11",
+    "behaviour": "Removes a trailing single-character subtag together with the subtag before it (en-a-ext and en-US-x-priv end at en), and x-abc finds nothing at all, not even the empty/'und' candidate, which is the empty-string outcome of the RFC.",
+    "output": "range x-abc parsed [x-abc] -> lookup null\nrange en-a-ext parsed [en-a-ext] -> lookup en\nrange en-US-x-priv parsed [en-us-x-priv] -> lookup en",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Java's RFC 4647 lookup follows the rule literally: a trailing singleton is dropped with its predecessor, so private-use tags like x-abc shorten to nothing and match no candidate; no library with a plain RFC 5646 truncation function was found (the Fluent lookup library does not truncate at all)."
+ },
+ "N3-O4": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "N3 with comments that start with #x",
+   "text": "@prefix : <http://example.org/> .\n#x this comment starts with #x\n:a :b :c . #xA also with hex-like text\n#xyz\n:d :e :f .\n#x\n{ ?x ?p ?y } => { ?x :seen ?y } .",
+   "file": "cases/N3-O4_comment_x.n3"
+  },
+  "impls": [
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Parsed the file and read both triples; comments starting with #x are ordinary comments.",
+    "output": "N3-O4_comment_x.n3 OK 5\n    <http://example.org/a> <http://example.org/b> <http://example.org/c>\n    <http://example.org/d> <http://example.org/e> <http://example.org/f>\n    <http://example.org/a> <http://example.org/b> <http://example.org/c>",
+    "cluster": "A"
+   },
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Same two triples.",
+    "output": "N3-O4_comment_x.n3 OK\n    :a :b :c.\n    :d :e :f.\n    :a :b :c.",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Same: the rule fired for both triples.",
+    "output": "== N3-O4_comment_x.n3\n:a :seen :c .\n:d :seen :f .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (N3 parser)",
+    "version": "7.6.0",
+    "behaviour": "Same two triples.",
+    "output": "N3-O4_comment_x.n3 OK 3",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The vacuous subtraction in the comment rule changes nothing: all four parsers accept comments beginning with #x, #xA and #xyz like any other comment."
+ },
+ "N3-O6": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "A prefix declared inside a formula, then used after it",
+   "text": "@prefix : <http://a.example/> .\n{ ?s ?p ?o } => { ?s <urn:seen> ?p } .\n:s :says { @prefix : <http://b.example/> . :x :y :z . } .\n:after :p :q .",
+   "file": "cases/N3-O6_prefix_in_formula.n3"
+  },
+  "impls": [
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Treats the directive as local: after the closing brace ':' is again the outer namespace (a.example); a prefix declared only inside gives an 'undefined prefix' error outside.",
+    "output": "    <http://a.example/after> <http://a.example/p> <http://a.example/q>\nN3-O6_prefix_inside_only.n3 ERROR Undefined prefix \"q:\" on line 4.",
+    "cluster": "A"
+   },
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "The directive stays in force after the formula: ':after' is read as b.example.",
+    "output": "    ns1:after <urn:seen> ns1:p.\n    ns1:after <urn:seen> <urn:seen>.",
+    "cluster": "B"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Same: after the formula ':' means b.example.",
+    "output": ":after <urn:seen> :p .",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib (N3 parser)",
+    "version": "7.6.0",
+    "behaviour": "Same: ':after' becomes b.example.",
+    "output": "    (rdflib.term.URIRef('http://b.example/after'), rdflib.term.URIRef('http://b.example/p'), rdflib.term.URIRef('http://b.example/q'))",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "N3.js scopes @prefix and @base to the formula they appear in, the other three let them continue past the closing brace.",
+  "summary": "The N3 reports do not say whether a directive inside a formula is local, and the tools split: N3.js keeps it local, EYE, eyeling and rdflib let it leak into the rest of the document and change how later names are read."
+ },
+ "N3-O9": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "Two formulas, one with two variables and one with a repeated variable",
+   "text": "{ ?a :q ?b }  and  { ?e :q ?e }  asserted as two objects of  :s :holds\n(for the reasoners derived by two rules, in this order and in the reverse order)",
+   "file": "cases/N3-O9_noninjective.n3, cases/N3-O9_noninjective_eyeling.n3, cases/N3-O9_noninjective_eyeling_rev.n3"
+  },
+  "impls": [
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Written as data, both formulas are kept; derived as conclusions, the repeated-variable formula {e q e} is kept and, if it comes first, the two-variable formula {a q b} is dropped as if it were the same graph.",
+    "output": "N3-O9_noninjective.n3 OK\n        _:sk_0 :q _:sk_1.\n        _:sk_2 :q _:sk_2.\nN3-O9_noninjective_eyeling.n3 OK\n        _:sk_0 :q _:sk_1.\n        _:sk_2 :q _:sk_2.\nN3-O9_noninjective_eyeling_rev.n3 OK\n        _:sk_0 :q _:sk_0.",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Does the opposite: if {a q b} is derived first, {e q e} is dropped as a duplicate; in the reverse order both are kept.",
+    "output": "== N3-O9_noninjective.n3\n== N3-O9_noninjective_eyeling.n3\n    ?a :q ?b .\n== N3-O9_noninjective_eyeling_rev.n3\n    ?e :q ?e .\n    ?a :q ?b .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Both reasoners treat a two-variable formula and a one-variable formula as the same term in one direction (a mapping that is not one-to-one), but in opposite directions and depending on derivation order.",
+  "summary": "The printed definition lets the combined mapping be non-injective, and the two reasoners that compare formulas do collapse {?a q ?b} and {?e q ?e} (EYE keeps the one-variable formula, eyeling the two-variable one, depending on order); part of the disagreement comes from whether they read variables as universal or existential."
+ },
+ "N3-O10": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "The race example of the Language report, run as printed (prefixes added)",
+   "text": "@prefix list: <http://www.w3.org/2000/10/swap/list#> .\n@prefix string: <http://www.w3.org/2000/10/swap/string#> .\n@prefix : <http://example.org/> .\n:race :finalists ( :flash :superman :spiderman ) .\n{ :race :finalists ?finalists .\n  ?finalists list:iterate ( ?i ?finalist ) .\n  ( ?i \". \" ?finalist ) string:concatenation ?entry\n} => { :race :entries ?entry } .",
+   "file": "cases/N3-O10_iterate.n3, cases/N3-O10_cast.n3"
+  },
+  "impls": [
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "list:iterate counts from 0 (entries '0. ...', '1. ...', '2. ...'), not from 1 as printed; an IRI inside string:concatenation shows as ':flash', not the full IRI.",
+    "output": "    :race :entries \"0. :flash\".\n    :race :entries \"1. :superman\".\n    :race :entries \"2. :spiderman\".\n    :r :text \"x=:flash\".",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Also counts from 0; but an IRI is cast to its full text ('0. http://example.org/flash').",
+    "output": ":race :entries \"0. http://example.org/flash\" .\n:race :entries \"1. http://example.org/superman\" .\n:race :entries \"2. http://example.org/spiderman\" .\n:r :text \"x=http://example.org/flash\" .",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": null,
+  "difference": "Both count the index from 0, unlike the printed example, but EYE turns an IRI into its prefixed-name text while eyeling uses the full IRI.",
+  "summary": "Neither reasoner reproduces the printed result (indexes 1, 2, 3): both start at 0 as the builtins document says, and they disagree with each other on how an IRI becomes text, so the Language report's example does not match the builtin definitions."
+ },
+ "N3-O13": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "The path of the walkthrough, with the colon added, and as printed",
+   "text": ":john^:father!:mother a :Person .         (as printed in the walkthrough: john^:father!:mother, without the first colon)",
+   "file": "cases/N3-O13_path.n3, cases/N3-O13_path_as_printed.n3"
+  },
+  "impls": [
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "With the colon: the triples of the walkthrough (B1 father john; B1 mother B; B a Person). As printed (bare 'john'): syntax error.",
+    "output": "    _:n3-0 <http://example.org/father> <http://example.org/john>\n    _:n3-0 <http://example.org/mother> _:n3-1\nN3-O13_path_as_printed.n3 ERROR Unexpected \"john^:father!:mother\" on line 2.",
+    "cluster": "A"
+   },
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Same three triples; the printed form is rejected as an invalid keyword.",
+    "output": "    _:e_1 :father :john.\n    _:e_1 :mother _:e_2.\nN3-O13_path_as_printed.n3 ERROR Error while executing query: ** ERROR ** file:///data_0.n3s ** invalid_keyword(john,after_line(1))",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "The walkthrough's pattern matches (rule fired); the printed form is a syntax error.",
+    "output": ":john :pathExpandedAsWalkthrough true .\nSyntax error in ./cases/N3-O13_path_as_printed.n3:2:1: invalid_keyword(john)",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (N3 parser)",
+    "version": "7.6.0",
+    "behaviour": "Same three triples; the printed form is a syntax error.",
+    "output": "N3-O13_path_as_printed.n3 ERROR BadSyntax at line 2 of <>: Bad syntax (expected directive or statement) at ^ in: \"b'@prefix : <http://example.org/> .\\n'^b'john^:father!:mother a :Person .\\n'\"",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "With the missing colon added, all four tools expand the path exactly into the triples the algorithm and walkthrough describe, and all reject the path as printed; the step-order slip in the walkthrough text is only editorial."
+ },
+ "N3-O15": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Formulas containing lists of length 0, 2 and 3",
+   "text": "@prefix : <http://example.org/> .\n# formulas containing lists; equal under variable renaming only if every element, first to last, corresponds\n:s :holds { :a :q ( ?x ?y ) . } .\n:s :holds { :a :q ( ?u ?v ) . } .\n:s :holds { :a :q ( ?x ?x ) . } .\n:s :holds { :a :q ( ?x ?y ?z ) . } .\n:s :holds { :a :q ( ?u ?v ?w ) . } .\n:s :holds { :a :q ( ) . } .",
+   "file": "cases/N3-O15_lists.n3, cases/N3-O15_lists_eyeling.n3"
+  },
+  "impls": [
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Compares list elements one by one and respects lengths: ( ?x ?y ) and ( ?u ?v ) are the same, ( ?x ?x ), the length-3 list and the empty list stay distinct; no index error.",
+    "output": "        :a :q (_:sk_0 _:sk_1).\n        :a :q (_:sk_2 _:sk_2).\n        :a :q (_:sk_3 _:sk_4 _:sk_5).\n        :a :q ().",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Also keeps lists of different length apart and merges the renamed two-element lists (it additionally merges ( ?x ?x ) into ( ?x ?y ), the same instance-based comparison as in the N3-O9 test).",
+    "output": "    :a :q (?x ?y) .\n    :a :q (?x ?y ?z) .\n    :a :q () .",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool shows an effect of the 0 ≤ i ≤ n slip: lists are compared over their actual elements and lengths, with no out-of-range element."
+ },
+ "N3-O16": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "A <= rule and an explicit log:impliedBy triple",
+   "text": "@prefix : <http://example.org/> .\n@prefix log: <http://www.w3.org/2000/10/swap/log#> .\n:rex a :Poodle .\n:fifi a :Poodle .\n{ ?x a :Dog } <= { ?x a :Poodle } .\n{ ?x a :Animal } log:impliedBy { ?x a :Dog } .\n{ ?x a :Dog } => { ?x a :Loved } .",
+   "file": "cases/N3-O16_impliedBy.n3"
+  },
+  "impls": [
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Reads the <= rule as log:implies with the two graphs swapped; the explicit log:impliedBy statement stays an ordinary triple.",
+    "output": "    _:n3-1 <http://www.w3.org/2000/10/swap/log#implies> _:n3-0\n    _:n3-2 <http://www.w3.org/2000/10/swap/log#impliedBy> _:n3-3",
+    "cluster": "A"
+   },
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "The <= rule fires (rex and fifi become Loved via Dog); the explicit log:impliedBy statement is kept as data and derives no Animal.",
+    "output": "    :rex a :Loved.\n    :fifi a :Loved.\n    } log:impliedBy {",
+    "cluster": "A"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Same: Loved is derived through the <= rule; nothing is derived from the log:impliedBy statement.",
+    "output": ":rex a :Loved .\n:fifi a :Loved .",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib (N3 parser)",
+    "version": "7.6.0",
+    "behaviour": "Same parse as N3.js (two log:implies statements for the => and <= rules, log:impliedBy kept as written).",
+    "output": "    (<Graph identifier=_:Formula4 (<class 'rdflib.graph.QuotedGraph'>)>, rdflib.term.URIRef('http://www.w3.org/2000/10/swap/log#impliedBy'), <Graph identifier=_:Formula5 (<class 'rdflib.graph.QuotedGraph'>)>)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "As the report implies, <= is only a spelling of => with the sides swapped, and the log:impliedBy predicate itself has no rule meaning in any tool, so the gap in the logical semantics (no log:impliedBy) is observable as an inert triple."
+ },
+ "N3-O17": {
+  "effect": "constructed",
+  "reason": null,
+  "input": {
+   "label": "An example that uses ':' without declaring it (as in the Semantics report)",
+   "text": ":s :p :o.\n{ :s :p :o } => { :s :q :o } .",
+   "file": "cases/N3-O17_semantics_example.n3"
+  },
+  "impls": [
+   {
+    "tool": "N3.js",
+    "version": "2.13.12",
+    "behaviour": "Rejects the document: undefined prefix ':'.",
+    "output": "N3-O17_semantics_example.n3 ERROR Undefined prefix \":\" on line 1.",
+    "cluster": "A"
+   },
+   {
+    "tool": "EYE (eyereasoner)",
+    "version": "21.1.28",
+    "behaviour": "Accepts it and reads ':' as the document address followed by '#'.",
+    "output": "    <file:///data_0.n3s#s> <file:///data_0.n3s#q> <file:///data_0.n3s#o>.\n    <file:///data_0.n3s#s> <file:///data_0.n3s#p> <file:///data_0.n3s#o>.",
+    "cluster": "B"
+   },
+   {
+    "tool": "rdflib (N3 parser)",
+    "version": "7.6.0",
+    "behaviour": "Accepts it and reads ':' as the document address followed by '#'.",
+    "output": "N3-O17_semantics_example.n3 OK 2\n    (rdflib.term.URIRef('file://./cases/N3-O17_semantics_example.n3#s'), rdflib.term.URIRef('file://./cases/N3-O17_semantics_examp",
+    "cluster": "B"
+   },
+   {
+    "tool": "eyeling",
+    "version": "2.35.31",
+    "behaviour": "Accepts it and reads ':s' as a relative IRI literally named ':s'.",
+    "output": "<:s> <:q> <:o> .",
+    "cluster": "C"
+   }
+  ],
+  "follows_text": null,
+  "difference": "An undeclared default prefix is an error in N3.js, the document-address-plus-hash in EYE and rdflib, and a relative IRI ':s' in eyeling.",
+  "summary": "The report's examples that use ':' without declaring it are not valid N3 everywhere: the four tools give three different outcomes (error, document-based IRI, relative IRI), so such examples cannot be pasted and run reliably."
+ },
+ "RDF-MISC-O7": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "A TriG dataset with a blank-node graph name",
+   "text": "@prefix : <http://example.org/> .\n:s :p :o .\n_:g { :a :b :c . }\n:named { :d :e :f . }",
+   "file": "cases/RDF-MISC-O7_bnode_graph.trig"
+  },
+  "impls": [
+   {
+    "tool": "rdflib (Dataset)",
+    "version": "7.6.0",
+    "behaviour": "Accepts the blank-node graph name and returns it as a graph name in GRAPH ?g.",
+    "output": "  rdflib GRAPH ?g -> BNode n9b38450c39db48d0aa4bfe76fc77dda1b1 | http://example.org/a\n  rdflib GRAPH ?g -> URIRef http://example.org/named | http://example.org/d",
+    "cluster": "A"
+   },
+   {
+    "tool": "pyoxigraph",
+    "version": "0.5.14",
+    "behaviour": "Accepts it; GRAPH ?g returns a blank node.",
+    "output": "  pyoxigraph GRAPH ?g -> BlankNode _:a79dda45eb6f82ebd47c50718f289e5e | <http://example.org/a>\n  pyoxigraph GRAPH ?g -> NamedNode <http://example.org/named> | <http://example.org/d>",
+    "cluster": "A"
+   },
+   {
+    "tool": "Apache Jena (riot, arq)",
+    "version": "6.3.0",
+    "behaviour": "Accepts it; GRAPH ?g returns _:b0 for the blank-named graph.",
+    "output": "<http://example.org/a> <http://example.org/b> <http://example.org/c> _:B6151c659d738357527855ef3a876da61 .\n| _:b0                       | <http://example.org/a> |",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "All three stores accept blank nodes as graph names, so the statement that the dereferencing function maps an IRI to a graph is silently widened in practice (a blank-node name has no address to dereference)."
+ },
+ "RDF-MISC-O3": {
+  "effect": "untestable",
+  "reason": "The note's candidate semantics (3.3: a graph name denotes the pair of a name and its graph) are abstract model-theoretic definitions; the defect is that the pair is not in the universe IR of an RDF interpretation, a typing question inside the definition. I looked for an implementation of dataset entailment under any candidate semantics of the note: rdflib with owlrl (graph-level closure only), Apache Jena (inference models work per graph, not per dataset), RDF4J (RDFS inferencer over a whole store with contexts) and pyoxigraph (no entailment). None implements the pair, context or dereference semantics, so no input can show a difference.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": ""
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "This is a gap inside the abstract dataset semantics of the note, and no software implements the candidate semantics it affects, so it cannot be tested on software."
+ },
+ "RDF-MISC-O4": {
+  "effect": "untestable",
+  "reason": "The truth condition I(D) uses I(ng) for a pair, which the note does not define: an undefined term inside an abstract semantics. No open-source system implements this candidate dataset semantics (looked at rdflib with owlrl, Apache Jena inference models, RDF4J RDFS inferencer, pyoxigraph); they either ignore named graphs or work over a flattened union, so no input can show the gap.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": ""
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "This is a gap inside the abstract dataset semantics of the note, and no software implements the candidate semantics it affects, so it cannot be tested on software."
+ },
+ "RDF-MISC-O6": {
+  "effect": "untestable",
+  "reason": "The clause says when [I+A](ng) is true using the notion 'is an RDF graph' that an E-interpretation does not provide; it is a gap in the abstract definition (the 'if' vs 'iff' reading). No open-source implementation of the context-based dataset entailment of 3.4 exists (looked at rdflib with owlrl, Apache Jena, RDF4J, pyoxigraph: none treats a graph name as denoting a graph that must entail the default graph).",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": ""
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "This is a gap inside the abstract dataset semantics of the note, and no software implements the candidate semantics it affects, so it cannot be tested on software."
+ },
+ "RDF-MISC-O8": {
+  "effect": "untestable",
+  "reason": "3.4.4 reads the resource I(n) as the graph it denotes; this is an informal identification inside the abstract semantics. No open-source implementation of the variants of the context-based dataset semantics exists (looked at rdflib with owlrl, Apache Jena, RDF4J, pyoxigraph), so there is no software on which the two readings could differ.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": ""
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "This is a gap inside the abstract dataset semantics of the note, and no software implements the candidate semantics it affects, so it cannot be tested on software."
+ },
+ "RDF-MISC-O9": {
+  "effect": "untestable",
+  "reason": "The note says LV is 'defined as in RDF' although RDF 1.1 Semantics has no LV (it was in the 2004 semantics): a wrong cross-reference in a definition of an abstract interpretation structure. LV is not a feature of any parser, store or reasoner (checked rdflib, Apache Jena, pyoxigraph), so no input can show it.",
+  "input": {
+   "label": "none",
+   "text": "",
+   "file": ""
+  },
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "This is a gap inside the abstract dataset semantics of the note, and no software implements the candidate semantics it affects, so it cannot be tested on software."
+ }
+}

@@ -1,0 +1,20 @@
+# rdflib 7.6.0 cases/stream/ex23.jsonld
+<https://greggkellogg.net/foaf#me> <http://schema.org/name> "Gregg Kellogg" <http://example.org/graph2> .
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> <http://example.org/graph2> .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman" <http://example.org/graph1> .
+<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .
+# rdflib 7.6.0 cases/stream/ex22.trig
+<http://example.org/graph1> <http://schema.org/name> "Graph 1"  .
+<http://example.org/graph2> <http://schema.org/name> "Graph 2"  .
+<https://greggkellogg.net/foaf#me> <http://schema.org/name> "Gregg Kellogg" <http://example.org/graph2> .
+<https://greggkellogg.net/foaf#me> <http://schema.org/url> <https://greggkellogg.net/> <http://example.org/graph2> .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman" <http://example.org/graph1> .
+<https://www.rubensworks.net/#me> <http://schema.org/url> <https://www.rubensworks.net/> <http://example.org/graph1> .
+# rdflib 7.6.0 cases/stream/ex24.ttl
+<https://greggkellogg.net/foaf#me> <http://schema.org/knows> "Gregg Kellogg"  .
+<https://www.rubensworks.net/#me> <http://schema.org/knows> <https://greggkellogg.net/foaf#me>  .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman"  .
+# rdflib 7.6.0 cases/stream/ex25.jsonld
+<https://greggkellogg.net/foaf#me> <http://schema.org/name> "Gregg Kellogg"  .
+<https://www.rubensworks.net/#me> <http://schema.org/knows> <https://greggkellogg.net/foaf#me>  .
+<https://www.rubensworks.net/#me> <http://schema.org/name> "Ruben Taelman"  .

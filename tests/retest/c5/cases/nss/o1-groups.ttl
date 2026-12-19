@@ -1,0 +1,4 @@
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+<#hasMember>  a vcard:Group; vcard:hasMember <http://example.org/alice#me>.
+<#member>     a vcard:Group; vcard:member    <http://example.org/bob#me>.
+<#untyped>    vcard:hasMember <http://example.org/carol#me>.

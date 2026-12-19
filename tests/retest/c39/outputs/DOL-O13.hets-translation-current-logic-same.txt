@@ -1,0 +1,8 @@
+Reading file file://<work>/cases/o13b.dol
+Analyzing library o13b
+logic OWL serialization Manchester
+Analyzing spec O
+Analyzing spec T1
+Writing file: <work>/cases/gen/o13b_O.th
+Writing file: <work>/cases/gen/o13b_T1.th
+exit=0

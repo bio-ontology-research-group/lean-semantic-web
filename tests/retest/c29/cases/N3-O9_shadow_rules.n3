@@ -1,0 +1,6 @@
+@prefix : <http://example.org/> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+:g1 :holds { @forAll :x . :zc :q :x . } .
+:g2 :holds { @forAll :w . :w :q :w . } .
+:g3 :holds { :zc :q :zc . } .
+{ ?g :holds ?F . ?F log:includes { :zc :q :zc } } => { ?g :includesSelfLoop true } .

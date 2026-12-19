@@ -1,0 +1,13 @@
+{
+    "@id": "index.html",
+    "@type": "File",
+    "name": "Process Run Crate profile description",
+    "encodingFormat": "text/html",
+    "about": "https://w3id.org/ro/wfrun/process/0.4",
+},
+{ 
+    "@id": "#hasSpecification",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://www.w3.org/ns/dx/prof/role/specification" },
+    "hasArtifact": {"@id": "index.html"}
+}

@@ -1,0 +1,7 @@
+%prefix(: <file://./cases/o17-refined.dol?>)%
+logic CASL.Atom
+spec C =
+sorts s
+pred p : s
+
+forall x : s . p(x) %(Ax1)%

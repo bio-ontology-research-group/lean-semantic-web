@@ -1,0 +1,2 @@
+pyld expand: accepted; authentication entries: 2 -> https://controllerB.example/123456789abcdefghi#keys-1 (reference only) | https://controllerA.example/123456789abcdefghi#keys-2 (embedded node)
+pydid (same shape with did: ids): accepted; ['DIDUrl:did:example:controllerB#keys-1', 'Multikey:did:example:controllerA#keys-2']

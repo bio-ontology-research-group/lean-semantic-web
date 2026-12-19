@@ -1,0 +1,11 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo OK. Re-serialised document:
+format-version: 1.4
+ontology: t5
+date: 31:02:2024 10:30
+
+[Term]
+id: T:0000001
+name: x
+
+pronto ERROR: ValueError day is out of range for month

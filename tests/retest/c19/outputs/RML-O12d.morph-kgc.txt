@@ -1,0 +1,78 @@
+Traceback (most recent call last):
+  File "./v/lib/python3.12/site-packages/morph_kgc/source/file.py", line 57, in _read_csv
+    return pd.read_csv(
+           ^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 948, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 611, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1448, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1705, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/common.py", line 872, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'n474f9b63a5bc4e20a2d3ee26d82e5a6db2'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 86, in <module>
+    main()
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 79, in main
+    num_triples = materialize_pipeline(config, output="file")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 397, in materialize_pipeline
+    results = executor.run(
+              ^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/executor.py", line 96, in run
+    results.append(materialize_fn(group, rml_mapping, config, **kwargs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 261, in materialize_group_to_file
+    triples = materialize_group_to_set(group, rml_mapping, config, python_source)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 245, in materialize_group_to_set
+    triples |= materialize_rule(rule, rml_mapping, config, python_source)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 126, in materialize_rule
+    return _materialize(rule, rml_mapping, config, python_source, nest_level, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 193, in _materialize
+    data = load_data(config, rule, references, python_source, rml_mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/stages/load.py", line 51, in load_data
+    data = _fetch(config, rule, references, python_source, rml_mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/stages/load.py", line 25, in _fetch
+    return adapter.get_data(config, rule, references, python_source, rml_mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/source/file.py", line 361, in get_data
+    return _read_csv(rml_rule, refs, source_format)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/source/file.py", line 66, in _read_csv
+    return pd.read_csv(
+           ^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 948, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 611, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1448, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1705, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/pandas/io/common.py", line 863, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'n474f9b63a5bc4e20a2d3ee26d82e5a6db2'
+exit 1

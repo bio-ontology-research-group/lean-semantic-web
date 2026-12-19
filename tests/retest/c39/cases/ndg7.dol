@@ -1,0 +1,13 @@
+library ndg7
+logic Propositional
+spec Base = props p . p end
+spec E1 = Base then %mcons
+  props q . q end
+spec E2 = Base then %ccons
+  props q . q end
+spec E3 = Base then %def
+  props q . q <=> p end
+spec E4 = Base then %inconsistent
+  props r . r end
+spec E5 = Base then %notccons
+  props r . r end

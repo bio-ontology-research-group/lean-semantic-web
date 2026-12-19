@@ -1,0 +1,63 @@
+### cases/SHACL-AF-O3/shapes-string.ttl (data.ttl: ex:alice a ex:Person)
+##### pyshacl
+@prefix ex: <http://example.com/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode ex:alice ;
+            sh:resultMessage "constraint query ran and found a Person" ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ sh:message "constraint query ran and found a Person" ;
+                    sh:prefixes ex: ;
+                    sh:select "SELECT $this WHERE { $this a ex:Person }" ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:S ;
+            sh:value ex:alice ] .
+##### jena
+PREFIX ex:   <http://example.com/ns#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:   <http://www.w3.org/ns/shacl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  ex:alice;
+                 sh:resultMessage              "constraint query ran and found a Person";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           ex:S;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                ex:S;
+                 sh:value                      ex:alice
+               ]
+] .
+##### topbraid
+PREFIX dash:    <http://datashapes.org/dash#>
+PREFIX ex:      <http://example.org/>
+PREFIX graphql: <http://datashapes.org/graphql#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX swa:     <http://topbraid.org/swa#>
+PREFIX tosh:    <http://topbraid.org/tosh#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false;
+  sh:result    [ rdf:type                      sh:ValidationResult;
+                 sh:focusNode                  <http://example.com/ns#alice>;
+                 sh:resultMessage              "constraint query ran and found a Person";
+                 sh:resultSeverity             sh:Violation;
+                 sh:sourceConstraint           [] ;
+                 sh:sourceConstraintComponent  sh:SPARQLConstraintComponent;
+                 sh:sourceShape                <http://example.com/ns#S>;
+                 sh:value                      <http://example.com/ns#alice>
+               ]
+] .
+##### corese
+##### semops
+semops-wasm 0.35.0 shapeCount 1
+conforms false results 1
+{"focusNode":"http://example.com/ns#alice","value":"http://example.com/ns#alice","severity":"http://www.w3.org/ns/shacl#Violation","sourceShape":"http://example.com/ns#S","component":"http://www.w3.org/ns/shacl#SPARQLConstraintComponent","message":"constraint query ran and found a Person"}

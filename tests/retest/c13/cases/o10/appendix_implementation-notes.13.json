@@ -1,0 +1,19 @@
+{
+  "@id": "./",
+  "@type": "Dataset",
+  "identifier": ["https://doi.org/10.4225/59/59672c09f4a4b", {"@id": "_:localid:my-repo:my-id"}, {"@id": "_:localid:other-repo:https://doi.org/10.4225/59/59672c09f4a4b"}]
+}
+
+ {
+   "@id": "_:localid:my-repo:my-id",
+   "@type": "PropertyValue",
+   "name": "my-repo",
+   "value": "my-id"
+ }
+
+  {
+   "@id": "_:localid:other-repo:https://doi.org/10.4225/59/59672c09f4a4b",
+   "@type": "PropertyValue",
+   "name": "other-repo",
+   "value": "https://doi.org/10.4225/59/59672c09f4a4b"
+ }

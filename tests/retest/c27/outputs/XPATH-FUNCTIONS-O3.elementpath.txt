@@ -1,0 +1,9 @@
+elementpath 5.1.4
+xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')  =>  Decimal('5')
+xs:dayTimeDuration('P1D') div xs:dayTimeDuration('PT8H')  =>  Decimal('3')
+xs:dayTimeDuration('PT10H') div 2  =>  DayTimeDuration(seconds=18000)
+xs:dayTimeDuration('PT10H') * 2  =>  DayTimeDuration(seconds=72000)
+(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:decimal  =>  True
+(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:dayTimeDuration  =>  False
+(xs:dayTimeDuration('PT10H') div 2) instance of xs:dayTimeDuration  =>  True
+xs:dayTimeDuration('PT1S') div xs:dayTimeDuration('PT3S')  =>  Decimal('0.3333333333333333333333333333')

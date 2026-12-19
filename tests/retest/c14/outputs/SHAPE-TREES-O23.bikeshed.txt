@@ -1,0 +1,21 @@
+== Bikeshed 9.0.0 (--no-update) built from the specification source; figures that include shapetrees-schema.shex and their line ranges:
+472:  path: shapetrees-schema.shex
+707:  path: shapetrees-schema.shex
+1780:    path: shapetrees-schema.shex
+1828:    path: shapetrees-schema.shex
+354:    show: 1-29
+  show: 7-28
+  show: 37-49
+    show: 56-65
+    show: 51-54
+-- schema lines 30-35 (never shown):
+<#ReferenceShape> {
+  st:referencesShapeTree IRI ;
+  ( st:viaShapePath xsd:string
+    |
+    st:viaPredicate IRI )
+}
+-- occurrences of 'ReferenceShape' in the generated page:
+1
+1231:  st:references @&lt;#ReferenceShape> * ;
+-- schema lines shown in the page (line count per figure range): 7-28, 37-49, 51-54, 56-65 ; ReferenceShape is at lines 30-35

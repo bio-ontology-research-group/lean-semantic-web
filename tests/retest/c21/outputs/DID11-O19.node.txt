@@ -1,0 +1,30 @@
+web-did-resolver 3.2.0 did-resolver 6.0.0 @web5/dids 1.2.0
+
+#### O19: which identifiers are accepted and which URL is built (document served with matching id)
+did:web:example.com                      
+   web-did-resolver: error=none url=https://example.com/.well-known/did.json 
+   @web5/dids      : error=none url=https://example.com/.well-known/did.json
+did:web:example.com:user:alice           
+   web-did-resolver: error=none url=https://example.com/user/alice/did.json 
+   @web5/dids      : error=none url=https://example.com/user/alice/did.json
+did:web:example.com%3A3000:user:alice    
+   web-did-resolver: error=none url=https://example.com:3000/user/alice/did.json 
+   @web5/dids      : error=none url=https://example.com:3000/user/alice/did.json
+did:web:example.com:                     
+   web-did-resolver: error=invalidDid url=(no request) 
+   @web5/dids      : error=invalidDid url=(no request)
+did:web:example.com::alice               
+   web-did-resolver: error=invalidDid url=(no request) 
+   @web5/dids      : error=none url=https://example.com//alice/did.json
+did:web:example.com:a%2Fb                
+   web-did-resolver: error=none url=https://example.com/a/b/did.json 
+   @web5/dids      : error=none url=https://example.com/a/b/did.json
+did:web:example.com:..:secret            
+   web-did-resolver: error=none url=https://example.com/../secret/did.json 
+   @web5/dids      : error=none url=https://example.com/../secret/did.json
+did:web:EXAMPLE.com                      
+   web-did-resolver: error=none url=https://EXAMPLE.com/.well-known/did.json 
+   @web5/dids      : error=none url=https://EXAMPLE.com/.well-known/did.json
+did:web:example.com:a:B                  
+   web-did-resolver: error=none url=https://example.com/a/B/did.json 
+   @web5/dids      : error=none url=https://example.com/a/B/did.json

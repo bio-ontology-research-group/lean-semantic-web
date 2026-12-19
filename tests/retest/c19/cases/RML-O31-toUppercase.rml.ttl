@@ -1,0 +1,12 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+<#Person_Mapping>
+ rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "names.csv" ] ; rml:referenceFormulation rml:CSV ] ;
+ rml:subjectMap [ rml:template "http://example.com/person/{id}" ] ;
+ rml:predicateObjectMap [ rml:predicate ex:title ;
+   rml:objectMap [ rml:functionExecution <#UppercaseExecution> ; rml:return grel:stringOut ] ] .
+<#UppercaseExecution> a rml:FunctionExecution ;
+ rml:function grel:toUppercase ;
+ rml:input [ a rml:Input ; rml:parameter grel:valueParam ; rml:inputValueMap [ rml:reference "name" ] ] .

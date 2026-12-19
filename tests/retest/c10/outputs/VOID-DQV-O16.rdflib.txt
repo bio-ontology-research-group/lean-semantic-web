@@ -1,0 +1,15 @@
+### rdflib 7.6.0 (input: section 6.9 examples as printed, only line breaks inside literals joined)
+# q1_undefined_metric
+http://example.org/numOfConceptsWithMissingValues
+# q2_mismatch
+http://example.org/myDatasetDistribution http://example.org/measurement1 http://example.org/myControlledVocabulary
+http://example.org/myDatasetDistribution http://example.org/measurement2 http://example.org/myControlledVocabulary
+# q3_datatypes
+http://example.org/numOfConceptsWithLabelConflicts http://www.w3.org/2001/XMLSchema#interger
+http://example.org/numOfConceptsWithIncompleteLanguageCoverage http://www.w3.org/2001/XMLSchema#interger
+# xsdcheck
+./cases/o16/xsdcheck.py:9: UserWarning: Code: interger is not defined in namespace XSD
+  getattr(X,local); ok=True
+numOfConceptsWithLabelConflicts expectedDataType xsd:interger  known XSD term in rdflib XSD namespace: True
+numOfConceptsWithIncompleteLanguageCoverage expectedDataType xsd:interger  known XSD term in rdflib XSD namespace: True
+literal with xsd:interger: value= None ill-typed?  None

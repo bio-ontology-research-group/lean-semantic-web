@@ -1,0 +1,14 @@
+id: https://example.org/o33
+name: o33
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/o33/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  C:
+    attributes:
+      f: {range: float}
+      d: {range: double}
+      m: {range: decimal}

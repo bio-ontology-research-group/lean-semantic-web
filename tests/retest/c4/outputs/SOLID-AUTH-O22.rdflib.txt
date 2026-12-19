@@ -1,0 +1,5 @@
+rdflib 7.6.0 parsed 4 triples
+https://bob.example.org/acl#FriendsOnly http://www.w3.org/ns/auth/acl#agent http://example.com/people/Mary/card#me
+https://bob.example.org/acl#FriendsOnly http://www.w3.org/ns/auth/acl#mode http://www.w3.org/ns/auth/acl#Read
+https://bob.example.org/acl#FriendsOnly http://www.w3.org/ns/auth/acl#agent http://example.edu/p/Alice#Msc
+https://bob.example.org/acl#FriendsOnly http://www.w3.org/ns/auth/acl#accessTo https://bob.example.org/friends

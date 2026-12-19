@@ -1,0 +1,10 @@
+validator passed: False
+  REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key "definition" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document
+  REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key "instance" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document
+  REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key "resource" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document
+  REQUIRED | ro-crate-1.2_4.1 | The 1 occurrence of the JSON-LD key "runsOn" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document
+  REQUIRED | ro-crate-1.2_13.4 | The Root Data Entity MUST have a `datePublished` property (as specified by schema.org) with a valid ISO 8601 date
+  RECOMMENDED | ro-crate-1.2_63.1 | Missing or invalid `encodingFormat` linked to the `File Data Entity`
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property
+  RECOMMENDED | ro-crate-1.2_77.1 | A Contextual Entity MUST have a `name` property

@@ -1,0 +1,13 @@
+╭───────┬───────┬────────┬─────────────────────────────────────────────────────╮
+│ Node  │ Shape │ Status │ Summary                                             │
+├───────┼───────┼────────┼─────────────────────────────────────────────────────┤
+│ ex:n1 │ Start │ OK     │ Reference to <http://schema.example/S> passes node… │
+├───────┼───────┼────────┼─────────────────────────────────────────────────────┤
+│ ex:n2 │ Start │ FAIL   │ ex:n2 does not conform to <http://schema.example/S… │
+╰───────┴───────┴────────┴─────────────────────────────────────────────────────╯
+
+ex:n1@Start OK
+  Reference to <http://schema.example/S> passes node ex:n1
+
+ex:n2@Start FAIL
+  ex:n2 does not conform to <http://schema.example/S>: property ex:name: expected exactly 1 value, found 0 (at @<http://schema.example/S>~ex:name)

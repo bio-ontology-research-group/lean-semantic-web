@@ -1,0 +1,14 @@
+# python o13_run.py o13_prefix_noslash.yaml
+SchemaView.get_uri(Person, expand=True): http://schema.orgPerson
+SchemaView.get_uri(name, expand=True): http://schema.orgname
+SchemaView.expand_curie('schema:Person'): http://schema.orgPerson
+# gen-owl o13_prefix_noslash.yaml | triples mentioning schema.org
+http://example.org/organization/Person http://www.w3.org/2004/02/skos/core#exactMatch http://schema.orgPerson
+http://www.w3.org/2001/XMLSchema#string http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.w3.org/2000/01/rdf-schema#Datatype
+# gen-jsonld-context
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "schema": {
+         "@id": "http://schema.org",
+         "@id": "schema:name"
+      "Person": {
+         "@id": "schema:Person"

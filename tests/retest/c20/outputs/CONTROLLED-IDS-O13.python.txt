@@ -1,0 +1,2 @@
+pyld expand: accepted; verificationMethod properties: controller
+pydid deserialize: REJECTED ValueError Failed to deserialize DIDDocumentRoot: 1 validation error for DIDDocumentRoot verificationMethod.0   Value error, Key material expected, found: ['id', 'type', 'controller'] [type=value_error, input_va

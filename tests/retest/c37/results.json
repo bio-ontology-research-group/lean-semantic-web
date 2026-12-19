@@ -1,0 +1,268 @@
+{
+ "NLML-1": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "class C with slots a and b; instances compared for equality",
+   "text": "C(a=None, b=5) vs C(a=5, b=None)\nC(a=None, b=5) vs C(b=5)\nC(a=1, b=5) vs C(a=2, b=5)\nC(b=5, a=1) vs C(a=1, b=5)",
+   "file": "cases/n1_ident.yaml, cases/n1_run.py"
+  },
+  "impls": [
+   {
+    "tool": "linkml gen-python dataclasses",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Treats an assignment to None as the same as leaving it out, and compares slot name and value; a=None with b=5 is not identical to a=5 with b=None.",
+    "output": "C(a=None, b=5) == C(a=5, b=None)  [literal clause (1): a=None identical to b=5] -> False\nC(a=None, b=5) == C(b=5)          [None assignment equals omitted] -> True\nC(a=1, b=5)    == C(a=2, b=5)     [different value, same slot] -> False",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml gen-pydantic models",
+    "version": "linkml 1.12.1, pydantic 2.14.4",
+    "behaviour": "Same results as the dataclasses: None equals omitted, different slots or values are not identical.",
+    "output": "C(a=None, b=5) == C(a=5, b=None)  [literal clause (1): a=None identical to b=5] -> False\nC(a=None, b=5) == C(b=5)          [None assignment equals omitted] -> True\nC(a=1, b=5)    == C(a=2, b=5)     [different value, same slot] -> False",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Generated LinkML classes compare instances by slot and value after dropping None, so a=None is never identical to b=5; the garbled 'either is None' clause has no effect (the check uses equality of generated classes, as no tool implements the functional-syntax identity relation itself)."
+ },
+ "NLML-2": {
+  "effect": "untestable",
+  "reason": "The path accessor syntax (variable followed by .slot and [key] components) is part of the abstract functional instance syntax, which the specification says is not meant for data exchange; no open-source implementation of it exists. I searched the sources of linkml 1.12.1 and linkml-runtime 1.12.1 and found no parser or evaluator for it.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No software parses the path syntax, so the bracket-versus-braces mistake in the grammar cannot show up in any tool."
+ },
+ "NLML-14": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "LinkML schema with required, recommended, enum, designated-type and deprecated slots, and one bad instance",
+   "text": "Org: required slot req; recommended slot rec; color: enum {red}; type designates_type; old deprecated\nInstance: id=o1, type=Person, color=green, old=x\n(also an instance of the abstract class Thing)",
+   "file": "cases/n14_checks.yaml, cases/n14_data.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml validator (JSON Schema plugin)",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Reports missing required slot, bad enum value (Permissible) and wrong designated type as ERROR; does not report the deprecated slot or the abstract class.",
+    "output": "   ERROR | 'green' is not one of ['red'] in /color\n   ERROR | 'Person' is not one of ['Org'] in /type\n   ERROR | 'req' is a required property in /\nresults: none (no Abstract result)",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml validator (Pydantic plugin)",
+    "version": "linkml 1.12.1, pydantic 2.14.4",
+    "behaviour": "Rejects the wrong designated type and other errors as ERROR.",
+    "output": "  Input should be 'Org' [type=literal_error, input_value='Person', input_type",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml validator (recommended-slots plugin)",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Reports the missing recommended slot as a WARNING, as the table says.",
+    "output": "   WARN | Slot 'rec' is recommended on class 'Org' in /",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "LinkML gives ERROR to checks the table never lists (enum membership, designated type) and WARN to Recommended as listed; the table's INFERENCE type for TypeDesignator is not used, and abstract and deprecated checks are not run at all."
+ },
+ "NLML-21": {
+  "effect": "untestable",
+  "reason": "Editorial symbol slip in the notation of the Part 6 mapping table (& instead of ^ for atomic type instances); the notation is only used in the specification text and no tool reads or writes functional syntax (grep of linkml 1.12.1 and linkml-runtime 1.12.1 found none), so no input can show it.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "The wrong symbol appears only in specification notation that no tool reads, so it has no observable effect on software."
+ },
+ "NLML-23": {
+  "effect": "uniform",
+  "reason": null,
+  "input": {
+   "label": "slot item with range Item, inlined set on the slot, on the range class, or neither",
+   "text": "Container.item: range Item, inlined: true (or false)\nItem: identifier id, label\ndata: item: i1   or   item: {id: i1, label: x}\nvariant: 'inlined: true' written on class Item",
+   "file": "cases/n23_*.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate + gen-json-schema",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Uses the inlined setting of the slot: inlined=true accepts only an embedded object, inlined=false only a reference string; 'inlined' on a class is rejected as an unknown property.",
+    "output": "[ERROR] [n23_data_ref.yaml/0] 'i1' is not valid under any of the given schemas in /item\n[ERROR] [n23_data_obj.yaml/0] {'id': 'i1', 'label': 'x'} is not of type 'string', 'null' in /item\nTypeError: ClassDefinition.__init__() got an unexpected keyword argument 'inlined'",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml gen-pydantic models",
+    "version": "linkml 1.12.1, pydantic 2.14.4",
+    "behaviour": "Same: slot-level inlined decides whether the value is an Item object or a string.",
+    "output": "{'item': 'i1'} -> rejected: 1 validation error for Container item\n{'item': {'id': 'i1', 'label': 'x'}} -> Container(item=Item(id='i1', label='x'))\n{'item': 'i1'} -> Container(item='i1')",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "LinkML reads 'inlined' from the slot and does not accept it on the range class, so it silently uses the slot-level reading instead of the printed 'slot.range.inlined'."
+ },
+ "LINKML-O1": {
+  "effect": "untestable",
+  "reason": "The rule is a notation convention of the specification's own BNF for its functional syntax; no open-source parser for that syntax exists (grep of linkml 1.12.1 and linkml-runtime 1.12.1 found none), and writing one would be my own implementation, which does not count.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No real software parses the BNF for the functional syntax, so whether it accepts 'a,,b' cannot be observed."
+ },
+ "LINKML-O2": {
+  "effect": "untestable",
+  "reason": "Purely editorial: inconsistent variable and production names (r versus i, InstanceOfCollection versus CollectionInstance) in prose; no input can show it and no tool implements the path syntax.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Only names in the explanatory prose are inconsistent; nothing a program does depends on them."
+ },
+ "LINKML-O3": {
+  "effect": "untestable",
+  "reason": "The example is written in the functional instance syntax, for which no open-source parser exists (searched linkml 1.12.1 and linkml-runtime 1.12.1); the missing comma is a typo in that notation.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool reads the functional syntax, so the missing comma in the printed example cannot be run."
+ },
+ "LINKML-O4": {
+  "effect": "untestable",
+  "reason": "Purely editorial: a missing ']' and a typo (i1=j for i1=j1) in an informal identity table of the functional syntax; no tool implements that table.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Typos in a table of the abstract notation that no software uses."
+ },
+ "LINKML-O7": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "slot named with a dot, next to a slot i whose value has a slot height",
+   "text": "Person:\n    tree_root: true\n    attributes:\n      id:\n        identifier: true\n      i.height:\n        range: Measurement\n        description: a slot whose name contains a dot (PN_LOCAL allows this)\n      i:\n        range: Measurement\n  Measurement:\n    attributes:\n      unit: {}\n\ndata: id: p1 / i.height: {unit: cm}",
+   "file": "cases/o7_dotted.yaml, cases/o7_data.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml-validate / SchemaView / gen-pydantic",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1, pydantic 2.14.4",
+    "behaviour": "Accept 'i.height' as one slot name; data with that key validates, and it is not read as i then height.",
+    "output": "No issues found\n[('id', 'string'), ('i.height', 'Measurement'), ('i', 'Measurement')]\n[ERROR] [o7_data_nested.yaml/0] Additional properties are not allowed ('height' was unexpected) in /i\nPerson(id='p1', i_height=Measurement(unit='cm'), i=None)",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml gen-python",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Writes the slot as 'i.height: ...' in a Python class, which Python reads as an attribute path, so the generated module cannot be imported.",
+    "output": "86:    i.height: Optional[Union[dict, \"Measurement\"]] = None\nNameError: name 'i' is not defined. Did you mean: 'id'?",
+    "cluster": "B"
+   }
+  ],
+  "follows_text": "A",
+  "difference": "The validator, schema reader and pydantic generator treat a dotted name as one name, while the Python generator breaks on it.",
+  "summary": "Dotted element names are legal, as the PN_LOCAL rule says, and most LinkML tools take them as one name; the Python generator fails on them, but that is a code-generation problem, not a test of the path syntax itself, which no tool implements."
+ },
+ "LINKML-O8": {
+  "effect": "none",
+  "reason": null,
+  "input": {
+   "label": "Measurement with unit as an enum UnitCode (value cm) or as a plain string",
+   "text": "Measurement(value=170.2, unit=cm)\nschema A: unit range UnitCode (enum)\nschema B: unit range string",
+   "file": "cases/o8_enum.yaml, cases/o8_string.yaml, cases/o8_data.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml gen-python + loaders",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Enum and string schemas both load the data, and both write unit as plain text cm; only the in-memory type differs (an enum object versus a string).",
+    "output": "type of i.height.unit value: UnitCode | str: cm | == 'cm': True\njson: {\"value\": 170.2, \"unit\": \"cm\"}\ntype of i.height.unit value: extended_str | str: cm | == 'cm': True\njson: {\"value\": 170.2, \"unit\": \"cm\"}",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml gen-pydantic",
+    "version": "linkml 1.12.1, pydantic 2.14.4",
+    "behaviour": "Both versions accept the same data and give the same output.",
+    "output": "pydantic unit: 'cm' | dump: {'value': '170.2', 'unit': 'cm'}",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": null,
+  "difference": null,
+  "summary": "Whether the unit is an enum value or a string, the data and its JSON form are identical, so the example's mismatch between String^\"cm\" and UnitCode[\"cm\"] does not affect software."
+ },
+ "LINKML-O9": {
+  "effect": "untestable",
+  "reason": "No open-source implementation of the instance path accessor (positional [0] versus identifier lookup) exists: the grep of linkml 1.12.1 and linkml-runtime 1.12.1 found no evaluator, and other path languages such as JSONPath are different specifications.",
+  "input": null,
+  "impls": [],
+  "follows_text": null,
+  "difference": null,
+  "summary": "No tool evaluates this path syntax, so the conflict between the rule (identifier) and the example (position) cannot be run."
+ },
+ "LINKML-O12": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "Person with the slots listed in the functional form of the complete example, with only the slots that form defines",
+   "text": "Person slots: id, name, height, age, knows, job\nslots defined: id, name, occupation, date_of_birth, knows\n(YAML form: Person slots id, name, height, date_of_birth, occupation, knows, all defined)",
+   "file": "cases/o12_functional_form.yaml, cases/o12_yaml_form.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml SchemaView / gen-json-schema / gen-pydantic",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "The YAML form loads. The functional form is rejected: height, age and job are not defined.",
+    "output": "ValueError: No such slot height as an attribute of Person ancestors or as a slot definition in the schema\n  height NOT defined\n  age NOT defined",
+    "cluster": "A"
+   },
+   {
+    "tool": "linkml gen-python and linkml-lint",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "Also reject the functional form: unknown slot height, and three 'slot not found' errors.",
+    "output": "ValueError: File \"o12_functional_form.yaml\", line 14, col 11 Class \"Person\" - unknown slot: \"height\"\n  error    Slot 'age' from class 'Person' not found in schema 'slots' declaration.  (no_undeclared_slots)\n  error    Slot 'job' from class 'Person' not found in schema 'slots' declaration.  (no_undeclared_slots)",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "Read as printed, the example schema's functional form uses slots it never defines, and LinkML tools reject it, while the YAML form of the same example loads once its elisions are filled in."
+ },
+ "LINKML-O13": {
+  "effect": "follows",
+  "reason": null,
+  "input": {
+   "label": "same schema with prefix schema written without and with a final slash",
+   "text": "prefixes:\n  schema: http://schema.org     (functional form)\n  schema: http://schema.org/    (YAML form)\nclass Person with class_uri schema:Person, slot name with slot_uri schema:name",
+   "file": "cases/o13_prefix_noslash.yaml, cases/o13_prefix_slash.yaml"
+  },
+  "impls": [
+   {
+    "tool": "linkml (SchemaView, gen-owl, gen-jsonld-context)",
+    "version": "linkml 1.12.1 / linkml-runtime 1.12.1",
+    "behaviour": "With the prefix as in the functional form, schema:Person expands to http://schema.orgPerson; with the YAML form it expands to http://schema.org/Person.",
+    "output": "SchemaView.get_uri(Person, expand=True): http://schema.orgPerson\nhttp://example.org/organization/Person http://www.w3.org/2004/02/skos/core#exactMatch http://schema.orgPerson\nSchemaView.get_uri(Person, expand=True): http://schema.org/Person",
+    "cluster": "A"
+   },
+   {
+    "tool": "rdflib JSON-LD parser on the generated context",
+    "version": "rdflib 7.6.0",
+    "behaviour": "Produces the same glued name http://schema.orgname and http://schema.orgPerson for the no-slash prefix, and the correct names for the slash prefix.",
+    "output": "http://example.org/p1 http://schema.orgname Alex\nhttp://example.org/p1 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.orgPerson\nhttp://example.org/p1 http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://schema.org/Person",
+    "cluster": "A"
+   }
+  ],
+  "follows_text": "A",
+  "difference": null,
+  "summary": "The tools use the prefix exactly as written, so the functional form's 'http://schema.org' gives broken names like http://schema.orgPerson, while the YAML form gives http://schema.org/Person."
+ }
+}

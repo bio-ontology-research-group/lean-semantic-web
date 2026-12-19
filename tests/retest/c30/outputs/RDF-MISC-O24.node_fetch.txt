@@ -1,0 +1,4 @@
+GET /cr-plain
+   node fetch (undici) -> status 200 final /customer-relations?page1 body "FINAL PAGE\n"
+GET /cr-bracket
+   node fetch (undici) -> status 200 final /%3Chttp://127.0.0.1:33414/customer-relations?page1%3E body "FINAL PAGE\n"

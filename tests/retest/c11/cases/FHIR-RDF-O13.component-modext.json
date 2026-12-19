@@ -1,0 +1,1 @@
+{"resourceType":"Observation","id":"c1","status":"final","code":{"text":"x"},"component":[{"code":{"text":"first"}},{"code":{"text":"second"},"modifierExtension":[{"url":"http://example.org/fhir/StructureDefinition/anti-component","valueBoolean":true}]}]}

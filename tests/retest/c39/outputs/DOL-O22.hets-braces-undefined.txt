@@ -1,0 +1,8 @@
+Reading file file://<work>/cases/o22c.dol
+Analyzing library o22c
+Downloading Undefined ...
+*** Error:
+file does not exist: <work>/newdefects/new-dol-geo/libs/usr/lib/hets/hets-lib/Undefined.env
+no input found for: Undefined
+hets-server: user error (Stopped due to errors)
+exit=1

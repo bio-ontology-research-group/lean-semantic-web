@@ -1,0 +1,18 @@
+##### Example 4
+--- rdflib
+OK 31 triples
+--- jena-riot
+exit 0
+--- raptor
+##### Example 5
+--- rdflib
+OK 30 triples
+--- jena-riot
+exit 0
+--- raptor
+##### Example 6
+--- rdflib
+OK 16 triples
+--- jena-riot
+exit 0
+--- raptor

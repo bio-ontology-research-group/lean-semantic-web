@@ -1,0 +1,3 @@
+@prefix : <http://example.org/> .
+# a comment line
+Add { :a :seen "yes" } . # trailing comment

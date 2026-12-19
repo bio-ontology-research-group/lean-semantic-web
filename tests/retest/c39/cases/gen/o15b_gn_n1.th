@@ -1,0 +1,6 @@
+%prefix(: <file://./cases/o15b.dol?>)%
+logic CASL.Atom
+spec gn_n1 =
+pred p : ()
+
+. p %(Ax_0)%

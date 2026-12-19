@@ -1,0 +1,19 @@
+##### simple.json: {"items": {"i1": "x1", "i2": "x2"}}
+--- linkml-validate
+No issues found
+loaded: {'i1': ('i1', 'x1'), 'i2': ('i2', 'x2')}
+##### compact.json: {"items": {"i1": {"v": "x1"}, "i2": {"v": "x2"}}}
+--- linkml-validate
+No issues found
+loaded: {'i1': ('i1', 'x1'), 'i2': ('i2', 'x2')}
+##### expanded.json: {"items": {"i1": {"id": "i1", "v": "x1"}, "i2": {"id": "i2", "v": "x2"}}}
+--- linkml-validate
+No issues found
+loaded: {'i1': ('i1', 'x1'), 'i2': ('i2', 'x2')}
+##### list.json: {"items": [{"id": "i1", "v": "x1"}, {"id": "i2", "v": "x2"}]}
+--- linkml-validate
+[ERROR] [list.json/0] [{'id': 'i1', 'v': 'x1'}, {'id': 'i2', 'v': 'x2'}] is not of type 'object', 'null' in /items
+loaded: {'i1': ('i1', 'x1'), 'i2': ('i2', 'x2')}
+##### simple3.json (class with id + two more slots): {"items": {"i1": "x1"}}
+[ERROR] [simple3.json/0] 'x1' is not valid under any of the given schemas in /items/i1
+loaded: {'i1': ('i1', 'x1', None)}

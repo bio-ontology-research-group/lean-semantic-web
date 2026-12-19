@@ -1,0 +1,2 @@
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?m WHERE { ?x dqv:isMeasurementOf ?m . FILTER NOT EXISTS { ?m a dqv:Metric } }

@@ -1,0 +1,16 @@
+%prefix(: <file://./cases/o21d.dol?>)%
+logic OWL.ELQLRL-ALC
+spec P3 =
+Prefix: : <file://o21d.dol?>
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+
+Ontology:
+
+Class: Female
+
+Class: Person
+
+Class: Woman

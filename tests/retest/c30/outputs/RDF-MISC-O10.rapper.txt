@@ -1,0 +1,16 @@
+== O10_ex21_printed.trig
+rapper: Parsing URI file://./cases/O10_ex21_printed.trig with parser trig and base URI http://b/
+rapper: Serializing with serializer nquads and base URI http://b/
+rapper: Error -  - The namespace prefix in "rdfex:Property" was not declared.
+rapper: Error - URI http://b/:5 - Failed to convert qname rdfex:Property to URI
+rapper: Error - URI http://b/:5 - syntax error, unexpected end of file
+rapper: Failed to parse file O10_ex21_printed.trig trig content
+exit=139
+== O10_ex21_rdf.trig
+rapper: Parsing URI file://./cases/O10_ex21_rdf.trig with parser trig and base URI http://b/
+rapper: Serializing with serializer nquads and base URI http://b/
+rapper: Parsing returned 3 triples
+<http://example.org/voc#g> <http://example.org/voc#quotes> "ex:a  ex:b  []"^^<http://example.org/voc#turtle> .
+<http://example.org/voc#b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> <http://example.org/voc#g> .
+<http://example.org/voc#a> <http://example.org/voc#b> _:x <http://example.org/voc#g> .
+exit=0

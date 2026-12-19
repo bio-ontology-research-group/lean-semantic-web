@@ -1,0 +1,9 @@
+library o13b
+logic OWL serialization Manchester
+ontology O =
+  Prefix: : <http://example.org/o13#>
+  Ontology:
+  Class: A
+  Class: B SubClassOf: A
+end
+ontology T1 = O with translation OWL22CASL

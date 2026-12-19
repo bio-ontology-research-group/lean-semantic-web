@@ -1,0 +1,7 @@
+identity: "\x00hi"
+base256emoji: "🚀😴🌟"
+base16: "f6869"
+decode "\x00hi": identity -> hex 6869 text "hi"
+decode "🚀😴🌟": base256emoji -> hex 6869 text "hi"
+emoji prefix as Go constant: 128640 (U+1F680), UTF-8 bytes of encoded prefix: 4
+identity constant: 0

@@ -1,0 +1,20 @@
+canonical N-Quads (RDFC-1.0, before relabelling), first 3 lines:
+<https://example.org/s> <https://example.org/v#p> _:c14n0 .
+<https://example.org/s> <https://example.org/v#p> _:c14n1 .
+<https://example.org/s> <https://example.org/v#p> _:c14n2 .
+
+O27 library output after relabelling, in the order returned:
+<https://example.org/s> <https://example.org/v#p> _:u6JH2rvNyRZ_5MU7-vAqQ_UEz0qy
+<https://example.org/s> <https://example.org/v#p> _:uRJcc11cdzN0LZV7gXRKPC9pakpe
+<https://example.org/s> <https://example.org/v#p> _:uRMvGjPnRaoApIAu7tRWUILZSKTy
+<https://example.org/s> <https://example.org/v#p> _:uakLPSzjx08BM0_SxvdwP5r5HPKN
+<https://example.org/s> <https://example.org/v#p> _:ubnuAb0C5tdIUFcogVHFcTFLcGw3
+<https://example.org/s> <https://example.org/v#p> _:uh6TOgXUJ7o5ef_XiEO_nWrahE8h
+_:u6JH2rvNyRZ_5MU7-vAqQ_UEz0qy8KlcDGh8nMfNlops <https://example.org/v#q> "b" .
+_:uRJcc11cdzN0LZV7gXRKPC9pakpejGBz5UI5cg3e1zi0 <https://example.org/v#q> "c" .
+_:uRMvGjPnRaoApIAu7tRWUILZSKTy0mO-fw-5Z9C-Hs3w <https://example.org/v#q> "e" .
+_:uakLPSzjx08BM0_SxvdwP5r5HPKN-D9FtkLiXb8JCBv4 <https://example.org/v#q> "a" .
+_:ubnuAb0C5tdIUFcogVHFcTFLcGw3DufemO2JBp8m9Gsc <https://example.org/v#q> "f" .
+_:uh6TOgXUJ7o5ef_XiEO_nWrahE8hSzu7Fg2Xf4F2Qewk <https://example.org/v#q> "d" .
+O27 library output is sorted after relabelling: true
+O27 same line order as before relabelling (ignoring the label text): false

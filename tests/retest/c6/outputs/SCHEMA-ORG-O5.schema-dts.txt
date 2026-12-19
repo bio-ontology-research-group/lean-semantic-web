@@ -1,0 +1,11 @@
+# schema-dts 2.1.0, tsc 7.1.2, file cases/ts/o5.ts (lines without an error line are accepted)
+     1	import type { OpeningHoursSpecification } from "schema-dts";
+     2	const a: OpeningHoursSpecification = { "@type": "OpeningHoursSpecification", opens: "08:00:00" };
+     3	const b: OpeningHoursSpecification = { "@type": "OpeningHoursSpecification", opens: "08:00:00.5Z" };
+     4	const c: OpeningHoursSpecification = { "@type": "OpeningHoursSpecification", closes: "24:00:00" };
+     5	const d: OpeningHoursSpecification = { "@type": "OpeningHoursSpecification", closes: "25:61:99" };
+     6	const e: OpeningHoursSpecification = { "@type": "OpeningHoursSpecification", closes: "late in the evening" };
+     7	const f: OpeningHoursSpecification = { "@type": "OpeningHoursSpecification", closes: 17 };
+# tsc output:
+o5.ts(7,78): error TS2322: Type 'number' is not assignable to type 'SchemaValue<string, "closes"> | undefined'.
+# (end; exit as above)

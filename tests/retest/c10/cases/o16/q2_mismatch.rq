@@ -1,0 +1,2 @@
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+SELECT ?holder ?m ?computedOn WHERE { ?holder dqv:hasQualityMeasurement ?m . ?m dqv:computedOn ?computedOn . FILTER(?holder != ?computedOn) }

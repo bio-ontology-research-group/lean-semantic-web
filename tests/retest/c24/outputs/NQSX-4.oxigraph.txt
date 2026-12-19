@@ -1,0 +1,9 @@
+Accept: application/sparql-results+json
+HTTP/1.1 200 OK
+content-type: application/sparql-results+json
+Accept: application/sparql-results+json;version=1.2
+HTTP/1.1 200 OK
+content-type: application/sparql-results+json
+Accept: application/sparql-results+json;version=9.9
+HTTP/1.1 200 OK
+content-type: application/sparql-results+json

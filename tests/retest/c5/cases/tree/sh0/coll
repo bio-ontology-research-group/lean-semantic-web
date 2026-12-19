@@ -1,0 +1,4 @@
+@prefix tree: <https://w3id.org/tree#> . @prefix ldes: <https://w3id.org/ldes#> . @prefix ex: <http://example.org/> . @prefix dct: <http://purl.org/dc/terms/> . @prefix sh: <http://www.w3.org/ns/shacl#> .
+<http://localhost:3157/sh0/coll> a ldes:EventStream ; tree:view <http://localhost:3157/sh0/page>  .
+<http://localhost:3157/sh0/S1> a sh:NodeShape ; sh:property [ sh:path ex:a ] .
+<http://localhost:3157/sh0/S2> a sh:NodeShape ; sh:property [ sh:path ex:b ] .

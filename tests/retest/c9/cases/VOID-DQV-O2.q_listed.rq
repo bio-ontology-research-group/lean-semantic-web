@@ -1,0 +1,2 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?d WHERE { ?d dcterms:license <http://www.opendatacommons.org/licenses/pddl/> }

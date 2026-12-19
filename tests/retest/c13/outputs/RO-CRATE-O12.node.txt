@@ -1,0 +1,2 @@
+input 2020-04-09T13:09:21+01:00Z | node Date.parse -> NaN Invalid Date
+input 2020-04-09T13:09:21+01:00 | node Date.parse -> 1586434161000 Thu Apr 09 2020 15:09:21 GMT+0300 (Arabian Standard Time)

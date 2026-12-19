@@ -1,0 +1,26 @@
+## cases/PROV-N-O3.default_first.provn
+-- PROV-N out
+document
+default <http://example.org/default/>
+prefix ex <http://example.org/>
+entity(ex:foo)
+entity(bar)
+endDocument
+
+-- PROV-JSON out
+{
+  "prefix" : {
+    "default" : "http://example.org/default/",
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "ex" : "http://example.org/"
+  },
+  "entity" : {
+    "ex:foo" : { },
+    "bar" : { }
+  }
+}
+## cases/PROV-N-O3.ex37.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:2 mismatched input 'default' expecting {'endDocument', 'bundle', 'entity', 'activity', 'wasGeneratedBy', 'used', 'wasStartedBy', 'wasEndedBy', 'wasInvalidatedBy', 'wasInformedBy', 'agent', 'wasAttributedTo', 'wasAssociatedWith', 'actedOnBehalfOf', 'wasDerivedFrom', 'wasInfluencedBy', 'alternateOf', 'specializationOf', 'mentionOf', 'prov:derivedByInsertionFrom(', 'prov:derivedByRemovalFrom(', 'prov:hadDictionaryMember(', 'hadMember', DIGITS, PREFX, QUALIFIED_NAME}
+## cases/PROV-N-O3.prefix_first.provn
+ERROR ProvNSyntaxException: Invalid PROV-N in <unknown>: line 3:2 mismatched input 'default' expecting {'endDocument', 'bundle', 'entity', 'activity', 'wasGeneratedBy', 'used', 'wasStartedBy', 'wasEndedBy', 'wasInvalidatedBy', 'wasInformedBy', 'agent', 'wasAttributedTo', 'wasAssociatedWith', 'actedOnBehalfOf', 'wasDerivedFrom', 'wasInfluencedBy', 'alternateOf', 'specializationOf', 'mentionOf', 'prov:derivedByInsertionFrom(', 'prov:derivedByRemovalFrom(', 'prov:hadDictionaryMember(', 'hadMember', DIGITS, PREFX, QUALIFIED_NAME}

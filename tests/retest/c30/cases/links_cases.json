@@ -1,0 +1,19 @@
+{
+ "O8": [
+  "<http://example.org/t>; rel=\"x\"; rev=\"made\"",
+  "<http://example.org/t>; rev=\"made\""
+ ],
+ "O13": [
+  "<http://example.org/t>",
+  "<http://example.org/t>; rel=\"\"",
+  "<http://example.org/t>; rel=\"   \"",
+  "<http://example.org/t>; title=\"no relation\"",
+  "<http://example.org/t>; rel=\"next  prev\""
+ ],
+ "O22": [
+  "<http://example.org/netWorth/nw1/assetContainer/?pageSortOrder>; rel=\"prev\""
+ ],
+ "O23": [
+  "<http://example.org/customer-relations?resumebefore=GlenWSmith>; rel=\"next\""
+ ]
+}

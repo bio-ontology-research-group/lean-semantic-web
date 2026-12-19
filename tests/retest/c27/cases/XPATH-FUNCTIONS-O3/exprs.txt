@@ -1,0 +1,8 @@
+xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')
+xs:dayTimeDuration('P1D') div xs:dayTimeDuration('PT8H')
+xs:dayTimeDuration('PT10H') div 2
+xs:dayTimeDuration('PT10H') * 2
+(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:decimal
+(xs:dayTimeDuration('PT10H') div xs:dayTimeDuration('PT2H')) instance of xs:dayTimeDuration
+(xs:dayTimeDuration('PT10H') div 2) instance of xs:dayTimeDuration
+xs:dayTimeDuration('PT1S') div xs:dayTimeDuration('PT3S')

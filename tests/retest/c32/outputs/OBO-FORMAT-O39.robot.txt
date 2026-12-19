@@ -1,0 +1,34 @@
+## ROBOT convert obo->obo
+org.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863898698163979
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.functional.parser.OWLFunctionalSyntaxOWLParser@1bcf67e8
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.functional.parser.OWLFunctionalSyntaxOWLParser@1bcf67e8
+    Stack trace:
+cat: tmp/O39_rt.obo: No such file or directory
+## ROBOT convert obo->ofn
+org.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863899773404429
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+1) org.semanticweb.owlapi.functional.parser.OWLFunctionalSyntaxOWLParser@1bcf67e8
+
+
+Detailed logs:
+--------------------------------------------------------------------------------
+Parser: org.semanticweb.owlapi.functional.parser.OWLFunctionalSyntaxOWLParser@1bcf67e8
+    Stack trace:
+ugrep: warning: tmp/O39.ofn: No such file or directory
+## ROBOT obo->obo O39_single_axiom
+org.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863907856444272
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+sed: can't read tmp/O39_single_axiom.rt.obo: No such file or directory
+## ROBOT obo->obo O39_split_full_iri
+org.obolibrary.obo2owl.OwlStringTools$OwlStringException: org.semanticweb.owlapi.io.UnparsableOntologyException: Problem parsing owlapi:ontology4863908955970567
+Could not parse ontology.  Either a suitable parser could not be found, or parsing failed.  See parser logs below for explanation.
+The following parsers were tried:
+sed: can't read tmp/O39_split_full_iri.rt.obo: No such file or directory

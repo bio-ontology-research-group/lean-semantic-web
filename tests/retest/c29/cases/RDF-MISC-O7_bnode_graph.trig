@@ -1,0 +1,4 @@
+@prefix : <http://example.org/> .
+:s :p :o .
+_:g { :a :b :c . }
+:named { :d :e :f . }

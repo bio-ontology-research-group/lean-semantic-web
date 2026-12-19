@@ -1,0 +1,16 @@
+{ "@context": {
+      "CreativeWork": "http://schema.org/CreativeWork",
+      "description": "http://schema.org/description",
+      "conformsTo": "http://purl.org/dc/terms/conformsTo",
+      "about": "http://schema.org/about"
+  },
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "description": "RO-Crate Metadata Descriptor (this file)",
+      "conformsTo": {"@id": "https://w3id.org/ro/crate/1.2"},
+      "about": {"@id": "./"}
+    }
+  ]
+}

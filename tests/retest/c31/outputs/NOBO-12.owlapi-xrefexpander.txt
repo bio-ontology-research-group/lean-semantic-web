@@ -1,0 +1,28 @@
+=== main document
+format-version: 1.2
+treat-xrefs-as-is_a: MA
+ontology: t12
+treat-xrefs-as-has-subclass: HP
+
+[Term]
+id: HP:0000009
+name: hp9
+
+[Term]
+id: MA:0000007
+name: ma7
+
+[Term]
+id: T:0000001
+name: parent
+xref: HP:0000009
+
+[Term]
+id: T:0000002
+name: other
+xref: MA:0000007
+
+
+=== imported (generated) document, header: Frame(null ontology( t12/xref_expansions))
+term frame: Frame(HP:0000009 is_a( T:0000001))
+term frame: Frame(T:0000002 is_a( MA:0000007))

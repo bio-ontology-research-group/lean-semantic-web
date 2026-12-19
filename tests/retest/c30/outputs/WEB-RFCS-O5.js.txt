@@ -1,0 +1,28 @@
+[O5] TEMPLATE {?k*}  VARS {"k":{"a/b":"1"}}
+   url-template     : "?a%2Fb=1"
+   uri-templates    : "?a%2Fb=1"
+   uri-template-lite: "?a%2Fb=1"
+[O5] TEMPLATE {.k*}  VARS {"k":{"a/b":"1"}}
+   url-template     : ".a%2Fb=1"
+   uri-templates    : ".a%2Fb=1"
+   uri-template-lite: ".a%2Fb=1"
+[O5] TEMPLATE {/k*}  VARS {"k":{"a/b":"1"}}
+   url-template     : "/a%2Fb=1"
+   uri-templates    : "/a%2Fb=1"
+   uri-template-lite: "/a%2Fb=1"
+[O5] TEMPLATE {k*}  VARS {"k":{"a/b":"1"}}
+   url-template     : "a%2Fb=1"
+   uri-templates    : "a%2Fb=1"
+   uri-template-lite: "a%2Fb=1"
+[O5] TEMPLATE {+k*}  VARS {"k":{"a/b":"1"}}
+   url-template     : "a%2Fb=1"
+   uri-templates    : "a/b=1"
+   uri-template-lite: "a/b=1"
+[O5] TEMPLATE {;k*}  VARS {"k":{"a/b":"1"}}
+   url-template     : ";a%2Fb=1"
+   uri-templates    : ";a%2Fb=1"
+   uri-template-lite: ";a%2Fb=1"
+[O5] TEMPLATE {?k*}  VARS {"k":{"a b":"1"}}
+   url-template     : "?a%20b=1"
+   uri-templates    : "?a%20b=1"
+   uri-template-lite: "?a%20b=1"

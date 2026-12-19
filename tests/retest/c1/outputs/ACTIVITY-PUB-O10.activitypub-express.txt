@@ -1,0 +1,10 @@
+==== ACTIVITY-PUB-O7 / O10: Example 15 note wrapped into a Create (what ids and published does the server give?) ====
+ POST -> 201 Location: https://localhost/s/6b264978db285c394ed5b306
+ Create id        : https://localhost/s/6b264978db285c394ed5b306
+ object id        : https://localhost/o/6b264978db285c394ed5b304
+ actor            : {"id":"https://localhost/u/alice","type":"Person","inbox":"https://localhost/inbox/alice","publicKey":{"id":"https://localhost/u/alice#main-key","owner":"https://localhost/u/alice","publicKeyPem":"-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsExBMBKL3kQLbm7tIFT0\n7zITL6OPMUH7TAbe9o2VZhALHoLgbojW8vwKctKq6ZLf78eJKtYsyTtjDjex9OXw\nV4Oxdf3x7TbMXaBAYfwD530Bku+BpE+7EFGttz2EciMmHrgsEV8BDmTjy4fpD5zq\nIIx02m0f0/1z0LV5NvUO6G7QTjPgl1vPiflCOewsG1n5IO7tJYaFcfbN6vJ1KKxo\nTVO9pnotVv6Armes1J5zM2f0dIt3/z1gOK1RoUWXNIyBWjVNVJuXBlPHZR8c7IBB\nRblfpb9jYJnHSIdpdRTuFLw13UavI1mlMQpb8lQFS7N/NMvbHAXYpyLLuiKrHPmI\nSi1cdwkjJykFVm7O1cPuTRT8Z6YmQKCt4TmyoQx77j/LWDKIUSFpqVX11Bl1hXab\ndR7MeHTff9FSQORWh19QUAbAtwG0xblCBTxwiqT+1hRGM8M3ZcdhvrqYSDySUFHu\nHeFbY2gaWn2Zf2q+5veJbKaUXzvScW5Zh8r624WlRe/4IelOpjLQ2/WqQz18YNnP\nCCkq6moKsOuTMY37NnOohNKGDpKw4dbPIcgMCZRPuw22yQkyI9iP9FrrNhNw16Nt\nmWn/gNEdtkWHcYisp/gZePPJdF2SzyR6LoI/Xsm2Gg0m8NlptQPE0PLN9SbVNgxE\nb6e802kZT+apCDVdTe0BthcCAwEAAQ==\n-----END PUBLIC KEY-----\n"},"endpoints":{"id":"https://localhost/u/alice#endpoints","proxyUrl":"https://localhost/proxy"},"followers":"https://localhost/followers/alice","following":"https://localhost/following/alice","liked":"https://localhost/liked/alice","name":"Alice","outbox":"https://localhost/outbox/alice","preferredUsername":"alice","summary":"alice"}
+ Create published : 2026-12-19T09:08:08.861Z | object published: 2015-02-10T15:04:55Z
+ Create to/cc     : "https://example.org/~john/" ["https://example.com/~erik/followers","as:Public"]
+ hosts of Create id and object id equal: true | actor id: https://localhost/u/alice
+ ids are under the actor path /u/alice: false false
+

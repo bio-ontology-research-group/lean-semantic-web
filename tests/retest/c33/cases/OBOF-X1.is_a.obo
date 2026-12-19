@@ -1,0 +1,12 @@
+format-version: 1.4
+ontology: t
+treat-xrefs-as-is_a: HP
+
+[Term]
+id: T:0000001
+name: local A
+xref: HP:0000009
+
+[Term]
+id: HP:0000009
+name: hp B

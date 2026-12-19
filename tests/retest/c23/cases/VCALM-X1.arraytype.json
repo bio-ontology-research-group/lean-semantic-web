@@ -1,0 +1,1 @@
+{"query": [{"type": ["QueryByExample"], "credentialQuery": {"reason": "r", "example": {"type": "UniversityDegreeCredential"}}}], "challenge": "c", "domain": "d"}

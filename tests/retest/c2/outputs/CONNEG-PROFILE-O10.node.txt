@@ -1,0 +1,15 @@
+## L1: <http://example.org/r/a.ttl>; rel="alternate"; profile=urn:example:profile:x
+ http-link-header 2.0.0: [{"uri":"http://example.org/r/a.ttl","rel":"alternate","profile":"urn:example:profile:x"}]
+ parse-link-header: {"alternate":{"rel":"alternate","profile":"urn:example:profile:x","url":"http://example.org/r/a.ttl"}}
+## L2: <http://example.org/r/a.ttl>; rel="alternate"; profile="urn:example:profile:x"
+ http-link-header 2.0.0: [{"uri":"http://example.org/r/a.ttl","rel":"alternate","profile":"urn:example:profile:x"}]
+ parse-link-header: {"alternate":{"rel":"alternate","profile":"urn:example:profile:x","url":"http://example.org/r/a.ttl"}}
+## L3: <http://example.org/r/a.ttl>; rel="alternate"; profile=http://example.org/profile/x
+ http-link-header 2.0.0: [{"uri":"http://example.org/r/a.ttl","rel":"alternate","profile":"http://example.org/profile/x"}]
+ parse-link-header: {"alternate":{"rel":"alternate","profile":"http://example.org/profile/x","url":"http://example.org/r/a.ttl"}}
+## L4: <http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token=igsn-r1; anchor=<http://schema.igsn.org/description/1.0>
+ http-link-header 2.0.0: [{"uri":"http://www.w3.org/ns/dx/prof/Profile","rel":"type","token":"igsn-r1","anchor":"<http://schema.igsn.org/description/1.0>"}]
+ parse-link-header: {"type":{"rel":"type","token":"igsn-r1","anchor":"<http://schema.igsn.org/description/1.0>","url":"http://www.w3.org/ns/dx/prof/Profile"}}
+## L5: <http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="igsn r1"; anchor="http://schema.igsn.org/description/1.0"
+ http-link-header 2.0.0: [{"uri":"http://www.w3.org/ns/dx/prof/Profile","rel":"type","token":"igsn r1","anchor":"http://schema.igsn.org/description/1.0"}]
+ parse-link-header: {"type":{"rel":"type","token":"igsn r1","anchor":"http://schema.igsn.org/description/1.0","url":"http://www.w3.org/ns/dx/prof/Profile"}}

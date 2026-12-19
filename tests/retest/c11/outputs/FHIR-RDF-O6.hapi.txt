@@ -1,0 +1,3 @@
+## HAPI, XML value=1.5E10 and 185 -> Turtle
+                                                    fhir:Quantity.value  [ fhir:value  "185"^^xsd:decimal ]
+                                          fhir:Quantity.value  [ fhir:value  "1.5E10"^^xsd:decimal ]

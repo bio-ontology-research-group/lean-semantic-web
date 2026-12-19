@@ -1,0 +1,18 @@
+{
+    "@id": "https://raw.githubusercontent.com/UTS-eResearch/describo/v0.13.0/src/components/profiles/paradisec.describo.profile.json",
+    "@type": "File",
+    "name": "PARADISEC profile for Describo",
+    "encodingFormat": "application/json",
+    "conformsTo": {"@id": "https://github.com/UTS-eResearch/describo/wiki/dsp-index#profile-structure"}
+},
+{ 
+    "@id": "#hasSchema",
+    "@type": "ResourceDescriptor",
+    "hasRole": { "@id": "http://www.w3.org/ns/dx/prof/role/schema" },
+    "hasArtifact": {"@id": "https://raw.githubusercontent.com/UTS-eResearch/describo/v0.13.0/src/components/profiles/paradisec.describo.profile.json"}
+},
+{
+    "@id": "https://github.com/UTS-eResearch/describo/wiki/dsp-index#profile-structure",
+    "@type": "Profile",
+    "name": "Describo JSON profile"
+}

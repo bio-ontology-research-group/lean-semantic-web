@@ -1,0 +1,31 @@
+/req/geometry-extension/as 12
+/req/geometry-extension/feature-properties 2
+/req/geometry-extension/geojson-literal 13
+/req/geometry-extension/geojson-literal-empty 4
+/req/geometry-extension/geojson-literal-srs 4
+/req/geometry-extension/geometry-as-geojson-literal 5
+/req/geometry-extension/geometry-as-gml-literal 5
+/req/geometry-extension/geometry-as-kml-literal 5
+/req/geometry-extension/geometry-as-wkt-literal 4
+/req/geometry-extension/geometry-class 3
+/req/geometry-extension/geometry-collection-class 3
+/req/geometry-extension/geometry-properties 20
+/req/geometry-extension/gml-literal 9
+/req/geometry-extension/gml-literal-empty 4
+/req/geometry-extension/gml-profile 4
+/req/geometry-extension/kml-literal 13
+/req/geometry-extension/kml-literal-empty 4
+/req/geometry-extension/kml-literal-srs 4
+/req/geometry-extension/query-functions 6
+/req/geometry-extension/query-functions-non-sf 2
+/req/geometry-extension/sa-functions 3
+/req/geometry-extension/srid-function 3
+/req/geometry-extension/wkt-axis-order 4
+/req/geometry-extension/wkt-literal 13
+/req/geometry-extension/wkt-literal-default-srs 4
+/req/geometry-extension/wkt-literal-empty 4
+feature-properties core: 1
+geometry-extension/feature-properties: 2
+query-functions-non-sf: 2
+CTX:  Conformance class A.3: /conf/geometry-extension requirement /req/geometry-extension/geometry-class /req/geometry-extension/geometry-collection-class /req/geometry-extension/feature-properties /req/geometry-extension/geometry-properties /req/geometry-extension/query-functions /req/geometry-e
+CTX: t dataset Test-method-type Capabilities Reference Clause 10.6.2 Abstract test A.12 Identifier /conf/geometry-extension/feature-properties Requirement /req/geometry-extension/feature-properties Test purpose Check conformance with this requirement Test method Verify that queries involving the 

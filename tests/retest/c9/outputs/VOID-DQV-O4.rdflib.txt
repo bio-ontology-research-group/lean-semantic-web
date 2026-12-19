@@ -1,0 +1,4 @@
+rdflib 7.6.0
+rdflib RDF.DatatypeProperty -> AttributeError term 'DatatypeProperty' not in namespace 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
+## cases/void-deri-2022.ttl types of void:uriRegexPattern: ['http://www.w3.org/1999/02/22-rdf-syntax-ns#DatatypeProperty']
+## cases/void-lov-2011-03-06.n3 types of void:uriRegexPattern: ['http://www.w3.org/1999/02/22-rdf-syntax-ns#Property']

@@ -1,0 +1,3 @@
+== RDF12-SYNTAX-O19.a.ttl
+OK 1
+<http://a/s> <http://a/p> "xy�" .

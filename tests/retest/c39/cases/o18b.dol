@@ -1,0 +1,3 @@
+library o18b
+logic CASL
+spec reject = sort s end

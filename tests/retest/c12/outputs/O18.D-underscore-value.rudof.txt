@@ -1,0 +1,2 @@
+# rudof 0.3.45 schema=cases/fhir/mod.shex data=cases/O18-D-underscore-value.ttl node=<http://example.org/fhir/Observation/Obs123> shape=Observation
+│ <http://example.org/fhir/Observation/Obs123> │ <Observation> │ FAIL   │ Closed shape <Obser… │

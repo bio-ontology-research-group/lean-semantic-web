@@ -1,0 +1,7 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+<#AuthorTM> a rml:TriplesMap ;
+    rml:logicalTable [ rml:tableName "AUTHOR" ; ] ;
+    rml:subjectMap [ rml:template "http://example.org/person{ID}" ; ] ;
+    rml:predicateObjectMap [ rml:predicate ex:firstName ; rml:objectMap [ rml:reference "FNAME" ] ] .

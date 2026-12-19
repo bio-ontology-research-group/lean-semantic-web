@@ -1,0 +1,15 @@
+@base <http://example.com/mapping/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+ex:ConfidenceSource rml:source [ a rml:RelativePathSource ; rml:root rml:MappingDirectory ; rml:path "conf.csv" ] ; rml:referenceFormulation rml:CSV .
+<#innerTriplesMap>
+    a rml:AssertedTriplesMap;
+    rml:logicalSource ex:ConfidenceSource;
+    rml:subjectMap [ rml:template "http://example.com/{entity}" ];
+    rml:predicateObjectMap [ rml:predicate rdf:type; rml:objectMap [ rml:template "http://example.com/{class}" ] ].
+<#outerTriplesMap>
+    a rml:AssertedTriplesMap;
+    rml:logicalSource ex:ConfidenceSource;
+    rml:subjectMap [ rml:quotedTriplesMap <#innerTriplesMap> ];
+    rml:predicateObjectMap [ rml:predicate ex:confidence; rml:objectMap [ rml:reference "confidence" ] ].

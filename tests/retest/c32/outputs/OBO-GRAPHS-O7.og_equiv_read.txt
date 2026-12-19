@@ -1,0 +1,4 @@
+[member named equivalentNodesSets] obographs-python equivalentNodesSets: [('http://example.org/A', ['http://example.org/A', 'http://example.org/B'])]
+[member named equivalentNodesSets] fastobo frames: ['[Term] / id: http://example.org/A / equivalent_to: http://example.org/B / ', '[Term] / id: http://example.org/B / equivalent_to: http://example.org/A / ']
+[member named equivalenceSet] obographs-python equivalentNodesSets: []
+[member named equivalenceSet] fastobo frames: ['[Term] / id: http://example.org/A / ', '[Term] / id: http://example.org/B / ']

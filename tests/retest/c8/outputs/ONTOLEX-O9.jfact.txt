@@ -1,0 +1,24 @@
+### case a-nosense
+loaded cases/ONTOLEX-O9-a-nosense.ttl
+merged axioms=10 logical=7
+jfact consistent=true
+jfact entailed type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense = false
+jfact types(http://example.org/o9#m1)=[http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#OntoMap]
+### case b-twomaps
+loaded cases/ONTOLEX-O9-b-twomaps.ttl
+merged axioms=13 logical=10
+jfact consistent=false
+jfact ERROR in 'type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense': InconsistentOntologyException: Inconsistent ontology
+jfact ERROR in 'types http://example.org/o9#m1': InconsistentOntologyException: Inconsistent ontology
+### case c-twosenses
+loaded cases/ONTOLEX-O9-c-twosenses.ttl
+merged axioms=12 logical=9
+jfact consistent=false
+jfact ERROR in 'type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense': InconsistentOntologyException: Inconsistent ontology
+jfact ERROR in 'types http://example.org/o9#m1': InconsistentOntologyException: Inconsistent ontology
+### case d-samesense
+loaded cases/ONTOLEX-O9-d-samesense.ttl
+merged axioms=12 logical=9
+jfact consistent=true
+jfact entailed type http://example.org/o9#m1 http://example.org/o9#ExactlyOneSense = true
+jfact types(http://example.org/o9#m1)=[http://example.org/o9#ExactlyOneSense, http://www.w3.org/2002/07/owl#Thing, http://www.w3.org/ns/lemon/synsem#OntoMap]

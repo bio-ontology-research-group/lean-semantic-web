@@ -1,0 +1,23 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix sct: <http://snomed.info/id/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<http://example.org/fhir/MedicationRequest/MR321> a fhir:Observation;
+  fhir:nodeRole fhir:treeRoot;
+  fhir:extension (
+    [ fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/observation-bodyPosition"^^xsd:anyURI ] ;
+      fhir:value [
+        fhir:coding (
+          a sct:33586001;
+          fhir:system [ fhir:v "http://snomed.info/sct" ];
+          fhir:code [ fhir:v "33586001" ];
+          fhir:display [ fhir:v "Sitting position (finding)" ]
+        ) ] ]
+    [ fhir:url [ fhir:v "http://example.org/fhir/StructureDefinition/observation-delta"^^xsd:anyURI ] ;
+      fhir:value [
+        fhir:coding (
+          a sct:1250004;
+          fhir:system [ fhir:v "http://snomed.info/sct" ];
+          fhir:code [ fhir:v "1250004" ];
+          fhir:display [ fhir:v "Decreased (qualifier value)" ]
+        ) ] ]
+  ) .

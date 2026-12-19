@@ -1,0 +1,2 @@
+go version go1.24.4 linux/amd64
+go status 200 bytes 34 err=<nil> "milk\ncheese\nbread\nguacamole\nsoda\nc"

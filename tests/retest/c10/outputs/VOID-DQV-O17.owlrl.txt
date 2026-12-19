@@ -1,0 +1,15 @@
+asprinted.ttl
+  :onLanguage a owl:DatatypeProperty ? False
+  :onLanguage a owl:Class (punned)   ? False
+  dqv:Measurement a owl:Class        ? False
+  dqv:Measurement a rdfs:Class       ? False
+  owl:DataProperty a rdfs:Class      ? False
+  :mTwo a dqv:QualityMeasurement     ? True
+repaired.ttl
+  :onLanguage a owl:DatatypeProperty ? True
+  :onLanguage a owl:Class (punned)   ? False
+  dqv:Measurement a owl:Class        ? False
+  dqv:Measurement a rdfs:Class       ? False
+  owl:DataProperty a rdfs:Class      ? False
+  :mTwo a dqv:QualityMeasurement     ? True
+rdflib OWL namespace: term 'DataProperty' not in namespace 'http://www.w3.org/2002/07/owl#'

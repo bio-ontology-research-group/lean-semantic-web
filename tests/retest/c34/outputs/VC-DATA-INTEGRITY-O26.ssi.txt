@@ -1,0 +1,8 @@
+== ssi_ecdsa_sd_2023_signature
+proofValue produced by ssi: u2V0AhVhAkWKMO8zpRmfcUMk...  (first character 'u', length 1596)
+proofValue in the specification's example: u2V0AhVhAkWKMO8zpRmfcUMk...
+whole signed document identical to the specification's example output: true
+== ssi_ecdsa_rdfc_2019_p256_signature
+proofValue produced by ssi: z4KKHqaD4F7GHyLA6f3wK9Eh...  (first character 'z', length 89)
+proofValue in the specification's example: z4KKHqaD4F7GHyLA6f3wK9Eh...
+whole signed document identical to the specification's example output: true

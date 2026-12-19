@@ -1,0 +1,13 @@
+### rdflib 7.6.0
+# q1
+measurement_exactMatchAltLabelEnDataset1
+measurement_exactMatchAltLabelEnDataset2
+measurement_exactMatchAltLabelItDataset1
+measurement_exactMatchAltLabelItDataset2
+measurement_exactMatchPrefLabelItDataset1
+measurement_exactMatchprefLabelItDataset2
+# q2
+measurement_exactMatchAltLabelEn
+measurement_exactMatchAltLabelIt
+measurement_exactMatchPrefLabelEn
+measurement_exactMatchPrefLabelIt

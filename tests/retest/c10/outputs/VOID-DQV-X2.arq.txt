@@ -1,0 +1,13 @@
+### Jena ARQ 3.13.1
+# void-lov-2011-03-06.n3
+?term	?comment
+<http://rdfs.org/ns/void#TechnicalFeature>	"A technical feature of a void:Dataset, such as a supported RDF serialization format."
+<http://rdfs.org/ns/void#uriSpace>	"A URI that is a common string prefix of all the entity URIs in a void:Dataset."
+typo literals:
+?s	?o
+# void-deri-2022.ttl
+?term	?comment
+<http://rdfs.org/ns/void#TechnicalFeature>	"A technical feature of a void:Dataset, such as a supported RDF serialization format."
+<http://rdfs.org/ns/void#uriSpace>	"A URI that is a common string prefix of all the entity URIs in a void:Dataset."
+typo literals:
+?s	?o

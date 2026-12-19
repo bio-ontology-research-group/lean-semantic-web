@@ -1,0 +1,30 @@
+LWSD — Linked Web Storage Daemon
+storage: http://localhost:3126/lws/
+Using persisted TOKEN_SECRET at ~/.jss/token.secret (set TOKEN_SECRET env var to override).
+oidc-provider WARNING: Unsupported runtime. Use Node.js v22.x LTS, or a later LTS release.
+{"level":30,"time":1797670550961,"pid":1276556,"hostname":"user-office","msg":"plugin lws reserved /.well-known/lws-configuration/lws [GET, HEAD, OPTIONS]"}
+{"level":30,"time":1797670550962,"pid":1276556,"hostname":"user-office","msg":"plugin lws reserved /.well-known/oauth-protected-resource/lws [GET, HEAD, OPTIONS]"}
+{"level":30,"time":1797670550969,"pid":1276556,"hostname":"user-office","msg":"lws plugin: storage root ./lwsdata/lws-data, page size 100"}
+{"level":30,"time":1797670550969,"pid":1276556,"hostname":"user-office","msg":"plugin lws active at /lws"}
+{"level":30,"time":1797670550973,"pid":1276556,"hostname":"user-office","msg":"remoteStorage enabled for user: me"}
+{"level":30,"time":1797670550982,"pid":1276556,"hostname":"user-office","msg":"Server listening at http://[::1]:3126"}
+{"level":30,"time":1797670550983,"pid":1276556,"hostname":"user-office","msg":"Server listening at http://127.0.0.1:3126"}
+
+  JavaScript Solid Server v0.0.222
+  http://localhost:3126/
+
+  Data: ./lwsdata
+  Conneg: enabled
+  Mashlib: local (data browser enabled)
+
+  ⚠️  WARNING: PUBLIC MODE ENABLED
+     All files are accessible without authentication.
+     Anyone can read, write, and delete files.
+     Do not expose to the internet!
+
+  Press Ctrl+C to stop
+
+{"level":30,"time":1797670553628,"pid":1276556,"hostname":"user-office","reqId":"req-1","method":"GET","url":"/lws/","statusCode":200,"remoteAddress":"::1","responseTime":14.23,"userAgent":"curl/8.14.1","contentLength":"101","msg":"GET /lws/ 200 14ms"}
+{"level":30,"time":1797670553646,"pid":1276556,"hostname":"user-office","reqId":"req-2","method":"POST","url":"/lws/","statusCode":201,"remoteAddress":"::1","responseTime":7.75,"userAgent":"curl/8.14.1","contentLength":"0","msg":"POST /lws/ 201 8ms"}
+
+  Shutting down...

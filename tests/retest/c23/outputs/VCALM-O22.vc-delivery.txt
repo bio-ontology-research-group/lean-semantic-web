@@ -1,0 +1,8 @@
+top-level members of the verification result built by @bedrock/vc-delivery: ["verified","results"]
+members of results: ["presentation","credentials"] ; members of one credential entry: ["verified","results"]
+verified        present in output
+document        not produced
+warnings        not produced
+errors          not produced
+credential      not produced
+problemDetails  not produced

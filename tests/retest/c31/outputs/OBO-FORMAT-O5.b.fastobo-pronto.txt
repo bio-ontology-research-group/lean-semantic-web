@@ -1,0 +1,3 @@
+fastobo 0.14.2 pronto 2.7.4
+fastobo ERROR: SyntaxError expected NaiveDate (<stdin>, line 3)
+pronto ERROR: SyntaxError expected NaiveDate (<stdin>, line 3)

@@ -1,0 +1,5 @@
+N3-O13_path_rule.n3 OK 4
+    (rdflib.term.BNode('ub1bL2C14'), rdflib.term.URIRef('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), rdflib.term.URIRef('http://example.org/Person'))
+    (rdflib.term.BNode('ub1bL2C6'), rdflib.term.URIRef('http://example.org/father'), rdflib.term.URIRef('http://example.org/john'))
+    (rdflib.term.BNode('ub1bL2C6'), rdflib.term.URIRef('http://example.org/mother'), rdflib.term.BNode('ub1bL2C14'))
+    (<Graph identifier=_:Formula2 (<class 'rdflib.graph.QuotedGraph'>)>, rdflib.term.URIRef('http://www.w3.org/2000/10/swap/log#implies'), <Graph identifier=_:Formula3 (<class 'rdflib.graph.QuotedGraph'>)>)

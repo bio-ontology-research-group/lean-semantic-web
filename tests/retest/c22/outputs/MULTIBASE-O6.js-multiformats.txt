@@ -1,0 +1,4 @@
+identity: "\u0000hi"  (prefix bytes in UTF-8: 1)
+identity: "\u0000\u0000\u0001ÿ"  (prefix bytes in UTF-8: 1)
+decode: identity -> hex 6869 text "hi"
+"identity" present in registry of library: true

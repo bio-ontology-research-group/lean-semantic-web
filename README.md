@@ -23,6 +23,20 @@ How the normative defects behave in open-source implementations:
 | No effect found | 8 |
 | Cannot be tested: no open-source implementation | 12 |
 
+The minor flaws were tested in the same way:
+
+| Effect | Minor flaws |
+|---|---:|
+| Wrong or divergent answers on published data or in user reports | 10 |
+| Implementations give different answers on a constructed input | 196 |
+| All implementations depart from the text in the same way | 353 |
+| Implementations follow the literal text | 221 |
+| No effect found | 220 |
+| Cannot be tested: no open-source implementation, or purely editorial | 126 |
+| Not applicable: nothing an implementation could do differently | 213 |
+
+Issues filed with the maintainers of the specifications are listed in [`defects/ISSUES.md`](defects/ISSUES.md).
+
 ## Layout
 
 | Where | What |

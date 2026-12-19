@@ -1,0 +1,2 @@
+$ eyeleng --data data.ttl group_nokey.srl
+:all :n 3 .

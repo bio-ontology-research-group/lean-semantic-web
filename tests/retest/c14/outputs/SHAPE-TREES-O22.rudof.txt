@@ -1,0 +1,40 @@
+== cases/O22-trees.ttl node=<http://ex.org/#Parent> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+╭─────────────────────────┬───────────────────┬────────┬───────────────────────╮
+│ Node                    │ Shape             │ Status │ Summary               │
+├─────────────────────────┼───────────────────┼────────┼───────────────────────┤
+│ <http://ex.org/#Parent> │ st:ShapeTreeShape │ OK     │ Shape passed <http:/… │
+╰─────────────────────────┴───────────────────┴────────┴───────────────────────╯
+
+<http://ex.org/#Parent>@st:ShapeTreeShape OK
+  Shape passed <http://ex.org/#Parent>@st:ShapeTreeShape
+== cases/O22-trees.ttl node=<http://ex.org/#Bad> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+╭──────────────────────┬───────────────────┬────────┬──────────────────────────╮
+│ Node                 │ Shape             │ Status │ Summary                  │
+├──────────────────────┼───────────────────┼────────┼──────────────────────────┤
+│ <http://ex.org/#Bad> │ st:ShapeTreeShape │ FAIL   │ property st:expectsType… │
+╰──────────────────────┴───────────────────┴────────┴──────────────────────────╯
+
+<http://ex.org/#Bad>@st:ShapeTreeShape FAIL
+  <http://ex.org/#Bad> does not conform to st:ShapeTreeShape: property st:expectsType value "banana": Value "banana" not in [st:Resource st:NonRDFResource ]
+== cases/O22-trees.ttl node=<http://ex.org/#ParentReserved> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+╭─────────────────────────────────┬───────────────────┬────────┬──────────────────────╮
+│ Node                            │ Shape             │ Status │ Summary              │
+├─────────────────────────────────┼───────────────────┼────────┼──────────────────────┤
+│ <http://ex.org/#ParentReserved> │ st:ShapeTreeShape │ OK     │ Shape passed <http:… │
+╰─────────────────────────────────┴───────────────────┴────────┴──────────────────────╯
+
+<http://ex.org/#ParentReserved>@st:ShapeTreeShape OK
+  Shape passed <http://ex.org/#ParentReserved>@st:ShapeTreeShape
+== cases/O22-trees.ttl node=<http://ex.org/#ParentLiteral> shape=<https://w3id.org/shapetrees#ShapeTreeShape>
+╭────────────────────────────────┬───────────────────┬────────┬──────────────────────╮
+│ Node                           │ Shape             │ Status │ Summary              │
+├────────────────────────────────┼───────────────────┼────────┼──────────────────────┤
+│ <http://ex.org/#ParentLiteral> │ st:ShapeTreeShape │ FAIL   │ property st:contain… │
+╰────────────────────────────────┴───────────────────┴────────┴──────────────────────╯
+
+<http://ex.org/#ParentLiteral>@st:ShapeTreeShape FAIL
+  <http://ex.org/#ParentLiteral> does not conform to st:ShapeTreeShape
+  └── property st:contains value "just a string" does not conform to st:LocalOrExternalShape
+      └── "just a string" does not conform to any branch of the OR
+          ├── branch 0 (@st:LocalOrExternalShape/shapeExprs/*[0])
+          └── branch 1 (@st:LocalOrExternalShape/shapeExprs/*[1])

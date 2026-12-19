@@ -1,0 +1,5 @@
+basic_with_tt.rq: rows(1)=['r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+bogus_label.rq: rows(1)=['s=<http://example.org/a>']
+rdf_only_label.rq: rows(1)=['s=<http://example.org/a>']
+v11_with_tt.rq: rows(1)=['r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']
+v12_with_tt.rq: rows(1)=['r="true"^^<http://www.w3.org/2001/XMLSchema#boolean>']

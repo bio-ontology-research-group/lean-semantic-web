@@ -1,0 +1,4 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix eg: <http://example.com/> .
+eg:g a geo:Geometry ; geo:hasMetricArea "10"^^xsd:double ; geo:dimension 2 .

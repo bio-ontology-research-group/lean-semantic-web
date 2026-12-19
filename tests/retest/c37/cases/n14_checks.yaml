@@ -1,0 +1,29 @@
+id: http://example.org/chk
+name: chk
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: http://example.org/chk/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Thing:
+    abstract: true
+    attributes:
+      id: {identifier: true}
+      type: {designates_type: true}
+  Org:
+    is_a: Thing
+    tree_root: true
+    attributes:
+      req: {required: true}
+      rec: {recommended: true}
+      color: {range: Color}
+      old: {deprecated: "use req"}
+  Person:
+    is_a: Thing
+enums:
+  Color:
+    permissible_values:
+      red:

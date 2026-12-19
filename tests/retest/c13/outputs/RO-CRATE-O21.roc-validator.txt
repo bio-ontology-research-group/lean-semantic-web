@@ -1,0 +1,4 @@
+### o21-permalink
+validator passed: False
+  REQUIRED | ro-crate-1.2_4.1 | ("Unable to retrieve the JSON-LD context 'https://w3id.org/ro/crate/1.2'", <rocrate_validator.dynamic.0_file_descriptor_format_6e2d976ce5ff.FileDescriptorJsonLdFormat object at 0x7f64ca8f0860>)
+  REQUIRED | ro-crate-1.2_4.2 | RO-Crate file descriptor "ro-crate-metadata.json" does not reference the required context "https://w3id.org/ro/crate/1.2/context"

@@ -1,0 +1,16 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix ex: <http://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:policy a odrl:Agreement ;
+  odrl:uid ex:policy ;
+  odrl:permission ex:perm ;
+  odrl:prohibition ex:proh .
+ex:perm a odrl:Permission ;
+  odrl:action odrl:use ; odrl:target ex:asset1 ; odrl:assignee ex:alice ; odrl:assigner ex:bob ;
+  odrl:constraint [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lt ; odrl:rightOperand "2030-01-01T00:00:00Z"^^xsd:dateTime ] ;
+  odrl:duty [ a odrl:Duty ; odrl:action odrl:delete ;
+     odrl:constraint [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lt ; odrl:rightOperand "2030-06-01T00:00:00Z"^^xsd:dateTime ] ] .
+ex:proh a odrl:Prohibition ;
+  odrl:action odrl:distribute ; odrl:target ex:asset2 ; odrl:assignee ex:alice ; odrl:assigner ex:bob ;
+  odrl:constraint [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lt ; odrl:rightOperand "2030-01-01T00:00:00Z"^^xsd:dateTime ] ;
+  odrl:remedy [ a odrl:Duty ; odrl:action odrl:delete ] .

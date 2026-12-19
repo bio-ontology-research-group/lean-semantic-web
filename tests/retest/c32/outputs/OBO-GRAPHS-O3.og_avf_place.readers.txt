@@ -1,0 +1,2 @@
+[inside domainRangeAxioms] jsonschema: INVALID Unresolvable: urn:jsonschema:org:geneontology:obographs:core:model:Edge; obographs-python graph.domainRangeAxioms: [('http://example.org/P', [('http://example.org/C', 'http://example.org/P', 'http://example.org/D')])] | extra on graph: None
+[directly on graph] jsonschema: VALID; obographs-python graph.domainRangeAxioms: [] | extra on graph: None

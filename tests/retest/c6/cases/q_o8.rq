@@ -1,0 +1,9 @@
+PREFIX schema: <https://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?what ?val WHERE {
+  { schema:url schema:rangeIncludes ?val . BIND("range of url" AS ?what) }
+  UNION { schema:name schema:rangeIncludes ?val . BIND("range of name" AS ?what) }
+  UNION { schema:Role rdfs:subClassOf ?val . BIND("superclass of Role" AS ?what) }
+  UNION { ?val schema:domainIncludes schema:Role . BIND("property with domain Role" AS ?what) }
+  UNION { schema:author schema:rangeIncludes ?val . BIND("range of author" AS ?what) }
+} ORDER BY ?what ?val

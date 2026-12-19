@@ -1,0 +1,23 @@
+PREFIX altr: <http://www.w3.org/ns/dx/connegp/altr#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# This Resource A has 3 Representations, the 3rd of which is the default
+<http://example.org/resource/a>
+    a rdfs:Resource ;
+    rdfs:label "Resources A" ;
+    altr:hasRepresentation :rep-1 , :rep-2 , :rep-3 ;
+    altr:hasDefaultRepresentation :rep-3 .
+
+# Each Representation and the Standard each conforms to, X, Y & Z
+:rep-1
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/x> .
+
+:rep-2
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/y> .
+
+:rep-3
+    a altr:Representation ;
+    dcterms:conformsTo <http://otherexample.org/profile/z> .

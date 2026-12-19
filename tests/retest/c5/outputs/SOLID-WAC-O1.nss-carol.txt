@@ -1,0 +1,3 @@
+O1 group #hasMember: GET /o1/r-hasMember.txt as carol -> 403
+O1 group #member: GET /o1/r-member.txt as carol -> 403
+O1 group #untyped: GET /o1/r-untyped.txt as carol -> 200

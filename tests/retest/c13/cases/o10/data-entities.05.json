@@ -1,0 +1,9 @@
+  {
+    "@id": "https://zenodo.org/record/3541888/files/ro-crate-1.0.0.pdf",
+    "localPath": "docs/ro-crate-1.0.0.pdf",
+    "@type": "File",
+    "name": "RO-Crate specification",
+    "contentSize": "310691",
+    "encodingFormat": "application/pdf",
+    "sdDatePublished": "2020-04-09T13:09:21+01:00Z"
+  }

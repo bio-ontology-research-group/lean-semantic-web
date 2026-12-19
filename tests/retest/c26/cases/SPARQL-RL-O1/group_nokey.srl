@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+RULE { :all :n ?c } WHERE { GROUP { ?x :p ?v } [ ?c := COUNT(*) ] }

@@ -1,0 +1,4 @@
+PREFIX ex: <http://data.example/>
+<http://data.example/#n1> ex:name "one" .
+<http://data.example/node1> ex:name "one" .
+<http://data.example/#n2> ex:other "two" .

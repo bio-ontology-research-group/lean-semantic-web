@@ -1,0 +1,17 @@
+=== rdfs as-o6-ex58
+RDFS closure computed; triples: 1628
+inconsistency messages: 0
+=== rdfs as-o6-ex80
+RDFS closure computed; triples: 1662
+inconsistency messages: 0
+=== owlrl as-o6-ex58
+OWLRL closure computed; triples: 7145
+inconsistency messages: 2
+    Disjoint classes https://www.w3.org/ns/activitystreams#Link and https://www.w3.org/ns/activitystreams#Object have a common individual N8c8e9f1942f44885b7bd2177e3d242a9
+    Lexical value of the literal '0.0' does not match its datatype (http://www.w3.org/2001/XMLSchema#float)
+=== owlrl as-o6-ex80
+OWLRL closure computed; triples: 7263
+inconsistency messages: 3
+    Disjoint classes https://www.w3.org/ns/activitystreams#Link and https://www.w3.org/ns/activitystreams#Object have a common individual Nf567a21f13884e6baa80ba639632614a
+    Disjoint classes https://www.w3.org/ns/activitystreams#Link and https://www.w3.org/ns/activitystreams#Object have a common individual N1b0bdfec48cb41b1a08a1e6b1511cd84
+    Lexical value of the literal '0.0' does not match its datatype (http://www.w3.org/2001/XMLSchema#float)

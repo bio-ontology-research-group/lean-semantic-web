@@ -1,0 +1,12 @@
+library LforgetpkeepCASL
+
+logic CASL
+
+spec Both =
+     sort  s
+     preds p, q : s
+end
+
+spec K =
+     Both forget p with CASL
+end

@@ -1,0 +1,12 @@
+== ok
+RESULT: applied OK
+triples before: 3 after: 4
+first statement applied to graph: True
+== undeclared
+RESULT: FAILED: eval error UndefinedPrefixError status 400 foaf:name
+triples before: 3 after: 4
+first statement applied to graph: True
+== unbound
+RESULT: FAILED: eval error UnboundVariableError status 400 v
+triples before: 3 after: 4
+first statement applied to graph: True

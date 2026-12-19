@@ -1,0 +1,12 @@
+## cases/yaml/O1-A-scalar-local-tag.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/s   http://example.com/p:   - "@value": bar 
+## cases/yaml/O1-B-mapping-local-tag.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/s   http://example.com/p:   - "@id": http://example.org/o     http://example.com/q:     - "@value": 1 
+## cases/yaml/O1-C-set-tag.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/s   http://example.com/p:   - {} 
+## cases/yaml/O1-D-omap-seq-tag.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/s   http://example.com/p:   - http://example.com/a:     - "@value": 1   - http://example.com/b:     - "@value": 2 
+## cases/yaml/O1-E-seq-local-tag.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/s   http://example.com/p:   - "@value": 1   - "@value": 2 
+## cases/yaml/O1-F-core-tags.yamlld
+expanded OK: %YAML 1.2 --- - "@id": http://example.org/s   http://example.com/p:   - "@value": 1   - "@value": 2   http://example.com/q:   - "@id": http://example.org/o 

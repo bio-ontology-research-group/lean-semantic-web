@@ -1,0 +1,8 @@
+N3-O9_dedup_eyeling2.n3 OK
+    @prefix : <http://example.org/>.
+    
+    :s :holds {
+        _:sk_0 :q _:sk_0.
+    }.
+    :go a :Go.
+    

@@ -1,0 +1,8 @@
+@digitalbazaar/zcap 9.0.3
+"(same)"               zcap isValidTarget (attenuation allowed): true    plain string-prefix reading: true
+"/abc"                 zcap isValidTarget (attenuation allowed): true    plain string-prefix reading: true
+"/abc/request"         zcap isValidTarget (attenuation allowed): true    plain string-prefix reading: true
+"?state=x"             zcap isValidTarget (attenuation allowed): true    plain string-prefix reading: true
+"-archive"             zcap isValidTarget (attenuation allowed): false   plain string-prefix reading: true
+"2"                    zcap isValidTarget (attenuation allowed): false   plain string-prefix reading: true
+"X/1"                  zcap isValidTarget (attenuation allowed): false   plain string-prefix reading: true

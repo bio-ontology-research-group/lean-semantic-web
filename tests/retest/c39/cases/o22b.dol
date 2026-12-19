@@ -1,0 +1,9 @@
+library o22b
+logic OWL serialization Manchester
+ontology A =
+  Prefix: : <http://example.org/o22#>
+  Ontology:
+  Class: A
+end
+ontology G = { A }
+ontology B = { Prefix: : <http://example.org/o22#> Ontology: Class: B }

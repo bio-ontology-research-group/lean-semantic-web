@@ -1,0 +1,6 @@
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?shape (COUNT(?p) AS ?constraints) WHERE {
+  ?shape sh:targetClass dct:MediaType .
+  OPTIONAL { ?shape sh:property ?p }
+} GROUP BY ?shape

@@ -1,0 +1,8 @@
+Reading file file://./cases/DOL-O23.keep_CASL.dol
+### file name 'file://./cases/DOL-O23.keep_CASL.dol' does not match library name 'LkeepCASL'
+Analyzing library LkeepCASL
+logic CASL
+Analyzing spec Both
+Analyzing spec K
+*** Error: AnalysisStructured: Both keep CASL
+hets-server: user error (Stopped due to errors)

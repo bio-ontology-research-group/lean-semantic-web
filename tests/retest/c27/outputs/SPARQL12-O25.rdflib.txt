@@ -1,0 +1,2 @@
+orderby_exists.rq: ERROR Exception: What do I do with this CompValue? GroupGraphPatternSub_GroupGraphPatternSub_{'part': [TriplesBlock_{'triples': [[rdflib.term.Variable('s'), PathAlternative_{'part': [PathSequence_{'part': [PathElt_{'p
+orderby_notexists_graph.rq: ERROR Exception: What do I do with this CompValue? GroupGraphPatternSub_GroupGraphPatternSub_{'part': [TriplesBlock_{'triples': [[rdflib.term.Variable('s'), PathAlternative_{'part': [PathSequence_{'part': [PathElt_{'p

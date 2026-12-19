@@ -1,0 +1,5 @@
+<http://example.org/r/a.ttl>; rel="alternate"; profile=urn:example:profile:x
+<http://example.org/r/a.ttl>; rel="alternate"; profile="urn:example:profile:x"
+<http://example.org/r/a.ttl>; rel="alternate"; profile=http://example.org/profile/x
+<http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token=igsn-r1; anchor=<http://schema.igsn.org/description/1.0>
+<http://www.w3.org/ns/dx/prof/Profile>; rel="type"; token="igsn r1"; anchor="http://schema.igsn.org/description/1.0"

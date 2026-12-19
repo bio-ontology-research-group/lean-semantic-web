@@ -1,0 +1,7 @@
+{
+      "@id": "https://arkisto-platform.github.io/describo/",
+      "@type": "SoftwareApplication",
+      "name": "Describo",
+      "version": "0.13.0",
+      "url": "https://arkisto-platform.github.io/describo/"
+}

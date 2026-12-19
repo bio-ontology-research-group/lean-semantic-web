@@ -1,0 +1,7 @@
+### Jena ARQ 3.13.1
+?check	?s	?o
+"Ex4: oa:hasBody is a plain literal (not an oa:TextualBody)"	<http://example.org/comment2>	"Are tab delimited formats also available?"
+"Ex4: oa:hasBody is a plain literal (not an oa:TextualBody)"	<http://example.org/comment1>	"This list is missing stop 3"
+"Ex5: RatingFeedback uses oa:hasBody for the rating"	<http://example.org/rating1>	<http://example.org/good>
+"Ex6: duv:refersTo points to a dcat:Distribution"	<http://example.org/route-vis>	<http://example.org/stops-2015-05-05.csv>
+"Ex6: UsageTool carries a dct:identifier"	<http://example.org/route-calculator>	<http://example.org/route-calculator>

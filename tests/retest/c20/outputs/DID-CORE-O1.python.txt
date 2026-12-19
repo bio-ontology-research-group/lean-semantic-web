@@ -1,0 +1,8 @@
+'did:example:123'  pydid DID.is_valid -> True
+'did:example:123'  didkit resolve_did -> methodNotSupported
+'DID:example:123'  pydid DID.is_valid -> False
+'DID:example:123'  didkit resolve_did -> invalidDid
+'did:EXAMPLE:123'  pydid DID.is_valid -> False
+'did:EXAMPLE:123'  didkit resolve_did -> methodNotSupported
+'Did:example:123'  pydid DID.is_valid -> False
+'Did:example:123'  didkit resolve_did -> invalidDid

@@ -1,0 +1,1 @@
+SELECT (COUNT(*) AS ?withoutVoidTriples) WHERE { ?s ?p ?o FILTER(?p != <http://rdfs.org/ns/void#triples>) }

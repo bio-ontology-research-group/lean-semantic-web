@@ -1,0 +1,21 @@
+format-version: 1.4
+ontology: t25
+comment: header comment text
+subsetdef: s1 "Subset one"
+
+[Term]
+id: T:0000001
+name: a
+comment: a term comment
+subset: s1
+created_by: someone
+creation_date: 2020-01-01T00:00:00Z
+consider: T:0000002
+replaced_by: T:0000002
+is_obsolete: true
+property_value: http://example.org/p "hello" xsd:string
+property_value: http://example.org/q http://example.org/target
+
+[Term]
+id: T:0000002
+name: b

@@ -1,0 +1,4 @@
+jsonschema 4.26.0
+o25.tm-with-binding.json VALID
+o25.tm-without-binding.json VALID
+o24.tm.json VALID

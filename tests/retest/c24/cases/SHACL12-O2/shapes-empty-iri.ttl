@@ -1,0 +1,5 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ;
+  sh:targetWhere ex:Empty ;
+  sh:property [ sh:path ex:name ; sh:minCount 1 ] .

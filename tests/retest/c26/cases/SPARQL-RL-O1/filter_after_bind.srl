@@ -1,0 +1,2 @@
+PREFIX : <http://example.org/>
+RULE { ?x :ok ?w } WHERE { ?x :p ?v . ?x :q ?w . FILTER(?w > 1) }

@@ -1,0 +1,3 @@
+PREFIX void: <http://rdfs.org/ns/void#>
+# "the linkset is a void:subset of D"  read as  ?linkset void:subset ?D
+SELECT ?linkset ?D WHERE { ?linkset a void:Linkset . ?linkset void:subset ?D }

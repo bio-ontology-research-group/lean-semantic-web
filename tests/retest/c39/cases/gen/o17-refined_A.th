@@ -1,0 +1,3 @@
+%prefix(: <file://./cases/o17-refined.dol?>)%
+logic CASL.Eq
+spec A = sorts s

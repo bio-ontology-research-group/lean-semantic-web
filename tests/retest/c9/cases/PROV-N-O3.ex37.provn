@@ -1,0 +1,11 @@
+document
+  prefix ex <http://example.org/>
+  default <http://example.org/default>
+
+  entity(ex:foo?a\=1)
+  entity(ex:\-)
+  entity(ex:?fred\=fish%20soup)
+
+  used(-;a1,e1,-)
+  used(\-;a1,e1,-)
+endDocument

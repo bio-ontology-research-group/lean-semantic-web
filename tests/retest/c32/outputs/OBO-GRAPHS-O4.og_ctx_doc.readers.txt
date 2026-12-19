@@ -1,0 +1,15 @@
+== jsonschema 4.26.0 (obographs-schema.json): VALID
+== obographs-python 0.1.0:
+  document context: None
+  graph id: UB:graph1 | graph context attr: None
+  nodes: ['UB:1', 'UB:2']
+  edges: [('UB:1', 'is_a', 'UB:2'), ('UB:1', 'rel:part_of', 'UB:2')]
+== fastobo 0.14.2 load_graph:
+  raw: []
+  compact_ids frames: ['UB:1', 'UB:2']
+    [Term] / id: UB:1 / name: one / is_a: UB:2 / relationship: rel:part_of UB:2 / 
+    [Term] / id: UB:2 / name: two / 
+== pronto 2.7.4:
+  terms: ['UB:1', 'UB:2'] rels: []
+    UB:1 superclasses: ['UB:2']
+    UB:2 superclasses: []

@@ -1,0 +1,14 @@
+{
+  "@id": "./",
+  "@type": "Dataset",
+  "...": "...",
+  "publisher": {
+    "@id": "https://ror.org/03f0f6041"
+  }
+},
+{
+  "@id": "https://ror.org/03f0f6041",
+  "@type": "Organization",
+  "identifier": "https://ror.org/03f0f6041",
+  "name": "University of Technology Sydney"
+}

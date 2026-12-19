@@ -1,0 +1,42 @@
+@prefix : <https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/range.ttl#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode <http://ex.org/res1> ;
+                    sh:resultMessage "The node is either a Catalog, Dataset or a DataService" ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                    sh:sourceShape <https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#DcatResource_Shape> ;
+                    sh:value <http://ex.org/res1> ] ;
+            sh:focusNode <http://ex.org/rec2> ;
+            sh:resultMessage "Value does not conform to Shape <https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#DcatResource_Shape>. See details for more information." ;
+            sh:resultPath foaf:primaryTopic ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape [ sh:maxCount 1 ;
+                    sh:minCount 1 ;
+                    sh:node <https://semiceu.github.io/DCAT-AP/releases/3.0.0/html/shacl/shapes.ttl#DcatResource_Shape> ;
+                    sh:path foaf:primaryTopic ;
+                    sh:severity sh:Violation ] ;
+            sh:value <http://ex.org/res1> ],
+        [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode <http://ex.org/res1> ;
+                    sh:resultMessage "The node is either a Catalog, Dataset, DataService or a Dataset Series" ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                    sh:sourceShape :DcatResource_Shape ;
+                    sh:value <http://ex.org/res1> ] ;
+            sh:focusNode <http://ex.org/rec2> ;
+            sh:resultMessage "Value does not conform to Shape :DcatResource_Shape. See details for more information." ;
+            sh:resultPath foaf:primaryTopic ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape [ sh:node :DcatResource_Shape ;
+                    sh:path foaf:primaryTopic ;
+                    sh:severity sh:Violation ] ;
+            sh:value <http://ex.org/res1> ] .

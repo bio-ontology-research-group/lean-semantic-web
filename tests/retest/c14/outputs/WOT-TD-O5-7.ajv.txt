@@ -1,0 +1,7 @@
+O5-ex9-completed.td.json ajv 8.20.0 VALID
+O5-titles-map-of-maps.td.json ajv 8.20.0 INVALID {"instancePath":"/titles/en","schemaPath":"#/definitions/titles/additionalProperties/type","keyword":"type","params":{"type":"string"},"mess
+O6-ex34-completed.td.json ajv 8.20.0 VALID
+O7-bare-term-as-dataschema.td.json ajv 8.20.0 INVALID {"instancePath":"/properties/p","schemaPath":"#/type","keyword":"type","params":{"type":"object"},"message":"must be object"}
+O7-control-ok.td.json ajv 8.20.0 VALID
+O7-empty-object-as-array.td.json ajv 8.20.0 INVALID {"instancePath":"/links","schemaPath":"#/properties/links/type","keyword":"type","params":{"type":"array"},"message":"must be array"}
+O7-empty-object-as-enum-array.td.json ajv 8.20.0 INVALID {"instancePath":"/properties/p/enum","schemaPath":"#/properties/enum/type","keyword":"type","params":{"type":"array"},"message":"must be arr

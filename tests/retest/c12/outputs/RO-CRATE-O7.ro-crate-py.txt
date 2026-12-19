@@ -1,0 +1,8 @@
+ro-crate-py (rocrate) 0.17.0
+cases/rc/O7-running | hasPart as loaded: [{"@id": "data.csv"}]
+cases/rc/O7-running | entity http://spdx.org/licenses/CC0-1.0 present in crate: False | license value: {"@id": "http://spdx.org/licenses/CC0-1.0"}
+cases/rc/O7-running | hasPart after rewrite: [{"@id": "data.csv"}] | entities written: 5
+ro-crate-py (rocrate) 0.17.0
+cases/rc/O7-fixed | hasPart as loaded: [{"@id": "data.csv"}]
+cases/rc/O7-fixed | entity http://spdx.org/licenses/CC0-1.0 present in crate: True | license value: {"@id": "http://spdx.org/licenses/CC0-1.0"}
+cases/rc/O7-fixed | hasPart after rewrite: [{"@id": "data.csv"}] | entities written: 6

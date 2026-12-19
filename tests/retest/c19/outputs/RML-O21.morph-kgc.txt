@@ -1,0 +1,24 @@
+2026-12-19 12:54:54 - morph_kgc - INFO | Parsing and normalising mapping rules.
+2026-12-19 12:54:54 - morph_kgc - INFO | 0 mapping rules retrieved.
+2026-12-19 12:54:54 - morph_kgc - INFO | Mapping partition with 0 groups generated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 86, in <module>
+    main()
+  File "./v/lib/python3.12/site-packages/morph_kgc/__main__.py", line 79, in main
+    num_triples = materialize_pipeline(config, output="file")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 374, in materialize_pipeline
+    rml_mapping = _parse_mappings(config)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/materializer/pipeline.py", line 286, in _parse_mappings
+    return parser.parse_mappings()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/parser.py", line 752, in parse_mappings
+    MappingPartitioner(self.rml_mapping, self.config).partition_mappings()
+  File "./v/lib/python3.12/site-packages/morph_kgc/mapping/partitioner.py", line 352, in partition_mappings
+    f'Maximum number of rules within mapping group: {max(counts.values())}.'
+                                                     ^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty
+exit 1

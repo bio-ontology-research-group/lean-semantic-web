@@ -1,0 +1,26 @@
+prov 3.3.1
+## cases/PROV-N-O6.int.provn
+-- PROV-N out
+document
+  prefix ex <http://example.org/>
+  
+  entity(ex:e1,
+         [ex:a=1234,
+          ex:b="1234" %% xsd:integer,
+          ex:c=1234,
+          ex:d="abc",
+          ex:e='ex:value'])
+endDocument
+-- Turtle out
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:e1 a prov:Entity ;
+    ex:a "1234"^^xsd:int ;
+    ex:b "1234"^^xsd:integer ;
+    ex:c "1234"^^xsd:int ;
+    ex:d "abc" ;
+    ex:e ex:value .
+
+

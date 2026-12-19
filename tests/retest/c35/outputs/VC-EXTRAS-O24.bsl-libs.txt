@@ -1,0 +1,8 @@
+[4sure] input of step 1: a credential that HAS a credentialStatus entry (not a status list credential)
+[4sure] checkStatus(vc) returned: {"verified":false,"status":1}
+[4sure] input given as the status list credential itself:
+[4sure] checkStatus(statusListCredential) returned: THREW No credentialStatus found in credential
+[digitalbazaar] input: a credential that HAS a credentialStatus entry
+[digitalbazaar] checkStatus(vc) returned: {"verified":true,"results":[{"verified":true,"credentialStatus":{"id":"https://issuer.example/status/1#42","type":"BitstringStatusListEntry","statusPurpose":"revocation","statusListIndex":"42","statusListCredential":"https://issuer.example/status/1"},"status":true}]}
+[digitalbazaar] input given as the status list credential itself:
+[digitalbazaar] checkStatus(statusListCredential) returned: {"verified":false,"error":"Error: \"credentialStatus.type\" must be \"BitstringStatusListEntry\"."}

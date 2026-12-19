@@ -1,0 +1,10 @@
+reasonable 0.4.4 closure size 6
+http://www.w3.org/2000/01/rdf-schema#label False
+http://www.w3.org/2000/01/rdf-schema#comment False
+http://www.w3.org/2000/01/rdf-schema#seeAlso False
+http://www.w3.org/2000/01/rdf-schema#isDefinedBy False
+http://www.w3.org/2002/07/owl#deprecated False
+http://www.w3.org/2002/07/owl#versionInfo False
+http://www.w3.org/2002/07/owl#priorVersion False
+http://www.w3.org/2002/07/owl#backwardCompatibleWith False
+http://www.w3.org/2002/07/owl#incompatibleWith False

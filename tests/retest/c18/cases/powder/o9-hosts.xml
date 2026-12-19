@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<powder xmlns="http://www.w3.org/2007/05/powder#">
+<iriset><includehosts>example.com example.org</includehosts></iriset>
+</powder>

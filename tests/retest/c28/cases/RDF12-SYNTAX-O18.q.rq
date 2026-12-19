@@ -1,0 +1,1 @@
+SELECT ?o (DATATYPE(?o) AS ?dt) (LANG(?o) AS ?l) (LANGDIR(?o) AS ?d) WHERE { ?s ?p ?o }

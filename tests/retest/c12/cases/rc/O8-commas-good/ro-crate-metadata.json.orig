@@ -1,0 +1,60 @@
+{
+ "@context": "https://w3id.org/ro/crate/1.2/context",
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.2"
+   },
+   "about": {
+    "@id": "./"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Website example",
+   "description": "Crate with a preview",
+   "datePublished": "2022-12-01",
+   "license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "@id": "https://creativecommons.org/licenses/by/4.0/",
+   "@type": "CreativeWork",
+   "name": "CC BY 4.0",
+   "description": "Creative Commons Attribution 4.0"
+  },
+  {
+   "@id": "ro-crate-preview.html",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   }
+  },
+  {
+   "@id": "https://www.npmjs.com/package/ro-crate-html-js",
+   "@type": "SoftwareApplication",
+   "url": "https://www.npmjs.com/package/ro-crate-html-js",
+   "name": "ro-crate-html-js",
+   "version": "1.4.19"
+  },
+  {
+   "@id": "#ro-crate-preview-generation",
+   "@type": "CreateAction",
+   "name": "Create HTML summary",
+   "endTime": "2022-10-19T17:01:07+10:00",
+   "instrument": {
+    "@id": "https://www.npmjs.com/package/ro-crate-html-js"
+   },
+   "object": {
+    "@id": "ro-crate-metadata.json"
+   },
+   "result": {
+    "@id": "ro-crate-preview.html"
+   }
+  }
+ ]
+}

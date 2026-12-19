@@ -1,0 +1,24 @@
+== RDFS level default
+ rdf:dirLangString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:JSON a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:HTML a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:XMLLiteral a rdfs:Datatype : true ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString (stock, for comparison) a rdfs:Resource : false
+ rdf:XMLLiteral subclass of rdfs:Literal (RDF 1.1 axiom) : false
+== RDFS level full
+ rdf:dirLangString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:JSON a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:HTML a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:XMLLiteral a rdfs:Datatype : true ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString (stock, for comparison) a rdfs:Resource : false
+ rdf:XMLLiteral subclass of rdfs:Literal (RDF 1.1 axiom) : false
+== RDFS level simple
+ rdf:dirLangString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:JSON a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:HTML a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:XMLLiteral a rdfs:Datatype : false ; rdfs:subClassOf rdfs:Literal : false
+ rdf:langString (stock, for comparison) a rdfs:Resource : false
+ rdf:XMLLiteral subclass of rdfs:Literal (RDF 1.1 axiom) : false

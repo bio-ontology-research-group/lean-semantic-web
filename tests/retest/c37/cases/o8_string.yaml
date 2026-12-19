@@ -1,0 +1,23 @@
+id: http://example.org/meas
+name: meas
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: http://example.org/meas/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Person:
+    tree_root: true
+    attributes:
+      id: {identifier: true}
+      height: {range: Measurement}
+  Measurement:
+    attributes:
+      value: {range: decimal}
+      unit: {range: string}
+enums:
+  UnitCode:
+    permissible_values:
+      cm:

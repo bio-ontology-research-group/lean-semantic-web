@@ -1,0 +1,56 @@
+== cases/O21-assignments.ttl node=<http://ex.org/#shape-no-focus> shape=<https://w3id.org/shapetrees#AssignmentShape>
+{
+  "type": "Failure",
+  "node": "http://ex.org/#shape-no-focus",
+  "shape": "https://w3id.org/shapetrees#AssignmentShape",
+  "errors": [
+    {
+      "type": "FeasibilityViolation",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.org/#shape-no-focus",
+        "predicate": "https://w3id.org/shapetrees#shape",
+        "object": "http://www.example/ns/ex#S"
+(exit 1)
+== cases/O21-assignments.ttl node=<http://ex.org/#focus-no-shape> shape=<https://w3id.org/shapetrees#AssignmentShape>
+{
+  "type": "Failure",
+  "node": "http://ex.org/#focus-no-shape",
+  "shape": "https://w3id.org/shapetrees#AssignmentShape",
+  "errors": [
+    {
+      "type": "FeasibilityViolation",
+      "triple": {
+        "type": "TestedTriple",
+        "subject": "http://ex.org/#focus-no-shape",
+        "predicate": "https://w3id.org/shapetrees#focusNode",
+        "object": "http://ex.org/m#x"
+(exit 1)
+== cases/O21-assignments.ttl node=<http://ex.org/#both> shape=<https://w3id.org/shapetrees#AssignmentShape>
+{
+  "type": "ShapeTest",
+  "node": "http://ex.org/#both",
+  "shape": "https://w3id.org/shapetrees#AssignmentShape",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+(exit 0)
+== cases/O21-assignments.ttl node=<http://ex.org/#neither> shape=<https://w3id.org/shapetrees#AssignmentShape>
+{
+  "type": "ShapeTest",
+  "node": "http://ex.org/#neither",
+  "shape": "https://w3id.org/shapetrees#AssignmentShape",
+  "solution": {
+    "type": "EachOfSolutions",
+    "solutions": [
+      {
+        "type": "EachOfSolution",
+        "expressions": [
+          {
+            "type": "TripleConstraintSolutions",
+(exit 0)
