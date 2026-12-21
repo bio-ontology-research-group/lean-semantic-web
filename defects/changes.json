@@ -1,0 +1,2019 @@
+{
+ "updated": "21 December 2026",
+ "note": "A change is made when a maintainer shows an entry to be wrong, or when our own recheck or another review does. On 21 December 2026 each kind of error that a maintainer had pointed out was searched for in all other 1,546 entries: 144 were flagged, of which 28 are withdrawn, 23 are lowered from defect in normative text to minor flaw, and 61 carry a recorded doubt but are not yet changed (a wrong quotation, a test that does not test the claim, or a claim that is too strong). The remaining 32 flags are of low confidence or unchecked and are kept in the repository only.",
+ "patterns": {
+  "A": {
+   "text": "A gap presented as a contradiction: one of the two requirements is optional or conditional, or the case is governed by the layer below (HTTP, RDF, JSON).",
+   "first": "Sarven Capadisli, Solid Protocol"
+  },
+  "B": {
+   "text": "Another passage of the same specification decides the case that the entry called open.",
+   "first": "Andy Seaborne, SPARQL Query"
+  },
+  "C": {
+   "text": "Ordinary wording read too literally (\"any amount\", \"up to\", \"as needed\").",
+   "first": "Andy Seaborne, SPARQL Update"
+  },
+  "D": {
+   "text": "A quotation cut short or taken out of context, or informative text treated as normative.",
+   "first": "Damien Goutte-Gattat, SSSOM"
+  },
+  "E": {
+   "text": "A test on software run wrongly: an option not switched on, a documented default, or a feature the tool does not claim.",
+   "first": "Damien Goutte-Gattat, SSSOM"
+  },
+  "F": {
+   "text": "Information the entry called missing is given by a schema or a type.",
+   "first": "Damien Goutte-Gattat, SSSOM"
+  },
+  "G": {
+   "text": "No defect: a design choice, a deliberate extension point, or two things nobody requires to be equal.",
+   "first": "Damien Goutte-Gattat, SSSOM"
+  }
+ },
+ "changes": [
+  {
+   "id": "NSQ-38",
+   "date": "19 December 2026",
+   "sort": "2026-12-19",
+   "kind": [
+    "normative",
+    "withdrawn"
+   ],
+   "pattern": "B",
+   "reason": "The entry said the text leaves open whether ?unbound IN () is an error or false. It does not: an unbound variable raises an error before the operator is applied. The different result in Apache Jena is a bug of that tool, now reported there (apache/jena#4564).",
+   "evidence": "SPARQL 1.1 Query, section 17.2: \"all functions and operators operate on RDF Terms and will produce a type error if any arguments are unbound. Any expression other than logical-or (||) or logical-and (&&) that encounters an error will produce that error.\"",
+   "source": {
+    "type": "maintainer",
+    "who": "Andy Seaborne (editor)",
+    "url": "https://github.com/w3c/sparql-query/issues/469"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "XQS-4",
+   "date": "19 December 2026",
+   "sort": "2026-12-19",
+   "kind": [
+    "normative",
+    "withdrawn"
+   ],
+   "pattern": "C",
+   "reason": "The entry asked whether \"any amount of white space\" between INSERT and DATA allows none. It does, as in every other place where the grammar uses the phrase; the tools that accept INSERTDATA follow the text.",
+   "evidence": "SPARQL 1.1 Update, grammar notes: \"The tokens INSERT DATA, DELETE DATA, DELETE WHERE allow any amount of white space between the words. The single space version is used in the grammar for clarity.\"",
+   "source": {
+    "type": "maintainer",
+    "who": "Andy Seaborne (editor)",
+    "url": "https://github.com/w3c/sparql-query/issues/470"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "SOLID-WAC-O9",
+   "date": "20 December 2026",
+   "sort": "2026-12-20",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ],
+   "pattern": "A",
+   "reason": "The entry set an optional redirect against a conditional 404 and called it a conflict. The two never both apply. What the text does not say is governed by HTTP, and servers that differ there do not violate the text. The entry also had no Lean theorem.",
+   "evidence": "Solid Protocol 3.1: \"the server MAY respond to requests for the latter URI with a 301 redirect\"; 5.3: \"When a POST method request targets a resource without an existing representation, the server MUST respond with the 404 status code.\"",
+   "source": {
+    "type": "maintainer",
+    "who": "Sarven Capadisli (editor)",
+    "url": "https://github.com/solid/specification/issues/836"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "SSSOM-O7",
+   "date": "20 December 2026",
+   "sort": "2026-12-20",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ],
+   "pattern": "D",
+   "reason": "The entry said the text does not tell how a whole number is written. The full sentence does: digits after the point are written only as needed, so 1 is written 1. The audit had read the sentence without weighing \"as needed\".",
+   "evidence": "SSSOM, canonical TSV format: \"MUST serialise floating point values with up to three digits as needed after the decimal point\".",
+   "source": {
+    "type": "maintainer",
+    "who": "Damien Goutte-Gattat (SSSOM)",
+    "url": "https://github.com/mapping-commons/sssom/issues/601"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "SSSOM-O8",
+   "date": "20 December 2026",
+   "sort": "2026-12-20",
+   "kind": [
+    "normative",
+    "narrow"
+   ],
+   "tests": [
+    "follows",
+    "untested"
+   ],
+   "pattern": "E",
+   "what": "spec-support-hashing, Step 1: \"S-expression built in Step 2 above\" should read \"Step 1\", and the text does not say that multi-valued values are formatted first and sorted afterwards. (Confirmed by the maintainers. The other parts of the earlier entry were wrong: the byte order of the hash is fixed by RFC 9923, and string lengths plainly count characters.)",
+   "reason": "Only the wrong step number and the missing order of formatting and sorting remain, both editorial. The test on SSSOM-Java was run without switching on extension slots, so its result (vectors 4 and 5 not reproduced) says nothing about the text; a second implementation of the hash exists.",
+   "source": {
+    "type": "maintainer",
+    "who": "Damien Goutte-Gattat (SSSOM)",
+    "url": "https://github.com/mapping-commons/sssom/issues/601"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "SSSOM-O13",
+   "date": "20 December 2026",
+   "sort": "2026-12-20",
+   "kind": [
+    "normative",
+    "narrow"
+   ],
+   "tests": [
+    "constructed",
+    "follows"
+   ],
+   "pattern": "F",
+   "what": "spec-formats-tsv, canonical metadata: the indentation width for prefix-map entries and extension definitions is not given. (The earlier claim that a plain 1.1 could be read as a number was wrong: the type of every slot is known from the schema.)",
+   "reason": "A reader of an SSSOM file knows the type of each slot from the schema, so a string slot holding 1.1 is a string however YAML alone would read it; the tool that writes it in plain style follows the text. What remains is the unstated indentation width, which does not affect interoperability.",
+   "source": {
+    "type": "maintainer",
+    "who": "Damien Goutte-Gattat (SSSOM)",
+    "url": "https://github.com/mapping-commons/sssom/issues/601"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "SSSOM-O6",
+   "date": "20 December 2026",
+   "sort": "2026-12-20",
+   "kind": [
+    "normative",
+    "narrow"
+   ],
+   "pattern": "G",
+   "reason": "The two rounding rules (canonical file, hash) differ on negative ties, as the Lean theorem shows, but nothing requires them to be equal, so this is no defect of normative text. The maintainers agree that one rule everywhere would be better.",
+   "source": {
+    "type": "maintainer",
+    "who": "Damien Goutte-Gattat (SSSOM)",
+    "url": "https://github.com/mapping-commons/sssom/issues/601"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "SSSOM-O8",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "tests": [
+    "untested",
+    "none"
+   ],
+   "pattern": "E",
+   "reason": "Test repeated with extension slots switched on in SSSOM-Java 1.13.2: test vectors 4 and 5 of the hashing page are reproduced exactly (66BD0A57A976A109 and 1058491DA22C623E). The first run had used the default, which ignores extension slots. One remark remains: with undeclared extensions accepted, vector 2 gives another hash, because its file uses record_id without sssom_version (the point of SSSOM-O16, which the maintainers confirmed).",
+   "source": {
+    "type": "retest",
+    "who": "run by the AI agent",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/tests/retest/b13/COMMANDS.md"
+   },
+   "checked": "Output stored with the tests; not yet read by a human."
+  },
+  {
+   "id": "NOBO-17",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says the byte order used to turn the 64-bit hash into hexadecimal is not stated, so two strings are possible. Step 2 defines the hash by RFC 9923, and that RFC fixes the byte order (little-endian) for any interoperable representation; the specification's own worked example agrees with it. Recomputing FNV-1a 64 over the example S-expression gives the integer 0x31307805B02F440A, whose little-endian bytes are exactly the printed 0A442FB005783031.",
+   "evidence": "SSSOM 'Hashing mapping records', Step 2: 'using the 64-bit variant of the FNV-1a hash function as defined in RFC 9923'; Example: 'Applying the FNV64 hash function to the above S-expression and encoding the resulting bytes in hexadecimal would yield the following final value: 0A442FB005783031.' RFC 9923 section 2.3 (FNV Endianism): 'For persistent storage or interoperability between different hardware platforms, an FNV hash shall be represented in the little-endian format'. (RFC text fetched from rfc-editor.org today; example value recomputed.)",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NOBO-18",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads 'every line MUST have the same number of space characters' as counting all spaces after '#', which would forbid nested YAML. The sentence speaks of the spaces between '#' and 'the YAML content'; the indentation of a nested line is part of the YAML content, so only the fixed prefix must be equal. The specification's own examples use '#curie_map:' followed by '#  HP: ...', and the test file has prefix zero on every line, so sssom-py accepting it is correct, not a deviation.",
+   "evidence": "SSSOM/TSV serialisation, Metadata block: 'Every line of the block MUST be preceded by a # character; the # character MAY be followed by one or several space characters (U+0020) before the YAML content - if so, every line MUST have the same number of space characters.' Examples on the same page: '#curie_map:' / '#  FOODON: http://purl.obolibrary.org/obo/FOODON_'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "OBOG-X1",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says the allValuesFromEdges example writes 'sub: C' while 'edges everywhere else, and the schema, use subj'. The schema uses 'sub' (as the audit's own entries NOBO-14 and SSSOM-O18 say); only the other README examples use 'subj'. So 'sub: C' is the one example that agrees with the schema, and the statement about the schema is the wrong way round.",
+   "evidence": "obographs schema/obographs-schema.json: the Edge definition has the property 'sub' and no 'subj' (one occurrence of \"sub\", none of \"subj\"). README-owlmapping.md: '- subj: C' in the other edge examples, '- sub: C' only under 'Handling of universal axioms'. Checked on the current GitHub master copy (the local spec folder for obo-graphs is empty) and against the audit's coverage note obo-graphs.md item 1.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NPROF-9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says the 'built-in annotation properties of OWL 2 RL' are never defined. The profile says its entities are those of the structural specification, and that document lists the built-in annotation properties; the rule engine that types nine properties follows exactly that list. The second engine not implementing the rule is a tool matter.",
+   "evidence": "OWL 2 Profiles 4.2.1: 'Entities are defined in OWL 2 RL in the same way as in the structural specification [OWL 2 Specification].' OWL 2 Structural Specification 5.5: 'The annotation properties with the IRIs listed below are available in OWL 2 as built-in annotation properties with a predefined semantics' (rdfs:label, rdfs:comment, rdfs:seeAlso, rdfs:isDefinedBy, owl:deprecated, owl:versionInfo, owl:priorVersion, owl:backwardCompatibleWith, owl:incompatibleWith).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "retract"
+  },
+  {
+   "id": "NPROF-10",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says the side condition of dt-not-type is undefined for a literal whose lexical form does not fit its datatype. For OWL 2 RL ontologies, the case cannot arise: the structural specification forbids such literals. What remains is only the case of the rules applied to arbitrary RDF graphs, where the text is silent.",
+   "evidence": "OWL 2 Structural Specification 5.7: 'The lexical form of each literal occurring in an OWL 2 DL ontology MUST belong to the lexical space of the literal's datatype.' OWL 2 Profiles 4.2: 'each OWL 2 RL ontology must satisfy the global restrictions on axioms defined in Section 11 of the structural specification'; 4.2.1: 'Entities are defined in OWL 2 RL in the same way as in the structural specification'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NPROF-16",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry presents as a flaw that the ban on the top and bottom properties is 'only in prose' while the grammar accepts them. The prose is normative profile text and states the ban plainly; a profile is not defined by the grammar alone. What the tests show is that the OWL API profile checker does not enforce a clear rule, which is a finding about the tool, not about the specification.",
+   "evidence": "OWL 2 Profiles 4.2.1: 'OWL 2 RL does not support the predefined object and data properties owl:topObjectProperty, owl:bottomObjectProperty, owl:topDataProperty, and owl:bottomDataProperty.' 4.2: 'OWL 2 RL is defined not only in terms of the set of supported constructs, but it also restricts the places in which these constructs can be used.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NPROF-3",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry has two parts. That the datatype lists are prose while the grammar says 'Datatype := IRI' is not a defect: the prose is a normative MUST NOT. Only the second part is a real, small gap: whether a literal inside an annotation counts as a 'use' of a banned datatype. The entry should be reduced to that question.",
+   "evidence": "OWL 2 Profiles 2.2.1: 'Consequently, the following datatypes MUST NOT be used in OWL 2 EL: xsd:double, xsd:float, ...' (same wording for QL in 3.2.1).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NSUE-19",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry sets the example answer \"6\"^^xsd:int against the remark that the primitive type can serve as canonical datatype. That remark is explicitly one possible choice ('one can, for example'), the choice of canonical datatype is left to the system, and the example is consistent with an allowed choice; the entry itself says so. Nothing in the text is contradicted.",
+   "evidence": "SPARQL 1.1 Entailment Regimes 5.1: 'For the XML Schema Datatypes one can, for example, use the primitive type as the canonical datatype.' and 'Systems MUST provide a means to determine which datatype map they assume'. 6.2 (example): 'returns one answer with binding \"6\"^^xsd:int for l.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSUE-3",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says COPY promises to create the destination graph, yet the DROP/INSERT expansion creates nothing for an empty source. The expansion is only said to be 'similar in operation', and the general rule of section 3.2 says stores need not record empty graphs, so for such stores there is nothing to create. A conflict remains only for stores that do record empty graphs, where the sentence 'it will be created' simply governs; this is at most an imprecise comparison, not a contradiction.",
+   "evidence": "SPARQL 1.1 Update 3.2: 'Operations for creation and destruction are not required to result in any actions, since Graph Stores are not required to record the existence of empty named graphs.' 3.2.3: 'is similar in operation to: DROP SILENT ...; INSERT ...' and 'If the destination graph does not exist, it will be created.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NSUE-8",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry reports that systems build the USING dataset differently and so delete different things. The specification says in so many words that this is implementation dependent, as for FROM in the query language; it is a deliberate freedom, not an oversight. It can stay as an observation about interoperability, but not as a flaw in the text.",
+   "evidence": "SPARQL 1.1 Update 4.5, note to Table 2: 'How exactly an RDF Dataset is obtained from the USING and USING NAMED clauses (e.g. by dereferencing graph name IRIs and trying to retrieve them, or by picking those graphs from the existing Graph Store) is implementation dependent. Particularly, this specification does not mandate any assumptions about blank node identity beyond the consideration for the analogous FROM and FROM NAMED clauses'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "SE-3",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry (kind normative) says the RIF regime gives infinitely many answers and that the finiteness claim contradicts section 1.3. The document itself states in 1.3 that finiteness is not always guaranteed for RIF, and the condition it must meet only says SHOULD for preventing infinite answers. So the regime is not broken against its own requirement; what is wrong is one sentence in the proofs appendix, which overstates. That is an editorial error, not a normative flaw.",
+   "evidence": "SPARQL 1.1 Entailment Regimes 1.3: 'conditions which guarantee that query answers are finite for most entailment regimes herein (with the exception of RIF, where finiteness is not always guaranteed, see details below in Section 8.3)'. Appendix C, condition 4: 'SHOULD provide further conditions to prevent trivial infinite answers as appropriate to the regime' and 'For the RIF entailment regime finiteness and uniqueness follows from the safety conditions.' Section 8.3 is marked '(Informative)'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NDX-17",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says 'Any data entities ... MUST be Web-based Data Entities' forbids a root with the id './'. The sentence directly before it gives the root data entity its own rule and names './' as allowed, so the specific rule decides the case and the validator accepting the crate is right. What remains is loose wording ('any data entities' should exclude the root). The second half of the entry (absolute descriptor id and root finding) was not rechecked.",
+   "evidence": "RO-Crate 1.2, Structure, Detached RO-Crate Package: 'In a Detached RO-Crate Package the root data entity SHOULD have an @id which is an absolute URL if it is available online. If it is not yet, or will never be available online then @id MAY be any valid URI - including ./. Any data entities in a Detached RO-Crate Package Package MUST be Web-based Data Entities.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NDX-12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The flaw (the type list says 'integer', the schema wants xsd:int) stands, but the entry calls the ShEx schema 'normative'. The RDF page it belongs to is marked Trial Use, not Normative. The test description is also off: both validators check data against fhir.shex, so they show what the schema says, not that 'valid data is rejected' by independent software.",
+   "evidence": "FHIR R5 RDF page header: 'Implementable Technology Specifications Work Group Maturity Level: 3 Standards Status: Trial Use'. 2.1.6.6.3.6: 'The value has two parts: a literal string that contains the value, and, if applicable, one of the following schema types: boolean integer decimal base64Binary dateTime date gYear gYearMonth time'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NDX-13",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The mismatch between the two pages stands, but the entry has the status the wrong way round: it calls the RDF page 'normative', while that page is Trial Use and the Datatypes page is the (partially) normative one. The wording should say that a normative page still shows the old RDF form that the current Trial Use RDF page and schema no longer accept.",
+   "evidence": "FHIR R5 RDF page header: 'Maturity Level: 3 Standards Status: Trial Use'. Datatypes page header: 'Maturity Level: Normative Standards Status: Partially Normative'. Datatypes 2.1.28.0.1.1: 'The value is represented in RDF as a relationship with the URI \"http://hl7.org/fhir/value\" ... fhir:Type.count [ fhir:value \"2\"^^xsd:integer ]'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "JSONLD-EXTRAS-O21",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry (kind normative) says nothing ties the encoder's type table to the registry entry, and shows two libraries decoding wrongly when given two different tables under one registry id. Section 5.1 defines the registry entry's typeTables as the dictionaries used with that entry, and 'callerProvidedTable' marks the case where the caller must supply one; the test breaks that precondition on purpose. What remains is a small gap: 7.1.1 takes the table as a free input instead of saying it comes from the registry entry.",
+   "evidence": "CBOR-LD 1.0, 5.1: 'typeTables: The collection of registry dictionaries used with this registry entry.' and 'The string \"callerProvidedTable\", may appear in typeTables, denoting that for this use case, a Type Table is required which is not globally defined.' 4: 'The registry dictionaries ... are a distinct part of a CBOR-LD Registry Entry, configured through its typeTables field'. 7.1.1: 'This algorithm takes a map typeTable, an integer registryEntryId, and a JSON-LD document'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "SSSOM-O15",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry notes that for an empty mapping set the condition 'all mapping records have the same value' holds vacuously. With no records there is no 'common value' to copy to the set, so the operation cannot do anything; no reader or tool is misled. This is a logical curiosity, not a defect.",
+   "evidence": "SSSOM, Condensation: 'condensation is only allowed if (1) all mapping records in the set have the same value for that slot ... an implementation MUST (1) set the value of the slot on the mapping set to the common value of the slot in all mapping records'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NJLDF-33",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the JSON-LD grammar uses 'active context' without ever defining it. The same document defines the term twice: in its terminology list and in the section on contexts, where it is tied to a point in the document. The tools all agree, as the entry itself reports.",
+   "evidence": "JSON-LD 1.1 (Syntax), section 1.4 terminology: \"active context: A context that is used to resolve terms while the processing algorithm is running.\" Section 4.1 The Context: \"The active context refers to the accumulation of local contexts that are in scope at a specific point within the document.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "XRDF-15",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "E",
+   "reason": "The entry reports that Raptor rapper reads N-Quads as a graph and drops the graph name, and offers this as a tool following the wording 'serialized RDF graph'. rapper's default output format is N-Triples, which cannot carry a graph name; with the N-Quads output format switched on (-o nquads) the same rapper 2.0.16 keeps the graph name. The wording slip in the specification stands, the tool observation does not.",
+   "evidence": "Re-run here with rapper 2.0.16 on the entry's own input: `rapper -i nquads -o nquads` prints `<http://example.org/s> <http://example.org/p> \"5\"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/g1> .`; `rapper --help`: \"-o FORMAT ... ntriples  N-Triples (default)\". Specification text quoted by the entry is correct (N-Quads 1.1 section 3: \"It makes the serialized RDF graph, as defined in section 5. Parsing, available to the application\").",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "SOLID-WAC-O4",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry sets the normative sentence (Append or Write 'on the resource to be created') against a note quoted as 'Creating a new resource requires acl:Append and/or acl:Write access to the container'. The quotation is cut: the note goes on to require Write on the new resource as well, so it adds a container check rather than replacing the normative check, and it is a non-normative Note. The two tested servers do what the full note says; what is left is that the normative sentence does not mention the container, a gap and not two opposed checks.",
+   "evidence": "Web Access Control, section 'Reading and Writing Resources', Note on methods, PUT: \"Creating a new resource requires acl:Append and/or acl:Write access to the container as well as acl:Write access to the (new) resource.\" Same section, normative: \"requests to perform operations on resources are in the context of the applicable container (Effective ACL Resource).\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NJLDF-11",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads the normative phrase 'An empty array matches no values' as 'matches nothing' and sets it against the non-normative sentence that match none matches a node only if the property is absent. In context the phrase means 'matches the case of zero values': the list it belongs to is introduced as matching 'any, zero, or some specific values'. So definition and example agree; the remaining true point is only that the numbered steps for ordinary properties have no branch that says 'matches' for empty values with match none.",
+   "evidence": "JSON-LD 1.1 Framing, section 4.2: \"Node matching uses a combination of JSON constructs to match any, zero, or some specific values: [] (match none) An empty array matches no values, or a value which is, itself, an empty array.\" The sentence quoted as conflict is in section 2.3.x under \"This section is non-normative.\" For @type the steps do state it: \"property matches if values is empty and the @type property in frame is match none.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NWX-7",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says the conformance bullet 'MUST acknowledge a content distribution request with an HTTP 2xx status code' conflicts with the permission to answer 410 or to reject a bad signature. The bullet is a summary of section 7, where 2xx is required 'to indicate a success' and 410 is an optional answer for a different case (subscription deleted); an acknowledgement is the success case. One rule is conditional, the other optional, so they never both apply; at most the summary bullet is terser than the section it summarises.",
+   "evidence": "WebSub, section 7: \"The subscriber's callback URL MUST return an HTTP [RFC7231] 2xx response code to indicate a success. The subscriber's callback URL MAY return an HTTP 410 code to indicate that the subscription has been deleted, and the hub MAY terminate the subscription if it receives that code as a response.\" Section 7.1.2: \"Subscribers MAY still acknowledge this request with a 2xx response code\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "CONNEG-PROFILE-O6",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry objects to a lower-case 'should' beside a MUST and says the headers that may be left out cannot be identified. The sentence is an explicit restatement of the HTTP rule for HEAD ('As specified in [RFC9110]'), which has the same SHOULD/MAY structure and the same wording about header fields whose value is determined only while generating the content. The case is governed by HTTP, and the specification says so.",
+   "evidence": "Content Negotiation by Profile, section 7.3.2: \"As specified in [RFC9110], If the HEAD method is used in a request that specifies preferences in the profile, media type, or other negotiation dimension, then the response should be the same as for a GET method ...\". RFC 9110 section 9.3.2 (from memory, not in the local copies): the server SHOULD send the same header fields as for GET, but MAY omit header fields for which a value is determined only while generating the content.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "retract"
+  },
+  {
+   "id": "NSHEX-6",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the text leaves open whether the k parts of a repeated group may be empty. The same section uses 'partition' throughout in a sense that must allow empty parts: the neighbourhood is 'partitioned into two sets matched and remainder' (remainder is empty for any fully matched closed shape) and EachOf partitions T into one part per sub-expression, which only works for optional sub-expressions if a part can be empty. So the document's own usage decides for empty repetitions (the shex.js reading); the four other tools deviate. A sentence saying so would still help, but it is not an open normative question.",
+   "evidence": "ShEx 2.1, section 5.5.2: \"neigh(G, n) can be partitioned into two sets matched and remainder such that matches(matched, expression, m)\"; \"closed is false or unmatchables is empty\"; \"expr is an EachOf and there is some partition of T into T1, T2,… such that for every expression expr1, expr2,… in shapeExprs, matches(Tn, exprn, m).\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NSHEX-13",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the conformance definition passes the ShapeMap m as the typing, so that literally every graph conforms. The validation definition in section 5.2 states which typing is used, so the m in 5.7.1 is a notational slip with one evident repair, and 'every graph conforms' does not follow (a ShapeMap pairs nodes with labels, not with Shapes, so it is not a typing at all). Keep as an editorial slip, drop the consequence.",
+   "evidence": "ShEx 2.1, section 5.2: \"isValid(G, Sch, ism) indicates that for every RDFnode/shapeLabel pair (n, sl) in ism, the node n satisfies the shape expression identified by sl. The latter is captured by the expression satisfies(n, s, G, Sch, completeTyping(G, Sch)).\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "TREE-LDES-O3",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the MUST sentence guarantees the relation only for members on the target page, so a client that prunes the whole subtree (as ldes-client does) goes beyond the text. The same section states the subtree scope in the two sentences around the MUST sentence, so the specification does say what the relation covers; the MUST sentence is narrower in wording than its neighbours. This is an inconsistency of wording inside one section, not a missing guarantee, and the tool follows the stated intent.",
+   "evidence": "TREE, section 6: \"Each relation is a comparator function that helps deciding whether or not the subtree reachable from the tree:node link can be pruned.\" and, directly after the MUST sentence, \"The members that the client is able to find in a subtree will be complete relative to the position in the search tree.\" Section 5 definition: \"A tree:Relation is a function denoting a conditional link to another tree:Node.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NWX-16",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says a PUT that removes the Control authorization from the root ACL 'must be accepted' because the server MUST create or update an auxiliary resource on PUT. The update rule is general (auxiliary resources are writable with PUT/PATCH) and does not say every body must be accepted; the root-ACL rule is a specific invariant, and WAC itself says systems are assumed to ensure valid ACL resources. A server that refuses such a PUT satisfies both. The tested server (which accepted it and locked itself out) breaks the root-ACL MUST rather than 'follows' the text.",
+   "evidence": "Web Access Control: \"The ACL resource of the root container MUST include an Authorization allowing the acl:Control access privilege\"; Note, Loss of Control Mitigation: \"It is assumed that systems using WAC have mechanisms to mitigate loss of control of the resources, such as by ensuring valid ACL resources and Authorizations\". Solid Protocol: \"When a PUT or PATCH request targets an auxiliary resource, the server MUST create or update it.\" (no statement that the request body is unconstrained; the constraints section expects \"requests that fail due to violation of those constraints\").",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "XRDF-19",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry is rated a normative flaw with real tool disagreement: a leading UTF-8 byte order mark is 'neither allowed nor forbidden'. The entry's own title says the grammars reject U+FEFF, and conformance is defined by the grammar, so a document starting with U+FEFF is not a conforming document; what a parser may do with a signature before decoding is a matter of the Unicode/UTF-8 layer, not of these documents. Parsers that strip it are lenient, parsers that reject it follow the grammar. A clarifying sentence would be useful; it is a gap governed by the layer below, not an undecided normative question.",
+   "evidence": "N-Triples 1.1, section 7: \"An N-Triples document is a Unicode [UNICODE] character string encoded in UTF-8. Unicode code points only in the range U+0 to U+10FFFF inclusive are allowed.\" followed by a grammar whose first production admits no U+FEFF (the entry: \"grammar rejects U+FEFF\").",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NWX-5",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry calls it a contradiction that conforming documents 'must include properties and types from the Activity Vocabulary' while 'all properties are optional'. The second sentence says no particular property of Object is required; the first says documents use Activity Vocabulary terms (and, per the next sentence, also when other vocabularies are used). 'No single property is required' and 'use terms of this vocabulary' can both hold, so there is no contradiction; at most the conformance sentence is loosely worded (lower-case 'must').",
+   "evidence": "Activity Streams 2.0, section 9.1: \"Conforming documents must include properties and types from the Activity Vocabulary. Conforming documents that use other vocabularies must also include equivalent Activity Vocabulary properties and types as illustrated in Section C.\" Section 4.1, after the list of Object properties: \"All properties are optional (including the id and type).\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "LDN-O5",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry says 'MUST accept notifications where the request body is JSON-LD' may mean 'must create the notification', which would conflict with rejecting on constraints. The sentence and the one after it are plainly about which content types a receiver supports; the outcome of a request is fixed by the two sentences before it (201, 202, or 4xx when constraints are not met). Read in place there is one sensible meaning.",
+   "evidence": "LDN, section 3.3.1: \"Receivers which enforce constraints on the notifications (see Constraints) SHOULD fail to process the notification if the constraints are not met and return the appropriate 4xx error code. Receivers MUST accept notifications where the request body is JSON-LD, with the Content-Type: application/ld+json, which MAY include a profile URI [RFC6906]. Receivers MAY accept other RDF content types (e.g., text/turtle, text/html), and if so, SHOULD advertise the content types they accept with an Accept-Post\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "LD-PATCH-O8",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry sets 'Var contains a unique name for the new variable' against the statement that a later Bind can override a variable. 'Unique name' here means the name that identifies the variable; the paragraph just before says in so many words that rebinding is allowed, and 4.1 says which value then counts. Nothing is left open.",
+   "evidence": "LD Patch, section 4.3.1: \"After being bound, the variable can be used in the subsequent statements. Another Bind can override the value of a previously bound variable.\" Section 4.1: \"The value of a variables is the last node to which it was bound (in case it appears in several Bind statements).\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NRDFA-12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says an absolute IRI such as http://x also matches the CURIE grammar, quoting only the 'curie' production. The 'reference' production printed two lines above it excludes a reference that starts with '//', so http://x (prefix 'http', reference '//x') is not lexically a CURIE. With a declared prefix 'http' the spec therefore keeps http://example.org/C as an IRI; pyRdfa3 follows the text and the two tools that expand it deviate, which is a tool bug and not a spec ambiguity.",
+   "evidence": "RDFa Core 1.1 section 6: \"reference ::= ( ipath-absolute / ipath-rootless / ipath-empty ) [ \"?\" iquery ] [ \"#\" ifragment ] (as defined in [[!RFC3987]])\"; RFC 3987 section 2.2: \"ipath-absolute = \"/\" [ isegment-nz *( \"/\" isegment ) ]\" (isegment-nz is non-empty, so no leading '//'). A weaker form survives only for scheme IRIs without '//' (mailto:, urn:), and there section 6 already says \"if there is no in-scope mapping for prefix, then the value is not a CURIE\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NRDFA-7",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says commented-out lines leave stray '-->' markers visible in the published text. In the HTML source these are complete, well-formed comments, so nothing is visible; the '-->' in the entry's quotation comes from the audit's own HTML-to-text conversion (the comment contains tags). The entry's own tool test says the same: 33 proper comments, no visible marker.",
+   "evidence": "RDFa Core 1.1 HTML source, section 7.5 step 13: \"<!-- <li>the <tref>term mappings</tref> is set to the value of the <tref>local term mappings</tref>.</li> -->\" followed by the next <li>. Entry's own test: 'Sees the commented-out lines as 33 proper HTML comments; no stray comment end marker is part of the visible text.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NRULE-36",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says section 5 ('must be used') and section 5.2 ('highest profile') disagree and that OWL Direct is not ordered against OWL RDF-Based clearly enough to choose. Section 5 itself states the highest-profile rule right after the 'must' sentence, section 5.1.1 gives the order explicitly including OWL Direct < OWL RDF-Based, and 5.2 rejects the document when there is no single highest profile.",
+   "evidence": "RIF RDF and OWL Compatibility section 5: \"Profiles are ordered as specified in Section 5.1.1. If several graphs are imported in a document, and these imports specify different profiles, the highest of these profiles is used.\" Section 5.1.1: \"The profiles are ordered as follows, where '<' reads 'is lower than': Simple < RDF < RDFS < D < OWL RDF-Based; OWL Direct < OWL RDF-Based\". Section 5.2: \"If Profile does not have a single highest profile, the document must be rejected.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NAP-46",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry reads 4.9 (validFrom MUST be a dateTimeStamp) and 5.8 (values without offset MUST be interpreted as UTC) as a contradiction. The 5.8 sentence is an error-recovery rule for consumers and itself calls such values 'incorrectly serialized'; it does not make them valid, so both rules hold together. What remains is a narrow point: a consumer is told how to read a value that a validator must reject, and tools differ on whether to reject or recover.",
+   "evidence": "VC Data Model 2.0 section 5.8 (Representing Time): \"all time values expressed in conforming documents SHOULD be specified in dateTimeStamp format, either in Universal Coordinated Time (UTC), denoted by a Z at the end of the value, or with a time zone offset relative to UTC. Time values that are incorrectly serialized without an offset MUST be interpreted as UTC.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NAP-49",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry cites Examples 18 and 19 as the Recommendation breaking its own 'ordered set' rule with a bare-string @context. In both examples the bare string sits on an EnvelopedVerifiableCredential / EnvelopedVerifiablePresentation object, which has its own, weaker @context rule; the presentation in Example 18 itself uses an array. Example 31 is a malformed example already covered by NAP-63. The open question (does one string count as a set of one) and the tool divergence can stay, but not the 'own examples contradict the text' evidence.",
+   "evidence": "VC Data Model 2.0 section 4.13: \"EnvelopedVerifiableCredential ... The @context property of the object MUST be present and include a context, such as the base context for this specification, that defines at least the id, type, and EnvelopedVerifiableCredential terms\" (same wording for EnvelopedVerifiablePresentation). Example 18: outer \"@context\": [\"https://www.w3.org/ns/credentials/v2\", ...], inner enveloped object \"@context\": \"https://www.w3.org/ns/credentials/v2\", \"id\": \"data:application/vc+sd-jwt,...\", \"type\": \"EnvelopedVerifiableCredential\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NSYN-11",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "Two of the three 'editorial leftovers' are not slips. The TriG parser state really has six items (Turtle's five plus curGraph), so 'six' against Turtle's 'five' is correct. N-Triples section 2.2 is simply a normative section; nothing requires it to be marked non-normative, and all tools follow it. Only 'NIL is defined but never used' remains.",
+   "evidence": "RDF 1.1 TriG section 5.1: \"Parsing TriG requires a state of six items:\" followed by exactly six: baseURI, namespaces, bnodeLabels, curSubject, curPredicate, curGraph. RDF 1.1 Turtle 7.1: \"Parsing Turtle requires a state of five items\". RDF 1.1 N-Triples conformance: \"As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NRDFA-4",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says it is unclear what happens when @about holds a CURIE with an unknown prefix. Section 7.4.2 decides that case: without an in-scope mapping the value is not a CURIE and is processed as an IRI, so the subject is the IRI zz:unknown. The one tool that does this follows the text; the two that fall back to the parent subject deviate. A true gap remains only for a value that is ignored outright (a bracketed safe CURIE that is invalid, e.g. '[]').",
+   "evidence": "RDFa Core 1.1 section 7.4.2, SafeCURIEorCURIEorIRI: \"When the value is surrounded by square brackets, ... If it is not a valid CURIE, the value MUST be ignored. Otherwise, the value is evaluated as a CURIE. If it is a valid CURIE, the resulting IRI is used; otherwise, the value is processed as an IRI.\" Section 6: \"Finally, if there is no in-scope mapping for prefix, then the value is not a CURIE.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NRDFA-11",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says the warning rule and the 'processed as an IRI' rule disagree, and counts two silent tools as divergent. The quotation leaves out the condition that the warning is only required of processors that support a processor graph, which is optional; rdfa-streaming-parser has none and is conformant. Warning and processing as an IRI are also not exclusive (pyRdfa3 does both). What remains: it is not said whether an unknown-prefix value that 'is not a CURIE' counts as 'a CURIE prefix fails to be resolved', and one tool with a processor graph gives no warning.",
+   "evidence": "RDFa Core 1.1 section 7.6: \"If an RDFa Processor supports the generation of a processor graph, then it MUST generate a set of triples when the following processing issues occur: ... A rdfa:Warning MUST be generated when a CURIE prefix fails to be resolved.\" Section 4.1: \"The term processor graph is used to denote the collection of all informational, warning, and error triples that MAY be generated by the RDFa Processor to report its status.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NRDFA-22",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "E",
+   "reason": "The entry tests 'present' against 'treated as empty' for @rel/@rev, but the test file is HTML5 with @property on the same element as @rel. For exactly that case HTML+RDFa adds its own rule: act as if the attribute is not present. So the tool results for rel=\"bogus\" follow HTML+RDFa and say nothing about RDFa Core. In Core alone there is also no conflict: an attribute 'treated as if it were empty' is still present. The only real divergence (rel=\"\" in pyRdfa3) concerns the HTML+RDFa wording 'becomes empty'.",
+   "evidence": "HTML+RDFa 1.1 section 3.1: \"In Section 7.5: Sequence, immediately after processing step 4, if the @property attribute and the @rel and/or @rev attribute exists on the same element, the non-CURIE and non-URI @rel and @rev values are ignored. If, after this, the value of @rel and/or @rev becomes empty, then the processor MUST act as if the respective attribute is not present.\" RDFa Core 7.4.2: \"Note that it is possible for all values in an attribute to be ignored. When that happens, the attribute MUST be treated as if it were empty.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NRULE-77",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says swrlb:equal leaves open whether integer 1 and decimal 1.0 are 'the same'. The quotation drops the parenthesis that defines the built-in by the XQuery operators, starting with op:numeric-equal, which compares numeric values after type promotion; SWRL atoms are also evaluated on data values, not on lexical forms. So 1 and 1.0 are equal, as both tools that run built-ins find. HermiT's refusal is unrelated (it supports no built-ins).",
+   "evidence": "SWRL section 8.1: \"swrlb:equal (from XQuery op:numeric-equal, op:compare, op:boolean-equal, op:yearMonthDuration-equal, ... op:anyURI-equal) Satisfied iff the first argument and the second argument are the same.\" Section 8: \"SWRL's built-ins approach is also based on the reuse of existing built-ins in XQuery and XPath, which are themselves based on XML Schema Part 2: Datatypes.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NRULE-79",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says that because the grammar writes atoms as a sequence while the prose says 'set', order and repetition are 'not clearly irrelevant'. The semantics settles it: an antecedent or consequent is satisfied iff every atom in it is satisfied, which is independent of order and repetition. The { } notation is the usual OWL abstract-syntax way of writing zero or more items.",
+   "evidence": "SWRL section 3: \"A binding B(I) satisfies an antecedent A iff A is empty or B(I) satisfies every atom in A. A binding B(I) satisfies a consequent C iff C is not empty and B(I) satisfies every atom in C.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSPF-48",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the TSV text does not forbid abbreviating a number when that would change its datatype (\"1\"^^xsd:double written as 1). The same paragraph says terms are written in SPARQL/Turtle syntax, and in that syntax the bare token 1 is an xsd:integer, so it is not an abbreviated form of that double at all; the 'should' can only apply where a Turtle abbreviation denotes the same term. All tested writers behave so.",
+   "evidence": "SPARQL 1.1 Query Results CSV and TSV Formats section 4.2: \"The SPARQL Results TSV Results Format serializes RDF terms in the results table by using the syntax that SPARQL [SPARQL11-QUERY] and Turtle [TURTLE] use. ... The abbreviated forms for numbers (XSD integers, decimals and doubles) should be used.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NAP-48",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry sets 4.6 (name is a string or a language value object) against 11.1 (several language value objects may be given as an array). 4.6 does not state its own rule for language values; it defers to 11.1 ('as described in 11.1'), and 11.1 allows the array for 'the property'. At most a wording mismatch (singular 'a language value object'), not two conflicting rules.",
+   "evidence": "VC Data Model 2.0 section 4.6: \"the value of the name property MUST be a string or a language value object as described in 11.1 Language and Base Direction.\" Section 11.1: \"Multiple language value objects MAY be provided as an array value for the property\" (Example 39).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "RIF-1",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "E",
+   "reason": "The entry presents PRD as matching constants by spelling, against Core's claim of identical semantics, and reports tools as 'constructed' divergent. The tools are RDF stores and a Datalog engine, not RIF engines, so their literal handling shows nothing about RIF. And PRD has a second, equally normative semantics (model-theoretic appendix) in which datatype constants are mapped by value and which PRD declares equivalent. The defensible finding is internal to PRD: the operational clause 'σ(ψ) ∈ Φ' compares atoms by spelling while the appendix and the equality clause compare by value.",
+   "evidence": "RIF-PRD section 2.2: \"the semantics of RIF-PRD condition formulas is also specified using model theory, in appendix Model theoretic semantics of RIF-PRD condition formulas. The two specifications are equivalent and normative.\" Appendix: \"IC must map the constants of a datatype dt in accordance with Ldt.\" Section 2.2.1 (equality): \"the ground terms σ(t1) and σ(t2) are constants in symbol spaces that are data types and they have the same value\". Entry's own note: 'no RIF production-rule engine could be run'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NRULE-54",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says that for list union, intersection and difference 'the order of results and the handling of duplicates are not pinned down'. The prose it quotes in part does state both: union keeps order and removes duplicates and is defined as distinct-values of concatenate; intersect and except keep the order of the first list. What remains true is only that these mappings are labelled informal and have no formula.",
+   "evidence": "RIF-DTB 4.11.4.11: \"Returns a list containing all the items in ?list1, ..., ?listn, in the same order, but with all duplicates removed. ... Note: External( func:union(list1 ... listn) ) is equivalent to External( func:distinct_values(External( func:concatenate(list1 ... listn) ) ) ).\" 4.11.4.12: \"in the order of first appearance, except that all except the first occurance of any item are deleted.\" 4.11.4.13: \"The order of the items in the returned list is the same as the order in ?list1.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NRULE-60",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry calls 'the second component' ambiguous between position and unit. In a list 'year, month, day, hour, minute, second and timezone', after 'the first five components', 'the second component' plainly means the component named second. The sentence is taken word for word from XPath Functions and Operators.",
+   "evidence": "RIF-DTB 4.8: \"are represented as seven components or properties: year, month, day, hour, minute, second and timezone. The value of the first five components are xs:integers. The value of the second component is an xs:decimal and the value of the timezone component is an xs:dayTimeDuration.\" Same wording in XQuery 1.0 and XPath 2.0 Functions and Operators, section 10.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NRULE-49",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry objects that limits on built-in results are given only by reference to XML Schema Datatypes section 5.4. Citing a normative reference for a limit is ordinary practice and leaves nothing undefined; no flaw is shown. (The separate slip in the same sentence, the missing 'outside', is NRULE-43.)",
+   "evidence": "RIF-DTB 4.5.1: \"... i.e., RIF requires minimal conformance as defined in Section 5.4 of [XML Schema Datatypes].\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSQ-12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says it is not stated whether two blocks of triple patterns separated by a FILTER are one basic graph pattern. Section 5.1 of the same document states it outright: filters do not end a basic graph pattern. All five engines behave accordingly.",
+   "evidence": "SPARQL 1.1 Query, section 5.1 Basic Graph Patterns: \"A sequence of triple patterns, with optional filters, comprises a single basic graph pattern. Any other graph pattern terminates a basic graph pattern.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSQ-47",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "Same claim as NSQ-12, made for the blank node label rule of section 19.6. Section 5.1 defines that a sequence of triple patterns with filters in between is a single basic graph pattern, so a label shared across a FILTER is legal and nothing is left open.",
+   "evidence": "SPARQL 1.1 Query, section 5.1 Basic Graph Patterns: \"A sequence of triple patterns, with optional filters, comprises a single basic graph pattern. Any other graph pattern terminates a basic graph pattern.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSQ-46",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says it is not stated whether [] and collection syntax count as blank node syntax in DELETE WHERE. Section 4.1.4, titled \"Syntax for Blank Nodes\", names [] as one of the two blank node forms, and section 4.2.3 says the collection syntax allocates blank nodes; 19.6 also forbids blank nodes as such, not only a syntax. Four engines reject both; rdflib accepting them is a tool defect, not an open point in the text.",
+   "evidence": "SPARQL 1.1 Query 4.1.4 Syntax for Blank Nodes: \"Blank nodes are indicated by either the label form, such as \"_:abc\", or the abbreviated form \"[]\".\" and \"The [:p :v] construct ... creates a blank node label\". 4.2.3 RDF Collections: \"The blank nodes allocated by the collection syntax do not occur elsewhere in the query.\" 19.6: \"Blank nodes can not be used in: DELETE WHERE, DELETE DATA, a DeleteClause\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSQ-36",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry says it is not stated whether an ORDER BY expression that raises an error counts as \"no value\". The sentence speaks of \"no value assigned to the variable or expression\"; an expression can only lack a value by raising an error (an unbound variable is itself an error, section 17.2), so the plain wording already covers errors. Four engines sort the row first; the rdflib crash is a tool defect.",
+   "evidence": "SPARQL 1.1 Query 15.1: \"(Lowest) no value assigned to the variable or expression in this solution.\" (the words \"or expression\" have no other case than an erroring expression).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NOWL-17",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry says the sentence on white space in the owl:rational grammar can be read as \"ignore spaces met in a lexical form\". The same sentence says white space MUST NOT be included in the lexical forms, so \"1 / 2\" is not a lexical form; the first half is only about the layout of the grammar. What remains is that Openllet and Konclude accept an invalid literal (a tool deviation), not an ambiguity of the text.",
+   "evidence": "OWL 2 Structural Specification 4.1: \"The owl:rational datatype supports lexical forms defined by the following grammar (whitespace within the grammar MUST be ignored and MUST NOT be included in the lexical forms of owl:rational, and single quotes are used to introduce terminal symbols)\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NOWL-39",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "E",
+   "reason": "The entry is rated normative with a tool disagreement. The Direct Semantics defines queries with explicit existential variables x1..xn; a SPARQL blank node is a variable under SPARQL, not an OWL anonymous individual used as a constant, so the SPARQL tests do not exercise the passage. The Openllet difference is a documented option (treat all variables as distinguished), and anonymous individuals cannot occur in class expressions of an OWL 2 DL ontology at all. At most a narrow remark remains: the query definition says \"individuals\" where the neighbouring definitions say \"named individual\".",
+   "evidence": "OWL 2 Direct Semantics 2.5: \"a Boolean conjunctive query Q is a closed formula of the form ∃ x1 , ... , xn , y1 , ... , ym : [ A1 ∧ ... ∧ Ak ] where ... s and t individuals or some variable xj\". OWL 2 Structural Specification 11.2: \"No anonymous individual occurs in Ax in a class expression of type from the following list: ObjectOneOf or ObjectHasValue.\" Test input of the entry: ASK { ex:a ex:p _:b . _:b a ex:D } (a SPARQL blank node).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NORDF-2",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry reads the word \"otherwise\" in section 4.2 as also covering literals with an unknown datatype IRI and calls this a normative difference from RDF Semantics. Section 4.2 opens by saying it takes the notion of D-interpretation \"From the RDF Semantics specification\", so the cited definition governs; there the \"otherwise\" sits inside \"if <aaa,x> is in D\" and concerns only lexical forms outside the lexical space. What remains is loose wording in a restatement (editorial), with no tool effect.",
+   "evidence": "OWL 2 RDF-Based Semantics 4.2: \"From the RDF Semantics specification [RDF Semantics], let V be a set of literals and IRIs ... A D-interpretation I of V with respect to D is a tuple\". RDF Semantics (2004) 5.1: \"if <aaa,x> is in D then for any typed literal \"sss\"^^ddd in V with I(ddd) = x , if sss is in the lexical space of x then IL(\"sss\"^^ddd) = L2V(x)(sss), otherwise IL(\"sss\"^^ddd) is not in LV\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NMRX-18",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the default-port rule of the Grouping document contradicts the ports template of the Formal Semantics, and tests the bare template with fn:matches. The Formal Semantics says directly under the template table that the Grouping processing must be followed and that default ports must be taken into account, so the template is not meant to be applied alone. What remains is a gap: the document does not say how the regular expression is to take the default port into account.",
+   "evidence": "POWDER Formal Semantics 4.2, after Table 3: \"Note that the Grouping of Resources document [GROUP] sets out a data processing and canonicalization process that must be followed. ... Furthermore, where the port number is constrained, default port numbers for the relevant scheme must be taken into account.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NVCX-9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry sets \"MUST be at least 16KB\" against the entry-count check of the Validate algorithm and calls a 16 KB list with statusSize 2 \"valid\". \"At least 16KB\" is a lower bound, not a statement that 16 KB is enough; the document states a minimum list length of 131,072 entries, and a list with at least 131,072 entries meets both rules. What remains is narrower: the generation algorithm (3.3 step 1) and 2.2 state the minimum only in bytes and do not scale it by statusSize. One of the two \"tools\" is the audit's own arithmetic, not software.",
+   "evidence": "Bitstring Status List 1.0, section 1.1 Conceptual Framework: \"The default status list size is 131,072 entries, equivalent to 16 KB of single bit values.\" and \"This specification uses a minimum list length of 131,072.\" 2.2: \"The uncompressed bitstring MUST be at least 16KB in size.\" 3.2: \"Let minimumNumberOfEntries be 131,072 unless a different lower bound is established ...\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "HTML-RDFA-O21",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says no host language defines \"non-RDFa usage patterns\" of rel and rev. The phrase means the uses the host language itself gives these attributes (in HTML the link types such as stylesheet or next), and HTML+RDFa has a rule for exactly this mix of RDFa and non-RDFa rel values. The sentence is a SHOULD with an ordinary meaning, not a dangling reference.",
+   "evidence": "RDFa Lite 1.1, 3.1: \"even if authorized by the Host Language, the usage of rel and rev SHOULD be restricted to non-RDFa usage patterns, as defined by the Host Language.\" HTML+RDFa 1.1, 3.1: \"if the @property attribute and the @rel and/or @rev attribute exists on the same element, the non-CURIE and non-URI @rel and @rev values are ignored.\" (HTML link types themselves are in the HTML specification, not in the local copies.)",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "retract"
+  },
+  {
+   "id": "NMRX-15",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says POWDER defines its regular expressions \"using XML Schema syntax\" and quotes only \"reg conforms with regular expression syntax\". The document names the syntax as XML Schema as modified by XQuery 1.0 and XPath 2.0 Functions and Operators. The finding itself probably stands (that syntax, as far as I recall, adds only \\$ to the single-character escapes, and Saxon rejects the templates), but the entry should quote the defining sentence, and the Xerces \"XML Schema mode\" and libxml2 pattern-facet runs test a different (anchored) syntax than the one specified.",
+   "evidence": "POWDER Formal Semantics 1.1: \"The regular expression syntax used is defined by XML schema as modified by XQuery 1.0 and XPath 2.0 Functions and Operators [XQXP].\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NMRX-17",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The quotation given for this entry is \"POWDER): Formal\", a fragment of the document title, not the passage at issue. The claim (the hosts template has no start anchor) is correct for the text; the entry should quote the template itself.",
+   "evidence": "POWDER Formal Semantics 4.2, Table 3: \"hosts \\:\\/\\/(([^\\/\\?\\#]*)\\@)?([^\\:\\/\\?\\#\\@]+\\.)?var(\\:([0-9]+))?\\/\" (only the schemes and resources rows begin with ^).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "XVOC-2",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says SKOS leaves open whether the language tags 'en' and 'EN' are one tag. SKOS defines a label as an RDF plain literal by reference to RDF Concepts, and RDF Concepts fixes the tag as normalised to lower case (BCP 47 tags are case-insensitive anyway), so they are the same tag. qSKOS and Skosify treating them as different is a tool deviation, not a gap in SKOS.",
+   "evidence": "SKOS Reference 5.1: \"Formally, a lexical label is an RDF plain literal [RDF-CONCEPTS]. An RDF plain literal is composed of a lexical form ... and an optional language tag, which is a string of characters conforming to the syntax defined by [BCP47].\" RDF Concepts (2004) 6.5: a plain literal has \"optionally a language tag as defined by [RFC-3066], normalized to lowercase.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NOWLS-25",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads 'On any element' as demanding an IRI attribute on every element, including Ontology and Literal, and itself admits the intended meaning is clear. The sentence sits in the paragraph on IRI/abbreviatedIRI attributes and is immediately followed by a remark that the constraint is the one the schema could not express, so it plainly concerns elements that take these attributes. The tool difference reported is on input the rule forbids, so it shows nothing about the wording.",
+   "evidence": "OWL 2 XML Serialization 3.1: \"On any element, one, and exactly one, of an IRI attribute or an abbreviatedIRI attribute MUST appear. This constraint is not expressed in the Schema for technical reasons.\" (the schema declares both attributes as optional on the entity elements only).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NOWLS-17",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry counts the letters 'e'/'E' and digits of the number syntax as 'keyword terminals' and concludes a class could not be named e or E. The prose of the same section speaks of 'keywords of this syntax', which in ordinary reading are the reserved words (Class:, some, o ...), not characters inside a number token; only 'o' is a real keyword and excluding it is by design. All tools accept the names, as the ordinary reading predicts.",
+   "evidence": "Manchester Syntax 2.1: \"Local parts with no prefix are expanded as if they had an initial colon and must not match any keyword of this syntax.\" and \"simpleIRI := a finite sequence of characters matching the PN_LOCAL production of [SPARQL] and not matching any of the keyword terminals of the syntax\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "VOID-DQV-O8",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry objects that 'the linkset is a void:subset of D' has the reverse word order of the triple 'D void:subset linkset'. This is ordinary English ('X is a subset of D'), the sentence glosses itself ('that is, the linkset is contained in D') and points to section 4.4 where the direction is defined. The real error is the reversed triple in the 5.2 example, which NVX-8 and VOID-DQV-X1 already record.",
+   "evidence": "VoID 4.1: \"If the linkset is a void:subset (see Section 4.4) of another dataset D, that is, the linkset is contained in D, then a resource described in D should be preferred as the example for the linkset.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "ONTOLEX-O9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry says 'functional and inverse functional' gives at most one partner each way and not 'exactly' one, against 'exact 1:1 relationship'. '1:1 relationship' is the everyday name for a one-to-one (functional and inverse functional) relation, and 'exact' qualifies the one-to-one correspondence, not existence; the sentence is explanatory prose and the formal definition follows it.",
+   "evidence": "OntoLex 4.2: \"the model foresees the property ontoMapping, which is defined as functional and inverse functional, that is in exact 1:1 relationship with a lexical sense.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "SHACL-2",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says the text gives no value nodes (or nothing defined) for a zero-or-more path on a target absent from the data. SHACL defines value nodes through the mapping to SPARQL 1.1 property paths, and SPARQL defines a zero-length path from a given term to match that term whether or not it occurs in the graph; SHACL also says a target node need not be in the data graph. All six tools do what the two specifications together say; what remains is only the loose phrase 'nodes in the data graph'.",
+   "evidence": "SHACL 2.1.3.1: \"If s is a shape in a shapes graph SG and s has value t for sh:targetNode in SG then { t } is a target from any data graph for s in SG.\"; 2.1.3 (informative): \"RDF terms produced by targets are not required to exist as nodes in the data graph.\"; 2.3.1: \"mapping rules to SPARQL 1.1 property paths\". SPARQL 1.1 Query 18.5: \"eval(Path(X:term, ZeroOrOnePath(P), Y:var)) = { (Y, yn) | yn = X or {(Y, yn)} in eval(Path(X,P,Y)) }\" (same base case in ZeroOrMorePath/ALP).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NOWLS-29",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the text does not fix whether a relative prefix IRI is resolved where the prefix is declared or where it is used. The Prefix element's IRI attribute is declared xsd:anyURI in the schema, and the first sentence of 3.1 requires every such value to be resolved against its own ('respective') base IRI, i.e. at the declaration; expansion then yields an absolute IRI. So the text decides the case; the finding that remains is that no tested tool follows it (a tool deviation, not an unstated order).",
+   "evidence": "OWL 2 XML Serialization 3.1: \"all values that are declared in the schema given below as being of type xsd:anyURI MUST be resolved against the respective base IRI as specified in the XML Base specification\"; schema 3.4, complexType Prefix: \"<xsd:attribute name=\\\"IRI\\\" type=\\\"xsd:anyURI\\\" use=\\\"required\\\"/>\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "DCAT-AP-O5",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the document does not say whether a value must be typed with the range class, and that the range shapes reject the document's own examples. The validation section says the shapes are a toolbox, that class-membership (range) checks are deliberately put in a separate file, that it is up to the implementers which checks apply, that data such as controlled vocabularies may have to be imported first, and that a strict run raises errors for information available elsewhere. The test ran the range shapes strictly without such imports. The audit's own notes rate this 'Narrow (ambiguity, schema)', but the entry is listed as normative.",
+   "evidence": "DCAT-AP 3.0, Validation of DCAT-AP: \"It is up to the implementers of the data exchange to define the validation they expect.\" ... \"A strict execution of the DCAT-AP SHACL expressions will raise errors, although the data is available through a different channel. In this example, it is valid to not include this check in this validation step.\" ... \"range.ttl: constraints concerning object range.\" ... \"In order to validate a catalogue additional data might be required to import into the validator, such as the controlled vocabularies.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "DCAT-AP-O7",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry sets 'It must have at least the value NAL:data-theme' against the cardinality 0..* / Recommended, as if they conflicted. The requirement is conditional: it constrains the values when the property is given (the audit's own notes choose exactly this reading). What is true and testable is a different point from the audit notes, that the mdr shape uses sh:hasValue without a minimum and so warns for every catalogue without the property; the entry should say that or be dropped.",
+   "evidence": "DCAT-AP 3.0, Catalogue, themes (0..*): \"This property refers to a knowledge organization system used to classify the Catalogue's Datasets. It must have at least the value NAL:data-theme as this is the manatory controlled vocabulary for dcat:theme.\" Recommended property: \"a sender SHOULD provide the information for that property if it is available.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "GEOSPARQL-O9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says 'Applies To Geometry Types' is never defined and cites a printed result where a line overlaps a polygon. The relations are defined 'as defined by Simple Features' (ISO 19125-1), which restricts overlaps and crosses to those dimension combinations, and both tools apply the restriction; the contrary result is in Annex C, which is informative. So this is one wrong informative example, not a normative ambiguity (the audit's own notes say 'Narrow').",
+   "evidence": "GeoSPARQL 1.1, 11.3: the functions are \"SPARQL extension functions, consistent with their corresponding DE-9IM intersection patterns, as defined by Simple Features [OGCSFACA] ISO 19125-1\"; Table 2: overlaps \"A/A, P/P, L/L\"; \"Annex C (informative) GeoSPARQL Examples\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "PROV-N-O23",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads productions [2] and [3] of PROV-Dictionary literally, so that an identifier needs two semicolons. This is an evident slip in the grammar of a Working Group Note: PROV-N's optionalIdentifier already carries the semicolon, every example in the document uses one semicolon, and the mapping table names the id slot simply 'optionalIdentifier'. ProvToolbox reads it as intended. A typo-level editorial point, not a normative flaw.",
+   "evidence": "PROV-N [10]: \"optionalIdentifier ::= ( identifierOrMarker \\\";\\\" )?\"; PROV-Dictionary 4.3: '\"prov:derivedByInsertionFrom\" \"(\" (optionalIdentifier \";\")? dIdentifier ...', table row \"id | optionalIdentifier\", and its examples \"prov:derivedByInsertionFrom(id; d1, d, ...)\"; status: \"W3C Working Group Note 30 April 2013\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "XVOC-8",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says that, read literally, 'smallest non-zero element' cannot yield intervals such as the first day of a year. The note attached to the same property says exactly this, calls it an essential ambiguity and gives it as the reason for deprecating the property. The document already states the limitation; nothing is hidden or left undecided.",
+   "evidence": "OWL-Time 4.2.56 Note: \"However, this rule cannot be used for intervals whose duration is more than one rank smaller than the starting time - e.g. the first minute or second of a day, the first hour of a month, or the first day of a year. ... Because of this essential ambiguity, use of this property is not recommended and it is deprecated.\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "ODRL-SEMANTICS-O2",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry lists as a normative flaw that the overall evaluation result is undefined. The document is an unfinished Community Group draft and marks this very part as not yet written; an announced gap in a draft is not a defect of normative text, and tools cannot be held against it. The audit's own notes say 'Narrow (the document marks the gap itself)'.",
+   "evidence": "ODRL Formal Semantics, Evaluation Report: \"result: pending to be written;\" and \"Pending to be written: the result of evaluating an ODRL policy which may contain one or more rules ...\"; other parts are marked \"ODL VERSION TO BE DELETED\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NVX-3",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The claim is right (Semantics 27 says the attribution identifier denotes an association), but the quotation attached to the entry is a different sentence from the generation/usage clauses. Replace the quotation.",
+   "evidence": "PROV-SEM Semantics 27: \"[WF] id denotes an association assoc=ρ(id)∈Associations.\" The entry quotes instead \"[WF] The identifier a denotes an activity\" (Semantics 20-22).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NVX-6",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The claim is right (the end clause ties the time to endTime of the activity, the start clause does not tie it to startTime), but the quotation is the start clause, not the end clause the entry is about. Replace the quotation; note also that the start clause does have a time condition, only not on startTime.",
+   "evidence": "PROV-SEM Semantics 26: \"The event happened at the end of act2, that is, ρ(t)=endTime(act2)=time(evt).\" Semantics 25 (the text quoted by the entry): \"The event happened at time t, that is, ρ(t)==time(evt).\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NVX-8",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The claim is right (the 5.2 example has the linkset as subject of void:subset), but the quotation is taken from the correct 4.4 example, not from 5.2. Replace the quotation. VOID-DQV-X1 is the same finding.",
+   "evidence": "VoID 5.2: \":DBpedia_Geonames a void:Linkset; void:target :DBpedia; void:target :Geonames; void:subset :DBpedia;\" The entry quotes \"void:subset :DBpedia_shortabstracts;\", which is the 4.4 example \":DBpedia a void:Dataset; void:subset :DBpedia_shortabstracts;\".",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "XVOC-20",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry counts lines consisting of '...' in Examples 16 and 17 as invalid Turtle. An ellipsis in a printed example is the usual sign that parts are left out, not a syntax error. The other two points (sid against sid5, the string broken over lines in Example 60) stand; drop the ellipsis part.",
+   "evidence": "DCAT 3 Example 17: \"<https://dcat.example.org/id4> a dcat:Dataset; ... adms:identifier <https://dcat.example.org/sid> . <https://dcat.example.org/sid5> rdf:type adms:Identifier ;\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "XVOC-19",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "One of the three points is that Example 50 has a '...' placeholder in an object list ('ex:testBP1, ex:testBP2, ..., ex:testBP35'). That is an evident abbreviation of 35 items, not a syntax fault. The missing semicolon (Example 47) and the stray full stop (Example 51) stand; drop the ellipsis point.",
+   "evidence": "DCAT 3 Example 50: \"dcterms:hasPart ex:testBP1, ex:testBP2, ..., ex:testBP35 ;\"",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "XRULE-40",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says SWRL builds on XML Schema Part 2 'without saying which version', and quotes XSD 1.1 for year 0000. SWRL is dated 21 May 2004, eight years before XSD 1.1 (2012), and its links go to the XSD 1.0 documents, so the version is fixed and year 0000 is simply not a valid date for SWRL. Openllet's behaviour is the correct 1.0 reading, not one of two open readings.",
+   "evidence": "SWRL (W3C Member Submission 21 May 2004) section 8: 'XML Schema Part 2: Datatypes' is linked to https://www.w3.org/TR/xmlschema-2/ (the XSD 1.0 short name; XSD 1.1 is /TR/xmlschema11-2/), and the built-in descriptions link to https://www.w3.org/TR/2001/REC-xmlschema-2-20010502/datatypes.html#anyURI and #string (the 2001 Recommendation). The entry's 'conflict' quote ('In version 1.0 of this specification, the year property was not permitted to have the value zero') is from XSD 1.1, a document SWRL does not cite.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSPP-2",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the table ('Query String Parameters: None' for URL-encoded POST) is at odds with the text because services may also take dataset parameters from the URL. Section 2.1.2 says the opposite: with URL-encoded POST the client must put all parameters in the body; the permission to use URL parameters is given only for 'POST directly' (2.1.3). Table and text agree; the tested request is a non-conforming client request, and the quoted 'conflict' sentence is the one that supports the table.",
+   "evidence": "SPARQL 1.1 Protocol 2.1.2: 'When using this method, clients must URL percent encode [RFC3986] all parameters and include them as parameters within the request body via the application/x-www-form-urlencoded media type'. 2.1.3 (POST directly only): 'Clients may include the optional default-graph-uri and named-graph-uri parameters as HTTP query string parameters in the request URI.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NSPP-15",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says POST to a missing graph is 'defined to behave like INSERT DATA' (which creates the graph) while a later sentence says 404. The merge rule and the INSERT DATA equivalence are conditional on the request IRI identifying existing RDF graph content; the 404 sentence covers the other case, and 5.1 says the same. The two never both apply, so there is no conflict in the text; what remains is only that all three servers ignore the 'should 404'.",
+   "evidence": "Graph Store HTTP Protocol 5.5: 'A request that uses the HTTP POST method and a request IRI that identifies RDF graph content MUST be understood as a request that the origin server perform an RDF merge ...' versus 'If the graph IRI does not identify either a Graph Store or RDF graph content, the origin server should respond with a 404 Not Found.' 5.1: 'If the RDF graph content identified in the request does not exist in the server, and the operation requires that it does, a 404 Not Found response code MUST be provided in the response.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NSPP-16",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry sets 'MUST create a new RDF graph ... return a designated graph IRI' against 'SHOULD respond with 204 No Content' for an empty body. The second sentence is the specific rule for the empty-body case ('In either case, if the request body is empty') and so decides it; the 201 is only a lower-case 'should', and a 204 can still carry a Location header. This is a specific rule refining a general one, not two conflicting requirements; what remains open is only whether an empty graph is created.",
+   "evidence": "Graph Store HTTP Protocol 5.5: 'If the request IRI identifies the underlying Graph Store, the origin server MUST create a new RDF graph comprised of the statements in the RDF payload and return a designated graph IRI associated with the new graph. The new graph IRI should be specified in the Location HTTP header along with a 201 Created code ... If the graph IRI does not identify either a Graph Store or RDF graph content, the origin server should respond with a 404 Not Found. In either case, if the request body is empty, the implementation SHOULD respond with 204 No Content.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NSPP-14",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads 'in conjunction with' as possibly meaning 'or'; in ordinary English it means both together, so the 405 rule covers only an unsupported verb combined with bad request syntax. It also says requests on the Graph Store address itself 'are not defined at all', but POST to the Graph Store IRI is defined in 5.5. What remains is narrower: for an unrecognised method plus bad syntax the text demands 405 where HTTP recommends 501, and GET/PUT/DELETE on the bare store IRI are not covered; the quoted 'conflict' text is from RFC 2616, not from this document.",
+   "evidence": "Graph Store HTTP Protocol 5.1: 'A request using an unsupported HTTP verb in conjunction with a malformed or unsupported request syntax MUST receive a response with a 405 Method Not Allowed.' 5.5: 'If the request IRI identifies the underlying Graph Store, the origin server MUST create a new RDF graph comprised of the statements in the RDF payload and return a designated graph IRI associated with the new graph.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NSPP-20",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says PATCH and 422 are used but not defined in RFC 2616, 'the HTTP specification the document refers to'. Section 5.7 is headed '(Informative)' and names and links the IETF PATCH specification (RFC 5789) itself, so PATCH is not an uncited method. Only the 422 code (RFC 4918) is used without a reference, in an informative 'it would be prudent' sentence.",
+   "evidence": "Graph Store HTTP Protocol: section title '5.7 HTTP PATCH (Informative)'; first sentence 'The IETF specified Patch Method for HTTP can be used to request that a set of changes ...', where 'Patch Method for HTTP' is a link to http://tools.ietf.org/html/rfc5789.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NJLD-18",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says it is unclear whether \"@type\": {} is allowed in a context because an empty map has 'only' allowed entries. The Syntax document requires the @container entry to be present, and the API wording 'only either or both of the following entries' in its ordinary sense means one or both, not none. Both documents exclude the empty map, as five of six processors do; the one processor that accepts it deviates.",
+   "evidence": "JSON-LD 1.1 Syntax 9.15 (context definitions): 'If the context definition has an @type key, its value MUST be a map with only the entry @container set to @set, and optionally an entry @protected.' API 4.2.2 step 4: 'At this point, value MUST be a map with only either or both of the following entries: An entry for @container with value @set. An entry for @protected. Any other value means that a keyword redefinition error has been detected and processing is aborted.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "XRULE-24",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "E",
+   "reason": "The entry and its summary say the range de-* 'is not a valid language range', so the approved test is unspecified, and it tests this with SPARQL langMatches as a stand-in. The RIF predicate is defined through plfn:matches-language-range, which uses extended filtering, where de-* is a valid extended language range; SPARQL langMatches uses basic filtering, a different function, so the tool disagreement says nothing about the RIF built-in. What remains is a wording slip in the Domains sentence ('language tags' where 'language ranges' is meant).",
+   "evidence": "RIF DTB 4.10.2.1 Mapping: '... = t if and only if plfn:matches-language-range(i r) as specified in [RDF-PLAINLITERAL] returns true'. rdf:PlainLiteral 5.3.2: 'l a language tag that matches the extended language range $range as specified by the extended filtering algorithm for \"Matching of Language Tags\" [BCP-47]'. RFC 4647 2.2: 'extended-language-range = (1*8ALPHA / \"*\") *(\"-\" (1*8alphanum / \"*\"))'. SPARQL 11.4.12 langMatches: 'per the basic filtering scheme defined in [RFC4647] section 3.3.1. language-range is a basic language range'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "XRULE-25",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads 'all absolute IRIs as specified in RFC 3987' as the grammar production absolute-IRI, which has no fragment, and concludes that RIF's own IRIs are excluded. In ordinary use, and in this document, 'absolute IRI' means an IRI that is not a relative reference (section 2.2.3 contrasts 'relative IRIs' with them); the production 'IRI' of RFC 3987 allows a fragment. The reading that excludes fragments is too literal.",
+   "evidence": "RIF DTB 2.2.1: 'The lexical space consists of all absolute IRIs as specified in [RFC-3987]'; 2.2.3: 'Relative IRIs in RIF documents are resolved with respect to the base IRI.' RFC 3987 2.2: 'IRI = scheme \":\" ihier-part [ \"?\" iquery ] [ \"#\" ifragment ]' beside 'absolute-IRI = scheme \":\" ihier-part [ \"?\" iquery ]'. The text does not name the production absolute-IRI.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "retract"
+  },
+  {
+   "id": "NRDFM-7",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry presents it as a flaw that the domain and range sentences for lists, containers and reification sit in sections marked non-normative. The document says on purpose that it duplicates the Semantics document and that the Semantics document wins; the binding triples are all there. Nothing is missing or contradictory, and the tool difference is a reasoner configuration level, not a deviation.",
+   "evidence": "RDF Schema 1.1, 1. Introduction: 'Thus, this document duplicates material also specified in the RDF Semantics specification. Where there is disagreement between this document and the RDF Semantics specification, the RDF Semantics specification should be taken to be correct.' RDF 1.1 Semantics, RDFS axiomatic triples: 'rdf:subject rdfs:domain rdf:Statement . rdf:predicate rdfs:domain rdf:Statement . ...'. (That Jena's 'default' RDFS level is a documented reduced rule set was not checked against the Jena documentation.)",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "retract"
+  },
+  {
+   "id": "NRDFM-13",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says 'append the fragment to the in-scope base URI' and the note 'any fragment part is ignored' give different results when the base has a fragment. A base URI never has a fragment: the layer below (RFC 3986, cited in the note; XML Base) strips it before use, so appending to the base and ignoring the base's fragment are the same thing. The note restates that rule; it does not conflict with the sentence. All six parsers agree.",
+   "evidence": "RDF 1.1 XML Syntax 5.3: 'Relative IRIs are resolved into IRIs according to the algorithm specified in [XMLBASE] (and RFC 2396). ... In RDF/XML, a fragment identifier is transformed into an IRI by appending the fragment identifier to the in-scope base URI.' Note: 'An empty same document reference \"\" resolves against the URI part of the base URI; any fragment part is ignored. See Uniform Resource Identifiers (URI) [RFC3986].' RFC 3986 5.1: 'If the base URI is obtained from a URI reference, then that reference must be converted to absolute form and stripped of any fragment component prior to its use as a base URI.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NRDFM-37",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry calls the sentence 'has no canonical representation' one of 'two binding definitions', but that sentence is a Note. The claim itself stands, because the normative sentence just before the Note says the same thing and the appendix algorithm still returns P0M; the quotation should be replaced by the normative sentence.",
+   "evidence": "XSD 1.1 Datatypes 3.4.26.1: 'The canonical mapping is that of duration restricted in its range to the lexical space (which reduces its domain to omit any values not in the yearMonthDuration value space). Note: The yearMonthDuration value whose months and seconds are both zero has no canonical representation in this datatype since its canonical representation in duration (\"PT0S\") is not in the lexical space of yearMonthDuration.' E.2: 'yearMonthDurationCanonicalMap is a restriction of durationCanonicalMap' followed by the algorithm 'Return sgn & \"P\" & duYearMonthCanonicalFragmentMap(| m |)'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NVOCB-32",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry sets Example 37 (catalogue lists only the series, not the yearly datasets) against 'SHOULD be included in a catalog'. The SHOULD is a recommendation in a usage note of dcat:Resource, and Example 37 is a fragment in a section marked non-normative that illustrates dcat:inSeries; nothing requires an example to list every resource in a catalogue, so there is no defect.",
+   "evidence": "DCAT 3, 6.4 Class: Cataloged Resource, usage note: 'The instances of this class SHOULD be included in a catalog.' DCAT 3, 12 Dataset series: 'This section is non-normative.' ... 'In the following example, yearly budget data are grouped into a series. ... The datasets are linked to the series by using dcat:inSeries.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "XMAP-3",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry presents 'resolved against a base IRI' and 'generated by appending to a base' as two conflicting rules. The first sentence is in Section 2, whose heading is 'Direct Mapping Description (Informative)'; the normative Section 3 says appending, so the text decides the case and what remains is a loose sentence in the informative overview. Ontop inserting a slash is then a deviation of the tool, not evidence of an undecided text.",
+   "evidence": "Direct Mapping, heading '2 Direct Mapping Description (Informative)' (contains 'compose a graph of relative IRIs which must be resolved against a base IRI [RFC3987]'); '3 Direct Graph Definition': 'A base IRI defines a web space for the IRIs in this graph; for the purposes of this specification, all IRIs are generated by appending to a base.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "NQSX-12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The swapped argument order in 'Eval(v, $expression)' is a real editorial slip, but the 'difference' text says implementations contradict the specification because the text 'implies the focus node is the context'. The same section says the value node becomes the focus node, so the tools do what the text intends; only the order of the two arguments is wrong. The test description should say that tools agree with the text.",
+   "evidence": "SHACL-AF 7: 'In the evaluation of these node expressions is repeated for all value nodes of the shape as the focus node.' and 'For each value node v where Eval(v, $expression) returns a node set that is not equal to { true } there is a validation result that has v as its sh:value'; section 6: 'Eval($expr, $this) where the first argument $expr is the given expression, $this is the current focus node'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NVOC-9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry says that '[]' in a rule conclusion, read literally, adds a statement saying the thing has no attributes. In PROV an attribute list is never complete, statements with the same identifier are merged by taking the union of their attribute lists, and the document explains that '[]' is used on purpose because existential variables may not stand for attribute lists. An empty list therefore asserts nothing and there is no flaw.",
+   "evidence": "PROV-CONSTRAINTS 2.1: 'There is no assumption that the set of attributes listed in an entity statement is complete'; 4.1: 'Existential variables can stand for unknown identifiers or literal values only; we do not allow existential variables that stand for unknown attribute lists.'; 6.1 key constraints: 'return instance {r(S(a0); S(a1),...S(an),attrs1 ∪ attrs2)} ∪ S(I')'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "retract"
+  },
+  {
+   "id": "NQSX-17",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the list of 'RDF datatypes supported by SPARQL 1.1' is not defined in SPARQL 1.1. SPARQL 1.1 Query section 17.1 'Operand Data Types' gives such a list (seven XSD types plus the derived integer types); xsd:date, the tested type, is not on it, so by that list sh:class (shaclc-parse) follows the text and Jena deviates. A smaller ambiguity remains (the draft does not cite 17.1, and rdf:langString is unclear), so the entry should be a narrow ambiguity, not an undefined list with 'normative' rank.",
+   "evidence": "SPARQL 1.1 Query 17.1 Operand Data Types: 'When referring to a type, the following terms denote a typed literal with the corresponding XML Schema [XSDT] datatype IRI: xsd:integer xsd:decimal xsd:float xsd:double xsd:string xsd:boolean xsd:dateTime' ... 'The following types are derived from numeric types and are valid arguments to functions and operators taking numeric arguments: xsd:nonPositiveInteger ...'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "WEB-RFCS-O12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says that under the grammar rel=\"Next\" conveys no link, against the case-insensitive comparison rule. The RFC nowhere says that a value outside reg-rel-type conveys no link; the grammar binds what is registered and sent, section 2.1.1 binds how a receiver compares, so the two apply to different parties and 2.1.1 decides the case (\"Next\" matches \"next\"). Five libraries that compare exact case deviate from that MUST; this is a tool finding, and at most a tension between grammar and comparison rule, not a normative contradiction.",
+   "evidence": "RFC 8288 2.1.1: 'Registered relation type names MUST conform to the reg-rel-type rule (see Section 3.3) and MUST be compared character by character in a case-insensitive fashion.' Appendix B: 'This appendix outlines a set of non-normative algorithms' (B.2 step 17 lower-cases).",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "WEB-RFCS-O10",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry sets 'only the first instance is to be considered' against 'a request containing both preferences can be treated as though neither were specified'. The second is a permission ('can'), and the first is followed by a SHOULD ('All subsequent occurrences SHOULD be ignored'), so a server may do either and no requirement is violated; this is an overlap of two lenient rules, not a conflict.",
+   "evidence": "RFC 7240 section 2: 'If any preference is specified more than once, only the first instance is to be considered. All subsequent occurrences SHOULD be ignored without signaling an error'; 4.2: 'As such, a request containing both preferences can be treated as though neither were specified.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "WEB-RFCS-O9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says the text states no rule for several anchor parameters. That holds for the normative section 3.2, but the RFC's own parsing algorithm takes the first anchor; it is non-normative, so the gap stands, yet the entry should cite it and say that none of the six libraries follows it (three keep the last, three keep all).",
+   "evidence": "RFC 8288 Appendix B ('This appendix outlines a set of non-normative algorithms'), B.2 step 11: 'Let context_string be the second item of the first tuple of link_parameters whose first item matches the string \"anchor\".'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NVOC-30",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry rates as a normative flaw that the link-relation descriptions in section 6 are weaker than the property definitions in 4.2. Section 6 is 'IANA Considerations': it reproduces the short registry descriptions, each with a 'Reference' to the defining section 4.2.x, and nothing requires a registry description to restate the full definition. The omissions are real but editorial; the test only shows reasoners follow the ontology. Narrow, not normative.",
+   "evidence": "OWL-Time 6: 'The link relation types below have been registered by IANA per Section 6.2.1 of [RFC8288]' ... 6.9: 'Reference: W3C OWL-Time recommendation, section 4.2.29'; 6.12: 'Reference: W3C OWL-Time recommendation, section 4.2.32'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "XMAP-12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry says the text does not rank @datetime against a resource attribute or @typeof. The quoted sentence names exactly one exception, @content; in every other case @datetime 'MUST be utilized when generating the current property value', so by the text @datetime wins over @resource and @typeof. The three different tool results are then deviations of two tools, not an unstated order; at most the wording is clumsy.",
+   "evidence": "HTML+RDFa 1.1, 3.1: 'In Section 7.5: Sequence, processing step 11, the HTML5 @datetime attribute MUST be utilized when generating the current property value, unless @content is also present on the same element. Otherwise, if @datetime is present, the current property value must be generated as follows. The literal value is the value contained in the @datetime attribute.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "SPARQL12-O15",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry quotes only the Note in 1.1 as the source of the version child element. The same section has a normative sentence allowing it, which is stronger evidence and should be the quotation; the claim (1.1 allows a child element, 2.1 defines only an attribute) stands. The test also places the element inside head, a position the text does not give; this should be said.",
+   "evidence": "SPARQL 1.2 Query Results XML 1.1: 'The version Media Type parameter MAY be set to 1.2 ... Alternatively, the \"version\" child element MAY be used to specify this version.' 2.1: 'The optional version attribute MAY be used on the sparql element'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NQSX-2",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The claim stands (the condition should be μ = Proj(μ', PV)), but the only quotation recorded is the string 'SPARQL 1.2 Query', which is a page title and shows nothing. Replace it with the formula.",
+   "evidence": "SPARQL 1.2 Query 18.6, Definition: Project: 'multiplicity( μ | Project(Ψ, PV) ) = sum( multiplicity( μ' | Ψ ) | μ' in Ψ such that μ' = Proj(μ, PV) )'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NRDX-1",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The main claim stands: for reifiedTriple only curTripleTerm is recorded and restored, not curSubject and curPredicate. But 'never clears curReifier' is too strong: the text clears it at the start of an annotation and at the end of an annotation block; it is only after a reifiedTriple that it is not cleared. The second quotation is also cut before 'and then restores the recorded value of the curTripleTerm'.",
+   "evidence": "RDF 1.2 Turtle 7.3.2: 'Finishing the reifiedTriple production, if the curReifier is not set, it is assigned a fresh RDF blank node; it next yields the RDF triple curReifier rdf:reifies curTripleTerm, and then restores the recorded value of the curTripleTerm.' 7.3.3: 'and the value of the curReifier is cleared.' 7.3.4: 'Finishing the annotationBlock production clears the value of the curReifier and restores the curTripleTerm.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "XQS-13",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "A",
+   "reason": "The entry says SHACL does not say whether en-GB and EN-gb are the same language tag for sh:uniqueLang. SHACL defines language tags by BCP 47, which makes tags case-insensitive, and RDF 1.1 Concepts puts the value space of tags in lower case; the layer below decides the case, and all five validators agree.",
+   "evidence": "SHACL 1.1 Terminology: 'Language tags are defined as in [BCP47].' RFC 5646 (BCP 47) 2.1.1: 'At all times, language tags and their subtags, including private use and extensions, are to be treated as case insensitive'; 4.5: 'All comparisons MUST be performed in a case-insensitive manner.' RDF 1.1 Concepts 3.3: 'The value space of language tags is always in lower case.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "NDW-51",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry says NCName is a valid built-in datatype by the Metadata document but is missing from the conversion tables, a normative conflict. The same passages limit the built-in datatypes to those 'shown on the diagram' and to names 'defined as terms in the default context', and the Model calls them 'a subset' of XSD; NCName appears nowhere in the four CSVW documents. What remains is at most a loose bullet ('derived from and including anyAtomicType'), an ambiguity, and the tool that rejects NCName follows the narrower reading.",
+   "evidence": "Metadata 5.11.1: 'The possible built-in datatypes, as shown on the diagram, are: ...'; 5.11.2 base: 'the name of one of the built-in datatypes, as listed above (and which are defined as terms in the default context)'. Model 4.6: 'Datatypes are based on a subset of those defined in [xmlschema11-2]. The annotated tabular data model limits cell values to have datatypes as shown on the diagram'. (The diagram image and the context file were not opened; the csv2rdf 4.3 table, which mirrors the diagram, has no NCName.)",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NRDB-O11",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "B",
+   "reason": "The entry calls it a contradiction that a triple whose graph maps all give NULL goes nowhere, against 'each generated triple is placed into one or more graphs'. The algorithm itself declares the target graphs to be 'a set of zero or more IRIs' and says what to do with them, so the outcome (no triple in the output) is defined; the quoted sentence is the introductory summary of that algorithm. This is loose wording in the summary, not a normative conflict, and RMLMapper putting the triple in the default graph is a deviation of the tool.",
+   "evidence": "R2RML 11.1: '\"Add triples to the output dataset\" is a process that takes the following inputs: ... Target graphs, a set of zero or more IRIs'; 'If the set of target graphs includes rr:defaultGraph, add the triple to the default graph ... For each IRI in the set of target graphs that is not equal to rr:defaultGraph, add the triple to a named graph'. Target graphs line: 'If sgm and pogm are empty: rr:defaultGraph; otherwise: union of subject_graphs and predicate-object_graphs'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "XQS-10",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry sets the sentence 'one can use the BGP ?x rdfs:subClassOf ?y' against the legality rule of Appendix B. The sentence is in section 7.4, marked Informative, and names a pattern fragment to illustrate that variables can bind to classes, not a complete legal query; 7.1.3 already says typing triples are required. The software test is also not evidence: the entry's own summary says none of the three engines implements the Direct Semantics regime.",
+   "evidence": "SPARQL 1.1 Entailment Regimes: heading '7.4 Higher-Order Queries (Informative)'; 7.1.3: 'The Direct Semantics entailment regime requires extra triples in a basic graph pattern that give typing information for the variables.' Entry summary in all.json: 'none of them implements the OWL Direct Semantics regime itself'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "NDID-9",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "E",
+   "reason": "The entry reports a real divergence of tools on relative DID URLs with a path. The tools tested (java.net.URI, urllib, WHATWG URL, JSON-LD expanders) are generic URI libraries that parse did: as an opaque or path-only URI; none claims to implement the DID rule, which assigns the components itself (authority = method-name:method-specific-id). The quotation stops before those sentences. The claim that the rule cannot be carried out with plain RFC 3986 parsing may stand, but the 'real' software divergence is not a test of this specification.",
+   "evidence": "DID 1.1 section 3.2.1 (directly after the quoted sentence): 'When resolving a relative DID URL reference, the algorithm specified in RFC3986 Section 5: Reference Resolution MUST be used. The base URI value is the DID that is associated with the DID subject ... The scheme is did. The authority is a combination of <method-name>:<method-specific-id>, and the path, query, and fragment values are those defined in Path, Query, and Fragment'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "reword"
+  },
+  {
+   "id": "DID11-O20",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry says did:web refuses a DID 1.1 document whose @context is only the v1.1 context. The did:web text is written against DID Core 1.0 and cites its section numbers, as the entry itself notes; it does not claim to cover DID 1.1, so this is version skew between two separately maintained documents, not a flaw inside either. The wording is also 'may be further processed', which does not say other documents are refused.",
+   "evidence": "did:web, Key Material and Document Handling: 'If an @context is present at the root of the JSON document, and it passes JSON-LD processing, and it contains the context https://www.w3.org/ns/did/v1, it may be further processed as a DID document as specified by section 6.3.2 of the [DID Core] specification'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "XQS-37",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "G",
+   "reason": "The entry says <Schema> under BASE <http://www.w3.org/ns/shex#> resolves to .../ns/Schema and not to the .../ns/shex#Schema 'that the appendix intends'. No text states which IRIs the shape labels of the ShExR schema are meant to have; the labels are internal to that schema and it works the same with .../ns/Schema. Standard resolution gives one defined result, so the only finding is that PyShExC resolves relative IRIs wrongly (a tool defect), plus an oddly chosen BASE.",
+   "evidence": "ShEx 2.1 Appendix B, Example 1: 'PREFIX sx: <http://www.w3.org/ns/shex#> ... BASE <http://www.w3.org/ns/shex#> start=@<Schema> <Schema> CLOSED { a [sx:Schema] ; ...'. The vocabulary terms are written with the sx: prefix; the relative labels <Schema>, <shapeExpr> are only shape labels. No sentence in the appendix gives intended label IRIs.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "open": "weaken"
+  },
+  {
+   "id": "VCALM-O30",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry reads 'Either a JSON Schema ... or an alternate presentation schema format' as an exclusive choice that can never hold because a JsonSchema object also fits the second form. The second form is described as 'an alternate' format with its own type, which in ordinary wording means a type other than JsonSchema; the audit's own note chose the inclusive reading. Nothing is undecided.",
+   "evidence": "VCALM 3.6.1 presentationSchema: 'Either A JSON Schema describing the validation to be performed on the presentation ... type [string] The value MUST be JsonSchema ... or An alternate presentation schema format to use when validating a presentation in the current step. Additional properties are expected for a specific presentation schema type, but are beyond the scope of this specification.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ]
+  },
+  {
+   "id": "VCALM-O5",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "D",
+   "reason": "The entry (kind normative) says the text gives no mapping for DELETE, quoting '(e.g., GET -> read, POST -> write)'. That phrase is an example list inside a sentence that sends the reader to section 3.1, and the definitions two paragraphs earlier classify operations by effect: read is every operation that does not create or update. The sibling entry NDID-19 reads the same definitions as covering DELETE under read, so the two entries disagree with each other; what remains is one narrow wording gap, already covered by NDID-19.",
+   "evidence": "VCALM 2.4: 'The read action enables operations that do not create or update resources in the system ... The write action enables operations that create and/or update resources'; 'Refer to Section 3.1 Component Overview to determine which invocationTarget and allowedAction values to include in ZCAPs distributed to clients, based on the HTTP method (e.g., GET -> read, POST -> write)'.",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; the quoted text was found in our copy of the specification by string search; not yet read by a human.",
+   "kind": [
+    "normative",
+    "narrow"
+   ]
+  },
+  {
+   "id": "NRDF-12",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "pattern": "C",
+   "reason": "The entry says 'recognizing {xsd:integer}' read literally has no interpretations because rdf:langString and xsd:string must always be recognized. The section states that these two are recognized by all RDF interpretations, so naming a set D plainly means in addition to them; the entry itself says the intended meaning is clear.",
+   "evidence": "RDF 1.1 Semantics 8: 'The datatype IRIs rdf:langString and xsd:string MUST be recognized by all RDF interpretations.' 8.1: 'S RDF entails E recognizing D when every RDF interpretation recognizing D which satisfies S also satisfies E. When D is {rdf:langString, xsd:string} then we simply say S RDF entails E.'",
+   "source": {
+    "type": "recheck",
+    "who": "all entries searched for the kinds of error that maintainers had pointed out",
+    "url": "https://github.com/bio-ontology-research-group/lean-semantic-web/blob/main/defects/recheck-2026-12-21.json"
+   },
+   "checked": "Found by an AI agent, read by a second one; not every quotation could be matched by machine; not yet read by a human.",
+   "open": "retract"
+  }
+ ]
+}

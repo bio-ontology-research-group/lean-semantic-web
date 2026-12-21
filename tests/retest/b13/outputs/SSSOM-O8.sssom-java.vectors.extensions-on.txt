@@ -1,0 +1,30 @@
+== NONE cases/vec1.sssom.tsv
+hash=97170EB542E9AE8F
+== NONE cases/vec2.sssom.tsv
+hash=18F3436E89AA1AA2
+== NONE cases/vec3.sssom.tsv
+hash=0D45A2E8C64EBD65
+== NONE cases/vec4.sssom.tsv
+hash=3C696C516DD896A7
+== NONE cases/vec5.sssom.tsv
+hash=A015682A21D145D0
+== DEFINED cases/vec1.sssom.tsv
+hash=97170EB542E9AE8F
+== DEFINED cases/vec2.sssom.tsv
+hash=18F3436E89AA1AA2
+== DEFINED cases/vec3.sssom.tsv
+hash=0D45A2E8C64EBD65
+== DEFINED cases/vec4.sssom.tsv
+hash=66BD0A57A976A109
+== DEFINED cases/vec5.sssom.tsv
+hash=A073EA5A3CF59648
+== UNDEFINED cases/vec1.sssom.tsv
+hash=97170EB542E9AE8F
+== UNDEFINED cases/vec2.sssom.tsv
+hash=6CAB3880CA86E81D
+== UNDEFINED cases/vec3.sssom.tsv
+hash=0D45A2E8C64EBD65
+== UNDEFINED cases/vec4.sssom.tsv
+hash=66BD0A57A976A109
+== UNDEFINED cases/vec5.sssom.tsv
+hash=1058491DA22C623E

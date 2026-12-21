@@ -24,3 +24,7 @@ java -cp "cls:$JENA/lib/*" JenaRes ... (Jena 6.3.0 ResultSetMgr.read RS_XML); ja
 ## SPARQL12-O9 (VERSION "1.2-basic"): cases/SPARQL12-O9/*.rq ; Jena RunJena, pyoxigraph src/ox_q.py (0.5.14), Comunica 5.5.1 run.mjs (existing runners of newdefects/sparql-query), RDF4J 6.1.0 src/R4Q.java
 ## HDT-O12: hdt-java 3.0.10 (from newdefects/new-rdf/hdtjava). rdf2hdt.sh -> hdt/ex1.hdt ; java -cp cls_hdt:lib/* HdtCraft hdt/ex1.hdt cases/HDT-O12 (rewrites the triples control information with other option strings and a recomputed CRC16) ; HdtRead cases/HDT-O12/v*.hdt
 java -cp cls:lib/* VH cases/SSSOM-O6.ties.sssom.tsv (file has similarity_score -0.0625: reader rejects)
+
+## SSSOM-O8, repeated 2026-12-21 after the maintainer's answer (mapping-commons/sssom#601): extension slots switched on
+javac -cp "lib/*" -d cls2 src/VH2.java ; java -cp "cls2:lib/*" VH2 cases/vecN.sssom.tsv (N=1..5) -> outputs/SSSOM-O8.sssom-java.vectors.extensions-on.txt
+VH2 sets TSVReader.setExtraMetadataPolicy to NONE (the default, used in the first run), DEFINED and UNDEFINED. Result: default (NONE) reproduces vectors 1 to 3; DEFINED 1 to 4; UNDEFINED 1, 3, 4 and 5. Vectors 4 and 5 are reproduced once extensions are on, so the first run's result came from the default. Vector 2 differs under UNDEFINED because its file uses record_id (a 1.1 slot) without sssom_version, so the slot is read as an undeclared extension (see SSSOM-O16).

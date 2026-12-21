@@ -49,6 +49,33 @@ here (points 3.1 and 3.2 of the review).
 | 6.1 | The group element without BY is defined only in comments of the pseudocode | Not recorded; the translation follows the pseudocode. |
 | 6.4, 6.6 | COUNT(DISTINCT *) always equals COUNT(*); blocks of triple patterns are stricter than SPARQL at FILTER | Not recorded (design remarks, not defects). |
 
+## Why the audit missed the points found only by the review
+
+Fifteen points are concerned: the thirteen points in the twelve rows of "Only in the review", and
+two points that both readings saw but the audit rated as no defect (3.1 and 2.3). They
+were missed for five reasons, in the order of how much each cost.
+
+| Reason | Points | What happened |
+|---|---|---|
+| The affected part was a parameter of the translation | 3.1, 3.2, 3.4, 4.5 | SPARQL functions, the set functions MIN, MAX and SUM, and IRI resolution are not translated; they are arguments of the evaluation (`Env.apply`, `Env.setSum`, the resolve function). The translation states what the document assumes about them (`Env.WF`) and stops there. Whether the assumption can hold was never asked: SUM over doubles depends on the order, UUID gives a new value in each pass, an extension function can do anything, and IRI() needs a base that the document does not name. |
+| Descriptive sentences were not translated | 5.2, 5.3, 5.4, 5.5 | The translation writes down definitions and algorithms. A sentence that describes them ("executed until no more triples are inferred", a note on data blocks, a citation, a second definition of the same term) has no counterpart in Lean, so nothing compares it with the definition it describes. |
+| The grammar and the abstract syntax were never connected | 5.1, 4.3 | The grammar is checked only as a recogniser, and examples were turned into abstract syntax by hand (Observation 1). A disagreement between the two layers therefore cannot show up: the abstract rule in Lean allows a blank node as rule id (`Rule.id`), the grammar allows only an IRI, and no statement relates them. The scope of blank node labels belongs to the same missing step. |
+| The translator settled an open question by a choice and did not record it | 4.4, 6.1 | Rule sets are lists in Lean, so two identical rules from two imports stay two rules; that answers a question the document leaves open, and the choice was not flagged. For the group element without BY the translation followed the pseudocode and did not notice that the definition is given nowhere else. |
+| Outside what a translation judges | 6.4, 6.6, 2.3 | These are remarks on design: a redundant form, a rule stricter than SPARQL, and whether a processor should have to detect an ill-formed rule set. None stops a definition from being written down, and the audit records only what does, or what contradicts. |
+
+Consequences for the method (decided 21 December 2026; so far applied only to this specification, in item 1):
+
+1. For every parameter, the property the document relies on is written as a hypothesis, and the
+   audit asks whether the delegated specification can satisfy it. Points 3.2 and 3.4 are now
+   theorems (`uuid_filter_rule_is_general`, `extension_function_rule_is_general`).
+2. Every place where a Lean data structure decides something the text leaves open (list or set,
+   order, duplicates) is recorded as an observation.
+3. Sentences that describe an algorithm are checked against the translated algorithm where they
+   can be stated.
+
+Not yet done: Lean statements for 3.1 (order dependence of SUM), 4.4 and 5.2, and a parser from
+the grammar to the abstract syntax, which the second and third reason both need.
+
 ## Only in the audit
 
 | Audit | Point |
