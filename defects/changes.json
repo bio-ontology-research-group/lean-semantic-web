@@ -33,6 +33,25 @@
  },
  "changes": [
   {
+   "id": "DC-TERMS-O1",
+   "date": "21 December 2026",
+   "sort": "2026-12-21",
+   "kind": [
+    "normative",
+    "narrow"
+   ],
+   "pattern": "B",
+   "what": "\"Subproperty of\" (Terms, Section 2, every refining property). The page lists 81 sub-property pairs for 48 /terms/ properties. The schema served at the namespace address http://purl.org/dc/terms/ contains exactly these 81 statements. Only the archived copies of the release under dublincore.org/2020/01/20/ (Turtle and RDF/XML) contain no `rdfs:subPropertyOf` statement.",
+   "reason": "The audit compared the page with the archived schema files of the 2020-01-20 release and rated the difference as a flaw of the normative text. The schema that a user gets from the namespace address is the current file, and it agrees with the page. What remains is that an archived copy differs from the page of the same date, which is minor.",
+   "evidence": "Fetched on 21 December 2026: http://purl.org/dc/terms/ (Turtle) redirects to dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl with 81 sub-property statements; dublincore.org/2020/01/20/dublin_core_terms.ttl and .rdf have none.",
+   "source": {
+    "type": "maintainer",
+    "who": "Niklas Lindström (comment on the DCMI issue)",
+    "url": "https://github.com/dcmi/usage/issues/137"
+   },
+   "checked": "Both files fetched again and counted by the AI agent; not yet read by a human."
+  },
+  {
    "id": "NSQ-38",
    "date": "19 December 2026",
    "sort": "2026-12-19",

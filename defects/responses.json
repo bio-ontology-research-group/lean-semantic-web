@@ -1,40 +1,147 @@
 {
  "updated": "21 December 2026",
  "entries": [
-  {"id": "NSQ-34", "status": "confirmed", "who": "Andy Seaborne, Olaf Hartig, Gregory Williams, Ruben Taelman (RDF & SPARQL Working Group)", "date": "19 December 2026", "url": "https://github.com/w3c/sparql-query/issues/467",
-   "note": "The text on ASK does not agree with the grammar and the algebra. A change of the text is proposed (pull request 468); the group is discussing whether to restrict the grammar of ASK as well."},
-  {"id": "NSQ-38", "status": "refuted", "who": "Andy Seaborne (editor)", "date": "19 December 2026", "url": "https://github.com/w3c/sparql-query/issues/469",
-   "note": "Not a defect of the text: by section 17.2 the unbound left-hand side is an error whatever the list, so the equivalence in 17.4.1.9 does not decide the case. The different result in Apache Jena is a bug there (apache/jena#4564). The audit accepts this."},
-  {"id": "XQS-4", "status": "refuted", "who": "Andy Seaborne (editor)", "date": "19 December 2026", "url": "https://github.com/w3c/sparql-query/issues/470",
-   "note": "\"Any amount of white space\" is meant to include none, as in many other places of the grammar. One group member would prefer the text not to endorse the form without white space; no change is decided."},
-  {"id": "SOLID-WAC-O9", "status": "refuted", "who": "Sarven Capadisli (editor)", "date": "20 December 2026", "url": "https://github.com/solid/specification/issues/836",
-   "note": "No contradiction: the redirect is optional and the 404 is conditional, so the two requirements never both apply. What POST to the URI without the slash does is a gap that falls to HTTP, and the servers that differ do not violate the text. The entry also had no Lean theorem. The reply led to a clarification of the redirect status codes (solid/specification pull request 837)."},
-  {"id": "NOBO-16", "status": "confirmed", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "A plain error in the conversion table for pre-1.0 values: Logical should map to semapv:LogicalReasoning. It affects only tools that read pre-1.0 mapping sets."},
-  {"id": "NOBO-19", "status": "confirmed", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Acknowledged: the OWL serialisation is underspecified in general, not only for negated mappings."},
-  {"id": "SSSOM-O13", "status": "partly", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Refuted for plain style: the type of every slot is known from the schema, so a plain 1.1 in a string slot can only be read as a string, and a reader that makes it a number is wrong. Accepted for the indentation of prefix-map entries and extension definitions, which the canonical format should fix; this has no effect on interoperability. The entry's phrase \"nested mappings\" was wrong: mappings are never written in the metadata block."},
-  {"id": "SSSOM-O6", "status": "partly", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Not a defect: nothing requires the rounding rule of the canonical file and that of the hash to be the same. Agreed that one rule everywhere would be better; the two differ only since a slot with negative values was added."},
-  {"id": "SSSOM-O8", "status": "partly", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Confirmed: \"Step 2\" should read \"Step 1\", and the text should say that values are formatted first and sorted afterwards. Refuted: the byte order of the hash is given by RFC 9923; a second implementation of the hash exists (SSSOM-Pydantic); SSSOM-Java handles extension slots when they are switched on, so the audit's test was run wrongly. On string lengths the maintainers hold that characters, not octets, are plainly meant."},
-  {"id": "SSSOM-O7", "status": "refuted", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "The sentence reads \"up to three digits as needed\": a whole number needs no digit after the point, so 1 must not be written as 1.0. The entry left out \"as needed\" in its summary."},
-  {"id": "SSSOM-O12", "status": "partly", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Accepted: the non-normative example should include the type triple for the extension definition; its absence in SSSOM-Java's output is a bug of that tool. Refuted: all uriorcurie slots are entity references, which the text covers; a rule for string values was judged unnecessary."},
-  {"id": "SSSOM-O16", "status": "partly", "who": "Damien Goutte-Gattat (SSSOM)", "date": "20 December 2026", "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Confirmed: the example needs an explicit sssom_version: 1.1. Refuted as a divergence caused by the text: the specification says a set without a version is version 1.0, so SSSOM-Java is correct to drop the 1.1 slot."}
+  {
+   "id": "NSQ-34",
+   "status": "confirmed",
+   "who": "Andy Seaborne, Olaf Hartig, Gregory Williams, Ruben Taelman (RDF & SPARQL Working Group)",
+   "date": "19 December 2026",
+   "url": "https://github.com/w3c/sparql-query/issues/467",
+   "note": "The text on ASK does not agree with the grammar and the algebra. A change of the text is proposed (pull request 468); the group is discussing whether to restrict the grammar of ASK as well."
+  },
+  {
+   "id": "NSQ-38",
+   "status": "refuted",
+   "who": "Andy Seaborne (editor)",
+   "date": "19 December 2026",
+   "url": "https://github.com/w3c/sparql-query/issues/469",
+   "note": "Not a defect of the text: by section 17.2 the unbound left-hand side is an error whatever the list, so the equivalence in 17.4.1.9 does not decide the case. The different result in Apache Jena is a bug there (apache/jena#4564). The audit accepts this."
+  },
+  {
+   "id": "XQS-4",
+   "status": "refuted",
+   "who": "Andy Seaborne (editor)",
+   "date": "19 December 2026",
+   "url": "https://github.com/w3c/sparql-query/issues/470",
+   "note": "\"Any amount of white space\" is meant to include none, as in many other places of the grammar. One group member would prefer the text not to endorse the form without white space; no change is decided."
+  },
+  {
+   "id": "SOLID-WAC-O9",
+   "status": "refuted",
+   "who": "Sarven Capadisli (editor)",
+   "date": "20 December 2026",
+   "url": "https://github.com/solid/specification/issues/836",
+   "note": "No contradiction: the redirect is optional and the 404 is conditional, so the two requirements never both apply. What POST to the URI without the slash does is a gap that falls to HTTP, and the servers that differ do not violate the text. The entry also had no Lean theorem. The reply led to a clarification of the redirect status codes (solid/specification pull request 837)."
+  },
+  {
+   "id": "NOBO-16",
+   "status": "confirmed",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "A plain error in the conversion table for pre-1.0 values: Logical should map to semapv:LogicalReasoning. It affects only tools that read pre-1.0 mapping sets."
+  },
+  {
+   "id": "NOBO-19",
+   "status": "confirmed",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Acknowledged: the OWL serialisation is underspecified in general, not only for negated mappings."
+  },
+  {
+   "id": "SSSOM-O13",
+   "status": "partly",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Refuted for plain style: the type of every slot is known from the schema, so a plain 1.1 in a string slot can only be read as a string, and a reader that makes it a number is wrong. Accepted for the indentation of prefix-map entries and extension definitions, which the canonical format should fix; this has no effect on interoperability. The entry's phrase \"nested mappings\" was wrong: mappings are never written in the metadata block."
+  },
+  {
+   "id": "SSSOM-O6",
+   "status": "partly",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Not a defect: nothing requires the rounding rule of the canonical file and that of the hash to be the same. Agreed that one rule everywhere would be better; the two differ only since a slot with negative values was added."
+  },
+  {
+   "id": "SSSOM-O8",
+   "status": "partly",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Confirmed: \"Step 2\" should read \"Step 1\", and the text should say that values are formatted first and sorted afterwards. Refuted: the byte order of the hash is given by RFC 9923; a second implementation of the hash exists (SSSOM-Pydantic); SSSOM-Java handles extension slots when they are switched on, so the audit's test was run wrongly. On string lengths the maintainers hold that characters, not octets, are plainly meant."
+  },
+  {
+   "id": "SSSOM-O7",
+   "status": "refuted",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "The sentence reads \"up to three digits as needed\": a whole number needs no digit after the point, so 1 must not be written as 1.0. The entry left out \"as needed\" in its summary."
+  },
+  {
+   "id": "SSSOM-O12",
+   "status": "partly",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Accepted: the non-normative example should include the type triple for the extension definition; its absence in SSSOM-Java's output is a bug of that tool. Refuted: all uriorcurie slots are entity references, which the text covers; a rule for string values was judged unnecessary."
+  },
+  {
+   "id": "SSSOM-O16",
+   "status": "partly",
+   "who": "Damien Goutte-Gattat (SSSOM)",
+   "date": "20 December 2026",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Confirmed: the example needs an explicit sssom_version: 1.1. Refuted as a divergence caused by the text: the specification says a set without a version is version 1.0, so SSSOM-Java is correct to drop the 1.1 slot."
+  },
+  {
+   "id": "DC-TERMS-O1",
+   "status": "partly",
+   "who": "Niklas Lindström",
+   "date": "21 December 2026",
+   "url": "https://github.com/dcmi/usage/issues/137",
+   "note": "The RDF published at the namespace address http://purl.org/dc/terms/ contains the 81 sub-property statements. Checked on 21 December 2026: this is so; only the archived copies under dublincore.org/2020/01/20/ lack them. The entry was lowered to minor."
+  }
  ],
  "specs": [
-  {"spec": "RDF 1.1 Semantics", "status": "confirmed", "who": "Patrick J. Hayes (editor)", "date": "19 December 2026", "url": "https://lists.w3.org/Archives/Public/semantic-web/2026Dec/",
-   "note": "\"I confirm the errors found in the Semantics 1.1, fortunately none of them serious in normative text.\" A general statement, not point by point. The corrections are straightforward; the sections reused in RDF 1.2 Semantics are affected too."},
-  {"spec": "Dublin Core to PROV Mapping (PROV-DC)", "status": "partly", "who": "Daniel Garijo (editor)", "date": "18 December 2026", "url": "https://lists.w3.org/Archives/Public/public-prov-comments/",
-   "note": "\"I confirmed some of the issues in the PROV-DC mapping\"; which ones is not yet stated. A thread to prepare an errata document was opened on public-prov-comments."}
+  {
+   "spec": "RDF 1.1 Semantics",
+   "status": "confirmed",
+   "who": "Patrick J. Hayes (editor)",
+   "date": "19 December 2026",
+   "url": "https://lists.w3.org/Archives/Public/semantic-web/2026Dec/",
+   "note": "\"I confirm the errors found in the Semantics 1.1, fortunately none of them serious in normative text.\" A general statement, not point by point. The corrections are straightforward; the sections reused in RDF 1.2 Semantics are affected too."
+  },
+  {
+   "spec": "Dublin Core to PROV Mapping (PROV-DC)",
+   "status": "partly",
+   "who": "Daniel Garijo (editor)",
+   "date": "18 December 2026",
+   "url": "https://lists.w3.org/Archives/Public/public-prov-comments/",
+   "note": "\"I confirmed some of the issues in the PROV-DC mapping\"; which ones is not yet stated. A thread to prepare an errata document was opened on public-prov-comments."
+  }
  ],
  "general": [
-  {"who": "Andy Seaborne", "where": "SPARQL and SHACL issues", "url": "https://github.com/w3c/sparql-query/issues/467", "note": "Reports are cheap to generate with AI, and that does not make them correct; each costs the working group time. That a few open-source implementations differ is not enough to argue for a change of the text; the test suite reaches implementations better. For SHACL, a comparison of tools helps only if they implement SHACL 1.2."},
-  {"who": "Sarven Capadisli", "where": "Solid Protocol", "url": "https://github.com/solid/specification/issues/836", "note": "What a specification does not constrain is governed by the layer below (here HTTP); a gap is not a contradiction."},
-  {"who": "Damien Goutte-Gattat", "where": "SSSOM", "url": "https://github.com/mapping-commons/sssom/issues/601", "note": "Several entries rest on tests that were run without reading the tool's documentation, or on a quotation cut short."}
+  {
+   "who": "Andy Seaborne",
+   "where": "SPARQL and SHACL issues",
+   "url": "https://github.com/w3c/sparql-query/issues/467",
+   "note": "Reports are cheap to generate with AI, and that does not make them correct; each costs the working group time. That a few open-source implementations differ is not enough to argue for a change of the text; the test suite reaches implementations better. For SHACL, a comparison of tools helps only if they implement SHACL 1.2."
+  },
+  {
+   "who": "Sarven Capadisli",
+   "where": "Solid Protocol",
+   "url": "https://github.com/solid/specification/issues/836",
+   "note": "What a specification does not constrain is governed by the layer below (here HTTP); a gap is not a contradiction."
+  },
+  {
+   "who": "Damien Goutte-Gattat",
+   "where": "SSSOM",
+   "url": "https://github.com/mapping-commons/sssom/issues/601",
+   "note": "Several entries rest on tests that were run without reading the tool's documentation, or on a quotation cut short."
+  }
  ]
 }
