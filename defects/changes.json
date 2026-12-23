@@ -1,5 +1,5 @@
 {
- "updated": "21 December 2026",
+ "updated": "23 December 2026",
  "note": "A change is made when a maintainer shows an entry to be wrong, or when our own recheck or another review does. On 21 December 2026 each kind of error that a maintainer had pointed out was searched for in all other 1,546 entries: 144 were flagged, of which 28 are withdrawn, 23 are lowered from defect in normative text to minor flaw, and 61 carry a recorded doubt but are not yet changed (a wrong quotation, a test that does not test the claim, or a claim that is too strong). The remaining 32 flags are of low confidence or unchecked and are kept in the repository only.",
  "patterns": {
   "A": {
@@ -32,6 +32,38 @@
   }
  },
  "changes": [
+  {
+   "id": "NVX-14",
+   "date": "23 December 2026",
+   "sort": "2026-12-23",
+   "pattern": "C",
+   "what": "translatableAs is defined by the chain isSenseOf o translation o sense, which is in the wrong order; it should be sense o translation o isSenseOf (entry, sense, translated sense, entry). On correct data the chain never fires. (The earlier claim that a sub-property of a chain cannot be written in OWL 2 was wrong: the notation of the report means a property chain axiom.)",
+   "reason": "The entry read \"Subproperty of: chain\" literally, as the property being below the chain, which OWL 2 cannot say. The report uses this notation for a chain axiom (the chain implies the property), and the OWL file has it so. The defect that remains, and that the maintainer confirms, is the order of the chain. The kind and the test result stand: the reasoners did not derive the relation.",
+   "source": {
+    "type": "maintainer",
+    "who": "John McCrae (OntoLex)",
+    "url": "https://github.com/ontolex/ontolex/issues/127"
+   },
+   "checked": "Read by the AI agent against the maintainer's answer; not yet read by a human."
+  },
+  {
+   "id": "BFO-O1",
+   "date": "23 December 2026",
+   "sort": "2026-12-23",
+   "kind": [
+    "narrow",
+    "withdrawn"
+   ],
+   "pattern": "C",
+   "reason": "The entry set the comment (the temporal region of the part is part of that of the whole) against a formula without temporal projection. The formula says that the part exists only at times at which the whole exists, which is the same condition in other words. No defect; the maintainer may reword the comment.",
+   "evidence": "occurrent-mereology.cl: (forall (o1 o2) (if (occurrent-part-of o1 o2) (forall (t) (if (exists-at o1 t) (exists-at o2 t)))))",
+   "source": {
+    "type": "maintainer",
+    "who": "Alan Ruttenberg (BFO)",
+    "url": "https://github.com/BFO-ontology/BFO-2020/issues/189"
+   },
+   "checked": "Formula read again in the source file by the AI agent; not yet read by a human."
+  },
   {
    "id": "DC-TERMS-O1",
    "date": "21 December 2026",

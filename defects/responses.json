@@ -1,13 +1,13 @@
 {
- "updated": "21 December 2026",
+ "updated": "23 December 2026",
  "entries": [
   {
    "id": "NSQ-34",
    "status": "confirmed",
-   "who": "Andy Seaborne, Olaf Hartig, Gregory Williams, Ruben Taelman (RDF & SPARQL Working Group)",
+   "who": "Andy Seaborne, Olaf Hartig, Gregory Williams, Ruben Taelman, Thomas Tanon (RDF & SPARQL Working Group)",
    "date": "19 December 2026",
    "url": "https://github.com/w3c/sparql-query/issues/467",
-   "note": "The text on ASK does not agree with the grammar and the algebra. A change of the text is proposed (pull request 468); the group is discussing whether to restrict the grammar of ASK as well."
+   "note": "The text on ASK does not agree with the grammar and the algebra. The group treats it as an erratum and is choosing between two corrections of the grammar of ASK; the editor prefers ASK with a pattern only, without grouping, ordering or limits (status 23 December 2026)."
   },
   {
    "id": "NSQ-38",
@@ -23,7 +23,7 @@
    "who": "Andy Seaborne (editor)",
    "date": "19 December 2026",
    "url": "https://github.com/w3c/sparql-query/issues/470",
-   "note": "\"Any amount of white space\" is meant to include none, as in many other places of the grammar. One group member would prefer the text not to endorse the form without white space; no change is decided."
+   "note": "\"Any amount of white space\" is meant to include none, as everywhere between two tokens of the grammar (ORDERBY is valid for the same reason). If the text changes at all, it would add \"including no white space\". The group member who disliked the form accepts that it has to stay valid."
   },
   {
    "id": "SOLID-WAC-O9",
@@ -104,6 +104,134 @@
    "date": "21 December 2026",
    "url": "https://github.com/dcmi/usage/issues/137",
    "note": "The RDF published at the namespace address http://purl.org/dc/terms/ contains the 81 sub-property statements. Checked on 21 December 2026: this is so; only the archived copies under dublincore.org/2020/01/20/ lack them. The entry was lowered to minor."
+  },
+  {
+   "id": "NVX-14",
+   "status": "partly",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "One real bug, not yet fixed: the chain is written in the wrong order and should be sense o translation o isSenseOf, in the text and in the OWL file. On correct data it never fires. Refuted: the claim that it cannot be written in OWL 2; the notation means a property chain axiom, which is valid."
+  },
+  {
+   "id": "ONTOLEX-O6",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "Still in the 1.1 draft: the text says \"equivalent\", OWL gives one direction only."
+  },
+  {
+   "id": "ONTOLEX-O10",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "Still in the 1.1 draft: a frame as target of correspondsTo, whose range excludes frames."
+  },
+  {
+   "id": "ONTOLEX-O11",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "Still in the 1.1 draft: 20/30 written as 0.66. Editorial."
+  },
+  {
+   "id": "ONTOLEX-O12",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "Still in the 1.1 draft: 29 triples stated for a listing of 30. Editorial."
+  },
+  {
+   "id": "ONTOLEX-O13",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "The text of the 1.1 draft still says \"percentage\" for a ratio between 0 and 1."
+  },
+  {
+   "id": "ONTOLEX-O17",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "Still in the 1.1 draft: the example map has no reference."
+  },
+  {
+   "id": "ONTOLEX-O18",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "Resolved in the 1.1 draft, which now says \"reference max 1\"."
+  },
+  {
+   "id": "ONTOLEX-O16",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "The wrong property is fixed in the 1.1 draft; the missing language tag in the same example is still there."
+  },
+  {
+   "id": "BFO-O2",
+   "status": "confirmed",
+   "who": "Alan Ruttenberg (BFO)",
+   "date": "21 December 2026",
+   "url": "https://github.com/BFO-ontology/BFO-2020/issues/189",
+   "note": "The documentation string is wrong and will be corrected to \"precedes is asymmetric\"."
+  },
+  {
+   "id": "BFO-O7",
+   "status": "confirmed",
+   "who": "Alan Ruttenberg (BFO)",
+   "date": "21 December 2026",
+   "url": "https://github.com/BFO-ontology/BFO-2020/issues/189",
+   "note": "Agreed; the documentation will be updated to the year 2021."
+  },
+  {
+   "id": "BFO-O1",
+   "status": "refuted",
+   "who": "Alan Ruttenberg (BFO)",
+   "date": "21 December 2026",
+   "url": "https://github.com/BFO-ontology/BFO-2020/issues/189",
+   "note": "A false positive: the axiom, read with its condition, says what the comment says, without using the word projection. The comment could be less confusing and may be reworded."
+  },
+  {
+   "id": "NAP-32",
+   "status": "confirmed",
+   "who": "Daham Mustafa (ODRL)",
+   "date": "21 December 2026",
+   "url": "https://github.com/w3c/odrl/issues/180",
+   "note": "Found independently by the group as well; fixed by a change to the context file (w3c/poe issue 333, pull request 334)."
+  },
+  {
+   "id": "NAP-30",
+   "status": "confirmed",
+   "who": "Daham Mustafa (ODRL)",
+   "date": "21 December 2026",
+   "url": "https://github.com/w3c/odrl/issues/180",
+   "note": "The duplicate statement on aggregate was removed (w3c/poe pull request 325). No statement on the deprecated actions."
+  },
+  {
+   "id": "NAP-28",
+   "status": "confirmed",
+   "who": "Daham Mustafa (ODRL)",
+   "date": "21 December 2026",
+   "url": "https://github.com/w3c/odrl/issues/180",
+   "note": "The misspelling is still in three files; a pull request will follow."
+  },
+  {
+   "id": "NAP-41",
+   "status": "confirmed",
+   "who": "Daham Mustafa (ODRL)",
+   "date": "21 December 2026",
+   "url": "https://github.com/w3c/odrl/issues/180",
+   "note": "Confirmed in the current ontology file."
   }
  ],
  "specs": [
@@ -142,6 +270,12 @@
    "where": "SSSOM",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
    "note": "Several entries rest on tests that were run without reading the tool's documentation, or on a quotation cut short."
+  },
+  {
+   "who": "Alan Ruttenberg; Daham Mustafa",
+   "where": "BFO and ODRL summary issues",
+   "url": "https://github.com/BFO-ontology/BFO-2020/issues/189",
+   "note": "Two summary issues listed entries that belong elsewhere: the BFO issue two entries on OBO Graphs and OBO Format, which the BFO developers do not maintain, and the ODRL issue one entry on the Web Annotation context. The entries are unchanged; the error was in which repository was told."
   }
  ]
 }
