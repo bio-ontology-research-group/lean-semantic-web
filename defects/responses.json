@@ -1,5 +1,5 @@
 {
- "updated": "23 December 2026",
+ "updated": "30 December 2026",
  "entries": [
   {
    "id": "NSQ-34",
@@ -7,7 +7,7 @@
    "who": "Andy Seaborne, Olaf Hartig, Gregory Williams, Ruben Taelman, Thomas Tanon (RDF & SPARQL Working Group)",
    "date": "19 December 2026",
    "url": "https://github.com/w3c/sparql-query/issues/467",
-   "note": "The text on ASK does not agree with the grammar and the algebra. The group treats it as an erratum and is choosing between two corrections of the grammar of ASK; the editor prefers ASK with a pattern only, without grouping, ordering or limits (status 23 December 2026)."
+   "note": "The text on ASK does not agree with the grammar and the algebra. The group treats it as an erratum. The editor and two further members prefer to restrict ASK to a pattern, without grouping, ordering or limits; a change of the grammar that does this (w3c/sparql-query pull request 479, 24 December 2026) has three approvals and was not yet merged on 30 December 2026."
   },
   {
    "id": "NSQ-38",
@@ -23,7 +23,7 @@
    "who": "Andy Seaborne (editor)",
    "date": "19 December 2026",
    "url": "https://github.com/w3c/sparql-query/issues/470",
-   "note": "\"Any amount of white space\" is meant to include none, as everywhere between two tokens of the grammar (ORDERBY is valid for the same reason). If the text changes at all, it would add \"including no white space\". The group member who disliked the form accepts that it has to stay valid."
+   "note": "\"Any amount of white space\" is meant to include none, as everywhere between two tokens of the grammar (ORDERBY is valid for the same reason). If the text changes at all, it would add \"including no white space\". The group member who disliked the form accepts that it has to stay valid. The editor labelled the issue \"propose closing\" on 24 December 2026."
   },
   {
    "id": "SOLID-WAC-O9",
@@ -31,7 +31,7 @@
    "who": "Sarven Capadisli (editor)",
    "date": "20 December 2026",
    "url": "https://github.com/solid/specification/issues/836",
-   "note": "No contradiction: the redirect is optional and the 404 is conditional, so the two requirements never both apply. What POST to the URI without the slash does is a gap that falls to HTTP, and the servers that differ do not violate the text. The entry also had no Lean theorem. The reply led to a clarification of the redirect status codes (solid/specification pull request 837)."
+   "note": "No contradiction: the redirect is optional and the 404 is conditional, so the two requirements never both apply. What POST to the URI without the slash does is a gap that falls to HTTP, and the servers that differ do not violate the text. The entry also had no Lean theorem. The reply led to a proposed clarification of the redirect status codes (solid/specification pull request 837, not yet merged on 30 December 2026)."
   },
   {
    "id": "NOBO-16",
@@ -39,7 +39,7 @@
    "who": "Damien Goutte-Gattat (SSSOM)",
    "date": "20 December 2026",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "A plain error in the conversion table for pre-1.0 values: Logical should map to semapv:LogicalReasoning. It affects only tools that read pre-1.0 mapping sets."
+   "note": "A plain error in the conversion table for pre-1.0 values: Logical should map to semapv:LogicalReasoning. It affects only tools that read pre-1.0 mapping sets. Fixed in the specification source (mapping-commons/sssom pull request 602, merged on 23 December 2026)."
   },
   {
    "id": "NOBO-19",
@@ -55,7 +55,7 @@
    "who": "Damien Goutte-Gattat (SSSOM)",
    "date": "20 December 2026",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Refuted for plain style: the type of every slot is known from the schema, so a plain 1.1 in a string slot can only be read as a string, and a reader that makes it a number is wrong. Accepted for the indentation of prefix-map entries and extension definitions, which the canonical format should fix; this has no effect on interoperability. The entry's phrase \"nested mappings\" was wrong: mappings are never written in the metadata block."
+   "note": "Refuted for plain style: the type of every slot is known from the schema, so a plain 1.1 in a string slot can only be read as a string, and a reader that makes it a number is wrong. Accepted for the indentation of prefix-map entries and extension definitions, which the canonical format should fix; this has no effect on interoperability. The entry's phrase \"nested mappings\" was wrong: mappings are never written in the metadata block. The canonical format now requires two spaces for each level of indentation (mapping-commons/sssom pull request 602, merged on 23 December 2026)."
   },
   {
    "id": "SSSOM-O6",
@@ -63,7 +63,7 @@
    "who": "Damien Goutte-Gattat (SSSOM)",
    "date": "20 December 2026",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Not a defect: nothing requires the rounding rule of the canonical file and that of the hash to be the same. Agreed that one rule everywhere would be better; the two differ only since a slot with negative values was added."
+   "note": "Not a defect: nothing requires the rounding rule of the canonical file and that of the hash to be the same. Agreed that one rule everywhere would be better; the two differ only since a slot with negative values was added. The canonical format now rounds half away from zero, as the hash does (mapping-commons/sssom pull request 602, merged on 23 December 2026)."
   },
   {
    "id": "SSSOM-O8",
@@ -71,7 +71,7 @@
    "who": "Damien Goutte-Gattat (SSSOM)",
    "date": "20 December 2026",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Confirmed: \"Step 2\" should read \"Step 1\", and the text should say that values are formatted first and sorted afterwards. Refuted: the byte order of the hash is given by RFC 9923; a second implementation of the hash exists (SSSOM-Pydantic); SSSOM-Java handles extension slots when they are switched on, so the audit's test was run wrongly. On string lengths the maintainers hold that characters, not octets, are plainly meant."
+   "note": "Confirmed: \"Step 2\" should read \"Step 1\", and the text should say that values are formatted first and sorted afterwards. Refuted: the byte order of the hash is given by RFC 9923; a second implementation of the hash exists (SSSOM-Pydantic); SSSOM-Java handles extension slots when they are switched on, so the audit's test was run wrongly. On string lengths the maintainers hold that characters, not octets, are plainly meant. The section was rewritten: values are converted first and sorted afterwards, and lengths are counts of characters (mapping-commons/sssom pull request 602, merged on 23 December 2026)."
   },
   {
    "id": "SSSOM-O7",
@@ -87,7 +87,7 @@
    "who": "Damien Goutte-Gattat (SSSOM)",
    "date": "20 December 2026",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Accepted: the non-normative example should include the type triple for the extension definition; its absence in SSSOM-Java's output is a bug of that tool. Refuted: all uriorcurie slots are entity references, which the text covers; a rule for string values was judged unnecessary."
+   "note": "Accepted: the non-normative example should include the type triple for the extension definition; its absence in SSSOM-Java's output is a bug of that tool. Refuted: all uriorcurie slots are entity references, which the text covers; a rule for string values was judged unnecessary. The type triple was added to the example, and the text now also states a rule for string values (mapping-commons/sssom pull request 602, merged on 23 December 2026)."
   },
   {
    "id": "SSSOM-O16",
@@ -95,7 +95,7 @@
    "who": "Damien Goutte-Gattat (SSSOM)",
    "date": "20 December 2026",
    "url": "https://github.com/mapping-commons/sssom/issues/601",
-   "note": "Confirmed: the example needs an explicit sssom_version: 1.1. Refuted as a divergence caused by the text: the specification says a set without a version is version 1.0, so SSSOM-Java is correct to drop the 1.1 slot."
+   "note": "Confirmed: the example needs an explicit sssom_version: 1.1. Refuted as a divergence caused by the text: the specification says a set without a version is version 1.0, so SSSOM-Java is correct to drop the 1.1 slot. The version was added to the example and to the second hashing test vector (mapping-commons/sssom pull request 602, merged on 23 December 2026)."
   },
   {
    "id": "DC-TERMS-O1",
@@ -191,7 +191,7 @@
    "who": "Alan Ruttenberg (BFO)",
    "date": "21 December 2026",
    "url": "https://github.com/BFO-ontology/BFO-2020/issues/189",
-   "note": "Agreed; the documentation will be updated to the year 2021."
+   "note": "Agreed; the year was corrected to 2021 in the README of the 21838-2 directory on 24 December 2026."
   },
   {
    "id": "BFO-O1",
@@ -232,6 +232,262 @@
    "date": "21 December 2026",
    "url": "https://github.com/w3c/odrl/issues/180",
    "note": "Confirmed in the current ontology file."
+  },
+  {
+   "id": "NVX-17",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "The SKOS namespace is fixed in the 1.1 draft."
+  },
+  {
+   "id": "NVX-15",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "The range of linguisticCatalog is fixed in the 1.1 draft."
+  },
+  {
+   "id": "NVX-16",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "The wording of the range description is fixed in the 1.1 draft."
+  },
+  {
+   "id": "NVX-13",
+   "status": "confirmed",
+   "who": "John McCrae (OntoLex)",
+   "date": "21 December 2026",
+   "url": "https://github.com/ontolex/ontolex/issues/127",
+   "note": "The text of the 1.1 draft is still wrong (skos:inScheme points the wrong way); the OWL file is correct, it uses the inverse."
+  },
+  {
+   "id": "JSONLD-EXTRAS-O1",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (YAML-LD editor)",
+   "date": "27 December 2026",
+   "url": "https://github.com/w3c/yaml-ld/issues/268",
+   "note": "The point holds. A proposed change extends the error for scalars to mappings and sequences (w3c/yaml-ld pull request 271). It is a change of normative text, so the group has to agree first; not yet merged on 30 December 2026."
+  },
+  {
+   "id": "JSONLD-EXTRAS-O2",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (YAML-LD editor)",
+   "date": "27 December 2026",
+   "url": "https://github.com/w3c/yaml-ld/issues/268",
+   "note": "The point holds and is fixed: the names and purposes of three tests were corrected and a negative test for the basic profile was added (w3c/yaml-ld pull request 272, merged on 27 December 2026)."
+  },
+  {
+   "id": "JSONLD-EXTRAS-O4",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (YAML-LD editor)",
+   "date": "27 December 2026",
+   "url": "https://github.com/w3c/yaml-ld/issues/268",
+   "note": "The point holds. A proposed change replaces the phrase by a statement of what a round trip preserves: the internal representation, except for the order of map entries (w3c/yaml-ld pull request 273, not yet merged on 30 December 2026)."
+  },
+  {
+   "id": "NJLD-1",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group)",
+   "date": "27 December 2026",
+   "url": "https://github.com/w3c/json-ld-api/pull/762",
+   "note": "A proposed change passes the protected flag and the base URL, and two further inputs the entry does not name, on to the definition of a dependency, with new tests (w3c/json-ld-api pull request 762). It is a change of normative text; the group has not yet decided (30 December 2026)."
+  },
+  {
+   "id": "NJLD-15",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group)",
+   "date": "27 December 2026",
+   "url": "https://github.com/w3c/json-ld-api/pull/761",
+   "note": "A proposed change makes a context-level @protected that is not a boolean an error, with a new test (w3c/json-ld-api pull request 761). It is a change of normative text; the group has not yet decided (30 December 2026)."
+  },
+  {
+   "id": "NJLD-4",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/json-ld-api/pull/770",
+   "note": "A proposed change makes the algorithm read \"@container\": null as no container mapping, as the grammar allows, with new tests (w3c/json-ld-api pull request 770). It is a change of normative text; the group has not yet decided (30 December 2026)."
+  },
+  {
+   "id": "NJLDF-10",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/json-ld-framing/pull/200",
+   "note": "A proposed change replaces \"@type\" by \"@id\" in step 2.1.2 and removes \"or match none\", which contradicted the note (w3c/json-ld-framing pull request 200, not yet merged on 30 December 2026). Whether \"@id\": [] should match nothing or be an error is put to the group."
+  },
+  {
+   "id": "NJLDF-2",
+   "status": "confirmed",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group), approving a correction by Jin Dongxun",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/json-ld-framing/pull/199",
+   "note": "A correction of Example 25 was proposed by a reader of the audit and approved in review (w3c/json-ld-framing pull request 199, not yet merged on 30 December 2026)."
+  },
+  {
+   "id": "NJLDF-1",
+   "status": "open",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/json-ld-framing/issues/195",
+   "note": "The issue was labelled as an erratum to be considered. No answer on the substance yet."
+  },
+  {
+   "id": "NJLDF-8",
+   "status": "open",
+   "who": "Anatoly Scherbakov (JSON-LD Working Group)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/json-ld-framing/issues/196",
+   "note": "The issue was labelled as an erratum to be considered. Which node map applies is still open; the crash of PyLD on this input was confirmed as a bug of that tool, and a correction is proposed (digitalbazaar/pyld issue 420)."
+  },
+  {
+   "id": "ACTIVITY-STREAMS-O7",
+   "status": "confirmed",
+   "who": "Evan Prodromou, on an earlier report of the same flaw",
+   "date": "21 March 2025",
+   "url": "https://github.com/w3c/activitystreams/issues/642",
+   "note": "Already reported in March 2025 (w3c/activitystreams issue 642), where it was called a straight-up bug of the context file; still open. The earlier report was pointed out to us by the contributor trwnh on 26 December 2026."
+  },
+  {
+   "id": "ACTIVITY-STREAMS-O4",
+   "status": "outside",
+   "who": "trwnh (contributor to Activity Streams)",
+   "date": "26 December 2026",
+   "url": "https://github.com/w3c/activitystreams/issues/796",
+   "note": "Valid at present. It may change with the open proposal to use the date format of XML Schema instead of the one defined in Activity Streams (w3c/activitystreams issue 767)."
+  },
+  {
+   "id": "SHACL-1",
+   "status": "outside",
+   "who": "Patrick Audley (author of the SHACL engine PurRDF)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/data-shapes/issues/1532",
+   "note": "Supports adding the sibling shapes to the definition. PurRDF 5.1.5 finds a cycle in all four test graphs. It refuses the two with a minimum count; for the two with a maximum count it reports a violation under the least fixed point and conformance under the greatest. These are results reported by its author; the audit has not repeated them. The working group has not answered yet."
+  },
+  {
+   "id": "NDID-9",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed, and already corrected in the editor's draft: a relative DID URL is now resolved by appending it to the DID (w3c/did pull request 942, merged by the editors on 16 December 2026). The Candidate Recommendation Draft of the same day still has the old text. The audit checked both texts."
+  },
+  {
+   "id": "NDID-10",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed for the five verification relationships: their rows still name the DID syntax, although section 5.2 allows DID URLs and relative DID URLs. Checked by the audit on 30 December 2026: still so in the editor's draft."
+  },
+  {
+   "id": "DID11-O3",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed. Checked by the audit on 30 December 2026: still so in the editor's draft."
+  },
+  {
+   "id": "DID11-O5",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed. Corrected in the editor's draft by w3c/did pull request 942 (merged on 16 December 2026): the row for id now names relative DID URLs too."
+  },
+  {
+   "id": "DID11-O7",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed for repeated member names, for a JSON type that does not fit the data model, and for numbers with an exponent. Refuted for repeated items of a set: a set drops them by definition. The entry was corrected."
+  },
+  {
+   "id": "DID11-O8",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed that the grammar and the usual lower-case form of the scheme do not say the same, and that the text does not state which is meant. Proposed: a case-sensitive string in the grammar."
+  },
+  {
+   "id": "DID11-O9",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed. Checked by the audit on 30 December 2026: still so in the editor's draft."
+  },
+  {
+   "id": "DID-CORE-O1",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022. Refuted: the remark that section 8.1 asks for lower-case method names; the grammar itself allows only lower-case letters there. The entry was corrected."
+  },
+  {
+   "id": "DID-CORE-O2",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022. The missing comma in Example 1 was reported in 2023 (w3c/did issue 846) and is fixed only in version 1.1."
+  },
+  {
+   "id": "DID-CORE-O4",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022. The missing id in Examples 31 and 32 was reported in 2021 (w3c/did issue 800) and is fixed only in version 1.1. Figure 5 has the same slip as Figure 4; it was added to the entry."
+  },
+  {
+   "id": "DID-CORE-O5",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022."
+  },
+  {
+   "id": "DID-CORE-O7",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022. It concerns version 1.0 only; version 1.1 uses its own context."
+  },
+  {
+   "id": "DID-CORE-O9",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022. It concerns version 1.0 only; the hl parameter and this definition of publicKeyMultibase are no longer in version 1.1."
+  },
+  {
+   "id": "DID-CORE-O10",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022."
+  },
+  {
+   "id": "DID-CORE-O11",
+   "status": "outside",
+   "who": "Seunghyun \"Minik\" Kim (reader, not an editor)",
+   "date": "29 December 2026",
+   "url": "https://github.com/w3c/did/issues/948",
+   "note": "Agreed: as printed in the Recommendation of 19 July 2022."
   }
  ],
  "specs": [
@@ -250,6 +506,22 @@
    "date": "18 December 2026",
    "url": "https://lists.w3.org/Archives/Public/public-prov-comments/",
    "note": "\"I confirmed some of the issues in the PROV-DC mapping\"; which ones is not yet stated. A thread to prepare an errata document was opened on public-prov-comments."
+  },
+  {
+   "spec": "TREE hypermedia specification and LDES",
+   "status": "open",
+   "who": "Pieter Colpaert (editor)",
+   "date": "26 December 2026",
+   "url": "https://github.com/TREEcg/specification/issues/157",
+   "note": "Called the list helpful; the ambiguities, and tests of conformance for clients, should be dealt with in early 2027. No statement on single entries."
+  },
+  {
+   "spec": "OGC GeoSPARQL 1.1",
+   "status": "open",
+   "who": "Timo Homburg (GeoSPARQL)",
+   "date": "20 December 2026",
+   "url": "https://github.com/opengeospatial/ogc-geosparql/issues/716",
+   "note": "The group will check whether a minor revision of GeoSPARQL 1.1 is necessary. No statement on single entries."
   }
  ],
  "general": [

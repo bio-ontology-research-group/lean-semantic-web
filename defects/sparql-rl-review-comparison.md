@@ -73,8 +73,20 @@ Consequences for the method (decided 21 December 2026; so far applied only to th
 3. Sentences that describe an algorithm are checked against the translated algorithm where they
    can be stated.
 
-Not yet done: Lean statements for 3.1 (order dependence of SUM), 4.4 and 5.2, and a parser from
-the grammar to the abstract syntax, which the second and third reason both need.
+Done on 24 December 2026: Lean statements for 3.1, 4.4 and 5.2, in
+`LeanSemanticWeb/Specs/SparqlRl/ReviewPoints.lean` (8 theorems, no axioms beyond Lean's standard
+three). 3.1: SUM over the doubles -2^53, 1 and 2^53 gives 1 in one order and 0 in another, so one
+well-formed rule set gives two inference graphs for the same base graph
+(`sum_inference_depends_on_order`). 4.4: the same rule imported twice gives two triples if rules
+form a list and one if they form a set (`identical_rules_two_readings`). 5.2: in the worked
+example, running rule R5 again after evaluation has ended adds six triples
+(`run_once_rule_still_infers_at_end`). Limits: double addition is defined for integer-valued
+doubles only; the union in 4.4 is in the example algorithm of Appendix B and the sentences of 5.2
+are in non-normative Section 3, so both are minor points. The theorems were written by an AI agent
+and their statements read by a second one; not yet read by a human.
+
+Not yet done: a parser from the grammar to the abstract syntax, which the second and third reason
+both need.
 
 ## Only in the audit
 

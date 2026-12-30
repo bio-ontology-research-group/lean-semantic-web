@@ -35,7 +35,7 @@ Each gives the counts per specification, a link to the filtered list and the mai
 | dcmi/usage | [#137](https://github.com/dcmi/usage/issues/137) |
 | geneontology/obographs | [#131](https://github.com/geneontology/obographs/issues/131) |
 | kg-construct/rml-core | [#301](https://github.com/kg-construct/rml-core/issues/301) |
-| linkml/linkml-model | [#297](https://github.com/linkml/linkml-model/issues/297) |
+| linkml/linkml (moved from linkml/linkml-model) | [#4424](https://github.com/linkml/linkml/issues/4424) |
 | mapping-commons/sssom | [#601](https://github.com/mapping-commons/sssom/issues/601) |
 | ontolex/ontolex | [#127](https://github.com/ontolex/ontolex/issues/127) |
 | opengeospatial/ogc-geosparql | [#716](https://github.com/opengeospatial/ogc-geosparql/issues/716) |

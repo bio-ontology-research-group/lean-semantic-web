@@ -169,6 +169,7 @@ import LeanSemanticWeb.Specs.SparqlProtocol.DefectProofs
 import LeanSemanticWeb.Specs.SparqlResults.DefectProofs
 import LeanSemanticWeb.Specs.SparqlRl.DefectProofs
 import LeanSemanticWeb.Specs.SparqlRl.DefectProofs2
+import LeanSemanticWeb.Specs.SparqlRl.ReviewPoints
 import LeanSemanticWeb.Specs.Sssom.DefectProofs
 import LeanSemanticWeb.Specs.Swrl.DefectProofs
 import LeanSemanticWeb.Specs.TreeLdes.DefectProofs
